@@ -315,11 +315,6 @@
       "reason": "daily cap for sports reached",
       "title": "TCU Finishes Third at Players Era after 88-69 Win over Baylor"
     },
-    "d6021fb5cfcf6a03": {
-      "at": "2026-11-26T23:15:28.515150+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Forced to flee their countries, Dallas gave them a place at the table this Thanksgiving"
-    },
     "de02b16ac2490fcc": {
       "at": "2026-11-26T23:48:01.851649+00:00",
       "reason": "daily cap for community reached",
@@ -3545,12 +3540,12 @@
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
     "78de14c0b16e6761": {
-      "at": "2026-11-28T21:14:52.825300+00:00",
+      "at": "2026-11-28T23:45:03.493665+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-28T21:14:52.825314+00:00",
+      "at": "2026-11-28T23:45:03.493654+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
@@ -3580,8 +3575,8 @@
       "title": "First look at Austin thrill ride's safety measures after deadly Florida accident"
     },
     "bcdfe07cddb76e0e": {
-      "at": "2026-11-28T21:14:52.825316+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-11-28T23:45:03.493659+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
     },
     "c4f2bd4818861956": {
@@ -3598,6 +3593,11 @@
       "at": "2026-11-28T03:13:14.434448+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Affluent DFW city unwraps 5th biggest holiday budget in the U.S."
+    },
+    "ef12d5f31143a94f": {
+      "at": "2026-11-28T23:45:03.493662+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Think small: North Texas businesses gear up for Small Business Saturday"
     },
     "f250641d8151a2db": {
       "at": "2026-11-28T17:16:02.982239+00:00",
@@ -3620,8 +3620,8 @@
       "title": "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador"
     },
     "fe658b08aaf2903f": {
-      "at": "2026-11-28T21:14:52.825308+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
+      "at": "2026-11-28T23:45:03.493643+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "St. Louis Blues take on Dallas Stars, looking to extend home win streak"
     }
   },
