@@ -1102,3 +1102,43 @@ def test_a_scores_page_is_a_digest_and_an_occupied_home_is_a_happening():
     assert happened("North Texas family says Israeli soldiers occupied their West Bank home")
     assert happened("Police raided a Fort Worth game room overnight")
     assert not happened("Fort Worth's historic Ridglea Theater gets new owner")
+
+
+def test_a_feed_that_stamps_every_item_with_its_build_time_has_no_dates(monkeypatch):
+    """Nov 28: all 50 items in NBC 5's feed carried "Sat, Nov 28 2026 04:08:49 PM" (the feed's build time, a Nov. 8 scores
+    page included), and feedparser read it as 04:08 UTC: in the morning weeks-old pages looked fresh, by afternoon every
+    story looked 18 hours old."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.sources import article
+    from ftworthtv.sources.rss import _entry_time, parse_feed
+    assert _entry_time({"published": "Sat, Nov 28 2026 04:08:49 PM"}) == datetime(2026, 11, 28, 22, 8, 49, tzinfo=timezone.utc)
+    items = "".join(f"<item><title>Story number {i} about Fort Worth</title><link>https://x/{i}</link><guid>{i}</guid>"
+                    f"<pubDate>Sat, Nov 28 2026 04:08:49 PM</pubDate></item>" for i in range(4))
+    xml = f'<?xml version="1.0"?><rss version="2.0"><channel><title>NBC 5</title>{items}</channel></rss>'
+    stories = parse_feed({"name": "NBC 5 DFW"}, xml, datetime(2026, 11, 28, 22, 40, tzinfo=timezone.utc))
+    assert stories and all(s.published is None and s.extra.get("feed_date_unreliable") for s in stories)
+    # a feed with its own per-item dates keeps them
+    own = "".join(f"<item><title>Story number {i} about Fort Worth</title><link>https://y/{i}</link><guid>y{i}</guid>"
+                  f"<pubDate>Sat, 28 Nov 2026 1{i}:00:00 -0600</pubDate></item>" for i in range(4))
+    kept = parse_feed({"name": "FOX 4"}, f'<?xml version="1.0"?><rss version="2.0"><channel>{own}</channel></rss>',
+                      datetime(2026, 11, 28, 22, 40, tzinfo=timezone.utc))
+    assert all(s.published is not None and not s.extra.get("feed_date_unreliable") for s in kept)
+    # the article page's own date is read when the story is drafted
+    page_date = datetime(2026, 11, 8, 2, 27, tzinfo=timezone.utc)
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"title": "Texas High School Football Playoffs: Regional round scores",
+                                                               "description": "Scores from the regional round of the Texas high school football playoffs.",
+                                                               "summary": "Texas High School Football Playoffs regional round scores from across North Texas.",
+                                                               "published": page_date})
+    s = Story(id="s", source="NBC 5 DFW", source_kind="rss", url="https://x/2", summary="",
+              title="Texas High School Football Playoffs: Regional round scores", extra={"feed_date_unreliable": True})
+    article.enrich_summary(s)
+    assert s.published == page_date
+
+
+def test_the_pipeline_drops_an_undated_story_whose_page_is_old():
+    import inspect
+    from ftworthtv import pipeline, session
+    src = inspect.getsource(pipeline)
+    assert "feed_date_unreliable" in src and "UNDATED_TOO_OLD" in src
+    assert pipeline.UNDATED_TOO_OLD in session.WRITER_RETRY_REASONS

@@ -48,6 +48,10 @@ class RunReport:
         return "\n".join(lines)
 
 
+# a story from a feed whose dates are its build time, whose article page is older than the window or carries no date
+UNDATED_TOO_OLD = "older than the window by the article page's own date (the feed's dates are its build time)"
+
+
 def in_quiet_hours(local: datetime, window) -> bool:
     if not window or len(window) != 2:
         return False
@@ -230,9 +234,16 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             report.skipped.append((story, f"daily cap for {cat} reached"))
             continue
         from .writer import cut_off
-        if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "")):
+        undated = bool(story.extra.get("feed_date_unreliable"))
+        if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "") or undated):
             from .sources.article import enrich_summary
             enrich_summary(story)      # the feed gave a teaser (short, or cut off with "..."): read the article lead
+            if undated:
+                # the feed stamps every item with its build time: the article page's date decides (Nov 28, NBC 5)
+                window = float(settings.since_hours or 14)
+                if story.published is None or story.age_hours(now) > window:
+                    report.skipped.append((story, UNDATED_TOO_OLD))
+                    continue
             if cat == "other":
                 from .filters import infer_category
                 story.category = cat = infer_category(story)

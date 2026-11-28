@@ -16,7 +16,30 @@ log = logging.getLogger(__name__)
 _IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
 
 
+_AMPM_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\s*[AP]\.?M\b", re.I)
+_TZ_TAIL_RE = re.compile(r"(?:[+-]\d{2}:?\d{2}|\b(?:GMT|UTC|UT|Z)\b)\s*$", re.I)
+LOCAL_TZ = "America/Chicago"
+
+
 def _entry_time(entry) -> datetime | None:
+    # Nov 28: NBC 5's "Sat, Nov 28 2026 04:08:49 PM" was read as 04:08 UTC (feedparser drops the PM and assumes UTC), 18 hours
+    # early: a 12-hour clock with no zone is the station's local time
+    keys = set(entry.keys()) if hasattr(entry, "keys") else set()
+    for key in ("published", "updated", "created"):
+        raw = str(entry[key] or "") if key in keys else ""      # never .get("updated"): feedparser warns on its fallback
+        if raw and _AMPM_RE.search(raw) and not _TZ_TAIL_RE.search(raw):
+            from dateutil import parser as _dtparse
+            from zoneinfo import ZoneInfo
+            try:
+                import warnings
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    dt = _dtparse.parse(raw)
+            except (ValueError, OverflowError):
+                continue
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=ZoneInfo(LOCAL_TZ))
+            return dt.astimezone(timezone.utc)
     for key in ("published_parsed", "updated_parsed", "created_parsed"):
         tm = entry.get(key)
         if tm:
@@ -140,7 +163,26 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
             extra={"feed_title": strip_html(parsed.feed.get("title", "")) if parsed.feed else "", "national": bool(cfg.get("national", False)),
                    **({"social_tag": cfg["social_tag"]} if cfg.get("social_tag") else {})},
         ))
+    unreliable_feed_dates(stories)
     return stories
+
+
+def unreliable_feed_dates(stories: list[Story]) -> None:
+    """Nov 28: every item in NBC 5's feed carries the feed's build time ("Sat, Nov 28 2026 04:08:49 PM" on all 50, a Nov. 8
+    scores page included), so in the morning a weeks-old page looked fresh and by afternoon every story looked 18 hours old.
+    When most of a feed's items share one timestamp, it is not theirs: the date is left unknown and read from the article
+    page when the story is drafted (enrich_summary)."""
+    from collections import Counter
+    dated = [s.published for s in stories if s.published]
+    if len(dated) < 3:
+        return
+    common, n = Counter(dated).most_common(1)[0]
+    if n < max(3, 0.8 * len(dated)):
+        return
+    for s in stories:
+        if s.published == common:
+            s.published = None
+            s.extra["feed_date_unreliable"] = True
 
 
 _CHALLENGE_MARKERS = (b"awsWafCookieDomainList", b"AwsWafIntegration", b"challenge-platform", b"_cf_chl_opt", b"Just a moment...")

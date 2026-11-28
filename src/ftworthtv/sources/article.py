@@ -6,6 +6,7 @@ Twitter meta tags first, then the first real image inside the article body.
 from __future__ import annotations
 
 import logging
+from datetime import timezone
 import re
 from urllib.parse import urljoin
 
@@ -153,13 +154,17 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
     from ..writer import cut_off
-    if (len(story.summary or "") >= min_len and not cut_off(story.summary or "")) or not story.url:
+    undated = bool(story.extra.get("feed_date_unreliable"))
+    if ((len(story.summary or "") >= min_len and not cut_off(story.summary or "")) and not undated) or not story.url:
         return story                                # a 165-character teaser ending in "..." is still a teaser
     try:
         info = fetch_article(story.url)
     except Exception as exc:
         log.info("article fetch failed for %s: %s", story.url, exc)
         return story
+    if undated and info.get("published") and story.published is None:
+        pub = info["published"]                     # the feed's dates were its build time: the page's own date counts
+        story.published = pub if pub.tzinfo else pub.replace(tzinfo=timezone.utc)
     if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
         log.info("article text does not match the story (%s); keeping the feed summary", story.title[:50])
         return story
