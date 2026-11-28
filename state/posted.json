@@ -240,11 +240,6 @@
       "reason": "daily cap for sports reached",
       "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
     },
-    "0dba1427f980d09d": {
-      "at": "2026-11-26T22:42:46.609569+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Silver Alert discontinued for 82-year-old man last seen in San Antonio on Thanksgiving"
-    },
     "1ab95098ab98f469": {
       "at": "2026-11-27T00:44:18.338460+00:00",
       "reason": "daily cap for community reached",
@@ -265,20 +260,10 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Will it snow this winter in North Texas?"
     },
-    "36c6eefc62dd3ee5": {
-      "at": "2026-11-26T22:15:46.110029+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man attempts to set fire to Dallas Family Dollar, DFR says"
-    },
     "38f4207b91d83e26": {
       "at": "2026-11-27T03:44:49.300906+00:00",
       "reason": "daily cap for sports reached",
       "title": "Horned Frogs Fall to Blue Jays, 95-87"
-    },
-    "446f4cb8592beabf": {
-      "at": "2026-11-26T22:42:46.609572+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Neighbors kick in door to rescue elderly couple as Thanksgiving fire burns North Texas homes"
     },
     "4c7e4eb17e9b3361": {
       "at": "2026-11-28T21:14:52.824553+00:00",
@@ -309,6 +294,11 @@
       "at": "2026-11-28T17:46:42.812993+00:00",
       "reason": "daily cap for weather reached",
       "title": "Windy weekend for North Texas in store"
+    },
+    "a01943d6d5829f59": {
+      "at": "2026-11-28T22:44:29.604718+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York"
     },
     "af61dab16bc164e4": {
       "at": "2026-11-28T04:43:55.080744+00:00",
@@ -2657,6 +2647,11 @@
       "reason": "an automated stats preview (AP BOTTOM LINE) with the Lakers' NBA Cup court in Los Angeles for a game in Phoenix",
       "title": "Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage"
     },
+    "1c4a52cd06b83191": {
+      "at": "2026-11-28T22:44:29.603373+00:00",
+      "reason": "a student's community-service profile drawn with a Dell City ISD school bus: the picture is not the person, and a profile has no text card (",
+      "title": "This Southwest Christian School senior explores Fort Worth through community service"
+    },
     "1dd4144257351681": {
       "at": "2026-11-24T16:17:06.646020+00:00",
       "reason": "KENS 5's 2027 San Antonio Rodeo final performers: another metro's event filed as Texas sports; rule added",
@@ -3510,7 +3505,7 @@
       "title": "Broadway Gets Speed-Dating-Style Tribute At Macy’s Thanksgiving Day Parade"
     },
     "1c3b6abec3c29235": {
-      "at": "2026-11-28T20:13:24.154827+00:00",
+      "at": "2026-11-28T22:44:29.605965+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas holiday lights: Where can you find the best displays?"
     },

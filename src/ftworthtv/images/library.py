@@ -311,8 +311,23 @@ _HOLIDAY_DEED_RE = re.compile(r"\b(?:volunteers?|meals?|dinners?|serve[sd]?|serv
 _HOLIDAY_SHOW_RE = re.compile(r"\b(?:halftime|kickoff|game|games|matchup|showdown|concerts?|perform(?:s|ed|ing|ance|ances)?|vs|v)\b", re.I)
 
 
+# Nov 28, render 348: the Fort Worth Report's "This Southwest Christian School senior explores Fort Worth through community
+# service" (a 52 Faces of Community profile) drew a Dell City ISD school bus for "high school": a profile of a student or a
+# teacher is about the person, and a private school has no district bus
+_PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4}(?:senior|junior|sophomore|freshman|student|"
+                                r"teacher|coach|principal|graduate|alumn[ai]|alum|valedictorian|volunteer|nurse|teen)\b|"
+                                r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b", re.I)
+_PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
+                                r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
+_BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
+
+
 def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
+    if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):
+        return True                  # a student's or a teacher's profile is about the person
+    if topic == "school-bus" and _PRIVATE_SCHOOL_RE.search(text or "") and not _BUS_RE.search(text or ""):
+        return True                  # a private school has no district bus
     if topic in ("thanksgiving", "christmas") and (_HOLIDAY_DEED_RE.search(low) or _HOLIDAY_SHOW_RE.search(low)):
         return True
     if topic == "capitol" and _FEDERAL_RE.search(low) and not _STATE_GOV_RE.search(low):
@@ -362,6 +377,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # costs North Texas homeowners are weighing before deciding to move" drew the downtown Fort Worth skyline: our skyline
         # stands in only for a story about our city, never for a feature about people anywhere in the region
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if title and _PERSON_PROFILE_RE.search(title):
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a

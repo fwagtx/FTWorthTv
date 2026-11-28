@@ -182,3 +182,14 @@ def test_a_school_in_a_sports_story_is_its_team_and_its_feed_names_the_sport():
                         "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state")
     assert sport == "women's basketball"
     assert other_sport_photo("tcu football vs virginia 2009.jpg", f"No. 15 TCU Handles Mississippi State {sport}")
+
+
+def test_a_students_profile_gets_no_school_bus_and_no_skyline():
+    """Nov 28, render 348: the Fort Worth Report's "This Southwest Christian School senior explores Fort Worth through community
+    service" drew a Dell City ISD school bus."""
+    from ftworthtv.images.library import topics_for
+    t = "This Southwest Christian School senior explores Fort Worth through community service"
+    body = "Since Pompa was a freshman in 2023, the now-high school senior has amassed over 700 hours of community service in Fort Worth."
+    assert topics_for(f"{t} {body}", "community", "local", title=t) == []
+    district = "Fort Worth ISD board votes to close 18 schools"
+    assert "school-bus" in topics_for(f"{district}. Enrollment has fallen for years.", "community", "local", title=district)
