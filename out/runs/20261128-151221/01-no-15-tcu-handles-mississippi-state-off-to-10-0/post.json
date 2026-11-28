@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-151221/01-no-15-tcu-handles-mississippi-state-off-to-10-0/post.jpg",
+    "credit": "Photo: Vironevaeh (CC BY-SA 2.0) via Flickr",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://www.flickr.com/photos/14549450@N03/3921988338",
+    "photo_id": "openverse-f288dd1a-01b8-4c5c-83be-b12485a3da90",
+    "subject": "entity:tcu"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-151221/01-no-15-tcu-handles-mississippi-state-off-to-10-0/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "No. 15 TCU Handles Mississippi State, Off to 10-0 Start",
+    "caption": "FORT MYERS, Fla. – No. 15 TCU led by as many as 21 points and rollicked its way to an 89-74 victory over Mississippi State to close out the Elevance Health Fort Myers Tip-Off.",
+    "first_comment": "Source: TCU Athletics (women's basketball) https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state-off-to-10-0-start\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d88cc3a38ae8c5a8",
+    "source": "TCU Athletics (women's basketball)",
+    "source_kind": "rss",
+    "title": "No. 15 TCU Handles Mississippi State, Off to 10-0 Start",
+    "summary": "FORT MYERS, Fla. – No. 15 TCU led by as many as 21 points and rollicked its way to an 89-74 victory over Mississippi State to close out the Elevance Health Fort Myers Tip-Off.",
+    "url": "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state-off-to-10-0-start",
+    "published": "2026-11-28T20:45:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/11/28/CS.png",
+    "image_credit": "Photo: TCU Athletics (women's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.716
+  }
+}

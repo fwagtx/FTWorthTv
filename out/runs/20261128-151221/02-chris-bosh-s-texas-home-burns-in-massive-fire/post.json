@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-28T21:37:21.577216+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-151221/02-chris-bosh-s-texas-home-burns-in-massive-fire/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-151221/02-chris-bosh-s-texas-home-burns-in-massive-fire/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Chris Bosh's Texas home burns in massive fire",
+    "caption": "A Texas mansion belonging to former NBA star Chris Bosh was engulfed in flames early Saturday morning, local fire and police officials confirmed. Public records show the 2021 Hall of Fame inductee and two-time championship winner owns the home in Celina, Texas, that was ablaze when local fire personnel from multiple agencies arrived at the scene.\n\nThe home was believed to have been unoccupied, the Celina Police Department said. Celina fire marshals are conducting an investigation into the matter.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/national-international/chris-bosh-texas-home-burns-massive-fire/4111553/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cb32ee6d364224c5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Chris Bosh's Texas home burns in massive fire",
+    "summary": "A Texas mansion belonging to former NBA star Chris Bosh was engulfed in flames early Saturday morning, local fire and police officials confirmed. A Texas mansion belonging to former NBA star Chris Bosh was engulfed in flames early Saturday morning, local fire and police officials confirmed. Public records show the 2021 Hall of Fame inductee and two-time championship winner owns the home in Celina, Texas, that was ablaze when local fire personnel from multiple agencies arrived at the scene. The home was believed to have been unoccupied, the Celina Police Department said. Celina fire marshals are conducting an investigation into the matter. A photo taken by the Prosper Fire Rescue, the first agency to the scene, shows the entire home consumed with flames. The inferno began around 5:30 a.m., according to police. Bosh, a Dallas native, also lost a property in the Pacific Palisades fire…",
+    "url": "https://www.nbcdfw.com/news/national-international/chris-bosh-texas-home-burns-massive-fire/4111553/",
+    "published": "2026-11-28T11:34:02+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/GettyImages-2301200969.jpg?quality=85&strip=all&fit=5568,3712",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 0.3678
+  }
+}
