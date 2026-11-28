@@ -10,7 +10,7 @@
     "2026-11-25": 19,
     "2026-11-26": 15,
     "2026-11-27": 14,
-    "2026-11-28": 10
+    "2026-11-28": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -112,7 +112,7 @@
       "community": 1,
       "crime": 1,
       "other": 1,
-      "sports": 4,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -175,7 +175,7 @@
     "2026-11-28": {
       "nws_alert": 1,
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -230,7 +230,7 @@
     },
     "2026-11-28": {
       "dfw": 3,
-      "local": 5,
+      "local": 6,
       "texas": 2
     }
   },
@@ -357,7 +357,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-28T12:19:00-06:00",
+  "last_post_at": "2026-11-28T15:49:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2111,6 +2111,19 @@
       "title": "Arlington pastor found guilty in real estate fraud case",
       "url": "https://www.nbcdfw.com/news/local/north-texas-pastor-found-guilty-in-real-estate-fraud-case/4109007/"
     },
+    "d88cc3a38ae8c5a8": {
+      "at": "2026-11-28T15:49:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "445850254",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4662656842558452366",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (women's basketball)",
+      "title": "No. 15 TCU Handles Mississippi State, Off to 10-0 Start",
+      "url": "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state-off-to-10-0-start"
+    },
     "dc582b93108be2aa": {
       "at": "2026-11-20T12:44:00-06:00",
       "category": "community",
@@ -3484,7 +3497,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 173,
+  "total_posts": 174,
   "tried": {
     "073ea4c28e52affd": {
       "at": "2026-11-28T04:43:55.081406+00:00",

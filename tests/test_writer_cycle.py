@@ -1689,3 +1689,16 @@ def test_a_board_that_heard_a_forecast_weeks_ago_is_a_late_recap():
     soon = Story(id="e", source="Fort Worth Report", source_kind="rss", url="u", published=pub, title="Board approves plan",
                  summary="The board approved a plan that takes effect on Dec. 1.")
     assert not stale_meeting_recap(soon, pub)
+
+
+def test_a_womens_team_feed_names_the_team_in_the_caption():
+    """Nov 28, render 346: "No. 15 TCU led by as many as 21 points ... 89-74 victory over Mississippi State" came from TCU
+    women's basketball, the week the men's team was also playing, and never said which team."""
+    from ftworthtv.writer import name_the_womens_team
+    cap = ("FORT MYERS, Fla. – No. 15 TCU led by as many as 21 points and rollicked its way to an 89-74 victory over "
+           "Mississippi State to close out the Elevance Health Fort Myers Tip-Off.")
+    out = name_the_womens_team(cap, "No. 15 TCU Handles Mississippi State, Off to 10-0 Start", "TCU Athletics (women's basketball)",
+                               "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state")
+    assert "No. 15 TCU women's basketball led by" in out
+    assert name_the_womens_team("TCU beat Baylor 88-69.", "TCU Finishes Third", "TCU Athletics (men's basketball)", "u") == "TCU beat Baylor 88-69."
+    assert name_the_womens_team("TCU's women won.", "x", "TCU Athletics (women's basketball)", "u") == "TCU's women won."
