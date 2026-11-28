@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-164241/01-this-southwest-christian-school-senior-explores/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dell_City_ISD_school_bus.jpg",
+    "photo_id": "lib-dell-city-isd-school-bus-jpg",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-164241/01-this-southwest-christian-school-senior-explores/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "This Southwest Christian School senior explores Fort Worth through community service",
+    "caption": "Abby Pompa’s community service has helped her serve at her church, Fort Worth nonprofits and clinics. Abby Pompa loves to meet new people.\n\nShe also loves learning about Fort Worth. The Southwest Christian School student uses her time in a way to do both — through community service.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/28/this-southwest-christian-school-senior-explores-fort-worth-through-community-service/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1c4a52cd06b83191",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "This Southwest Christian School senior explores Fort Worth through community service",
+    "summary": "Abby Pompa’s community service has helped her serve at her church, Fort Worth nonprofits and clinics. Abby Pompa loves to meet new people. She also loves learning about Fort Worth. The Southwest Christian School student uses her time in a way to do both — through community service. Since Pompa was a freshman in 2023, the now-high school senior has amassed over 700 hours of documented community service. Her dedication to serving at various Fort Worth faith-based organizations, nonprofits and clinics earned her recognition in 52 Faces of Community, the Fort Worth Report’s weekly series spotlighting unsung heroes in Tarrant County. “I really encourage people my age and younger to just take that step and really invest in their community and the people around them. … It’s so beneficial not just to themselves but to everybody,” Pompa said. At church, she is a part of the worship team…",
+    "url": "https://fortworthreport.org/2026/11/28/this-southwest-christian-school-senior-explores-fort-worth-through-community-service/",
+    "published": "2026-11-28T22:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/IMG_0005-268x300.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Southwest Christian School senior Abby Pompa helps her family raise puppies to become trained guide dogs through a program called Lighthouse for the Blind. (Courtesy | Abby Pompa)",
+      "page_credit": ""
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 1.3042
+  }
+}
