@@ -1142,3 +1142,14 @@ def test_the_pipeline_drops_an_undated_story_whose_page_is_old():
     src = inspect.getsource(pipeline)
     assert "feed_date_unreliable" in src and "UNDATED_TOO_OLD" in src
     assert pipeline.UNDATED_TOO_OLD in session.WRITER_RETRY_REASONS
+
+
+def test_a_page_without_a_meta_date_gives_its_json_ld_date():
+    """Nov 28, render 349: NBC 5's pages carry only JSON-LD "datePublished", so the article date stayed unknown and fresh NBC 5
+    stories ("Teenage boy found shot, killed in Arlington", 4:08 p.m.) were held back as older than the window."""
+    from ftworthtv.sources.article import parse_article
+    html = ('<html><head><meta property="og:title" content="Teenage boy found shot, killed in Arlington">'
+            '<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-11-28T16:08:49-06:00"}</script>'
+            '</head><body><article><p>Arlington police say a teenage boy was found shot and killed Saturday afternoon.</p></article></body></html>')
+    info = parse_article(html, "https://www.nbcdfw.com/news/local/x/4111584/")
+    assert info["published"] is not None and info["published"].isoformat() == "2026-11-28T16:08:49-06:00"

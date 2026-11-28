@@ -110,6 +110,14 @@ def parse_article(html: str, base_url: str) -> dict:
                 break
             except (ValueError, OverflowError):
                 continue
+    if published is None:
+        # Nov 28: NBC 5's pages carry no article:published_time meta, only the JSON-LD "datePublished"
+        m = re.search(r'"datePublished"\s*:\s*"([^"]{8,40})"', html)
+        if m:
+            try:
+                published = dtparse.parse(m.group(1))
+            except (ValueError, OverflowError):
+                published = None
     return {
         "title": strip_html(meta.get("og:title") or ""),
         "description": strip_html(meta.get("og:description") or meta.get("description") or ""),
