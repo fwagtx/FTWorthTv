@@ -280,6 +280,11 @@
       "reason": "daily cap for community reached",
       "title": "Neighbors kick in door to rescue elderly couple as Thanksgiving fire burns North Texas homes"
     },
+    "4c7e4eb17e9b3361": {
+      "at": "2026-11-28T21:14:52.824553+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Macy’s Thanksgiving Day Parade 2026 Returns After Historic Weather Delay: Dolly Parton Tribute, Paddington Bear and More Highlights"
+    },
     "5e77cdaf8ea31f66": {
       "at": "2026-11-28T03:43:12.749885+00:00",
       "reason": "daily cap for sports reached",
@@ -3329,6 +3334,11 @@
       "reason": "the same acquittal (Christopher Blanton Jr.) went out yesterday at 8:25 from CBS; this copy also put the Tarrant County Courthouse on a verd",
       "title": "Fort Worth country singer found not guilty after murder trial"
     },
+    "cb32ee6d364224c5": {
+      "at": "2026-11-28T21:14:52.823773+00:00",
+      "reason": "the same Chris Bosh mansion fire WFAA's 10:18 am post covered (now a same_incident possessive rule)",
+      "title": "Chris Bosh's Texas home burns in massive fire"
+    },
     "ccb3de752389d80d": {
       "at": "2026-11-22T15:20:35.831806+00:00",
       "reason": "a stats explainer, not news (rule added)"
@@ -3512,7 +3522,7 @@
       "title": "North Texas doctors urge vigilance as flu, RSV cases climb"
     },
     "32bd9658720e7a73": {
-      "at": "2026-11-28T18:14:21.912871+00:00",
+      "at": "2026-11-28T21:14:52.825311+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Rosenthal prepares to join Railroad Commission after election win"
     },
@@ -3527,12 +3537,12 @@
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
     "78de14c0b16e6761": {
-      "at": "2026-11-28T18:44:48.250061+00:00",
+      "at": "2026-11-28T21:14:52.825300+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-28T18:14:21.912873+00:00",
+      "at": "2026-11-28T21:14:52.825314+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
@@ -3562,7 +3572,7 @@
       "title": "First look at Austin thrill ride's safety measures after deadly Florida accident"
     },
     "bcdfe07cddb76e0e": {
-      "at": "2026-11-28T18:44:48.250071+00:00",
+      "at": "2026-11-28T21:14:52.825316+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
     },
@@ -3570,11 +3580,6 @@
       "at": "2026-11-28T02:42:48.699938+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Democrats take control of Texas SBOE, promise to move beyond culture wars"
-    },
-    "d5b00fcd967c5036": {
-      "at": "2026-11-27T20:45:09.137135+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Rihanna atop the charts, Von Miller's breakout and more trends from Texas A&M's last Lone Star Showdown win"
     },
     "de5b38997515bc21": {
       "at": "2026-11-28T16:46:40.153911+00:00",
@@ -3612,7 +3617,7 @@
       "title": "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador"
     },
     "fe658b08aaf2903f": {
-      "at": "2026-11-28T18:14:21.912860+00:00",
+      "at": "2026-11-28T21:14:52.825308+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "St. Louis Blues take on Dallas Stars, looking to extend home win streak"
     }

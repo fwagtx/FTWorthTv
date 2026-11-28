@@ -166,3 +166,19 @@ def test_our_skyline_does_not_stand_in_for_a_regional_feature():
     assert not {"skyline", "downtown"} & set(topics_for(t2.lower(), "community", "dfw", title=t2))
     t3 = "Fort Worth opens new downtown library branch"
     assert "downtown" in topics_for(t3.lower(), "community", "dfw", title=t3)          # a story about our city keeps it
+
+
+def test_a_school_in_a_sports_story_is_its_team_and_its_feed_names_the_sport():
+    """Nov 28, render 345: TCU women's basketball's "No. 15 TCU Handles Mississippi State, Off to 10-0 Start" drew a 2009
+    Flickr photo of a TCU football line of scrimmage under "entity:tcu"."""
+    from datetime import datetime, timezone
+    from ftworthtv.images.providers import other_sport_photo
+    from ftworthtv.images.subject import sports_photo_bar, story_sport
+    stamp = datetime(2026, 11, 28, 20, 45, tzinfo=timezone.utc)
+    assert sports_photo_bar("entity:tcu", "sports", stamp) == "2023-11-29"          # three years, as for any team
+    assert sports_photo_bar("entity:tcu", "community", stamp) == ""                 # the university keeps its campus photos
+    assert sports_photo_bar("entity:dickies arena", "sports", stamp) == ""          # a venue keeps its file photos
+    sport = story_sport("TCU Athletics (women's basketball)",
+                        "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state")
+    assert sport == "women's basketball"
+    assert other_sport_photo("tcu football vs virginia 2009.jpg", f"No. 15 TCU Handles Mississippi State {sport}")

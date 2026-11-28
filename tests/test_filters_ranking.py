@@ -771,3 +771,12 @@ def test_one_deadly_incident_told_twice_is_the_same_news():
     assert not same_fatal_incident("Arlington crash leaves 1 dead", "", posted)
     assert not same_fatal_incident("Arlington shooting leaves man hurt", "", posted)
     assert "hours=18" in inspect.getsource(pipeline)
+
+
+def test_a_possessive_ends_a_name_in_the_incident_check():
+    """Nov 28, render 345: NBC 5's "Chris Bosh's Texas home burns in massive fire" drafted five hours after WFAA's "Fire burns
+    at mansion linked to NBA star Chris Bosh, officials say" went out."""
+    from ftworthtv.filters import same_incident
+    assert same_incident("Chris Bosh's Texas home burns in massive fire", "",
+                         "Fire burns at mansion linked to NBA star Chris Bosh, officials say")
+    assert not same_incident("Fort Worth's Magnolia Avenue fire displaces family", "", "Fire at Chris Bosh mansion")

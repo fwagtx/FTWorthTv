@@ -625,6 +625,31 @@ def photo_age_bar(label: str, stamp, years: int = 3) -> str:
     return (stamp - timedelta(days=365 * years)).date().isoformat()
 
 
+def sports_photo_bar(label: str, category: str, stamp, years: int = 3) -> str:
+    """In a sports story a school is its team: Nov 28, render 345, TCU women's basketball's "No. 15 TCU Handles Mississippi
+    State, Off to 10-0 Start" drew a 2009 Flickr photo of a TCU football line of scrimmage under "entity:tcu", which the
+    age bar let through as an institution. A venue keeps its file photos."""
+    bar = photo_age_bar(label, stamp, years)
+    if bar or category != "sports" or not label.startswith("entity:") or is_venue(label.split(":", 1)[1]):
+        return bar
+    from datetime import timedelta
+    return (stamp - timedelta(days=365 * years)).date().isoformat()
+
+
+_SPORT_SLUGS = (("women's basketball", ("womens-basketball", "women's basketball", "wbb")),
+                ("men's basketball", ("mens-basketball", "men's basketball", "mbb")),
+                ("basketball", ("basketball",)), ("volleyball", ("volleyball",)), ("baseball", ("baseball",)),
+                ("softball", ("softball",)), ("soccer", ("soccer",)), ("football", ("football",)),
+                ("golf", ("golf",)), ("tennis", ("tennis",)), ("track and field", ("track-and-field", "track and field")))
+
+
+def story_sport(source: str, url: str) -> str:
+    """The sport a team's own feed names in its title or its URL ("TCU Athletics (women's basketball)",
+    gofrogs.com/news/.../womens-basketball-...): the story's text may never say it."""
+    blob = f"{source or ''} {url or ''}".lower()
+    return next((name for name, slugs in _SPORT_SLUGS if any(sl in blob for sl in slugs)), "")
+
+
 def with_recent_years(pairs: list[tuple[tuple, str]], stamp) -> list[tuple[tuple, str]]:
     """After each plain search for a subject with an age bar (a person, a band, a team), the same search on Commons with
     this year and the two before it. Nov 24: U2's photos dated inside the three-year bar ("U2 performing at Sphere in Las

@@ -1420,7 +1420,10 @@ def same_incident(title: str, summary: str, posted_title: str) -> bool:
     if new_facts:
         return False
     names = [n.lower() for n in _PROPER_RUN_RE.findall(title or "") if n.split()[0].lower() not in ("a", "an", "the", "what", "who")]
-    names = [n for n in names if n not in ("fort worth", "north texas", "tarrant county", "dallas county")]
+    # Nov 28, render 345: "Chris Bosh's Texas home burns in massive fire" ran "Chris Bosh's Texas" together, so it missed
+    # "Fire burns at mansion linked to NBA star Chris Bosh" (posted 10:18 am): a possessive ends a name
+    names = [part.strip() for n in names for part in re.split(r"['’]s\b", n)]
+    names = [n for n in names if len(n.split()) >= 2 and n not in ("fort worth", "north texas", "tarrant county", "dallas county")]
     return any(n in (posted_title or "").lower() for n in names)
 
 
