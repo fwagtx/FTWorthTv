@@ -90,6 +90,12 @@ def names_our_place(title: str, desc: str = "") -> bool:
     return re.search(r"\bdallas\b", stripped) is None
 
 
+def names_tarrant(title: str) -> bool:
+    """A Tarrant-side place in the title (Fort Worth, Arlington, Tarrant County, ...), never the region as a whole."""
+    text = place_text(title).lower()
+    return any(p in text for p in PLACE_WORDS if p not in REGIONAL_WORDS)
+
+
 def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: str = "") -> bool:
     """The per-channel caution: a station's video must name the place in its own title; a team's video must be a result,
     highlights or a move; hours-long recordings and filler never qualify."""
@@ -98,6 +104,11 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
     if any(s in low for s in SKIP_TITLE) or any(str(s).lower() in low for s in skip):
         return False
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
+        return False
+    if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
+        # Nov 29, render 363: FC Dallas's "FC Dallas at Portland Timbers Highlights" (a playoff shootout win in Portland) was
+        # drafted as a link post: a video goes out only when it is clearly Fort Worth news, and a team that plays outside
+        # Tarrant County is the region's, not ours, unless its title names our side
         return False
     need = cfg.get("require_any_in_title")
     if need and not any(str(w).lower() in low for w in need):

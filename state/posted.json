@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 3
+    "2026-11-29": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -119,7 +119,8 @@
     },
     "2026-11-29": {
       "crime": 1,
-      "sports": 2
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -185,6 +186,7 @@
       "video": 2
     },
     "2026-11-29": {
+      "nws_forecast": 1,
       "rss": 3
     }
   },
@@ -244,7 +246,7 @@
     },
     "2026-11-29": {
       "dfw": 2,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -345,7 +347,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T07:09:00-06:00",
+  "last_post_at": "2026-11-29T07:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2589,6 +2591,19 @@
       "title": "Fort Worth forecast for Saturday, November 28",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-11-29": {
+      "at": "2026-11-29T07:34:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "446390299",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2709669827777966728",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Sunday, November 29",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -3182,6 +3197,11 @@
       "reason": "WFAA's 'What is Weatherford Aerospace?': its lead only restates the fire posted at 9:15, and the question headline goes unanswered; rule add",
       "title": "What is Weatherford Aerospace?"
     },
+    "9565d5c4e4af2d4c": {
+      "at": "2026-11-29T13:14:01.103778+00:00",
+      "reason": "FC Dallas highlights from a playoff win in Portland as a link post: regional, not clearly Fort Worth news (now title_must_name_tarrant on th",
+      "title": "FC Dallas at Portland Timbers Highlights | November 28, 2026"
+    },
     "96b1b1546b7d83d3": {
       "at": "2026-11-24T12:45:17.421653+00:00",
       "reason": "CBS Texas freeze conditions: held by the pipeline (the frost photo did not show the story) and a repeat of the 6:47 freeze warning post"
@@ -3580,7 +3600,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 179,
+  "total_posts": 180,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T12:14:18.092267+00:00",
@@ -3617,6 +3637,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Rosenthal prepares to join Railroad Commission after election win"
     },
+    "4c7e4eb17e9b3361": {
+      "at": "2026-11-29T13:14:01.105001+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Macy’s Thanksgiving Day Parade 2026 Returns After Historic Weather Delay: Dolly Parton Tribute, Paddington Bear and More Highlights"
+    },
     "70d6f6ade7a8423f": {
       "at": "2026-11-29T03:13:14.567346+00:00",
       "reason": "no picture of the subject that we may use",
@@ -3647,6 +3672,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Windy weekend for North Texas in store"
     },
+    "9d408234ce28f5f2": {
+      "at": "2026-11-29T13:14:01.104998+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "State of Texas: Power shift reshapes priorities at State Capitol"
+    },
     "a01943d6d5829f59": {
       "at": "2026-11-29T12:14:18.092269+00:00",
       "reason": "no picture of the subject that we may use",
@@ -3663,7 +3693,7 @@
       "title": "Musume restaurant reopens nearly 3 years after downtown Fort Worth explosion"
     },
     "e6b7675e67036933": {
-      "at": "2026-11-29T04:43:34.132739+00:00",
+      "at": "2026-11-29T13:14:01.104990+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Co-Founder, Dies at 85"
     },
@@ -3736,7 +3766,8 @@
     "openverse-245d4b45-1d0e-43a5-b771-9272ab306893",
     "lib-thanksgiving-turkey-on-platter-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "lib-corsicana-september-2017-24-h-e-b-jpg"
+    "lib-corsicana-september-2017-24-h-e-b-jpg",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }

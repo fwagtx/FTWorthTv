@@ -149,3 +149,18 @@ def test_a_trip_that_leaves_dfw_is_not_our_place_and_fans_sharing_feelings_is_a_
     assert roundup_column("'It's just pitiful. It's ridiculous.' | Dallas Cowboys superfans share their frustration and angst")
     assert roundup_column("Rangers fans sound off on the offseason")
     assert not roundup_column("Cowboys fans pack AT&T Stadium for Thanksgiving game")
+
+
+def test_a_team_outside_tarrant_needs_our_side_in_its_video_title():
+    """Nov 29, render 363: FC Dallas's "FC Dallas at Portland Timbers Highlights" (a playoff win in Portland) was drafted as a
+    link post; a video goes out only when it is clearly Fort Worth news."""
+    import yaml
+    from pathlib import Path
+    from ftworthtv.sources.youtube import wanted_title
+    cfg = {"name": "FC Dallas", "title_must_name_tarrant": True, "require_any_in_title": ["highlights"]}
+    assert not wanted_title(cfg, "FC Dallas at Portland Timbers Highlights | November 28, 2026")
+    assert wanted_title(cfg, "FC Dallas highlights from the Arlington exhibition")
+    channels = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text())
+    text = str(channels)
+    for team in ("Dallas Mavericks", "Dallas Stars", "FC Dallas"):
+        assert f"'name': '{team}', 'title_must_name_tarrant': True" in text
