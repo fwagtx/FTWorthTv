@@ -1727,3 +1727,28 @@ def test_a_decimal_after_a_space_keeps_its_space():
                      "In 2026, Raley had 15 home runs and a .723 OPS in 95 games for the Mariners.")
     assert out[0].startswith("Texas also agreed to a one-year contract with outfielder Luke Raley, a source")
     assert out[1] == "In 2026, Raley had 15 home runs and a .723 OPS in 95 games for the Mariners."
+
+
+def test_a_headline_that_promises_the_dates_gets_them_in_the_caption(settings, now):
+    """Nov 29, render 371: the Fort Worth Report's "When is winter break for Fort Worth-area students? Here are the dates" was
+    drafted with a caption that ended "But when they go back depends on where they're enrolled." and no dates."""
+    from ftworthtv.models import Story
+    from ftworthtv.writer import dallas_caption, promised_list
+    summary = ("Thanksgiving break just ended, but more time off is just around the corner for Fort Worth-area students. Students in "
+               "most Fort Worth-area traditional public schools and charters will be out for Christmas break at least two weeks. But "
+               "when they go back depends on where they’re enrolled. Here’s when school districts and charters are off for the "
+               "holidays: Dec. 18-Jan. 4 : Trinity Basin Preparatory , Richard Milburn Academy Dec. 18-Jan. 6 : International "
+               "Leadersh i p of Texas , White Settlement ISD Dec. 21-Jan. 4 : BASIS Benbrook , Burleson ISD , Fort Worth ISD , "
+               "Uplift Education…")
+    title = "When is winter break for Fort Worth-area students? Here are the dates"
+    lines, cut = promised_list(title, summary)
+    assert lines == ["Here’s when school districts and charters are off for the holidays:",
+                     "Dec. 18–Jan. 4: Trinity Basin Preparatory, Richard Milburn Academy",
+                     "Dec. 18–Jan. 6: International Leadership of Texas, White Settlement ISD",
+                     "Dec. 21–Jan. 4: BASIS Benbrook, Burleson ISD, Fort Worth ISD"]     # the cut name is left out
+    assert cut
+    s = Story(id="wb", source="Fort Worth Report", source_kind="rss", title=title, summary=summary, url="https://x/wb", category="community")
+    cap = dallas_caption(s, settings, now, "community")
+    assert "Dec. 21–Jan. 4: BASIS Benbrook, Burleson ISD, Fort Worth ISD" in cap[-2]
+    assert cap[-1] == "The full list is in the Fort Worth Report story linked in the comments."
+    assert promised_list("Fort Worth ISD board meets Dec. 4: what to know", "Dec. 4 : budget vote") == ([], False)   # no list promised

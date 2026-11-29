@@ -795,6 +795,43 @@ def agency_phrase(agency: str) -> str:
     return f"{a} are" if a.lower().endswith("police") else f"{a} is"
 
 
+# Nov 29, render 371: the Fort Worth Report's "When is winter break for Fort Worth-area students? Here are the dates" was drafted
+# with a caption that ended "But when they go back depends on where they're enrolled." and no dates: the list items
+# ("Dec. 21-Jan. 4 : BASIS Benbrook , Burleson ISD , ... Fort Worth ISD , ...") are not sentences, so none was kept
+_LIST_PROMISE_RE = re.compile(r"\bhere(?:['’]s| is| are)\s+(?:the\s+)?(?:dates|when|schedule|list|hours|times|calendar)\b", re.I)
+_MON = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
+_WHEN = _MON + r"\s+\d{1,2}(?:\s*[-–]\s*(?:" + _MON + r"\s+)?\d{1,2})?"
+_DATE_ITEM_RE = re.compile(r"(" + _WHEN + r")\s*:\s*(.+?)(?=\s+" + _WHEN + r"\s*:|$)", re.S)
+_SPLIT_WORD_RE = re.compile(r"\b(\w+?)((?: [a-z]){2,})(?=[\s,.;:]|$)")      # a scraped tag inside a word: "Leadersh i p"
+
+
+def promised_list(title: str, summary: str, max_items: int = 8) -> tuple[list[str], bool]:
+    """The dated items of a list the headline promises ("Here are the dates"), one line each ("Dec. 21–Jan. 4: Burleson ISD,
+    Fort Worth ISD"), and whether the feed cut the list short. A name the cut may have shortened is left out."""
+    if not _LIST_PROMISE_RE.search(title or ""):
+        return [], False
+    text = collapse_ws(summary or "")
+    items = _DATE_ITEM_RE.findall(text)
+    lines: list[str] = []
+    cut = len(items) > max_items
+    first = _DATE_ITEM_RE.search(text)
+    if items and first:                   # the source's own line that says what the dates are: "Here's when ... are off:"
+        intro = re.split(r"(?<=[.!?])\s+", text[:first.start()].strip())[-1]
+        if intro.endswith(":") and 15 <= len(intro) <= 140:
+            lines.append(intro)
+    for when, names in items[:max_items]:
+        names = re.split(r"\.\s+(?=[A-Z][a-z]+\s+[a-z])", names, maxsplit=1)[0]      # the prose after the list's last item
+        names = re.sub(r"\s+([,;])", r"\1", names).strip()
+        names = _SPLIT_WORD_RE.sub(lambda m: m.group(1) + m.group(2).replace(" ", ""), names)
+        if names.endswith(("…", "...")):
+            cut = True
+            names = names.rsplit(",", 1)[0] if "," in names else ""
+        names = names.strip().rstrip(",;.… ")
+        if names:
+            lines.append(re.sub(r"\s*[-–]\s*", "–", when) + ": " + names)
+    return lines, cut
+
+
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
     """One or two plain sentences, the way the Dallas Texas TV page writes: 'Kid Cudi joins Kanye at AT&T',
     'Things got heated between Cowboys and 49ers fans at Texas Live during the game. Arlington police responded to the scene. 🚨'"""
@@ -862,6 +899,10 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         pool = [first]                    # nothing but a title: one plain line, no trailing period ("Kid Cudi joins Kanye at AT&T")
     pool = pool[:4]
     p1, p2 = " ".join(pool[:2]), " ".join(pool[2:4])
+    listed, cut = promised_list(story.title, story.summary or "")
+    if listed:                            # the headline promised the dates: the caption carries them
+        more = [f"The full list is in the {story.source} story linked in the comments."] if cut else []
+        return [p for p in (p1, p2) if p] + ["\n".join(listed)] + more
     return [p for p in (p1, p2) if p]
 
 
