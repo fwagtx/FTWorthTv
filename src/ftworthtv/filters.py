@@ -497,8 +497,9 @@ _SCENARIO_RE = re.compile(r"\b(?:scenarios?|what needs to happen|how [\w .'&-]{1
 
 
 _OTHER_METRO_TEAM_RE = re.compile(r"\b(?:rockets|spurs|astros|texans|dynamo|houston dash|austin fc|san antonio fc)\b", re.I)
-_DFW_TEAM_RE = re.compile(r"\b(?:cowboys|mavericks|mavs|rangers|stars|fc dallas|wings|tcu|horned frogs|frogs|smu|mustangs|unt|mean green|"
-                          r"uta|baylor|texas tech|longhorns|aggies|dallas)\b", re.I)
+# Nov 29, render 364: ESPN's "Lakers taught important playoff lesson by Spurs: Co-stars matter" read "Co-stars" as the Stars
+_DFW_TEAM_RE = re.compile(r"(?<![\w-])(?:cowboys|mavericks|mavs|rangers|stars|fc dallas|wings|tcu|horned frogs|frogs|smu|mustangs|unt|"
+                          r"mean green|uta|baylor|texas tech|longhorns|aggies|dallas)\b", re.I)
 
 
 def other_metro_team(title: str) -> bool:

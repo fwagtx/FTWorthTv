@@ -817,3 +817,14 @@ def test_a_passed_shopping_day_another_programs_recruit_and_a_dated_incident():
     assert incident_date("Arlington police are investigating a shooting that killed a 15-year-old boy Friday night.", pub).isoformat() == "2026-11-27"
     assert incident_date("Police are investigating a shooting.", pub) is None
     assert "incident_date" in inspect.getsource(pipeline)
+
+
+def test_co_stars_are_not_the_dallas_stars_and_windy_is_a_wind_day():
+    """Nov 29, render 364: ESPN's "Lakers taught important playoff lesson by Spurs: Co-stars matter" passed the other-metro team
+    rule on "Co-stars", and CBS News Texas's "Chilly, windy Sunday in store for North Texas" drew the calm blue-sky skyline."""
+    from ftworthtv.filters import other_metro_team
+    from ftworthtv.images.subject import weather_topics
+    assert other_metro_team("Lakers taught important playoff lesson by Spurs: Co-stars matter")
+    assert not other_metro_team("Stars rally past Rockets in overtime")
+    assert weather_topics("chilly, windy sunday in store for north texas") == []
+    assert "sunshine" in weather_topics("breezy and sunny, high near 60")
