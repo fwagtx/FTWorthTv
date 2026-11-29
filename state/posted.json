@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 15
+    "2026-11-29": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -118,9 +118,9 @@
       "weather": 2
     },
     "2026-11-29": {
-      "breaking": 1,
+      "breaking": 2,
       "community": 2,
-      "crime": 3,
+      "crime": 4,
       "culture": 1,
       "other": 1,
       "sports": 4,
@@ -192,8 +192,9 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 13,
-      "video": 1
+      "rss": 14,
+      "video": 1,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -252,7 +253,7 @@
     },
     "2026-11-29": {
       "dfw": 8,
-      "local": 7
+      "local": 9
     }
   },
   "deferred": {
@@ -376,6 +377,11 @@
       "reason": "daily cap for sports reached",
       "title": "TCU Finishes Third at Players Era after 88-69 Win over Baylor"
     },
+    "dce1ba64f94ab28d": {
+      "at": "2026-11-29T19:13:42.080776+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
+    },
     "f250641d8151a2db": {
       "at": "2026-11-27T23:43:52.965809+00:00",
       "reason": "daily cap for sports reached",
@@ -398,7 +404,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T12:49:00-06:00",
+  "last_post_at": "2026-11-29T13:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1369,6 +1375,19 @@
       "title": "Paxton drops suit against Dallas pediatrician over transgender care as he prepares to leave office",
       "url": "https://feeds.texastribune.org/link/16799/17536922/texas-ken-paxton-lawsuit-dropped-brett-cooper-transgender-care-sb-14"
     },
+    "6be9ea06e492d40e": {
+      "at": "2026-11-29T13:44:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "446723846",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1576636903766407014",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Zariah Robinson",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
     "6db6cf52283b0203": {
       "at": "2026-11-20T10:39:00-06:00",
       "category": "sports",
@@ -2053,6 +2072,19 @@
       "source": "NBC 5 DFW",
       "title": "Thanksgiving traffic could build near these North Texas malls and highways",
       "url": "https://www.nbcdfw.com/news/local/dallas-morning-news/thanksgiving-traffic-could-build-near-these-north-texas-malls-and-highways/4110260/"
+    },
+    "babb8a2e451e384e": {
+      "at": "2026-11-29T13:19:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446723745",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=985482967126589550",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth firefighters contain Sunday house fire despite gusty winds, active wind advisory",
+      "url": "https://www.fox4news.com/news/fort-worth-firefighters-contain-sunday-house-fire-despite-gusty-winds-active-wind-advisory"
     },
     "bc8b54aba5d79363": {
       "at": "2026-11-24T12:54:00-06:00",
@@ -3814,7 +3846,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 191,
+  "total_posts": 193,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
