@@ -10,7 +10,8 @@
     "2026-11-25": 19,
     "2026-11-26": 15,
     "2026-11-27": 14,
-    "2026-11-28": 13
+    "2026-11-28": 13,
+    "2026-11-29": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -115,6 +116,10 @@
       "other": 1,
       "sports": 6,
       "weather": 2
+    },
+    "2026-11-29": {
+      "crime": 1,
+      "sports": 2
     }
   },
   "daily_by_kind": {
@@ -178,6 +183,9 @@
       "nws_forecast": 1,
       "rss": 9,
       "video": 2
+    },
+    "2026-11-29": {
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -233,6 +241,10 @@
       "dfw": 4,
       "local": 6,
       "texas": 3
+    },
+    "2026-11-29": {
+      "dfw": 2,
+      "local": 1
     }
   },
   "deferred": {
@@ -333,7 +345,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-28T22:18:00-06:00",
+  "last_post_at": "2026-11-29T07:09:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -566,6 +578,19 @@
       "source": "WFAA",
       "title": "Home workshop sparks early morning fire on Thanksgiving in Fort Worth",
       "url": "https://www.youtube.com/watch?v=8coUQks3Jjc"
+    },
+    "1bd4e4a16334863a": {
+      "at": "2026-11-29T07:09:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446345213",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5397727798088153034",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Tyre leads North Texas to 23-8 win over UAB for spot in American Conference title game",
+      "url": "https://www.wfaa.com/article/sports/football/tyre-leads-north-texas-23-8-win-over-uab-for-spot-american-conference-title-game/287-f0a564b2-fb98-47e0-a725-841acd721cba"
     },
     "1e9622bb525e0df0": {
       "at": "2026-11-22T12:19:00-06:00",
@@ -2025,6 +2050,19 @@
       "title": "White Castle vending machine debuts at Dallas Love Field ahead of first Texas location",
       "url": "https://www.fox4news.com/news/white-castle-vending-machine-debuts-dallas-love-field-ahead-first-texas-location"
     },
+    "c952e4116f881c69": {
+      "at": "2026-11-29T06:19:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446345056",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4674793466497877623",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Tarrant County resident arrested after reportedly threatening firefighters putting out barn fire with machete, officials say",
+      "url": "https://www.wfaa.com/article/news/local/tarrant-county/tarrant-county-resident-arrested-threatening-firefighters-putting-out-barn-fire-with-machete/287-e8c1a73d-1699-4467-bb26-b6b6f894dde1"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -2100,6 +2138,19 @@
       "source": "CBS News Texas",
       "title": "Fiery crash in Arlington after driver allegedly flees from police, officials say",
       "url": "https://www.cbsnews.com/texas/news/fiery-crash-in-arlington-after-driver-allegedly-flees-from-police-officials-say/"
+    },
+    "d4a787fe901f0eac": {
+      "at": "2026-11-29T06:44:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446345124",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2864065499040402184",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Robertson and Rantanen each score twice as the Stars beat the Mammoth 7-4",
+      "url": "https://www.wfaa.com/article/syndication/associatedpress/robertson-and-rantanen-each-score-twice-as-the-stars-beat-the-mammoth-7-4/616-8454855f-4f5f-4a2c-af6b-d7d6c12aaf67"
     },
     "d6d49de937e1c328": {
       "at": "2026-11-22T10:35:00-06:00",
@@ -3514,15 +3565,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 176,
+  "total_posts": 179,
   "tried": {
-    "073ea4c28e52affd": {
-      "at": "2026-11-28T04:43:55.081406+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "WWE Star Bronson Reed Dies at 38"
-    },
     "0b5e152fe90a84e0": {
-      "at": "2026-11-29T04:43:34.132729+00:00",
+      "at": "2026-11-29T12:14:18.092267+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Singer & ‘Good Vibrations’ Co-Writer, Dies at 85"
     },
@@ -3556,14 +3602,19 @@
       "reason": "no picture of the subject that we may use",
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
+    "768235ba0a792537": {
+      "at": "2026-11-29T12:14:18.092310+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Teenage boy found shot, killed in Arlington"
+    },
     "78de14c0b16e6761": {
       "at": "2026-11-29T04:43:34.132751+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-29T04:43:34.132744+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-11-29T12:14:18.092312+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
     "99f9040d0f585837": {
@@ -3576,13 +3627,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Windy weekend for North Texas in store"
     },
-    "b824e89452bb9a2c": {
-      "at": "2026-11-28T04:43:55.081411+00:00",
+    "a01943d6d5829f59": {
+      "at": "2026-11-29T12:14:18.092269+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "First look at Austin thrill ride's safety measures after deadly Florida accident"
+      "title": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York"
     },
     "bcdfe07cddb76e0e": {
-      "at": "2026-11-29T04:43:34.132747+00:00",
+      "at": "2026-11-29T12:14:18.092314+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
     },
@@ -3596,14 +3647,19 @@
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Co-Founder, Dies at 85"
     },
+    "e98ea9025999c3cd": {
+      "at": "2026-11-29T12:14:18.092263+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Former State Representative and author Helen Giddings emphasizes the importance of working across the aisle"
+    },
     "ea01e009c53959fa": {
       "at": "2026-11-29T04:43:34.132754+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Co-Founder and Mainstay for More Than Six Decades, Dies at 85"
     },
     "ef12d5f31143a94f": {
-      "at": "2026-11-29T04:43:34.132749+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-11-29T12:14:18.092316+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Think small: North Texas businesses gear up for Small Business Saturday"
     },
     "f250641d8151a2db": {
@@ -3622,7 +3678,7 @@
       "title": "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador"
     },
     "fe658b08aaf2903f": {
-      "at": "2026-11-28T23:45:03.493643+00:00",
+      "at": "2026-11-29T12:14:18.092245+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "St. Louis Blues take on Dallas Stars, looking to extend home win streak"
     }
