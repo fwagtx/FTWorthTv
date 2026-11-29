@@ -106,10 +106,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
     import os
     non_local_left = int(os.environ.get("FTWTV_NON_LOCAL_PER_RUN") or mix.get("non_local_per_run", 1))
     non_local_day_left = int(mix.get("non_local_per_day", 8)) - state.non_local_posts_on(day)
+    gap_fill = False
     if non_local_day_left <= 0 and quiet_feed(state, now, float(mix.get("non_local_fill_after_minutes", 90))) \
             and state.non_local_posts_on(day) < int(mix.get("non_local_fill_max_per_day", 12)):
-        non_local_day_left = 1         # the page has gone quiet: one regional story may fill the gap
-        report.notes.append("the page has had no post for a while: one DFW/Texas story may fill the gap past the day's share")
+        non_local_day_left = 1         # the page has gone quiet: one regional story may fill the gap ...
+        gap_fill = True                # ... a DFW one, never another metro's statewide news (Nov 29, render 381: KHOU's
+        # "Another Republican leader has a message for Texans ..." filled the gap ahead of NBC 5's and WFAA's North Texas stories)
+        report.notes.append("the page has had no post for a while: one DFW story may fill the gap past the day's share")
     national_day_left = int(mix.get("national_per_day", 2)) - state.posts_on_scope(day, "national")
     videos_day_left = int((settings.sources.get("youtube", {}) or {}).get("max_per_day", 4)) - state.posts_on_kind(day, "video")
     clips_day_left = int((settings.sources.get("submissions", {}) or {}).get("max_per_day", 2)) - state.posts_on_kind(day, "submission")
@@ -144,7 +147,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if story.source_kind == "submission" and clips_day_left <= 0:
             return "viewer clip used (a couple a day, one a run)"
         if story.extra.get("scope", "local") != "local":
-            if non_local_day_left <= 0:
+            if non_local_day_left <= 0 or (gap_fill and story.extra.get("scope") != "dfw"):
                 return "DFW/Texas share used (per run or per day)"
             if story.extra.get("scope") == "national" and national_day_left <= 0:
                 return "national share used (two a day, one a run)"
@@ -219,7 +222,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             report.skipped.append((story, "this statewide outlet already had its post today"))   # Nov 23: two Texas Tribune
             continue                                                                             # agenda explainers in an hour
         if story.extra.get("scope", "local") != "local" and not story.is_urgent:
-            if non_local_left <= 0 or non_local_day_left <= 0:
+            if non_local_left <= 0 or non_local_day_left <= 0 or (gap_fill and story.extra.get("scope") != "dfw"):
                 report.skipped.append((story, "DFW/Texas share used (per run or per day)"))
                 continue
             if story.extra.get("scope") == "national":

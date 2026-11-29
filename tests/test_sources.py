@@ -1153,3 +1153,44 @@ def test_a_page_without_a_meta_date_gives_its_json_ld_date():
             '</head><body><article><p>Arlington police say a teenage boy was found shot and killed Saturday afternoon.</p></article></body></html>')
     info = parse_article(html, "https://www.nbcdfw.com/news/local/x/4111584/")
     assert info["published"] is not None and info["published"].isoformat() == "2026-11-28T16:08:49-06:00"
+
+
+def test_a_quiet_gap_is_filled_with_dfw_news_never_another_metros_statewide_story(settings, now):
+    """Nov 29, render 381: the gap-filler took KHOU's "Another Republican leader has a message for Texans following Democrats'
+    election victories" (drawn with the Houston skyline) ahead of NBC 5's North Texas story."""
+    from datetime import timedelta
+    from ftworthtv import pipeline
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    day = now.astimezone(settings.tz).date().isoformat()
+    state = State(settings.state_path)
+    state.data["daily_by_scope"] = {day: {"dfw": 8}}
+    state.data["last_post_at"] = (now - timedelta(hours=2)).isoformat()
+    state.save()
+    khou = Story(id="khou", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/article/news/local/texas/x/1",
+                 title="Another Republican leader has a message for Texans following Democrats' election victories",
+                 summary="Days after Louisiana launched billboards targeting Houston residents, another state's incoming Republican "
+                         "governor is encouraging Texans to relocate.", published=now - timedelta(hours=1), extra={"scope": "texas"})
+    nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", url="https://www.nbcdfw.com/news/local/x/2/",
+                title="Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas",
+                summary="The Jones family announced a historic gift to the Salvation Army of North Texas on Sunday, the largest in the "
+                        "organization's history in the region.", published=now - timedelta(hours=1), extra={"scope": "dfw"})
+    report = pipeline.run(settings, now=now, stories=[khou, nbc], publisher_name="dryrun")
+    held = {s.id: r for s, r in report.skipped}
+    assert held.get("khou", "").startswith("DFW/Texas share used")
+    assert not held.get("nbc", "").startswith("DFW/Texas share used")
+
+
+def test_another_metros_skyline_and_another_states_governor_are_not_the_picture():
+    """Nov 29, render 381: the Houston skyline for "Another Republican leader has a message for Texans ..." (another state's
+    incoming governor courting Texans); with it gone the Texas Capitol came next."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    title = "Another Republican leader has a message for Texans following Democrats' election victories"
+    text = (f"{title} Days after Louisiana launched billboards targeting Houston residents, another state's incoming Republican "
+            "governor is encouraging Texans to relocate.")
+    topics = topics_for(text, "politics", "texas", title)
+    assert "houston-skyline" not in topics and "capitol" not in topics
+    assert topic_excluded("capitol", "Alabama's incoming governor urges Texans to move")
+    assert not topic_excluded("capitol", "Gov. Abbott answers Louisiana's governor: Texans are staying")
+    assert "capitol" in topics_for("Texas House passes property tax bill in special session", "politics", "texas",
+                                   "Texas House passes property tax bill in special session")

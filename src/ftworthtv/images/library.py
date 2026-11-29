@@ -113,6 +113,10 @@ TOPIC_RULES: list[tuple[tuple[str, ...], str]] = [
     (("dallas",), "dallas-skyline"),
 ]
 OTHER_CITY_SKYLINES = {"dallas-skyline", "houston-skyline", "austin-skyline", "san-antonio-skyline"}
+# Nov 29, render 381: KHOU's "Another Republican leader has a message for Texans following Democrats' election victories" (an
+# incoming governor of another state courting Texans, "days after Louisiana launched billboards targeting Houston residents")
+# drew the Houston skyline: a city outside the metroplex is never the picture of a story on this page, in any category
+NON_DFW_SKYLINES = {"houston-skyline", "austin-skyline", "san-antonio-skyline"}
 GENERIC_CITY_TOPICS = {"skyline", "skyline-night", "downtown", "sundance-square"}
 # when nothing above matches: by category, then by scope
 CATEGORY_DEFAULTS = {"traffic": ["highway"], "crime": ["police"], "politics": ["city-hall"], "weather": ["storm", "skyline"],
@@ -278,6 +282,12 @@ SUBJECT_ONLY = {"gas", "lottery", "stock-market", "power", "smartphone", "stream
 # Nov 25: KENS 5's "Proposed federal fee could drive up registration costs for Texas electric vehicle owners" (a fee Congress
 # is considering) was drafted with the Texas Capitol's rotunda
 _FEDERAL_RE = re.compile(r"\b(?:congress|congressional|federal|u\.s\. house|u\.s\. senate|white house|washington)\b")
+# ... and another state's governor courting Texans is not the Texas Capitol either (Nov 29, render 381)
+_OTHER_STATE_GOV_RE = re.compile(r"\banother state(?:'s|’s)?\b|\b(?:louisiana|oklahoma|alabama|arkansas|new mexico|florida|tennessee|"
+                                 r"mississippi|georgia|california|colorado|arizona|kansas|missouri)(?:'s|’s)?\s+(?:incoming\s+|new\s+)?"
+                                 r"(?:republican\s+|democratic\s+)?(?:governor|gov\.|legislature|lawmakers|senators?)\b")
+_TEXAS_GOV_RE = re.compile(r"\b(?:texas (?:legislature|house|senate|governor|lawmakers)|state rep|state sen|abbott|paxton|comptroller|"
+                           r"hinojosa|special session|state lawmakers)\b")
 _STATE_GOV_RE = re.compile(r"\b(?:legislature|texas house|texas senate|state rep|state sen|governor|abbott|state lawmakers|"
                            r"special session|comptroller|attorney general|paxton)\b")
 
@@ -332,6 +342,8 @@ def topic_excluded(topic: str, text: str) -> bool:
         return True
     if topic == "capitol" and _FEDERAL_RE.search(low) and not _STATE_GOV_RE.search(low):
         return True                  # Congress is not the Texas Capitol
+    if topic == "capitol" and _OTHER_STATE_GOV_RE.search(low) and not _TEXAS_GOV_RE.search(low):
+        return True                  # nor is another state's governor
     if topic in ("thanksgiving", "christmas") and _HOLIDAY_AS_TIME_RE.search(low) and not _HOLIDAY_SUBJECT_RE.search(low):
         return True                  # "Gas prices drop ahead of Thanksgiving": the holiday is when, not what (Nov 22)
     return any(p in low for p in TOPIC_EXCLUDE.get(topic, ()))
@@ -379,6 +391,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _PERSON_PROFILE_RE.search(title):
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
+    out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a
