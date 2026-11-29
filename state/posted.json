@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 8
+    "2026-11-29": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -118,9 +118,11 @@
       "weather": 2
     },
     "2026-11-29": {
+      "breaking": 1,
       "crime": 2,
       "other": 1,
       "sports": 3,
+      "traffic": 1,
       "weather": 2
     }
   },
@@ -188,7 +190,7 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 8,
       "video": 1
     }
   },
@@ -247,8 +249,8 @@
       "texas": 3
     },
     "2026-11-29": {
-      "dfw": 6,
-      "local": 2
+      "dfw": 7,
+      "local": 3
     }
   },
   "deferred": {
@@ -369,7 +371,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T09:50:00-06:00",
+  "last_post_at": "2026-11-29T10:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1495,6 +1497,19 @@
       "title": "Justin Timberlake Documentary Trailer: “He’s Not Who I Thought He Was”",
       "url": "https://www.hollywoodreporter.com/tv/tv-news/justin-timberlake-documentary-trailer-apple-1236761080/"
     },
+    "802b6426fca92519": {
+      "at": "2026-11-29T10:19:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446553873",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2912747655267503374",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Early-morning AutoZone fire in Irving leaves partial fire and smoke damage",
+      "url": "https://www.fox4news.com/news/early-morning-autozone-fire-irving-leaves-partial-fire-smoke-damage"
+    },
     "82127a0d0bf57d4c": {
       "at": "2026-11-25T14:50:00-06:00",
       "category": "community",
@@ -1870,6 +1885,19 @@
       "source": "WFAA Sports",
       "title": "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities",
       "url": "https://www.wfaa.com/article/news/community/at-att-stadium-a-cowboys-game-day-job-can-open-doors-for-people-with-disabilities/287-575c6735-9bec-45f3-bf40-6d495db0469c"
+    },
+    "b2adb979c2d7f4a9": {
+      "at": "2026-11-29T10:44:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446554047",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3876879637738338753",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Two killed, two critically injured in late-night two-vehicle crash in south Fort Worth",
+      "url": "https://www.fox4news.com/news/two-killed-two-critically-injured-late-night-two-vehicle-crash-south-fort-worth"
     },
     "b437712d96d893e6": {
       "at": "2026-11-22T06:55:00-06:00",
@@ -3689,7 +3717,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 184,
+  "total_posts": 186,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
@@ -3720,6 +3748,11 @@
       "at": "2026-11-29T13:14:01.105001+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Macy’s Thanksgiving Day Parade 2026 Returns After Historic Weather Delay: Dolly Parton Tribute, Paddington Bear and More Highlights"
+    },
+    "664c1eb41b82ec93": {
+      "at": "2026-11-29T16:14:00.900889+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "$100k raised for 79-year-old DoorDash driver after North Texas woman inspired by his delivery"
     },
     "70d6f6ade7a8423f": {
       "at": "2026-11-29T03:13:14.567346+00:00",
