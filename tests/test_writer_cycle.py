@@ -1811,3 +1811,17 @@ def test_wanted_bulletins_are_spread_over_the_day(tmp_path):
     assert wanted_too_soon(st, datetime(2026, 11, 29, 19, 30, tzinfo=timezone.utc))          # before it has even gone out
     assert not wanted_too_soon(st, datetime(2026, 11, 29, 22, 45, tzinfo=timezone.utc))      # 4:45 pm
     assert not wanted_too_soon(State(tmp_path / "t.json"), datetime(2026, 11, 29, 19, 47, tzinfo=timezone.utc))
+
+
+def test_a_quiet_feed_lets_one_regional_story_fill_the_gap(tmp_path):
+    """Nov 29, renders 377-380 drafted nothing from 1:44 pm on while fifteen DFW-wide stories waited on the day's regional share."""
+    from datetime import datetime, timezone
+    from ftworthtv.pipeline import quiet_feed
+    from ftworthtv.state import State
+    st = State(tmp_path / "s.json")
+    assert not quiet_feed(st, datetime(2026, 11, 29, 21, 43, tzinfo=timezone.utc))                 # nothing posted yet: no gap to fill
+    st.data["last_post_at"] = "2026-11-29T13:44:00-06:00"
+    assert quiet_feed(st, datetime(2026, 11, 29, 21, 43, tzinfo=timezone.utc))                      # 3:43 pm: two hours of silence
+    assert not quiet_feed(st, datetime(2026, 11, 29, 20, 30, tzinfo=timezone.utc))                  # 2:30 pm: 46 minutes
+    st.data["last_post_at"] = "2026-11-29T16:10:00-06:00"
+    assert not quiet_feed(st, datetime(2026, 11, 29, 21, 43, tzinfo=timezone.utc))                  # a post is still scheduled ahead

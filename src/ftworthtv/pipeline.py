@@ -106,6 +106,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
     import os
     non_local_left = int(os.environ.get("FTWTV_NON_LOCAL_PER_RUN") or mix.get("non_local_per_run", 1))
     non_local_day_left = int(mix.get("non_local_per_day", 8)) - state.non_local_posts_on(day)
+    if non_local_day_left <= 0 and quiet_feed(state, now, float(mix.get("non_local_fill_after_minutes", 90))) \
+            and state.non_local_posts_on(day) < int(mix.get("non_local_fill_max_per_day", 12)):
+        non_local_day_left = 1         # the page has gone quiet: one regional story may fill the gap
+        report.notes.append("the page has had no post for a while: one DFW/Texas story may fill the gap past the day's share")
     national_day_left = int(mix.get("national_per_day", 2)) - state.posts_on_scope(day, "national")
     videos_day_left = int((settings.sources.get("youtube", {}) or {}).get("max_per_day", 4)) - state.posts_on_kind(day, "video")
     clips_day_left = int((settings.sources.get("submissions", {}) or {}).get("max_per_day", 2)) - state.posts_on_kind(day, "submission")
@@ -619,6 +623,14 @@ def _national_result(title: str) -> bool:
     from .images.subject import happened
     head = re.split(r"\b(?:after|as|when|while|following|before)\b", title or "", maxsplit=1, flags=re.I)[0]
     return happened(head)     # Nov 23: "Taylor Swift Shares the Sweetest Moment With Her Niece After Travis Kelce Scores ..." is gossip
+
+
+def quiet_feed(state: State, now: datetime, minutes: float = 90.0) -> bool:
+    """No post has gone out, or is scheduled, for `minutes`: Nov 29, renders 377-380 drafted nothing from 1:44 pm on while
+    fifteen DFW-wide stories (the Jones family's gift to the Salvation Army, $100k raised for a 79-year-old DoorDash driver)
+    waited on the day's regional share and Fort Worth's own news had run dry."""
+    last = state.last_post_at
+    return last is not None and (now - last).total_seconds() >= minutes * 60
 
 
 def wanted_too_soon(state: State, now: datetime, hours: float = 3.0) -> bool:
