@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T14:08:11.788274+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-074311/02-lakers-taught-important-playoff-lesson-by-spurs/post.jpg",
+    "credit": "Photo: Tehumanetwork via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Texasdd.JPG",
+    "photo_id": "lib-texasdd-jpg",
+    "subject": "topic:frost-bank-center"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-074311/02-lakers-taught-important-playoff-lesson-by-spurs/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Lakers taught important playoff lesson by Spurs: Co-stars matter",
+    "caption": "Victor Wembanyama's Spurs got the better of Luka Doncic's Lakers in an NBA Cup game with playoff-like intensity on Friday night. The NBA's two main characters met for the first time this season Friday in a fierce contest that was still in doubt until the final buzzer sounded.\n\nVictor Wembanyama 's San Antonio Spurs got the better of Luka Doncic 's Los Angeles Lakers, but only after erasing a 20-point deficit to grind out a 99-96 victory at the Frost Bank Center in San Antonio. Round 1 between the two MVP favorites doubled as a do-or-die NBA Cup contest.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/nba/story/_/id/50619806/lakers-spurs-luka-wemby-playoff-lesson-mvp\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "00711675a21d7985",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "Lakers taught important playoff lesson by Spurs: Co-stars matter",
+    "summary": "Victor Wembanyama's Spurs got the better of Luka Doncic's Lakers in an NBA Cup game with playoff-like intensity on Friday night. The NBA's two main characters met for the first time this season Friday in a fierce contest that was still in doubt until the final buzzer sounded. Victor Wembanyama 's San Antonio Spurs got the better of Luka Doncic 's Los Angeles Lakers , but only after erasing a 20-point deficit to grind out a 99-96 victory at the Frost Bank Center in San Antonio. Round 1 between the two MVP favorites doubled as a do-or-die NBA Cup contest . By winning, the Spurs advanced to the in-season tournament's quarterfinals, eliminated the Lakers and reclaimed the Western Conference's No. 1 seed in one fell swoop. While Wembanyama and Doncic served as compelling foils, this highly anticipated showdown between European superstars was ultimately decided by their respective supporting…",
+    "url": "https://www.espn.com/nba/story/_/id/50619806/lakers-spurs-luka-wemby-playoff-lesson-mvp",
+    "published": "2026-11-29T13:20:12+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6498
+  }
+}

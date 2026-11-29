@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-074311/01-chilly-windy-sunday-in-store-for-north-texas/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-074311/01-chilly-windy-sunday-in-store-for-north-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Chilly, windy Sunday in store for North Texas",
+    "caption": "North Texas is off to a windy, chilly start on Sunday morning. Overnight, a cold front moved through the area, causing winds to peak at 35-45 mph.\n\nA wind advisory is in effect until this afternoon due to strong winds of up to 45 mph. Be sure to drive with caution.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dfw-north-texas-forecast-11-29-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "67f6241b17060787",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Chilly, windy Sunday in store for North Texas",
+    "summary": "Expect warmer temperatures and sunshine for the first half of the week. November 29, 2026 / 7:17 AM CST / CBS Texas North Texas is off to a windy, chilly start on Sunday morning. Overnight, a cold front moved through the area, causing winds to peak at 35-45 mph. A wind advisory is in effect until this afternoon due to strong winds of up to 45 mph. Be sure to drive with caution. Today, temperatures will gradually climb into the mid-50s by lunchtime, and highs will climb into the upper 50s or low 60s in the afternoon. Expect sunshine throughout the day. Monday will be another cool day, with lows in the upper 30s and highs in the 60s. The warming trend begins next week, and a ridge develops. Expect warmer temperatures and sunshine for the first half of the week. The next front and rain chance will be in the forecast Wednesday evening through Thursday. As of now, the First Alert Weather…",
+    "url": "https://www.cbsnews.com/texas/news/dfw-north-texas-forecast-11-29-2026/",
+    "published": "2026-11-29T13:17:31+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/29/d813f5b7-4f04-48f6-8e3b-233d7cf168b6/thumbnail/1024x576/fa95d40905ae2865495511d7cf461a0e/today-5-panel-daypart-1.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9769
+  }
+}
