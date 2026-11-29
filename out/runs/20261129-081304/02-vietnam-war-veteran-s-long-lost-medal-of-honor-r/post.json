@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=G_CBVJV2olg",
+  "scheduled_at": "2026-11-29T14:38:04.471878+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony",
+    "caption": "WATCH: Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony\n\nThe medal, missing for decades, was discovered by a woman among her late father's belongings before being returned to the family of Col. Joe Jackson.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=G_CBVJV2olg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c70124efc5ad60ff",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony",
+    "summary": "The medal, missing for decades, was discovered by a woman among her late father's belongings before being returned to the family of Col. Joe Jackson.",
+    "url": "https://www.youtube.com/watch?v=G_CBVJV2olg",
+    "published": "2026-11-29T05:30:14+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/G_CBVJV2olg/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "G_CBVJV2olg",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 742,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1936
+  }
+}
