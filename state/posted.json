@@ -10,7 +10,7 @@
     "2026-11-25": 19,
     "2026-11-26": 15,
     "2026-11-27": 14,
-    "2026-11-28": 11
+    "2026-11-28": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -112,7 +112,7 @@
       "community": 1,
       "crime": 1,
       "other": 1,
-      "sports": 5,
+      "sports": 6,
       "weather": 2
     }
   },
@@ -175,7 +175,7 @@
     "2026-11-28": {
       "nws_alert": 1,
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -229,7 +229,7 @@
       "local": 10
     },
     "2026-11-28": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 6,
       "texas": 2
     }
@@ -342,7 +342,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-28T15:49:00-06:00",
+  "last_post_at": "2026-11-28T19:18:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -461,6 +461,19 @@
       "source": "NBC 5 DFW",
       "title": "First look inside Fort Worth's Sandman Signature Hotel ahead of reopening after explosion | NBC DFW",
       "url": "https://www.youtube.com/watch?v=pThuk6CqeP8"
+    },
+    "08fb9345c8d4c01a": {
+      "at": "2026-11-28T19:18:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "445986903",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7899847711934493801",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Stanford rallies past SMU 35-34 on Davis Warren’s late TD pass",
+      "url": "https://www.wfaa.com/article/syndication/associatedpress/stanford-rallies-past-smu-35-34-on-davis-warrens-late-td-pass/616-9a829136-ebe1-499a-a2cd-1ae0c5a40c65"
     },
     "15be76b7ed9e72bc": {
       "at": "2026-11-25T13:55:00-06:00",
@@ -3497,7 +3510,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 174,
+  "total_posts": 175,
   "tried": {
     "073ea4c28e52affd": {
       "at": "2026-11-28T04:43:55.081406+00:00",
@@ -3510,7 +3523,7 @@
       "title": "Broadway Gets Speed-Dating-Style Tribute At Macy’s Thanksgiving Day Parade"
     },
     "1c3b6abec3c29235": {
-      "at": "2026-11-28T22:44:29.605965+00:00",
+      "at": "2026-11-29T01:12:51.728591+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas holiday lights: Where can you find the best displays?"
     },
