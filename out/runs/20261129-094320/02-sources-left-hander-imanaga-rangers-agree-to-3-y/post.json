@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T16:08:20.205033+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-094320/02-sources-left-hander-imanaga-rangers-agree-to-3-y/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-094320/02-sources-left-hander-imanaga-rangers-agree-to-3-y/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Sources: Left-hander Imanaga, Rangers agree to 3-year contract",
+    "caption": "Free agent left-hander Shota Imanaga has reached agreement with the Texas Rangers on a three-year contract, sources tell ESPN. Financial details were not immediately available.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/mlb/story/_/id/50632981/imanaga-join-rangers-pitching-staff-3-year-deal-sources-say\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "029dfab72cfc47d8",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "Sources: Left-hander Imanaga, Rangers agree to 3-year contract",
+    "summary": "Free agent left-hander Shota Imanaga has reached agreement with the Texas Rangers on a three-year contract, sources tell ESPN. Financial details were not immediately available.",
+    "url": "https://www.espn.com/mlb/story/_/id/50632981/imanaga-join-rangers-pitching-staff-3-year-deal-sources-say",
+    "published": "2026-11-29T15:32:48+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5788
+  }
+}
