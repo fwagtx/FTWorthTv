@@ -561,6 +561,19 @@ _SPORT_NAMES = ("football", "basketball", "baseball", "softball", "volleyball", 
                 "wrestling", "gymnastics", "lacrosse", "rowing", "rodeo", "track and field", "cross country")
 
 
+# Nov 29, render 367: MLB.com's "Rangers adding Imanaga to rotation" drew "Biden-Texas-Rangers.jpg" (the president holding a
+# Rangers jersey at the 2024 White House visit, uploaded by a state representative): a politician in the picture who is not in
+# the story is never a picture of a game, a team or a signing
+_POLITICIAN_RE = re.compile(r"\b(?:biden|trump|obama|abbott|cornyn|paxton|white house|president|governor|senator|"
+                            r"congress(?:man|woman)?|state representative|oval office)\b", re.I)
+
+
+def politician_photo(titled: str, credit: str, story_text: str) -> bool:
+    found = {m.group(0).lower() for m in _POLITICIAN_RE.finditer(f"{titled} {credit}")}
+    story = (story_text or "").lower()
+    return bool(found) and not any(w in story for w in found)
+
+
 def other_sport_photo(titled: str, story_text: str) -> bool:
     """The file shows a sport the story is not about (volleyball for a football story), or a team's White House visit that the
     story never mentions."""
@@ -609,6 +622,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # another place's grand opening is not this one
             if other_sport_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # a volleyball team at the White House is not a football story
+            if politician_photo(name + " " + (cand.title or ""), cand.credit or "", story_text):
+                continue                  # a president holding the jersey is not the team's new pitcher
             if unnamed_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
                 continue                  # a stranger's portrait: the worst mistake a page can make
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):

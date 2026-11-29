@@ -292,6 +292,11 @@
       "reason": "daily cap for sports reached",
       "title": "Baylor football expected to hire UTSA head coach"
     },
+    "67f6241b17060787": {
+      "at": "2026-11-29T15:15:57.170240+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Chilly, windy Sunday in store for North Texas"
+    },
     "768235ba0a792537": {
       "at": "2026-11-29T14:44:41.079903+00:00",
       "reason": "daily cap for crime reached",
@@ -327,6 +332,11 @@
       "reason": "daily cap for sports reached",
       "title": "Bronson Reed dies at 38: WWE superstar passes unexpectedly due to medical complications"
     },
+    "b75649577543b7d8": {
+      "at": "2026-11-29T15:15:57.170205+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "DFW Weather: Blustery winds push through North Texas"
+    },
     "c47d99262fd83b1e": {
       "at": "2026-11-28T04:43:55.080709+00:00",
       "reason": "daily cap for sports reached",
@@ -341,6 +351,11 @@
       "at": "2026-11-27T23:43:52.965809+00:00",
       "reason": "daily cap for sports reached",
       "title": "No. 9 Texas Tech beats TCU 48-27 to secure spot against No. 2 Utah in Big 12 title game"
+    },
+    "f2a09f27499c19f0": {
+      "at": "2026-11-29T15:15:57.170209+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Windy and chilly Sunday for North Texas"
     },
     "fc95fa9bb31fb619": {
       "at": "2026-11-28T04:43:55.080736+00:00",
@@ -3556,6 +3571,11 @@
       "reason": "the photo was a supercell (the library read 'Others hail the mockingbird' as hail); with that fixed the beat falls back to the Capitol, and ",
       "title": "Two state legislators want to change the state bird. Tarrant County birders weigh in"
     },
+    "db303b815ccca598": {
+      "at": "2026-11-29T15:15:57.169500+00:00",
+      "reason": "a betting-odds piece (conference championship lines), not news (now a _BETTING_RE rule)",
+      "title": "College football conference championship odds: Georgia favored over Texas, Indiana a two-touchdown favorite"
+    },
     "dd300947c042a30d": {
       "at": "2026-11-28T17:46:42.812329+00:00",
       "reason": "Deadline's national box-office update, not Fort Worth news; 4DX theater seats stood in for the film and the caption was trade shorthand ('Pi",
@@ -3699,7 +3719,7 @@
       "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-29T12:14:18.092312+00:00",
+      "at": "2026-11-29T15:15:57.170924+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
@@ -3724,7 +3744,7 @@
       "title": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York"
     },
     "bcdfe07cddb76e0e": {
-      "at": "2026-11-29T12:14:18.092314+00:00",
+      "at": "2026-11-29T15:15:57.170934+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
     },
@@ -3739,7 +3759,7 @@
       "title": "Mike Love, Beach Boys Co-Founder, Dies at 85"
     },
     "e98ea9025999c3cd": {
-      "at": "2026-11-29T12:14:18.092263+00:00",
+      "at": "2026-11-29T15:15:57.170931+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Former State Representative and author Helen Giddings emphasizes the importance of working across the aisle"
     },

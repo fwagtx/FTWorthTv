@@ -157,7 +157,11 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          # Nov 26, render 269: CBS Sports' "NFL DFS, Thanksgiving Day: Top daily Fantasy picks, lineups for ..." as a
                          # sports text card: daily-fantasy advice is a betting column
                          r"dfs|daily fantasy|fantasy (?:picks|lineups?|rankings|sleepers|start|advice)|start[,']?\s*(?:'em|em),? sit|"
-                         r"waiver wire)\b",
+                         r"waiver wire|"
+                         # Nov 29, render 367: CBS Sports' "College football conference championship odds: Georgia favored over Texas,
+                         # Indiana a two-touchdown favorite" drafted as a sports text card: a betting line is the sportsbooks' story
+                         r"(?:championship|title game|bowl|playoff|super bowl|week \d+|game|opening|futures) odds|"
+                         r"(?:point|two-touchdown|touchdown|\d+(?:\.\d)?-point) (?:favou?rites?|underdogs?)|odds:)\b",
                          re.I)
 
 

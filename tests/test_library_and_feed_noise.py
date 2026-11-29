@@ -202,3 +202,17 @@ def test_the_weather_a_headline_names_first_picks_the_picture():
     assert weather_topics("dallas weather: 40 to 60 mph wind gusts before midweek warmup and widespread storms") == []
     assert weather_topics("severe storms bring high winds to north texas") == ["storm"]
     assert weather_topics("ice storm warning for tarrant county")[0] == "ice"
+
+
+def test_a_politician_in_the_file_is_not_a_teams_signing_and_odds_are_betting():
+    """Nov 29, render 367: MLB.com's "Rangers adding Imanaga to rotation" drew "Biden-Texas-Rangers.jpg" (the 2024 White House
+    visit), and CBS Sports' "College football conference championship odds: ..." was drafted as a sports text card."""
+    from ftworthtv.filters import betting_promo
+    from ftworthtv.images.providers import politician_photo
+    assert politician_photo("biden-texas-rangers.jpg Biden Texas Rangers", "Photo: State Representative John Bucy III",
+                            "Rangers adding Imanaga to rotation (source)")
+    assert not politician_photo("globe life field 2025.jpg", "Photo: Jane Doe", "Rangers adding Imanaga to rotation")
+    assert not politician_photo("governor abbott signs bill.jpg", "Photo: Office of the Governor", "Governor Abbott signs the bill")
+    assert not politician_photo("patrick mahomes 2025.jpg", "Photo: Jane Doe", "Mahomes leads Chiefs past Broncos")
+    assert betting_promo("College football conference championship odds: Georgia favored over Texas, Indiana a two-touchdown favorite", "")
+    assert not betting_promo("TCU beats Baylor 31-24 in Big 12 opener", "")
