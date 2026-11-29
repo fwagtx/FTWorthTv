@@ -512,6 +512,25 @@ def other_metro_team(title: str) -> bool:
     return bool(_OTHER_METRO_TEAM_RE.search(title or "")) and not _DFW_TEAM_RE.search(title or "")
 
 
+# Nov 29, render 374: CBS Sports' "Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home in
+# Philly", a feature on the Eagles' quarterback three days after his Thanksgiving comeback: a DFW team named only as a player's
+# old team, in a story about the team he plays for now, is that city's sports feature
+_FORMER_TEAM_RE = re.compile(r"\b(?:former|ex-|old)\s*(?:dallas\s+)?(?:cowboys?|mavericks?|mavs|rangers?|stars?)\b|"
+                             r"\b(?:resisted|resists|after|since|before) leaving (?:the\s+)?(?:dallas\s+)?(?:cowboys|mavericks|mavs|rangers|stars)\b|"
+                             r"\bfound a (?:new )?home\b|\bthriving (?:with|in)\b", re.I)
+_TRANSACTION_NOW_RE = re.compile(r"\b(?:trades?|traded to|trading|agrees?|agreed|signs|signing|deal|waives?|waived|releases?|released|"
+                                 r"cuts?|claims?|claimed|acquires?|acquired)\b", re.I)
+_DFW_NAMES = {"cowboys", "mavericks", "rangers", "stars", "wings", "tcu", "smu", "unt", "baylor", "texas tech", "texas", "texas a&m"}
+
+
+def former_player_elsewhere(title: str) -> bool:
+    """A story about where a former DFW player plays now ("... may have found a home in Philly"), not a move the DFW team made."""
+    t = title or ""
+    if not _FORMER_TEAM_RE.search(t) or _TRANSACTION_NOW_RE.search(t):
+        return False
+    return bool(_named_teams(t) - _DFW_NAMES)
+
+
 # Nov 27, render 299: NBC 5 carried AP's automated "Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage" ("BOTTOM
 # LINE: The Dallas Mavericks travel to play the Dallas Mavericks ...", records against winning teams): a stats sheet, not news
 _AUTO_PREVIEW_RE = re.compile(r"\bBOTTOM LINE:|\bLAST TIME OUT:|\bTOP PERFORMERS:|\bINJURIES:|"
@@ -1981,6 +2000,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and other_metro_team(story.title) and (story.category_hint == "sports" or
                                                                              infer_category(story) == "sports"):
             dropped.append((story, "another metro's team feature"))
+            continue
+        if story.source_kind == "rss" and former_player_elsewhere(story.title) and (story.category_hint == "sports" or
+                                                                                    infer_category(story) == "sports"):
+            dropped.append((story, "a former player's story with another team"))
             continue
         if story.source_kind == "rss" and automated_preview(story.summary or ""):
             dropped.append((story, "an automated stats preview (BOTTOM LINE), not news"))

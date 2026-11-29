@@ -840,3 +840,15 @@ def test_two_outlets_reporting_one_signing_are_one_story():
     assert not same_signing("Rangers agree to deal with Imanaga", "", "Rangers sign Eovaldi to two-year extension")   # another player
     assert not same_signing("Cowboys sign kicker Brandon Aubrey to extension", "", posted)                          # another team
     assert not same_signing("Rangers beat Astros 5-3", "", posted)                                                # not a signing
+
+
+def test_a_former_players_story_with_another_team_is_not_dfw_news():
+    """Nov 29, render 374: CBS Sports' "Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home
+    in Philly" (a feature on the Eagles' quarterback three days after Thanksgiving) was drafted as local sports."""
+    from ftworthtv.filters import former_player_elsewhere
+    assert former_player_elsewhere("Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home in Philly")
+    assert former_player_elsewhere("Former Cowboys QB Cooper Rush leads Ravens past Steelers")
+    assert not former_player_elsewhere("Cowboys' Micah Parsons leaving for Packers in blockbuster trade")    # the Cowboys' own move
+    assert not former_player_elsewhere("Cowboys trade former first-rounder to Eagles for pick")
+    assert not former_player_elsewhere("Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving")      # their game
+    assert not former_player_elsewhere("Klay Thompson has found a home with the Mavericks")

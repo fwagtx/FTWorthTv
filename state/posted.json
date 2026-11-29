@@ -2924,6 +2924,11 @@
       "reason": "the overnight forecast filed as community with a smoked-turkey photo; as weather it repeats FOX 4's 6:43 forecast",
       "title": "North Texas faces freezing Thanksgiving morning before weekend warmup"
     },
+    "1860f1a1c74b7eef": {
+      "at": "2026-11-29T18:45:43.756147+00:00",
+      "reason": "a feature on the Eagles' quarterback, the Cowboys only his old team (now a former_player_elsewhere rule)",
+      "title": "Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home in Philly"
+    },
     "192a9bda8b43374c": {
       "at": "2026-11-27T15:16:45.728911+00:00",
       "reason": "an automated stats preview (AP BOTTOM LINE) with the Lakers' NBA Cup court in Los Angeles for a game in Phoenix",
@@ -3905,11 +3910,6 @@
       "at": "2026-11-29T12:14:18.092316+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Think small: North Texas businesses gear up for Small Business Saturday"
-    },
-    "fd3c965a2c1c23bf": {
-      "at": "2026-11-28T18:44:48.250068+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador"
     },
     "fe658b08aaf2903f": {
       "at": "2026-11-29T14:44:41.080580+00:00",
