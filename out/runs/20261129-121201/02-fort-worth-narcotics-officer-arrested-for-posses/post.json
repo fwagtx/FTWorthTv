@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T18:37:01.796174+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-121201/02-fort-worth-narcotics-officer-arrested-for-posses/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-121201/02-fort-worth-narcotics-officer-arrested-for-posses/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say",
+    "caption": "Officer Kenneth Lup was arrested in Parker County, Fort Worth Police said in a press release. He has been placed on restricted duty.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/fort-worth-narcotics-officer-arrested-for-possession-of-controlled-substance-officials-say/287-e1b0e5c4-74c9-4fa1-8549-aef5d9b7fff2\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "75ad0d1de191f8f9",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say",
+    "summary": "Officer Kenneth Lup was arrested in Parker County, Fort Worth Police said in a press release. He has been placed on restricted duty.",
+    "url": "https://www.wfaa.com/article/news/crime/fort-worth-narcotics-officer-arrested-for-possession-of-controlled-substance-officials-say/287-e1b0e5c4-74c9-4fa1-8549-aef5d9b7fff2",
+    "published": "2026-11-29T16:23:57+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/d689ff87-7184-43a4-a3b1-f218b7a92292/20250525T194224/d689ff87-7184-43a4-a3b1-f218b7a92292_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8121
+  }
+}
