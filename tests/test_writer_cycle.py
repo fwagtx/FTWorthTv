@@ -1796,3 +1796,18 @@ def test_a_dek_that_names_nothing_in_the_headline_does_not_open_the_caption():
     assert _sentences(f"{dek} {lede}", title=title)[0] == dek
     # without the headline nothing changes
     assert _sentences(f"{dek} {lede} {later}")[0] == dek
+
+
+def test_wanted_bulletins_are_spread_over_the_day(tmp_path):
+    """Nov 29, render 376: Arlington's "WANTED: Keidasty Walton" was drafted for 2:09 pm, 25 minutes after "WANTED: Zariah
+    Robinson" from the same list."""
+    from datetime import datetime, timezone
+    from ftworthtv.pipeline import wanted_too_soon
+    from ftworthtv.state import State
+    st = State(tmp_path / "s.json")
+    st.data["posted"] = {"z": {"at": "2026-11-29T13:44:00-06:00", "kind": "wanted", "title": "WANTED: Zariah Robinson"},
+                         "f": {"at": "2026-11-29T13:19:00-06:00", "kind": "rss", "title": "house fire"}}
+    assert wanted_too_soon(st, datetime(2026, 11, 29, 19, 47, tzinfo=timezone.utc))          # 1:47 pm: three minutes later
+    assert wanted_too_soon(st, datetime(2026, 11, 29, 19, 30, tzinfo=timezone.utc))          # before it has even gone out
+    assert not wanted_too_soon(st, datetime(2026, 11, 29, 22, 45, tzinfo=timezone.utc))      # 4:45 pm
+    assert not wanted_too_soon(State(tmp_path / "t.json"), datetime(2026, 11, 29, 19, 47, tzinfo=timezone.utc))

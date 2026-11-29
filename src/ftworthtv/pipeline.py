@@ -110,6 +110,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
     videos_day_left = int((settings.sources.get("youtube", {}) or {}).get("max_per_day", 4)) - state.posts_on_kind(day, "video")
     clips_day_left = int((settings.sources.get("submissions", {}) or {}).get("max_per_day", 2)) - state.posts_on_kind(day, "submission")
     wanted_day_left = int((settings.sources.get("wanted", {}) or {}).get("max_per_day", 3)) - state.posts_on_kind(day, "wanted")
+    wanted_held = wanted_too_soon(state, now, float((settings.sources.get("wanted", {}) or {}).get("min_hours_between", 3)))
     if quiet:
         report.notes.append(f"quiet hours ({local.strftime('%H:%M')} local): only severe weather posts")
     if not gap_ok:
@@ -132,6 +133,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             return None
         if story.source_kind == "wanted" and wanted_day_left <= 0:
             return "wanted bulletins for today are used up"
+        if story.source_kind == "wanted" and wanted_held:
+            return "a wanted bulletin went out less than three hours ago"
         if story.source_kind == "video" and videos_day_left <= 0:
             return "video share used (a few a day, one a run)"
         if story.source_kind == "submission" and clips_day_left <= 0:
@@ -616,6 +619,23 @@ def _national_result(title: str) -> bool:
     from .images.subject import happened
     head = re.split(r"\b(?:after|as|when|while|following|before)\b", title or "", maxsplit=1, flags=re.I)[0]
     return happened(head)     # Nov 23: "Taylor Swift Shares the Sweetest Moment With Her Niece After Travis Kelce Scores ..." is gossip
+
+
+def wanted_too_soon(state: State, now: datetime, hours: float = 3.0) -> bool:
+    """Wanted bulletins are spread over the day: Nov 29, render 376 drafted Arlington's "WANTED: Keidasty Walton" for 2:09 pm,
+    25 minutes after "WANTED: Zariah Robinson" from the same list. A bulletin waits until `hours` after the last one (whose
+    time may still be ahead, scheduled)."""
+    last = None
+    for info in (state.data.get("posted", {}) or {}).values():
+        if not isinstance(info, dict) or info.get("kind") != "wanted":
+            continue
+        try:
+            at = datetime.fromisoformat(info.get("at", ""))
+        except Exception:
+            continue
+        if at.tzinfo is not None and (last is None or at > last):
+            last = at
+    return last is not None and (now - last).total_seconds() < hours * 3600
 
 
 def cap_used(state: State, day: str, cat: str, story: Story, tz, drafts=()) -> int:

@@ -295,6 +295,7 @@ wanted:
   enabled: true
   max_per_run: 1
   max_per_day: 2               # bulletins have their own cap and do not count against the crime cap: two a day keeps crime+wanted at four
+  min_hours_between: 3         # and they are spread over the day, never two mugshots back to back (Nov 29, render 376)
   agencies:
     - name: Fort Worth Police Department
       kind: fwpd
