@@ -41,7 +41,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                "astros", "mlb", "nfl", "nba", "nhl", "pitching coach", "pitcher", "bullpen", "inning", "home run",
                "offensive coordinator", "defensive coordinator",
                # Nov 28, render 339: WFAA's "USWNT qualifies for 2027 FIFA Women's World Cup with win in North Texas" was "other"
-               "soccer", "world cup", "uswnt", "usmnt", "fifa", "concacaf", "nwsl", "mls", "qualifier", "qualifies for"],
+               "soccer", "world cup", "uswnt", "usmnt", "fifa", "concacaf", "nwsl", "mls", "qualifier", "qualifies for",
+               # Nov 28, render 352: KENS 5's "Fan shoves Luka Doncic ... following Spurs-Lakers game" was "other", so the
+               # other-metro team rule (sports only) let it through; only nicknames no weather or business story uses
+               "lakers", "spurs", "celtics", "knicks", "clippers", "nuggets", "grizzlies", "timberwolves", "pelicans", "suns",
+               "trail blazers", "raptors", "cavaliers", "76ers", "doncic", "wembanyama", "lebron"],
     "food": ["restaurant", "barbecue", "bbq", "brisket", "taco", "brewery", "bar ", "cafe", "coffee", "bakery", "food hall",
              "menu", "chef", "opens its", "grand opening", "margarita", "tex-mex", "burger", "pizza"],
     "events": ["concert", "festival", "tour", "live at", "dickies arena", "billy bob", "bass hall", "will rogers", "fair",
@@ -761,7 +765,10 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         r":\s*[\w -]{0,30}?\b(?:scores|schedules?|results|brackets?|scoreboard)\s*$|\bscores will be updated\b|"
                         # Nov 28, render 336: CBS Sports' "WWE Survivor Series 2026 card: Complete list of matches and participants
                         # for WarGames in Houston": a card listing, not a story
-                        r"\bcomplete list of\b|\bfull (?:match )?card\b|\bmatch card\b)", re.I)
+                        r"\bcomplete list of\b|\bfull (?:match )?card\b|\bmatch card\b|"
+                        # Nov 28, render 352: ESPN's "Women's Feast Week guide: Silva leads TCU to 10-0 start" (a tournament
+                        # schedule page) drafted after TCU's own 10-0 result went out: a guide is a roundup
+                        r"^[^:]{0,40}\bguide\s*:)", re.I)
 
 
 # Nov 28, render 336: CBS Sports' "USC vs. Texas Tech to open 2027 season: Trojans, Red Raiders set for Las Vegas meeting":

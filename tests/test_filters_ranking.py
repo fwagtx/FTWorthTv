@@ -780,3 +780,19 @@ def test_a_possessive_ends_a_name_in_the_incident_check():
     assert same_incident("Chris Bosh's Texas home burns in massive fire", "",
                          "Fire burns at mansion linked to NBA star Chris Bosh, officials say")
     assert not same_incident("Fort Worth's Magnolia Avenue fire displaces family", "", "Fire at Chris Bosh mansion")
+
+
+def test_a_tournament_guide_is_a_roundup_and_another_metros_nba_scuffle_is_sports():
+    """Nov 28, render 352: ESPN's "Women's Feast Week guide: Silva leads TCU to 10-0 start" drafted after TCU's own 10-0 result
+    went out, and KENS 5's "WATCH: Fan shoves Luka Doncic after wristband thrown following Spurs-Lakers game" was "other" and
+    drew the Spurs' arena."""
+    from ftworthtv.filters import digest_title, infer_category
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import Story
+    assert digest_title("Women's Feast Week guide: Silva leads TCU to 10-0 start")
+    assert not digest_title("Guide to the Fort Worth Stock Show opens Saturday")
+    s = Story(id="k", source="KENS 5 San Antonio", source_kind="rss", url="u",
+              title="WATCH: Fan shoves Luka Doncic after wristband thrown following Spurs-Lakers game",
+              summary="Luka Doncic was shoved by a fan after throwing his wristband toward the seats.")
+    assert infer_category(s) == "sports"
+    assert happened(s.title)

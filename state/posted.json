@@ -235,15 +235,15 @@
     }
   },
   "deferred": {
+    "00711675a21d7985": {
+      "at": "2026-11-29T00:44:31.892622+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Lakers taught important playoff lesson by Spurs: Co-stars matter"
+    },
     "050179e7ae78cfb7": {
       "at": "2026-11-27T03:44:49.300907+00:00",
       "reason": "daily cap for sports reached",
       "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
-    },
-    "1ab95098ab98f469": {
-      "at": "2026-11-27T00:44:18.338460+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Refugees from around the world gather in Dallas for Thanksgiving feast"
     },
     "1f02639686f33481": {
       "at": "2026-11-27T23:43:52.965830+00:00",
@@ -284,6 +284,11 @@
       "at": "2026-11-28T16:46:40.153292+00:00",
       "reason": "daily cap for weather reached",
       "title": "Windy weekend ahead for North Texas"
+    },
+    "95fe826fdc90082b": {
+      "at": "2026-11-29T00:44:31.892620+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Aggies fall short on the football field, but Texas A&M Police Department was on its game"
     },
     "98e319a85ca8e297": {
       "at": "2026-11-27T03:13:39.720509+00:00",
@@ -2893,6 +2898,11 @@
       "reason": "WFAA's copy of the AP follow-up to the Dykes firing already posted (NBC 5's copy was skipped as the same news), with an empty 2017 Amon G. C",
       "title": "A wave of emotions for TCU after Dykes firing then a quick trip to No. 9 Texas Tech"
     },
+    "5989630cd8e40c58": {
+      "at": "2026-11-29T00:44:31.891672+00:00",
+      "reason": "a San Antonio fan shoving Luka Doncic at a Spurs-Lakers game: another metro's team story, a clip-first WATCH item, and the Spurs' arena stoo",
+      "title": "WATCH: Fan shoves Luka Doncic after wristband thrown following Spurs-Lakers game"
+    },
     "5a7906e784b99a96": {
       "at": "2026-11-22T18:44:36.022478+00:00",
       "reason": "the same Cowboys-Salvation Army 30-year partnership posted at 9:25, and its caption said one thing twice (rule added for the caption)"
@@ -3369,6 +3379,11 @@
       "at": "2026-11-20T16:18:32.671884+00:00",
       "reason": "same reopening as WFAA's video already scheduled (Musume)"
     },
+    "d5a5d997113c92de": {
+      "at": "2026-11-29T00:44:31.891653+00:00",
+      "reason": "ESPN's women's Feast Week tournament guide, a roundup repeating TCU's 10-0 start posted at 3:49 pm (now a digest_title rule)",
+      "title": "Women's Feast Week guide: Silva leads TCU to 10-0 start"
+    },
     "d6021fb5cfcf6a03": {
       "at": "2026-11-27T20:16:18.004233+00:00",
       "reason": "a Dallas ministry's Thanksgiving dinner (another city's community feature), with a stock turkey plate standing in for the dinner",
@@ -3530,7 +3545,7 @@
       "title": "Reata opened its kitchen to a new crew for a Sunday night service"
     },
     "70d6f6ade7a8423f": {
-      "at": "2026-11-28T22:13:40.681496+00:00",
+      "at": "2026-11-29T00:44:31.893387+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
@@ -3543,11 +3558,6 @@
       "at": "2026-11-28T23:45:03.493654+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
-    },
-    "94c05cad8e1d1e5a": {
-      "at": "2026-11-28T00:43:45.448335+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas dance teams face unexpected costs after Macy’s Thanksgiving Day Parade postponement"
     },
     "97dcdc91f6f6001d": {
       "at": "2026-11-28T03:13:14.434443+00:00",
@@ -3598,11 +3608,6 @@
       "at": "2026-11-28T17:16:02.982239+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 9 Texas Tech beats TCU 48-27 to secure spot against No. 2 Utah in Big 12 title game"
-    },
-    "f557e273ec5c23dc": {
-      "at": "2026-11-28T00:43:45.448332+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas State University students protest, demand stronger free speech protections"
     },
     "fc95fa9bb31fb619": {
       "at": "2026-11-28T13:47:01.906833+00:00",

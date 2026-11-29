@@ -696,6 +696,9 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   # Nov 28, render 335: NBC 5's "North Texas family says Israeli soldiers occupied their West Bank home" drew
                   # water pipes in a museum display: a home occupied, raided or torn down is a happening
                   " occupied ", "raided", "stormed", "seized", "demolished", "bulldozed", "evicted",
+                  # Nov 28, render 352: KENS 5's "WATCH: Fan shoves Luka Doncic after wristband thrown following Spurs-Lakers
+                  # game" drew the Spurs' arena: a shove, a brawl or a scuffle is a happening
+                  " shoves ", " shoved ", " shoving ", "brawl", "scuffle", "altercation", " punched ", " punches ",
                   # Nov 27, render 319: two American Airlines jets that clipped wings at Reagan National drew a chart
                   "clips wings", "clipped wings", "wingtip", "emergency landing", "runway incursion", "near miss", "near-miss",
                   "place at the table", " gather in ", " gather for ", " gathered ", "served thanksgiving", "served hundreds",
