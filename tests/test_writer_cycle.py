@@ -1777,3 +1777,22 @@ def test_a_fort_worth_crime_story_is_not_held_by_a_cap_regional_crime_filled(tmp
                      category="crime", extra={"scope": "dfw"})
     assert cap_used(st, "2026-11-29", "crime", local, tz) == 1          # only the Tarrant County arrest counts
     assert cap_used(st, "2026-11-29", "crime", regional, tz) == 2       # every crime post but the bulletin
+
+
+def test_a_dek_that_names_nothing_in_the_headline_does_not_open_the_caption():
+    """Nov 29, render 373: the Fort Worth Report's dek "College-readiness results fell below spring benchmarks, ..." opened the
+    caption of "Lake Worth ISD superintendent plans to stay amid uncertainty over state takeover" ahead of the lede naming her."""
+    from ftworthtv.writer import _sentences
+    title = "Lake Worth ISD superintendent plans to stay amid uncertainty over state takeover"
+    dek = ("College-readiness results fell below spring benchmarks, with 5.3% meeting math standards and 3% meeting English "
+           "standards.")
+    lede = ("Texas-appointed Lake Worth ISD Superintendent Ena Meyers plans to stay in her position for as long as she is allowed, "
+            "even as the incoming governor promises to reshape the state’s school district takeovers.")
+    later = ("Part of her challenge is addressing the district’s latest college-readiness results that fell well below benchmarks "
+             "recorded last spring.")
+    out = _sentences(f"{dek} {lede} {later}", title=title)
+    assert out[0] == lede and dek not in out
+    # a first sentence the article never restates stays: it may be the lede itself
+    assert _sentences(f"{dek} {lede}", title=title)[0] == dek
+    # without the headline nothing changes
+    assert _sentences(f"{dek} {lede} {later}")[0] == dek

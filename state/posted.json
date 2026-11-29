@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 13
+    "2026-11-29": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -119,8 +119,8 @@
     },
     "2026-11-29": {
       "breaking": 1,
-      "community": 1,
-      "crime": 2,
+      "community": 2,
+      "crime": 3,
       "culture": 1,
       "other": 1,
       "sports": 4,
@@ -192,7 +192,7 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 13,
       "video": 1
     }
   },
@@ -252,7 +252,7 @@
     },
     "2026-11-29": {
       "dfw": 8,
-      "local": 5
+      "local": 7
     }
   },
   "deferred": {
@@ -398,7 +398,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T11:59:00-06:00",
+  "last_post_at": "2026-11-29T12:49:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1433,6 +1433,19 @@
       "title": "Dallas Weather: Breezy, near-freezing ‘festive chill’ grips North Texas for Thanksgiving",
       "url": "https://www.fox4news.com/weather/dallas-weather-breezy-near-freezing-festive-chill-grips-north-texas-thanksgiving"
     },
+    "75ad0d1de191f8f9": {
+      "at": "2026-11-29T12:24:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446667491",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4182943263820791053",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say",
+      "url": "https://www.wfaa.com/article/news/crime/fort-worth-narcotics-officer-arrested-for-possession-of-controlled-substance-officials-say/287-e1b0e5c4-74c9-4fa1-8549-aef5d9b7fff2"
+    },
     "77886cedb8df0cac": {
       "at": "2026-11-25T08:25:00-06:00",
       "category": "crime",
@@ -1975,6 +1988,19 @@
       "source": "KENS 5 San Antonio",
       "title": "One last love letter: San Antonio Zoo mourns Fiona, Timothy the hippo’s longtime sweetheart",
       "url": "https://www.kens5.com/article/news/local/one-last-love-letter-san-antonio-zoo-mourns-fiona-timothy-hippo-longtime-sweetheart-cincinnati-remembrance-hippos-birthday-mariachi-conservation/273-fe8f5028-bb95-4bab-a53d-670aeb3d8740"
+    },
+    "b58dd258af1fa0c2": {
+      "at": "2026-11-29T12:49:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446668384",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=863210406700011501",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Lake Worth ISD superintendent plans to stay amid uncertainty over state takeover",
+      "url": "https://fortworthreport.org/2026/11/29/lake-worth-isd-superintendent-plans-to-stay-amid-uncertainty-over-state-takeover/"
     },
     "b70251a31f42895e": {
       "at": "2026-11-26T08:48:00-06:00",
@@ -3783,7 +3809,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 189,
+  "total_posts": 191,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
@@ -3826,7 +3852,7 @@
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
     "768235ba0a792537": {
-      "at": "2026-11-29T12:14:18.092310+00:00",
+      "at": "2026-11-29T18:14:49.140513+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Teenage boy found shot, killed in Arlington"
     },

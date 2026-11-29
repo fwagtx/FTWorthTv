@@ -636,11 +636,13 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
     return best
 
 
-def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650) -> list[str]:
+def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
     out: list[str] = []
     text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text or "")))   # datelines and "Updated on: ..." stamps are not sentences
+    whole = _split_sentences(text)                                       # every sentence, past the lead too
+    want = max_n + 1 if title else max_n                                 # one spare, in case the dek goes
     raw_first = re.sub(r"\W+", " ", (_split_sentences(text) or [""])[0]).strip().lower()    # the feed's dek, when it has one
     text = _story_start(_SCRIPT_CUT_RE.sub(" ", text), limit)
     text = _POSITION_CAPTION_RE.sub("", text)
@@ -710,7 +712,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650) -> 
             out.append(prev_q)
         out.append(part)
         last_kept = k
-        if len(out) >= max_n:
+        if len(out) >= want:
             break
     # a dek that a later sentence says again in fuller words goes: Nov 25, the Texas Tribune's "Atmos Energy accrued seven
     # violations during a routine inspection ..." ahead of "Atmos Energy ... accrued seven alleged violations during a routine
@@ -721,6 +723,16 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650) -> 
     if (len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
             and any(shared_run(out[0], s, n=5) and _restates_clause(out[0], s) for s in out[1:])):
         out.pop(0)
+    # Nov 29, render 373: the Fort Worth Report's dek "College-readiness results fell below spring benchmarks, with 5.3% meeting
+    # math standards ..." opened the caption of "Lake Worth ISD superintendent plans to stay amid uncertainty over state
+    # takeover", ahead of the lede that names her; the article says it again further down ("the district's latest
+    # college-readiness results that fell well below benchmarks"). A dek that names nothing in the headline, ahead of a
+    # sentence that does, and that a later sentence restates, is a teaser: the lede opens.
+    elif (title and len(out) >= 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
+            and not (_content_stems(out[0]) & _content_stems(title)) and (_content_stems(out[1]) & _content_stems(title))
+            and any(_restates_clause(out[0], s) for s in whole[1:] if re.sub(r"\W+", " ", s).strip().lower() != raw_first)):
+        out.pop(0)
+    out = out[:max_n]
 
     def _backref(s: str) -> bool:
         return bool(_DEFINITE_OPENER_RE.match(s) or _BACKREF_OPENER_RE.match(s) or _ITEMS_OPENER_RE.match(s) or _DANGLING_RE.search(s))
@@ -892,7 +904,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     # "Rep. Eddie Morales Jr. of Eagle Pass filed House Bill 410. It would make it illegal for ICE agents in Texas to cover
     #  their faces." / "Supporters say agents should be identifiable. ICE says masks protect agents from being targeted."
     first = _tidy(story.title, story.summary or "")
-    sents = _sentences(story.summary) if story.summary else []
+    sents = _sentences(story.summary, title=story.title) if story.summary else []
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:
