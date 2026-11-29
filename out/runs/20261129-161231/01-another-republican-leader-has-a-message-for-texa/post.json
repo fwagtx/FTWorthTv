@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-161231/01-another-republican-leader-has-a-message-for-texa/post.jpg",
+    "credit": "Photo: Ed Uthman, Houston, Texas, USA via Wikimedia Commons (CC BY 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Houston_Downtown_Skyline_2010.JPG",
+    "photo_id": "lib-houston-downtown-skyline-2010-jpg",
+    "subject": "beat:houston-skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-161231/01-another-republican-leader-has-a-message-for-texa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Another Republican leader has a message for Texans following Democrats' election victories",
+    "caption": "Days after Louisiana launched billboards targeting Houston residents, another state's incoming Republican governor is encouraging Texans to relocate.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/local/texas/tommy-tuberville-alabama-texas-election-relocation/285-865e9db1-594f-48d9-abc1-5d388107d378\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1f09f17181fe2fca",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "Another Republican leader has a message for Texans following Democrats' election victories",
+    "summary": "Days after Louisiana launched billboards targeting Houston residents, another state's incoming Republican governor is encouraging Texans to relocate.",
+    "url": "https://www.khou.com/article/news/local/texas/tommy-tuberville-alabama-texas-election-relocation/285-865e9db1-594f-48d9-abc1-5d388107d378",
+    "published": "2026-11-29T19:56:28+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KHOU/images/a6ba31b4-7d60-43ca-97d1-c1dc9816e54d/20261129T163137/a6ba31b4-7d60-43ca-97d1-c1dc9816e54d_750x422.jpg",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5111
+  }
+}
