@@ -10,7 +10,7 @@
     "2026-11-25": 19,
     "2026-11-26": 15,
     "2026-11-27": 14,
-    "2026-11-28": 12
+    "2026-11-28": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -109,6 +109,7 @@
     },
     "2026-11-28": {
       "breaking": 1,
+      "business": 1,
       "community": 1,
       "crime": 1,
       "other": 1,
@@ -175,7 +176,7 @@
     "2026-11-28": {
       "nws_alert": 1,
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -231,7 +232,7 @@
     "2026-11-28": {
       "dfw": 4,
       "local": 6,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -239,11 +240,6 @@
       "at": "2026-11-29T00:44:31.892622+00:00",
       "reason": "daily cap for sports reached",
       "title": "Lakers taught important playoff lesson by Spurs: Co-stars matter"
-    },
-    "050179e7ae78cfb7": {
-      "at": "2026-11-27T03:44:49.300907+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
     },
     "1bd4e4a16334863a": {
       "at": "2026-11-29T03:42:37.725081+00:00",
@@ -269,11 +265,6 @@
       "at": "2026-11-29T03:13:14.566602+00:00",
       "reason": "daily cap for sports reached",
       "title": "Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum under Sean Miller"
-    },
-    "38f4207b91d83e26": {
-      "at": "2026-11-27T03:44:49.300906+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Horned Frogs Fall to Blue Jays, 95-87"
     },
     "4c7e4eb17e9b3361": {
       "at": "2026-11-28T21:14:52.824553+00:00",
@@ -325,11 +316,6 @@
       "reason": "daily cap for sports reached",
       "title": "TCU Finishes Third at Players Era after 88-69 Win over Baylor"
     },
-    "e3ad3592f0a2f098": {
-      "at": "2026-11-27T03:44:49.300876+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Dallas family escapes devastating Thanksgiving Day fire"
-    },
     "f135d3a75d5532ba": {
       "at": "2026-11-27T04:14:03.691773+00:00",
       "reason": "daily cap for crime reached",
@@ -352,7 +338,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-28T19:18:00-06:00",
+  "last_post_at": "2026-11-28T22:18:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1033,6 +1019,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Mattea Ayuk",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "529acb723845394e": {
+      "at": "2026-11-28T22:18:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446076191",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2052322923261807239",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA",
+      "title": "H-E-B named best company in Texas, according to report",
+      "url": "https://www.wfaa.com/article/money/business/heb-best-texas-company-forbes-report/287-59375c8d-f785-4607-99d1-2055a6112076"
     },
     "52b7e1e9663bcff8": {
       "at": "2026-11-24T10:57:00-06:00",
@@ -3520,7 +3519,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 175,
+  "total_posts": 176,
   "tried": {
     "073ea4c28e52affd": {
       "at": "2026-11-28T04:43:55.081406+00:00",
@@ -3528,7 +3527,7 @@
       "title": "WWE Star Bronson Reed Dies at 38"
     },
     "19a0b20bd408dc87": {
-      "at": "2026-11-29T01:43:37.677457+00:00",
+      "at": "2026-11-29T04:13:12.882100+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Broadway Gets Speed-Dating-Style Tribute At Macy’s Thanksgiving Day Parade"
     },
@@ -3655,7 +3654,8 @@
     "lib-gas-pump-fueling-toyota-4runner-53999956018-jpg",
     "openverse-245d4b45-1d0e-43a5-b771-9272ab306893",
     "lib-thanksgiving-turkey-on-platter-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-corsicana-september-2017-24-h-e-b-jpg"
   ],
   "version": 1
 }
