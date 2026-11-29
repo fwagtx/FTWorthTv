@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 17
+    "2026-11-29": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -120,7 +120,7 @@
     "2026-11-29": {
       "breaking": 2,
       "community": 2,
-      "crime": 4,
+      "crime": 5,
       "culture": 1,
       "other": 1,
       "sports": 4,
@@ -194,7 +194,7 @@
       "nws_forecast": 1,
       "rss": 14,
       "video": 1,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -253,7 +253,7 @@
     },
     "2026-11-29": {
       "dfw": 8,
-      "local": 9
+      "local": 10
     }
   },
   "deferred": {
@@ -409,7 +409,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T13:44:00-06:00",
+  "last_post_at": "2026-11-29T17:18:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -786,6 +786,19 @@
       "source": "CultureMap Fort Worth",
       "title": "These are the 14 best things to do in Fort Worth this weekend",
       "url": "https://fortworth.culturemap.com/news/entertainment/weekend-events-11-19-26/"
+    },
+    "27abbded202278b8": {
+      "at": "2026-11-29T17:18:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "446939476",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4036089760510329821",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Keidasty Walton",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "2e82551a8239a528": {
       "at": "2026-11-22T11:20:00-06:00",
@@ -3856,7 +3869,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 193,
+  "total_posts": 194,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
