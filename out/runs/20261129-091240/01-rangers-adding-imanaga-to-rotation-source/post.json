@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-091240/01-rangers-adding-imanaga-to-rotation-source/post.jpg",
+    "credit": "Photo: State Representative John Bucy III via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Biden-Texas-Rangers.jpg",
+    "photo_id": "commons-151310678",
+    "subject": "entity:texas rangers"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-091240/01-rangers-adding-imanaga-to-rotation-source/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Rangers adding Imanaga to rotation",
+    "caption": "The team has not confirmed the deal, which The Athletic's Ken Rosenthal reports is for three years. The Rangers made their first major move of the offseason, agreeing to a deal with free agent left-hander Shota Imanaga, a source told MLB.com's Mark Feinsand on Sunday.",
+    "first_comment": "Source: Texas Rangers (MLB.com) https://www.mlb.com/rangers/news/shota-imanaga-rangers-contract\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2c1dacc19f58d339",
+    "source": "Texas Rangers (MLB.com)",
+    "source_kind": "rss",
+    "title": "Rangers adding Imanaga to rotation (source)",
+    "summary": "The Rangers made their first major move of the offseason, agreeing to a deal with free agent left-hander Shota Imanaga, a source told MLB.com's Mark Feinsand on Sunday. The team has not confirmed the deal, which The Athletic's Ken Rosenthal reports is for three years. The Rangers made their first major move of the offseason, agreeing to a deal with free agent left-hander Shota Imanaga , a source told MLB.com's Mark Feinsand on Sunday. The team has not confirmed the deal, which The Athletic's Ken Rosenthal reports is for three years. • MLB Shop: Cyber Monday Starts Now, Up to 60% Off Savings Imanaga’s time in MLB has been a bit of a roller coaster after he signed a complex contract to join the Cubs ahead of the 2024 season. After starring for Nippon Professional Baseball’s Yokohama DeNA BayStars, Imanaga took MLB by storm as a rookie. Signings & Trades • Latest free-agent and trade…",
+    "url": "https://www.mlb.com/rangers/news/shota-imanaga-rangers-contract",
+    "published": "2026-11-29T14:52:41+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: Texas Rangers (MLB.com)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "Rangers News",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9093
+  }
+}
