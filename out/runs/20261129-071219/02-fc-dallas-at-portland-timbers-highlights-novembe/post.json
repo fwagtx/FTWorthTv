@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=DHRKdbdkmx4",
+  "scheduled_at": "2026-11-29T13:37:19.694836+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "FC Dallas at Portland Timbers Highlights",
+    "caption": "WATCH: FC Dallas at Portland Timbers Highlights\n\nFC Dallas Advances to Western Conference Semifinals With 5-3 Shootout Win Over Portland\n\nVideo: FC Dallas on YouTube",
+    "first_comment": "Source: FC Dallas on YouTube https://www.youtube.com/watch?v=DHRKdbdkmx4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9565d5c4e4af2d4c",
+    "source": "FC Dallas",
+    "source_kind": "video",
+    "title": "FC Dallas at Portland Timbers Highlights | November 28, 2026",
+    "summary": "FC Dallas Advances to Western Conference Semifinals With 5-3 Shootout Win Over Portland",
+    "url": "https://www.youtube.com/watch?v=DHRKdbdkmx4",
+    "published": "2026-11-29T07:00:19+00:00",
+    "category_hint": "sports",
+    "image_url": "https://i1.ytimg.com/vi/DHRKdbdkmx4/hqdefault.jpg",
+    "image_credit": "Video: FC Dallas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "video_id": "DHRKdbdkmx4",
+      "channel": "FC Dallas",
+      "handle": "@FCDallas",
+      "views": 155,
+      "feed_title": "FC Dallas",
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.2741
+  }
+}
