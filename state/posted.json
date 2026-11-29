@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 5
+    "2026-11-29": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -118,10 +118,10 @@
       "weather": 2
     },
     "2026-11-29": {
-      "crime": 1,
+      "crime": 2,
       "other": 1,
       "sports": 2,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -188,7 +188,7 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 3,
+      "rss": 5,
       "video": 1
     }
   },
@@ -247,7 +247,7 @@
       "texas": 3
     },
     "2026-11-29": {
-      "dfw": 3,
+      "dfw": 5,
       "local": 2
     }
   },
@@ -291,6 +291,11 @@
       "at": "2026-11-28T03:43:12.749885+00:00",
       "reason": "daily cap for sports reached",
       "title": "Baylor football expected to hire UTSA head coach"
+    },
+    "768235ba0a792537": {
+      "at": "2026-11-29T14:44:41.079903+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Teenage boy found shot, killed in Arlington"
     },
     "78bac2239965db74": {
       "at": "2026-11-28T03:13:14.433748+00:00",
@@ -349,7 +354,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T08:20:00-06:00",
+  "last_post_at": "2026-11-29T09:14:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1675,6 +1680,19 @@
       "title": "Fort Worth ISD to serve free meals over Thanksgiving Break",
       "url": "https://www.youtube.com/watch?v=V4y-sexmRfI"
     },
+    "98d132542d6cd8a1": {
+      "at": "2026-11-29T08:49:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446471550",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2718620518652399060",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas weather: 40 to 60 mph wind gusts before midweek warmup and widespread storms",
+      "url": "https://www.fox4news.com/weather/dallas-weather-40-60-mph-wind-gusts-before-midweek-warmup-widespread-storms"
+    },
     "99c8950734b9734c": {
       "at": "2026-11-22T08:10:00-06:00",
       "category": "crime",
@@ -2427,6 +2445,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Tina BRANUM",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "f9a5844c1fc9a565": {
+      "at": "2026-11-29T09:14:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446471651",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2146335660709790320",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "6 arrested after shooting, chase ends in Dallas, Mesquite police say",
+      "url": "https://www.wfaa.com/article/news/crime/6-arrested-after-shooting-chase-ends-in-dallas-mesquite-police-say/287-ae2d481c-28fe-4c9c-9b6d-16423cac338a"
     },
     "faa0fc0c17804213": {
       "at": "2026-11-23T19:25:00-06:00",
@@ -3620,7 +3651,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 181,
+  "total_posts": 183,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T12:14:18.092267+00:00",
@@ -3636,11 +3667,6 @@
       "at": "2026-11-29T03:42:37.725901+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas holiday lights: Where can you find the best displays?"
-    },
-    "1f02639686f33481": {
-      "at": "2026-11-28T14:15:27.720617+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Goo Goo Dolls Fans Slam NBC Over Thanksgiving Halftime Show Snub: ‘Badly Handled’"
     },
     "23d3e3b58e35d3b0": {
       "at": "2026-11-29T12:45:26.599008+00:00",
@@ -3738,7 +3764,7 @@
       "title": "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador"
     },
     "fe658b08aaf2903f": {
-      "at": "2026-11-29T12:14:18.092245+00:00",
+      "at": "2026-11-29T14:44:41.080580+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "St. Louis Blues take on Dallas Stars, looking to extend home win streak"
     }
