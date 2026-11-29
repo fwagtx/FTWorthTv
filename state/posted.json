@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 10
+    "2026-11-29": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -121,7 +121,7 @@
       "breaking": 1,
       "crime": 2,
       "other": 1,
-      "sports": 3,
+      "sports": 4,
       "traffic": 1,
       "weather": 2
     }
@@ -190,7 +190,7 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -249,7 +249,7 @@
       "texas": 3
     },
     "2026-11-29": {
-      "dfw": 7,
+      "dfw": 8,
       "local": 3
     }
   },
@@ -299,6 +299,11 @@
       "reason": "daily cap for weather reached",
       "title": "Chilly, windy Sunday in store for North Texas"
     },
+    "75ad0d1de191f8f9": {
+      "at": "2026-11-29T16:45:12.369213+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say"
+    },
     "768235ba0a792537": {
       "at": "2026-11-29T14:44:41.079903+00:00",
       "reason": "daily cap for crime reached",
@@ -334,6 +339,11 @@
       "reason": "daily cap for sports reached",
       "title": "Bronson Reed dies at 38: WWE superstar passes unexpectedly due to medical complications"
     },
+    "b36f74a1ac98cf92": {
+      "at": "2026-11-29T16:45:12.369217+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth Narcotics Unit officer arrested on drug possession charge in Parker County"
+    },
     "b75649577543b7d8": {
       "at": "2026-11-29T15:15:57.170205+00:00",
       "reason": "daily cap for weather reached",
@@ -343,6 +353,11 @@
       "at": "2026-11-28T04:43:55.080709+00:00",
       "reason": "daily cap for sports reached",
       "title": "'It's just pitiful. It's ridiculous.' | Dallas Cowboys superfans share their frustration and angst"
+    },
+    "ce4a16792892ca83": {
+      "at": "2026-11-29T16:45:12.369219+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
     },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T01:43:52.959448+00:00",
@@ -371,7 +386,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T10:44:00-06:00",
+  "last_post_at": "2026-11-29T11:09:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1585,6 +1600,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Steven Brock",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "8a9e87d51a07658d": {
+      "at": "2026-11-29T11:09:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446582548",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1360091489933769682",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "Texas Rangers (MLB.com)",
+      "title": "OF Luke Raley heading to Rangers on 1-year deal (source)",
+      "url": "https://www.mlb.com/rangers/news/luke-raley-rangers-contract"
     },
     "8b4fd0691d844aec": {
       "at": "2026-11-20T10:14:00-06:00",
@@ -3717,7 +3745,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 186,
+  "total_posts": 187,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",

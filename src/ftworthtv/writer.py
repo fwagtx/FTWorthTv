@@ -651,7 +651,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650) -> 
     if cut_short and parts:
         parts = parts[:-1]                    # the lead limit cut the last sentence: drop it whole, never at "Judge Mark T." (Nov 22)
     merged: list[str] = []
-    parts = [re.sub(r"\s+([,.;:!?])", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p))) for p in parts]   # "the Tennessee Titans , stripping"
+    # "the Tennessee Titans , stripping" closes up; "a .723 OPS" keeps its space (Nov 29, render 370: "a.723 OPS")
+    parts = [re.sub(r"\s+([,.;:!?])(?!\d)", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p))) for p in parts]
     # a dateline after the dek opens the article's own first sentence: FOX 4's "... Tarrant counties. DALLAS - North Texas
     # faces a gloomy, chilly Tuesday ..." (Nov 24)
     parts = [_DATELINE_RE.sub("", p) for p in parts]

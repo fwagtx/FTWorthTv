@@ -1717,3 +1717,13 @@ def test_an_excerpt_and_full_text_running_on_into_a_shop_bullet_start_at_the_ful
     out = _sentences(summary)
     assert out[:2] == [a, b]
     assert not any("MLB Shop" in s or "•" in s for s in out)
+
+
+def test_a_decimal_after_a_space_keeps_its_space():
+    """Nov 29, render 370: MLB.com's "In 2026, Raley had 15 home runs and a .723 OPS in 95 games for the Mariners." came out
+    as "a.723 OPS": the stray-space fix that closes up "the Tennessee Titans , stripping" took the decimal point for a period."""
+    from ftworthtv.writer import _sentences
+    out = _sentences("Texas also agreed to a one-year contract with outfielder Luke Raley , a source told MLB.com's Kennedi Landry. "
+                     "In 2026, Raley had 15 home runs and a .723 OPS in 95 games for the Mariners.")
+    assert out[0].startswith("Texas also agreed to a one-year contract with outfielder Luke Raley, a source")
+    assert out[1] == "In 2026, Raley had 15 home runs and a .723 OPS in 95 games for the Mariners."
