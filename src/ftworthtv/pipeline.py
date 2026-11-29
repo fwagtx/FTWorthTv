@@ -270,6 +270,21 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 twin = state.recent_title_like(story.title, now, hours=18,
                                                match=lambda x, y: same_fatal_incident(x, story.summary or "", y))
                 twin = twin or next((d.story.title for d in drafts if same_fatal_incident(story.title, "", d.story.title)), None)
+            if not twin:
+                # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
+                from .filters import incident_date, same_fatal_incident as _sfi
+                inc_day = incident_date(story.summary or "", (story.published or now).astimezone(settings.tz))
+                for info in (state.data.get("posted", {}) or {}).values():
+                    if not inc_day or not isinstance(info, dict):
+                        break
+                    try:
+                        at = datetime.fromisoformat(info.get("at", ""))
+                    except Exception:
+                        continue
+                    if at.tzinfo and 0 <= (now - at).total_seconds() <= 72 * 3600 and \
+                            _sfi(story.title, story.summary or "", info.get("title", "")) and inc_day <= at.astimezone(settings.tz).date():
+                        twin = info.get("title", "")
+                        break
             if twin:                   # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through

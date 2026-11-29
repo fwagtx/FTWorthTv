@@ -796,3 +796,24 @@ def test_a_tournament_guide_is_a_roundup_and_another_metros_nba_scuffle_is_sport
               summary="Luka Doncic was shoved by a fan after throwing his wristband toward the seats.")
     assert infer_category(s) == "sports"
     assert happened(s.title)
+
+
+def test_a_passed_shopping_day_another_programs_recruit_and_a_dated_incident():
+    """Nov 29, render 362: NBC 5's Small Business Saturday video drafted for Sunday morning; CBS Sports' Longhorns recruiting
+    story; FOX 4's "Memorial grows ..." about the Friday-night Arlington shooting we posted Saturday morning."""
+    import inspect
+    from datetime import datetime, timezone, timedelta
+    from ftworthtv import pipeline
+    from ftworthtv.filters import incident_date, other_program_recruiting, stale_dated_title
+    central = timezone(timedelta(hours=-6))
+    sunday = datetime(2026, 11, 29, 6, 45, tzinfo=central)
+    assert stale_dated_title("North Texas shops hope personal touch wins over shoppers on Small Business Saturday", sunday)
+    saturday = datetime(2026, 11, 28, 9, 0, tzinfo=central)
+    assert not stale_dated_title("North Texas shops gear up for Small Business Saturday", saturday)
+    assert other_program_recruiting("Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum")
+    assert not other_program_recruiting("TCU lands four-star quarterback from Aledo")
+    assert not other_program_recruiting("Cowboys sign veteran linebacker")
+    pub = datetime(2026, 11, 28, 21, 18, tzinfo=central)
+    assert incident_date("Arlington police are investigating a shooting that killed a 15-year-old boy Friday night.", pub).isoformat() == "2026-11-27"
+    assert incident_date("Police are investigating a shooting.", pub) is None
+    assert "incident_date" in inspect.getsource(pipeline)

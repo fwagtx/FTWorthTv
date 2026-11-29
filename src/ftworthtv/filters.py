@@ -1941,6 +1941,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "video" and routine_presser(story.title):
             dropped.append((story, "a team's routine press conference video"))
             continue
+        if story.source_kind == "rss" and other_program_recruiting(story.title):
+            dropped.append((story, "another program's recruiting news"))
+            continue
         if story.source_kind == "rss" and other_metro_team(story.title) and (story.category_hint == "sports" or
                                                                              infer_category(story) == "sports"):
             dropped.append((story, "another metro's team feature"))
@@ -2165,6 +2168,55 @@ _AHEAD_OF_HOLIDAY_RE = re.compile(r"\b(?:ahead of|before|leading up to|in the le
                                   re.I)
 
 
+# Nov 29, render 362: NBC 5's video "North Texas shops hope personal touch wins over shoppers on Small Business Saturday"
+# (uploaded late Saturday) was drafted for Sunday morning: a shopping day that has passed is yesterday's story
+_SHOPPING_DAYS = (("black friday", 1), ("small business saturday", 2), ("cyber monday", 4), ("giving tuesday", 5))
+
+
+def passed_shopping_day(title: str, now_local) -> bool:
+    from datetime import timedelta
+    low = (title or "").lower()
+    for name, offset in _SHOPPING_DAYS:
+        if name in low:
+            thanksgiving = _holiday_date("thanksgiving", now_local.year)
+            if thanksgiving is None:
+                return False
+            day = (thanksgiving + timedelta(days=offset)).date()
+            return now_local.date() > day and (now_local.date() - day).days <= 30
+    return False
+
+
+# Nov 29, render 362: CBS Sports' "Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum"
+# (a Duncanville native at a Florida prep school): another program's recruiting news is that program's beat
+_RECRUIT_RE = re.compile(r"\b(?:lands?|landed|commits?|committed|commitment|pledges?|pledged|flips?|flipped|signs?|signed)\b.{0,60}?"
+                         r"\b(?:prospect|recruit|five-star|four-star|5-star|4-star|class of 20\d\d)\b|"
+                         r"\b(?:prospect|recruit|five-star|four-star)\b.{0,50}?\b(?:commits?|committed|pledges?|flips?)\b", re.I)
+_LOCAL_PROGRAMS_RE = re.compile(r"\b(?:tcu|horned frogs|smu|mustangs|north texas|mean green|unt|uta|ut arlington|texas wesleyan|tarleton)\b", re.I)
+
+
+def other_program_recruiting(title: str) -> bool:
+    return bool(_RECRUIT_RE.search(title or "")) and not _LOCAL_PROGRAMS_RE.search(title or "")
+
+
+# Nov 29, render 362: FOX 4's "Memorial grows as Arlington police work to find out who killed 15-year-old in shooting" (its
+# lead: "a shooting that killed a 15-year-old boy Friday night") drafted a day after the Friday-night shooting went out: the
+# weekday a story gives its incident dates it, and an incident dated before our post on it is the one we posted
+_WEEKDAY_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", re.I)
+
+
+def incident_date(text: str, published_local):
+    """The date of the weekday a story's lead names, counted back from its publication (None when it names none)."""
+    from datetime import timedelta
+    m = _WEEKDAY_RE.search(text or "")
+    if not m or published_local is None:
+        return None
+    days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    want, d = days.index(m.group(1).lower()), published_local.date()
+    while d.weekday() != want:
+        d -= timedelta(days=1)
+    return d
+
+
 def stale_dated_title(title: str, now_local) -> bool:
     """'Fort Worth forecast for Tuesday, November 17' on a Thursday is not news; a title dated before today is dropped.
     So is a headline set "ahead of" a holiday that has come: Nov 26, render 265, "Dallas food pantry sees increased need ahead
@@ -2176,6 +2228,8 @@ def stale_dated_title(title: str, now_local) -> bool:
         when = today.replace(month=1, day=1) if name.startswith("new year") and today.month == 1 else _holiday_date(name, today.year)
         if when is not None and today >= (when.date() if hasattr(when, "date") and callable(when.date) else when):
             return True
+    if passed_shopping_day(title, now_local):
+        return True
     m = _DATED_TITLE.search(title or "")
     if not m:
         return False

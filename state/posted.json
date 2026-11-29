@@ -2691,6 +2691,11 @@
       "at": "2026-11-20T19:15:08.920313+00:00",
       "reason": "the only image is the TechFW logo; a logo card reads like an ad, and the item is minor"
     },
+    "0f6fc1e29a36d034": {
+      "at": "2026-11-29T12:45:26.597729+00:00",
+      "reason": "the Friday-night Arlington shooting posted Saturday at 6:30 am, again with no new development (no arrest or name); a second text card would ",
+      "title": "Memorial grows as Arlington police work to find out who killed 15-year-old in shooting"
+    },
     "105f02d270fcd412": {
       "at": "2026-11-25T21:15:15.509905+00:00",
       "reason": "CBS News Texas's SpaceX FCC satellite approval: drafted with the SpaceX hangar at Kennedy Space Center, Florida (refused yesterday for anoth",
@@ -2819,6 +2824,11 @@
       "at": "2026-11-25T15:47:08.310204+00:00",
       "reason": "Business Press's Sandra Brown musical story: no picture of the author or the production (the search for her found none; the library offered ",
       "title": "SANDRA BROWN’S NOVEL RAINWATERIN DEVELOPMENT AS NEW STAGEMUSICAL"
+    },
+    "375a727d318c3b0c": {
+      "at": "2026-11-29T12:45:26.597751+00:00",
+      "reason": "the Longhorns' basketball recruiting news, another program's beat and not Fort Worth news (now an other_program_recruiting rule)",
+      "title": "Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum under Sean Miller"
     },
     "3761357513ce7271": {
       "at": "2026-11-23T15:28:46.350691+00:00",
@@ -3415,6 +3425,11 @@
       "reason": "the same Chris Bosh mansion fire WFAA's 10:18 am post covered (now a same_incident possessive rule)",
       "title": "Chris Bosh's Texas home burns in massive fire"
     },
+    "cc8450be858adb46": {
+      "at": "2026-11-29T12:45:26.597747+00:00",
+      "reason": "NBC 5's Small Business Saturday video for Sunday morning: the shopping day has passed, and 'North Texas shops' is not clearly Fort Worth (no",
+      "title": "North Texas shops hope personal touch wins over shoppers on Small Business Saturday"
+    },
     "ccb3de752389d80d": {
       "at": "2026-11-22T15:20:35.831806+00:00",
       "reason": "a stats explainer, not news (rule added)"
@@ -3587,6 +3602,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Goo Goo Dolls Fans Slam NBC Over Thanksgiving Halftime Show Snub: ‘Badly Handled’"
     },
+    "23d3e3b58e35d3b0": {
+      "at": "2026-11-29T12:45:26.599008+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "2026 Big Ten Championship Game: Indiana to face UCLA with College Football Playoff bid at stake"
+    },
     "327d6d77c1246e5a": {
       "at": "2026-11-28T13:15:51.197614+00:00",
       "reason": "no picture of the subject that we may use",
@@ -3618,7 +3638,7 @@
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
     "99f9040d0f585837": {
-      "at": "2026-11-29T02:43:25.367310+00:00",
+      "at": "2026-11-29T12:45:26.599017+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vietnam War veteran's long-lost Medal of Honor returned to son in Arlington ceremony"
     },
