@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T12:38:04.812374+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-061304/02-robertson-and-rantanen-each-score-twice-as-the-s/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-061304/02-robertson-and-rantanen-each-score-twice-as-the-s/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Robertson and Rantanen each score twice as the Stars beat the Mammoth 7-4",
+    "caption": "Jason Robertson had two goals and matched a season high with four points and Mikko Rantanen added two goals as the Dallas Stars beat the Utah Mammoth 7-4.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/robertson-and-rantanen-each-score-twice-as-the-stars-beat-the-mammoth-7-4/616-8454855f-4f5f-4a2c-af6b-d7d6c12aaf67\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d4a787fe901f0eac",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Robertson and Rantanen each score twice as the Stars beat the Mammoth 7-4",
+    "summary": "Jason Robertson had two goals and matched a season high with four points and Mikko Rantanen added two goals as the Dallas Stars beat the Utah Mammoth 7-4. Miro...",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/robertson-and-rantanen-each-score-twice-as-the-stars-beat-the-mammoth-7-4/616-8454855f-4f5f-4a2c-af6b-d7d6c12aaf67",
+    "published": "2026-11-29T05:02:23+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/018ba0f7-c217-4c25-b526-19eed0df0615/20261129T041510/018ba0f7-c217-4c25-b526-19eed0df0615_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4742
+  }
+}
