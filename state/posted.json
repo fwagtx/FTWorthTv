@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 4
+    "2026-11-29": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -119,6 +119,7 @@
     },
     "2026-11-29": {
       "crime": 1,
+      "other": 1,
       "sports": 2,
       "weather": 1
     }
@@ -187,7 +188,8 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 3
+      "rss": 3,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -245,7 +247,7 @@
       "texas": 3
     },
     "2026-11-29": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 2
     }
   },
@@ -347,7 +349,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T07:34:00-06:00",
+  "last_post_at": "2026-11-29T08:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2015,6 +2017,19 @@
       "title": "Smooth start to Thanksgiving travel in DFW as gas prices continue to fall, short airport lines",
       "url": "https://www.fox4news.com/news/smooth-start-thanksgiving-travel-dfw-gas-prices-continue-fall-short-airport-lines"
     },
+    "c70124efc5ad60ff": {
+      "at": "2026-11-29T08:20:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "446442284",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6766202283174479232",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony",
+      "url": "https://www.youtube.com/watch?v=G_CBVJV2olg"
+    },
     "c72b466f5037ee45": {
       "at": "2026-11-23T17:25:00-06:00",
       "category": "politics",
@@ -3605,7 +3620,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 180,
+  "total_posts": 181,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T12:14:18.092267+00:00",
@@ -3716,11 +3731,6 @@
       "at": "2026-11-28T17:16:02.982239+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 9 Texas Tech beats TCU 48-27 to secure spot against No. 2 Utah in Big 12 title game"
-    },
-    "fc95fa9bb31fb619": {
-      "at": "2026-11-28T13:47:01.906833+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "2026 SEC Championship Game: Texas gets one last shot at Georgia in contest's final edition"
     },
     "fd3c965a2c1c23bf": {
       "at": "2026-11-28T18:44:48.250068+00:00",

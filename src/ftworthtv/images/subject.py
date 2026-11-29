@@ -553,7 +553,7 @@ WEATHER_TOPICS = (
     # only an alert's wording makes a wind day; an ordinary breezy forecast keeps its sky
     # Nov 29, render 364: CBS News Texas's "Chilly, windy Sunday in store for North Texas" (a wind advisory, gusts to 45 mph)
     # drew the calm blue-sky skyline: "windy" in the headline or the short forecast is a wind day ("breezy" is not)
-    (("wind advisory", "high wind", "wind warning", "blowing dust", "windy", "blustery"), []),
+    (("wind advisory", "high wind", "wind warning", "blowing dust", "windy", "blustery", "wind gusts", "mph wind"), []),
     (("partly cloudy", "partly sunny", "mostly sunny"), ["sunshine", "skyline"]),
     # Nov 22: "mostly cloudy, high near 61" drew a blue-sky skyline; the gray courthouse photo was filed under sunshine
     # Nov 26: the library's skylines are blue-sky pictures, so a gray day out of the clouds photos' season gets a text card
@@ -577,10 +577,14 @@ def weather_topics(text: str) -> list[str]:
     """Library topics for a forecast or weather story, by the conditions it describes: a sunny 65-degree day is shown
     with a bright skyline, never with a supercell."""
     low = (text or "").lower()
+    # Nov 29, render 365: FOX 4's "Dallas weather: 40 to 60 mph wind gusts before midweek warmup and widespread storms" drew a
+    # May 2019 supercell: today's weather is the one the headline names first, not Thursday's storms at its end
+    best, best_at = None, None
     for words, topics in WEATHER_TOPICS:
-        if any(w in low for w in words):
-            return topics
-    return ["skyline", "downtown"]
+        hits = [low.find(w) for w in words if w in low]
+        if hits and (best_at is None or min(hits) < best_at):
+            best, best_at = topics, min(hits)
+    return best if best is not None else ["skyline", "downtown"]
 
 
 VENUE_WORDS = ("arena", "stadium", "field", "center", "centre", "hall", "theater", "theatre", "coliseum", "ballpark", "speedway",

@@ -193,3 +193,12 @@ def test_a_students_profile_gets_no_school_bus_and_no_skyline():
     assert topics_for(f"{t} {body}", "community", "local", title=t) == []
     district = "Fort Worth ISD board votes to close 18 schools"
     assert "school-bus" in topics_for(f"{district}. Enrollment has fallen for years.", "community", "local", title=district)
+
+
+def test_the_weather_a_headline_names_first_picks_the_picture():
+    """Nov 29, render 365: FOX 4's "Dallas weather: 40 to 60 mph wind gusts before midweek warmup and widespread storms" drew a
+    May 2019 supercell for a windy Sunday."""
+    from ftworthtv.images.subject import weather_topics
+    assert weather_topics("dallas weather: 40 to 60 mph wind gusts before midweek warmup and widespread storms") == []
+    assert weather_topics("severe storms bring high winds to north texas") == ["storm"]
+    assert weather_topics("ice storm warning for tarrant county")[0] == "ice"
