@@ -245,6 +245,11 @@
       "reason": "daily cap for sports reached",
       "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
     },
+    "1bd4e4a16334863a": {
+      "at": "2026-11-29T03:42:37.725081+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Tyre leads North Texas to 23-8 win over UAB for spot in American Conference title game"
+    },
     "1f02639686f33481": {
       "at": "2026-11-27T23:43:52.965830+00:00",
       "reason": "daily cap for sports reached",
@@ -294,11 +299,6 @@
       "at": "2026-11-29T00:44:31.892620+00:00",
       "reason": "daily cap for sports reached",
       "title": "Aggies fall short on the football field, but Texas A&M Police Department was on its game"
-    },
-    "98e319a85ca8e297": {
-      "at": "2026-11-27T03:13:39.720509+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Northbound I-35 closed in Denton due to 'hazard' damaging tires, police say"
     },
     "9be01a9003295ad0": {
       "at": "2026-11-28T17:46:42.812993+00:00",
@@ -3533,7 +3533,7 @@
       "title": "Broadway Gets Speed-Dating-Style Tribute At Macy’s Thanksgiving Day Parade"
     },
     "1c3b6abec3c29235": {
-      "at": "2026-11-29T01:12:51.728591+00:00",
+      "at": "2026-11-29T03:42:37.725901+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas holiday lights: Where can you find the best displays?"
     },
