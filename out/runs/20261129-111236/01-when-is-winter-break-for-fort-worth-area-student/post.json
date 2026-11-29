@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-111236/01-when-is-winter-break-for-fort-worth-area-student/post.jpg",
+    "credit": "Photo: Elvis Martinez-Cartagena | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-111236/01-when-is-winter-break-for-fort-worth-area-student/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "When is winter break for Fort Worth-area students? Here are the dates",
+    "caption": "Thanksgiving break just ended, but more time off is just around the corner for Fort Worth-area students. Students in most Fort Worth-area traditional public schools and charters will be out for Christmas break at least two weeks.\n\nBut when they go back depends on where they’re enrolled.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Burleson, TX"
+  },
+  "story": {
+    "id": "0c7c2449489e5e0f",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "When is winter break for Fort Worth-area students? Here are the dates",
+    "summary": "Thanksgiving break just ended, but more time off is just around the corner for Fort Worth-area students. Thanksgiving break just ended, but more time off is just around the corner for Fort Worth-area students. Students in most Fort Worth-area traditional public schools and charters will be out for Christmas break at least two weeks. But when they go back depends on where they’re enrolled. Here’s when school districts and charters are off for the holidays: Dec. 18-Jan. 4 : Trinity Basin Preparatory , Richard Milburn Academy Dec. 18-Jan. 5 : Everman ISD , Fort Worth STEAM Academy Dec. 18-Jan. 6 : International Leadersh i p of Texas , White Settlement ISD Dec. 21-Jan. 1 : Lake Worth ISD , Newman Academy Dec. 21-Jan. 4 : BASIS Benbrook , Burleson ISD , Eagle Mountain-Saginaw ISD , Fort Worth ISD , Harmony Public Schools , Hurst-Euless-Bedford ISD , Texans Can Academy , Uplift Education…",
+    "url": "https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/",
+    "published": "2026-11-29T17:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/3R6A9541-2-300x195.jpg",
+    "image_credit": "Photo: Elvis Martinez-Cartagena | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Peter Youssef, right, makes a video of the GM Financial Parade of Lights on Nov. 22, 2026, in downtown Fort Worth. (Elvis Martinez-Cartagena | Fort Worth Report)",
+      "page_credit": "Elvis Martinez-Cartagena | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 11,
+    "score": 2.182
+  }
+}

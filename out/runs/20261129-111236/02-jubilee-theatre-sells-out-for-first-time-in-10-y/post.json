@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T17:37:36.274169+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-111236/02-jubilee-theatre-sells-out-for-first-time-in-10-y/post.jpg",
+    "credit": "Photo: David Moreno | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/11/29/jubilee-theatre-sells-out-for-first-time-in-10-years-with-christmas-musical/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-111236/02-jubilee-theatre-sells-out-for-first-time-in-10-y/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Jubilee Theatre sells out for first time in 10 years with Christmas musical",
+    "caption": "All seats will be filled for 21 performances of “If Scrooge Was A Brother,” set in Fort Worth’s historic Butler Place. Fort Worth’s Jubilee Theatre is celebrating “a blessing” as the downtown performing arts venue completely sells out a production for the first time in more than 10 years.\n\nThe holiday show — the last large production of the 45th season — opened on Nov. 27 and runs through Dec. 20.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/29/jubilee-theatre-sells-out-for-first-time-in-10-years-with-christmas-musical/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f5811767b01325e7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Jubilee Theatre sells out for first time in 10 years with Christmas musical",
+    "summary": "All seats will be filled for 21 performances of “If Scrooge Was A Brother,” set in Fort Worth’s historic Butler Place. Fort Worth’s Jubilee Theatre is celebrating “a blessing” as the downtown performing arts venue completely sells out a production for the first time in more than 10 years. The black box theater’s 146 seats will be filled for 21 performances of “If Scrooge Was A Brother,” a fresh spin on Charles Dickens’ “A Christmas Carol.” The holiday show — the last large production of the 45th season — opened on Nov. 27 and runs through Dec. 20. “It’s been a time for our staff to enjoy this win while it is here, and for us to plan through how we replicate this in the future,” executive artistic director D. Wambui Richardson said. Founded in 1981, Jubilee is known for producing musicals, original works and plays focused on Black stories. The theater’s summer 2015 production of “The…",
+    "url": "https://fortworthreport.org/2026/11/29/jubilee-theatre-sells-out-for-first-time-in-10-years-with-christmas-musical/",
+    "published": "2026-11-29T17:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/Jubilee_Christmas-300x200.jpg",
+    "image_credit": "Photo: David Moreno | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Jubilee Theatre’s marquee lights up to let people know about its production of “If Scrooge Was A Brother.” The black box theater is at 506 Main St. in downtown Fort Worth. (David Moreno | Fort Worth Report)",
+      "page_credit": "David Moreno | Fort Worth Report"
+    },
+    "category": "culture",
+    "relevance": 1,
+    "score": 1.1859
+  }
+}
