@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-184250/01-women-s-feast-week-guide-silva-leads-tcu-to-10-0/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-184250/01-women-s-feast-week-guide-silva-leads-tcu-to-10-0/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Women's Feast Week guide: Silva leads TCU to 10-0 start",
+    "caption": "LSU, TCU and Kentucky won to kick off Saturday's Feast Week action.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/womens-college-basketball/story/_/id/50513465/2026-womens-feast-week-thanksgiving-tournament-schedule\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d5a5d997113c92de",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "Women's Feast Week guide: Silva leads TCU to 10-0 start",
+    "summary": "LSU, TCU and Kentucky won to kick off Saturday's Feast Week action.",
+    "url": "https://www.espn.com/womens-college-basketball/story/_/id/50513465/2026-womens-feast-week-thanksgiving-tournament-schedule",
+    "published": "2026-11-28T22:47:17+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5253
+  }
+}
