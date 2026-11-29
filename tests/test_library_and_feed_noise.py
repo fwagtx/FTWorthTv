@@ -21,7 +21,9 @@ def test_library_topics_put_the_subject_first():
     recall = "Texas pharmacy recalls medications nationwide. Tomball-based Greenwich Rx is recalling certain medications."
     assert not {"skyline", "downtown", "capitol"} & set(topics_for(recall, "other", "texas", title="Texas pharmacy recalls medications nationwide"))
     # a Houston story never gets the Fort Worth skyline by default
-    assert "houston-skyline" in topics_for("Houston council votes on new budget", "politics", "texas")[:3]
+    # Nov 29, render 381: a city outside the metroplex is never the picture on this page (another city's government is not
+    # news here either), so a Houston council story gets no Houston skyline
+    assert "houston-skyline" not in topics_for("Houston council votes on new budget", "politics", "texas")
     assert topics_for("Something happened", "other", "local")[0] == "skyline"
     # a Dallas City Hall story must not get Fort Worth City Hall or the Fort Worth skyline
     t = topics_for("Voters will decide Dallas City Hall's future in May", "politics", "dfw")
