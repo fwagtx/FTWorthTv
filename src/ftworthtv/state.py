@@ -92,6 +92,21 @@ class State:
         by_scope = self.data.get("daily_by_scope", {}).get(day, {})
         return int(by_scope.get("dfw", 0)) + int(by_scope.get("texas", 0)) + int(by_scope.get("national", 0))
 
+    def local_posts_on_by_category(self, day: str, category: str, tz, exclude_kinds: tuple[str, ...] = ()) -> int:
+        """Posts on `day` (a local date) in `category` whose story was Fort Worth / Tarrant County news."""
+        n = 0
+        for info in (self.data.get("posted", {}) or {}).values():
+            if not isinstance(info, dict) or info.get("category") != category or info.get("scope", "local") != "local" \
+                    or info.get("kind") in exclude_kinds:
+                continue
+            try:
+                at = datetime.fromisoformat(info.get("at", ""))
+            except Exception:
+                continue
+            if at.tzinfo is not None and at.astimezone(tz).date().isoformat() == day:
+                n += 1
+        return n
+
     def posts_on_scope(self, day: str, scope: str) -> int:
         return int(self.data.get("daily_by_scope", {}).get(day, {}).get(scope, 0))
 

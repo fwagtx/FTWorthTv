@@ -146,10 +146,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         caps = (settings.brand.get("content_mix", {}) or {}).get("caps_per_day", {}) or {}
         cat = story.category or "other"
         if cat in caps and story.source_kind not in ("wanted", "submission"):
-            used = state.posts_on_by_category(day, cat)
-            if cat == "crime":
-                used -= state.posts_on_kind(day, "wanted")       # the morning's bulletins must not silence the day's crime news
-            if used >= int(caps[cat]):
+            if cap_used(state, day, cat, story, settings.tz) >= int(caps[cat]):
                 return f"daily cap for {cat} reached"
         if story.extra.get("scope") in ("texas", "national") and story.source_kind == "rss" and _source_posts_on(state, story.source, day) >= 1:
             return "this statewide outlet already had its post today"
@@ -225,10 +222,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         def cap_reached(c: str) -> bool:
             if c not in caps or story.is_urgent or story.source_kind in ("wanted", "submission"):
                 return False            # bulletins have their own daily cap (wanted.max_per_day), viewer clips theirs
-            used_today = state.posts_on_by_category(day, c) + sum(1 for d in drafts if (d.copy.category or "other") == c)
-            if c == "crime":                                                          # the morning's bulletins must not silence the day's crime news
-                used_today -= state.posts_on_kind(day, "wanted") + sum(1 for d in drafts if d.story.source_kind == "wanted")
-            return used_today >= int(caps[c])
+            return cap_used(state, day, c, story, settings.tz, drafts) >= int(caps[c])
 
         if cap_reached(cat):
             report.skipped.append((story, f"daily cap for {cat} reached"))
@@ -622,6 +616,22 @@ def _national_result(title: str) -> bool:
     from .images.subject import happened
     head = re.split(r"\b(?:after|as|when|while|following|before)\b", title or "", maxsplit=1, flags=re.I)[0]
     return happened(head)     # Nov 23: "Taylor Swift Shares the Sweetest Moment With Her Niece After Travis Kelce Scores ..." is gossip
+
+
+def cap_used(state: State, day: str, cat: str, story: Story, tz, drafts=()) -> int:
+    """The posts that count against `cat`'s daily cap for this story. The morning's wanted bulletins never count against the
+    day's crime news, and a Fort Worth / Tarrant County crime story counts only the day's local crime posts (Nov 29, render 372:
+    "6 arrested after shooting, chase ends in Dallas, Mesquite police say" filled the second crime slot at 9:14 am, and three
+    outlets' "Fort Worth narcotics officer arrested ..." waited all afternoon behind it). DFW-wide crime still counts them all."""
+    def in_run(d) -> bool:
+        return (d.copy.category or "other") == cat
+    if cat == "crime" and story.extra.get("scope", "local") == "local":
+        return state.local_posts_on_by_category(day, cat, tz, exclude_kinds=("wanted",)) + \
+            sum(1 for d in drafts if in_run(d) and d.story.extra.get("scope", "local") == "local" and d.story.source_kind != "wanted")
+    used = state.posts_on_by_category(day, cat) + sum(1 for d in drafts if in_run(d))
+    if cat == "crime":
+        used -= state.posts_on_kind(day, "wanted") + sum(1 for d in drafts if d.story.source_kind == "wanted")
+    return used
 
 
 def _source_posts_on(state, source: str, day: str) -> int:

@@ -1752,3 +1752,28 @@ def test_a_headline_that_promises_the_dates_gets_them_in_the_caption(settings, n
     assert "Dec. 21–Jan. 4: BASIS Benbrook, Burleson ISD, Fort Worth ISD" in cap[-2]
     assert cap[-1] == "The full list is in the Fort Worth Report story linked in the comments."
     assert promised_list("Fort Worth ISD board meets Dec. 4: what to know", "Dec. 4 : budget vote") == ([], False)   # no list promised
+
+
+def test_a_fort_worth_crime_story_is_not_held_by_a_cap_regional_crime_filled(tmp_path):
+    """Nov 29, render 372: "6 arrested after shooting, chase ends in Dallas, Mesquite police say" filled the second crime slot at
+    9:14 am, and three outlets' "Fort Worth narcotics officer arrested ..." waited all afternoon behind it."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import cap_used
+    from ftworthtv.state import State
+    tz = ZoneInfo("America/Chicago")
+    st = State(tmp_path / "s.json")
+    st.data["posted"] = {
+        "a": {"at": "2026-11-29T06:19:00-06:00", "category": "crime", "scope": "local", "kind": "rss", "title": "Tarrant County resident arrested"},
+        "b": {"at": "2026-11-29T09:14:00-06:00", "category": "crime", "scope": "dfw", "kind": "rss", "title": "6 arrested after chase ends in Dallas"},
+        "c": {"at": "2026-11-28T21:00:00-06:00", "category": "crime", "scope": "local", "kind": "rss", "title": "yesterday's"},
+        "w": {"at": "2026-11-29T07:00:00-06:00", "category": "crime", "scope": "local", "kind": "wanted", "title": "WANTED: someone"},
+    }
+    st.data["daily_by_category"] = {"2026-11-29": {"crime": 3}}
+    st.data["daily_by_kind"] = {"2026-11-29": {"wanted": 1, "rss": 2}}
+    local = Story(id="l", source="WFAA", source_kind="rss", title="Fort Worth narcotics officer arrested", summary="", url="https://x/l",
+                  category="crime", extra={"scope": "local"})
+    regional = Story(id="r", source="WFAA", source_kind="rss", title="Dallas police chase", summary="", url="https://x/r",
+                     category="crime", extra={"scope": "dfw"})
+    assert cap_used(st, "2026-11-29", "crime", local, tz) == 1          # only the Tarrant County arrest counts
+    assert cap_used(st, "2026-11-29", "crime", regional, tz) == 2       # every crime post but the bulletin
