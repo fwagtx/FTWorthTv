@@ -316,11 +316,6 @@
       "reason": "daily cap for sports reached",
       "title": "TCU Finishes Third at Players Era after 88-69 Win over Baylor"
     },
-    "f135d3a75d5532ba": {
-      "at": "2026-11-27T04:14:03.691773+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Suspected screws cause trouble on I-35E in Denton, police say"
-    },
     "f250641d8151a2db": {
       "at": "2026-11-27T23:43:52.965809+00:00",
       "reason": "daily cap for sports reached",
@@ -3526,6 +3521,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "WWE Star Bronson Reed Dies at 38"
     },
+    "0b5e152fe90a84e0": {
+      "at": "2026-11-29T04:43:34.132729+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Mike Love, Beach Boys Singer & ‘Good Vibrations’ Co-Writer, Dies at 85"
+    },
     "19a0b20bd408dc87": {
       "at": "2026-11-29T04:13:12.882100+00:00",
       "reason": "no picture of the subject that we may use",
@@ -3551,23 +3551,18 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Rosenthal prepares to join Railroad Commission after election win"
     },
-    "4a26b3b0d504932c": {
-      "at": "2026-11-28T04:13:43.722986+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Reata opened its kitchen to a new crew for a Sunday night service"
-    },
     "70d6f6ade7a8423f": {
       "at": "2026-11-29T03:13:14.567346+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’"
     },
     "78de14c0b16e6761": {
-      "at": "2026-11-29T02:13:41.010560+00:00",
+      "at": "2026-11-29T04:43:34.132751+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-29T02:13:41.010544+00:00",
+      "at": "2026-11-29T04:43:34.132744+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
@@ -3587,7 +3582,7 @@
       "title": "First look at Austin thrill ride's safety measures after deadly Florida accident"
     },
     "bcdfe07cddb76e0e": {
-      "at": "2026-11-29T02:13:41.010553+00:00",
+      "at": "2026-11-29T04:43:34.132747+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
     },
@@ -3596,8 +3591,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Musume restaurant reopens nearly 3 years after downtown Fort Worth explosion"
     },
+    "e6b7675e67036933": {
+      "at": "2026-11-29T04:43:34.132739+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Mike Love, Beach Boys Co-Founder, Dies at 85"
+    },
+    "ea01e009c53959fa": {
+      "at": "2026-11-29T04:43:34.132754+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Mike Love, Beach Boys Co-Founder and Mainstay for More Than Six Decades, Dies at 85"
+    },
     "ef12d5f31143a94f": {
-      "at": "2026-11-29T02:13:41.010558+00:00",
+      "at": "2026-11-29T04:43:34.132749+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Think small: North Texas businesses gear up for Small Business Saturday"
     },
