@@ -430,7 +430,9 @@ _ABBREVIATIONS = {"rep", "sen", "gov", "lt", "jr", "sr", "mr", "mrs", "ms", "dr"
 def _split_sentences(text: str) -> list[str]:
     """Sentence split that survives 'Rep. Eddie Morales Jr.', 'Lt. Gov.-elect', 'U.S.' and quotes after the period."""
     out, start = [], 0
-    for m in re.finditer(r"[.!?][\"”’)]*(?=\s+[A-Z0-9\"“(])", text):
+    # a bullet after a period starts the page's next item (Nov 29, render 368: MLB.com's "... according to a report from The
+    # Athletic. • MLB Shop: Cyber Monday Starts Now ...")
+    for m in re.finditer(r"[.!?][\"”’)]*(?=\s+[A-Z0-9\"“(•])", text):
         before = text[start:m.start()]
         last = re.findall(r"[A-Za-z.]+$", before)
         tok = (last[0] if last else "").lower().strip(".")
@@ -557,7 +559,9 @@ def _story_start(text: str, limit: int = 220) -> str:
         if len(parts[j]) > limit:                     # full one is too long to post, the teaser stands in for it, in its place
             parts[j] = parts[0]
         return " ".join(parts[1:])
-    if all(k + j < len(parts) and norm[k + j] == norm[k] for k in range(1, j)):
+    # the full text's copy of a sentence can run on into the page's next item (Nov 29, render 368: MLB.com's excerpt and full
+    # text of the Imanaga signing; the caption opened on its second sentence, "The team has not confirmed the deal, ...")
+    if all(k + j < len(parts) and (norm[k + j] == norm[k] or norm[k + j].startswith(norm[k] + " ")) for k in range(1, j)):
         return " ".join(parts[j:])
     return " ".join(parts[1:])
 
@@ -655,6 +659,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650) -> 
     parts = [_CONGRATS_RE.sub(lambda m: f"{m.group(1)} {m.group(2)} ", p) for p in parts]
     parts = [re.sub(r"(\w)s ' (?=\S)", r"\1s' ", p) for p in parts]          # ESPN's "the Dallas Cowboys ' 51-30 win" (Nov 24)
     parts = [p for p in parts if not _SCRIPT_RE.search(p)]          # an ad script is not a sentence
+    parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"
+                                              r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
+    parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]
     parts = [p for p in parts if not _CLIP_LEAD_RE.match(p) and not _TEASER_RE.match(p)]
     parts = [p[0].upper() + p[1:] if p else p for p in parts]
     for part in parts:                                        # a sentence that opens a quote keeps going until it closes it

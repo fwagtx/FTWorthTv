@@ -1383,6 +1383,35 @@ def same_hire(title: str, summary: str, posted_title: str) -> bool:
     return len(orgs(title) & orgs(posted_title)) >= 2
 
 
+# Nov 29, render 368: MLB.com's "Rangers adding Imanaga to rotation (source)" and ESPN's "Sources: Left-hander Imanaga, Rangers
+# agree to 3-year contract" were drafted in one run: one free-agent signing from two outlets, the headlines sharing two words
+_SIGNING_RE = re.compile(r"\b(?:sign(?:s|ed|ing)?|re-sign(?:s|ed|ing)?|agree(?:s|d|ing)?|agreement|deal|contract|extension|"
+                         r"adding|adds|acquir(?:e|es|ed|ing)|trades? for|traded for|reunit(?:e|es|ed|ing)|brings? back|"
+                         r"free agen(?:t|cy)|(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})-year)\b", re.I)
+_SIGNING_STOP = {"sources", "source", "report", "reports", "reportedly", "breaking", "official", "officially", "left-hander",
+                 "right-hander", "lefty", "righty", "reliever", "pitcher", "starter", "closer", "catcher", "infielder", "outfielder",
+                 "shortstop", "slugger", "ace", "veteran", "star", "rotation", "bullpen", "lineup", "roster", "free", "agent",
+                 "million", "year", "years", "mlb", "nfl", "nba", "nhl", "mls", "wnba", "the", "with", "for", "and"}
+_ALL_TEAM_NAMES = sorted(TEAM_NICKNAMES | set(TEAM_ALIASES) | set(TEAM_ALIASES.values()), key=len, reverse=True)
+
+
+def same_signing(title: str, summary: str, posted_title: str) -> bool:
+    """One player joining one team, reported twice: both headlines report a signing (agree, deal, contract, adding, signs),
+    name the same team, and share the player's name."""
+    if not (_SIGNING_RE.search(title or "") and _SIGNING_RE.search(posted_title or "")):
+        return False
+    if not _named_teams(title) & _named_teams(posted_title):
+        return False
+
+    def names(text: str) -> set[str]:
+        t = _SIGNING_RE.sub(" ", (text or "").replace("’", "'"))
+        for team in _ALL_TEAM_NAMES:
+            t = _blank(t, team)
+        words = {w.lower() for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}
+        return words - _SIGNING_STOP - _NOT_SURNAMES - _HEADLINE_WORDS - _TEAM_STOP - _NOT_NAMES
+    return bool(names(title) & names(posted_title))
+
+
 # a numbered seat is one race: Nov 25, the Fort Worth Report's "Texas Supreme Court mulls candidate's eligibility in House 93 race"
 # came the morning after FOX 4's "Texas House District 93 winner remains unknown amid eligibility dispute" went out. Until there
 # is a decision (a ruling, a winner certified or sworn in, a concession), it is the same news.

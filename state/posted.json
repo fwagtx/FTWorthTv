@@ -11,7 +11,7 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 7
+    "2026-11-29": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -120,7 +120,7 @@
     "2026-11-29": {
       "crime": 2,
       "other": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 2
     }
   },
@@ -188,7 +188,7 @@
     },
     "2026-11-29": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -247,7 +247,7 @@
       "texas": 3
     },
     "2026-11-29": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 2
     }
   },
@@ -369,7 +369,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T09:14:00-06:00",
+  "last_post_at": "2026-11-29T09:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -409,6 +409,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Arlington police officer shoots dog while responding to commercial alarm",
       "url": "https://www.fox4news.com/news/arlington-police-officer-shoots-dog-while-responding-commercial-alarm"
+    },
+    "029dfab72cfc47d8": {
+      "at": "2026-11-29T09:50:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "446525687",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2709256119637489434",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "ESPN Top Headlines",
+      "title": "Sources: Left-hander Imanaga, Rangers agree to 3-year contract",
+      "url": "https://www.espn.com/mlb/story/_/id/50632981/imanaga-join-rangers-pitching-staff-3-year-deal-sources-say"
     },
     "030ed0c71b8273e3": {
       "at": "2026-11-24T10:07:00-06:00",
@@ -2863,6 +2876,11 @@
       "reason": "a Frisco flag-football school feature, not Fort Worth news; the Dallas skyline stood in for girls' flag football",
       "title": "A groundbreaking new chapter for girls' flag football arrives in Frisco"
     },
+    "2c1dacc19f58d339": {
+      "at": "2026-11-29T15:47:57.653550+00:00",
+      "reason": "same signing as ESPN's report, which went out (now a same_signing rule); its caption opened on 'The team has not confirmed the deal' from a ",
+      "title": "Rangers adding Imanaga to rotation (source)"
+    },
     "2cdc89699285df95": {
       "at": "2026-11-26T14:45:15.724573+00:00",
       "reason": "another city's government: a Dallas police spokesperson reinstated after an internal investigation, not Fort Worth news",
@@ -3671,10 +3689,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 183,
+  "total_posts": 184,
   "tried": {
     "0b5e152fe90a84e0": {
-      "at": "2026-11-29T12:14:18.092267+00:00",
+      "at": "2026-11-29T15:47:57.655659+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Singer & ‘Good Vibrations’ Co-Writer, Dies at 85"
     },
@@ -3728,11 +3746,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Vietnam War veteran's long-lost Medal of Honor returned to son in Arlington ceremony"
     },
-    "9be01a9003295ad0": {
-      "at": "2026-11-28T15:44:34.792136+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Windy weekend for North Texas in store"
-    },
     "9d408234ce28f5f2": {
       "at": "2026-11-29T13:14:01.104998+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -3754,7 +3767,7 @@
       "title": "Musume restaurant reopens nearly 3 years after downtown Fort Worth explosion"
     },
     "e6b7675e67036933": {
-      "at": "2026-11-29T13:14:01.104990+00:00",
+      "at": "2026-11-29T15:47:57.655674+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Co-Founder, Dies at 85"
     },

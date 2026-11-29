@@ -1702,3 +1702,18 @@ def test_a_womens_team_feed_names_the_team_in_the_caption():
     assert "No. 15 TCU women's basketball led by" in out
     assert name_the_womens_team("TCU beat Baylor 88-69.", "TCU Finishes Third", "TCU Athletics (men's basketball)", "u") == "TCU beat Baylor 88-69."
     assert name_the_womens_team("TCU's women won.", "x", "TCU Athletics (women's basketball)", "u") == "TCU's women won."
+
+
+def test_an_excerpt_and_full_text_running_on_into_a_shop_bullet_start_at_the_full_text():
+    """Nov 29, render 368: MLB.com's summary of the Imanaga signing was the excerpt and then the full text, whose second sentence
+    ran on into "• MLB Shop: Cyber Monday ...": the caption opened on "The team has not confirmed the deal" with no deal named."""
+    from ftworthtv.writer import _sentences
+    a = ("The Rangers made their first major move of the offseason, agreeing to a deal with free agent left-hander Shota Imanaga, "
+         "a source told MLB.com's Mark Feinsand on Sunday.")
+    b = "The team has not confirmed the deal, which is for three years and $51 million, according to a report from The Athletic."
+    summary = (f"{a} {b} {a.replace('Imanaga,', 'Imanaga ,')} {b} • MLB Shop: Cyber Monday Starts Now, Up to 60% Off Savings "
+               "The Rangers weren't done making moves on Sunday. Minutes after news of the Imanaga agreement broke, reports emerged "
+               "that outfielder Luke Raley was heading to Texas on a one-year deal .")
+    out = _sentences(summary)
+    assert out[:2] == [a, b]
+    assert not any("MLB Shop" in s or "•" in s for s in out)

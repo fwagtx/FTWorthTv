@@ -828,3 +828,15 @@ def test_co_stars_are_not_the_dallas_stars_and_windy_is_a_wind_day():
     assert not other_metro_team("Stars rally past Rockets in overtime")
     assert weather_topics("chilly, windy sunday in store for north texas") == []
     assert "sunshine" in weather_topics("breezy and sunny, high near 60")
+
+
+def test_two_outlets_reporting_one_signing_are_one_story():
+    """Nov 29, render 368: MLB.com's "Rangers adding Imanaga to rotation (source)" and ESPN's "Sources: Left-hander Imanaga,
+    Rangers agree to 3-year contract" were drafted in one run."""
+    from ftworthtv.filters import same_signing
+    posted = "Rangers adding Imanaga to rotation (source)"
+    assert same_signing("Sources: Left-hander Imanaga, Rangers agree to 3-year contract", "", posted)
+    assert same_signing("Texas Rangers Agree to Three-Year Deal With Shota Imanaga", "", "Imanaga, Rangers finalize three-year contract")
+    assert not same_signing("Rangers agree to deal with Imanaga", "", "Rangers sign Eovaldi to two-year extension")   # another player
+    assert not same_signing("Cowboys sign kicker Brandon Aubrey to extension", "", posted)                          # another team
+    assert not same_signing("Rangers beat Astros 5-3", "", posted)                                                # not a signing
