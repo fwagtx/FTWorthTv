@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-221221/01-h-e-b-named-best-company-in-texas-according-to-r/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Corsicana_September_2017_24_(H-E-B).jpg",
+    "photo_id": "lib-corsicana-september-2017-24-h-e-b-jpg",
+    "subject": "topic:heb"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261128-221221/01-h-e-b-named-best-company-in-texas-according-to-r/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "H-E-B named best company in Texas, according to report",
+    "caption": "H-E-B Grocery Co. took the top spot in Texas, followed by Dallas' Southwest Airlines in Forbes' second annual Best-in-State list.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/money/business/heb-best-texas-company-forbes-report/287-59375c8d-f785-4607-99d1-2055a6112076\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "529acb723845394e",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "H-E-B named best company in Texas, according to report",
+    "summary": "H-E-B Grocery Co. took the top spot in Texas, followed by Dallas' Southwest Airlines in Forbes' second annual Best-in-State list.",
+    "url": "https://www.wfaa.com/article/money/business/heb-best-texas-company-forbes-report/287-59375c8d-f785-4607-99d1-2055a6112076",
+    "published": "2026-11-29T03:42:57+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/08c82067-3758-46c5-9cfc-78802e6cd150/20260116T233659/08c82067-3758-46c5-9cfc-78802e6cd150_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.6879
+  }
+}
