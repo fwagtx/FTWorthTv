@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-29T13:32:39.522484+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-064239/03-texas-lands-no-1-overall-prospect-beckham-black/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-064239/03-texas-lands-no-1-overall-prospect-beckham-black/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum under Sean Miller",
+    "caption": "Black is the Longhorns' first commitment from the Class of 2027. Black is 6-foot-3 point guard originally from Duncanville, Texas who is wrapping up his prep career at Southeastern Prep in Orlando, Florida.\n\nArkansas was heavily involved with Black, but the Razorbacks landed a commitment from another five-star guard in Cayden Daughtry on Nov. 16. North Carolina and USC also factored into Black's recruitment before his pledge to the Longhorns.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-basketball/news/beckham-black-commitment-texas-longhorns-sean-miller-no-1-2027-recruting/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "375a727d318c3b0c",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Texas lands No. 1 overall prospect Beckham Black as Longhorns continue recruiting momentum under Sean Miller",
+    "summary": "Black is the Longhorns' first commitment from the Class of 2027. Texas continued its recruiting momentum under second-year coach Sean Miller on Saturday night when it landed a commitment from Beckham Black , the No. 1 overall prospect in the Class of 2027 . Black is 6-foot-3 point guard originally from Duncanville, Texas who is wrapping up his prep career at Southeastern Prep in Orlando, Florida . Arkansas was heavily involved with Black, but the Razorbacks landed a commitment from another five-star guard in Cayden Daughtry on Nov. 16. North Carolina and USC also factored into Black's recruitment before his pledge to the Longhorns. Black is the Longhorns' first commitment of the cycle , and his decision continues a recent tear for Texas on the talent acquisition front. The Longhorns finished with the nation's No. 4 high school recruiting class last cycle by enrolling five-star…",
+    "url": "https://www.cbssports.com/college-basketball/news/beckham-black-commitment-texas-longhorns-sean-miller-no-1-2027-recruting/",
+    "published": "2026-11-29T02:00:32+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/11/29/c4d94937-b580-4c51-9fc1-b943cc2b0fd2/gettyimages-2284668046.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1973
+  }
+}
