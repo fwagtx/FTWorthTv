@@ -517,7 +517,16 @@ OTHER_PLACES = ("houston", "dallas", "austin", "san antonio", "el paso", "lubboc
                 # Nov 24: "McAdams" found the McAfee Swimming Pool at McAdams Park in Wichita, Kansas: another state is not here
                 "kansas", "wichita", "missouri", "louisiana", "arkansas", "colorado", "california", "florida", "tennessee", "georgia",
                 "ohio", "illinois", "michigan", "arizona", "nevada", "new mexico", "alabama", "mississippi", "kentucky", "virginia",
-                "carolina", "pennsylvania", "minnesota", "wisconsin", "iowa", "nebraska", "utah", "oregon", "washington state")
+                "carolina", "pennsylvania", "minnesota", "wisconsin", "iowa", "nebraska", "utah", "oregon", "washington state",
+                # Nov 30, render 410: "Christmas lights downtown" found "Williamson County Courthouse Christmas lights at Night"
+                # (Georgetown, near Austin) for CultureMap's Fort Worth food events: Texas's other county seats and Hill Country
+                # towns fill Commons' holiday and courthouse photos (towns named like people, Tyler, Bryan, Victoria, stay out)
+                "williamson county", "travis county", "harris county", "bexar county", "hays county", "comal county",
+                "gillespie county", "bell county", "mclennan county", "brazos county", "galveston county", "fort bend county",
+                "montgomery county", "smith county", "lubbock county", "el paso county", "nueces county", "jefferson county",
+                "georgetown", "round rock", "san marcos", "new braunfels", "fredericksburg", "kerrville", "bastrop",
+                "college station", "beaumont", "laredo", "brownsville", "mcallen", "abilene", "san angelo", "wichita falls",
+                "killeen", "gruene", "boerne", "lockhart", "salado", "marfa", "port aransas", "south padre")
 
 
 def avoid_words_for(text: str) -> tuple[str, ...]:

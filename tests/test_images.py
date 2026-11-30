@@ -426,3 +426,19 @@ def test_one_library_file_under_two_topics_is_one_photo(tmp_path):
     st.data["used_photos"] = ["sunshine-lib-downtown-fort-worth-jpg"]
     assert st.photo_recently_used("lib-downtown-fort-worth-jpg")
     assert not st.photo_recently_used("lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg")
+
+
+def test_a_photo_of_someone_else_or_somewhere_else_is_refused():
+    """Nov 30, render 410: NBC 5's Cedric Mullins signing drew "Evan Carter, Texas Rangers 9, Tampa Bay Rays 3" (Carter is the
+    injured player the story mentions), and CultureMap's Fort Worth food events drew the Williamson County Courthouse lit for
+    Christmas (Georgetown)."""
+    from ftworthtv.images.library import avoid_words_for
+    from ftworthtv.images.providers import other_person_photo
+    h = "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins"
+    assert other_person_photo("Evan Carter, Texas Rangers 9, Tampa Bay Rays 3, Tropicana Field, St. Petersburg, Florida (53626731523).jpg", h)
+    assert not other_person_photo("Cedric Mullins (52841234).jpg", h)
+    assert not other_person_photo("Evan Carter at bat.jpg", "Rangers ace signs extension")         # the headline names no one
+    assert not other_person_photo("Josh Jung 2024.jpg", "Texas Rangers beat Astros 5-3")
+    avoid = avoid_words_for("Festive classes top 7 best food and drink events in Fort Worth this week")
+    assert "williamson county" in avoid and "georgetown" in avoid
+    assert "williamson county" not in avoid_words_for("Williamson County approves new jail in Georgetown")

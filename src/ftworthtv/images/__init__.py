@@ -356,7 +356,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 place_check = place_words(lab, stamp_all, avoid)
                 cand = find_photo([query], settings, state, exclude=exclude_photos, avoid_words=place_check, fallback=skyline_ok,
                                   story_text=f"{story.title} {story.summary or ''} {story_sport(story.source, story.url)}",
-                                  taken_after=bar)
+                                  taken_after=bar, headline=story.title or "")
                 if not cand:
                     continue
                 background = _download(cand.url, workdir / "photo")

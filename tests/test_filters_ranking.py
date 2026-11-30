@@ -927,3 +927,11 @@ def test_only_a_games_result_follows_its_preview_and_a_hot_board_is_no_story(tmp
     assert previewed_local_game(st, result, now) == "TCU hosts New Mexico in the Frogs' bowl game tonight"
     assert digest_title("TCU football coaching search 2026: Candidates, hot board, names to watch from Horned Frogs experts")
     assert not digest_title("TCU narrows coaching search to two candidates as Horned Frogs inch closer to tapping Sonny Dykes' successor")
+
+
+def test_a_ranked_list_of_the_weeks_events_is_a_digest():
+    """Nov 30, render 410: CultureMap's "Festive classes top 7 best food and drink events in Fort Worth this week"."""
+    from ftworthtv.filters import digest_title
+    assert digest_title("Festive classes top 7 best food and drink events in Fort Worth this week")
+    assert digest_title("The best holiday events in Fort Worth this weekend")
+    assert not digest_title("Fort Worth's Christmas parade returns downtown Saturday")

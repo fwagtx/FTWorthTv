@@ -789,6 +789,9 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         # who might be hired is a board, not news
                         r"\bhot ?board\b|\bnames to (?:watch|know)\b|\bcandidates to watch\b|\b(?:potential|possible) (?:candidates|replacements)\b|"
                         r"\bwho could (?:replace|be next|succeed)\b|"
+                        # Nov 30, render 410: CultureMap's "Festive classes top 7 best food and drink events in Fort Worth this
+                        # week" (a weekly list of ticketed classes, captioned in its promotional copy): a ranked list of events
+                        r"\btop \d+ (?:best )?[\w&'’ -]{0,40}?\bevents?\b|\bbest [\w&'’ -]{0,30}?\bevents? (?:in [\w ]+ )?this (?:week|weekend)\b|"
                         r"\bdaily digest\b|\bthings to know\b|\bwhat you need to know this week\b|\bheadlines of the week\b|\bin case you missed it\b|"
                         # Nov 28, render 335: NBC 5's "Texas High School Football Playoffs: Regional round scores" was a living
                         # schedule-and-scores page ("Scores will be updated throughout the playoffs"), not a story

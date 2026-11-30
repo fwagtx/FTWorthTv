@@ -509,6 +509,31 @@ def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     return last.lower() not in low
 
 
+# Nov 30, render 410: NBC 5's "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins" drew "Evan Carter, Texas
+# Rangers 9, Tampa Bay Rays 3" (Carter is in the story, as the injured player Mullins covers for): when the headline names a
+# person, a file titled with someone else is someone else, however often the story mentions them
+_HEADLINE_NAME_RE = re.compile(r"\b([A-Z][a-z]+) ([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b(?!['’]s)")
+_NOT_A_PERSON_WORD = {"rangers", "cowboys", "mavericks", "stars", "horned", "frogs", "texans", "astros", "spurs", "rockets",
+                      "longhorns", "aggies", "county", "city", "police", "fire", "worth", "park", "center", "street", "school",
+                      "district", "council", "university", "college", "stadium", "arena", "field", "day", "week", "news", "deal",
+                      "coach", "state", "airport", "lake", "river", "museum", "zoo", "hall", "christmas", "thanksgiving", "black",
+                      "friday", "monday", "tuesday", "wednesday", "thursday", "saturday", "sunday", "november", "december"}
+
+
+def other_person_photo(title: str, headline: str) -> bool:
+    """The file is titled with a person, the headline names a person, and they are not the same person."""
+    m = _PERSON_START_RE.match((title or "").strip())
+    if not m or not headline:
+        return False
+    first, last = m.group(1), m.group(3)
+    if first.lower() in _NOT_A_FIRST_NAME or last.lower() in _NOT_A_SURNAME:
+        return False
+    named = [(a, b) for a, b in _HEADLINE_NAME_RE.findall(headline)
+             if a.lower() not in _NOT_A_FIRST_NAME and a.lower() not in _NOT_A_PERSON_WORD
+             and b.lower() not in _NOT_A_SURNAME and b.lower() not in _NOT_A_PERSON_WORD]
+    return bool(named) and last.lower() not in headline.lower()
+
+
 # an opening is one place: Nov 24, "Toys R Us department in Macy's Center City Philadelphia" went out for the Toys "R" Us pop-up
 # that opened at Tanger Outlets Fort Worth. For a story about a store, restaurant or branch opening, a file titled with somewhere
 # the story never names is another location of the brand.
@@ -589,7 +614,7 @@ def other_sport_photo(titled: str, story_text: str) -> bool:
 
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
-               story_text: str = "") -> PhotoCandidate | None:
+               story_text: str = "", headline: str = "") -> PhotoCandidate | None:
     """Pexels first (best quality, simplest license), Wikimedia Commons as the fallback.
 
     Tries the given query/queries in order, then generic city queries, and skips photos used earlier in this run or recently
@@ -626,6 +651,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a president holding the jersey is not the team's new pitcher
             if unnamed_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
                 continue                  # a stranger's portrait: the worst mistake a page can make
+            if other_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), headline):
+                continue                  # the injured teammate is not the new signing
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
             if avoid and (any(w in titled for w in avoid) or " - " in titled):   # "Artist - Venue, 2022.jpg" is a performance photo

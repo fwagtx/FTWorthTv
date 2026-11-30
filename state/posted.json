@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 12
+    "2026-11-30": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -134,6 +134,7 @@
       "community": 1,
       "crime": 3,
       "culture": 1,
+      "other": 1,
       "politics": 1,
       "sports": 5,
       "weather": 1
@@ -209,7 +210,7 @@
     },
     "2026-11-30": {
       "rss": 11,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -272,7 +273,7 @@
     },
     "2026-11-30": {
       "dfw": 3,
-      "local": 6,
+      "local": 7,
       "texas": 3
     }
   },
@@ -362,6 +363,11 @@
       "reason": "daily cap for weather reached",
       "title": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York"
     },
+    "a205cf6fea9d6805": {
+      "at": "2026-11-30T19:45:56.225470+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas man accused of killing elderly relative at assisted living center, police say"
+    },
     "a4429a26fe281516": {
       "at": "2026-11-30T03:13:03.064509+00:00",
       "reason": "daily cap for crime reached",
@@ -409,7 +415,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T12:50:00-06:00",
+  "last_post_at": "2026-11-30T13:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1457,6 +1463,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Zariah Robinson",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "6d2d58fe4d075786": {
+      "at": "2026-11-30T13:50:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "448336058",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2440936450639507697",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Bedford firefighter helps man in crisis | NBCDFW",
+      "url": "https://www.youtube.com/watch?v=u-ZFxQlojrE"
     },
     "6db6cf52283b0203": {
       "at": "2026-11-20T10:39:00-06:00",
@@ -3426,6 +3445,11 @@
       "at": "2026-11-21T17:50:45.925537+00:00",
       "reason": "a crash on San Antonio's I-35 is San Antonio's news, not ours; the I-35 statewide exemption is gone"
     },
+    "51b46cfff5eb1145": {
+      "at": "2026-11-30T19:45:56.223779+00:00",
+      "reason": "CultureMap's 'Festive classes top 7 best food and drink events in Fort Worth this week': a ranked list of ticketed classes in its promotiona",
+      "title": "Festive classes top 7 best food and drink events in Fort Worth this week"
+    },
     "5241b7fd7f49fa0b": {
       "at": "2026-11-22T15:49:39.045375+00:00",
       "reason": "the source says the I-30 closure lasts until 'Monday, Nov. 26', a Thursday this year, so its dates cannot be trusted; and the photo was I-35"
@@ -4121,7 +4145,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 208,
+  "total_posts": 209,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T18:45:01.376176+00:00",
