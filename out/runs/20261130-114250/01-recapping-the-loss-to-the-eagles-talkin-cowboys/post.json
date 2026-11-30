@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=iEg3gqYouDc",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Recapping The Loss to the Eagles",
+    "caption": "WATCH: Recapping The Loss to the Eagles\n\nVideo: Dallas Cowboys on YouTube",
+    "first_comment": "Source: Dallas Cowboys on YouTube https://www.youtube.com/watch?v=iEg3gqYouDc\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "56cf15c4ad5ef7b4",
+    "source": "Dallas Cowboys",
+    "source_kind": "video",
+    "title": "Recapping The Loss to the Eagles | Talkin’ Cowboys",
+    "summary": "Nicole Hutchison, Isaiah Stanback, Patrik Walker and Josh Rodriguez recap the Cowboys’ stunning 39-38 loss to the Philadelphia Eagles on Thanksgiving, the implications of another divisional loss, where the accountability lies and try to identify the culture head coach Brian Schottenheimer has built over the last two seasons.",
+    "url": "https://www.youtube.com/watch?v=iEg3gqYouDc",
+    "published": "2026-11-30T16:55:50+00:00",
+    "category_hint": "sports",
+    "image_url": "https://i2.ytimg.com/vi/iEg3gqYouDc/hqdefault.jpg",
+    "image_credit": "Video: Dallas Cowboys",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "iEg3gqYouDc",
+      "channel": "Dallas Cowboys",
+      "handle": "@DallasCowboys",
+      "views": 375,
+      "feed_title": "Dallas Cowboys",
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9169
+  }
+}
