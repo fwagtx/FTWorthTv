@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T01:07:44.791377+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-184244/02-your-mileage-may-vary-latest-housing-stats-highl/post.jpg",
+    "credit": "Photo: Billy Banks | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261129-184244/02-your-mileage-may-vary-latest-housing-stats-highl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Your mileage may vary: Latest housing stats highlight market differences",
+    "caption": "Home sales and price increases are slowing overall in the state, but each market is different. In North Richland Hills the median home price increased 11% year over year to $416,150 in October.\n\nIn Lewisville, there has seen continued price softening and slower sales activity, with the median home price decreasing 4.9% year over year to $347,250 in October. The Greater Fort Worth Association of Realtors reports a local housing market that continues to balance out for home buyers and sellers.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "North Richland Hills, TX"
+  },
+  "story": {
+    "id": "9454c19c8e17e11f",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Your mileage may vary: Latest housing stats highlight market differences",
+    "summary": "Home sales and price increases are slowing overall in the state, but each market is different. How are home prices holding up on the west side of North Texas? Depends on who you ask and where you ask. In North Richland Hills the median home price increased 11% year over year to $416,150 in October. In Lewisville, there has seen continued price softening and slower sales activity, with the median home price decreasing 4.9% year over year to $347,250 in October. The Greater Fort Worth Association of Realtors reports a local housing market that continues to balance out for home buyers and sellers. Most counties have a few more days on the market year over year, but that is not true for every city within them. “Real estate will always be hyperlocal,” said Shawn Buck, 2026 president of the organization. “Fort Worth is a growing region, and the housing stats we are seeing communicate that…",
+    "url": "https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/",
+    "published": "2026-11-30T00:36:29+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2025/04/DSC_8718-300x200.jpg",
+    "image_credit": "Photo: Billy Banks | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A west Arlington home was up for sale in April 2025. (Billy Banks | Fort Worth Report)",
+      "page_credit": "Billy Banks | Fort Worth Report"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.0671
+  }
+}
