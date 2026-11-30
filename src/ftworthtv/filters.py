@@ -709,7 +709,8 @@ def stale_result(title: str, summary: str, now_local) -> bool:
         day = (m.group(1) or m.group(2)).lower()
         if (now_local.weekday() - _WEEKDAYS.index(day)) % 7 >= 2:
             return True
-    return False
+    # the headline reports the result and the lead dates the game with no result word beside the day (Nov 30, render 396)
+    return old_game_recap(title, summary, now_local, now_local, days=2)
 
 
 def expert_commentary(title: str) -> bool:
@@ -1071,7 +1072,7 @@ _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edge
                         # Texas" went out, and WFAA Sports' "Sanchez hat trick sends USWNT to the World Cup with 8-0 qualifying
                         # victory over El Salvador" was not read as the same game: qualifying with a win is a result
                         r"qualif(?:y|ies|ied) for|clinch(?:es|ed)?|(?:with|in) (?:a |an |the )?(?:\d{1,3}-\d{1,3} )?(?:win|victory)|"
-                        r"qualifying victory)\b", re.I)
+                        r"qualifying victory|victory over|win over)\b", re.I)
 
 
 def _sports_result(title: str) -> bool:
@@ -1294,6 +1295,24 @@ def previewed_local_game(state: State, story: Story, now: datetime, hours: float
         if 0 <= (now - at).total_seconds() <= hours * 3600 and len(keys & _game_keys(posted)) >= 2:
             return posted
     return None
+
+
+# Nov 30, render 396: FOX 4's "Fort Worth breaks ground on Panther Island canals and three-acre park" came an hour after WFAA's
+# "Fort Worth's Panther Island hosting groundbreaking today" went out: one ceremony, told before and after
+_CEREMONY_RE = re.compile(r"\b(?:groundbreaking|ground-breaking|breaks? ground|broke ground|breaking ground|ribbon[- ]cutting|"
+                          r"grand opening|dedicat(?:es|ed|ion)|unveil(?:s|ed|ing)?)\b", re.I)
+_PROPER_RUN2_RE = re.compile(r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\b")
+_CITY_NAMES = {"fort worth", "north texas", "tarrant county", "dallas fort", "east fort", "west fort"}
+
+
+def same_ceremony(title: str, posted_title: str) -> bool:
+    """Two headlines that report one groundbreaking, ribbon cutting, opening or dedication at the same named place."""
+    if not (_CEREMONY_RE.search(title or "") and _CEREMONY_RE.search(posted_title or "")):
+        return False
+
+    def names(text: str) -> set[str]:
+        return {n.lower() for n in _PROPER_RUN2_RE.findall((text or "").replace("’", "'"))} - _CITY_NAMES
+    return bool(names(title) & names(posted_title))
 
 
 def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
@@ -2036,7 +2055,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and personnel_move(story.title):
             dropped.append((story, "a hire announcement, not news"))
             continue
-        twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y)
+        twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
                                        or same_personnel_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
@@ -2272,6 +2291,27 @@ def incident_date(text: str, published_local):
     while d.weekday() != want:
         d -= timedelta(days=1)
     return d
+
+
+# Nov 30, render 396: NBC 5's "Milton 'super composed' while leading Philly to Thanksgiving victory over Dallas" (lead: "... in
+# Dallas on Thursday") was drafted on Monday, four days after "Cowboys blow 21-point lead in 39-38 Thanksgiving loss to Eagles" went
+# out: a recap of a game three or more days old is old news, whoever it is about
+_FUTURE_DAY_RE = re.compile(r"\b(?:will|next|play|plays|face|faces|host|hosts|visit|visits|travel|travels|this|coming|upcoming|"
+                            r"until)\s+(?:[\w'’.-]+\s+){0,4}$", re.I)
+
+
+def old_game_recap(title: str, summary: str, published_local, now_local, days: int = 3) -> bool:
+    """A game result told three or more days after the game the lead dates ("on Thursday"); a weekday the lead looks ahead to
+    ("will face the Lions on Thursday") dates nothing."""
+    if not (_RESULT_RE.search(title or "") or _SCORE_RE.search(title or "")) or published_local is None:
+        return False
+    text = summary or ""
+    for m in _WEEKDAY_RE.finditer(text[:600]):
+        if _FUTURE_DAY_RE.search(text[max(0, m.start() - 40):m.start()]):
+            continue
+        when = incident_date(text[m.start():], published_local)
+        return when is not None and (now_local.date() - when).days >= days
+    return False
 
 
 def stale_dated_title(title: str, now_local) -> bool:

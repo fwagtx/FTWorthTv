@@ -852,3 +852,20 @@ def test_a_former_players_story_with_another_team_is_not_dfw_news():
     assert not former_player_elsewhere("Cowboys trade former first-rounder to Eagles for pick")
     assert not former_player_elsewhere("Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving")      # their game
     assert not former_player_elsewhere("Klay Thompson has found a home with the Mavericks")
+
+
+def test_a_recap_of_an_old_game_and_one_ceremony_told_twice():
+    """Nov 30, render 396: NBC 5's "Milton 'super composed' while leading Philly to Thanksgiving victory over Dallas" ("... in
+    Dallas on Thursday") on Monday, four days after the game's result went out; FOX 4's "Fort Worth breaks ground on Panther
+    Island canals and three-acre park" an hour after WFAA's "Fort Worth's Panther Island hosting groundbreaking today"."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import same_ceremony, stale_result
+    mon = datetime(2026, 11, 30, 6, 45, tzinfo=ZoneInfo("America/Chicago"))
+    assert stale_result("Milton ‘super composed' while leading Philly to Thanksgiving victory over Dallas",
+                        "Joe Milton carved out his own little bit of Eagles legacy in Dallas on Thursday.", mon)
+    assert not stale_result("Cowboys beat Giants 30-10", "Dallas beat New York on Sunday at AT&T Stadium.", mon)     # yesterday
+    assert not stale_result("Mavericks top Suns 110-100", "Dallas will face the Lakers on Thursday after the win.", mon)  # ahead
+    assert same_ceremony("Fort Worth breaks ground on Panther Island canals and three-acre park",
+                         "Fort Worth's Panther Island hosting groundbreaking today")
+    assert not same_ceremony("Fort Worth breaks ground on new Northside library", "Fort Worth's Panther Island hosting groundbreaking today")

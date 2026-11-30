@@ -1838,3 +1838,18 @@ def test_a_features_invitation_to_the_reader_is_not_a_caption_sentence():
     assert out[-1].startswith("The owners opened the Mexican-Korean fusion micro bakery")
     # news that happens to open with a verb stays
     assert _sentences("Follow-up inspections found no violations at the Fort Worth plant on Friday, officials said.")
+
+
+def test_a_word_with_digits_before_a_period_ends_the_sentence():
+    """Nov 30, render 396: CBS News Texas's "... a high in the low 70s. Monday will start off chilly ..." read "s." as an
+    initial, so the forecast's teaser about Tuesday stayed glued to Monday's lede and opened the caption."""
+    from ftworthtv.writer import _sentences, _split_sentences
+    assert _split_sentences("Highs in the 70s. Lows in the 40s.") == ["Highs in the 70s.", "Lows in the 40s."]
+    assert _split_sentences("The game starts at 7 p.m. Tuesday at Dickies Arena. It sold out.") == \
+        ["The game starts at 7 p.m. Tuesday at Dickies Arena.", "It sold out."]
+    dek = "Tuesday will be warmer, with lows in the mid-40s and a high in the low 70s."
+    summary = (f"{dek} Monday will start off chilly and breezy for North Texas, with temperatures nearly 30 degrees cooler than "
+               "yesterday morning. Expect partly cloudy skies throughout the day, with a slight breeze from the south. "
+               f"{dek} An active weather pattern is expected this week.")
+    out = _sentences(summary, title="Breezy, seasonally chilly Monday for North Texas in store")
+    assert out[0].startswith("Monday will start off chilly")

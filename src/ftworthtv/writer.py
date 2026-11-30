@@ -436,7 +436,11 @@ def _split_sentences(text: str) -> list[str]:
         before = text[start:m.start()]
         last = re.findall(r"[A-Za-z.]+$", before)
         tok = (last[0] if last else "").lower().strip(".")
-        if (len(tok) == 1 and tok.isalpha()) or tok in _ABBREVIATIONS or "." in tok:   # "I.M." Pei, "U.S.", "a.m."
+        word = re.findall(r"[\w.'’-]+$", before)
+        # a word with digits in it is never an initial: Nov 30, render 396, CBS News Texas's "... a high in the low 70s. Monday
+        # will start off chilly ..." read "s." as an initial, and the forecast's teaser about Tuesday opened the caption
+        numeric = bool(word) and any(c.isdigit() for c in word[0]) and "." not in word[0].strip(".")
+        if not numeric and ((len(tok) == 1 and tok.isalpha()) or tok in _ABBREVIATIONS or "." in tok):   # "I.M." Pei, "U.S.", "a.m."
             continue
         out.append(text[start:m.end()].strip())
         start = m.end()
