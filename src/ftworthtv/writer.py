@@ -1388,6 +1388,64 @@ _WINDOW_RE = re.compile(r"\bbetween (\d{1,2})(?::(\d{2}))?\s*(?:(?:a\.?m\.?|p\.?
 _UNTIL_RE = re.compile(r"\b(?:until|till|through)\s+(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)", re.I)
 
 
+# Nov 30, render 402: FOX 4's "Dallas teen federally charged with having illegal machine gun after shootout with police" said
+# "after a Nov. 21 chase and shootout" and then "It all started around 3:30 a.m. on Saturday morning": a line written the day
+# after, kept nine days later, where "Saturday" reads as two days ago. A weekday that falls on a date the caption gives six or
+# more days back is dropped: it may mean that date or the latest such day (a follow-up's "arrested Saturday"), and on the page
+# it reads as the latest. A weekday in a sentence about plans ("will", "scheduled") is left alone.
+_CAPTION_DATE_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b(?!:)")
+_BARE_WEEKDAY_RE = re.compile(r"\b(?:(?:on|early|late|last)\s+)?(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+                              r"(?:\s+(?:morning|afternoon|evening|night))?\b(?![’']s)"
+                              r"(?!,?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d)")
+_PLAN_SENT_RE = re.compile(r"\b(?:will|planned|plans?|scheduled|set to|upcoming|next|coming|expected to)\b", re.I)
+_SENT_END_RE = re.compile(r"[.!?][\"”’]?\s+(?=[A-Z“\"])|\n")
+_MONTH_NUM = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+_DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def drop_stale_weekdays(caption: str, now_local: datetime) -> str:
+    """The caption without a past weekday that its own date shows may be six or more days back."""
+    from datetime import date
+    text = caption or ""
+    stale = set()
+    for m in _CAPTION_DATE_RE.finditer(text):
+        for year in (now_local.year, now_local.year - 1):
+            try:
+                when = date(year, _MONTH_NUM[m.group(1).lower()[:3]], int(m.group(2)))
+            except ValueError:
+                break
+            if when <= now_local.date():
+                if (now_local.date() - when).days >= 6:
+                    stale.add(_DAY_NAMES[when.weekday()])
+                break
+    if not stale:
+        return text
+    ends = [0] + [m.end() for m in _SENT_END_RE.finditer(text)] + [len(text)]
+    out, last = [], 0
+    for m in _BARE_WEEKDAY_RE.finditer(text):
+        if m.group(1).lower() not in stale:
+            continue
+        start = max(e for e in ends if e <= m.start())
+        stop = min(e for e in ends if e > m.start())
+        if _PLAN_SENT_RE.search(text[start:stop]):
+            continue
+        cut_end = m.end()
+        lead = not text[start:m.start()].strip()
+        if lead:                                    # "Saturday morning, police found ..." -> "Police found ..."
+            comma = re.match(r"\s*,\s*", text[cut_end:])
+            if comma:
+                cut_end += comma.end()
+        out.append(text[last:m.start()])
+        if lead and cut_end < len(text):
+            out.append(text[cut_end].upper())
+            cut_end += 1
+        last = cut_end
+    out.append(text[last:])
+    fixed = "".join(out)
+    fixed = re.sub(r"[ \t]{2,}", " ", fixed)
+    return re.sub(r"\s+([,.;:!?])", r"\1", fixed)
+
+
 def passed_window(caption: str, now_local: datetime) -> str:
     """A time window the caption announces in the future tense that has already closed today: "will escort the remains ...
     between 6 and 7 a.m. Tuesday" drafted Tuesday afternoon. Returns the window, or "" when none has passed."""

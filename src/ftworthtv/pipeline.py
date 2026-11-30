@@ -331,7 +331,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if story.source_kind == "rss" and _stale_relative_time(state, story, copy.caption or "", now):
             report.skipped.append((story, "its caption says 'overnight' or 'this morning', but the event was first reported over 14 hours ago"))
             continue
-        from .writer import passed_window
+        from .writer import drop_stale_weekdays, passed_window
+        undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
+        if undated != (copy.caption or ""):            # Nov 30: "on Saturday morning" nine days after a Nov. 21 shootout
+            copy = copy.model_copy(update={"caption": undated})
         window = passed_window(copy.caption or "", now.astimezone(settings.tz))
         if window:                     # Nov 24: "will escort the remains ... between 6 and 7 a.m. Tuesday", drafted Tuesday at 1:42 pm
             report.skipped.append((story, f"its time window has passed: {window}"))

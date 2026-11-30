@@ -1864,3 +1864,26 @@ def test_an_instruction_to_use_the_articles_tool_is_not_a_caption_sentence():
                      "federal data.")
     assert out[0].startswith("An academic year at Texas Christian University")
     assert _sentences("Searchers found the missing hiker near Lake Worth on Sunday, the sheriff's office said.")   # not a tool
+
+
+def test_a_weekday_the_captions_own_date_puts_a_week_back_is_dropped():
+    """Nov 30, render 402: FOX 4's "after a Nov. 21 chase and shootout ... It all started around 3:30 a.m. on Saturday morning",
+    drafted on Monday Nov. 30, where "Saturday" reads as two days ago."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.writer import drop_stale_weekdays
+    now = datetime(2026, 11, 30, 9, 50, tzinfo=ZoneInfo("America/Chicago"))
+    cap = ("Andre Lee, 19, faces a federal charge for possessing an illegal machinegun after a Nov. 21 chase and shootout with a "
+           "Dallas police officer. It all started around 3:30 a.m. on Saturday morning at an apartment complex located off John "
+           "West Road in Dallas.\n\nThat’s near North Buckner Boulevard and Interstate 30.")
+    out = drop_stale_weekdays(cap, now)
+    assert "Saturday" not in out and "It all started around 3:30 a.m. at an apartment complex" in out and "\n\nThat’s near" in out
+    # a weekday that might be the latest one is dropped too, never turned into the old date
+    assert drop_stale_weekdays("The Nov. 14 hit-and-run killed a cyclist. Saturday morning, police arrested the driver.", now) == \
+        "The Nov. 14 hit-and-run killed a cyclist. Police arrested the driver."
+    for kept in ("The Nov. 21 shooting left one dead. A vigil will be held Saturday at the park.",   # a plan
+                 "Police said the Nov. 27 crash happened Friday night.",                             # three days back
+                 "The Nov. 21 game was a rout; Saturday's crowd was the largest of the year.",       # a possessive
+                 "Officers responded Saturday, Nov. 21, around 3 a.m.",                              # the weekday names its date
+                 "No dates here, just Saturday."):
+        assert drop_stale_weekdays(kept, now) == kept
