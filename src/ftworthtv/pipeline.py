@@ -277,6 +277,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                                match=lambda x, y: same_fatal_incident(x, story.summary or "", y))
                 twin = twin or next((d.story.title for d in drafts if same_fatal_incident(story.title, "", d.story.title)), None)
             if not twin:
+                from .filters import ONGOING_RE, same_fatal_incident as _sfi_ongoing
+                if ONGOING_RE.search(f"{story.title} {story.summary or ''}"):
+                    # "the search goes on" is a follow-up of an incident already posted, however many days back
+                    twin = state.recent_title_like(story.title, now, hours=96,
+                                                   match=lambda x, y: _sfi_ongoing(x, story.summary or "", y))
+            if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
                 from .filters import incident_date, same_fatal_incident as _sfi
                 inc_day = incident_date(story.summary or "", (story.published or now).astimezone(settings.tz))

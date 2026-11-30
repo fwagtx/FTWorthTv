@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 3
+    "2026-11-30": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -131,7 +131,9 @@
       "weather": 2
     },
     "2026-11-30": {
+      "community": 1,
       "culture": 1,
+      "politics": 1,
       "sports": 1,
       "weather": 1
     }
@@ -205,7 +207,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 2,
+      "rss": 4,
       "video": 1
     }
   },
@@ -269,7 +271,8 @@
     },
     "2026-11-30": {
       "dfw": 1,
-      "local": 2
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -297,11 +300,6 @@
       "at": "2026-11-29T22:15:27.889952+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
-    },
-    "316735b6f4fea152": {
-      "at": "2026-11-28T13:15:51.197024+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "DFW Weather: Will it snow this winter in North Texas?"
     },
     "375a727d318c3b0c": {
       "at": "2026-11-29T03:13:14.566602+00:00",
@@ -410,7 +408,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T07:11:00-06:00",
+  "last_post_at": "2026-11-30T08:01:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -852,6 +850,19 @@
       "source": "Fort Worth Report",
       "title": "This Arlington teen started a new homecoming tradition for classmates without mums",
       "url": "https://fortworthreport.org/2026/11/24/this-arlington-teen-started-a-new-homecoming-tradition-for-classmates-without-mums/"
+    },
+    "3178fecdc9b253c5": {
+      "at": "2026-11-30T08:01:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "447725453",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-736440889691847954",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "The GOP attacked his masculinity. James Talarico won over young Texas men anyway.",
+      "url": "https://feeds.texastribune.org/link/16799/17543496/texas-us-senate-james-talarico-young-men-voters-masculinity-paxton"
     },
     "32125dcf35433cb5": {
       "at": "2026-11-24T17:59:00-06:00",
@@ -1827,6 +1838,19 @@
       "source": "WFAA Sports",
       "title": "Kaskimaki's go-ahead goal helps Blues to 5-3 win over Stars",
       "url": "https://www.wfaa.com/article/sports/nhl/stars/kaskimakis-go-ahead-goal-helps-blues-to-5-3-win-over-stars/616-60db1822-4e26-41f2-beb8-5f783707d887"
+    },
+    "910c7b047cee351c": {
+      "at": "2026-11-30T07:36:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "447725293",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1833586358253014925",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Shopping for college? Compare costs after grants at 126 Texas, Tarrant County schools",
+      "url": "https://fortworthreport.org/2026/11/30/shopping-for-college-compare-costs-after-grants-at-124-texas-tarrant-county-schools/"
     },
     "917ebb94f9f4a2f2": {
       "at": "2026-11-24T17:34:00-06:00",
@@ -3509,6 +3533,11 @@
       "at": "2026-11-21T17:16:18.352283+00:00",
       "reason": "a third station video of the day (WFAA weather) is a link post; the feed stays original posts first, two station videos a day"
     },
+    "8f7b8f04f43b2b8a": {
+      "at": "2026-11-30T13:19:58.159046+00:00",
+      "reason": "a 'search ongoing' video of the Arlington shooting posted Nov 28, with nothing new (now an ONGOING_RE rule)",
+      "title": "Search ongoing for deadly Arlington shooting suspect"
+    },
     "8fd80ca409874112": {
       "at": "2026-11-22T20:45:53.903721+00:00",
       "reason": "a CBS Sports highlight-clip page ('Watch Titans rookie Carnell Tate score...') mid-game: the clip cannot ride a card; rule added"
@@ -3950,17 +3979,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 199,
+  "total_posts": 201,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mike Love, Beach Boys Singer & ‘Good Vibrations’ Co-Writer, Dies at 85"
-    },
-    "4c7e4eb17e9b3361": {
-      "at": "2026-11-29T13:14:01.105001+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Macy’s Thanksgiving Day Parade 2026 Returns After Historic Weather Delay: Dolly Parton Tribute, Paddington Bear and More Highlights"
     },
     "527b81a0ba3a2ca5": {
       "at": "2026-11-29T22:15:27.891126+00:00",
@@ -3981,11 +4005,6 @@
       "at": "2026-11-29T22:43:30.501221+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
-    },
-    "9d408234ce28f5f2": {
-      "at": "2026-11-29T13:14:01.104998+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "State of Texas: Power shift reshapes priorities at State Capitol"
     },
     "bcdfe07cddb76e0e": {
       "at": "2026-11-29T15:15:57.170934+00:00",

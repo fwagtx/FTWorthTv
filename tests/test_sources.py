@@ -1194,3 +1194,27 @@ def test_another_metros_skyline_and_another_states_governor_are_not_the_picture(
     assert not topic_excluded("capitol", "Gov. Abbott answers Louisiana's governor: Texans are staying")
     assert "capitol" in topics_for("Texas House passes property tax bill in special session", "politics", "texas",
                                    "Texas House passes property tax bill in special session")
+
+
+def test_a_search_that_goes_on_is_the_incident_already_posted(settings, now):
+    """Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who
+    killed a 15-year-old boy") came two days after "Arlington police investigating fatal apartment complex shooting" went out."""
+    from datetime import timedelta
+    from ftworthtv import pipeline
+    from ftworthtv.filters import ONGOING_RE
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    assert ONGOING_RE.search("police continue to look for who killed a 15-year-old boy")
+    assert ONGOING_RE.search("The suspect remains at large")
+    assert not ONGOING_RE.search("Police arrested a 19-year-old in the shooting")
+    state = State(settings.state_path)
+    state.data.setdefault("posted", {})["a"] = {"category": "crime", "kind": "rss", "source": "NBC 5 DFW", "scope": "local",
+                                                 "title": "Arlington police investigating fatal apartment complex shooting, officials say",
+                                                 "at": (now - timedelta(hours=49)).isoformat()}
+    state.save()
+    story = Story(id="ongoing", source="NBC 5 DFW", source_kind="rss", url="https://www.nbcdfw.com/news/local/x/3/",
+                  title="Search ongoing for deadly Arlington shooting suspect",
+                  summary="Arlington police continue to look for who killed a 15-year-old boy at an apartment complex.",
+                  published=now - timedelta(hours=1))
+    report = pipeline.run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert any(s.id == "ongoing" and r.startswith("same news already posted") for s, r in report.skipped)

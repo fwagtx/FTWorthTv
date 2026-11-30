@@ -646,7 +646,13 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
 _SCENE_IMPERATIVE_RE = re.compile(r"^(?:Follow the (?:aromas?|smells?|scents?|sounds?|music|crowds?|line|path|signs?)|Step (?:inside|into|through)|"
                                   r"Walk (?:into|inside|through|in)\b|Head (?:inside|upstairs|downstairs)|Picture (?:this|a|an|the)\b|"
                                   r"Wander (?:in|into|through)|Peek (?:inside|in)|Close your eyes|"
-                                  r"Take a (?:seat|bite|sip|look around|walk|stroll))\b")
+                                  r"Take a (?:seat|bite|sip|look around|walk|stroll)|"
+                                  # Nov 30, render 397: the Fort Worth Report's college-cost story opened "Search by school to
+                                  # compare average costs at TCU, UT Arlington and other Texas colleges ...": the article's
+                                  # interactive tool is not in the post
+                                  r"Search (?:by|for|the|our)|Use (?:the|our|this) (?:tool|map|search|database|calculator|lookup)|"
+                                  r"Look up (?:your|a|any)|Enter (?:your|a)|Click|Tap|Scroll (?:down|through)|"
+                                  r"Explore (?:the|our) (?:map|data|tool|database))\b")
 
 
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:

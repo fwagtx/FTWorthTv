@@ -1528,6 +1528,14 @@ def _incident_city(title: str) -> str | None:
                  if re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", low)), None)
 
 
+# Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who killed
+# a 15-year-old boy") came two days after "Arlington police investigating fatal apartment complex shooting" went out: a story
+# that says the search goes on is about an earlier incident, however long ago, and adds nothing until there is an arrest
+ONGOING_RE = re.compile(r"\b(?:search(?:es)? (?:is |are )?(?:ongoing|continues?)|search ongoing|continu(?:e|es|ing) to (?:look|search|"
+                        r"investigate|hunt)|still (?:searching|looking|investigating|at large)|remains? (?:at large|on the run)|"
+                        r"no arrests?(?: (?:have|has) been)? (?:made|yet)|investigation (?:is )?ongoing|investigation continues)\b", re.I)
+
+
 def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
     """One deadly incident told twice: the same city and the same kind of incident, a death in both headlines, and nothing
     newer in the second (an arrest, a charge, a name, a second incident). The pipeline checks it over 18 hours only, since

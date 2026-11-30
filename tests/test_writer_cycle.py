@@ -1853,3 +1853,14 @@ def test_a_word_with_digits_before_a_period_ends_the_sentence():
                f"{dek} An active weather pattern is expected this week.")
     out = _sentences(summary, title="Breezy, seasonally chilly Monday for North Texas in store")
     assert out[0].startswith("Monday will start off chilly")
+
+
+def test_an_instruction_to_use_the_articles_tool_is_not_a_caption_sentence():
+    """Nov 30, render 397: the Fort Worth Report's "Shopping for college? Compare costs after grants at 126 Texas, Tarrant County
+    schools" was captioned "Search by school to compare average costs at TCU, UT Arlington ..." (the article's tool)."""
+    from ftworthtv.writer import _sentences
+    out = _sentences("Search by school to compare average costs at TCU, UT Arlington and other Texas colleges before and after grant "
+                     "aid. An academic year at Texas Christian University carried a $76,604 price tag in 2023-24, according to "
+                     "federal data.")
+    assert out[0].startswith("An academic year at Texas Christian University")
+    assert _sentences("Searchers found the missing hiker near Lake Worth on Sunday, the sheriff's office said.")   # not a tool
