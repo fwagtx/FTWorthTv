@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 5
+    "2026-11-30": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -132,9 +132,10 @@
     },
     "2026-11-30": {
       "community": 1,
+      "crime": 1,
       "culture": 1,
       "politics": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -207,7 +208,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 4,
+      "rss": 6,
       "video": 1
     }
   },
@@ -270,9 +271,9 @@
       "local": 12
     },
     "2026-11-30": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 3,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -403,7 +404,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T08:01:00-06:00",
+  "last_post_at": "2026-11-30T09:15:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -806,6 +807,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Keidasty Walton",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "29848cc312fa74c8": {
+      "at": "2026-11-30T08:50:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "447861138",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5618973172712688494",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone",
+      "url": "https://www.fox4news.com/news/dallas-man-arrested-felony-online-solicitation-charge-after-prosper-police-track-vehicle-drone"
     },
     "2e82551a8239a528": {
       "at": "2026-11-22T11:20:00-06:00",
@@ -1959,6 +1973,19 @@
       "source": "ESPN Top Headlines",
       "title": "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'",
       "url": "https://www.espn.com/nfl/story/_/id/50608969/cowboys-jerry-jones-backs-coach-damning-setbacks"
+    },
+    "a134375d40301764": {
+      "at": "2026-11-30T09:15:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "447861316",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7387824211826096975",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KENS 5 San Antonio",
+      "title": "Georgia, Texas meet in final SEC championship with playoff stakes and history on the line",
+      "url": "https://www.kens5.com/article/syndication/associatedpress/georgia-texas-meet-in-final-sec-championship-with-playoff-stakes-and-history-on-the-line/616-163d26ec-3a05-4d04-801e-1b2af00f453b"
     },
     "a1c1e6ecf6627f70": {
       "at": "2026-11-27T17:33:00-06:00",
@@ -3994,7 +4021,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 201,
+  "total_posts": 203,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T13:46:39.131884+00:00",
@@ -4022,7 +4049,7 @@
       "title": "$100k raised for 79-year-old DoorDash driver after North Texas woman inspired by his delivery"
     },
     "768235ba0a792537": {
-      "at": "2026-11-30T12:17:53.128615+00:00",
+      "at": "2026-11-30T14:44:40.357572+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Teenage boy found shot, killed in Arlington"
     },
