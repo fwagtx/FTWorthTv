@@ -98,7 +98,7 @@ def _clean(tok: str) -> str:
 
 
 def _is_place(entity: str) -> bool:
-    low = entity.lower()
+    low = re.sub(r"[-\s]+area$", "", entity.lower())       # "Fort Worth-area" is Fort Worth (Nov 30, render 395)
     return low in PLACES or low.endswith(" county")
 
 
@@ -293,11 +293,31 @@ BROADCASTERS = {"nbc", "espn", "espn2", "abc", "cbs", "fox", "fs1", "tnt", "tbs"
 _ORDINAL_RE = re.compile(r"^(?:\d{1,4}(?:st|nd|rd|th)|st|nd|rd|th)$")      # the tokenizer keeps only "th" of "100th"
 
 
+# Nov 30, render 395: the Fort Worth Report's "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients"
+# searched "Made" (the body's "Editor's note: Made in Tarrant is an occasional Q&A series ..." writes it capitalized mid-sentence)
+# and found a hockey-player sculpture in Windsor, Ontario: a series' label names the column, never the story's subject
+_SERIES_WORDS = r"(?:series|column|feature|segment|newsletter|podcast|q&a)"
+
+
+def series_label(title: str, body: str) -> str | None:
+    """The headline's leading "Label:" when the body says the label is a series or a column."""
+    m = re.match(r"\s*([^:|]{3,40}):\s+\S", title or "")
+    if not m:
+        return None
+    label = m.group(1).strip()
+    said = re.search(re.escape(label) + r"\s+(?:is|are)\s+(?:an?\s+|the\s+|our\s+)?(?:[\w&'’-]+\s+){0,3}" + _SERIES_WORDS + r"\b",
+                     body or "", re.I)
+    return label if said else None
+
+
 def entities(title: str, body: str = "") -> list[str]:
     """Named subjects in a headline: runs of capitalised words, kept when they are more than one word, possessive, an
     acronym, or appear capitalised again mid-sentence in the body (so 'Largest enrollment drop' names nothing, while
     'Anthropic's IPO' and 'Northwest ISD' do). Places are returned too; callers decide what to do with them."""
     tokens: list[str] = []
+    label = series_label(title, body)
+    if label:
+        title = (title or "").split(":", 1)[1]          # "Made in Tarrant: ..." is the column's name, not the subject
     headline = title or ""
     quoted = [(a or b).strip() for a, b in _QUOTED_RE.findall(title or "") if len((a or b).strip().split()) >= 2]
     if quoted:                       # "'Hunger Games: Sunrise on the Reaping' Slays $120M": the work's title is one subject,

@@ -398,3 +398,19 @@ def test_a_companys_building_is_not_its_news_and_a_bare_surname_gets_its_name():
     cap = "The FCC greenlit SpaceX's request to put 1 million satellites in space. Musk responded by saying, \"Much appreciated.\""
     text = "The FCC greenlit SpaceX's request, bringing CEO Elon Musk closer to his goal. Musk responded by saying, \"Much appreciated.\""
     assert "Elon Musk responded" in introduce_speakers(cap, text)
+
+
+def test_a_series_label_is_not_the_subject_and_an_area_is_a_place():
+    """Nov 30, render 395: the Fort Worth Report's "Made in Tarrant: Fort Worth-area roofing company looks to build trust with
+    clients" searched "Made" (the body's "Made in Tarrant is an occasional Q&A series") and found a hockey-player sculpture in
+    Windsor, Ontario; "Fort Worth-area" was searched as a name."""
+    from ftworthtv.images.subject import entities, plan_subject, series_label
+    title = "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients"
+    body = ("Aaron Salter started Salter Exteriors Roofing & Remodeling 12 years ago. Editor’s note: Made in Tarrant is an "
+            "occasional Q&A series on small businesses started in Tarrant County.")
+    assert series_label(title, body) == "Made in Tarrant"
+    assert "Made" not in entities(title, body)
+    assert plan_subject(title, body, "business").search_names == []
+    # a label the body does not call a series stays: it may be the subject
+    assert series_label("TCU: Horned Frogs land top recruit", "TCU announced the commitment on Sunday.") is None
+    assert "TCU" in entities("TCU: Horned Frogs land top recruit", "TCU announced the commitment on Sunday.")

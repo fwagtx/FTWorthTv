@@ -11,7 +11,8 @@
     "2026-11-26": 15,
     "2026-11-27": 14,
     "2026-11-28": 13,
-    "2026-11-29": 20
+    "2026-11-29": 20,
+    "2026-11-30": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -128,6 +129,10 @@
       "sports": 4,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-11-30": {
+      "culture": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -197,6 +202,10 @@
       "rss": 16,
       "video": 1,
       "wanted": 2
+    },
+    "2026-11-30": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -256,6 +265,9 @@
     "2026-11-29": {
       "dfw": 8,
       "local": 12
+    },
+    "2026-11-30": {
+      "local": 2
     }
   },
   "deferred": {
@@ -354,11 +366,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper"
     },
-    "af61dab16bc164e4": {
-      "at": "2026-11-28T04:43:55.080744+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Bronson Reed dies at 38: WWE superstar passes unexpectedly due to medical complications"
-    },
     "b36f74a1ac98cf92": {
       "at": "2026-11-29T16:45:12.369217+00:00",
       "reason": "daily cap for crime reached",
@@ -368,11 +375,6 @@
       "at": "2026-11-29T15:15:57.170205+00:00",
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Blustery winds push through North Texas"
-    },
-    "c47d99262fd83b1e": {
-      "at": "2026-11-28T04:43:55.080709+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "'It's just pitiful. It's ridiculous.' | Dallas Cowboys superfans share their frustration and angst"
     },
     "ce4a16792892ca83": {
       "at": "2026-11-29T16:45:12.369219+00:00",
@@ -399,11 +401,6 @@
       "reason": "daily cap for weather reached",
       "title": "Windy and chilly Sunday for North Texas"
     },
-    "fc95fa9bb31fb619": {
-      "at": "2026-11-28T04:43:55.080736+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "2026 SEC Championship Game: Texas gets one last shot at Georgia in contest's final edition"
-    },
     "fe658b08aaf2903f": {
       "at": "2026-11-29T01:43:37.676358+00:00",
       "reason": "daily cap for sports reached",
@@ -411,7 +408,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-29T19:14:00-06:00",
+  "last_post_at": "2026-11-30T06:46:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1019,6 +1016,19 @@
       "source": "KXAN Austin",
       "title": "Texas Railroad Commission's lone Democrat Jon Rosenthal outlines plans for change",
       "url": "https://www.kxan.com/state-of-texas/newsmaker-interviews/texas-railroad-commissions-lone-democrat-jon-rosenthal-outlines-plans-for-change/"
+    },
+    "3dca0114e05c86b0": {
+      "at": "2026-11-30T06:46:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "447638218",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6416223971931503192",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN NFL",
+      "title": "Dak Prescott's red-hot November goes to waste for Cowboys",
+      "url": "https://www.espn.com/nfl/story/_/id/50634829/dallas-cowboys-dak-prescott-thanksgiving-eagles"
     },
     "3df3aed9f4c9b948": {
       "at": "2026-11-22T15:49:00-06:00",
@@ -1639,6 +1649,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Erik Hernandez",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "85d6a86c638f79de": {
+      "at": "2026-11-30T06:21:00-06:00",
+      "category": "culture",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "447638114",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7317252266577445315",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth's Panther Island hosting groundbreaking today",
+      "url": "https://www.youtube.com/watch?v=v0c281v00rc"
     },
     "86f1021042d7c4e4": {
       "at": "2026-11-23T15:58:00-06:00",
@@ -3448,6 +3471,11 @@
       "reason": "a WWE match-card listing for an event in Houston, not Fort Worth news; caption leaned on column rhetoric (now a digest_title rule)",
       "title": "WWE Survivor Series 2026 card: Complete list of matches and participants for WarGames in Houston"
     },
+    "8a82bbb255d3a09e": {
+      "at": "2026-11-30T12:17:53.126475+00:00",
+      "reason": "photo: a hockey-player sculpture in Windsor, Ontario found under 'Made' (the series label 'Made in Tarrant'); now a series_label rule",
+      "title": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients"
+    },
     "8cedca155f3625e2": {
       "at": "2026-11-27T16:45:53.617708+00:00",
       "reason": "a studio teaser story (national, promotion), drafted with a stranger's portrait: John \"Doomsday\" Howard, a fighter",
@@ -3897,7 +3925,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 196,
+  "total_posts": 198,
   "tried": {
     "0b5e152fe90a84e0": {
       "at": "2026-11-29T15:47:57.655659+00:00",
@@ -3925,14 +3953,9 @@
       "title": "$100k raised for 79-year-old DoorDash driver after North Texas woman inspired by his delivery"
     },
     "768235ba0a792537": {
-      "at": "2026-11-29T18:14:49.140513+00:00",
+      "at": "2026-11-30T12:17:53.128615+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Teenage boy found shot, killed in Arlington"
-    },
-    "78de14c0b16e6761": {
-      "at": "2026-11-29T04:43:34.132751+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Hometown in North Richland Hills: A neighborhood that lives up to its name"
     },
     "796d6ddf6006d160": {
       "at": "2026-11-29T22:43:30.501221+00:00",
@@ -3949,11 +3972,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "State of Texas: Power shift reshapes priorities at State Capitol"
     },
-    "a01943d6d5829f59": {
-      "at": "2026-11-29T12:14:18.092269+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "After historic Macy's Parade postponement, marching bands fundraise to stay in New York"
-    },
     "bcdfe07cddb76e0e": {
       "at": "2026-11-29T15:15:57.170934+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -3968,16 +3986,6 @@
       "at": "2026-11-29T15:15:57.170931+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Former State Representative and author Helen Giddings emphasizes the importance of working across the aisle"
-    },
-    "ea01e009c53959fa": {
-      "at": "2026-11-29T04:43:34.132754+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Mike Love, Beach Boys Co-Founder and Mainstay for More Than Six Decades, Dies at 85"
-    },
-    "ef12d5f31143a94f": {
-      "at": "2026-11-29T12:14:18.092316+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Think small: North Texas businesses gear up for Small Business Saturday"
     },
     "fe658b08aaf2903f": {
       "at": "2026-11-29T14:44:41.080580+00:00",
