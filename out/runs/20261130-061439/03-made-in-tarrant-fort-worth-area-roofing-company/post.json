@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T13:04:39.731366+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-061439/03-made-in-tarrant-fort-worth-area-roofing-company/post.jpg",
+    "credit": "Photo: Chris Woodrich via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hockey_player_made_of_names,_Windsor_Arena,_Windsor,_Ontario,_2026-05-09.jpg",
+    "photo_id": "commons-191680147",
+    "subject": "entity:made"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-061439/03-made-in-tarrant-fort-worth-area-roofing-company/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients",
+    "caption": "Aaron Salter started Salter Exteriors Roofing & Remodeling 12 years ago. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County.\n\nAaron Salter moved to Texas with a background in roofing and remodeling. He started a company providing those services in 2014.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/29/made-in-tarrant-fort-worth-area-roofing-company-looks-to-build-trust-with-clients/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8a82bbb255d3a09e",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients",
+    "summary": "Aaron Salter started Salter Exteriors Roofing & Remodeling 12 years ago. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County. Submit your business here . Aaron Salter moved to Texas with a background in roofing and remodeling. He started a company providing those services in 2014. Salter Exteriors Roofing & Remodeling operates in the Fort Worth area and provides services across North Texas. The Fort Worth Report spoke with Salter about his business and what makes it stand out from others in the industry. Ismael M. Belkoura: Where are you originally from, and what got you interested in roofing and remodeling? Aaron Salter: I’m originally from Wisconsin and moved to Texas in 2011. My father got me into roofing, but my interest in remodeling came from my stepdad back in Wisconsin. He was always doing really nice projects around the…",
+    "url": "https://fortworthreport.org/2026/11/29/made-in-tarrant-fort-worth-area-roofing-company-looks-to-build-trust-with-clients/",
+    "published": "2026-11-30T01:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/10/salter_jobsite-300x210.png",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 4,
+    "score": 0.3536
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T12:39:39.731366+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-061439/02-dak-prescott-s-red-hot-november-goes-to-waste-fo/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-061439/02-dak-prescott-s-red-hot-november-goes-to-waste-fo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Dak Prescott's red-hot November goes to waste for Cowboys",
+    "caption": "Dallas exits November at 2-3 despite Prescott leading the offense to some lofty scoring. In five games in November, Prescott completed 117 of 175 passes for 1,489 yards with 14 touchdown passes and two interceptions.\n\nThe Cowboys went 2-3, including the ignominious 39-38 loss to the Philadelphia Eagles on Thanksgiving. It was the Cowboys' fourth loss this season in which they scored at least 30 points.",
+    "first_comment": "Source: ESPN NFL https://www.espn.com/nfl/story/_/id/50634829/dallas-cowboys-dak-prescott-thanksgiving-eagles\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3dca0114e05c86b0",
+    "source": "ESPN NFL",
+    "source_kind": "rss",
+    "title": "Dak Prescott's red-hot November goes to waste for Cowboys",
+    "summary": "Dallas exits November at 2-3 despite Prescott leading the offense to some lofty scoring. FRISCO, Texas -- What else can Dak Prescott do for the Dallas Cowboys ? In five games in November, Prescott completed 117 of 175 passes for 1,489 yards with 14 touchdown passes and two interceptions. The Cowboys averaged 37.6 points. Only Cincinnati Bengals quarterback Joe Burrow had more touchdown passes (15) and passing yards (1,583) in November than Prescott. The Cowboys went 2-3, including the ignominious 39-38 loss to the Philadelphia Eagles on Thanksgiving. It was the Cowboys' fourth loss this season in which they scored at least 30 points. That's tied with the 2024 Bengals and 2002 Kansas City Chiefs for most in a season in NFL history. Prescott's lament against the Eagles was a second half in which the offense produced only 10 points and failed on a couple of occasions to put Philadelphia…",
+    "url": "https://www.espn.com/nfl/story/_/id/50634829/dallas-cowboys-dak-prescott-thanksgiving-eagles",
+    "published": "2026-11-30T12:07:21+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN NFL",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "www.espn.com - NFL",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9059
+  }
+}
