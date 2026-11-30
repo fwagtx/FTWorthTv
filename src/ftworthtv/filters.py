@@ -251,6 +251,18 @@ _MAGAZINE_SECTION_RE = re.compile(r"texasmonthly\.com/(?:culture|arts-entertainm
                                   r"style|music|books|television|movies)/", re.I)
 
 
+# Nov 30, render 416: Billboard's "Ella Langley Makes Hot Country Songs History as 'Choosin' Texas' Breaks All-Time No. 1 Weeks
+# Record" became Texas news through the song's title: a place inside a quoted title (a song, a film, a show) is not where the
+# story happens. The match runs to the last closing quote before the next word, so "Choosin'" keeps its apostrophe.
+_QUOTED_TITLE_RE = re.compile(r"‘[^‘“”\"]{1,60}’(?=\s+[A-Z0-9]|\s*$|[,.:;!?)])|“[^“”]{1,80}”|\"[^\"]{1,80}\"|"
+                              r"(?<![\w])'[^'‘“”\"]{1,60}'(?=\s+[A-Z0-9]|\s*$|[,.:;!?)])")
+
+
+def unquote_titles(title: str) -> str:
+    """The headline without the titles it quotes (songs, films, shows)."""
+    return _QUOTED_TITLE_RE.sub(" ", title or "")
+
+
 # words any state's story carries: they count toward the Texas tier only next to a Texas word (Texas, a Texas city, team or company)
 _GENERIC_STATE_WORDS = {"lawmakers", "legislature", "governor", "state rep", "state sen", "bill filed"}
 _TEXAS_STOP_RE = re.compile(r"\b(?:texas|arlington|dallas|fort worth|houston|austin|san antonio|el paso|frisco|irving|grand prairie|"
@@ -2212,13 +2224,15 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             tier = None
             # a national outlet is only "Texas news" when its headline names the place or the team, never on words
             # like "lawmakers" or "governor" that any state's story carries
-            place_in_title = any(w in _plain(story.title) for w in PLACE_WORDS)
+            place_in_title = any(w in _plain(unquote_titles(story.title)) for w in PLACE_WORDS)
+            import dataclasses as _dc
+            scored = _dc.replace(story, title=unquote_titles(story.title))   # a song called "Choosin' Texas" is not Texas
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):
                 tier_keys = rel.get(f"{name}_keywords", []) or []
                 if story.extra.get("national") and not place_in_title:
                     continue
-                if tier_keys and relevance_score(story, tier_keys) >= 2:
-                    if name == "texas" and relevance_score(story, [k for k in tier_keys if str(k).lower() not in _GENERIC_STATE_WORDS]) == 0:
+                if tier_keys and relevance_score(scored, tier_keys) >= 2:
+                    if name == "texas" and relevance_score(scored, [k for k in tier_keys if str(k).lower() not in _GENERIC_STATE_WORDS]) == 0:
                         # Nov 30, render 411: CBS News Texas's national wire story "Nvidia expands chip export controls and
                         # tracking as Jensen Huang faces lawmakers this week" counted as Texas news on "lawmakers" alone
                         continue

@@ -312,3 +312,15 @@ def test_a_wire_story_on_lawmakers_is_not_texas_news_and_a_national_death_is_not
     kept, dropped = filter_stories([wire, texas] + deaths, settings, state, now)
     ids = {s.id for s in kept}
     assert "nv" not in ids and "tx" in ids and not ids & {"n1", "n2"}
+
+
+def test_a_place_in_a_songs_title_is_not_where_the_story_is(settings, now):
+    """Nov 30, render 416: Billboard's "Ella Langley Makes Hot Country Songs History as 'Choosin' Texas' Breaks All-Time No. 1
+    Weeks Record" passed as Texas news on the song's title."""
+    from ftworthtv.filters import unquote_titles
+    state = State(settings.state_path)
+    song = _s(1, "Billboard", "Ella Langley Makes Hot Country Songs History as ‘Choosin’ Texas’ Breaks All-Time No. 1 Weeks Record", now=now)
+    kept, dropped = filter_stories([song], settings, state, now)
+    assert not kept
+    assert "Texas" not in unquote_titles(song.title)
+    assert "Fort Worth" in unquote_titles("Fort Worth's 'Holiday in the Park' returns")
