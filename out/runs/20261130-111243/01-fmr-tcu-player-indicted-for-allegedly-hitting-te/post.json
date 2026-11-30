@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-111243/01-fmr-tcu-player-indicted-for-allegedly-hitting-te/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-111243/01-fmr-tcu-player-indicted-for-allegedly-hitting-te/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fmr. TCU player indicted for allegedly hitting teammate in head after practice: docs",
+    "caption": "Dozie Ezukanma told police he believed Jacob Fields attacked him because he had been playing better at practice. Former TCU football player Jacob Fields, who was accused of hitting teammate Dozie Ezukanma in the locker room, has been indicted, according to court documents.\n\nJacob Fields faces a count of aggravated assault causing serious bodily injury for the incident, which happened in Aug. Fields turned himself in shortly after. Court documents alleged Fields punched and kicked wide receiver Ezukanma in the head; Ezukanma was hospitalized for days after with a brain bleed, concussion, and a strained AC joint.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/fmr-tcu-player-indicted-for-allegedly-punching-and-kicking-teammate-in-the-head-after-practice-court-docs/4111972/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9b488baa436c569b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Fmr. TCU player indicted for allegedly hitting teammate in head after practice: docs",
+    "summary": "Dozie Ezukanma told police he believed Jacob Fields attacked him because he had been playing better at practice. Former TCU football player Jacob Fields, who was accused of hitting teammate Dozie Ezukanma in the locker room, has been indicted, according to court documents. Jacob Fields faces a count of aggravated assault causing serious bodily injury for the incident, which happened in Aug. Fields turned himself in shortly after. Court documents alleged Fields punched and kicked wide receiver Ezukanma in the head ; Ezukanma was hospitalized for days after with a brain bleed, concussion, and a strained AC joint. If convicted, Fields faces up to 20 years in prison. Fields was removed from the team months ago. Ezukanma showed police texts he said Fields sent after the incident: “I made an emotional decision cause of how I felt played the last few practices.” “Wish I could take all this…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/fmr-tcu-player-indicted-for-allegedly-punching-and-kicking-teammate-in-the-head-after-practice-court-docs/4111972/",
+    "published": "2026-11-30T10:55:47-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2021/07/TCU-football-1.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 1.0
+  }
+}
