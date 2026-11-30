@@ -1520,7 +1520,13 @@ _NEWER_FACT_RE = re.compile(r"\b(?:arrest(?:ed|s)?|charged|charges|identified|na
 _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "burleson", "keller", "hurst", "euless", "bedford",
                     "haltom city", "north richland hills", "richland hills", "watauga", "saginaw", "lake worth", "white settlement",
                     "benbrook", "crowley", "kennedale", "forest hill", "everman", "azle", "southlake", "grapevine", "colleyville",
-                    "weatherford", "cleburne", "denton", "dallas", "irving", "garland", "mesquite", "plano", "frisco", "mckinney")
+                    "weatherford", "cleburne", "denton", "dallas", "irving", "garland", "mesquite", "plano", "frisco", "mckinney",
+                    # the rest of the Metroplex the stations cover (Nov 30: "Dallas man arrested ... in Prosper" read as Dallas);
+                    # suburbs named like first names or common surnames (Justin, Anna, Joshua, Addison, Lancaster, Wylie) stay out
+                    "prosper", "allen", "richardson", "carrollton", "lewisville", "flower mound", "coppell", "rowlett", "rockwall",
+                    "little elm", "the colony", "sachse", "farmers branch", "balch springs", "duncanville", "desoto", "cedar hill",
+                    "midlothian", "waxahachie", "red oak", "glenn heights", "roanoke", "trophy club", "haslet", "aledo",
+                    "willow park", "granbury", "springtown", "decatur", "celina", "forney", "university park", "highland park")
 _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman)\b", re.I)),
                    ("stabbing", re.compile(r"\b(?:stabbing|stabbed)\b", re.I)),
                    ("crash", re.compile(r"\b(?:crash|wreck|collision|hit-and-run)\b", re.I)),
@@ -1559,11 +1565,35 @@ def same_charged_person(title: str, summary: str, posted_title: str) -> bool:
     city = _incident_city(title)
     if not city or city != _incident_city(posted_title):
         return False
+    visitor = _visitor(title)
+    if visitor and visitor == _visitor(posted_title):
+        return True
 
     def roles(text: str) -> set[str]:
         return {f"{m.group(1).lower()} {m.group(2).lower()}" for m in _ROLE_RE.finditer(text or "")
                 if m.group(1).lower() not in _GENERIC_ROLE_WORDS}
     return bool(roles(title) & roles(posted_title))
+
+
+# Nov 30, render 403: "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper" was held by the crime cap for
+# the next day, after "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
+# went out that morning: someone from one city arrested in another, the same two cities in both headlines, is one arrest. A
+# "Fort Worth man" arrested in Fort Worth names one city only, and two of those in two days are often two people.
+_RESIDENT_RE = re.compile(r"(?<![\w])(" + "|".join(re.escape(c) for c in sorted(_INCIDENT_CITIES, key=len, reverse=True)) +
+                          r")\s+(?:man|woman|teen|teenager|boy|girl|couple|mother|father|mom|dad|resident|men|women|teens)\b")
+
+
+def _visitor(title: str) -> tuple[str, str] | None:
+    """(home city, other city) for a headline about someone from one city in another ("Dallas man ... in Prosper")."""
+    low = _plain(title or "")
+    m = _RESIDENT_RE.search(low)
+    if not m:
+        return None
+    home = m.group(1)
+    rest = low[:m.start()] + " " + low[m.end():]
+    other = next((c for c in sorted(_INCIDENT_CITIES, key=len, reverse=True)
+                  if c != home and c not in home and re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", rest)), None)
+    return (home, other) if other else None
 
 
 def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:

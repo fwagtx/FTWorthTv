@@ -879,3 +879,14 @@ def test_one_arrest_described_by_the_same_role_is_one_story():
                                "Fort Worth narcotics officer arrested for possession of controlled substance, officials say")
     assert not same_charged_person("Fort Worth police officer charged with DWI", "", "Fort Worth police officer arrested in assault case")
     assert not same_charged_person("Arlington narcotics officer arrested", "", "Fort Worth narcotics officer arrested for possession")
+
+
+def test_someone_from_one_city_arrested_in_another_is_one_arrest():
+    """Nov 30, render 403: "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper" was held by the crime
+    cap for the next day, after FOX 4's "Dallas man arrested on felony online solicitation charge after Prosper police track
+    vehicle with drone" went out that morning."""
+    from ftworthtv.filters import same_charged_person
+    posted = "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
+    assert same_charged_person("Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper", "", posted)
+    assert not same_charged_person("Dallas man arrested after crash in Plano", "", posted)                    # another city
+    assert not same_charged_person("Fort Worth man arrested in Fort Worth shooting", "", "Fort Worth man arrested for DWI crash")
