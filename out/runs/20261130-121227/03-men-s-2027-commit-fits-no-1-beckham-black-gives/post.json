@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T19:02:27.491594+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-121227/03-men-s-2027-commit-fits-no-1-beckham-black-gives/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-121227/03-men-s-2027-commit-fits-no-1-beckham-black-gives/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win",
+    "caption": "How these top commits from the SC Next class of 2027 will impact college programs in 2027-28. The No. 1 player in the 2027 class is off the board.\n\nBeckham Black announced his commitment to Texas the weekend after Thanksgiving, ending a much talked-about recruitment. That's two No. 1 prospects to come out of the same high school year for Sean Miller.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/mens-college-basketball/story/_/id/50022117/mens-college-basketball-2027-sc-next-100-top-commits-fit-new-school\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ed5e38d38f912846",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win",
+    "summary": "How these top commits from the SC Next class of 2027 will impact college programs in 2027-28. The No. 1 player in the 2027 class is off the board. Beckham Black announced his commitment to Texas the weekend after Thanksgiving, ending a much talked-about recruitment. He took over the No. 1 spot in July after Marcus Spears Jr., then the No. 1 player in the 2027 SC Next 100, reclassified up to 2026 -- and also signed with Texas. That's two No. 1 prospects to come out of the same high school year for Sean Miller. Black's fit in Austin is broken down below , but the recruiting cycle for 2027 isn't done yet. Eight top-100 recruits have yet to announce a decision, including two five-stars: No. 5 A.J. Williams and No. 15 Nasir Anderson. These are the best future college basketball players in the country. They will significantly impact whichever program they choose to commit to -- and in some…",
+    "url": "https://www.espn.com/mens-college-basketball/story/_/id/50022117/mens-college-basketball-2027-sc-next-100-top-commits-fit-new-school",
+    "published": "2026-11-30T18:06:10+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7586
+  }
+}

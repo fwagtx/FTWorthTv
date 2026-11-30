@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T18:37:27.491594+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-121227/02-uga-rb-frazier-will-try-to-practice-on-injured-a/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-121227/02-uga-rb-frazier-will-try-to-practice-on-injured-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas",
+    "caption": "Georgia starting tailback Nate Frazier will try to practice Monday after injuring his left ankle in last week's 63-0 victory against Georgia Tech. Bulldogs coach Kirby Smart told reporters that he's hopeful Frazier will be able to play when the No. 1 Bulldogs take on No. 3 Texas in Saturday's SEC championship game at Mercedes-Benz Stadium in Atlanta.\n\n\"He's going to try to go today, go out there and see how he can go on it [and] see what he can do,\" Smart said.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50646053/georgia-rb-nate-frazier-try-practice-injured-ankle\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "243c758380f4f5dc",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas",
+    "summary": "Georgia starting tailback Nate Frazier will try to practice Monday after injuring his left ankle in last week's 63-0 victory against Georgia Tech. Georgia starting tailback Nate Frazier will try to practice Monday after injuring his left ankle in last week's 63-0 victory against Georgia Tech . Bulldogs coach Kirby Smart told reporters that he's hopeful Frazier will be able to play when the No. 1 Bulldogs take on No. 3 Texas in Saturday's SEC championship game at Mercedes-Benz Stadium in Atlanta. \"He's going to try to go today, go out there and see how he can go on it [and] see what he can do,\" Smart said. \"He's been really positive about it. We had him over for a little bit yesterday, and hopefully he's going to be able to go.\" Frazier was injured on a one-yard loss near the goal line with 7:15 to go in the first quarter against the Yellow Jackets. He was taken to the locker room and…",
+    "url": "https://www.espn.com/college-football/story/_/id/50646053/georgia-rb-nate-frazier-try-practice-injured-ankle",
+    "published": "2026-11-30T18:09:19+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9452
+  }
+}
