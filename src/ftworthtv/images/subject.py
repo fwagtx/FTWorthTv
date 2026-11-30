@@ -172,7 +172,12 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 "notes", "season", "playoffs", "conference", "championship", "box office", "franchise", "sequel", "trailer",
                 # apps are where a crime happened, not what a photo can show (Nov 22: "...soliciting 15-year-old on Snapchat" drew Snap Spectacles)
                 "snapchat", "instagram", "tiktok", "facebook", "youtube", "discord", "roblox", "whatsapp", "telegram", "reddit",
-                "twitter", "kik", "grindr", "tinder", "app", "apps"}
+                "twitter", "kik", "grindr", "tinder", "app", "apps",
+                # a record's words are not a picture: Nov 30, render 399, IGN's "GTA 6 Soundtrack the First Video Game Album Ever to
+                # Hit Official Billboard Number 1" searched "Album" (the body's "GTA 6: The Album") and found mistletoe, Viscum album;
+                # "Billboard" alone finds a roadside sign, never the chart
+                "album", "albums", "soundtrack", "soundtracks", "billboard", "chart", "charts", "song", "songs", "single", "singles",
+                "playlist"}
 
 
 HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll")

@@ -270,6 +270,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_signing(x, story.summary or "", y) or same_charged_person(x, story.summary or "", y))
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
+            # a hire reported as expected is the same news when it is made official days later: Nov 30, render 399, NBC 5's
+            # "Jeff Traylor named Baylor's coach after building a successful UTSA program" came 48 hours and six minutes after
+            # WFAA's "Baylor football expected to hire UTSA head coach" went out
+            twin = twin or state.recent_title_like(story.title, now, hours=24 * 7,
+                                                   match=lambda x, y: same_hire(x, story.summary or "", y))
             if not twin:
                 from .filters import same_fatal_incident
                 # one deadly incident, two outlets, hours apart (Nov 28, render 342: Arlington's fatal parking-lot shooting)

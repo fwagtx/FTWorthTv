@@ -1201,6 +1201,11 @@ def watchlist_hit(watchlist: list[str], title: str) -> str | None:
     return next((w for w in watchlist if re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", t)), None)
 
 
+# a game or a device on the watchlist is one moment, its launch: Nov 30, render 399, IGN's "GTA 6 Soundtrack the First Video
+# Game Album Ever to Hit Official Billboard Number 1" eleven days after the page posted "Grand Theft Auto VI is out today"
+# (and before it, Nov 23 and 25: players upset about a train, a streamer's viral clip, a soundtrack interview). After the launch
+# post, the product's sales, charts, patches and fans are the gaming and tech press's beat for a month
+LAUNCH_TERMS = {"gta 6", "playstation 6", "switch 2", "iphone 18", "iphone 19"}
 SPORTS_EVENT_TERMS = {"super bowl", "world series", "nba finals", "stanley cup final", "world cup final", "college football playoff",
                       "march madness", "final four", "halftime show", "heisman trophy", "nfl draft", "nba draft"}
 _HYPOTHETICAL_RE = re.compile(r"\?|\b(contenders?|hopes?|hopeful|chances|odds|could|would|might|favou?rites?|dark horse|path to|"
@@ -1955,6 +1960,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
     kept: list[Story] = []
     dropped: list[tuple[Story, str]] = []
     recent_titles = state.recent_titles(now, hours=72)
+    launch_titles = state.recent_titles(now, hours=24 * 30)
     skipped_titles = state.recent_skipped_titles(now, hours=72) if hasattr(state, "recent_skipped_titles") else []
     watchlist = [w.lower() for w in (rel.get("watchlist", []) or [])]
     national_terms = [w.lower() for w in (rel.get("national_keywords", []) or [])]
@@ -2188,6 +2194,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     continue
                 if seen and any(watch_term(seen) in watch_title(t) for t in recent_titles):
                     dropped.append((story, f"national moment already covered: {seen}"))
+                    continue
+                if seen and watch_term(seen) in LAUNCH_TERMS and any(watch_term(seen) in watch_title(t) for t in launch_titles):
+                    dropped.append((story, f"{seen} after the page covered its launch: the gaming and tech press's beat, not a new moment"))
                     continue
                 if lone and hit is None:
                     dropped.append((story, f"one outlet's {lone} story: a national moment is one several national outlets carry"))

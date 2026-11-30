@@ -280,3 +280,17 @@ def test_a_console_is_the_moment_only_when_the_headline_is_about_it(settings, no
                _s(2, "IGN", "Yooka-Laylee and the Impossible Lair Dev's Explanation for Skipping Xbox Sparks Backlash", now=now)]
     kept, dropped = filter_stories(stories, settings, state, now)
     assert not kept
+
+
+def test_a_launch_is_one_moment_for_a_month(settings, now):
+    """Nov 30, render 399: IGN's "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1" drafted
+    eleven days after the page posted the launch; the game's charts, sales and fans are the gaming press's beat."""
+    state = State(settings.state_path)
+    state.data["posted"]["x"] = {"at": (now - timedelta(days=11)).isoformat(), "title": "Grand Theft Auto VI is out today on PS5 and Xbox"}
+    stories = [_s(1, "IGN", "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1", now=now),
+               _s(2, "Billboard", "GTA 6 soundtrack becomes the first video game album to top the Billboard 200", now=now)]
+    kept, dropped = filter_stories(stories, settings, state, now)
+    assert not kept and all("after the page covered its launch" in why for _, why in dropped)
+    state.data["posted"]["x"]["at"] = (now - timedelta(days=31)).isoformat()      # a month on, a new GTA 6 moment can go out
+    kept, dropped = filter_stories(stories, settings, state, now)
+    assert kept and not any("after the page covered its launch" in why for _, why in dropped)

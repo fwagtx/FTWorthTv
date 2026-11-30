@@ -291,11 +291,6 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Temperatures to climb back up Wednesday, storms possible Thursday in 7 day forecast"
     },
-    "288d2e567efe215f": {
-      "at": "2026-11-28T14:15:27.719949+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Macy’s Thanksgiving Day Parade Kicks Off, Making History On A Dry And Breezy Saturday"
-    },
     "29848cc312fa74c8": {
       "at": "2026-11-29T22:15:27.889952+00:00",
       "reason": "daily cap for crime reached",
@@ -3428,6 +3423,11 @@
       "reason": "a Nov. 28 recap of the Landmark Commission's Nov. 9 vote (19 days old), and the caption opened with 'The hotel will be located ...' before n",
       "title": "Landmark Commission approves 9 waivers for new Stockyards boutique hotel"
     },
+    "6f1c284b5a667f03": {
+      "at": "2026-11-30T14:23:35.979501+00:00",
+      "reason": "NBC 5's Jeff Traylor named Baylor's coach: the hire the page posted Nov 28 (WFAA's 'Baylor football expected to hire UTSA head coach'), 48 h",
+      "title": "Jeff Traylor named Baylor's coach after building a successful UTSA program"
+    },
     "6f71b25b567fa281": {
       "at": "2026-11-20T15:19:26.662256+00:00",
       "reason": "another city's government (Austin mayor pro tem)"
@@ -3742,6 +3742,11 @@
       "reason": "another metro's crime: a DPS trooper's pursuit in downtown San Antonio is San Antonio news, not statewide",
       "title": "Suspect arrested after alleged shooting, pursuit involving DPS trooper in downtown San Antonio"
     },
+    "ba06f9326f6b48f2": {
+      "at": "2026-11-30T14:23:35.979520+00:00",
+      "reason": "IGN's GTA 6 soundtrack topping the Billboard 200: national gaming/chart news, not Fort Worth or regional news, eleven days after the launch ",
+      "title": "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1"
+    },
     "bc6e7f526c311e43": {
       "at": "2026-11-25T18:45:33.177143+00:00",
       "reason": "NBC 5's Cowboys Thanksgiving game menu: a concessionaire's menu preview with no picture of the food, drafted as a sports text card; rule add",
@@ -4026,6 +4031,11 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
+    "9ef18998a01a3e63": {
+      "at": "2026-11-30T14:23:35.981368+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "New ACA identity checks delay health insurance enrollment"
+    },
     "a4429a26fe281516": {
       "at": "2026-11-30T13:46:39.131893+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4040,6 +4050,16 @@
       "at": "2026-11-29T15:15:57.170934+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas rallies to keep local students in Saturday's Macy's Thanksgiving Parade"
+    },
+    "dbc492e1829262a7": {
+      "at": "2026-11-30T14:23:35.981378+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "In first show of unity, Cruz and Talarico endorse Texas bid for new U.S. Space Academy"
+    },
+    "dce1ba64f94ab28d": {
+      "at": "2026-11-30T14:23:35.981382+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
     },
     "e6b7675e67036933": {
       "at": "2026-11-29T15:47:57.655674+00:00",

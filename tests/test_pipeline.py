@@ -322,3 +322,23 @@ def test_categories_whose_daily_cap_is_spent_do_not_fill_the_writer_pool(setting
     assert reasons.get("comm3") == "daily cap for community reached"
     seen = {d.story.id for d in report.drafts} | {s.id for s, r in report.skipped if not r.startswith("daily cap")}
     assert "tcu" in seen                                  # written (or judged by the writer), not starved by sixteen capped stories
+
+
+def test_a_hire_made_official_days_later_is_the_same_news(settings, now):
+    """Nov 30, render 399: NBC 5's "Jeff Traylor named Baylor's coach after building a successful UTSA program" drafted 48 hours
+    and six minutes after WFAA's "Baylor football expected to hire UTSA head coach" went out: one hire, a week's window."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa"] = {"at": (now - timedelta(hours=48, minutes=6)).isoformat(), "category": "sports", "scope": "texas",
+                                    "title": "Baylor football expected to hire UTSA head coach"}
+    state.save()
+    settings.max_posts = 1
+    named = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="Jeff Traylor named Baylor's coach after building a successful UTSA program",
+                  summary="Baylor named Jeff Traylor its coach Sunday amid the Texas native's successful seven-season run at UTSA.",
+                  url="https://www.nbcdfw.com/news/sports/ncaaf/jeff-traylor/4111865/", published=now - timedelta(hours=2),
+                  category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[named], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same news already posted: Baylor football expected") for _, why in report.skipped)

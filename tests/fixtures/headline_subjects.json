@@ -542,5 +542,16 @@
   ],
   "lesson": "Nov 29 (render 367): a Rangers signing drew 'Biden-Texas-Rangers.jpg' (the 2024 White House visit); a politician the story does not name is not its picture",
   "mode": "search"
+ },
+ {
+  "title": "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1",
+  "body": "GTA 6: The Album is officially the first game soundtrack to land at No. 1 on the Billboard 200 albums chart. In fact, it’s the first game soundtrack to even crack the top 20.",
+  "category": "culture",
+  "mode": "beat",
+  "not_search": [
+   "Album",
+   "Billboard"
+  ],
+  "lesson": "Nov 30 (render 399): IGN's GTA 6 soundtrack chart story searched 'Album' (from the body's 'GTA 6: The Album') and found mistletoe, Viscum album; a record's words (album, soundtrack, chart, Billboard) are never a picture subject"
  }
 ]
