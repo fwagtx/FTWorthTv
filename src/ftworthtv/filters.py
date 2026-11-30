@@ -2085,6 +2085,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and other_program_recruiting(story.title):
             dropped.append((story, "another program's recruiting news"))
             continue
+        if story.source_kind == "rss" and opponents_player_status(story.title):
+            dropped.append((story, "another team's player news: ours is only the opponent"))
+            continue
         if story.source_kind == "rss" and other_metro_team(story.title) and (story.category_hint == "sports" or
                                                                              infer_category(story) == "sports"):
             dropped.append((story, "another metro's team feature"))
@@ -2338,12 +2341,37 @@ def passed_shopping_day(title: str, now_local) -> bool:
 # (a Duncanville native at a Florida prep school): another program's recruiting news is that program's beat
 _RECRUIT_RE = re.compile(r"\b(?:lands?|landed|commits?|committed|commitment|pledges?|pledged|flips?|flipped|signs?|signed)\b.{0,60}?"
                          r"\b(?:prospect|recruit|five-star|four-star|5-star|4-star|class of 20\d\d)\b|"
-                         r"\b(?:prospect|recruit|five-star|four-star)\b.{0,50}?\b(?:commits?|committed|pledges?|flips?)\b", re.I)
+                         r"\b(?:prospect|recruit|five-star|four-star)\b.{0,50}?\b(?:commits?|committed|pledges?|flips?)\b|"
+                         # Nov 30, render 407: ESPN's "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win", the
+                         # day after the CBS story was skipped: a class's commitments are recruiting news however they are worded
+                         r"\b20\d\d\s+(?:commits?|commitments?|recruits?|recruiting class|signees?|prospects?)\b|\bcommit fits?\b|"
+                         r"\bsc next\b|\btop (?:commits|recruits|prospects)\b", re.I)
 _LOCAL_PROGRAMS_RE = re.compile(r"\b(?:tcu|horned frogs|smu|mustangs|north texas|mean green|unt|uta|ut arlington|texas wesleyan|tarleton)\b", re.I)
 
 
 def other_program_recruiting(title: str) -> bool:
     return bool(_RECRUIT_RE.search(title or "")) and not _LOCAL_PROGRAMS_RE.search(title or "")
+
+
+# Nov 30, render 407: ESPN's "UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas": a player's
+# injury or practice status is his team's news; a headline that names ours only as the opponent ("vs. Texas") is not ours
+_OUR_SIDE_RE = re.compile(r"\b(?:texas|longhorns|tcu|horned frogs|smu|mustangs|baylor|bears|texas tech|red raiders|texas a&m|aggies|"
+                          r"north texas|mean green|uta|utsa|utep|texas state|houston|cougars|cowboys|rangers|mavericks|mavs|stars|"
+                          r"fc dallas|wings)\b", re.I)
+_AS_OPPONENT_RE = re.compile(r"\b(?:vs\.?|versus|against|at|face|faces|facing|meet|meets|host|hosts|visit|visits|before)\s+"
+                             r"(?:no\.\s*\d+\s+|#\d+\s+)?(?:the\s+)?$", re.I)
+_PLAYER_STATUS_RE = re.compile(r"\b(?:injur\w*|ankle|knee|hamstring|shoulder|concussion|questionable|doubtful|day-to-day|ruled out|"
+                               r"out for|try to practice|practices?d?|status|availability|game-time decision|suspend\w*|"
+                               r"illness|surgery)\b", re.I)
+
+
+def opponents_player_status(title: str) -> bool:
+    """A player's injury or practice status where every team of ours in the headline is the opponent."""
+    t = title or ""
+    if not _PLAYER_STATUS_RE.search(t) or _RESULT_RE.search(t) or _SCORE_RE.search(t):
+        return False
+    ours = list(_OUR_SIDE_RE.finditer(t))
+    return bool(ours) and all(_AS_OPPONENT_RE.search(t[max(0, m.start() - 24):m.start()]) for m in ours)
 
 
 # Nov 29, render 362: FOX 4's "Memorial grows as Arlington police work to find out who killed 15-year-old in shooting" (its

@@ -347,11 +347,6 @@
       "reason": "daily cap for sports reached",
       "title": "Aggies fall short on the football field, but Texas A&M Police Department was on its game"
     },
-    "9be01a9003295ad0": {
-      "at": "2026-11-28T17:46:42.812993+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Windy weekend for North Texas in store"
-    },
     "a01943d6d5829f59": {
       "at": "2026-11-28T22:44:29.604718+00:00",
       "reason": "daily cap for weather reached",
@@ -3193,6 +3188,11 @@
       "reason": "daily-fantasy picks and lineups: a betting column, not news",
       "title": "NFL DFS, Thanksgiving Day: Top daily Fantasy picks, lineups for Bears-Lions, Cowboys-Eagles, Chiefs-Bills"
     },
+    "243c758380f4f5dc": {
+      "at": "2026-11-30T18:16:28.209421+00:00",
+      "reason": "ESPN's 'UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas': a Georgia player's injury status, Texas only the",
+      "title": "UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas"
+    },
     "2739ccb60dc3cd5c": {
       "at": "2026-11-22T05:02:52.173729+00:00",
       "reason": "an opposing player hurt mid-game in South Bend is not Fort Worth news and is stale by morning; the photo was Notre-Dame de Paris (rule added"
@@ -3332,6 +3332,11 @@
       "at": "2026-11-24T15:45:40.458442+00:00",
       "reason": "Deadline's U2 2027 stadium tour: no Texas stop (Miami, LA), and a North American T-6 Texan airplane for 'North American'; rules added",
       "title": "U2 Sets North American Stops On 2027 Stadium Tour; 2 LA Shows Planned"
+    },
+    "4195aaed00883741": {
+      "at": "2026-11-30T18:16:28.209395+00:00",
+      "reason": "City of Fort Worth's 'Library nets award for boosting accessibility': the downtown skyline stood in for the library, and the one-line captio",
+      "title": "Library nets award for boosting accessibility"
     },
     "4325482b581b257e": {
       "at": "2026-11-28T16:46:40.152624+00:00",
@@ -4036,6 +4041,11 @@
       "reason": "Variety's Netflix Radford Studio Center purchase: Hollywood trade news, not a national moment, with a TV remote control as its photo; rule a",
       "title": "Netflix Closes $380 Million Acquisition of Radford Studio Center"
     },
+    "ed5e38d38f912846": {
+      "at": "2026-11-30T18:16:28.209428+00:00",
+      "reason": "ESPN's 'Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win': the Longhorns' basketball recruiting, skipped yesterday as a",
+      "title": "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win"
+    },
     "ef6d8ee4082d08d6": {
       "at": "2026-11-24T15:45:40.458458+00:00",
       "reason": "WFAA's Texas A&M interim AD: the same news skipped yesterday from ESPN, with Kyle Field standing in for a job change again ('Dr.' hid it); r",
@@ -4126,7 +4136,7 @@
       "title": "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper"
     },
     "aa329a1a2c1b8285": {
-      "at": "2026-11-30T15:46:56.684095+00:00",
+      "at": "2026-11-30T18:16:28.215263+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },

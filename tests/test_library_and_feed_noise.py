@@ -166,8 +166,8 @@ def test_our_skyline_does_not_stand_in_for_a_regional_feature():
     assert not {"skyline", "downtown", "sundance-square", "skyline-night"} & set(topics)
     t2 = "Holiday stress adding up? North Texas experts share tips to protect your mental health"
     assert not {"skyline", "downtown"} & set(topics_for(t2.lower(), "community", "dfw", title=t2))
-    t3 = "Fort Worth opens new downtown library branch"
-    assert "downtown" in topics_for(t3.lower(), "community", "dfw", title=t3)          # a story about our city keeps it
+    t3 = "Fort Worth unveils new downtown holiday lights"                              # (Nov 30: a library branch takes the
+    assert "downtown" in topics_for(t3.lower(), "community", "dfw", title=t3)          # library or nothing) a story about our city keeps it
 
 
 def test_a_school_in_a_sports_story_is_its_team_and_its_feed_names_the_sport():
@@ -218,3 +218,12 @@ def test_a_politician_in_the_file_is_not_a_teams_signing_and_odds_are_betting():
     assert not politician_photo("patrick mahomes 2025.jpg", "Photo: Jane Doe", "Mahomes leads Chiefs past Broncos")
     assert betting_promo("College football conference championship odds: Georgia favored over Texas, Indiana a two-touchdown favorite", "")
     assert not betting_promo("TCU beats Baylor 31-24 in Big 12 opener", "")
+
+
+def test_a_named_facility_never_takes_the_skyline():
+    """Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    t = "Library nets award for boosting accessibility"
+    assert not GENERIC_CITY_TOPICS & set(topics_for(t + " Accessibility is a key part of library service.", "community", "local", title=t))
+    t = "Fort Worth celebrates downtown holiday tree lighting"
+    assert GENERIC_CITY_TOPICS & set(topics_for(t, "community", "local", title=t))       # a downtown event still can

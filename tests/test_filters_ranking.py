@@ -890,3 +890,16 @@ def test_someone_from_one_city_arrested_in_another_is_one_arrest():
     assert same_charged_person("Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper", "", posted)
     assert not same_charged_person("Dallas man arrested after crash in Plano", "", posted)                    # another city
     assert not same_charged_person("Fort Worth man arrested in Fort Worth shooting", "", "Fort Worth man arrested for DWI crash")
+
+
+def test_another_teams_player_status_and_a_class_of_commits_are_not_ours():
+    """Nov 30, render 407: ESPN's "UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas" and
+    "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win" (the commitment skipped the day before)."""
+    from ftworthtv.filters import opponents_player_status, other_program_recruiting
+    assert opponents_player_status("UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas")
+    assert opponents_player_status("Eagles' Hurts questionable vs. Cowboys")
+    assert not opponents_player_status("Texas QB Manning practices on injured ankle ahead of SEC title game vs. Georgia")
+    assert not opponents_player_status("Georgia, Texas meet in final SEC championship with playoff stakes and history on the line")
+    assert not opponents_player_status("Georgia beats Texas 35-10 for SEC title")                        # a result is ours too
+    assert other_program_recruiting("Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win")
+    assert not other_program_recruiting("TCU lands 2027 commit from Aledo")                              # a local program's

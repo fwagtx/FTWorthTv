@@ -328,6 +328,9 @@ _HOLIDAY_SHOW_RE = re.compile(r"\b(?:halftime|kickoff|game|games|matchup|showdow
 _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4}(?:senior|junior|sophomore|freshman|student|"
                                 r"teacher|coach|principal|graduate|alumn[ai]|alum|valedictorian|volunteer|nurse|teen)\b|"
                                 r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b", re.I)
+_FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
+                                  r"community centers?|senior centers?|fire stations?|aquatic centers?|(?:swimming )?pools?|"
+                                  r"clinics?|nature center|botanic(?:al)? garden)\b", re.I)
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
@@ -392,6 +395,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _PERSON_PROFILE_RE.search(title):
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
+    if title and _FACILITY_SUBJECT_RE.search(title):
+        # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
+        # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):
         # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown
