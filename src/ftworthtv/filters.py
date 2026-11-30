@@ -251,6 +251,8 @@ _MAGAZINE_SECTION_RE = re.compile(r"texasmonthly\.com/(?:culture|arts-entertainm
                                   r"style|music|books|television|movies)/", re.I)
 
 
+# words any state's story carries: they count toward the Texas tier only next to a Texas word (Texas, a Texas city, team or company)
+_GENERIC_STATE_WORDS = {"lawmakers", "legislature", "governor", "state rep", "state sen", "bill filed"}
 _TEXAS_STOP_RE = re.compile(r"\b(?:texas|arlington|dallas|fort worth|houston|austin|san antonio|el paso|frisco|irving|grand prairie|"
                             r"at&t stadium|dickies arena|american airlines center|globe life|toyota music factory)\b", re.I)
 
@@ -2216,6 +2218,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if story.extra.get("national") and not place_in_title:
                     continue
                 if tier_keys and relevance_score(story, tier_keys) >= 2:
+                    if name == "texas" and relevance_score(story, [k for k in tier_keys if str(k).lower() not in _GENERIC_STATE_WORDS]) == 0:
+                        # Nov 30, render 411: CBS News Texas's national wire story "Nvidia expands chip export controls and
+                        # tracking as Jensen Huang faces lawmakers this week" counted as Texas news on "lawmakers" alone
+                        continue
                     tier = (name, mult)
                     break
             if tier is None and story.extra.get("national"):

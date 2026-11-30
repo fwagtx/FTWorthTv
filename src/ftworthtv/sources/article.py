@@ -158,6 +158,15 @@ def enrich(story: Story) -> Story:
     return story
 
 
+# Nov 30, render 411: Billboard's "Paul McGuinness, Former U2 Manager, Dies at 75" came back with the page's author box and share
+# bar inside the text ("Ariel King More Stories by Ariel Severe Weather, Radius Clauses and ... View All Share on Facebook Share on
+# X ... Post a Comment Share on Tumblr"), and "Severe Weather" in another story's headline made an obituary a weather story
+_PAGE_CHROME_RE = re.compile(r"(?:\b[A-Z][a-z]+(?: [A-Z][a-z]+)? )?\bMore Stories by [A-Z][a-z]+\b.{0,600}?\bView All\b|"
+                             r"\bShare on (?:Facebook|X|Twitter)\b(?:(?!\.\s+[A-Z]).){0,400}?"
+                             r"\b(?:Share on Tumblr|Post a Comment|Print this article)\b"
+                             r"(?:\s+(?:Post a Comment|Share on Tumblr|Print this article)\b)*", re.S)
+
+
 def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
@@ -176,7 +185,8 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
         log.info("article text does not match the story (%s); keeping the feed summary", story.title[:50])
         return story
-    body = info.get("summary", "") or ""
+    body = _PAGE_CHROME_RE.sub(" ", info.get("summary", "") or "")
+    body = re.sub(r"\s{2,}", " ", body).strip()
     t = _words(story.title)
     if body and len(t & _words(body[:800])) < max(2, len(t) // 3):
         log.info("article body does not match the story (%s); keeping the description only", story.title[:50])

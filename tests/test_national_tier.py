@@ -294,3 +294,21 @@ def test_a_launch_is_one_moment_for_a_month(settings, now):
     state.data["posted"]["x"]["at"] = (now - timedelta(days=31)).isoformat()      # a month on, a new GTA 6 moment can go out
     kept, dropped = filter_stories(stories, settings, state, now)
     assert kept and not any("after the page covered its launch" in why for _, why in dropped)
+
+
+def test_a_wire_story_on_lawmakers_is_not_texas_news_and_a_national_death_is_not_a_moment(settings, now):
+    """Nov 30, render 411: CBS News Texas's "Nvidia expands chip export controls and tracking as Jensen Huang faces lawmakers
+    this week" passed as Texas news on "lawmakers", and Billboard's "Paul McGuinness, Former U2 Manager, Dies at 75" on "dies at"."""
+    state = State(settings.state_path)
+    wire = Story(id="nv", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/nvidia/",
+                 title="Nvidia expands chip export controls and tracking as Jensen Huang faces lawmakers this week",
+                 summary="Chipmaker Nvidia is expanding restrictions on chip sales to foreign nations to protect American technology.",
+                 published=now - timedelta(hours=1))
+    texas = Story(id="tx", source="KXAN Austin", source_kind="rss", url="https://www.kxan.com/news/texas-politics/x/",
+                  title="Texas lawmakers file bill to cap property tax appraisals", summary="A bill filed in the Texas House would cap appraisals.",
+                  published=now - timedelta(hours=1))
+    deaths = [_s(1, "Billboard", "Paul McGuinness, Former U2 Manager, Dies at 75", now=now),
+              _s(2, "Variety", "Paul McGuinness, longtime U2 manager, dies at 75", now=now)]
+    kept, dropped = filter_stories([wire, texas] + deaths, settings, state, now)
+    ids = {s.id for s in kept}
+    assert "nv" not in ids and "tx" in ids and not ids & {"n1", "n2"}

@@ -551,7 +551,9 @@ relevance:
   # a big-moment term counts only when at least `national_min_outlets` national outlets carry it in the same run
   national_keywords: ["release date", "out now", "launches today", "launch day", "trailer", "box office", "record-breaking", "breaks record",
                       "series finale", "season finale", "final season", "premiere date", "announces tour", "tour dates", "stadium tour",
-                      "dies at", "dead at", "has died", "halftime", "world cup", "olympics", "emmys", "golden globes", "jackpot", "netflix",
+                      # (Nov 30, render 411: Billboard's "Paul McGuinness, Former U2 Manager, Dies at 75" passed on "dies at": a death
+                      # is Fort Worth news when the person has a Texas tie, and then the Texas tier carries it)
+                      "halftime", "world cup", "olympics", "emmys", "golden globes", "jackpot", "netflix",
                       "disney+", "hbo max", "marvel", "star wars", "avengers", "taylor swift", "beyonc", "bad bunny", "drake", "kendrick",
                       "iphone", "playstation", "xbox", "nintendo", "elon musk", "spacex", "starship", "nasa", "eclipse", "meteor shower",
                       "supermoon", "northern lights", "thanksgiving", "christmas", "new year", "recall", "outage", "hurricane"]

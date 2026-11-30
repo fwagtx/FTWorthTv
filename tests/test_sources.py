@@ -1233,3 +1233,23 @@ def test_floridas_governor_is_not_the_capitol_and_a_crime_is_never_the_skyline()
     assert not {"skyline", "downtown", "sundance-square", "skyline-night"} & set(topics_for(officer, "crime", "local", officer))
     crash = "Two killed in crash on I-30 in Fort Worth"
     assert not {"skyline", "downtown"} & set(topics_for(crash, "traffic", "local", crash))
+
+
+def test_a_pages_author_box_and_share_bar_are_not_the_article(monkeypatch):
+    """Nov 30, render 411: Billboard's McGuinness obituary carried "Ariel King More Stories by Ariel Severe Weather, Radius
+    Clauses ... View All Share on Facebook ... Post a Comment Share on Tumblr", and "Severe Weather" made it a weather story."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    body = ("Paul McGuinness, who managed U2 for 35 years, died at the age of 75. Ariel King More Stories by Ariel Severe Weather, "
+            "Radius Clauses and Finding the Next Generation of Festival Headliners View All Share on Facebook Share on X Share on "
+            "Pinterest Share on Reddit Send an Email Print this article Post a Comment Share on Tumblr U2 announced on Instagram that "
+            "the band's longtime manager died on Monday.")
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"title": "Paul McGuinness, Former U2 Manager, Dies at 75",
+                                                               "description": "", "summary": body})
+    s = Story(id="b", source="Billboard", source_kind="rss", url="https://www.billboard.com/pro/x/",
+              title="Paul McGuinness, Former U2 Manager, Dies at 75", summary="")
+    article.enrich_summary(s)
+    assert "More Stories" not in s.summary and "Share on" not in s.summary and "Severe Weather" not in s.summary
+    assert "died at the age of 75. U2 announced on Instagram" in s.summary
+    assert infer_category(s) != "weather"
