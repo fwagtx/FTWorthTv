@@ -308,6 +308,11 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Temperatures to climb back up Wednesday, storms possible Thursday in 7 day forecast"
     },
+    "269b28b38fc09f05": {
+      "at": "2026-11-30T21:13:59.795413+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Hall Tabbed Big 12 Freshman of the Week"
+    },
     "29848cc312fa74c8": {
       "at": "2026-11-29T22:15:27.889952+00:00",
       "reason": "daily cap for crime reached",
@@ -4191,7 +4196,7 @@
   "total_posts": 210,
   "tried": {
     "005ff5f3bdefdede": {
-      "at": "2026-11-30T18:45:01.376176+00:00",
+      "at": "2026-11-30T21:13:59.796388+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
     },
@@ -4206,13 +4211,13 @@
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
     "527b81a0ba3a2ca5": {
-      "at": "2026-11-30T18:45:01.376183+00:00",
+      "at": "2026-11-30T21:13:59.796390+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
     },
     "5f3387775ee27081": {
-      "at": "2026-11-30T18:45:01.376180+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-11-30T21:13:59.796381+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teams return from Macy's Thanksgiving Day Parade"
     },
     "664c1eb41b82ec93": {
@@ -4235,6 +4240,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "New ACA identity checks delay health insurance enrollment"
     },
+    "9fa182d28acde764": {
+      "at": "2026-11-30T21:13:59.796372+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
+    },
     "a4429a26fe281516": {
       "at": "2026-11-30T13:46:39.131893+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4256,7 +4266,7 @@
       "title": "Jamie Foxx To Host ‘NFL Honors’ On Netflix Ahead Of Super Bowl LXI"
     },
     "bc4e6e4666750274": {
-      "at": "2026-11-30T18:45:01.376168+00:00",
+      "at": "2026-11-30T21:13:59.796385+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Love, Loss, and Living It Up With the Winter Texans"
     },

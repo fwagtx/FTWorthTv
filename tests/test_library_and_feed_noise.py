@@ -227,3 +227,13 @@ def test_a_named_facility_never_takes_the_skyline():
     assert not GENERIC_CITY_TOPICS & set(topics_for(t + " Accessibility is a key part of library service.", "community", "local", title=t))
     t = "Fort Worth celebrates downtown holiday tree lighting"
     assert GENERIC_CITY_TOPICS & set(topics_for(t, "community", "local", title=t))       # a downtown event still can
+
+
+def test_a_story_about_pets_never_takes_the_skyline():
+    """Nov 30, render 413: the Fort Worth Report's "Where to help Tarrant area pets this holiday season" drew the skyline."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    t = "Where to help Tarrant area pets this holiday season"
+    body = "Animal shelters in Tarrant County are seeking items such as blankets, toys and pet food."
+    assert not GENERIC_CITY_TOPICS & set(topics_for(f"{t} {body}".lower(), "community", "local", title=t))
+    t = "Baylor Bulldogs fans pack downtown Fort Worth bars"                       # a nickname is not an animal
+    assert GENERIC_CITY_TOPICS & set(topics_for(t.lower(), "community", "local", title=t))

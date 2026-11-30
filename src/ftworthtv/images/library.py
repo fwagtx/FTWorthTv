@@ -330,7 +330,10 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b", re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
                                   r"community centers?|senior centers?|fire stations?|aquatic centers?|(?:swimming )?pools?|"
-                                  r"clinics?|nature center|botanic(?:al)? garden)\b", re.I)
+                                  r"clinics?|nature center|botanic(?:al)? garden|"
+                                  # Nov 30, render 413: the Fort Worth Report's "Where to help Tarrant area pets this holiday
+                                  # season" (shelter donation drives) drew the downtown skyline: animals take animals or nothing
+                                  r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?)\b", re.I)
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
