@@ -973,8 +973,15 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import topic_excluded
+    from .images.library import _FACILITY_SUBJECT_RE, topic_excluded
     text = story.text()
+    if _FACILITY_SUBJECT_RE.search(story.title or ""):
+        # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
+        # "Arlington Animal Services" in the lead) and found the Arlington Public Library: a story about animals or a building
+        # searches for them, never for the city it is in
+        if re.search(r"\b(?:pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt\w*|rescues?|shelters?)\b", story.title or "", re.I):
+            return "dogs at animal shelter"
+        return default if default not in ("Fort Worth skyline",) else ""
     for key, query in TOPIC_IMAGE_QUERIES:
         if key in text and not (key in ("thanksgiving", "christmas") and topic_excluded(key, text)):
             return query

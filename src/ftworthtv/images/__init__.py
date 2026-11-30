@@ -346,6 +346,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             # list found no AT&T Stadium file and fell back to a 2007 downtown Fort Worth skyline (an Arlington story would too)
             home_words = (str(settings.brand.get("city", "Fort Worth")).lower(), "tarrant")
             skyline_ok = sp.mode == "beat" and any(w in f"{story.title} {story.summary or ''}".lower() for w in home_words)
+            from .library import _FACILITY_SUBJECT_RE
+            if _FACILITY_SUBJECT_RE.search(story.title or ""):
+                skyline_ok = False                    # Nov 30: a pets roundup or a library award is never the skyline
             stamp_all = story.published or _dt2.now(_tz2.utc)
             for query, lab, recent in zip(queries, labels, recent_flags):
                 if visual_event and not recent:

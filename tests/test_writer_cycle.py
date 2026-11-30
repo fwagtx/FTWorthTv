@@ -1900,3 +1900,18 @@ def test_a_writers_verdict_on_a_hire_is_not_our_sentence():
     assert not any("coup" in s for s in out) and any("interviewed with TCU officials" in s for s in out)
     quoted = "The new plant is a big win for Fort Worth taxpayers, the mayor said. Construction starts in March."
     assert any("big win" in s for s in _sentences(quoted))                      # someone's verdict, attributed, stays
+
+
+def test_a_story_about_animals_or_a_building_never_searches_the_city():
+    """Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
+    "Arlington Animal Services" in its lead) and found the Arlington Public Library."""
+    from ftworthtv.models import Story
+    from ftworthtv.writer import topic_image_query
+    pets = Story(id="p", source="Fort Worth Report", source_kind="rss", url="https://x",
+                 title="Where to help Tarrant area pets this holiday season", summary="Arlington Animal Services' drive runs through Jan. 15.")
+    assert topic_image_query(pets, "Fort Worth skyline") == "dogs at animal shelter"
+    library = Story(id="l", source="City of Fort Worth", source_kind="rss", url="https://x",
+                    title="Library nets award for boosting accessibility", summary="The Arlington branch was honored.")
+    assert "arlington" not in topic_image_query(library, "Fort Worth skyline").lower()
+    plaza = Story(id="c", source="City of Arlington", source_kind="rss", url="https://x", title="Arlington opens new plaza", summary="In Arlington.")
+    assert topic_image_query(plaza, "Fort Worth skyline") == "Arlington Texas downtown"          # other stories keep the city beat

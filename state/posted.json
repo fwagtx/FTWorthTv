@@ -333,11 +333,6 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas man charged with murder of 92-year-old relative at assisted living facility"
     },
-    "4c7e4eb17e9b3361": {
-      "at": "2026-11-28T21:14:52.824553+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Macy’s Thanksgiving Day Parade 2026 Returns After Historic Weather Delay: Dolly Parton Tribute, Paddington Bear and More Highlights"
-    },
     "54732b9815084f08": {
       "at": "2026-11-30T20:15:25.654244+00:00",
       "reason": "daily cap for sports reached",
@@ -383,6 +378,11 @@
       "reason": "daily cap for sports reached",
       "title": "Aggies fall short on the football field, but Texas A&M Police Department was on its game"
     },
+    "97f8277223171cf5": {
+      "at": "2026-11-30T21:44:20.974118+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Final Four previews, rivalry games, more to watch this December"
+    },
     "a01943d6d5829f59": {
       "at": "2026-11-28T22:44:29.604718+00:00",
       "reason": "daily cap for weather reached",
@@ -417,6 +417,11 @@
       "at": "2026-11-29T19:13:42.080776+00:00",
       "reason": "daily cap for crime reached",
       "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
+    },
+    "e0c779848cb3fc3f": {
+      "at": "2026-11-30T21:44:20.974101+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Sources: Cardinals reach 4-year, $55M extension with '26 RBI leader Burleson"
     },
     "efa689ef04a3658b": {
       "at": "2026-11-30T03:13:03.064517+00:00",
@@ -4205,6 +4210,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Longtime U2 Manager Paul McGuinness Dies at 75: ‘We Owe Him So Much’"
     },
+    "3e6df8436c2353d6": {
+      "at": "2026-11-30T21:44:20.975066+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "PNC sets opening date for Frisco office, eyes more branches in DFW"
+    },
     "4b0f811f516853d0": {
       "at": "2026-11-30T20:15:25.655166+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4236,7 +4246,7 @@
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
     "9ef18998a01a3e63": {
-      "at": "2026-11-30T19:15:23.854836+00:00",
+      "at": "2026-11-30T21:44:20.975074+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New ACA identity checks delay health insurance enrollment"
     },
