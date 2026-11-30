@@ -727,6 +727,12 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "Eck ... is a big coup for TCU": the outlet's verdict, not a fact we can post
         if _FAITH_CLAIM_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|believe|believes|teach|teaches|taught)\b", part):
             continue                                          # "The Lord listened ... and sent Guru Nanak": a hymn's words, not our news
+        if (not out and k + 1 < len(merged) and _IMPERATIVE_START_RE.match(part)
+                and not _WHEN_RE.search(part) and not _WHERE_RE.search(part)):
+            # Nov 30, render 418: the Fort Worth Report's Arlington holiday guide opened "Celebrate the season with parades,
+            # festivals and seasonal performances across the city.": a guide's invitation with no time or place leads with
+            # an ad's voice; the news after it (what, when, where) goes first
+            continue
         part = re.sub(r"(?<=\w)\s+([,;])", r"\1", part)        # "World Tour 2027 , which": the feed's stray space
         cap = limit
         if len(part) > limit:

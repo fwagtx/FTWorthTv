@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 16
+    "2026-11-30": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -131,7 +131,7 @@
       "weather": 2
     },
     "2026-11-30": {
-      "community": 1,
+      "community": 2,
       "crime": 3,
       "culture": 1,
       "events": 2,
@@ -210,7 +210,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -274,7 +274,7 @@
     },
     "2026-11-30": {
       "dfw": 3,
-      "local": 10,
+      "local": 11,
       "texas": 3
     }
   },
@@ -328,6 +328,11 @@
       "at": "2026-11-30T20:15:25.654246+00:00",
       "reason": "daily cap for sports reached",
       "title": "Harding Named to Big 12 Starting Five"
+    },
+    "431492e47669f2d2": {
+      "at": "2026-11-30T23:44:19.896441+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football"
     },
     "476f663115f38cac": {
       "at": "2026-11-30T19:15:23.853901+00:00",
@@ -451,7 +456,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T17:22:00-06:00",
+  "last_post_at": "2026-11-30T17:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1959,6 +1964,19 @@
       "source": "WFAA",
       "title": "One person life flighted after house fire in Crowley",
       "url": "https://www.youtube.com/watch?v=T25hPYrmuuQ"
+    },
+    "9439b54aaa132e21": {
+      "at": "2026-11-30T17:50:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "448620140",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=9211802856045168621",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Jingle into the holiday spirit with events stirring throughout Arlington",
+      "url": "https://fortworthreport.org/2026/11/30/jingle-into-the-holiday-spirit-with-events-stirring-throughout-arlington/"
     },
     "9454c19c8e17e11f": {
       "at": "2026-11-29T18:49:00-06:00",
@@ -4235,10 +4253,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 212,
+  "total_posts": 213,
   "tried": {
     "005ff5f3bdefdede": {
-      "at": "2026-11-30T21:13:59.796388+00:00",
+      "at": "2026-11-30T23:44:19.897399+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
     },
@@ -4246,6 +4264,11 @@
       "at": "2026-11-30T20:15:25.655159+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Longtime U2 Manager Paul McGuinness Dies at 75: ‘We Owe Him So Much’"
+    },
+    "23a9b213294f37d5": {
+      "at": "2026-11-30T23:44:19.897401+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "UNT Health Fort Worth food pantry helps future caregivers care for their own families"
     },
     "3823af0b3a816c0d": {
       "at": "2026-11-30T22:44:21.221600+00:00",
@@ -4263,12 +4286,12 @@
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
     "527b81a0ba3a2ca5": {
-      "at": "2026-11-30T21:13:59.796390+00:00",
+      "at": "2026-11-30T23:44:19.897403+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
     },
     "5f3387775ee27081": {
-      "at": "2026-11-30T21:13:59.796381+00:00",
+      "at": "2026-11-30T23:44:19.897386+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teams return from Macy's Thanksgiving Day Parade"
     },
@@ -4298,7 +4321,7 @@
       "title": "New ACA identity checks delay health insurance enrollment"
     },
     "9fa182d28acde764": {
-      "at": "2026-11-30T21:13:59.796372+00:00",
+      "at": "2026-11-30T23:44:19.897393+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
     },
@@ -4323,7 +4346,7 @@
       "title": "Jamie Foxx To Host ‘NFL Honors’ On Netflix Ahead Of Super Bowl LXI"
     },
     "bc4e6e4666750274": {
-      "at": "2026-11-30T21:13:59.796385+00:00",
+      "at": "2026-11-30T23:44:19.897397+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Love, Loss, and Living It Up With the Winter Texans"
     },

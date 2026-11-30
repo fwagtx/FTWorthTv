@@ -1928,3 +1928,16 @@ def test_a_faiths_words_are_not_our_sentences():
     out = _sentences(text)
     assert not any("The Lord" in s or "righteousness" in s for s in out) and any("nagar kirtan" in s for s in out)
     assert _sentences("Sikhs believe God sent Guru Nanak to teach equality. The parade drew hundreds.")[0].startswith("Sikhs believe")
+
+
+def test_a_guides_opening_invitation_gives_way_to_the_news():
+    """Nov 30, render 418: the Fort Worth Report's Arlington holiday guide opened "Celebrate the season with parades, festivals
+    and seasonal performances across the city."."""
+    from ftworthtv.writer import _sentences
+    text = ("Celebrate the season with parades, festivals and seasonal performances across the city. "
+            "Arlington is lighting up with all kinds of festivities this December. "
+            "Downtown Arlington is ready to light up for the holidays with a Christmas tree lighting event.")
+    out = _sentences(text)
+    assert out[0].startswith("Arlington is lighting up") and not any(s.startswith("Celebrate") for s in out)
+    dated = "Register by Dec. 5 at the Central Library for the toy drive. The drive serves 2,000 families."
+    assert _sentences(dated)[0].startswith("Register by Dec. 5")                 # an invitation with a date and a place stays
