@@ -1,0 +1,3 @@
+Chipmaker Nvidia is expanding restrictions on chip sales to foreign nations to protect American technology. Nvidia said Monday it will tighten safeguards on its microchip exports as CEO Jensen Huang prepares to face questions from Congress this week about how the company's advanced chips wound up in China.
+
+The company said it is working with Congress and the Trump administration to protect the U.S.'s advantage in the AI arms race by imposing limits on sales of its advanced chips. The restrictions include limits on the types and quantities of Nvidia chips that can be exported to foreign nations, and they will be adjusted over time.

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T20:37:34.761194+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-141234/02-nvidia-expands-chip-export-controls-and-tracking/post.jpg",
+    "credit": "Photo: Anders Eidesvik via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:H_r_mcmaster_jensen_huang_and_ro_khanna_stanford_2026-04-09_025.jpg",
+    "photo_id": "commons-203195903",
+    "subject": "entity:jensen huang"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-141234/02-nvidia-expands-chip-export-controls-and-tracking/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Nvidia expands chip export controls and tracking as Jensen Huang faces lawmakers this week",
+    "caption": "Chipmaker Nvidia is expanding restrictions on chip sales to foreign nations to protect American technology. Nvidia said Monday it will tighten safeguards on its microchip exports as CEO Jensen Huang prepares to face questions from Congress this week about how the company's advanced chips wound up in China.\n\nThe company said it is working with Congress and the Trump administration to protect the U.S.'s advantage in the AI arms race by imposing limits on sales of its advanced chips. The restrictions include limits on the types and quantities of Nvidia chips that can be exported to foreign nations, and they will be adjusted over time.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/nvidia-expands-chip-export-controls-tracking/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fb8cf9ea5223a75b",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Nvidia expands chip export controls and tracking as Jensen Huang faces lawmakers this week",
+    "summary": "Chipmaker Nvidia is expanding restrictions on chip sales to foreign nations to protect American technology. Updated on: November 30, 2026 / 12:17 PM CST / CBS News Nvidia said Monday it will tighten safeguards on its microchip exports as CEO Jensen Huang prepares to face questions from Congress this week about how the company's advanced chips wound up in China. The company said it is working with Congress and the Trump administration to protect the U.S.'s advantage in the AI arms race by imposing limits on sales of its advanced chips. The restrictions include limits on the types and quantities of Nvidia chips that can be exported to foreign nations, and they will be adjusted over time . The new safeguards include requiring some AI-specific data centers outside the U.S. to use a tracking tool to verify their chips' location and identity. The changes are designed to \"combat smuggling and…",
+    "url": "https://www.cbsnews.com/texas/news/nvidia-expands-chip-export-controls-tracking/",
+    "published": "2026-11-30T18:17:21+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/30/be588df1-0937-43a6-87d0-bcfb35181aa0/thumbnail/1024x576/8786a3016280bbfd0d051cca3c829dac/gettyimages-2306379029.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.368
+  }
+}
