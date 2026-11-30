@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T14:41:00.981440+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-081600/02-gta-6-soundtrack-the-first-video-game-album-ever/post.jpg",
+    "credit": "Photo: George Chernilevsky via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Viscum_album_2026_G1.jpg",
+    "photo_id": "commons-181999500",
+    "subject": "entity:album"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-081600/02-gta-6-soundtrack-the-first-video-game-album-ever/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1",
+    "caption": "GTA 6: The Album is officially the first game soundtrack to land at No. 1 on the Billboard 200 albums chart. In fact, it’s the first game soundtrack to even crack the top 20.",
+    "first_comment": "Source: IGN https://www.ign.com/articles/gta-6-soundtrack-billboard-number-1\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ba06f9326f6b48f2",
+    "source": "IGN",
+    "source_kind": "rss",
+    "title": "GTA 6 Soundtrack the First Video Game Album Ever to Hit Official Billboard Number 1",
+    "summary": "GTA 6: The Album is officially the first game soundtrack to land at No. 1 on the Billboard 200 albums chart. In fact, it’s the first game soundtrack to even crack the top 20.",
+    "url": "https://www.ign.com/articles/gta-6-soundtrack-billboard-number-1",
+    "published": "2026-11-30T11:38:09+00:00",
+    "category_hint": null,
+    "image_url": "https://assets-prd.ignimgs.com/2026/11/30/gtavi-48-1796038589795.jpg",
+    "image_credit": "Photo: IGN",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "IGN All",
+      "national": true,
+      "scope": "national",
+      "national_term": "gta 6"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2767
+  }
+}

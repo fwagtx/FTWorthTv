@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-081600/01-jeff-traylor-named-baylor-s-coach-after-building/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-081600/01-jeff-traylor-named-baylor-s-coach-after-building/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jeff Traylor named Baylor's coach after building a successful UTSA program",
+    "caption": "Baylor fired former head coach Dave Aranda midseason. TCU is also looking for a new head coach.\n\nBaylor named Jeff Traylor its coach Sunday amid the Texas native’s successful seven-season run at UTSA, which will host the American Conference championship game after finishing the regular season with a 10-2 record. Traylor is 63-28 with UTSA in his only college head coaching job.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/jeff-traylor-named-baylors-coach-after-building-a-successful-utsa-program/4111865/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6f1c284b5a667f03",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Jeff Traylor named Baylor's coach after building a successful UTSA program",
+    "summary": "Baylor fired former head coach Dave Aranda midseason. TCU is also looking for a new head coach. Baylor named Jeff Traylor its coach Sunday amid the Texas native’s successful seven-season run at UTSA, which will host the American Conference championship game after finishing the regular season with a 10-2 record. Traylor is 63-28 with UTSA in his only college head coaching job. He previously was an assistant at Texas, SMU, and Arkansas, after winning 175 games and three Texas high school state championships as head coach at Gilmer, his alma mater, from 2001-14. “Simply put, Jeff Traylor wins,” Baylor athletic director Doug McNamee said. “But Jeff’s record tells only part of the story. He has built without compromising the values that define him. Faith is the foundation of his leadership, and he understands that a successful football program is about far more than what happens between the…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/jeff-traylor-named-baylors-coach-after-building-a-successful-utsa-program/4111865/",
+    "published": "2026-11-30T06:46:23-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/2025-11-07T042427Z_2132395264_MT1USATODAY27523894_RTRMADP_3_NCAA-FOOTBALL-TEXAS-SAN-ANTONIO-AT-SOUTH-FLORIDA.jpg?quality=85&strip=all&fit=4149,2901",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0867
+  }
+}
