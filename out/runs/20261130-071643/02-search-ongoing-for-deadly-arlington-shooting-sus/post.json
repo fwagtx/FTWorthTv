@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=1a8W1_JkejA",
+  "scheduled_at": "2026-11-30T13:41:43.436118+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Search ongoing for deadly Arlington shooting suspect",
+    "caption": "WATCH: Search ongoing for deadly Arlington shooting suspect\n\nDeNeeka Hill provides an update as police continue to look for who killed a 15-year-old boy.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=1a8W1_JkejA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "8f7b8f04f43b2b8a",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Search ongoing for deadly Arlington shooting suspect",
+    "summary": "DeNeeka Hill provides an update as police continue to look for who killed a 15-year-old boy.",
+    "url": "https://www.youtube.com/watch?v=1a8W1_JkejA",
+    "published": "2026-11-30T12:50:26+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/1a8W1_JkejA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "1a8W1_JkejA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 17,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7902
+  }
+}

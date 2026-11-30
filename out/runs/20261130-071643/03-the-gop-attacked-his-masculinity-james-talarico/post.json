@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T14:06:43.436118+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-071643/03-the-gop-attacked-his-masculinity-james-talarico/post.jpg",
+    "credit": "Photo: Shelby Tauber for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17543496/texas-us-senate-james-talarico-young-men-voters-masculinity-paxton",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-071643/03-the-gop-attacked-his-masculinity-james-talarico/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "The GOP attacked his masculinity. James Talarico won over young Texas men anyway",
+    "caption": "Voters ages 18 to 29 backed Talarico 79% to 19%, according to exit polls, two years after favoring Democrat Colin Allred by just 8 points. Young men drove much of that shift.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17543496/texas-us-senate-james-talarico-young-men-voters-masculinity-paxton\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3178fecdc9b253c5",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "The GOP attacked his masculinity. James Talarico won over young Texas men anyway.",
+    "summary": "Voters ages 18 to 29 backed Talarico 79% to 19%, according to exit polls, two years after favoring Democrat Colin Allred by just 8 points. Young men drove much of that shift.",
+    "url": "https://feeds.texastribune.org/link/16799/17543496/texas-us-senate-james-talarico-young-men-voters-masculinity-paxton",
+    "published": "2026-11-30T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/11/20261121-James-Talarico-UT-REUTERS.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Shelby Tauber for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "U.S. Sen.-elect James Talarico flashes the \"Hook 'em Horns\" sign to fans before firing the cannon after the first quarter of a game between the Texas Longhorns and the Arkansas Razorbacks at Darrell K Royal-Texas Memorial Stadium on Nov. 21",
+      "page_credit": "Shelby Tauber for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6391
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-071643/01-shopping-for-college-compare-costs-after-grants/post.jpg",
+    "credit": "Photo: Camilo Diaz | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/11/30/shopping-for-college-compare-costs-after-grants-at-124-texas-tarrant-county-schools/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-071643/01-shopping-for-college-compare-costs-after-grants/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Shopping for college? Compare costs after grants at 126 Texas, Tarrant County schools",
+    "caption": "Search by school to compare average costs at TCU, UT Arlington and other Texas colleges before and after grant aid. An academic year at Texas Christian University carried a $76,604 price tag in 2023-24, according to federal data.\n\nFor first-time, full-time undergraduates who received federal aid, grants and scholarships brought the average cost to $36,660. “I would argue that most families don’t write a check for TCU sticker price,” said Mandy Castro, TCU assistant vice provost and dean of admission.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/30/shopping-for-college-compare-costs-after-grants-at-124-texas-tarrant-county-schools/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "910c7b047cee351c",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Shopping for college? Compare costs after grants at 126 Texas, Tarrant County schools",
+    "summary": "Search by school to compare average costs at TCU, UT Arlington and other Texas colleges before and after grant aid. An academic year at Texas Christian University carried a $76,604 price tag in 2023-24, according to federal data. For first-time, full-time undergraduates who received federal aid, grants and scholarships brought the average cost to $36,660. “I would argue that most families don’t write a check for TCU sticker price,” said Mandy Castro, TCU assistant vice provost and dean of admission. Grants and scholarships cut average annual costs of attendance — which include tuition, fees, books and living expenses — by roughly half or more at several Tarrant County colleges and universities, according to a Fort Worth Report analysis of federal data for 126 Texas schools. Even after aid, families can face thousands of dollars in annual expenses. The Report compared average attendance…",
+    "url": "https://fortworthreport.org/2026/11/30/shopping-for-college-compare-costs-after-grants-at-124-texas-tarrant-county-schools/",
+    "published": "2026-11-30T13:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2024/08/TCU_Aug20_CamiloDiaz4805-300x200.jpg",
+    "image_credit": "Photo: Camilo Diaz | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Texas Christian University students walk across University Drive on Aug. 20, 2024. (Camilo Diaz | Fort Worth Report)",
+      "page_credit": "Camilo Diaz | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 5,
+    "score": 1.5294
+  }
+}
