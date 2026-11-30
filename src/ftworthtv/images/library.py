@@ -283,9 +283,10 @@ SUBJECT_ONLY = {"gas", "lottery", "stock-market", "power", "smartphone", "stream
 # is considering) was drafted with the Texas Capitol's rotunda
 _FEDERAL_RE = re.compile(r"\b(?:congress|congressional|federal|u\.s\. house|u\.s\. senate|white house|washington)\b")
 # ... and another state's governor courting Texans is not the Texas Capitol either (Nov 29, render 381)
-_OTHER_STATE_GOV_RE = re.compile(r"\banother state(?:'s|’s)?\b|\b(?:louisiana|oklahoma|alabama|arkansas|new mexico|florida|tennessee|"
-                                 r"mississippi|georgia|california|colorado|arizona|kansas|missouri)(?:'s|’s)?\s+(?:incoming\s+|new\s+)?"
-                                 r"(?:republican\s+|democratic\s+)?(?:governor|gov\.|legislature|lawmakers|senators?)\b")
+# Nov 30, render 398: "Florida Gov. Ron DeSantis is urging them to stay" drew the Capitol: no word boundary follows "Gov."
+_OTHER_STATE_GOV_RE = re.compile(r"\b(?:another|other) states?(?:'s|’s)?\b|\b(?:louisiana|oklahoma|alabama|arkansas|new mexico|florida|"
+                                 r"tennessee|mississippi|georgia|california|colorado|arizona|kansas|missouri)(?:'s|’s)?\s+"
+                                 r"(?:incoming\s+|new\s+)?(?:republican\s+|democratic\s+)?(?:(?:governor|legislature|lawmakers|senators?)\b|gov\.)")
 _TEXAS_GOV_RE = re.compile(r"\b(?:texas (?:legislature|house|senate|governor|lawmakers)|state rep|state sen|abbott|paxton|comptroller|"
                            r"hinojosa|special session|state lawmakers)\b")
 _STATE_GOV_RE = re.compile(r"\b(?:legislature|texas house|texas senate|state rep|state sen|governor|abbott|state lawmakers|"
@@ -392,6 +393,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     if title and _PERSON_PROFILE_RE.search(title):
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
     out = [t for t in out if t not in NON_DFW_SKYLINES]
+    if category in ("crime", "breaking", "traffic"):
+        # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown
+        # skyline when no police photo fit: a crime, a crash or a fire takes a picture of it, the police beat, or a text card
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a

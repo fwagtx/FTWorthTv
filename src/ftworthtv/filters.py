@@ -1536,6 +1536,31 @@ ONGOING_RE = re.compile(r"\b(?:search(?:es)? (?:is |are )?(?:ongoing|continues?)
                         r"no arrests?(?: (?:have|has) been)? (?:made|yet)|investigation (?:is )?ongoing|investigation continues)\b", re.I)
 
 
+# Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County, department reports" came
+# the day after WFAA's "Fort Worth narcotics officer arrested for possession of controlled substance, officials say" went out: the
+# officer is named only in the leads, so a name match never saw them as one arrest
+_CHARGED_RE = re.compile(r"\b(?:arrested|arrest|charged|charges|indicted|booked|accused|jailed)\b", re.I)
+_ROLE_RE = re.compile(r"\b([a-z’'-]+)\s+(officer|deputy|trooper|detective|sergeant|teacher|coach|principal|firefighter|pastor|nurse|"
+                      r"councilman|councilwoman|judge|constable|jailer|guard|employee|official)\b", re.I)
+_GENERIC_ROLE_WORDS = {"police", "a", "an", "the", "former", "off-duty", "fort", "worth", "city", "county", "school", "isd", "local",
+                       "another", "second", "veteran", "longtime", "texas", "dallas", "arlington"}
+
+
+def same_charged_person(title: str, summary: str, posted_title: str) -> bool:
+    """Two headlines that report the arrest or charges of the same person, described by the same specific role in the same
+    city ("Fort Worth narcotics officer"): one arrest, told twice."""
+    if not (_CHARGED_RE.search(title or "") and _CHARGED_RE.search(posted_title or "")):
+        return False
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+
+    def roles(text: str) -> set[str]:
+        return {f"{m.group(1).lower()} {m.group(2).lower()}" for m in _ROLE_RE.finditer(text or "")
+                if m.group(1).lower() not in _GENERIC_ROLE_WORDS}
+    return bool(roles(title) & roles(posted_title))
+
+
 def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
     """One deadly incident told twice: the same city and the same kind of incident, a death in both headlines, and nothing
     newer in the second (an arrest, a charge, a name, a second incident). The pipeline checks it over 18 hours only, since

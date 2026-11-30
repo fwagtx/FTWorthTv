@@ -1218,3 +1218,18 @@ def test_a_search_that_goes_on_is_the_incident_already_posted(settings, now):
                   published=now - timedelta(hours=1))
     report = pipeline.run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert any(s.id == "ongoing" and r.startswith("same news already posted") for s, r in report.skipped)
+
+
+def test_floridas_governor_is_not_the_capitol_and_a_crime_is_never_the_skyline():
+    """Nov 30, render 398: KHOU's "Another Republican governor has a message for Texans" ("Florida Gov. Ron DeSantis is urging
+    them to stay") drew the Texas Capitol; CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County"
+    drew the downtown skyline when no police photo fit."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    txt = ("Another Republican governor has a message for Texans — but this one is different. While Republican leaders in other "
+           "states are encouraging Texans to relocate, Florida Gov. Ron DeSantis is urging them to stay.")
+    assert topic_excluded("capitol", txt)
+    assert not topic_excluded("capitol", "Gov. Abbott signs the property tax bill at the Capitol")
+    officer = "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
+    assert not {"skyline", "downtown", "sundance-square", "skyline-night"} & set(topics_for(officer, "crime", "local", officer))
+    crash = "Two killed in crash on I-30 in Fort Worth"
+    assert not {"skyline", "downtown"} & set(topics_for(crash, "traffic", "local", crash))

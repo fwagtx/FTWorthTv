@@ -869,3 +869,13 @@ def test_a_recap_of_an_old_game_and_one_ceremony_told_twice():
     assert same_ceremony("Fort Worth breaks ground on Panther Island canals and three-acre park",
                          "Fort Worth's Panther Island hosting groundbreaking today")
     assert not same_ceremony("Fort Worth breaks ground on new Northside library", "Fort Worth's Panther Island hosting groundbreaking today")
+
+
+def test_one_arrest_described_by_the_same_role_is_one_story():
+    """Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
+    a day after WFAA's "Fort Worth narcotics officer arrested for possession of controlled substance, officials say" went out."""
+    from ftworthtv.filters import same_charged_person
+    assert same_charged_person("Fort Worth narcotics officer facing drug charges in Parker County, department reports", "",
+                               "Fort Worth narcotics officer arrested for possession of controlled substance, officials say")
+    assert not same_charged_person("Fort Worth police officer charged with DWI", "", "Fort Worth police officer arrested in assault case")
+    assert not same_charged_person("Arlington narcotics officer arrested", "", "Fort Worth narcotics officer arrested for possession")
