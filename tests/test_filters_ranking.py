@@ -903,3 +903,27 @@ def test_another_teams_player_status_and_a_class_of_commits_are_not_ours():
     assert not opponents_player_status("Georgia beats Texas 35-10 for SEC title")                        # a result is ours too
     assert other_program_recruiting("Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win")
     assert not other_program_recruiting("TCU lands 2027 commit from Aledo")                              # a local program's
+
+
+def test_only_a_games_result_follows_its_preview_and_a_hot_board_is_no_story(tmp_path):
+    """Nov 30, render 409: KHOU's "Pregnant inmate with Houston-area ties back in custody after New Mexico escape" became local
+    through the 12:50 post "TCU targets Jason Eck as next coach: New Mexico boss emerges ..." ("escape" read as a result, "New
+    Mexico" as the opponent); and CBS Sports' coaching "hot board" came after the search's real news went out."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import digest_title, previewed_local_game
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 11, 30, 19, 12, tzinfo=timezone.utc)
+    st = State(tmp_path / "posted.json")
+    st.data["posted"]["eck"] = {"at": (now - timedelta(minutes=22)).isoformat(), "category": "sports", "scope": "local",
+                                "title": "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate to replace Sonny Dykes"}
+    inmate = Story(id="k", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/x",
+                   title="Pregnant inmate with Houston-area ties back in custody after New Mexico escape",
+                   summary="A pregnant inmate is back in custody after escaping from a prison transport vehicle in New Mexico.")
+    assert previewed_local_game(st, inmate, now) is None
+    st.data["posted"]["eck"]["title"] = "TCU hosts New Mexico in the Frogs' bowl game tonight"     # a real preview still works
+    result = Story(id="r", source="ESPN", source_kind="rss", url="https://espn.com/x", category_hint="sports",
+                   title="TCU beats New Mexico 31-17 in bowl game", summary="TCU beat New Mexico 31-17.")
+    assert previewed_local_game(st, result, now) == "TCU hosts New Mexico in the Frogs' bowl game tonight"
+    assert digest_title("TCU football coaching search 2026: Candidates, hot board, names to watch from Horned Frogs experts")
+    assert not digest_title("TCU narrows coaching search to two candidates as Horned Frogs inch closer to tapping Sonny Dykes' successor")

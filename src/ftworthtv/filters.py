@@ -784,6 +784,11 @@ def other_metro_local(title: str) -> bool:
 
 
 _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest headlines\b|\bnews roundup\b|\bweekly roundup\b|\bmorning briefing\b|"
+                        # Nov 30, render 409: CBS Sports' "TCU football coaching search 2026: Candidates, hot board, names to watch
+                        # from Horned Frogs experts", after the page posted the search's real news at 9:40 and 12:50: a list of
+                        # who might be hired is a board, not news
+                        r"\bhot ?board\b|\bnames to (?:watch|know)\b|\bcandidates to watch\b|\b(?:potential|possible) (?:candidates|replacements)\b|"
+                        r"\bwho could (?:replace|be next|succeed)\b|"
                         r"\bdaily digest\b|\bthings to know\b|\bwhat you need to know this week\b|\bheadlines of the week\b|\bin case you missed it\b|"
                         # Nov 28, render 335: NBC 5's "Texas High School Football Playoffs: Regional round scores" was a living
                         # schedule-and-scores page ("Scores will be updated throughout the playoffs"), not a story
@@ -1276,6 +1281,10 @@ def same_game(a: str, b: str) -> bool:
     return len(shared) >= 2
 
 
+_GAME_PREVIEW_RE = re.compile(r"\b(?:vs\.?|versus|plays?|playing|face|faces|facing|hosts?|hosting|visits?|visiting|meets?|"
+                              r"takes? on|preview|matchup|kickoff|tip-off|game day|gameday|tonight|square off|clash)\b", re.I)
+
+
 def previewed_local_game(state: State, story: Story, now: datetime, hours: float = 36.0) -> str | None:
     """The result of a game this page previewed as local news follows the preview's place (Nov 28, render 338: "Sanchez hat
     trick sends USWNT to the World Cup with 8-0 qualifying victory over El Salvador" was 'not local enough' the night after
@@ -1284,6 +1293,11 @@ def previewed_local_game(state: State, story: Story, now: datetime, hours: float
     title = story.title or ""
     if story.source_kind != "rss" or not (_SCORE_RE.search(title) or _RESULT_RE.search(title)):
         return None
+    if (story.category_hint or "") != "sports" and infer_category(story) != "sports":
+        # Nov 30, render 409: KHOU's "Pregnant inmate with Houston-area ties back in custody after New Mexico escape" ("escape"
+        # reads as a result) became local news through "TCU targets Jason Eck as next coach: New Mexico boss emerges ...":
+        # only a game's result follows its preview
+        return None
     keys = _game_keys(title)
     for info in state.data.get("posted", {}).values():
         if not isinstance(info, dict) or info.get("category") != "sports" or info.get("scope", "local") != "local":
@@ -1291,6 +1305,8 @@ def previewed_local_game(state: State, story: Story, now: datetime, hours: float
         posted = info.get("title", "")
         if happened(posted) or _SCORE_RE.search(posted) or _RESULT_RE.search(posted):
             continue                                      # a result is not a preview: its next game is another story
+        if not _GAME_PREVIEW_RE.search(posted):
+            continue                                      # a coaching search, a signing or a ranking previews no game
         try:
             at = datetime.fromisoformat(info.get("at", ""))
         except Exception:
