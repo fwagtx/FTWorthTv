@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T13:08:57.236068+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/02-fort-worth-breaks-ground-on-panther-island-canal/post.jpg",
+    "credit": "Photo: Dameon Hudson via Wikimedia Commons (CC BY 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Trinity_Park_-_Fort_Worth_-_Texas_-_USA_-_panoramio_-_Dameon_Hudson_(1).jpg",
+    "photo_id": "lib-trinity-park-fort-worth-texas-usa-panoramio-dameon-hudson-1-",
+    "subject": "topic:trinity-river"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/02-fort-worth-breaks-ground-on-panther-island-canal/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth breaks ground on Panther Island canals and three-acre park",
+    "caption": "After more than two decades, a groundbreaking will be held for Panther Island’s canals and three-acre park, located at the former home of the Coyote Drive-In movie theater.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/fort-worth-breaks-ground-panther-island-canals-three-acre-park\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Trinity River Fort Worth",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e21a9742aae94219",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth breaks ground on Panther Island canals and three-acre park",
+    "summary": "After more than two decades, a groundbreaking will be held for Panther Island’s canals and three-acre park, located at the former home of the Coyote Drive-In movie theater.",
+    "url": "https://www.fox4news.com/news/fort-worth-breaks-ground-panther-island-canals-three-acre-park",
+    "published": "2026-11-30T12:06:37+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/11/4396tz-panther-island-ground-breaking_00.00.00.00.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 1.0051
+  }
+}

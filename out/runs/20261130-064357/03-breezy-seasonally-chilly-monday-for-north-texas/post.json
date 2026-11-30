@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T13:33:57.236068+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/03-breezy-seasonally-chilly-monday-for-north-texas/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/03-breezy-seasonally-chilly-monday-for-north-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Breezy, seasonally chilly Monday for North Texas in store",
+    "caption": "Tuesday will be warmer, with lows in the mid-40s and a high in the low 70s. Monday will start off chilly and breezy for North Texas, with temperatures nearly 30 degrees cooler than yesterday morning. Temperatures will gradually climb into the mid-50s by lunchtime, with highs expected to be seasonal, reaching the low 60s in the afternoon.\n\nExpect partly cloudy skies throughout the day, with a slight breeze from the south and gusts up to 20mph. The warming trend begins as a weak ridge develops.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dfw-forecast-weather-11-30-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e2c18320d03f4c41",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Breezy, seasonally chilly Monday for North Texas in store",
+    "summary": "Tuesday will be warmer, with lows in the mid-40s and a high in the low 70s. November 30, 2026 / 6:25 AM CST / CBS Texas Monday will start off chilly and breezy for North Texas , with temperatures nearly 30 degrees cooler than yesterday morning. Temperatures will gradually climb into the mid-50s by lunchtime, with highs expected to be seasonal, reaching the low 60s in the afternoon. Expect partly cloudy skies throughout the day, with a slight breeze from the south and gusts up to 20mph. The warming trend begins as a weak ridge develops. Tuesday will be warmer, with lows in the mid-40s and a high in the low 70s. A few clouds will be in the sky and a breeze from the south. An active weather pattern is expected this week. The next front and rain chance are in the forecast Wednesday evening through Thursday. As of now, the First Alert Weather Team is watching the storm potential. Another…",
+    "url": "https://www.cbsnews.com/texas/news/dfw-forecast-weather-11-30-2026/",
+    "published": "2026-11-30T12:25:29+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/30/dd260464-1db6-4e53-b2c1-6afb4b71f8fb/thumbnail/1024x576/023355e2b125146b184be1923e1e90c4/today-5-panel-daypart-2.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8613
+  }
+}

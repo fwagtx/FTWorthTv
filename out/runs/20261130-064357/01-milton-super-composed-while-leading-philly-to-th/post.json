@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/01-milton-super-composed-while-leading-philly-to-th/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-064357/01-milton-super-composed-while-leading-philly-to-th/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Milton ‘super composed' while leading Philly to Thanksgiving victory over Dallas",
+    "caption": "The former Cowboys backup quarterback may have ended their playoff hopes in the biggest Thanksgiving comeback ever. The Cowboys face the defending champs next week.\n\nIn a city where a backup quarterback can earn a statue outside of a stadium, Joe Milton carved out his own little bit of Eagles legacy in Dallas on Thursday. No, it wasn’t Nick Foles beating Tom Brady and the New England Patriots in the Super Bowl, a victory commemorated with the bronze likeness of the quarterback at Lincoln Financial Field.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/milton-super-composed-while-leading-eagles-to-big-comeback-victory-over-cowboys-on-thanksgiving/4111857/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3487b7baf2fc99a5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Milton ‘super composed' while leading Philly to Thanksgiving victory over Dallas",
+    "summary": "The former Cowboys backup quarterback may have ended their playoff hopes in the biggest Thanksgiving comeback ever. The Cowboys face the defending champs next week. In a city where a backup quarterback can earn a statue outside of a stadium, Joe Milton carved out his own little bit of Eagles legacy in Dallas on Thursday. No, it wasn’t Nick Foles beating Tom Brady and the New England Patriots in the Super Bowl, a victory commemorated with the bronze likeness of the quarterback at Lincoln Financial Field. But the former Cowboys practice squad QB had quite a moment by passing for 331 yards with three touchdowns in Philadelphia’s wild 39-38 win over Dallas. “A lot of emotions, but just mainly just so happy for this team,” Milton told reporters after the game. “This team never let up. These guys on the sideline, they never dropped their heads. Everybody just kept saying, ‘We’re good. We are…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/milton-super-composed-while-leading-eagles-to-big-comeback-victory-over-cowboys-on-thanksgiving/4111857/",
+    "published": "2026-11-30T06:34:53-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/2026-11-27T004109Z_1496322589_MT1USATODAY30453851_RTRMADP_3_NFL-PHILADELPHIA-EAGLES-AT-DALLAS-COWBOYS_438e9c.jpg?quality=85&strip=all&fit=4320,2856",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 1.155
+  }
+}
