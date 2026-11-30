@@ -1825,3 +1825,16 @@ def test_a_quiet_feed_lets_one_regional_story_fill_the_gap(tmp_path):
     assert not quiet_feed(st, datetime(2026, 11, 29, 20, 30, tzinfo=timezone.utc))                  # 2:30 pm: 46 minutes
     st.data["last_post_at"] = "2026-11-29T16:10:00-06:00"
     assert not quiet_feed(st, datetime(2026, 11, 29, 21, 43, tzinfo=timezone.utc))                  # a post is still scheduled ahead
+
+
+def test_a_features_invitation_to_the_reader_is_not_a_caption_sentence():
+    """Nov 29, render 386: the Fort Worth Report's "Mexican-Korean fusion bakery opens in Near Southside" was captioned "Follow
+    the aromas into the bakery, and sunlight pours over the flowers and persimmons lining the window sills ..."."""
+    from ftworthtv.writer import _sentences
+    out = _sentences("Dinette was created by the owners of Cafe Momento, which is next door. Follow the aromas into the bakery, and "
+                     "sunlight pours over the flowers and persimmons lining the window sills and white tiled counters. The owners "
+                     "opened the Mexican-Korean fusion micro bakery right next door and called it Dinette.")
+    assert not any(s.startswith("Follow the aromas") for s in out)
+    assert out[-1].startswith("The owners opened the Mexican-Korean fusion micro bakery")
+    # news that happens to open with a verb stays
+    assert _sentences("Follow-up inspections found no violations at the Fort Worth plant on Friday, officials said.")

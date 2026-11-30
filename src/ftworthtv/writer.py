@@ -636,6 +636,15 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
     return best
 
 
+# Nov 29, render 386: the Fort Worth Report's "Mexican-Korean fusion bakery opens in Near Southside" was captioned "Follow the
+# aromas into the bakery, and sunlight pours over the flowers and persimmons lining the window sills ..." where the owners and
+# the menu should have been: a feature's invitation to the reader is scene-setting, not news
+_SCENE_IMPERATIVE_RE = re.compile(r"^(?:Follow the (?:aromas?|smells?|scents?|sounds?|music|crowds?|line|path|signs?)|Step (?:inside|into|through)|"
+                                  r"Walk (?:into|inside|through|in)\b|Head (?:inside|upstairs|downstairs)|Picture (?:this|a|an|the)\b|"
+                                  r"Wander (?:in|into|through)|Peek (?:inside|in)|Close your eyes|"
+                                  r"Take a (?:seat|bite|sip|look around|walk|stroll))\b")
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -683,6 +692,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue
         if part.endswith("?") or re.search(r"\b[Yy]ou\b", part) or part.lower().startswith(("it would be", "imagine", "let's", "let us")):
             continue                                          # a columnist's rhetorical question or second person is not a news sentence
+        if _SCENE_IMPERATIVE_RE.match(part):
+            continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
         part = re.sub(r"(?<=\w)\s+([,;])", r"\1", part)        # "World Tour 2027 , which": the feed's stray space
