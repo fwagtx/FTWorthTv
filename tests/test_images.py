@@ -414,3 +414,15 @@ def test_a_series_label_is_not_the_subject_and_an_area_is_a_place():
     # a label the body does not call a series stays: it may be the subject
     assert series_label("TCU: Horned Frogs land top recruit", "TCU announced the commitment on Sunday.") is None
     assert "TCU" in entities("TCU: Horned Frogs land top recruit", "TCU announced the commitment on Sunday.")
+
+
+def test_one_library_file_under_two_topics_is_one_photo(tmp_path):
+    """Nov 30: the Sunday and Monday forecasts both went out with Downtown_Fort_Worth.jpg, filed once under "sunshine" and once
+    under "skyline": the recently-used check compared the topic-prefixed ids and never saw the repeat."""
+    from ftworthtv.state import State, photo_key
+    assert photo_key("sunshine-lib-downtown-fort-worth-jpg") == photo_key("lib-downtown-fort-worth-jpg")
+    assert photo_key("wikimedia-12345") == "wikimedia-12345"
+    st = State(tmp_path / "s.json")
+    st.data["used_photos"] = ["sunshine-lib-downtown-fort-worth-jpg"]
+    assert st.photo_recently_used("lib-downtown-fort-worth-jpg")
+    assert not st.photo_recently_used("lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg")

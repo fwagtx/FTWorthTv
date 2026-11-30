@@ -481,13 +481,14 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
     if not lib:
         return None
     rng = rng or random.Random()
-    used = used or set()
+    from ..state import photo_key
+    used = {photo_key(u) for u in (used or set())}          # the same file under another topic is the same photo
     if month is None:
         from datetime import datetime
         month = datetime.now().month
     for topic in topics:
         low = (text or "").lower()
-        have = [e for e in lib if e.get("topic") == topic and e.get("id") not in used and (root / e["file"]).exists()
+        have = [e for e in lib if e.get("topic") == topic and photo_key(e.get("id") or "") not in used and (root / e["file"]).exists()
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one

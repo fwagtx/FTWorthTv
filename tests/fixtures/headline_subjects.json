@@ -510,5 +510,37 @@
   "mode": "entity",
   "happened": true,
   "lesson": "Nov 27 (render 301): a Thanksgiving Day house fire drew the courthouse; any fire is a happening: a picture of it or none"
+ },
+ {
+  "title": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients",
+  "body": "Aaron Salter started Salter Exteriors Roofing & Remodeling 12 years ago. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County.",
+  "category": "business",
+  "not_search": [
+   "Made",
+   "Fort Worth-area"
+  ],
+  "lesson": "Nov 30 (render 395): 'Made' (the series label, written capitalised mid-sentence in the editor's note) found a hockey-player sculpture in Windsor, Ontario; a series label is the column's name, and 'Fort Worth-area' is the place",
+  "mode": "beat"
+ },
+ {
+  "title": "Another Republican leader has a message for Texans following Democrats' election victories",
+  "body": "Days after Louisiana launched billboards targeting Houston residents, another state's incoming Republican governor is encouraging Texans to relocate.",
+  "category": "politics",
+  "not_search": [
+   "Houston",
+   "Louisiana"
+  ],
+  "lesson": "Nov 29 (render 381): KHOU's statewide story drew the Houston skyline; a city outside the metroplex is never the picture, and another state's governor is not the Texas Capitol",
+  "mode": "beat"
+ },
+ {
+  "title": "Rangers adding Imanaga to rotation (source)",
+  "body": "The Rangers made their first major move of the offseason, agreeing to a deal with free agent left-hander Shota Imanaga, a source told MLB.com's Mark Feinsand on Sunday.",
+  "category": "sports",
+  "rejected_photos": [
+   "biden-texas-rangers.jpg Biden Texas Rangers"
+  ],
+  "lesson": "Nov 29 (render 367): a Rangers signing drew 'Biden-Texas-Rangers.jpg' (the 2024 White House visit); a politician the story does not name is not its picture",
+  "mode": "search"
  }
 ]

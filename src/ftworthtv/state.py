@@ -13,6 +13,13 @@ DEFER_PRUNE_HOURS = 48      # a cap-held story is forgotten two days after it wa
 TRIED_PRUNE_HOURS = 24      # a story the writer could not use is forgotten a day after its last try
 
 
+def photo_key(photo_id: str) -> str:
+    """One library file filed under several topics is one photo: Nov 30, the Sunday and Monday forecasts both went out with
+    Downtown_Fort_Worth.jpg, once as "sunshine-lib-downtown-fort-worth-jpg" and once as "lib-downtown-fort-worth-jpg"."""
+    i = (photo_id or "").find("lib-")
+    return photo_id[i:] if i >= 0 else (photo_id or "")
+
+
 class State:
     def __init__(self, path: Path):
         self.path = Path(path)
@@ -129,7 +136,10 @@ class State:
         return int(self.data.get("daily_by_kind", {}).get(day, {}).get(kind, 0))
 
     def photo_recently_used(self, photo_id: str | None) -> bool:
-        return bool(photo_id) and photo_id in self.data.get("used_photos", [])
+        if not photo_id:
+            return False
+        key = photo_key(photo_id)
+        return any(photo_key(u) == key for u in self.data.get("used_photos", []))
 
     def flag(self, name: str) -> str | None:
         return self.data.get("flags", {}).get(name)
