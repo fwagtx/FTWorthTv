@@ -1915,3 +1915,16 @@ def test_a_story_about_animals_or_a_building_never_searches_the_city():
     assert "arlington" not in topic_image_query(library, "Fort Worth skyline").lower()
     plaza = Story(id="c", source="City of Arlington", source_kind="rss", url="https://x", title="Arlington opens new plaza", summary="In Arlington.")
     assert topic_image_query(plaza, "Fort Worth skyline") == "Arlington Texas downtown"          # other stories keep the city beat
+
+
+def test_a_faiths_words_are_not_our_sentences():
+    """Nov 30, render 417: the Sikh parade story's caption carried "The Lord listened to the cries of humanity and sent Guru Nanak
+    to this world. With his teachings, Guru Nanak established righteousness upon four pillars ..." in the page's own voice."""
+    from ftworthtv.writer import _sentences
+    text = ("The parade is part of an international celebration of Guru Nanak, the founder of Sikhism. "
+            "The Lord listened to the cries of humanity and sent Guru Nanak to this world. "
+            "With his teachings, Guru Nanak established righteousness upon four pillars, bringing together all of humanity. "
+            "Members of the Gurdwara Sikh Sangat gathered at the temple Nov. 29 for a nagar kirtan, or a parade.")
+    out = _sentences(text)
+    assert not any("The Lord" in s or "righteousness" in s for s in out) and any("nagar kirtan" in s for s in out)
+    assert _sentences("Sikhs believe God sent Guru Nanak to teach equality. The parade drew hundreds.")[0].startswith("Sikhs believe")

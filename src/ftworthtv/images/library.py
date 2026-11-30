@@ -269,7 +269,14 @@ TITLE_ONLY = {"heb", "stock-market", "gaming", "lottery", "parade", "shopping", 
 TOPIC_EXCLUDE = {"baylor": ("medical center", "scott & white", "scott and white", "baylor health", "baylor hospital", "baylor all saints",
                             "baylor medical", "baylor college of medicine", "baylor scott"),
                  "texas-am": ("texas a&m-commerce", "texas a&m university-commerce", "a&m-commerce", "a&m commerce"),
-                 "ut-austin": ("ut southwestern", "ut health", "ut arlington", "ut dallas", "ut tyler", "ut permian")}
+                 "ut-austin": ("ut southwestern", "ut health", "ut arlington", "ut dallas", "ut tyler", "ut permian"),
+                 # Nov 30, render 417: the Fort Worth Report's "UNT Health Fort Worth food pantry helps future caregivers" drew
+                 # the UNT campus in Denton (Avenue C dorms): the health science campus in Fort Worth is another place
+                 "unt": ("unt health", "health science center", "unthsc", "hsc fort worth", "texas college of osteopathic medicine",
+                         "unt system college of law", "unt dallas"),
+                 # and a K-12 school bus is no picture of a university, college or medical school
+                 "school-bus": ("university", "college", "health science", "medical school", "graduate students", "unt health"),
+                 "schools": ("university", "college", "health science", "medical school", "graduate students", "unt health")}
 
 
 _HOLIDAY_AS_TIME_RE = re.compile(r"\b(?:ahead of|before|after|over|during|for) (?:the )?(?:thanksgiving|christmas)\b|"
@@ -333,7 +340,8 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   r"clinics?|nature center|botanic(?:al)? garden|"
                                   # Nov 30, render 413: the Fort Worth Report's "Where to help Tarrant area pets this holiday
                                   # season" (shelter donation drives) drew the downtown skyline: animals take animals or nothing
-                                  r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?)\b", re.I)
+                                  r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?|"
+                                  r"(?:food )?pantr(?:y|ies)|food banks?)\b", re.I)
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)

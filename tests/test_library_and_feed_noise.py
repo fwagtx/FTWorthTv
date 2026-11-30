@@ -237,3 +237,13 @@ def test_a_story_about_pets_never_takes_the_skyline():
     assert not GENERIC_CITY_TOPICS & set(topics_for(f"{t} {body}".lower(), "community", "local", title=t))
     t = "Baylor Bulldogs fans pack downtown Fort Worth bars"                       # a nickname is not an animal
     assert GENERIC_CITY_TOPICS & set(topics_for(t.lower(), "community", "local", title=t))
+
+
+def test_unt_health_is_not_the_denton_campus_and_a_pantry_is_not_the_skyline():
+    """Nov 30, render 417: "UNT Health Fort Worth food pantry helps future caregivers care for their own families" drew the UNT
+    campus in Denton (Avenue C)."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    t = "UNT Health Fort Worth food pantry helps future caregivers care for their own families"
+    got = set(topics_for(t.lower() + " students across the fort worth campus", "community", "local", title=t))
+    assert not got & ({"unt", "school-bus", "schools"} | GENERIC_CITY_TOPICS)
+    assert "unt" in topics_for("unt mean green beat rice", "sports", "dfw", title="UNT Mean Green beat Rice")

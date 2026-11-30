@@ -664,6 +664,14 @@ _VERDICT_RE = re.compile(r"\b(?:is|was|would be|will be|could be|'s|’s)\s+(?:a
                          r"\b(?:grand slam|knockout) hire\b", re.I)
 
 
+# Nov 30, render 417: the Fort Worth Report's Sikh parade story came with lines read at the temple, unquoted in the page text:
+# "The Lord listened to the cries of humanity and sent Guru Nanak to this world. With his teachings, Guru Nanak established
+# righteousness upon four pillars ...": in our caption a faith's words read as the page's own claims
+_FAITH_CLAIM_RE = re.compile(r"\b(?:the Lord|God|Allah|the Almighty|Waheguru|Jesus|Christ)\s+(?:\w+\s+){0,3}?(?:listened|sent|created|"
+                             r"blessed|chose|willed|spoke|commanded|heard|gave|made|loves|wants|forgives|saved)\b|"
+                             r"\brighteousness\b|\beternal life\b|\bsalvation\b(?!\s+army)|\bthe cries of humanity\b", re.I)   # not The Salvation Army
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -717,6 +725,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
         if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
             continue                                          # "Eck ... is a big coup for TCU": the outlet's verdict, not a fact we can post
+        if _FAITH_CLAIM_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|believe|believes|teach|teaches|taught)\b", part):
+            continue                                          # "The Lord listened ... and sent Guru Nanak": a hymn's words, not our news
         part = re.sub(r"(?<=\w)\s+([,;])", r"\1", part)        # "World Tour 2027 , which": the feed's stray space
         cap = limit
         if len(part) > limit:
