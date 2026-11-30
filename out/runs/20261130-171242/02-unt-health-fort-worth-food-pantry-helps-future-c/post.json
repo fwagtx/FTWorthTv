@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T23:37:42.883477+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-171242/02-unt-health-fort-worth-food-pantry-helps-future-c/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Texas_September_2015_02_(Avenue_C).jpg",
+    "photo_id": "lib-university-of-north-texas-september-2015-02-avenue-c-jpg",
+    "subject": "topic:unt"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-171242/02-unt-health-fort-worth-food-pantry-helps-future-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "UNT Health Fort Worth food pantry helps future caregivers care for their own families",
+    "caption": "What began with donated groceries 10 years ago now helps students across the Fort Worth campus care for themselves and their families. Cans of vegetables and soup line white shelves inside UNT Health Fort Worth’s pantry.\n\nAcross the aisle, glass-front refrigerators hold carrots, bell peppers, leafy greens and melons plucked fresh from the campus garden. Some of these offerings feel like luxuries to Isaac Stecher, a second-year physician assistant student, and his wife, Evelyn.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/30/unt-health-fort-worth-food-pantry-helps-future-caregivers-care-for-their-own-families/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "23a9b213294f37d5",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "UNT Health Fort Worth food pantry helps future caregivers care for their own families",
+    "summary": "What began with donated groceries 10 years ago now helps students across the Fort Worth campus care for themselves and their families. Cans of vegetables and soup line white shelves inside UNT Health Fort Worth’s pantry. Across the aisle, glass-front refrigerators hold carrots, bell peppers, leafy greens and melons plucked fresh from the campus garden. Some of these offerings feel like luxuries to Isaac Stecher, a second-year physician assistant student, and his wife, Evelyn. The couple budgets around $150 monthly for groceries and struggles to stay within it. “We really appreciate the small things. They’ll have breakfast cereals occasionally, and it’s fancy,” Stecher said. “It’s like Cheerios, but those are definitely things that are outside of our budget.” Ten years after opening in half of a storage closet, UNT Health’s student food pantry has grown into a place where future health…",
+    "url": "https://fortworthreport.org/2026/11/30/unt-health-fort-worth-food-pantry-helps-future-caregivers-care-for-their-own-families/",
+    "published": "2026-11-30T22:42:44+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/pantry-1088-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "President Kirk Calhoun looks at frozen and fresh food items inside a refrigerated display during the August student pantry expansion. (Courtesy | UNT Health Fort Worth)",
+      "page_credit": ""
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 1.1468
+  }
+}
