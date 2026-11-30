@@ -1887,3 +1887,16 @@ def test_a_weekday_the_captions_own_date_puts_a_week_back_is_dropped():
                  "Officers responded Saturday, Nov. 21, around 3 a.m.",                              # the weekday names its date
                  "No dates here, just Saturday."):
         assert drop_stale_weekdays(kept, now) == kept
+
+
+def test_a_writers_verdict_on_a_hire_is_not_our_sentence():
+    """Nov 30, render 408: CBS Sports' "TCU targets Jason Eck as next coach" was captioned "Eck has been the hottest coaching
+    candidate this cycle and is a big coup for TCU"; the next fact (the weekend interview) takes its place."""
+    from ftworthtv.writer import _sentences
+    text = ("New Mexico's Jason Eck has emerged as the leading candidate for TCU head coach, sources confirmed to CBS Sports. "
+            "Eck has been the hottest coaching candidate this cycle and is a big coup for TCU. "
+            "Eck interviewed with TCU officials over the weekend, according to sources, emerging as the target of the search.")
+    out = _sentences(text)
+    assert not any("coup" in s for s in out) and any("interviewed with TCU officials" in s for s in out)
+    quoted = "The new plant is a big win for Fort Worth taxpayers, the mayor said. Construction starts in March."
+    assert any("big win" in s for s in _sentences(quoted))                      # someone's verdict, attributed, stays

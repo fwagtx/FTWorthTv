@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 11
+    "2026-11-30": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -135,7 +135,7 @@
       "crime": 3,
       "culture": 1,
       "politics": 1,
-      "sports": 4,
+      "sports": 5,
       "weather": 1
     }
   },
@@ -208,7 +208,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 10,
+      "rss": 11,
       "video": 1
     }
   },
@@ -272,7 +272,7 @@
     },
     "2026-11-30": {
       "dfw": 3,
-      "local": 5,
+      "local": 6,
       "texas": 3
     }
   },
@@ -281,6 +281,11 @@
       "at": "2026-11-29T00:44:31.892622+00:00",
       "reason": "daily cap for sports reached",
       "title": "Lakers taught important playoff lesson by Spurs: Co-stars matter"
+    },
+    "120a12e5f904bc0a": {
+      "at": "2026-11-30T18:45:01.375243+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas murder suspect detained by witnesses after fatal shooting on North Ervay Street"
     },
     "1bd4e4a16334863a": {
       "at": "2026-11-29T03:42:37.725081+00:00",
@@ -399,7 +404,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T11:20:00-06:00",
+  "last_post_at": "2026-11-30T12:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2032,6 +2037,19 @@
       "source": "WFAA",
       "title": "Police charge North Texas man with intoxicated manslaughter after fatal crash on South Freeway",
       "url": "https://www.wfaa.com/article/news/crime/police-charge-north-texas-man-with-intoxicated-manslaughter-after-fatal-crash-south-freeway/287-509d79c3-9d58-433f-9ced-bb6e814ee5e1"
+    },
+    "a3cd51ee12644717": {
+      "at": "2026-11-30T12:50:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "448252432",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-69993242578957373",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Sports",
+      "title": "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate to replace Sonny Dykes",
+      "url": "https://www.cbssports.com/college-football/news/tcu-hires-jason-eck-horned-frogs-coach/"
     },
     "a6ea3e7042a06af0": {
       "at": "2026-11-20T13:09:00-06:00",
@@ -4088,10 +4106,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 207,
+  "total_posts": 208,
   "tried": {
     "005ff5f3bdefdede": {
-      "at": "2026-11-30T16:16:22.537150+00:00",
+      "at": "2026-11-30T18:45:01.376176+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
     },
@@ -4101,12 +4119,12 @@
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
     "527b81a0ba3a2ca5": {
-      "at": "2026-11-30T16:16:22.537157+00:00",
+      "at": "2026-11-30T18:45:01.376183+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
     },
     "5f3387775ee27081": {
-      "at": "2026-11-30T16:16:22.537154+00:00",
+      "at": "2026-11-30T18:45:01.376180+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas teams return from Macy's Thanksgiving Day Parade"
     },
@@ -4121,7 +4139,7 @@
       "title": "Teenage boy found shot, killed in Arlington"
     },
     "796d6ddf6006d160": {
-      "at": "2026-11-30T16:16:22.537159+00:00",
+      "at": "2026-11-30T18:45:01.376185+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
     },
@@ -4146,12 +4164,12 @@
       "title": "Deadline pushed as thousands of wreaths needed to honor each veterans at DFW National Cemetery"
     },
     "b9888fb2c88a3ff6": {
-      "at": "2026-11-30T16:16:22.537160+00:00",
+      "at": "2026-11-30T18:45:01.376187+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Jamie Foxx To Host ‘NFL Honors’ On Netflix Ahead Of Super Bowl LXI"
     },
     "bc4e6e4666750274": {
-      "at": "2026-11-30T16:16:22.537141+00:00",
+      "at": "2026-11-30T18:45:01.376168+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Love, Loss, and Living It Up With the Winter Texans"
     },

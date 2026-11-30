@@ -655,6 +655,15 @@ _SCENE_IMPERATIVE_RE = re.compile(r"^(?:Follow the (?:aromas?|smells?|scents?|so
                                   r"Explore (?:the|our) (?:map|data|tool|database))\b")
 
 
+# Nov 30, render 408: CBS Sports' "TCU targets Jason Eck as next coach" was captioned "Eck has been the hottest coaching candidate
+# this cycle and is a big coup for TCU": a sports writer's verdict on a hire, a signing or a trade, in our voice, reads as the
+# page's own opinion. The facts around it (the record, the title game, the interview) stay.
+_VERDICT_RE = re.compile(r"\b(?:is|was|would be|will be|could be|'s|’s)\s+(?:also\s+)?(?:a|an)\s+(?:big|huge|massive|major|monster|"
+                         r"significant|real|great|tremendous|definite)\s+(?:coup|win|get|score|steal|splash|upgrade|blow|loss|hit)\b|"
+                         r"\bhome[- ]run (?:hire|pick|signing|move|choice)\b|\bslam[- ]dunk (?:hire|pick|choice|move)\b|\bno-brainer\b|"
+                         r"\b(?:grand slam|knockout) hire\b", re.I)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -706,6 +715,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
+        if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
+            continue                                          # "Eck ... is a big coup for TCU": the outlet's verdict, not a fact we can post
         part = re.sub(r"(?<=\w)\s+([,;])", r"\1", part)        # "World Tour 2027 , which": the feed's stray space
         cap = limit
         if len(part) > limit:
