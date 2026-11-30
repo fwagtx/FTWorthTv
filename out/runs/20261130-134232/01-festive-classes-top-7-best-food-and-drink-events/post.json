@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-134232/01-festive-classes-top-7-best-food-and-drink-events/post.jpg",
+    "credit": "Photo: Joey1daddy via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Williamson_County_Courthouse_Christmas_lights_at_Night.jpg",
+    "photo_id": "commons-75996634",
+    "subject": "beat:Christmas lights downtown"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-134232/01-festive-classes-top-7-best-food-and-drink-events/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Festive classes top 7 best food and drink events in Fort Worth this week",
+    "caption": "Christmas cheer combines with hands-on workshops that cover everything from tamale-wrapping and wreath-making with wine to classes on cookie decorating - one naughty and one nice. There's even a class on mahjong that comes with bubbly and a chef-crafted charcuterie spread, and a holiday sip-and-shop in a popular town square with specialty mimosas and brunch bites.\n\nBut first, start the week with a fancy omakase restaurant at a favorite Fort Worth Japanese restaurant.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/restaurants-bars/best-food-event-holiday-classes/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "51b46cfff5eb1145",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Festive classes top 7 best food and drink events in Fort Worth this week",
+    "summary": "Feeling crafty? This week's list is for you. Christmas cheer combines with hands-on workshops that cover everything from tamale-wrapping and wreath-making with wine to classes on cookie decorating - one naughty and one nice. There's even a class on mahjong that comes with bubbly and a chef-crafted charcuterie spread, and a holiday sip-and-shop in a popular town square with specialty mimosas and brunch bites. But first, start the week with a fancy omakase restaurant at a favorite Fort Worth Japanese restaurant.",
+    "url": "https://fortworth.culturemap.com/news/restaurants-bars/best-food-event-holiday-classes/",
+    "published": "2026-11-30T19:21:27+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.3044
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T20:07:32.357360+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-134232/02-texas-rangers-finalize-3-75m-one-year-deal-with/post.jpg",
+    "credit": "Photo: Ken Lund via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Evan_Carter,_Texas_Rangers_9,_Tampa_Bay_Rays_3,_Tropicana_Field,_St._Petersburg,_Florida_(53626731523).jpg",
+    "photo_id": "commons-150031040",
+    "subject": "entity:texas rangers"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-134232/02-texas-rangers-finalize-3-75m-one-year-deal-with/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins",
+    "caption": "Mullins, 32, a one-time top-10 finisher in the AL MVP voting, is now primarily considered an excellent defender with above-average speed. The Texas Rangers and veteran center fielder Cedric Mullins finalized a $3.75 million, one-year contract on Monday.\n\nMullins, a standout defender, fills a pressing need for the Rangers given the uncertainty about Evan Carter, who had right hip surgery in October and is not expected to be ready for the scheduled start of next season.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/red-fever/rangers-finalize-a-3-75-million-one-year-deal-with-veteran-center-fielder-cedric-mullins/4112020/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dff411160952d543",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins",
+    "summary": "Mullins, 32, a one-time top-10 finisher in the AL MVP voting, is now primarily considered an excellent defender with above-average speed. The Texas Rangers and veteran center fielder Cedric Mullins finalized a $3.75 million, one-year contract on Monday. Mullins, a standout defender, fills a pressing need for the Rangers given the uncertainty about Evan Carter, who had right hip surgery in October and is not expected to be ready for the scheduled start of next season. The 32-year-old Mullins hit .205 with 15 homers, 48 RBIs and 21 stolen bases in 137 games this year for the AL champion Rays, starting 122 in center, after going there as a free agent last offseason. Mullins was an All-Star in 2021 with Baltimore, the team he began his career with in 2018 and played for until he was dealt to the New York Mets at the trade deadline 2025. He is a .241 career hitter with 118 homers and 385…",
+    "url": "https://www.nbcdfw.com/news/sports/red-fever/rangers-finalize-a-3-75-million-one-year-deal-with-veteran-center-fielder-cedric-mullins/4112020/",
+    "published": "2026-11-30T12:49:01-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2023/05/Cedric-Mullins-USATSI_16341175.jpg?quality=85&strip=all&fit=1920,1078",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.05
+  }
+}

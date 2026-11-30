@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=u-ZFxQlojrE",
+  "scheduled_at": "2026-11-30T20:32:32.357360+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Bedford firefighter helps man in crisis",
+    "caption": "WATCH: Bedford firefighter helps man in crisis\n\nA video of a firefighter repeatedly hugging a man in crisis has gone viral, with people online commenting on the power of compassion and empathy.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=u-ZFxQlojrE\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Bedford, TX"
+  },
+  "story": {
+    "id": "6d2d58fe4d075786",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Bedford firefighter helps man in crisis | NBCDFW",
+    "summary": "A video of a firefighter repeatedly hugging a man in crisis has gone viral, with people online commenting on the power of compassion and empathy.",
+    "url": "https://www.youtube.com/watch?v=u-ZFxQlojrE",
+    "published": "2026-11-30T19:26:51+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/u-ZFxQlojrE/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "u-ZFxQlojrE",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 2,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.6049
+  }
+}
