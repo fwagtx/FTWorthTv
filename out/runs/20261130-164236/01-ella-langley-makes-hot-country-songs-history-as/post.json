@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-164236/01-ella-langley-makes-hot-country-songs-history-as/post.jpg",
+    "credit": "Photo: Rick Munroe via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ella_Langley_2026.jpg",
+    "photo_id": "commons-193940406",
+    "subject": "entity:ella langley"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-164236/01-ella-langley-makes-hot-country-songs-history-as/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Ella Langley Makes Hot Country Songs History as ‘Choosin’ Texas’ Breaks All-Time No. 1 Weeks Record",
+    "caption": "The hit claims a 51st week on top of Hot Country Songs, surpassing Bebe Rexha and Florida Georgia Line’s “Meant To Be.” Ella Langley ‘s “Choosin’ Texas” logs a 51st week atop Billboard ’s Hot Country Songs chart (dated Dec. 5), breaking the all-time record set for the most time at No. 1 on the ranking.\n\nThe song continues its reign via 17.5 million official U.S. streams, 40.7 million in airplay audience and 5,000 sales Nov. 20-26, according to Luminate.",
+    "first_comment": "Source: Billboard https://www.billboard.com/music/chart-beat/ella-langley-breaks-all-time-hot-country-songs-record-1236391365/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7f00bc5f1592627f",
+    "source": "Billboard",
+    "source_kind": "rss",
+    "title": "Ella Langley Makes Hot Country Songs History as ‘Choosin’ Texas’ Breaks All-Time No. 1 Weeks Record",
+    "summary": "The hit claims a 51st week on top of Hot Country Songs, surpassing Bebe Rexha and Florida Georgia Line’s “Meant To Be.” Ella Langley ‘s “Choosin’ Texas” logs a 51st week atop Billboard ’s Hot Country Songs chart (dated Dec. 5), breaking the all-time record set for the most time at No. 1 on the ranking. The song continues its reign via 17.5 million official U.S. streams, 40.7 million in airplay audience and 5,000 sales Nov. 20-26, according to Luminate. Here’s a rundown of the five longest-leading Hot Country Songs hits (since the list became the genre’s singular songs chart in October 1958 ): 51 weeks (to date), “Choosin’ Texas,” Ella Langley, 2025-26 50, “Meant to Be,” Bebe Rexha & Florida Georgia Line, 2017-18 45, “A Bar Song (Tipsy),” Shaboozey, 2024-25 34, “Body Like a Back Road,” Sam Hunt, 2017 27, “I Hope,” Gabby Barrett, 2020-21 Langley also claims the record for the most career…",
+    "url": "https://www.billboard.com/music/chart-beat/ella-langley-breaks-all-time-hot-country-songs-record-1236391365/",
+    "published": "2026-11-30T22:30:42+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: Billboard",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.35,
+    "extra": {
+      "feed_title": "Billboard",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 0.4169
+  }
+}
