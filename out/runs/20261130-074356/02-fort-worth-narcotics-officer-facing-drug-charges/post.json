@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-11-30T14:08:56.083612+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-074356/02-fort-worth-narcotics-officer-facing-drug-charges/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-074356/02-fort-worth-narcotics-officer-facing-drug-charges/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth narcotics officer facing drug charges in Parker County, department reports",
+    "caption": "The department said Kenneth Lup has been employed at FWPD since 2013. A Fort Worth Police officer was arrested earlier this month, accused of possessing drugs in neighboring Parker County.\n\nThe department announced in a news release on Sunday that Kenneth Lup was arrested on Friday, Nov. 20. Fort Worth Police deferred further comment about Lup's arrest to Parker County authorities.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-police-narcotics-officer-arrest-11-29-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ce4a16792892ca83",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports",
+    "summary": "The department said Kenneth Lup has been employed at FWPD since 2013. Updated on: November 29, 2026 / 6:10 PM CST / CBS Texas A Fort Worth Police officer was arrested earlier this month, accused of possessing drugs in neighboring Parker County . The department announced in a news release on Sunday that Kenneth Lup was arrested on Friday, Nov. 20. Fort Worth Police deferred further comment about Lup's arrest to Parker County authorities. Fort Worth Police noted that Lup has been with the department since 2013 and was assigned to the narcotics unit. He's now on restricted duty for the duration of ongoing criminal and administrative investigations. CBS News Texas has reached out to Parker County officials for more information.",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-police-narcotics-officer-arrest-11-29-2026/",
+    "published": "2026-11-30T00:10:18+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2025/08/27/f0a3ac7b-7c84-4cd5-8f78-a98cf1ff8a80/thumbnail/1024x576/0fcf2a91014cf21004a1996067351f46/gettyimages-2213986074.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 3,
+    "score": 0.2009
+  }
+}

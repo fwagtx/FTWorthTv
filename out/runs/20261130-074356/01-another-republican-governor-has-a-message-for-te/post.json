@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-074356/01-another-republican-governor-has-a-message-for-te/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_09.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-074356/01-another-republican-governor-has-a-message-for-te/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Another Republican governor has a message for Texans — but this one is different",
+    "caption": "While Republican leaders in other states are encouraging Texans to relocate following the November election, Florida Gov. Ron DeSantis is urging them to stay.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/local/texas/ron-desantis-texas-relocation-response/285-dff9ac32-c50e-43fd-97b3-f708e5607bb9\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "be77a410b790e3c6",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "Another Republican governor has a message for Texans — but this one is different",
+    "summary": "While Republican leaders in other states are encouraging Texans to relocate following the November election, Florida Gov. Ron DeSantis is urging them to stay.",
+    "url": "https://www.khou.com/article/news/local/texas/ron-desantis-texas-relocation-response/285-dff9ac32-c50e-43fd-97b3-f708e5607bb9",
+    "published": "2026-11-30T12:49:41+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WTLV/images/6dc20f84-9705-44d5-a667-5c682db314b5/20251119T114346/6dc20f84-9705-44d5-a667-5c682db314b5_750x422.jpg",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5202
+  }
+}
