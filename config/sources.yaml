@@ -377,7 +377,10 @@ youtube:
   skip_in_title: ["meeting", "work session", "session", "agenda", "hearing", "forum", "town hall", "podcast", "trivia", "mic'd", "mic’d",
                   "cheerleader", "giveaway", "sponsored", "ad:", "promo", "teaser", "ask the", "behind the scenes", "vlog", "weekly recap",
                   "spotlight", "eats at", "employee", "adopt", "pet of the", "job fair", "volunteer", "newsletter",
-                  "throwback", "happy ", "congrat", "thank you", "shout-out", "shoutout", "wrap-up", "wrap up"]
+                  "throwback", "happy ", "congrat", "thank you", "shout-out", "shoutout", "wrap-up", "wrap up",
+                  # Nov 30, render 406: the Cowboys' "Recapping The Loss to the Eagles | Talkin' Cowboys" (a panel show four
+                  # days after the game) passed the team's "recap" word: a talk show about the news is not the news
+                  "talkin", "mailbag", "roundtable", "film room", "overreaction", "what we learned"]
   # Official feeds of big moments (an exchange's bell ringing, a launch): a video from these wires is shared only when its
   # title names a subject on this list AND reads like an event, so the page gets the bell-ringing footage of a record IPO
   # and nothing else from them.
@@ -402,11 +405,11 @@ youtube:
     - {name: NBC 5 DFW, title_must_name_place: true, id: UC_0RDXvWZPaveq0fcYZhE6A, handle: "@NBCDFW", weight: 0.7}
     - {name: CBS Texas, title_must_name_place: true, id: UCxMXl9L79X1Mq_4iwCOyPFg, handle: "@CBSTexas", weight: 0.7}
     - {name: KERA, title_must_name_place: true, id: UCv0Dp-9rgfAyhadJ-haPzeQ, handle: "@KERA", weight: 0.6}
-    - {name: Dallas Cowboys, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCC0BPKJxAyxjQoRTYbpW0FQ, handle: "@DallasCowboys", category_hint: sports, weight: 0.7}
-    - {name: Texas Rangers, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCZjXWMvOrhc91chSDPDUspA, handle: "@Rangers", category_hint: sports, weight: 0.7}
-    - {name: Dallas Mavericks, title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCwMUtT-zjoJOrtNmSWoMo0w, handle: "@dallasmavs", category_hint: sports, weight: 0.6}
-    - {name: Dallas Stars, title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCxfgTxo6HUmnZkxHWFV5T-A, handle: "@DallasStars", category_hint: sports, weight: 0.6}
-    - {name: FC Dallas, title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCE2JDtOSy6R-9dwkGIWgyEA, handle: "@FCDallas", category_hint: sports, weight: 0.5}
+    - {name: Dallas Cowboys, skip_in_title: [reaction, reacts, debate, takeaways, "the break"], require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCC0BPKJxAyxjQoRTYbpW0FQ, handle: "@DallasCowboys", category_hint: sports, weight: 0.7}
+    - {name: Texas Rangers, skip_in_title: [reaction, reacts, debate, takeaways, "the break"], require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCZjXWMvOrhc91chSDPDUspA, handle: "@Rangers", category_hint: sports, weight: 0.7}
+    - {name: Dallas Mavericks, skip_in_title: [reaction, reacts, debate, takeaways, "the break"], title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCwMUtT-zjoJOrtNmSWoMo0w, handle: "@dallasmavs", category_hint: sports, weight: 0.6}
+    - {name: Dallas Stars, skip_in_title: [reaction, reacts, debate, takeaways, "the break"], title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCxfgTxo6HUmnZkxHWFV5T-A, handle: "@DallasStars", category_hint: sports, weight: 0.6}
+    - {name: FC Dallas, skip_in_title: [reaction, reacts, debate, takeaways, "the break"], title_must_name_tarrant: true, require_any_in_title: [highlights, recap, "final", "wins", "win ", "beat", "defeat", "press conference", "postgame", "introduc", "signs", "trade", "injury", "walk-off", "overtime", "game-winn"], id: UCE2JDtOSy6R-9dwkGIWgyEA, handle: "@FCDallas", category_hint: sports, weight: 0.5}
 
 # Viewer clips, approved by hand. "DM us your videos" brings clips in; a person checks the sender shot it and agreed to its
 # use, saves the file in the public uploads folder and adds a row to the sheet. Only rows with consent = yes AND approved = yes

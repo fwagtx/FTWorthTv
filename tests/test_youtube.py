@@ -160,7 +160,21 @@ def test_a_team_outside_tarrant_needs_our_side_in_its_video_title():
     cfg = {"name": "FC Dallas", "title_must_name_tarrant": True, "require_any_in_title": ["highlights"]}
     assert not wanted_title(cfg, "FC Dallas at Portland Timbers Highlights | November 28, 2026")
     assert wanted_title(cfg, "FC Dallas highlights from the Arlington exhibition")
-    channels = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text())
-    text = str(channels)
+    channels = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text())["youtube"]["channels"]
     for team in ("Dallas Mavericks", "Dallas Stars", "FC Dallas"):
-        assert f"'name': '{team}', 'title_must_name_tarrant': True" in text
+        assert next(c for c in channels if c["name"] == team).get("title_must_name_tarrant") is True
+
+
+def test_a_team_talk_show_is_not_the_news():
+    """Nov 30, render 406: the Cowboys' "Recapping The Loss to the Eagles | Talkin' Cowboys", a panel show four days after the
+    game, passed the team's "recap" word and was drafted as a link post."""
+    import yaml
+    from pathlib import Path
+    from ftworthtv.sources.youtube import wanted_title
+    y = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text(encoding="utf-8"))["youtube"]
+    cowboys = next(c for c in y["channels"] if c["name"] == "Dallas Cowboys")
+    assert not wanted_title(cowboys, "Recapping The Loss to the Eagles | Talkin’ Cowboys", y)
+    assert not wanted_title(cowboys, "Jerry Jones reacts to the Thanksgiving loss", y)
+    assert wanted_title(cowboys, "Cowboys vs. Eagles Highlights | Week 13", y)
+    station = next(c for c in y["channels"] if c.get("title_must_name_place"))
+    assert wanted_title(station, "Fort Worth leaders react to the council vote", y)        # a station's news can quote reactions
