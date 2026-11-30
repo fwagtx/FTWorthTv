@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-154233/01-where-to-help-tarrant-area-pets-this-holiday-sea/post.jpg",
+    "credit": "Photo: Gerardolagunes via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Arlington_Public_library_west_side_2023.jpg",
+    "photo_id": "commons-131896879",
+    "subject": "beat:Arlington Texas downtown"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-154233/01-where-to-help-tarrant-area-pets-this-holiday-sea/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Where to help Tarrant area pets this holiday season",
+    "caption": "Organizations across Tarrant County are accepting charitable donations for furry community members. Animal shelters in Tarrant County and surrounding areas are seeking items such as blankets, toys and pet food.\n\nAccepted items include food, blankets, crates and litter boxes.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/30/where-to-help-tarrant-area-pets-this-holiday-season/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "92bb8ca6c1df3d89",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Where to help Tarrant area pets this holiday season",
+    "summary": "Organizations across Tarrant County are accepting charitable donations for furry community members. The holiday season is underway, and organizations across Tarrant County are accepting charitable donations — including for our furry community members. Animal shelters in Tarrant County and surrounding areas are seeking items such as blankets, toys and pet food. Here is a roundup of where you can show local pets some love: Arlington Animal Services’ donation drive runs through Jan. 15 and aims to assist pet owners during bad weather. Accepted items include food, blankets, crates and litter boxes. The Burleson Public Library at 248 SW Johnson Ave. is collecting items for the animal shelter beginning Dec. 2. Requested items include new and unopened fleece blankets, bleach, non-clumping litter and toys. Also needed are cat and kitten food — Purina brand preferred — and dog and puppy food —…",
+    "url": "https://fortworthreport.org/2026/11/30/where-to-help-tarrant-area-pets-this-holiday-season/",
+    "published": "2026-11-30T21:01:22+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/04/0403-ShelterBond-MC-10-1-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A kitten rests inside the Chuck and Brenda Silcox Animal Care & Control Center on April 3, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 1.3468
+  }
+}
