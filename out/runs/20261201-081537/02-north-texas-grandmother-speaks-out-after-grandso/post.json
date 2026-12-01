@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T14:40:37.671378+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-081537/02-north-texas-grandmother-speaks-out-after-grandso/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-081537/02-north-texas-grandmother-speaks-out-after-grandso/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school",
+    "caption": "Fort Worth police confirmed that one person was taken into custody after the incident near Fossil Hill Middle School.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/north-texas-grandmother-grandson-robbed-phone-fort-worth-middle-school/287-ce642bc7-c0b9-453b-8d6d-bcffd6afcfd0\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "98f212e3d35bcde1",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school",
+    "summary": "Fort Worth police confirmed that one person was taken into custody after the incident near Fossil Hill Middle School.",
+    "url": "https://www.wfaa.com/article/news/crime/north-texas-grandmother-grandson-robbed-phone-fort-worth-middle-school/287-ce642bc7-c0b9-453b-8d6d-bcffd6afcfd0",
+    "published": "2026-12-01T13:53:35+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WTOL/images/d24e204f-1ace-4b31-a3b3-a8a2fd99edc6/d24e204f-1ace-4b31-a3b3-a8a2fd99edc6_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.8626
+  }
+}
