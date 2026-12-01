@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-061514/01-the-stockyards-in-december-is-a-whole-vibe/post.jpg",
+    "credit": "Photo: Renelibrary via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Stock_Yards_Entrance_Wiki_(1_of_1).jpg",
+    "photo_id": "lib-fort-worth-stock-yards-entrance-wiki-1-of-1-jpg",
+    "subject": "topic:stockyards"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-061514/01-the-stockyards-in-december-is-a-whole-vibe/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "The Stockyards in December is a whole vibe",
+    "caption": "The Stockyards in December is a whole vibe",
+    "first_comment": "{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards Christmas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "culture-stockyards-christmas-2026-0",
+    "source": "Fort Worth Texas TV",
+    "source_kind": "culture",
+    "title": "The Stockyards in December is a whole vibe",
+    "summary": "Christmas in the Stockyards",
+    "url": "",
+    "published": "2026-12-01T12:14:53.487778+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": null,
+    "image_license": null,
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.1,
+    "extra": {
+      "image_query": "Fort Worth Stockyards Christmas",
+      "name": "Christmas in the Stockyards",
+      "slug": "stockyards-christmas",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.9937
+  }
+}

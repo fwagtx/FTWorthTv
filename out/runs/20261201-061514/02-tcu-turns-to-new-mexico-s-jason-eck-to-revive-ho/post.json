@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T12:40:14.542227+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-061514/02-tcu-turns-to-new-mexico-s-jason-eck-to-revive-ho/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-061514/02-tcu-turns-to-new-mexico-s-jason-eck-to-revive-ho/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football",
+    "caption": "TCU is finalizing a deal with New Mexico coach Jason Eck after firing Sonny Dykes. Eck has the Lobos 10-2 and ranked No. 22 in the AP Top 25.\n\nTCU appears to have found its next head football coach.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/tcu-turns-to-new-mexicos-jason-eck-to-revive-horned-frogs-football/4112188/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "431492e47669f2d2",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football",
+    "summary": "TCU is finalizing a deal with New Mexico coach Jason Eck after firing Sonny Dykes. Eck has the Lobos 10-2 and ranked No. 22 in the AP Top 25. TCU appears to have found its next head football coach. NBC 5's Newy Scruggs confirmed that TCU is finalizing a deal with Jason Eck, the current head coach of the University of New Mexico Lobos, and that Eck will take over the Horned Frogs football program following the firing of Sonny Dykes . Eck arrives in Fort Worth after an impressive season at New Mexico, where he guided the Lobos to a 10-2 record and a No. 22 ranking in the latest Associated Press Top 25 poll. Eck took over the New Mexico program ahead of the 2025 season and has helped generate excitement around the team with his charismatic leadership and engaging social media presence. The Lobos are now chasing their first outright conference championship since 1964. New Mexico (10-2…",
+    "url": "https://www.nbcdfw.com/news/sports/tcu-turns-to-new-mexicos-jason-eck-to-revive-horned-frogs-football/4112188/",
+    "published": "2026-11-30T17:27:13-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/GettyImages-2307198612.jpg?quality=85&strip=all&fit=4274,2404",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 1.449
+  }
+}
