@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-111241/01-underwhelming-and-overpaid-texas-a-m-michigan-am/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-111241/01-underwhelming-and-overpaid-texas-a-m-michigan-am/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college football season",
+    "caption": "These 10 teams would rather forget the 2026 season ever happened. The 2026 college football season has been full of pleasant surprises and unexpected success stories.\n\nUnfortunately, we aren't talking about any of those today. Instead, we're going to take a look at the teams who fell short of expectations.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/college-football-most-disappointing-teams-2026-season/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "84660429551a90f8",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college football season",
+    "summary": "These 10 teams would rather forget the 2026 season ever happened. The 2026 college football season has been full of pleasant surprises and unexpected success stories. Unfortunately, we aren't talking about any of those today. Instead, we're going to take a look at the teams who fell short of expectations. These teams range from run-of-the-mill disappointments to unmitigated disasters. Some won as few as four games. Others won as many as eight. The tent of sadness is rather large in this sport. Most notably, some of the country's biggest spenders failed to reach the College Football Playoff. Oregon , Ohio State and LSU went a combined 23-13 despite dropping a collective fortune on their rosters. All three of those programs face big questions heading into the offseason. Then, there are teams like Texas A&M , which fell from title contender to bottom-dweller in the span of one year. It…",
+    "url": "https://www.cbssports.com/college-football/news/college-football-most-disappointing-teams-2026-season/",
+    "published": "2026-12-01T14:10:58+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/11/30/f5c1a429-9e76-49df-9d80-0b0928340566/gettyimages-2307045007-2.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4787
+  }
+}
