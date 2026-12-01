@@ -340,13 +340,26 @@ _FLICKR_YEAR_STARTS = ((2025, 54_200_000_000), (2024, 53_400_000_000), (2023, 52
 _FLICKR_PHOTO_RE = re.compile(r"flickr\.com/photos/[^/]+/(\d{6,})")
 
 
+# Nov 30, render 424: Openverse's Wikimedia copy of an American Airlines 757 in the same retired livery came as
+# "commons.wikimedia.org/w/index.php?curid=123500" (uploaded about 2005): Commons page ids are issued in order too.
+_COMMONS_YEAR_STARTS = ((2025, 155_000_000), (2024, 140_000_000), (2023, 126_000_000), (2022, 113_000_000), (2021, 100_000_000),
+                        (2020, 86_000_000), (2019, 75_000_000), (2018, 65_000_000), (2017, 55_000_000), (2016, 45_000_000),
+                        (2015, 37_000_000), (2014, 30_000_000), (2013, 24_000_000), (2012, 17_000_000), (2011, 12_000_000),
+                        (2010, 8_000_000), (2009, 5_500_000), (2008, 3_000_000), (2007, 1_500_000))
+_COMMONS_CURID_RE = re.compile(r"commons\.wikimedia\.org/w/index\.php\?curid=(\d+)")
+
+
 def flickr_upload_year(url: str) -> int | None:
-    """The year a Flickr photo was uploaded, from its id (None when the URL is not a Flickr photo page)."""
+    """The year a Flickr photo (or a Commons page given by its curid) was uploaded, from its id; None for any other URL."""
     m = _FLICKR_PHOTO_RE.search(url or "")
-    if not m:
-        return None
-    pid = int(m.group(1))
-    return next((y for y, start in _FLICKR_YEAR_STARTS if pid >= start), 2007)
+    if m:
+        pid = int(m.group(1))
+        return next((y for y, start in _FLICKR_YEAR_STARTS if pid >= start), 2007)
+    m = _COMMONS_CURID_RE.search(url or "")
+    if m:
+        cid = int(m.group(1))
+        return next((y for y, start in _COMMONS_YEAR_STARTS if cid >= start), 2006)
+    return None
 
 
 def stale_photo(cand: "PhotoCandidate", year: int | None = None) -> bool:

@@ -284,6 +284,11 @@
       "reason": "daily cap for sports reached",
       "title": "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers: AP source"
     },
+    "108a18494ff379a2": {
+      "at": "2026-12-01T02:45:49.526438+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "AFFIDAVIT: Fort Worth narcotics officer charged with fentanyl possession after overdose"
+    },
     "120a12e5f904bc0a": {
       "at": "2026-11-30T18:45:01.375243+00:00",
       "reason": "daily cap for crime reached",
@@ -4347,7 +4352,7 @@
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
     "527b81a0ba3a2ca5": {
-      "at": "2026-11-30T23:44:19.897403+00:00",
+      "at": "2026-12-01T02:45:49.527737+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
     },
@@ -4380,6 +4385,11 @@
       "at": "2026-12-01T00:45:00.551101+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Where to help Tarrant area pets this holiday season"
+    },
+    "9b30327af4256b95": {
+      "at": "2026-12-01T02:45:49.527754+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "DFW National Cemetery short thousands of Christmas wreaths for veteran's graves"
     },
     "9ef18998a01a3e63": {
       "at": "2026-12-01T00:45:00.551117+00:00",

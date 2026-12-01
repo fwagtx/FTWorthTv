@@ -455,3 +455,15 @@ def test_an_old_flickr_upload_is_not_a_current_picture():
     assert stale_photo(cand("https://www.flickr.com/photos/14549450@N03/3921988338"), year=2026)
     assert not stale_photo(cand("https://www.flickr.com/photos/someone/53700000000"), year=2026)       # a 2024 upload
     assert flickr_upload_year("https://commons.wikimedia.org/wiki/File:X.jpg") is None
+
+
+def test_an_old_commons_page_by_curid_is_not_a_current_picture():
+    """Nov 30, render 424: Openverse's copy of an American Airlines 757 in the livery retired in 2013, linked as
+    commons.wikimedia.org/w/index.php?curid=123500 (uploaded about 2005)."""
+    from ftworthtv.images.providers import PhotoCandidate, flickr_upload_year, stale_photo
+    old = PhotoCandidate(id="x", url="https://upload.wikimedia.org/x.jpg", credit="c", license="cc", provider="openverse",
+                         source_url="https://commons.wikimedia.org/w/index.php?curid=123500")
+    new = PhotoCandidate(id="y", url="https://upload.wikimedia.org/y.jpg", credit="c", license="cc", provider="openverse",
+                         source_url="https://commons.wikimedia.org/w/index.php?curid=148000000")
+    assert flickr_upload_year(old.source_url) < 2010 and stale_photo(old, year=2026)
+    assert not stale_photo(new, year=2026)
