@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T14:08:46.881014+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-074346/02-with-new-majority-dems-on-texas-board-could-revi/post.jpg",
+    "credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17546585/texas-state-board-education-new-democrats-majority",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-074346/02-with-new-majority-dems-on-texas-board-could-revi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "With new majority, Dems on Texas board could revisit divisive social studies, reading changes",
+    "caption": "The future of Republican-championed history lessons, reading assignments and learning materials will hinge on who leads the board and how members agree to operate.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17546585/texas-state-board-education-new-democrats-majority\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5ecc82c9b20de3a9",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "With new majority, Dems on Texas board could revisit divisive social studies, reading changes",
+    "summary": "The future of Republican-championed history lessons, reading assignments and learning materials will hinge on who leads the board and how members agree to operate.",
+    "url": "https://feeds.texastribune.org/link/16799/17546585/texas-state-board-education-new-democrats-majority",
+    "published": "2026-12-01T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/11/20261119-SBOE-2027-KG-04.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "State Board of Eduction District 5 Member Elect Allison Bush, District 3 Member Marisa B. Perez-Diaz and District 13 Member Tiffany Clark listen as District 1 Member Gustavo Reveles speaks during a press conference outside the Barbara Jorda",
+      "page_credit": "Kaylee Greenlee for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6977
+  }
+}

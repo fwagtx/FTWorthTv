@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=mX5cl8-vWP4",
+  "scheduled_at": "2026-12-01T14:33:46.881014+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven",
+    "caption": "WATCH: Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven\n\nA North Texas Sikh community is speaking out after a 64-year-old gas station worker was violently assaulted over Thanksgiving weekend.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=mX5cl8-vWP4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bb889bf38e2db796",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven",
+    "summary": "A North Texas Sikh community is speaking out after a 64-year-old gas station worker was violently assaulted over Thanksgiving weekend. The attack was captured on surveillance video. DeNeeka Hill shares the story.",
+    "url": "https://www.youtube.com/watch?v=mX5cl8-vWP4",
+    "published": "2026-12-01T12:57:20+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/mX5cl8-vWP4/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "mX5cl8-vWP4",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 28,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5815
+  }
+}
