@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-094318/01-dallas-county-sheriff-signs-controversial-agreem/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-094318/01-dallas-county-sheriff-signs-controversial-agreem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas County Sheriff signs controversial agreement with ICE",
+    "caption": "Sheriff Marian Brown signed the agreement last month with little fanfare, documents published Monday by Federal Immigration and Customs Enforcement show.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/local/dallas-county-sheriff-signs-controversial-agreement-with-ice/287-9ae23847-2fef-4bb0-bd9a-78cf5978ab15\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "df090b20a74446ba",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "Dallas County Sheriff signs controversial agreement with ICE",
+    "summary": "Sheriff Marian Brown signed the agreement earlier this month with little fanfare, documents published Monday by Federal Immigration and Customs Enforcement show.",
+    "url": "https://www.kvue.com/article/news/local/dallas-county-sheriff-signs-controversial-agreement-with-ice/287-9ae23847-2fef-4bb0-bd9a-78cf5978ab15",
+    "published": "2026-12-01T10:36:05+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/78c13ff0-5dfe-4561-ab7e-fee33340f08c/20261002T120350/78c13ff0-5dfe-4561-ab7e-fee33340f08c_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.51,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.4058
+  }
+}
