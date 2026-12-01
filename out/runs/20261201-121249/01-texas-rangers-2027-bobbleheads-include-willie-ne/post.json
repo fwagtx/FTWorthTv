@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-121249/01-texas-rangers-2027-bobbleheads-include-willie-ne/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-121249/01-texas-rangers-2027-bobbleheads-include-willie-ne/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone",
+    "caption": "The Texas Rangers will give away 22 promotional items during the 2027 baseball season, including bobbleheads honoring Snoopy, Willie Nelson, R2D2, and Post Malone.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/texas-rangers-2027-promotions-bobbleheads/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "981c655dd4f75ac7",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone",
+    "summary": "The Texas Rangers will give away 22 promotional items during the 2027 baseball season, including bobbleheads honoring Snoopy, Willie Nelson, R2D2, and Post Malone.",
+    "url": "https://fortworth.culturemap.com/news/entertainment/texas-rangers-2027-promotions-bobbleheads/",
+    "published": "2026-11-30T22:52:56+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1266
+  }
+}

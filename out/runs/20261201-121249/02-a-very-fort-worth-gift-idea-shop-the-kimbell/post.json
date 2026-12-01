@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T18:37:49.003965+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-121249/02-a-very-fort-worth-gift-idea-shop-the-kimbell/post.jpg",
+    "credit": "Photo: Carol M. Highsmith via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kimbell_Art_Museum_Highsmith.jpg",
+    "photo_id": "lib-kimbell-art-museum-highsmith-jpg",
+    "subject": "topic:kimbell"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-121249/02-a-very-fort-worth-gift-idea-shop-the-kimbell/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "A Very Fort Worth Gift Idea: Shop the Kimbell",
+    "caption": "Give a Year’s Membership, a Gift Certificate, or Stop In to Shop This holiday season, give a gift that lasts all year. A Kimbell membership, starting at $75, delivers a full year of exhibitions, events, and inspiration.\n\nBrowse the Kimbell’s two Museum Shops, with plenty of free parking and a welcome break from the holiday rush.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/01/a-very-fort-worth-gift-idea-shop-the-kimbell/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Kimbell Art Museum",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "23a2a43fc0e5bee9",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "A Very Fort Worth Gift Idea: Shop the Kimbell",
+    "summary": "Learn more about the Kimbell Art Museum's holiday gift options in this sponsored article by Kimbell Art Museum. Give a Year’s Membership, a Gift Certificate, or Stop In to Shop This holiday season, give a gift that lasts all year. A Kimbell membership, starting at $75, delivers a full year of exhibitions, events, and inspiration. Short on time? A gift certificate is ready the moment you buy it. Want something to unwrap? Browse the Kimbell’s two Museum Shops, with plenty of free parking and a welcome break from the holiday rush. Every gift also supports the art experiences the Kimbell offers families, K-12 students, and visitors of all ages across the region. Starting at $75, a Patron-level membership gives two adults a full year of free, unlimited, priority admission to every ticketed exhibition. That’s just the beginning. Members get previews of selected exhibitions before they open…",
+    "url": "https://fortworthreport.org/2026/12/01/a-very-fort-worth-gift-idea-shop-the-kimbell/",
+    "published": "2026-12-01T18:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/Kimbell-Shop-Kahn-300x169.jpeg",
+    "image_credit": "Photo: Image / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "(Courtesy Image | Kimbell Art Museum)",
+      "page_credit": "Image"
+    },
+    "category": "culture",
+    "relevance": 4,
+    "score": 1.5805
+  }
+}
