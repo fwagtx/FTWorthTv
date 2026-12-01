@@ -187,7 +187,9 @@ _FEATURE_TITLE_RE = re.compile(r"(?:^|[:—–]\s*|,\s+)(?:how(?! to\b)|why|insi
                                # Nov 30, render 420: IGN's "Star Wars: Starfighter May Be Resurrecting a Canceled Rise of Skywalker
                                # Character" ("burning questions from the new trailer"): speculation about a trailer is a fan feature
                                r"\b(?:may|might|could) be (?:resurrecting|reviving|bringing back|teasing|setting up|hinting at)\b|"
-                               r"\bburning questions\b|\beaster eggs\b|\beverything we know\b|\bfan theor(?:y|ies)\b|"
+                               # (Nov 30, render 421: Billboard's "'Avengers: Doomsday' Appears to Have an MF DOOM Easter Egg")
+                               r"\bburning questions\b|\beaster[- ]eggs?\b|\beverything we know\b|\bfan theor(?:y|ies)\b|"
+                               r"\bappears? to (?:have|show|tease|hint at|confirm|reference)\b|"
                                # Nov 24: CBS Sports' "One year after 11-0 start, Texas A&M enters rivalry week as a cautionary tale"
                                r"\bcautionary tale\b|\bwhat went wrong\b|\bpost-?mortem\b|"
                                # Nov 24: Variety's "'To Me, My X-Men': James Marsden Says It Was 'Important' for Cyclops ...": a

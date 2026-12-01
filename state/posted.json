@@ -314,6 +314,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
     },
+    "2c0ca4e78cb0f78f": {
+      "at": "2026-12-01T01:13:56.292515+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Sources: Texas A&M targeting ex-FSU coach Norvell to be new OC"
+    },
     "3483ce317badb926": {
       "at": "2026-12-01T00:45:00.550143+00:00",
       "reason": "daily cap for crime reached",
@@ -3454,6 +3459,11 @@
       "reason": "KHOU's Tomball pharmacy recall drafted with the downtown Fort Worth skyline, and its one-line caption cannot say which medications or how to",
       "title": "Texas pharmacy recalls medications nationwide. Here's how to check yours"
     },
+    "3b57cab7205a1e86": {
+      "at": "2026-12-01T01:13:56.291211+00:00",
+      "reason": "Billboard's 'Avengers: Doomsday' MF DOOM easter-egg speculation ('some fans believe'): a national fan feature, not Fort Worth news (rule wid",
+      "title": "‘Avengers: Doomsday’ Appears to Have an MF DOOM Easter Egg"
+    },
     "3d1f98e2f4a22827": {
       "at": "2026-11-23T23:22:06.681940+00:00",
       "reason": "IGN's GTA 6 train piece: one outlet's fan-reaction story about a watchlist subject, not a national moment, with a stock PS5-controller photo"
@@ -4327,6 +4337,11 @@
       "at": "2026-11-30T23:44:19.897386+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teams return from Macy's Thanksgiving Day Parade"
+    },
+    "653f66fe624ee7cc": {
+      "at": "2026-12-01T01:13:56.293494+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Avengers: Doomsday Director Says Opening Scene Delivers 'the Highest Stakes You Could Possibly Imagine'"
     },
     "768235ba0a792537": {
       "at": "2026-11-30T22:18:53.063940+00:00",

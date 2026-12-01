@@ -354,3 +354,12 @@ def test_trailer_speculation_in_an_outlets_voice_is_not_news():
     assert first_person_voice("Here's what we know about the closure.")
     assert not first_person_voice("“We are devastated,” the family said in a statement.")       # a quote is theirs
     assert not national_feature("Star Wars: Starfighter trailer released ahead of May premiere")
+
+
+def test_one_easter_egg_is_a_fan_feature_too():
+    """Nov 30, render 421: Billboard's "'Avengers: Doomsday' Appears to Have an MF DOOM Easter Egg" ("some fans believe ...")
+    slipped past a rule that only knew "easter eggs"."""
+    from ftworthtv.filters import national_feature
+    assert national_feature("‘Avengers: Doomsday’ Appears to Have an MF DOOM Easter Egg")
+    assert national_feature("The new Star Wars trailer appears to tease a Rise of Skywalker villain")
+    assert not national_feature("‘Avengers: Doomsday’ breaks opening-day box office record")
