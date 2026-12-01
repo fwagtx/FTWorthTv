@@ -381,3 +381,18 @@ def test_a_streaming_services_bundle_is_trade_news_and_a_spanish_notice_is_not_o
     notice = _s(7, "City of Arlington", "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene", now=now)
     kept, dropped = filter_stories([notice], settings, state, now)
     assert not kept and dict((s.id, r) for s, r in dropped)["n7"] == "a Spanish-language notice: the page posts in English"
+
+
+def test_a_seasons_ranked_disappointments_are_a_column(settings, now):
+    """Dec 1, render 439: CBS Sports' "Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college
+    football season" (ten teams ranked) captioned "Unfortunately, we aren't talking about any of those today. Instead, we're
+    going to take a look at the teams who fell short of expectations." """
+    from ftworthtv.checks import first_person_voice
+    from ftworthtv.filters import digest_title
+    assert digest_title("Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college football season")
+    assert digest_title("5 biggest surprises of the Cowboys' season so far")
+    assert not digest_title("TCU's 10-2 season was a pleasant surprise for fans")
+    assert not digest_title("Cowboys' biggest win of the season sends them to the playoffs")
+    assert first_person_voice("Unfortunately, we aren't talking about any of those today.")
+    assert first_person_voice("Instead, we're going to take a look at the teams who fell short of expectations.")
+    assert not first_person_voice("Police said they are looking at surveillance video.")

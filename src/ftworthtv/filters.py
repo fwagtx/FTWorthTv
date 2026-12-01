@@ -836,6 +836,11 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         # who might be hired is a board, not news
                         r"\bhot ?board\b|\bnames to (?:watch|know)\b|\bcandidates to watch\b|\b(?:potential|possible) (?:candidates|replacements)\b|"
                         r"\bwho could (?:replace|be next|succeed)\b|"
+                        # Dec 1, render 439: CBS Sports' "Underwhelming and overpaid: Texas A&M, Michigan among biggest
+                        # disappointments of 2026 college football season" (ten teams ranked, "we're going to take a look at"):
+                        # a season's ranked letdowns or surprises is a column's list, not news
+                        r"\b(?:biggest|most|top|\d+)\s+(?:[\w-]+\s+){0,2}(?:disappointments?|letdowns?|busts?|surprises?|overachievers?|"
+                        r"underachievers?|flops?|duds?)\b|"
                         # Nov 30, render 410: CultureMap's "Festive classes top 7 best food and drink events in Fort Worth this
                         # week" (a weekly list of ticketed classes, captioned in its promotional copy): a ranked list of events
                         r"\btop \d+ (?:best )?[\w&'’ -]{0,40}?\bevents?\b|\bbest [\w&'’ -]{0,30}?\bevents? (?:in [\w ]+ )?this (?:week|weekend)\b|"

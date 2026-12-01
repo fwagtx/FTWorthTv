@@ -96,7 +96,12 @@ _FIRST_PERSON_RE = re.compile(r"(?<![\w’'-])(?:I|[Mm]e|[Mm]y|[Mm]ine|I’m|I'm
 _OUTLET_VOICE_RE = re.compile(r"(?<![\w’'-])[Ww]e(?:’ve|'ve)?\s+(?:break(?:s)? down|broke down|look(?:ed)? at|rank(?:ed)?|explain(?:ed)?|"
                               r"explore[ds]?|answer(?:ed)?|tried|tested|asked|spoke|talked|reviewed|picked|rounded up|compiled|"
                               r"dig into|dug into|went hands-on|played|watched|know so far)\b|"
-                              r"\b[Hh]ere(?:’s|'s| is) what we\b|\b[Oo]ur (?:picks|list|ranking|rankings|review|guide|take|predictions)\b")
+                              r"\b[Hh]ere(?:’s|'s| is) what we\b|\b[Oo]ur (?:picks|list|ranking|rankings|review|guide|take|predictions)\b|"
+                              # Dec 1, render 439: CBS Sports' "Unfortunately, we aren't talking about any of those today. Instead,
+                              # we're going to take a look at the teams who fell short of expectations."
+                              r"(?<![\w’'-])[Ww]e(?:’re|'re| are)\s+(?:going to |gonna )?(?:take a (?:look|closer look|deep dive)|look(?:ing)? at|"
+                              r"break(?:ing)? down|rank(?:ing)?|diving into|dive into)\b|"
+                              r"(?<![\w’'-])[Ww]e (?:aren’t|aren't|are not|’re not|'re not) (?:talking|looking)\b")
 
 
 def first_person_voice(caption: str) -> str:
