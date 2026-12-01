@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-144244/01-deadline-to-file-claim-for-amazon-returns-settle/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-144244/01-deadline-to-file-claim-for-amazon-returns-settle/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Deadline to file claim for Amazon returns settlement is Dec. 1. Who qualifies and what to know",
+    "caption": "Some are automatic, while others must file a claim by Dec. 1. North Texas shoppers who were denied a refund or charged again after returning an Amazon purchase could be eligible for a payment under a proposed $309.5 million class-action settlement.\n\nCustomers who need to file a claim have until Tuesday, Dec. 1. The lawsuit alleges that some of Amazon’s return and refund practices violated Washington consumer protection and other laws.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/deadline-file-claim-amazon-returns-settlement-dec-1-qualifies-how-to-file/4112659/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "34b3f22002c534d9",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Deadline to file claim for Amazon returns settlement is Dec. 1. Who qualifies and what to know",
+    "summary": "Denied a refund or charged again after an Amazon return? You may qualify for a payment. Some are automatic, while others must file a claim by Dec. 1. North Texas shoppers who were denied a refund or charged again after returning an Amazon purchase could be eligible for a payment under a proposed $309.5 million class-action settlement. Customers who need to file a claim have until Tuesday, Dec. 1. The lawsuit alleges that some of Amazon’s return and refund practices violated Washington consumer protection and other laws. Amazon denies wrongdoing and agreed to settle to avoid the costs and burdens of further litigation, according to the settlement. A federal judge in Washington state granted preliminary approval, and the settlement still requires final approval. Who qualifies for the Amazon returns settlement? The settlement covers certain purchases of physical products sold through…",
+    "url": "https://www.nbcdfw.com/news/local/deadline-file-claim-amazon-returns-settlement-dec-1-qualifies-how-to-file/4112659/",
+    "published": "2026-12-01T13:53:10-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/amazon-getty.png?fit=837,553&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.525
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T21:07:44.237337+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-144244/02-mcnamara-returns-to-fort-worth-convention-center/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_08_(Fort_Worth_Convention_Center).jpg",
+    "photo_id": "commons-49416174",
+    "subject": "entity:fort worth convention center"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-144244/02-mcnamara-returns-to-fort-worth-convention-center/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "McNamara returns to Fort Worth Convention Center as general manager",
+    "caption": "Allison McNamara CEM, CVP, CMP has been named general manager of the Fort Worth Convention Center after a successful 28-month turn as general manager for Will Rogers Memorial Center in Fort Worth.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/McNamara-returns-to-Fort-Worth-Convention-Center-as-general-manager\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "62b35e4c98327c6a",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "McNamara returns to Fort Worth Convention Center as general manager",
+    "summary": "Allison McNamara CEM, CVP, CMP has been named general manager of the Fort Worth Convention Center after a successful 28-month turn as general manager for Will Rogers Memorial Center in Fort Worth.",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/McNamara-returns-to-Fort-Worth-Convention-Center-as-general-manager",
+    "published": "2026-12-01T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/city-news-allison-mcnamara-2025.jpg",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "events",
+    "relevance": 3,
+    "score": 0.8845
+  }
+}
