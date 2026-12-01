@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=w-ZP2Eappxc",
+  "scheduled_at": "2026-12-01T20:02:31.591046+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs",
+    "caption": "WATCH: Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs\n\nSouth Hi Mount Elementary School students are moving into their temporary campus at Western Hills Primary.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=w-ZP2Eappxc\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4425730f22609233",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs",
+    "summary": "South Hi Mount Elementary School students are moving into their temporary campus at Western Hills Primary.",
+    "url": "https://www.youtube.com/watch?v=w-ZP2Eappxc",
+    "published": "2026-12-01T18:00:15+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/w-ZP2Eappxc/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "w-ZP2Eappxc",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 33,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6509
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T19:37:31.591046+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-131231/02-harding-named-to-big-12-starting-five/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-131231/02-harding-named-to-big-12-starting-five/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU men's basketball: Harding Named to Big 12 Starting Five",
+    "caption": "Senior guard Brock Harding was named to the Big 12 Starting Five on Monday following a week he averaged 11.7 points, 9.3 assists, 3.3 rebounds and 3.3 steals.",
+    "first_comment": "Source: TCU Athletics (men's basketball) https://gofrogs.com/news/2026/11/30/mens-basketball-harding-named-to-big-12-starting-five\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "422b065f5486de98",
+    "source": "TCU Athletics (men's basketball)",
+    "source_kind": "rss",
+    "title": "Harding Named to Big 12 Starting Five",
+    "summary": "FORT WORTH – Senior guard Brock Harding was named to the Big 12 Starting Five on Monday following a week he averaged 11.7 points, 9.3 assists, 3.3 rebounds and 3.3 steals.",
+    "url": "https://gofrogs.com/news/2026/11/30/mens-basketball-harding-named-to-big-12-starting-five",
+    "published": "2026-11-30T20:00:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/11/30/261127_vsbaylor_ingame-28.jpg",
+    "image_credit": "Photo: TCU Athletics (men's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 1,
+    "score": 0.0558
+  }
+}
