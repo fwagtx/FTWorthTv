@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T20:08:03.738043+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-134303/02-hall-tabbed-big-12-freshman-of-the-week/post.jpg",
+    "credit": "Photo: Phlyr at English Wikipedia via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Basshall.JPG",
+    "photo_id": "lib-basshall-jpg",
+    "subject": "topic:bass-hall"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-134303/02-hall-tabbed-big-12-freshman-of-the-week/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU women's basketball: Hall Tabbed Big 12 Freshman of the Week",
+    "caption": "Jessie-May Hall announced herself as one of the country's top first-year players across TCU's stay along the Florida gulf coast, and the Big 12 Conference accordingly took notice.",
+    "first_comment": "Source: TCU Athletics (women's basketball) https://gofrogs.com/news/2026/11/30/womens-basketball-hall-tabbed-big-12-freshman-of-the-week\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "269b28b38fc09f05",
+    "source": "TCU Athletics (women's basketball)",
+    "source_kind": "rss",
+    "title": "Hall Tabbed Big 12 Freshman of the Week",
+    "summary": "FORT WORTH – Jessie-May Hall announced herself as one of the country's top first-year players across TCU's stay along the Florida gulf coast, and the Big 12 Conference accordingly took notice.",
+    "url": "https://gofrogs.com/news/2026/11/30/womens-basketball-hall-tabbed-big-12-freshman-of-the-week",
+    "published": "2026-11-30T21:00:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/11/30/Untitled-1.png",
+    "image_credit": "Photo: TCU Athletics (women's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.0476
+  }
+}
