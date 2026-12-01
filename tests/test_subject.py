@@ -537,3 +537,15 @@ def test_a_district_that_describes_a_person_is_not_the_photo_subject():
     assert describes_person("Fort Worth ISD", t) and describes_person("TCU", "TCU student killed in crash")
     board = plan_subject("Fort Worth ISD board votes to close schools", "The district voted Tuesday.", "community")
     assert board.mode == "institution" and "school-bus" in board.fallback_topics
+
+
+def test_a_surname_that_is_a_buildings_generic_word_is_a_person():
+    """Dec 1, render 444: TCU's "Hall Tabbed Big 12 Freshman of the Week" (Jessie-May Hall) drew Bass Performance Hall."""
+    from ftworthtv.images.subject import full_name, plan_subject
+    t = "Hall Tabbed Big 12 Freshman of the Week"
+    b = ("FORT WORTH – Jessie-May Hall announced herself as one of the country's top first-year players across TCU's stay "
+         "along the Florida gulf coast, and the Big 12 Conference accordingly took notice.")
+    plan = plan_subject(t, b, "sports")
+    assert "bass-hall" not in plan.entity_topics and "city-hall" not in plan.entity_topics
+    assert plan.primary == "Jessie-May Hall" and full_name("Hall", b) == "Jessie-May Hall"
+    assert plan_subject("Bass Hall announces 2027 Broadway season", "Bass Performance Hall announced its season.", "culture").entity_topics == ["bass-hall"]

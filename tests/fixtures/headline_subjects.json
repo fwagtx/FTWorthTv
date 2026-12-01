@@ -592,5 +592,19 @@
    "schools"
   ],
   "lesson": "Dec 1 (render 431): a teen's shoe drive drew an Army post's school buses from the district's fallback; an organization that names who a person is ('Fort Worth ISD teen') is not the photo subject"
+ },
+ {
+  "title": "Hall Tabbed Big 12 Freshman of the Week",
+  "body": "FORT WORTH – Jessie-May Hall announced herself as one of the country's top first-year players across TCU's stay along the Florida gulf coast, and the Big 12 Conference accordingly took notice.",
+  "category": "sports",
+  "mode": "search",
+  "not_topics": [
+   "bass-hall",
+   "city-hall"
+  ],
+  "search": [
+   "Jessie-May Hall"
+  ],
+  "lesson": "Dec 1 (render 444): a TCU freshman named Hall drew Bass Performance Hall; a building's generic word (hall, park, center ...) alone is a surname, and a hyphenated first name is one name"
  }
 ]

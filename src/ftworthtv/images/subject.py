@@ -112,6 +112,8 @@ _KNOWN: set[str] = {p for phrases, topic in TOPIC_RULES if topic in ENTITY_TOPIC
 
 def _known_subject(low: str) -> bool:
     """'Cowboys ...' at the start of a headline names the team even when nothing else repeats it."""
+    if low in GENERIC_PLACE_WORDS:
+        return False                     # "Hall" alone is a surname, not Bass Hall or City Hall (Dec 1, render 444)
     return any(low == p.strip() or (len(low) > 3 and (low in p or p in low)) for p in _KNOWN)
 
 
@@ -404,6 +406,13 @@ def entities(title: str, body: str = "") -> list[str]:
     return out
 
 
+# the generic word in a building's name ("Bass Performance Hall", "Dickies Arena") is no subject on its own: a surname "Hall"
+# or "Park" in a headline is a person
+GENERIC_PLACE_WORDS = {"hall", "center", "centre", "arena", "stadium", "park", "field", "theater", "theatre", "museum", "garden",
+                       "gardens", "square", "tower", "plaza", "house", "club", "church", "school", "college", "university",
+                       "library", "gallery", "zoo", "coliseum", "pavilion", "ballpark", "dome", "court", "street", "avenue", "lake"}
+
+
 def entity_topics_for(names: list[str], category: str, title: str | None = None, body: str = "") -> list[str]:
     """Library topics that depict the named subjects, specific sports grounds first for sports stories.
     A team's name reaches its stadium only for a game there (library.venue_fits): Nov 21, "Dallas Cowboys mark 30 years
@@ -413,9 +422,11 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
         low = " " + name.lower() + " "
         nickname = low.strip() in TEAM_FULL_NAMES      # "Mavericks" alone is not "uta mavericks": only a phrase inside the name counts
         whole = re.compile(r"(?<![\w&])" + re.escape(low.strip()) + r"(?![\w&])") if low.strip() else None
+        generic = low.strip() in GENERIC_PLACE_WORDS     # Dec 1, render 444: "Hall" (a TCU freshman) drew Bass Performance Hall
         for phrases, topic in TOPIC_RULES:
             # a name inside a longer phrase counts only as whole words: "D" (a letter grade) sits inside "dickies arena"
-            if topic not in ENTITY_TOPICS or not any(p.strip() and (p in low or (not nickname and whole and whole.search(p))) for p in phrases):
+            if topic not in ENTITY_TOPICS or not any(p.strip() and (p in low or (not nickname and not generic and whole and whole.search(p)))
+                                                     for p in phrases):
                 continue
             if _elsewhere(name) and topic in FORT_WORTH_ONLY:        # Dallas City Hall is not Fort Worth City Hall
                 continue
@@ -480,7 +491,8 @@ def full_name(name: str, body: str) -> str:
     finds relatives and namesakes (Angela Paxton, Bill Paxton)."""
     if len(name.split()) != 1 or not name[:1].isupper() or name.isupper() or _known_subject(name.lower()):
         return name
-    found = re.findall(r"\b([A-Z][a-z]+(?: [A-Z]\.)?) " + re.escape(name) + r"\b", body or "")
+    # (Dec 1, render 444: "Jessie-May Hall announced herself ..." gave "Hall" no first name: a hyphenated first name is one name)
+    found = re.findall(r"\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?(?: [A-Z]\.)?) " + re.escape(name) + r"\b", body or "")
     firsts = [f for f in found if f.lower() not in STOP and f.lower() not in ADJECTIVES and not _TITLED_RE.match(f"{f} {name}")
               and f.lower() not in ("attorney", "general", "gov", "governor", "sen", "senator", "rep", "mayor", "president", "judge",
                                     "coach", "chief", "commissioner", "sheriff", "officer", "deputy", "lt", "former", "acting")]
