@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-064355/01-mavericks-five-game-winning-streak-ends-with-los/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-064355/01-mavericks-five-game-winning-streak-ends-with-los/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Mavericks' five-game winning streak ends with loss to Celtics",
+    "caption": "Cooper Flagg scored 17 points and Kyrie Irving added 15 as Dallas committed 24 turnovers in Monday night’s loss to Boston. Jayson Tatum had 22 points and 10 assists, Baylor Scheierman scored a season-high 19, and the Boston Celtics beat the Dallas Mavericks 125-101 on Monday night.\n\nJordan Walsh had 17 points, and Derrick White and Neemias Queta scored 12 apiece as all five starters reached double figures for the Celtics. Boston won for just the second time in eight games following an 11-2 start.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/dallas-mavericks/mavericks-five-game-winning-streak-ends-with-125-101-loss-to-celtics/4112288/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e4eccb6dd0b1dc74",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Mavericks' five-game winning streak ends with loss to Celtics",
+    "summary": "Cooper Flagg scored 17 points and Kyrie Irving added 15 as Dallas committed 24 turnovers in Monday night’s loss to Boston. Jayson Tatum had 22 points and 10 assists, Baylor Scheierman scored a season-high 19, and the Boston Celtics beat the Dallas Mavericks 125-101 on Monday night. Jordan Walsh had 17 points, and Derrick White and Neemias Queta scored 12 apiece as all five starters reached double figures for the Celtics. Boston won for just the second time in eight games following an 11-2 start. Dallas' five-game winning streak ended. The Celtics earned a split on a two-game Texas trip a night after losing by 21 points at defending Western Conference champion San Antonio. Cooper Flagg scored 17 points, and Kyrie Irving had 15, but both Dallas stars were on the bench for good early in the fourth quarter with their team trailing by 30. Flagg and Irving were a combined 8 of 24 from the…",
+    "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/mavericks-five-game-winning-streak-ends-with-125-101-loss-to-celtics/4112288/",
+    "published": "2026-11-30T21:47:15-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/GettyImages-2307156123.jpg?quality=85&strip=all&fit=7216,4816",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.2285
+  }
+}
