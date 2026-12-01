@@ -399,7 +399,11 @@ youtube:
     - {name: Fort Worth Report, id: UC_z8Swm72u9POgOAIgDbxlQ, handle: "@FortWorthReport", always_relevant: true, weight: 0.8}
     - {name: Visit Fort Worth, id: UCm6_cFu69mIx6uCELacF46w, handle: "@VisitFortWorth", always_relevant: true, category_hint: culture, weight: 0.5}
     - {name: Fort Worth Stockyards, id: UCgGCKJlw-IpdCfrCFCYN_xA, handle: "@FortWorthStockyards", always_relevant: true, category_hint: culture, weight: 0.7}
-    - {name: Fort Worth Zoo, id: UCohjiWxWtanVun6wpEirPCA, handle: "@FortWorthZoo", always_relevant: true, category_hint: culture, weight: 0.7}
+    # Dec 1, render 440: "Fort Worth Zoo's Beastro 2026" (its ticketed dining-and-music fundraiser) went to a link post: the
+    # zoo's own channel is news when an animal is born, arrives, hatches, is rescued or dies, or an exhibit opens
+    - {name: Fort Worth Zoo, id: UCohjiWxWtanVun6wpEirPCA, handle: "@FortWorthZoo", always_relevant: true, category_hint: culture, weight: 0.7,
+       skip_in_title: [beastro, tickets, gala, fundraiser, sponsor, membership, members, "gift", shop, sale, deal, discount, "zoo lights tickets"],
+       require_any_in_title: [born, birth, baby, babies, welcome, arriv, hatch, rescue, dies, died, "passed away", "new exhibit", opens, "first-ever", endangered, newborn, cub, calf, chick, joey, pup]}
     - {name: TxDOT, id: UC0qQbqlsy_oGNuEKoz5NpXA, handle: "@TxDOT", official: true, category_hint: traffic, weight: 0.6}
     - {name: FOX 4 Dallas-Fort Worth, title_must_name_place: true, id: UCruQg25yVBppUWjza8AlyZA, handle: "@fox4news", weight: 0.7}
     - {name: NBC 5 DFW, title_must_name_place: true, id: UC_0RDXvWZPaveq0fcYZhE6A, handle: "@NBCDFW", weight: 0.7}

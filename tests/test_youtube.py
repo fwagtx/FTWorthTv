@@ -191,3 +191,28 @@ def test_a_north_texas_store_is_ours_only_when_the_description_says_so():
     assert names_our_place(t, d + " The store is on Camp Bowie Boulevard in Fort Worth.")
     assert not names_our_place("crash closes north texas highway for hours", "Drivers were stuck for hours.")
     assert names_our_place("north texas weather: storms possible thursday", "")             # the region's weather stays the region's
+
+
+def test_the_zoos_own_channel_is_news_only_when_an_animal_is_the_news():
+    """Dec 1, render 440: "Fort Worth Zoo's Beastro 2026" (the zoo's ticketed dining-and-music fundraiser) was drafted as a link post."""
+    import yaml
+    from pathlib import Path
+    from ftworthtv.sources.youtube import wanted_title
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("name") == "Fort Worth Zoo" and x.get("id"):
+                found.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(cfg)
+    zoo = found[0]
+    assert not wanted_title(zoo, "Fort Worth Zoo's Beastro 2026 🎺")
+    assert not wanted_title(zoo, "Zoo Lights tickets on sale now")
+    assert wanted_title(zoo, "Fort Worth Zoo welcomes baby giraffe")
+    assert wanted_title(zoo, "Meet the zoo's newest elephant calf")

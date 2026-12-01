@@ -836,6 +836,10 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         # who might be hired is a board, not news
                         r"\bhot ?board\b|\bnames to (?:watch|know)\b|\bcandidates to watch\b|\b(?:potential|possible) (?:candidates|replacements)\b|"
                         r"\bwho could (?:replace|be next|succeed)\b|"
+                        # Dec 1, render 440: MLB.com's "Latest Rangers injuries & transactions", a page "updated throughout the
+                        # offseason" whose newest entry was Sept. 27: a tracker is not a story
+                        r"\blatest [\w&'’ ]{0,30}?injur(?:y|ies)\b|\binjur(?:y|ies) (?:&|and) (?:transactions|roster moves)\b|"
+                        r"\b(?:injury|transactions?|roster moves?) tracker\b|"
                         # Dec 1, render 439: CBS Sports' "Underwhelming and overpaid: Texas A&M, Michigan among biggest
                         # disappointments of 2026 college football season" (ten teams ranked, "we're going to take a look at"):
                         # a season's ranked letdowns or surprises is a column's list, not news
@@ -865,6 +869,16 @@ _FUTURE_SEASON_RE = re.compile(r"\b(?:to )?(?:open|opens|kick off|kicks off|star
 def future_season_schedule(title: str, now_year: int) -> bool:
     m = _FUTURE_SEASON_RE.search(title or "")
     return bool(m) and int(m.group(1) or m.group(2)) > now_year
+
+
+# a living page says so in its lead ("This page will be updated throughout the offseason"); a developing story's "This story
+# will be updated" is news and stays
+_LIVING_PAGE_RE = re.compile(r"\bthis page (?:will be|is) updated\b|\bwill be updated throughout the (?:off)?season\b|"
+                             r"\bupdated throughout the (?:off)?season\b", re.I)
+
+
+def living_page(summary: str) -> bool:
+    return bool(_LIVING_PAGE_RE.search((summary or "")[:400]))
 
 
 def digest_title(title: str) -> bool:
@@ -2326,7 +2340,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if expert_commentary(story.title):
             dropped.append((story, "an expert's commentary, not news"))
             continue
-        if story.source_kind == "rss" and digest_title(story.title):
+        if story.source_kind == "rss" and (digest_title(story.title) or living_page(story.summary or "")):
             dropped.append((story, "a digest, not a story"))
             continue
         if story.source_kind == "rss" and future_season_schedule(story.title, now.year):

@@ -267,3 +267,19 @@ def test_a_story_about_violence_at_home_never_takes_a_city_view(settings, now):
     report = run(settings, now=now, stories=[psa], publisher_name="dryrun")
     assert not report.drafts
     assert dict((s.id, r) for s, r in report.skipped).get("cfw") == "no picture of the subject that we may use"
+
+
+def test_a_living_tracker_page_is_a_digest(settings, now):
+    """Dec 1, render 440: MLB.com's "Latest Rangers injuries & transactions", a page "updated throughout the offseason" whose
+    newest entry was Sept. 27, was drafted as a sports text card captioned with its entries ("... (Last updated: September 27) More >>")."""
+    from ftworthtv.filters import digest_title, filter_stories, living_page
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    assert digest_title("Latest Rangers injuries & transactions")
+    assert living_page("This page will be updated throughout the offseason to reflect the team's latest transactions.")
+    assert not living_page("Police are still investigating. This story will be updated.")
+    page = Story(id="mlb", source="Texas Rangers (MLB.com)", source_kind="rss", title="Rangers offseason roster notes",
+                 summary="This page will be updated throughout the offseason to reflect the team's latest transactions and any injury updates.",
+                 url="https://www.mlb.com/rangers/news/rangers-injuries-and-roster-moves", published=now, always_relevant=True)
+    kept, dropped = filter_stories([page], settings, State(settings.state_path), now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["mlb"] == "a digest, not a story"
