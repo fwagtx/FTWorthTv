@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 6
+    "2026-12-01": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -142,7 +142,7 @@
       "weather": 1
     },
     "2026-12-01": {
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
       "sports": 2,
       "weather": 2
@@ -221,7 +221,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 6
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -288,7 +288,7 @@
       "texas": 3
     },
     "2026-12-01": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 1,
       "texas": 1
     }
@@ -486,7 +486,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T09:22:00-06:00",
+  "last_post_at": "2026-12-01T09:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2772,6 +2772,19 @@
       "title": "City Improves Pedestrian Safety, Access in Entertainment District",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/City-Improves-Pedestrian-Safety-Access-in-Entertainment-District"
     },
+    "df090b20a74446ba": {
+      "at": "2026-12-01T09:50:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449621209",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6337244525018432606",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "KVUE Austin",
+      "title": "Dallas County Sheriff signs controversial agreement with ICE",
+      "url": "https://www.kvue.com/article/news/local/dallas-county-sheriff-signs-controversial-agreement-with-ice/287-9ae23847-2fef-4bb0-bd9a-78cf5978ab15"
+    },
     "dff411160952d543": {
       "at": "2026-11-30T14:20:00-06:00",
       "category": "sports",
@@ -4455,7 +4468,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 222,
+  "total_posts": 223,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4463,14 +4476,24 @@
       "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
     },
     "0b88bbb51bd156d6": {
-      "at": "2026-12-01T13:20:23.229815+00:00",
+      "at": "2026-12-01T15:44:32.785674+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers: AP source"
+      "title": "Texas Rangers sign Shota Imanaga to $51 million, 3-year contract: AP source"
+    },
+    "0e9af6c7958394df": {
+      "at": "2026-12-01T15:44:32.785711+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "FWACC hopes to find homes for 50 dogs during Adopt Joy event"
     },
     "1304ec7b75ed5d87": {
       "at": "2026-11-30T20:15:25.655159+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Longtime U2 Manager Paul McGuinness Dies at 75: ‘We Owe Him So Much’"
+    },
+    "13ab6ae61e58d953": {
+      "at": "2026-12-01T15:44:32.785714+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
     },
     "21e5fae12e765ff3": {
       "at": "2026-12-01T14:44:25.740108+00:00",
@@ -4541,6 +4564,11 @@
       "at": "2026-12-01T15:18:16.372028+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lainey Wilson to Headline ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’"
+    },
+    "8f29932996414ddb": {
+      "at": "2026-12-01T15:44:32.785706+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Governor-Elect Hinojosa to join in countdown for Sundance Square Christmas tree lighting"
     },
     "92bb8ca6c1df3d89": {
       "at": "2026-12-01T00:45:00.551101+00:00",
