@@ -333,6 +333,11 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Temperatures to climb back up Wednesday, storms possible Thursday in 7 day forecast"
     },
+    "21e5fae12e765ff3": {
+      "at": "2026-12-01T22:15:14.641680+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
+    },
     "269b28b38fc09f05": {
       "at": "2026-11-30T21:13:59.795413+00:00",
       "reason": "daily cap for sports reached",
@@ -447,6 +452,11 @@
       "at": "2026-12-01T01:46:11.022075+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
+    },
+    "c291ebf80935d004": {
+      "at": "2026-12-01T22:15:14.641661+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Dallas Cowboys release North Texas native Von Miller after just three months"
     },
     "d4f5e75103966738": {
       "at": "2026-12-01T21:15:28.322003+00:00",
@@ -4335,6 +4345,11 @@
       "reason": "Fort Worth Weekly's Sundance Square tree lighting announcement: the picture is Bass Hall's angels on a rainy day (a Flickr file labelled Sun",
       "title": "Winter Wonderland Begins Tuesday"
     },
+    "ae00fce6d1c7ed93": {
+      "at": "2026-12-01T22:15:14.640744+00:00",
+      "reason": "a weekly food column (restaurant holiday specials, first person); photo: a church in Schenna, Italy ('Santa Maria Assunta') for 'Santa'",
+      "title": "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa"
+    },
     "aecd0e07be5ec0cd": {
       "at": "2026-11-25T20:46:14.167062+00:00",
       "reason": "Fort Worth Report's 'The Dish: Acquolina ...': drafted with a British Museum enamel dish for the column name 'Dish'; the page's own photo is",
@@ -4688,7 +4703,7 @@
       "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
     },
     "00f21a168bfeeeae": {
-      "at": "2026-12-01T19:45:53.496315+00:00",
+      "at": "2026-12-01T22:15:14.642592+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "NET Force takes on rundown property in east Fort Worth neighborhood"
     },
@@ -4843,7 +4858,7 @@
       "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },
     "aa401b65e4e5221b": {
-      "at": "2026-12-01T19:45:53.496338+00:00",
+      "at": "2026-12-01T22:15:14.642610+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Love shouldn’t hurt: Help stop family violence"
     },
@@ -4918,7 +4933,7 @@
       "title": "LIVE: Rangers discuss new additions to squad"
     },
     "f74b41e230105e89": {
-      "at": "2026-12-01T19:45:53.496336+00:00",
+      "at": "2026-12-01T22:15:14.642606+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth theater veterans launch new company with 2027 debut"
     },

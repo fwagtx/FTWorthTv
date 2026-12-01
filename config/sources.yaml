@@ -180,6 +180,9 @@ rss:
     fetch_article: true
     max_article_fetches: 8
     social_tag: "@FortWorthReport"  # their republishing terms ask to be tagged on social posts
+    # Dec 1, render 449: "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa" is the weekly food
+    # column (restaurant specials, in the first person), not news
+    skip_in_title: ["the dish:"]
   - name: Fort Worth Star-Telegram
     url: https://www.star-telegram.com/news/local/?widgetName=rssfeed&widgetContentId=712015&getXmlFeed=true
     enabled: false                 # the host never answers GitHub runners (feed and robots.txt time out); the weekly check still tries it

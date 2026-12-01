@@ -138,6 +138,9 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
         section = str(((entry.get("tags") or [{}])[0] or {}).get("term") or "").strip().lower()
         if section and section in {str(x).lower() for x in (cfg.get("skip_sections") or [])}:
             continue
+        # a feed's own column names ("The Dish:" at the Fort Worth Report, Dec 1, render 449) are skipped by title
+        if any(str(x).lower() in title.lower() for x in (cfg.get("skip_in_title") or [])):
+            continue
         summary = clean_feed_text(strip_html(entry.get("summary") or ""))
         if not summary and entry.get("content"):
             summary = clean_feed_text(strip_html(entry["content"][0].get("value", "")))

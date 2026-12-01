@@ -956,6 +956,10 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             words = words + (animal,)                   # a zoo story's picture shows the animal, not an inspection of another one
         if light_show(title):
             words = words + (LIGHT_WORDS,)              # a holiday light show takes a picture of the lights, never the venue by day
+        if name.lower() in ("santa", "santa claus", "st. nick", "saint nick"):
+            # Dec 1, render 449: "visit from Santa" found "Schenna (IT), Chiesa di Santa Maria Assunta" (a church in Italy at
+            # night): Santa the person comes with Christmas in the file's title, never a Santa Maria, Santa Fe or Santa Clara
+            words = words + ("claus|christmas|xmas|holiday|holidays|sleigh|reindeer|elf|elves|north pole",)
         if len(name.split()) == 1 and name.isupper() and len(name) <= 5 and not _known_subject(name.lower()):
             context = _context_words(title, name)
             if not context:

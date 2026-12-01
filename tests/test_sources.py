@@ -1253,3 +1253,22 @@ def test_a_pages_author_box_and_share_bar_are_not_the_article(monkeypatch):
     assert "More Stories" not in s.summary and "Share on" not in s.summary and "Severe Weather" not in s.summary
     assert "died at the age of 75. U2 announced on Instagram" in s.summary
     assert infer_category(s) != "weather"
+
+
+def test_a_feeds_column_is_skipped_by_title_and_santa_needs_christmas_in_the_file():
+    """Dec 1, render 449: the Fort Worth Report's food column "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit
+    from Santa" drew "Schenna (IT), Chiesa di Santa Maria Assunta" (a church in Italy at night) for "Santa"."""
+    from datetime import datetime, timezone
+    from ftworthtv.images.subject import plan_subject, provider_queries
+    from ftworthtv.sources.rss import parse_feed
+    feed = """<?xml version="1.0"?><rss version="2.0"><channel><title>FWR</title>
+      <item><title>The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa</title><link>https://fortworthreport.org/a/</link>
+        <description>Several restaurants around Tarrant County are offering Christmas specials.</description></item>
+      <item><title>Fort Worth council approves new budget</title><link>https://fortworthreport.org/b/</link>
+        <description>The Fort Worth City Council approved the budget on Tuesday.</description></item></channel></rss>"""
+    stories = parse_feed({"name": "Fort Worth Report", "skip_in_title": ["the dish:"]}, feed, datetime(2026, 12, 1, tzinfo=timezone.utc))
+    assert [s.title for s in stories] == ["Fort Worth council approves new budget"]
+    t = "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa"
+    plan = plan_subject(t, "Several restaurants around Tarrant County are offering up Christmas-related specials.", "food")
+    santa = [words for (q, avoid, words), lab in provider_queries(plan, t, "food") if "santa" in str(q).lower()]
+    assert santa and all(any("claus" in w for w in ws) for ws in santa)
