@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T00:37:27.133997+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/02-several-northwest-dallas-homes-evacuated-road-cl/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/02-several-northwest-dallas-homes-evacuated-road-cl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Several northwest Dallas homes evacuated, road closed due to gas leak, officials say",
+    "caption": "Dallas Fire-Rescue evacuated 10 homes and closed northbound Marsh Lane after contractors struck a 2-inch gas line in the area.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/dallas-county/several-northwest-dallas-homes-evacuated-road-closed-gas-leak/287-da1aa0fd-5b79-474f-b8fa-8e56a188f870\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "296dd783f31e6291",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Several northwest Dallas homes evacuated, road closed due to gas leak, officials say",
+    "summary": "Dallas Fire-Rescue evacuated 10 homes and closed northbound Marsh Lane after contractors struck a 2-inch gas line in the area.",
+    "url": "https://www.wfaa.com/article/news/local/dallas-county/several-northwest-dallas-homes-evacuated-road-closed-gas-leak/287-da1aa0fd-5b79-474f-b8fa-8e56a188f870",
+    "published": "2026-12-01T00:02:48+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/f2821f2d-6aca-481d-960e-ea2aaa445f4c/20250310T005049/f2821f2d-6aca-481d-960e-ea2aaa445f4c_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.335
+  }
+}

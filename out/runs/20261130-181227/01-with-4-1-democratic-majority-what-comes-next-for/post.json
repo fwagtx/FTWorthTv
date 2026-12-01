@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/01-with-4-1-democratic-majority-what-comes-next-for/post.jpg",
+    "credit": "Photo: Marissa Greene / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/11/30/with-4-1-democratic-majority-what-comes-next-for-tarrant-county-commissioners-court/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/01-with-4-1-democratic-majority-what-comes-next-for/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "With 4-1 Democratic majority, what comes next for Tarrant County Commissioners Court?",
+    "caption": "Commissioners shared their goals and priorities after flipping Tarrant County blue for the first time in 40 years. After taking control of the historically GOP-controlled commissioners court, Tarrant County’s newly elected Democrats say they plan to make local government more accessible, responsive and accountable to its residents.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/11/30/with-4-1-democratic-majority-what-comes-next-for-tarrant-county-commissioners-court/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3b569f76a09c48e7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "With 4-1 Democratic majority, what comes next for Tarrant County Commissioners Court?",
+    "summary": "Commissioners shared their goals and priorities after flipping Tarrant County blue for the first time in 40 years. After taking control of the historically GOP-controlled commissioners court, Tarrant County’s newly elected Democrats say they plan to make local government more accessible, responsive and accountable to its residents. For the first time in 40 years, Tarrant County’s top political post went to a Democrat , as did three of the four seats on the commissioners court — a political upset in the November midterms following last year’s county redistricting aimed at strengthening the longheld GOP majority. Over the next four years in office, Democratic commissioners plan to wield their newfound power to make county government more responsive to its residents, tackling what they see as a failure from the current Republican administration to deliver results that benefit everyday…",
+    "url": "https://fortworthreport.org/2026/11/30/with-4-1-democratic-majority-what-comes-next-for-tarrant-county-commissioners-court/",
+    "published": "2026-11-30T23:45:23+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/TCCC-Gif-300x200.gif",
+    "image_credit": "Photo: Marissa Greene / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Current and incoming members of the Tarrant County Commissioners Court. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": "Marissa Greene"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.4096
+  }
+}

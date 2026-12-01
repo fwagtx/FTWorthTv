@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T01:02:27.133997+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/03-woman-airlifted-firefighter-hospitalized-after-f/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-181227/03-woman-airlifted-firefighter-hospitalized-after-f/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Woman airlifted, firefighter hospitalized after Forney house fire",
+    "caption": "A firefighter was also injured during the rescue but is now recovering at home as the woman’s family grapples with losing everything. A North Texas woman is fighting for her life after firefighters pulled her from her burning home over the weekend, while her family is left picking up the pieces of everything they lost.\n\nForney firefighters were dispatched to a home along Maple Avenue around 2 p.m. Saturday. Forney Fire Chief John Holcomb said a neighbor, who happened to be an off-duty firefighter, called 911 after learning a woman was trapped inside.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/woman-airlifted-firefighter-hospitalized-after-forney-house-fire/4112209/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e71b22dd91794ba1",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Woman airlifted, firefighter hospitalized after Forney house fire",
+    "summary": "A firefighter was also injured during the rescue but is now recovering at home as the woman’s family grapples with losing everything. A North Texas woman is fighting for her life after firefighters pulled her from her burning home over the weekend, while her family is left picking up the pieces of everything they lost. A firefighter was also injured during the rescue but is now recovering at home. Forney firefighters were dispatched to a home along Maple Avenue around 2 p.m. Saturday. Forney Fire Chief John Holcomb said a neighbor, who happened to be an off-duty firefighter, called 911 after learning a woman was trapped inside. While waiting for help to arrive, he helped his neighbor, Terry Reeves, shatter a window in an attempt to reach Reeves' sister, Paula. “I was hollering for Paula. The smoke was coming out the window. I had my hand in there and said, ‘Paula, Paula, touch me…",
+    "url": "https://www.nbcdfw.com/news/local/woman-airlifted-firefighter-hospitalized-after-forney-house-fire/4112209/",
+    "published": "2026-11-30T17:56:24-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/download-51.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "texas"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.12
+  }
+}
