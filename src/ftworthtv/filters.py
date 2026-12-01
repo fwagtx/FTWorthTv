@@ -263,6 +263,10 @@ def unquote_titles(title: str) -> str:
     return _QUOTED_TITLE_RE.sub(" ", title or "")
 
 
+_CASUALTY_RE = re.compile(r"\b(?:killed|kills|dead|dies|died|death|deaths|deadly|fatal(?:ly)?|injur\w*|hurt|hospitali[sz]ed|"
+                          r"critical condition|airlifted|wounded|shot|stabbed|missing|trapped|rescued)\b", re.I)
+
+
 # words any state's story carries: they count toward the Texas tier only next to a Texas word (Texas, a Texas city, team or company)
 _GENERIC_STATE_WORDS = {"lawmakers", "legislature", "governor", "state rep", "state sen", "bill filed"}
 _TEXAS_STOP_RE = re.compile(r"\b(?:texas|arlington|dallas|fort worth|houston|austin|san antonio|el paso|frisco|irving|grand prairie|"
@@ -2281,8 +2285,15 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 dropped.append((story, why))
                 continue
             cat = infer_category(story)
-            if tier[0] == "texas" and cat in ("crime", "traffic", "food", "events") and not statewide(story):
+            if tier[0] == "texas" and cat in ("crime", "traffic", "food", "events", "breaking") and not statewide(story):
+                # (Nov 30, render 419: NBC 5's "Woman airlifted, firefighter hospitalized after Forney house fire", a Saturday fire
+                # east of Dallas told as a family's story two days later, passed as Texas "breaking")
                 dropped.append((story, f"other-metro {cat}, not statewide"))   # a San Antonio DWI verdict or food truck is not Fort Worth news
+                continue
+            if tier[0] == "dfw" and cat == "breaking" and not _CASUALTY_RE.search(f"{story.title} {story.summary or ''}"):
+                # Nov 30, render 419: WFAA's "Several northwest Dallas homes evacuated, road closed due to gas leak" (10 homes, a
+                # struck 2-inch line): another city's gas leak, water main or small fire with no one hurt is that city's news
+                dropped.append((story, "another city's minor incident: no one hurt"))
                 continue
             if tier[0] == "texas" and other_metro_url(story.url) and not statewide(story):
                 dropped.append((story, "another metro's local story"))         # the outlet filed it under its own city

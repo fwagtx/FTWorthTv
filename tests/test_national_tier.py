@@ -324,3 +324,21 @@ def test_a_place_in_a_songs_title_is_not_where_the_story_is(settings, now):
     assert not kept
     assert "Texas" not in unquote_titles(song.title)
     assert "Fort Worth" in unquote_titles("Fort Worth's 'Holiday in the Park' returns")
+
+
+def test_another_citys_minor_incident_and_an_other_metro_fire_are_not_ours(settings, now):
+    """Nov 30, render 419: WFAA's "Several northwest Dallas homes evacuated, road closed due to gas leak" and NBC 5's "Woman
+    airlifted, firefighter hospitalized after Forney house fire" (Saturday's fire, told Monday)."""
+    state = State(settings.state_path)
+    def mk(i, source, title, summary):
+        return Story(id=f"m{i}", source=source, source_kind="rss", url=f"https://example.com/m{i}", title=title, summary=summary,
+                     published=now - timedelta(hours=1), category_hint="breaking")
+    leak = mk(1, "WFAA", "Several northwest Dallas homes evacuated, road closed due to gas leak, officials say",
+              "Dallas Fire-Rescue evacuated 10 homes in Dallas and closed northbound Marsh Lane after contractors struck a gas line.")
+    fire = mk(2, "WFAA", "Dallas apartment fire injures 3, displaces dozens", "Three people were injured in a Dallas apartment fire.")
+    forney = mk(3, "NBC 5 DFW", "Woman airlifted, firefighter hospitalized after Forney house fire",
+                "A North Texas woman is fighting for her life after firefighters pulled her from her burning home in Forney, Texas.")
+    kept, dropped = filter_stories([leak, fire, forney], settings, state, now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("m1") == "another city's minor incident: no one hurt"
+    assert "m3" in why

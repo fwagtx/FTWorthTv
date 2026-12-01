@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 17
+    "2026-11-30": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -136,7 +136,7 @@
       "culture": 1,
       "events": 2,
       "other": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 6,
       "weather": 1
     }
@@ -210,7 +210,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -274,7 +274,7 @@
     },
     "2026-11-30": {
       "dfw": 3,
-      "local": 11,
+      "local": 12,
       "texas": 3
     }
   },
@@ -456,7 +456,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T17:50:00-06:00",
+  "last_post_at": "2026-11-30T18:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1078,6 +1078,19 @@
       "source": "KVUE Austin",
       "title": "'We're already running out' | SNAP backlog leaves Central Texas families waiting for food aid",
       "url": "https://www.kvue.com/article/news/local/texas/texas-snap-benefit-backlog-delays/269-e2fcd38e-be9c-47b6-b7e6-94904a6d7492"
+    },
+    "3b569f76a09c48e7": {
+      "at": "2026-11-30T18:20:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "448646416",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5542618074335495445",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "With 4-1 Democratic majority, what comes next for Tarrant County Commissioners Court?",
+      "url": "https://fortworthreport.org/2026/11/30/with-4-1-democratic-majority-what-comes-next-for-tarrant-county-commissioners-court/"
     },
     "3bb3a503549cd7e4": {
       "at": "2026-11-21T12:31:00-06:00",
@@ -3341,6 +3354,11 @@
       "reason": "WFAA's full interview video on the FWPD pursuit-policy changes: the same news as last night's 6:49 pm pursuit-policy post",
       "title": "Full interview: Fort Worth Police Chief Eddie Garcia discusses changes to FWPD's pursuit policy"
     },
+    "296dd783f31e6291": {
+      "at": "2026-12-01T00:14:19.958883+00:00",
+      "reason": "WFAA's northwest Dallas gas leak (10 homes evacuated, no one hurt): another city's minor incident, not Fort Worth news (rule added)",
+      "title": "Several northwest Dallas homes evacuated, road closed due to gas leak, officials say"
+    },
     "2998b3c145eb81a2": {
       "at": "2026-11-24T21:45:09.523256+00:00",
       "reason": "Deadline's weekly Broadway grosses: trade news, not a national moment, with Rosamund Pike and the British prime minister; rule added",
@@ -4187,6 +4205,11 @@
       "at": "2026-11-22T18:44:36.022499+00:00",
       "reason": "a WFAA studio interview with St. Vincent de Paul, not clearly Fort Worth news"
     },
+    "e71b22dd91794ba1": {
+      "at": "2026-12-01T00:14:19.958901+00:00",
+      "reason": "NBC 5's Forney house fire from Saturday, told Monday as the family's story: another metro's breaking news, not statewide (rule added)",
+      "title": "Woman airlifted, firefighter hospitalized after Forney house fire"
+    },
     "e841e96042468389": {
       "at": "2026-11-21T16:16:17.467584+00:00",
       "reason": "CultureMap's weekly digest (and more top stories) with an Editor's note caption and a Commons photo of a Peruvian school farm named for a Co"
@@ -4253,7 +4276,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 213,
+  "total_posts": 214,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
