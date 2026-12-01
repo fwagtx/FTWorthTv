@@ -522,3 +522,18 @@ def test_another_countys_agency_never_takes_fort_worths_courthouse_or_police_car
     assert "courthouse" in tarrant.fallback_topics
     fw = plan_subject("Fort Worth police arrest man after chase", "Fort Worth police said.", "crime")
     assert fw.fallback_topics == ["police"]
+
+
+def test_a_district_that_describes_a_person_is_not_the_photo_subject():
+    """Dec 1, render 431: the Fort Worth Report's "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
+    drew a school bus at an Army post's school from the district's institution fallback."""
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import describes_person, plan_subject
+    t = "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
+    body = "Averly Rose Johnson, a student at FWISD's Paschal High School, was named to Junior Achievement's 18 Under 18 list."
+    plan = plan_subject(t, body, "community")
+    assert plan.fallback_topics == [] and plan.primary is None
+    assert topics_for(f"{t} {body}".lower(), "community", "local", title=t) == []     # a profile: no skyline standing in
+    assert describes_person("Fort Worth ISD", t) and describes_person("TCU", "TCU student killed in crash")
+    board = plan_subject("Fort Worth ISD board votes to close schools", "The district voted Tuesday.", "community")
+    assert board.mode == "institution" and "school-bus" in board.fallback_topics

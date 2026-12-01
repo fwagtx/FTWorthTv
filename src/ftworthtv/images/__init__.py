@@ -113,6 +113,15 @@ def requiring(query, words: str):
     return (q, avoid, require + (words,))
 
 
+_IMMIGRATION_RE = re.compile(r"\b287\(g\)|\b(?:immigration|deportations?|deport(?:s|ed|ing)?|detainers?|border patrol|"
+                             r"undocumented|asylum)\b", re.I)
+
+
+def immigration_enforcement(text: str) -> bool:
+    """A story about immigration enforcement (ICE, 287(g), deportation). "ICE" counts only in capitals: an ice storm is weather."""
+    return bool(re.search(r"\bICE\b", text or "")) or bool(_IMMIGRATION_RE.search(text or ""))
+
+
 def _download(url: str, dest: Path, headers: dict | None = None) -> Path | None:
     try:
         return download_image(url, dest, headers=headers)
@@ -365,6 +374,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             if _FACILITY_SUBJECT_RE.search(story.title or ""):
                 skyline_ok = False                    # Nov 30: a pets roundup or a library award is never the skyline
             stamp_all = story.published or _dt2.now(_tz2.utc)
+            if immigration_enforcement(f"{story.title} {(story.summary or '')[:300]}"):
+                # Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo
+                # of deputies at a traffic stop beside a man and a towed car: next to "ICE", a picture of people or a stop says
+                # something about those people. An immigration story takes a library building or goes out as a text card.
+                queries, labels, recent_flags = [], [], []
             if moment_words:
                 queries = [requiring(q, moment_words) for q in queries]
                 skyline_ok = False                    # the skyline is not the Stockyards at Christmas

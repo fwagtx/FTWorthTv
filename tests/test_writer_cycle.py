@@ -1956,3 +1956,17 @@ def test_earlier_this_month_in_text_written_last_month_is_last_month():
     assert shift_stale_month("Earlier this month, the council voted.", datetime(2026, 12, 2, 9, tzinfo=tz),
                              datetime(2026, 11, 30, 18, tzinfo=tz)) == "Last month, the council voted."
     assert shift_stale_month(cap, datetime(2026, 12, 9, 7, tzinfo=tz), datetime(2026, 12, 8, 4, tzinfo=tz)) == cap   # mid-month: as written
+
+
+def test_a_profiles_own_prose_never_reaches_a_caption():
+    """Dec 1, render 431: the Fort Worth Report's FWISD teen profile was captioned "Between challenging classes, all-star
+    cheerleading and a nonprofit she founded, finding extra hours in the day is something of an art form." and "But for the
+    Fort Worth ISD student, the effort is worth it, especially when it means making a difference in someone else's life." """
+    from ftworthtv.writer import _sentences
+    text = ("Averly Rose Johnson, a student at FWISD's Paschal High School, was named to the 18 Under 18 list. Between challenging "
+            "classes, all-star cheerleading and a nonprofit she founded, finding extra hours in the day is something of an art "
+            "form. But for the Fort Worth ISD student, the effort is worth it, especially when it means making a difference in "
+            "someone else's life. Her nonprofit collects gently used shoes for people who need them.")
+    out = " ".join(_sentences(text))
+    assert "art form" not in out and "worth it" not in out
+    assert "named to the 18 Under 18 list" in out and "collects gently used shoes" in out

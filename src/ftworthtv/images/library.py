@@ -334,7 +334,12 @@ _HOLIDAY_SHOW_RE = re.compile(r"\b(?:halftime|kickoff|game|games|matchup|showdow
 # teacher is about the person, and a private school has no district bus
 _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4}(?:senior|junior|sophomore|freshman|student|"
                                 r"teacher|coach|principal|graduate|alumn[ai]|alum|valedictorian|volunteer|nurse|teen)\b|"
-                                r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b", re.I)
+                                r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b|"
+                                # Dec 1, render 431: "Fort Worth ISD teen starts nonprofit collecting used shoes ..."
+                                r"\b(?:teens?|teenagers?|students?|girl|boy|kids?|grads?|graduates?|scouts?|residents?|veterans?|"
+                                r"moms?|dads?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|founded|creates?|created|"
+                                r"launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|collected|donates?|donated)\b",
+                                re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
                                   r"community centers?|senior centers?|fire stations?|aquatic centers?|(?:swimming )?pools?|"
                                   r"clinics?|nature center|botanic(?:al)? garden|"

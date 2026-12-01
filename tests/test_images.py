@@ -491,3 +491,26 @@ def test_a_culture_moment_takes_a_picture_of_the_moment_or_none(tmp_path):
     moment = next(m for m in load_moments(type("S", (), {"root": root})()) if m["slug"] == "stockyards-christmas")
     story = moment_story(moment, date(2026, 12, 1), 0, datetime(2026, 12, 1, 12, tzinfo=timezone.utc), "Fort Worth")
     assert story.source_kind == "culture" and "christmas" in story.extra["photo_words"]
+
+
+def test_an_immigration_story_takes_no_web_photo(settings, now, tmp_path, monkeypatch):
+    """Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo of deputies
+    at a traffic stop beside a man and a towed car."""
+    import ftworthtv.images as images
+    from ftworthtv.images import immigration_enforcement
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    assert immigration_enforcement("Dallas County Sheriff signs controversial agreement with ICE")
+    assert immigration_enforcement("Tarrant County deportations rise under 287(g) program")
+    assert not immigration_enforcement("Ice storm warning for North Texas") and not immigration_enforcement("Ice rink opens downtown")
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append(a) or None)
+    settings.offline = False
+    story = Story(id="ice", source="KVUE Austin", source_kind="rss", title="Dallas County Sheriff signs controversial agreement with ICE",
+                  summary="Sheriff Marian Brown signed the agreement with little fanfare, documents published Monday show.",
+                  url="https://www.kvue.com/article/x", published=now, category_hint="crime")
+    story.category = "crime"
+    copy, writer = write_copy(story, settings, now)
+    images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls == []

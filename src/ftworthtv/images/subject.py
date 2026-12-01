@@ -493,10 +493,24 @@ def full_name(name: str, body: str) -> str:
     return f"{name} {max(set(lasts), key=lasts.count)}" if lasts and not _is_place(name) else name
 
 
+# Dec 1, render 431: the Fort Worth Report's "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
+# drew a school bus at an Army post's school from the district's institution fallback: "Fort Worth ISD teen" is the teen,
+# and the district is only where she studies
+_DESCRIBES_PERSON = (r"(?:'s|’s)?\s+(?:teens?|teenagers?|students?|seniors?|juniors?|sophomores?|freshm[ae]n|grads?|graduates?|"
+                     r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?)\b")
+
+
+def describes_person(name: str, title: str) -> bool:
+    """'Fort Worth ISD teen', 'TCU student', 'JPS nurse': the organization names who a person is, not the subject."""
+    return bool(name) and bool(re.search(re.escape(name) + _DESCRIBES_PERSON, title or "", re.I))
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     names = [n for n in (resolve_titled(x, body) for x in entities(title, body)) if n]
     names = [full_name(_strip_trailing_verb(n), body) for n in names]
     subjects = [n for n in names if not _is_place(n)]
+    if category != "sports":
+        subjects = [n for n in subjects if not describes_person(n, title)]
     if _DEATH_RE.search(title or "") and any(looks_like_person(n) for n in subjects):
         subjects = [n for n in subjects if looks_like_person(n)]   # a death is about the person: no team, venue or honor photo
     topics = entity_topics_for(subjects, category, title, body)
