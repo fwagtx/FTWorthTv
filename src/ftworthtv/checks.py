@@ -91,9 +91,18 @@ _QUOTED_SPAN_RE = re.compile(r"“[^”]*”|\"[^\"]*\"")
 _FIRST_PERSON_RE = re.compile(r"(?<![\w’'-])(?:I|[Mm]e|[Mm]y|[Mm]ine|I’m|I'm|I’ve|I've)(?![\w’'-])")
 
 
+# Nov 30, render 420: IGN's Star Wars trailer piece was captioned "We break down this and other burning questions from the new
+# trailer.": an outlet speaking as "we" about its own work is its voice, not our news
+_OUTLET_VOICE_RE = re.compile(r"(?<![\w’'-])[Ww]e(?:’ve|'ve)?\s+(?:break(?:s)? down|broke down|look(?:ed)? at|rank(?:ed)?|explain(?:ed)?|"
+                              r"explore[ds]?|answer(?:ed)?|tried|tested|asked|spoke|talked|reviewed|picked|rounded up|compiled|"
+                              r"dig into|dug into|went hands-on|played|watched|know so far)\b|"
+                              r"\b[Hh]ere(?:’s|'s| is) what we\b|\b[Oo]ur (?:picks|list|ranking|rankings|review|guide|take|predictions)\b")
+
+
 def first_person_voice(caption: str) -> str:
-    """The first-person word a caption uses outside quotation marks ('' when none)."""
-    m = _FIRST_PERSON_RE.search(_QUOTED_SPAN_RE.sub(" ", caption or ""))
+    """The first-person word a caption uses outside quotation marks ('' when none), or an outlet's "we break down"."""
+    text = _QUOTED_SPAN_RE.sub(" ", caption or "")
+    m = _FIRST_PERSON_RE.search(text) or _OUTLET_VOICE_RE.search(text)
     return m.group(0) if m else ""
 
 

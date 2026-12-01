@@ -279,11 +279,6 @@
     }
   },
   "deferred": {
-    "00711675a21d7985": {
-      "at": "2026-11-29T00:44:31.892622+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Lakers taught important playoff lesson by Spurs: Co-stars matter"
-    },
     "0b88bbb51bd156d6": {
       "at": "2026-11-30T20:15:25.654241+00:00",
       "reason": "daily cap for sports reached",
@@ -318,6 +313,11 @@
       "at": "2026-11-29T22:15:27.889952+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
+    },
+    "3483ce317badb926": {
+      "at": "2026-12-01T00:45:00.550143+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Deported sex offender sentenced to 35 months after sneaking onto high school campus in North Texas"
     },
     "375a727d318c3b0c": {
       "at": "2026-11-29T03:13:14.566602+00:00",
@@ -384,11 +384,6 @@
       "reason": "daily cap for crime reached",
       "title": "Arlington police search for suspect in fatal shooting of 15-year-old boy"
     },
-    "95fe826fdc90082b": {
-      "at": "2026-11-29T00:44:31.892620+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Aggies fall short on the football field, but Texas A&M Police Department was on its game"
-    },
     "97f8277223171cf5": {
       "at": "2026-11-30T21:44:20.974118+00:00",
       "reason": "daily cap for sports reached",
@@ -424,10 +419,20 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
     },
+    "db6c4b49c9f46509": {
+      "at": "2026-12-01T00:45:00.550142+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 Dallas police officers indicted by grand juries, department says"
+    },
     "dce1ba64f94ab28d": {
       "at": "2026-11-29T19:13:42.080776+00:00",
       "reason": "daily cap for crime reached",
       "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
+    },
+    "df090b20a74446ba": {
+      "at": "2026-12-01T00:45:00.550132+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas County Sheriff signs controversial agreement with ICE"
     },
     "e0c779848cb3fc3f": {
       "at": "2026-11-30T21:44:20.974101+00:00",
@@ -3606,6 +3611,11 @@
       "reason": "KENS 5's Texas Dems State Board of Education story with a Georgia county's board of education building; rule added",
       "title": "Texas Dems celebrate flipping State Board of Education after final concession"
     },
+    "5e800ecf8f4b2d83": {
+      "at": "2026-12-01T00:45:00.549108+00:00",
+      "reason": "IGN's Star Wars: Starfighter trailer speculation: national fan feature, not Fort Worth news; captioned in IGN's voice ('We break down ...');",
+      "title": "Star Wars: Starfighter May Be Resurrecting a Canceled Rise of Skywalker Character"
+    },
     "5f29a2aee52f0b26": {
       "at": "2026-11-24T12:21:45.940128+00:00",
       "reason": "City of Arlington's People Library (Dec. 5): captioned only with the city's promotional blurb, no time and no place, eleven days out; rule a"
@@ -4299,12 +4309,12 @@
       "title": "Macy’s 100th Thanksgiving Day Parade Perseveres With 21.5 Million Viewers For Postponed Festivities"
     },
     "3e6df8436c2353d6": {
-      "at": "2026-11-30T21:44:20.975066+00:00",
+      "at": "2026-12-01T00:45:00.551112+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "PNC sets opening date for Frisco office, eyes more branches in DFW"
     },
     "4b0f811f516853d0": {
-      "at": "2026-11-30T22:18:53.063944+00:00",
+      "at": "2026-12-01T00:45:00.551115+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
@@ -4334,12 +4344,12 @@
       "title": "TV Ratings: Delayed Macy’s Thanksgiving Parade Still Draws Big Audience"
     },
     "92bb8ca6c1df3d89": {
-      "at": "2026-11-30T22:18:53.063933+00:00",
+      "at": "2026-12-01T00:45:00.551101+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Where to help Tarrant area pets this holiday season"
     },
     "9ef18998a01a3e63": {
-      "at": "2026-11-30T21:44:20.975074+00:00",
+      "at": "2026-12-01T00:45:00.551117+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New ACA identity checks delay health insurance enrollment"
     },
@@ -4359,7 +4369,7 @@
       "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },
     "af8322144927fa5f": {
-      "at": "2026-11-30T22:18:53.063947+00:00",
+      "at": "2026-12-01T00:45:00.551108+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Deadline pushed; 19,000 wreaths still needed to honor veterans buried in DFW"
     },

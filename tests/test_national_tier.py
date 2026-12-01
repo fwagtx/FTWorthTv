@@ -342,3 +342,15 @@ def test_another_citys_minor_incident_and_an_other_metro_fire_are_not_ours(setti
     why = {s.id: r for s, r in dropped}
     assert why.get("m1") == "another city's minor incident: no one hurt"
     assert "m3" in why
+
+
+def test_trailer_speculation_in_an_outlets_voice_is_not_news():
+    """Nov 30, render 420: IGN's "Star Wars: Starfighter May Be Resurrecting a Canceled Rise of Skywalker Character", captioned
+    "We break down this and other burning questions from the new trailer.", with a Death Star trash compactor replica."""
+    from ftworthtv.checks import first_person_voice
+    from ftworthtv.filters import national_feature
+    assert national_feature("Star Wars: Starfighter May Be Resurrecting a Canceled Rise of Skywalker Character")
+    assert first_person_voice("We break down this and other burning questions from the new trailer.") == "We break down"
+    assert first_person_voice("Here's what we know about the closure.")
+    assert not first_person_voice("“We are devastated,” the family said in a statement.")       # a quote is theirs
+    assert not national_feature("Star Wars: Starfighter trailer released ahead of May premiere")
