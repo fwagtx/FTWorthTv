@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 8
+    "2026-12-01": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -144,7 +144,7 @@
     "2026-12-01": {
       "crime": 2,
       "politics": 2,
-      "sports": 2,
+      "sports": 3,
       "weather": 2
     }
   },
@@ -221,7 +221,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 8
+      "rss": 9
     }
   },
   "daily_by_scope": {
@@ -289,7 +289,7 @@
     },
     "2026-12-01": {
       "dfw": 5,
-      "local": 1,
+      "local": 2,
       "texas": 2
     }
   },
@@ -476,7 +476,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T10:49:00-06:00",
+  "last_post_at": "2026-12-01T12:19:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2089,6 +2089,19 @@
       "title": "Your mileage may vary: Latest housing stats highlight market differences",
       "url": "https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/"
     },
+    "981c655dd4f75ac7": {
+      "at": "2026-12-01T12:19:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449847450",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8604017396512373067",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CultureMap Fort Worth",
+      "title": "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone",
+      "url": "https://fortworth.culturemap.com/news/entertainment/texas-rangers-2027-promotions-bobbleheads/"
+    },
     "98bb64127bc8fcfc": {
       "at": "2026-11-21T07:10:00-06:00",
       "category": "community",
@@ -3491,6 +3504,11 @@
       "reason": "daily-fantasy picks and lineups: a betting column, not news",
       "title": "NFL DFS, Thanksgiving Day: Top daily Fantasy picks, lineups for Bears-Lions, Cowboys-Eagles, Chiefs-Bills"
     },
+    "23a2a43fc0e5bee9": {
+      "at": "2026-12-01T18:14:55.116388+00:00",
+      "reason": "a sponsored article by the Kimbell Art Museum (membership and gift-shop pitch): an ad, not news",
+      "title": "A Very Fort Worth Gift Idea: Shop the Kimbell"
+    },
     "243c758380f4f5dc": {
       "at": "2026-11-30T18:16:28.209421+00:00",
       "reason": "ESPN's 'UGA RB Frazier will try to practice on injured ankle ahead of SEC clash vs. Texas': a Georgia player's injury status, Texas only the",
@@ -4501,7 +4519,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 224,
+  "total_posts": 225,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4519,7 +4537,7 @@
       "title": "Texas Rangers sign Shota Imanaga to $51 million, 3-year contract: AP source"
     },
     "0e9af6c7958394df": {
-      "at": "2026-12-01T15:44:32.785711+00:00",
+      "at": "2026-12-01T18:14:55.118466+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC hopes to find homes for 50 dogs during Adopt Joy event"
     },
@@ -4529,7 +4547,7 @@
       "title": "Longtime U2 Manager Paul McGuinness Dies at 75: ‘We Owe Him So Much’"
     },
     "13ab6ae61e58d953": {
-      "at": "2026-12-01T15:44:32.785714+00:00",
+      "at": "2026-12-01T18:14:55.118481+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
     },
@@ -4567,6 +4585,11 @@
       "at": "2026-12-01T00:45:00.551115+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
+    },
+    "4b89ed2a868bf47e": {
+      "at": "2026-12-01T18:14:55.118479+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Monthly Welcomes Back Hannah Smothers as New Culture Writer"
     },
     "507d9d2050f02854": {
       "at": "2026-12-01T15:18:16.371997+00:00",
@@ -4624,7 +4647,7 @@
       "title": "Lainey Wilson to Headline ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’"
     },
     "8f29932996414ddb": {
-      "at": "2026-12-01T15:44:32.785706+00:00",
+      "at": "2026-12-01T18:14:55.118475+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Governor-Elect Hinojosa to join in countdown for Sundance Square Christmas tree lighting"
     },
@@ -4674,9 +4697,9 @@
       "title": "North Texas hospital sued after family opposes brain-dead woman's organ donation"
     },
     "af8322144927fa5f": {
-      "at": "2026-12-01T14:44:25.740103+00:00",
+      "at": "2026-12-01T18:14:55.118484+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Deadline pushed; 7,000 wreaths still needed to honor veterans buried in DFW"
+      "title": "Deadline pushed; 5,000 wreaths still needed to honor veterans buried in DFW"
     },
     "b01b5b78e2d557cd": {
       "at": "2026-12-01T17:44:42.290247+00:00",

@@ -283,3 +283,20 @@ def test_a_living_tracker_page_is_a_digest(settings, now):
                  url="https://www.mlb.com/rangers/news/rangers-injuries-and-roster-moves", published=now, always_relevant=True)
     kept, dropped = filter_stories([page], settings, State(settings.state_path), now)
     assert not kept and dict((s.id, r) for s, r in dropped)["mlb"] == "a digest, not a story"
+
+
+def test_a_sponsored_article_is_an_ad(settings, now):
+    """Dec 1, render 441: the Fort Worth Report's "A Very Fort Worth Gift Idea: Shop the Kimbell" ("... in this sponsored article
+    by Kimbell Art Museum") was captioned with its membership pitch."""
+    from ftworthtv.filters import filter_stories, sponsored
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    summary = ("Learn more about the Kimbell Art Museum's holiday gift options in this sponsored article by Kimbell Art Museum. "
+               "Give a Year's Membership, a Gift Certificate, or Stop In to Shop.")
+    assert sponsored("A Very Fort Worth Gift Idea: Shop the Kimbell", summary)
+    assert not sponsored("Kimbell Art Museum opens new exhibition of Impressionist works", "The exhibition runs through May.")
+    ad = Story(id="ad", source="Fort Worth Report", source_kind="rss", title="A Very Fort Worth Gift Idea: Shop the Kimbell",
+               summary=summary, url="https://fortworthreport.org/2026/12/01/a-very-fort-worth-gift-idea-shop-the-kimbell/",
+               published=now, always_relevant=True)
+    kept, dropped = filter_stories([ad], settings, State(settings.state_path), now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["ad"] == "a sponsored article: an ad, not news"

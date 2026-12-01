@@ -881,6 +881,18 @@ def living_page(summary: str) -> bool:
     return bool(_LIVING_PAGE_RE.search((summary or "")[:400]))
 
 
+# Dec 1, render 441: the Fort Worth Report's "A Very Fort Worth Gift Idea: Shop the Kimbell" opened "Learn more about the Kimbell
+# Art Museum's holiday gift options in this sponsored article by Kimbell Art Museum" and was captioned with its pitch ("A Kimbell
+# membership, starting at $75 ..."): an outlet's sponsored article is an ad, whoever publishes it
+_SPONSORED_RE = re.compile(r"\bsponsored (?:article|content|post|story|feature)\b|\bpaid (?:post|content|partnership|feature)\b|"
+                           r"\bpartner content\b|\b(?:this|the following) (?:article|story|content|post) (?:is|was) sponsored\b|"
+                           r"\bin partnership with\b.{0,40}\b(?:sponsored|paid)\b|\bsponsor content\b", re.I)
+
+
+def sponsored(title: str, summary: str = "") -> bool:
+    return bool(_SPONSORED_RE.search(f"{title or ''} {(summary or '')[:400]}"))
+
+
 def digest_title(title: str) -> bool:
     """'Hot dog chain Portillo\'s closes 2 DFW restaurants and more top stories': an outlet\'s weekly digest is not one story to caption."""
     return bool(_DIGEST_RE.search(title or ""))
@@ -2197,6 +2209,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if shopping_guide(story.title, story.url):
             dropped.append((story, "shopping guide, not news"))
+            continue
+        if sponsored(story.title, story.summary or ""):
+            dropped.append((story, "a sponsored article: an ad, not news"))
             continue
         if spanish_title(story.title):
             dropped.append((story, "a Spanish-language notice: the page posts in English"))
