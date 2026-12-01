@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 10
+    "2026-12-01": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -143,9 +143,9 @@
     },
     "2026-12-01": {
       "community": 1,
-      "crime": 2,
+      "crime": 3,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "weather": 2
     }
   },
@@ -222,7 +222,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 9,
+      "rss": 11,
       "video": 1
     }
   },
@@ -291,7 +291,7 @@
     },
     "2026-12-01": {
       "dfw": 5,
-      "local": 3,
+      "local": 5,
       "texas": 2
     }
   },
@@ -446,11 +446,6 @@
       "reason": "daily cap for crime reached",
       "title": "2 Dallas police officers indicted by grand juries, department says"
     },
-    "dce1ba64f94ab28d": {
-      "at": "2026-11-29T19:13:42.080776+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
-    },
     "df090b20a74446ba": {
       "at": "2026-12-01T00:45:00.550132+00:00",
       "reason": "daily cap for crime reached",
@@ -478,7 +473,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T12:49:00-06:00",
+  "last_post_at": "2026-12-01T13:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1213,6 +1208,19 @@
       "source": "WFAA Sports",
       "title": "The Mavericks will sell Cooper Flag's secret weapon outside the AAC this weekend",
       "url": "https://www.wfaa.com/article/sports/basketball/cooper-flagg-peanut-butter-and-jelly-pop-up-aac-the-jam-box/287-690d7924-7be8-4a56-9879-75d7a226e1cc"
+    },
+    "422b065f5486de98": {
+      "at": "2026-12-01T13:44:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449930598",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3980340280466165616",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "Harding Named to Big 12 Starting Five",
+      "url": "https://gofrogs.com/news/2026/11/30/mens-basketball-harding-named-to-big-12-starting-five"
     },
     "4674400665feac13": {
       "at": "2026-11-19T21:16:00-06:00",
@@ -2343,6 +2351,19 @@
       "source": "WFAA Sports",
       "title": "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities",
       "url": "https://www.wfaa.com/article/news/community/at-att-stadium-a-cowboys-game-day-job-can-open-doors-for-people-with-disabilities/287-575c6735-9bec-45f3-bf40-6d495db0469c"
+    },
+    "b09b669ce6385658": {
+      "at": "2026-12-01T13:19:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449930445",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4560581597504192341",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas police sergeant arrested in Arlington on family violence charge",
+      "url": "https://www.fox4news.com/news/dallas-police-sergeant-arrested-arlington-family-violence-charge"
     },
     "b2adb979c2d7f4a9": {
       "at": "2026-11-29T10:44:00-06:00",
@@ -3709,6 +3730,11 @@
       "reason": "a niche game's port skipping Xbox (The Verge), not a national moment or Fort Worth news, with a stock gaming photo",
       "title": "Yooka-Laylee’s free upgrade is skipping Xbox"
     },
+    "4425730f22609233": {
+      "at": "2026-12-01T19:14:57.898750+00:00",
+      "reason": "same news already posted: the South Hi Mount Elementary move (WFAA, Nov 30 at 9:20 pm), told a third time",
+      "title": "Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs"
+    },
     "4436bed80b15a040": {
       "at": "2026-11-25T15:18:04.726065+00:00",
       "reason": "KENS 5's federal EV registration fee (a proposal in Congress) drafted with the Texas Capitol's rotunda; the library has no electric-vehicle ",
@@ -4539,7 +4565,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 226,
+  "total_posts": 228,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4572,7 +4598,7 @@
       "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
     },
     "17dc23378b5622df": {
-      "at": "2026-12-01T16:46:24.346185+00:00",
+      "at": "2026-12-01T19:14:57.900862+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Flying out of DFW could get more expensive. Here's what travelers should know about 2027 trends"
     },
@@ -4646,11 +4672,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Teenage boy found shot, killed in East Arlington"
     },
-    "796d6ddf6006d160": {
-      "at": "2026-11-30T18:45:01.376185+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Scrooge's festive haunting returns in Dallas Theater Center's ‘A Christmas Carol'"
-    },
     "8829b1cacc712e77": {
       "at": "2026-11-30T22:44:21.221596+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4692,7 +4713,7 @@
       "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
     },
     "a32ba39f1b57aa54": {
-      "at": "2026-12-01T16:46:24.346181+00:00",
+      "at": "2026-12-01T19:14:57.900819+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
     },
@@ -4725,11 +4746,6 @@
       "at": "2026-12-01T17:44:42.290247+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Rethinking Drug Delivery: How Nspire Medical Technologies Is Simplifying Self-Injection"
-    },
-    "b9888fb2c88a3ff6": {
-      "at": "2026-11-30T18:45:01.376187+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Jamie Foxx To Host ‘NFL Honors’ On Netflix Ahead Of Super Bowl LXI"
     },
     "bc4e6e4666750274": {
       "at": "2026-11-30T23:44:19.897397+00:00",

@@ -1825,8 +1825,11 @@ _FIRE_ROUNDUP_RE = re.compile(r"\b(?:multiple|several|numerous|many|dozens of|a 
 # Dec 1, render 430: WFAA's video "Fort Worth ISD relocates students from South Hi Mount Elementary" ("The school was closed
 # last month for repairs") came ten hours after WFAA's "Fort Worth elementary school students face move after safety
 # concerns force campus closure" went out: one campus's students moved, told twice
+# (Dec 1, render 443: WFAA's video "Students arrive at temporary campus while their Fort Worth school undergoes emergency
+# repairs" told the South Hi Mount move a third time: arriving at a temporary campus is the move)
 _SCHOOL_MOVE_RE = re.compile(r"\b(?:relocat\w+|mov(?:e|es|ed|ing)|transferr?(?:s|ed|ing)?|displac\w+|clos(?:es|ed|ing|ure)|"
-                             r"shut(?:s|tered|ting)?)\b", re.I)
+                             r"shut(?:s|tered|ting)?|arriv\w+ at (?:a |their |the )?(?:new |temporary |interim )?(?:campus|school)|"
+                             r"temporary (?:campus|school|building|location))\b", re.I)
 _SCHOOL_WORD_RE = re.compile(r"\b(?:elementary|middle school|high school|campus(?:es)?|isd|schools?)\b", re.I)
 
 

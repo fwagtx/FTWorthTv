@@ -479,3 +479,12 @@ def test_one_signing_is_one_post_for_a_week(settings, now):
                   category_hint="sports", always_relevant=True)
     report = run(settings, now=now, stories=[again], publisher_name="dryrun")
     assert not report.drafts and any(why.startswith("same news already posted: Sources: Left-hander Imanaga") for _, why in report.skipped)
+
+
+def test_students_arriving_at_a_temporary_campus_is_the_same_move():
+    """Dec 1, render 443: WFAA's video "Students arrive at temporary campus while their Fort Worth school undergoes emergency
+    repairs" was the South Hi Mount Elementary move a third time."""
+    from ftworthtv.filters import same_school_move
+    posted = "Fort Worth elementary school students face move after safety concerns force campus closure"
+    assert same_school_move("Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs", "", posted)
+    assert not same_school_move("Arlington students arrive at temporary campus after fire", "", posted)
