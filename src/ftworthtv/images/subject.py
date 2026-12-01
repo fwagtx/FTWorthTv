@@ -735,6 +735,8 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   "place at the table", " gather in ", " gather for ", " gathered ", "served thanksgiving", "served hundreds",
                   "served thousands", "fed hundreds", "fed thousands", "welcomed hundreds", "welcomed thousands",
                   "rescued", "pulled from", " dies ", " died ", "killed", " dead ", "arrested", "charged with", "indicted", "sentenced",
+                  # Nov 30, render 422: WFAA's "Grand jury indicts former TCU player ..." drew a 2009 TCU game photo
+                  " indicts ", "indictment",
                   # Nov 26, render 288: FOX 4's "Fort Worth motorcyclist recovering after hit-and-run" drew the downtown skyline
                   "hit-and-run", "hit and run", "struck by", "run over", "rear-ended", "t-boned", "rollover",
                   # Nov 26, render 290: "Eagles DB DeJean (concussion) exits win early at Cowboys" drew the stands at a 2017 bowl game
@@ -885,6 +887,11 @@ def _context_words(title: str, name: str) -> list[str]:
     return out
 
 
+AIRLINE_NAMES = {"american airlines", "southwest airlines", "southwest", "delta air lines", "delta", "united airlines", "spirit airlines",
+                 "frontier airlines", "alaska airlines", "jetblue", "envoy air", "american eagle"}
+AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|embraer|737|757|767|777|787|a319|a320|a321|a330|livery|terminal"
+
+
 def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_allowed: bool = False, city: str = "") -> list[tuple[tuple, str]]:
     """(query tuple, subject label) pairs for the search providers, one named subject at a time.
 
@@ -924,6 +931,10 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             # a one-word title in quotes is a work (a film, a show, an album): Nov 24, Texas Monthly's "Road to 'Heartland'"
             # searched "Heartland" and found a Flanders art-history chart. The file must also name the medium.
             words = words + ("film|movie|netflix|series|musical|album|premiere|cast|trailer|poster",)
+        if name.lower() in AIRLINE_NAMES:
+            # Nov 30, render 422: "American Airlines to bring more than 85 World War II veterans to Hawaii" drew a Flickr
+            # snapshot of a flight attendant and a passenger in a 1970s cabin: an airline's picture is its aircraft
+            words = words + (AIRCRAFT_WORDS,)
         label = f"entity:{name.lower()}"
         if looks_like_person(name) and not people_allowed:
             continue                                   # a stranger with the same name is the worst mistake a page can make

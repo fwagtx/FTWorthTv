@@ -409,6 +409,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper"
     },
+    "aa90d9ebefac31ec": {
+      "at": "2026-12-01T01:46:11.022075+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
+    },
     "b36f74a1ac98cf92": {
       "at": "2026-11-29T16:45:12.369217+00:00",
       "reason": "daily cap for crime reached",
@@ -458,11 +463,6 @@
       "at": "2026-11-29T15:15:57.170209+00:00",
       "reason": "daily cap for weather reached",
       "title": "Windy and chilly Sunday for North Texas"
-    },
-    "fe658b08aaf2903f": {
-      "at": "2026-11-29T01:43:37.676358+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "St. Louis Blues take on Dallas Stars, looking to extend home win streak"
     }
   },
   "flags": {},
@@ -4239,6 +4239,11 @@
       "reason": "Variety's Netflix Radford Studio Center purchase: Hollywood trade news, not a national moment, with a TV remote control as its photo; rule a",
       "title": "Netflix Closes $380 Million Acquisition of Radford Studio Center"
     },
+    "ed4f180280604dda": {
+      "at": "2026-12-01T01:46:11.020903+00:00",
+      "reason": "WFAA's grand jury indictment of the former TCU player: the same indictment NBC 5's story told at 11:20 am; and a 2009 TCU game photo stood i",
+      "title": "Grand jury indicts former TCU player accused of aggravated assault against teammate"
+    },
     "ed5e38d38f912846": {
       "at": "2026-11-30T18:16:28.209428+00:00",
       "reason": "ESPN's 'Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win': the Longhorns' basketball recruiting, skipped yesterday as a",
@@ -4379,7 +4384,7 @@
       "title": "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper"
     },
     "aa329a1a2c1b8285": {
-      "at": "2026-11-30T23:16:03.806044+00:00",
+      "at": "2026-12-01T01:46:11.023171+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },
@@ -4404,7 +4409,7 @@
       "title": "In first show of unity, Cruz and Talarico endorse Texas bid for new U.S. Space Academy"
     },
     "dce1ba64f94ab28d": {
-      "at": "2026-11-30T23:16:03.806054+00:00",
+      "at": "2026-12-01T01:46:11.023154+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
     },
@@ -4412,6 +4417,11 @@
       "at": "2026-11-30T22:44:21.221587+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Macy’s Thanksgiving Parade Hits 21.5 Million Viewers After NYC Weather Delay"
+    },
+    "fa2696c46b5d2f47": {
+      "at": "2026-12-01T01:46:11.023175+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Avengers: Doomsday’ Directors Tease First Scene & Reveal “There’s A Reason” No MCU Movies Until ‘Secret Wars’"
     }
   },
   "used_photos": [

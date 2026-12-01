@@ -497,3 +497,13 @@ def test_a_teams_short_name_names_it_and_its_visits_are_not_its_games():
     visit = "Cowboys players visit Cook Children's patients on Thanksgiving week"
     pairs = provider_queries(plan_subject(visit, "The Dallas Cowboys visited patients.", "sports"), visit, "sports")
     assert all("visit" not in q[1] for q, lab in pairs if lab == "entity:dallas cowboys")
+
+
+def test_an_airlines_picture_is_its_aircraft():
+    """Nov 30, render 422: "American Airlines to bring more than 85 World War II veterans to Hawaii" drew a Flickr snapshot of a
+    flight attendant and a passenger in a 1970s cabin."""
+    from ftworthtv.images.subject import AIRCRAFT_WORDS, plan_subject, provider_queries
+    t = "American Airlines to bring more than 85 World War II veterans to Hawaii for 85th anniversary of the attack on Pearl Harbor"
+    plan = plan_subject(t, "American Airlines will transport more than 85 World War II veterans to Oahu.", "business")
+    aa = [q for q, lab in provider_queries(plan, t, "business") if lab == "entity:american airlines"]
+    assert aa and all(AIRCRAFT_WORDS in q[2] for q in aa)

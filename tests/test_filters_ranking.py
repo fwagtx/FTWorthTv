@@ -935,3 +935,15 @@ def test_a_ranked_list_of_the_weeks_events_is_a_digest():
     assert digest_title("Festive classes top 7 best food and drink events in Fort Worth this week")
     assert digest_title("The best holiday events in Fort Worth this weekend")
     assert not digest_title("Fort Worth's Christmas parade returns downtown Saturday")
+
+
+def test_a_team_names_the_place_of_one_indictment_and_indicts_is_a_happening():
+    """Nov 30, render 422: WFAA's "Grand jury indicts former TCU player accused of aggravated assault against teammate" came
+    eight hours after NBC 5's "Fmr. TCU player indicted for allegedly hitting teammate in head after practice: docs", with a
+    2009 TCU game photo."""
+    from ftworthtv.filters import same_charged_person
+    from ftworthtv.images.subject import happened
+    posted = "Fmr. TCU player indicted for allegedly hitting teammate in head after practice: docs"
+    assert same_charged_person("Grand jury indicts former TCU player accused of aggravated assault against teammate", "", posted)
+    assert not same_charged_person("Former SMU player arrested for DWI", "", posted)                       # another team
+    assert happened("Grand jury indicts former TCU player accused of aggravated assault against teammate")

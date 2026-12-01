@@ -1595,7 +1595,8 @@ ONGOING_RE = re.compile(r"\b(?:search(?:es)? (?:is |are )?(?:ongoing|continues?)
 # officer is named only in the leads, so a name match never saw them as one arrest
 _CHARGED_RE = re.compile(r"\b(?:arrested|arrest|charged|charges|indicted|booked|accused|jailed)\b", re.I)
 _ROLE_RE = re.compile(r"\b([a-z’'-]+)\s+(officer|deputy|trooper|detective|sergeant|teacher|coach|principal|firefighter|pastor|nurse|"
-                      r"councilman|councilwoman|judge|constable|jailer|guard|employee|official)\b", re.I)
+                      r"councilman|councilwoman|judge|constable|jailer|guard|employee|official|player|athlete|quarterback|"
+                      r"receiver|lineman|linebacker|pitcher)\b", re.I)
 _GENERIC_ROLE_WORDS = {"police", "a", "an", "the", "former", "off-duty", "fort", "worth", "city", "county", "school", "isd", "local",
                        "another", "second", "veteran", "longtime", "texas", "dallas", "arlington"}
 
@@ -1607,7 +1608,11 @@ def same_charged_person(title: str, summary: str, posted_title: str) -> bool:
         return False
     city = _incident_city(title)
     if not city or city != _incident_city(posted_title):
-        return False
+        # Nov 30, render 422: WFAA's "Grand jury indicts former TCU player accused of aggravated assault against teammate" came
+        # eight hours after NBC 5's "Fmr. TCU player indicted for allegedly hitting teammate in head after practice": a team
+        # names the place when no city does
+        if city or _incident_city(posted_title) or not (_named_teams(title) & _named_teams(posted_title)):
+            return False
     visitor = _visitor(title)
     if visitor and visitor == _visitor(posted_title):
         return True
