@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-071537/01-fort-worth-isd-teen-starts-nonprofit-collecting/post.jpg",
+    "credit": "Photo: U.S. Army photo by Derika Upshaw via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Back_to_school-_Start_of_school_year_brings_new_goals,_new_friends_(9258831).jpg",
+    "photo_id": "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-071537/01-fort-worth-isd-teen-starts-nonprofit-collecting/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need",
+    "caption": "Averly Rose Johnson, a student at FWISD’s Paschal High School, was named to Junior Achievement of the Chisholm Trail’s 18 Under 18 list. Between challenging classes, all-star cheerleading and a nonprofit she founded, finding extra hours in the day is something of an art form.\n\nBut for the Fort Worth ISD student, the effort is worth it, especially when it means making a difference in someone else’s life. Averly has already turned a simple observation into a community-wide effort and earned a spot on 18 Under 18, an honor from Junior Achievement of the Chisholm Trail.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/01/fort-worth-isd-teen-starts-nonprofit-collecting-used-shoes-for-people-in-need/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3b0ae154806cfb52",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need",
+    "summary": "Averly Rose Johnson, a student at FWISD’s Paschal High School, was named to Junior Achievement of the Chisholm Trail’s 18 Under 18 list. R.L. Paschal High School student Averly Rose Johnson has a full schedule. Between challenging classes, all-star cheerleading and a nonprofit she founded, finding extra hours in the day is something of an art form. But for the Fort Worth ISD student, the effort is worth it, especially when it means making a difference in someone else’s life. Averly has already turned a simple observation into a community-wide effort and earned a spot on 18 Under 18, an honor from Junior Achievement of the Chisholm Trail. Her nonprofit, 1 Sole at a Time , collects gently used shoes and puts them into the hands of people who need them. The idea came about two years ago during an ordinary workout with her mother, Shawna Johnson. Junior Achievement’s 18 Under 18 recognizes…",
+    "url": "https://fortworthreport.org/2026/12/01/fort-worth-isd-teen-starts-nonprofit-collecting-used-shoes-for-people-in-need/",
+    "published": "2026-12-01T13:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/261111_BH_18u18_Averly9-300x207.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Averly Johnson, 15, sits on the treadmill at Orange Theory, where she originated her idea for a nonprofit, on Nov. 11, 2026, in Fort Worth. A student at Paschal High School, Averly conceived her nonprofit organization, 1 Sole at a Time, whi",
+      "page_credit": ""
+    },
+    "category": "community",
+    "relevance": 5,
+    "score": 1.5327
+  }
+}
