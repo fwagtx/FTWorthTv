@@ -392,6 +392,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         # of the subject, no post.
                         report.skipped.append((story, "no picture of the subject that we may use"))
                         continue
+                if draft.image and draft.image.provider in ("card", "placeholder") and story.source_kind == "culture":
+                    # Dec 1, render 429: a calendar moment is its picture ("The Stockyards in December is a whole vibe" with
+                    # the Stockyards at Christmas); with no picture of the moment there is nothing to post, never a text card
+                    report.skipped.append((story, "no picture of the moment that we may use"))
+                    continue
                 stories_cfg = settings.brand.get("stories", {}) or {}
                 if draft.image and stories_cfg.get("enabled", True) and Path(draft.image.path).exists():
                     try:

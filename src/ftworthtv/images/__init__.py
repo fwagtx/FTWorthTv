@@ -103,6 +103,16 @@ def place_words(label: str, stamp, avoid: tuple[str, ...]) -> tuple[str, ...]:
     return () if photo_age_bar(label, stamp) else avoid
 
 
+def requiring(query, words: str):
+    """A provider query (a string, or (query, avoid[, require])) that also requires one of `words` in the file's title."""
+    if isinstance(query, tuple):
+        q, avoid = query[0], tuple(query[1])
+        require = tuple(query[2]) if len(query) > 2 else ()
+    else:
+        q, avoid, require = query, (), ()
+    return (q, avoid, require + (words,))
+
+
 def _download(url: str, dest: Path, headers: dict | None = None) -> Path | None:
     try:
         return download_image(url, dest, headers=headers)
@@ -273,12 +283,17 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         visual_event = _happened(story.title, story.source_kind)   # a play, a crash, a ceremony: a picture of it or none, never the venue
         library_first = (sp.mode in ("entity", "institution") or (copy.category not in PROVIDER_FIRST and story.source_kind not in ("event", "event_roundup"))) and not visual_event
 
+        # a culture moment is what its picture shows: Dec 1, render 429, the calendar's "The Stockyards in December is a
+        # whole vibe" (Christmas in the Stockyards) drew the Stock Yards arch under June-green trees. A moment with
+        # photo words takes a file that names one of them (christmas, wreaths, fireworks ...) or no picture at all.
+        moment_words = str(story.extra.get("photo_words") or "") if story.source_kind == "culture" else ""
+
         def from_library():
             if not lib_topics:
                 return None
             return pick_library(settings.root, lib_topics, used=exclude_photos,
                                 recently_used=state.photo_recently_used if state is not None else None,
-                                text=f"{story.title} {story.summary or ''}")
+                                text=f"{story.title} {story.summary or ''}", title_words=moment_words or None)
 
         def label_for_library(photo):
             return f"topic:{photo.topic}" if sp.mode in ("entity", "institution") else f"beat:{photo.topic}"
@@ -350,6 +365,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             if _FACILITY_SUBJECT_RE.search(story.title or ""):
                 skyline_ok = False                    # Nov 30: a pets roundup or a library award is never the skyline
             stamp_all = story.published or _dt2.now(_tz2.utc)
+            if moment_words:
+                queries = [requiring(q, moment_words) for q in queries]
+                skyline_ok = False                    # the skyline is not the Stockyards at Christmas
             for query, lab, recent in zip(queries, labels, recent_flags):
                 if visual_event and not recent:
                     continue                                  # only a picture taken at the event will do

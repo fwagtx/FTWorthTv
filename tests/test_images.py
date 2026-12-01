@@ -467,3 +467,27 @@ def test_an_old_commons_page_by_curid_is_not_a_current_picture():
                          source_url="https://commons.wikimedia.org/w/index.php?curid=148000000")
     assert flickr_upload_year(old.source_url) < 2010 and stale_photo(old, year=2026)
     assert not stale_photo(new, year=2026)
+
+
+def test_a_culture_moment_takes_a_picture_of_the_moment_or_none(tmp_path):
+    """Dec 1, render 429: the culture calendar's "The Stockyards in December is a whole vibe" (its moment: Christmas in the
+    Stockyards) drew the Stock Yards arch under June-green trees, a file tagged with no season."""
+    from datetime import date, datetime, timezone
+    from pathlib import Path
+    from ftworthtv.images import requiring
+    from ftworthtv.images.library import names_any, pick
+    from ftworthtv.sources.calendar import load_moments, moment_story
+    root = Path(__file__).resolve().parents[1]
+    words = "christmas|xmas|holiday|holidays|santa|wreath|wreaths|garland|garlands|ornament|ornaments|decorations|decorated|nativity"
+    for _ in range(20):
+        assert pick(root, ["stockyards"], month=12, title_words=words) is None       # no library file shows the Stockyards at Christmas
+        december = pick(root, ["stockyards"], month=12)
+        assert december is None or "entrance" not in december.id                       # the arch under summer trees stays out in winter
+    assert names_any("File:Fort Worth Stockyards Christmas lights 2024.jpg", words)
+    assert not names_any("File:Fort Worth Stock Yards Entrance Wiki (1 of 1).jpg", words)
+    assert not names_any("File:Holidayinn Fort Worth.jpg", words)                       # whole words only
+    assert requiring("Fort Worth Stockyards Christmas", words) == ("Fort Worth Stockyards Christmas", (), (words,))
+    assert requiring(("Stockyards", ("rodeo",), ("stockyards",)), words) == ("Stockyards", ("rodeo",), ("stockyards", words))
+    moment = next(m for m in load_moments(type("S", (), {"root": root})()) if m["slug"] == "stockyards-christmas")
+    story = moment_story(moment, date(2026, 12, 1), 0, datetime(2026, 12, 1, 12, tzinfo=timezone.utc), "Fort Worth")
+    assert story.source_kind == "culture" and "christmas" in story.extra["photo_words"]

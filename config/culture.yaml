@@ -4,6 +4,9 @@
 #
 # window: MM-DD..MM-DD (inclusive, Central time) · every_days: repeat inside the window · captions: one is picked per post
 # {year} is filled in. Keep captions factual: these are evergreen, not news.
+# photo_words: the moment is what the picture shows; its photo's file title must name one of these words, or the post
+# goes without (Dec 1, render 429: "The Stockyards in December is a whole vibe" drew the Stock Yards arch under
+# June-green trees).
 moments:
   - slug: stock-show
     name: Fort Worth Stock Show & Rodeo
@@ -83,6 +86,7 @@ moments:
     window: 07-03..07-04
     category: events
     image_query: fireworks city skyline night
+    photo_words: "fireworks|fourth|independence day|july 4|4th of july"
     url: https://www.fortworthsfourth.com/
     captions:
       - "Fort Worth's Fourth on Panther Island tonight 🎆"
@@ -117,6 +121,7 @@ moments:
     window: 10-28..11-02
     category: culture
     image_query: Dia de los Muertos altar
+    photo_words: "muertos|ofrenda|ofrendas|altar|altars|calavera|calaveras|catrina|marigold|marigolds"
     captions:
       - "Día de los Muertos celebrations across Fort Worth this weekend 💀🌼"
   - slug: halloween
@@ -124,6 +129,7 @@ moments:
     window: 10-29..10-31
     category: community
     image_query: Halloween decorations house night
+    photo_words: "halloween|pumpkin|pumpkins|jack-o-lantern|jack o lantern|costume|costumes|haunted"
     captions:
       - "Happy Halloween Fort Worth 🎃"
   - slug: lone-star-film
@@ -155,6 +161,7 @@ moments:
     every_days: 7
     category: culture
     image_query: Fort Worth Stockyards Christmas
+    photo_words: "christmas|xmas|holiday|holidays|santa|wreath|wreaths|garland|garlands|ornament|ornaments|decorations|decorated|nativity"
     captions:
       - "Christmas in the Stockyards 🎄"
       - "The Stockyards in December is a whole vibe"
@@ -163,6 +170,7 @@ moments:
     window: 12-31..12-31
     category: events
     image_query: Fort Worth skyline fireworks
+    photo_words: "fireworks|new year|new years|new year's|nye"
     captions:
       - "Happy New Year Fort Worth 🎆"
   - slug: freeze

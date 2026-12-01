@@ -12,7 +12,8 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 20
+    "2026-11-30": 20,
+    "2026-12-01": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -139,6 +140,9 @@
       "politics": 2,
       "sports": 6,
       "weather": 1
+    },
+    "2026-12-01": {
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -212,6 +216,9 @@
     "2026-11-30": {
       "rss": 18,
       "video": 2
+    },
+    "2026-12-01": {
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -276,6 +283,9 @@
       "dfw": 3,
       "local": 14,
       "texas": 3
+    },
+    "2026-12-01": {
+      "dfw": 1
     }
   },
   "deferred": {
@@ -491,7 +501,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T21:20:00-06:00",
+  "last_post_at": "2026-12-01T06:30:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1175,6 +1185,19 @@
       "source": "CBS News Texas",
       "title": "Dallas Cowboys mark 30 years of giving back with Salvation Army",
       "url": "https://www.cbsnews.com/texas/video/dallas-cowboys-mark-30-years-of-giving-back-with-salvation-army/"
+    },
+    "4087c0ed1b29dd60": {
+      "at": "2026-12-01T06:30:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449316025",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3087521518524318174",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Rare California storm system to bring much-needed rain to North Texas Thursday",
+      "url": "https://www.fox4news.com/news/rare-california-storm-system-bring-much-needed-rain-north-texas-thursday"
     },
     "40ffa78104c5b2b2": {
       "at": "2026-11-20T13:34:00-06:00",
@@ -3557,6 +3580,11 @@
       "reason": "City of Fort Worth's 'Library nets award for boosting accessibility': the downtown skyline stood in for the library, and the one-line captio",
       "title": "Library nets award for boosting accessibility"
     },
+    "431492e47669f2d2": {
+      "at": "2026-12-01T12:25:22.713032+00:00",
+      "reason": "same pending hire already posted: CBS Sports' 'TCU targets Jason Eck as next coach' went out Nov 30 at 12:50 pm, and TCU has announced nothi",
+      "title": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football"
+    },
     "4325482b581b257e": {
       "at": "2026-11-28T16:46:40.152624+00:00",
       "reason": "a 2027 schedule announcement for USC-Texas Tech in Las Vegas, not Fort Worth news (now a future_season_schedule rule)",
@@ -4352,7 +4380,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 216,
+  "total_posts": 217,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",

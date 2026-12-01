@@ -496,10 +496,12 @@ def in_season(entry: dict, month: int) -> bool:
 
 
 def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recently_used=None, rng: random.Random | None = None,
-         text: str | None = None, month: int | None = None) -> LibraryPhoto | None:
+         text: str | None = None, month: int | None = None, title_words: str | None = None) -> LibraryPhoto | None:
     """The first topic with a photo not used in this run or recently; a random one among its files for variety.
     A photo that shows one agency or one owner (a "DFW Airport Police" SUV) carries `only_when` phrases and is used only
-    when the story names one of them: a reader takes the badge on the door for the subject of the post."""
+    when the story names one of them: a reader takes the badge on the door for the subject of the post.
+    `title_words` ("christmas|wreaths|...") keeps only files whose title names one of them: a culture moment's picture
+    shows the moment (Dec 1, render 429: the Stockyards arch under June trees for "Christmas in the Stockyards")."""
     lib = load_library(root)
     if not lib:
         return None
@@ -512,7 +514,8 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
     for topic in topics:
         low = (text or "").lower()
         have = [e for e in lib if e.get("topic") == topic and photo_key(e.get("id") or "") not in used and (root / e["file"]).exists()
-                and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)]
+                and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
+                and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one
         if pool:
@@ -520,6 +523,12 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
             return LibraryPhoto(id=e["id"], path=root / e["file"], topic=topic, credit=clean_credit(e.get("credit", "Photo: Wikimedia Commons")),
                                 license=e.get("license", "wikimedia-cc"), source_url=e.get("source_url"))
     return None
+
+
+def names_any(title: str, words: str) -> bool:
+    """Whether a file title names one of the "|"-separated words, whole ("Stock Yards Entrance" names no "christmas")."""
+    plain = " " + re.sub(r"[\s_\-,.:;()'’\"/]+", " ", (title or "").lower()).strip() + " "
+    return any(f" {w.strip().lower()} " in plain for w in (words or "").split("|") if w.strip())
 
 
 OTHER_PLACES = ("houston", "dallas", "austin", "san antonio", "el paso", "lubbock", "waco", "odessa", "midland", "galveston",

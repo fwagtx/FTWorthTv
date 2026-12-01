@@ -1454,13 +1454,35 @@ def same_vote_of_confidence(title: str, summary: str, posted_title: str) -> bool
 # Nov 28, render 330: CBS Sports' "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights" came
 # twenty-five minutes after WFAA's "Baylor football expected to hire UTSA head coach" was scheduled: one hire, two wordings
 _HIRING_RE = re.compile(r"\b(?:to hire|hires|hired|hiring|names|named|tabs|tabbed|lands|landed|taps|tapped|set to hire|"
-                        r"expected to hire|finalizing (?:a )?deal|agree(?:s|d)? to terms|new head coach|next head coach)\b", re.I)
+                        r"expected to hire|finalizing (?:a )?deal|agree(?:s|d)? to terms|new head coach|next head coach|"
+                        # Dec 1, render 429: NBC 5's "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football" ("TCU
+                        # is finalizing a deal") was drafted eighteen hours after CBS Sports' "TCU targets Jason Eck as next
+                        # coach: New Mexico boss emerges as leading candidate" went out, with nothing announced in between: a
+                        # candidate reported as the target and then as the pick is one pending hire
+                        r"next coach|targets?|targeting|turns? to|leading candidate|top candidate|front-?runner|"
+                        r"near(?:s|ing)? (?:a )?deal|closing in on|zero(?:es|ing) in on|in talks with)\b", re.I)
+# the program's own announcement after the reports is news of its own for a home team (TCU naming its coach), not for another
+# city's program (Nov 30, render 399: Baylor's "Jeff Traylor named Baylor's coach" stayed out after its expected-hire report)
+_HIRE_OFFICIAL_RE = re.compile(r"\b(?:officially|it'?s official|formally|announc(?:es|ed|ing)|introduc(?:es|ed|ing)|introductory|"
+                               r"unveil(?:s|ed|ing)|names|named|hires|hired)\b", re.I)
+_HIRE_REPORTED_RE = re.compile(r"\b(?:sources?|reports?|reported|reportedly|expected to|set to|to hire|hiring|finaliz\w+|near(?:s|ing)?|"
+                               r"targets?|targeting|turns? to|candidates?|front-?runner|closing in|zero(?:es|ing) in|in talks|could|"
+                               r"would|may|might|likely)\b", re.I)
+
+
+def official_hire(title: str) -> bool:
+    """'TCU names Jason Eck head football coach' is the school's announcement; 'TCU hiring Jason Eck', 'TCU set to hire ...'
+    and 'Sources: TCU hires ...' are reports of a hire not yet made."""
+    return bool(_HIRE_OFFICIAL_RE.search(title or "")) and not _HIRE_REPORTED_RE.search(title or "")
 
 
 def same_hire(title: str, summary: str, posted_title: str) -> bool:
-    """A post in the last two days reported a team hiring someone; a story reporting a hire that names the same two
-    organizations (the team and the coach's school) is the same hire."""
+    """A post in the last week reported a team hiring someone; a story reporting a hire that names the same two
+    organizations (the team and the coach's school) is the same hire. A home team's own announcement after the reports is
+    the one exception: the reports said who it would be, the announcement says it is done."""
     if not _HIRING_RE.search(posted_title or "") or not _HIRING_RE.search(title or ""):
+        return False
+    if official_hire(title) and not official_hire(posted_title) and _LOCAL_TEAMS_RE.search(title or ""):
         return False
 
     def orgs(text: str) -> set[str]:

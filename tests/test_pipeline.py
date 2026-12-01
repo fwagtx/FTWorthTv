@@ -342,3 +342,46 @@ def test_a_hire_made_official_days_later_is_the_same_news(settings, now):
                   category_hint="sports", always_relevant=True)
     report = run(settings, now=now, stories=[named], publisher_name="dryrun")
     assert not report.drafts and any(why.startswith("same news already posted: Baylor football expected") for _, why in report.skipped)
+
+
+def test_a_second_report_of_a_pending_hire_is_the_same_news_and_the_home_teams_announcement_is_not(settings, now):
+    """Dec 1, render 429: NBC 5's "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football" ("TCU is finalizing a
+    deal") drafted eighteen hours after CBS Sports' "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading
+    candidate to replace Sonny Dykes" went out, with nothing announced in between."""
+    from datetime import timedelta
+    from ftworthtv.filters import official_hire, same_hire
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate to replace Sonny Dykes"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(hours=18)).isoformat(), "category": "sports", "scope": "local",
+                                   "title": posted}
+    state.save()
+    settings.max_posts = 1
+    again = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="TCU turns to New Mexico's Jason Eck to revive Horned Frogs football",
+                  summary="TCU is finalizing a deal with New Mexico coach Jason Eck after firing Sonny Dykes.",
+                  url="https://www.nbcdfw.com/news/sports/tcu-turns-to-new-mexicos-jason-eck/4112188/", published=now - timedelta(hours=13),
+                  category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[again], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same news already posted: TCU targets Jason Eck") for _, why in report.skipped)
+    # the school's own announcement is the news the reports were waiting for; another city's program stays one post
+    assert official_hire("TCU names Jason Eck head football coach") and not official_hire("TCU hiring Jason Eck after Sonny Dykes firing")
+    assert not same_hire("TCU names Jason Eck head football coach", "", posted)
+    assert same_hire("Jeff Traylor named Baylor's coach after building a successful UTSA program", "",
+                     "Baylor football expected to hire UTSA head coach")
+    assert not same_hire("Fort Worth names new police chief", "", "Fort Worth ISD targets truancy with new program")
+
+
+def test_a_culture_moment_without_its_picture_is_not_posted(settings, now):
+    """Dec 1, render 429: "The Stockyards in December is a whole vibe" (Christmas in the Stockyards) with the Stock Yards arch
+    under June-green trees; with the arch kept out of winter and no picture of the Stockyards at Christmas, the moment would
+    have gone out as a text card."""
+    from datetime import date
+    from ftworthtv.sources.calendar import load_moments, moment_story
+    moment = next(m for m in load_moments(settings) if m["slug"] == "stockyards-christmas")
+    story = moment_story(moment, date(2026, 12, 1), 0, now, "Fort Worth")
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == story.id and why == "no picture of the moment that we may use" for s, why in report.skipped)

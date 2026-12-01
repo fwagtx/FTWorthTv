@@ -57,7 +57,8 @@ def moment_story(m: dict, start: date, idx: int, now: datetime, city: str) -> St
         image_policy="none",
         always_relevant=True,
         weight=float(m.get("weight", 1.1)),
-        extra={"image_query": m.get("image_query", f"{city} skyline"), "name": m.get("name"), "slug": m["slug"]},
+        extra={"image_query": m.get("image_query", f"{city} skyline"), "name": m.get("name"), "slug": m["slug"],
+               "photo_words": str(m.get("photo_words") or "")},
     )
 
 
