@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T17:08:05.166382+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-104305/02-disney-adds-hulu-live-tv-and-premium-add-ons-as/post.jpg",
+    "credit": "Photo: SilverBullet X via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ENIE_EXILENCE.jpg",
+    "photo_id": "lib-enie-exilence-jpg",
+    "subject": "topic:streaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-104305/02-disney-adds-hulu-live-tv-and-premium-add-ons-as/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep Bundling",
+    "caption": "Live TV and add-ons like Paramount+ and Starz will soon be available from within Disney+ as the company continues to merge Hulu into its flagship add. Disney+ continues to integrate Hulu into its flagship streaming app, and the latest update will bring both live TV and premium add-ons to the service.\n\nDisney on Tuesday said that Hulu + Live TV is now available from within Disney+, making the full pay-TV experience accessible within the app alongside on-demand content from Disney, Hulu and ESPN.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/business/digital/disney-adds-hulu-live-tv-paramount-starz-app-expansion-1236765244/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "87195d5bd1e39005",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep Bundling",
+    "summary": "Live TV and add-ons like Paramount+ and Starz will soon be available from within Disney+ as the company continues to merge Hulu into its flagship add. Disney+ continues to integrate Hulu into its flagship streaming app, and the latest update will bring both live TV and premium add-ons to the service. Disney on Tuesday said that Hulu + Live TV is now available from within Disney+, making the full pay-TV experience accessible within the app alongside on-demand content from Disney, Hulu and ESPN. In addition, premium add-ons like Paramount+ with Showtime and Starz will be available for purchase, bringing over some functionality that was previously available only within the Hulu app. Hulu has offered both Starz and Paramount+ as add-ons for years. Under the new agreement, a Hulu subscription will be required to add Paramount+ with Showtime, while Starz will be available to any Disney+ or…",
+    "url": "https://www.hollywoodreporter.com/business/digital/disney-adds-hulu-live-tv-paramount-starz-app-expansion-1236765244/",
+    "published": "2026-12-01T16:00:57+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "disney+"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.2766
+  }
+}
