@@ -457,3 +457,25 @@ def test_grand_theft_auto_is_not_a_theft():
     theft = Story(id="t", source="FOX 4", source_kind="rss", title="Catalytic converter thefts rise in Fort Worth",
                   summary="Police say thefts are up.", url="https://www.fox4news.com/x")
     assert infer_category(theft) == "crime"
+
+
+def test_one_signing_is_one_post_for_a_week(settings, now):
+    """Dec 1, render 437: WFAA's "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers, AP source says"
+    came 48 hours and 24 minutes after ESPN's "Sources: Left-hander Imanaga, Rangers agree to 3-year contract" went out, just
+    past the two-day same-news window."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["espn"] = {"at": (now - timedelta(hours=48, minutes=24)).isoformat(), "category": "sports", "scope": "local",
+                                    "title": "Sources: Left-hander Imanaga, Rangers agree to 3-year contract"}
+    state.save()
+    settings.max_posts = 1
+    again = Story(id="wfaa", source="WFAA Sports", source_kind="rss",
+                  title="Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers, AP source says",
+                  summary="Left-hander Shota Imanaga is moving to Texas, agreeing to a $51 million, three-year contract with the Rangers.",
+                  url="https://www.wfaa.com/article/sports/mlb/rangers/x/616-3", published=now - timedelta(hours=1),
+                  category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[again], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same news already posted: Sources: Left-hander Imanaga") for _, why in report.skipped)

@@ -294,6 +294,11 @@
     }
   },
   "deferred": {
+    "0a45accee18de9dd": {
+      "at": "2026-12-01T16:15:47.896306+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Murder at a North Texas assisted living facility, good vibrations and a heavy heart"
+    },
     "0b88bbb51bd156d6": {
       "at": "2026-11-30T20:15:25.654241+00:00",
       "reason": "daily cap for sports reached",
@@ -448,6 +453,11 @@
       "at": "2026-11-29T16:45:12.369219+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
+    },
+    "d51c3ee5084b06b5": {
+      "at": "2026-12-01T16:15:47.896288+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Cartel boss 'El Doctor,' 9 others arrested in Mazatlán as Sheinbaum pushes back on extradition pressure"
     },
     "db6c4b49c9f46509": {
       "at": "2026-12-01T00:45:00.550142+00:00",
@@ -3986,6 +3996,11 @@
       "reason": "CBS Texas's YouTube 'Freezing temps hit parts of North Texas' with no description, an hour after CBS News Texas's freeze warning went out; r",
       "title": "Freezing temps hit parts of North Texas"
     },
+    "92754fd4d66d3251": {
+      "at": "2026-12-01T16:15:47.895268+00:00",
+      "reason": "same news already posted: ESPN's 'Sources: Left-hander Imanaga, Rangers agree to 3-year contract' went out Nov 29 at 9:50 am (48 hours 24 mi",
+      "title": "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers, AP source says"
+    },
     "928e22dc4395fa86": {
       "at": "2026-11-25T17:45:08.099046+00:00",
       "reason": "Fort Worth Weekly's 'Film Shorts // November 25 – December 1, 2026': a weekly listings column of movie capsules, drafted with the Stockyards",
@@ -4495,6 +4510,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
     },
+    "1f00bb5a16b7cb72": {
+      "at": "2026-12-01T16:15:47.897251+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Alicia Keys to Perform During Super Bowl LXI Opening Ceremony"
+    },
     "21e5fae12e765ff3": {
       "at": "2026-12-01T14:44:25.740108+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -4595,6 +4615,16 @@
       "reason": "no picture of the subject that we may use",
       "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },
+    "aa401b65e4e5221b": {
+      "at": "2026-12-01T16:15:47.897246+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Love shouldn’t hurt: Help stop family violence"
+    },
+    "ae637733acfb4f91": {
+      "at": "2026-12-01T16:15:47.897249+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas hospital sued after family opposes brain-dead woman's organ donation"
+    },
     "af8322144927fa5f": {
       "at": "2026-12-01T14:44:25.740103+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4614,6 +4644,11 @@
       "at": "2026-11-30T23:44:19.897397+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Love, Loss, and Living It Up With the Winter Texans"
+    },
+    "c47d7e4a7c2f4674": {
+      "at": "2026-12-01T16:15:47.897236+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Texas' tallest live Christmas tree is about to light up Fort Worth. Here's how to watch"
     },
     "dce1ba64f94ab28d": {
       "at": "2026-12-01T01:46:11.023154+00:00",
