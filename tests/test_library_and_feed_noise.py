@@ -300,3 +300,14 @@ def test_a_sponsored_article_is_an_ad(settings, now):
                published=now, always_relevant=True)
     kept, dropped = filter_stories([ad], settings, State(settings.state_path), now)
     assert not kept and dict((s.id, r) for s, r in dropped)["ad"] == "a sponsored article: an ad, not news"
+
+
+def test_a_call_to_apply_for_a_program_is_a_notice():
+    """Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident
+    class meeting March to May) was drafted captioned with its class hours."""
+    from ftworthtv.filters import call_to_apply
+    assert call_to_apply("Apply Now for Spring 2027 Arlington Water Utilities University")
+    assert call_to_apply("Register now for the Fort Worth Citizens Police Academy")
+    assert not call_to_apply("Register now for free flu shots at Fort Worth libraries")
+    assert not call_to_apply("Curbside Collection of Bagged Leaves Begins in December")
+    assert not call_to_apply("TCU applies for NCAA waiver for transfer guard")

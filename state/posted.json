@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 13
+    "2026-12-01": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -142,7 +142,7 @@
       "weather": 1
     },
     "2026-12-01": {
-      "community": 1,
+      "community": 2,
       "crime": 4,
       "politics": 2,
       "sports": 4,
@@ -222,7 +222,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 12,
+      "rss": 13,
       "video": 1
     }
   },
@@ -291,7 +291,7 @@
     },
     "2026-12-01": {
       "dfw": 5,
-      "local": 6,
+      "local": 7,
       "texas": 2
     }
   },
@@ -340,6 +340,11 @@
       "at": "2026-11-29T22:15:27.889952+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone"
+    },
+    "2bc788e148f98d54": {
+      "at": "2026-12-01T20:14:23.936196+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with \"Howdy, y'all\""
     },
     "2c0ca4e78cb0f78f": {
       "at": "2026-12-01T01:13:56.292515+00:00",
@@ -473,7 +478,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T14:09:00-06:00",
+  "last_post_at": "2026-12-01T14:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -526,6 +531,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Arlington police officer shoots dog while responding to commercial alarm",
       "url": "https://www.fox4news.com/news/arlington-police-officer-shoots-dog-while-responding-commercial-alarm"
+    },
+    "02141d0260ba46f2": {
+      "at": "2026-12-01T14:34:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450012511",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-475460251086012147",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Curbside Collection of Bagged Leaves Begins in December",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Curbside-Collection-of-Bagged-Leaves-Begins-in-December"
     },
     "029dfab72cfc47d8": {
       "at": "2026-11-29T09:50:00-06:00",
@@ -4535,6 +4553,11 @@
       "reason": "held: the photo (Cowboys players and cheerleaders visiting Fort Sill) does not show the game",
       "title": "Cowboys vs. Eagles: Thanksgiving game info, halftime show and national anthem singers"
     },
+    "f1bea371bc662885": {
+      "at": "2026-12-01T20:14:23.935030+00:00",
+      "reason": "a city's call to apply for a resident class (spring 2027), not news; the caption gave class hours, not what it is",
+      "title": "Apply Now for Spring 2027 Arlington Water Utilities University"
+    },
     "f53af5dd5b9ebb9e": {
       "at": "2026-12-01T18:44:34.009796+00:00",
       "reason": "not Fort Worth or regional news: a Hays County (Wimberley) wastewater dispute from an Austin station, with a historic house in Wimberley as ",
@@ -4578,7 +4601,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 229,
+  "total_posts": 230,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4621,7 +4644,7 @@
       "title": "Alicia Keys to Perform During Super Bowl LXI Opening Ceremony"
     },
     "21e5fae12e765ff3": {
-      "at": "2026-12-01T14:44:25.740108+00:00",
+      "at": "2026-12-01T20:14:23.937114+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
     },
@@ -4691,8 +4714,8 @@
       "title": "TV Ratings: Delayed Macy’s Thanksgiving Parade Still Draws Big Audience"
     },
     "8a7645207272e2df": {
-      "at": "2026-12-01T17:44:42.290228+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
+      "at": "2026-12-01T20:14:23.937118+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "A Texas landmark was named one of the world's top travel destinations for 2027"
     },
     "8c38ae359ba013ee": {
@@ -4756,7 +4779,7 @@
       "title": "Deadline pushed; 5,000 wreaths still needed to honor veterans buried in DFW"
     },
     "b01b5b78e2d557cd": {
-      "at": "2026-12-01T17:44:42.290247+00:00",
+      "at": "2026-12-01T20:14:23.937121+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Rethinking Drug Delivery: How Nspire Medical Technologies Is Simplifying Self-Injection"
     },
@@ -4775,6 +4798,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Rocket Ships, Military Might, and Drug Runners Converge at Starbase, Texas"
     },
+    "cc7b9baeadba76a0": {
+      "at": "2026-12-01T20:14:23.937103+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Garland community brings Christmas magic to couple during hospice care"
+    },
     "d0d5fd216d383dc4": {
       "at": "2026-12-01T19:45:53.496334+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4789,6 +4817,11 @@
       "at": "2026-11-30T22:44:21.221587+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Macy’s Thanksgiving Parade Hits 21.5 Million Viewers After NYC Weather Delay"
+    },
+    "e497bdb6e63a7fbc": {
+      "at": "2026-12-01T20:14:23.937124+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "NBC 5 and Telemundo 39 are Fighting Hunger with Kroger this holiday season"
     },
     "f46cb452620cd27c": {
       "at": "2026-12-01T16:46:24.346163+00:00",

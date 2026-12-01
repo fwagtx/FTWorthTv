@@ -897,6 +897,17 @@ def sponsored(title: str, summary: str = "") -> bool:
     return bool(_SPONSORED_RE.search(f"{title or ''} {(summary or '')[:400]}"))
 
 
+# Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident class that
+# meets March to May) was drafted captioned with its class hours: a call to apply for a program is a notice, not news
+_CALL_TO_APPLY_RE = re.compile(r"^\W*(?:apply|register|sign up|enroll|nominate)\b(?:\s+(?:now|today|by \w+ \d+))?\s+(?:for|to)\b.{0,70}\b"
+                               r"(?:university|academy|class(?:es)?|course|program|cohort|session|workshop|institute|camp|"
+                               r"fellowship|internship|leadership)\b", re.I)
+
+
+def call_to_apply(title: str) -> bool:
+    return bool(_CALL_TO_APPLY_RE.search(title or ""))
+
+
 def digest_title(title: str) -> bool:
     """'Hot dog chain Portillo\'s closes 2 DFW restaurants and more top stories': an outlet\'s weekly digest is not one story to caption."""
     return bool(_DIGEST_RE.search(title or ""))
@@ -2225,6 +2236,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if sponsored(story.title, story.summary or ""):
             dropped.append((story, "a sponsored article: an ad, not news"))
+            continue
+        if call_to_apply(story.title):
+            dropped.append((story, "a call to apply for a program: a notice, not news"))
             continue
         if spanish_title(story.title):
             dropped.append((story, "a Spanish-language notice: the page posts in English"))
