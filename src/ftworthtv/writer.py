@@ -1480,6 +1480,24 @@ def drop_stale_weekdays(caption: str, now_local: datetime) -> str:
     return re.sub(r"\s+([,.;:!?])", r"\1", fixed)
 
 
+# Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE", fed at 4:36 am on Dec. 1 and
+# written the day before, said the sheriff "signed the agreement earlier this month": on the first of a month nothing is
+# earlier this month, and text written last month means last month
+_EARLIER_THIS_MONTH_RE = re.compile(r"\b(earlier|early) this month\b", re.I)
+
+
+def shift_stale_month(caption: str, now_local: datetime, published_local: datetime | None = None) -> str:
+    """'Earlier this month' in text written in an earlier month, or dated the first of this one, is last month."""
+    ref = published_local or now_local
+    if not caption or not (ref.day == 1 or (ref.year, ref.month) < (now_local.year, now_local.month)):
+        return caption
+
+    def last(m: re.Match) -> str:
+        out = "last month" if m.group(1).lower() == "earlier" else "early last month"
+        return out[:1].upper() + out[1:] if m.group(0)[:1].isupper() else out
+    return _EARLIER_THIS_MONTH_RE.sub(last, caption)
+
+
 def passed_window(caption: str, now_local: datetime) -> str:
     """A time window the caption announces in the future tense that has already closed today: "will escort the remains ...
     between 6 and 7 a.m. Tuesday" drafted Tuesday afternoon. Returns the window, or "" when none has passed."""

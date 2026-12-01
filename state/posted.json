@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 1
+    "2026-12-01": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -142,6 +142,7 @@
       "weather": 1
     },
     "2026-12-01": {
+      "sports": 1,
       "weather": 1
     }
   },
@@ -218,7 +219,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 1
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -285,7 +286,7 @@
       "texas": 3
     },
     "2026-12-01": {
-      "dfw": 1
+      "dfw": 2
     }
   },
   "deferred": {
@@ -501,7 +502,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T06:30:00-06:00",
+  "last_post_at": "2026-12-01T06:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2865,6 +2866,19 @@
       "title": "State of Texas: Agriculture commissioner-elect Clayton Tucker pushes for new data center rules",
       "url": "https://www.kxan.com/state-of-texas/state-of-texas-agriculture-commissioner-elect-clayton-tucker-pushes-for-new-data-center-rules/"
     },
+    "e4eccb6dd0b1dc74": {
+      "at": "2026-12-01T06:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449348478",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6296715950862021826",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Mavericks' five-game winning streak ends with loss to Celtics",
+      "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/mavericks-five-game-winning-streak-ends-with-125-101-loss-to-celtics/4112288/"
+    },
     "e622293ca84cb536": {
       "at": "2026-11-24T10:32:00-06:00",
       "category": "crime",
@@ -3663,6 +3677,11 @@
       "at": "2026-11-23T19:21:26.509554+00:00",
       "reason": "Variety's Super Bowl IMAX screening announcement as a text card, captioned 'Worry not, because Imax is bringing ...': an announcement, not a"
     },
+    "537967cbccceee1d": {
+      "at": "2026-12-01T12:48:20.158182+00:00",
+      "reason": "same news already posted: WFAA's 'Fort Worth elementary school students face move after safety concerns force campus closure' (South Hi Moun",
+      "title": "Fort Worth ISD relocates students from South Hi Mount Elementary"
+    },
     "53bdbedbeb9933eb": {
       "at": "2026-11-23T14:55:31.754763+00:00",
       "reason": "Variety's Tyson Fury schizophrenia story: Netflix is where the documentary airs, not a national moment, and the photo was a TV remote; rules"
@@ -4380,7 +4399,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 217,
+  "total_posts": 218,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4476,6 +4495,11 @@
       "at": "2026-12-01T00:45:00.551108+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Deadline pushed; 19,000 wreaths still needed to honor veterans buried in DFW"
+    },
+    "b01b5b78e2d557cd": {
+      "at": "2026-12-01T12:48:20.160048+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Rethinking Drug Delivery: How Nspire Medical Technologies Is Simplifying Self-Injection"
     },
     "b9888fb2c88a3ff6": {
       "at": "2026-11-30T18:45:01.376187+00:00",

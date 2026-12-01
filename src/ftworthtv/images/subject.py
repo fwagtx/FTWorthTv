@@ -517,7 +517,9 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         pool = []
     for name in pool:
         for word in _institution_words(name):
-            fallback += [t for t in INSTITUTION_FALLBACK[word] if t not in fallback]
+            # Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew the Tarrant County
+            # Courthouse: the library's courthouse, police cars and fire trucks are Fort Worth's, never another county's agency
+            fallback += [t for t in INSTITUTION_FALLBACK[word] if t not in fallback and not (_elsewhere(name) and t in FORT_WORTH_ONLY)]
     plan.fallback_topics = fallback
     plan.mode = "institution" if fallback else "search"
     return plan

@@ -259,7 +259,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if story.source_kind in ("rss", "video") and not story.official:
             from .filters import (explainer_of_posted, same_count_incident, same_fire, same_hit_and_run, same_incident,
                                   same_personnel_news, same_seat_news, same_verdict, same_vote_of_confidence, same_hire,
-                                  same_signing, same_charged_person)
+                                  same_signing, same_charged_person, same_school_move)
 
             def _same_news(x: str, y: str) -> bool:
                 return (same_personnel_news(x, story.summary or "", y) or same_seat_news(x, story.summary or "", y)
@@ -267,7 +267,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_verdict(x, story.summary or "", y) or same_count_incident(x, story.summary or "", y)
                         or same_fire(x, story.summary or "", y) or same_hit_and_run(x, story.summary or "", y)
                         or same_vote_of_confidence(x, story.summary or "", y) or same_hire(x, story.summary or "", y)
-                        or same_signing(x, story.summary or "", y) or same_charged_person(x, story.summary or "", y))
+                        or same_signing(x, story.summary or "", y) or same_charged_person(x, story.summary or "", y)
+                        or same_school_move(x, story.summary or "", y))
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
             # a hire reported as expected is the same news when it is made official days later: Nov 30, render 399, NBC 5's
@@ -331,8 +332,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if story.source_kind == "rss" and _stale_relative_time(state, story, copy.caption or "", now):
             report.skipped.append((story, "its caption says 'overnight' or 'this morning', but the event was first reported over 14 hours ago"))
             continue
-        from .writer import drop_stale_weekdays, passed_window
+        from .writer import drop_stale_weekdays, passed_window, shift_stale_month
         undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
+        undated = shift_stale_month(undated, now.astimezone(settings.tz),
+                                    story.published.astimezone(settings.tz) if story.published else None)
         if undated != (copy.caption or ""):            # Nov 30: "on Saturday morning" nine days after a Nov. 21 shootout
             copy = copy.model_copy(update={"caption": undated})
         window = passed_window(copy.caption or "", now.astimezone(settings.tz))

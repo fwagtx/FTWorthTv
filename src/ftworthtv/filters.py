@@ -1754,6 +1754,27 @@ _FIRE_ROUNDUP_RE = re.compile(r"\b(?:multiple|several|numerous|many|dozens of|a 
                               r"\d+)\s+(?:house\s+|structure\s+|grass\s+)?fires\b", re.I)
 
 
+# Dec 1, render 430: WFAA's video "Fort Worth ISD relocates students from South Hi Mount Elementary" ("The school was closed
+# last month for repairs") came ten hours after WFAA's "Fort Worth elementary school students face move after safety
+# concerns force campus closure" went out: one campus's students moved, told twice
+_SCHOOL_MOVE_RE = re.compile(r"\b(?:relocat\w+|mov(?:e|es|ed|ing)|transferr?(?:s|ed|ing)?|displac\w+|clos(?:es|ed|ing|ure)|"
+                             r"shut(?:s|tered|ting)?)\b", re.I)
+_SCHOOL_WORD_RE = re.compile(r"\b(?:elementary|middle school|high school|campus(?:es)?|isd|schools?)\b", re.I)
+
+
+def same_school_move(title: str, summary: str, posted_title: str) -> bool:
+    """A post in the last two days said a school's students are moving (or their campus closing); a story that says students
+    in the same city are moved is the same news."""
+    def moving(text: str) -> bool:
+        return bool(_SCHOOL_MOVE_RE.search(text or "") and _SCHOOL_WORD_RE.search(text or "")
+                    and re.search(r"\bstudents?\b", text or "", re.I))
+    if not (moving(title) and moving(posted_title)):
+        return False
+    low, posted = (title or "").lower(), (posted_title or "").lower()
+    return any(re.search(r"\b" + re.escape(c) + r"\b", low) and re.search(r"\b" + re.escape(c) + r"\b", posted)
+               for c in _INCIDENT_CITIES)
+
+
 def same_fire(title: str, summary: str, posted_title: str) -> bool:
     """A later story about the fire a post already covered: both are fires in the same city, and most of the posted headline's
     own words (the home, the workshop, the hour) are in the new story. A death, a cause or an arrest is news (_FOLLOW_UP_RE)."""

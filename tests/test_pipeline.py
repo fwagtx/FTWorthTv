@@ -385,3 +385,27 @@ def test_a_culture_moment_without_its_picture_is_not_posted(settings, now):
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert not report.drafts
     assert any(s.id == story.id and why == "no picture of the moment that we may use" for s, why in report.skipped)
+
+
+def test_students_moved_from_one_campus_told_twice_is_the_same_news(settings, now):
+    """Dec 1, render 430: WFAA's video "Fort Worth ISD relocates students from South Hi Mount Elementary" came ten hours after
+    WFAA's "Fort Worth elementary school students face move after safety concerns force campus closure" went out."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_school_move
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Fort Worth elementary school students face move after safety concerns force campus closure"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa"] = {"at": (now - timedelta(hours=10)).isoformat(), "category": "community", "scope": "local",
+                                    "title": posted}
+    state.save()
+    settings.max_posts = 1
+    again = Story(id="wfaa2", source="WFAA", source_kind="rss", title="Fort Worth ISD relocates students from South Hi Mount Elementary",
+                  summary="South Hi Mount Elementary students are moving to a vacant campus while their school undergoes repairs.",
+                  url="https://www.wfaa.com/article/news/local/x/287-1", published=now - timedelta(hours=1),
+                  category_hint="community", always_relevant=True)
+    report = run(settings, now=now, stories=[again], publisher_name="dryrun")
+    assert not report.drafts and any(why.startswith("same news already posted: Fort Worth elementary") for _, why in report.skipped)
+    assert not same_school_move("Arlington ISD relocates students from Pope Elementary", "", posted)        # another city's school
+    assert not same_school_move("Fort Worth students move up in state rankings", "", posted)                # no school word

@@ -507,3 +507,18 @@ def test_an_airlines_picture_is_its_aircraft():
     plan = plan_subject(t, "American Airlines will transport more than 85 World War II veterans to Oahu.", "business")
     aa = [q for q, lab in provider_queries(plan, t, "business") if lab == "entity:american airlines"]
     assert aa and all(AIRCRAFT_WORDS in q[2] for q in aa)
+
+
+def test_another_countys_agency_never_takes_fort_worths_courthouse_or_police_cars():
+    """Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew the Tarrant County
+    Courthouse from the sheriff's institution fallback."""
+    from ftworthtv.images.subject import plan_subject
+    dallas = plan_subject("Dallas County Sheriff signs controversial agreement with ICE",
+                          "Sheriff Marian Brown signed the agreement with little fanfare.", "crime")
+    assert "courthouse" not in dallas.fallback_topics and "police" not in dallas.fallback_topics
+    arlington = plan_subject("Arlington police investigate shooting near park", "Arlington police said.", "crime")
+    assert "police" not in arlington.fallback_topics
+    tarrant = plan_subject("Tarrant County Sheriff signs agreement with ICE", "Sheriff Bill Waybourn signed it.", "crime")
+    assert "courthouse" in tarrant.fallback_topics
+    fw = plan_subject("Fort Worth police arrest man after chase", "Fort Worth police said.", "crime")
+    assert fw.fallback_topics == ["police"]

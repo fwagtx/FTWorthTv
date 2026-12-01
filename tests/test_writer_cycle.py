@@ -1941,3 +1941,18 @@ def test_a_guides_opening_invitation_gives_way_to_the_news():
     assert out[0].startswith("Arlington is lighting up") and not any(s.startswith("Celebrate") for s in out)
     dated = "Register by Dec. 5 at the Central Library for the toy drive. The drive serves 2,000 families."
     assert _sentences(dated)[0].startswith("Register by Dec. 5")                 # an invitation with a date and a place stays
+
+
+def test_earlier_this_month_in_text_written_last_month_is_last_month():
+    """Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE", fed at 4:36 am on Dec. 1, said
+    the sheriff "signed the agreement earlier this month" (in November)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.writer import shift_stale_month
+    tz = ZoneInfo("America/Chicago")
+    cap = "Sheriff Marian Brown signed the agreement earlier this month with little fanfare, documents published Monday show."
+    assert "signed the agreement last month with" in shift_stale_month(cap, datetime(2026, 12, 1, 7, tzinfo=tz),
+                                                                         datetime(2026, 12, 1, 4, 36, tzinfo=tz))
+    assert shift_stale_month("Earlier this month, the council voted.", datetime(2026, 12, 2, 9, tzinfo=tz),
+                             datetime(2026, 11, 30, 18, tzinfo=tz)) == "Last month, the council voted."
+    assert shift_stale_month(cap, datetime(2026, 12, 9, 7, tzinfo=tz), datetime(2026, 12, 8, 4, tzinfo=tz)) == cap   # mid-month: as written
