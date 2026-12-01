@@ -311,3 +311,14 @@ def test_a_call_to_apply_for_a_program_is_a_notice():
     assert not call_to_apply("Register now for free flu shots at Fort Worth libraries")
     assert not call_to_apply("Curbside Collection of Bagged Leaves Begins in December")
     assert not call_to_apply("TCU applies for NCAA waiver for transfer guard")
+
+
+def test_a_nonprofit_and_its_students_never_take_a_city_view():
+    """Dec 1, render 450: the Fort Worth Report's "Nonprofit gives Fort Worth college students resources, support needed for
+    studies abroad" drew the downtown skyline."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    t = "Nonprofit gives Fort Worth college students resources, support needed for studies abroad"
+    b = "Fort Worth Abroad started in 2016 and has distributed $49,000 to 34 students."
+    assert not set(topics_for(f"{t} {b}".lower(), "community", "local", title=t)) & GENERIC_CITY_TOPICS
+    assert "skyline" in topics_for("fort worth unveils new downtown holiday lights", "community", "local",
+                                   title="Fort Worth unveils new downtown holiday lights")
