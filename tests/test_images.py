@@ -528,3 +528,24 @@ def test_model_cars_and_dioramas_are_not_photographs():
     assert not_a_photo(cand("File:Lego police station diorama.jpg"))
     assert not not_a_photo(cand("File:Fort Worth Police car.jpg"))
     assert not not_a_photo(cand("File:Toys for Tots donation boxes.jpg"))            # a toy drive's toys are a picture of the drive
+
+
+def test_a_crime_beat_never_searches_the_web(settings, now, tmp_path, monkeypatch):
+    """Dec 1, renders 433 and 434: the crime beat's web search "police car lights night" found two model cars in a display
+    case, then a crowd of strangers marching at night ("Police_car_lights.jpg"), for CBS's Dallas gas station attack."""
+    import ftworthtv.images as images
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append(a) or None)
+    settings.offline = False
+    story = Story(id="gas", source="CBS News Texas", source_kind="rss",
+                  title="Brutal attack on Dallas gas station worker caught on video sparks hate crime concerns",
+                  summary="Dallas police arrested 29-year-old Roman Sanchez in connection with the attack.",
+                  url="https://www.cbsnews.com/texas/news/x/", published=now, category_hint="crime")
+    story.category = "crime"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "crime"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls == [] and asset.provider in ("card", "placeholder")

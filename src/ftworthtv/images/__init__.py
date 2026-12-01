@@ -348,6 +348,12 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     # Nov 25: the NWS "sunny, high near 54" went out with a summer skyline; a weather picture comes from the
                     # library's weather topics, checked for the season, or the post is a text card (never a web search)
                     queries, labels = [], []
+                if copy.category in ("crime", "breaking"):
+                    # Dec 1, renders 433 and 434: the crime beat's web search "police car lights night" found two model cars in
+                    # a display case, then "Police_car_lights.jpg", a crowd of strangers marching at night, for CBS's Dallas gas
+                    # station attack. A crime's picture is of the crime, the library's police beat (checked for the agency), or
+                    # a text card: never a web file of people or toys standing in.
+                    queries, labels = [], []
                 if (scope in ("texas", "national") and "fort worth" in (copy.image_query or "").lower()
                         and "fort worth" not in low_text and "tarrant" not in low_text):
                     # Nov 25: The Hollywood Reporter's Avengers/Dune box office story was drafted with the downtown Fort Worth
