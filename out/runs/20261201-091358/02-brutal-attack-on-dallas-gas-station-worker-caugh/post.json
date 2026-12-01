@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-01T15:38:58.435436+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-091358/02-brutal-attack-on-dallas-gas-station-worker-caugh/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-091358/02-brutal-attack-on-dallas-gas-station-worker-caugh/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Brutal attack on Dallas gas station worker caught on video sparks hate crime concerns",
+    "caption": "Dallas police arrested 29-year-old Roman Sanchez in connection with the attack. A North Texas Sikh community is speaking out after a 64-year-old gas station worker was violently assaulted over Thanksgiving weekend.\n\nThe attack was captured on surveillance video. Sukhjinder Singh, 64, was finishing up his Thanksgiving shift at the 7-Eleven off North Stemmons Freeway in Dallas when a man approached the door.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-sikh-community-hate-crime-investigation-brutal-attack-11-30-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "328a2eee2802057b",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Brutal attack on Dallas gas station worker caught on video sparks hate crime concerns",
+    "summary": "Dallas police arrested 29-year-old Roman Sanchez in connection with the attack. Updated on: December 1, 2026 / 8:12 AM CST / CBS Texas A North Texas Sikh community is speaking out after a 64-year-old gas station worker was violently assaulted over Thanksgiving weekend. The attack was captured on surveillance video. Sukhjinder Singh, 64, was finishing up his Thanksgiving shift at the 7-Eleven off North Stemmons Freeway in Dallas when a man approached the door. \"My uncle was going to close the store around 12, and suddenly a guy came inside, and after the first step inside, he started hitting my uncle and he punched his face,\" Kirpal Singh said. Surveillance video shows Singh fall to the ground. \"He was trying to choke him, and then we see many times him spitting on his face,\" Kirpal said. \"He started hitting him brutally for around 13 minutes.\" Singh's nephews say that's when police…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-sikh-community-hate-crime-investigation-brutal-attack-11-30-26/",
+    "published": "2026-12-01T14:12:05+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/01/907918b5-dc8c-4437-ba1b-4cf8b413d6f0/thumbnail/1024x576/f1e7e617d7aa4891087eb965922b6345/snapshot-11.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.6602
+  }
+}
