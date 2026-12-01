@@ -409,3 +409,51 @@ def test_students_moved_from_one_campus_told_twice_is_the_same_news(settings, no
     assert not report.drafts and any(why.startswith("same news already posted: Fort Worth elementary") for _, why in report.skipped)
     assert not same_school_move("Arlington ISD relocates students from Pope Elementary", "", posted)        # another city's school
     assert not same_school_move("Fort Worth students move up in state rankings", "", posted)                # no school word
+
+
+def test_a_roundup_of_posted_signings_and_a_theft_told_again_are_the_same_news(settings, now):
+    """Dec 1, render 433: WFAA's "Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley" came
+    after all three signings went out, and WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort
+    Worth middle school" thirteen hours after FOX 4's "Man arrested after stealing Keller ISD middle school student's phone"."""
+    from datetime import timedelta
+    from ftworthtv.filters import infer_category, same_theft
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["espn"] = {"at": (now - timedelta(hours=46)).isoformat(), "category": "sports", "scope": "local",
+                                    "title": "Sources: Left-hander Imanaga, Rangers agree to 3-year contract"}
+    state.data["posted"]["fox4"] = {"at": (now - timedelta(hours=13)).isoformat(), "category": "crime", "scope": "local",
+                                    "title": "Man arrested after stealing Keller ISD middle school student's phone"}
+    state.save()
+    settings.max_posts = 2
+    roundup = Story(id="wfaa1", source="WFAA Sports", source_kind="rss",
+                    title="Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley",
+                    summary="The Texas Rangers have finalized a $51 million, three-year contract with Japanese left-hander Shota Imanaga.",
+                    url="https://www.wfaa.com/article/sports/mlb/rangers/x/616-1", published=now - timedelta(minutes=20),
+                    category_hint="sports", always_relevant=True)
+    grandma = Story(id="wfaa2", source="WFAA", source_kind="rss",
+                    title="North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school",
+                    summary="Fort Worth police confirmed that one person was taken into custody after the incident near Fossil Hill Middle School.",
+                    url="https://www.wfaa.com/article/news/crime/x/287-2", published=now - timedelta(minutes=40), always_relevant=True)
+    assert infer_category(grandma) == "crime"
+    report = run(settings, now=now, stories=[roundup, grandma], publisher_name="dryrun")
+    assert not report.drafts
+    why = {s.id: r for s, r in report.skipped}
+    assert why["wfaa1"].startswith("same news already posted: Sources: Left-hander Imanaga")
+    assert why["wfaa2"].startswith("same news already posted: Man arrested after stealing")
+    # an arrest after a reported theft is news; another thing stolen somewhere else is another theft
+    assert not same_theft("Man arrested after stealing student's phone near middle school", "", "Student's phone stolen near Fort Worth middle school")
+    assert not same_theft("Arlington man's truck stolen from church parking lot", "", "Man arrested after stealing Keller ISD middle school student's phone")
+
+
+def test_grand_theft_auto_is_not_a_theft():
+    """Dec 1: 'theft' joined the crime words in headlines; a game called Grand Theft Auto stays a game."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+    gta = Story(id="g", source="The Verge", source_kind="rss", title="Grand Theft Auto VI release date confirmed: Rockstar picks May 2027",
+                summary="Rockstar confirmed the date.", url="https://www.theverge.com/x")
+    assert infer_category(gta) != "crime"
+    theft = Story(id="t", source="FOX 4", source_kind="rss", title="Catalytic converter thefts rise in Fort Worth",
+                  summary="Police say thefts are up.", url="https://www.fox4news.com/x")
+    assert infer_category(theft) == "crime"

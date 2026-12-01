@@ -514,3 +514,17 @@ def test_an_immigration_story_takes_no_web_photo(settings, now, tmp_path, monkey
     copy, writer = write_copy(story, settings, now)
     images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert calls == []
+
+
+def test_model_cars_and_dioramas_are_not_photographs():
+    """Dec 1, render 433: the beat search "police car lights" found "Model cars of police cars in Saraba Abunai Deka.JPG" (two
+    model cars in a display case under a Japanese film poster) for a Dallas gas station attack."""
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    def cand(title):
+        return PhotoCandidate(id="x", url="u", credit="c", license="cc", provider="wikimedia",
+                              source_url="https://commons.wikimedia.org/wiki/" + title.replace(" ", "_"), title=title)
+    assert not_a_photo(cand("File:Model cars of police cars in Saraba Abunai Deka.JPG"))
+    assert not_a_photo(cand("File:Diecast Dallas police cruiser.jpg"))
+    assert not_a_photo(cand("File:Lego police station diorama.jpg"))
+    assert not not_a_photo(cand("File:Fort Worth Police car.jpg"))
+    assert not not_a_photo(cand("File:Toys for Tots donation boxes.jpg"))            # a toy drive's toys are a picture of the drive

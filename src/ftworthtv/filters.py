@@ -1493,10 +1493,14 @@ def same_hire(title: str, summary: str, posted_title: str) -> bool:
 
 # Nov 29, render 368: MLB.com's "Rangers adding Imanaga to rotation (source)" and ESPN's "Sources: Left-hander Imanaga, Rangers
 # agree to 3-year contract" were drafted in one run: one free-agent signing from two outlets, the headlines sharing two words
-_SIGNING_RE = re.compile(r"\b(?:sign(?:s|ed|ing)?|re-sign(?:s|ed|ing)?|agree(?:s|d|ing)?|agreement|deal|contract|extension|"
+# Dec 1, render 433: WFAA's "Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley" came after
+# each of the three signings had gone out (Nov 29 and 30): "deals" and "finalize" report signings too
+_SIGNING_RE = re.compile(r"\b(?:sign(?:s|ed|ing)?|re-sign(?:s|ed|ing)?|agree(?:s|d|ing)?|agreement|deals?|finaliz(?:e|es|ed|ing)|"
+                         r"contract|extension|"
                          r"adding|adds|acquir(?:e|es|ed|ing)|trades? for|traded for|reunit(?:e|es|ed|ing)|brings? back|"
                          r"free agen(?:t|cy)|(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2})-year)\b", re.I)
 _SIGNING_STOP = {"sources", "source", "report", "reports", "reportedly", "breaking", "official", "officially", "left-hander",
+                 "lhp", "rhp", "ofs", "of",
                  "right-hander", "lefty", "righty", "reliever", "pitcher", "starter", "closer", "catcher", "infielder", "outfielder",
                  "shortstop", "slugger", "ace", "veteran", "star", "rotation", "bullpen", "lineup", "roster", "free", "agent",
                  "million", "year", "years", "mlb", "nfl", "nba", "nhl", "mls", "wnba", "the", "with", "for", "and"}
@@ -1775,6 +1779,34 @@ def same_school_move(title: str, summary: str, posted_title: str) -> bool:
                for c in _INCIDENT_CITIES)
 
 
+# Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school" came
+# thirteen hours after FOX 4's "Man arrested after stealing Keller ISD middle school student's phone" went out (Fossil Hill
+# Middle School is a Keller ISD campus in north Fort Worth): one theft, the family's reaction is not news of its own
+_THEFT_RE = re.compile(r"\b(?:stole|steal(?:s|ing)?|stolen|robbed|robs?|robber(?:y|ies)|(?<!grand )thefts?(?! auto)|thie(?:f|ves)|snatch(?:es|ed|ing)?|"
+                       r"carjack\w*|burglar\w*|shoplift\w*)\b", re.I)
+_STOLEN_ITEM_RE = re.compile(r"\b(?:(?:cell ?)?phones?|iphones?|cars?|trucks?|vehicles?|wallets?|purses?|bikes?|bicycles?|"
+                             r"catalytic converters?|packages?|guns?|firearms?|laptops?|cash|jewelry|trailers?|dogs?|puppies)\b", re.I)
+_THEFT_SETTING_RE = re.compile(r"\b(?:elementary|middle school|high school|campus|store|mall|gas station|church|bus stop|"
+                               r"parking lot|apartments?|park|school)\b", re.I)
+
+
+def same_theft(title: str, summary: str, posted_title: str) -> bool:
+    """A post in the last two days reported a theft; a story about the theft of the same thing at the same kind of place, with
+    no arrest, charge or death the first did not have, is the same theft."""
+    if not (_THEFT_RE.search(title or "") and _THEFT_RE.search(posted_title or "")):
+        return False
+    new_facts = {w.lower() for w in _FOLLOW_UP_RE.findall(title or "")} - {w.lower() for w in _FOLLOW_UP_RE.findall(posted_title or "")}
+    if new_facts:
+        return False
+
+    def items(text: str) -> set[str]:
+        return {re.sub(r"(?:ies|s)$", "", w.lower().replace("cell ", "").replace(" ", "")) for w in _STOLEN_ITEM_RE.findall(text or "")}
+
+    def places(text: str) -> set[str]:
+        return {w.lower() for w in _THEFT_SETTING_RE.findall(text or "")}
+    return bool(items(title) & items(posted_title)) and bool(places(title) & places(posted_title))
+
+
 def same_fire(title: str, summary: str, posted_title: str) -> bool:
     """A later story about the fire a post already covered: both are fires in the same city, and most of the posted headline's
     own words (the home, the workshop, the hour) are in the new story. A death, a cause or an arrest is news (_FOLLOW_UP_RE)."""
@@ -1921,6 +1953,9 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              r"charged in(?=.{0,60}\b(?:scam|fraud|scheme|murder|killing|death|shooting|stabbing|robbery|attack|case|theft|"
                              r"heist|assault|kidnapping|crash)\b)|"
                              r"wanted|murder|homicide|shooting|stabbing|robbery|burglar\w*|ponzi|fraud|assault|kidnapp\w*|manhunt|suspect|"
+                             # Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort
+                             # Worth middle school" was filed as community and drew the downtown skyline
+                             r"robbed|stolen|stole(?! the show)|stealing(?! the show)|(?<!grand )thefts?(?! auto)|carjack\w*|shoplift\w*|"
                              r"solicit\w* (?:a |an )?(?:minor|child|teen|\d{1,2}-year-old|sex|prostitution)|solicitation of a minor|"
                              r"set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*)\b", re.I)
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic

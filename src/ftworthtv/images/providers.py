@@ -302,7 +302,11 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
                              # that clipped wings at Reagan National
                              r"average (?:daily|monthly|annual|yearly)|wind speeds?|precipitation|rainfall|climatolog\w*|"
                              r"climate data|histogram|plot|time series|trend line|data set|dataset|"
-                             r"chart|graph|diagram|statistics|ambigram|calligraphy|typography|lettering|wordart|word art)\b", re.I)
+                             r"chart|graph|diagram|statistics|ambigram|calligraphy|typography|lettering|wordart|word art|"
+                             # Dec 1, render 433: "police car lights" found "Model cars of police cars in Saraba Abunai Deka.JPG" (two
+                             # model cars in a display case under a Japanese film poster) for a Dallas gas station attack
+                             r"model cars?|scale models?|die-?cast|miniature (?:cars?|models?|figures?|trains?)|toy cars?|tomica|"
+                             r"hot wheels|matchbox cars?|lego|dioramas?|plastic models?|figurines?|action figures?|model kits?)\b", re.I)
 # Nov 22, render 128: "Medicare" found DonkeyHotey's "Dr. Oz Is In Charge of Your Medicare and Medicaid. You Better Watch
 # Out!", a caricature captioned "Medicare for All Sucks, Go Trumpcare!", for a Medicare counseling story
 _OPINION_TITLE_RE = re.compile(r"[!?]|\byou better\b|\byour\b.{0,40}\b(?:watch out|beware)\b", re.I)
