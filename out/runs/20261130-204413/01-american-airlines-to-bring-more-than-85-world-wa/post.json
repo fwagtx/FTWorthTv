@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-204413/01-american-airlines-to-bring-more-than-85-world-wa/post.jpg",
+    "credit": "Photo: Created or scanned by Xavier2000 (CC BY-SA 3.0) via Wikimedia",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=123500",
+    "photo_id": "openverse-fdfe832d-7358-4884-b56e-0e13e61bf5f1",
+    "subject": "entity:american airlines"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261130-204413/01-american-airlines-to-bring-more-than-85-world-wa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "American Airlines to bring more than 85 World War II veterans to Hawaii for 85th anniversary",
+    "caption": "The charter flight will bring together members of the Greatest Generation whose service helped shape history.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/culture/american-airlines-to-bring-more-than-85-world-war-ii-veterans-to-hawaii-for-85th-anniversary-of-the-attack-on-pearl-harbor/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9e1d47492d8cf6a1",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "American Airlines to bring more than 85 World War II veterans to Hawaii for 85th anniversary of the attack on Pearl Harbor",
+    "summary": "FORT WORTH, Texas — In recognition of the 85th anniversary of the attack on Pearl Harbor, next week American Airlines will transport more than 85 World W. FORT WORTH, Texas — In recognition of the 85th anniversary of the attack on Pearl Harbor, next week American Airlines will transport more than 85 World War II veterans, Rosie the Riveters and their guests to Oahu, Hawaii, for a week of remembrance, reflection and tribute. The charter flight will bring together members of the Greatest Generation whose service helped shape history. Among those traveling are veterans who fought in Europe and across the Pacific, paratroopers, sailors, merchant mariners and aviators, as well as several Rosie the Riveters who supported the war effort on the home front. The journey will also include several Recipients of the Medal of Honor, the nation’s highest award for valor in action. Following a proper…",
+    "url": "https://fortworthbusiness.com/culture/american-airlines-to-bring-more-than-85-world-war-ii-veterans-to-hawaii-for-85th-anniversary-of-the-attack-on-pearl-harbor/",
+    "published": "2026-12-01T01:13:07+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 1,
+    "score": 0.3776
+  }
+}
