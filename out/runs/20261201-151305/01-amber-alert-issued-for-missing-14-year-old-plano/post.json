@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-151305/01-amber-alert-issued-for-missing-14-year-old-plano/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-151305/01-amber-alert-issued-for-missing-14-year-old-plano/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "AMBER Alert issued for missing 14-year-old Plano girl with autoimmune condition",
+    "caption": "Police say Monita Pasham has an autoimmune condition that can cause confusion. Plano Police said they were looking for Monita Pasham Monday night, last seen at about 10 p.m. near Silver Creek Drive in the Lakeside on Preston neighborhood.\n\nPasham was last seen wearing a long-sleeved, green-and-white striped sweater, light gray pants and white or beige slippers. She is about 5 feet, 6 inches tall, weighs about 150 pounds and has black hair and brown eyes.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/amber-alert-missing-14-year-old-plano-girl/4112684/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b4fbefb42e1e5f27",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "AMBER Alert issued for missing 14-year-old Plano girl with autoimmune condition",
+    "summary": "Police say Monita Pasham has an autoimmune condition that can cause confusion. If you see her or have info, call 911 and reference 26-240517. An AMBER Alert has been issued for a missing 14-year-old Plano girl with an autoimmune condition that can cause confusion. Plano Police said they were looking for Monita Pasham Monday night, last seen at about 10 p.m. near Silver Creek Drive in the Lakeside on Preston neighborhood. Pasham was last seen wearing a long-sleeved, green-and-white striped sweater, light gray pants and white or beige slippers. She is about 5 feet, 6 inches tall, weighs about 150 pounds and has black hair and brown eyes. Police said Pasham has a diagnosed autoimmune condition that causes brain inflammation and can lead to confusion. Her parents told police she would not intentionally run away or harm herself. The Plano Police Department considers Pasham an endangered…",
+    "url": "https://www.nbcdfw.com/news/local/amber-alert-missing-14-year-old-plano-girl/4112684/",
+    "published": "2026-12-01T14:49:03-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/amber-alert-mp.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.36
+  }
+}
