@@ -553,5 +553,44 @@
    "Billboard"
   ],
   "lesson": "Nov 30 (render 399): IGN's GTA 6 soundtrack chart story searched 'Album' (from the body's 'GTA 6: The Album') and found mistletoe, Viscum album; a record's words (album, soundtrack, chart, Billboard) are never a picture subject"
+ },
+ {
+  "title": "The Stockyards in December is a whole vibe",
+  "body": "Christmas in the Stockyards",
+  "category": "culture",
+  "mode": "entity",
+  "topics": [
+   "stockyards"
+  ],
+  "library_topics": [
+   "stockyards"
+  ],
+  "month": 12,
+  "not_photos": [
+   "assets/photos/stockyards/fort-worth-stock-yards-entrance-wiki-1-of-1-jpg.jpg"
+  ],
+  "lesson": "Dec 1 (render 429): the culture calendar's Christmas-in-the-Stockyards post drew the Stock Yards arch under June-green trees; the arch is tagged summer and a moment with photo words takes a picture that names them, or none"
+ },
+ {
+  "title": "Dallas County Sheriff signs controversial agreement with ICE",
+  "body": "Sheriff Marian Brown signed the agreement last month with little fanfare, documents published Monday by Federal Immigration and Customs Enforcement show.",
+  "category": "crime",
+  "mode": "search",
+  "not_fallback": [
+   "courthouse",
+   "police"
+  ],
+  "lesson": "Dec 1 (renders 430, 431): another county's sheriff drew the Tarrant County Courthouse, then a web photo of deputies at a traffic stop beside a man; another agency never takes Fort Worth's courthouse or police cars, and an immigration story takes no web photo"
+ },
+ {
+  "title": "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need",
+  "body": "Averly Rose Johnson, a student at FWISD's Paschal High School, was named to Junior Achievement of the Chisholm Trail's 18 Under 18 list.",
+  "category": "community",
+  "mode": "beat",
+  "not_fallback": [
+   "school-bus",
+   "schools"
+  ],
+  "lesson": "Dec 1 (render 431): a teen's shoe drive drew an Army post's school buses from the district's fallback; an organization that names who a person is ('Fort Worth ISD teen') is not the photo subject"
  }
 ]
