@@ -107,6 +107,13 @@ def names_tarrant(title: str) -> bool:
     return any(p in text for p in PLACE_WORDS if p not in REGIONAL_WORDS)
 
 
+# Dec 1, render 452: CBS Texas's "Arlington's Airways Hamburgers leaves lasting impression on loyal customers" (a family-owned
+# burger restaurant's profile) was drafted as a link post: a video goes out only as news, and a business profile is a feature
+_BUSINESS_PROFILE_RE = re.compile(r"\b(?:loyal (?:customers|following|fans|patrons)|hidden gem|fan[- ]favou?rite|lasting impression|"
+                                  r"must[- ]try|serving up|mouth-?watering|foodies?|best (?:burgers?|tacos|bbq|barbecue|pizza|"
+                                  r"brunch|donuts?|coffee)|where to (?:eat|get|find))\b", re.I)
+
+
 def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: str = "") -> bool:
     """The per-channel caution: a station's video must name the place in its own title; a team's video must be a result,
     highlights or a move; hours-long recordings and filler never qualify."""
@@ -114,6 +121,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
     skip = list((global_cfg or {}).get("skip_in_title", []) or []) + list(cfg.get("skip_in_title", []) or [])
     if any(s in low for s in SKIP_TITLE) or any(str(s).lower() in low for s in skip):
         return False
+    if _BUSINESS_PROFILE_RE.search(low):
+        return False                    # a business profile is a feature, and a video only goes out as news
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):

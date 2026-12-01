@@ -4314,6 +4314,11 @@
       "at": "2026-11-22T04:58:17.921718+00:00",
       "reason": "a cold front due Saturday night is stale by Sunday morning, and the morning forecast post covers the cooler weather"
     },
+    "a32b4f07c7c797bb": {
+      "at": "2026-12-01T23:44:20.729373+00:00",
+      "reason": "a restaurant profile (business feature) as a YouTube link, not news; the day's last slot is kept for an original post",
+      "title": "Arlington's Airways Hamburgers leaves lasting impression on loyal customers"
+    },
     "a3a82fefa869e67a": {
       "at": "2026-11-22T17:14:19.269107+00:00",
       "reason": "the photo was a sunrise over a mosque for the Hunger Games box office; the word 'Sunrise' came from the film's title (rule added)"
@@ -4706,11 +4711,6 @@
   },
   "total_posts": 235,
   "tried": {
-    "005ff5f3bdefdede": {
-      "at": "2026-11-30T23:44:19.897399+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Great Women of Texas Spotlight: Savor Culinary Services and Chef Deb Coaching"
-    },
     "00f21a168bfeeeae": {
       "at": "2026-12-01T22:15:14.642592+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4880,11 +4880,6 @@
       "at": "2026-12-01T20:45:10.755012+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "ESPN Execs Stiff-Arm Questions About Joe Buck And Troy Aikman At Disney Super Bowl Briefing"
-    },
-    "bc4e6e4666750274": {
-      "at": "2026-11-30T23:44:19.897397+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Love, Loss, and Living It Up With the Winter Texans"
     },
     "c47d7e4a7c2f4674": {
       "at": "2026-12-01T21:15:28.323315+00:00",

@@ -216,3 +216,14 @@ def test_the_zoos_own_channel_is_news_only_when_an_animal_is_the_news():
     assert not wanted_title(zoo, "Zoo Lights tickets on sale now")
     assert wanted_title(zoo, "Fort Worth Zoo welcomes baby giraffe")
     assert wanted_title(zoo, "Meet the zoo's newest elephant calf")
+
+
+def test_a_business_profile_video_is_a_feature_not_news():
+    """Dec 1, render 452: CBS Texas's "Arlington's Airways Hamburgers leaves lasting impression on loyal customers" (a burger
+    restaurant's profile) was drafted as a link post."""
+    from ftworthtv.sources.youtube import wanted_title
+    cfg = {"title_must_name_place": True}
+    assert not wanted_title(cfg, "Arlington's Airways Hamburgers leaves lasting impression on loyal customers")
+    assert not wanted_title(cfg, "Fort Worth's hidden gem: a taqueria on the Northside")
+    assert wanted_title(cfg, "Fort Worth's Optimist Club offers real Christmas trees for the season")
+    assert wanted_title(cfg, "Fire destroys Arlington restaurant overnight")
