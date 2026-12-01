@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-164251/01-nonprofit-gives-fort-worth-college-students-reso/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-164251/01-nonprofit-gives-fort-worth-college-students-reso/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Nonprofit gives Fort Worth college students resources, support needed for studies abroad",
+    "caption": "Fort Worth Abroad started in 2016 and has distributed $49,000 to 34 students. Devin Stevenson and Abigail Madrid hail from east Fort Worth.\n\nBoth decided to attend Texas Christian University to pursue business studies. And both got the opportunity to study abroad in two different countries that neither had imagined ever visiting.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/01/nonprofit-gives-fort-worth-college-students-resources-support-needed-for-studies-abroad/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ac87df799861fdf2",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Nonprofit gives Fort Worth college students resources, support needed for studies abroad",
+    "summary": "Fort Worth Abroad started in 2016 and has distributed $49,000 to 34 students. Devin Stevenson and Abigail Madrid hail from east Fort Worth. Both decided to attend Texas Christian University to pursue business studies. And both got the opportunity to study abroad in two different countries that neither had imagined ever visiting. The two Cowtown natives got that opportunity in part because of Fort Worth Abroad . The nonprofit is currently celebrating its 10th year providing local students with scholarships to experience another culture during their collegiate careers. The goal of the organization is to give Fort Worth students the tools to bring fresh perspectives to the Tarrant County area. “When I started thinking about it, it’s a really good return on investment,” said co-founder Bill Jacobs. “Our theory is that people from Fort Worth come back to Fort Worth. So let’s invest in their…",
+    "url": "https://fortworthreport.org/2026/12/01/nonprofit-gives-fort-worth-college-students-resources-support-needed-for-studies-abroad/",
+    "published": "2026-12-01T22:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/Diptych-6-300x200.jpg",
+    "image_credit": "Photo: Courtesy / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Abigail Madrid, left, and Devin Stevenson both traveled to Europe for study abroad programs. (Courtesy | Abigail Madrid/Devin Stevenson) Credit: Courtesy | Abigail Madrid/Devin Stevenson",
+      "page_credit": "Courtesy"
+    },
+    "category": "community",
+    "relevance": 5,
+    "score": 1.5409
+  }
+}
