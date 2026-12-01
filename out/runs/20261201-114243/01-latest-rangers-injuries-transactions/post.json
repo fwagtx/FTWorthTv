@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-114243/01-latest-rangers-injuries-transactions/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-114243/01-latest-rangers-injuries-transactions/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Latest Rangers injuries & transactions",
+    "caption": "This page will be updated throughout the offseason to reflect the team’s latest transactions and any injury updates. 3B Josh Jung Injury: Right hand fracture Expected return: 2027 Status: Hit by a pitch in the first inning of Sept. 25 game, and exited after running the bases.\n\nX-rays revealed the extent of injury. (Last updated: September 27) More >> RHP Jack Leiter Injury: Right ankle arthroscopic surgery, biceps soreness Expected return: 2027 Status: Threw a live batting practice session ahead of Game 162.",
+    "first_comment": "Source: Texas Rangers (MLB.com) https://www.mlb.com/rangers/news/rangers-injuries-and-roster-moves\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "987557eb8f714f4a",
+    "source": "Texas Rangers (MLB.com)",
+    "source_kind": "rss",
+    "title": "Latest Rangers injuries & transactions",
+    "summary": "This page will be updated throughout the offseason to reflect the team’s latest transactions and any injury updates. This page will be updated throughout the offseason to reflect the team’s latest transactions and any injury updates. 3B Josh Jung Injury: Right hand fracture Expected return: 2027 Status : Hit by a pitch in the first inning of Sept. 25 game, and exited after running the bases. X-rays revealed the extent of injury. (Last updated: September 27) More >> RHP Jack Leiter Injury: Right ankle arthroscopic surgery, biceps soreness Expected return: 2027 Status: Threw a live batting practice session ahead of Game 162. Will go through his normal offseason progression and be fully healthy for 2027. (Last updated: Sept. 27) RHP Carter Baumler Injury: Right intercostal strain Expected return : 2027 Status : Began a rehab assignment with Triple-A Round Rock. The Rangers still want to…",
+    "url": "https://www.mlb.com/rangers/news/rangers-injuries-and-roster-moves",
+    "published": "2026-12-01T03:14:00+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: Texas Rangers (MLB.com)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "Rangers News",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.204
+  }
+}

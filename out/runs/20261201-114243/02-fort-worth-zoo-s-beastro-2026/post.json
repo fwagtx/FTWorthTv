@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=wkrCAHLXxtY",
+  "scheduled_at": "2026-12-01T18:07:43.601380+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Fort Worth Zoo's Beastro 2026 🎺",
+    "caption": "WATCH: Fort Worth Zoo's Beastro 2026\n\nThe Fort Worth Zoo's premier dining and live music event featuring some of the city's finest restaurants and musicians.\n\nVideo: Fort Worth Zoo on YouTube",
+    "first_comment": "Source: Fort Worth Zoo on YouTube https://www.youtube.com/watch?v=wkrCAHLXxtY\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "46e5f2b51257e53a",
+    "source": "Fort Worth Zoo",
+    "source_kind": "video",
+    "title": "Fort Worth Zoo's Beastro 2026 🎺",
+    "summary": "The Fort Worth Zoo's premier dining and live music event featuring some of the city's finest restaurants and musicians.",
+    "url": "https://www.youtube.com/watch?v=wkrCAHLXxtY",
+    "published": "2026-12-01T17:25:19+00:00",
+    "category_hint": "culture",
+    "image_url": "https://i4.ytimg.com/vi/wkrCAHLXxtY/hqdefault.jpg",
+    "image_credit": "Video: Fort Worth Zoo",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "wkrCAHLXxtY",
+      "channel": "Fort Worth Zoo",
+      "handle": "@FortWorthZoo",
+      "views": 1,
+      "feed_title": "Fort Worth Zoo",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 4,
+    "score": 0.9646
+  }
+}
