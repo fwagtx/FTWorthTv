@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 5
+    "2026-12-01": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -142,6 +142,7 @@
       "weather": 1
     },
     "2026-12-01": {
+      "crime": 1,
       "politics": 1,
       "sports": 2,
       "weather": 2
@@ -220,7 +221,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -287,7 +288,7 @@
       "texas": 3
     },
     "2026-12-01": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 1,
       "texas": 1
     }
@@ -373,11 +374,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas gas station worker assaulted on Thanksgiving night; suspect charged with aggravated assault"
     },
-    "67f6241b17060787": {
-      "at": "2026-11-29T15:15:57.170240+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Chilly, windy Sunday in store for North Texas"
-    },
     "7310545fba7a2f59": {
       "at": "2026-12-01T03:43:22.100339+00:00",
       "reason": "daily cap for sports reached",
@@ -387,11 +383,6 @@
       "at": "2026-11-29T16:45:12.369213+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say"
-    },
-    "768235ba0a792537": {
-      "at": "2026-11-29T14:44:41.079903+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Teenage boy found shot, killed in Arlington"
     },
     "8a282fc4927f3af7": {
       "at": "2026-11-30T04:13:04.712300+00:00",
@@ -453,11 +444,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Narcotics Unit officer arrested on drug possession charge in Parker County"
     },
-    "b75649577543b7d8": {
-      "at": "2026-11-29T15:15:57.170205+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "DFW Weather: Blustery winds push through North Texas"
-    },
     "ce4a16792892ca83": {
       "at": "2026-11-29T16:45:12.369219+00:00",
       "reason": "daily cap for crime reached",
@@ -497,15 +483,10 @@
       "at": "2026-11-30T04:43:19.748371+00:00",
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Looking back at warm, dry fall; 7 day forecast"
-    },
-    "f2a09f27499c19f0": {
-      "at": "2026-11-29T15:15:57.170209+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Windy and chilly Sunday for North Texas"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T08:15:00-06:00",
+  "last_post_at": "2026-12-01T09:22:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -999,6 +980,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Texas House District 93 winner remains unknown amid eligibility dispute",
       "url": "https://www.fox4news.com/news/texas-house-district-93-winner-remains-unknown-amid-eligibility-dispute"
+    },
+    "328a2eee2802057b": {
+      "at": "2026-12-01T09:22:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449580885",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2858088518990185089",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Brutal attack on Dallas gas station worker caught on video sparks hate crime concerns",
+      "url": "https://www.cbsnews.com/texas/news/dallas-sikh-community-hate-crime-investigation-brutal-attack-11-30-26/"
     },
     "3307c59443181c18": {
       "at": "2026-11-23T07:12:00-06:00",
@@ -4461,7 +4455,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 221,
+  "total_posts": 222,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4503,6 +4497,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Houston-area family attraction closing its doors for good today after 34 years"
     },
+    "507d9d2050f02854": {
+      "at": "2026-12-01T15:18:16.371997+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play"
+    },
     "527b81a0ba3a2ca5": {
       "at": "2026-12-01T02:45:49.527737+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4538,6 +4537,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "TV Ratings: Delayed Macy’s Thanksgiving Parade Still Draws Big Audience"
     },
+    "8c38ae359ba013ee": {
+      "at": "2026-12-01T15:18:16.372028+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Lainey Wilson to Headline ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’"
+    },
     "92bb8ca6c1df3d89": {
       "at": "2026-12-01T00:45:00.551101+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4569,7 +4573,7 @@
       "title": "Deadline pushed; 7,000 wreaths still needed to honor veterans buried in DFW"
     },
     "b01b5b78e2d557cd": {
-      "at": "2026-12-01T12:48:20.160048+00:00",
+      "at": "2026-12-01T15:18:16.372022+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Rethinking Drug Delivery: How Nspire Medical Technologies Is Simplifying Self-Injection"
     },

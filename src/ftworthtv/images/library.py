@@ -340,6 +340,8 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 r"moms?|dads?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|founded|creates?|created|"
                                 r"launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|collected|donates?|donated)\b",
                                 re.I)
+_HARM_RE = re.compile(r"\b(?:domestic violence|family violence|dating violence|intimate partner|child abuse|elder abuse|abuse[ds]?|"
+                      r"abusive|human trafficking|sex trafficking|trafficking|suicides?|overdoses?|self-harm|sexual assault)\b", re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
                                   r"community centers?|senior centers?|fire stations?|aquatic centers?|(?:swimming )?pools?|"
                                   r"clinics?|nature center|botanic(?:al)? garden|"
@@ -411,6 +413,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _PERSON_PROFILE_RE.search(title):
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
+    if title and _HARM_RE.search(title):
+        # Dec 1, render 435: the City of Fort Worth's "Love shouldn't hurt: Help stop family violence" drew the downtown
+        # skyline: a story about violence or abuse at home takes the agency's own picture or none, never a city view
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _FACILITY_SUBJECT_RE.search(title):
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture

@@ -247,3 +247,23 @@ def test_unt_health_is_not_the_denton_campus_and_a_pantry_is_not_the_skyline():
     got = set(topics_for(t.lower() + " students across the fort worth campus", "community", "local", title=t))
     assert not got & ({"unt", "school-bus", "schools"} | GENERIC_CITY_TOPICS)
     assert "unt" in topics_for("unt mean green beat rice", "sports", "dfw", title="UNT Mean Green beat Rice")
+
+
+def test_a_story_about_violence_at_home_never_takes_a_city_view(settings, now):
+    """Dec 1, render 435: the City of Fort Worth's "Love shouldn't hurt: Help stop family violence" drew the downtown skyline."""
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import Story
+    t = "Love shouldn’t hurt: Help stop family violence"
+    b = ("The holidays are often seen as a time of joy and celebration. But for people living with domestic violence, the "
+         "season can bring an increased risk of danger rather than comfort.")
+    assert topics_for(f"{t} {b}".lower(), "community", "local", title=t) == []
+    assert "skyline" in topics_for("fort worth unveils new downtown holiday lights", "community", "local",
+                                   title="Fort Worth unveils new downtown holiday lights")
+    psa = Story(id="cfw", source="City of Fort Worth", source_kind="rss", title=t, summary=b,
+                url="https://www.fortworthtexas.gov/news/2026/12/Love-shouldnt-hurt-Help-stop-family-violence", published=now,
+                category_hint="community", always_relevant=True)
+    from ftworthtv.pipeline import run
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[psa], publisher_name="dryrun")
+    assert not report.drafts
+    assert dict((s.id, r) for s, r in report.skipped).get("cfw") == "no picture of the subject that we may use"
