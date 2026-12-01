@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=KGP_mi3fsjY",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Arlington's Airways Hamburgers leaves lasting impression on loyal customers",
+    "caption": "WATCH: Arlington's Airways Hamburgers leaves lasting impression on loyal customers\n\nAirways Hamburgers, a family-owned restaurant near AT&T Stadium in Arlington, has earned a loyal following for its burgers and aviation-themed decor.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=KGP_mi3fsjY\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "a32b4f07c7c797bb",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Arlington's Airways Hamburgers leaves lasting impression on loyal customers",
+    "summary": "Airways Hamburgers, a family-owned restaurant near AT&T Stadium in Arlington, has earned a loyal following for its burgers and aviation-themed decor.",
+    "url": "https://www.youtube.com/watch?v=KGP_mi3fsjY",
+    "published": "2026-12-01T23:36:30+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/KGP_mi3fsjY/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "KGP_mi3fsjY",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 7,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 3,
+    "score": 0.948
+  }
+}
