@@ -243,8 +243,31 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 # result itself ("tops box office with $150 million opening", "breaks box office record") is the moment
                                 r"^\W*box office:|\bbox office\b.{0,80}[-–—]\s*update\b|\$[\d.]+\s?[mb]\+|"
                                 r"\b(?:\d|five|four|three)-day\b.{0,60}\bbox office\b|\bbox office\b.{0,60}\b(?:\d|five|four|three)-day\b|"
-                                r"\bthanksgiving (?:stretch|frame|corridor)\b",
+                                r"\bthanksgiving (?:stretch|frame|corridor)\b|"
+                                # Dec 1, render 438: The Hollywood Reporter's "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming
+                                # Platforms Keep Bundling" passed as a moment on "Disney+" (two trades carried it): a streaming service's
+                                # bundles, add-ons, prices and app changes are the trades' business beat
+                                r"\b(?:disney\+|netflix|hulu|hbo max|peacock|paramount\+|prime video|apple tv\+|starz|espn\+|youtube tv|"
+                                # (a price hike stays a moment: it is what every subscriber pays, Nov 23)
+                                r"fubo|sling tv)\W.{0,60}\b(?:adds?|bundl\w*|add-ons?|integrat\w*|merg\w*|"
+                                r"app (?:update|expansion|redesign)|live tv)\b|"
+                                r"\bstreaming (?:platforms?|services?) (?:keep )?bundl\w*\b",
                                 re.I)
+
+
+# Dec 1, render 438: the City of Arlington's "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene" (its Spanish
+# version of the tree-recycling notice) was drafted with a Spanish caption: the page posts in English, and the city's
+# English notice is the post. A headline with three or more Spanish function words and no English ones is Spanish;
+# "Día de los Muertos celebration returns to Fort Worth" is English.
+_ES_WORDS = {"de", "del", "la", "las", "el", "los", "en", "para", "con", "por", "una", "un", "y", "que", "se", "al", "su", "sus",
+             "es", "son", "como", "más", "sobre", "hasta", "desde"}
+_EN_WORDS = {"the", "and", "of", "to", "in", "for", "with", "at", "on", "from", "is", "are", "a", "an", "after", "as", "by",
+             "this", "will", "its", "his", "her", "their", "new", "how", "what"}
+
+
+def spanish_title(title: str) -> bool:
+    words = re.findall(r"[a-záéíóúñü]+", (title or "").lower())
+    return sum(w in _ES_WORDS for w in words) >= 3 and not any(w in _EN_WORDS for w in words)
 
 
 def industry_trade(title: str, url: str = "") -> bool:
@@ -2155,6 +2178,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if shopping_guide(story.title, story.url):
             dropped.append((story, "shopping guide, not news"))
+            continue
+        if spanish_title(story.title):
+            dropped.append((story, "a Spanish-language notice: the page posts in English"))
             continue
         if story.source_kind == "rss" and station_video_page(story.url):
             dropped.append((story, "a station's video page: a clip the page cannot show"))

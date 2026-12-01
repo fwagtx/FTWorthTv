@@ -363,3 +363,21 @@ def test_one_easter_egg_is_a_fan_feature_too():
     assert national_feature("‘Avengers: Doomsday’ Appears to Have an MF DOOM Easter Egg")
     assert national_feature("The new Star Wars trailer appears to tease a Rise of Skywalker villain")
     assert not national_feature("‘Avengers: Doomsday’ breaks opening-day box office record")
+
+
+def test_a_streaming_services_bundle_is_trade_news_and_a_spanish_notice_is_not_our_post(settings, now):
+    """Dec 1, render 438: The Hollywood Reporter's "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep
+    Bundling" passed as a national moment on "Disney+", and the City of Arlington's Spanish "Reciclaje de Árboles de Navidad en
+    Arlington del 26 Dic al 14 Ene" was drafted with a Spanish caption."""
+    from ftworthtv.filters import industry_trade, spanish_title
+    assert industry_trade("Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep Bundling")
+    assert not industry_trade("Netflix raises prices again for US subscribers")      # what every subscriber pays stays a moment
+    assert not industry_trade("'Stranger Things' series finale breaks Netflix record")
+    assert not industry_trade("Max Verstappen wins Abu Dhabi Grand Prix")
+    assert spanish_title("Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene")
+    assert not spanish_title("Día de los Muertos celebration returns to Fort Worth")
+    assert not spanish_title("Los Angeles Lakers beat Dallas Mavericks")
+    state = State(settings.state_path)
+    notice = _s(7, "City of Arlington", "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene", now=now)
+    kept, dropped = filter_stories([notice], settings, state, now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["n7"] == "a Spanish-language notice: the page posts in English"

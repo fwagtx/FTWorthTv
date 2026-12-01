@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 7
+    "2026-12-01": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -143,7 +143,7 @@
     },
     "2026-12-01": {
       "crime": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 2,
       "weather": 2
     }
@@ -221,7 +221,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -290,7 +290,7 @@
     "2026-12-01": {
       "dfw": 5,
       "local": 1,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -359,6 +359,11 @@
       "reason": "daily cap for sports reached",
       "title": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football"
     },
+    "45a8882bdbfa635f": {
+      "at": "2026-12-01T16:46:24.345060+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Two Dallas police officers on leave after misdemeanor indictments"
+    },
     "476f663115f38cac": {
       "at": "2026-11-30T19:15:23.853901+00:00",
       "reason": "daily cap for crime reached",
@@ -383,11 +388,6 @@
       "at": "2026-12-01T03:43:22.100339+00:00",
       "reason": "daily cap for sports reached",
       "title": "Haloti Ngata dies at 42: Former Ravens star DT won Super Bowl XLVII with Baltimore"
-    },
-    "75ad0d1de191f8f9": {
-      "at": "2026-11-29T16:45:12.369213+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say"
     },
     "8a282fc4927f3af7": {
       "at": "2026-11-30T04:13:04.712300+00:00",
@@ -444,16 +444,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
     },
-    "b36f74a1ac98cf92": {
-      "at": "2026-11-29T16:45:12.369217+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth Narcotics Unit officer arrested on drug possession charge in Parker County"
-    },
-    "ce4a16792892ca83": {
-      "at": "2026-11-29T16:45:12.369219+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
-    },
     "d51c3ee5084b06b5": {
       "at": "2026-12-01T16:15:47.896288+00:00",
       "reason": "daily cap for crime reached",
@@ -496,7 +486,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T09:50:00-06:00",
+  "last_post_at": "2026-12-01T10:49:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1686,6 +1676,19 @@
       "source": "WFAA",
       "title": "Gas prices drop ahead of Thanksgiving, but fewer Texans are hitting the road",
       "url": "https://www.wfaa.com/article/news/local/gas-prices-drop-ahead-thanksgiving-but-fewer-texans-hitting-road/287-73e4ba73-c378-4a44-9752-a0245ca51306"
+    },
+    "72dd8a17ecd6165d": {
+      "at": "2026-12-01T10:49:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "449717522",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4437189361155683149",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Recount begins in Collin County race separated by just 7 votes",
+      "url": "https://www.cbsnews.com/texas/news/colling-county-texas-house-race-recount-12-1-2026/"
     },
     "73da3c13ef537eaf": {
       "at": "2026-11-26T06:43:00-06:00",
@@ -3959,6 +3962,16 @@
       "reason": "a WWE match-card listing for an event in Houston, not Fort Worth news; caption leaned on column rhetoric (now a digest_title rule)",
       "title": "WWE Survivor Series 2026 card: Complete list of matches and participants for WarGames in Houston"
     },
+    "87195d5bd1e39005": {
+      "at": "2026-12-01T16:46:24.344056+00:00",
+      "reason": "not Fort Worth or regional news: a streaming service's bundle update (industry trade), with a generic TV remote",
+      "title": "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep Bundling"
+    },
+    "878bac06c65c6e48": {
+      "at": "2026-12-01T16:46:24.344076+00:00",
+      "reason": "the City of Arlington's Spanish version of its tree-recycling notice (Dec 26 - Jan 14); the page posts in English",
+      "title": "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene"
+    },
     "8a82bbb255d3a09e": {
       "at": "2026-11-30T12:17:53.126475+00:00",
       "reason": "photo: a hockey-player sculpture in Windsor, Ontario found under 'Made' (the series label 'Made in Tarrant'); now a series_label rule",
@@ -4483,7 +4496,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 223,
+  "total_posts": 224,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4509,6 +4522,11 @@
       "at": "2026-12-01T15:44:32.785714+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
+    },
+    "17dc23378b5622df": {
+      "at": "2026-12-01T16:46:24.346185+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Flying out of DFW could get more expensive. Here's what travelers should know about 2027 trends"
     },
     "1f00bb5a16b7cb72": {
       "at": "2026-12-01T16:15:47.897251+00:00",
@@ -4610,6 +4628,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
     },
+    "a32ba39f1b57aa54": {
+      "at": "2026-12-01T16:46:24.346181+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
+    },
     "aa329a1a2c1b8285": {
       "at": "2026-12-01T01:46:11.023171+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4660,6 +4683,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Macy’s Thanksgiving Parade Hits 21.5 Million Viewers After NYC Weather Delay"
     },
+    "f46cb452620cd27c": {
+      "at": "2026-12-01T16:46:24.346163+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "LIVE: Rangers discuss new additions to squad"
+    },
     "fa2696c46b5d2f47": {
       "at": "2026-12-01T01:46:11.023175+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4703,7 +4731,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-2026-05-26-texas-state-capitol-06-jpg"
   ],
   "version": 1
 }
