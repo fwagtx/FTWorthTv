@@ -396,3 +396,13 @@ def test_a_seasons_ranked_disappointments_are_a_column(settings, now):
     assert first_person_voice("Unfortunately, we aren't talking about any of those today.")
     assert first_person_voice("Instead, we're going to take a look at the teams who fell short of expectations.")
     assert not first_person_voice("Police said they are looking at surveillance video.")
+
+
+def test_another_regions_county_in_a_station_url_is_its_local_story():
+    """Dec 1, render 442: KVUE's "Wimberley residents voice concerns over proposed Aqua Texas wastewater expansion plan"
+    (kvue.com/article/news/local/hays-county/...) passed as Texas business with a Wimberley house photo."""
+    from ftworthtv.filters import other_metro_url
+    assert other_metro_url("https://www.kvue.com/article/news/local/hays-county/wimberley-aqua-texas-wastewater-expansion-plan/269-1")
+    assert other_metro_url("https://www.khou.com/article/news/local/harris-county/x/285-1")
+    assert not other_metro_url("https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-students/287-1")
+    assert not other_metro_url("https://www.wfaa.com/article/news/local/collin-county/recount/287-2")

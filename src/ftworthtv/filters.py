@@ -80,6 +80,10 @@ OTHER_METROS = ("austin", "san antonio", "houston", "el paso", "waco", "lubbock"
 _ROUNDUP_RE = re.compile(r"\b(weekend|things to do|this week|events this|what's happening|what to do)\b", re.I)
 
 
+DFW_COUNTIES = {"tarrant", "dallas", "denton", "collin", "johnson", "parker", "wise", "ellis", "kaufman", "rockwall", "hood",
+                "somervell", "hunt", "erath", "palo-pinto", "navarro", "cooke", "grayson", "jack"}
+
+
 OTHER_REGIONS = ("south central texas", "central texas", "hill country", "coastal bend", "rio grande valley", "east texas", "west texas",
                  "south texas", "southeast texas", "panhandle", "gulf coast", "big bend", "permian basin", "brazos valley", "deep east texas",
                  "golden triangle", "concho valley", "the valley")
@@ -1051,6 +1055,12 @@ def other_metro_url(url: str) -> bool:
     sports, the one beat the other-metro headline check leaves alone."""
     low = (url or "").lower()
     if any(f"/local/{m.replace(' ', '-')}/" in low for m in OTHER_METROS):
+        return True
+    # Dec 1, render 442: KVUE's "Wimberley residents voice concerns over proposed Aqua Texas wastewater expansion plan"
+    # (kvue.com/article/news/local/hays-county/...) passed as Texas business: a station files its own metro's stories
+    # by county too, and a county outside the Metroplex is another region's local news
+    m = re.search(r"/local/([a-z-]+)-county/", low)
+    if m and m.group(1) not in DFW_COUNTIES:
         return True
     # Nov 27, render 304: KXAN's "State Theatre to host free Texas vs. Texas A&M rivalry watch party" (kxan.com/things-to-do/):
     # another metro station's things-to-do section lists that city's events
