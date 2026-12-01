@@ -178,3 +178,16 @@ def test_a_team_talk_show_is_not_the_news():
     assert wanted_title(cowboys, "Cowboys vs. Eagles Highlights | Week 13", y)
     station = next(c for c in y["channels"] if c.get("title_must_name_place"))
     assert wanted_title(station, "Fort Worth leaders react to the council vote", y)        # a station's news can quote reactions
+
+
+def test_a_north_texas_store_is_ours_only_when_the_description_says_so():
+    """Dec 1, render 432: CBS Texas's "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven"
+    (the store is in Dallas; the description names no town) was drafted as a link post."""
+    from ftworthtv.sources.youtube import names_our_place
+    t = "sikh community calls for hate crime investigation into attack at north texas 7-eleven"
+    d = ("A North Texas Sikh community is speaking out after a 64-year-old gas station worker was violently assaulted over "
+         "Thanksgiving weekend. The attack was captured on surveillance video.")
+    assert not names_our_place(t, d)
+    assert names_our_place(t, d + " The store is on Camp Bowie Boulevard in Fort Worth.")
+    assert not names_our_place("crash closes north texas highway for hours", "Drivers were stuck for hours.")
+    assert names_our_place("north texas weather: storms possible thursday", "")             # the region's weather stays the region's

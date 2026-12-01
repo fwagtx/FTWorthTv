@@ -64,6 +64,17 @@ _REGIONAL_PERSON_RE = re.compile(
     r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?)\b", re.I)
 
 
+# Dec 1, render 432: CBS Texas's "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven" passed on
+# "North Texas": the store was in Dallas, and the description named no town. A "North Texas" store, home, school or road is
+# somewhere in a 13-county region; like a "North Texas woman", it is ours only when the description says it is on our side.
+_REGIONAL_PLACE_RE = re.compile(
+    r"\b(?:north texas|dfw|metroplex|dallas-fort worth|dallas/fort worth)(?:-area| area)?\s+(?:[a-z0-9'-]+\s+){0,1}?"
+    r"(?:7-eleven|gas stations?|convenience stores?|stores?|shops?|restaurants?|bars?|homes?|houses?|apartments?|churche?s?|"
+    r"temples?|mosques?|synagogues?|schools?|campus(?:es)?|hospitals?|parks?|neighborhoods?|streets?|roads?|highways?|"
+    r"interstates?|businesses?|malls?|hotels?|motels?|banks?|daycares?|nursing homes?|warehouses?|parking lots?|"
+    r"intersections?|pools?|lakes?|zoos?|clinics?|gyms?)\b", re.I)
+
+
 # Nov 28, render 328: WFAA's "3 strangers, 1 rental car: An unlikely road trip from DFW to Tucson" passed on "DFW": a trip that
 # leaves DFW for somewhere else is about where it goes; the airport as a starting line is not our place
 _TRIP_FROM_RE = re.compile(r"\b(?:from|out of|leaving|left)\s+(?:dfw|dallas-fort worth|north texas)(?:\s+airport)?\s+(?:to|for|bound for)\b",
@@ -81,7 +92,7 @@ def names_our_place(title: str, desc: str = "") -> bool:
         return False
     if _TRIP_FROM_RE.search(text):
         return False
-    if _REGIONAL_PERSON_RE.search(text):
+    if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text):
         low_desc = (desc or "").lower()
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
     stripped = text
