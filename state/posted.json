@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 14
+    "2026-12-01": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -142,10 +142,12 @@
       "weather": 1
     },
     "2026-12-01": {
+      "breaking": 1,
+      "business": 1,
       "community": 2,
       "crime": 4,
       "politics": 2,
-      "sports": 4,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -222,7 +224,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 13,
+      "rss": 16,
       "video": 1
     }
   },
@@ -290,9 +292,9 @@
       "texas": 3
     },
     "2026-12-01": {
-      "dfw": 5,
-      "local": 7,
-      "texas": 2
+      "dfw": 6,
+      "local": 8,
+      "texas": 3
     }
   },
   "deferred": {
@@ -441,6 +443,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
     },
+    "d4f5e75103966738": {
+      "at": "2026-12-01T21:15:28.322003+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Plano police searching for missing 14-year-old girl with medical condition"
+    },
     "d51c3ee5084b06b5": {
       "at": "2026-12-01T16:15:47.896288+00:00",
       "reason": "daily cap for crime reached",
@@ -478,7 +485,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T14:34:00-06:00",
+  "last_post_at": "2026-12-01T16:09:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -907,6 +914,19 @@
       "source": "CultureMap Fort Worth",
       "title": "These are the 14 best things to do in Fort Worth this weekend",
       "url": "https://fortworth.culturemap.com/news/entertainment/weekend-events-11-19-26/"
+    },
+    "269b28b38fc09f05": {
+      "at": "2026-12-01T16:09:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450091800",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1717205655425271386",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (women's basketball)",
+      "title": "Hall Tabbed Big 12 Freshman of the Week",
+      "url": "https://gofrogs.com/news/2026/11/30/womens-basketball-hall-tabbed-big-12-freshman-of-the-week"
     },
     "27abbded202278b8": {
       "at": "2026-11-29T17:18:00-06:00",
@@ -2433,6 +2453,19 @@
       "title": "One last love letter: San Antonio Zoo mourns Fiona, Timothy the hippo’s longtime sweetheart",
       "url": "https://www.kens5.com/article/news/local/one-last-love-letter-san-antonio-zoo-mourns-fiona-timothy-hippo-longtime-sweetheart-cincinnati-remembrance-hippos-birthday-mariachi-conservation/273-fe8f5028-bb95-4bab-a53d-670aeb3d8740"
     },
+    "b4fbefb42e1e5f27": {
+      "at": "2026-12-01T15:19:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450091629",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5189793659679584610",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "AMBER Alert issued for missing 14-year-old Plano girl with autoimmune condition",
+      "url": "https://www.nbcdfw.com/news/local/amber-alert-missing-14-year-old-plano-girl/4112684/"
+    },
     "b58dd258af1fa0c2": {
       "at": "2026-11-29T12:49:00-06:00",
       "category": "community",
@@ -2576,6 +2609,19 @@
       "source": "Fort Worth Report",
       "title": "Tarrant County to mark 25 years of celebrating National Adoption Day",
       "url": "https://fortworthreport.org/2026/11/18/tarrant-county-to-mark-25-years-of-celebrating-national-adoption-day/"
+    },
+    "becea7012abdebf0": {
+      "at": "2026-12-01T15:44:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450091709",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4656502836013712413",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA",
+      "title": "H-E-B warns of online scam promising shopping spree",
+      "url": "https://www.wfaa.com/article/news/local/h-e-b-warns-of-online-scam-promising-shopping-spree-gift-card/287-caa110ba-0ad3-40b4-a9d1-3fbc6b8a2e50"
     },
     "c04167340c05c53e": {
       "at": "2026-11-23T13:05:00-06:00",
@@ -4611,7 +4657,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 230,
+  "total_posts": 233,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4799,9 +4845,9 @@
       "title": "Love, Loss, and Living It Up With the Winter Texans"
     },
     "c47d7e4a7c2f4674": {
-      "at": "2026-12-01T18:44:34.011986+00:00",
+      "at": "2026-12-01T21:15:28.323315+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Texas' tallest live Christmas tree is about to light up Fort Worth. Here's how to watch"
+      "title": "Texas' tallest live Christmas tree will light up Fort Worth tonight. Here's how to watch"
     },
     "cb9cb9dd5b7f1000": {
       "at": "2026-12-01T18:44:34.011990+00:00",
@@ -4854,7 +4900,7 @@
       "title": "‘Avengers: Doomsday’ Directors Tease First Scene & Reveal “There’s A Reason” No MCU Movies Until ‘Secret Wars’"
     },
     "fcb37e9abdc238c1": {
-      "at": "2026-12-01T18:44:34.011974+00:00",
+      "at": "2026-12-01T21:15:28.323338+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Here’s the new spending FWISD managers approved in November"
     }
@@ -4897,7 +4943,8 @@
     "lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "lib-2026-05-26-texas-state-capitol-06-jpg"
+    "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "lib-h-e-b-grocery-54860188918-jpg"
   ],
   "version": 1
 }

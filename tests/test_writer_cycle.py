@@ -1970,3 +1970,15 @@ def test_a_profiles_own_prose_never_reaches_a_caption():
     out = " ".join(_sentences(text))
     assert "art form" not in out and "worth it" not in out
     assert "named to the 18 Under 18 list" in out and "collects gently used shoes" in out
+
+
+def test_a_tip_line_survives_the_second_person_rule():
+    """Dec 1, render 447: NBC 5's AMBER Alert for a missing Plano girl lost "If you see her or have info, call 911 and reference
+    26-240517." to the rule that drops a columnist's second person."""
+    from ftworthtv.writer import _sentences, tip_line
+    text = ("Police say Monita Pasham has an autoimmune condition that can cause confusion. If you see her or have info, call 911 "
+            "and reference 26-240517. Plano Police said they were looking for Monita Pasham Monday night.")
+    assert "If you see her or have info, call 911 and reference 26-240517." in _sentences(text)
+    assert tip_line("Anyone with information is asked to call Crime Stoppers at 817-469-8477.")
+    assert not tip_line("If you love tacos, you'll want to call your friends.")
+    assert "you'll love" not in " ".join(_sentences("The restaurant opens Friday. If you like brisket, you'll love the menu."))

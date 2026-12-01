@@ -673,6 +673,19 @@ _FEATURE_PROSE_RE = re.compile(r"\bsomething of an art form\b|\b(?:the|all the|t
                                r"\bno stranger to\b|\bnever (?:one|the type) to\b", re.I)
 
 
+# Dec 1, render 447: NBC 5's AMBER Alert for a missing Plano girl lost "If you see her or have info, call 911 and reference
+# 26-240517." to the second-person rule: police asking readers to call is the point of a missing-person or wanted post
+_TIP_LINE_RE = re.compile(r"\b(?:call|contact|text|report|reach|notify)\b.{0,50}?(?:\b911\b|\bpolice\b|\bcrime stoppers\b|\btip ?line\b|"
+                          r"\bsheriff\b|\bdetectives?\b|\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4})", re.I)
+_TIP_ASK_RE = re.compile(r"\b(?:see|seen|sees|spot|spots|know|knows|have (?:any )?info(?:rmation)?|information|whereabouts|"
+                         r"recogni[sz]e)\b", re.I)
+
+
+def tip_line(sentence: str) -> bool:
+    """'If you see her or have info, call 911': a tip line for a missing or wanted person, the one second-person sentence news keeps."""
+    return bool(_TIP_LINE_RE.search(sentence or "") and _TIP_ASK_RE.search(sentence or ""))
+
+
 # Nov 30, render 417: the Fort Worth Report's Sikh parade story came with lines read at the temple, unquoted in the page text:
 # "The Lord listened to the cries of humanity and sent Guru Nanak to this world. With his teachings, Guru Nanak established
 # righteousness upon four pillars ...": in our caption a faith's words read as the page's own claims
@@ -726,7 +739,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         if part.endswith("?") and not re.search(r"\b[Yy]ou\b", part) and not part.lower().startswith(("it would be", "imagine", "let's", "let us")):
             pending_q = part                                  # "As more data centers come, who gets a say?" ... "made that question part of his campaign"
             continue
-        if part.endswith("?") or re.search(r"\b[Yy]ou\b", part) or part.lower().startswith(("it would be", "imagine", "let's", "let us")):
+        if (part.endswith("?") or re.search(r"\b[Yy]ou\b", part) or part.lower().startswith(("it would be", "imagine", "let's", "let us"))) \
+                and not tip_line(part):
             continue                                          # a columnist's rhetorical question or second person is not a news sentence
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
