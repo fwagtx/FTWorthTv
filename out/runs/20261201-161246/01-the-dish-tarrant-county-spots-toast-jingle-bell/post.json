@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-161246/01-the-dish-tarrant-county-spots-toast-jingle-bell/post.jpg",
+    "credit": "Photo: Dietmar Rabich via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Schenna_(IT),_Chiesa_di_Santa_Maria_Assunta_--_2026_--_3836-40.jpg",
+    "photo_id": "commons-200570543",
+    "subject": "entity:santa"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-161246/01-the-dish-tarrant-county-spots-toast-jingle-bell/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa",
+    "caption": "Cocktails to Claus to good causes: There’s something for adults and kids alike to cheer this week. Several restaurants around Tarrant County are offering up Christmas-related specials and hosting events ahead of Christmas Day.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/01/the-dish-tarrant-county-spots-toast-jingle-bell-bubbles-visit-from-santa/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "roast turkey Thanksgiving food",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ae00fce6d1c7ed93",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "The Dish: Tarrant County spots toast Jingle Bell Bubbles, visit from Santa",
+    "summary": "Cocktails to Claus to good causes: There’s something for adults and kids alike to cheer this week. And, yes, cookies. Thanksgiving is over, so now it’s time to start thinking about eating even more food, right? I know, it’s hard to imagine stuffing oneself with yet more sweets and savories, but we mustn’t disregard time-honored traditions. Several restaurants around Tarrant County are offering up Christmas-related specials and hosting events ahead of Christmas Day. Here’s a look at spots to get into the spirit of the season as you snag some festive cocktails, brunch, gingerbread house kits — for a good cause — and even selfies with Santa. Those looking to exercise their crafty side can purchase gingerbread house kits for $8.95 at Lazy Dog restaurant until Dec. 31. Proceeds go to Canine Companions , a charity which provides free service animals to people with disabilities. Families can…",
+    "url": "https://fortworthreport.org/2026/12/01/the-dish-tarrant-county-spots-toast-jingle-bell-bubbles-visit-from-santa/",
+    "published": "2026-12-01T22:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Gingerbread-margarita-at-BB-Butchers-Restaurant-300x200.jpg",
+    "image_credit": "Photo: hasan yousef / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Christmas-themed drinks are on the table at B&B Butchers & Restaurant until Dec. 31. (Courtesy | Berg Hospitality) Credit: hasan yousef",
+      "page_credit": "hasan yousef"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.383
+  }
+}
