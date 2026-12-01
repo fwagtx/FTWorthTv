@@ -13,7 +13,7 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 17
+    "2026-12-01": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -147,7 +147,7 @@
       "community": 2,
       "crime": 4,
       "politics": 2,
-      "sports": 5,
+      "sports": 6,
       "weather": 2
     }
   },
@@ -224,7 +224,7 @@
       "video": 2
     },
     "2026-12-01": {
-      "rss": 16,
+      "rss": 17,
       "video": 1
     }
   },
@@ -293,7 +293,7 @@
     },
     "2026-12-01": {
       "dfw": 6,
-      "local": 8,
+      "local": 9,
       "texas": 3
     }
   },
@@ -438,6 +438,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man arrested after allegedly arranging to meet 15-year-old in Prosper"
     },
+    "a983424e4c942201": {
+      "at": "2026-12-01T21:44:20.075103+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Christmas To-Go Meals from Texas Rangers Golf Club"
+    },
     "aa90d9ebefac31ec": {
       "at": "2026-12-01T01:46:11.022075+00:00",
       "reason": "daily cap for crime reached",
@@ -473,6 +478,11 @@
       "reason": "daily cap for sports reached",
       "title": "Mavericks' five-game winning streak ends with loss to Celtics"
     },
+    "e9803667655f60e7": {
+      "at": "2026-12-01T21:44:20.075099+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Dallas defensive woes: Cowboys waives veteran pass rusher Von Miller as struggles continue"
+    },
     "efa689ef04a3658b": {
       "at": "2026-11-30T03:13:03.064517+00:00",
       "reason": "daily cap for weather reached",
@@ -485,7 +495,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T16:09:00-06:00",
+  "last_post_at": "2026-12-01T16:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -733,6 +743,19 @@
       "source": "City of Fort Worth",
       "title": "Work session, special called meeting scheduled Dec. 1",
       "url": "https://www.fortworthtexas.gov/news/2026/11/Work-session-special-called-meeting-scheduled-Dec-1"
+    },
+    "1760e1af8fa7e418": {
+      "at": "2026-12-01T16:34:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450128925",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5094660323879073421",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Von Miller waived by Dallas Cowboys after recording one sack in 12 games",
+      "url": "https://www.nbcdfw.com/news/sports/blue-star/von-miller-waived-dallas-cowboys/4112714/"
     },
     "176dd74a4a7eba2f": {
       "at": "2026-11-22T14:50:00-06:00",
@@ -4657,7 +4680,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 233,
+  "total_posts": 234,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4753,6 +4776,11 @@
       "at": "2026-12-01T01:13:56.293494+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Avengers: Doomsday Director Says Opening Scene Delivers 'the Highest Stakes You Could Possibly Imagine'"
+    },
+    "757538f9f627aaab": {
+      "at": "2026-12-01T21:44:20.076073+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Robotic units to assess sidewalks, trails for ADA compliance"
     },
     "768235ba0a792537": {
       "at": "2026-11-30T22:18:53.063940+00:00",
