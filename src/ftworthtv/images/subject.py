@@ -820,7 +820,13 @@ def happened(title: str, kind: str = "rss") -> bool:
 
 _NAMED_TO_ROLE_RE = re.compile(r"\b(?:names?|named|appoints?|appointed|taps|tapped|tabs|tabbed)\b(?:[^.]|\b(?:dr|jr|sr|st|mr|mrs|ms|lt|sgt|gen|col|rev)\.){0,50}?\b(?:interim |acting |new )?"
                                r"(?:head coach|coach|athletic director|coordinator|police chief|fire chief|chief|superintendent|"
-                               r"president|ceo|director|manager|chancellor|provost|dean|principal|commissioner)\b")
+                               r"president|ceo|director|manager|chancellor|provost|dean|principal|commissioner)\b|"
+                               # Dec 1, render 446: the City of Fort Worth's "McNamara returns to Fort Worth Convention Center as general
+                               # manager" drew the convention center (June 2016): a person arriving "as" a role is a job changing hands
+                               r"\b(?:returns?|returning|joins?|joining|arrives?|steps in|comes back)\b.{0,60}\bas (?:its |the |new |interim |acting |assistant |associate |deputy )*"
+                               r"(?:general manager|gm|head coach|coach|athletic director|coordinator|police chief|fire chief|chief|"
+                               r"superintendent|president|ceo|executive director|director|manager|chancellor|provost|dean|principal|"
+                               r"commissioner)\b")
 # a job changing hands is a happening only for a person in a role: "TCU interim HC Andy Avalos introduced", "Fort Worth hires
 # new police chief"; "Fort Worth introduces new recycling carts" is a program
 PERSONNEL_WORDS = {" introduced", " introduces", "named interim", "names interim", " hires ", " hired ", "promoted to", "takes over as"}

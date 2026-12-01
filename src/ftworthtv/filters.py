@@ -41,7 +41,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                "astros", "mlb", "nfl", "nba", "nhl", "pitching coach", "pitcher", "bullpen", "inning", "home run",
                "offensive coordinator", "defensive coordinator",
                # Nov 28, render 339: WFAA's "USWNT qualifies for 2027 FIFA Women's World Cup with win in North Texas" was "other"
-               "soccer", "world cup", "uswnt", "usmnt", "fifa", "concacaf", "nwsl", "mls", "qualifier", "qualifies for",
+               "soccer", "world cup", "uswnt", "usmnt", "fifa", "concacaf", "nwsl", "mls", "qualifier",
+               # (Dec 1, render 446: NBC 5's "Who qualifies for the Amazon returns settlement?" read as sports on "qualifies for")
+               "qualifies for the playoffs", "qualifies for playoffs", "qualifies for state", "qualifies for the state",
+               "qualifies for nationals", "qualifies for the ncaa", "qualifies for the olympics", "qualifies for the final",
                # Nov 28, render 352: KENS 5's "Fan shoves Luka Doncic ... following Spurs-Lakers game" was "other", so the
                # other-metro team rule (sports only) let it through; only nicknames no weather or business story uses
                "lakers", "spurs", "celtics", "knicks", "clippers", "nuggets", "grizzlies", "timberwolves", "pelicans", "suns",

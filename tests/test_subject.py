@@ -549,3 +549,21 @@ def test_a_surname_that_is_a_buildings_generic_word_is_a_person():
     assert "bass-hall" not in plan.entity_topics and "city-hall" not in plan.entity_topics
     assert plan.primary == "Jessie-May Hall" and full_name("Hall", b) == "Jessie-May Hall"
     assert plan_subject("Bass Hall announces 2027 Broadway season", "Bass Performance Hall announced its season.", "culture").entity_topics == ["bass-hall"]
+
+
+def test_a_person_arriving_as_a_role_is_a_job_changing_hands_and_who_qualifies_is_not_sports():
+    """Dec 1, render 446: the City of Fort Worth's "McNamara returns to Fort Worth Convention Center as general manager" drew the
+    convention center (June 2016), and NBC 5's "Who qualifies for the Amazon returns settlement?" was filed as sports."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import Story
+    assert happened("McNamara returns to Fort Worth Convention Center as general manager")
+    assert happened("Former Cowboys star joins TCU as assistant coach")
+    assert not happened("Fort Worth Convention Center returns as host of rodeo finals")
+    amazon = Story(id="a", source="NBC 5 DFW", source_kind="rss",
+                   title="Deadline to file claim for Amazon returns settlement is Dec. 1. Who qualifies and what to know",
+                   summary="Who qualifies for the Amazon returns settlement? Shoppers could be eligible for a payment.", url="https://x/4112659/")
+    assert infer_category(amazon) != "sports"
+    aledo = Story(id="b", source="WFAA", source_kind="rss", title="Aledo qualifies for state with win over Argyle",
+                  summary="Aledo qualifies for state.", url="https://x/1")
+    assert infer_category(aledo) == "sports"
