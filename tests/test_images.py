@@ -442,3 +442,16 @@ def test_a_photo_of_someone_else_or_somewhere_else_is_refused():
     avoid = avoid_words_for("Festive classes top 7 best food and drink events in Fort Worth this week")
     assert "williamson county" in avoid and "georgetown" in avoid
     assert "williamson county" not in avoid_words_for("Williamson County approves new jail in Georgetown")
+
+
+def test_an_old_flickr_upload_is_not_a_current_picture():
+    """Nov 30, renders 422 and 423: an American Airlines 737 in the livery retired in 2013 (Flickr id 7417125618), a 1970s cabin
+    snapshot and a 2009 TCU game came through Openverse with no date taken."""
+    from ftworthtv.images.providers import PhotoCandidate, flickr_upload_year, stale_photo
+    def cand(url):
+        return PhotoCandidate(id="x", url="https://live.staticflickr.com/x.jpg", credit="c", license="cc", provider="openverse", source_url=url)
+    assert flickr_upload_year("https://www.flickr.com/photos/52457073@N08/7417125618") == 2012
+    assert stale_photo(cand("https://www.flickr.com/photos/52457073@N08/7417125618"), year=2026)
+    assert stale_photo(cand("https://www.flickr.com/photos/14549450@N03/3921988338"), year=2026)
+    assert not stale_photo(cand("https://www.flickr.com/photos/someone/53700000000"), year=2026)       # a 2024 upload
+    assert flickr_upload_year("https://commons.wikimedia.org/wiki/File:X.jpg") is None

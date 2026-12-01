@@ -329,6 +329,26 @@ _ARCHIVE_RE = re.compile(r"\b(?:archives?|historical society|history center|hist
 STALE_PHOTO_YEARS = 10
 
 
+# Nov 30, renders 422 and 423: Openverse gives no date taken for Flickr photos, and an American Airlines 737 in the livery retired
+# in 2013 (Flickr id 7417125618), a 1970s cabin snapshot (7108302943) and a 2009 TCU game (3921988338) all passed as current.
+# Flickr photo ids are issued in order, so an id says when the file was uploaded at the latest: the first id of each year.
+_FLICKR_YEAR_STARTS = ((2025, 54_200_000_000), (2024, 53_400_000_000), (2023, 52_600_000_000), (2022, 51_800_000_000),
+                       (2021, 50_800_000_000), (2020, 49_400_000_000), (2019, 46_000_000_000), (2018, 39_000_000_000),
+                       (2017, 32_000_000_000), (2016, 23_700_000_000), (2015, 16_000_000_000), (2014, 11_700_000_000),
+                       (2013, 8_350_000_000), (2012, 6_650_000_000), (2011, 5_300_000_000), (2010, 4_250_000_000),
+                       (2009, 3_200_000_000), (2008, 2_150_000_000))
+_FLICKR_PHOTO_RE = re.compile(r"flickr\.com/photos/[^/]+/(\d{6,})")
+
+
+def flickr_upload_year(url: str) -> int | None:
+    """The year a Flickr photo was uploaded, from its id (None when the URL is not a Flickr photo page)."""
+    m = _FLICKR_PHOTO_RE.search(url or "")
+    if not m:
+        return None
+    pid = int(m.group(1))
+    return next((y for y, start in _FLICKR_YEAR_STARTS if pid >= start), 2007)
+
+
 def stale_photo(cand: "PhotoCandidate", year: int | None = None) -> bool:
     """A search photo more than ten years old is not today's picture: Nov 24, the gas-prices story drew a Flickr pump with
     "09/06/2010" burned into the frame. The taken date when the file has one, else a year in its title or file name."""
@@ -337,6 +357,9 @@ def stale_photo(cand: "PhotoCandidate", year: int | None = None) -> bool:
     taken = iso_date(cand.taken)
     if taken:
         return int(taken[:4]) < bar
+    uploaded = flickr_upload_year(cand.source_url or cand.url or "")
+    if uploaded is not None and uploaded < bar:
+        return True                     # uploaded before the bar, so taken before it too
     name = (cand.source_url or "").rsplit("/", 1)[-1].replace("_", " ")
     years = [int(y) for y in re.findall(r"(?<!\d)((?:19|20)\d\d)(?!\d)", f"{cand.title or ''} {name}")]
     return bool(years) and max(years) < bar

@@ -12,7 +12,7 @@
     "2026-11-27": 14,
     "2026-11-28": 13,
     "2026-11-29": 20,
-    "2026-11-30": 18
+    "2026-11-30": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -132,7 +132,7 @@
     },
     "2026-11-30": {
       "community": 2,
-      "crime": 3,
+      "crime": 4,
       "culture": 1,
       "events": 2,
       "other": 1,
@@ -210,7 +210,7 @@
       "wanted": 2
     },
     "2026-11-30": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -274,7 +274,7 @@
     },
     "2026-11-30": {
       "dfw": 3,
-      "local": 12,
+      "local": 13,
       "texas": 3
     }
   },
@@ -466,7 +466,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-11-30T18:20:00-06:00",
+  "last_post_at": "2026-11-30T20:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2113,6 +2113,19 @@
       "source": "KENS 5 San Antonio",
       "title": "Georgia, Texas meet in final SEC championship with playoff stakes and history on the line",
       "url": "https://www.kens5.com/article/syndication/associatedpress/georgia-texas-meet-in-final-sec-championship-with-playoff-stakes-and-history-on-the-line/616-163d26ec-3a05-4d04-801e-1b2af00f453b"
+    },
+    "a13d5ef0eb0d3e2d": {
+      "at": "2026-11-30T20:20:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "448743021",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8007289173840084645",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Man arrested after stealing Keller ISD middle school student's phone",
+      "url": "https://www.fox4news.com/news/man-arrested-after-stealing-keller-isd-students-phone"
     },
     "a1c1e6ecf6627f70": {
       "at": "2026-11-27T17:33:00-06:00",
@@ -4301,7 +4314,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 214,
+  "total_posts": 215,
   "tried": {
     "005ff5f3bdefdede": {
       "at": "2026-11-30T23:44:19.897399+00:00",
@@ -4314,7 +4327,7 @@
       "title": "Longtime U2 Manager Paul McGuinness Dies at 75: ‘We Owe Him So Much’"
     },
     "23a9b213294f37d5": {
-      "at": "2026-11-30T23:44:19.897401+00:00",
+      "at": "2026-12-01T02:15:35.868513+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "UNT Health Fort Worth food pantry helps future caregivers care for their own families"
     },
@@ -4339,7 +4352,7 @@
       "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
     },
     "5f3387775ee27081": {
-      "at": "2026-11-30T23:44:19.897386+00:00",
+      "at": "2026-12-01T02:15:35.868500+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teams return from Macy's Thanksgiving Day Parade"
     },
@@ -4374,7 +4387,7 @@
       "title": "New ACA identity checks delay health insurance enrollment"
     },
     "9fa182d28acde764": {
-      "at": "2026-11-30T23:44:19.897393+00:00",
+      "at": "2026-12-01T02:15:35.868517+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
     },
