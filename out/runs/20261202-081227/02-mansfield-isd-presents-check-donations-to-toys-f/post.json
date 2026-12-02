@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=LJbCjytmTJg",
+  "scheduled_at": "2026-12-02T14:37:27.014953+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Mansfield ISD presents check donations to Toys for Tots",
+    "caption": "WATCH: Mansfield ISD presents check donations to Toys for Tots\n\nVideo: FOX 4 Dallas-Fort Worth on YouTube",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth on YouTube https://www.youtube.com/watch?v=LJbCjytmTJg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "f840d89370c9c699",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "video",
+    "title": "Mansfield ISD presents check donations to Toys for Tots",
+    "summary": "",
+    "url": "https://www.youtube.com/watch?v=LJbCjytmTJg",
+    "published": "2026-12-02T13:44:04+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/LJbCjytmTJg/hqdefault.jpg",
+    "image_credit": "Video: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "LJbCjytmTJg",
+      "channel": "FOX 4 Dallas-Fort Worth",
+      "handle": "@fox4news",
+      "views": 35,
+      "feed_title": "FOX 4 Dallas-Fort Worth",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.7083
+  }
+}
