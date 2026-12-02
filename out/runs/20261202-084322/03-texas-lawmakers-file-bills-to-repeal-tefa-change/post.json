@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T15:33:22.424610+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-084322/03-texas-lawmakers-file-bills-to-repeal-tefa-change/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_09.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-084322/03-texas-lawmakers-file-bills-to-repeal-tefa-change/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas lawmakers file bills to repeal TEFA, change funding and start school after Labor Day",
+    "caption": "More than 1,700 bills have already been recorded, over 100 of them relate to students, teachers and public school districts. Repealing the Texas Education Freedom Accounts, or TEFA, was a campaign pillar of Governor-Elect Gina Hinojosa.\n\nAnd it looks like state lawmakers are behind her. So far, 10 bills have been filed for the upcoming legislative session calling for an end to the program.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-education-bills-12-2-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a3054d052e9f58e2",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Texas lawmakers file bills to repeal TEFA, change funding and start school after Labor Day",
+    "summary": "More than 1,700 bills have already been recorded, over 100 of them relate to students, teachers and public school districts. Updated on: December 2, 2026 / 8:09 AM CST / CBS Texas Repealing the Texas Education Freedom Accounts, or TEFA, was a campaign pillar of Governor-Elect Gina Hinojosa. And it looks like state lawmakers are behind her. So far, 10 bills have been filed for the upcoming legislative session calling for an end to the program. TEFA, which took effect at the beginning of this school year, provides taxpayer dollars to eligible families to help pay for private school. So far, the program has funded more than 111,000 participants. Repealing it won't be easy; Hinojosa will need legislative approval, which might prove difficult since Republicans still control the Texas Senate. More than 1,700 bills have already been recorded; over 100 of them relate to students, teachers, and…",
+    "url": "https://www.cbsnews.com/texas/news/texas-education-bills-12-2-2026/",
+    "published": "2026-12-02T14:09:20+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/11/15/425b55de-670b-4451-b7b5-c312e956dd30/thumbnail/1024x576/934f687f93e723538c082c45533172e0/e7f3d306fe861fc8831f8a9aac7b6be1-0-1794774899009.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5163
+  }
+}
