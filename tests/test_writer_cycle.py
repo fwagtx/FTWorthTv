@@ -1982,3 +1982,36 @@ def test_a_tip_line_survives_the_second_person_rule():
     assert tip_line("Anyone with information is asked to call Crime Stoppers at 817-469-8477.")
     assert not tip_line("If you love tacos, you'll want to call your friends.")
     assert "you'll love" not in " ".join(_sentences("The restaurant opens Friday. If you like brisket, you'll love the menu."))
+
+
+def test_an_articles_full_text_names_the_people_its_headline_names():
+    """Dec 1, render 457: NBC 5's "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead
+    Texas" carried the Dallas Mavericks arena article in content:encoded (as did the feed's Kroger, AMBER Alert, forecast,
+    Forney fire and Mesquite items), shared "keep" and "she" with it, was filed as sports and held for the next morning."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category
+    from ftworthtv.sources.rss import about_headline, headline_names, parse_feed
+    mavs = ("The Dallas Mavericks are no longer looking to North Dallas for their next home. Instead, a $3.235 billion development "
+            "plan would keep the team in the heart of downtown while preserving Dallas City Hall. The Dallas City Council voted "
+            "unanimously Tuesday to advance plans for a new $2 billion basketball arena and entertainment district near City Hall "
+            "and the Kay Bailey Hutchison Convention Center. City Manager Kimberly Bizor Tolbert announced the partnership "
+            "following a lengthy executive session. She said negotiations between the city and the Mavericks had been underway.")
+    gov = "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead Texas"
+    assert headline_names(gov) == ["Gina", "Hinojosa"]
+    assert headline_names("Jason Eck Named TCU’s Head Football Coach") == []        # Title Case names nothing this way
+    assert not about_headline(gov, mavs)
+    assert about_headline("New downtown arena planned for Dallas Mavericks under new deal with City of Dallas", mavs)
+    assert about_headline(gov, "Gov.-elect Gina Hinojosa said Tuesday she would keep politics out of public safety decisions "
+                               "when she takes office in January, telling a gathering of police chiefs in Austin that the state's "
+                               "troopers and local departments would get what they need regardless of which party their cities "
+                               "vote for, and that her budget would include raises for officers across the state of Texas.")
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>NBC 5</title>
+<item><title>{gov}</title><link>https://www.nbcdfw.com/news/local/gov-elect/1/</link><description></description>
+<content:encoded><![CDATA[<p>{mavs}</p>]]></content:encoded></item>
+<item><title>Woman airlifted, firefighter hospitalized after Forney house fire</title><link>https://www.nbcdfw.com/news/local/forney/2/</link>
+<description></description><content:encoded><![CDATA[<p>{mavs}</p>]]></content:encoded></item>
+</channel></rss>"""
+    stories = parse_feed({"name": "NBC 5 DFW"}, feed, datetime(2026, 12, 2, tzinfo=timezone.utc))
+    assert [s.summary for s in stories] == ["", ""]
+    assert infer_category(stories[0]) == "politics"

@@ -63,6 +63,7 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition"],
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
+                 "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   "church", "celebration", "enrollment", "isd", "superintendent", "teachers",

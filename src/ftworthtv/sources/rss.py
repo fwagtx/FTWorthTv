@@ -104,7 +104,46 @@ def about_headline(title: str, text: str) -> bool:
     # the victim was found dead in the parking lot Friday evening.": a one-line dek words the headline its own way ("found dead"
     # for "fatal"), so a short description needs one shared word; the broken feed's long, repeated article still needs two
     short = len(text.strip()) <= 160
-    return shared >= (1 if len(t) <= 6 or short else 2)
+    if shared < (1 if len(t) <= 6 or short else 2):
+        return False
+    # Dec 1, render 457: NBC 5's "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead
+    # Texas" carried the whole Dallas Mavericks arena article ("... would keep the team in the heart of downtown ... She said
+    # negotiations ..."), which shared "keep" and "she" with it, was filed as sports and held for the next morning by the sports
+    # cap: an article's full text names the people and places its headline names
+    names = headline_names(title)
+    if len(text.strip()) > 300 and names:
+        low = text[:900].lower()
+        return any(n.lower() in low for n in names)
+    return True
+
+
+# capitalized words a description never needs to repeat: the region, the first word of a sentence-case headline's clauses
+_GENERIC_NAMES = {"texas", "north", "fort", "worth", "dallas", "dfw", "county", "city", "state", "the", "new", "police", "officials",
+                  "says", "say", "report", "reports", "watch", "live", "video", "update", "breaking", "here", "what", "why", "how",
+                  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march",
+                  "april", "may", "june", "july", "august", "september", "october", "november", "december", "christmas",
+                  "thanksgiving", "gov", "sen", "rep", "mayor", "president", "american", "americans", "texans"}
+
+
+def headline_names(title: str) -> list[str]:
+    """The proper names a sentence-case headline carries ('Gina', 'Hinojosa' in "Gov.-elect Gina Hinojosa vows to keep politics
+    out of public safety as she prepares to lead Texas"). A Title Case headline capitalizes every word, so it names nothing
+    this way."""
+    words = re.findall(r"[A-Za-z][A-Za-z'’.-]*", title or "")
+    if not words:
+        return []
+    caps = [w for w in words if w[0].isupper()]
+    if len(caps) > 0.6 * len(words):
+        return []                                    # "Jason Eck Named TCU's Head Football Coach"
+    names = []
+    for i, w in enumerate(words):
+        core = re.sub(r"['’]s$", "", w).strip(".-'’")
+        if i == 0 or not core[:1].isupper() or len(core) < 3 or core.lower() in _GENERIC_NAMES:
+            continue
+        if core.isupper():
+            continue                                 # "ICE", "TCU": an abbreviation a description spells out
+        names.append(core)
+    return names
 
 
 def _stem(word: str) -> str:
@@ -124,7 +163,11 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
     stories: list[Story] = []
     seen: dict[str, set[str]] = {}               # the same description under different headlines is a broken feed
     for entry in parsed.entries:
-        text = clean_feed_text(strip_html(entry.get("summary") or ""))[:300]
+        text = clean_feed_text(strip_html(entry.get("summary") or ""))
+        if not text and entry.get("content"):
+            # Dec 1, render 457: NBC 5's items carried the Mavericks arena article in content:encoded with no description
+            text = clean_feed_text(strip_html(entry["content"][0].get("value", "")))
+        text = text[:300]
         if text:
             seen.setdefault(text, set()).add(strip_html(entry.get("title") or ""))
     for entry in parsed.entries:
