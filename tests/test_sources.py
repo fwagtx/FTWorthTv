@@ -1302,3 +1302,20 @@ def test_a_pitchers_nickname_is_not_the_sheriff_and_a_venues_meal_offer_is_an_ad
                  always_relevant=True)
     kept, dropped = filter_stories([golf], settings, State(tmp_path / "s.json"), now)
     assert not kept and "meal offer" in dropped[0][1]
+
+
+def test_a_players_release_reported_again_and_a_magazines_best_of_list():
+    """Dec 2, render 464: ESPN's "Cowboys waive pass rusher Von Miller, NFL's active sacks leader" was drafted the morning after
+    NBC 5's "Von Miller waived by Dallas Cowboys after recording one sack in 12 games" went out, and Texas Monthly's "The Best
+    Things in Texas" (texasmonthly.com/interactive/, "Our annual celebration ...") drafted with a poster for its picture."""
+    from ftworthtv.filters import digest_title, magazine_section, same_release
+    posted = "Von Miller waived by Dallas Cowboys after recording one sack in 12 games"
+    assert same_release("Cowboys waive pass rusher Von Miller, NFL's active sacks leader", "", posted)
+    assert same_release("Dallas Cowboys release North Texas native Von Miller after just three months", "", posted)
+    assert same_release("Dallas defensive woes: Cowboys waives veteran pass rusher Von Miller as struggles continue", "", posted)
+    assert not same_release("Cowboys release Micah Parsons", "", posted)                  # another player
+    assert not same_release("Rangers release Von Miller bobblehead", "", posted)           # another team
+    assert not same_release("Cowboys sign Von Miller", "", posted)                         # a signing is not a release
+    assert digest_title("The Best Things in Texas") and digest_title("Best Things in Texas 2026")
+    assert not digest_title("Fort Worth named one of the best places to live in the U.S.")
+    assert magazine_section("https://www.texasmonthly.com/interactive/best-things-in-texas-2026/")

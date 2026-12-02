@@ -289,7 +289,8 @@ def industry_trade(title: str, url: str = "") -> bool:
 # a statewide magazine's culture, food and travel sections are features, not news: Nov 24, Texas Monthly's "Shana Feste's Road
 # to 'Heartland' Began and Ended in Texas" (texasmonthly.com/culture/) drafted as a Texas story
 _MAGAZINE_SECTION_RE = re.compile(r"texasmonthly\.com/(?:culture|arts-entertainment|food|travel|being-texan|the-culture|"
-                                  r"style|music|books|television|movies)/", re.I)
+                                  r"style|music|books|television|movies|interactive)/", re.I)
+# (Dec 2, render 464: texasmonthly.com/interactive/ is the magazine's packaged features, "The Best Things in Texas" among them)
 
 
 # Nov 30, render 416: Billboard's "Ella Langley Makes Hot Country Songs History as 'Choosin' Texas' Breaks All-Time No. 1 Weeks
@@ -889,7 +890,12 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         r"\bcomplete list of\b|\bfull (?:match )?card\b|\bmatch card\b|"
                         # Nov 28, render 352: ESPN's "Women's Feast Week guide: Silva leads TCU to 10-0 start" (a tournament
                         # schedule page) drafted after TCU's own 10-0 result went out: a guide is a roundup
-                        r"^[^:]{0,40}\bguide\s*:)", re.I)
+                        r"^[^:]{0,40}\bguide\s*:|"
+                        # Dec 2, render 464: Texas Monthly's "The Best Things in Texas" ("Our annual celebration of uplifting,
+                        # impressive, amusing ... moments") drafted with a poster reading "The best things in life aren't
+                        # free": a magazine's annual best-of roundup is a list, not news
+                        r"^\W*(?:the\s+)?best\s+(?:things|of|people|places|moments)\s+(?:in|of)\s+(?:texas|fort worth|dfw|"
+                        r"north texas|dallas(?:-fort worth)?|tarrant county)\b)", re.I)
 
 
 # Nov 28, render 336: CBS Sports' "USC vs. Texas Tech to open 2027 season: Trojans, Red Raiders set for Las Vegas meeting":
@@ -1620,6 +1626,29 @@ def same_signing(title: str, summary: str, posted_title: str) -> bool:
 
     def names(text: str) -> set[str]:
         t = _SIGNING_RE.sub(" ", (text or "").replace("’", "'"))
+        for team in _ALL_TEAM_NAMES:
+            t = _blank(t, team)
+        words = {w.lower() for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}
+        return words - _SIGNING_STOP - _NOT_SURNAMES - _HEADLINE_WORDS - _TEAM_STOP - _NOT_NAMES
+    return bool(names(title) & names(posted_title))
+
+
+# Dec 2, render 464: ESPN's "Cowboys waive pass rusher Von Miller, NFL's active sacks leader" was drafted the morning after NBC 5's
+# "Von Miller waived by Dallas Cowboys after recording one sack in 12 games" went out (Dec 1, 4:34 pm): one player let go by one
+# team, reported again, is the same news ("waive", "release", "cut" and "part ways" all report it)
+_RELEASE_RE = re.compile(r"\b(?:waiv(?:e|es|ed|ing)|releas(?:e|es|ed|ing)|cut(?:s|ting)?|parts? ways|parted ways|parting ways)\b", re.I)
+
+
+def same_release(title: str, summary: str, posted_title: str) -> bool:
+    """One player released by one team, reported twice: both headlines report the release, name the same team, and share the
+    player's name."""
+    if not (_RELEASE_RE.search(title or "") and _RELEASE_RE.search(posted_title or "")):
+        return False
+    if not _named_teams(title) & _named_teams(posted_title):
+        return False
+
+    def names(text: str) -> set[str]:
+        t = _RELEASE_RE.sub(" ", (text or "").replace("’", "'"))
         for team in _ALL_TEAM_NAMES:
             t = _blank(t, team)
         words = {w.lower() for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}
