@@ -2015,3 +2015,13 @@ def test_an_articles_full_text_names_the_people_its_headline_names():
     stories = parse_feed({"name": "NBC 5 DFW"}, feed, datetime(2026, 12, 2, tzinfo=timezone.utc))
     assert [s.summary for s in stories] == ["", ""]
     assert infer_category(stories[0]) == "politics"
+
+
+def test_a_video_description_that_opens_mid_sentence_is_not_a_lead():
+    """Dec 2, render 468: WFAA's YouTube "Wienerschnitzel plans new Fort Worth location" came with ", adding to its 40 other
+    Texas locations." and the link post's caption carried the fragment."""
+    from ftworthtv import writer
+    assert writer._first_sentence(", adding to its 40 other Texas locations.", 200) == ""
+    assert writer._first_sentence("adding to its 40 other Texas locations across the state.", 200) == ""
+    assert writer._first_sentence("The city will hear from residents at an upcoming meeting.", 200)
+    assert writer._first_sentence("iPhone owners in Fort Worth report outages across the city today.", 200)

@@ -415,11 +415,19 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom")
 
 
+# Dec 2, render 468: WFAA's YouTube "Wienerschnitzel plans new Fort Worth location" came with the description ", adding to its
+# 40 other Texas locations." (its opening clause was cut), and the link post's caption carried the fragment: a sentence that
+# opens with punctuation or a lowercase word is the tail of one we do not have
+_FRAGMENT_START_RE = re.compile(r"^(?:[,;:.)\]…–—-]|[a-z])")
+
+
 def _first_sentence(text: str, limit: int = 170) -> str:
     text = collapse_ws(text)
     parts = _split_sentences(text)                                # abbreviation-aware: "Primrose School of N.E. Fort Worth" is one sentence
     first = (parts[0] if parts else text).strip()
     if any(w in first.lower() for w in BOILERPLATE) or len(first) < 25 or looks_like_photo_caption(first):
+        return ""
+    if _FRAGMENT_START_RE.match(first) and not re.match(r"^i[A-Z]", first):     # "iPhone" opens a real sentence
         return ""
     return first if len(first) <= limit else ""
 
