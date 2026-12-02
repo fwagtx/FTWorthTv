@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=xZ3FSU0qiNw",
+  "scheduled_at": "2026-12-02T13:09:16.027732+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington residents complain about the maintenance of a canal running through a neighborhood",
+    "caption": "WATCH: Arlington residents complain about the maintenance of a canal running through a neighborhood\n\nThe city will hear from residents at an upcoming meeting.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=xZ3FSU0qiNw\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "daac81ea454fb0a3",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Arlington residents complain about the maintenance of a canal running through a neighborhood",
+    "summary": "The city will hear from residents at an upcoming meeting.",
+    "url": "https://www.youtube.com/watch?v=xZ3FSU0qiNw",
+    "published": "2026-12-02T12:11:31+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/xZ3FSU0qiNw/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "xZ3FSU0qiNw",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 83,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.7024
+  }
+}

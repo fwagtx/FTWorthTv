@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T13:34:16.027732+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-064416/03-the-best-things-in-texas/post.jpg",
+    "credit": "Photo: Colin McLaughlin via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_best_things_in_life_aren%27t_free.jpg",
+    "photo_id": "commons-192826988",
+    "subject": "entity:best things"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-064416/03-the-best-things-in-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "The Best Things in Texas",
+    "caption": "Our annual celebration of uplifting, impressive, amusing, catchy, surprising, gorgeous, mouthwatering, and just plain fun moments that reminded us why we’re proud to be Texans.",
+    "first_comment": "Source: Texas Monthly https://www.texasmonthly.com/interactive/best-things-in-texas-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c2b9b0904f1923d0",
+    "source": "Texas Monthly",
+    "source_kind": "rss",
+    "title": "The Best Things in Texas",
+    "summary": "Our annual celebration of uplifting, impressive, amusing, catchy, surprising, gorgeous, mouthwatering, and just plain fun moments that reminded us why we’re proud to be Texans.",
+    "url": "https://www.texasmonthly.com/interactive/best-things-in-texas-2026/",
+    "published": "2026-12-02T12:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://img.texasmonthly.com/2026/11/Best-Things-in-Texas-2026-feat.jpg?auto=compress&amp;crop=faces&amp;fit=scale&amp;fm=pjpg&amp;h=640&amp;ixlib=php-3.3.1&amp;q=45&amp;w=1024&amp;wpsize=large",
+    "image_credit": "Photo: Texas Monthly",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Texas Monthly",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.4851
+  }
+}
