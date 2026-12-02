@@ -409,7 +409,10 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "our app", "tap here", "this story will be updated", "check back for updates",
                "help us pursue the truth", "every gift makes a difference", "officials accountable is just beginning",
                "the election is over, but the work", "your donation", "donate today", "become a member",
-               "accommodations are available", "accessibility requirements", "accessibility accommodations", "request accommodations")
+               "accommodations are available", "accessibility requirements", "accessibility accommodations", "request accommodations",
+               # Dec 2, render 466: the Texas Tribune's partner line "Austin Current is a nonprofit local news organization supported
+               # by The Texas Tribune, reporting on Austin government, education and community." opened a caption's second sentence
+               "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom")
 
 
 def _first_sentence(text: str, limit: int = 170) -> str:

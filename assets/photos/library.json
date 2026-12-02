@@ -2847,5 +2847,41 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Museum_of_Living_Art_Fort_Worth_Zoo,_March_2026.jpg",
   "width": 1280,
   "height": 960
+ },
+ {
+  "id": "lib-fort-worth-june-2016-68-skyline-jpg",
+  "file": "assets/photos/skyline/fort-worth-june-2016-68-skyline-jpg.jpg",
+  "topic": "skyline",
+  "title": "File:Fort Worth June 2016 68 (skyline).jpg",
+  "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+  "license": "wikimedia-cc",
+  "licence_name": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_68_(skyline).jpg",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "id": "sunshine-lib-fort-worth-june-2016-68-skyline-jpg",
+  "file": "assets/photos/skyline/fort-worth-june-2016-68-skyline-jpg.jpg",
+  "topic": "sunshine",
+  "title": "File:Fort Worth June 2016 68 (skyline).jpg",
+  "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+  "license": "wikimedia-cc",
+  "licence_name": "CC BY-SA 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_68_(skyline).jpg",
+  "width": 1400,
+  "height": 933
+ },
+ {
+  "id": "lib-downtown-fort-worth-in-2015-jpg",
+  "file": "assets/photos/skyline/downtown-fort-worth-in-2015-jpg.jpg",
+  "topic": "skyline",
+  "title": "File:Downtown Fort Worth in 2015.jpg",
+  "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+  "license": "wikimedia-cc",
+  "licence_name": "CC BY 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+  "width": 1400,
+  "height": 933
  }
 ]

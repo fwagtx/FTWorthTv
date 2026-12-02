@@ -1346,3 +1346,24 @@ def test_a_video_players_placeholder_an_off_subject_caption_and_another_citys_po
     assert not other_city_police_personnel("Fort Worth police officer placed on leave after shooting")       # ours
     assert not other_city_police_personnel("Dallas County sheriff's deputies indicted in jail death")        # a death is news
     assert not other_city_police_personnel("Dallas police investigating shooting near Fair Park")            # an incident
+
+
+def test_a_theft_named_in_the_lead_and_a_partner_newsrooms_city_story():
+    """Dec 2, render 466: CBS Texas's "Child escapes Fort Worth man who used 'bear hug' to rob him near school, police say" named
+    the phone only in its lead, two days after FOX 4's "Man arrested after stealing Keller ISD middle school student's phone"
+    went out; the Texas Tribune's feed carried its partner Austin Current's Austin ISD story with the partner line in the caption."""
+    from ftworthtv import writer
+    from ftworthtv.filters import partner_newsroom_city_story, same_theft
+    posted = "Man arrested after stealing Keller ISD middle school student's phone"
+    lead = ('A man was arrested Monday after Fort Worth Police said he used a "bear hug" from behind a middle school student who '
+            "was walking to campus, stealing the boy's phone.")
+    assert same_theft('Child escapes Fort Worth man who used "bear hug" to rob him near school, police say', lead, posted)
+    assert not same_theft("Man steals truck from Fort Worth gas station", "Police say the truck was taken overnight.", posted)
+    partner = ("A shift in Texas politics could offer the Austin school district relief. Austin Current is a nonprofit local news "
+               "organization supported by The Texas Tribune, reporting on Austin government, education and community.")
+    assert partner_newsroom_city_story("Texas Democrats want to rewrite school rules, but some may not come soon enough for Austin",
+                                       partner)
+    assert not partner_newsroom_city_story("Texas lawmakers to vote on school funding", "The Texas House voted Tuesday.")
+    sents = writer._sentences(partner + " The Austin school district is running out of time to address mounting crises.",
+                              title="Texas Democrats want to rewrite school rules")
+    assert not any("nonprofit local news organization" in s for s in sents)

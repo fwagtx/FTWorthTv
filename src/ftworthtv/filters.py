@@ -942,6 +942,20 @@ def call_to_apply(title: str) -> bool:
     return bool(_CALL_TO_APPLY_RE.search(title or ""))
 
 
+# Dec 2, render 466: the Texas Tribune's feed carried "Texas Democrats want to rewrite school rules, but some may not come soon
+# enough for Austin" from its partner newsroom ("Austin Current is a nonprofit local news organization supported by The Texas
+# Tribune, reporting on Austin government, education and community"): a partner newsroom's story is that city's local news
+_PARTNER_NEWSROOM_RE = re.compile(r"\b([A-Z][\w.&' -]{2,40}?) is a nonprofit local news organization supported by The Texas Tribune\b")
+
+
+def partner_newsroom_city_story(title: str, summary: str = "") -> bool:
+    m = _PARTNER_NEWSROOM_RE.search((summary or "")[:600])
+    if not m:
+        return False
+    low = (title or "").lower()
+    return not any(p in low for p in TARRANT_SIDE_WORDS)
+
+
 # Dec 2, render 465: FOX 4's "Two Dallas police officers on leave after misdemeanor indictments" (a day old) drafted as a crime
 # text card: another city's police personnel matter (officers on leave, indicted, fired, suspended) is that city's government
 # news. An officer's arrest or a shooting in Tarrant County stays: the rule needs no Tarrant place in the headline.
@@ -1963,7 +1977,11 @@ def same_theft(title: str, summary: str, posted_title: str) -> bool:
 
     def places(text: str) -> set[str]:
         return {w.lower() for w in _THEFT_SETTING_RE.findall(text or "")}
-    return bool(items(title) & items(posted_title)) and bool(places(title) & places(posted_title))
+    # Dec 2, render 466: CBS Texas's "Child escapes Fort Worth man who used 'bear hug' to rob him near school, police say" named
+    # the phone only in its lead ("... a middle school student who was walking to campus, stealing the boy's phone"), two days
+    # after FOX 4's "Man arrested after stealing Keller ISD middle school student's phone" went out: the new story's lead counts
+    mine = f"{title or ''} {(summary or '')[:300]}"
+    return bool(items(mine) & items(posted_title)) and bool(places(mine) & places(posted_title))
 
 
 def same_fire(title: str, summary: str, posted_title: str) -> bool:
@@ -2325,6 +2343,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if meal_offer(story.title):
             dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
+            continue
+        if story.source_kind == "rss" and partner_newsroom_city_story(story.title, story.summary or ""):
+            dropped.append((story, "a Texas Tribune partner newsroom's local story for another city"))
             continue
         if story.source_kind in ("rss", "video") and other_city_police_personnel(story.title):
             dropped.append((story, "another city's police personnel matter, not Fort Worth or regional news"))
