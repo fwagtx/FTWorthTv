@@ -14,7 +14,7 @@
     "2026-11-29": 20,
     "2026-11-30": 20,
     "2026-12-01": 20,
-    "2026-12-02": 9
+    "2026-12-02": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -154,6 +154,7 @@
     },
     "2026-12-02": {
       "community": 3,
+      "other": 1,
       "sports": 5,
       "weather": 1
     }
@@ -236,7 +237,7 @@
     },
     "2026-12-02": {
       "rss": 8,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -309,7 +310,7 @@
     },
     "2026-12-02": {
       "dfw": 4,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -389,6 +390,11 @@
       "reason": "daily cap for crime reached",
       "title": "Deported sex offender sentenced to 35 months after sneaking onto high school campus in North Texas"
     },
+    "3cf16cef202a9a4d": {
+      "at": "2026-12-02T15:15:11.560606+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Will lawmakers fix Texas' foster care system? Panel set to recommend changes to privatized care"
+    },
     "422b065f5486de98": {
       "at": "2026-11-30T20:15:25.654246+00:00",
       "reason": "daily cap for sports reached",
@@ -439,6 +445,11 @@
       "reason": "daily cap for sports reached",
       "title": "Haloti Ngata dies at 42: Former Ravens star DT won Super Bowl XLVII with Baltimore"
     },
+    "82ed15669303d3ba": {
+      "at": "2026-12-02T15:15:11.560600+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Public Safety Committee | December 1, 2026"
+    },
     "84d17bc001f4c825": {
       "at": "2026-12-02T02:15:52.153766+00:00",
       "reason": "daily cap for sports reached",
@@ -474,6 +485,11 @@
       "reason": "daily cap for community reached",
       "title": "DFW National Cemetery short thousands of Christmas wreaths for veteran's graves"
     },
+    "9b7419748e9278a1": {
+      "at": "2026-12-02T15:15:11.560576+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Legislative and Intergovernmental Affairs Committee | December 1, 2026"
+    },
     "a205cf6fea9d6805": {
       "at": "2026-11-30T19:45:56.225470+00:00",
       "reason": "daily cap for crime reached",
@@ -503,6 +519,11 @@
       "at": "2026-12-01T22:15:14.641661+00:00",
       "reason": "daily cap for sports reached",
       "title": "Dallas Cowboys release North Texas native Von Miller after just three months"
+    },
+    "ca56c7becbbaef10": {
+      "at": "2026-12-02T15:15:11.560604+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
     },
     "cc542b057bf9298e": {
       "at": "2026-12-02T01:43:38.128342+00:00",
@@ -556,7 +577,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-02T12:09:00-06:00",
+  "last_post_at": "2026-12-02T12:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2184,6 +2205,19 @@
       "source": "TCU Athletics",
       "title": "TCU Falls to Utah in Home Finale",
       "url": "https://gofrogs.com/news/2026/11/22/football-tcu-falls-to-utah-in-home-finale"
+    },
+    "8d14b6cc2695f364": {
+      "at": "2026-12-02T12:34:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "451142233",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7953496369963184947",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Wienerschnitzel plans new Fort Worth location",
+      "url": "https://www.youtube.com/watch?v=HYj9ffCSdhg"
     },
     "8d6a55cfe2ff5f46": {
       "at": "2026-11-20T11:29:00-06:00",
@@ -4206,6 +4240,11 @@
       "reason": "a Nov. 28 recap of what the downtown TIRZ board heard on Nov. 4 (24 days old); the convention center's arena dome stood in for downtown's fo",
       "title": "Downtown Fort Worth could see $2.9B in economic activity by 2030"
     },
+    "6840542cfadd6ea0": {
+      "at": "2026-12-02T15:15:11.559431+00:00",
+      "reason": "same news already posted: 'Dallas County Sheriff signs controversial agreement with ICE' went out Dec 1 at 9:50 am; advocates' reactions add",
+      "title": "Immigration advocates criticize Dallas County sheriff's agreement with ICE"
+    },
     "688705ac4f1c1a7e": {
       "at": "2026-11-26T15:44:10.661604+00:00",
       "reason": "the Avenue J shooting (three men hospitalized) already went out at 8:48 from NBC 5",
@@ -4671,6 +4710,11 @@
       "reason": "Texas Monthly's annual 'Best Things in Texas' package is a magazine list, not news; its picture was a framed poster reading 'The best things",
       "title": "The Best Things in Texas"
     },
+    "c2c3937ce8afc41c": {
+      "at": "2026-12-02T15:15:11.559405+00:00",
+      "reason": "a celebrity brand's movie tie-in (Robert Downey Jr.'s coffee company's limited-edition Avengers: Doomsday collection): promotion, not news; ",
+      "title": "Robert Downey Jr.’s Coffee Company Celebrates ‘Avengers: Doomsday’ With Independent Theaters"
+    },
     "c3beae202dad4ef9": {
       "at": "2026-11-27T17:14:08.047387+00:00",
       "reason": "national film-industry talk (a director on a release-date clash), not Fort Worth news",
@@ -4929,7 +4973,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 245,
+  "total_posts": 246,
   "tried": {
     "00f21a168bfeeeae": {
       "at": "2026-12-01T22:15:14.642592+00:00",
@@ -4962,8 +5006,8 @@
       "title": "Flying out of DFW could get more expensive. Here's what travelers should know about 2027 trends"
     },
     "199d6750f30ae170": {
-      "at": "2026-12-02T12:47:24.275628+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-02T15:15:11.561458+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead Texas"
     },
     "1e2b583fefd47f19": {
@@ -4980,6 +5024,11 @@
       "at": "2026-12-01T20:14:23.937114+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
+    },
+    "491c8604e0d22766": {
+      "at": "2026-12-02T15:15:11.561442+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "James L. West hosts dementia-friendly ‘Sounds of the Season’ concert"
     },
     "4b89ed2a868bf47e": {
       "at": "2026-12-01T18:14:55.118479+00:00",
