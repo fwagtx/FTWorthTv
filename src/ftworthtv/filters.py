@@ -942,6 +942,15 @@ def call_to_apply(title: str) -> bool:
     return bool(_CALL_TO_APPLY_RE.search(title or ""))
 
 
+_TIE_IN_RE = re.compile(r"\blimited[- ]edition\b|\btie-?in (?:menu|product|collection|merch\w*)\b|\bcollab(?:oration)? (?:drop|collection)\b|"
+                        r"\bmerch(?:andise)? (?:drop|collection|line)\b|\bcelebrates? ['‘\"“][^'’\"”]{3,60}['’\"”] with\b", re.I)
+
+
+def tie_in_product(title: str, summary: str = "") -> bool:
+    """A brand's product made for a film or a show (a limited-edition coffee for "Avengers: Doomsday") is its advertisement."""
+    return bool(_TIE_IN_RE.search(title or "") or _TIE_IN_RE.search((summary or "")[:500]))
+
+
 # Dec 2, render 466: the Texas Tribune's feed carried "Texas Democrats want to rewrite school rules, but some may not come soon
 # enough for Austin" from its partner newsroom ("Austin Current is a nonprofit local news organization supported by The Texas
 # Tribune, reporting on Austin government, education and community"): a partner newsroom's story is that city's local news
@@ -1671,6 +1680,28 @@ _SIGNING_STOP = {"sources", "source", "report", "reports", "reportedly", "breaki
 _ALL_TEAM_NAMES = sorted(TEAM_NICKNAMES | set(TEAM_ALIASES) | set(TEAM_ALIASES.values()), key=len, reverse=True)
 
 
+# Dec 2, render 469: CBS News Texas's "Immigration advocates criticize Dallas County sheriff's agreement with ICE" came the morning
+# after "Dallas County Sheriff signs controversial agreement with ICE" went out (Dec 1, 9:50 am): people reacting to the news a
+# post already told is the same news
+_REACTION_RE = re.compile(r"\b(?:criticiz(?:e|es|ed|ing)|slam(?:s|med)?|blast(?:s|ed)?|decr(?:y|ies|ied)|condemn(?:s|ed)?|"
+                          r"prais(?:e|es|ed)|applaud(?:s|ed)?|react(?:s|ed|ion|ions)?|respond(?:s|ed)?|push(?:es|ed)? back|"
+                          r"weigh(?:s|ed)? in|rais(?:e|es|ed) concerns?|question(?:s|ed)?|sound(?:s|ed)? off)\b", re.I)
+_REACTION_STOP = {"with", "after", "over", "about", "from", "into", "their", "this", "that", "says", "said", "advocates", "leaders",
+                  "residents", "critics", "officials", "parents", "community", "group", "groups"}
+
+
+def same_reaction(title: str, summary: str, posted_title: str) -> bool:
+    """A reaction story ("advocates criticize ...") to news a post already told: three content words of the posted headline
+    are in the new one."""
+    if not _REACTION_RE.search(title or "") or _REACTION_RE.search(posted_title or ""):
+        return False
+
+    def words(text: str) -> set[str]:
+        ws = re.findall(r"[a-z][a-z'’]{2,}", (text or "").lower())
+        return {re.sub(r"['’]s$", "", w) for w in ws if w not in _REACTION_STOP and not _REACTION_RE.fullmatch(w)}
+    return len(words(title) & words(posted_title)) >= 3
+
+
 def same_signing(title: str, summary: str, posted_title: str) -> bool:
     """One player joining one team, reported twice: both headlines report a signing (agree, deal, contract, adding, signs),
     name the same team, and share the player's name."""
@@ -2378,6 +2409,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if magazine_section(story.url):
             dropped.append((story, "a magazine's culture, food or travel feature, not news"))
+            continue
+        if story.extra.get("national") and tie_in_product(story.title, story.summary or ""):
+            # Dec 2, render 469: Variety's "Robert Downey Jr.'s Coffee Company Celebrates 'Avengers: Doomsday' With Independent
+            # Theaters" ("a limited-edition coffee collection")
+            dropped.append((story, "a brand's tie-in product for a film or show: promotion, not news"))
             continue
         if story.extra.get("national") and _TEASER_RE.search(story.title or ""):
             # Nov 27, render 302: IGN's "New Avengers: Doomsday Teaser Shows Steve Rogers in Latveria ..."

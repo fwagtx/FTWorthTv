@@ -1381,3 +1381,17 @@ def test_a_check_presentation_video_and_another_citys_property_fight():
     assert not other_city_property_fight("Fort Worth home caught in court fight over HOA fees")       # ours
     assert not other_city_property_fight("Dallas house fire kills two")                             # an incident
     assert not other_city_property_fight("Dallas County appraisal values rise for homes")           # not a fight
+
+
+def test_a_reaction_to_posted_news_and_a_brands_tie_in_product():
+    """Dec 2, render 469: CBS News Texas's "Immigration advocates criticize Dallas County sheriff's agreement with ICE" came the
+    morning after "Dallas County Sheriff signs controversial agreement with ICE" went out, and Variety's "Robert Downey Jr.'s
+    Coffee Company Celebrates 'Avengers: Doomsday' With Independent Theaters" (a limited-edition coffee) drafted as news."""
+    from ftworthtv.filters import same_reaction, tie_in_product
+    posted = "Dallas County Sheriff signs controversial agreement with ICE"
+    assert same_reaction("Immigration advocates criticize Dallas County sheriff's agreement with ICE", "", posted)
+    assert not same_reaction("Parents criticize Fort Worth ISD's new bell schedule", "", posted)
+    assert not same_reaction("Dallas County sheriff's office announces new jail policy", "", posted)    # no reaction word
+    assert tie_in_product("Robert Downey Jr.’s Coffee Company Celebrates ‘Avengers: Doomsday’ With Independent Theaters",
+                          "Happy is teaming up with Cinema United to deliver a limited-edition coffee collection")
+    assert not tie_in_product("Avengers: Doomsday box office opening projected at $250 million", "Marvel's film opens Dec. 18.")
