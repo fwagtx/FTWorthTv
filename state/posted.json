@@ -14,7 +14,7 @@
     "2026-11-29": 20,
     "2026-11-30": 20,
     "2026-12-01": 20,
-    "2026-12-02": 10
+    "2026-12-02": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -155,7 +155,7 @@
     "2026-12-02": {
       "community": 3,
       "other": 1,
-      "sports": 5,
+      "sports": 6,
       "weather": 1
     }
   },
@@ -236,7 +236,7 @@
       "video": 1
     },
     "2026-12-02": {
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -310,7 +310,7 @@
     },
     "2026-12-02": {
       "dfw": 4,
-      "local": 5,
+      "local": 6,
       "texas": 1
     }
   },
@@ -520,6 +520,11 @@
       "reason": "daily cap for sports reached",
       "title": "Dallas Cowboys release North Texas native Von Miller after just three months"
     },
+    "c48c5f07be7096ff": {
+      "at": "2026-12-02T15:45:33.286422+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Donations to Arlington's Care and Share Program Help Residents In Need"
+    },
     "ca56c7becbbaef10": {
       "at": "2026-12-02T15:15:11.560604+00:00",
       "reason": "daily cap for community reached",
@@ -577,7 +582,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-02T12:34:00-06:00",
+  "last_post_at": "2026-12-02T12:59:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2332,6 +2337,19 @@
       "source": "Fort Worth Report",
       "title": "Jingle into the holiday spirit with events stirring throughout Arlington",
       "url": "https://fortworthreport.org/2026/11/30/jingle-into-the-holiday-spirit-with-events-stirring-throughout-arlington/"
+    },
+    "943d3e8458886235": {
+      "at": "2026-12-02T12:59:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "451189605",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3856811070496196807",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Sports",
+      "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
+      "url": "https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/"
     },
     "9454c19c8e17e11f": {
       "at": "2026-11-29T18:49:00-06:00",
@@ -4676,6 +4694,11 @@
       "reason": "ESPN's best-uniforms-of-the-week listicle (Houston's all-black look), not news, with the Houston skyline standing in",
       "title": "Houston's all-black threads top best uniforms of college football Week 13"
     },
+    "be114e50e9d73fbd": {
+      "at": "2026-12-02T15:45:33.285285+00:00",
+      "reason": "the photo's licence cannot be trusted: 'File:Bad bunny red.jpg' is a studio press portrait marked CC0 by 'Unknown author'; the caption also ",
+      "title": "Spotify Wrapped 2026: Bad Bunny Top Global Artist For Record Fifth Year"
+    },
     "be77a410b790e3c6": {
       "at": "2026-11-30T13:46:39.129496+00:00",
       "reason": "photo: the Texas Capitol for Florida's governor (now fixed in _OTHER_STATE_GOV_RE); a Houston station's statewide piece about another state'",
@@ -4973,17 +4996,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 246,
+  "total_posts": 247,
   "tried": {
     "00f21a168bfeeeae": {
       "at": "2026-12-01T22:15:14.642592+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "NET Force takes on rundown property in east Fort Worth neighborhood"
-    },
-    "0b88bbb51bd156d6": {
-      "at": "2026-12-01T15:44:32.785674+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Texas Rangers sign Shota Imanaga to $51 million, 3-year contract: AP source"
     },
     "0e9af6c7958394df": {
       "at": "2026-12-01T23:13:45.596485+00:00",
@@ -4996,7 +5014,7 @@
       "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
     },
     "14f5feb5ed70c25e": {
-      "at": "2026-12-02T13:19:02.336618+00:00",
+      "at": "2026-12-02T15:45:33.287453+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Billionaire Warren Buffett dies at age 96"
     },
@@ -5035,13 +5053,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas Monthly Welcomes Back Hannah Smothers as New Culture Writer"
     },
-    "507d9d2050f02854": {
-      "at": "2026-12-01T15:18:16.371997+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play"
-    },
     "50b40c48e287ead7": {
-      "at": "2026-12-02T13:19:02.336612+00:00",
+      "at": "2026-12-02T15:45:33.287435+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Early voting has begun for runoff elections in cities and counties across Texas. Here’s what to know."
     },
@@ -5051,7 +5064,7 @@
       "title": "Hays CISD takes precautions as new synthetic opioid circulates in Texas"
     },
     "6207a1a817e78763": {
-      "at": "2026-12-02T13:19:02.336615+00:00",
+      "at": "2026-12-02T15:45:33.287447+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "After three terms, Fort Worth Mayor Mattie Parker weighs her next political chapter"
     },
@@ -5064,11 +5077,6 @@
       "at": "2026-12-01T20:14:23.937118+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A Texas landmark was named one of the world's top travel destinations for 2027"
-    },
-    "8c38ae359ba013ee": {
-      "at": "2026-12-01T15:18:16.372028+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lainey Wilson to Headline ‘Dick Clark’s New Year’s Rockin’ Eve With Ryan Seacrest’"
     },
     "8f29932996414ddb": {
       "at": "2026-12-01T23:13:45.596502+00:00",
@@ -5121,9 +5129,14 @@
       "title": "ESPN Execs Stiff-Arm Questions About Joe Buck And Troy Aikman At Disney Super Bowl Briefing"
     },
     "c47d7e4a7c2f4674": {
-      "at": "2026-12-01T21:15:28.323315+00:00",
+      "at": "2026-12-02T15:45:33.287458+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Texas' tallest live Christmas tree will light up Fort Worth tonight. Here's how to watch"
+      "title": "Texas' tallest live Christmas tree lights up Sundance Square"
+    },
+    "ca56c7becbbaef10": {
+      "at": "2026-12-02T15:45:33.287465+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
     },
     "cb9cb9dd5b7f1000": {
       "at": "2026-12-01T18:44:34.011990+00:00",
@@ -5134,6 +5147,11 @@
       "at": "2026-12-01T20:14:23.937103+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Garland community brings Christmas magic to couple during hospice care"
+    },
+    "d09fa6dd51cd98a4": {
+      "at": "2026-12-02T15:45:33.287461+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "New Democratic controlled Texas State Education Board brings potential changes to local education landscape"
     },
     "d0d5fd216d383dc4": {
       "at": "2026-12-01T19:45:53.496334+00:00",
