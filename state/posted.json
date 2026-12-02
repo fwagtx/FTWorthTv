@@ -299,6 +299,11 @@
     }
   },
   "deferred": {
+    "080e649828ec18bc": {
+      "at": "2026-12-02T02:15:52.153762+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Dallas announces plans for new Mavericks arena, multipurpose development downtown"
+    },
     "0a45accee18de9dd": {
       "at": "2026-12-01T16:15:47.896306+00:00",
       "reason": "daily cap for crime reached",
@@ -308,6 +313,11 @@
       "at": "2026-11-30T20:15:25.654241+00:00",
       "reason": "daily cap for sports reached",
       "title": "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers: AP source"
+    },
+    "0ce179865026ad4f": {
+      "at": "2026-12-02T02:15:52.153759+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "New downtown arena planned for Dallas Mavericks under new deal with City of Dallas"
     },
     "108a18494ff379a2": {
       "at": "2026-12-01T02:45:49.526438+00:00",
@@ -328,6 +338,11 @@
       "at": "2026-12-01T04:43:17.213088+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas County sheriff signs ICE agreement ahead of state deadline"
+    },
+    "199d6750f30ae170": {
+      "at": "2026-12-02T02:15:52.153760+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead Texas"
     },
     "20ea88d3a8fea0a1": {
       "at": "2026-11-30T03:13:03.064514+00:00",
@@ -394,10 +409,20 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas gas station worker assaulted on Thanksgiving night; suspect charged with aggravated assault"
     },
+    "6f4aacaaa5a0d485": {
+      "at": "2026-12-02T02:15:52.153769+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Cowboy Shota strides into Texas, lets Rangers fans know 'there's a new sheriff in town'"
+    },
     "7310545fba7a2f59": {
       "at": "2026-12-01T03:43:22.100339+00:00",
       "reason": "daily cap for sports reached",
       "title": "Haloti Ngata dies at 42: Former Ravens star DT won Super Bowl XLVII with Baltimore"
+    },
+    "84d17bc001f4c825": {
+      "at": "2026-12-02T02:15:52.153766+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Former Cowboy Brandon Carr arrested in North Texas on domestic violence charge"
     },
     "8593ec53c6e95ae4": {
       "at": "2026-12-02T00:45:45.254293+00:00",
@@ -408,6 +433,11 @@
       "at": "2026-11-30T04:13:04.712300+00:00",
       "reason": "daily cap for crime reached",
       "title": "Family of Arlington teen killed ask for support in wake of tragedy"
+    },
+    "8d718d2f7bfef3ad": {
+      "at": "2026-12-02T02:15:52.153765+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "2031 Women’s World Cup matches could be played in Dallas"
     },
     "97f8277223171cf5": {
       "at": "2026-11-30T21:44:20.974118+00:00",
@@ -508,6 +538,11 @@
       "at": "2026-11-30T04:43:19.748371+00:00",
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Looking back at warm, dry fall; 7 day forecast"
+    },
+    "f4b44de22143aafb": {
+      "at": "2026-12-02T02:15:52.153767+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "12-year-old student robbed and 'bear-hugged' while walking to school, North Texas police say"
     },
     "fbc9e0767f5c6ced": {
       "at": "2026-12-02T00:45:45.254323+00:00",
@@ -4774,11 +4809,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
     },
-    "23a9b213294f37d5": {
-      "at": "2026-12-01T02:15:35.868513+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "UNT Health Fort Worth food pantry helps future caregivers care for their own families"
-    },
     "4b89ed2a868bf47e": {
       "at": "2026-12-01T18:14:55.118479+00:00",
       "reason": "no picture of the subject that we may use",
@@ -4839,11 +4869,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Data center regulation possible by early 2027? Fort Worth council to discuss"
     },
-    "9fa182d28acde764": {
-      "at": "2026-12-01T02:15:35.868517+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Gov.-elect Gina Hinojosa to light Fort Worth Christmas Tree"
-    },
     "a32ba39f1b57aa54": {
       "at": "2026-12-01T19:14:57.900819+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4853,11 +4878,6 @@
       "at": "2026-12-01T19:45:53.496330+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Over 300 North Texas workers receive layoff notices from 3 companies"
-    },
-    "aa329a1a2c1b8285": {
-      "at": "2026-12-01T01:46:11.023171+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Surprising Texas BBQ chain carves spot on list of best brisket in U.S."
     },
     "aa401b65e4e5221b": {
       "at": "2026-12-01T22:15:14.642610+00:00",
@@ -4933,11 +4953,6 @@
       "at": "2026-12-01T22:15:14.642606+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth theater veterans launch new company with 2027 debut"
-    },
-    "fa2696c46b5d2f47": {
-      "at": "2026-12-01T01:46:11.023175+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘Avengers: Doomsday’ Directors Tease First Scene & Reveal “There’s A Reason” No MCU Movies Until ‘Secret Wars’"
     },
     "fcb37e9abdc238c1": {
       "at": "2026-12-01T21:15:28.323338+00:00",
