@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T16:02:21.352629+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-091221/03-immigration-advocates-criticize-dallas-county-sh/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-091221/03-immigration-advocates-criticize-dallas-county-sh/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Immigration advocates criticize Dallas County sheriff's agreement with ICE",
+    "caption": "Advocates raise concerns about the impact on communities. Immigration advocates are expressing concern and disappointment after Dallas County Sheriff Marian Brown signed an agreement to cooperate with U.S. Immigration and Customs Enforcement.\n\n\"We're pretty concerned about this, very, very disappointed. I think it's gonna have a chilling effect on the community,\" said John Putnam with the North Texas Immigration Coalition.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-county-sheriff-ice-agreement-immigration-advocates-reaction/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6840542cfadd6ea0",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Immigration advocates criticize Dallas County sheriff's agreement with ICE",
+    "summary": "Advocates raise concerns about the impact on communities. December 1, 2026 / 9:03 PM CST / CBS Texas Immigration advocates are expressing concern and disappointment after Dallas County Sheriff Marian Brown signed an agreement to cooperate with U.S. Immigration and Customs Enforcement , questioning the level of enforcement she chose and what it could mean for the community. \"We're pretty concerned about this, very, very disappointed. I think it's gonna have a chilling effect on the community,\" said John Putnam with the North Texas Immigration Coalition. \"It's unfortunate that they not only chose to sign an agreement, but they chose to sign that second level of agreement, and not even, you know, the least harmful of the three.\" Brown signed the 287(g) agreement on Nov. 20, ahead of Tuesday's state-mandated deadline. Under the agreement's Jail Enforcement Model, trained sheriff's deputies…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-county-sheriff-ice-agreement-immigration-advocates-reaction/",
+    "published": "2026-12-02T03:03:57+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/02/f3993a62-7657-4e43-a205-d409ae42bca3/thumbnail/1024x576/41b8de85880d41aab9a81af86f21a03b/marissa.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.183
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T15:37:21.352629+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-091221/02-robert-downey-jr-s-coffee-company-celebrates-ave/post.jpg",
+    "credit": "Photo: Filipo34 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sylvio_et_Robert_Downey_Jr.jpg",
+    "photo_id": "commons-148775734",
+    "subject": "entity:robert downey jr"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-091221/02-robert-downey-jr-s-coffee-company-celebrates-ave/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Robert Downey Jr.’s Coffee Company Celebrates ‘Avengers: Doomsday’ With Independent Theaters",
+    "caption": "Independent movie theaters have something special brewing for moviegoers hitting the theaters on Dec. 18 for Marvel Studios’ anticipated “Avengers: Doomsday.” Yes, Doctor Doom is in the coffee business.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/news/robert-downey-jr-coffee-avengers-doomsday-1236962802/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c2c3937ce8afc41c",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Robert Downey Jr.’s Coffee Company Celebrates ‘Avengers: Doomsday’ With Independent Theaters",
+    "summary": "Independent movie theaters have something special brewing for moviegoers hitting the theaters on Dec. 18 for Marvel Studios’ anticipated “Avengers: Doomsday.” Yes, Doctor Doom is in the coffee business. Robert Downey Jr.’s coffee company Happy, co-founded with Craig Dubitsky, is teaming up with Cinema United’s Independent Theatre Owners Coalition to deliver a limited-edition coffee collection …",
+    "url": "https://variety.com/2026/film/news/robert-downey-jr-coffee-avengers-doomsday-1236962802/",
+    "published": "2026-12-02T14:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/Just-8-cans-Lockup-4.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 0.3425
+  }
+}

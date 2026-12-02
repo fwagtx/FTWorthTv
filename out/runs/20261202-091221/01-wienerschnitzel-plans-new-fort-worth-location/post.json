@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=HYj9ffCSdhg",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Wienerschnitzel plans new Fort Worth location",
+    "caption": "WATCH: Wienerschnitzel plans new Fort Worth location\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=HYj9ffCSdhg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8d14b6cc2695f364",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Wienerschnitzel plans new Fort Worth location",
+    "summary": ", adding to its 40 other Texas locations.",
+    "url": "https://www.youtube.com/watch?v=HYj9ffCSdhg",
+    "published": "2026-12-02T13:15:41+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/HYj9ffCSdhg/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "HYj9ffCSdhg",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 208,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5727
+  }
+}
