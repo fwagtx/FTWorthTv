@@ -48,7 +48,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                # Nov 28, render 352: KENS 5's "Fan shoves Luka Doncic ... following Spurs-Lakers game" was "other", so the
                # other-metro team rule (sports only) let it through; only nicknames no weather or business story uses
                "lakers", "spurs", "celtics", "knicks", "clippers", "nuggets", "grizzlies", "timberwolves", "pelicans", "suns",
-               "trail blazers", "raptors", "cavaliers", "76ers", "doncic", "wembanyama", "lebron"],
+               "trail blazers", "raptors", "cavaliers", "76ers", "doncic", "wembanyama", "lebron",
+               # Dec 1, render 454: CBS News Texas's "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction
+               # with 'Howdy, y'all'" tied "sheriff" with "rangers" and was held back by the crime cap: a pitcher's handedness
+               # is only ever baseball
+               "left-hander", "right-hander", "left-handed pitcher", "right-handed pitcher", "southpaw"],
     "food": ["restaurant", "barbecue", "bbq", "brisket", "taco", "brewery", "bar ", "cafe", "coffee", "bakery", "food hall",
              "menu", "chef", "opens its", "grand opening", "margarita", "tex-mex", "burger", "pizza"],
     "events": ["concert", "festival", "tour", "live at", "dickies arena", "billy bob", "bass hall", "will rogers", "fair",
@@ -643,6 +647,26 @@ _RETAIL_PROMO_RE = re.compile(r"\bhere,? everything[’']?s better\b|"
 
 def retail_promotion(title: str) -> bool:
     return bool(_RETAIL_PROMO_RE.search(title or ""))
+
+
+# Dec 1, render 454: the City of Arlington's "Christmas To-Go Meals from Texas Rangers Golf Club" (the city-owned course's holiday
+# meal orders) was filed as sports for "Rangers" and "golf" and waited behind the sports cap for the next morning: a venue's meal
+# offer is its advertisement, whoever posts it. Free meals for neighbors in need are community news and stay.
+_MEAL_OFFER_RE = re.compile(r"\b(?:to-?go|take-?out|carry-?out|curbside|pre-?order(?:ed)?)\s+(?:holiday\s+|christmas\s+|thanksgiving\s+|"
+                            r"easter\s+)?(?:meals?|dinners?|feasts?|brunch(?:es)?|menus?|packages?|bundles?)\b|"
+                            r"\b(?:order|reserve|book) your (?:holiday|christmas|thanksgiving|easter|new year[’']?s) "
+                            r"(?:meals?|dinners?|feasts?|brunch|table)\b|"
+                            r"\b(?:holiday|christmas|thanksgiving|easter|new year[’']?s(?: eve)?|valentine[’']?s(?: day)?|mother[’']?s day|"
+                            r"father[’']?s day) (?:meals?|dinners?|feasts?|brunch(?:es)?) (?:packages?|specials?|bundles?|deals?)\b",
+                            re.I)
+_MEAL_CHARITY_RE = re.compile(r"\b(?:free|donat\w*|in need|needy|homeless|unhoused|food banks?|pantr(?:y|ies)|volunteers?|"
+                              r"giveaways?|seniors|veterans|families)\b", re.I)
+
+
+def meal_offer(title: str) -> bool:
+    """'Christmas To-Go Meals from Texas Rangers Golf Club': a venue selling its holiday meals reads like an ad."""
+    t = title or ""
+    return bool(_MEAL_OFFER_RE.search(t)) and not _MEAL_CHARITY_RE.search(t)
 
 
 def press_release(title: str, summary: str = "") -> bool:
@@ -2097,9 +2121,11 @@ def fire_incident(title: str | None) -> bool:
 _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purchases?|sales?|credit|deals?|prices?))", re.I)
 _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            r"|\b(?:texas |state )?bar (?:foundation|association|exam|of texas)\b|\bstate bar\b"
-                           r"|\bgrand theft auto\b", re.I)
+                           r"|\bgrand theft auto\b"
+                           r"|\b(?:a |the )?new sheriff in town\b", re.I)
 # ("Texas Bar Foundation" is lawyers, not a bar: Nov 22 a young lawyers' grant was filed as food; "Grand Theft Auto VI" is a
-# game, and its "theft" filed The Verge's GTA headlines as crime, which no national moment may be)
+# game, and its "theft" filed The Verge's GTA headlines as crime, which no national moment may be; "there's a new sheriff in
+# town" is an idiom: Dec 1, render 454, MLB.com's Rangers introduction of Shota Imanaga)
 
 
 # a police scene still under way is breaking news, not the day's crime roundup: Nov 23, FOX 4's "Police, SWAT units responding
@@ -2242,6 +2268,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if call_to_apply(story.title):
             dropped.append((story, "a call to apply for a program: a notice, not news"))
+            continue
+        if meal_offer(story.title):
+            dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
             continue
         if spanish_title(story.title):
             dropped.append((story, "a Spanish-language notice: the page posts in English"))

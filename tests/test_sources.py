@@ -1272,3 +1272,33 @@ def test_a_feeds_column_is_skipped_by_title_and_santa_needs_christmas_in_the_fil
     plan = plan_subject(t, "Several restaurants around Tarrant County are offering up Christmas-related specials.", "food")
     santa = [words for (q, avoid, words), lab in provider_queries(plan, t, "food") if "santa" in str(q).lower()]
     assert santa and all(any("claus" in w for w in ws) for ws in santa)
+
+
+def test_a_pitchers_nickname_is_not_the_sheriff_and_a_venues_meal_offer_is_an_ad(settings, now, tmp_path):
+    """Dec 1, render 454: CBS News Texas's "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with 'Howdy,
+    y'all'" was filed as crime and the City of Arlington's "Christmas To-Go Meals from Texas Rangers Golf Club" as sports."""
+    from ftworthtv.filters import filter_stories, infer_category, meal_offer
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    shota = Story(id="s", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/shota-imanaga/",
+                  title="Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with \"Howdy, y'all\"",
+                  summary="The Japanese left-hander finalized a $51 million, three-year contract with the Rangers on Monday night.")
+    assert infer_category(shota) == "sports"
+    idiom = Story(id="c", source="WFAA", source_kind="rss", url="https://www.wfaa.com/a/",
+                  title="Cowboy Shota strides into Texas, lets fans know 'there's a new sheriff in town'",
+                  summary="The new pitcher wore a cowboy hat to his introduction at Globe Life Field.")
+    assert infer_category(idiom) != "crime"
+    deputies = Story(id="d", source="WFAA", source_kind="rss", url="https://www.wfaa.com/b/",
+                     title="Tarrant County sheriff's deputies arrest man after chase", summary="Deputies arrested the man in Haltom City.")
+    assert infer_category(deputies) == "crime"
+    assert meal_offer("Christmas To-Go Meals from Texas Rangers Golf Club")
+    assert meal_offer("Order your Thanksgiving dinner from Joe T. Garcia's")
+    assert meal_offer("Easter brunch packages at the Worthington")
+    assert not meal_offer("North Texas volunteers prepare 7,000 Thanksgiving meals for neighbors in need")
+    assert not meal_offer("Free Christmas to-go meals for seniors at the Fort Worth senior center")
+    golf = Story(id="g", source="City of Arlington", source_kind="city",
+                 url="https://www.arlingtontx.gov/News-Articles/2026/December/Christmas-To-Go-Meals-from-Texas-Rangers-Golf-Club",
+                 title="Christmas To-Go Meals from Texas Rangers Golf Club", summary="Order holiday meals for pickup.", official=True,
+                 always_relevant=True)
+    kept, dropped = filter_stories([golf], settings, State(tmp_path / "s.json"), now)
+    assert not kept and "meal offer" in dropped[0][1]
