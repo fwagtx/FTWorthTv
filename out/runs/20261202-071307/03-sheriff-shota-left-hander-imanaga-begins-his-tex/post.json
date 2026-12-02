@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T14:03:07.978111+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-071307/03-sheriff-shota-left-hander-imanaga-begins-his-tex/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-071307/03-sheriff-shota-left-hander-imanaga-begins-his-tex/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with 'Howdy, y'all'",
+    "caption": "Shota Imanaga walked in wearing a cowboy hat and boots, then delivered a true Texas message in his introduction with the Rangers. “Howdy, y’all, there’s a new sheriff in town,” Imanaga said in English on Tuesday at his new ballpark.\n\nThe Japanese left-hander finalized a $51 million, three-year contract with the Rangers on Monday night.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/mlb/rangers/sheriff-shota-lhp-imanaga-begins-his-texas-rangers-introduction-with-howdy-yall/616-c5b4678e-2b9d-4fe4-88d8-dc9222799aeb\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "857814ab5188af72",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with 'Howdy, y'all'",
+    "summary": "Shota Imanaga walked in wearing a cowboy hat and boots, then delivered a true Texas message in his introduction with the Rangers. In English, the Japanese... Example video title will go here for this video Example video title will go here for this video ARLINGTON, Texas(AP) — Shota Imanaga walked in wearing a cowboy hat and boots, then delivered a true Texas message in his introduction with the Rangers. “Howdy, y’all, there’s a new sheriff in town,” Imanaga said in English on Tuesday at his new ballpark. The Japanese left-hander finalized a $51 million, three-year contract with the Rangers on Monday night. The deal through 2029 includes a mutual option for the 2030 season. “If there's one thing I can promise, no matter how tough it is outside, out on the field, I'm going to try my best every single day and bring the same glory from 2023,” Imanaga then said through a translator, a…",
+    "url": "https://www.wfaa.com/article/sports/mlb/rangers/sheriff-shota-lhp-imanaga-begins-his-texas-rangers-introduction-with-howdy-yall/616-c5b4678e-2b9d-4fe4-88d8-dc9222799aeb",
+    "published": "2026-12-02T12:47:50+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/6ecac8c6-c4eb-4ed7-9353-fe83c7f36170/20261201T194010/6ecac8c6-c4eb-4ed7-9353-fe83c7f36170_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0001
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T13:38:07.978111+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-071307/02-two-dallas-police-officers-on-leave-after-misdem/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-071307/02-two-dallas-police-officers-on-leave-after-misdem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Two Dallas police officers on leave after misdemeanor indictments",
+    "caption": "Two Dallas Police Department officers, Sgt. Paul Hinton and Officer Zachary Martinez, are on administrative leave after grand juries indicted them for reckless driving and official oppression.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/two-dallas-police-officers-leave-after-misdemeanor-indictments\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "45a8882bdbfa635f",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Two Dallas police officers on leave after misdemeanor indictments",
+    "summary": "Two Dallas Police Department officers, Sgt. Paul Hinton and Officer Zachary Martinez, are on administrative leave after grand juries indicted them for reckless driving and official oppression.",
+    "url": "https://www.fox4news.com/news/two-dallas-police-officers-leave-after-misdemeanor-indictments",
+    "published": "2026-12-01T16:17:41+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2019/11/6ATZ2_DALLAS-POLICE-_STARLIGHT_-PROGRAM_00.00.29.24.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.0758
+  }
+}
