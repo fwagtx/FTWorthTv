@@ -589,3 +589,17 @@ def test_a_holiday_trees_story_takes_a_picture_of_the_tree_or_none():
     assert "transit" not in apartments.entity_topics
     assert "transit" in plan_subject("Trinity Metro adds new bus route in east Fort Worth", "Trinity Metro will add a route.",
                                      "community").entity_topics
+
+
+def test_a_bare_institution_word_is_not_a_search_subject():
+    """Dec 2, render 472: once "No. 2" was dropped, "metro" alone went to the photo search, which found Stockholm's Stadion
+    metro station (a subway platform) for CultureMap's DFW apartments story."""
+    from ftworthtv.images.subject import entities, plan_subject
+    title = "DFW booms as No. 2 metro for most new apartments built in 2026"
+    body = "The Dallas-Fort Worth Metroplex leads as the No. 2 metro with the most new apartments."
+    assert "metro" not in entities(title, body)
+    plan = plan_subject(title, body, "business")
+    assert "metro" not in plan.search_names and plan.mode == "beat"
+    # a named institution keeps its name
+    assert plan_subject("Trinity Metro adds new bus route in east Fort Worth", "Trinity Metro will add a route.",
+                        "community").primary == "Trinity Metro"

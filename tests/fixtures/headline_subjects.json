@@ -611,11 +611,14 @@
   "title": "DFW booms as No. 2 metro for most new apartments built in 2026",
   "body": "The Lone Star State has unlocked the highest rate of new apartment construction in the nation in 2026. In addition to the statewide building boom, the Dallas-Fort Worth Metroplex leads as the No. 2 metro with the most new apartments.",
   "category": "business",
-  "mode": "search",
+  "mode": "beat",
   "not_topics": [
    "transit"
   ],
-  "lesson": "Dec 2 (render 471): 'No. 2 metro' (a metropolitan area) drew Trinity Metro's TEXRail station; a lowercase metro is not the transit agency, and the apartments beat leads"
+  "not_search": [
+   "metro"
+  ],
+  "lesson": "Dec 2 (renders 471, 472): 'No. 2 metro' (a metropolitan area) drew Trinity Metro's TEXRail station, then a search for 'metro' found Stockholm's Stadion metro station; a lowercase metro is neither the transit agency nor a subject, and the apartments beat leads"
  },
  {
   "title": "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities",

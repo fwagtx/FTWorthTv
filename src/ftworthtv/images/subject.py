@@ -368,6 +368,11 @@ def entities(title: str, body: str = "") -> list[str]:
                 and (seg_start or words[0].lower() not in NAME_LEADERS)):
             words = words[1:]                              # "Big crash on I-35W" -> no "Big"; "at Big Bear's Smokehouse" keeps it
         words = [w for w in words if not _ORDINAL_RE.match(w)]    # "Macy's 100th Thanksgiving Day Parade" -> the parade, not "Macy"
+        if len(words) == 1 and words[0].islower() and words[0] in INSTITUTION_FALLBACK:
+            # Dec 2, render 472: "No. 2 metro" left "metro" once the number went, and the photo search found Stockholm's Stadion
+            # metro station for CultureMap's DFW apartments story: an institution word with no name before it is not a subject
+            i = max(j, i + 1)
+            continue
         phrase = " ".join(words)
         low = phrase.lower()
         possessive = any(w.endswith(("'s", "’s")) for w in run)
