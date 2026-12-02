@@ -14,7 +14,7 @@
     "2026-11-29": 20,
     "2026-11-30": 20,
     "2026-12-01": 20,
-    "2026-12-02": 6
+    "2026-12-02": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -154,7 +154,7 @@
     },
     "2026-12-02": {
       "community": 2,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -235,7 +235,7 @@
       "video": 1
     },
     "2026-12-02": {
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -309,7 +309,7 @@
     },
     "2026-12-02": {
       "dfw": 3,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -555,7 +555,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-02T09:39:00-06:00",
+  "last_post_at": "2026-12-02T10:54:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2884,6 +2884,19 @@
       "title": "Tarrant County resident arrested after reportedly threatening firefighters putting out barn fire with machete, officials say",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/tarrant-county-resident-arrested-threatening-firefighters-putting-out-barn-fire-with-machete/287-e8c1a73d-1699-4467-bb26-b6b6f894dde1"
     },
+    "cc542b057bf9298e": {
+      "at": "2026-12-02T10:54:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "451050640",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6328576095527877534",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Texas Christian University hires new head football coach",
+      "url": "https://fortworthreport.org/2026/12/01/texas-christian-university-hires-new-head-football-coach/"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -4725,6 +4738,11 @@
       "at": "2026-11-24T15:17:59.895529+00:00",
       "reason": "XMX Defense press release (Mineral Wells) with a garbled caption, a cut headline and an Air Force exercise photo; rules added"
     },
+    "d6537af418ff39e5": {
+      "at": "2026-12-02T14:14:46.479796+00:00",
+      "reason": "one family's property fight in Dallas ($7M mansion, a convicted physician's restitution), told as a feature: not Fort Worth or regional news",
+      "title": "$7M Dallas mansion caught in fight between government and convicted physician"
+    },
     "d6bc7d3e753cc1bd": {
       "at": "2026-11-24T14:45:45.670523+00:00",
       "reason": "Fort Worth Business Press's McAdams hiring press release with a swimming pool in McAdams Park, Wichita, Kansas; rules added"
@@ -4841,6 +4859,11 @@
       "reason": "a national slate of other teams' playoff games (no local team) with a 2018 media-day photo",
       "title": "Week 13 College Football Playoff impact games: USC-UCLA, Alabama-Auburn hold major implications"
     },
+    "f840d89370c9c699": {
+      "at": "2026-12-02T14:14:46.479820+00:00",
+      "reason": "a check presentation video (Mansfield ISD donations to Toys for Tots, no description): a ceremony for the cameras, not clearly news; now a v",
+      "title": "Mansfield ISD presents check donations to Toys for Tots"
+    },
     "fa4a6d9632df3805": {
       "at": "2026-12-02T13:46:10.449023+00:00",
       "reason": "the Texas Tribune partner Austin Current's Austin ISD story: another city's school district, not Fort Worth or regional news; its caption ca",
@@ -4879,7 +4902,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 242,
+  "total_posts": 243,
   "tried": {
     "00f21a168bfeeeae": {
       "at": "2026-12-01T22:15:14.642592+00:00",
