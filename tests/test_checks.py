@@ -60,7 +60,8 @@ def test_wanted_recheck(monkeypatch):
 
 
 def test_preflight_offline_only_checks_text():
-    d = PostDraft(story=_story(), copy=_copy("The subsidized rides cost about $28 each, Crawford said."), writer="template", mode="link", link="https://example.com/story")
+    d = PostDraft(story=_story(), copy=_copy("The subsidized On-Demand rides cost about $28 each, Crawford said."), writer="template", mode="link", link="https://example.com/story")
+    # (Dec 2: a caption must name what the headline is about, so the On-Demand rides are named; checks.off_subject)
     assert preflight(d, network=False) == []
 
 

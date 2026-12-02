@@ -142,12 +142,27 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
         q = _norm(quote).strip(" .,")
         if len(q.split()) >= 3 and q not in src:
             problems.append(f"quotation not in the source: {quote[:60]!r}")
+    if story.source_kind == "rss":
+        off = off_subject(caption, story.title or "")
+        if off:
+            problems.append(off)
     problems += weekday_mismatches(caption, story.published)
     problems += name_spellings(caption)
     clash = status_clash(story.title or "", caption)
     if clash:
         problems.append(clash)
     return problems
+
+
+def off_subject(caption: str, headline: str) -> str:
+    """Dec 2, render 465: the caption of WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
+    was only "Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).": a caption that shares no word with its headline
+    tells some other part of the story, and the reader never learns what happened."""
+    title = {_stem(w) for w in _words(headline)}
+    body = {_stem(w) for w in _words(caption)}
+    if len(title) >= 2 and body and not (title & body):
+        return "the caption never names what the headline is about"
+    return ""
 
 
 # Nov 25: Billboard's "Macy's 100th Thanksgiving Day Parade Has Been Postponed: Here's the New Date" came with the dek "The

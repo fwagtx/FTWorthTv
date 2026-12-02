@@ -1319,3 +1319,30 @@ def test_a_players_release_reported_again_and_a_magazines_best_of_list():
     assert digest_title("The Best Things in Texas") and digest_title("Best Things in Texas 2026")
     assert not digest_title("Fort Worth named one of the best places to live in the U.S.")
     assert magazine_section("https://www.texasmonthly.com/interactive/best-things-in-texas-2026/")
+
+
+def test_a_video_players_placeholder_an_off_subject_caption_and_another_citys_police_personnel():
+    """Dec 2, render 465: WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken" was captioned
+    only "Brandon Montour and Jordan Eberle scored for Seattle (12-11-2)." (the player's placeholder "Example video title will go
+    here for this video" glued itself to the AP lead), and FOX 4's "Two Dallas police officers on leave after misdemeanor
+    indictments" drafted as a crime card."""
+    from ftworthtv import writer
+    from ftworthtv.checks import off_subject
+    from ftworthtv.filters import other_city_police_personnel
+    summary = ("Wyatt Johnston had a hat trick and Jake Oettinger made 14 saves as the Dallas Stars beat the Seattle Kraken 4-2 in "
+               "the first of two consecutive games between the... Example video title will go here for this video Example video "
+               "title will go here for this video SEATTLE(AP) — Wyatt Johnston had a hat trick and Jake Oettinger made 14 saves as "
+               "the Dallas Stars beat the Seattle Kraken 4-2 in the first of two consecutive games between the teams on Tuesday "
+               "night. Brandon Montour and Jordan Eberle scored for Seattle (12-11-2). Joey Daccord stopped 30 shots.")
+    title = "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
+    sents = writer._sentences(summary, title=title)
+    assert sents[0].startswith("Wyatt Johnston had a hat trick") and "Example video" not in " ".join(sents)
+    assert not any("(AP)" in s for s in sents)
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).", title)
+    assert not off_subject(" ".join(sents[:2]), title)
+    assert other_city_police_personnel("Two Dallas police officers on leave after misdemeanor indictments")
+    assert other_city_police_personnel("2 Dallas police officers indicted by grand juries, department says")
+    assert not other_city_police_personnel("Dallas police sergeant arrested in Arlington after crash")       # a Tarrant place
+    assert not other_city_police_personnel("Fort Worth police officer placed on leave after shooting")       # ours
+    assert not other_city_police_personnel("Dallas County sheriff's deputies indicted in jail death")        # a death is news
+    assert not other_city_police_personnel("Dallas police investigating shooting near Fair Park")            # an incident

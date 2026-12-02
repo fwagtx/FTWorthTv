@@ -467,6 +467,11 @@ _CONFIRMED_RE = re.compile(r"^(?:[A-Z][\w&.'’-]*\s){1,4}(?:has|have) (?:indepe
 _PAGE_LABEL_RE = re.compile(r"\b(?:Logo text|Logo image|Image credit|Advertisement|ADVERTISEMENT|Skip Ad|Story continues below advertisement)\s+(?=[A-Z])")
 _SCRIPT_RE = re.compile(r"\b(?:blogherads|googletag|adq\.push|window\.\w+|function\s*\(\))", re.I)
 _SCRIPT_CUT_RE = re.compile(r"\b(?:blogherads|googletag)\b.*?(?:\}\s*\)\s*;|$)", re.S)   # an ad script runs to its "});" or the end
+# Dec 2, render 465: WFAA's (TEGNA) pages carry their video player's placeholder, "Example video title will go here for this
+# video", twice before the AP lead; it glued itself to "SEATTLE(AP) — Wyatt Johnston had a hat trick ...", the lead was thrown
+# out with it, and the caption of "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win" was only "Brandon Montour and
+# Jordan Eberle scored for Seattle (12-11-2)."
+PLAYER_PLACEHOLDER_RE = re.compile(r"(?:\bExample video title will go here for this video\b\s*)+", re.I)
 # a page's photo caption scraped into the lead: Nov 24, FOX 4's "Erick Lomick (left) and Alan Blaylock (right) Democrat Erika
 # Lomick narrowly beat Republican Alan Blaylock ...": the people "(left)" and "(right)" are in a picture we do not show
 _POSITION_CAPTION_RE = re.compile(r"\b(?:[A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+){0,3} \((?:left|right|center|centre|top|bottom|l|r|c|"
@@ -480,7 +485,8 @@ _UPDATED_RE = re.compile(r"(?:(?:(?:Updated|Published) on:\s*)?(?:January|Februa
                          r"(?:CBS News Texas|CBS Texas|CBS News|CBS/AP|AP|CBS)\s+"
                          r"|(?:Updated|Published) on:[^/]{5,40}/[^/]{3,20}/\s*[A-Z]{2,}(?:/[A-Z]{2,})*(?:\s+(?:News\s+)?Texas\b)?\s+)")
 
-_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:Texas|TX|Okla\.|La\.|N\.M\.)|[A-Z][A-Z .'’-]{2,40}) ?(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "
+_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:Texas|TX|Okla\.|La\.|N\.M\.)|[A-Z][A-Z .'’-]{2,40}) ?(?:\((?:AP|Reuters)\) ?)?"
+                          r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "
 _CAPTION_RE = re.compile(r"\b(?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\.$")
 _PHOTO_CAPTION_RE = re.compile(
     r"\(\d{1,2}\) [a-z]"                                                                                         # "Dak Prescott (4) looks to pass": a jersey number
@@ -698,7 +704,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
     out: list[str] = []
-    text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text or "")))   # datelines and "Updated on: ..." stamps are not sentences
+    text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
+    text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text)))   # datelines and "Updated on: ..." stamps are not sentences
     whole = _split_sentences(text)                                       # every sentence, past the lead too
     want = max_n + 1 if title else max_n                                 # one spare, in case the dek goes
     raw_first = re.sub(r"\W+", " ", (_split_sentences(text) or [""])[0]).strip().lower()    # the feed's dek, when it has one

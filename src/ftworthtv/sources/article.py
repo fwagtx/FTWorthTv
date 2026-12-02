@@ -185,7 +185,8 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
         log.info("article text does not match the story (%s); keeping the feed summary", story.title[:50])
         return story
-    body = _PAGE_CHROME_RE.sub(" ", info.get("summary", "") or "")
+    from ..writer import PLAYER_PLACEHOLDER_RE
+    body = PLAYER_PLACEHOLDER_RE.sub(" ", _PAGE_CHROME_RE.sub(" ", info.get("summary", "") or ""))   # WFAA's player placeholder (Dec 2)
     body = re.sub(r"\s{2,}", " ", body).strip()
     t = _words(story.title)
     if body and len(t & _words(body[:800])) < max(2, len(t) // 3):

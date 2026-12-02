@@ -942,6 +942,30 @@ def call_to_apply(title: str) -> bool:
     return bool(_CALL_TO_APPLY_RE.search(title or ""))
 
 
+# Dec 2, render 465: FOX 4's "Two Dallas police officers on leave after misdemeanor indictments" (a day old) drafted as a crime
+# text card: another city's police personnel matter (officers on leave, indicted, fired, suspended) is that city's government
+# news. An officer's arrest or a shooting in Tarrant County stays: the rule needs no Tarrant place in the headline.
+_OTHER_CITY_POLICE_RE = re.compile(
+    r"\b(?:dallas|plano|frisco|garland|irving|mesquite|richardson|denton|mckinney|carrollton|lewisville|allen|rowlett|desoto|"
+    r"duncanville|lancaster|cedar hill|houston|austin|san antonio|el paso|corpus christi|lubbock)\b"
+    r"(?:\s+(?:police|pd)(?:\s+department)?|\s+county(?:\s+sheriff['’]?s?(?:\s+office)?)?)?\s+"
+    r"(?:police\s+)?(?:officers?|sergeants?|sgt\.?|detectives?|deputies|deputy|lieutenants?|lt\.?|chief|commanders?|cops?)\b"
+    r"[^.]{0,80}?\b(?:on (?:administrative )?leave|indict(?:ed|ment|ments)|fired|terminated|suspended|disciplined|demoted|"
+    r"resigns?|resigned|placed on)\b", re.I)
+
+
+_GRAVE_RE = re.compile(r"\b(?:death|deaths|died|dies|dead|killed|killing|fatal|shooting|shot|murder|manslaughter|homicide)\b", re.I)
+
+
+def other_city_police_personnel(title: str) -> bool:
+    """Another city's officers on leave, indicted, fired: that city's government news. A death or a shooting (deputies
+    indicted in a jail death) is a news event of its own and stays."""
+    t = title or ""
+    if any(p in t.lower() for p in TARRANT_SIDE_WORDS) or _GRAVE_RE.search(t):
+        return False
+    return bool(_OTHER_CITY_POLICE_RE.search(t))
+
+
 def digest_title(title: str) -> bool:
     """'Hot dog chain Portillo\'s closes 2 DFW restaurants and more top stories': an outlet\'s weekly digest is not one story to caption."""
     return bool(_DIGEST_RE.search(title or ""))
@@ -2301,6 +2325,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if meal_offer(story.title):
             dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
+            continue
+        if story.source_kind in ("rss", "video") and other_city_police_personnel(story.title):
+            dropped.append((story, "another city's police personnel matter, not Fort Worth or regional news"))
             continue
         if spanish_title(story.title):
             dropped.append((story, "a Spanish-language notice: the page posts in English"))
