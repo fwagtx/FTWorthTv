@@ -549,3 +549,19 @@ def test_a_crime_beat_never_searches_the_web(settings, now, tmp_path, monkeypatc
     copy = copy.model_copy(update={"category": "crime"})
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert calls == [] and asset.provider in ("card", "placeholder")
+
+
+def test_a_commons_file_with_no_named_author_is_not_used():
+    """Dec 2, render 470: "File:Bad bunny red.jpg", a studio press portrait marked CC0 by "Unknown author Unknown author", was
+    drafted for Deadline's "Spotify Wrapped 2026: Bad Bunny Top Global Artist For Record Fifth Year"."""
+    from ftworthtv.images.providers import _candidates_from_pages, unknown_author
+    assert unknown_author("Unknown author Unknown author") and unknown_author("Anonymous") and unknown_author("unknown photographer")
+    assert not unknown_author("U.S. Navy") and not unknown_author("DerekAyala27") and not unknown_author("Unknown Mortal Orchestra fan")
+
+    def page(artist):
+        return {"query": {"pages": [{"pageid": 1, "title": "File:Bad bunny red.jpg", "imageinfo": [{
+            "url": "https://upload.wikimedia.org/a.jpg", "width": 1200, "height": 1500,
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Bad_bunny_red.jpg",
+            "extmetadata": {"LicenseShortName": {"value": "CC0"}, "Artist": {"value": artist}}}]}]}}
+    assert _candidates_from_pages(page("Unknown author Unknown author")) == []
+    assert len(_candidates_from_pages(page("Jane Photographer"))) == 1

@@ -82,6 +82,15 @@ def _clean_artist(raw: str) -> str:
     return a[:60] or "Wikimedia Commons contributor"
 
 
+_UNKNOWN_AUTHOR_RE = re.compile(r"^(?:(?:unknown|anonymous|unidentified|not known)(?: (?:author|photographer|creator|artist))?[\s,;.]*)+$|"
+                                r"^author unknown$", re.I)
+
+
+def unknown_author(artist: str) -> bool:
+    """'Unknown author', 'Unknown author Unknown author', 'Anonymous': nobody stands behind the licence."""
+    return bool(_UNKNOWN_AUTHOR_RE.match((artist or "").strip()))
+
+
 def _candidates_from_pages(payload: dict) -> list[PhotoCandidate]:
     out: list[PhotoCandidate] = []
     for page in (payload.get("query", {}) or {}).get("pages", []) or []:
@@ -99,6 +108,10 @@ def _candidates_from_pages(payload: dict) -> list[PhotoCandidate]:
                                         "infographic", "flyer", "banner", "awareness")):
             continue
         if re.search(r"\b(graphic|illustration|infographic|poster)\b", artist, re.I):     # "U.S. Navy graphic by ...": a poster, not a picture
+            continue
+        if unknown_author(artist):
+            # Dec 2, render 470: "File:Bad bunny red.jpg", a studio press portrait marked CC0 by "Unknown author", was drafted
+            # for Deadline's Spotify Wrapped story: a licence no named author gave cannot be checked
             continue
         out.append(PhotoCandidate(
             id=f"commons-{page.get('pageid')}", url=url,
