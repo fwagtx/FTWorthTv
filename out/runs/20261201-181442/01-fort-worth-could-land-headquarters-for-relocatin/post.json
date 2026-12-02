@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-181442/01-fort-worth-could-land-headquarters-for-relocatin/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261201-181442/01-fort-worth-could-land-headquarters-for-relocatin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Fort Worth could land headquarters for relocating energy company",
+    "caption": "BKV Corp. would bring 110 full-time jobs and an investment of at least $20 million should the company choose the city. Fort Worth could land its first new major corporate headquarters in many years if a Colorado energy firm decides to make the city its new home.\n\nBKV Corp., a publicly traded natural gas production company, is considering relocating its headquarters to 14600 Heritage Parkway.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/01/fort-worth-could-land-headquarters-for-relocating-energy-company/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2fad5bd0b0d9a4b7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth could land headquarters for relocating energy company",
+    "summary": "BKV Corp. would bring 110 full-time jobs and an investment of at least $20 million should the company choose the city. Fort Worth could land its first new major corporate headquarters in many years if a Colorado energy firm decides to make the city its new home. BKV Corp., a publicly traded natural gas production company, is considering relocating its headquarters to 14600 Heritage Parkway, acquiring the 101,484-square-foot building previously home to pharmaceutical company Galderma. BKV’s plans call for the company to invest $20 million in the area by the end of 2028 and bring at least 110 full-time jobs with an average $100,000 annual salary. The company employs 500 people nationwide and specializes in natural gas production, midstream operations, power generation and carbon capture, utilization and sequestration. The company already has a local regional office for its retail…",
+    "url": "https://fortworthreport.org/2026/12/01/fort-worth-could-land-headquarters-for-relocating-energy-company/",
+    "published": "2026-12-01T23:56:42+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/03/0131-CityCouncilWorksession-MC-09-2-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "City Manager Jay Chapa and Mayor Mattie Parker watch a presentation at a Fort Worth City Council work session March 31, 2026. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.0432
+  }
+}
