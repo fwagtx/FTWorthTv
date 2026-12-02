@@ -968,6 +968,23 @@ _OTHER_CITY_POLICE_RE = re.compile(
     r"resigns?|resigned|placed on)\b", re.I)
 
 
+# Dec 2, render 467: NBC 5's (Dallas Morning News) "$7M Dallas mansion caught in fight between government and convicted
+# physician" (a restitution fight over one house, told as a feature) drafted as a crime text card: one family's property fight
+# in another city is that city's story
+_PROPERTY_FIGHT_RE = re.compile(
+    r"\b(?:dallas|plano|frisco|garland|irving|mesquite|richardson|denton|mckinney|carrollton|lewisville|allen|rowlett|"
+    r"highland park|university park|preston hollow|houston|austin|san antonio)\b[^.]{0,30}?"
+    r"\b(?:mansion|estate|home|house|property|ranch)\b[^.]{0,60}?\b(?:fight|battle|dispute|feud|lawsuit|court|seiz\w*|"
+    r"forfeit\w*|foreclos\w*|divorce)\b", re.I)
+
+
+def other_city_property_fight(title: str) -> bool:
+    t = title or ""
+    if any(p in t.lower() for p in TARRANT_SIDE_WORDS) or _GRAVE_RE.search(t):
+        return False
+    return bool(_PROPERTY_FIGHT_RE.search(t))
+
+
 _GRAVE_RE = re.compile(r"\b(?:death|deaths|died|dies|dead|killed|killing|fatal|shooting|shot|murder|manslaughter|homicide)\b", re.I)
 
 
@@ -2346,6 +2363,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and partner_newsroom_city_story(story.title, story.summary or ""):
             dropped.append((story, "a Texas Tribune partner newsroom's local story for another city"))
+            continue
+        if story.source_kind in ("rss", "video") and other_city_property_fight(story.title):
+            dropped.append((story, "one family's property fight in another city, not Fort Worth or regional news"))
             continue
         if story.source_kind in ("rss", "video") and other_city_police_personnel(story.title):
             dropped.append((story, "another city's police personnel matter, not Fort Worth or regional news"))

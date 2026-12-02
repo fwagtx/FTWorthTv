@@ -114,6 +114,12 @@ _BUSINESS_PROFILE_RE = re.compile(r"\b(?:loyal (?:customers|following|fans|patro
                                   r"brunch|donuts?|coffee)|where to (?:eat|get|find))\b", re.I)
 
 
+# Dec 2, render 467: FOX 4's "Mansfield ISD presents check donations to Toys for Tots" (no description) was drafted as a link
+# post: a check presentation is a ceremony staged for the cameras, and a video goes out only when it is clearly news
+_CEREMONY_RE = re.compile(r"\bpresents? (?:a |the )?(?:big |giant |\$[\d,.]+(?:k| million)? )?(?:checks?|check donations?)\b|"
+                          r"\bcheck presentations?\b|\bpresents? donations? to\b", re.I)
+
+
 def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: str = "") -> bool:
     """The per-channel caution: a station's video must name the place in its own title; a team's video must be a result,
     highlights or a move; hours-long recordings and filler never qualify."""
@@ -123,6 +129,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False
     if _BUSINESS_PROFILE_RE.search(low):
         return False                    # a business profile is a feature, and a video only goes out as news
+    if _CEREMONY_RE.search(low):
+        return False                    # a check presentation is a ceremony for the cameras, not news
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):

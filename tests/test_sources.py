@@ -1367,3 +1367,17 @@ def test_a_theft_named_in_the_lead_and_a_partner_newsrooms_city_story():
     sents = writer._sentences(partner + " The Austin school district is running out of time to address mounting crises.",
                               title="Texas Democrats want to rewrite school rules")
     assert not any("nonprofit local news organization" in s for s in sents)
+
+
+def test_a_check_presentation_video_and_another_citys_property_fight():
+    """Dec 2, render 467: FOX 4's YouTube "Mansfield ISD presents check donations to Toys for Tots" was drafted as a link post,
+    and NBC 5's "$7M Dallas mansion caught in fight between government and convicted physician" as a crime text card."""
+    from ftworthtv.filters import other_city_property_fight
+    from ftworthtv.sources.youtube import wanted_title
+    assert not wanted_title({}, "Mansfield ISD presents check donations to Toys for Tots")
+    assert not wanted_title({}, "Fort Worth police chief presents $10,000 check to food bank")
+    assert wanted_title({}, "Mansfield ISD board approves new school calendar")
+    assert other_city_property_fight("$7M Dallas mansion caught in fight between government and convicted physician")
+    assert not other_city_property_fight("Fort Worth home caught in court fight over HOA fees")       # ours
+    assert not other_city_property_fight("Dallas house fire kills two")                             # an incident
+    assert not other_city_property_fight("Dallas County appraisal values rise for homes")           # not a fight
