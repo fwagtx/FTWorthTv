@@ -409,6 +409,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas gas station worker assaulted on Thanksgiving night; suspect charged with aggravated assault"
     },
+    "6840542cfadd6ea0": {
+      "at": "2026-12-02T03:12:26.595773+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Immigration advocates criticize Dallas County sheriff's agreement with ICE"
+    },
     "6f4aacaaa5a0d485": {
       "at": "2026-12-02T02:15:52.153769+00:00",
       "reason": "daily cap for sports reached",
@@ -483,6 +488,11 @@
       "at": "2026-12-01T01:46:11.022075+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
+    },
+    "b7805c7ea561b2ed": {
+      "at": "2026-12-02T03:12:26.595770+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "'Come home': Dallas leaders implore Stars to stay downtown after Mavs arena deal"
     },
     "c291ebf80935d004": {
       "at": "2026-12-01T22:15:14.641661+00:00",
@@ -4819,11 +4829,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play"
     },
-    "527b81a0ba3a2ca5": {
-      "at": "2026-12-01T02:45:49.527737+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Gene and Jerry Jones family gives historic gift to Salvation Army of North Texas"
-    },
     "54732b9815084f08": {
       "at": "2026-12-01T14:44:25.740076+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4858,11 +4863,6 @@
       "at": "2026-12-01T23:13:45.596502+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Governor-Elect Hinojosa to join in countdown for Sundance Square Christmas tree lighting"
-    },
-    "9b30327af4256b95": {
-      "at": "2026-12-01T02:45:49.527754+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "DFW National Cemetery short thousands of Christmas wreaths for veteran's graves"
     },
     "9ec856575810e531": {
       "at": "2026-12-02T00:16:11.384567+00:00",
