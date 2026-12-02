@@ -13,7 +13,8 @@
     "2026-11-28": 13,
     "2026-11-29": 20,
     "2026-11-30": 20,
-    "2026-12-01": 20
+    "2026-12-01": 20,
+    "2026-12-02": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -150,6 +151,11 @@
       "politics": 2,
       "sports": 6,
       "weather": 2
+    },
+    "2026-12-02": {
+      "community": 1,
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -227,6 +233,9 @@
     "2026-12-01": {
       "rss": 19,
       "video": 1
+    },
+    "2026-12-02": {
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -296,6 +305,10 @@
       "dfw": 6,
       "local": 11,
       "texas": 3
+    },
+    "2026-12-02": {
+      "dfw": 2,
+      "local": 1
     }
   },
   "deferred": {
@@ -529,11 +542,6 @@
       "reason": "daily cap for sports reached",
       "title": "Dallas defensive woes: Cowboys waives veteran pass rusher Von Miller as struggles continue"
     },
-    "eff2bd894158c4a5": {
-      "at": "2026-11-30T04:43:19.748371+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "DFW Weather: Looking back at warm, dry fall; 7 day forecast"
-    },
     "f4b44de22143aafb": {
       "at": "2026-12-02T02:15:52.153767+00:00",
       "reason": "daily cap for crime reached",
@@ -546,7 +554,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-01T18:21:00-06:00",
+  "last_post_at": "2026-12-02T07:09:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -651,6 +659,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "A large fire at Weatherford Aerospace is under control, now injuries have been reported.",
       "url": "https://www.youtube.com/watch?v=AFLOcOFLxz4"
+    },
+    "03d3f0adf969288d": {
+      "at": "2026-12-02T06:44:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450892144",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7269654534996669161",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Dallas advances $3.2 billion Mavericks arena deal downtown",
+      "url": "https://www.nbcdfw.com/news/local/dallas-morning-news/mavericks-downtown-deal-gives-dallas-city-hall-preservation-fight-new-lifeline/4112833/"
     },
     "0483ca217fa88587": {
       "at": "2026-11-19T13:10:00+00:00",
@@ -1536,6 +1557,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Bria Greer",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "56c45e588c79c240": {
+      "at": "2026-12-02T07:09:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450892315",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8253120944477457857",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth ISD students sat down with district leaders. Here’s what they had to say",
+      "url": "https://fortworthreport.org/2026/12/01/fort-worth-isd-students-sat-down-with-district-leaders-heres-what-they-had-to-say/"
     },
     "56d20f77fb24ee87": {
       "at": "2026-11-28T09:25:00-06:00",
@@ -3208,6 +3242,19 @@
       "title": "Fort Worth reveals date for Convention Center arena implosion",
       "url": "https://fortworth.culturemap.com/news/city-life/convention-center-implosion-january-17/"
     },
+    "ee49efdab74e6ea5": {
+      "at": "2026-12-02T06:19:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "450891987",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5556101177019220797",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: Rain heading to North Texas on Thursday after mild, windy Wednesday",
+      "url": "https://www.fox4news.com/weather/dallas-weather-rain-heading-north-texas-thursday-after-mild-windy-wednesday"
+    },
     "f288f7af12924966": {
       "at": "2026-11-19T21:00:00+00:00",
       "category": "sports",
@@ -4767,7 +4814,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 236,
+  "total_posts": 239,
   "tried": {
     "00f21a168bfeeeae": {
       "at": "2026-12-01T22:15:14.642592+00:00",
