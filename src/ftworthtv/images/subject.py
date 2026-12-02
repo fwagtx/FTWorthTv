@@ -410,7 +410,8 @@ def entities(title: str, body: str = "") -> list[str]:
 # or "Park" in a headline is a person
 GENERIC_PLACE_WORDS = {"hall", "center", "centre", "arena", "stadium", "park", "field", "theater", "theatre", "museum", "garden",
                        "gardens", "square", "tower", "plaza", "house", "club", "church", "school", "college", "university",
-                       "library", "gallery", "zoo", "coliseum", "pavilion", "ballpark", "dome", "court", "street", "avenue", "lake"}
+                       "library", "gallery", "zoo", "coliseum", "pavilion", "ballpark", "dome", "court", "street", "avenue", "lake",
+                       "metro"}   # Dec 2, render 471: "No. 2 metro" (a metropolitan area) drew Trinity Metro's TEXRail station
 
 
 def entity_topics_for(names: list[str], category: str, title: str | None = None, body: str = "") -> list[str]:
@@ -466,6 +467,18 @@ _LIGHT_SHOW_RE = re.compile(r"\b(?:christmas in the garden|light trail|lights? (
 LIGHT_WORDS = "light|lights|christmas|holiday|lantern|lanterns|luminaria|illumination|illuminations|night"
 
 
+# Dec 2, render 471: the Fort Worth Report's "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities" (and its
+# lighting with thousands in attendance) drew the plaza on a green spring day with no tree: a holiday tree's story takes a
+# picture of a holiday tree, or none
+_HOLIDAY_TREE_RE = re.compile(r"\b(?:christmas|holiday|community|xmas) tree\b|\btree[- ]lighting\b|\bmenorah lighting\b|"
+                              r"\bnorway spruce\b", re.I)
+HOLIDAY_TREE_WORDS = "christmas|xmas|tree|trees|holiday|holidays|lighting|ornament|ornaments|spruce|menorah|lights"
+
+
+def holiday_tree(title: str) -> bool:
+    return bool(_HOLIDAY_TREE_RE.search(title or ""))
+
+
 def light_show(title: str) -> bool:
     """'Christmas in the Garden returns to Fort Worth Botanic Garden': a holiday light show is seen at night; a daytime
     photo of the venue is a stand-in (Nov 23)."""
@@ -476,7 +489,10 @@ def _institution_words(name: str) -> list[str]:
     """The agency words in a name ("Fort Worth police", "Fort Worth Fire"). A lowercase "fire" is the verb: Nov 24, "Cardinals
     fire DC Rallis" read as a fire department and drew a Fort Worth Fire rescue truck."""
     words = name.replace("-", " ").split()
-    return [w.lower() for w in words if w.lower() in INSTITUTION_FALLBACK and not (w in ("fire", "fires") and any(ch.isupper() for ch in name))]
+    # Dec 2, render 471: CultureMap's "DFW booms as No. 2 metro for most new apartments built in 2026" drew a TEXRail station
+    # for "metro": a lowercase "metro" is a metropolitan area; only "Metro" in a name ("Trinity Metro") is the transit agency
+    return [w.lower() for w in words if w.lower() in INSTITUTION_FALLBACK and not (w in ("fire", "fires") and any(ch.isupper() for ch in name))
+            and not (w == "metro")]
 
 
 def _strip_trailing_verb(name: str) -> str:

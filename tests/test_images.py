@@ -565,3 +565,27 @@ def test_a_commons_file_with_no_named_author_is_not_used():
             "extmetadata": {"LicenseShortName": {"value": "CC0"}, "Artist": {"value": artist}}}]}]}}
     assert _candidates_from_pages(page("Unknown author Unknown author")) == []
     assert len(_candidates_from_pages(page("Jane Photographer"))) == 1
+
+
+def test_a_holiday_trees_story_takes_a_picture_of_the_tree_or_none():
+    """Dec 2, render 471: the Fort Worth Report's "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities"
+    drew Sundance Square Plaza on a green spring day with no tree, and CultureMap's "DFW booms as No. 2 metro for most new
+    apartments built in 2026" drew Trinity Metro's TEXRail station for "metro"."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images import requiring
+    from ftworthtv.images.library import pick
+    from ftworthtv.images.subject import HOLIDAY_TREE_WORDS, holiday_tree, plan_subject
+    assert holiday_tree("84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities")
+    assert holiday_tree("Fort Worth's community tree lighting draws thousands")
+    assert not holiday_tree("Sundance Square adds new restaurant")
+    root = Path(__file__).resolve().parents[1]
+    for seed in range(20):
+        got = pick(root, ["sundance-square"], title_words=HOLIDAY_TREE_WORDS, rng=random.Random(seed))
+        assert got is None or any(w in str(got.path).lower() for w in ("christmas", "tree", "holiday", "lights"))
+    assert "christmas" in str(requiring("Sundance Square", HOLIDAY_TREE_WORDS)).lower()      # a provider file must name the tree
+    apartments = plan_subject("DFW booms as No. 2 metro for most new apartments built in 2026",
+                              "The Dallas-Fort Worth Metroplex leads as the No. 2 metro with the most new apartments.", "business")
+    assert "transit" not in apartments.entity_topics
+    assert "transit" in plan_subject("Trinity Metro adds new bus route in east Fort Worth", "Trinity Metro will add a route.",
+                                     "community").entity_topics
