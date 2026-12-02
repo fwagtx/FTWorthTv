@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-094323/01-cowboys-jerry-jones-says-brian-schottenheimer-wi/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-094323/01-cowboys-jerry-jones-says-brian-schottenheimer-wi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
+    "caption": "Cowboys owner Jerry Jones says Brian Schottenheimer will finish the 2026 season, but the coach's return in 2027 is not guaranteed. The Dallas Cowboys will not fire their head coach in the middle of this disappointing season.\n\nDuring an interview with 105.3 The Fan in Dallas on Wednesday, team owner Jerry Jones said that he will give Brian Schottenheimer the opportunity to finish out the season. \"It's the best thing to do,\" Jones said of sticking with Schottenheimer.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "943d3e8458886235",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
+    "summary": "Cowboys owner Jerry Jones says Brian Schottenheimer will finish the 2026 season, but the coach's return in 2027 is not guaranteed. The Dallas Cowboys will not fire their head coach in the middle of this disappointing season. During an interview with 105.3 The Fan in Dallas on Wednesday, team owner Jerry Jones said that he will give Brian Schottenheimer the opportunity to finish out the season. \"It's the best thing to do,\" Jones said of sticking with Schottenheimer. \"It gives us our best chance to compete during these next five ballgames and it also is really the best thing long-term.\" Jones said that \"long-term\" does carry into next season, but when asked whether he's already decided that Schottenheimer will return in 2027, He did not commit to it. \"The decision I've made is for him to coach this weekend and coach into the rest of the season, and we'll look and see how we're looking…",
+    "url": "https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/",
+    "published": "2026-12-02T15:26:32+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/02/bcc48c31-97b6-4f86-a4cd-df238909d1af/b.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6353
+  }
+}
