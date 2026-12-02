@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-02T14:33:15.468923+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-074315/03-texas-democrats-want-to-rewrite-school-rules-but/post.jpg",
+    "credit": "Photo: Leila Saidane for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17548368/austin-isd-takeover-democrats-gina-hinojosa",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261202-074315/03-texas-democrats-want-to-rewrite-school-rules-but/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas Democrats want to rewrite school rules, but some may not come soon enough for Austin",
+    "caption": "A shift in Texas politics could offer the Austin school district relief in its fight to maintain local control and financial stability. Austin Current is a nonprofit local news organization supported by The Texas Tribune, reporting on Austin government, education and community.\n\nThe Austin school district is running out of time to address mounting crises: the threat of state intervention and a budget deficit in the tens of millions.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17548368/austin-isd-takeover-democrats-gina-hinojosa\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fa4a6d9632df3805",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas Democrats want to rewrite school rules, but some may not come soon enough for Austin",
+    "summary": "A shift in Texas politics could offer the Austin school district relief in its fight to maintain local control and financial stability. Austin Current is a nonprofit local news organization supported by The Texas Tribune, reporting on Austin government, education and community. Sign up for the Current’s free newsletter here . The Austin school district is running out of time to address mounting crises: the threat of state intervention and a budget deficit in the tens of millions. But a dramatic shift in Texas politics could change the rules governing both, potentially offering the district relief as it fights to maintain local control and financial stability. With Democrats preparing to take control of state government , newly filed legislation could fundamentally reshape how Texas funds its public schools, measures academic performance and intervenes in struggling districts. Austin…",
+    "url": "https://feeds.texastribune.org/link/16799/17548368/austin-isd-takeover-democrats-gina-hinojosa",
+    "published": "2026-12-02T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261118-SBOE-LS-34-TT.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Leila Saidane for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "A view of the Capitol from the Barbara Jordan State Office Building on Nov. 18, 2026. Leila Saidane for The Texas Tribune",
+      "page_credit": "Leila Saidane for The Texas Tribune"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.4969
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=VHle_SB5Rp4",
+  "scheduled_at": "2026-12-02T14:08:15.468923+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Child escapes Fort Worth man who used \"bear hug\" to rob him near school, police say",
+    "caption": "WATCH: Child escapes Fort Worth man who used \"bear hug\" to rob him near school, police say\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=VHle_SB5Rp4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9a0527d68a7f9aae",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Child escapes Fort Worth man who used \"bear hug\" to rob him near school, police say",
+    "summary": "A man was arrested Monday after Fort Worth Police said he used a \"bear hug\" from behind a middle school student who was walking to campus, stealing the boy's phone.",
+    "url": "https://www.youtube.com/watch?v=VHle_SB5Rp4",
+    "published": "2026-12-02T13:29:28+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/VHle_SB5Rp4/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "VHle_SB5Rp4",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 13,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8095
+  }
+}
