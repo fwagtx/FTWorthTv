@@ -2177,3 +2177,28 @@ def test_a_youth_program_a_police_officer_started_is_community_news():
                   title="Police arrest former youth program director on theft charges in Arlington",
                   summary="Arlington police arrested a former youth program director accused of stealing donations.")
     assert infer_category(crime) == "crime"
+
+
+def test_render_477_rules(settings, now):
+    from ftworthtv.filters import elsewhere_opening
+    from ftworthtv.writer import roundup_without_picks, write_copy
+    # a sentence pointing to the outlet's own list goes
+    intro = ("With the beginning of December come many holiday-themed events, with more than half of this week's list devoted "
+             "to parades/festivals, concerts, and theater productions celebrating the season. Below are the best ways to spend "
+             "your free time this weekend. If you want more options, check out the calendar for an even longer list of the city's "
+             "best events.")
+    assert not any(s.startswith(("Below are", "If you want more options")) for s in _sentences(intro))
+    # a roundup of picks the caption cannot carry is skipped
+    title = "These are the 19 best things to do in Fort Worth this weekend"
+    assert roundup_without_picks(title, intro)
+    assert roundup_without_picks("Where to eat in Fort Worth: 5 tasty new restaurants to try", "")
+    assert not roundup_without_picks("2 minors killed, 3 others seriously injured after van crashes and catches fire in Fort Worth", "")
+    assert not roundup_without_picks("Fort Worth ISD board votes to close 18 schools", "")
+    story = Story(id="r", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=intro,
+                  url="https://fortworth.culturemap.com/news/entertainment/weekend-events-12-3-26/", category="culture")
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.skip and copy.skip_reason == "a roundup whose picks the caption cannot carry"
+    # a company opening something in a far city is that city's news
+    assert elsewhere_opening("Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka’s Chocolate Factory Tour") == "las vegas"
+    assert elsewhere_opening("Netflix House opens at Galleria Dallas with a Wonka chocolate room") == ""
+    assert elsewhere_opening("Taylor Swift opens up about her New York years in a new interview") == ""

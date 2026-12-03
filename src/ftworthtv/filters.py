@@ -293,6 +293,26 @@ def industry_trade(title: str, url: str = "") -> bool:
     return bool(_INDUSTRY_TRADE_RE.search(title or "") or _INDUSTRY_TRADE_RE.search(url or ""))
 
 
+# Dec 3, render 477: Variety's "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka's Chocolate
+# Factory Tour" passed as a national moment on "netflix" (The Hollywood Reporter carried it too): a company opening a venue,
+# store or attraction in a far city is that city's news
+_FAR_CITIES = ("las vegas", "new york", "los angeles", "chicago", "orlando", "miami", "atlanta", "nashville", "philadelphia",
+               "king of prussia", "boston", "seattle", "san francisco", "denver", "phoenix", "new orleans", "anaheim", "san diego",
+               "detroit", "minneapolis", "charlotte", "london", "paris", "tokyo", "toronto")
+_OPENING_RE = re.compile(r"\b(?:to open|opens(?! up)|opening|will open|to debut|debuts|unveils|to unveil|coming to|expands to|"
+                         r"to build|breaks ground)\b", re.I)
+_HOME_PLACES_RE = re.compile(r"\b(?:texas|dallas|fort worth|arlington|dfw|tarrant|grapevine|frisco|plano|houston|austin|san antonio)\b", re.I)
+
+
+def elsewhere_opening(title: str) -> str:
+    """The far city a national headline opens something in ("Netflix to Open Las Vegas Entertainment Venue ..." gives
+    "las vegas"), or "". A Texas place in the headline keeps it ("... opens in Dallas")."""
+    low = (title or "").lower()
+    if not _OPENING_RE.search(low) or _HOME_PLACES_RE.search(low):
+        return ""
+    return next((c for c in _FAR_CITIES if re.search(r"\b" + re.escape(c) + r"\b", low)), "")
+
+
 # a statewide magazine's culture, food and travel sections are features, not news: Nov 24, Texas Monthly's "Shana Feste's Road
 # to 'Heartland' Began and Ended in Texas" (texasmonthly.com/culture/) drafted as a Texas story
 _MAGAZINE_SECTION_RE = re.compile(r"texasmonthly\.com/(?:culture|arts-entertainment|food|travel|being-texan|the-culture|"
@@ -2629,6 +2649,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     continue
                 if seen and industry_trade(story.title, story.url):
                     dropped.append((story, f"industry trade news about {seen}, not the moment itself"))
+                    continue
+                if seen and elsewhere_opening(story.title):
+                    dropped.append((story, f"{seen} opening something in {elsewhere_opening(story.title).title()}: that city's news"))
                     continue
                 if seen and any(watch_term(seen) in watch_title(t) for t in recent_titles):
                     dropped.append((story, f"national moment already covered: {seen}"))

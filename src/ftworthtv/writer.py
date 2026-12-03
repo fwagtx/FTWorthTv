@@ -505,6 +505,11 @@ _CONFIRMED_RE = re.compile(r"^(?:[A-Z][\w&.'’-]*\s){1,4}(?:has|have) (?:indepe
 # The Hollywood Reporter), "blogherads.adq.push(function () { ..."
 _PAGE_LABEL_RE = re.compile(r"\b(?:Logo text|Logo image|Image credit|Advertisement|ADVERTISEMENT|Skip Ad|Story continues below advertisement)\s+(?=[A-Z])")
 _SCRIPT_RE = re.compile(r"\b(?:blogherads|googletag|adq\.push|window\.\w+|function\s*\(\))", re.I)
+# "Below are the best ways to spend your free time this weekend.", "If you want more options, check out the calendar for an
+# even longer list ...": the outlet's page pointing to its own list, calendar or gallery
+_POINTER_RE = re.compile(r"^(?:below|above)\b|\b(?:below|above) (?:are|is|you['’]ll find)\b|"
+                         r"\b(?:check out|see|browse|scroll through) (?:the|our) (?:calendar|list|guide|gallery|slideshow|photos below)\b|"
+                         r"\bscroll (?:down|below)\b", re.I)
 _SCRIPT_CUT_RE = re.compile(r"\b(?:blogherads|googletag)\b.*?(?:\}\s*\)\s*;|$)", re.S)   # an ad script runs to its "});" or the end
 # Dec 2, render 465: WFAA's (TEGNA) pages carry their video player's placeholder, "Example video title will go here for this
 # video", twice before the AP lead; it glued itself to "SEATTLE(AP) — Wyatt Johnston had a hat trick ...", the lead was thrown
@@ -782,6 +787,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = [_RELEASE_TODAY_RE.sub("announced", p) for p in parts]
     parts = [re.sub(r"(\w)s ' (?=\S)", r"\1s' ", p) for p in parts]          # ESPN's "the Dallas Cowboys ' 51-30 win" (Nov 24)
     parts = [p for p in parts if not _SCRIPT_RE.search(p)]          # an ad script is not a sentence
+    # Dec 3, render 477: CultureMap's "Below are the best ways to spend your free time this weekend." pointed to a list the
+    # post does not carry: a sentence that points below, above or to the outlet's calendar or gallery is the page's, not ours
+    parts = [p for p in parts if not _POINTER_RE.search(p)]
     parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"
                                               r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
     parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]
@@ -1023,6 +1031,21 @@ _MON = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 _WHEN = _MON + r"\s+\d{1,2}(?:\s*[-–]\s*(?:" + _MON + r"\s+)?\d{1,2})?"
 _DATE_ITEM_RE = re.compile(r"(" + _WHEN + r")\s*:\s*(.+?)(?=\s+" + _WHEN + r"\s*:|$)", re.S)
 _SPLIT_WORD_RE = re.compile(r"\b(\w+?)((?: [a-z]){2,})(?=[\s,.;:]|$)")      # a scraped tag inside a word: "Leadersh i p"
+
+
+# a numbered roundup of picks: "These are the 19 best things to do in Fort Worth this weekend", "5 tasty new restaurants to try"
+_NUMBERED_ROUNDUP_RE = re.compile(r"\b\d{1,3}\s+(?:[\w'’-]+\s+){0,3}?(?:things to do|ways to (?:spend|celebrate|enjoy|ring in)|"
+                                  r"(?:holiday )?events (?:this|to|happening)|places to (?:eat|see|visit|go|shop)|restaurants to try|"
+                                  r"new restaurants|spots to|light displays|things to try)\b|\bbest things to do\b", re.I)
+
+
+def roundup_without_picks(title: str, summary: str) -> bool:
+    """A roundup headline promising its picks, when the caption cannot carry them: the writer lists only dated items
+    ("Dec. 21–Jan. 4: Burleson ISD"), so a roundup of things to do or places to eat would post its intro alone, a teaser
+    that names none of the picks."""
+    if not _NUMBERED_ROUNDUP_RE.search(title or ""):
+        return False
+    return not promised_list(title, summary)[0]
 
 
 def promised_list(title: str, summary: str, max_items: int = 8) -> tuple[list[str], bool]:
@@ -1786,6 +1809,12 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         # the feed's one-line teaser; the article it read was the wire's machine-written preview (LINE: Portland +108 ...
         # BOTTOM LINE: ... TOP PERFORMERS:), checked only before the article was read
         return PostCopy(skip=True, skip_reason="an automated stats preview (LINE / BOTTOM LINE), not news", category=story.category or "other",
+                        headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    if story.source_kind == "rss" and not story.official and roundup_without_picks(story.title, story.summary or ""):
+        # Dec 3, render 477: CultureMap's "These are the 19 best things to do in Fort Worth this weekend" came with its intro
+        # only ("... Below are the best ways to spend your free time this weekend. ... City of Grapevine…"): the caption would
+        # have named none of the 19 picks
+        return PostCopy(skip=True, skip_reason="a roundup whose picks the caption cannot carry", category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and not _sentences(story.summary or ""):
         # the feed gave a headline and nothing to say under it: a post that is its own headline is not a post
