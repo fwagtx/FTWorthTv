@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-171212/01-fort-worth-stock-show-rodeo-named-2026-large-ind/post.jpg",
+    "credit": "Photo: Christine Vo | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/03/fort-worth-stock-show-rodeo-named-2026-large-indoor-rodeo-of-the-year/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-171212/01-fort-worth-stock-show-rodeo-named-2026-large-ind/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Fort Worth Stock Show & Rodeo named 2026 Large Indoor Rodeo of the Year",
+    "caption": "After the votes were tallied, the Fort Worth Stock Show & Rodeo (FWSSR) came out on top over a strong field of finalists to be named the 2026 Large Indoor Rodeo of the Year.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/03/fort-worth-stock-show-rodeo-named-2026-large-indoor-rodeo-of-the-year/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5515d2bc929ca25a",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth Stock Show & Rodeo named 2026 Large Indoor Rodeo of the Year",
+    "summary": "After the votes were tallied, the Fort Worth Stock Show & Rodeo (FWSSR) came out on top over a strong field of finalists to be named the 2026 Large Indoor Rodeo of the Year. Major rodeos including Rodeo Houston, San Antonio Livestock Show & Rodeo, National Western Stock Show (Denver, Colo.), and the Black Hills Stock Show & Rodeo (Rapid City, S.D.) annually vie for the title that is selected by the member athletes of the Professional Rodeo Cowboys Association (PRCA). The highly coveted accolade recognizes the tremendous effort exerted by the FWSSR’s volunteers, officers, staff as well as various contractors that provide rodeo stock and other important services. “This prestigious honor is a tribute to a team of individuals who put it all on the line to give our fans a second-to-none rodeo experience,” said FWSSR President and General Manager, Matt Carter. “We’re thrilled today, and the…",
+    "url": "https://fortworthreport.org/2026/12/03/fort-worth-stock-show-rodeo-named-2026-large-indoor-rodeo-of-the-year/",
+    "published": "2026-12-03T22:47:56+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/01/20260120_Moreno-Cleo-Hearn-legacy-16--300x200.jpg",
+    "image_credit": "Photo: Christine Vo | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Anderson, Texas, resident Sterling Walton wrestles a steer during the Cowboys of Color Rodeo on Jan. 19 at the Fort Worth Stock Show & Rodeo. Walton took the steer down in five seconds. (Christine Vo | Fort Worth Report)",
+      "page_credit": "Christine Vo | Fort Worth Report"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.5557
+  }
+}
