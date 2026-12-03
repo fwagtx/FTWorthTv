@@ -2107,3 +2107,28 @@ def test_the_mayor_is_shown_by_her_own_portrait(settings, now):
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert [d.story.id for d in report.drafts] == ["mp1"]
     assert report.drafts[0].image.photo_id == "lib-mayor-mattie-parker-wiki-1-of-1-jpg"
+
+
+def test_the_sentence_that_names_her_in_full_leads():
+    # Dec 3, render 475: the dek called the mayor "Parker" ahead of the lede that names her and says she won't run again
+    summary = ("After taking office in 2021, Parker led Fort Worth during its rise to 10th largest U.S. city. Fort Worth Mayor "
+               "Mattie Parker won’t seek reelection next year, she announced Thursday morning. She headed the city council "
+               "through massive economic growth and development, including the opening of the Texas A&M campus in downtown.")
+    sents = _sentences(summary, title="Fort Worth Mayor Mattie Parker won’t seek reelection in 2027")
+    assert sents[0].startswith("Fort Worth Mayor Mattie Parker won’t seek reelection next year")
+    assert sents[1].startswith("After taking office in 2021, Parker led")
+    # the same for a signing whose dek starts with the player's surname
+    summary = ("Mullins, 32, a one-time top-10 finisher in the AL MVP voting, is now primarily considered an excellent defender "
+               "with above-average speed. The Texas Rangers and veteran center fielder Cedric Mullins finalized a $3.75 million, "
+               "one-year contract on Monday.")
+    sents = _sentences(summary, title="Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins")
+    assert sents[0].startswith("The Texas Rangers and veteran center fielder Cedric Mullins finalized")
+    # a team or a title before the name is not a first name: "Rangers" and "Mayor Parker" stay where they are
+    summary = ("The Rangers added depth to the bullpen before the winter meetings. Texas Rangers officials confirmed the deal "
+               "on Monday afternoon.")
+    sents = _sentences(summary, title="Texas Rangers add a reliever")
+    assert sents[0].startswith("The Rangers added depth")
+    summary = ("After taking office in 2021, Parker led Fort Worth during its rise. Mayor Parker said Thursday she will not "
+               "run for a second full term.")
+    sents = _sentences(summary, title="Mayor Parker won’t run again")
+    assert sents[0].startswith("After taking office in 2021, Parker led")

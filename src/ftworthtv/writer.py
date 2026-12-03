@@ -880,7 +880,43 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         lead = next((k for k, s in enumerate(out) if not _backref(s)), None)
         if lead:                              # a nut graf, "At the meeting, ..." or "losses before that" does not open:
             out.insert(0, out.pop(lead))      # the sentence that names the subject goes first (Nov 22: TCU fires Dykes)
+    # Dec 3, render 475: the Fort Worth Report's dek "After taking office in 2021, Parker led Fort Worth during its rise to 10th
+    # largest U.S. city." opened the caption ahead of the lede that names her and carries the news ("Fort Worth Mayor Mattie
+    # Parker won't seek reelection next year, she announced Thursday morning."): a dek that calls the headline's person by
+    # surname alone was written for readers who saw the headline; the sentence that names them in full goes first
+    if title and len(out) > 1:
+        k = _full_name_later(out[0], out[1:], title)
+        if k is not None and not _backref(out[k + 1]):
+            out.insert(0, out.pop(k + 1))
     return out
+
+
+# words that come before a surname without being a first name: titles and the places in team and agency names
+_NOT_A_GIVEN_NAME = frozenset("""mayor coach judge gov governor sen senator rep president chief officer officers sheriff dr mr mrs
+    ms miss commissioner councilmember councilman councilwoman superintendent pastor rev detective deputy trooper sgt lt capt
+    texas dallas fort worth north south east west arlington tarrant county city state the new san los las el""".split())
+_NAME_WORD_RE = re.compile(r"[A-Z][a-z]+(?:-[A-Z][a-z]+)*")
+
+
+def _full_name_later(first: str, rest: list[str], title: str) -> int | None:
+    """Index in `rest` of the sentence that names in full a person whom `first` calls by surname alone, when the headline
+    names that person in full: "After taking office in 2021, Parker led ..." ahead of "Fort Worth Mayor Mattie Parker won't
+    seek reelection ...". A word next to another capitalized word ("Fort Worth", "Mattie Parker") is not a bare surname."""
+    toks = re.findall(r"[A-Za-z][\w’'-]*|\S", first or "")
+    toks = [re.sub(r"[’']s$", "", t) for t in toks]                   # "Parker's" is Parker
+    for i, w in enumerate(toks):
+        if not _NAME_WORD_RE.fullmatch(w):
+            continue
+        if (i > 0 and _NAME_WORD_RE.fullmatch(toks[i - 1])) or (i + 1 < len(toks) and _NAME_WORD_RE.fullmatch(toks[i + 1])):
+            continue
+        for m in re.finditer(rf"\b([A-Z][a-z]+) {re.escape(w)}\b", title or ""):
+            full = m.group(0)
+            if m.group(1).lower() in _NOT_A_GIVEN_NAME or full in first:
+                continue
+            k = next((k for k, s in enumerate(rest) if full in s), None)
+            if k is not None:
+                return k
+    return None
 
 
 _SIM_STOP = {"the", "and", "for", "with", "that", "this", "will", "are", "was", "were", "has", "have", "had", "its", "from", "into",
