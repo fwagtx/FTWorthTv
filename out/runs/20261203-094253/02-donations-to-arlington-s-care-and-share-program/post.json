@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T16:07:53.438298+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-094253/02-donations-to-arlington-s-care-and-share-program/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Donations-to-Arlingtons-Care-and-Share-Program-Help-Residents-In-Need",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-094253/02-donations-to-arlington-s-care-and-share-program/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Donations to Arlington's Care and Share Program Help Residents In Need",
+    "caption": "For the Fiscal Year 2026, which ended on Sept. 30, 2026, the Care and Share fund received 3,686 donations from water customers totaling $9,519.01.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Donations-to-Arlingtons-Care-and-Share-Program-Help-Residents-In-Need\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "c48c5f07be7096ff",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Donations to Arlington's Care and Share Program Help Residents In Need",
+    "summary": "For the Fiscal Year 2026, which ended on Sept. 30, 2026, the Care and Share fund received 3,686 donations from water customers totaling $9,519.01.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Donations-to-Arlingtons-Care-and-Share-Program-Help-Residents-In-Need",
+    "published": "2026-12-02T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2025/11/articles-water-care-and-share-donations.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2025/11/articles-water-care-and-share-donations.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0593
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-094253/01-2027-advocates-for-healthcare-champions-making-a/post.jpg",
+    "credit": "Photo: Ballardmaize via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wikimania_2026_Celebration_by_Wiki_Advocates_Philippines_1.jpg",
+    "photo_id": "commons-196167277",
+    "subject": "entity:advocates"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-094253/01-2027-advocates-for-healthcare-champions-making-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "2027 Advocates for Healthcare: Champions Making a Difference",
+    "caption": "Healthcare is about more than hospitals, medical procedures, and prescriptions. The 2027 Class of Advocates for Healthcare celebrates an extraordinary group of individuals and organizations whose work reflects a shared commitment to improving healthcare, expanding access.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/featured/2027-advocates-for-healthcare-champions-making-a-difference/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3cda4d850bbaabab",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "2027 Advocates for Healthcare: Champions Making a Difference",
+    "summary": "Healthcare is about more than hospitals, medical procedures, and prescriptions. At its heart, it is about people, the people who dedicate their lives to caring for others, the organizations that step forward to fill critical needs, and the advocates who believe everyone deserves an opportunity to live healthier, fuller lives. The 2027 Class of Advocates for Healthcare celebrates an extraordinary group of individuals and organizations whose work reflects a shared commitment to improving healthcare, expanding access, supporting families and strengthening the well-being of the greater Fort Worth community. Leading this distinguished class is Barclay Berdan, retired CEO of Texas Health Resources and the 2027 Advocate of the Year. His recognition honors a career of leadership and contributions to healthcare, as well as the lasting influence of those who work to advance the health and…",
+    "url": "https://fortworthbusiness.com/featured/2027-advocates-for-healthcare-champions-making-a-difference/",
+    "published": "2026-12-03T05:51:37+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 0,
+    "score": 0.1281
+  }
+}
