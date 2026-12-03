@@ -2260,6 +2260,10 @@ def active_scene(title: str) -> bool:
     return bool(_ACTIVE_SCENE_RE.search(title or "")) and not _SCENE_OVER_RE.search(title or "")
 
 
+_CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply) drive|"
+                               r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution))\b", re.I)
+
+
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
@@ -2273,6 +2277,10 @@ def infer_category(story: Story) -> str:
         return "events"                     # Nov 26, render 288: "Christmas lights bring families to Texas Motor Speedway" was
                                             # filed as sports for the speedway and went to a sports text card: a light show takes
                                             # a picture of the lights, or none
+    if _CHARITY_DRIVE_RE.search(story.title or "") and not _GAME_RESULT_RE.search(story.title or ""):
+        return "community"                  # Dec 3, render 473: "Tarrant Area Food Bank to partner with Texas Rangers Baseball
+                                            # Foundation & American Airlines to host holiday food distribution at Globe Life Field"
+                                            # was filed as sports for the team and its ballpark: a food giveaway is the community's
     if _GAME_RESULT_RE.search(story.title or ""):
         return "sports"                     # a final score is a game, whichever sport the keywords miss
     if meeting_notice(story.title) and story.category_hint != "sports":

@@ -2025,3 +2025,23 @@ def test_a_video_description_that_opens_mid_sentence_is_not_a_lead():
     assert writer._first_sentence("adding to its 40 other Texas locations across the state.", 200) == ""
     assert writer._first_sentence("The city will hear from residents at an upcoming meeting.", 200)
     assert writer._first_sentence("iPhone owners in Fort Worth report outages across the city today.", 200)
+
+
+def test_an_all_caps_release_title_keeps_its_names_whole():
+    """Dec 3, render 473: word by word, "FOOD" went lower case (the release also says "mobile food distribution") and the card
+    read "Tarrant Area food Bank"; the release's own dateline "Arlington, Texas — " opened the caption; and its 245-character
+    lead, the only sentence with what and when, was dropped for length."""
+    from ftworthtv.writer import _DATELINE_RE, _sentences, _tidy
+    title = ("TARRANT AREA FOOD BANK TO PARTNER WITH TEXAS RANGERS BASEBALL FOUNDATION & AMERICAN AIRLINES TO HOST HOLIDAY "
+             "FOOD DISTRIBUTION AT GLOBE LIFE FIELD ON TUESDAY, DECEMBER 15")
+    body = ("Arlington, Texas — Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines today "
+            "announced plans to host a large-scale holiday mobile food distribution at Globe Life Field from 10:00 a.m. to 1:00 "
+            "p.m. CT on Tuesday, December 15. The event will be open to the public while supplies last and will take place in "
+            "Tacoma Lot R and RAV4 Lot Q, located just south of Globe Life Field off Cowboys Way.")
+    tidy = _tidy(title, body)
+    assert tidy.startswith("Tarrant Area Food Bank to partner with Texas Rangers Baseball Foundation & American Airlines to host "
+                           "holiday food distribution at Globe Life Field")
+    assert not _DATELINE_RE.sub("", body).startswith("Arlington")
+    assert _DATELINE_RE.sub("", "Dallas — the city council voted.") == "Dallas — the city council voted."   # no state, no dateline
+    got = _sentences(body)
+    assert got and got[0].startswith("Tarrant Area Food Bank") and "December 15" in got[0]

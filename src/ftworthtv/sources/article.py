@@ -193,6 +193,11 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
         log.info("article body does not match the story (%s); keeping the description only", story.title[:50])
         body = ""                                   # a "Home Alone" sequel under a fan's death: the page's longest block was another article
     description = (info.get("description", "") or "").strip()
+    if description and body and truncated_copy(description, body):
+        # Dec 3, render 473: the Fort Worth Business Press page's description was its lead cut at 160 characters, mid-word
+        # ("... to host a large-scale holi"); the full stop added below made "holi." a sentence and the caption kept it while
+        # the whole sentence, one line later, was dropped as its repeat: a cut copy of the lead is not a dek
+        description = ""
     if description and body and not re.search(r"[.!?…\"'”’)]$", description):
         # Nov 28, render 330: CBS Sports' dek "Reed suffered multiple unconfirmed injuries at WWE Crown Jewel on Nov. 7" ran
         # into the article's first sentence ("... on Nov. 7 Jermaine Haley, better known as ...") and the caption carried
@@ -204,6 +209,20 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if len(lead) > len(story.summary or ""):
         story.summary = truncate(lead, 900)
     return story
+
+
+def _alnum(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (text or "").lower())
+
+
+def truncated_copy(description: str, body: str) -> bool:
+    """Is the page's description only the article's lead cut short (often mid-word, without a full stop)? Punctuation and
+    spacing are ignored ("Foundation,and" in one, "Foundation, and" in the other)."""
+    d = (description or "").strip()
+    if not d or re.search(r"[.!?\"'”’)]$", d):
+        return False                                  # a dek that ends its own sentence is a dek, even when the lead repeats it
+    head = _alnum(re.sub(r"[\s…]*\S*$", "", d.rstrip(". …")))   # the last, possibly cut, word goes
+    return len(head) >= 40 and head in _alnum((body or "")[:len(d) + 400])
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "with", "after", "as", "by", "is", "are", "was", "from",

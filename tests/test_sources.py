@@ -1395,3 +1395,31 @@ def test_a_reaction_to_posted_news_and_a_brands_tie_in_product():
     assert tie_in_product("Robert Downey Jr.’s Coffee Company Celebrates ‘Avengers: Doomsday’ With Independent Theaters",
                           "Happy is teaming up with Cinema United to deliver a limited-edition coffee collection")
     assert not tie_in_product("Avengers: Doomsday box office opening projected at $250 million", "Marvel's film opens Dec. 18.")
+
+
+def test_a_page_description_cut_from_the_lead_is_not_a_dek():
+    """Dec 3, render 473: the Fort Worth Business Press page's description was the release's lead cut mid-word ("... to host a
+    large-scale holi"); with a full stop added, "holi." went into the caption."""
+    from ftworthtv.sources.article import truncated_copy
+    lead = ("Arlington, Texas — Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines today "
+            "announced plans to host a large-scale holiday mobile food distribution at Globe Life Field on Tuesday, December 15.")
+    cut = ("Arlington, Texas — Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation,and American Airlines today "
+           "announced plans to host a large-scale holi")
+    assert truncated_copy(cut, lead)
+    assert not truncated_copy("Reed suffered multiple unconfirmed injuries at WWE Crown Jewel on Nov. 7", "Jermaine Haley, better known as Reed, ...")
+    assert not truncated_copy("The food bank will hand out holiday meals at the ballpark.", lead)   # a dek of its own
+
+
+def test_a_food_giveaway_at_the_ballpark_is_community_news():
+    """Dec 3, render 473: the food bank's holiday distribution with the Rangers' foundation at Globe Life Field was filed as sports."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+    s = Story(id="x", source="Fort Worth Business Press", source_kind="rss",
+              title="TARRANT AREA FOOD BANK TO PARTNER WITH TEXAS RANGERS BASEBALL FOUNDATION & AMERICAN AIRLINES TO HOST HOLIDAY "
+                    "FOOD DISTRIBUTION AT GLOBE LIFE FIELD ON TUESDAY, DECEMBER 15",
+              summary="The Texas Rangers Baseball Foundation and the food bank will hand out food at Globe Life Field.", url="",
+              category_hint="business")
+    assert infer_category(s) == "community"
+    s2 = Story(id="y", source="WFAA Sports", source_kind="rss", title="Rangers beat Astros 5-3 at Globe Life Field",
+               summary="The Rangers won.", url="")
+    assert infer_category(s2) == "sports"

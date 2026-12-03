@@ -603,3 +603,21 @@ def test_a_bare_institution_word_is_not_a_search_subject():
     # a named institution keeps its name
     assert plan_subject("Trinity Metro adds new bus route in east Fort Worth", "Trinity Metro will add a route.",
                         "community").primary == "Trinity Metro"
+
+
+def test_a_downloaded_photo_is_turned_the_way_its_camera_says(tmp_path):
+    """Dec 3, render 473: a phone photo of Globe Life Field stored on its side with an EXIF "rotate 90" tag came out sideways
+    on the card, because the download saved the pixels as they lay and dropped the tag."""
+    import base64
+    import io
+    from PIL import Image
+    from ftworthtv.images.fetch import download_image
+    im = Image.new("RGB", (40, 20), (200, 30, 30))
+    exif = Image.Exif()
+    exif[0x0112] = 6                                   # "rotate 90 clockwise to display"
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", exif=exif.tobytes())
+    url = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+    out = download_image(url, tmp_path / "photo")
+    with Image.open(out) as got:
+        assert got.size == (20, 40)                    # upright: portrait, as the camera held it

@@ -334,6 +334,30 @@ def _unglue(text: str, ref_words: set[str]) -> str:
     return " ".join(out)
 
 
+def _name_runs(toks: list[str], reference: str, plain: set[str]) -> dict[int, str]:
+    """Positions in an ALL-CAPS title covered by a multi-word name the article spells out ("Tarrant Area Food Bank"), with
+    each word's casing from the article. Dec 3, render 473: word by word, "FOOD" went lower case because the release also
+    says "mobile food distribution", and the card read "Tarrant Area food Bank"."""
+    cores = [t.strip(",.;:!?\"'()").lower() for t in toks]
+    runs = re.findall(r"[A-Z][A-Za-z&'’.-]*(?:\s+(?:of|the|and|&|for|at|de|la)?\s*[A-Z][A-Za-z&'’.-]*)+", reference or "")
+    names: list[list[str]] = []
+    for run in runs:
+        parts = [p.rstrip(".'’-") for p in run.split()]
+        for a in range(len(parts)):
+            if parts[a].lower() in plain or not parts[a][:1].isupper():
+                continue                              # "The Texas ...": a sentence's first word does not open a name
+            for b in range(len(parts), a + 1, -1):
+                if parts[b - 1][:1].isupper():
+                    names.append(parts[a:b])
+    forced: dict[int, str] = {}
+    for name in sorted(names, key=len, reverse=True):
+        low = [p.lower() for p in name]
+        for i in range(len(cores) - len(low) + 1):
+            if cores[i:i + len(low)] == low and not any(j in forced for j in range(i, i + len(low))):
+                forced.update({i + k: name[k] for k in range(len(name))})
+    return forced
+
+
 def _tidy(sentence: str, reference: str = "") -> str:
     """An ALL-CAPS press-release title becomes a sentence: 'HILLWOOD EXPANDS ALLIANCETEXAS ... WITH TWO NEW BUILDINGS' ->
     'Hillwood expands AllianceTexas ... with two new buildings', with every name's casing taken from the article text
@@ -349,12 +373,16 @@ def _tidy(sentence: str, reference: str = "") -> str:
                     cased[tok.lower()] = tok
             ref_words = {w.lower() for w in re.findall(r"[A-Za-z]+", reference)}
             plain = {w for w in re.findall(r"\b[a-z][a-z]+\b", reference)}     # "a new musical": "new" stays lower case mid-title
+            toks = _unglue(text, ref_words).split()
+            forced = _name_runs(toks, reference, plain)
             words = []
-            for i, w in enumerate(_unglue(text, ref_words).split()):
+            for i, w in enumerate(toks):
                 core = w.strip(",.;:!?\"'()")
                 tail = w[len(core):] if core else ""
                 poss = re.search(r"['’][sS]$", core)
-                if poss and core[:poss.start()].lower() in cased:   # "BROWN’S" -> "Brown’s" (Nov 25: "Sandra brown’s novel")
+                if i in forced and core:
+                    words.append(w[:len(w) - len(w.lstrip(",.;:!?\"'()"))] + forced[i] + tail)
+                elif poss and core[:poss.start()].lower() in cased:   # "BROWN’S" -> "Brown’s" (Nov 25: "Sandra brown’s novel")
                     words.append(cased[core[:poss.start()].lower()] + core[poss.start():].lower() + tail)
                 elif core.lower() in cased and not (i > 0 and core.lower() in plain):
                     words.append(cased[core.lower()] + tail)
@@ -496,8 +524,9 @@ _UPDATED_RE = re.compile(r"(?:(?:(?:Updated|Published) on:\s*)?(?:January|Februa
                          r"(?:CBS News Texas|CBS Texas|CBS News|CBS/AP|AP|CBS)\s+"
                          r"|(?:Updated|Published) on:[^/]{5,40}/[^/]{3,20}/\s*[A-Z]{2,}(?:/[A-Z]{2,})*(?:\s+(?:News\s+)?Texas\b)?\s+)")
 
-_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:Texas|TX|Okla\.|La\.|N\.M\.)|[A-Z][A-Z .'’-]{2,40}) ?(?:\((?:AP|Reuters)\) ?)?"
-                          r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "
+_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:Texas|TX|Okla\.|La\.|N\.M\.)|[A-Z][A-Z .'’-]{2,40}"
+                          r"|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, (?:Texas|TX)) ?(?:\((?:AP|Reuters)\) ?)?"
+                          r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "; a release's "Arlington, Texas — " (Dec 3)
 _CAPTION_RE = re.compile(r"\b(?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\.$")
 _PHOTO_CAPTION_RE = re.compile(
     r"\(\d{1,2}\) [a-z]"                                                                                         # "Dak Prescott (4) looks to pass": a jersey number
@@ -782,6 +811,11 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             trimmed = trim_trailing_phrase(part, limit)
             if trimmed and len(part) <= limit + 100 and only_tail_places(trimmed, part[len(trimmed) - 1:]):
                 cap = limit + 100     # Nov 24: ", which will include a stop at AT&T Stadium in Arlington on Monday, September 27" was
+            elif not out and len(part) <= limit + 40 and _DATE_OR_CLOCK_RE.search(part) and not trimmed:
+                # Dec 3, render 473: the release's 245-character lead ("... to host a large-scale holiday mobile food
+                # distribution at Globe Life Field from 10:00 a.m. to 1:00 p.m. CT on Tuesday, December 15.") had no clause
+                # to cut, so the caption lost what and when and kept only the parking lots: a lead that says when runs long
+                cap = limit + 40
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if len(part) < 25 or len(part) > cap or not part.endswith((".", "!", "?", '"', "”", "’", ")")) or len(part.split()) < 6:
@@ -1456,6 +1490,9 @@ _WHEN_RE = re.compile(r"\b\d{1,2}(?::\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)|\bnoon\b|\b
                       r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b|"
                       r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b", re.I)
 _WHERE_RE = re.compile(r"\b(?:at|in|on)\s+(?:the\s+)?[A-Z][A-Za-z.'’&-]+")
+# a calendar date or a clock time, not a weekday inside a name ("Black Friday shopping", Nov 24)
+_DATE_OR_CLOCK_RE = re.compile(r"\b\d{1,2}(?::\d{2})?\s?(?:a\.m\.|p\.m\.|am\b|pm\b)|"
+                               r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b")
 
 
 _WINDOW_RE = re.compile(r"\bbetween (\d{1,2})(?::(\d{2}))?\s*(?:(?:a\.?m\.?|p\.?m\.?)\s*)?and (\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)"
