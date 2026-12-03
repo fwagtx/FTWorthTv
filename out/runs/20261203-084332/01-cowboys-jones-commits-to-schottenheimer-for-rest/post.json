@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-084332/01-cowboys-jones-commits-to-schottenheimer-for-rest/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-084332/01-cowboys-jones-commits-to-schottenheimer-for-rest/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond",
+    "caption": "Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach definitively would be back in 2027. \"Again, there's a decision I've made, is for him to coach this weekend and coach into the rest of the season,\" Jones said on 105.3 The Fan in Dallas on Wednesday morning.\n\nThe Cowboys have not won back-to-back games this season.",
+    "first_comment": "Source: ESPN NFL https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3c44c7d00c7b7508",
+    "source": "ESPN NFL",
+    "source_kind": "rss",
+    "title": "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond",
+    "summary": "Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach definitively would be back in 2027. FRISCO, Texas -- Dallas Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach definitively would be back in 2027. \"Again, there's a decision I've made, is for him to coach this weekend and coach into the rest of the season,\" Jones said on 105.3 The Fan in Dallas on Wednesday morning. \"We'll look and see how we're looking there. If we win out, what would you do?\" The Cowboys have not won back-to-back games this season. At 5-7, they are on the outside of the playoff picture as they sit closer to last place in the NFC East than first place, which is held by the New York Giants at 7-3-1. Jones called the Cowboys' 39-38 loss to the Philadelphia Eagles on Thanksgiving, in which…",
+    "url": "https://www.espn.com/nfl/story/_/id/50664652/cowboys-jerry-jones-backs-head-coach-brian-schottenheimer",
+    "published": "2026-12-03T14:16:14+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN NFL",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "www.espn.com - NFL",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0024
+  }
+}

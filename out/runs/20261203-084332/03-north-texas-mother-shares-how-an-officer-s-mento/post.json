@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T15:33:32.936813+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-084332/03-north-texas-mother-shares-how-an-officer-s-mento/post.jpg",
+    "credit": "Photo: Robertgombos via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Police_car_lights.jpg",
+    "photo_id": "commons-61269730",
+    "subject": "beat:police car lights"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-084332/03-north-texas-mother-shares-how-an-officer-s-mento/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas mother shares how an officer's mentorship program helps troubled teens turn their lives around",
+    "caption": "For those involved with NEX Metropolitan, celebrating young people's accomplishments is just as important as helping them overcome challenges. A veteran Arlington police sergeant is working to reach young people, especially troubled teens, through a mentorship program that he started outside his police duties.\n\nParents say the program is making a difference. “My son, both of them have calmed down,” said Erica Goosby, a mother who enrolled her teenage son and nephew in the program.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/community/north-texas-mother-shares-how-an-officers-mentorship-program-helps-troubled-teens-turn-their-lives-around/287-dcf27612-2ac1-4fe6-b888-131335fbd1fa\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "bf49b4344b9dfcc8",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "North Texas mother shares how an officer's mentorship program helps troubled teens turn their lives around",
+    "summary": "For those involved with NEX Metropolitan, celebrating young people's accomplishments is just as important as helping them overcome challenges. ARLINGTON, Texas — A veteran Arlington police sergeant is working to reach young people, especially troubled teens, through a mentorship program that he started outside his police duties. Parents say the program is making a difference. “My son, both of them have calmed down,” said Erica Goosby, a mother who enrolled her teenage son and nephew in the program. Raising the two boys has not always been easy, but Goosby says their behavior today compared to a couple of years ago is like night and day. “They were really big into smoking, hanging out, fighting and being part of the fights. A lot of that, that you hear about, what teenagers do at school, at home,” Goosby said. She enrolled them in both in NEX Metropolitan hoping to get them on the right…",
+    "url": "https://www.wfaa.com/article/news/community/north-texas-mother-shares-how-an-officers-mentorship-program-helps-troubled-teens-turn-their-lives-around/287-dcf27612-2ac1-4fe6-b888-131335fbd1fa",
+    "published": "2026-12-03T01:55:33+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/cbde2835-b2d9-46db-8cb2-6cd0f6a1f293/20261203T011053/cbde2835-b2d9-46db-8cb2-6cd0f6a1f293_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.1744
+  }
+}
