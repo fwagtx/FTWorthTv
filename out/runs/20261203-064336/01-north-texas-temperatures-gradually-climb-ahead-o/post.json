@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/01-north-texas-temperatures-gradually-climb-ahead-o/post.jpg",
+    "credit": "Photo: Raychel Sanner via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Supercell_thunderstorm_over_Needmore,_Texas._May_4,_2019.jpg",
+    "photo_id": "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
+    "subject": "beat:storm"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/01-north-texas-temperatures-gradually-climb-ahead-o/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas temperatures gradually climb ahead of severe weather threat",
+    "caption": "North Texas is off to a cool and breezy start to Wednesday, but temperatures will gradually climb into the 60s by lunchtime, with highs expected to be above average, reaching the low 70s in the afternoon. Expect decreasing cloud cover throughout the day, with a breeze from the south and gusts up to 30 mph.\n\nAn active weather pattern is expected Wednesday night through Thursday. A First Alert Weather Day is in effect Thursday due to disruptive rainfall during the morning commute as well as severe storm potential for counties east of I-35.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-dfw-temperatures-forecast-12-2-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "aa4eb512573bb6f1",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas temperatures gradually climb ahead of severe weather threat",
+    "summary": "A First Alert Weather Day is in effect Thursday due to disruptive rainfall during the morning commute as well as severe storm potential for counties east of I-35. Updated on: December 2, 2026 / 10:35 PM CST / CBS Texas North Texas is off to a cool and breezy start to Wednesday, but temperatures will gradually climb into the 60s by lunchtime, with highs expected to be above average, reaching the low 70s in the afternoon. Expect decreasing cloud cover throughout the day, with a breeze from the south and gusts up to 30 mph. An active weather pattern is expected Wednesday night through Thursday. A First Alert Weather Day is in effect Thursday due to disruptive rainfall during the morning commute as well as severe storm potential for counties east of I-35. As of now, the severe threat is low but non-zero. Gusty winds and small hail are the primary threats. The warmer-than-average…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-dfw-temperatures-forecast-12-2-2026/",
+    "published": "2026-12-03T04:35:43+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/10/20/6c7d5346-6f1c-4389-8623-78f2170835a7/thumbnail/1024x576/6d713e7d922f36f30be5bea4f00b2cd3/gettyimages-2168986233.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.3489
+  }
+}

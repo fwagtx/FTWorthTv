@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T13:08:36.140861+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/02-tarrant-area-food-bank-to-partner-with-texas-ran/post.jpg",
+    "credit": "Photo: Brycenrichter (CC0) via Wikimedia",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=185686766",
+    "photo_id": "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
+    "subject": "entity:globe life field"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/02-tarrant-area-food-bank-to-partner-with-texas-ran/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Tarrant Area Food Bank to partner with Texas Rangers Baseball Foundation & American Airlines to host holiday…",
+    "caption": "Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines today announced plans to host a large-scale holiday mobile food distribution at Globe Life Field from 10:00 a.m. to 1:00 p.m. CT on Tuesday, December 15. The event will be open to the public while supplies last and will take place in Tacoma Lot R and RAV4 Lot Q, located just south of Globe Life Field off Cowboys Way.\n\nNo identification or documentation will be required to receive assistance.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/featured/tarrant-area-food-bank-to-partner-with-texas-rangers-baseball-foundation-american-airlines-to-host-holiday-food-distribution-at-globe-life-field-on-tuesday-december-15/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "751b3ffb1cb11010",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "TARRANT AREA FOOD BANK TO PARTNER WITH TEXAS RANGERS BASEBALL FOUNDATION & AMERICAN AIRLINES TO HOST HOLIDAY FOOD DISTRIBUTION AT GLOBE LIFE FIELD ON TUESDAY, DECEMBER 15",
+    "summary": "Arlington, Texas — Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines today announced plans to host a large-scale holiday mobile food distribution at Globe Life Field from 10:00 a.m. to 1:00 p.m. CT on Tuesday, December 15. The event will be open to the public while supplies last and will take place in Tacoma Lot R and RAV4 Lot Q, located just south of Globe Life Field off Cowboys Way. No identification or documentation will be required to receive assistance. Prior to the start of the distribution, the Texas Rangers Baseball Foundation and American Airlines will present a joint donation of $50,000 to the TAFB, covering the cost of thousands of meals for families facing hunger across TAFB’s 13-county service area. WHERE: Globe Life Field – 734 Stadium Drive in Arlington Tacoma Lot R & RAV4 Lot Q, R1 Entrance off Cowboys Way WHEN: 10:00 a.m. –…",
+    "url": "https://fortworthbusiness.com/featured/tarrant-area-food-bank-to-partner-with-texas-rangers-baseball-foundation-american-airlines-to-host-holiday-food-distribution-at-globe-life-field-on-tuesday-december-15/",
+    "published": "2026-12-03T05:01:46+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 7,
+    "score": 0.3468
+  }
+}

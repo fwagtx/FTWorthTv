@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T13:33:36.140861+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/03-a-couple-searches-for-port-arthur-texas-family-a/post.jpg",
+    "credit": "Photo: Umbra Lab, Inc via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Port_Arthur,_Jefferson_County,_Texas,_United_States_(2026-11-11-18-21-15_UMBRA-09).tiff",
+    "photo_id": "commons-203118135",
+    "subject": "entity:port arthur"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-064336/03-a-couple-searches-for-port-arthur-texas-family-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle in Florida",
+    "caption": "A couple searching for answers after finding a 1967 message in a bottle on a Florida beach discovered a note addressed to a woman in Port Arthur and a ring. John and Tammy Angelo found the barnacle-covered bottle buried in the sand near St. Andrews Bay in the Panama City Beach area.\n\nThe couple initially thought it was trash, but after noticing something inside, they took a closer look.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/local/a-couple-searches-for-port-arthur-family-after-finding-1967-message-in-a-bottle-in-florida/502-13624bf6-6f72-4615-b3ae-bb39eb871bef\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dca1f8107c4a565e",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle in Florida",
+    "summary": "A couple searching for answers after finding a 1967 message in a bottle on a Florida beach discovered a note addressed to a woman in Port Arthur and a ring. An early morning walk along Florida's Gulf Coast turned into a search for a family in Southeast Texas after a couple discovered a bottle containing a handwritten note addressed to a woman in Port Arthur. John and Tammy Angelo found the barnacle-covered bottle buried in the sand near St. Andrews Bay in the Panama City Beach area. The couple initially thought it was trash, but after noticing something inside, they took a closer look. Inside, they found a ring and a handwritten note wrapped in cloth. The note is dated Nov. 17, 1967, and appears to be addressed from a man named Steve Brown to his wife, Elsy Brown, of Port Arthur. The message appears to read: “To my wife of 40 years Elsy Brown Port Arthur Texas. I am dropping this…",
+    "url": "https://www.kvue.com/article/news/local/a-couple-searches-for-port-arthur-family-after-finding-1967-message-in-a-bottle-in-florida/502-13624bf6-6f72-4615-b3ae-bb39eb871bef",
+    "published": "2026-12-03T10:39:34+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KBMT/images/7d108d2a-3c87-44b9-aa18-92f40d9d054f/20261203T042138/7d108d2a-3c87-44b9-aa18-92f40d9d054f_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3101
+  }
+}
