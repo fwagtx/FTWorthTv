@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-074309/01-with-mavericks-moving-downtown-wings-want-soluti/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-074309/01-with-mavericks-moving-downtown-wings-want-soluti/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb",
+    "caption": "Bibb, the Dallas Wings’ CEO and managing partner, spoke about the WNBA team’s path forward in an interview with NBC 5’s Wayne Carter on Wednesday. The Dallas Wings have waited patiently to showcase their growing franchise and superstar player to the masses in a renovated arena in the heart of downtown Dallas.\n\nThe Dallas Mavericks are working with city leaders to make Downtown their home of the future, but it means the Dallas Wings will not be moving into a renovated Memorial Auditorium in 2028, or maybe ever. The Mavericks plans call for that structure to be knocked down to make room for the surrounding entertainment district.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/wnba/with-mavericks-moving-downtown-wings-want-solutions-from-dallas-ceo-greg-bibb/4113721/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "34f3ba2f1087787d",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb",
+    "summary": "Bibb, the Dallas Wings’ CEO and managing partner, spoke about the WNBA team’s path forward in an interview with NBC 5’s Wayne Carter on Wednesday. The Dallas Wings have waited patiently to showcase their growing franchise and superstar player to the masses in a renovated arena in the heart of downtown Dallas. The Dallas Mavericks are working with city leaders to make Downtown their home of the future, but it means the Dallas Wings will not be moving into a renovated Memorial Auditorium in 2028, or maybe ever. The Mavericks plans call for that structure to be knocked down to make room for the surrounding entertainment district. Dallas Wings CEO Greg Bibb joined NBCDFW to discuss what this means for the Wings' future. \"We're excited to sit down with the city soon to talk about the future and how this new deal between the city and the Mavericks impacts the agreement that the Wings signed…",
+    "url": "https://www.nbcdfw.com/wnba/with-mavericks-moving-downtown-wings-want-solutions-from-dallas-ceo-greg-bibb/4113721/",
+    "published": "2026-12-03T07:34:21-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/07/poster-frame-1782992823751.png?fit=1920,1080&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0868
+  }
+}
