@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-161220/01-fort-worth-artist-letitia-huckaby-s-portraits-an/post.jpg",
+    "credit": "Photo: David Moreno | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/03/fort-worth-artist-letitia-huckabys-portraits-anchor-restored-forest-theater/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-161220/01-fort-worth-artist-letitia-huckaby-s-portraits-an/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Fort Worth artist Letitia Huckaby’s portraits anchor restored Forest Theater",
+    "caption": "Four portraits from the “And Thy Neighb(our)” series are on view in the historic lobby of the South Dallas venue. Fort Worth artist Letitia Huckaby has spent her career connecting her photographs with Black American heritage and cultural traditions.\n\nNow, her works have garnered the attention of a historic Dallas venue hoping to connect her artistry with its own history. The photographs are on loan from Talley Dunn Gallery.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/03/fort-worth-artist-letitia-huckabys-portraits-anchor-restored-forest-theater/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d4892f3657aef1fd",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth artist Letitia Huckaby’s portraits anchor restored Forest Theater",
+    "summary": "Four portraits from the “And Thy Neighb(our)” series are on view in the historic lobby of the South Dallas venue. Fort Worth artist Letitia Huckaby has spent her career connecting her photographs with Black American heritage and cultural traditions. Now, her works have garnered the attention of a historic Dallas venue hoping to connect her artistry with its own history. Four portraits from Huckaby’s 2020 series “ And Thy Neighb(our) ” are on display in the lobby of the restored Forest Theater in South Dallas. The photographs are on loan from Talley Dunn Gallery. “She really anchors the historical side of the building,” said Jiles King II, interim artistic director with Forest Forward. The theater reopened Nov. 1 following an $80 million restoration and expansion led by Forest Forward, a nonprofit dedicated to both the facility’s restoration and the economic development of the South…",
+    "url": "https://fortworthreport.org/2026/12/03/fort-worth-artist-letitia-huckabys-portraits-anchor-restored-forest-theater/",
+    "published": "2026-12-03T21:50:05+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Letitia-Huckaby-300x200.jpg",
+    "image_credit": "Photo: David Moreno | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "From left: Letitia Huckaby’s portraits “And Thy Neighb(our): Dubem,” “And Thy Neighb(our): Stephanie & Gloria,” and “And Thy Neighb(our): Sho” hang inside the lobby of the restored Forest Theater in Dallas on Dec. 1, 2026. (David Moreno | F",
+      "page_credit": "David Moreno | Fort Worth Report"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.2934
+  }
+}
