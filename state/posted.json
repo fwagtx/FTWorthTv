@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 13
+    "2026-12-03": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -161,7 +161,7 @@
     },
     "2026-12-03": {
       "community": 3,
-      "crime": 1,
+      "crime": 2,
       "other": 2,
       "politics": 1,
       "sports": 4,
@@ -250,7 +250,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 2,
       "wanted": 1
     }
@@ -329,7 +329,7 @@
       "texas": 1
     },
     "2026-12-03": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 8,
       "texas": 1
     }
@@ -477,7 +477,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T11:46:00-06:00",
+  "last_post_at": "2026-12-03T12:30:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1368,6 +1368,19 @@
       "source": "TCU Athletics (men's basketball)",
       "title": "Harding Named to Big 12 Starting Five",
       "url": "https://gofrogs.com/news/2026/11/30/mens-basketball-harding-named-to-big-12-starting-five"
+    },
+    "427616a50754a5a2": {
+      "at": "2026-12-03T12:30:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452997189",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3755515226337199339",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
+      "url": "https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/"
     },
     "4674400665feac13": {
       "at": "2026-11-19T21:16:00-06:00",
@@ -4367,6 +4380,11 @@
       "reason": "the same news as ESPN's 8:52 post (Jones backing Schottenheimer despite 'damning setbacks'), in WFAA's words",
       "title": "Jerry Jones says he still believes in Brian Schottenheimer despite mounting meltdowns by Cowboys"
     },
+    "6b1a048744be7d60": {
+      "at": "2026-12-03T18:19:34.302573+00:00",
+      "reason": "CultureMap's 'Fort Worth Mayor Mattie Parker will not run for another term in office': the same news as 'Fort Worth Mayor Mattie Parker won'",
+      "title": "Fort Worth Mayor Mattie Parker will not run for another term in office"
+    },
     "6b5a2f0b7960a22a": {
       "at": "2026-11-23T19:21:26.509535+00:00",
       "reason": "FOX 4's Dallas North Tollway overnight closure at Northwest Highway: Dallas's own road, not Fort Worth traffic; rule added"
@@ -5031,6 +5049,11 @@
       "at": "2026-11-22T16:27:33.855979+00:00",
       "reason": "an ESPN feature on the Angels that only names the World Series; not Fort Worth news or a national moment (rule added)"
     },
+    "e5f510e29ecd5d87": {
+      "at": "2026-12-03T18:19:34.302588+00:00",
+      "reason": "the Fort Worth Report's 'Be the Host with the Most this Holiday Season': a sponsored article by Central Market/H-E-B (an ad), drafted with a",
+      "title": "Be the Host with the Most this Holiday Season"
+    },
     "e5fb3840dffa90e8": {
       "at": "2026-11-24T15:17:59.895563+00:00",
       "reason": "CBS Sports' Arch Manning draft-outlook analysis with a question headline; rule added"
@@ -5140,7 +5163,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 260,
+  "total_posts": 261,
   "tried": {
     "0d74fe60c05c206e": {
       "at": "2026-12-03T15:15:24.687340+00:00",
