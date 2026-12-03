@@ -2408,3 +2408,19 @@ def test_render_482_rules(settings, now):
                       "Sunday's game.") == ["The Dallas Cowboys signed a veteran linebacker on Wednesday to bolster their depth before Sunday's game."]
     # a lowercased text says nothing about capitals: the names stay
     assert "Justin Timberlake" in entities("Justin Timberlake documentary trailer arrives", "justin timberlake's new documentary arrives.")
+
+
+def test_render_483_rules():
+    from pathlib import Path
+    from ftworthtv.images.library import brand_mismatch, pick
+    root = Path(__file__).resolve().parents[1]
+    # a rival's controller is the wrong subject: the gaming topic's Sony controllers wait for a story that names PlayStation
+    xbox = "xbox acquires methodical games to develop new 'halo' game; halo studios to continue work on current titles"
+    for _ in range(8):                      # a random pick among the topic's files: every draw must miss the Sony ones
+        photo = pick(root, ["gaming"], text=xbox)
+        assert photo is None or not any(m in photo.id for m in ("playstation", "ps5", "dualsense"))
+    assert brand_mismatch("File:Playstation Dualsense controller.jpg", xbox)
+    assert brand_mismatch("File:InclusiveGameLab PS5-Controller CC-BY-SA 02.jpg", "nintendo switch 2 sales top 10 million")
+    gta = "gta 6 is coming to playstation 5 and xbox series x|s next fall"
+    assert pick(root, ["gaming"], text=gta) is not None
+    assert not brand_mismatch("File:Fort Worth Water Gardens.jpg", xbox)

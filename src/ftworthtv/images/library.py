@@ -536,6 +536,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
         low = (text or "").lower()
         have = [e for e in lib if e.get("topic") == topic and photo_key(e.get("id") or "") not in used and (root / e["file"]).exists()
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
+                and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one
@@ -544,6 +545,21 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
             return LibraryPhoto(id=e["id"], path=root / e["file"], topic=topic, credit=clean_credit(e.get("credit", "Photo: Wikimedia Commons")),
                                 license=e.get("license", "wikimedia-cc"), source_url=e.get("source_url"))
     return None
+
+
+# Dec 3, render 483: Variety's "Xbox Acquires Methodical Games to Develop New 'Halo' Game" drew a PlayStation DualSense from the
+# gaming topic, whose four files are all Sony controllers: a maker's product is the maker's, and a rival's controller is the
+# wrong subject. A file whose title names a brand is used only when the story names that brand.
+_BRAND_FILES = ((("playstation", "ps5", "ps4", "dualsense", "dualshock"), ("playstation", "ps5", "ps4", "ps6", "sony", "dualsense")),
+                (("xbox",), ("xbox",)),
+                (("nintendo", "joy-con", "joycon"), ("nintendo", "switch")))
+
+
+def brand_mismatch(title: str, text: str) -> bool:
+    """A library file named for a brand the story never names."""
+    t = re.sub(r"[_\s]+", " ", (title or "").lower())
+    s = (text or "").lower()
+    return any(any(m in t for m in marks) and not any(n in s for n in names) for marks, names in _BRAND_FILES)
 
 
 def names_any(title: str, words: str) -> bool:
