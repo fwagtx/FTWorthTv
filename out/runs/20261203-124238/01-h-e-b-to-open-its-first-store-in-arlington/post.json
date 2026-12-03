@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-124238/01-h-e-b-to-open-its-first-store-in-arlington/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HEBBellaireold.jpg",
+    "photo_id": "lib-hebbellaireold-jpg",
+    "subject": "topic:heb"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-124238/01-h-e-b-to-open-its-first-store-in-arlington/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "H-E-B to open its first store in Arlington",
+    "caption": "Texas grocery chain H-E-B will continue its North Texas expansion with its first store in Arlington. The new store, which is the first in Arlington, will be built on the northwest corner of Collins Street and Interstate 30.\n\nNo date has been set yet for the store’s groundbreaking or opening. H-E-B said it is still working with the city to finalize those details and plans for the location.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/h-e-b-open-new-store-arlington\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "d33b2251293b5548",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "H-E-B to open its first store in Arlington",
+    "summary": "Texas grocery chain H-E-B will continue its North Texas expansion with its first store in Arlington. ARLINGTON, Texas - Texas grocery chain H-E-B will continue its North Texas expansion with a new store in Arlington. The new store, which is the first in Arlington, will be built on the northwest corner of Collins Street and Interstate 30. No date has been set yet for the store’s groundbreaking or opening. H-E-B said it is still working with the city to finalize those details and plans for the location. \"We are excited about our plans for our first H-E-B in Arlington and look forward to becoming part of this dynamic community,\" said Mabrie Jackson, Managing Director of Public Affairs for H‑E‑B and Central Market. \"We continue to work through our plans and look forward to sharing more details soon.\" H-E-B, which is known for its freshly made tortillas and Texas-themed gifts, now has…",
+    "url": "https://www.fox4news.com/news/h-e-b-open-new-store-arlington",
+    "published": "2026-12-03T17:45:40+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2024/02/HEB-Store.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.7169
+  }
+}
