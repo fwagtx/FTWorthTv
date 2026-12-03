@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T14:37:20.891263+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/02-netflix-to-open-las-vegas-entertainment-venue-in/post.jpg",
+    "credit": "Photo: Tebo Steele from Plymouth, England via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Control_edited_(52497748114).jpg",
+    "photo_id": "lib-control-edited-52497748114-jpg",
+    "subject": "topic:streaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/02-netflix-to-open-las-vegas-entertainment-venue-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka’s Chocolate Factory Tour",
+    "caption": "Netflix will open its third Netflix House entertainment venue next summer, this one stationed on the Las Vegas Strip.",
+    "first_comment": "Source: Variety https://variety.com/2026/tv/news/netflix-house-las-vegas-willy-wonka-factory-summer-2027-1236963649/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6163cedbdce19118",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka’s Chocolate Factory Tour",
+    "summary": "Netflix will open its third Netflix House entertainment venue next summer, this one stationed on the Las Vegas Strip. Inside the BLVD Las Vegas shopping center, the free-to-enter location will feature a Willy Wonka chocolate factory tour (a node to Netflix’s upcoming 2027 animated film, “Charlie vs the Chocolate Factory” and its “Wonka’s The Golden …",
+    "url": "https://variety.com/2026/tv/news/netflix-house-las-vegas-willy-wonka-factory-summer-2027-1236963649/",
+    "published": "2026-12-03T14:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/Netflix-House-Las-Vegas.png",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "netflix"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.4028
+  }
+}

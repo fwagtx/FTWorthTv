@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/01-franz-wagner-scores-26-points-for-magic-in-comeb/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/01-franz-wagner-scores-26-points-for-magic-in-comeb/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Franz Wagner scores 26 points for Magic in comeback win against Mavericks",
+    "caption": "The Mavericks have lost two straight, heading into their NBA Cup Quarterfinal matchup with San Antonio at the American Airlines Center on Friday. Franz Wagner had 26 points and 12 rebounds, Tristan da Silva scored 23 off the bench, and the Orlando Magic rallied from 17 down to defeat the Dallas Mavericks 104-96 on Wednesday night.\n\nDesmond Bane added 22 points for the Magic, who won their third straight game after being eliminated from NBA Cup contention with a 104-86 loss to Detroit.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/dallas-mavericks/franz-wagner-scores-26-points-for-magic-in-comeback-win-against-mavericks/4113680/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b47db0ed7ae4bc84",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Franz Wagner scores 26 points for Magic in comeback win against Mavericks",
+    "summary": "The Mavericks have lost two straight, heading into their NBA Cup Quarterfinal matchup with San Antonio at the American Airlines Center on Friday. Franz Wagner had 26 points and 12 rebounds, Tristan da Silva scored 23 off the bench, and the Orlando Magic rallied from 17 down to defeat the Dallas Mavericks 104-96 on Wednesday night. Desmond Bane added 22 points for the Magic, who won their third straight game after being eliminated from NBA Cup contention with a 104-86 loss to Detroit. In a nearly perfect shooting performance, da Silva went 8-for-9 from the field and broke the franchise record for most 3-pointers without a miss by going 7 of 7 from long range. The previous record was shared by Gary Harris and Mickael Pietrus (6 for 6). Cooper Flagg had 28 points, 10 assists, and eight rebounds for the Mavericks. He also made five steals and two blocks. P.J. Washington added 19 points and…",
+    "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/franz-wagner-scores-26-points-for-magic-in-comeback-win-against-mavericks/4113680/",
+    "published": "2026-12-03T06:32:59-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/2026-04-06T080728Z_933722136_MT1USATODAY28667871_RTRMADP_3_NBA-ORLANDO-MAGIC-AT-DALLAS-MAVERICKS.jpg?quality=85&strip=all&fit=6831,4554",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0868
+  }
+}

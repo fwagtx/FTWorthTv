@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T15:02:20.891263+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/03-these-are-the-19-best-things-to-do-in-fort-worth/post.jpg",
+    "credit": "Photo: DerekAyala27 (CC BY 4.0) via Wikimedia",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=145418880",
+    "photo_id": "openverse-985311ae-7afa-4167-960e-a7434c22f6be",
+    "subject": "beat:holiday parade downtown night"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-081220/03-these-are-the-19-best-things-to-do-in-fort-worth/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "These are the 19 best things to do in Fort Worth this weekend",
+    "caption": "With the beginning of December come many holiday-themed events, with more than half of this week's list devoted to parades/festivals, concerts, and theater productions celebrating the season. Other choices include a gaming event, two other theater productions, an anime convention, screenings of a new film, two country concerts, and a big basketball game.\n\nBelow are the best ways to spend your free time this weekend.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/weekend-events-12-3-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "holiday parade downtown night",
+    "location": "Grapevine, TX"
+  },
+  "story": {
+    "id": "b63b3aa2d0febebc",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "These are the 19 best things to do in Fort Worth this weekend",
+    "summary": "With the beginning of December come many holiday-themed events, with more than half of this week's list devoted to parades/festivals, concerts, and theater productions celebrating the season. Other choices include a gaming event, two other theater productions, an anime convention, screenings of a new film, two country concerts, and a big basketball game. With the beginning of December come many holiday-themed events, with more than half of this week's list devoted to parades/festivals, concerts, and theater productions celebrating the season. Other choices include a gaming event, two other theater productions, an anime convention, screenings of a new film, two country concerts, and a big basketball game. Below are the best ways to spend your free time this weekend. If you want more options, check out the calendar for an even longer list of the city's best events. City of Grapevine…",
+    "url": "https://fortworth.culturemap.com/news/entertainment/weekend-events-12-3-26/",
+    "published": "2026-12-03T12:00:02+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.1336
+  }
+}
