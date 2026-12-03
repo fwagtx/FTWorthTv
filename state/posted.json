@@ -5175,6 +5175,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "North Texas foster care under the microscope as lawmakers review DFPS ahead of legislative session"
     },
+    "40a3ab68f8d0bf8b": {
+      "at": "2026-12-03T18:47:20.632993+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?"
+    },
     "49e672f72630155d": {
       "at": "2026-12-03T17:49:45.398418+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -5216,7 +5221,7 @@
       "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
     "bfba91bb4b8c6047": {
-      "at": "2026-12-03T15:15:24.687335+00:00",
+      "at": "2026-12-03T18:47:20.632984+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas A&M opens moonscape to test future moon missions"
     },
@@ -5229,6 +5234,11 @@
       "at": "2026-12-03T12:46:55.591840+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Jerry Jones commits to Schottenheimer as Cowboys coach through season, not beyond"
+    },
+    "d33b2251293b5548": {
+      "at": "2026-12-03T18:47:20.631453+00:00",
+      "reason": "retry: FOX 4's H-E-B Arlington store came with the Bellaire H-E-B under a red 'CLOSES 03.12.17' banner; the heb library now keeps that photo",
+      "title": "H-E-B to open its first store in Arlington"
     },
     "eff721868bbc4b6c": {
       "at": "2026-12-03T17:14:59.364021+00:00",
