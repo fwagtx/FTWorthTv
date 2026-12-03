@@ -340,6 +340,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if story.source_kind == "rss" and _stale_relative_time(state, story, copy.caption or "", now):
             report.skipped.append((story, "its caption says 'overnight' or 'this morning', but the event was first reported over 14 hours ago"))
             continue
+        if story.source_kind == "rss" and (copy.category or "") == "weather":
+            from .filters import past_forecast_day
+            gone = past_forecast_day(copy.caption or "", now.astimezone(settings.tz))
+            if gone:                   # Dec 3, render 474: "off to a cool and breezy start to Wednesday", posted Thursday
+                report.skipped.append((story, f"a forecast written for {gone}, a day that has passed"))
+                continue
         from .writer import drop_stale_weekdays, passed_window, shift_stale_month
         undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
         undated = shift_stale_month(undated, now.astimezone(settings.tz),

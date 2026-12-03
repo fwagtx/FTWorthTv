@@ -635,17 +635,26 @@ _CONGRATS_RE = re.compile(r"^Congratulations to (?:the )?([A-Z][^,]{2,80}?),\s+(
 # a company's announcement of a hire, in press-release form: Nov 24, "LEWISVILLE, TEXAS (November 23, 2026) – McAdams ...
 # announced today the appointment of Marilyn Ramirez as vice president of Energy + Power"
 _PRESS_RELEASE_RE = re.compile(r"^[A-Z][A-Z .'’-]+,\s+[A-Z][A-Za-z .]+\s*\((?:January|February|March|April|May|June|July|August|"
-                               r"September|October|November|December) \d{1,2}, \d{4}\)\s*[–—-]|\bannounced today\b|\b(?:FOR IMMEDIATE RELEASE|"
+                               r"September|October|November|December) \d{1,2}, \d{4}\)\s*[–—-]|\b(?:FOR IMMEDIATE RELEASE|"
                                r"PRNewswire|Business Wire|GLOBE NEWSWIRE)\b")
+# "announced today" is a release's phrase only beside a company's description of itself: Dec 3, render 474, WFAA's "Fort
+# Worth Mayor Mattie Parker will not seek reelection in May 2027" was dropped as "a company press release"
+_ANNOUNCED_TODAY_RE = re.compile(r"\b(?:announced today|today announced)\b")
+_COMPANY_MARK_RE = re.compile(r"\b(?:Inc|LLC|Corp|Ltd|L\.P)\b\.?|\b(?:company|firm|corporation|manufacturer|retailer|franchisor|"
+                              r"subsidiary|provider of|leader in|leading provider)\b|[®™]|\((?:NYSE|NASDAQ|Nasdaq|OTC)\b")
 # the dateline-with-date form without parentheses: "MINERAL WELLS, Texas Nov. 23, 2026 — XMX Defense, an American ..." (Nov 24)
 _PRESS_DATELINE_RE = re.compile(r"(?:^|\s)[A-Z][A-Z .'’-]{2,},\s+[A-Z][A-Za-z.]+\.?,?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
                                 r"[a-z]*\.?\s+\d{1,2},\s+\d{4}\s*[—–-]")
 
 
 def press_release(summary: str) -> bool:
-    """A company's announcement in press-release form is its advertising, not news."""
+    """A company's announcement in press-release form is its advertising, not news. A mayor or a police department that
+    "announced today" is news."""
     text = summary or ""
-    return bool(_PRESS_RELEASE_RE.search(text) or _PRESS_DATELINE_RE.search(text))
+    if _PRESS_RELEASE_RE.search(text) or _PRESS_DATELINE_RE.search(text):
+        return True
+    said = _ANNOUNCED_TODAY_RE.search(text)
+    return bool(said) and bool(_COMPANY_MARK_RE.search(text[:said.end() + 200]))
 
 
 _PERSONNEL_PR_RE = re.compile(r"\b(?:appointment of|has (?:named|appointed|hired|promoted)|announced (?:the )?(?:hiring|promotion) of|"
@@ -654,7 +663,7 @@ _PERSONNEL_PR_RE = re.compile(r"\b(?:appointment of|has (?:named|appointed|hired
 
 def personnel_press_release(summary: str) -> bool:
     text = summary or ""
-    return bool(_PRESS_RELEASE_RE.search(text)) and bool(_PERSONNEL_PR_RE.search(text))
+    return press_release(text) and bool(_PERSONNEL_PR_RE.search(text))
 
 
 # a sponsor credit or a superlative is the promoter's copy, not news
@@ -740,6 +749,9 @@ _FAITH_CLAIM_RE = re.compile(r"\b(?:the Lord|God|Allah|the Almighty|Waheguru|Jes
                              r"\brighteousness\b|\beternal life\b|\bsalvation\b(?!\s+army)|\bthe cries of humanity\b", re.I)   # not The Salvation Army
 
 
+_RELEASE_TODAY_RE = re.compile(r"\btoday announced\b|\bannounced today\b(?!['’])")
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -765,6 +777,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = [_DATELINE_RE.sub("", p) for p in parts]
     # the city's voice, not ours: "Congratulations to Tarrant County College, which was listed among ..." (Nov 24)
     parts = [_CONGRATS_RE.sub(lambda m: f"{m.group(1)} {m.group(2)} ", p) for p in parts]
+    # a release's "today" is the day it was issued, not the day we post: Dec 3, render 474, the food bank's release of the
+    # night before ("... and American Airlines today announced plans to host ...") was posted the next morning
+    parts = [_RELEASE_TODAY_RE.sub("announced", p) for p in parts]
     parts = [re.sub(r"(\w)s ' (?=\S)", r"\1s' ", p) for p in parts]          # ESPN's "the Dallas Cowboys ' 51-30 win" (Nov 24)
     parts = [p for p in parts if not _SCRIPT_RE.search(p)]          # an ad script is not a sentence
     parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"

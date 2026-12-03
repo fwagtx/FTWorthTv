@@ -18,6 +18,9 @@ log = logging.getLogger(__name__)
 
 # (phrases in the story text, library topic) - first match wins; specific places before generic beats
 TOPIC_RULES: list[tuple[tuple[str, ...], str]] = [
+    # a person the session has looked at and filed under her name: Dec 3, render 474, every outlet's "Fort Worth Mayor Mattie
+    # Parker won't run for reelection" went without a picture (no one is searched for unseen), and City Hall is not the mayor
+    (("mattie parker",), "mattie-parker"),
     (("dickies arena",), "dickies-arena"),
     (("will rogers", "stock show"), "will-rogers"),
     (("at&t stadium", "cowboys"), "att-stadium"),

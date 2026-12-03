@@ -84,7 +84,11 @@ PLACE_WORDS = ("texas", "fort worth", "dallas", "arlington", "dfw", "north texas
                "tcu", "horned frogs", "smu", "baylor", "texas tech", "at&t stadium", "globe life", "ercot", "h-e-b", "buc-ee", "whataburger")
 OTHER_METROS = ("austin", "san antonio", "houston", "el paso", "waco", "lubbock", "amarillo", "corpus christi", "dallas", "denton", "plano",
                 "frisco", "mckinney", "tyler", "laredo", "midland", "odessa", "abilene", "killeen", "temple", "bryan", "college station",
-                "beaumont", "galveston", "the woodlands", "round rock", "new braunfels", "san marcos", "oklahoma city", "tulsa", "shreveport")
+                "beaumont", "galveston", "the woodlands", "round rock", "new braunfels", "san marcos", "oklahoma city", "tulsa", "shreveport",
+                # Dec 3, render 474: KVUE's "A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle
+                # in Florida" passed as Texas news
+                "port arthur", "brownsville", "mcallen", "harlingen", "edinburg", "nacogdoches", "lufkin", "longview", "texarkana",
+                "san angelo", "kerrville", "sugar land", "pearland", "league city", "conroe", "baytown", "cedar park", "pflugerville")
 _ROUNDUP_RE = re.compile(r"\b(weekend|things to do|this week|events this|what's happening|what to do)\b", re.I)
 
 
@@ -1186,6 +1190,8 @@ def other_metro_title(title: str) -> bool:
     """'HPD: Teens find man\'s body in elevator shaft of abandoned downtown Houston building': a headline set in another metro,
     with none of our places in it, is that metro's local story whatever its beat."""
     low = (title or "").lower()
+    # "Port Arthur, Texas, family": the state after another city's name places the story there; it does not make it statewide
+    low = re.sub(r"\b(" + "|".join(re.escape(m) for m in OTHER_METROS) + r"),\s+(?:texas|tx)\b,?", r"\1", low)
     first = _CLAUSE_SPLIT_RE.split(low, maxsplit=1)[0]
     if (not any(w in first for w in _OUR_TITLE_PLACES + ("texas",))
             and re.search(r"\bin (?:downtown |north |south |east |west |northwest |northeast |southwest |southeast )?(?:"
@@ -2547,6 +2553,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if stale_dated_title(story.title, now.astimezone(settings.tz)):
             dropped.append((story, "dated for a day that has passed"))       # Tuesday's forecast must not sit in the pool all week
             continue
+        if past_forecast_page(story.url, story.title, now.astimezone(settings.tz)):
+            dropped.append((story, "a forecast page dated for a day that has passed"))   # CBS's Dec 2 page, read on Dec 3
+            continue
         if story.source_kind == "event" and not story.image_url:
             dropped.append((story, "event listing without its own picture"))  # an original post needs the listing's own picture
             continue
@@ -2812,6 +2821,46 @@ def old_game_recap(title: str, summary: str, published_local, now_local, days: i
         when = incident_date(text[m.start():], published_local)
         return when is not None and (now_local.date() - when).days >= days
     return False
+
+
+# Dec 3, render 474: CBS Texas's forecast page for Dec 2 (".../north-texas-dfw-temperatures-forecast-12-2-2026/", updated at
+# 10:35 pm but still opening "North Texas is off to a cool and breezy start to Wednesday") was drafted for Thursday morning
+_URL_MDY_RE = re.compile(r"(?<!\d)(\d{1,2})-(\d{1,2})-(20\d\d)(?!\d)")
+_URL_YMD_RE = re.compile(r"(?<!\d)(20\d\d)[/-](\d{1,2})[/-](\d{1,2})(?!\d)")
+
+
+def past_forecast_page(url: str, title: str, now_local) -> bool:
+    """A forecast page whose address is dated before today is that day's forecast, whenever it was last touched."""
+    from datetime import date
+    low = (url or "").lower()
+    if "forecast" not in low and "forecast" not in (title or "").lower():
+        return False
+    path = re.sub(r"^https?://[^/]+", "", low)
+    for rx, order in ((_URL_MDY_RE, "mdy"), (_URL_YMD_RE, "ymd")):
+        for m in rx.finditer(path):
+            a, b, c = (int(g) for g in m.groups())
+            y, mo, d = (c, a, b) if order == "mdy" else (a, b, c)
+            try:
+                when = date(y, mo, d)
+            except ValueError:
+                continue
+            return when < now_local.date()
+    return False
+
+
+_START_TO_DAY_RE = re.compile(r"\b(?:start|beginning) to (?:the |your |our )?(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def past_forecast_day(caption: str, now_local) -> str:
+    """The weekday a forecast caption opens on ("off to a cool and breezy start to Wednesday"), when that day was one to three
+    days ago: the forecast was written for it. A start to a coming day ("a wet start to Thursday", written the night before)
+    is not touched."""
+    m = _START_TO_DAY_RE.search(caption or "")
+    if not m:
+        return ""
+    back = (now_local.weekday() - _WEEKDAYS.index(m.group(1).lower())) % 7
+    return m.group(1) if 1 <= back <= 3 else ""
 
 
 def stale_dated_title(title: str, now_local) -> bool:

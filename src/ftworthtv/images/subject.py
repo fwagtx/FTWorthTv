@@ -24,7 +24,7 @@ ENTITY_TOPICS = {
     "tcu-football", "tcu", "uta", "nrg-stadium", "daikin-park", "toyota-center", "frost-bank-center", "ut-austin", "texas-am",
     "texas-tech", "baylor", "smu", "unt", "keller-isd", "northwest-isd", "transit", "courthouse", "sundance-square", "stockyards",
     "kimbell", "modern", "bass-hall", "zoo", "botanic-garden", "water-gardens", "convention-center", "dfw-airport", "alliance",
-    "trinity-river", "heb", "bucees", "whataburger", "capitol", "city-hall", "anthropic", "lottery",
+    "trinity-river", "heb", "bucees", "whataburger", "capitol", "city-hall", "anthropic", "lottery", "mattie-parker",
 }
 # an institution named in the headline may be shown by the beat photo that depicts it
 INSTITUTION_FALLBACK = {

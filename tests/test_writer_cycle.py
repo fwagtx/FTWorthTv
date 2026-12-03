@@ -2045,3 +2045,65 @@ def test_an_all_caps_release_title_keeps_its_names_whole():
     assert _DATELINE_RE.sub("", "Dallas — the city council voted.") == "Dallas — the city council voted."   # no state, no dateline
     got = _sentences(body)
     assert got and got[0].startswith("Tarrant Area Food Bank") and "December 15" in got[0]
+
+
+def test_render_474_rules(settings):
+    """Dec 3, render 474: WFAA's "Fort Worth Mayor Mattie Parker will not seek reelection in May 2027" was dropped as a company
+    press release for its "announced today"; the food bank's release of the night before kept "today announced"; CBS Texas's
+    Dec 2 forecast page ("off to a cool and breezy start to Wednesday") was drafted for Thursday morning; and "Port Arthur"
+    found a radar satellite scene for KVUE's message-in-a-bottle story, which is Southeast Texas's news, not ours."""
+    from datetime import datetime
+    from ftworthtv.filters import other_metro_title, past_forecast_day, past_forecast_page
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    from ftworthtv.writer import _sentences, personnel_press_release, press_release
+    assert not press_release("Fort Worth Mayor Mattie Parker announced today that she will not seek reelection in May 2027.")
+    assert not press_release("Fort Worth police announced today that the suspect was arrested.")
+    assert press_release("Acme Widgets Inc. announced today the opening of its new plant in Haslet.")
+    assert press_release("Hillwood, a Perot company, today announced plans to develop two speculative buildings.")
+    assert personnel_press_release("LEWISVILLE, TEXAS (November 23, 2026) – McAdams, a multidisciplinary planning, design and "
+                                   "engineering firm, announced today the appointment of Marilyn Ramirez as vice president.")
+    got = _sentences("Arlington, Texas — Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines "
+                     "today announced plans to host a large-scale holiday mobile food distribution at Globe Life Field on Tuesday, "
+                     "December 15. The event will be open to the public while supplies last.")
+    assert got[0].startswith("Tarrant Area Food Bank (TAFB), the Texas Rangers Baseball Foundation, and American Airlines announced plans")
+    assert "announced today's winning numbers" in " ".join(_sentences(
+        "The Texas Lottery announced today's winning numbers at a news conference in Austin on Wednesday night."))
+    thursday = datetime(2026, 12, 3, 7, 0)
+    cbs = "https://www.cbsnews.com/texas/news/north-texas-dfw-temperatures-forecast-12-2-2026/"
+    assert past_forecast_page(cbs, "North Texas temperatures gradually climb ahead of severe weather threat", thursday)
+    assert not past_forecast_page(cbs.replace("12-2-2026", "12-3-2026"), "North Texas temperatures climb", thursday)
+    assert not past_forecast_page("https://www.cbsnews.com/texas/news/fort-worth-council-vote-12-2-2026/", "Council votes", thursday)
+    assert past_forecast_page("https://example.com/weather/2026/12/01/dfw-forecast/", "DFW weather", thursday)
+    assert past_forecast_day("North Texas is off to a cool and breezy start to Wednesday, but temperatures will climb.", thursday) == "Wednesday"
+    assert past_forecast_day("Expect a wet start to Thursday with storms east of I-35.", thursday) == ""
+    assert past_forecast_day("Expect a wet start to Friday with storms east of I-35.", thursday) == ""       # written the night before
+    sar = PhotoCandidate(id="x", url="https://upload.wikimedia.org/x.tiff", credit="Photo: Umbra Lab, Inc via Wikimedia Commons (CC BY 4.0)",
+                         license="CC BY 4.0", provider="wikimedia", title="File:Port Arthur, Jefferson County, Texas, United States "
+                         "(2026-11-11-18-21-15 UMBRA-09).tiff",
+                         source_url="https://commons.wikimedia.org/wiki/File:Port_Arthur,_Jefferson_County,_Texas,_United_States_"
+                                    "(2026-11-11-18-21-15_UMBRA-09).tiff")
+    assert not_a_photo(sar)
+    assert other_metro_title("A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle in Florida")
+    assert not other_metro_title("Texas rabies cases top 2025 totals")
+
+
+def test_the_mayor_is_shown_by_her_own_portrait(settings, now):
+    """Dec 3, render 474: every outlet led with "Fort Worth Mayor Mattie Parker won't run for reelection", and each went without a
+    picture (a person is never searched for unseen; City Hall is not the mayor). Her portrait, looked at and filed in the
+    library, is the story's picture."""
+    from datetime import timedelta
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    title = "Fort Worth Mayor Mattie Parker won't run for reelection"
+    body = "Fort Worth Mayor Mattie Parker said Wednesday she will not seek a fourth term in the May 2027 election."
+    plan = plan_subject(title, body, "politics")
+    assert plan.entity_topics[0] == "mattie-parker"
+    assert subject_fits(title, body, "politics", "topic:mattie-parker")[0]
+    assert "mattie-parker" not in plan_subject("Parker County commissioners approve jail contract", "", "politics").entity_topics
+    story = Story(id="mp1", source="NBC 5 DFW", source_kind="rss", title=title, summary=body, url="https://example.com/parker",
+                  published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "local"})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == ["mp1"]
+    assert report.drafts[0].image.photo_id == "lib-mayor-mattie-parker-wiki-1-of-1-jpg"

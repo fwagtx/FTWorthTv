@@ -319,7 +319,11 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
                              # Dec 1, render 433: "police car lights" found "Model cars of police cars in Saraba Abunai Deka.JPG" (two
                              # model cars in a display case under a Japanese film poster) for a Dallas gas station attack
                              r"model cars?|scale models?|die-?cast|miniature (?:cars?|models?|figures?|trains?)|toy cars?|tomica|"
-                             r"hot wheels|matchbox cars?|lego|dioramas?|plastic models?|figurines?|action figures?|model kits?)\b", re.I)
+                             r"hot wheels|matchbox cars?|lego|dioramas?|plastic models?|figurines?|action figures?|model kits?|"
+                             # Dec 3, render 474: "Port Arthur" found a gray synthetic-aperture-radar scene of the city ("Port Arthur,
+                             # Jefferson County, Texas, United States (2026-11-11-18-21-15 UMBRA-09).tiff") for a message in a bottle
+                             r"umbra-\d+|synthetic aperture radar|sar (?:image|imagery|scene)|sentinel-[12][a-z]?|landsat|"
+                             r"satellite (?:image|imagery|scene|view|photo)|radar (?:image|imagery|scene)|orthophoto|orthoimagery)\b", re.I)
 # Nov 22, render 128: "Medicare" found DonkeyHotey's "Dr. Oz Is In Charge of Your Medicare and Medicaid. You Better Watch
 # Out!", a caricature captioned "Medicare for All Sucks, Go Trumpcare!", for a Medicare counseling story
 _OPINION_TITLE_RE = re.compile(r"[!?]|\byou better\b|\byour\b.{0,40}\b(?:watch out|beware)\b", re.I)
@@ -333,6 +337,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
     title = cand.title or name
     if re.search(r"\bdonkeyhotey\b", cand.credit or "", re.I):
         return True                                           # a caricaturist's work, whatever its file is called
+    if re.search(r"\bumbra lab\b", cand.credit or "", re.I):
+        return True                                           # a radar satellite company's scenes are not photographs
     return bool(_NOT_A_PHOTO_RE.search(blob)) or "property of" in blob.lower() or bool(_OPINION_TITLE_RE.search(title))
 
 
