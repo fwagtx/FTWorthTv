@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T13:39:09.097838+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-071409/02-fort-worth-mayor-mattie-parker-won-t-seek-reelec/post.jpg",
+    "credit": "Photo: Cristian ArguetaSoto | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/03/fort-worth-mayor-mattie-parker-wont-seek-reelection-in-2027/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-071409/02-fort-worth-mayor-mattie-parker-won-t-seek-reelec/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027",
+    "caption": "After taking office in 2021, Parker led Fort Worth during its rise to 10th largest U.S. city. Fort Worth Mayor Mattie Parker won’t seek reelection next year, she announced Thursday morning.\n\nShe headed the city council through massive economic growth and development.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/03/fort-worth-mayor-mattie-parker-wont-seek-reelection-in-2027/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Trinity River Fort Worth",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "deced30e7f1a95c9",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027",
+    "summary": "After taking office in 2021, Parker led Fort Worth during its rise to 10th largest U.S. city. Fort Worth Mayor Mattie Parker won’t seek reelection next year, she announced Thursday morning. Parker, 43, has served as mayor since June of 2021, leading Fort Worth during its rise from 12th to 10th largest city in the country. She headed the city council through massive economic growth and development, including the opening of the Texas A&M campus in downtown and the reenergization and recent groundbreaking of the Panther Island flood mitigation project. She also successfully lobbied the state for incentives for the film sector in Fort Worth, calling it the city’s “next great industry.” Her decision to step down leaves open the top political post in one of few remaining major U.S. cities with a Republican mayor — just weeks after Fort Worth and Tarrant County helped carry statewide…",
+    "url": "https://fortworthreport.org/2026/12/03/fort-worth-mayor-mattie-parker-wont-seek-reelection-in-2027/",
+    "published": "2026-12-03T13:09:41+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/1016-StateoftheCity-02-300x200.jpg",
+    "image_credit": "Photo: Cristian ArguetaSoto | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Fort Worth Mayor Mattie Parker speaks during her annual State of the City address Oct. 16, 2025. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": "Cristian ArguetaSoto | Fort Worth Report"
+    },
+    "category": "politics",
+    "relevance": 4,
+    "score": 1.7667
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=1FAyP02DGhQ",
+  "scheduled_at": "2026-12-03T14:04:09.097838+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Colleyville's Big Red Tree shines again as family honors the man who started it all",
+    "caption": "WATCH: Colleyville's Big Red Tree shines again as family honors the man who started it all\n\nColleyville’s Big Red Tree is back and brighter than ever, but the story behind the lights is what makes it especially meaningful this year.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=1FAyP02DGhQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Colleyville, TX"
+  },
+  "story": {
+    "id": "d592bcf5d26f5ba3",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Colleyville's Big Red Tree shines again as family honors the man who started it all",
+    "summary": "Colleyville’s Big Red Tree is back and brighter than ever, but the story behind the lights is what makes it especially meaningful this year. NBC 5’s Allie Spillyards spoke with the family about their cherished memories and the legacy that continues to shine through the Big Red Tree.",
+    "url": "https://www.youtube.com/watch?v=1FAyP02DGhQ",
+    "published": "2026-12-03T04:30:31+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/1FAyP02DGhQ/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "1FAyP02DGhQ",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 158,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2275
+  }
+}
