@@ -29,6 +29,9 @@ PACE = 1.2          # seconds between requests to Commons
 # topic -> (Commons categories to try, search queries to try)
 TOPICS: dict[str, tuple[list[str], list[str]]] = {
     "skyline": (["Skylines of Fort Worth, Texas"], ["Fort Worth skyline"]),
+    # Dec 3: the mayor's two biggest stories of the week (weighing a fourth term; not running) went unposted for want of
+    # a verified photo of her
+    "mattie-parker": (["Mattie Parker"], ["Mattie Parker", "Mayor Mattie Parker Fort Worth"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
     "downtown": (["Downtown Fort Worth"], ["Downtown Fort Worth street"]),
     "sundance-square": (["Sundance Square"], ["Sundance Square Fort Worth"]),
