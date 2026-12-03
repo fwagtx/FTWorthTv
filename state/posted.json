@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 11
+    "2026-12-03": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -160,7 +160,7 @@
       "weather": 1
     },
     "2026-12-03": {
-      "community": 2,
+      "community": 3,
       "crime": 1,
       "other": 2,
       "politics": 1,
@@ -250,7 +250,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 2,
       "wanted": 1
     }
@@ -330,7 +330,7 @@
     },
     "2026-12-03": {
       "dfw": 4,
-      "local": 7
+      "local": 8
     }
   },
   "deferred": {
@@ -476,7 +476,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T10:56:00-06:00",
+  "last_post_at": "2026-12-03T11:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2885,6 +2885,19 @@
       "title": "Burleson police investigate possible road rage in deadly Thanksgiving crash",
       "url": "https://www.fox4news.com/news/burleson-police-investigate-possible-road-rage-deadly-thanksgiving-crash"
     },
+    "c48c5f07be7096ff": {
+      "at": "2026-12-03T11:21:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452759019",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8877744432134899110",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Donations to Arlington's Care and Share Program Help Residents In Need",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Donations-to-Arlingtons-Care-and-Share-Program-Help-Residents-In-Need"
+    },
     "c56c5548b6d63e59": {
       "at": "2026-11-25T11:49:00-06:00",
       "category": "community",
@@ -3883,6 +3896,11 @@
       "reason": "a feature on the Eagles' quarterback, the Cowboys only his old team (now a former_player_elsewhere rule)",
       "title": "Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home in Philly"
     },
+    "18c693e33f1a24f8": {
+      "at": "2026-12-03T15:45:13.480198+00:00",
+      "reason": "WFAA's TJPW wrestling tour preview (shows in Houston and Forney) as a sports text card; its first sentence was missing a word ('spoke with a",
+      "title": "TJPW is bringing Japanese women's pro wrestling action back to North Texas"
+    },
     "192a9bda8b43374c": {
       "at": "2026-11-27T15:16:45.728911+00:00",
       "reason": "an automated stats preview (AP BOTTOM LINE) with the Lakers' NBA Cup court in Los Angeles for a game in Phoenix",
@@ -4070,6 +4088,11 @@
       "at": "2026-12-03T14:46:33.534852+00:00",
       "reason": "the same news as the Dec 2 post (CBS Sports: Jones says Schottenheimer will finish the season, no 2027 guarantee); ESPN's lead dates Jones's",
       "title": "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond"
+    },
+    "3cda4d850bbaabab": {
+      "at": "2026-12-03T15:45:13.480174+00:00",
+      "reason": "Fort Worth Business Press's own awards feature with a Wikimania meetup in the Philippines as its photo (the search took 'Advocates' as a nam",
+      "title": "2027 Advocates for Healthcare: Champions Making a Difference"
     },
     "3d1f98e2f4a22827": {
       "at": "2026-11-23T23:22:06.681940+00:00",
@@ -5073,7 +5096,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 258,
+  "total_posts": 259,
   "tried": {
     "0d74fe60c05c206e": {
       "at": "2026-12-03T15:15:24.687340+00:00",
@@ -5146,7 +5169,7 @@
       "title": "Fort Worth to deploy robots to improve city's ADA compliance"
     },
     "a555322177cec6e7": {
-      "at": "2026-12-03T13:15:58.974138+00:00",
+      "at": "2026-12-03T15:45:13.481876+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
