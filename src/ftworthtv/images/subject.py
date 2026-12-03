@@ -336,6 +336,11 @@ def entities(title: str, body: str = "") -> list[str]:
     body_mid = set()
     for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][A-Za-z0-9&'’.-]+)", body or ""):
         body_mid.add(_clean(m.group(1)).lower())
+    # Dec 3, render 480: the Fort Worth Business Press's "2027 Advocates for Healthcare: Champions Making a Difference" searched
+    # "Advocates" (the body's "Class of Advocates for Healthcare") and found Wikimania 2026 by Wiki Advocates Philippines. A
+    # lone word the text also writes in lowercase ("the advocates who believe", "improving healthcare") is a common word in
+    # a longer name, never a name of its own
+    body_lower = {_clean(w).lower() for w in _TOKEN.findall(body or "") if w[:1].islower()}
     if _title_case(tokens):
         tokens, proper = _sentence_case(tokens, headline, body)
         body_mid |= proper                    # "Netflix Raises Prices": a name the text writes as one may open the headline
@@ -402,7 +407,8 @@ def entities(title: str, body: str = "") -> list[str]:
             i = max(j, i + 1)                              # "Mavs enter NBA Cup matchup on NBC": where it airs, never the picture
             continue
         keep = bool(words) and low not in STOP and low not in ACRONYM_STOP and low not in COMMON_NOUNS and low not in ADJECTIVES and not DEMONYM_RE.match(low) and (
-            len(words) > 1 or possessive or acronym or low in body_mid or _known_subject(low) or not seg_start and low not in STOP)
+            len(words) > 1 or possessive or acronym or low in body_mid or _known_subject(low) or not seg_start and low not in STOP) and not (
+            len(words) == 1 and not possessive and not acronym and low in body_lower and not _known_subject(low))
         # a lone capitalised word that opens a segment ("Made in Tarrant: Gobble up barbecue ...") is capitalised for the
         # colon, not because it names anything (Nov 22: "Gobble" was searched for a barbecue restaurant story)
         if keep and phrase not in out:

@@ -2278,3 +2278,59 @@ def test_render_479_rules(settings, now):
                    published=now - timedelta(hours=2))
     kept, dropped = filter_stories([teaser], settings, State(settings.state_path), now)
     assert not kept and any("Texas group's reaction" in why for _, why in dropped)
+
+
+def test_render_480_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import event_held_elsewhere, filter_stories, infer_category
+    from ftworthtv.images.providers import foreign_place_photo
+    from ftworthtv.images.subject import entities
+    from ftworthtv.state import State
+    from ftworthtv.writer import _sentences, trim_trailing_phrase
+    title = "2027 Advocates for Healthcare: Champions Making a Difference"
+    body = ("Healthcare is about more than hospitals, medical procedures, and prescriptions. At its heart, it is about people, the "
+            "organizations that step forward to fill critical needs, and the advocates who believe everyone deserves an "
+            "opportunity to live healthier, fuller lives. The 2027 Class of Advocates for Healthcare celebrates an extraordinary "
+            "group of individuals and organizations whose work reflects a shared commitment to improving healthcare, expanding "
+            "access, supporting families and strengthening the well-being of the greater Fort Worth community. Leading this "
+            "distinguished class is Barclay Berdan, retired CEO of Texas Health Resources and the 2027 Advocate of the Year.")
+    # a lone word the text also writes in lowercase is a common word in a longer name, never a photo search of its own
+    found = entities(title, body)
+    assert "Advocates" not in found and "Healthcare" not in found
+    assert "Mavericks" in entities("Mavericks beat Lakers behind Flagg", "Cooper Flagg scored 30 as the Mavericks beat the Lakers.")
+    # a web file set in a country the story never names
+    assert foreign_place_photo("File:Wikimania 2026 Celebration by Wiki Advocates Philippines 1.jpg", f"{title} {body}")
+    assert not foreign_place_photo("File:Tokyo Joshi Pro Wrestling show in Japan.jpg", "Japanese women's pro wrestling from Tokyo, Japan")
+    assert not foreign_place_photo("File:Fort Worth Water Gardens.jpg", f"{title} {body}")
+    assert not foreign_place_photo("File:Thanksgiving turkey dinner.jpg", "A turkey giveaway in Fort Worth")
+    # a gerund that continues a list of gerunds is not a trailing phrase: the cut would end the sentence mid-list
+    listed = ("The 2027 Class of Advocates for Healthcare celebrates an extraordinary group of individuals and organizations whose work "
+              "reflects a shared commitment to improving healthcare, expanding access, supporting families and strengthening the "
+              "well-being of the greater Fort Worth community.")
+    assert trim_trailing_phrase(listed, 220) == ""
+    caption = _sentences(body, title=title)
+    assert caption and not any(s.endswith("expanding access.") for s in caption)
+    kettle = ("The Dallas Cowboys and The Salvation Army will mark a major milestone with a lighting ceremony at AT&T Stadium on "
+              "Monday, kicking off Thanksgiving week and celebrating the annual Red Kettle Campaign that raises money for families "
+              "across North Texas this season.")
+    assert trim_trailing_phrase(kettle, 220).endswith("AT&T Stadium on Monday.")
+    # a sentence whose speaker "spoke with" no one lost the outlet's name in the feed
+    lead = ('"The Big Kaiju" Shoko Nakajima spoke with about TJPW\'s third tour of Texas and defending her championship. FORNEY, Texas '
+            '— Tokyo Joshi Pro Wrestling is returning to North Texas for its third tour of the Lone Star State, once again bringing '
+            'its unique blend of hard-hitting pro wrestling action with a Japanese pop idol sensibility. One of the top stars of TJPW, '
+            '"The Big Kaiju" Shoko Nakajima, who also holds the company\'s top belt, will be wrestling on the three shows — two on '
+            'Dec. 4 and Dec. 5 in Houston and the final on Sunday, Dec. 6, in Forney at The OC, 680 Innovation Blvd.')
+    wrestling = "TJPW is bringing Japanese women's pro wrestling action back to North Texas"
+    assert not any("spoke with about" in s for s in _sentences(lead, title=wrestling))
+    assert any("The mayor spoke to about 200 students" in s
+               for s in _sentences("The mayor spoke to about 200 students at Paschal High School on Tuesday morning."))
+    # a wrestling show is a show; one held in Houston and Forney is those cities' calendar
+    story = Story(id="w", source="WFAA", source_kind="rss", title=wrestling, summary=lead,
+                  url="https://www.wfaa.com/article/entertainment/events/tjpw-bringing-japanese-womens-pro-wrestling-action-back-north-texas/287-1",
+                  published=now - timedelta(hours=3))
+    assert infer_category(story) == "events"
+    assert event_held_elsewhere(wrestling, lead)
+    assert not event_held_elsewhere("Monster Jam returns to North Texas", "The show plays Jan. 10 in Arlington at AT&T Stadium.")
+    assert not event_held_elsewhere("Holiday market returns", "The market opens Friday in downtown Fort Worth.")
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and any("another city's show" in why for _, why in dropped)

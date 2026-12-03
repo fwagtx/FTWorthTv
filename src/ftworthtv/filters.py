@@ -1962,6 +1962,28 @@ def _incident_city(title: str) -> str | None:
                  if re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", low)), None)
 
 
+# Dec 3, render 480: WFAA's "TJPW is bringing Japanese women's pro wrestling action back to North Texas" played two nights in
+# Houston and one in Forney: "North Texas" in the headline is not Fort Worth. A show whose lead puts it in other cities and
+# never in Tarrant County is those cities' calendar.
+_TARRANT_SIDE = ("fort worth", "tarrant", "arlington", "grand prairie", "mansfield", "burleson", "keller", "hurst", "euless",
+                 "bedford", "haltom city", "north richland hills", "richland hills", "watauga", "saginaw", "lake worth",
+                 "white settlement", "benbrook", "crowley", "kennedale", "forest hill", "everman", "azle", "southlake", "grapevine",
+                 "colleyville", "weatherford", "cleburne", "roanoke", "trophy club", "haslet", "aledo", "willow park", "granbury",
+                 "springtown", "westlake", "stockyards", "dickies arena", "will rogers", "texas motor speedway", "at&t stadium",
+                 "globe life", "choctaw stadium")
+_ELSEWHERE_CITIES = tuple(dict.fromkeys(c for c in _INCIDENT_CITIES + OTHER_METROS if c not in _TARRANT_SIDE))
+_IN_ELSEWHERE_RE = re.compile(r"\bin (?:downtown |north |south |east |west )?(?:"
+                              + "|".join(re.escape(c) for c in sorted(_ELSEWHERE_CITIES, key=len, reverse=True)) + r")\b")
+
+
+def event_held_elsewhere(title: str, summary: str = "") -> bool:
+    """The headline and lead set the show in other cities and never in Tarrant County."""
+    text = _plain(f"{title or ''} {(summary or '')[:700]}")
+    if any(re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", text) for p in _TARRANT_SIDE):
+        return False
+    return bool(_IN_ELSEWHERE_RE.search(text))
+
+
 # Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who killed
 # a 15-year-old boy") came two days after "Arlington police investigating fatal apartment complex shooting" went out: a story
 # that says the search goes on is about an earlier incident, however long ago, and adds nothing until there is an arrest
@@ -2400,6 +2422,11 @@ _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giv
                                r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution))\b", re.I)
 
 
+_SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:show|event|card)s?|lucha libre|wrestlemania|"
+                      r"survivor series|royal rumble|summerslam|smackdown|monday night raw|aew dynamite|monster jam|monster trucks?|"
+                      r"globetrotters)\b", re.I)
+
+
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
@@ -2417,6 +2444,9 @@ def infer_category(story: Story) -> str:
         return "community"                  # Dec 3, render 473: "Tarrant Area Food Bank to partner with Texas Rangers Baseball
                                             # Foundation & American Airlines to host holiday food distribution at Globe Life Field"
                                             # was filed as sports for the team and its ballpark: a food giveaway is the community's
+    if _SHOW_RE.search(story.title or "") and not _GAME_RESULT_RE.search(story.title or ""):
+        return "events"                     # Dec 3, render 480: "TJPW is bringing Japanese women's pro wrestling action back to
+                                            # North Texas" went to a sports text card: a wrestling show is a show, with a picture
     if _GAME_RESULT_RE.search(story.title or ""):
         return "sports"                     # a final score is a game, whichever sport the keywords miss
     if meeting_notice(story.title) and story.category_hint != "sports":
@@ -2830,6 +2860,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] in ("texas", "dfw") and other_metro_event(story.title):
                 dropped.append((story, "another metro's rodeo, festival or lineup"))
+                continue
+            if tier[0] in ("texas", "dfw") and cat == "events" and event_held_elsewhere(story.title, story.summary or ""):
+                dropped.append((story, "another city's show"))                  # TJPW in Houston and Forney
                 continue
             if tier[0] in ("texas", "dfw") and other_metro_roundup(story.title):
                 dropped.append((story, "another city's weekend roundup"))      # "Austin weekend: theater, Bastrop B-day" is KXAN's calendar

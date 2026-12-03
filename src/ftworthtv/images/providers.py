@@ -671,6 +671,35 @@ def other_sport_photo(titled: str, story_text: str) -> bool:
     return bool(re.search(r"\bwhite house\b", t)) and "white house" not in s
 
 
+# Dec 3, render 480: "Wikimania 2026 Celebration by Wiki Advocates Philippines" illustrated the Fort Worth Business Press's
+# healthcare honorees: a file its title sets in another country belongs to that country's story. Words that are also common
+# English words or names (Turkey, Chad, Jordan, China, Guinea, Georgia) stay out.
+_COUNTRIES = ("afghanistan", "albania", "algeria", "angola", "argentina", "armenia", "australia", "austria", "azerbaijan",
+              "bahamas", "bahrain", "bangladesh", "barbados", "belarus", "belgium", "belize", "bolivia", "bosnia", "botswana",
+              "brazil", "bulgaria", "burkina faso", "burundi", "cambodia", "cameroon", "chile", "colombia", "costa rica",
+              "croatia", "cyprus", "czech republic", "czechia", "denmark", "dominican republic", "ecuador", "egypt",
+              "el salvador", "england", "eritrea", "estonia", "ethiopia", "fiji", "finland", "france", "gabon", "gambia",
+              "germany", "ghana", "greece", "guatemala", "haiti", "honduras", "hungary", "iceland", "india", "indonesia",
+              "iran", "iraq", "ireland", "israel", "italy", "ivory coast", "jamaica", "japan", "kazakhstan", "kenya", "korea",
+              "kosovo", "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "liberia", "libya", "lithuania", "luxembourg",
+              "madagascar", "malawi", "malaysia", "maldives", "malta", "mauritania", "mauritius", "moldova", "mongolia",
+              "montenegro", "morocco", "mozambique", "myanmar", "namibia", "nepal", "netherlands", "new zealand", "nicaragua",
+              "nigeria", "norway", "oman", "pakistan", "palestine", "panama", "paraguay", "peru", "philippines", "poland",
+              "portugal", "qatar", "romania", "russia", "rwanda", "saudi arabia", "scotland", "senegal", "serbia",
+              "sierra leone", "singapore", "slovakia", "slovenia", "somalia", "south africa", "spain", "sri lanka", "sudan",
+              "sweden", "switzerland", "syria", "taiwan", "tajikistan", "tanzania", "thailand", "tunisia", "turkmenistan",
+              "uganda", "ukraine", "united arab emirates", "united kingdom", "uruguay", "uzbekistan", "venezuela", "vietnam",
+              "wales", "yemen", "zambia", "zimbabwe")
+_COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES, key=len, reverse=True)) + r")(?![a-z])")
+
+
+def foreign_place_photo(titled: str, story_text: str) -> bool:
+    """A web file whose name or title sets it in a country the story never names."""
+    low = re.sub(r"[_\s]+", " ", (titled or "").lower())
+    story = (story_text or "").lower()
+    return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))
+
+
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
                story_text: str = "", headline: str = "") -> PhotoCandidate | None:
@@ -714,6 +743,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # the injured teammate is not the new signing
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
+            if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):
+                continue                  # Wiki Advocates Philippines are not Fort Worth's healthcare honorees
             if avoid and (any(w in titled for w in avoid) or " - " in titled):   # "Artist - Venue, 2022.jpg" is a performance photo
                 continue
             plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", titled).strip() + " "    # "Ty_Myers_2025.jpg" -> " ty myers 2025 jpg "

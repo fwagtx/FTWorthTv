@@ -676,6 +676,33 @@ _PROMO_SENTENCE_RE = re.compile(r"\b(?:presented by|sponsored by|brought to you 
                                 r"unforgettable|don't miss|don’t miss|once-in-a-lifetime|world-class experience)\b", re.I)
 
 
+# Dec 3, render 480: the Fort Worth Business Press's "... a shared commitment to improving healthcare, expanding access, supporting
+# families and strengthening the well-being of the greater Fort Worth community." was cut to "... improving healthcare, expanding
+# access." A gerund that follows a gerund item and is followed by more of them ("and strengthening") is the list going on, not
+# a trailing phrase: the cut would end the sentence in the middle of the list
+_ING_NOUNS = {"building", "buildings", "morning", "evening", "meeting", "funding", "housing", "parking", "wedding", "clothing",
+              "training", "spring", "thing", "things", "king", "ring", "wing", "something", "nothing", "everything", "anything",
+              "ceiling", "offering", "opening", "hearing", "filing", "ruling", "listing", "setting", "painting", "drawing",
+              "earnings", "during", "including", "according", "lightning", "string", "swing", "sibling", "siblings", "landing",
+              "shooting", "spending", "lending", "rating", "ratings", "standing", "standings", "booking", "outing", "evening"}
+_GERUND_RE = re.compile(r"\b([a-z]{3,}ing)\b")
+
+
+def _series_item(head: str, rest: str) -> bool:
+    tail = head.split(",")[-1].split()[-4:]
+    if not any(_GERUND_RE.fullmatch(w.lower().strip(".,;:")) and w.lower().strip(".,;:") not in _ING_NOUNS for w in tail):
+        return False
+    return any(g not in _ING_NOUNS for g in re.findall(r"(?:,|\band|\bor)\s+([a-z]{3,}ing)\b", rest))
+
+
+# Dec 3, render 480: WFAA's dek "\"The Big Kaiju\" Shoko Nakajima spoke with about TJPW's third tour of Texas ..." lost the
+# station's name in the feed: a sentence whose "spoke with" or "talked to" has no one after it reads as a typo of ours
+_MISSING_OBJECT_RE = re.compile(r"\b(?:spoke|speaks|speaking|talked|talks|talking|chatted|chats|chatting|sat down|sits down|"
+                                r"caught up|catches up|visited)\s+(?:with|to)\s+(?:about|ahead of|before|after|during|on|for)\b"
+                                r"(?!\s+(?:\d|(?:a (?:dozen|hundred|thousand|half)|one|two|three|four|five|six|seven|eight|nine|ten|"
+                                r"twenty|thirty|forty|fifty|sixty|hundreds|thousands|dozens|half)\b))", re.I)
+
+
 def trim_trailing_phrase(sentence: str, limit: int) -> str:
     """A sentence over the length limit keeps its main clause when the rest is a trailing phrase. Nov 23, CBS Texas: "The
     Dallas Cowboys and The Salvation Army will mark a major milestone ... at AT&T Stadium on Monday, kicking off Thanksgiving
@@ -691,6 +718,8 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
         if len(head) > limit:
             break
         rest = re.split(r"[;:]", sentence[m.end():], maxsplit=1)[0]
+        if m.group(0).rstrip().endswith("ing") and _series_item(head, rest):
+            continue                                # "to improving healthcare, expanding access, supporting families and ...": a list's item
         verb = _FINITE_VERB_RE.search(rest) if m.group(0).rstrip().endswith("ing") else None
         if verb and not re.search(r"\b(?:what|that|which|who|whom|whose|where|when|if|as)\b", rest[:verb.start()]):
             continue                                # ", avoiding the busiest routes may be inevitable": a gerund subject
@@ -790,6 +819,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # Dec 3, render 477: CultureMap's "Below are the best ways to spend your free time this weekend." pointed to a list the
     # post does not carry: a sentence that points below, above or to the outlet's calendar or gallery is the page's, not ours
     parts = [p for p in parts if not _POINTER_RE.search(p)]
+    parts = [p for p in parts if not _MISSING_OBJECT_RE.search(p)]   # "Shoko Nakajima spoke with about TJPW's third tour"
     parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"
                                               r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
     parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]
