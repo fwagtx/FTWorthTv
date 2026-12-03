@@ -456,11 +456,6 @@
       "reason": "daily cap for sports reached",
       "title": "Texas Christian University hires new head football coach"
     },
-    "d4f5e75103966738": {
-      "at": "2026-12-01T21:15:28.322003+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Plano police searching for missing 14-year-old girl with medical condition"
-    },
     "e9803667655f60e7": {
       "at": "2026-12-01T21:44:20.075099+00:00",
       "reason": "daily cap for sports reached",
@@ -5127,6 +5122,11 @@
       "reason": "WFAA's Texas A&M interim AD: the same news skipped yesterday from ESPN, with Kyle Field standing in for a job change again ('Dr.' hid it); r",
       "title": "Texas A&M names Dr. John Thornton as Interim Athletic Director"
     },
+    "efacceb308541706": {
+      "at": "2026-12-03T21:17:27.394109+00:00",
+      "reason": "a beauty YouTuber's meet-and-greet at an H-E-B in Kyle (Hays County): another region's local event; the photo was a stranger holding a YouTu",
+      "title": "'OG' beauty YouTuber to be in Kyle for a meet-and-greet this Saturday"
+    },
     "f0b6727d6150d591": {
       "at": "2026-11-21T18:26:45.160854+00:00",
       "reason": "a resident's first-person Where I Live essay is a column, not news to caption"
@@ -5217,7 +5217,7 @@
       "title": "North Texas foster care under the microscope as lawmakers review DFPS ahead of legislative session"
     },
     "40a3ab68f8d0bf8b": {
-      "at": "2026-12-03T18:47:20.632993+00:00",
+      "at": "2026-12-03T21:17:27.395901+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?"
     },
@@ -5235,6 +5235,11 @@
       "at": "2026-12-03T15:15:24.687341+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
+    },
+    "789df0be43f557b4": {
+      "at": "2026-12-03T21:17:27.395892+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Arlington assistant fire chief set to take Frisco Fire Department’s top job"
     },
     "92917e38992decf7": {
       "at": "2026-12-03T20:16:41.260967+00:00",
@@ -5262,7 +5267,7 @@
       "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
     "bfba91bb4b8c6047": {
-      "at": "2026-12-03T18:47:20.632984+00:00",
+      "at": "2026-12-03T21:17:27.395898+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas A&M opens moonscape to test future moon missions"
     },
