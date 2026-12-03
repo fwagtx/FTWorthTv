@@ -14,7 +14,8 @@
     "2026-11-29": 20,
     "2026-11-30": 20,
     "2026-12-01": 20,
-    "2026-12-02": 11
+    "2026-12-02": 11,
+    "2026-12-03": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -157,6 +158,10 @@
       "other": 1,
       "sports": 6,
       "weather": 1
+    },
+    "2026-12-03": {
+      "crime": 1,
+      "other": 1
     }
   },
   "daily_by_kind": {
@@ -238,6 +243,10 @@
     "2026-12-02": {
       "rss": 9,
       "video": 2
+    },
+    "2026-12-03": {
+      "rss": 1,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -312,6 +321,9 @@
       "dfw": 4,
       "local": 6,
       "texas": 1
+    },
+    "2026-12-03": {
+      "local": 2
     }
   },
   "deferred": {
@@ -330,35 +342,10 @@
       "reason": "daily cap for crime reached",
       "title": "Murder at a North Texas assisted living facility, good vibrations and a heavy heart"
     },
-    "0b88bbb51bd156d6": {
-      "at": "2026-11-30T20:15:25.654241+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers: AP source"
-    },
     "0ce179865026ad4f": {
       "at": "2026-12-02T02:15:52.153759+00:00",
       "reason": "daily cap for sports reached",
       "title": "New downtown arena planned for Dallas Mavericks under new deal with City of Dallas"
-    },
-    "108a18494ff379a2": {
-      "at": "2026-12-01T02:45:49.526438+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "AFFIDAVIT: Fort Worth narcotics officer charged with fentanyl possession after overdose"
-    },
-    "120a12e5f904bc0a": {
-      "at": "2026-11-30T18:45:01.375243+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas murder suspect detained by witnesses after fatal shooting on North Ervay Street"
-    },
-    "1515cd216f2d4389": {
-      "at": "2026-11-30T20:15:25.654248+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "What we missed about Bo Nix, Michael Penix Jr., plus what it means for QB class of 2027 NFL Draft"
-    },
-    "1574172ce6814945": {
-      "at": "2026-12-01T04:43:17.213088+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas County sheriff signs ICE agreement ahead of state deadline"
     },
     "18c693e33f1a24f8": {
       "at": "2026-12-02T16:16:01.600545+00:00",
@@ -375,65 +362,20 @@
       "reason": "daily cap for sports reached",
       "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
     },
-    "269b28b38fc09f05": {
-      "at": "2026-11-30T21:13:59.795413+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Hall Tabbed Big 12 Freshman of the Week"
-    },
     "2bc788e148f98d54": {
       "at": "2026-12-01T20:14:23.936196+00:00",
       "reason": "daily cap for crime reached",
       "title": "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with \"Howdy, y'all\""
-    },
-    "2c0ca4e78cb0f78f": {
-      "at": "2026-12-01T01:13:56.292515+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Sources: Texas A&M targeting ex-FSU coach Norvell to be new OC"
-    },
-    "3483ce317badb926": {
-      "at": "2026-12-01T00:45:00.550143+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Deported sex offender sentenced to 35 months after sneaking onto high school campus in North Texas"
     },
     "3cf16cef202a9a4d": {
       "at": "2026-12-02T15:15:11.560606+00:00",
       "reason": "daily cap for community reached",
       "title": "Will lawmakers fix Texas' foster care system? Panel set to recommend changes to privatized care"
     },
-    "422b065f5486de98": {
-      "at": "2026-11-30T20:15:25.654246+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Harding Named to Big 12 Starting Five"
-    },
-    "431492e47669f2d2": {
-      "at": "2026-11-30T23:44:19.896441+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "TCU turns to New Mexico's Jason Eck to revive Horned Frogs football"
-    },
     "45a8882bdbfa635f": {
       "at": "2026-12-01T16:46:24.345060+00:00",
       "reason": "daily cap for crime reached",
       "title": "Two Dallas police officers on leave after misdemeanor indictments"
-    },
-    "476f663115f38cac": {
-      "at": "2026-11-30T19:15:23.853901+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas man charged with murder of 92-year-old relative at assisted living facility"
-    },
-    "5222bc415c088453": {
-      "at": "2026-11-30T23:16:03.805119+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Dallas student's death spurs new Texas age verification law for buying alcohol"
-    },
-    "54732b9815084f08": {
-      "at": "2026-11-30T20:15:25.654244+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Dallas Mavericks take on Boston Celtics, aiming for 6th straight victory"
-    },
-    "588ccdbda14a877b": {
-      "at": "2026-11-30T17:45:14.648918+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas gas station worker assaulted on Thanksgiving night; suspect charged with aggravated assault"
     },
     "6840542cfadd6ea0": {
       "at": "2026-12-02T03:12:26.595773+00:00",
@@ -444,11 +386,6 @@
       "at": "2026-12-02T02:15:52.153769+00:00",
       "reason": "daily cap for sports reached",
       "title": "Cowboy Shota strides into Texas, lets Rangers fans know 'there's a new sheriff in town'"
-    },
-    "7310545fba7a2f59": {
-      "at": "2026-12-01T03:43:22.100339+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Haloti Ngata dies at 42: Former Ravens star DT won Super Bowl XLVII with Baltimore"
     },
     "82ed15669303d3ba": {
       "at": "2026-12-02T15:15:11.560600+00:00",
@@ -470,50 +407,15 @@
       "reason": "daily cap for sports reached",
       "title": "2031 Women’s World Cup matches could be played in Dallas"
     },
-    "97f8277223171cf5": {
-      "at": "2026-11-30T21:44:20.974118+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Final Four previews, rivalry games, more to watch this December"
-    },
-    "981c655dd4f75ac7": {
-      "at": "2026-11-30T23:16:03.805095+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone"
-    },
-    "987557eb8f714f4a": {
-      "at": "2026-12-01T03:43:22.100317+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Latest Rangers injuries & transactions"
-    },
-    "9b30327af4256b95": {
-      "at": "2026-12-01T03:43:22.100331+00:00",
-      "reason": "daily cap for community reached",
-      "title": "DFW National Cemetery short thousands of Christmas wreaths for veteran's graves"
-    },
     "9b7419748e9278a1": {
       "at": "2026-12-02T15:15:11.560576+00:00",
       "reason": "daily cap for community reached",
       "title": "Legislative and Intergovernmental Affairs Committee | December 1, 2026"
     },
-    "a205cf6fea9d6805": {
-      "at": "2026-11-30T19:45:56.225470+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas man accused of killing elderly relative at assisted living center, police say"
-    },
-    "a32ba39f1b57aa54": {
-      "at": "2026-12-01T04:13:53.773757+00:00",
-      "reason": "daily cap for community reached",
-      "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
-    },
     "a983424e4c942201": {
       "at": "2026-12-01T21:44:20.075103+00:00",
       "reason": "daily cap for sports reached",
       "title": "Christmas To-Go Meals from Texas Rangers Golf Club"
-    },
-    "aa90d9ebefac31ec": {
-      "at": "2026-12-01T01:46:11.022075+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Thanksgiving party shooting leaves father of 3 dead; man charged with murder"
     },
     "b7805c7ea561b2ed": {
       "at": "2026-12-02T03:12:26.595770+00:00",
@@ -550,26 +452,6 @@
       "reason": "daily cap for crime reached",
       "title": "Cartel boss 'El Doctor,' 9 others arrested in Mazatlán as Sheinbaum pushes back on extradition pressure"
     },
-    "db6c4b49c9f46509": {
-      "at": "2026-12-01T00:45:00.550142+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "2 Dallas police officers indicted by grand juries, department says"
-    },
-    "df090b20a74446ba": {
-      "at": "2026-12-01T00:45:00.550132+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas County Sheriff signs controversial agreement with ICE"
-    },
-    "e0c779848cb3fc3f": {
-      "at": "2026-11-30T21:44:20.974101+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Sources: Cardinals reach 4-year, $55M extension with '26 RBI leader Burleson"
-    },
-    "e4eccb6dd0b1dc74": {
-      "at": "2026-12-01T04:13:53.773741+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Mavericks' five-game winning streak ends with loss to Celtics"
-    },
     "e9803667655f60e7": {
       "at": "2026-12-01T21:44:20.075099+00:00",
       "reason": "daily cap for sports reached",
@@ -587,7 +469,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-02T12:59:00-06:00",
+  "last_post_at": "2026-12-03T06:46:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -797,6 +679,19 @@
       "source": "Fort Worth Report",
       "title": "When is winter break for Fort Worth-area students? Here are the dates",
       "url": "https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/"
+    },
+    "0fc4433d764e35c1": {
+      "at": "2026-12-03T06:21:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "452458544",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4449319254878801723",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Police Department",
+      "title": "WANTED: Kevin Hogan",
+      "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
     },
     "108a18494ff379a2": {
       "at": "2026-12-01T14:09:00-06:00",
@@ -1081,6 +976,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone",
       "url": "https://www.fox4news.com/news/dallas-man-arrested-felony-online-solicitation-charge-after-prosper-police-track-vehicle-drone"
+    },
+    "2e00a988176c8a82": {
+      "at": "2026-12-03T06:46:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452458681",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5988548820804484975",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Beware: Scamming of seniors on the rise in Fort Worth, nationwide",
+      "url": "https://fortworthreport.org/2026/12/02/beware-scamming-of-seniors-on-the-rise-in-fort-worth-nationwide/"
     },
     "2e82551a8239a528": {
       "at": "2026-11-22T11:20:00-06:00",
@@ -5001,23 +4909,8 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 247,
+  "total_posts": 249,
   "tried": {
-    "00f21a168bfeeeae": {
-      "at": "2026-12-01T22:15:14.642592+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "NET Force takes on rundown property in east Fort Worth neighborhood"
-    },
-    "0e9af6c7958394df": {
-      "at": "2026-12-01T23:13:45.596485+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "FWACC hopes to find homes for 50 dogs during Adopt Joy event"
-    },
-    "13ab6ae61e58d953": {
-      "at": "2026-12-01T18:14:55.118481+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Daisy Brand moving headquarters from Dallas to Plano in $9.75 million project, state filing shows"
-    },
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5027,11 +4920,6 @@
       "at": "2026-12-02T16:16:01.601331+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Spotify Wrapped 2026 tells you how musically promiscuous you are"
-    },
-    "17dc23378b5622df": {
-      "at": "2026-12-01T19:14:57.900862+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Flying out of DFW could get more expensive. Here's what travelers should know about 2027 trends"
     },
     "199d6750f30ae170": {
       "at": "2026-12-02T15:15:11.561458+00:00",
@@ -5043,20 +4931,10 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "New Texas laws taking effect in 2027"
     },
-    "21e5fae12e765ff3": {
-      "at": "2026-12-01T20:14:23.937114+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
-    },
     "491c8604e0d22766": {
       "at": "2026-12-02T15:15:11.561442+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "James L. West hosts dementia-friendly ‘Sounds of the Season’ concert"
-    },
-    "4b89ed2a868bf47e": {
-      "at": "2026-12-01T18:14:55.118479+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Monthly Welcomes Back Hannah Smothers as New Culture Writer"
     },
     "50b40c48e287ead7": {
       "at": "2026-12-02T15:45:33.287435+00:00",
@@ -5068,85 +4946,35 @@
       "reason": "no picture of the subject that we may use",
       "title": "‘Ballard’ Sets Season 2 Release Date, Drops First-Look Photos (EXCLUSIVE)"
     },
-    "6190f400e15b6059": {
-      "at": "2026-12-01T17:44:42.290243+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Hays CISD takes precautions as new synthetic opioid circulates in Texas"
-    },
     "6207a1a817e78763": {
       "at": "2026-12-02T15:45:33.287447+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "After three terms, Fort Worth Mayor Mattie Parker weighs her next political chapter"
-    },
-    "757538f9f627aaab": {
-      "at": "2026-12-02T00:16:11.384557+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Robotic units to assess sidewalks, trails for ADA compliance"
     },
     "8424862a130d0374": {
       "at": "2026-12-02T16:46:21.553861+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities"
     },
-    "8a7645207272e2df": {
-      "at": "2026-12-01T20:14:23.937118+00:00",
+    "92b0030207eed41b": {
+      "at": "2026-12-03T12:16:59.156597+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "A Texas landmark was named one of the world's top travel destinations for 2027"
-    },
-    "8f29932996414ddb": {
-      "at": "2026-12-01T23:13:45.596502+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Governor-Elect Hinojosa to join in countdown for Sundance Square Christmas tree lighting"
+      "title": "Fort Worth Mayor Mattie Parker won't run for reelection"
     },
     "97808f2c05a94fdd": {
       "at": "2026-12-02T16:16:01.601333+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth to deploy robots to improve city's ADA compliance"
     },
-    "9ec856575810e531": {
-      "at": "2026-12-02T00:16:11.384567+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Data center regulation possible by early 2027? Fort Worth council to discuss"
-    },
     "a32ba39f1b57aa54": {
       "at": "2026-12-02T13:19:02.336592+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
     },
-    "a47807516850bdf1": {
-      "at": "2026-12-01T19:45:53.496330+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Over 300 North Texas workers receive layoff notices from 3 companies"
-    },
-    "aa401b65e4e5221b": {
-      "at": "2026-12-01T22:15:14.642610+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Love shouldn’t hurt: Help stop family violence"
-    },
-    "ac87df799861fdf2": {
-      "at": "2026-12-01T23:13:45.596499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Nonprofit gives Fort Worth college students resources, support needed for studies abroad"
-    },
     "aee96892d9e1001c": {
       "at": "2026-12-02T16:46:21.553867+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Chamber Welcomes Christie Goodman as Vice President of Government Affairs"
-    },
-    "af8322144927fa5f": {
-      "at": "2026-12-01T18:14:55.118484+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Deadline pushed; 5,000 wreaths still needed to honor veterans buried in DFW"
-    },
-    "b01b5b78e2d557cd": {
-      "at": "2026-12-01T20:14:23.937121+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Rethinking Drug Delivery: How Nspire Medical Technologies Is Simplifying Self-Injection"
-    },
-    "b289890ea2cb4b3c": {
-      "at": "2026-12-01T20:45:10.755012+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "ESPN Execs Stiff-Arm Questions About Joe Buck And Troy Aikman At Disney Super Bowl Briefing"
     },
     "c47d7e4a7c2f4674": {
       "at": "2026-12-02T15:45:33.287458+00:00",
@@ -5158,60 +4986,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
     },
-    "cb9cb9dd5b7f1000": {
-      "at": "2026-12-01T18:44:34.011990+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Rocket Ships, Military Might, and Drug Runners Converge at Starbase, Texas"
-    },
-    "cc7b9baeadba76a0": {
-      "at": "2026-12-01T20:14:23.937103+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Garland community brings Christmas magic to couple during hospice care"
-    },
     "d09fa6dd51cd98a4": {
       "at": "2026-12-02T15:45:33.287461+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New Democratic controlled Texas State Education Board brings potential changes to local education landscape"
     },
-    "d0d5fd216d383dc4": {
-      "at": "2026-12-01T19:45:53.496334+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Study: Data centers will generate $5.1B annually for Texas by 2028 but keep billions more in tax breaks"
-    },
-    "d6a4aa38fa03518b": {
-      "at": "2026-12-01T20:45:10.754981+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Allison McNamara named general manager of Fort Worth Convention Center"
-    },
-    "dce1ba64f94ab28d": {
-      "at": "2026-12-01T18:44:34.011993+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "2 dead, 2 injured in deadly Fort Worth accident, police say"
-    },
-    "e497bdb6e63a7fbc": {
-      "at": "2026-12-01T20:14:23.937124+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "NBC 5 and Telemundo 39 are Fighting Hunger with Kroger this holiday season"
-    },
     "e76add4b4447dc34": {
       "at": "2026-12-02T16:16:01.601329+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Spotify Wrapped 2026 Has Arrived: Here’s How to Find Yours"
-    },
-    "f46cb452620cd27c": {
-      "at": "2026-12-01T16:46:24.346163+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "LIVE: Rangers discuss new additions to squad"
-    },
-    "f74b41e230105e89": {
-      "at": "2026-12-01T22:15:14.642606+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth theater veterans launch new company with 2027 debut"
-    },
-    "fcb37e9abdc238c1": {
-      "at": "2026-12-01T21:15:28.323338+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Here’s the new spending FWISD managers approved in November"
     }
   },
   "used_photos": [
@@ -5257,7 +5040,8 @@
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-toyota-stadium-photo-jpg",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "lib-downtown-fort-worth-in-2015-jpg"
   ],
   "version": 1
 }
