@@ -4053,6 +4053,11 @@
       "reason": "Billboard's 'Avengers: Doomsday' MF DOOM easter-egg speculation ('some fans believe'): a national fan feature, not Fort Worth news (rule wid",
       "title": "‘Avengers: Doomsday’ Appears to Have an MF DOOM Easter Egg"
     },
+    "3c44c7d00c7b7508": {
+      "at": "2026-12-03T14:46:33.534852+00:00",
+      "reason": "the same news as the Dec 2 post (CBS Sports: Jones says Schottenheimer will finish the season, no 2027 guarantee); ESPN's lead dates Jones's",
+      "title": "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond"
+    },
     "3d1f98e2f4a22827": {
       "at": "2026-11-23T23:22:06.681940+00:00",
       "reason": "IGN's GTA 6 train piece: one outlet's fan-reaction story about a watchlist subject, not a national moment, with a stock PS5-controller photo"
@@ -4748,6 +4753,11 @@
       "reason": "Fort Worth Weekly's 'Ate Days of Thanksgiving Leftovers': a salsa brand's leftovers recipes that read like its ad; rule added",
       "title": "Ate Days of Thanksgiving Leftovers"
     },
+    "bf49b4344b9dfcc8": {
+      "at": "2026-12-03T14:46:33.534877+00:00",
+      "reason": "WFAA's article on the youth-program story whose WFAA video is already scheduled at 10:06; its photo is a police-lights street scene for a co",
+      "title": "North Texas mother shares how an officer's mentorship program helps troubled teens turn their lives around"
+    },
     "bf577588bb5e8c52": {
       "at": "2026-11-26T15:44:10.661580+00:00",
       "reason": "a store's promotion under its own slogan (H-E-B holiday savings and coupons, a San Antonio station's piece): reads like an ad",
@@ -4791,6 +4801,11 @@
       "at": "2026-11-28T12:44:54.408004+00:00",
       "reason": "a fan-reaction feature (Cowboys superfans' frustration) with a feature writer's rhetoric, not news",
       "title": "'It's just pitiful. It's ridiculous.' | Dallas Cowboys superfans share their frustration and angst"
+    },
+    "c708ff501d104fa7": {
+      "at": "2026-12-03T14:46:33.534873+00:00",
+      "reason": "Netflix House Las Vegas again (Las Vegas is in the summary and the URL): not Fort Worth news, and the photo is a stock TV remote",
+      "title": "Netflix Is Recreating Willy Wonka’s Chocolate Factory for Its Latest Experiential Push"
     },
     "c832f03c76bc50fc": {
       "at": "2026-11-24T13:24:16.478705+00:00",
@@ -5141,6 +5156,11 @@
       "at": "2026-12-02T16:16:01.601329+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Spotify Wrapped 2026 Has Arrived: Here’s How to Find Yours"
+    },
+    "eff721868bbc4b6c": {
+      "at": "2026-12-03T14:46:33.537595+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Fort Worth's $90M flood control plan includes new recreational green space"
     }
   },
   "used_photos": [
