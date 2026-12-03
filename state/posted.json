@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 9
+    "2026-12-03": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -164,7 +164,7 @@
       "crime": 1,
       "other": 2,
       "politics": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 2
     }
   },
@@ -250,7 +250,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 2,
       "wanted": 1
     }
@@ -329,7 +329,7 @@
       "texas": 1
     },
     "2026-12-03": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 7
     }
   },
@@ -476,7 +476,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T10:06:00-06:00",
+  "last_post_at": "2026-12-03T10:31:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2639,6 +2639,19 @@
       "title": "One last love letter: San Antonio Zoo mourns Fiona, Timothy the hippo’s longtime sweetheart",
       "url": "https://www.kens5.com/article/news/local/one-last-love-letter-san-antonio-zoo-mourns-fiona-timothy-hippo-longtime-sweetheart-cincinnati-remembrance-hippos-birthday-mariachi-conservation/273-fe8f5028-bb95-4bab-a53d-670aeb3d8740"
     },
+    "b47db0ed7ae4bc84": {
+      "at": "2026-12-03T10:31:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452621257",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2995090972484743411",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Franz Wagner scores 26 points for Magic in comeback win against Mavericks",
+      "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/franz-wagner-scores-26-points-for-magic-in-comeback-win-against-mavericks/4113680/"
+    },
     "b4fbefb42e1e5f27": {
       "at": "2026-12-01T15:19:00-06:00",
       "category": "breaking",
@@ -4235,6 +4248,11 @@
       "at": "2026-11-22T15:49:39.045409+00:00",
       "reason": "the same game as 'Arch Manning steps up as Longhorns blow out Arkansas', posted Nov 21 at 7:35 pm (rule added)"
     },
+    "6163cedbdce19118": {
+      "at": "2026-12-03T14:17:12.064155+00:00",
+      "reason": "not Fort Worth news: Netflix opening a venue in Las Vegas, passed as a national moment on 'netflix'; its picture was a stock TV remote",
+      "title": "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka’s Chocolate Factory Tour"
+    },
     "62b35e4c98327c6a": {
       "at": "2026-12-01T20:45:10.751701+00:00",
       "reason": "photo: the convention center building (June 2016) standing in for a person named general manager; a job changing hands takes the person's pi",
@@ -4685,6 +4703,11 @@
       "reason": "another metro's crime: a DPS trooper's pursuit in downtown San Antonio is San Antonio news, not statewide",
       "title": "Suspect arrested after alleged shooting, pursuit involving DPS trooper in downtown San Antonio"
     },
+    "b63b3aa2d0febebc": {
+      "at": "2026-12-03T14:17:12.064170+00:00",
+      "reason": "a weekend roundup whose 19 picks did not come with the feed: the caption named none of them and pointed 'below' to a list the post does not ",
+      "title": "These are the 19 best things to do in Fort Worth this weekend"
+    },
     "ba06f9326f6b48f2": {
       "at": "2026-11-30T14:23:35.979520+00:00",
       "reason": "IGN's GTA 6 soundtrack topping the Billboard 200: national gaming/chart news, not Fort Worth or regional news, eleven days after the launch ",
@@ -5017,7 +5040,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 256,
+  "total_posts": 257,
   "tried": {
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
@@ -5048,6 +5071,11 @@
       "at": "2026-12-02T15:45:33.287435+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Early voting has begun for runoff elections in cities and counties across Texas. Here’s what to know."
+    },
+    "573f2f02ddf16eda": {
+      "at": "2026-12-03T14:17:12.065771+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Jim “Doc” McCloughan to receive Great American Patriot Award"
     },
     "5cb1b1e2bbc19ba8": {
       "at": "2026-12-02T16:16:01.601326+00:00",
