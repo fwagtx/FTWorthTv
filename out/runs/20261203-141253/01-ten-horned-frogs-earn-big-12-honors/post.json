@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-141253/01-ten-horned-frogs-earn-big-12-honors/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-141253/01-ten-horned-frogs-earn-big-12-honors/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Ten Horned Frogs Earn Big 12 Honors",
+    "caption": "Ten members of the TCU football team have been honored by league coaches as All-Big 12 performers. Tight end Kari Ashley and defensive lineman Koron Hayward headline the group as first-team honorees.",
+    "first_comment": "Source: TCU Athletics https://gofrogs.com/news/2026/12/3/football-ten-horned-frogs-earn-big-12-honors\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8aee3b5a91b98ecf",
+    "source": "TCU Athletics",
+    "source_kind": "rss",
+    "title": "Ten Horned Frogs Earn Big 12 Honors",
+    "summary": "FORT WORTH – Ten members of the TCU football team have been honored by league coaches as All-Big 12 performers. Tight end Kari Ashley and defensive lineman Koron Hayward headline the group as first-team honorees.",
+    "url": "https://gofrogs.com/news/2026/12/3/football-ten-horned-frogs-earn-big-12-honors",
+    "published": "2026-12-03T19:35:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/11/14/261114_GAME10_FirstHalf_TW-4567__Custom_.jpg",
+    "image_credit": "Photo: TCU Athletics",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.8785
+  }
+}

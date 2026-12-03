@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T20:37:53.669655+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-141253/02-youtube-s-415-million-oscars-deal-revealed-as-fi/post.jpg",
+    "credit": "Photo: Prince4corporate via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Annual-event-2025-mermaid-film-academy-kolkata.jpg",
+    "photo_id": "commons-178864557",
+    "subject": "entity:film academy"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-141253/02-youtube-s-415-million-oscars-deal-revealed-as-fi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "YouTube’s $415 Million Oscars Deal Revealed as Film Academy Discloses New Financials",
+    "caption": "The Film Academy retains brand sponsorship rights, while YouTube holds global ad sales rights as well as \"consultation and input rights over the entertainment value, production and format of the Show.\"",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/business/business-news/youtube-oscars-deal-revealed-film-academy-1236768855/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d1636ada6d893b4c",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "YouTube’s $415 Million Oscars Deal Revealed as Film Academy Discloses New Financials",
+    "summary": "The Film Academy retains brand sponsorship rights, while YouTube holds global ad sales rights as well as \"consultation and input rights over the entertainment value, production and format of the Show.\"",
+    "url": "https://www.hollywoodreporter.com/business/business-news/youtube-oscars-deal-revealed-film-academy-1236768855/",
+    "published": "2026-12-03T19:07:33+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "oscars"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.4299
+  }
+}
