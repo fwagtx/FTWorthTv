@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 15
+    "2026-12-03": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -165,7 +165,7 @@
       "crime": 2,
       "other": 2,
       "politics": 1,
-      "sports": 4,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -251,7 +251,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 2,
       "wanted": 1
     }
@@ -331,7 +331,7 @@
     },
     "2026-12-03": {
       "dfw": 5,
-      "local": 9,
+      "local": 10,
       "texas": 1
     }
   },
@@ -370,11 +370,6 @@
       "at": "2026-12-01T22:15:14.641680+00:00",
       "reason": "daily cap for sports reached",
       "title": "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?"
-    },
-    "2bc788e148f98d54": {
-      "at": "2026-12-01T20:14:23.936196+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Sheriff Shota: Left-hander Imanaga begins his Texas Rangers introduction with \"Howdy, y'all\""
     },
     "3cf16cef202a9a4d": {
       "at": "2026-12-02T15:15:11.560606+00:00",
@@ -483,7 +478,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T13:20:13-06:00",
+  "last_post_at": "2026-12-03T14:19:25-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2204,6 +2199,19 @@
       "source": "Texas Rangers (MLB.com)",
       "title": "OF Luke Raley heading to Rangers on 1-year deal (source)",
       "url": "https://www.mlb.com/rangers/news/luke-raley-rangers-contract"
+    },
+    "8aee3b5a91b98ecf": {
+      "at": "2026-12-03T14:19:25-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "453149026",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-934404184779436997",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Ten Horned Frogs Earn Big 12 Honors",
+      "url": "https://gofrogs.com/news/2026/12/3/football-ten-horned-frogs-earn-big-12-honors"
     },
     "8b4fd0691d844aec": {
       "at": "2026-11-20T10:14:00-06:00",
@@ -4970,6 +4978,11 @@
       "reason": "ESPN's Mike Macdonald feature ('inside ... love for game film'): a Seahawks coach's profile, not a national moment, with a CBP street view o",
       "title": "From a camcorder to a Super Bowl mantra, inside Mike Macdonald's love for game film"
     },
+    "d1636ada6d893b4c": {
+      "at": "2026-12-03T20:16:41.257693+00:00",
+      "reason": "photo is a dance recital at the Mermaid Film Academy in Kolkata, not the Film Academy behind the Oscars; the caption is a mid-article line t",
+      "title": "YouTube’s $415 Million Oscars Deal Revealed as Film Academy Discloses New Financials"
+    },
     "d2d3034b39c761e2": {
       "at": "2026-11-26T14:16:03.077109+00:00",
       "reason": "an evergreen history explainer (CBS Detroit's story of the 1934 Lions move), not news",
@@ -5186,7 +5199,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 262,
+  "total_posts": 263,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-03T19:21:13.790599+00:00",
@@ -5224,7 +5237,7 @@
       "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
     },
     "92917e38992decf7": {
-      "at": "2026-12-03T17:49:45.398406+00:00",
+      "at": "2026-12-03T20:16:41.260967+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Harmattan AI announces new 100,000-square-foot manufacturing facility coming to Austin"
     },
