@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T15:37:27.495903+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-091227/02-plano-weighs-future-stars-arena-as-exclusive-tal/post.jpg",
+    "credit": "Photo: Cass via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dallas_Stars_warmups.jpg",
+    "photo_id": "commons-148694890",
+    "subject": "entity:dallas stars"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-091227/02-plano-weighs-future-stars-arena-as-exclusive-tal/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas",
+    "caption": "The team’s letter of intent with Plano expired Monday, giving the Stars the option to shop around after an arena vote failed and the Mavs changed course. The Dallas Mavericks announced plans to build a new home in Downtown Dallas, coming in the 2030s.\n\nNow all eyes are on the Stars, who have shared the American Airlines Center with the Mavs since 2001. Both teams' leases previously ended in 2031.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/stars-central/plano-weighs-future-of-stars-arena-as-exclusive-talks-end-mavs-choose-downtown-dallas/4113689/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "8213e865e1cf50a1",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas",
+    "summary": "The team’s letter of intent with Plano expired Monday, giving the Stars the option to shop around after an arena vote failed and the Mavs changed course. The Dallas Mavericks announced plans to build a new home in Downtown Dallas, coming in the 2030s. Now all eyes are on the Stars, who have shared the American Airlines Center with the Mavs since 2001. Both teams' leases previously ended in 2031. The Mavericks have agreed to extend their lease for an additional season under their stadium agreement, since the new arena likely will not be ready before 2032. The Stars had joined the Mavericks over the summer in announcing their departure from American Airlines Center. After considering sites in Frisco, The Colony, Fort Worth, and Arlington, the NHL franchise signed a nonbinding letter of intent with Plano, but voters rejected the venue taxes to help pay for it. Dallas City Councilmember…",
+    "url": "https://www.nbcdfw.com/news/sports/stars-central/plano-weighs-future-of-stars-arena-as-exclusive-talks-end-mavs-choose-downtown-dallas/4113689/",
+    "published": "2026-12-03T06:45:45-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/08/poster-frame-52.png?fit=1920,1080&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.945
+  }
+}
