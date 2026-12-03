@@ -2543,3 +2543,41 @@ def test_render_486_rules(settings, tmp_path):
     state = State(settings.state_path)
     assert state.tried("heb1") and not state.skipped("heb1")
     assert state.skipped("col1") and not state.tried("col1")
+
+
+def test_render_487_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, same_store_news
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    # NBC 5's and FOX 4's headlines for one business's new store in one city are one piece of news
+    nbc = "H-E-B confirms expansion plans include North Arlington"
+    fox = "H-E-B to open its first store in Arlington"
+    assert same_store_news(fox, "", nbc) and same_store_news(nbc, "", fox)
+    assert same_store_news("Buc-ee's opening Fort Worth store next year", "", "Buc-ee's Plans New Location In Fort Worth")
+    assert same_store_news("Iconic toy retailer Toys 'R' Us opens only standalone store in Fort Worth", "",
+                           "Iconic toy retailer Toys 'R' Us opens holiday pop-up store in Fort Worth")
+    # another business, another city, a closing, or a "Center" that is only a venue: not the same news
+    assert not same_store_news("Kroger plans new store in Fort Worth", "", "Costco opens new store in Fort Worth")
+    assert not same_store_news("H-E-B to open store in Fort Worth near Alliance", "", fox)
+    assert not same_store_news("H-E-B closes Arlington store", "", fox)
+    assert not same_store_news("Ella Langley coming to the American Airlines Center in Dallas this spring", "",
+                               "Goldmark Cultural Center hosts free Winter Open Studios and Art Market in Dallas")
+    # end to end: FOX 4's story, back on retry after NBC 5's went out, is dropped; both in one render make one draft
+    def heb(sid, source, title, hours):
+        return Story(id=sid, source=source, source_kind="rss", title=title, url=f"https://example.com/{sid}",
+                     summary="H-E-B said Wednesday it will build a store in Arlington, its first in the city.",
+                     published=now - timedelta(hours=hours), category_hint="business", extra={"scope": "local"})
+    settings.max_posts = 3
+    report = run(settings, now=now, stories=[heb("nbc1", "NBC 5 DFW", nbc, 2), heb("fox1", "FOX 4 Dallas-Fort Worth", fox, 1)],
+                 publisher_name="dryrun")
+    assert len(report.drafts) == 1 and report.drafts[0].story.id in ("nbc1", "fox1")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    state.record(PostDraft(story=heb("nbc2", "NBC 5 DFW", nbc, 2), copy=PostCopy(category="business", headline="h", caption="c",
+                                                                                   first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=1), day)
+    kept, dropped = filter_stories([heb("fox2", "FOX 4 Dallas-Fort Worth", fox, 1)], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted")

@@ -1702,6 +1702,50 @@ def same_reelection_news(title: str, summary: str, posted_title: str) -> bool:
     return any(n in text for n in names) or bool(_office_keys(posted_title) & _office_keys(text))
 
 
+# Dec 3, render 487: NBC 5's "H-E-B confirms expansion plans include North Arlington" went out at 1:20 pm while FOX 4's "H-E-B
+# to open its first store in Arlington" waited to be tried again: one business's new store in one city is one piece of news,
+# however each outlet words it
+_STORE_NEWS_RE = re.compile(r"\b(?:to open|opens?|opening|will open|plans? (?:to open|a|an|its|new)|coming to|"
+                            r"expan(?:d|ds|ded|ding|sion|sions)|new (?:store|location|restaurant|shop|branch|plant|campus|"
+                            r"headquarters|hq)|first (?:store|location|restaurant|shop|branch))\b", re.I)
+_STORE_WORDS = {"store", "stores", "location", "locations", "expansion", "expansions", "plans", "plan", "new", "first", "open",
+                "opens", "opening", "grocery", "grocer", "restaurant", "coming", "confirms", "confirmed", "announces", "announced",
+                "will", "north", "south", "east", "west", "downtown", "include", "includes"}
+_BROAD_PLACES = {"texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "the metroplex", "u.s.", "america", "united states"}
+
+
+def _brand_tokens(title: str) -> set[str]:
+    """The capitalised words of a headline that are neither places nor headline verbs: the business it names ("h-e-b")."""
+    from .images.subject import HEADLINE_VERBS, PLACES, STOP, _is_place
+    text = title or ""
+    for place in sorted(PLACES, key=len, reverse=True):  # "Fort Worth", "North Richland Hills": a place, not a business
+        text = re.sub(r"(?<![\w])" + re.escape(place) + r"(?![\w])", " ", text, flags=re.I)
+    out = set()
+    for tok in re.findall(r"[A-Z][\w&'’.-]*", text):
+        low = re.sub(r"['’]s$", "", tok.lower().strip(".'’"))
+        if len(low) < 2 or low in STOP or low in HEADLINE_VERBS or low in _STORE_WORDS or _is_place(low):
+            continue
+        out.add(low)
+    return out
+
+
+def _title_places(title: str) -> set[str]:
+    from .images.subject import PLACES
+    low = f" {(title or '').lower()} "
+    return {p for p in PLACES if p not in _BROAD_PLACES and re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", low)}
+
+
+def same_store_news(title: str, summary: str, posted_title: str) -> bool:
+    """Two headlines about a business opening or expanding, naming the same business and the same city. The business is
+    the subject, named before the opening word ("H-E-B to open ..."), so a singer "coming to the American Airlines
+    Center" never matches a "Cultural Center" that hosts an open studio."""
+    m, n = _STORE_NEWS_RE.search(title or ""), _STORE_NEWS_RE.search(posted_title or "")
+    if not (m and n):
+        return False
+    return (bool(_brand_tokens(title[:m.start()]) & _brand_tokens(posted_title[:n.start()]))
+            and bool(_title_places(title) & _title_places(posted_title)))
+
+
 # Nov 27, render 309: WFAA's "Jerry Jones says he still believes in Brian Schottenheimer despite mounting meltdowns by Cowboys"
 # was drafted six hours after ESPN's "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'" went out: an owner's vote
 # of confidence in his coach is one piece of news, whoever reports it and however they word the backing
@@ -2755,7 +2799,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
                                        or same_personnel_news(x, story.summary or "", y)
-                                       or same_reelection_news(x, story.summary or "", y))
+                                       or same_reelection_news(x, story.summary or "", y)
+                                       or same_store_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
