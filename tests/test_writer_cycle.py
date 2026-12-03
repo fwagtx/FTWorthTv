@@ -2581,3 +2581,22 @@ def test_render_487_rules(settings, now):
                  PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=1), day)
     kept, dropped = filter_stories([heb("fox2", "FOX 4 Dallas-Fort Worth", fox, 1)], settings, state, now)
     assert not kept and dropped[0][1].startswith("same story already posted")
+
+
+def test_render_488_rules():
+    from ftworthtv.filters import _final_scores, same_game
+    # an arena deal is no game: the Mavericks' arena post must not hide a Mavericks result for two days
+    assert not same_game("Dallas Mavericks defeated after Orlando Magic comeback in 104-96 win",
+                         "Dallas advances $3.2 billion Mavericks arena deal downtown")
+    assert not same_game("Dallas Mavericks beat San Antonio Spurs 118-110 in NBA Cup quarterfinal",
+                         "New downtown arena planned for Dallas Mavericks under new deal with City of Dallas")
+    # a team's record leading a preview is no score, and "Texas Tech" is one team, not "Texas" and "Tech"
+    assert _final_scores("12-0 Utah, defending champ Texas Tech, go into Big 12 title set for CFP berths") == set()
+    assert _final_scores("No. 9 Texas Tech beats TCU 48-27 to clinch Big 12 title game spot") == {(48, 27)}
+    assert not same_game("TCU Defeated by No. 11 Texas Tech",
+                         "12-0 Utah, defending champ Texas Tech, go into Big 12 title set for CFP berths")
+    # the same game told twice still matches
+    assert same_game("Dallas Mavericks defeated after Orlando Magic comeback in 104-96 win",
+                     "Franz Wagner scores 26 points for Magic in comeback win against Mavericks")
+    assert same_game("No. 9 Texas Tech beats TCU 48-27 to clinch Big 12 title game spot", "TCU Defeated by No. 11 Texas Tech")
+    assert same_game("Arch Manning steps up as Longhorns blow out Arkansas", "No. 5 Texas avoids letdown, routs Arkansas 45-3")

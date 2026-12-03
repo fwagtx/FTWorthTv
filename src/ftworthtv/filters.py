@@ -1444,8 +1444,13 @@ _RECORD_RE = re.compile(r"\b(?:finish(?:es|ed)?|improves?|improved|moves?|moved|
                         r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3})?\)|\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season)\b", re.I)
 
 
+# Dec 3, render 488: "12-0 Utah, defending champ Texas Tech, go into Big 12 title" leads with a team's record, not a score
+_LEAD_RECORD_RE = re.compile(r"(?:^\s*(?:No\.\s*\d{1,2}\s+)?|\b(?:[Uu]nbeaten|[Uu]ndefeated|[Oo]nce-beaten|[Dd]efending)\s+)"
+                             r"\d{1,2}-\d{1,2}(?=\s+[A-Z])")
+
+
 def _final_scores(title: str) -> set[tuple[int, int]]:
-    t = _RECORD_RE.sub(" ", title or "")
+    t = _RECORD_RE.sub(" ", _LEAD_RECORD_RE.sub(" ", title or ""))
     out = set()
     for m in _SCORE_RE.finditer(t):
         a, b = (int(x) for x in m.group(0).split("-"))
@@ -1535,9 +1540,11 @@ def same_game(a: str, b: str) -> bool:
     game (Nov 22: the second was drafted the morning after the first went out): two results that name the same two teams."""
     from .images.subject import happened
     def _result(t: str) -> bool:
-        return happened(t) or bool(_SCORE_RE.search(t or "") or _RESULT_RE.search(t or ""))
+        return happened(t) or bool(_SCORE_RE.search(_LEAD_RECORD_RE.sub(" ", t or "")) or _RESULT_RE.search(t or ""))
     if not (_result(a) and _result(b)):
         return False                                      # a preview and a result are two stories
+    if venue_project(a) or venue_project(b):
+        return False                                      # Dec 3, render 488: "Dallas advances $3.2 billion Mavericks arena deal" is no game
     if not (_sports_result(a) and _sports_result(b)):
         return False                                      # only games are games
     sa, sb = _final_scores(a), _final_scores(b)
@@ -1549,7 +1556,10 @@ def same_game(a: str, b: str) -> bool:
     shared = _game_keys(a) & _game_keys(b)
     if sa & sb and shared:
         return True                                       # "Creighton beats TCU 95-87" and "Horned Frogs Fall to Blue Jays, 95-87"
-    return len(shared) >= 2
+    # Dec 3, render 488: "Texas" and "Tech" are one team, Texas Tech; two shared words of one team's name are one team
+    teams = ta | tb
+    units = {k if k in teams else next((t for t in sorted(teams) if k in t.split()), k) for k in shared}
+    return len(units) >= 2
 
 
 _GAME_PREVIEW_RE = re.compile(r"\b(?:vs\.?|versus|plays?|playing|face|faces|facing|hosts?|hosting|visits?|visiting|meets?|"
