@@ -380,11 +380,6 @@
       "reason": "daily cap for community reached",
       "title": "Will lawmakers fix Texas' foster care system? Panel set to recommend changes to privatized care"
     },
-    "45a8882bdbfa635f": {
-      "at": "2026-12-01T16:46:24.345060+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Two Dallas police officers on leave after misdemeanor indictments"
-    },
     "6840542cfadd6ea0": {
       "at": "2026-12-02T03:12:26.595773+00:00",
       "reason": "daily cap for crime reached",
@@ -3978,6 +3973,11 @@
       "at": "2026-11-22T14:23:34.180834+00:00",
       "reason": "a third weather post before 10 am (WFAA's 7-day outlook at 6:55 and the NWS forecast at 8:35 already out); the weather cap is now 2"
     },
+    "278a7f3db48cb5c3": {
+      "at": "2026-12-03T17:14:59.362511+00:00",
+      "reason": "Variety's Xbox-buys-Methodical-Games story (a national gaming business item) with a Sony PlayStation DualSense controller as its photo: a ri",
+      "title": "Xbox Acquires Methodical Games to Develop New ‘Halo’ Game; Halo Studios to Continue Work on Current Titles"
+    },
     "27eed7346bbeff6a": {
       "at": "2026-11-28T12:16:29.762210+00:00",
       "reason": "WFAA's full interview video on the FWPD pursuit-policy changes: the same news as last night's 6:49 pm pursuit-policy post",
@@ -5147,11 +5147,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
     },
-    "8424862a130d0374": {
-      "at": "2026-12-02T16:46:21.553861+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities"
-    },
     "92b0030207eed41b": {
       "at": "2026-12-03T12:16:59.156597+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5172,11 +5167,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
-    "aee96892d9e1001c": {
-      "at": "2026-12-02T16:46:21.553867+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth Chamber Welcomes Christie Goodman as Vice President of Government Affairs"
-    },
     "bfba91bb4b8c6047": {
       "at": "2026-12-03T15:15:24.687335+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5188,7 +5178,7 @@
       "title": "Jerry Jones commits to Schottenheimer as Cowboys coach through season, not beyond"
     },
     "eff721868bbc4b6c": {
-      "at": "2026-12-03T14:46:33.537595+00:00",
+      "at": "2026-12-03T17:14:59.364021+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth's $90M flood control plan includes new recreational green space"
     }
