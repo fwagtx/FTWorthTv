@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 6
+    "2026-12-03": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -160,11 +160,12 @@
       "weather": 1
     },
     "2026-12-03": {
-      "community": 1,
+      "community": 2,
       "crime": 1,
       "other": 2,
       "politics": 1,
-      "weather": 1
+      "sports": 1,
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -249,8 +250,8 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 3,
-      "video": 1,
+      "rss": 5,
+      "video": 2,
       "wanted": 1
     }
   },
@@ -328,7 +329,8 @@
       "texas": 1
     },
     "2026-12-03": {
-      "local": 6
+      "dfw": 2,
+      "local": 7
     }
   },
   "deferred": {
@@ -474,7 +476,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T08:51:00-06:00",
+  "last_post_at": "2026-12-03T10:06:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1113,6 +1115,19 @@
       "title": "Voters will likely decide Dallas City Hall’s future in May election",
       "url": "https://www.fox4news.com/news/voters-will-likely-decide-dallas-city-halls-future-may-election"
     },
+    "33d4bb6401476f2d": {
+      "at": "2026-12-03T10:06:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "452581438",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2466069975847486512",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Arlington mother said her son's life has improved thanks to a local youth program",
+      "url": "https://www.youtube.com/watch?v=E9KzTPTHQfI"
+    },
     "342b07e2ce8bdf73": {
       "at": "2026-11-21T19:10:00-06:00",
       "category": "other",
@@ -1150,6 +1165,19 @@
       "title": "Cowboys blow 21-point lead in 39-38 Thanksgiving loss to Eagles",
       "url": "https://www.cbsnews.com/texas/news/cowboys-blow-21-point-lead-eagles-thanksgiving-november-2026/"
     },
+    "34f3ba2f1087787d": {
+      "at": "2026-12-03T09:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452581138",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2235374605471431275",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb",
+      "url": "https://www.nbcdfw.com/wnba/with-mavericks-moving-downtown-wings-want-solutions-from-dallas-ceo-greg-bibb/4113721/"
+    },
     "366d61ae0256b13f": {
       "at": "2026-11-22T16:22:00-06:00",
       "category": "other",
@@ -1161,6 +1189,19 @@
       "source": "Fort Worth Report",
       "title": "More counties look to Tarrant agency for water as North Texas growth drives demand",
       "url": "https://fortworthreport.org/2026/11/22/more-counties-look-to-tarrant-agency-for-water-as-north-texas-growth-drives-demand/"
+    },
+    "36f8ff6de107cc16": {
+      "at": "2026-12-03T09:41:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452581314",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2412014223368013279",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Heavy, disruptive rain possible across North Texas as threat of severe storms returns this weekend",
+      "url": "https://www.cbsnews.com/texas/news/rain-dallas-texas-weather-fort-worth-forecast-dec-3/"
     },
     "3844f02bf391d604": {
       "at": "2026-11-23T07:37:00-06:00",
@@ -4976,7 +5017,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 253,
+  "total_posts": 256,
   "tried": {
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
@@ -5032,11 +5073,6 @@
       "at": "2026-12-02T16:16:01.601333+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth to deploy robots to improve city's ADA compliance"
-    },
-    "a32ba39f1b57aa54": {
-      "at": "2026-12-02T13:19:02.336592+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
     },
     "a555322177cec6e7": {
       "at": "2026-12-03T13:15:58.974138+00:00",
@@ -5125,7 +5161,8 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
     "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
-    "lib-rain-on-a-blue-umbrella-jpg"
+    "lib-rain-on-a-blue-umbrella-jpg",
+    "lib-clear-umbrella-rain-liverpool-unsplash-jpg"
   ],
   "version": 1
 }
