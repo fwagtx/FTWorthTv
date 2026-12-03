@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T17:08:13.093774+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-104313/02-syndicate-smokedown-music-festival-announces-202/post.jpg",
+    "credit": "Photo: Myotus via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Midwest_Country_Music_Theater,_Sandstone,_Minnesota-01.jpg",
+    "photo_id": "commons-172706497",
+    "subject": "entity:country music"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-104313/02-syndicate-smokedown-music-festival-announces-202/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Syndicate Smokedown & Music Festival announces 2027 return to Fort Worth Stockyards headlined by country…",
+    "caption": "Fort Worth’s Premier Music Festival & BBQ Competition Returns Saturday, April 17; Featuring New Star-Studded Country Music Lineup FORT WORTH, TEXAS: Fire up the pits and turn up the music!",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/featured/syndicate-smokedown-music-festival-announces-2027-return-to-fort-worth-stockyards-headlined-by-country-music-star-gavin-adcock/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d73af533e1265eb4",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "SYNDICATE SMOKEDOWN & MUSIC FESTIVAL ANNOUNCES 2027 RETURN TO FORT WORTH STOCKYARDS HEADLINED BY COUNTRY MUSIC STAR GAVIN ADCOCK",
+    "summary": "Fort Worth’s Premier Music Festival & BBQ Competition Returns Saturday, April 17; Featuring New Star-Studded Country Music Lineup FORT WORTH, TEXAS: Fire up the pits and turn up the music! Hometown event organizers from the Fort Worth Stock Show Syndicate today announced the return of the Syndicate Smokedown & Music Festival , bringing its signature blend of country music, award-winning barbecue, and true Texas hospitality back to the historic Fort Worth Stockyards on Saturday, April 17, 2027 . Returning for its sixth annual edition after welcoming more than 8,000 attendees from 14 states and 100 Texas communities last year, Fort Worth’s signature spring music and BBQ celebration will feature a new lineup of nationally recognized country music artists and Texas favorites, headlined by one of today’s most sought-after country music stars, Gavin Adcock . What began in 2022 as a hometown…",
+    "url": "https://fortworthbusiness.com/featured/syndicate-smokedown-music-festival-announces-2027-return-to-fort-worth-stockyards-headlined-by-country-music-star-gavin-adcock/",
+    "published": "2026-12-03T05:39:49+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 4,
+    "score": 0.2091
+  }
+}

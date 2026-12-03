@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-104313/01-dune-stars-weigh-in-on-going-up-against-avengers/post.jpg",
+    "credit": "Photo: Kyvuh via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Oceanside_Ice_Arena_October_2019.jpg",
+    "photo_id": "commons-83352823",
+    "subject": "beat:hockey arena ice"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-104313/01-dune-stars-weigh-in-on-going-up-against-avengers/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’ for “Dunesday” Weekend",
+    "caption": "Zendaya, Jason Momoa and Denis Villeneuve spoke about the upcoming box office showdown at the 'Dune: Part Three' premiere on Wednesday. The Dec. 18 weekend is shaping up to be one for the books, with Dune: Part Three and Avengers: Doomsday hitting theaters the same day.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/movies/movie-news/dune-up-against-avengers-doomsday-dunesday-weekend-1236768445/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f2d9b153c4b9558a",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’ for “Dunesday” Weekend",
+    "summary": "Zendaya, Jason Momoa and Denis Villeneuve spoke about the upcoming box office showdown at the 'Dune: Part Three' premiere on Wednesday. The Dec. 18 weekend is shaping up to be one for the books, with Dune : Part Three and Avengers: Doomsday hitting theaters the same day. Following in the footsteps of “Barbenheimer” — when Barbie and Oppenheimer were released on the same date in 2023 — the internet has dubbed the weekend “Dunesday,” as fans decide which (or in what order) of the two blockbusters to see. At the Los Angeles premiere of the third and final Dune film on Wednesday, director Denis Villeneuve told The Hollywood Reporter , “At the end of the day, what will be nice about that weekend is it will be a celebration of the theatrical experience. I think that there’s a lot of people who will go to see Avengers , I hope that a lot of people will go to see Dune as well. I love to go in…",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/dune-up-against-avengers-doomsday-dunesday-weekend-1236768445/",
+    "published": "2026-12-03T15:48:13+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.39,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4604
+  }
+}
