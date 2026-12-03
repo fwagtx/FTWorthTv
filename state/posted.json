@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 16
+    "2026-12-03": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -163,6 +163,7 @@
       "business": 1,
       "community": 3,
       "crime": 2,
+      "culture": 1,
       "other": 2,
       "politics": 1,
       "sports": 5,
@@ -251,7 +252,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 2,
       "wanted": 1
     }
@@ -331,7 +332,7 @@
     },
     "2026-12-03": {
       "dfw": 5,
-      "local": 10,
+      "local": 11,
       "texas": 1
     }
   },
@@ -426,11 +427,6 @@
       "reason": "daily cap for community reached",
       "title": "Legislative and Intergovernmental Affairs Committee | December 1, 2026"
     },
-    "a983424e4c942201": {
-      "at": "2026-12-01T21:44:20.075103+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Christmas To-Go Meals from Texas Rangers Golf Club"
-    },
     "b7805c7ea561b2ed": {
       "at": "2026-12-02T03:12:26.595770+00:00",
       "reason": "daily cap for sports reached",
@@ -456,11 +452,6 @@
       "reason": "daily cap for sports reached",
       "title": "Texas Christian University hires new head football coach"
     },
-    "e9803667655f60e7": {
-      "at": "2026-12-01T21:44:20.075099+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Dallas defensive woes: Cowboys waives veteran pass rusher Von Miller as struggles continue"
-    },
     "f4b44de22143aafb": {
       "at": "2026-12-02T02:15:52.153767+00:00",
       "reason": "daily cap for crime reached",
@@ -473,7 +464,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T14:19:25-06:00",
+  "last_post_at": "2026-12-03T16:18:46-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3112,6 +3103,19 @@
       "title": "Fiery crash in Arlington after driver allegedly flees from police, officials say",
       "url": "https://www.cbsnews.com/texas/news/fiery-crash-in-arlington-after-driver-allegedly-flees-from-police-officials-say/"
     },
+    "d4892f3657aef1fd": {
+      "at": "2026-12-03T16:18:46-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "453290328",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2303557481855207695",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth artist Letitia Huckaby’s portraits anchor restored Forest Theater",
+      "url": "https://fortworthreport.org/2026/12/03/fort-worth-artist-letitia-huckabys-portraits-anchor-restored-forest-theater/"
+    },
     "d4a787fe901f0eac": {
       "at": "2026-11-29T06:44:00-06:00",
       "category": "sports",
@@ -5199,7 +5203,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 263,
+  "total_posts": 264,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-03T21:43:22.621861+00:00",
@@ -5235,6 +5239,11 @@
       "at": "2026-12-03T15:15:24.687341+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
+    },
+    "6cedf19d7ad665f6": {
+      "at": "2026-12-03T22:15:05.298496+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Rapper Trae Tha Truth transforms Houston middle school's counseling suite into free grocery store"
     },
     "789df0be43f557b4": {
       "at": "2026-12-03T21:17:27.395892+00:00",
@@ -5292,7 +5301,7 @@
       "title": "H-E-B to open its first store in Arlington"
     },
     "eff721868bbc4b6c": {
-      "at": "2026-12-03T19:48:31.906794+00:00",
+      "at": "2026-12-03T22:15:05.298504+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth's $90M flood control plan includes new recreational green space"
     }
