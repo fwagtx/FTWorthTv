@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-164215/01-texas-legislators-file-over-100-bills-to-repeal/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_01.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-164215/01-texas-legislators-file-over-100-bills-to-repeal/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas legislators file over 100 bills to repeal state laws; school vouchers, abortion ban targeted",
+    "caption": "Many of the repeals were campaign promises of Texas Democrats, who won control of the Texas House of Representatives and Governor's office in November.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas-politics/texas-legislators-file-over-100-bills-to-repeal-state-laws-school-vouchers-abortion-ban-targeted/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "88a172ec53913e50",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Texas legislators file over 100 bills to repeal state laws; school vouchers, abortion ban targeted",
+    "summary": "Many of the repeals were campaign promises of Texas Democrats, who won control of the Texas House of Representatives and Governor's office in November.",
+    "url": "https://www.kxan.com/news/texas-politics/texas-legislators-file-over-100-bills-to-repeal-state-laws-school-vouchers-abortion-ban-targeted/",
+    "published": "2026-12-03T22:40:29+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2025/08/68a9e93e880328.22090080.jpeg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5755
+  }
+}
