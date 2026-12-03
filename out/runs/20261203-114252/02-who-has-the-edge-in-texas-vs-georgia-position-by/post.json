@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T18:07:52.105202+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-114252/02-who-has-the-edge-in-texas-vs-georgia-position-by/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-114252/02-who-has-the-edge-in-texas-vs-georgia-position-by/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Who has the edge in Texas vs. Georgia? Position-by-position breakdown for SEC Championship Game",
+    "caption": "The tale of the tape for this heavyweight title bout in the final SEC Championship Game. The final edition of the SEC Championship Game pits No. 1 Georgia against No. 3 Texas in a battle of national title contenders at Atlanta's Mercedes-Benz Stadium on Saturday.\n\nIt will be a tone-setting start of the postseason journey for a pair of storied programs that are hoping to still be around for the College Football Playoff National Championship on Jan. 25. While there is a component to this SEC Championship contest that is about setting the stage for the CFP, there is something historic on the line.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/texas-georgia-position-by-position-breakdown-sec-championship-game/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c223ea614c58ebce",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Who has the edge in Texas vs. Georgia? Position-by-position breakdown for SEC Championship Game",
+    "summary": "The tale of the tape for this heavyweight title bout in the final SEC Championship Game. The final edition of the SEC Championship Game pits No. 1 Georgia against No. 3 Texas in a battle of national title contenders at Atlanta's Mercedes-Benz Stadium on Saturday. It will be a tone-setting start of the postseason journey for a pair of storied programs that are hoping to still be around for the College Football Playoff National Championship on Jan. 25. While there is a component to this SEC Championship contest that is about setting the stage for the CFP, there is something historic on the line. The victor will claim the 35th and final SEC Championship Game trophy. Georgia is aiming for its seventh SEC Championship Game win and fourth in the past five seasons. It would be Texas' first title during a three-year stint in the conference. Though they've only shared a league for three years…",
+    "url": "https://www.cbssports.com/college-football/news/texas-georgia-position-by-position-breakdown-sec-championship-game/",
+    "published": "2026-12-03T17:14:52+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/03/73ce64ad-bb54-49ab-a825-9e071708ec58/dawgs.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6436
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-114252/01-most-expensive-nba-arena-new-proposed-mavericks/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-114252/01-most-expensive-nba-arena-new-proposed-mavericks/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Most expensive NBA arena? New proposed Mavericks home ranks among priciest in the league",
+    "caption": "The new planned Mavericks arena for Downtown Dallas has a reported price tag of $2 billion, part of a $3.2 billion development project. The Dallas Mavericks and city officials shocked the region with the surprise announcement of an approved deal to keep the NBA team in downtown, as opposed to building a new arena at the Valley View Mall site.\n\nPart of the land in the new deal is real estate previously promised to the Dallas Wings, who were set to play its games in the Dallas Memorial Auditorium.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/basketball/most-expensive-nba-arena-new-proposed-mavericks-home-ranks-among-priciest-in-the-league/287-842862c1-176c-4009-9dce-69ce7cc5f446\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "290a1c5982d4d382",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Most expensive NBA arena? New proposed Mavericks home ranks among priciest in the league",
+    "summary": "The new planned Mavericks arena for Downtown Dallas has a reported price tag of $2 billion, part of a $3.2 billion development project. DALLAS — The Dallas Mavericks and city officials shocked the region with the surprise announcement of an approved deal to keep the NBA team in downtown, as opposed to building a new arena at the Valley View Mall site. Part of the land in the new deal is real estate previously promised to the Dallas Wings , who were set to play its games in the Dallas Memorial Auditorium. For a look at how the area is expected to look and change, click here . The project – including the arena and supplementing entertainment complex – is expected to cost approximately $3.235 billion, with the team covering about 73% of the cost. The arena portion of the development has a price tag of $2 billion. The city's portion of $885 million will come from multiple pre-existing Tax…",
+    "url": "https://www.wfaa.com/article/sports/basketball/most-expensive-nba-arena-new-proposed-mavericks-home-ranks-among-priciest-in-the-league/287-842862c1-176c-4009-9dce-69ce7cc5f446",
+    "published": "2026-12-03T17:33:10+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/49677e22-ab2e-4c7c-8830-3fe8c163b8a5/20261202T232002/49677e22-ab2e-4c7c-8830-3fe8c163b8a5_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0666
+  }
+}
