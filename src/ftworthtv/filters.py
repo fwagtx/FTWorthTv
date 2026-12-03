@@ -1672,6 +1672,36 @@ def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
     return any(n in text for n in names)
 
 
+# Dec 3, render 485: CultureMap's "Fort Worth Mayor Mattie Parker will not run for another term in office" was drafted four hours
+# after "Fort Worth Mayor Mattie Parker won't seek reelection in 2027" went out: an office-holder's decision not to run again is
+# one piece of news, however each outlet words it
+_NOT_RUNNING_RE = re.compile(
+    r"\b(?:won['’]?t|will not|wouldn['’]?t|isn['’]?t|is not|not|declines? to|declined to|decided not to|chooses? not to|"
+    r"chose not to|opts? not to|opted not to)\s+(?:be\s+)?(?:seek(?:ing)?|run(?:ning)?)\s+(?:for\s+)?"
+    r"(?:re-?election|another term|a (?:second|third|fourth|fifth|new|full) term|again)\b", re.I)
+_OFFICE_RE = re.compile(r"\b((?:[A-Z][a-z]+\s){1,2})((?i:mayor|county judge|sheriff|superintendent|district attorney|"
+                        r"commissioner|council ?member|councilman|councilwoman|state senator|state representative|"
+                        r"congress(?:man|woman)))\b")
+
+
+def _office_keys(text: str) -> set[tuple[str, str]]:
+    """("fort worth", "mayor") for "Fort Worth Mayor", ("tarrant", "county judge") for "Tarrant County Judge"."""
+    return {(place.strip().lower(), office.lower()) for place, office in _OFFICE_RE.findall(text or "")}
+
+
+def same_reelection_news(title: str, summary: str, posted_title: str) -> bool:
+    """A post said an office-holder will not run again: a story whose title or lead says the same of that person (by name)
+    or of that office ("Fort Worth Mayor announces she will not run for re-election") is that news again."""
+    if not _NOT_RUNNING_RE.search(posted_title or ""):
+        return False
+    text = f"{title or ''} {(summary or '')[:500]}"
+    if not _NOT_RUNNING_RE.search(text):
+        return False
+    from .images.subject import _is_place, looks_like_person
+    names = [n for n in _FULL_NAME_RE.findall(posted_title or "") if looks_like_person(n) and not _is_place(n)]
+    return any(n in text for n in names) or bool(_office_keys(posted_title) & _office_keys(text))
+
+
 # Nov 27, render 309: WFAA's "Jerry Jones says he still believes in Brian Schottenheimer despite mounting meltdowns by Cowboys"
 # was drafted six hours after ESPN's "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'" went out: an owner's vote
 # of confidence in his coach is one piece of news, whoever reports it and however they word the backing
@@ -2724,7 +2754,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a hire announcement, not news"))
             continue
         twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
-                                       or same_personnel_news(x, story.summary or "", y))
+                                       or same_personnel_news(x, story.summary or "", y)
+                                       or same_reelection_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue

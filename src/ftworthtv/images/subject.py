@@ -55,6 +55,10 @@ PLACES = ("fort worth", "tarrant county", "tarrant", "texas", "north texas", "df
           "west virginia", "new hampshire", "mexico", "canada") + OTHER_CITIES
 # capitalised words that start headlines without naming anything
 STOP = {"out and about",   # Nov 26: the Arlington Report's "Out and About in Arlington:" column found "Alice out and about in Nairobi"
+        # Dec 3, render 485: the Title Case "Be the Host with the Most this Holiday Season" searched "Holiday Season" and found a
+        # U.S. Navy safety stand-down: a season is never a photo subject
+        "holiday", "holidays", "holiday season", "the holiday season", "holiday seasons", "season", "festive season",
+        "christmas season", "christmastime", "christmas time", "season of giving", "giving season", "winter season",
         "defense", "energy", "health", "education", "technology", "security", "industry", "government", "business", "economy",
         "housing", "transportation", "infrastructure", "manufacturing", "innovation", "workforce",   # Nov 24: "national Defense industry"
         "no", "the", "a", "an", "in", "on", "at", "for", "with", "after", "before", "as", "and", "but", "or", "to", "from", "by",

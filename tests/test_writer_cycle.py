@@ -2463,3 +2463,53 @@ def test_render_484_rules(settings, now):
                  published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "dfw"})
     kept, dropped = filter_stories([take], settings, state, now)
     assert not kept and dropped[0][1].startswith("a team's arena project the page has posted 3 times")
+
+
+def test_render_485_rules(settings, now, monkeypatch):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, same_reelection_news
+    from ftworthtv.images.subject import entities
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    import ftworthtv.sources.article as article
+    # an office-holder's decision not to run again is one piece of news, however each outlet words it
+    posted = "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027"
+    assert same_reelection_news("Fort Worth Mayor Mattie Parker will not run for another term in office",
+                                "Fort Worth Mayor Mattie Parker has announced that she will not run for office for another term.", posted)
+    assert same_reelection_news("Fort Worth Mayor announces she will not run for re-election - why and what others are saying", "", posted)
+    assert not same_reelection_news("Arlington Mayor Jim Ross will not seek reelection", "", posted)
+    assert not same_reelection_news("Who will replace Mattie Parker? Candidates line up for Fort Worth mayor", "", posted)
+    assert not same_reelection_news("Fort Worth Mayor Mattie Parker to lead regional transit board", "", posted)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    first = Story(id="p1", source="Fort Worth Report", source_kind="rss", title=posted, summary="", url="https://x/p1",
+                  published=now - timedelta(hours=5), category_hint="politics", extra={"scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=4), day)
+    again = Story(id="c1", source="CultureMap Fort Worth", source_kind="rss",
+                  title="Fort Worth Mayor Mattie Parker will not run for another term in office",
+                  summary="Fort Worth Mayor Mattie Parker has announced that she will not run for office for another term.",
+                  url="https://fortworth.culturemap.com/news/city-life/mayor-mattie-parker-no-reelection/",
+                  published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "local"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted")
+    # a season is never a photo subject: the Title Case headline searched "Holiday Season" and found a Navy stand-down
+    assert "Holiday Season" not in entities("Be the Host with the Most this Holiday Season", "The most wonderful time of the year.")
+    assert entities("Fort Worth Zoo kicks off the Holiday Season with Zoo Lights",
+                    "The zoo opens its lights display Friday.") == ["Fort Worth Zoo", "Zoo Lights"]
+    # an outlet's sponsored article is an ad, also when only the article's own lead (read after the filter) says so
+    ad = Story(id="fwr1", source="Fort Worth Report", source_kind="rss", url="https://fortworthreport.org/2026/11/19/be-the-host/",
+               published=now - timedelta(hours=1), title="Be the Host with the Most this Holiday Season",
+               summary="The busiest time of the year for Fort Worth hosts, from the Stockyards to Arlington [...]")
+
+    def lead(s, min_len=160):
+        s.summary = ("Learn more about Central Market/H-E-B's holiday meal choices in this sponsored article by Central Market/H-E-B. "
+                     "The most wonderful time of the year is also one of the busiest in Fort Worth.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[ad], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "fwr1" and r == "a sponsored article: an ad, not news" for s, r in report.skipped)
