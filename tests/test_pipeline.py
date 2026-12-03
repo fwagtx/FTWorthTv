@@ -562,3 +562,24 @@ def test_the_same_peoples_words_and_one_outlets_article_of_its_video_are_the_sam
     assert why["espn"].startswith("same news already posted: Cowboys' Jerry Jones says")
     assert why["nba"].startswith("same news already posted: Mavericks' Jason Kidd says")
     assert why["wfaa"].startswith("same news already posted: Arlington mother said")
+
+
+def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(settings, now, monkeypatch):
+    """Dec 3, render 479: KHOU's Supreme Court story passed the filter as "other" on its feed teaser and became crime on its
+    lead: a Texas-wide story the lead makes a crime, a crash or a fire meets the same rule as one whose teaser did."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    story = Story(id="khou1", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/article/news/local/x/285-1",
+                  published=now - timedelta(hours=1), title="Texas family pleads for answers months after son's disappearance",
+                  summary="A Texas family is asking the public for help.")
+
+    def lead(s, min_len=160):
+        s.summary = ("HOUSTON — Police say the 19-year-old was shot and killed after leaving a party in southeast Houston in June, and "
+                     "no one has been arrested. His mother is asking anyone with information to call Crime Stoppers.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "khou1" and r == "other-metro crime, not statewide" for s, r in report.skipped)

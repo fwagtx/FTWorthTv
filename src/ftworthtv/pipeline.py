@@ -256,6 +256,14 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 if cap_reached(cat):
                     report.skipped.append((story, f"daily cap for {cat} reached"))
                     continue
+                # Dec 3, render 479: KHOU's Supreme Court story passed the filter as "other" on its feed teaser and became crime
+                # on its lead ("gun violence"): a Texas-wide story the lead makes a crime, a crash or a fire meets the same rule
+                # as one whose teaser did
+                from .filters import statewide
+                if story.extra.get("scope") == "texas" and cat in ("crime", "traffic", "food", "events", "breaking") \
+                        and not statewide(story):
+                    report.skipped.append((story, f"other-metro {cat}, not statewide"))
+                    continue
         if story.source_kind in ("rss", "video") and not story.official:
             from .filters import (explainer_of_posted, same_count_incident, same_fire, same_hit_and_run, same_incident,
                                   same_personnel_news, same_seat_news, same_verdict, same_vote_of_confidence, same_hire,

@@ -2251,3 +2251,30 @@ def test_render_478_rules(settings, now):
     story.category = "crime"
     assert topic_image_query(story, "police lights street night") == "police car lights"
     assert police_beat_misfit("police car lights", "community") and not police_beat_misfit("police car lights night", "crime")
+
+
+def test_render_479_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, infer_category, texas_reaction_to_national
+    from ftworthtv.state import State
+    title = "Supreme Court weighs AR-15 bans. Here’s how a Texas group is responding"
+    lead = ("The U.S. Supreme Court is weighing the constitutionality of semiautomatic rifle bans. HOUSTON — The U.S. Supreme Court "
+            "heard arguments Wednesday over whether bans on AR-15s and similar semiautomatic rifles violate the Second Amendment. "
+            "Texas Gun Sense says a broad ruling could limit how lawmakers respond to gun violence.")
+    # a case before the justices is the law being made, not a crime
+    story = Story(id="k", source="KHOU 11 Houston", source_kind="rss", title=title, summary=lead,
+                  url="https://www.khou.com/article/news/politics/supreme-court-ar-15-bans-texas-reaction/285-1")
+    assert infer_category(story) == "politics"
+    # a national story told through a Texas group's reaction
+    assert texas_reaction_to_national(title)
+    assert texas_reaction_to_national("Congress passes farm bill; how Texas farmers are reacting")
+    assert not texas_reaction_to_national("Texas Supreme Court weighs eligibility; here's how Texas groups are responding")
+    assert not texas_reaction_to_national("Supreme Court to hear Texas redistricting case")
+    assert not texas_reaction_to_national("Texans react to Cowboys' loss")
+    teaser = Story(id="t", source="KHOU 11 Houston", source_kind="rss", title=title,
+                   summary="The U.S. Supreme Court is weighing the constitutionality of semiautomatic rifle bans. Here's why a Texas "
+                           "gun violence prevention group is concerned.",
+                   url="https://www.khou.com/article/news/politics/supreme-court-ar-15-bans-texas-reaction/285-1",
+                   published=now - timedelta(hours=2))
+    kept, dropped = filter_stories([teaser], settings, State(settings.state_path), now)
+    assert not kept and any("Texas group's reaction" in why for _, why in dropped)

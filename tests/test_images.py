@@ -621,3 +621,32 @@ def test_a_downloaded_photo_is_turned_the_way_its_camera_says(tmp_path):
     out = download_image(url, tmp_path / "photo")
     with Image.open(out) as got:
         assert got.size == (20, 40)                    # upright: portrait, as the camera held it
+
+
+def test_another_citys_or_the_nations_institution_takes_no_fort_worth_stand_in(settings, now, tmp_path, monkeypatch):
+    """Dec 3, render 479: KHOU's (HOUSTON) "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" drew the
+    Tarrant County Courthouse through the word "court"."""
+    import ftworthtv.images as images
+    import ftworthtv.images.library as library
+    from ftworthtv.images.subject import plan_subject
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Supreme Court weighs AR-15 bans. Here’s how a Texas group is responding"
+    lead = ("The U.S. Supreme Court is weighing the constitutionality of semiautomatic rifle bans. HOUSTON — The U.S. Supreme Court "
+            "heard arguments Wednesday over whether bans on AR-15s and similar semiautomatic rifles violate the Second Amendment.")
+    assert "courthouse" not in plan_subject(title, lead, "politics").fallback_topics
+    assert "courthouse" in plan_subject("Tarrant County court sentences Fort Worth man", "A Tarrant County jury ...", "crime").fallback_topics
+    asked = []
+    real = library.pick
+    monkeypatch.setattr(library, "pick", lambda root, topics, **k: asked.append(list(topics)) or real(root, topics, **k))
+    # an agency named with no city ("Sheriff") in a story told from Austin: the Fort Worth police car is not its picture
+    for t, summary, cat in ((title, lead, "politics"),
+                            ("Sheriff's office deputies arrest 3 after chase", "AUSTIN — Deputies arrested three people after a chase.", "crime")):
+        story = Story(id=t[:8], source="KVUE Austin", source_kind="rss", title=t, summary=summary, url="https://www.kvue.com/x",
+                      published=now, category=cat, extra={"scope": "texas"})
+        copy, writer = write_copy(story, settings, now, force_template=True)
+        draft = PostDraft(story=story, copy=copy, writer=writer)
+        images.plan_image(draft, settings, State(tmp_path / "s.json"), tmp_path / "w")
+        assert not (draft.image and draft.image.subject in ("topic:courthouse", "topic:police", "topic:city-hall"))
+    assert not any(t in library.FORT_WORTH_ONLY for topics in asked for t in topics)

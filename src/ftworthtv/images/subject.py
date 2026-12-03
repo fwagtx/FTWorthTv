@@ -490,6 +490,9 @@ def light_show(title: str) -> bool:
     return bool(_LIGHT_SHOW_RE.search(title or ""))
 
 
+_HIGHER_COURT_RE = re.compile(r"\b(?:supreme|appeals?|appellate|federal|circuit|u\.s\.|criminal appeals)\b", re.I)
+
+
 def _institution_words(name: str) -> list[str]:
     """The agency words in a name ("Fort Worth police", "Fort Worth Fire"). A lowercase "fire" is the verb: Nov 24, "Cardinals
     fire DC Rallis" read as a fire department and drew a Fort Worth Fire rescue truck."""
@@ -564,6 +567,8 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         pool = []
     for name in pool:
         for word in _institution_words(name):
+            if word == "court" and _HIGHER_COURT_RE.search(name):
+                continue                   # Dec 3, render 479: the U.S. Supreme Court is not the Tarrant County Courthouse
             # Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew the Tarrant County
             # Courthouse: the library's courthouse, police cars and fire trucks are Fort Worth's, never another county's agency
             fallback += [t for t in INSTITUTION_FALLBACK[word] if t not in fallback and not (_elsewhere(name) and t in FORT_WORTH_ONLY)]

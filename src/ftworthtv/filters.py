@@ -64,7 +64,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  "apartments", "retail", "store", "company", "startup", "acquisition"],
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
                  "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
-                 "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance"],
+                 "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",
+                 # Dec 3, render 479: KHOU's "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" was filed as
+                 # crime for "gun violence" in its lead: a case before the justices is the law being made, not a crime
+                 "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   "church", "celebration", "enrollment", "isd", "superintendent", "teachers",
                   "teacher", "classroom", "campus", "families", "foster", "adoption",
@@ -1141,6 +1144,23 @@ _IN_OTHER_STATE_RE = re.compile(r"\b(?:in|near|outside|across) (?:the state of |
 
 
 _TEXAS_BRANDS = ("h-e-b", "buc-ee", "whataburger")      # a Texas brand's store in another state is still that state's story
+
+
+# Dec 3, render 479: KHOU's "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" (a Cook County, Illinois,
+# ordinance and a Connecticut law; a Houston gun-safety group's worries) passed as Texas news: a national story told through a
+# Texas group's reaction is the national outlets' story, and it is not Fort Worth's
+_NATIONAL_SUBJECT_RE = re.compile(r"(?<!texas )\b(?:(?:u\.s\. |us )?supreme court|scotus|congress|white house|"
+                                  r"(?:trump|biden) administration|pentagon|federal government|u\.s\. (?:senate|house))\b", re.I)
+_TEXAS_REACTION_RE = re.compile(r"\b(?:here'?s how|how) (?:a |the |one |some )?(?:north )?texas\w* [\w' -]{0,40}?(?:is |are )?"
+                                r"(?:respond|react|weigh|push)\w*|\btexans? (?:react|respond|weigh in)\w*|"
+                                r"\btexas (?:groups?|leaders?|advocates?|lawmakers?|officials?|residents?) (?:react|respond|weigh in)\w*", re.I)
+
+
+def texas_reaction_to_national(title: str) -> bool:
+    """'Supreme Court weighs AR-15 bans. Here's how a Texas group is responding': a national institution's news, with a Texas
+    group's reaction as the only Texas in it. The Texas Supreme Court is the state's own."""
+    t = (title or "").replace("’", "'")
+    return bool(_NATIONAL_SUBJECT_RE.search(t) and _TEXAS_REACTION_RE.search(t))
 
 
 def another_states_story(title: str) -> bool:
@@ -2777,6 +2797,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] in ("texas", "dfw") and another_states_story(story.title):
                 dropped.append((story, "another state's story"))                # a New Mexico prison escape is New Mexico's news
+                continue
+            if tier[0] == "texas" and texas_reaction_to_national(story.title):
+                dropped.append((story, "a national story told through a Texas group's reaction"))   # the Supreme Court's AR-15 case
                 continue
             if tier[0] == "texas" and other_region(story.title) and not statewide(story):
                 dropped.append((story, "another region's story"))              # fall foliage in South Central Texas is KENS 5's weather blog

@@ -275,6 +275,14 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             lib_topics = list(sp.entity_topics)
         elif sp.mode == "institution":
             lib_topics = list(sp.fallback_topics)
+            from .library import FORT_WORTH_ONLY, OTHER_CITIES
+            low_story = f"{story.title} {story.summary or ''}".lower()
+            if "fort worth" not in low_story and "tarrant" not in low_story and \
+                    (scope in ("texas", "national") or any(c in low_story for c in OTHER_CITIES)):
+                # Dec 3, render 479: KHOU's (HOUSTON) "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding"
+                # drew the Tarrant County Courthouse through "court": the library's courthouse, police cars, fire trucks and
+                # city hall are Fort Worth's, never a stand-in for another city's or the nation's institution
+                lib_topics = [t for t in lib_topics if t not in FORT_WORTH_ONLY]
         elif sp.mode == "search":
             lib_topics = []
         else:
