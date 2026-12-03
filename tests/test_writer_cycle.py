@@ -2424,3 +2424,42 @@ def test_render_483_rules():
     gta = "gta 6 is coming to playstation 5 and xbox series x|s next fall"
     assert pick(root, ["gaming"], text=gta) is not None
     assert not brand_mismatch("File:Fort Worth Water Gardens.jpg", xbox)
+
+
+def test_render_484_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, hypothetical_sports, venue_project, venue_saga_covered
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    # a position-by-position matchup breakdown is an analyst's forecast, and its caption was the column's rhetoric
+    assert hypothetical_sports("Who has the edge in Texas vs. Georgia? Position-by-position breakdown for SEC Championship Game")
+    assert hypothetical_sports("Tale of the tape: Cowboys vs. Eagles")
+    assert hypothetical_sports("3 keys to victory for TCU against Baylor")
+    assert not hypothetical_sports("Texas faces Georgia in the SEC Championship Game on Saturday in Atlanta")
+    assert not hypothetical_sports("Fort Worth mayor hands the keys to the city to the World Series champions")
+    # a team's arena project is one running story: a fourth take in two days is dropped, the third is kept
+    deal = "Dallas advances $3.2 billion Mavericks arena deal downtown"
+    wings = "With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb"
+    plano = "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas"
+    price = "Most expensive NBA arena? New proposed Mavericks home ranks among priciest in the league"
+    assert all(venue_project(t) for t in (deal, wings, plano, price))
+    assert not venue_project("Falcons signing Daniel Jones, per report: Former Colts starter finds new home after being released")
+    assert not venue_project("Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals")
+    assert not venue_project("Stars beat Kraken 4-2 at Climate Pledge Arena")
+    assert venue_saga_covered(plano, [deal, wings]) is None
+    assert venue_saga_covered(price, [deal, wings, plano]) == plano
+    assert venue_saga_covered("Plano, Stars resume arena talks", [deal, wings, plano]) is None     # one Stars post so far
+    assert venue_saga_covered("Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals", [deal, wings, plano]) is None
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    for i, (title, hours) in enumerate(((deal, 30), (wings, 3), (plano, 1))):
+        st = Story(id=f"p{i}", source="NBC 5 DFW", source_kind="rss", title=title, summary="", url=f"https://x/{i}",
+                   published=now - timedelta(hours=hours + 1), category_hint="sports", extra={"scope": "dfw"})
+        state.record(PostDraft(story=st, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                     PublishResult(ok=True, publisher="dryrun", post_id=str(i)), now - timedelta(hours=hours), day)
+    take = Story(id="w1", source="WFAA Sports", source_kind="rss", title=price, url="https://www.wfaa.com/article/sports/basketball/x",
+                 summary="The new planned Mavericks arena for Downtown Dallas has a reported price tag of $2 billion.",
+                 published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([take], settings, state, now)
+    assert not kept and dropped[0][1].startswith("a team's arena project the page has posted 3 times")

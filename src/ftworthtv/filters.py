@@ -605,7 +605,11 @@ _SCENARIO_RE = re.compile(r"\b(?:scenarios?|what needs to happen|how [\w .'&-]{1
                           # Nov 27, render 298: the Cowboys channel's "Predicting the Cowboys' Tough Final Stretch | Special Edition"
                           r"\bpredict(?:ing|ions?)\b|\bremaining schedule\b|\bschedule breakdown\b|"
                           # Nov 27, render 300: CBS Sports' "2027 NFL Draft: Remaining games that will determine the draft order"
-                          r"\bremaining games\b|\bdraft order\b|\bdraft position\b", re.I)
+                          r"\bremaining games\b|\bdraft order\b|\bdraft position\b|"
+                          # Dec 3, render 484: CBS Sports' "Who has the edge in Texas vs. Georgia? Position-by-position breakdown for
+                          # SEC Championship Game", whose caption opened "The tale of the tape for this heavyweight title bout"
+                          r"\bwho has the edge\b|\bposition[- ]by[- ]position\b|\btale of the tape\b|"
+                          r"\bkeys to (?:the game|victory|a win|winning|beating)\b", re.I)
 
 
 _OTHER_METRO_TEAM_RE = re.compile(r"\b(?:rockets|spurs|astros|texans|dynamo|houston dash|austin fc|san antonio fc)\b", re.I)
@@ -2252,6 +2256,38 @@ def same_seat_news(title: str, summary: str, posted_title: str) -> bool:
     return not _DECISION_RE.search(title or "")
 
 
+# Dec 3, render 484: WFAA's "Most expensive NBA arena? New proposed Mavericks home ranks among priciest in the league" came
+# after three posts on the Mavericks' downtown arena deal in 30 hours (the deal, the Wings' reaction, Plano's Stars arena), and
+# its caption told the deal and the Wings' land again; three more takes on the deal waited in the pool. A team's arena or
+# stadium project is one running story, and three posts in two days have covered it
+_VENUE_PROJECT_RE = re.compile(
+    r"\b(?:new|proposed|planned|future|downtown)\s+(?:[\w'’.&-]+\s+)?(?:arena|stadium|ballpark)s?\b|"
+    # "New proposed Mavericks home"; a player who "finds new home" has moved teams, and a "new home run record" is a stat
+    r"\b(?:new|proposed|planned|future|downtown)\s+[\w'’.&-]+\s+home\b"
+    r"(?![\s-]+(?:runs?|games?|openers?|wins?|loss(?:es)?|stands?|crowds?|finale|record|court|ice|field|team|debut|schedule))|"
+    r"\b(?:arena|stadium|ballpark)\s+(?:deal|plans?|proposal|project|talks|vote|funding|financing|site|reversal|move|district|"
+    r"agreement|negotiations)\b|"
+    r"\bmov(?:e|es|ed|ing)\s+(?:to\s+)?downtown\b|\brelocat(?:e|es|ed|ing|ion)\b", re.I)
+VENUE_SAGA_POSTS = 3       # posts on one team's arena or stadium project in two days; a further take is dropped
+
+
+def venue_project(title: str) -> bool:
+    """A headline about a team's arena or stadium project ("Mavericks arena deal", "New proposed Mavericks home")."""
+    return bool(_VENUE_PROJECT_RE.search(title or ""))
+
+
+def venue_saga_covered(title: str, posted_titles: list[str], limit: int = VENUE_SAGA_POSTS) -> str | None:
+    """The last of `limit` or more recent posts on the arena or stadium project of a team this headline names, else None.
+    Headlines only: a game recap's summary can mention the arena talks in passing."""
+    if not venue_project(title):
+        return None
+    teams = _named_teams(title)
+    if not teams:
+        return None
+    hits = [t for t in posted_titles if venue_project(t) and _named_teams(t) & teams]
+    return hits[-1] if len(hits) >= limit else None
+
+
 _WORDS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
 
 
@@ -2523,6 +2559,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
     kept: list[Story] = []
     dropped: list[tuple[Story, str]] = []
     recent_titles = state.recent_titles(now, hours=72)
+    venue_titles = state.recent_titles(now, hours=48)
     launch_titles = state.recent_titles(now, hours=24 * 30)
     skipped_titles = state.recent_skipped_titles(now, hours=72) if hasattr(state, "recent_skipped_titles") else []
     watchlist = [w.lower() for w in (rel.get("watchlist", []) or [])]
@@ -2697,6 +2734,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         twin = next((t for t in recent_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)), None)
         if twin:
             dropped.append((story, f"already posted from another outlet: {twin[:60]}"))
+            continue
+        saga = venue_saga_covered(story.title, venue_titles) if story.source_kind in ("rss", "video") else None
+        if saga:
+            dropped.append((story, f"a team's arena project the page has posted {VENUE_SAGA_POSTS} times in two days: {saga[:60]}"))
             continue
         # Nov 24: WFAA's "Texas A&M names Dr. John Thornton as Interim Athletic Director", a day after the session skipped ESPN's
         stwin = next((t for t in skipped_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)), None)
