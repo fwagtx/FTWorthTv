@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 10
+    "2026-12-03": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -164,7 +164,7 @@
       "crime": 1,
       "other": 2,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 2
     }
   },
@@ -250,7 +250,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 7,
       "video": 2,
       "wanted": 1
     }
@@ -329,7 +329,7 @@
       "texas": 1
     },
     "2026-12-03": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 7
     }
   },
@@ -476,7 +476,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T10:31:00-06:00",
+  "last_post_at": "2026-12-03T10:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2030,6 +2030,19 @@
       "source": "Fort Worth Report",
       "title": "These Fort Worth volunteers deliver food to students they’ll never meet",
       "url": "https://fortworthreport.org/2026/11/25/these-fort-worth-volunteers-deliver-food-to-students-theyll-never-meet/"
+    },
+    "8213e865e1cf50a1": {
+      "at": "2026-12-03T10:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452708219",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7686977444113791919",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas",
+      "url": "https://www.nbcdfw.com/news/sports/stars-central/plano-weighs-future-of-stars-arena-as-exclusive-talks-end-mavs-choose-downtown-dallas/4113689/"
     },
     "83ad354dab700578": {
       "at": "2026-11-21T07:35:00-06:00",
@@ -4619,6 +4632,11 @@
       "reason": "a column ('the USWNT has no excuses') with a photo of another match (Australia v. Paraguay at Levi's Stadium)",
       "title": "With World Cup qualification at stake, the USWNT has no excuses"
     },
+    "a4b267d35314d9ab": {
+      "at": "2026-12-03T15:15:24.685844+00:00",
+      "reason": "KHOU Houston's reaction piece to a U.S. Supreme Court case over Illinois and Connecticut AR-15 bans: not Fort Worth or regional news; the ph",
+      "title": "Supreme Court weighs AR-15 bans. Here’s how a Texas group is responding"
+    },
     "a6adeefe796bc032": {
       "at": "2026-11-22T15:20:35.831784+00:00",
       "reason": "a national grades column, not news; the photo was AT&T Stadium for a Longhorns win in Austin (rule added)"
@@ -5055,8 +5073,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 257,
+  "total_posts": 258,
   "tried": {
+    "0d74fe60c05c206e": {
+      "at": "2026-12-03T15:15:24.687340+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Fantasy football Week 13 Start 'Em & Sit 'Em: Sam Darnold soldifies Seahawks QB1 vs. Cowboys"
+    },
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5067,20 +5090,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Spotify Wrapped 2026 tells you how musically promiscuous you are"
     },
-    "199d6750f30ae170": {
-      "at": "2026-12-02T15:15:11.561458+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Gov.-elect Gina Hinojosa vows to keep politics out of public safety as she prepares to lead Texas"
-    },
     "1e2b583fefd47f19": {
       "at": "2026-12-02T16:16:01.601317+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "New Texas laws taking effect in 2027"
     },
-    "491c8604e0d22766": {
-      "at": "2026-12-02T15:15:11.561442+00:00",
+    "3cf16cef202a9a4d": {
+      "at": "2026-12-03T15:15:24.687338+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "James L. West hosts dementia-friendly ‘Sounds of the Season’ concert"
+      "title": "North Texas foster care under the microscope as lawmakers review DFPS ahead of legislative session"
+    },
+    "49e672f72630155d": {
+      "at": "2026-12-03T15:15:24.687325+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "50b40c48e287ead7": {
       "at": "2026-12-02T15:45:33.287435+00:00",
@@ -5091,6 +5114,11 @@
       "at": "2026-12-03T14:17:12.065771+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Jim “Doc” McCloughan to receive Great American Patriot Award"
+    },
+    "5994c740c9300b1d": {
+      "at": "2026-12-03T15:15:24.687341+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
     },
     "5cb1b1e2bbc19ba8": {
       "at": "2026-12-02T16:16:01.601326+00:00",
@@ -5128,7 +5156,7 @@
       "title": "Fort Worth Chamber Welcomes Christie Goodman as Vice President of Government Affairs"
     },
     "bfba91bb4b8c6047": {
-      "at": "2026-12-03T12:46:55.591852+00:00",
+      "at": "2026-12-03T15:15:24.687335+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas A&M opens moonscape to test future moon missions"
     },
@@ -5210,7 +5238,8 @@
     "lib-downtown-fort-worth-in-2015-jpg",
     "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
     "lib-rain-on-a-blue-umbrella-jpg",
-    "lib-clear-umbrella-rain-liverpool-unsplash-jpg"
+    "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
+    "commons-148694890"
   ],
   "version": 1
 }
