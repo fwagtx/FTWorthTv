@@ -2513,3 +2513,33 @@ def test_render_485_rules(settings, now, monkeypatch):
     report = run(settings, now=now, stories=[ad], publisher_name="dryrun")
     assert not report.drafts
     assert any(s.id == "fwr1" and r == "a sponsored article: an ad, not news" for s, r in report.skipped)
+
+
+def test_render_486_rules(settings, tmp_path):
+    import json
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import closing_file, pick
+    from ftworthtv.session import record_posted
+    from ftworthtv.state import State
+    root = Path(__file__).resolve().parents[1]
+    # a store under a "CLOSES" banner says the opposite of an opening: that file is for a story about a closing only
+    opening = "h-e-b to open its first store in arlington. no date has been set yet for the store's groundbreaking or opening."
+    for seed in range(16):                  # a random pick among the topic's files: no draw may be the closing store
+        photo = pick(root, ["heb"], text=opening, rng=random.Random(seed))
+        assert photo is not None and photo.id != "lib-hebbellaireold-jpg"
+    closing = "h-e-b is closing its bellaire store on sunday"
+    assert any(pick(root, ["heb"], text=closing, rng=random.Random(seed)).id == "lib-hebbellaireold-jpg" for seed in range(40))
+    assert closing_file("File:Abandoned Kmart store in Arlington.jpg")
+    assert closing_file("File:Closed_Sears_at_Hulen_Mall.jpg")
+    assert not closing_file("File:H-E-B Grocery (54860188918).jpg")
+    # a draft skipped for its picture alone is tried again later; any other skip is remembered for good
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "report.json").write_text(json.dumps({"skipped_by_writer": []}), encoding="utf-8")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    record_posted(run_dir, settings, {}, {"heb1": "retry: a closing-store photo for an opening; the library rule now keeps it out",
+                                          "col1": "a column, not news"})
+    state = State(settings.state_path)
+    assert state.tried("heb1") and not state.skipped("heb1")
+    assert state.skipped("col1") and not state.tried("col1")

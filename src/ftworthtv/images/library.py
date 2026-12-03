@@ -537,6 +537,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
         have = [e for e in lib if e.get("topic") == topic and photo_key(e.get("id") or "") not in used and (root / e["file"]).exists()
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
                 and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
+                and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one
@@ -553,6 +554,20 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
 _BRAND_FILES = ((("playstation", "ps5", "ps4", "dualsense", "dualshock"), ("playstation", "ps5", "ps4", "ps6", "sony", "dualsense")),
                 (("xbox",), ("xbox",)),
                 (("nintendo", "joy-con", "joycon"), ("nintendo", "switch")))
+
+
+# Dec 3, render 486: FOX 4's "H-E-B to open its first store in Arlington" drew the Bellaire H-E-B under its red "CLOSES
+# 03.12.17" banner: a picture of a store closing says the opposite of an opening. That file now carries `only_when` closing
+# phrases; a file whose title says the place is closed, closing or abandoned is held to the same rule
+_CLOSING_FILE_RE = re.compile(r"\b(?:closed|closing|closes|going out of business|abandoned|demolished|demolition|vacant|derelict|"
+                              r"boarded[- ]up)\b", re.I)
+_CLOSING_TEXT_RE = re.compile(r"\b(?:clos(?:e|es|ed|ing|ure|ures)|shut(?:s|ting)? down|shutter(?:s|ed|ing)?|going out of business|"
+                              r"abandon\w*|demoli\w+|vacant|derelict)\b", re.I)
+
+
+def closing_file(title: str) -> bool:
+    """A library file whose title shows a closed, closing or abandoned place: only for a story about a closing."""
+    return bool(_CLOSING_FILE_RE.search(re.sub(r"[_]+", " ", title or "")))
 
 
 def brand_mismatch(title: str, text: str) -> bool:

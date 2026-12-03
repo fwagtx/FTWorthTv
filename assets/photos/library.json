@@ -1100,7 +1100,18 @@
   "licence_name": "CC BY-SA 3.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:HEBBellaireold.jpg",
   "width": 1280,
-  "height": 720
+  "height": 720,
+  "only_when": [
+   "closing",
+   "closes",
+   "closed",
+   "close its",
+   "to close",
+   "will close",
+   "shutting",
+   "shut down",
+   "shuts down"
+  ]
  },
  {
   "id": "lib-i-35w-south-exit-60-us81-us287-half-mile-49166741902-jpg",

@@ -20,7 +20,9 @@ out and that nothing be left for them to set up, so the page publishes like this
    later), and records them with `ftworthtv session record`, which updates `state/posted.json` and the review log and is
    pushed so the next render skips them.
    The record step runs every cycle, posts or not: it also remembers drafts that only a daily category cap held back,
-   so the next day's render may still take them while they are under 36 hours old.
+   so the next day's render may still take them while they are under 36 hours old. A skipped draft is never redrafted,
+   except one whose reason starts "retry:": a good story whose picture alone failed, fixed by a rule the same cycle,
+   is tried again two hours later.
    `posting.networks` in `config/brand.yaml` follows the brand's connections in Metricool: every cycle reads them
    (getBrandSettings) and drops or restores Instagram on its own, so a disconnected network never blocks Facebook.
 3. **Viewer photos and clips** come in the same way: the session reads the sheet "Fort Worth Daily — viewer videos" and

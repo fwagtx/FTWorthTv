@@ -183,9 +183,13 @@ def writer_failed(run_dir: Path) -> list[tuple[str, str, str]]:
             if isinstance(r, dict) and r.get("id") and str(r.get("reason", "")) in WRITER_RETRY_REASONS]
 
 
+RETRY_PREFIX = "retry:"      # a skip reason that starts so: the story is good and only its picture failed
+
+
 def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], skipped: dict[str, str] | None = None) -> int:
     """posted: {story_id: {"post_id": ..., "story_post_id": ..., "at": iso}} -> state + review log, like the publish step.
-    skipped: {story_id: reason} for drafts the session chose not to post; they are remembered so no later render redrafts them."""
+    skipped: {story_id: reason} for drafts the session chose not to post; they are remembered so no later render redrafts them.
+    A reason that starts "retry:" (a good story whose picture failed, fixed by a rule the same cycle) is tried again later."""
     state = State(settings.state_path)
     n = 0
     titles = {}
@@ -196,7 +200,13 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
         except Exception:
             continue
     for story_id, reason in (skipped or {}).items():
-        if not state.has(story_id):
+        if state.has(story_id):
+            continue
+        if reason.lower().startswith(RETRY_PREFIX):
+            # Dec 3, render 486: FOX 4's H-E-B Arlington store came with a closing-store photo the same cycle's rule fixed;
+            # a draft skipped for its picture alone is tried again after pipeline.RETRY_HOURS instead of being dropped
+            state.mark_tried(story_id, titles.get(story_id, ""), reason, datetime.now(timezone.utc))
+        else:
             state.mark_skipped(story_id, reason, datetime.now(timezone.utc), title=titles.get(story_id, ""))
     for sid, title, reason in cap_held(Path(run_dir)):
         if not state.has(sid) and sid not in posted and not state.skipped(sid):
