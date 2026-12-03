@@ -2358,6 +2358,11 @@ _NOT_BREAKING_RE = re.compile(r"\b(?:active shooter|evacuation|lockdown|shelter 
                               r"\b(?:active shooter|evacuation|lockdown|shelter in place|hazmat|explosion)\b", re.I)
 # a flood-control project is public works, not weather: Nov 25, the City of Fort Worth's "Work session, special called meeting
 # scheduled Dec. 1" (a Texas Water Development Board grant for "Lebow Flood Mitigation") was filed as weather and held by its cap
+# Dec 3, render 482: The Hollywood Reporter's "'Dune' Stars Weigh in on Going Up Against 'Avengers: Doomsday'" was filed as sports
+# for "Stars" and drawn with a college practice rink: a film's, a show's or a genre's stars are its cast, not the Dallas Stars
+_NOT_SPORTS_RE = re.compile(r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
+                            r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
+                            r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b", re.I)
 _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|control|insurance|plains?|prevention|protection|"
                              r"risk reduction|infrastructure|bonds?|stud(?:y|ies)|maps?|projects?|channels?)\b"
                              # Nov 26, render 261: the Fort Worth Report's state-bird story ("Others hail the mockingbird") was
@@ -2456,6 +2461,7 @@ def infer_category(story: Story) -> str:
     # training for an emergency is not the emergency: Nov 25, KVUE's "Texas State's ALERRT Center receives $10M to expand active
     # shooter response training" was filed as breaking news and drafted as a text card
     text, title = _NOT_BREAKING_RE.sub(" ", text), _NOT_BREAKING_RE.sub(" ", title)
+    text, title = _NOT_SPORTS_RE.sub(" ", text), _NOT_SPORTS_RE.sub(" ", title)
     text, title = _NOT_BUSINESS_RE.sub(" in ", text), _NOT_BUSINESS_RE.sub(" in ", title)
     # another region's story is breaking news only when its headline says so: Nov 23, KVUE's "Mexico demands SpaceX clean up
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact

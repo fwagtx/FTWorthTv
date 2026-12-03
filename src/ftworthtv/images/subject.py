@@ -340,7 +340,9 @@ def entities(title: str, body: str = "") -> list[str]:
     # "Advocates" (the body's "Class of Advocates for Healthcare") and found Wikimania 2026 by Wiki Advocates Philippines. A
     # lone word the text also writes in lowercase ("the advocates who believe", "improving healthcare") is a common word in
     # a longer name, never a name of its own
-    body_lower = {_clean(w).lower() for w in _TOKEN.findall(body or "") if w[:1].islower()}
+    # (a text that is lowercased throughout says nothing about capitals: Story.text() lowercases the summary)
+    cased = any(ch.isupper() for ch in (body or ""))
+    body_lower = {_clean(w).lower() for w in _TOKEN.findall(body or "") if w[:1].islower()} if cased else set()
     if _title_case(tokens):
         tokens, proper = _sentence_case(tokens, headline, body)
         body_mid |= proper                    # "Netflix Raises Prices": a name the text writes as one may open the headline
@@ -408,7 +410,12 @@ def entities(title: str, body: str = "") -> list[str]:
             continue
         keep = bool(words) and low not in STOP and low not in ACRONYM_STOP and low not in COMMON_NOUNS and low not in ADJECTIVES and not DEMONYM_RE.match(low) and (
             len(words) > 1 or possessive or acronym or low in body_mid or _known_subject(low) or not seg_start and low not in STOP) and not (
-            len(words) == 1 and not possessive and not acronym and low in body_lower and not _known_subject(low))
+            len(words) == 1 and not possessive and not acronym and low in body_lower and not _known_subject(low)) and not (
+            # Dec 3, render 482: the Business Press's all-caps "... HEADLINED BY COUNTRY MUSIC STAR GAVIN ADCOCK" searched "country
+            # music" (the release's Title Case dek says "Country Music Lineup") and found a Minnesota theatre: a phrase the text
+            # also writes in lowercase ("a blend of country music") is a common phrase, not a name
+            cased and len(words) > 1 and not possessive and not _known_subject(low)
+            and re.search(r"(?<![A-Za-z])" + re.escape(low) + r"(?![A-Za-z])", body or ""))
         # a lone capitalised word that opens a segment ("Made in Tarrant: Gobble up barbecue ...") is capitalised for the
         # colon, not because it names anything (Nov 22: "Gobble" was searched for a barbecue restaurant story)
         if keep and phrase not in out:

@@ -690,11 +690,20 @@ _COUNTRIES = ("afghanistan", "albania", "algeria", "angola", "argentina", "armen
               "sweden", "switzerland", "syria", "taiwan", "tajikistan", "tanzania", "thailand", "tunisia", "turkmenistan",
               "uganda", "ukraine", "united arab emirates", "united kingdom", "uruguay", "uzbekistan", "venezuela", "vietnam",
               "wales", "yemen", "zambia", "zimbabwe")
-_COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES, key=len, reverse=True)) + r")(?![a-z])")
+# Dec 3, render 482: "Midwest Country Music Theater, Sandstone, Minnesota" for a Fort Worth Stockyards festival: another state's
+# file is another state's place. States that are also names or streets (Washington, Georgia, Virginia, Carolina, Indiana,
+# Montana, Dakota) stay out.
+_US_STATES = ("alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware", "florida", "hawaii",
+              "idaho", "illinois", "iowa", "kansas", "kentucky", "louisiana", "maryland", "massachusetts", "michigan", "minnesota",
+              "mississippi", "missouri", "nebraska", "nevada", "new hampshire", "new jersey", "new mexico", "new york",
+              "north carolina", "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
+              "south dakota", "tennessee", "utah", "vermont", "west virginia", "wisconsin", "wyoming")
+_COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES + _US_STATES, key=len, reverse=True))
+                         + r")(?![a-z])")
 
 
 def foreign_place_photo(titled: str, story_text: str) -> bool:
-    """A web file whose name or title sets it in a country the story never names."""
+    """A web file whose name or title sets it in a country, or another US state, the story never names."""
     low = re.sub(r"[_\s]+", " ", (titled or "").lower())
     story = (story_text or "").lower()
     return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))

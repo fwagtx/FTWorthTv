@@ -709,6 +709,12 @@ _MISSING_OBJECT_RE = re.compile(r"\b(?:spoke|speaks|speaking|talked|talks|talkin
 _GAME_LINE_END_RE = re.compile(r"(\b\d{1,2}(?::\d{2})?\s*[ap]\.m\.\s+(?:[ECMP][SD]?T)\s*\([A-Za-z0-9+&.' ]{2,24}\))\s+(?=[A-Z])")
 
 
+# Dec 3, render 482: the Fort Worth Business Press ran the Smokedown release as written: "Fort Worth's Premier Music Festival & BBQ
+# Competition Returns Saturday, April 17; Featuring New Star-Studded Country Music Lineup FORT WORTH, TEXAS: Fire up the pits
+# ...". A Title Case subhead with no full stop, before an all-caps dateline, is the release's banner, not a sentence
+_RELEASE_HEAD_RE = re.compile(r"^[^.!?]{0,240}?\s*\b[A-Z][A-Z.'’ -]{2,30}, (?:TEXAS|Texas|TX)\s*(?:[:—–]|--?)\s+")
+
+
 def trim_trailing_phrase(sentence: str, limit: int) -> str:
     """A sentence over the length limit keeps its main clause when the rest is a trailing phrase. Nov 23, CBS Texas: "The
     Dallas Cowboys and The Salvation Army will mark a major milestone ... at AT&T Stadium on Monday, kicking off Thanksgiving
@@ -799,6 +805,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
     text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text)))   # datelines and "Updated on: ..." stamps are not sentences
     text = _GAME_LINE_END_RE.sub(r"\1. ", text)    # "... Friday, 7 p.m. CT (ABC) Utah is a lock": the wire's game line ends there
+    text = _RELEASE_HEAD_RE.sub("", text, count=1)  # a release's subhead and its "FORT WORTH, TEXAS:" dateline
     whole = _split_sentences(text)                                       # every sentence, past the lead too
     want = max_n + 1 if title else max_n                                 # one spare, in case the dek goes
     raw_first = re.sub(r"\W+", " ", (_split_sentences(text) or [""])[0]).strip().lower()    # the feed's dek, when it has one
@@ -849,6 +856,14 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         if (part.endswith("?") or re.search(r"\b[Yy]ou\b", part) or part.lower().startswith(("it would be", "imagine", "let's", "let us"))) \
                 and not tip_line(part):
             continue                                          # a columnist's rhetorical question or second person is not a news sentence
+        if part.endswith("!") and not tip_line(part):
+            # Dec 3, render 482: the Smokedown release's "Fire up the pits and turn up the music!"; NBC 5's "Fort Worth is shining
+            # bright for the holidays!": an exclamation is a release's cheer or a feature's flourish, never a fact. One tacked
+            # onto a fact goes alone: "... through Thursday morning at 9 a.m. It's cold!"
+            head = re.match(r"^(.{25,}?[.])\s+[A-Z][^.!?]{0,40}!$", part)
+            if not head:
+                continue
+            part = head.group(1)
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
         if _FIRST_PERSON_RE.match(part):

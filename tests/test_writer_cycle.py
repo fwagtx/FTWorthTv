@@ -2363,3 +2363,48 @@ def test_render_481_rules(settings, now):
                   summary=intro, url="https://fortworth.culturemap.com/news/travel/texas-travel-ideas-december-2026/", published=now)
     copy, _ = write_copy(story, settings, now)
     assert copy.skip and "roundup" in copy.skip_reason
+
+
+def test_render_482_rules(settings, now):
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.providers import foreign_place_photo
+    from ftworthtv.images.subject import entities
+    from ftworthtv.writer import _sentences
+    # a film's stars are its cast, not the Dallas Stars
+    dune = Story(id="d", source="The Hollywood Reporter", source_kind="rss",
+                 title="‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’ for “Dunesday” Weekend",
+                 summary="Zendaya, Jason Momoa and Denis Villeneuve spoke about the upcoming box office showdown at the 'Dune: Part "
+                         "Three' premiere on Wednesday.", url="https://www.hollywoodreporter.com/movies/movie-news/dune-1")
+    assert infer_category(dune) != "sports"
+    stars = Story(id="s", source="NBC 5 DFW", source_kind="rss", title="Stars beat Blues 4-2 behind Robertson's two goals",
+                  summary="Jason Robertson scored twice as the Dallas Stars beat the St. Louis Blues 4-2 on Tuesday night.",
+                  url="https://www.nbcdfw.com/news/sports/stars-central/stars-blues/1")
+    assert infer_category(stars) == "sports"
+    # a phrase the text also writes in lowercase is a common phrase, not a name to search
+    title = ("SYNDICATE SMOKEDOWN & MUSIC FESTIVAL ANNOUNCES 2027 RETURN TO FORT WORTH STOCKYARDS HEADLINED BY COUNTRY MUSIC STAR "
+             "GAVIN ADCOCK")
+    release = ("Fort Worth’s Premier Music Festival & BBQ Competition Returns Saturday, April 17; Featuring New Star-Studded Country "
+               "Music Lineup FORT WORTH, TEXAS: Fire up the pits and turn up the music! Hometown event organizers from the Fort Worth "
+               "Stock Show Syndicate today announced the return of the Syndicate Smokedown & Music Festival , bringing its signature "
+               "blend of country music, award-winning barbecue, and true Texas hospitality back to the historic Fort Worth Stockyards "
+               "on Saturday, April 17, 2027 . Fort Worth’s signature spring music and BBQ celebration will feature a new lineup of "
+               "nationally recognized country music artists, headlined by Gavin Adcock .")
+    found = [e.lower() for e in entities(title, release)]
+    assert "country music" not in found
+    assert any("gavin adcock" in e for e in found)
+    # a web file named for another US state the story never names
+    assert foreign_place_photo("File:Midwest Country Music Theater, Sandstone, Minnesota-01.jpg", f"{title} {release}")
+    assert not foreign_place_photo("File:Fort Worth Stockyards 2024.jpg", f"{title} {release}")
+    assert not foreign_place_photo("File:TCU vs Kansas 2025.jpg", "TCU beat Kansas 31-24 in Lawrence on Saturday.")
+    # a release's banner and dateline, and its cheer, are not sentences
+    caption = _sentences(release, title=title)
+    assert not any("FORT WORTH, TEXAS" in s or "Premier Music Festival" in s or s.endswith("!") for s in caption)
+    # an exclamation tacked onto a fact goes alone
+    assert _sentences("A freeze warning is in effect for temperatures dipping near or below 32 degrees across North Texas through "
+                      "Thursday morning at 9 a.m. It's cold!")[0].endswith("at 9 a.m.")
+    assert not _sentences("Fort Worth is shining bright for the holidays! The Parade of Lights draws thousands downtown every year.")[0].endswith("!")
+    # a plain dateline still goes, and the sentence after it stays
+    assert _sentences("FRISCO, Texas -- The Dallas Cowboys signed a veteran linebacker on Wednesday to bolster their depth before "
+                      "Sunday's game.") == ["The Dallas Cowboys signed a veteran linebacker on Wednesday to bolster their depth before Sunday's game."]
+    # a lowercased text says nothing about capitals: the names stay
+    assert "Justin Timberlake" in entities("Justin Timberlake documentary trailer arrives", "justin timberlake's new documentary arrives.")
