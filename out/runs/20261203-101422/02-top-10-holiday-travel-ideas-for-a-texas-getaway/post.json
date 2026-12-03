@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T16:39:22.996801+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-101422/02-top-10-holiday-travel-ideas-for-a-texas-getaway/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-101422/02-top-10-holiday-travel-ideas-for-a-texas-getaway/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Top 10 holiday travel ideas for a Texas getaway in December",
+    "caption": "December not only brings in the holiday season, it also brings many opportunities to take a quick vacation to enjoy winter festivities in Dallas-Fort Worth and beyond.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/travel/texas-travel-ideas-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "74bade587b191d14",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Top 10 holiday travel ideas for a Texas getaway in December",
+    "summary": "December not only brings in the holiday season, it also brings many opportunities to take a quick vacation to enjoy winter festivities in Dallas-Fort Worth and beyond.",
+    "url": "https://fortworth.culturemap.com/news/travel/texas-travel-ideas-december-2026/",
+    "published": "2026-12-03T15:30:02+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.8315
+  }
+}

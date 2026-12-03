@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-101422/01-12-0-utah-defending-champ-texas-tech-go-into-big/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-101422/01-12-0-utah-defending-champ-texas-tech-go-into-big/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "12-0 Utah, defending champ Texas Tech, go into Big 12 title set for CFP berths",
+    "caption": "Tech defeated TCU to clinch their spot; Utah is likely headed for its first College Football Playoffs, but would also like to win its first appearance in the final Big 12 Championship game. No. 2 Utah (12-0, CFP No. 2) vs. No. 8 Texas Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC) Utah is a lock to make the College Football Playoff for the first time.\n\nTexas Tech should be in the 12-team field for the second year in a row, outside of an unlikely lopsided loss to the Utes. A second Big 12 championship in a row would probably get the Red Raiders a first-round playoff game at home, where they have won their last 15 games.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/undefeated-utah-and-defending-champ-texas-tech-go-into-big-12-title-game-set-for-cfp-berths/4113691/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "60d8f2a67fd2d531",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "12-0 Utah, defending champ Texas Tech, go into Big 12 title set for CFP berths",
+    "summary": "Tech defeated TCU to clinch their spot; Utah is likely headed for its first College Football Playoffs, but would also like to win its first appearance in the final Big 12 Championship game. No. 2 Utah (12-0, CFP No. 2) vs. No. 8 Texas Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC) Utah is a lock to make the College Football Playoff for the first time. Texas Tech should be in the 12-team field for the second year in a row, outside of an unlikely lopsided loss to the Utes. A second Big 12 championship in a row would probably get the Red Raiders a first-round playoff game at home, where they have won their last 15 games. The Utes, in their third Big 12 season, will try to extend an FBS-best 18-game winning streak to become the conference’s seventh different champion in as many seasons. They get a first-round CFP bye if they stay in the top four. As Texas Tech quarterback Thomas…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/undefeated-utah-and-defending-champ-texas-tech-go-into-big-12-title-game-set-for-cfp-berths/4113691/",
+    "published": "2026-12-03T06:49:35-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/08/AP26231532751128.jpg?quality=85&strip=all&fit=3000,2000",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.945
+  }
+}
