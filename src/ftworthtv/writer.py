@@ -888,7 +888,39 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         k = _full_name_later(out[0], out[1:], title)
         if k is not None and not _backref(out[k + 1]):
             out.insert(0, out.pop(k + 1))
+    # Dec 3, render 476: NBC 5's caption opened "Bibb, the Dallas Wings’ CEO and managing partner, spoke about ..." and no
+    # sentence gave the first name the headline gives ("... CEO Greg Bibb"): a caption that opens on a bare surname names
+    # the person in full
+    if title and out:
+        opener = _bare_surname_opener(out[0], title, out)
+        if opener:
+            out[0] = opener[1] + out[0][len(opener[0]):]
     return out
+
+
+# after a sentence-opening surname, what marks it as a person: "Bibb, the Dallas Wings' CEO", "Mullins, 32,", "Parker said"
+_OPENER_PERSON_RE = re.compile(r"(?:,\s+(?:the|a|an|who|\d{1,3},)\s|\s+(?:said|says|told|added|announced|spoke|wrote)\b)")
+
+
+def _title_case(title: str) -> bool:
+    """Most of the headline's longer words capitalized ("Heavy Rain Expected Across North Texas"): its capitals name nobody."""
+    words = [w for w in re.findall(r"[A-Za-z][\w’'-]*", title or "") if len(w) > 3]
+    return bool(words) and sum(w[0].isupper() for w in words) >= 0.8 * len(words)
+
+
+def _bare_surname_opener(first: str, title: str, out: list[str]) -> tuple[str, str] | None:
+    """(surname, full name) when `first` opens on a person's bare surname that the headline gives in full and no sentence
+    does: "Bibb, the Dallas Wings’ CEO ..." under "... Wings want solutions from Dallas: CEO Greg Bibb"."""
+    m = re.match(r"[A-Z][a-z]+(?:-[A-Z][a-z]+)*", first or "")
+    if not m or _title_case(title) or not _OPENER_PERSON_RE.match(first[m.end():]):
+        return None
+    w = m.group(0)
+    for t in re.finditer(rf"\b([A-Z][a-z]+) {re.escape(w)}\b", title or ""):
+        full = t.group(0)
+        if t.group(1).lower() in _NOT_A_GIVEN_NAME or any(full in s for s in out):
+            continue
+        return w, full
+    return None
 
 
 # words that come before a surname without being a first name: titles and the places in team and agency names
@@ -1627,6 +1659,32 @@ def shift_stale_month(caption: str, now_local: datetime, published_local: dateti
         out = "last month" if m.group(1).lower() == "earlier" else "early last month"
         return out[:1].upper() + out[1:] if m.group(0)[:1].isupper() else out
     return _EARLIER_THIS_MONTH_RE.sub(last, caption)
+
+
+_COMMUTE_RE = re.compile(r"\b(morning|afternoon|evening) (?:commute|drive|rush(?: hour)?)\b|\b(drive home|drive (?:in )?to work)\b", re.I)
+_AHEAD_RE = re.compile(r"\b(?:will|could|may|might|should|expect|expected|going to|ahead of|in time for)\b", re.I)
+
+
+def drop_passed_commute(caption: str, at_local: datetime) -> str:
+    """Dec 3, render 476: CBS's "Rain is quickly moving in from the west and will become widespread during the morning
+    commute." was queued for 9:41 am, after the commute it looks ahead to. A sentence that looks ahead to the morning commute
+    goes once the post goes out at 9 am or later, one about the afternoon or evening commute at 7 pm or later; a sentence
+    about how a commute went stays. Returns "" when nothing would be left."""
+    paras, changed = [], False
+    for para in (caption or "").split("\n\n"):
+        keep, dropped = [], False
+        for s in _split_sentences(para):
+            m = _COMMUTE_RE.search(s)
+            if m and _AHEAD_RE.search(s):
+                part = (m.group(1) or ("evening" if "home" in m.group(2).lower() else "morning")).lower()
+                if at_local.hour >= (9 if part == "morning" else 19):
+                    dropped = True
+                    continue
+            keep.append(s)
+        changed = changed or dropped
+        if keep:
+            paras.append(" ".join(keep) if dropped else para)
+    return "\n\n".join(paras) if changed else (caption or "")
 
 
 def passed_window(caption: str, now_local: datetime) -> str:

@@ -488,3 +488,30 @@ def test_students_arriving_at_a_temporary_campus_is_the_same_move():
     posted = "Fort Worth elementary school students face move after safety concerns force campus closure"
     assert same_school_move("Students arrive at temporary campus while their Fort Worth school undergoes emergency repairs", "", posted)
     assert not same_school_move("Arlington students arrive at temporary campus after fire", "", posted)
+
+
+def test_the_caption_is_read_at_the_time_it_goes_out(settings, now):
+    # Dec 3, render 476: CBS's rain story was rendered at 7:43 and queued for 9:41, behind the posts already scheduled, still
+    # saying the rain "will become widespread during the morning commute"
+    from datetime import datetime as _dt, timezone as _tz
+    from ftworthtv.session import build_manifest
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=example_stories(settings, now), publisher_name="dryrun")
+    folder = report.drafts[0].image.path.parent
+    data = json.loads((folder / "post.json").read_text())
+    data["copy"]["caption"] = ("Rain is quickly moving in from the west and will become widespread during the morning commute. "
+                               "It's a First Alert Weather Day due to disruptive heavy rain and some thunderstorms throughout Thursday.")
+    (folder / "post.json").write_text(json.dumps(data))
+    early, late = _dt(2026, 12, 3, 13, 30, tzinfo=_tz.utc), _dt(2026, 12, 3, 15, 41, tzinfo=_tz.utc)     # 7:30 and 9:41 am Central
+
+    def row(start):
+        return [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo", start=start) if not r.get("skip")][0]
+    assert "morning commute" in row(early)["metricool"]["post"]["text"]
+    out = row(late)
+    assert out["metricool"]["post"]["text"].startswith("It's a First Alert Weather Day") and "commute" not in out["caption"]
+    assert not out["problems"]
+    # a window the caption announces that closes before the post goes out is a problem, not a post
+    data["copy"]["caption"] = "Crews will close the ramp between 6 and 9 a.m. Thursday for repairs on the bridge deck over I-30."
+    (folder / "post.json").write_text(json.dumps(data))
+    assert not any("time window" in p for p in row(early)["problems"])
+    assert any("time window has passed by 09:41" in p for p in row(late)["problems"])

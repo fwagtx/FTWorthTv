@@ -67,7 +67,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   "church", "celebration", "enrollment", "isd", "superintendent", "teachers",
-                  "teacher", "classroom", "campus", "families", "foster", "adoption"],
+                  "teacher", "classroom", "campus", "families", "foster", "adoption",
+                  # Dec 3, render 476: WFAA's "Arlington mother said her son's life has improved thanks to a local youth program"
+                  # was filed as crime for the "police officer" who started the program
+                  "youth program", "youth programs", "mentor", "mentors", "mentoring", "mentorship", "after-school program"],
     "breaking": ["breaking:", "breaking news", "developing:", "developing story", "evacuat", "explosion", "massive fire", "amber alert",
                  "active shooter", "lockdown", "shelter in place",   # "breaking records" is not breaking news
                  "house fire", "apartment fire", "structure fire", "home fire", "grass fire", "brush fire", "wildfire", "blaze",

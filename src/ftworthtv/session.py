@@ -125,6 +125,18 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
         image_url = raw_url(repo, branch, run_dir, card, settings.root) if draft.mode != "link" else None
         story_url = raw_url(repo, branch, run_dir, story_img, settings.root)
         problems = preflight(draft, network=False)
+        # Dec 3, render 476: CBS's "... will become widespread during the morning commute." was rendered at 7:43 and queued
+        # for 9:41, behind the posts already scheduled: the caption is read at the time the post goes out
+        from .writer import drop_passed_commute, passed_window
+        fresh = drop_passed_commute(draft.copy.caption or "", when)
+        if fresh != (draft.copy.caption or ""):
+            if fresh.strip():
+                draft.copy = draft.copy.model_copy(update={"caption": fresh})
+            else:
+                problems.append(f"its only sentence looks ahead to a commute that is over by {when:%H:%M}")
+        window = passed_window(draft.copy.caption or "", when)
+        if window:
+            problems.append(f"its time window has passed by {when:%H:%M}: {window}")
         im = draft.image
         rows.append({
             "folder": str(folder), "story_id": draft.story.id, "headline": draft.copy.headline, "title": draft.story.title,

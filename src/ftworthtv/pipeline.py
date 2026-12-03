@@ -350,6 +350,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
         undated = shift_stale_month(undated, now.astimezone(settings.tz),
                                     story.published.astimezone(settings.tz) if story.published else None)
+        from .writer import drop_passed_commute
+        fresh = drop_passed_commute(undated, now.astimezone(settings.tz))
+        if not fresh.strip():          # Dec 3, render 476: "... will become widespread during the morning commute." at 9:41 am
+            report.skipped.append((story, "its only sentence looks ahead to a commute that is over"))
+            continue
+        undated = fresh
         if undated != (copy.caption or ""):            # Nov 30: "on Saturday morning" nine days after a Nov. 21 shootout
             copy = copy.model_copy(update={"caption": undated})
         window = passed_window(copy.caption or "", now.astimezone(settings.tz))

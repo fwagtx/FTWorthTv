@@ -2132,3 +2132,48 @@ def test_the_sentence_that_names_her_in_full_leads():
                "run for a second full term.")
     sents = _sentences(summary, title="Mayor Parker won’t run again")
     assert sents[0].startswith("After taking office in 2021, Parker led")
+
+
+def test_render_476_rules():
+    from zoneinfo import ZoneInfo
+    from ftworthtv.writer import drop_passed_commute
+    # a caption that opens on a bare surname names the person the headline names in full
+    summary = ("Bibb, the Dallas Wings’ CEO and managing partner, spoke about the WNBA team’s path forward in an interview "
+               "with NBC 5’s Wayne Carter on Wednesday. The Dallas Mavericks are working with city leaders to make downtown "
+               "their home of the future.")
+    sents = _sentences(summary, title="With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb")
+    assert sents[0].startswith("Greg Bibb, the Dallas Wings’ CEO and managing partner, spoke")
+    # ... not from a headline in title case, nor for a word that nothing marks as a person
+    summary = "Rain, the first in weeks, will spread across Tarrant County through the morning hours on Thursday."
+    assert _sentences(summary, title="Heavy Rain Expected Across North Texas")[0].startswith("Rain, the first in weeks")
+    summary = "Crews worked through the night to clear the wreck from the eastbound lanes of Interstate 30."
+    assert _sentences(summary, title="Fire Crews clear a wreck on I-30 in Arlington")[0].startswith("Crews worked")
+    # a sentence that looks ahead to a commute goes once the commute is over
+    tz = ZoneInfo("America/Chicago")
+    cap = ("Rain is quickly moving in from the west and will become widespread during the morning commute. It's a First Alert "
+           "Weather Day due to disruptive heavy rain and some thunderstorms throughout Thursday.\n\nThe threat of any severe "
+           "storms will be well out to the east as the front pushes through.")
+    assert drop_passed_commute(cap, datetime(2026, 12, 3, 7, 30, tzinfo=tz)) == cap
+    assert drop_passed_commute(cap, datetime(2026, 12, 3, 9, 41, tzinfo=tz)) == (
+        "It's a First Alert Weather Day due to disruptive heavy rain and some thunderstorms throughout Thursday.\n\n"
+        "The threat of any severe storms will be well out to the east as the front pushes through.")
+    past = "Rain slowed the morning commute across Fort Worth, with several crashes reported on Interstate 35W."
+    assert drop_passed_commute(past, datetime(2026, 12, 3, 10, 0, tzinfo=tz)) == past
+    eve = "Storms could arrive during the evening commute in Fort Worth. Highs reach 76 degrees today."
+    assert drop_passed_commute(eve, datetime(2026, 12, 3, 18, 30, tzinfo=tz)) == eve
+    assert drop_passed_commute(eve, datetime(2026, 12, 3, 19, 5, tzinfo=tz)) == "Highs reach 76 degrees today."
+    assert drop_passed_commute("Expect delays on the morning commute along Loop 820 and I-35W.",
+                               datetime(2026, 12, 3, 9, 30, tzinfo=tz)) == ""
+
+
+def test_a_youth_program_a_police_officer_started_is_community_news():
+    # Dec 3, render 476: WFAA's video was filed as crime for the officer who started the program
+    from ftworthtv.filters import infer_category
+    story = Story(id="y", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=E9KzTPTHQfI",
+                  title="Arlington mother said her son's life has improved thanks to a local youth program",
+                  summary="Arlington mother said her son's life has improved thanks to a local youth program started by a police officer.")
+    assert infer_category(story) == "community"
+    crime = Story(id="c", source="WFAA", source_kind="rss", url="https://x/c",
+                  title="Police arrest former youth program director on theft charges in Arlington",
+                  summary="Arlington police arrested a former youth program director accused of stealing donations.")
+    assert infer_category(crime) == "crime"
