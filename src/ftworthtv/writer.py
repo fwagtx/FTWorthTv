@@ -703,6 +703,12 @@ _MISSING_OBJECT_RE = re.compile(r"\b(?:spoke|speaks|speaking|talked|talks|talkin
                                 r"twenty|thirty|forty|fifty|sixty|hundreds|thousands|dozens|half)\b))", re.I)
 
 
+# Dec 3, render 481: the AP's Big 12 title preview on NBC 5 has a game line with no period ("No. 2 Utah (12-0, CFP No. 2) vs.
+# No. 8 Texas Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC)"), and the feed ran it into the next paragraph, so the caption
+# read "... 7 p.m. CT (ABC) Utah is a lock to make the College Football Playoff": a kickoff time and its network end the line
+_GAME_LINE_END_RE = re.compile(r"(\b\d{1,2}(?::\d{2})?\s*[ap]\.m\.\s+(?:[ECMP][SD]?T)\s*\([A-Za-z0-9+&.' ]{2,24}\))\s+(?=[A-Z])")
+
+
 def trim_trailing_phrase(sentence: str, limit: int) -> str:
     """A sentence over the length limit keeps its main clause when the rest is a trailing phrase. Nov 23, CBS Texas: "The
     Dallas Cowboys and The Salvation Army will mark a major milestone ... at AT&T Stadium on Monday, kicking off Thanksgiving
@@ -792,6 +798,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     out: list[str] = []
     text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
     text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text)))   # datelines and "Updated on: ..." stamps are not sentences
+    text = _GAME_LINE_END_RE.sub(r"\1. ", text)    # "... Friday, 7 p.m. CT (ABC) Utah is a lock": the wire's game line ends there
     whole = _split_sentences(text)                                       # every sentence, past the lead too
     want = max_n + 1 if title else max_n                                 # one spare, in case the dek goes
     raw_first = re.sub(r"\W+", " ", (_split_sentences(text) or [""])[0]).strip().lower()    # the feed's dek, when it has one
@@ -1064,9 +1071,12 @@ _SPLIT_WORD_RE = re.compile(r"\b(\w+?)((?: [a-z]){2,})(?=[\s,.;:]|$)")      # a 
 
 
 # a numbered roundup of picks: "These are the 19 best things to do in Fort Worth this weekend", "5 tasty new restaurants to try"
+# Dec 3, render 481: CultureMap's "Top 10 holiday travel ideas for a Texas getaway in December" came with its one-line intro and
+# a downtown skyline: ideas, getaways, trips and destinations are picks too
 _NUMBERED_ROUNDUP_RE = re.compile(r"\b\d{1,3}\s+(?:[\w'’-]+\s+){0,3}?(?:things to do|ways to (?:spend|celebrate|enjoy|ring in)|"
                                   r"(?:holiday )?events (?:this|to|happening)|places to (?:eat|see|visit|go|shop)|restaurants to try|"
-                                  r"new restaurants|spots to|light displays|things to try)\b|\bbest things to do\b", re.I)
+                                  r"new restaurants|spots to|light displays|things to try|(?:travel|gift|date|getaway|trip|vacation|weekend) ideas|getaways|"
+                                  r"day trips|road trips|destinations|small towns|holiday markets)\b|\bbest things to do\b", re.I)
 
 
 def roundup_without_picks(title: str, summary: str) -> bool:

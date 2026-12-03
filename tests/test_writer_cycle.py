@@ -2334,3 +2334,32 @@ def test_render_480_rules(settings, now):
     assert not event_held_elsewhere("Holiday market returns", "The market opens Friday in downtown Fort Worth.")
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and any("another city's show" in why for _, why in dropped)
+
+
+def test_render_481_rules(settings, now):
+    from ftworthtv.writer import _sentences, roundup_without_picks, write_copy
+    # the wire's game line has no period; the feed ran it into the next paragraph
+    title = "12-0 Utah, defending champ Texas Tech, go into Big 12 title set for CFP berths"
+    summary = ("Tech defeated TCU to clinch their spot; Utah is likely headed for its first College Football Playoffs, but would also "
+               "like to win its first appearance in the final Big 12 Championship game. No. 2 Utah (12-0, CFP No. 2) vs. No. 8 Texas "
+               "Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC) Utah is a lock to make the College Football Playoff for the first "
+               "time. Texas Tech should be in the 12-team field for the second year in a row, outside of an unlikely lopsided loss "
+               "to the Utes.")
+    out = _sentences(summary, title=title)
+    assert "No. 2 Utah (12-0, CFP No. 2) vs. No. 8 Texas Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC)." in out
+    assert not any("(ABC) Utah" in s for s in out)
+    assert "Utah is a lock to make the College Football Playoff for the first time." in out
+    # a network named mid-sentence is not a line's end
+    assert any("(ESPN) after" in s for s in _sentences(
+        "The game was moved to 7 p.m. CT (ESPN) after the network asked for a later kickoff on Saturday night in Fort Worth."))
+    # a numbered list of ideas, getaways or trips is a roundup: its intro alone names none of the picks
+    intro = ("December not only brings in the holiday season, it also brings many opportunities to take a quick vacation to enjoy "
+             "winter festivities in Dallas-Fort Worth and beyond.")
+    assert roundup_without_picks("Top 10 holiday travel ideas for a Texas getaway in December", intro)
+    assert roundup_without_picks("5 day trips from Fort Worth for the holidays", intro)
+    assert not roundup_without_picks("TCU cracks top 10 in latest CFP rankings", intro)
+    assert not roundup_without_picks("Fort Worth council weighs 3 ideas for Panther Island funding", intro)
+    story = Story(id="c", source="CultureMap Fort Worth", source_kind="rss", title="Top 10 holiday travel ideas for a Texas getaway in December",
+                  summary=intro, url="https://fortworth.culturemap.com/news/travel/texas-travel-ideas-december-2026/", published=now)
+    copy, _ = write_copy(story, settings, now)
+    assert copy.skip and "roundup" in copy.skip_reason
