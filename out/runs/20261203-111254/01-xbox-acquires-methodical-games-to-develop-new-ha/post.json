@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-111254/01-xbox-acquires-methodical-games-to-develop-new-ha/post.jpg",
+    "credit": "Photo: Sergey Galyonkin via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Playstation_Dualsense_controller.jpg",
+    "photo_id": "lib-playstation-dualsense-controller-jpg",
+    "subject": "topic:gaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-111254/01-xbox-acquires-methodical-games-to-develop-new-ha/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Xbox Acquires Methodical Games to Develop New ‘Halo’ Game; Halo Studios to Continue Work on Current Titles",
+    "caption": "Activision has revealed its new “Halo” game will be made by Raleigh, North Carolina-based Methodical Games, which Xbox has just acquired.",
+    "first_comment": "Source: Variety https://variety.com/2026/gaming/news/halo-new-game-studio-methodical-activision-xbox-1236964249/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "278a7f3db48cb5c3",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Xbox Acquires Methodical Games to Develop New ‘Halo’ Game; Halo Studios to Continue Work on Current Titles",
+    "summary": "Activision has revealed its new “Halo” game will be made by Raleigh, North Carolina-based Methodical Games, which Xbox has just acquired. Additionally, Variety has confirmed that Halo Studios, which was moved under Activision leadership earlier this year amid layoffs at Xbox, will continue to support the current “Halo” franchise games and there are no changes …",
+    "url": "https://variety.com/2026/gaming/news/halo-new-game-studio-methodical-activision-xbox-1236964249/",
+    "published": "2026-12-03T17:05:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/Halo.png",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "xbox"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.3398
+  }
+}
