@@ -2616,3 +2616,33 @@ def test_render_489_rules():
     assert not foreign_place_photo("File:Tokyo Joshi Pro Wrestling show in Japan.jpg", "Japanese women's pro wrestling from Tokyo, Japan")
     assert not foreign_place_photo("File:Adrian Morejon Toronto Blue Jays.jpg", "Rangers trade for Blue Jays reliever Adrian Morejon")
     assert not foreign_place_photo("File:Paris Texas downtown.jpg", "Paris, Texas, gets a new downtown plaza")
+
+
+def test_render_491_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, other_metro_url
+    from ftworthtv.images.subject import entities
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    # an out-of-market station's local section named for an area is that area's news; its statewide stories are not
+    kyle = "https://www.kxan.com/news/local/hays/kyle/og-beauty-youtuber-to-be-in-kyle-for-a-meet-and-greet-this-saturday/"
+    assert other_metro_url(kyle)
+    assert not other_metro_url("https://www.kvue.com/article/news/local/texas/texas-snap-benefit-backlog-delays/269-e2fcd38e")
+    assert not other_metro_url("https://www.kens5.com/article/news/local/luka-doncic-fan-shove-video/287-25e60df7")
+    assert not other_metro_url("https://www.nbcdfw.com/news/local/fort-worth/some-story/123/")
+    assert other_metro_url("https://www.kxan.com/news/local/hays/hays-cisd-takes-precautions-as-new-synthetic-opioid-circulates/")
+    assert not other_metro_url("https://www.khou.com/article/news/local/texas-missing/thurlow-buchanan-fort-worth-houston-1987/285-8")
+    assert not other_metro_url("https://www.kxan.com/news/local/studentnewsnow/student-news-now-texas-am-opens-moonscape/")
+    title = "'OG' beauty YouTuber to be in Kyle for a meet-and-greet this Saturday"
+    summary = ("Calling all 2016 makeup enthusiasts: A beauty YouTuber who's been posting videos for over a decade will be at a "
+               "meet-and-greet at a Central Texas H-E-B this Saturday, Dec. 5.")
+    story = Story(id="kyle1", source="KXAN Austin", source_kind="rss", title=title, summary=summary, url=kyle,
+                  published=now - timedelta(hours=1))
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "another metro's local story"
+    # a trade is never a photo subject, however its brand capitalises it, and neither is "OG"
+    found = [e.lower() for e in entities(title, summary)]
+    assert "youtuber" not in found and "og" not in found
+    assert "Stockyards" in entities("Influencer arrested after Stockyards stunt", "") and \
+        "Influencer" not in entities("Influencer arrested after Stockyards stunt", "")

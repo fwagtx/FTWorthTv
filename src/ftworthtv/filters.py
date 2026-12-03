@@ -1227,6 +1227,11 @@ def another_citys_traffic(title: str) -> bool:
 OTHER_METRO_AGENCIES = ("hpd", "apd", "sapd", "harris county", "travis county", "bexar county", "el paso county", "houston isd", "austin isd")
 
 
+_STATEWIDE_SECTIONS = {"texas", "state", "statewide", "politics", "education", "weather", "health", "business", "sports", "crime",
+                       "traffic", "national", "nation-world", "world", "investigations", "verify", "elections", "border",
+                       "studentnewsnow", "student-news-now"}   # and any "texas-..." series ("texas-missing": a Fort Worth cold case)
+
+
 def other_metro_url(url: str) -> bool:
     """A station that files a story under its own city ("kxan.com/news/local/austin/...") calls it that city's local news:
     Nov 24, KXAN's "Save Muny deal sparks concerns about future of Austin research lab" (a golf course deal) passed as Texas
@@ -1239,6 +1244,13 @@ def other_metro_url(url: str) -> bool:
     # by county too, and a county outside the Metroplex is another region's local news
     m = re.search(r"/local/([a-z-]+)-county/", low)
     if m and m.group(1) not in DFW_COUNTIES:
+        return True
+    # Dec 3, render 491: KXAN's "'OG' beauty YouTuber to be in Kyle for a meet-and-greet this Saturday" (kxan.com/news/local/
+    # hays/kyle/...) passed as Texas news on "a Central Texas H-E-B": an out-of-market station's local section named for an
+    # area ("hays", "williamson") is that area's news; its statewide stories sit under /local/texas/ or straight under /local/
+    m = re.search(r"/local/([a-z]+(?:-[a-z]+){0,2})/[a-z]", low)    # a short slug is followed by its id ("/x/285-1"), an area by more words
+    if m and any(st in low for st in OTHER_METRO_STATIONS) and m.group(1) not in _STATEWIDE_SECTIONS \
+            and not m.group(1).startswith("texas") and m.group(1).removesuffix("-county") not in DFW_COUNTIES:
         return True
     # Nov 27, render 304: KXAN's "State Theatre to host free Texas vs. Texas A&M rivalry watch party" (kxan.com/things-to-do/):
     # another metro station's things-to-do section lists that city's events

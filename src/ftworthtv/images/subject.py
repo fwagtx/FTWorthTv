@@ -59,6 +59,11 @@ STOP = {"out and about",   # Nov 26: the Arlington Report's "Out and About in Ar
         # U.S. Navy safety stand-down: a season is never a photo subject
         "holiday", "holidays", "holiday season", "the holiday season", "holiday seasons", "season", "festive season",
         "christmas season", "christmastime", "christmas time", "season of giving", "giving season", "winter season",
+        # Dec 3, render 491: KXAN's "'OG' beauty YouTuber to be in Kyle" searched "YouTuber" and found a stranger holding his
+        # Silver Play Button: a trade is never a photo subject, however its brand capitalises it
+        "youtuber", "youtubers", "tiktoker", "tiktokers", "instagrammer", "instagrammers", "influencer", "influencers",
+        "streamer", "streamers", "vlogger", "vloggers", "blogger", "bloggers", "podcaster", "podcasters", "creator", "creators",
+        "content creator", "content creators",
         "defense", "energy", "health", "education", "technology", "security", "industry", "government", "business", "economy",
         "housing", "transportation", "infrastructure", "manufacturing", "innovation", "workforce",   # Nov 24: "national Defense industry"
         "no", "the", "a", "an", "in", "on", "at", "for", "with", "after", "before", "as", "and", "but", "or", "to", "from", "by",
@@ -78,7 +83,7 @@ STOP = {"out and about",   # Nov 26: the Arlington Report's "Out and About in Ar
         "republicans", "republican", "texans", "fort worthians", "residents", "voters", "lawmakers",
         "mon", "tue", "tues", "wed", "thu", "thur", "thurs", "fri", "sat", "sun", "jan", "feb", "mar", "apr", "jun", "jul", "aug",
         "sep", "sept", "oct", "nov", "dec", "pm", "am", "live"}
-ACRONYM_STOP = {"ipo", "ceo", "cfo", "gop", "tv", "us", "usa", "am", "pm", "ai", "isd", "nws", "dps", "fbi", "nfl", "nba", "mlb",
+ACRONYM_STOP = {"og", "ipo", "ceo", "cfo", "gop", "tv", "us", "usa", "am", "pm", "ai", "isd", "nws", "dps", "fbi", "nfl", "nba", "mlb",
                 "nhl", "mls", "ncaa", "pd", "id", "dna", "gta", "ps5", "hq", "atm", "gps", "tx", "i-30", "i-20", "i-35w", "i-820"}
 
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9.&'’-]*")
