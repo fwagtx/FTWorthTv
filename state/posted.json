@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 14
+    "2026-12-03": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -160,6 +160,7 @@
       "weather": 1
     },
     "2026-12-03": {
+      "business": 1,
       "community": 3,
       "crime": 2,
       "other": 2,
@@ -250,7 +251,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 2,
       "wanted": 1
     }
@@ -330,7 +331,7 @@
     },
     "2026-12-03": {
       "dfw": 5,
-      "local": 8,
+      "local": 9,
       "texas": 1
     }
   },
@@ -384,6 +385,11 @@
       "at": "2026-12-03T17:49:45.397711+00:00",
       "reason": "daily cap for community reached",
       "title": "Flu cases rise early in Texas; health officials urge vaccinations ahead of holidays"
+    },
+    "652e3315219bbb57": {
+      "at": "2026-12-03T19:21:13.789640+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Pre-Order Your ‘150 Years of Arlington Recipes’ Cookbook"
     },
     "6840542cfadd6ea0": {
       "at": "2026-12-02T03:12:26.595773+00:00",
@@ -477,7 +483,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T12:30:00-06:00",
+  "last_post_at": "2026-12-03T13:20:13-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1710,6 +1716,19 @@
       "source": "NBC 5 DFW",
       "title": "Fort Worth Parade of Lights returns for 44th year to kick off holiday season",
       "url": "https://www.youtube.com/watch?v=uKWXagyqkFI"
+    },
+    "641d7aeed2433e47": {
+      "at": "2026-12-03T13:20:13-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "453074356",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7089320609477116401",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "H-E-B confirms expansion plans include North Arlington",
+      "url": "https://www.nbcdfw.com/news/business/h-e-b-confirms-expansion-plans-include-north-arlington/4113893/"
     },
     "64970f8a8e5702c3": {
       "at": "2026-11-26T16:25:00-06:00",
@@ -4956,6 +4975,10 @@
       "reason": "an evergreen history explainer (CBS Detroit's story of the 1934 Lions move), not news",
       "title": "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history of the traditional game."
     },
+    "d33b2251293b5548": {
+      "at": "2026-12-03T19:21:13.788373+00:00",
+      "reason": "the same H-E-B Arlington store news as NBC 5's 'H-E-B confirms expansion plans include North Arlington', posted at 1:20 pm"
+    },
     "d3f99fce247bfc60": {
       "at": "2026-11-30T19:15:23.852919+00:00",
       "reason": "KHOU's Houston-area inmate back in custody after a New Mexico escape: not Fort Worth or regional news; it scored local because 'escape' read",
@@ -5163,8 +5186,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 261,
+  "total_posts": 262,
   "tried": {
+    "0904e4eab480c25f": {
+      "at": "2026-12-03T19:21:13.790599+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth councilmember Michael Crain cleared of DWI charge after lab results show BAC below legal limit"
+    },
     "0d74fe60c05c206e": {
       "at": "2026-12-03T15:15:24.687340+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -5206,7 +5234,7 @@
       "title": "Fort Worth Mayor Mattie Parker won't run for reelection"
     },
     "949ca417a38c56a6": {
-      "at": "2026-12-03T16:45:03.364643+00:00",
+      "at": "2026-12-03T19:21:13.790602+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FOX 4 looks back at 77 years on air"
     },
@@ -5229,6 +5257,11 @@
       "at": "2026-12-03T17:49:45.398415+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Xbox’s next Halo game is being built by Fortnite and Call of Duty veterans"
+    },
+    "c7feb31c0851921f": {
+      "at": "2026-12-03T19:21:13.790592+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Brian Schottenheimer not worried about job security as Cowboys head coach"
     },
     "ce1dfd788696386f": {
       "at": "2026-12-03T12:46:55.591840+00:00",
@@ -5294,7 +5327,8 @@
     "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
     "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
-    "commons-148694890"
+    "commons-148694890",
+    "lib-boerne-heb-02-jpg"
   ],
   "version": 1
 }
