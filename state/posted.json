@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 2
+    "2026-12-03": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -160,6 +160,7 @@
       "weather": 1
     },
     "2026-12-03": {
+      "community": 1,
       "crime": 1,
       "other": 1
     }
@@ -245,7 +246,7 @@
       "video": 2
     },
     "2026-12-03": {
-      "rss": 1,
+      "rss": 2,
       "wanted": 1
     }
   },
@@ -323,7 +324,7 @@
       "texas": 1
     },
     "2026-12-03": {
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -469,7 +470,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T06:46:00-06:00",
+  "last_post_at": "2026-12-03T07:36:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1828,6 +1829,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: Breezy, near-freezing ‘festive chill’ grips North Texas for Thanksgiving",
       "url": "https://www.fox4news.com/weather/dallas-weather-breezy-near-freezing-festive-chill-grips-north-texas-thanksgiving"
+    },
+    "751b3ffb1cb11010": {
+      "at": "2026-12-03T07:36:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452495540",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=633324664754685643",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Business Press",
+      "title": "TARRANT AREA FOOD BANK TO PARTNER WITH TEXAS RANGERS BASEBALL FOUNDATION & AMERICAN AIRLINES TO HOST HOLIDAY FOOD DISTRIBUTION AT GLOBE LIFE",
+      "url": "https://fortworthbusiness.com/featured/tarrant-area-food-bank-to-partner-with-texas-rangers-baseball-foundation-american-airlines-to-host-holiday-food-distribution-at-globe-life-field-on-tuesday-december-15/"
     },
     "75ad0d1de191f8f9": {
       "at": "2026-11-29T12:24:00-06:00",
@@ -4515,6 +4529,11 @@
       "at": "2026-11-24T13:21:02.022970+00:00",
       "reason": "ESPN's 'To stay alive in NFC East, Cowboys need first back-to-back wins': an analysis piece drafted as a sports text card, with a FRISCO dat"
     },
+    "aa4eb512573bb6f1": {
+      "at": "2026-12-03T12:46:55.590358+00:00",
+      "reason": "yesterday's forecast: CBS's Dec 2 article opens 'off to a cool and breezy start to Wednesday' and would have posted Thursday morning, the Fi",
+      "title": "North Texas temperatures gradually climb ahead of severe weather threat"
+    },
     "aca6a69e9b423ec9": {
       "at": "2026-11-21T15:50:03.621342+00:00",
       "reason": "a Bloomberg segment on the Anthropic IPO is not Fort Worth news; a video can only be a link post"
@@ -4764,6 +4783,11 @@
       "reason": "a betting-odds piece (conference championship lines), not news (now a _BETTING_RE rule)",
       "title": "College football conference championship odds: Georgia favored over Texas, Indiana a two-touchdown favorite"
     },
+    "dca1f8107c4a565e": {
+      "at": "2026-12-03T12:46:55.590378+00:00",
+      "reason": "a satellite radar image of Port Arthur (Umbra SAR) stood in for a 1967 message in a bottle found on a Florida beach; a Port Arthur family's ",
+      "title": "A couple searches for Port Arthur, Texas, family after finding 1967 message in a bottle in Florida"
+    },
     "dd300947c042a30d": {
       "at": "2026-11-28T17:46:42.812329+00:00",
       "reason": "Deadline's national box-office update, not Fort Worth news; 4DX theater seats stood in for the film and the caption was trade shorthand ('Pi",
@@ -4909,7 +4933,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 249,
+  "total_posts": 250,
   "tried": {
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
@@ -4976,6 +5000,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Chamber Welcomes Christie Goodman as Vice President of Government Affairs"
     },
+    "bfba91bb4b8c6047": {
+      "at": "2026-12-03T12:46:55.591852+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas A&M opens moonscape to test future moon missions"
+    },
     "c47d7e4a7c2f4674": {
       "at": "2026-12-02T15:45:33.287458+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
@@ -4985,6 +5014,11 @@
       "at": "2026-12-02T15:45:33.287465+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
+    },
+    "ce1dfd788696386f": {
+      "at": "2026-12-03T12:46:55.591840+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Jerry Jones commits to Schottenheimer as Cowboys coach through season, not beyond"
     },
     "d09fa6dd51cd98a4": {
       "at": "2026-12-02T15:45:33.287461+00:00",
@@ -5041,7 +5075,8 @@
     "lib-downtown-fort-worth-jpg",
     "lib-toyota-stadium-photo-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "lib-downtown-fort-worth-in-2015-jpg"
+    "lib-downtown-fort-worth-in-2015-jpg",
+    "openverse-59eb10cf-c1f8-4018-a705-3ec985265302"
   ],
   "version": 1
 }
