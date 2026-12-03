@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T18:38:03.569343+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/02-be-the-host-with-the-most-this-holiday-season/post.jpg",
+    "credit": "Photo: U.S. Navy photo by Petty Officer 2nd Class John Miller via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:CFAO_prepares_for_a_safe_holiday_season_with_stand_down_day_(10124364).jpg",
+    "photo_id": "commons-204024342",
+    "subject": "entity:holiday season"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/02-be-the-host-with-the-most-this-holiday-season/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Be the Host with the Most this Holiday Season",
+    "caption": "Between holiday parties, family gatherings, neighborhood get-togethers and drop-in visits from friends, there’s no shortage of opportunities to entertain. And while everyone loves a beautifully presented holiday spread, the secret to being a great host is knowing how to create memorable moments without spending the entire day in the kitchen.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/03/be-the-host-with-the-most-this-holiday-season/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e5f510e29ecd5d87",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Be the Host with the Most this Holiday Season",
+    "summary": "Learn more about Central Market/H-E-B's holiday meal choices in this sponsored article by Central Market/H-E-B. The most wonderful time of the year is also one of the busiest. Between holiday parties, family gatherings, neighborhood get-togethers and drop-in visits from friends, there’s no shortage of opportunities to entertain. And while everyone loves a beautifully presented holiday spread, the secret to being a great host is knowing how to create memorable moments without spending the entire day in the kitchen. This season, Central Market is making holiday entertaining easier and more delicious with globally inspired specialties, chef-prepared favorites, exceptional cheeses, festive desserts, and clever shortcuts that will have guests asking for your entertaining secrets. Nothing sets the tone for a holiday gathering quite like an impressive appetizer spread. Put the season’s spin…",
+    "url": "https://fortworthreport.org/2026/12/03/be-the-host-with-the-most-this-holiday-season/",
+    "published": "2026-12-03T18:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/HolidayFeast_1200x628-300x157.jpg",
+    "image_credit": "Photo: Image / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "(Courtesy Image | Central Market/H-E-B)",
+      "page_credit": "Image"
+    },
+    "category": "food",
+    "relevance": 0,
+    "score": 1.1058
+  }
+}

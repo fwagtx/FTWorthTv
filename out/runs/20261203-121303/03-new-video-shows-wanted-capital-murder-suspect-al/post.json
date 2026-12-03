@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-03T19:03:03.569343+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/03-new-video-shows-wanted-capital-murder-suspect-al/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/03-new-video-shows-wanted-capital-murder-suspect-al/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
+    "caption": "The Dallas Police Department has released new surveillance video of a suspect wanted in connection with the shooting and killing of a man in 2023. DPD is asking for the public's help in locating Prince Gilbert Jr., who faces a capital murder charge in the death of 37-year-old Lyrone Moore.\n\nPolice said the crime happened on the morning of Feb. 16, 2023, in the 3200 block of Quebec Street. When officers arrived, Moore was found with a gunshot wound to the leg, and they applied a tourniquet until Dallas Fire-Rescue got to the scene.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "427616a50754a5a2",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
+    "summary": "DPD is asking for the public's help in locating Prince Gilbert Jr., who faces a capital murder charge in the death of 37-year-old Lyrone Moore. December 3, 2026 / 11:47 AM CST / CBS Texas The Dallas Police Department has released new surveillance video of a suspect wanted in connection with the shooting and killing of a man in 2023. DPD is asking for the public's help in locating Prince Gilbert Jr., who faces a capital murder charge in the death of 37-year-old Lyrone Moore. Police said the crime happened on the morning of Feb. 16, 2023, in the 3200 block of Quebec Street. When officers arrived, Moore was found with a gunshot wound to the leg, and they applied a tourniquet until Dallas Fire-Rescue got to the scene. Moore was taken to the hospital, where he later died from his injury, police said. On Wednesday, DPD released a video that allegedly shows Gilbert shooting Moore and then…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/",
+    "published": "2026-12-03T17:47:38+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/03/a2426ea7-ba3f-4e87-b439-c61cb38de56f/thumbnail/1024x576/659c14abf15c19bf321e0dbbd664c63e/c09f3631917179a740ca988638a79a96.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8144
+  }
+}

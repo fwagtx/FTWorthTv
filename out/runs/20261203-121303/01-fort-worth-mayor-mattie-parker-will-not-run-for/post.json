@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/01-fort-worth-mayor-mattie-parker-will-not-run-for/post.jpg",
+    "credit": "Photo: Renelibrary via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mayor_Mattie_Parker_Wiki_(1_of_1).jpg",
+    "photo_id": "lib-mayor-mattie-parker-wiki-1-of-1-jpg",
+    "subject": "topic:mattie-parker"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-121303/01-fort-worth-mayor-mattie-parker-will-not-run-for/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth Mayor Mattie Parker will not run for another term in office",
+    "caption": "Fort Worth Mayor Mattie Parker has announced that she will not run for office for another term. Parker, who was first elected mayor in 2021, issued a statement saying that she wanted to focus her energy on her family.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/city-life/mayor-mattie-parker-no-reelection/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6b1a048744be7d60",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth Mayor Mattie Parker will not run for another term in office",
+    "summary": "Fort Worth Mayor Mattie Parker has announced that she will not run for office for another term. Parker, who was first elected mayor in 2021, issued a statement saying that she wanted to focus her energy on her family.",
+    "url": "https://fortworth.culturemap.com/news/city-life/mayor-mattie-parker-no-reelection/",
+    "published": "2026-12-03T17:44:21+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.171
+  }
+}
