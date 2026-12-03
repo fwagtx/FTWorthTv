@@ -1181,10 +1181,25 @@ def topic_image_query(story: Story, default: str) -> str:
         if re.search(r"\b(?:pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt\w*|rescues?|shelters?)\b", story.title or "", re.I):
             return "dogs at animal shelter"
         return default if default not in ("Fort Worth skyline",) else ""
+    category = story.category or story.category_hint or "other"
     for key, query in TOPIC_IMAGE_QUERIES:
+        if key == "police" and key in text and category not in POLICE_BEAT_CATEGORIES:
+            # Dec 3, render 478: WFAA's story about an Arlington police sergeant's youth mentorship program (community) searched
+            # "police car lights" for the word "police" in its lead and found blue police lights over marchers on a night street:
+            # the police beat's picture is for a crime, a crash or breaking news, and nothing stands in for the story's own subject
+            return default
         if key in text and not (key in ("thanksgiving", "christmas") and topic_excluded(key, text)):
             return query
     return default
+
+
+POLICE_BEAT_CATEGORIES = ("crime", "traffic", "breaking")
+_POLICE_BEAT_RE = re.compile(r"\bpolice (?:car )?lights\b", re.I)
+
+
+def police_beat_misfit(image_query: str, category: str) -> bool:
+    """A police-lights beat picture for a story that is not a crime, a crash or breaking news."""
+    return bool(_POLICE_BEAT_RE.search(image_query or "")) and (category or "other") not in POLICE_BEAT_CATEGORIES
 
 
 def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:

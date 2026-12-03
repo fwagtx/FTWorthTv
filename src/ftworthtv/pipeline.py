@@ -298,19 +298,50 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                                    match=lambda x, y: _sfi_ongoing(x, story.summary or "", y))
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
-                from .filters import incident_date, same_fatal_incident as _sfi
-                inc_day = incident_date(story.summary or "", (story.published or now).astimezone(settings.tz))
+                from .filters import incident_date, lead_day, same_fatal_incident as _sfi, same_people
+                published_local = (story.published or now).astimezone(settings.tz)
+                inc_day = incident_date(story.summary or "", published_local)
+                said_day = lead_day(story.summary or "", published_local)
                 for info in (state.data.get("posted", {}) or {}).values():
-                    if not inc_day or not isinstance(info, dict):
+                    if not (inc_day or said_day):
                         break
+                    if not isinstance(info, dict):
+                        continue
                     try:
                         at = datetime.fromisoformat(info.get("at", ""))
                     except Exception:
                         continue
-                    if at.tzinfo and 0 <= (now - at).total_seconds() <= 72 * 3600 and \
-                            _sfi(story.title, story.summary or "", info.get("title", "")) and inc_day <= at.astimezone(settings.tz).date():
+                    age = (now - at).total_seconds() if at.tzinfo else -1
+                    if not 0 <= age <= 72 * 3600:
+                        continue
+                    posted_day, posted_title = at.astimezone(settings.tz).date(), info.get("title", "")
+                    if inc_day and inc_day <= posted_day and _sfi(story.title, story.summary or "", posted_title):
+                        twin = posted_title
+                        break
+                    # Dec 3, render 478: ESPN's "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond" (lead:
+                    # "Jones said ... on Wednesday morning") the morning after CBS's Wednesday post of the same remarks: what the
+                    # same two people said or did on our post's day or before it is the news we posted
+                    if said_day and said_day <= posted_day and age <= 48 * 3600 and same_people(story.title, story.summary or "", posted_title):
+                        twin = posted_title
+                        break
+            if not twin:
+                # Dec 3, render 478: WFAA's article on the youth mentorship program drafted while WFAA's video of the same
+                # interview waited for its 10:06 slot: one outlet's article and video of a story are one post
+                from .filters import same_outlet_story
+                for info in (state.data.get("posted", {}) or {}).values():
+                    if not isinstance(info, dict) or info.get("source") != story.source or info.get("kind") in (None, story.source_kind):
+                        continue
+                    try:
+                        at = datetime.fromisoformat(info.get("at", ""))
+                    except Exception:
+                        continue
+                    if at.tzinfo and abs((now - at).total_seconds()) <= 24 * 3600 and \
+                            same_outlet_story(story.title, story.summary or "", info.get("title", "")):
                         twin = info.get("title", "")
                         break
+                twin = twin or next((d.story.title for d in drafts if d.story.source == story.source
+                                     and d.story.source_kind != story.source_kind
+                                     and same_outlet_story(story.title, story.summary or "", d.story.title)), None)
             if twin:                   # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through

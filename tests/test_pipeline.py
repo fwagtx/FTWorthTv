@@ -515,3 +515,50 @@ def test_the_caption_is_read_at_the_time_it_goes_out(settings, now):
     (folder / "post.json").write_text(json.dumps(data))
     assert not any("time window" in p for p in row(early)["problems"])
     assert any("time window has passed by 09:41" in p for p in row(late)["problems"])
+
+
+def test_the_same_peoples_words_and_one_outlets_article_of_its_video_are_the_same_news(settings, now):
+    """Dec 3, render 478: ESPN's "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond" (lead: "Jones said ...
+    on Wednesday morning") the morning after CBS Sports' Wednesday post of the same remarks, and WFAA's article on an officer's
+    youth mentorship program while WFAA's video of the same interview waited for its slot. `now` is a Thursday."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(hours=20)).isoformat(), "category": "sports", "scope": "local", "kind": "rss",
+                                   "source": "CBS Sports", "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, "
+                                                                     "won't guarantee 2027 return"}
+    state.data["posted"]["kidd"] = {"at": (now - timedelta(hours=26)).isoformat(), "category": "sports", "scope": "local", "kind": "rss",
+                                    "source": "ESPN NBA", "title": "Mavericks' Jason Kidd says Kyrie Irving will return Friday"}
+    state.data["posted"]["wfaa_video"] = {"at": (now + timedelta(hours=2)).isoformat(), "category": "community", "scope": "local",
+                                          "kind": "video", "source": "WFAA",
+                                          "title": "Arlington mother said her son's life has improved thanks to a local youth program"}
+    state.save()
+    settings.max_posts = 3
+    espn = Story(id="espn", source="ESPN NFL", source_kind="rss",
+                 title="Cowboys' Jones commits to Schottenheimer for rest of season, not beyond",
+                 summary="Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head "
+                         "coach definitively would be back in 2027. \"Again, there's a decision I've made, is for him to coach this "
+                         "weekend and coach into the rest of the season,\" Jones said on 105.3 The Fan in Dallas on Wednesday morning.",
+                 url="https://www.espn.com/nfl/story/_/id/1/cowboys-jerry-jones-backs-brian-schottenheimer", published=now - timedelta(hours=1),
+                 category_hint="sports", always_relevant=True)
+    nba = Story(id="nba", source="NBC 5 DFW", source_kind="rss", title="Kidd: Irving back for Friday's game against the Lakers",
+                summary="Mavericks coach Jason Kidd said on Wednesday that Kyrie Irving will be back for Friday's game against the Lakers.",
+                url="https://www.nbcdfw.com/news/sports/nba/kidd-irving/1/", published=now - timedelta(hours=2),
+                category_hint="sports", always_relevant=True)
+    wfaa = Story(id="wfaa", source="WFAA", source_kind="rss",
+                 title="North Texas mother shares how an officer's mentorship program helps troubled teens turn their lives around",
+                 summary="For those involved with NEX Metropolitan, celebrating young people's accomplishments is just as important as "
+                         "helping them overcome challenges. ARLINGTON, Texas — A veteran Arlington police sergeant is working to reach "
+                         "young people, especially troubled teens, through a mentorship program that he started outside his police "
+                         "duties. Parents say the program is making a difference. \"My son, both of them have calmed down,\" said "
+                         "Erica Goosby, a mother who enrolled her teenage son and nephew in the program.",
+                 url="https://www.wfaa.com/article/news/community/north-texas-mother-mentorship/287-1", published=now - timedelta(hours=3),
+                 always_relevant=True)
+    report = run(settings, now=now, stories=[espn, nba, wfaa], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts
+    assert why["espn"].startswith("same news already posted: Cowboys' Jerry Jones says")
+    assert why["nba"].startswith("same news already posted: Mavericks' Jason Kidd says")
+    assert why["wfaa"].startswith("same news already posted: Arlington mother said")

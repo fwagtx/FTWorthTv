@@ -304,13 +304,31 @@ _OPENING_RE = re.compile(r"\b(?:to open|opens(?! up)|opening|will open|to debut|
 _HOME_PLACES_RE = re.compile(r"\b(?:texas|dallas|fort worth|arlington|dfw|tarrant|grapevine|frisco|plano|houston|austin|san antonio)\b", re.I)
 
 
-def elsewhere_opening(title: str) -> str:
+# Dec 3, render 478: The Hollywood Reporter's "Netflix Is Recreating Willy Wonka's Chocolate Factory for Its Latest Experiential
+# Push" was the same Las Vegas venue the session skipped an hour before, with the city only in its lead ("The streamer's upcoming
+# Netflix House in Las Vegas will include ..."): the lead's first sentence is read when the headline names no place
+_LEAD_OPENING_RE = re.compile(r"\b(?:upcoming|will (?:include|feature|house|debut|open)|set to open|slated to open|under construction)\b",
+                              re.I)
+_VENUE_RE = re.compile(r"\b(?:venue|house|store|shop|location|restaurant|park|attraction|experience|hotel|resort|museum|flagship|"
+                       r"arena|stadium|campus|headquarters|plant|factory|studio|bar|immersive)\b", re.I)
+
+
+def elsewhere_opening(title: str, summary: str = "") -> str:
     """The far city a national headline opens something in ("Netflix to Open Las Vegas Entertainment Venue ..." gives
-    "las vegas"), or "". A Texas place in the headline keeps it ("... opens in Dallas")."""
+    "las vegas"), or "". A Texas place in the headline keeps it ("... opens in Dallas"). A headline that names no place is
+    read with its lead's first sentence ("The streamer's upcoming Netflix House in Las Vegas will include ...")."""
     low = (title or "").lower()
-    if not _OPENING_RE.search(low) or _HOME_PLACES_RE.search(low):
+    if _HOME_PLACES_RE.search(low):
         return ""
-    return next((c for c in _FAR_CITIES if re.search(r"\b" + re.escape(c) + r"\b", low)), "")
+    if _OPENING_RE.search(low):
+        city = next((c for c in _FAR_CITIES if re.search(r"\b" + re.escape(c) + r"\b", low)), "")
+        if city:
+            return city
+    first = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0][:300].lower()
+    if not first or _HOME_PLACES_RE.search(first) or not (_OPENING_RE.search(first) or _LEAD_OPENING_RE.search(first)) \
+            or not _VENUE_RE.search(first):
+        return ""                          # "will debut the album at her upcoming show in Los Angeles" opens no venue
+    return next((c for c in _FAR_CITIES if re.search(r"\b" + re.escape(c) + r"\b", first)), "")
 
 
 # a statewide magazine's culture, food and travel sections are features, not news: Nov 24, Texas Monthly's "Shana Feste's Road
@@ -1635,7 +1653,12 @@ def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
 # of confidence in his coach is one piece of news, whoever reports it and however they word the backing
 _CONFIDENCE_RE = re.compile(r"\b(?:backs|backing|backed|believes? in|still believes|supports?|supporting|stands? by|standing by|"
                             r"sticks? with|sticking with|confidence in|vote of confidence|committed to|commits to|"
-                            r"not (?:firing|going to fire|making a change)|job (?:is )?safe|right (?:coach|man|guy|person) for)\b", re.I)
+                            r"not (?:firing|going to fire|making a change)|job (?:is )?safe|right (?:coach|man|guy|person) for|"
+                            # Dec 3, render 478: CBS Sports' "Cowboys' Jerry Jones says Brian Schottenheimer will finish season,
+                            # won't guarantee 2027 return" is the same backing as ESPN's "Jones commits to Schottenheimer for rest
+                            # of season, not beyond" the next morning
+                            r"will (?:finish|coach (?:out|through)) (?:the |this )?season|finish(?:es)? (?:out )?(?:the |this )?season|"
+                            r"(?:for|through) (?:the )?rest of (?:the |this )?season|(?:won'?t|will not|wouldn'?t|not) guarantee)\b", re.I)
 _CAP_WORD_RE = re.compile(r"\b([A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?)\b")
 _NOT_SURNAMES = {"cowboys", "rangers", "mavericks", "mavs", "stars", "texans", "frogs", "horned", "longhorns", "aggies", "texas",
                  "dallas", "fort", "worth", "arlington", "says", "said", "still", "despite", "after", "amid", "with", "backing",
@@ -1651,6 +1674,70 @@ def same_vote_of_confidence(title: str, summary: str, posted_title: str) -> bool
     def names(text: str) -> set[str]:
         return {w.lower().removesuffix("'s") for w in _CAP_WORD_RE.findall(text or "") if len(w) >= 4} - _NOT_SURNAMES
     return len(names(title) & names(posted_title)) >= 2
+
+
+# Dec 3, render 478: ESPN's "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond" (lead: "Jones said on 105.3
+# The Fan in Dallas on Wednesday morning") was drafted the morning after CBS Sports' "Cowboys' Jerry Jones says Brian
+# Schottenheimer will finish season, won't guarantee 2027 return" went out on Wednesday: what the same two people said or did on
+# the day of our post (or before it), as the new story's lead dates it, is the news we posted, however the headline words it
+_GIVEN_SURNAME_RE = re.compile(r"\b([A-Z][a-z]+)\s+((?:Mc|Mac|O'|D')?[A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b")
+_NOT_GIVEN_NAME = frozenset("""the a an and of for at in on by to from with as new north south east west fort worth dallas texas arlington
+    tarrant county city state san los las el saint st university college high school police fire department district court
+    mayor coach judge governor senator president chief officer sheriff commissioner pastor detective deputy trooper owner general
+    head manager cowboys rangers mavericks stars texans horned frogs longhorns aggies nfl nba mlb nhl ncaa espn cbs fox nbc abc
+    monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october
+    november december christmas thanksgiving again but after before when while this that these those there here watch""".split())
+
+
+def named_people(text: str) -> set[str]:
+    """Surnames of the people a text names in full ("Jerry Jones" gives "jones"; "Dallas Cowboys" names nobody)."""
+    out = set()
+    for m in _GIVEN_SURNAME_RE.finditer((text or "").replace("’", "'")):
+        given, surname = m.group(1), m.group(2)
+        if given.lower() in _NOT_GIVEN_NAME or surname.lower() in _NOT_GIVEN_NAME or surname.lower() in TEAM_NICKNAMES \
+                or len(surname) < 3:
+            continue                       # "Detroit Lions" names a team
+        out.add(surname.lower())
+    return out
+
+
+def same_people(title: str, summary: str, posted_title: str) -> bool:
+    """Both headlines name the same two people (by the surnames of the people the new story or the posted headline names in
+    full). Whether it is the same news is for the caller to settle by the day the new story's lead gives."""
+    people = named_people(f"{title or ''} {(summary or '')[:600]}") | named_people(posted_title)
+
+    def words(text: str) -> set[str]:
+        return {w.lower().removesuffix("'s") for w in re.findall(r"[A-Za-z][A-Za-z'-]+", (text or "").replace("’", "'"))}
+    return len(people & words(title) & words(posted_title)) >= 2
+
+
+# Dec 3, render 478: WFAA's article "North Texas mother shares how an officer's mentorship program helps troubled teens turn their
+# lives around" was drafted while WFAA's video of the same interview, "Arlington mother said her son's life has improved thanks to
+# a local youth program", waited for its 10:06 slot: an outlet's article and its video of one story share few headline words, but
+# the one's headline is in the other's headline and lead
+_LEAD_STOP = _STOP | {"has", "have", "had", "her", "his", "him", "she", "they", "their", "them", "our", "your", "how", "what", "who",
+                      "why", "when", "where", "local", "thanks", "help", "helps", "more", "than", "about", "out", "all", "but", "not",
+                      "can", "get", "gets", "one", "two", "now", "here", "just", "area", "north", "people",
+                      # Nov 22: NBC 5's AT&T Stadium lighting ("kick off the charity's holiday fundraising campaign ... 30 years")
+                      # met its Parade of Lights video ("returns for 44th year to kick off holiday season") on these alone
+                      "off", "year", "years", "day", "days", "week", "weeks", "time", "times", "last", "first", "back"}
+
+
+def _lead_words(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9']+", _digits_to_words((text or "").replace("’", "'")).lower())
+    return {_stem(w.removesuffix("'s")) for w in words if len(w.removesuffix("'s")) > 2 and w.removesuffix("'s") not in _LEAD_STOP}
+
+
+def same_outlet_story(title: str, summary: str, posted_title: str) -> bool:
+    """One outlet's article and video of the same story (the caller checks the outlet and the kinds): at least four of the
+    posted headline's content words, and at least half of them, are in the new headline and lead, and the two headlines
+    themselves share two (Nov 23: NBC 5's "Christmas in the Garden returns to Fort Worth Botanic Garden" and its "Fort Worth
+    Parade of Lights returns for 44th year to kick off holiday season" share only the season's words)."""
+    posted = _lead_words(posted_title)
+    if len(posted) < 4 or len(posted & _lead_words(title)) < 2:
+        return False
+    shared = posted & _lead_words(f"{title or ''} {(summary or '')[:600]}")
+    return len(shared) >= 4 and len(shared) / len(posted) >= 0.5
 
 
 # Nov 28, render 330: CBS Sports' "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights" came
@@ -2650,8 +2737,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if seen and industry_trade(story.title, story.url):
                     dropped.append((story, f"industry trade news about {seen}, not the moment itself"))
                     continue
-                if seen and elsewhere_opening(story.title):
-                    dropped.append((story, f"{seen} opening something in {elsewhere_opening(story.title).title()}: that city's news"))
+                far = elsewhere_opening(story.title, story.summary or "") if seen else ""
+                if far:
+                    dropped.append((story, f"{seen} opening something in {far.title()}: that city's news"))
                     continue
                 if seen and any(watch_term(seen) in watch_title(t) for t in recent_titles):
                     dropped.append((story, f"national moment already covered: {seen}"))
@@ -2826,6 +2914,16 @@ def incident_date(text: str, published_local):
     while d.weekday() != want:
         d -= timedelta(days=1)
     return d
+
+
+def lead_day(text: str, published_local):
+    """The date of the first weekday a lead names that dates something done ("said on Wednesday morning"), counted back from
+    publication; a weekday the lead looks ahead to ("will coach Sunday") dates nothing. None when it names none."""
+    for m in _WEEKDAY_RE.finditer((text or "")[:600]):
+        if _FUTURE_DAY_RE.search(text[max(0, m.start() - 40):m.start()]):
+            continue
+        return incident_date(text[m.start():], published_local)
+    return None
 
 
 # Nov 30, render 396: NBC 5's "Milton 'super composed' while leading Philly to Thanksgiving victory over Dallas" (lead: "... in

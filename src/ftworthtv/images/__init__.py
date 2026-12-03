@@ -351,6 +351,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     # Nov 25: the NWS "sunny, high near 54" went out with a summer skyline; a weather picture comes from the
                     # library's weather topics, checked for the season, or the post is a text card (never a web search)
                     queries, labels = [], []
+                from ..writer import police_beat_misfit
+                if police_beat_misfit(copy.image_query or "", copy.category or "other"):
+                    # Dec 3, render 478: a community story about an officer's mentorship program drafted with "police car
+                    # lights" (blue lights over marchers on a night street): the police beat is for crimes, crashes and breaking news
+                    queries, labels = [], []
                 if copy.category in ("crime", "breaking"):
                     # Dec 1, renders 433 and 434: the crime beat's web search "police car lights night" found two model cars in
                     # a display case, then "Police_car_lights.jpg", a crowd of strangers marching at night, for CBS's Dallas gas

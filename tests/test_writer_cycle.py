@@ -2202,3 +2202,52 @@ def test_render_477_rules(settings, now):
     assert elsewhere_opening("Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka’s Chocolate Factory Tour") == "las vegas"
     assert elsewhere_opening("Netflix House opens at Galleria Dallas with a Wonka chocolate room") == ""
     assert elsewhere_opening("Taylor Swift opens up about her New York years in a new interview") == ""
+
+
+def test_render_478_rules(settings, now):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import (elsewhere_opening, lead_day, named_people, same_outlet_story, same_people,
+                                   same_vote_of_confidence)
+    from ftworthtv.writer import police_beat_misfit, topic_image_query
+    # the far city a headline leaves out is read in its lead
+    thr = ("The streamer's upcoming Netflix House in Las Vegas will include a 'Charlie & The Chocolate Factory' experience alongside "
+           "a familiar 'Squid Game' activation, and will debut an \"& Chill\" bar.")
+    assert elsewhere_opening("Netflix Is Recreating Willy Wonka’s Chocolate Factory for Its Latest Experiential Push", thr) == "las vegas"
+    assert elsewhere_opening("Taylor Swift announces new album", "Swift will debut the album at her upcoming show in Los Angeles.") == ""
+    assert elsewhere_opening("Netflix House comes to Texas", "The upcoming Netflix House in Dallas will include a Wonka room.") == ""
+    # an owner saying his coach will finish the season is the same backing as his committing to him for the rest of it
+    cbs = "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return"
+    espn = "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond"
+    lead = ("Cowboys owner and general manager Jerry Jones backed Brian Schottenheimer but stopped short of saying the head coach "
+            "definitively would be back in 2027. \"Again, there's a decision I've made,\" Jones said on 105.3 The Fan in Dallas on "
+            "Wednesday morning.")
+    assert same_vote_of_confidence(espn, lead, cbs)
+    # the same two people, by the surnames of those named in full
+    assert named_people(lead) == {"jones", "schottenheimer"}
+    assert named_people("Dallas Cowboys host Detroit Lions at AT&T Stadium") == set()
+    assert same_people(espn, lead, cbs)
+    assert not same_people("Cowboys' Prescott, Lamb lead rout of Lions", "Dak Prescott and CeeDee Lamb connected twice.", cbs)
+    # the day the lead dates what was said or done; a weekday it looks ahead to dates nothing
+    thu = datetime(2026, 12, 3, 8, 16, tzinfo=ZoneInfo("America/Chicago"))
+    assert lead_day(lead, thu).isoformat() == "2026-12-02"
+    assert lead_day("Jones said Schottenheimer will coach Sunday against the Lions.", thu) is None
+    # one outlet's article and video of the same interview
+    video = "Arlington mother said her son's life has improved thanks to a local youth program"
+    article = "North Texas mother shares how an officer's mentorship program helps troubled teens turn their lives around"
+    article_lead = ("A veteran Arlington police sergeant is working to reach young people, especially troubled teens, through a "
+                    "mentorship program that he started outside his police duties. \"My son, both of them have calmed down,\" said "
+                    "Erica Goosby, a mother who enrolled her teenage son and nephew in the program.")
+    assert same_outlet_story(article, article_lead, video)
+    parade = "Fort Worth Parade of Lights returns for 44th year to kick off holiday season"
+    assert not same_outlet_story("Christmas in the Garden returns to Fort Worth Botanic Garden",
+                                 "The holiday lights return to kick off the season at the garden for a fifth year.", parade)
+    assert not same_outlet_story("Dallas Cowboys to light AT&T Stadium red for Salvation Army Red Kettle milestone",
+                                 "The team and The Salvation Army will kick off the charity's holiday fundraising campaign, 30 years on.",
+                                 parade)
+    # the police beat's picture is for a crime, a crash or breaking news
+    story = Story(id="w", source="WFAA", source_kind="rss", title=article, summary=article_lead, url="https://x", category="community")
+    assert topic_image_query(story, "Fort Worth downtown street") == "Fort Worth downtown street"
+    story.category = "crime"
+    assert topic_image_query(story, "police lights street night") == "police car lights"
+    assert police_beat_misfit("police car lights", "community") and not police_beat_misfit("police car lights night", "crime")
