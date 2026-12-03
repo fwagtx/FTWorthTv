@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 3
+    "2026-12-03": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -162,7 +162,9 @@
     "2026-12-03": {
       "community": 1,
       "crime": 1,
-      "other": 1
+      "other": 2,
+      "politics": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -246,7 +248,9 @@
       "video": 2
     },
     "2026-12-03": {
-      "rss": 2,
+      "nws_forecast": 1,
+      "rss": 3,
+      "video": 1,
       "wanted": 1
     }
   },
@@ -324,7 +328,7 @@
       "texas": 1
     },
     "2026-12-03": {
-      "local": 3
+      "local": 6
     }
   },
   "deferred": {
@@ -470,7 +474,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T07:36:00-06:00",
+  "last_post_at": "2026-12-03T08:51:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3005,6 +3009,19 @@
       "title": "Tarrant County Sikhs celebrate founder of faith with parade at Euless temple",
       "url": "https://fortworthreport.org/2026/11/30/tarrant-county-sikhs-celebrate-founder-of-faith-with-parade-at-euless-temple/"
     },
+    "d592bcf5d26f5ba3": {
+      "at": "2026-12-03T08:51:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "452535751",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2357381121485291082",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Colleyville's Big Red Tree shines again as family honors the man who started it all",
+      "url": "https://www.youtube.com/watch?v=1FAyP02DGhQ"
+    },
     "d5f7a2a5b8dcebc3": {
       "at": "2026-11-30T10:30:00-06:00",
       "category": "crime",
@@ -3067,6 +3084,19 @@
       "source": "City of Arlington",
       "title": "City Improves Pedestrian Safety, Access in Entertainment District",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/City-Improves-Pedestrian-Safety-Access-in-Entertainment-District"
+    },
+    "deced30e7f1a95c9": {
+      "at": "2026-12-03T08:26:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "452535612",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-67732145028053606",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027",
+      "url": "https://fortworthreport.org/2026/12/03/fort-worth-mayor-mattie-parker-wont-seek-reelection-in-2027/"
     },
     "df090b20a74446ba": {
       "at": "2026-12-01T09:50:00-06:00",
@@ -3635,6 +3665,19 @@
       "scope": "local",
       "source": "National Weather Service Fort Worth",
       "title": "Fort Worth forecast for Sunday, November 29",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
+    "forecast-2026-12-03": {
+      "at": "2026-12-03T08:01:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "452535470",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-266617842267960378",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Thursday, December 3",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
     "manual-anthropic-ipo-2026-11-19": {
@@ -4933,7 +4976,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 250,
+  "total_posts": 253,
   "tried": {
     "14f5feb5ed70c25e": {
       "at": "2026-12-02T15:45:33.287453+00:00",
@@ -4994,6 +5037,11 @@
       "at": "2026-12-02T13:19:02.336592+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas teen who died on Thanksgiving leaves gift of life through organ donation"
+    },
+    "a555322177cec6e7": {
+      "at": "2026-12-03T13:15:58.974138+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
     "aee96892d9e1001c": {
       "at": "2026-12-02T16:46:21.553867+00:00",
@@ -5076,7 +5124,8 @@
     "lib-toyota-stadium-photo-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
-    "openverse-59eb10cf-c1f8-4018-a705-3ec985265302"
+    "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
+    "lib-rain-on-a-blue-umbrella-jpg"
   ],
   "version": 1
 }
