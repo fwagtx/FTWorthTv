@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-151217/01-og-beauty-youtuber-to-be-in-kyle-for-a-meet-and/post.jpg",
+    "credit": "Photo: Hindustanilanguage via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:YouTuber_with_Silver_Button_%26_official_letter.jpg",
+    "photo_id": "commons-149170015",
+    "subject": "entity:youtuber"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261203-151217/01-og-beauty-youtuber-to-be-in-kyle-for-a-meet-and/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "'OG' beauty YouTuber to be in Kyle for a meet-and-greet this Saturday",
+    "caption": "Calling all 2016 makeup enthusiasts: A beauty YouTuber who's been posting videos for over a decade will be at a meet-and-greet at a Central Texas H-E-B this Saturday, Dec. 5.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/local/hays/kyle/og-beauty-youtuber-to-be-in-kyle-for-a-meet-and-greet-this-saturday/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "efacceb308541706",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "'OG' beauty YouTuber to be in Kyle for a meet-and-greet this Saturday",
+    "summary": "Calling all 2016 makeup enthusiasts: A beauty YouTuber who's been posting videos for over a decade will be at a meet-and-greet at a Central Texas H-E-B this Saturday, Dec. 5.",
+    "url": "https://www.kxan.com/news/local/hays/kyle/og-beauty-youtuber-to-be-in-kyle-for-a-meet-and-greet-this-saturday/",
+    "published": "2026-12-03T21:00:40+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/GettyImages-2174344297.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.385
+  }
+}
