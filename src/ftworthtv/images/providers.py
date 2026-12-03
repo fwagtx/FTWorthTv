@@ -698,8 +698,26 @@ _US_STATES = ("alabama", "alaska", "arizona", "arkansas", "california", "colorad
               "mississippi", "missouri", "nebraska", "nevada", "new hampshire", "new jersey", "new mexico", "new york",
               "north carolina", "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
               "south dakota", "tennessee", "utah", "vermont", "west virginia", "wisconsin", "wyoming")
-_COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES + _US_STATES, key=len, reverse=True))
-                         + r")(?![a-z])")
+# Dec 3, render 489: "Annual-event-2025-mermaid-film-academy-kolkata.jpg" (a dance recital at an Indian film school) for The
+# Hollywood Reporter's "Film Academy", the Oscars' academy: a world city in a file name sets it there as surely as a country.
+# Canadian cities whose names are North American teams' (Toronto Blue Jays, Vancouver Whitecaps) stay out: a story names the
+# nickname, not the city.
+_WORLD_CITIES = ("kolkata", "calcutta", "mumbai", "bombay", "new delhi", "delhi", "bangalore", "bengaluru", "chennai", "hyderabad",
+                 "pune", "ahmedabad", "jaipur", "lucknow", "dhaka", "karachi", "lahore", "islamabad", "kathmandu", "colombo",
+                 "beijing", "shanghai", "shenzhen", "guangzhou", "hong kong", "taipei", "seoul", "busan", "tokyo", "osaka", "kyoto",
+                 "yokohama", "manila", "jakarta", "bangkok", "hanoi", "ho chi minh city", "saigon", "kuala lumpur", "phnom penh",
+                 "dubai", "abu dhabi", "doha", "riyadh", "jeddah", "tehran", "baghdad", "jerusalem", "tel aviv", "beirut", "amman",
+                 "istanbul", "ankara", "cairo", "lagos", "abuja", "nairobi", "addis ababa", "johannesburg", "cape town", "casablanca",
+                 "marrakesh", "marrakech", "accra", "kampala", "dakar", "london", "manchester", "liverpool", "edinburgh", "glasgow",
+                 "dublin", "paris", "marseille", "lyon", "berlin", "munich", "hamburg", "frankfurt", "cologne", "madrid",
+                 "barcelona", "seville", "lisbon", "porto", "rome", "milan", "naples", "venice", "florence", "turin", "amsterdam",
+                 "rotterdam", "brussels", "vienna", "prague", "budapest", "warsaw", "krakow", "stockholm", "oslo", "copenhagen",
+                 "helsinki", "zurich", "geneva", "athens", "moscow", "saint petersburg", "kyiv", "kiev", "bucharest", "belgrade",
+                 "mexico city", "guadalajara", "monterrey", "tijuana", "cancun", "havana", "bogota", "medellin", "lima",
+                 "buenos aires", "sao paulo", "são paulo", "rio de janeiro", "caracas", "quito", "montevideo", "sydney", "melbourne",
+                 "brisbane", "perth", "auckland", "wellington")
+_COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES + _US_STATES + _WORLD_CITIES, key=len,
+                                                                                 reverse=True)) + r")(?![a-z])")
 
 
 def foreign_place_photo(titled: str, story_text: str) -> bool:

@@ -2600,3 +2600,19 @@ def test_render_488_rules():
                      "Franz Wagner scores 26 points for Magic in comeback win against Mavericks")
     assert same_game("No. 9 Texas Tech beats TCU 48-27 to clinch Big 12 title game spot", "TCU Defeated by No. 11 Texas Tech")
     assert same_game("Arch Manning steps up as Longhorns blow out Arkansas", "No. 5 Texas avoids letdown, routs Arkansas 45-3")
+
+
+def test_render_489_rules():
+    from ftworthtv.images.providers import foreign_place_photo
+    # a world city in a file name sets the photo there: a Kolkata film school's recital is not the Oscars' Film Academy
+    story = ("YouTube’s $415 Million Oscars Deal Revealed as Film Academy Discloses New Financials. The Film Academy retains brand "
+             "sponsorship rights, while YouTube holds global ad sales rights.")
+    assert foreign_place_photo("annual-event-2025-mermaid-film-academy-kolkata.jpg", story)
+    assert foreign_place_photo("file:cathédrale notre-dame de paris (67521).jpg",
+                               "Notre Dame loses safety Talich to injury during SMU's opening drive")
+    assert foreign_place_photo("file:clear umbrella rain liverpool (unsplash).jpg",
+                               "Heavy, disruptive rain possible across North Texas as threat of severe storms returns")
+    # the city the story names, and a team's city the story calls by nickname, are not foreign
+    assert not foreign_place_photo("File:Tokyo Joshi Pro Wrestling show in Japan.jpg", "Japanese women's pro wrestling from Tokyo, Japan")
+    assert not foreign_place_photo("File:Adrian Morejon Toronto Blue Jays.jpg", "Rangers trade for Blue Jays reliever Adrian Morejon")
+    assert not foreign_place_photo("File:Paris Texas downtown.jpg", "Paris, Texas, gets a new downtown plaza")
