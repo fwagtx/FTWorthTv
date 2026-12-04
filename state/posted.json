@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 5
+    "2026-12-04": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -171,9 +171,10 @@
       "weather": 2
     },
     "2026-12-04": {
-      "community": 1,
+      "community": 2,
       "crime": 1,
       "politics": 1,
+      "sports": 1,
       "traffic": 1,
       "weather": 1
     }
@@ -265,8 +266,8 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 4,
-      "video": 1
+      "rss": 5,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -349,7 +350,8 @@
     },
     "2026-12-04": {
       "dfw": 1,
-      "local": 4
+      "local": 5,
+      "texas": 1
     }
   },
   "deferred": {
@@ -505,7 +507,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T08:50:27-06:00",
+  "last_post_at": "2026-12-04T09:40:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1025,6 +1027,19 @@
       "source": "Fort Worth Report",
       "title": "Beware: Scamming of seniors on the rise in Fort Worth, nationwide",
       "url": "https://fortworthreport.org/2026/12/02/beware-scamming-of-seniors-on-the-rise-in-fort-worth-nationwide/"
+    },
+    "2e1396d1534e3d42": {
+      "at": "2026-12-04T09:40:27-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454185786",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9550543449469467",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "Sarkisian focused on SEC championship, not CFP implications",
+      "url": "https://www.kxan.com/sports-general/horns-report/sarkisian-focused-on-sec-championship-not-cfp-implications/"
     },
     "2e82551a8239a528": {
       "at": "2026-11-22T11:20:00-06:00",
@@ -2646,6 +2661,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Man arrested after stealing Keller ISD middle school student's phone",
       "url": "https://www.fox4news.com/news/man-arrested-after-stealing-keller-isd-students-phone"
+    },
+    "a17edd26d5aeb641": {
+      "at": "2026-12-04T09:15:27-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "454185717",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2762295157146797367",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot | City of Fort Worth",
+      "url": "https://www.youtube.com/watch?v=oTauRvizfaE"
     },
     "a1c1e6ecf6627f70": {
       "at": "2026-11-27T17:33:00-06:00",
@@ -4429,6 +4457,11 @@
       "at": "2026-11-21T17:50:45.925537+00:00",
       "reason": "a crash on San Antonio's I-35 is San Antonio's news, not ours; the I-35 statewide exemption is gone"
     },
+    "516f07ec3a7a838e": {
+      "at": "2026-12-04T14:19:15.229098+00:00",
+      "reason": "WFAA's TCEQ and Employees Retirement System 'cyber incidents' story drafted with the Texas Capitol rotunda: neither agency is in the Capitol",
+      "title": "Texas environmental agency, employee retirement system confirm “cyber incidents” but few details"
+    },
     "51b46cfff5eb1145": {
       "at": "2026-11-30T19:45:56.223779+00:00",
       "reason": "CultureMap's 'Festive classes top 7 best food and drink events in Fort Worth this week': a ranked list of ticketed classes in its promotiona",
@@ -5378,7 +5411,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 272,
+  "total_posts": 274,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
