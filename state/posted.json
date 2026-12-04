@@ -536,6 +536,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas shooting leaves one dead, one hospitalized"
     },
+    "cded4fce993144b9": {
+      "at": "2026-12-04T22:45:48.247714+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington Police Department's 'On Call' Newsletter for December 2026"
+    },
     "d8547c25aa0d059c": {
       "at": "2026-12-04T16:23:31.223656+00:00",
       "reason": "daily cap for crime reached",
@@ -5639,12 +5644,12 @@
       "title": "GOODWILL NORTH CENTRAL TEXAS’ GOODWILL WORKS CLIENTS TO RECEIVE NEW SOCKS THROUGH BOMBAS PARTNERSHIP"
     },
     "1af1b762a8722373": {
-      "at": "2026-12-04T20:16:39.903846+00:00",
+      "at": "2026-12-04T22:45:48.248444+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "2e94f39679129f7b": {
-      "at": "2026-12-04T20:16:39.903854+00:00",
+      "at": "2026-12-04T22:45:48.248452+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
@@ -5687,11 +5692,6 @@
       "at": "2026-12-04T20:44:16.059707+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin sushi leads wave of openings at Fort Worth's Shops at Clearfork"
-    },
-    "92917e38992decf7": {
-      "at": "2026-12-03T22:43:35.714521+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Harmattan AI announces new 100,000-square-foot manufacturing facility coming to Austin"
     },
     "949ca417a38c56a6": {
       "at": "2026-12-04T00:13:00.578346+00:00",
