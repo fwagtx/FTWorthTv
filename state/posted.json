@@ -375,11 +375,6 @@
       "reason": "daily cap for community reached",
       "title": "DFW National Cemetery reaches Christmas wreath donation goal"
     },
-    "18c693e33f1a24f8": {
-      "at": "2026-12-02T16:16:01.600545+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "TJPW is bringing Japanese women's pro wrestling action back to North Texas"
-    },
     "1af1b762a8722373": {
       "at": "2026-12-03T23:13:05.967769+00:00",
       "reason": "daily cap for sports reached",
@@ -490,11 +485,6 @@
       "reason": "daily cap for community reached",
       "title": "Gun violence awareness forum seeks solutions through conversation"
     },
-    "c48c5f07be7096ff": {
-      "at": "2026-12-02T15:45:33.286422+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Donations to Arlington's Care and Share Program Help Residents In Need"
-    },
     "c7feb31c0851921f": {
       "at": "2026-12-03T23:43:11.779239+00:00",
       "reason": "daily cap for sports reached",
@@ -504,6 +494,11 @@
       "at": "2026-12-04T03:42:44.225720+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas shooting leaves one dead, one hospitalized"
+    },
+    "d8547c25aa0d059c": {
+      "at": "2026-12-04T16:23:31.223656+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "20-year-old man fatally shot in Arlington business parking lot"
     },
     "dd0071790c44cb43": {
       "at": "2026-12-04T15:45:23.140542+00:00",
@@ -4580,6 +4575,11 @@
       "at": "2026-11-24T12:21:45.940128+00:00",
       "reason": "City of Arlington's People Library (Dec. 5): captioned only with the city's promotional blurb, no time and no place, eleven days out; rule a"
     },
+    "601f29c5a266b490": {
+      "at": "2026-12-04T16:23:31.222275+00:00",
+      "reason": "Variety's 'Practical Magic 2' HBO Max streaming date (its headline misspells the title): national entertainment, not Fort Worth or regional ",
+      "title": "‘Practical Magical 2’ Sets HBO Max Streaming Release Date"
+    },
     "602ab254466af69f": {
       "at": "2026-12-04T12:46:31.370969+00:00",
       "reason": "the same news as 'Fort Worth Mayor Mattie Parker won't seek reelection in 2027', posted Dec 3 at 8:26 am: WFAA's interview lead is her decis",
@@ -4728,6 +4728,11 @@
     "7a4751ec306d6836": {
       "at": "2026-11-20T16:46:40.176561+00:00",
       "reason": "Georgia vs. LSU is not Texas news; the SEC keyword let it through"
+    },
+    "7ae8753df24b55e5": {
+      "at": "2026-12-04T16:23:31.222257+00:00",
+      "reason": "CultureMap's Za Zoom drive-thru pizza story drafted with a turtle at the Fort Worth Zoo: the beat table found \"zoo\" in \"zooms\" and \"Za Zoom\"",
+      "title": "Speedy new drive-thru pizza concept zooms toward north Fort Worth"
     },
     "7c13c0bbcea25cc0": {
       "at": "2026-11-26T17:44:48.881183+00:00",
@@ -5498,13 +5503,13 @@
       "title": "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?"
     },
     "49e672f72630155d": {
-      "at": "2026-12-04T13:46:32.465059+00:00",
+      "at": "2026-12-04T16:23:31.224537+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-04T13:46:32.465078+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-04T16:23:31.224526+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
     "573f2f02ddf16eda": {
@@ -5573,7 +5578,7 @@
       "title": "Bexar County recognizes Tejano, Texas music icons with special proclamation"
     },
     "d7fceface40e5583": {
-      "at": "2026-12-04T13:46:32.465076+00:00",
+      "at": "2026-12-04T16:23:31.224541+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A Holiday Concert With a Dementia Care Mission"
     },
