@@ -1610,7 +1610,15 @@ PLATFORM_TERMS = ("netflix", "disney+", "hbo max", "hulu", "peacock", "paramount
 _MOMENT_GENERIC = {"season", "series", "official", "final", "first", "trailer", "teaser", "show", "film", "movie", "release",
                    "date", "episode", "premiere", "finale", "watch", "review", "update", "announces", "reveals", "revealed", "gets",
                    "more", "after", "with", "from", "into", "about", "this", "that", "what", "when", "year", "years", "their",
-                   "will", "have", "been", "just", "over", "here", "says", "back", "big", "news", "week", "today", "night"}
+                   "will", "have", "been", "just", "over", "here", "says", "back", "big", "news", "week", "today", "night",
+                   # Dec 4, render 515: Variety's "'Practical Magical 2' Sets HBO Max Streaming Release Date" and IGN's "Upcoming
+                   # LEGO Sets: Release Dates for 2027" shared only "Sets", a verb in one and LEGO boxes in the other, and the
+                   # film's streaming date went out as a national moment: the words a headline does things with are no subject
+                   "sets", "land", "lands", "landed", "drop", "drops", "dropped", "hits", "make", "makes", "take", "takes",
+                   "name", "names", "named", "confirm", "confirms", "confirmed", "unveil", "unveils", "unveiled", "debut",
+                   "debuts", "debuted", "stream", "streams", "streaming", "upcoming", "upcom", "coming", "dates", "launch",
+                   "launche", "launches", "launched", "available", "everything", "know", "full", "list", "detail", "details",
+                   "where"}
 
 
 def _moment_words(title: str, term: str) -> set[str]:
@@ -1622,6 +1630,8 @@ def _moment_words(title: str, term: str) -> set[str]:
             if len(w) > len(end) + 3 and w.endswith(end):
                 w = w[:-len(end)]
                 break
+        if w in _MOMENT_GENERIC:
+            continue                       # "Dates" is "date" once its plural is off
         out.add(w)
     return out
 

@@ -2993,3 +2993,63 @@ def test_render_513_rules(settings, now):
               "high school coaching legend, who went 61-28 with three 10-win seasons at UTSA, takes over in Waco after Dave Aranda "
               "was fired in October Baylor is set to hire UTSA coach Jeff Traylor to the same position, according to CBS Sports' Matt Zenitz.")
     assert not any("October Baylor" in s for s in _sentences(run_on, title="Baylor set to hire UTSA coach Jeff Traylor"))
+
+
+def test_render_515_rules(settings, now):
+    """Dec 4, render 515: CultureMap's "Speedy new drive-thru pizza concept zooms toward north Fort Worth" (Za Zoom Drive-Thru
+    Pizza) searched "Fort Worth Zoo" and found a turtle; Variety's "'Practical Magical 2' Sets HBO Max Streaming Release Date"
+    passed as a national moment because IGN's "Upcoming LEGO Sets: Release Dates for 2027" also said "Sets"."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, shared_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import template_copy, topic_image_query
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. a beat keyword is a whole word (plural included): "zoo" is not inside "zooms" or "Za Zoom"
+    pizza = Story(id="zaz", source="CultureMap Fort Worth", source_kind="rss",
+                  title="Speedy new drive-thru pizza concept zooms toward north Fort Worth",
+                  summary=("A handy new drive-through pizza concept is coming to far north Fort Worth, one that owners say they "
+                           "developed “out of necessity.” Za Zoom Drive-Thru Pizza is slated for an early 2027 opening at 4941 N. "
+                           "Tarrant Pkwy., next-door to another quick-service drive-through, 7 Brew Coffee."),
+                  url="https://fortworth.culturemap.com/news/restaurants-bars/za-zoom-drive-thru-pizza/", published=now,
+                  category_hint="food")
+    pizza.category = "food"
+    assert topic_image_query(pizza, "Texas barbecue plate") == "pizza"      # the dish it names, not the beat's barbecue
+    assert template_copy(pizza, settings, now).image_query == "pizza"
+
+    def beat(title: str, default: str = "Fort Worth skyline", category: str = "culture", summary: str = "") -> str:
+        st = Story(id="b", source="Fort Worth Report", source_kind="rss", title=title, summary=summary, url="https://x.org/b",
+                   published=now, category_hint=category)
+        st.category = category
+        return topic_image_query(st, default)
+    assert beat("Fort Worth Zoo welcomes a baby elephant") == "Fort Worth Zoo"
+    assert beat("The Fort Worth Zoo's lights return Friday") == "Fort Worth Zoo"
+    assert beat("Two Texas zoos trade giraffes") == "Fort Worth Zoo"
+    assert beat("Readers pick the best tacos in Tarrant County") == "street tacos"
+    assert beat("Arlington's Airways Hamburgers leaves lasting impression on loyal customers", category="food") == "hamburger"
+    assert beat("Whataburger adds a spicy chicken sandwich", category="business") == "hamburger"
+    # a dish only for a food or business story whose headline names it
+    assert beat("Pregnant prisoner escapes in corrections vehicle after officers stop at Whataburger in New Mexico",
+                "police lights street night", category="crime") == "police lights street night"
+    assert beat("The Dish: Acquolina brings Italian fare to the slopes of Camp Bowie District", "Fort Worth skyline day",
+                category="business", summary="The menu runs from wood-fired pizza to handmade pasta.") == "Fort Worth skyline day"
+    assert beat("Parades roll through downtown Saturday") == "holiday parade downtown night"
+    assert beat("Superstars of country music fill the arena", "concert") == "concert"
+
+    # 2. a headline's verb is no subject: one outlet's film date and another's LEGO list are not one moment
+    variety = "‘Practical Magical 2’ Sets HBO Max Streaming Release Date"
+    lego = "Upcoming LEGO Sets: Release Dates for 2027"
+    assert not shared_subject(variety, lego, "release date")
+    assert shared_subject("‘Stranger Things’ final season release date set by Netflix", "Stranger Things 5 release date confirmed",
+                          "release date")
+    stories = [Story(id="pm2", source="Variety", source_kind="rss", title=variety,
+                     summary=("“Practical Magic 2” will cast a spell on HBO Max and begin streaming on Dec. 11 after earning $68 "
+                              "million at the domestic box office and $105 million worldwide."),
+                     url="https://variety.com/2026/film/news/practical-magic-2-streaming-release-date-hbo-max-1236872740/",
+                     published=now - timedelta(hours=1), extra={"national": True}),
+               Story(id="lego", source="IGN", source_kind="rss", title=lego, summary="Every LEGO set on the way next year.",
+                     url="https://www.ign.com/articles/upcoming-lego-sets-2027", published=now - timedelta(hours=1),
+                     extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept, [(s.title, s.extra) for s in kept]

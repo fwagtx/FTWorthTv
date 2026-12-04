@@ -1233,12 +1233,29 @@ TOPIC_IMAGE_QUERIES = [  # first match wins; specific landmarks before generic b
     ("west 7th", "Fort Worth West 7th"), ("magnolia", "Fort Worth Near Southside"), ("near southside", "Fort Worth Near Southside"),
     ("downtown", "Fort Worth downtown"), ("dfw airport", "DFW Airport terminal"), ("i-35w", "Fort Worth highway I-35W"),
     ("35w", "Fort Worth highway I-35W"), ("loop 820", "Texas highway traffic"), ("goodwill", "thrift store"), ("h-e-b", "H-E-B grocery store"),
+    # a food story searches for the dish its headline names, never the food beat's barbecue plate (Dec 4, render 515: Za Zoom
+    # Drive-Thru Pizza); see DISH_KEYS
+    ("pizza", "pizza"), ("hamburger", "hamburger"), ("burger", "hamburger"), ("whataburger", "hamburger"), ("donut", "donuts"),
+    ("doughnut", "donuts"),
     ("barbecue", "Texas barbecue brisket"), ("bbq", "Texas barbecue brisket"), ("taco", "street tacos"), ("brewery", "craft beer taproom"),
     ("gas prices", "gasoline pump nozzle fueling car"), ("gasoline", "gasoline pump nozzle fueling car"), ("price of gas", "gasoline pump nozzle fueling car"),
     ("pump prices", "gasoline pump nozzle fueling car"),
     ("thanksgiving", "roast turkey Thanksgiving food"), ("christmas", "Christmas lights downtown"), ("halloween", "Halloween decorations"),
     ("police", "police car lights"), ("arlington", "Arlington Texas downtown"), ("haslet", "Fort Worth suburb"), ("keller", "Keller Texas"),
 ]
+
+
+# a dish is the picture only for a food or business story whose headline names it: "officers stop at Whataburger in New Mexico"
+# is a prisoner's escape, and an Italian restaurant whose menu lists pizza is not a pizza story
+DISH_KEYS = {"pizza", "hamburger", "burger", "whataburger", "donut", "doughnut"}
+DISH_CATEGORIES = ("food", "business")
+
+
+def beat_key_in(key: str, text: str) -> bool:
+    """A beat keyword counts as a whole word, plural included. Dec 4, render 515: CultureMap's "Speedy new drive-thru pizza
+    concept zooms toward north Fort Worth" (Za Zoom Drive-Thru Pizza) found "zoo" inside "zooms" and "Zoom" and went out
+    with a Fort Worth Zoo turtle."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?:s|es)?(?![a-z0-9])", text) is not None
 
 
 def topic_image_query(story: Story, default: str) -> str:
@@ -1255,13 +1272,18 @@ def topic_image_query(story: Story, default: str) -> str:
             return "dogs at animal shelter"
         return default if default not in ("Fort Worth skyline",) else ""
     category = story.category or story.category_hint or "other"
+    title = (story.title or "").lower()
     for key, query in TOPIC_IMAGE_QUERIES:
-        if key == "police" and key in text and category not in POLICE_BEAT_CATEGORIES:
+        if not beat_key_in(key, text):
+            continue
+        if key in DISH_KEYS and (category not in DISH_CATEGORIES or not beat_key_in(key, title)):
+            continue
+        if key == "police" and category not in POLICE_BEAT_CATEGORIES:
             # Dec 3, render 478: WFAA's story about an Arlington police sergeant's youth mentorship program (community) searched
             # "police car lights" for the word "police" in its lead and found blue police lights over marchers on a night street:
             # the police beat's picture is for a crime, a crash or breaking news, and nothing stands in for the story's own subject
             return default
-        if key in text and not (key in ("thanksgiving", "christmas") and topic_excluded(key, text)):
+        if not (key in ("thanksgiving", "christmas") and topic_excluded(key, text)):
             return query
     return default
 
