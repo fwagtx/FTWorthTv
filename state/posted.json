@@ -355,6 +355,11 @@
     }
   },
   "deferred": {
+    "01e92e238b24f22b": {
+      "at": "2026-12-04T17:13:24.724117+00:00",
+      "reason": "daily cap for community reached",
+      "title": "FWACC’s longest-stay dogs are finding their happily ever after"
+    },
     "099e4d00e36a5881": {
       "at": "2026-12-04T01:13:09.380133+00:00",
       "reason": "daily cap for crime reached",
@@ -5535,11 +5540,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
-    "573f2f02ddf16eda": {
-      "at": "2026-12-03T16:45:03.364629+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Jim “Doc” McCloughan to receive Great American Patriot Award"
-    },
     "6cedf19d7ad665f6": {
       "at": "2026-12-03T22:15:05.298496+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5564,11 +5564,6 @@
       "at": "2026-12-04T00:13:00.578346+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FOX 4 looks back at 77 years on air"
-    },
-    "9878c00039b89f0e": {
-      "at": "2026-12-03T16:45:03.364640+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "The Six Pack: Picks for Utah-Texas Tech, Miami-Wake Forest and Tom Fornelli's lock for Championship Week"
     },
     "a555322177cec6e7": {
       "at": "2026-12-04T15:45:23.141362+00:00",
