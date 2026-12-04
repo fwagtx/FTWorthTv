@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 10
+    "2026-12-04": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -174,7 +174,7 @@
       "community": 3,
       "crime": 2,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "traffic": 1,
       "weather": 1
     }
@@ -266,7 +266,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -350,7 +350,7 @@
     },
     "2026-12-04": {
       "dfw": 1,
-      "local": 7,
+      "local": 8,
       "texas": 2
     }
   },
@@ -369,6 +369,11 @@
       "at": "2026-12-04T15:17:59.472982+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
+    },
+    "13a1b92b8e6f198f": {
+      "at": "2026-12-04T16:43:29.626930+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man shot and killed overnight following a fight in Uptown Dallas, police say"
     },
     "185c5f387cc8f978": {
       "at": "2026-12-03T16:17:09.987039+00:00",
@@ -490,6 +495,11 @@
       "reason": "daily cap for sports reached",
       "title": "Brian Schottenheimer not worried about job security as Cowboys head coach"
     },
+    "ccb19e98048ebfd2": {
+      "at": "2026-12-04T16:43:29.626905+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington shooting leaves 20-year-old man dead in parking lot"
+    },
     "ccd35862f2897beb": {
       "at": "2026-12-04T03:42:44.225720+00:00",
       "reason": "daily cap for crime reached",
@@ -507,7 +517,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T10:55:27-06:00",
+  "last_post_at": "2026-12-04T11:20:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1779,6 +1789,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Kenneth Gaines",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "62dabee598922429": {
+      "at": "2026-12-04T11:20:27-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454407877",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4644454538884565316",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Frogs Add 14 in First Two Days of Early Signing Period",
+      "url": "https://gofrogs.com/news/2026/12/3/football-frogs-add-14-in-first-two-days-of-early-signing-period"
     },
     "634dc3df0920d55e": {
       "at": "2026-12-04T10:55:27-06:00",
@@ -5470,7 +5493,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 277,
+  "total_posts": 278,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5561,6 +5584,11 @@
       "at": "2026-12-03T17:49:45.398415+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Xbox’s next Halo game is being built by Fortnite and Call of Duty veterans"
+    },
+    "c5402beb2e0b541d": {
+      "at": "2026-12-04T16:43:29.627698+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes"
     },
     "c7feb31c0851921f": {
       "at": "2026-12-03T21:43:22.621854+00:00",
