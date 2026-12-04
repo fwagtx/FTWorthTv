@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 15
+    "2026-12-04": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -174,6 +174,7 @@
       "community": 3,
       "crime": 2,
       "events": 1,
+      "food": 1,
       "politics": 2,
       "sports": 3,
       "traffic": 1,
@@ -267,7 +268,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -351,7 +352,7 @@
     },
     "2026-12-04": {
       "dfw": 2,
-      "local": 11,
+      "local": 12,
       "texas": 2
     }
   },
@@ -583,7 +584,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T15:48:41-06:00",
+  "last_post_at": "2026-12-04T17:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2727,6 +2728,19 @@
       "title": "WANTED: Dwight Sanders",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
     },
+    "9a45e6dbb1d14f67": {
+      "at": "2026-12-04T17:55:00-06:00",
+      "category": "food",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454879103",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1596519708102117888",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Ready for play: Fort Worth restaurant featuring board games gives Arlington a turn",
+      "url": "https://fortworthreport.org/2026/12/04/ready-for-play-fort-worth-restaurant-featuring-board-games-gives-arlington-a-turn/"
+    },
     "9b488baa436c569b": {
       "at": "2026-11-30T11:20:00-06:00",
       "category": "crime",
@@ -4415,6 +4429,11 @@
       "reason": "Deadline's weekly Broadway grosses: trade news, not a national moment, with Rosamund Pike and the British prime minister; rule added",
       "title": "‘Inter Alia’ Starring Rosamund Pike Sells Out; ‘Hamilton’ With Christopher Jackson Tops $3M – Broadway Box Office"
     },
+    "29a847929705eab7": {
+      "at": "2026-12-04T23:47:32.977218+00:00",
+      "reason": "photo does not show the subject: the Commons file 'The Dallas Convention Center seen from Reunion Tower, May 2024' is the view from the towe",
+      "title": "Behind the scenes of Dallas' Lone Star NYE fireworks at Reunion Tower"
+    },
     "29e756adffe5cc3d": {
       "at": "2026-11-21T12:18:30.407673+00:00",
       "reason": "caption was the article's 2022 photo caption (Nissan Stadium, Nashville), and an AT&T Stadium stand-in for a game preview whose venue is not"
@@ -5641,7 +5660,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 282,
+  "total_posts": 283,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5674,7 +5693,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-04T21:13:45.314114+00:00",
+      "at": "2026-12-04T23:47:32.979188+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -5692,16 +5711,6 @@
       "at": "2026-12-04T17:46:24.166738+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "ESPN Shakes Up C-Suite as Super Bowl Looms"
-    },
-    "788841145a2ab434": {
-      "at": "2026-12-03T23:43:11.780218+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Nearly half of Texans skip medical care because of cost, study finds"
-    },
-    "789df0be43f557b4": {
-      "at": "2026-12-03T23:43:11.780208+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Arlington assistant fire chief set to take Frisco Fire Department’s top job"
     },
     "83b9aed88fbc4d4c": {
       "at": "2026-12-04T23:20:10.030379+00:00",
@@ -5722,6 +5731,11 @@
       "at": "2026-12-04T15:45:23.141362+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "What a new Mavericks arena could mean for downtown Dallas"
+    },
+    "afedf4c5ad5c0bcb": {
+      "at": "2026-12-04T23:47:32.979177+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor"
     },
     "bb2413bd6b86e802": {
       "at": "2026-12-04T22:16:28.691285+00:00",
