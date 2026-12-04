@@ -2623,7 +2623,14 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              # Worth middle school" was filed as community and drew the downtown skyline
                              r"robbed|stolen|stole(?! the show)|stealing(?! the show)|(?<!grand )thefts?(?! auto)|carjack\w*|shoplift\w*|"
                              r"solicit\w* (?:a |an )?(?:minor|child|teen|\d{1,2}-year-old|sex|prostitution)|solicitation of a minor|"
-                             r"set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*)\b", re.I)
+                             r"set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*|"
+                             # Dec 4, render 527: KVUE's "Corpus Christi man gets 24 years in prison for meth trafficking tied to Texas
+                             # Mexican Mafia" was filed as traffic: a prison term and a trafficker are crime ("spent 20 years in prison"
+                             # is someone's past, and "traffic" itself stays traffic)
+                             r"traffickers?|(?:for|in|of) (?:[\w-]+ ){0,2}trafficking|trafficking (?:charges?|ring|case|conviction|sting|"
+                             r"operation|bust|investigation|scheme|conspiracy|network)|"
+                             r"(?<!spent )(?<!served )(?<!spending )(?<!serving )(?:\d+|life) (?:years? )?(?:in (?:federal |state )?prison|"
+                             r"behind bars))\b", re.I)
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime

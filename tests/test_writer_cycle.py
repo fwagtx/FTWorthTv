@@ -3287,3 +3287,22 @@ def test_render_524_rules():
                             "https://deadline.com/2026/12/dunesday-denis-villeneuve-dune-part-three-avengers-doomsday-releases-1237240958/")
     for news in ("‘Sinners’: Box Office Hopes Rise for Holiday Run", "'Dunesday': Avengers: Doomsday and Dune: Part Three Open Same Day"):
         assert not national_feature(news), news
+
+
+def test_render_527_rules(now):
+    """Dec 4, render 527: KVUE's "Corpus Christi man gets 24 years in prison for meth trafficking tied to Texas Mexican Mafia" was
+    filed as traffic: a prison term and a trafficker are crime, whatever road the arrest was made on."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="x", source="KVUE Austin", source_kind="rss", title=title, published=now, summary=summary,
+                                    url="https://www.kvue.com/article/news/local/x/503-1"))
+    title = "Corpus Christi man gets 24 years in prison for meth trafficking tied to Texas Mexican Mafia"
+    assert cat(title) == "crime"
+    assert cat(title, "Troopers found the meth during a traffic stop on Interstate 37, northbound near the highway's frontage road.") == "crime"
+    assert cat("Fentanyl trafficker from Fort Worth gets 15 years") == "crime"
+    assert cat("South Dallas 'Dead End' drug market supplier gets 25 years in federal prison") == "crime"
+    assert cat("Pastor who spent 20 years in prison opens Fort Worth bakery") != "crime"          # someone's past
+    assert cat("Fort Worth woman who served 12 years in prison now mentors teens") != "crime"
+    assert cat("Traffic backed up on I-35W after crash in north Fort Worth") == "traffic"
