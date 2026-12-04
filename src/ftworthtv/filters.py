@@ -229,7 +229,9 @@ _FEATURE_TITLE_RE = re.compile(r"(?:^|[:—–]\s*|,\s+)(?:how(?! to\b)|why|insi
                                r"[‘'\"“]?(?:deeply |very |really |so |extremely |a bit |a little |left )?(?:disappointed|upset|"
                                r"frustrated|angry|furious|hurt|heartbroken|devastated|annoyed|irritated|livid|baffled|gutted)"
                                r"[’'\"”]?\s+(?:by|at|with|over|about|that)\b", re.I)
-_FEATURE_URL_RE = re.compile(r"/(?:features?|lists?|galler(?:y|ies)|longform|long-reads?|interviews?|cover-stor(?:y|ies)|in-depth)/|-cover-\d|"
+# Dec 4, render 519: Variety's "Harrison Ford Plays Coy About Appearing in 'Avengers: Doomsday'" sat under /film/columns/
+_FEATURE_URL_RE = re.compile(r"/(?:features?|lists?|galler(?:y|ies)|longform|long-reads?|interviews?|cover-stor(?:y|ies)|in-depth|"
+                             r"columns?)/|-cover-\d|"
                              # Nov 25, The Hollywood Reporter: /music/music-features/gta-vi-carly-rae-jepsen-...-interview-1236763127/
                              r"/[a-z]+-features?/|-interview-\d", re.I)
 

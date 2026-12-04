@@ -572,6 +572,23 @@ _NOT_A_SURNAME = {"skyline", "downtown", "street", "night", "sunset", "sunrise",
                   "interior", "building", "stadium", "entrance", "sign", "logo", "map", "flag", "seal", "store", "shop", "mall"}
 
 
+# Dec 4, render 519: Variety's "Harrison Ford Plays Coy About Appearing in 'Avengers: Doomsday'" drew "N6GU Citation Sovereign,
+# Harrison Ford, Sedona 02-12-26", his business jet on a ramp: a file of someone's aircraft names them, but it is their picture
+# only when the story is about the aircraft
+_AIRCRAFT_FILE_RE = re.compile(r"\b(?:aircraft|airplane|airliner|jetliner|cessna|citation (?:sovereign|latitude|longitude|excel|"
+                               r"mustang|encore|bravo|cj\d?|x)|gulfstream|learjet|bombardier (?:global|challenger)|beechcraft|"
+                               r"king air|helicopter|cockpit|private jet|business jet)\b", re.I)
+_AIRCRAFT_STORY_RE = re.compile(r"\b(?:planes?|jets?|aircraft|airplanes?|helicopters?|pilots?|flights?|flying|flew|landing|landed|"
+                                r"runways?|airports?|aviation|crash(?:ed|es)?)\b", re.I)
+
+
+def person_aircraft_photo(title: str, query: str, story_text: str) -> bool:
+    """The search is for a person and the file is their aircraft, for a story that is not about one."""
+    from .subject import looks_like_person
+    name = re.sub(r"^fresh:", "", query or "").strip()
+    return bool(looks_like_person(name) and _AIRCRAFT_FILE_RE.search(title or "") and not _AIRCRAFT_STORY_RE.search(story_text or ""))
+
+
 def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     """The file is a portrait of a person whom neither the story nor the search names."""
     m = _PERSON_START_RE.match((title or "").strip())
@@ -814,6 +831,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a stranger's portrait: the worst mistake a page can make
             if other_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), headline):
                 continue                  # the injured teammate is not the new signing
+            if person_aircraft_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
+                continue                  # Harrison Ford's jet is not Harrison Ford
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
             if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):

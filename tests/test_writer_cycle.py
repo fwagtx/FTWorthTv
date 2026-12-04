@@ -3089,3 +3089,46 @@ def test_render_518_rules(settings, now):
                      extra={"national": True})]
     kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
     assert not any(s.id == "levy" for s in kept), [(s.title, s.extra) for s in kept]
+
+
+def test_render_519_rules(settings, now, monkeypatch):
+    """Dec 4, render 519: Variety's "Harrison Ford Plays Coy About Appearing in 'Avengers: Doomsday': 'Better Red Than Dead'"
+    (a /film/columns/ item) passed as a national moment and drew "N6GU Citation Sovereign, Harrison Ford, Sedona", his jet."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, national_feature
+    from ftworthtv.images import providers
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’: ‘Better Red Than Dead’"
+    url = "https://variety.com/2026/film/columns/harrison-ford-avengers-doomsday-better-red-than-dead-1236965489/"
+
+    # 1. a column is a feature, never a moment
+    assert national_feature(title, url)
+    assert not national_feature(title, "https://variety.com/2026/film/news/harrison-ford-avengers-doomsday-1236965489/")
+    stories = [Story(id="ford", source="Variety", source_kind="rss", title=title, url=url, published=now - timedelta(hours=1),
+                     summary="Harrison Ford remains tightlipped -- but jokey -- when asked if he makes an appearance in “Avengers: Doomsday.”",
+                     extra={"national": True}),
+               Story(id="thr", source="The Hollywood Reporter", source_kind="rss",
+                     title="Chris Hemsworth Charged by Crazed Fan on ‘Avengers: Doomsday’ Red Carpet: “Whoa, Whoa!”",
+                     summary="A fan rushed the actor at the film's premiere.", url="https://www.hollywoodreporter.com/movies/x-1236/",
+                     published=now - timedelta(hours=1), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not any(s.id == "ford" for s in kept), [(s.title, s.extra) for s in kept]
+
+    # 2. a person's aircraft is not their picture, unless the story is about the aircraft
+    jet = providers.PhotoCandidate(id="commons-jet", url="https://upload.wikimedia.org/jet.jpg", credit="Photo: DUNCAN KIRK",
+                                   license="wikimedia-cc", provider="wikimedia",
+                                   source_url="https://commons.wikimedia.org/wiki/File:N6GU_Citation_Sovereign,_Harrison_Ford,_Sedona_02-12-26_(55111446824).jpg",
+                                   title="File:N6GU Citation Sovereign, Harrison Ford, Sedona 02-12-26 (55111446824).jpg")
+    portrait = providers.PhotoCandidate(id="commons-ford", url="https://upload.wikimedia.org/ford.jpg", credit="Photo: Gage Skidmore",
+                                        license="wikimedia-cc", provider="wikimedia",
+                                        source_url="https://commons.wikimedia.org/wiki/File:Harrison_Ford_by_Gage_Skidmore_3.jpg",
+                                        title="File:Harrison Ford by Gage Skidmore 3.jpg")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[jet, portrait]]))
+    text = f"{title} Harrison Ford remains tightlipped when asked if he makes an appearance in the film."
+    assert providers.find_photo(["fresh:Harrison Ford"], settings, story_text=text, headline=title, fallback=False).id == "commons-ford"
+    plane = "Harrison Ford's jet lands on the wrong runway at a California airport"
+    assert providers.find_photo(["Harrison Ford"], settings, story_text=plane, headline=plane, fallback=False).id == "commons-jet"
+    assert providers.person_aircraft_photo(jet.title, "Harrison Ford", text)
+    assert not providers.person_aircraft_photo(jet.title, "Fort Worth Meacham Airport", text)   # not a person's search
