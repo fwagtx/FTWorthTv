@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-101346/01-speedy-new-drive-thru-pizza-concept-zooms-toward/post.jpg",
+    "credit": "Photo: Sesamehoneytart via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rio_Grande_River_Cooter_Fort_Worth_Zoo_061721.jpg",
+    "photo_id": "commons-106687664",
+    "subject": "beat:Fort Worth Zoo"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-101346/01-speedy-new-drive-thru-pizza-concept-zooms-toward/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Speedy new drive-thru pizza concept zooms toward north Fort Worth",
+    "caption": "A handy new drive-through pizza concept is coming to far north Fort Worth, one that owners say they developed “out of necessity.” Za Zoom Drive-Thru Pizza is slated for an early 2027 opening at 4941 N. Tarrant Pkwy., next-door to another quick-service drive-through, 7 Brew Coffee.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/restaurants-bars/za-zoom-drive-thru-pizza/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Zoo",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7ae8753df24b55e5",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Speedy new drive-thru pizza concept zooms toward north Fort Worth",
+    "summary": "A handy new drive-through pizza concept is coming to far north Fort Worth, one that owners say they developed “out of necessity.” Za Zoom Drive-Thru Pizza is slated for an early 2027 opening at 4941 N. Tarrant Pkwy., next-door to another quick-service drive-through, 7 Brew Coffee.",
+    "url": "https://fortworth.culturemap.com/news/restaurants-bars/za-zoom-drive-thru-pizza/",
+    "published": "2026-12-04T15:38:34+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 3,
+    "score": 1.3963
+  }
+}

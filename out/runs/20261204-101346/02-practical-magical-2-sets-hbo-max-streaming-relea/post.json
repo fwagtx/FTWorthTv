@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T16:38:46.585571+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-101346/02-practical-magical-2-sets-hbo-max-streaming-relea/post.jpg",
+    "credit": "Photo: SilverBullet X via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:ENIE_EXILENCE.jpg",
+    "photo_id": "lib-enie-exilence-jpg",
+    "subject": "topic:streaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-101346/02-practical-magical-2-sets-hbo-max-streaming-relea/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "‘Practical Magical 2’ Sets HBO Max Streaming Release Date",
+    "caption": "“Practical Magic 2” will cast a spell on HBO Max and begin streaming on Dec. 11 after earning $68 million at the domestic box office and $105 million worldwide. Sandra Bullock and Nicole Kidman’s sequel to the 1998 original movie hit theaters on Sept. 11.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/news/practical-magic-2-streaming-release-date-hbo-max-1236872740/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "601f29c5a266b490",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "‘Practical Magical 2’ Sets HBO Max Streaming Release Date",
+    "summary": "“Practical Magic 2” will cast a spell on HBO Max and begin streaming on Dec. 11 after earning $68 million at the domestic box office and $105 million worldwide. Sandra Bullock and Nicole Kidman’s sequel to the 1998 original movie hit theaters on Sept. 11. Directed by Susanne Bier, the film picks up 25 years …",
+    "url": "https://variety.com/2026/film/news/practical-magic-2-streaming-release-date-hbo-max-1236872740/",
+    "published": "2026-12-04T16:05:31+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/09/MCDPRMA_WB002.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "release date"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.3691
+  }
+}
