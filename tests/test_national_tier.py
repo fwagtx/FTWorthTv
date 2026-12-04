@@ -162,8 +162,9 @@ def test_one_outlets_watchlist_story_is_not_a_moment(settings, now):
     kept, dropped = filter_stories(dated, settings, state, now)
     assert {s.id for s in kept} == {"n3", "n4"}
     assert watchlist_hit(["gta vi", "gta 6"], "GTA Vice City Definitive Edition hits a new low price") is None
-    finals = _s(5, "ESPN NFL", "Chiefs win Super Bowl LXI over the Eagles", now=now)           # a final is a moment from one wire
-    kept, dropped = filter_stories([finals], settings, state, now)
+    feb = datetime(2027, 2, 14, 23, 30, tzinfo=timezone.utc)      # the game's own month (out of season it needs two outlets)
+    finals = _s(5, "ESPN NFL", "Chiefs win Super Bowl LXI over the Eagles", now=feb)           # a final is a moment from one wire
+    kept, dropped = filter_stories([finals], settings, state, feb)
     assert [s.id for s in kept] == ["n5"]
 
 

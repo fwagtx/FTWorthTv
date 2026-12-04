@@ -3335,3 +3335,49 @@ def test_render_528_rules(settings, now):
     assert not kept
     assert any(s is luces and "Spanish" in why for s, why in dropped)
     assert any(s is tm and "press room" in why for s, why in dropped)
+
+
+def test_render_529_rules(settings):
+    """Dec 4, render 529: ESPN's "Final Four previews, rivalry games, more to watch this December" and "Reid's 2027 NFL draft
+    prospect rankings: Reports on the top 50 players in the class" reached the writer as national moments on "final four" and
+    "nfl draft", months before either event: a big game is a moment from one wire only in its own months."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, sports_event_in_season
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    dec = datetime(2026, 12, 4, 23, 13, tzinfo=timezone.utc)
+
+    def espn(i, source, title, when, summary="Some summary text about it."):
+        return Story(id=f"e{i}", source=source, source_kind="rss", title=title, summary=summary, url=f"https://www.espn.com/story/{i}",
+                     published=when - timedelta(hours=1), extra={"national": True})
+
+    roundup = espn(1, "ESPN College Basketball", "Final Four previews, rivalry games, more to watch this December", dec,
+                   "A look at the biggest nonconference games on the December schedule.")
+    board = espn(2, "ESPN NFL", "Reid's 2027 NFL draft prospect rankings: Reports on the top 50 players in the class", dec,
+                 "Jordan Reid ranks the top 50 prospects for the 2027 NFL draft.")
+    early_final = espn(3, "ESPN NFL", "Chiefs win Super Bowl LXI over the Eagles", dec)
+    kept, dropped = filter_stories([roundup, board, early_final], settings, State(settings.state_path), dec)
+    assert not kept
+    why = {s.id: r for s, r in dropped}
+    assert all("months from the event" in why[i] for i in ("e1", "e2", "e3")), why
+
+    # in their own months one wire is enough, and the playoff is in season in December
+    assert sports_event_in_season("final four", datetime(2027, 4, 5, tzinfo=timezone.utc))
+    assert sports_event_in_season("nfl draft", datetime(2027, 4, 24, tzinfo=timezone.utc))
+    assert sports_event_in_season("college football playoff", dec)
+    assert sports_event_in_season("halftime show", datetime(2026, 11, 26, tzinfo=timezone.utc))   # the Thanksgiving game's show
+    assert not sports_event_in_season("final four", dec) and not sports_event_in_season("nfl draft", dec)
+    apr = datetime(2027, 4, 6, 3, 30, tzinfo=timezone.utc)
+    title_game = espn(4, "ESPN College Basketball", "Florida beats Duke to win the national championship at the Final Four", apr)
+    kept, dropped = filter_stories([title_game], settings, State(settings.state_path), apr)
+    assert [s.id for s in kept] == ["e4"], dropped
+
+    # out of season, a moment several national outlets carry still passes, as any watchlist subject does
+    sep = datetime(2026, 9, 28, 23, 0, tzinfo=timezone.utc)
+    a = espn(5, "ESPN NFL", "Bad Bunny to headline Super Bowl LXI halftime show", sep)
+    b = Story(id="e6", source="Billboard", source_kind="rss", title="Bad Bunny Will Headline the Super Bowl LXI Halftime Show",
+              summary="The NFL announced Bad Bunny as the halftime performer.", url="https://www.billboard.com/music/bad-bunny-halftime",
+              published=sep - timedelta(hours=1), extra={"national": True})
+    kept, dropped = filter_stories([a, b], settings, State(settings.state_path), sep)
+    assert {s.id for s in kept} == {"e5", "e6"}, dropped

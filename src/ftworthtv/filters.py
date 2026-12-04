@@ -1644,6 +1644,23 @@ def watchlist_hit(watchlist: list[str], title: str) -> str | None:
 LAUNCH_TERMS = {"gta 6", "playstation 6", "switch 2", "iphone 18", "iphone 19"}
 SPORTS_EVENT_TERMS = {"super bowl", "world series", "nba finals", "stanley cup final", "world cup final", "college football playoff",
                       "march madness", "final four", "halftime show", "heisman trophy", "nfl draft", "nba draft"}
+# the months each one happens in. In its season one wire's story about it is the moment (the Super Bowl result, the World Series
+# clincher); out of season a story that names it is a preview, a ranking or a column, and like any watchlist subject it needs
+# several national outlets carrying the same story. Dec 4, render 529: ESPN's "Final Four previews, rivalry games, more to watch
+# this December" and "Reid's 2027 NFL draft prospect rankings: Reports on the top 50 players in the class" reached the writer as
+# national moments, four and five months before either event (and on Nov 24, ESPN's "From a camcorder to a Super Bowl mantra,
+# inside Mike Macdonald's love for game film" reached review on "super bowl" in November). The halftime shows are the
+# Thanksgiving and Christmas games' as well as the Super Bowl's
+SPORTS_EVENT_MONTHS = {"super bowl": (1, 2), "halftime show": (11, 12, 1, 2), "world series": (10, 11), "nba finals": (5, 6),
+                       "stanley cup final": (5, 6), "world cup final": (6, 7), "college football playoff": (11, 12, 1),
+                       "march madness": (3, 4), "final four": (3, 4), "heisman trophy": (11, 12), "nfl draft": (4, 5),
+                       "nba draft": (5, 6)}
+
+
+def sports_event_in_season(term: str, when: datetime) -> bool:
+    """Whether a big sports event happens in this month: the Final Four in March and April, the NFL draft in April."""
+    months = SPORTS_EVENT_MONTHS.get(term)
+    return months is None or when.month in months
 _HYPOTHETICAL_RE = re.compile(r"\?|\b(contenders?|hopes?|hopeful|chances|odds|could|would|might|favou?rites?|dark horse|path to|"
                               r"projections?|predictions?|picks?|bubble|scenarios?|race)\b", re.I)
 
@@ -3106,7 +3123,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if hit and hit in SPORTS_EVENT_TERMS and _HYPOTHETICAL_RE.search(title):
                     hit = None                    # "building a World Series contender?": a feature that names the event, not the event
                 lone = None
-                if hit and hit not in SPORTS_EVENT_TERMS and len(outlets_watching(hit, story)) < min_outlets:
+                # a big game is a moment from one wire only in its own months; out of season it is any other watchlist subject
+                off_season = bool(hit) and hit in SPORTS_EVENT_TERMS and not sports_event_in_season(hit, now.astimezone(settings.tz))
+                if hit and (hit not in SPORTS_EVENT_TERMS or off_season) and len(outlets_watching(hit, story)) < min_outlets:
                     lone, hit = hit, None         # one outlet's story about a watchlist subject is that outlet's beat
                 if hit is None:
                     hit = next((t for t in national_terms if t in title and term_is_subject(t, story.title)
@@ -3140,7 +3159,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     dropped.append((story, f"{seen} after the page covered its launch: the gaming and tech press's beat, not a new moment"))
                     continue
                 if lone and hit is None:
-                    dropped.append((story, f"one outlet's {lone} story: a national moment is one several national outlets carry"))
+                    if off_season:
+                        dropped.append((story, f"one outlet's {lone} story months from the event: a preview, a ranking or a column, "
+                                               "not the moment"))
+                    else:
+                        dropped.append((story, f"one outlet's {lone} story: a national moment is one several national outlets carry"))
                     continue
                 if hit:
                     tier = ("national", 0.6)
