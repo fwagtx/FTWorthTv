@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 14
+    "2026-12-04": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -174,7 +174,7 @@
       "community": 3,
       "crime": 2,
       "events": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "traffic": 1,
       "weather": 3
@@ -267,7 +267,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -351,7 +351,7 @@
     },
     "2026-12-04": {
       "dfw": 2,
-      "local": 10,
+      "local": 11,
       "texas": 2
     }
   },
@@ -548,7 +548,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T15:18:35-06:00",
+  "last_post_at": "2026-12-04T15:48:41-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2167,6 +2167,19 @@
       "source": "WFAA",
       "title": "DFW Weather: Sunny and warmer to start the weekend, but a cold front brings cooler, windy Sunday",
       "url": "https://www.youtube.com/watch?v=1HpaAEaBojM"
+    },
+    "7d901b8b7815a317": {
+      "at": "2026-12-04T15:48:41-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454768536",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8595806215467059346",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "City Council sets final 2026 meeting for Tuesday",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/City-Council-sets-final-2026-meeting-for-Tuesday"
     },
     "7db1ddf48ca929d8": {
       "at": "2026-11-23T12:15:00-06:00",
@@ -5593,7 +5606,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 281,
+  "total_posts": 282,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5619,11 +5632,6 @@
       "at": "2026-12-04T20:16:39.903854+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
-    },
-    "40a3ab68f8d0bf8b": {
-      "at": "2026-12-03T21:17:27.395901+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?"
     },
     "49e672f72630155d": {
       "at": "2026-12-04T16:23:31.224537+00:00",
@@ -5684,11 +5692,6 @@
       "at": "2026-12-04T15:45:23.141362+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "What a new Mavericks arena could mean for downtown Dallas"
-    },
-    "bfba91bb4b8c6047": {
-      "at": "2026-12-03T21:17:27.395898+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas A&M opens moonscape to test future moon missions"
     },
     "c5402beb2e0b541d": {
       "at": "2026-12-04T16:43:29.627698+00:00",
