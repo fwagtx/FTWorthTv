@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 8
+    "2026-12-04": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -172,7 +172,7 @@
     },
     "2026-12-04": {
       "community": 3,
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
       "sports": 1,
       "traffic": 1,
@@ -266,7 +266,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -350,7 +350,7 @@
     },
     "2026-12-04": {
       "dfw": 1,
-      "local": 5,
+      "local": 6,
       "texas": 2
     }
   },
@@ -364,6 +364,11 @@
       "at": "2026-12-03T23:13:05.967742+00:00",
       "reason": "daily cap for community reached",
       "title": "North Texas Community Foundation announces grants"
+    },
+    "1105819628dce3b5": {
+      "at": "2026-12-04T15:17:59.472982+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
     "185c5f387cc8f978": {
       "at": "2026-12-03T16:17:09.987039+00:00",
@@ -395,11 +400,6 @@
       "reason": "daily cap for community reached",
       "title": "Which Arlington IDS schools could close? Committee discuss closures as enrollment declines"
     },
-    "3cf16cef202a9a4d": {
-      "at": "2026-12-02T15:15:11.560606+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Will lawmakers fix Texas' foster care system? Panel set to recommend changes to privatized care"
-    },
     "4477f3531d0ddab4": {
       "at": "2026-12-03T17:49:45.397711+00:00",
       "reason": "daily cap for community reached",
@@ -414,6 +414,11 @@
       "at": "2026-12-04T00:13:00.577323+00:00",
       "reason": "daily cap for community reached",
       "title": "The Sale of Boca Chica State Park to Elon Musk’s SpaceX is Back on the Agenda"
+    },
+    "60e33527576a379b": {
+      "at": "2026-12-04T15:17:59.472978+00:00",
+      "reason": "daily cap for community reached",
+      "title": "The American Dream Story of Sam Mahrouq"
     },
     "62dabee598922429": {
       "at": "2026-12-03T23:43:11.779264+00:00",
@@ -440,11 +445,6 @@
       "reason": "daily cap for community reached",
       "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
-    "82ed15669303d3ba": {
-      "at": "2026-12-02T15:15:11.560600+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Public Safety Committee | December 1, 2026"
-    },
     "91c30dacd76078a9": {
       "at": "2026-12-03T17:49:45.397721+00:00",
       "reason": "daily cap for community reached",
@@ -459,11 +459,6 @@
       "at": "2026-12-04T00:44:30.228070+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas keeps national certification as a pathway for teacher pay raises after DEI concerns"
-    },
-    "9b7419748e9278a1": {
-      "at": "2026-12-02T15:15:11.560576+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Legislative and Intergovernmental Affairs Committee | December 1, 2026"
     },
     "9ce0d43802d54dde": {
       "at": "2026-12-03T23:43:11.779268+00:00",
@@ -480,6 +475,11 @@
       "reason": "daily cap for community reached",
       "title": "Texas opens school voucher applications for 2027-28 despite program’s uncertain future"
     },
+    "af79aebb022e4a10": {
+      "at": "2026-12-04T15:17:59.472961+00:00",
+      "reason": "daily cap for community reached",
+      "title": "A Season of Fun! Register Now for Arlington Parks' Winter Camps"
+    },
     "c463591663bbc5d1": {
       "at": "2026-12-04T00:13:00.577289+00:00",
       "reason": "daily cap for community reached",
@@ -495,11 +495,6 @@
       "reason": "daily cap for sports reached",
       "title": "Brian Schottenheimer not worried about job security as Cowboys head coach"
     },
-    "ca56c7becbbaef10": {
-      "at": "2026-12-02T15:15:11.560604+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
-    },
     "ccd35862f2897beb": {
       "at": "2026-12-04T03:42:44.225720+00:00",
       "reason": "daily cap for crime reached",
@@ -507,7 +502,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T10:05:27-06:00",
+  "last_post_at": "2026-12-04T10:30:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2560,6 +2555,19 @@
       "source": "WFAA",
       "title": "Fort Worth ISD to serve free meals over Thanksgiving Break",
       "url": "https://www.youtube.com/watch?v=V4y-sexmRfI"
+    },
+    "98be2ff8948a06bd": {
+      "at": "2026-12-04T10:30:27-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454276695",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5511522455118235460",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "DEA seizes 160 pounds of meth in Arlington hotel bust, 5 charged in federal indictment",
+      "url": "https://www.wfaa.com/article/news/crime/north-texas-meth-trafficking-indictment-dea-seizure/287-61addf5e-4819-4d12-9aeb-19e76819313f"
     },
     "98d132542d6cd8a1": {
       "at": "2026-11-29T08:49:00-06:00",
@@ -5434,17 +5442,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 275,
+  "total_posts": 276,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth councilmember Michael Crain cleared of DWI charge after lab results show BAC below legal limit"
-    },
-    "0d74fe60c05c206e": {
-      "at": "2026-12-03T15:15:24.687340+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Fantasy football Week 13 Start 'Em & Sit 'Em: Sam Darnold soldifies Seahawks QB1 vs. Cowboys"
     },
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
@@ -5452,14 +5455,14 @@
       "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
     "1af1b762a8722373": {
-      "at": "2026-12-04T12:46:31.372483+00:00",
+      "at": "2026-12-04T15:17:59.473726+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
-    "3cf16cef202a9a4d": {
-      "at": "2026-12-03T15:15:24.687338+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas foster care under the microscope as lawmakers review DFPS ahead of legislative session"
+    "2e94f39679129f7b": {
+      "at": "2026-12-04T15:17:59.473734+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
     "40a3ab68f8d0bf8b": {
       "at": "2026-12-03T21:17:27.395901+00:00",
@@ -5480,11 +5483,6 @@
       "at": "2026-12-03T16:45:03.364629+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Jim “Doc” McCloughan to receive Great American Patriot Award"
-    },
-    "5994c740c9300b1d": {
-      "at": "2026-12-03T15:15:24.687341+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "It wouldn't shock me if ... for NFL Week 13: Sam Darnold bounces back in big way vs. Cowboys"
     },
     "6cedf19d7ad665f6": {
       "at": "2026-12-03T22:15:05.298496+00:00",
