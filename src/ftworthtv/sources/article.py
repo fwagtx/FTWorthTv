@@ -41,6 +41,35 @@ _CREDIT_RE = re.compile(r"(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|court
 
 _REPEAT_RE = re.compile(r"^((?:\S+\s+){1,3}?\S+)\s+\1(?=\s|$)")
 
+# Dec 4, render 512: the Fort Worth Report's holiday roundup sets each item's heading as a bold paragraph of its own
+# ('<p><a href=...><strong>Have a yee-haw holiday at the Fort Worth Stockyards</strong></a></p>'); joined to the next paragraph it
+# ran into the item's first sentence ("... at the Fort Worth Stockyards Head to the Stockyards' 25th annual Christmas celebration
+# ..."), and the caption carried the run-on. A bold line with no full stop of its own is a heading, and a "Related:" line is the
+# site's, not the story's: both go. A bold update keeps its words, and every line that ends without a full stop (an event's
+# "What:" line, a release's "Where:" line) gets one, so it never runs into the next.
+_BOLD_LINE_RE = re.compile(r"^\s*(?:<a\b[^>]*>\s*)?<(strong|b)\b[^>]*>(?:(?!</?(?:strong|b)\b).)*</\1>\s*(?:</a>\s*)?$", re.I | re.S)
+_NOTICE_LINE_RE = re.compile(r"^(?:update[ds]?|editor'?s note|correction|breaking)\b", re.I)
+_CHROME_LINE_RE = re.compile(r"^(?:related(?: stories| story| coverage)?|read more|see also|also read|recommended)\s*:", re.I)
+_SENTENCE_END_RE = re.compile(r"[.!?…\"'”’)\]:;,]$")
+# a page's dateline or byline on a line of its own ("December 3, 2026 / 10:33 PM CST / CBS Texas", "By Paul L. Underwood")
+_DATELINE_LINE_RE = re.compile(r"^(?:(?:updated|published|posted)(?: on)?:?\s*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? "
+                               r"\d{1,2},? \d{4}(?:\s*(?:/|,|at|-|·)\s*\d{1,2}:\d{2}\s*[ap]\.?m\.?(?:\s*[A-Z]{2,4})?)?"
+                               r"(?:\s*/\s*[\w .&'’-]{2,40})?\.?$", re.I)
+_BYLINE_LINE_RE = re.compile(r"^By\s+[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4}"
+                             r"(?:\s*(?:,|and|&)\s*[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4})*\.?$")
+
+
+def story_paragraph(raw: str) -> str:
+    """One <p>'s text as a sentence of the story: '' for a heading or the site's own line, a full stop for a line without one."""
+    text = strip_html(raw).strip()
+    if _DATELINE_LINE_RE.match(text) or _BYLINE_LINE_RE.match(text):
+        return ""
+    if not text or _SENTENCE_END_RE.search(text):
+        return text
+    if _CHROME_LINE_RE.match(text) or (_BOLD_LINE_RE.match(raw) and not _NOTICE_LINE_RE.match(text)):
+        return ""
+    return text + "." if re.search(r"\w$", text) else text
+
 
 def _once(name: str) -> str:
     """'Bob Daemmrich Bob Daemmrich for The Texas Tribune' -> 'Bob Daemmrich for The Texas Tribune' (a hidden label and the
@@ -100,7 +129,7 @@ def parse_article(html: str, base_url: str) -> dict:
             break
     if image:
         image = urljoin(base_url, image)
-    paragraphs = [strip_html(p) for p in _P_RE.findall(_CAPTION_BLOCK_RE.sub(" ", _NOT_STORY_RE.sub(" ", body)))]
+    paragraphs = [story_paragraph(p) for p in _P_RE.findall(_CAPTION_BLOCK_RE.sub(" ", _NOT_STORY_RE.sub(" ", body)))]
     paragraphs = [p for p in paragraphs if len(p) > 40 and not _SITE_NOTICE_RE.search(p)]
     published = None
     for key in ("article:published_time", "og:updated_time", "date", "dc.date", "pubdate"):

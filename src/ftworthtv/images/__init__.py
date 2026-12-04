@@ -304,9 +304,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # whole vibe" (Christmas in the Stockyards) drew the Stock Yards arch under June-green trees. A moment with
         # photo words takes a file that names one of them (christmas, wreaths, fireworks ...) or no picture at all.
         moment_words = str(story.extra.get("photo_words") or "") if story.source_kind == "culture" else ""
-        from .subject import HOLIDAY_TREE_WORDS, holiday_tree
+        from .subject import HOLIDAY_TREE_WORDS, HOLIDAY_WORDS, holiday_season, holiday_tree
         if not moment_words and holiday_tree(story.title):
             moment_words = HOLIDAY_TREE_WORDS              # Dec 2, render 471: a tree's arrival is not the plaza in spring
+        if not moment_words and sp.mode == "beat" and holiday_season(story.title, copy.category):
+            moment_words = HOLIDAY_WORDS                   # Dec 4, render 512: the season's festivities are not a June skyline
 
         def from_library():
             if not lib_topics:

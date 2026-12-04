@@ -415,7 +415,34 @@ _OUR_TEAM_MARKERS = {"cowboys": ("dallas cowboys", "dallas", "at&t stadium", "ar
 _RECIPE_RE = re.compile(r"\b(?:recipes?|leftovers|how to make|make-ahead|meal prep)\b", re.I)
 
 
-def other_teams_nickname(text: str) -> str:
+# Dec 4, render 512: ESPN NHL's "Rangers explode for first 10-goal game since 1998 in blowout of Sharks" (the New York Rangers,
+# 10-3 over San Jose) became a DFW sports card: the story never says "New York", but its feed and its URL are the NHL's. In a
+# league where another team carries our team's nickname, the nickname is that team unless the story names one of ours.
+_LEAGUE_TWINS = {"rangers": {"nhl": "the New York Rangers", "soccer": "Rangers FC"},
+                 "cowboys": {"college football": "Oklahoma State or Wyoming", "college basketball": "Oklahoma State or Wyoming"}}
+_HOCKEY_RE = re.compile(r"\b(?:nhl|hockey|goalie|goaltender|stanley cup|power[- ]play goals?|\d+-goal)\b", re.I)
+
+
+def story_league(source: str = "", url: str = "", text: str = "") -> str:
+    """The league a sports story comes from: the feed's name ("ESPN NHL"), the URL's section (espn.com/nhl/...), or hockey's
+    own words; '' when nothing says."""
+    from urllib.parse import urlsplit
+    src = (source or "").lower()
+    parts = urlsplit(url or "")
+    path, host = parts.path.lower(), parts.netloc.lower()
+    for key in ("wnba", "nba", "nhl", "mlb", "nfl"):
+        if re.search(rf"\b{key}\b", src) or f"/{key}/" in path or host == f"{key}.com" or host.endswith(f".{key}.com"):
+            return key
+    if "college football" in src or re.search(r"/(?:college-football|ncf|ncaaf)/", path):
+        return "college football"
+    if "college basketball" in src or re.search(r"/(?:mens-college-basketball|college-basketball|ncb|ncaab)/", path):
+        return "college basketball"
+    if re.search(r"\bsoccer\b", src) or "/soccer/" in path:
+        return "soccer"
+    return "nhl" if _HOCKEY_RE.search(text or "") else ""
+
+
+def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
     """Another team named like one of ours, with nothing in the story about ours: the other team's marker, or ''."""
     low = f" {(text or '').lower()} "
     for nick, others in _OTHER_NICKNAME_TEAMS.items():
@@ -424,6 +451,15 @@ def other_teams_nickname(text: str) -> str:
         hit = next((o for o in others if o in low), "")
         if hit and not any(re.search(rf"\b{re.escape(m)}\b", low) for m in _OUR_TEAM_MARKERS[nick]):
             return hit
+    league = story_league(source, url, low)
+    for nick, twins in _LEAGUE_TWINS.items():
+        if league not in twins or not re.search(rf"\b{nick}\b", low):
+            continue
+        if any(re.search(rf"\b{re.escape(m)}\b", low) for m in _OUR_TEAM_MARKERS[nick]):
+            continue
+        if any(m.group(0).lower() != nick for m in _DFW_TEAM_RE.finditer(low)):
+            continue                                  # the Stars against the Rangers, TCU against the Cowboys: ours is in it
+        return twins[league]
     return ""
 
 
@@ -2803,7 +2839,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if not story.official and _RECIPE_RE.search(story.title or ""):
             dropped.append((story, "a recipe feature, not news"))          # Fort Worth Weekly's salsa brand's leftovers recipes
             continue
-        twin_team = other_teams_nickname(story.text())
+        twin_team = other_teams_nickname(story.text(), story.source, story.url)
         if twin_team:
             dropped.append((story, f"another team with our team's nickname ({twin_team})"))   # the Oklahoma State Cowboys
             continue

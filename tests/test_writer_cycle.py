@@ -2888,3 +2888,78 @@ def test_render_511_rules():
     for title in ("Texas Education Agency releases A-F school ratings", "Gov. Abbott orders flags at half-staff",
                   "Texas comptroller says sales tax revenue rose 4%", "Texas Ethics Commission fines PAC"):
         assert "capitol" not in topics(title), title
+
+
+def test_render_512_rules(settings, now, tmp_path, monkeypatch):
+    """Dec 4, render 512: ESPN NHL's "Rangers explode for first 10-goal game since 1998 in blowout of Sharks" (the New York
+    Rangers) became a DFW sports card; the Fort Worth Report's "Holiday happenings 'yule' look forward to across Fort Worth"
+    fell back to a June-green downtown skyline, and its caption ran a bold subheading into the next sentence."""
+    from datetime import timedelta
+    import ftworthtv.images as images
+    from ftworthtv.filters import filter_stories, other_teams_nickname, story_league
+    from ftworthtv.images.subject import HOLIDAY_WORDS, holiday_season
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.sources.article import parse_article
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. the league names the team: the NHL's Rangers are New York's unless the story names one of ours
+    title = "Rangers explode for first 10-goal game since 1998 in blowout of Sharks"
+    summary = ("J.T. Miller and Alexis Lafreniere had five points apiece, and the Rangers scored 10 goals in a game for the first "
+               "time since November 1998 on Thursday in a 10-3 win over the Sharks.")
+    nhl_url = "https://www.espn.com/nhl/story/_/id/50680852/rangers-explode-first-10-goal-game-98-rout-sharks"
+    assert story_league("ESPN NHL", nhl_url) == "nhl" and story_league("ESPN College Football", "") == "college football"
+    assert story_league("MLB.com Rangers", "https://www.mlb.com/rangers/news/x") == "mlb"
+    text = f"{title} {summary}".lower()
+    assert other_teams_nickname(text, "ESPN NHL", nhl_url) == "the New York Rangers"
+    assert other_teams_nickname(text) == "the New York Rangers"               # no feed: a 10-goal game is hockey
+    assert other_teams_nickname("stars beat the rangers 4-2 as robertson scores twice", "ESPN NHL", nhl_url) == ""
+    assert other_teams_nickname("rangers sign veteran reliever to a one-year deal", "ESPN MLB", "https://www.espn.com/mlb/story/_/id/1/x") == ""
+    assert other_teams_nickname("cowboys beat the eagles on thanksgiving", "ESPN NFL", "https://www.espn.com/nfl/story/_/id/1/x") == ""
+    assert other_teams_nickname("cowboys rally late to win the big 12 opener", "ESPN College Football",
+                                "https://www.espn.com/college-football/story/_/id/1/x") == "Oklahoma State or Wyoming"
+    assert other_teams_nickname("tcu holds off the cowboys in fort worth", "ESPN College Football",
+                                "https://www.espn.com/college-football/story/_/id/1/x") == ""
+    rangers = Story(id="nyr", source="ESPN NHL", source_kind="rss", title=title, summary=summary, url=nhl_url,
+                    published=now - timedelta(hours=2), extra={"national": True})
+    kept, dropped = filter_stories([rangers], settings, State(settings.state_path), now)
+    assert not kept and "the New York Rangers" in dropped[0][1], dropped
+
+    # 2. a culture or events story about the season takes a picture of the season or none: never the skyline fallback
+    assert holiday_season("Holiday happenings ‘yule’ look forward to across Fort Worth", "culture")
+    assert holiday_season("Christmas markets to visit in Tarrant County this weekend", "events")
+    assert not holiday_season("Holiday travel: DFW Airport expects record crowds", "traffic")
+    assert not holiday_season("Fort Worth's holiday closures: what's open and closed", "community")
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: calls.append((queries, k)) or None)
+    settings.offline = False
+    story = Story(id="hol", source="Fort Worth Report", source_kind="rss",
+                  title="Holiday happenings ‘yule’ look forward to across Fort Worth",
+                  summary=("The holiday season has swept into Tarrant County, lighting up with all kinds of festivities. Head to the "
+                           "Stockyards’ 25th annual Christmas celebration and parade this Saturday."),
+                  url="https://fortworthreport.org/2026/12/03/holiday-happenings-yule-look-forward-to-across-fort-worth/",
+                  published=now, category_hint="culture")
+    story.category = "culture"
+    copy, writer = write_copy(story, settings, now)
+    images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls, "the beat is still looked for"
+    assert all(k.get("fallback") is False for _, k in calls), calls             # no skyline standing in
+    assert all(HOLIDAY_WORDS in str(q) for qs, _ in calls for q in qs), calls   # the file must name the season
+
+    # 3. a bold heading, a dateline and a byline are not sentences of the story; a line without a full stop gets one
+    page = ('<html><head><meta property="og:title" content="Holiday happenings"></head><body><article>'
+            '<p><time datetime="2026-12-03T22:33:50-0600">December 3, 2026 / 10:33 PM CST</time> / CBS Texas</p>'
+            '<p>The holiday season has swept into Tarrant County, lighting up with all kinds of festivities and light displays.</p>'
+            '<p class="wp-block-paragraph"><a href="https://fortworthstockyards.com/events/x"><strong>Have a yee-haw holiday at the '
+            'Fort Worth Stockyards</strong></a></p>'
+            '<p class="wp-block-paragraph">Head to the Stockyards’ 25th annual Christmas celebration and parade this Saturday, '
+            'with a plethora of festivities to experience throughout the day.</p>'
+            '<p class="wp-block-paragraph"><strong>What:</strong> 25th Annual Christmas in the Stockyards</p>'
+            '<p><strong>UPDATE: The parade route has moved to Exchange Avenue this year</strong></p>'
+            '<p>By Paul L. Underwood</p></article></body></html>')
+    got = parse_article(page, "https://fortworthreport.org/x")["summary"]
+    assert "yee-haw" not in got and "CST" not in got and "Underwood" not in got, got
+    assert "Head to the Stockyards’ 25th annual Christmas celebration" in got
+    assert "What: 25th Annual Christmas in the Stockyards. " in got
+    assert "UPDATE: The parade route has moved to Exchange Avenue this year." in got

@@ -509,6 +509,19 @@ def holiday_tree(title: str) -> bool:
     return bool(_HOLIDAY_TREE_RE.search(title or ""))
 
 
+# Dec 4, render 512: the Fort Worth Report's "Holiday happenings 'yule' look forward to across Fort Worth" (the Stockyards'
+# Christmas parade, a Polar Express pajama party, markets, ice skating, light displays) found no holiday file on Commons and
+# fell back to the downtown skyline in June green: a culture or events story about the season takes a picture of the season,
+# or none. Holiday travel, shopping, closures or a toy drive keep the picture of their own subject.
+_HOLIDAY_SEASON_RE = re.compile(r"\b(?:holiday|holidays|christmas|xmas|yule|yuletide|hanukkah|chanukah|kwanzaa)\b", re.I)
+HOLIDAY_WORDS = ("christmas|xmas|holiday|holidays|santa|wreath|wreaths|ornament|ornaments|hanukkah|menorah|kwanzaa|yule|"
+                 "carol|carols|nativity|reindeer|gingerbread|poinsettia|poinsettias")
+
+
+def holiday_season(title: str, category: str = "") -> bool:
+    return category in ("culture", "events") and bool(_HOLIDAY_SEASON_RE.search(title or ""))
+
+
 def light_show(title: str) -> bool:
     """'Christmas in the Garden returns to Fort Worth Botanic Garden': a holiday light show is seen at night; a daytime
     photo of the venue is a stand-in (Nov 23)."""
