@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-064222/01-strong-to-severe-storms-threaten-north-texas-thi/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-064222/01-strong-to-severe-storms-threaten-north-texas-thi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Strong to severe storms threaten North Texas this weekend, bringing possible hail and dangerous winds",
+    "caption": "Things change on Saturday as the severe weather threat increases, and it is a First Alert Weather Day. Temperatures on Friday morning are cooler than Thursday, in the 40s and 50s, with lingering areas of fog.\n\nA dense fog advisory is in effect for portions of North Texas, but some locations not included in the advisory are still seeing fog. Looking ahead to Friday afternoon, temperatures will be around 15° above average, in the mid-70s, with plenty of sunshine.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-severe-weather-chances-fort-worth-clima-rain-forecast-dec-4/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "74bd230d3811f177",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Strong to severe storms threaten North Texas this weekend, bringing possible hail and dangerous winds",
+    "summary": "Things change on Saturday as the severe weather threat increases, and it is a First Alert Weather Day. Updated on: December 4, 2026 / 6:33 AM CST / CBS Texas Temperatures on Friday morning are cooler than Thursday, in the 40s and 50s, with lingering areas of fog. A dense fog advisory is in effect for portions of North Texas, but some locations not included in the advisory are still seeing fog. Looking ahead to Friday afternoon, temperatures will be around 15° above average, in the mid-70s, with plenty of sunshine. Things change on Saturday as the severe weather threat increases, making it a First Alert Weather Day. Most of the viewing area is under a level 2 or 3 risk for severe storms, with the orange level 3 area having the better chance to see a stronger tornado. All forms of severe weather are expected, and the risk increases as Saturday progresses. Severe storms become more likely…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-severe-weather-chances-fort-worth-clima-rain-forecast-dec-4/",
+    "published": "2026-12-04T12:33:53+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/04/e43f79dd-ee82-46fd-93aa-2feaab2474cd/thumbnail/1024x576/f7775ac6b3ffbbcf072e6a7dbe275a07/severe-weather-threat.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.1415
+  }
+}

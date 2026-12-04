@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T13:07:22.026854+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-064222/02-mayor-mattie-parker-reflects-on-fort-worth-miles/post.jpg",
+    "credit": "Photo: Renelibrary via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mayor_Mattie_Parker_Wiki_(1_of_1).jpg",
+    "photo_id": "lib-mayor-mattie-parker-wiki-1-of-1-jpg",
+    "subject": "topic:mattie-parker"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-064222/02-mayor-mattie-parker-reflects-on-fort-worth-miles/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office",
+    "caption": "“I knew it was time for me to pass the torch to someone new to be mayor,” Fort Worth Mattie Parker said. In a one-on-one interview with WFAA at City Hall, Parker was candid about her decision not to seek re-election in 2027, ending her time as mayor after two terms.\n\nParker and her family have kept her decision under wraps since this summer.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/mayor-mattie-parker-reflects-on-fort-worth-milestones-as-she-leave-office/287-fec73dd8-9215-4286-94a0-891558c2c29f\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "602ab254466af69f",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office",
+    "summary": "“I knew it was time for me to pass the torch to someone new to be mayor,” Fort Worth Mattie Parker said. FORT WORTH, Texas — Mayor Mattie Parker says she knew it was time to pass the torch and let someone new lead Fort Worth. In a one-on-one interview with WFAA at City Hall, Parker was candid about her decision not to seek re-election in 2027 , ending her time as mayor after two terms. “I knew it was time for me to pass the torch to someone new to be mayor,” Parker said. Parker and her family have kept her decision under wraps since this summer. She delayed going public, wanting to work through the 2027 City Fiscal Budget with fellow council members. Then came the midterm elections — another distraction leading to another delay. Now, with about six months left in her tenure, she's reflecting on what she considers some of her biggest accomplishments since taking office in 2021. “[We've]…",
+    "url": "https://www.wfaa.com/article/news/local/mayor-mattie-parker-reflects-on-fort-worth-milestones-as-she-leave-office/287-fec73dd8-9215-4286-94a0-891558c2c29f",
+    "published": "2026-12-04T05:35:01+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/777a5d36-7262-47c5-a916-6fd2c555818c/20261204T002020/777a5d36-7262-47c5-a916-6fd2c555818c_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.4831
+  }
+}
