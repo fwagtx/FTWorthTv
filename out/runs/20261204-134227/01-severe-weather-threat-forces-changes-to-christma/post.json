@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/01-severe-weather-threat-forces-changes-to-christma/post.jpg",
+    "credit": "Photo: Raychel Sanner via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Supercell_thunderstorm_over_Needmore,_Texas._May_4,_2019.jpg",
+    "photo_id": "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
+    "subject": "beat:storm"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/01-severe-weather-threat-forces-changes-to-christma/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Severe weather threat forces changes to Christmas events across North Texas",
+    "caption": "Severe weather threats are already disrupting holiday plans across North Texas, with communities from Grand Prairie to Plano and Frisco changing Christmas celebrations scheduled for Saturday. Several cities have postponed events until Sunday or beyond.\n\nIn Grand Prairie, the city's holiday parade and tree lighting have been moved from Saturday to Sunday.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/severe-weather-threat-forces-changes-to-christmas-events-across-north-texas/4114173/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "holiday parade downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8b1cd561552c0fbd",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Severe weather threat forces changes to Christmas events across North Texas",
+    "summary": "Before you head out, check the latest changes as severe weather threatens Saturday and holiday parades and tree lightings shift schedules. Severe weather threats are already disrupting holiday plans across North Texas, with communities from Grand Prairie to Plano and Frisco changing Christmas celebrations scheduled for Saturday. Several cities have postponed events until Sunday or beyond. Others have canceled activities altogether. In Grand Prairie, the city's holiday parade and tree lighting have been moved from Saturday to Sunday. The celebration, which includes live performances and a drone show, is now scheduled to begin at 5 p.m. Sunday. \"The threat of severe weather is on the way right in the middle of our big event, so we had the tough decision to postpone it,\" said City spokesperson Eric Alvarez. \"It was a tough call, but the right call.\" Alvarez said the decision was difficult…",
+    "url": "https://www.nbcdfw.com/news/local/severe-weather-threat-forces-changes-to-christmas-events-across-north-texas/4114173/",
+    "published": "2026-12-04T07:58:24-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/53176144955-1080pnbcstations.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.02
+  }
+}

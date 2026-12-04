@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T20:07:27.035978+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/02-ex-sony-amazon-production-exec-glenn-gainor-s-pr/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_11.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/02-ex-sony-amazon-production-exec-glenn-gainor-s-pr/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Ex-Sony, Amazon Production Exec Glenn Gainor’s Producers365 Forges U.K. Alliance With Manchester’s House",
+    "caption": "Ex-Sony, Amazon exec Glenn Gainor's Producers365 network teams with Manchester's House of Dogstar and the LMGI, with a pre-Cannes event set for May.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/news/ex-sony-amazon-exec-glenn-gainor-producers365-dogstar-1236965596/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "705c2471ea5d271a",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Ex-Sony, Amazon Production Exec Glenn Gainor’s Producers365 Forges U.K. Alliance With Manchester’s House of Dogstar (EXCLUSIVE)",
+    "summary": "Ex-Sony, Amazon exec Glenn Gainor's Producers365 network teams with Manchester's House of Dogstar and the LMGI, with a pre-Cannes event set for May. A producers’ network run by former Sony and Amazon production executive Glenn Gainor has teamed with House of Dogstar, Rachel McClelland’s Manchester-based creative collective, as it pushes to link independent filmmakers in the U.K. and the U.S.",
+    "url": "https://variety.com/2026/film/news/ex-sony-amazon-exec-glenn-gainor-producers365-dogstar-1236965596/",
+    "published": "2026-12-04T19:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/GREEN-LAVA-screening.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.4576
+  }
+}

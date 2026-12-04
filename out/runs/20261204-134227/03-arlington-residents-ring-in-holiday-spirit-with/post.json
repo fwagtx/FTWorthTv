@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T20:32:27.035978+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/03-arlington-residents-ring-in-holiday-spirit-with/post.jpg",
+    "credit": "Photo: Mica Magday | Arlington Report / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-134227/03-arlington-residents-ring-in-holiday-spirit-with/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion",
+    "caption": "The Christmas spirit was in full swing with a tree lighting ceremony and festivities Dec. 3. As the afternoon rain dried up on the streets of Downtown Arlington, festive violin and saxophone sounds poured onto the grassy lawn of Levitt Pavilion.\n\nThe holiday tunes came alongside the laughter of children dressed in Santa hats. After getting hot cocoa from a nearby vendor stall, kids searched for the line to visit Santa.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "b405ace65dd7e7b3",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion",
+    "summary": "The Christmas spirit was in full swing with a tree lighting ceremony and festivities Dec. 3. As the afternoon rain dried up on the streets of Downtown Arlington, festive violin and saxophone sounds poured onto the grassy lawn of Levitt Pavilion. The holiday tunes came alongside the laughter of children dressed in Santa hats. After getting hot cocoa from a nearby vendor stall, kids searched for the line to visit Santa. “It’s festive and magical,” said Vince Soska, who attended Arlington’s Tree Lighting Ceremony with his wife and two daughters. “We’re really excited to see how bright this thing is.” About 1,500 Arlington residents filled Abram Street for the city’s tree lighting ceremony on Dec. 3. Before the tree lighting, downtown was bustling with two vendor markets — the Small Business Mercado and First Thursdays artisan market. While attendees waited for the sun to go down, families…",
+    "url": "https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/",
+    "published": "2026-12-04T05:47:25+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/DSC06168-1-1-300x200.jpg",
+    "image_credit": "Photo: Mica Magday | Arlington Report / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Children run through the Levitt Pavilion lawn after Arlington Tree Lighting Ceremony on Dec. 3, 2026. (Mica Magday | Arlington Report)",
+      "page_credit": "Mica Magday | Arlington Report"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.3245
+  }
+}
