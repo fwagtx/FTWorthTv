@@ -3206,3 +3206,41 @@ def test_render_521_rules(settings, now):
     game = Story(id="g", source="NBC 5", source_kind="rss", title="Stars beat Avalanche in overtime", url="https://x/g", published=now,
                  summary="The Dallas Stars won 3-2 in overtime.", category="sports")
     assert writer.topic_image_query(game, "DEFAULT") == "hockey arena ice"
+
+
+def test_render_522_rules(settings, now):
+    """Dec 4, render 522: Variety's "... Producers365 Forges U.K. Alliance With Manchester's House of Dogstar" passed as local news
+    for "alliance" (the keyword for AllianceTexas) and drew the Texas Capitol for "House"; the Fort Worth Report's Arlington tree
+    lighting was filed as weather for the afternoon rain that had dried up before it."""
+    from datetime import timedelta
+    from ftworthtv.filters import _place_hit, filter_stories, infer_category
+    from ftworthtv.images.subject import light_show, plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Ex-Sony, Amazon Production Exec Glenn Gainor’s Producers365 Forges U.K. Alliance With Manchester’s House of Dogstar"
+    # 1. "alliance" is AllianceTexas only as a place
+    assert not _place_hit("alliance", title.lower())
+    assert not _place_hit("alliance", "the agency works in alliance with the city on the program")
+    for place in ("amazon to open new fulfillment center near alliance", "alliancetexas adds 2 million square feet",
+                  "fire at alliance airport hangar", "traffic is heavy in the alliance area this morning"):
+        assert _place_hit("alliance", place), place
+    variety = Story(id="v", source="Variety", source_kind="rss", title=title, published=now - timedelta(hours=1),
+                    url="https://variety.com/2026/film/news/ex-sony-amazon-exec-glenn-gainor-producers365-dogstar-1236965596/",
+                    summary="Ex-Sony, Amazon exec Glenn Gainor's Producers365 network teams with Manchester's House of Dogstar and the "
+                            "LMGI, with a pre-Cannes event set for May.", extra={"national": True})
+    kept, _ = filter_stories([variety], settings, State(settings.state_path), now)
+    assert not kept
+    # 2. a house is the Legislature only as one
+    assert "capitol" not in plan_subject(title, variety.summary, "other").fallback_topics   # "Manchester's House of Dogstar"
+    assert "capitol" not in plan_subject("Woman hospitalized after Benbrook house fire", "", "breaking").fallback_topics
+    assert "capitol" not in plan_subject("Turkeys visit White House for presidential pardons", "", "politics").fallback_topics
+    assert "capitol" not in plan_subject("US House Republicans unveil spending plan", "", "politics").fallback_topics   # Congress is not in Austin
+    assert plan_subject("How two Democrats took Republican-controlled Arlington House seats", "", "politics").fallback_topics == ["capitol"]
+    # 3. a tree lighting is a holiday light show, whatever the weather was that afternoon
+    lighting = Story(id="t", source="Fort Worth Report", source_kind="rss", published=now - timedelta(hours=8),
+                     title="Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion",
+                     url="https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/",
+                     summary="As the afternoon rain dried up on the streets of Downtown Arlington, festive violin and saxophone sounds "
+                             "poured onto the grassy lawn of Levitt Pavilion. Families lined up to visit Santa.")
+    assert light_show(lighting.title) and infer_category(lighting) == "events"

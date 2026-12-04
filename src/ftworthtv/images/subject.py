@@ -491,7 +491,10 @@ def resolve_titled(name: str, body: str) -> str | None:
     return None
 
 
+# Dec 4, render 522: the Fort Worth Report's "Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion" was
+# filed as weather for the "afternoon rain" that had dried up before the ceremony: a tree lighting is a light show
 _LIGHT_SHOW_RE = re.compile(r"\b(?:christmas in the garden|light trail|lights? (?:show|display|festival|trail|walk|drive)|holiday lights|"
+                            r"(?:christmas |holiday )?tree[- ]lightings?|lighting of the (?:christmas |holiday |city(?:'s|’s)? )?tree|"
                             r"christmas lights|light installations?|luminarias?|illuminat\w+|lantern festival|winter wonderland|"
                             r"parade of lights|trail of lights|festival of lights|zoo lights|gift of lights|enchant)\b", re.I)
 LIGHT_WORDS = "light|lights|christmas|holiday|lantern|lanterns|luminaria|illumination|illuminations|night"
@@ -531,14 +534,28 @@ def light_show(title: str) -> bool:
 _HIGHER_COURT_RE = re.compile(r"\b(?:supreme|appeals?|appellate|federal|circuit|u\.s\.|criminal appeals)\b", re.I)
 
 
-def _institution_words(name: str) -> list[str]:
+def _institution_words(name: str, title: str = "") -> list[str]:
     """The agency words in a name ("Fort Worth police", "Fort Worth Fire"). A lowercase "fire" is the verb: Nov 24, "Cardinals
     fire DC Rallis" read as a fire department and drew a Fort Worth Fire rescue truck."""
     words = name.replace("-", " ").split()
     # Dec 2, render 471: CultureMap's "DFW booms as No. 2 metro for most new apartments built in 2026" drew a TEXRail station
     # for "metro": a lowercase "metro" is a metropolitan area; only "Metro" in a name ("Trinity Metro") is the transit agency
+    # Dec 4, render 522: Variety's "... Forges U.K. Alliance With Manchester's House of Dogstar" drew the Texas Capitol's rotunda
+    # for "House": a house or a senate is the Legislature only as one ("Texas House", "the Senate", "House Speaker ...")
     return [w.lower() for w in words if w.lower() in INSTITUTION_FALLBACK and not (w in ("fire", "fires") and any(ch.isupper() for ch in name))
-            and not (w == "metro")]
+            and not (w == "metro") and not (w.lower() in ("house", "senate") and not legislative_chamber(name, title))]
+
+
+def legislative_chamber(name: str, title: str = "") -> bool:
+    """"Texas House", "the Senate", "House Speaker Dustin Burrows", "Republican-controlled Arlington House seats": the Legislature;
+    "Manchester's House of Dogstar", "Benbrook house fire", "White House": not."""
+    return bool(_LEGISLATIVE_CHAMBER_RE.match(name.strip()) or _CHAMBER_SEAT_RE.search(f"{name} {title}"))
+
+
+_LEGISLATIVE_CHAMBER_RE = re.compile(r"^(?:(?:the|texas|state)\s+)?(?:house|senate)(?:\s+of\s+representatives)?(?:$|\s+(?:speaker|"
+                                     r"committee|republicans|democrats|gop|district|bills?|leaders?|members?|majority|minority|"
+                                     r"caucus|panel|votes?|passes|approves|lawmakers)\b)", re.I)
+_CHAMBER_SEAT_RE = re.compile(r"\b(?:house|senate)\s+(?:seats?|districts?)\b", re.I)
 
 
 def _strip_trailing_verb(name: str) -> str:
@@ -599,12 +616,12 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         return plan
     fallback: list[str] = []
     pool = subjects
-    if looks_like_person(subjects[0]) and not _institution_words(subjects[0]):
+    if looks_like_person(subjects[0]) and not _institution_words(subjects[0], title):
         # a person's story: a platform or agency named later is where it happened, not who it is about (Nov 23: "Tyson Fury
         # reveals schizophrenia diagnosis in Netflix documentary" went out with a TV remote from the streaming topic)
         pool = []
     for name in pool:
-        for word in _institution_words(name):
+        for word in _institution_words(name, title):
             if word == "court" and _HIGHER_COURT_RE.search(name):
                 continue                   # Dec 3, render 479: the U.S. Supreme Court is not the Tarrant County Courthouse
             # Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew the Tarrant County

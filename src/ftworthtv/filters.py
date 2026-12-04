@@ -2535,7 +2535,18 @@ _PLACE_CONTEXT_FMT = (r"(?:\b(?:in|at|near|from|of|to|outside|around|across)\s+{
                       r"\b{p},?\s+(?:texas|tx)\b|\b{p}-area\b|\b{p}-based\b)")
 
 
+# Dec 4, render 522: Variety's "Ex-Sony, Amazon Production Exec Glenn Gainor's Producers365 Forges U.K. Alliance With
+# Manchester's House of Dogstar" passed as local news for "alliance", the keyword for north Fort Worth's AllianceTexas: the
+# word is a partnership far more often than the place, which a story names as AllianceTexas, Alliance Airport, the Alliance
+# area or corridor, or "in"/"at"/"near" Alliance (never "in alliance with")
+_ALLIANCE_PLACE_RE = re.compile(r"\balliancetexas\b|\balliance(?:-area|\s+(?:airport|town center|texas|corridor|area|gateway|"
+                                r"westport|global logistics hub|crossing|fort worth))\b|"
+                                r"\b(?:in|at|near|around|across|to|from|outside)\s+(?:the\s+)?alliance\b(?!\s+with\b)")
+
+
 def _place_hit(kw: str, text: str) -> bool:
+    if kw == "alliance":
+        return bool(_ALLIANCE_PLACE_RE.search(text))
     if kw not in AMBIGUOUS_PLACES:
         return _has_word(kw, text)
     return bool(re.search(_PLACE_CONTEXT_FMT.format(p=re.escape(kw)), text))
