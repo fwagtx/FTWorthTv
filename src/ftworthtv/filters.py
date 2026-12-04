@@ -380,6 +380,22 @@ def magazine_section(url: str) -> bool:
 _TEASER_RE = re.compile(r"\b(?:teasers?|trailers?|first look|sneak peek|sneak preview|promo|clip shows|footage shows)\b", re.I)
 
 
+# Dec 4, render 510: Billboard's "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson" (the
+# Chiefs at the Rams in Los Angeles) passed as a national moment on the watchlist's "taylor swift" and drew a 2024 Eras Tour
+# concert in Warsaw: a star watching someone else's game is a celebrity sighting, not a moment of hers
+_SPECTATOR_RE = re.compile(r"\b(?:took in|takes in|taking in|attend(?:s|ed|ing)|cheer(?:s|ed|ing) on|spotted (?:at|in|courtside|with)|"
+                           r"sits? courtside|sat courtside|courtside (?:at|for)|in the stands|from (?:a|her|his|their) suite|"
+                           r"watch(?:es|ed|ing) (?:the |a |an )?(?:[\w'’-]+ ){0,3}(?:game|match))\b", re.I)
+_SPECTATED_RE = re.compile(r"\b(?:game|games|match|matchup|showdown|bowl|playoffs?|series|race|fight|tournament|courtside|stands|suite)\b",
+                           re.I)
+
+
+def celebrity_outing(title: str) -> bool:
+    """'Taylor Swift ... Took in a Chiefs Away Game', 'Beyoncé spotted courtside at the Lakers game': the star is a spectator."""
+    t = title or ""
+    return bool(_SPECTATOR_RE.search(t) and _SPECTATED_RE.search(t))
+
+
 def national_feature(title: str, url: str = "") -> bool:
     return bool(_FEATURE_TITLE_RE.search(title or "") or _FEATURE_URL_RE.search(url or ""))
 
@@ -1317,6 +1333,25 @@ def set_in_other_metro(title: str, summary: str = "") -> bool:
     return other_metro_title(title) or bool(_IN_OTHER_METRO_RE.search(text))
 
 
+# Dec 4, render 510: CBS News Texas's "Family questions Texas DPS efforts to notify them after veteran's fatal West Texas crash"
+# (a single-vehicle crash on I-10 near Van Horn, an Oklahoma family) passed as statewide traffic on "Texas DPS": the agency
+# works every highway, and a crash, a death or a shooting set in another part of the state is that region's news. A flood,
+# a tornado, a wildfire or a hurricane there is still everyone's.
+_BIG_DISASTER_WORDS = ("flood", "tornado", "wildfire", "hurricane", "explosion", "evacuat", "derail", "outage", "amber alert")
+
+
+def set_in_other_region(title: str, summary: str = "") -> bool:
+    """The headline, or the summary's first sentence, sets the story in another region of Texas ('a West Texas crash') and
+    never in ours, and it is not a disaster the whole state follows."""
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    text = f"{title or ''} {lead}".lower()
+    if any(w in text for w in _OUR_TITLE_PLACES) or "north central texas" in text:
+        return False
+    if any(w in text for w in _BIG_DISASTER_WORDS):
+        return False
+    return any(re.search(r"\b" + re.escape(r) + r"\b", text) for r in OTHER_REGIONS if r != "the valley")
+
+
 # Dec 4, render 509: KXAN's "Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?" ("A KXAN
 # investigation found 276 crashes involving restaurants across Texas since 2016, including at least 15 in Austin") passed as
 # statewide traffic on "across Texas" and was drafted as a text card: an out-of-market station's own investigation counts
@@ -1345,7 +1380,8 @@ def statewide(story) -> bool:
         return False
     if any(w in text for w in _STATEWIDE_REACH):
         return True
-    return any(w in text for w in STATEWIDE_WORDS) and not set_in_other_metro(story.title, story.summary or "")
+    return any(w in text for w in STATEWIDE_WORDS) and not set_in_other_metro(story.title, story.summary or "") \
+        and not set_in_other_region(story.title, story.summary or "")
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "with", "after", "as", "by", "is", "are", "was", "be",
@@ -2950,6 +2986,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 seen = hit or lone
                 if seen and national_feature(story.title, story.url):
                     dropped.append((story, f"a magazine feature about {seen}, not the moment itself"))
+                    continue
+                if seen and celebrity_outing(story.title):
+                    dropped.append((story, f"{seen} in the stands at someone else's game, not a moment of theirs"))
                     continue
                 if seen and awards_trade(story.title):
                     dropped.append((story, f"awards-season trade news about {seen}, not the moment itself"))

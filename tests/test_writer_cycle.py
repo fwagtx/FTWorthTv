@@ -2812,3 +2812,50 @@ def test_render_509_rules(settings, now):
                  summary="An NBC 5 investigation found 276 crashes involving restaurants across Texas since 2016.",
                  url="https://www.nbcdfw.com/investigations/restaurant-crashes/1/", published=now)
     assert not station_investigation(ours) and statewide(ours)
+
+
+def test_render_510_rules(settings, now):
+    """Dec 4, render 510: Billboard's "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson"
+    (the Chiefs at the Rams in Los Angeles) took the national slot with a 2024 Eras Tour concert photo, and CBS News Texas's
+    "Family questions Texas DPS efforts to notify them after veteran's fatal West Texas crash" passed as statewide traffic."""
+    from datetime import timedelta
+    from ftworthtv.filters import celebrity_outing, filter_stories, set_in_other_region, statewide
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    def nat(i, source, title):
+        return Story(id=f"t{i}", source=source, source_kind="rss", title=title, summary="Some summary text about it.",
+                     url=f"https://example.com/t{i}", published=now - timedelta(hours=1), extra={"national": True})
+    swift = "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson"
+    assert celebrity_outing(swift)
+    assert celebrity_outing("Taylor Swift cheers on Travis Kelce at Chiefs-Rams game in Los Angeles")
+    assert celebrity_outing("Beyoncé spotted courtside at the Lakers game")
+    for title in ("Taylor Swift releases her new album", "Beyoncé performs at halftime of Cowboys Thanksgiving game",
+                  "Travis Kelce catches two touchdowns as Chiefs beat Rams", "Fans attend vigil for victims"):
+        assert not celebrity_outing(title), title
+    kept, dropped = filter_stories([nat(1, "Billboard", swift),
+                                    nat(2, "People", "Taylor Swift cheers on Travis Kelce at Chiefs-Rams game in Los Angeles")],
+                                   settings, State(settings.state_path), now)
+    assert not kept and all("in the stands" in r for _, r in dropped), dropped
+
+    title = "Family questions Texas DPS efforts to notify them after veteran's fatal West Texas crash"
+    summary = ("Texas DPS said troopers worked around the clock, on and off duty, for more than a week to locate Smith's family. "
+               "The family of an Oklahoma veteran who died in a West Texas crash said they still have questions about why it took "
+               "nearly 80 days for authorities to notify them of his death.")
+    crash = Story(id="dps1", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbsnews.com/texas/news/family-questions-texas-dps-veterans-fatal-west-texas-crash-12-03-26/",
+                  published=now - timedelta(hours=3))
+    assert set_in_other_region(title, summary) and not statewide(crash)
+    kept, dropped = filter_stories([crash], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "other-metro traffic, not statewide"
+    # a disaster there is still everyone's news, and so is a state agency's story set nowhere else
+    flood = Story(id="f", source="CBS News Texas", source_kind="rss", title="Hill Country flood: Texas DPS rescues 20 from rising water",
+                  summary="Texas DPS helicopters pulled people from rooftops.", url="https://x/f", published=now)
+    assert not set_in_other_region(flood.title, flood.summary) and statewide(flood)
+    scam = Story(id="s", source="CBS News Texas", source_kind="rss", title="Texas DPS warns of new driver license text scam",
+                 summary="The Texas DPS says the texts ask drivers to pay a fake renewal fee.", url="https://x/s", published=now)
+    assert statewide(scam)
+    ours = Story(id="o", source="NBC 5 DFW", source_kind="rss", title="Texas DPS trooper hurt in North Texas crash",
+                 summary="A trooper was hurt on I-35W in Fort Worth.", url="https://x/o", published=now)
+    assert not set_in_other_region(ours.title, ours.summary) and statewide(ours)
