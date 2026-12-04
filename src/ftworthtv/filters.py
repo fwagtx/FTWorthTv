@@ -291,7 +291,26 @@ _EN_WORDS = {"the", "and", "of", "to", "in", "for", "with", "at", "on", "from", 
 
 def spanish_title(title: str) -> bool:
     words = re.findall(r"[a-záéíóúñü]+", (title or "").lower())
-    return sum(w in _ES_WORDS for w in words) >= 3 and not any(w in _EN_WORDS for w in words)
+    if any(w in _EN_WORDS and w != "a" for w in words):      # "a" is a Spanish word too ("Mañanitas a la Virgen")
+        return False
+    if sum(w in _ES_WORDS for w in words) >= 3:
+        return True
+    # Dec 4, render 528: the City of Arlington's "Luces Navideñas de Interlochen 2026" (its Spanish version of the Interlochen
+    # Holiday Lights notice the page had posted at 3:18 pm) has one function word; a Spanish one next to a word spelled the
+    # Spanish way (ñ, an accented vowel) is Spanish too, outside the titles a headline quotes (Variety's "Noa Kirel, Agustín
+    # Bernasconi Release 'Mírame Así, El Camino de Noa' Album" is English)
+    bare = re.findall(r"[a-záéíóúñü]+", unquote_titles(title).lower())
+    return any(re.search(r"[ñáéíóú]", w) for w in bare) and any(w in _ES_WORDS for w in bare)
+
+
+# Dec 4, render 528: Texas Monthly's "Texas Monthly Takes Home Prestigious Lone Star Emmys" (texasmonthly.com/press-room/, filed as
+# crime and held back only by the crime cap) and, before it, "Texas Monthly Welcomes Back Hannah Smothers as New Culture Writer":
+# an outlet's press room is its news about itself (awards, hires), not news
+_PRESS_ROOM_RE = re.compile(r"/press-?room/|/pressroom/|/newsroom/(?:awards|announcements|staff)/", re.I)
+
+
+def outlet_press_room(url: str) -> bool:
+    return bool(_PRESS_ROOM_RE.search(url or ""))
 
 
 def industry_trade(title: str, url: str = "") -> bool:
@@ -2888,6 +2907,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if spanish_title(story.title):
             dropped.append((story, "a Spanish-language notice: the page posts in English"))
+            continue
+        if not story.official and outlet_press_room(story.url):
+            dropped.append((story, "an outlet's press room: its news about itself, not news"))
             continue
         if story.source_kind == "rss" and station_video_page(story.url):
             dropped.append((story, "a station's video page: a clip the page cannot show"))

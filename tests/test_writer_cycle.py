@@ -3306,3 +3306,32 @@ def test_render_527_rules(now):
     assert cat("Pastor who spent 20 years in prison opens Fort Worth bakery") != "crime"          # someone's past
     assert cat("Fort Worth woman who served 12 years in prison now mentors teens") != "crime"
     assert cat("Traffic backed up on I-35W after crash in north Fort Worth") == "traffic"
+
+
+def test_render_528_rules(settings, now):
+    """Dec 4, render 528: the City of Arlington's "Luces Navideñas de Interlochen 2026" (its Spanish version of the notice posted at
+    3:18 pm) waited behind the community cap, and Texas Monthly's press-room "Texas Monthly Takes Home Prestigious Lone Star Emmys"
+    behind the crime cap."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, outlet_press_room, spanish_title
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    for es in ("Luces Navideñas de Interlochen 2026", "Proteja a Mascotas, Plantas y Tuberías Durante las Bajas Temperaturas",
+               "Six Flags Over Texas Ofrece Entrada Gratis a Personas de 65 Años o Más"):
+        assert spanish_title(es), es
+    for en in ("Noa Kirel, Agustín Bernasconi Release ‘Mírame Así, El Camino de Noa’ Album (EXCLUSIVE)",
+               "Día de los Muertos celebration returns to Fort Worth", "José Fernández named Fort Worth ISD teacher of the year",
+               "Know Before You Go: Interlochen Holiday Lights 2026"):
+        assert not spanish_title(en), en
+    url = "https://www.texasmonthly.com/press-room/texas-monthly-2026-lone-star-emmys/"
+    assert outlet_press_room(url) and not outlet_press_room("https://www.fortworthtexas.gov/news/2026/12/City-Council-sets-final-2026-meeting")
+    luces = Story(id="l", source="City of Arlington", source_kind="rss", title="Luces Navideñas de Interlochen 2026", official=True,
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/Luces-Navideñas-de-Interlochen-2026",
+                  published=now - timedelta(hours=4), summary="Las Luces Navideñas de Interlochen regresan para la temporada 2026.")
+    tm = Story(id="t", source="Texas Monthly", source_kind="rss", title="Texas Monthly Takes Home Prestigious Lone Star Emmys", url=url,
+               published=now - timedelta(hours=1), summary="Texas Monthly won Lone Star Emmys for its video work in Fort Worth and Dallas.")
+    kept, dropped = filter_stories([luces, tm], settings, State(settings.state_path), now)
+    assert not kept
+    assert any(s is luces and "Spanish" in why for s, why in dropped)
+    assert any(s is tm and "press room" in why for s, why in dropped)
