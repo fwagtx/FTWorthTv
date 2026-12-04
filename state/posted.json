@@ -15,7 +15,7 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 19
+    "2026-12-03": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -162,7 +162,7 @@
     "2026-12-03": {
       "business": 1,
       "community": 3,
-      "crime": 2,
+      "crime": 3,
       "culture": 1,
       "other": 2,
       "politics": 2,
@@ -252,7 +252,7 @@
     },
     "2026-12-03": {
       "nws_forecast": 1,
-      "rss": 15,
+      "rss": 16,
       "video": 2,
       "wanted": 1
     }
@@ -332,7 +332,7 @@
     },
     "2026-12-03": {
       "dfw": 5,
-      "local": 12,
+      "local": 13,
       "texas": 2
     }
   },
@@ -397,6 +397,11 @@
       "reason": "daily cap for sports reached",
       "title": "Frogs Add 14 in First Two Days of Early Signing Period"
     },
+    "634dc3df0920d55e": {
+      "at": "2026-12-04T00:44:30.228063+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Preview: at Notre Dame"
+    },
     "652e3315219bbb57": {
       "at": "2026-12-03T19:21:13.789640+00:00",
       "reason": "daily cap for community reached",
@@ -411,6 +416,11 @@
       "at": "2026-12-02T02:15:52.153769+00:00",
       "reason": "daily cap for sports reached",
       "title": "Cowboy Shota strides into Texas, lets Rangers fans know 'there's a new sheriff in town'"
+    },
+    "7047fdc7be54d749": {
+      "at": "2026-12-04T00:44:30.228068+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
     "82ed15669303d3ba": {
       "at": "2026-12-02T15:15:11.560600+00:00",
@@ -437,6 +447,11 @@
       "reason": "daily cap for community reached",
       "title": "Mother, son from Texas City rescued after getting stranded at Big Bend hiking trail"
     },
+    "97576bb2dab64baa": {
+      "at": "2026-12-04T00:44:30.228070+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas keeps national certification as a pathway for teacher pay raises after DEI concerns"
+    },
     "9b7419748e9278a1": {
       "at": "2026-12-02T15:15:11.560576+00:00",
       "reason": "daily cap for community reached",
@@ -451,6 +466,11 @@
       "at": "2026-12-03T23:43:11.779276+00:00",
       "reason": "daily cap for sports reached",
       "title": "Taylor Swift & Travis Kelce Sang a Duet at Their Wedding, According to This Guest: ‘I Was So Impressed’"
+    },
+    "ab117d460f776d7c": {
+      "at": "2026-12-04T00:44:30.228065+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas opens school voucher applications for 2027-28 despite program’s uncertain future"
     },
     "b7805c7ea561b2ed": {
       "at": "2026-12-02T03:12:26.595770+00:00",
@@ -494,7 +514,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T17:18:33-06:00",
+  "last_post_at": "2026-12-03T18:50:02-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2113,6 +2133,19 @@
       "source": "NBC 5 DFW",
       "title": "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas",
       "url": "https://www.nbcdfw.com/news/sports/stars-central/plano-weighs-future-of-stars-arena-as-exclusive-talks-end-mavs-choose-downtown-dallas/4113689/"
+    },
+    "82f37e3407c9a986": {
+      "at": "2026-12-03T18:50:02-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "453425750",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1673555620013062725",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth police ask for help identifying porch pirate, warn about package thefts",
+      "url": "https://www.wfaa.com/article/news/crime/fort-worth-police-ask-for-help-identifying-porch-pirate-warn-about-package-thefts/287-c5e5a76e-61c0-44f7-a1b4-24d00c9bc353"
     },
     "83ad354dab700578": {
       "at": "2026-11-21T07:35:00-06:00",
@@ -5259,7 +5292,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 266,
+  "total_posts": 267,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
