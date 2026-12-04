@@ -347,6 +347,11 @@
       "reason": "daily cap for sports reached",
       "title": "Dallas announces plans for new Mavericks arena, multipurpose development downtown"
     },
+    "099e4d00e36a5881": {
+      "at": "2026-12-04T01:13:09.380133+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "1 dead, 1 injured in Dallas shooting, officials say"
+    },
     "0ce179865026ad4f": {
       "at": "2026-12-02T02:15:52.153759+00:00",
       "reason": "daily cap for sports reached",
@@ -412,6 +417,11 @@
       "reason": "daily cap for crime reached",
       "title": "Immigration advocates criticize Dallas County sheriff's agreement with ICE"
     },
+    "6e4462864e639889": {
+      "at": "2026-12-04T01:13:09.380142+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas man federally indicted in $1 million crypto fraud"
+    },
     "6f4aacaaa5a0d485": {
       "at": "2026-12-02T02:15:52.153769+00:00",
       "reason": "daily cap for sports reached",
@@ -431,11 +441,6 @@
       "at": "2026-12-02T02:15:52.153766+00:00",
       "reason": "daily cap for sports reached",
       "title": "Former Cowboy Brandon Carr arrested in North Texas on domestic violence charge"
-    },
-    "8593ec53c6e95ae4": {
-      "at": "2026-12-02T00:45:45.254293+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "TCU set to hire New Mexico's Eck, reports say"
     },
     "8d718d2f7bfef3ad": {
       "at": "2026-12-02T02:15:52.153765+00:00",
@@ -506,11 +511,6 @@
       "at": "2026-12-02T02:15:52.153767+00:00",
       "reason": "daily cap for crime reached",
       "title": "12-year-old student robbed and 'bear-hugged' while walking to school, North Texas police say"
-    },
-    "fbc9e0767f5c6ced": {
-      "at": "2026-12-02T00:45:45.254323+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Jason Eck Named TCU’s Head Football Coach"
     }
   },
   "flags": {},
