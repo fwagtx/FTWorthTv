@@ -2859,3 +2859,32 @@ def test_render_510_rules(settings, now):
     ours = Story(id="o", source="NBC 5 DFW", source_kind="rss", title="Texas DPS trooper hurt in North Texas crash",
                  summary="A trooper was hurt on I-35W in Fort Worth.", url="https://x/o", published=now)
     assert not set_in_other_region(ours.title, ours.summary) and statewide(ours)
+
+
+def test_render_511_rules():
+    """Dec 4, render 511: WFAA's "Texas environmental agency, employee retirement system confirm "cyber incidents" but few
+    details" (IT outages at TCEQ and ERS) drew the Capitol rotunda as the Texas politics default. The Capitol is the picture of
+    the Legislature and its lawmakers, never a stand-in for a state agency, an elected board or commission, or "Texas" itself."""
+    from ftworthtv.images.library import topics_for
+
+    def topics(title, body="", category="politics", scope="texas"):
+        return topics_for(f"{title} {body}".lower(), category, scope, title=title)
+    cyber = "Texas environmental agency, employee retirement system confirm “cyber incidents” but few details"
+    body = ("The Texas Commission on Environmental Quality is experiencing an IT outage caused by a “cyber incident”. "
+            "On Thursday, the Employees Retirement System of Texas also reported a “cyber incident”.")
+    assert "capitol" not in topics(cyber, body)
+    for title in ("Texas Railroad Commission's lone Democrat Jon Rosenthal outlines plans for change",
+                  "With new majority, Dems on Texas board could revisit divisive social studies, reading changes",
+                  "State of Texas: Agriculture commissioner-elect Clayton Tucker pushes for new data center rules",
+                  "Paxton drops series of high-profile Texas lawsuits after election loss"):
+        assert "capitol" not in topics(title), title
+    # the Legislature, its members, its bills and its sessions keep the Capitol
+    for title in ("Texas legislators file over 100 bills to repeal state laws; school vouchers, abortion ban targeted",
+                  "Texas House passes bail reform package", "Abbott calls a special session on property taxes",
+                  "Lawmakers return to Austin as the session opens", "State Sen. Kelly Hancock files a bill on school safety",
+                  "Abbott vetoes THC ban", "Texas Senate approves redistricting map"):
+        assert "capitol" in topics(title), title
+    # an agency's or a statewide official's own story never gets the default: the rotunda is not their picture
+    for title in ("Texas Education Agency releases A-F school ratings", "Gov. Abbott orders flags at half-staff",
+                  "Texas comptroller says sales tax revenue rose 4%", "Texas Ethics Commission fines PAC"):
+        assert "capitol" not in topics(title), title

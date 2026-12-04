@@ -359,6 +359,14 @@ _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|bap
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
 
 
+# Dec 4, render 511: WFAA's "Texas environmental agency, employee retirement system confirm "cyber incidents" but few details"
+# (IT outages at TCEQ and ERS) drew the Capitol rotunda as the Texas politics default: the Capitol is the picture of the
+# Legislature and its lawmakers (Nov 24), never a stand-in for a state agency, an elected commission or "Texas" itself
+_LEGISLATURE_RE = re.compile(r"\b(?:legislat\w*|lawmakers?|texas (?:house|senate)|state (?:house|senate|rep\w*|sen\w*)|"
+                             r"bills?|(?:special |legislative )?session|capitol|vetoe?[sd]?|signed into law|redistrict\w*|"
+                             r"constitutional amendments?)\b", re.I)
+
+
 def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):
@@ -398,8 +406,9 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     if out and out[0] in SUBJECT_ONLY:
         return out[:1]               # a gas-price story gets a gas pump or nothing, never the skyline or the Capitol
     for t in CATEGORY_DEFAULTS.get(category, []) + SCOPE_DEFAULTS.get(scope, SCOPE_DEFAULTS["local"]):
-        if t == "capitol" and (category != "politics" or topic_excluded(t, whole)):
-            continue                                   # the Capitol stands for state government, not for "Texas" (a recall, a feature)
+        if t == "capitol" and (category != "politics" or topic_excluded(t, whole)
+                               or not _LEGISLATURE_RE.search(title if title is not None else whole)):
+            continue                                   # the Capitol stands for the Legislature, not for "Texas" (a recall, a feature, an agency)
         if t not in out and not (elsewhere and t in FORT_WORTH_ONLY) and venue_fits(t, whole, title):
             out.append(t)
     if category in ("community", "culture", "business", "events", "other", "food", "sports", "crime", "breaking"):
