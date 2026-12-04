@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T14:07:38.517976+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-074238/02-family-questions-texas-dps-efforts-to-notify-the/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-074238/02-family-questions-texas-dps-efforts-to-notify-the/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Family questions Texas DPS efforts to notify them after veteran's fatal West Texas crash",
+    "caption": "Texas DPS said troopers worked around the clock, on and off duty, for more than a week to locate Smith's family. The family of an Oklahoma veteran who died in a West Texas crash said they still have questions about why it took nearly 80 days for authorities to notify them of his death.\n\nLast week, CBS News Texas reported that 37-year-old Jeffrey Lynn Smith died in a single-vehicle crash along Interstate 10 near Van Horn on Aug. 11. His family did not learn of his death until Oct. 29.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/family-questions-texas-dps-veterans-fatal-west-texas-crash-12-03-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e9d75920b872fc2e",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Family questions Texas DPS efforts to notify them after veteran's fatal West Texas crash",
+    "summary": "Texas DPS said troopers worked around the clock, on and off duty, for more than a week to locate Smith's family. December 3, 2026 / 10:33 PM CST / CBS Texas The family of an Oklahoma veteran who died in a West Texas crash said they still have questions about why it took nearly 80 days for authorities to notify them of his death. Last week, CBS News Texas reported that 37-year-old Jeffrey Lynn Smith died in a single-vehicle crash along Interstate 10 near Van Horn on Aug. 11. His family did not learn of his death until Oct. 29. By then, Smith had already been buried in an unmarked grave. His mother, Leann Smith, said the family now faces a $12,000 bill to bring her son's remains home. \"This veteran needs to be home. He needs his honors. We need to say our goodbyes. They took that from us. They took it,\" she said. In a statement to CBS News Texas, Texas Department of Public Safety Press…",
+    "url": "https://www.cbsnews.com/texas/news/family-questions-texas-dps-veterans-fatal-west-texas-crash-12-03-26/",
+    "published": "2026-12-04T04:33:50+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/04/0e80054e-e618-4203-b3c6-f6d69258cc81/thumbnail/1024x576/a6c91c6a6e77c9a1d66b28579f8880ff/a406072ed1d1749e2ee56602f4ba94e6.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.2448
+  }
+}
