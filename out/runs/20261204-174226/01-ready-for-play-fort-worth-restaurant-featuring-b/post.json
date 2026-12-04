@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-174226/01-ready-for-play-fort-worth-restaurant-featuring-b/post.jpg",
+    "credit": "Photo: Mica Magday | Arlington Report / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/04/ready-for-play-fort-worth-restaurant-featuring-board-games-gives-arlington-a-turn/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-174226/01-ready-for-play-fort-worth-restaurant-featuring-b/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Ready for play: Fort Worth restaurant featuring board games gives Arlington a turn",
+    "caption": "The Near Southside’s Game Theory is celebrating the grand opening of its second location near the University of Texas at Arlington. A Fort Worth restaurant and bar is getting its game on by expanding to Downtown Arlington’s arts district.\n\nOwners Patrick Lai and Erika Ramos said the 100-seat Arlington restaurant.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/04/ready-for-play-fort-worth-restaurant-featuring-board-games-gives-arlington-a-turn/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Near Southside",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "9a45e6dbb1d14f67",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Ready for play: Fort Worth restaurant featuring board games gives Arlington a turn",
+    "summary": "The Near Southside’s Game Theory is celebrating the grand opening of its second location near the University of Texas at Arlington. A Fort Worth restaurant and bar is getting its game on by expanding to Downtown Arlington’s arts district. Game Theory, a Near Southside venue that brings people together with food, drinks and board games, plans to hold a grand opening Saturday for its second location. Owners Patrick Lai and Erika Ramos said the 100-seat Arlington restaurant, located at 200 E. Front St., Suite 150, has a library-inspired atmosphere and a new menu that differs from the Fort Worth establishment the married couple founded in 2019. They said they spent a year searching for a second location and ultimately decided on the walkable Front Street district near the University of Texas at Arlington. That area, which includes several restaurants, bars and shops, is also the new site…",
+    "url": "https://fortworthreport.org/2026/12/04/ready-for-play-fort-worth-restaurant-featuring-board-games-gives-arlington-a-turn/",
+    "published": "2026-12-04T23:17:46+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/DSC05356-1-300x200.jpg",
+    "image_credit": "Photo: Mica Magday | Arlington Report / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Game Theory’s new Arlington location will hold its grand opening on Saturday, Dec. 5. (Mica Magday | Arlington Report)",
+      "page_credit": "Mica Magday | Arlington Report"
+    },
+    "category": "food",
+    "relevance": 5,
+    "score": 1.7573
+  }
+}
