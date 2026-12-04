@@ -447,6 +447,8 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
 # 40 other Texas locations." (its opening clause was cut), and the link post's caption carried the fragment: a sentence that
 # opens with punctuation or a lowercase word is the tail of one we do not have
 _FRAGMENT_START_RE = re.compile(r"^(?:[,;:.)\]…–—-]|[a-z])")
+# a lowercase opening word that is not a brand written that way ("iPhone", "eBay")
+_MID_SENTENCE_RE = re.compile(r"^[a-z](?![a-z]*[A-Z])")
 
 
 def _first_sentence(text: str, limit: int = 170) -> str:
@@ -521,7 +523,11 @@ _PAGE_LABEL_RE = re.compile(r"\b(?:Logo text|Logo image|Image credit|Advertiseme
 _SCRIPT_RE = re.compile(r"\b(?:blogherads|googletag|adq\.push|window\.\w+|function\s*\(\))", re.I)
 # "Below are the best ways to spend your free time this weekend.", "If you want more options, check out the calendar for an
 # even longer list ...": the outlet's page pointing to its own list, calendar or gallery
+# Dec 4, render 520: IGN's "We have a better, longer look at how this fight players out in the clip, below." pointed to the
+# clip embedded in its article, which the post does not carry
 _POINTER_RE = re.compile(r"^(?:below|above)\b|\b(?:below|above) (?:are|is|you['’]ll find)\b|"
+                         r"\b(?:clip|video|footage|trailer|teaser|photo|picture|gallery|slideshow|tweet|embed|player|livestream)s?,?\s+"
+                         r"(?:below|above)(?=\s*[.,:;!?)]|\s*$)|"     # "the clip, below." but not "a travel trailer above the creek"
                          r"\b(?:check out|see|browse|scroll through) (?:the|our) (?:calendar|list|guide|gallery|slideshow|photos below)\b|"
                          r"\bscroll (?:down|below)\b", re.I)
 _SCRIPT_CUT_RE = re.compile(r"\b(?:blogherads|googletag)\b.*?(?:\}\s*\)\s*;|$)", re.S)   # an ad script runs to its "});" or the end
@@ -817,6 +823,13 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     page can belong to another item, so only the first `lead` characters are considered)."""
     out: list[str] = []
     text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
+    # Dec 4, render 520: IGN's text opened "as its official release date nears." ahead of the sentence it was cut from ("More
+    # previously unseen clips of Avengers: Doomsday are hitting the internet as its official release date nears."); the
+    # fragment became the caption's opener, capitalized, and pushed the full sentence out as its repeat. Text that opens on a
+    # lowercase word opens mid-sentence: that piece is the tail of a sentence we do not have, never one of ours
+    opening = (_split_sentences(text) or [""])[0]
+    if _MID_SENTENCE_RE.match(opening) and text.startswith(opening):
+        text = text[len(opening):].lstrip()
     text = _DATELINE_RE.sub("", _UPDATED_RE.sub("", collapse_ws(text)))   # datelines and "Updated on: ..." stamps are not sentences
     text = _GAME_LINE_END_RE.sub(r"\1. ", text)    # "... Friday, 7 p.m. CT (ABC) Utah is a lock": the wire's game line ends there
     text = _RELEASE_HEAD_RE.sub("", text, count=1)  # a release's subhead and its "FORT WORTH, TEXAS:" dateline
@@ -852,7 +865,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                                               r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
     parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]
     parts = [p for p in parts if not _CLIP_LEAD_RE.match(p) and not _TEASER_RE.match(p)]
-    parts = [p[0].upper() + p[1:] if p else p for p in parts]
+    parts = [p[0].upper() + p[1:] if _MID_SENTENCE_RE.match(p) else p for p in parts]    # never "IPhone" or "EBay"
     for part in parts:                                        # a sentence that opens a quote keeps going until it closes it
         if merged and (merged[-1].count('"') % 2 == 1 or merged[-1].count("“") != merged[-1].count("”")):
             merged[-1] = f"{merged[-1]} {part}"

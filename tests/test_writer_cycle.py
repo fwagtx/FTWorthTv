@@ -3132,3 +3132,39 @@ def test_render_519_rules(settings, now, monkeypatch):
     assert providers.find_photo(["Harrison Ford"], settings, story_text=plane, headline=plane, fallback=False).id == "commons-jet"
     assert providers.person_aircraft_photo(jet.title, "Harrison Ford", text)
     assert not providers.person_aircraft_photo(jet.title, "Fort Worth Meacham Airport", text)   # not a person's search
+
+
+def test_render_520_rules():
+    """Dec 4, render 520: IGN's "More Previously Unseen Clips of Avengers: Doomsday Are Hitting the Internet" opened its caption
+    on the fragment "As its official release date nears.", kept "... in the clip, below.", and drew "The First Family from
+    Davao City & Avengers Artwork.jpg", a museum wall with the Dutertes' portrait and a meme of them as Avengers."""
+    from ftworthtv import writer
+    from ftworthtv.images import providers
+    title = "More Previously Unseen Clips of Avengers: Doomsday Are Hitting the Internet"
+    text = ("as its official release date nears. More previously unseen clips of Avengers: Doomsday are hitting the internet as its "
+            "official release date nears. Good Morning America today showed off Chris Hemsworth’s Thor battling Robert Downey Jr.’s "
+            "Doom on the same battlefield we’ve seen so much of in pre-launch trailers and TV spots. We have a better, longer look at "
+            "how this fight players out in the clip, below. Thor, wielding Stormbreaker, strikes the ground, sending lightning "
+            "bolting towards Doom.")
+    out = writer._sentences(text, title=title)
+    assert out[0].startswith("More previously unseen clips of Avengers: Doomsday are hitting the internet"), out
+    assert not any(s.startswith("As its official") for s in out) and not any("below" in s for s in out), out
+    # a brand written in lowercase opens a real sentence, and a trailer above a creek is not a pointer
+    assert writer._sentences("iPhone 18 owners in Fort Worth lined up at the Apple store on Friday morning. "
+                             "The store opened at 8 a.m. with about 200 people waiting outside.")[0].startswith("iPhone 18 owners")
+    kept = writer._sentences("Firefighters found a travel trailer above the creek bed after the flood. "
+                             "Nobody was inside the trailer when crews reached it Friday morning.")
+    assert kept[0].startswith("Firefighters found a travel trailer above the creek bed"), kept
+    chase = writer._sentences("Fort Worth police released dashcam video of the chase on Friday afternoon. "
+                              "Officers can be seen boxing in the stolen pickup truck in the footage above.")
+    assert chase == ["Fort Worth police released dashcam video of the chase on Friday afternoon."], chase
+
+    meme = providers.PhotoCandidate(id="commons-203731279", url="https://upload.wikimedia.org/meme.jpg", credit="Photo: PAULIX04",
+                                    license="wikimedia-cc", provider="wikimedia",
+                                    source_url="https://commons.wikimedia.org/wiki/File:The_First_Family_from_Davao_City_%26_Avengers_Artwork.jpg",
+                                    title="File:The First Family from Davao City & Avengers Artwork.jpg")
+    rdj = providers.PhotoCandidate(id="commons-rdj", url="https://upload.wikimedia.org/rdj.jpg", credit="Photo: Gage Skidmore",
+                                   license="wikimedia-cc", provider="wikimedia",
+                                   source_url="https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg",
+                                   title="File:Robert Downey Jr 2014 Comic Con (cropped).jpg")
+    assert providers.not_a_photo(meme) and not providers.not_a_photo(rdj)
