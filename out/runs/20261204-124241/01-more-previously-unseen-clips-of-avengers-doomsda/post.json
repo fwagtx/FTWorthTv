@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-124241/01-more-previously-unseen-clips-of-avengers-doomsda/post.jpg",
+    "credit": "Photo: PAULIX04 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_First_Family_from_Davao_City_%26_Avengers_Artwork.jpg",
+    "photo_id": "commons-203731279",
+    "subject": "entity:avengers"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-124241/01-more-previously-unseen-clips-of-avengers-doomsda/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "More Previously Unseen Clips of Avengers: Doomsday Are Hitting the Internet",
+    "caption": "As its official release date nears. Good Morning America today showed off Chris Hemsworth’s Thor battling Robert Downey Jr.’s Doom on the same battlefield we’ve seen so much of in pre-launch trailers and TV spots.\n\nWe have a better, longer look at how this fight players out in the clip, below. Thor, wielding Stormbreaker, strikes the ground, sending lightning bolting towards Doom.",
+    "first_comment": "Source: IGN https://www.ign.com/articles/more-previously-unseen-clips-of-avengers-doomsday-are-hitting-the-internet\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b2bf3f6519ea6c8a",
+    "source": "IGN",
+    "source_kind": "rss",
+    "title": "More Previously Unseen Clips of Avengers: Doomsday Are Hitting the Internet",
+    "summary": "as its official release date nears. More previously unseen clips of Avengers: Doomsday are hitting the internet as its official release date nears. Good Morning America today showed off Chris Hemsworth’s Thor battling Robert Downey Jr.’s Doom on the same battlefield we’ve seen so much of in pre-launch trailers and TV spots. We have a better, longer look at how this fight players out in the clip, below. Thor, wielding Stormbreaker, strikes the ground, sending lightning bolting towards Doom. Doom effortlessly defends himself, raising a fist wreathed in green magic that in turns raises material from the ground to form an absorption shield of sorts. Doom then uses his other hand to send the material back at Thor, who tries in vain to strike it down. Thor is overwhelmed by the material and, as it snakes around him…",
+    "url": "https://www.ign.com/articles/more-previously-unseen-clips-of-avengers-doomsday-are-hitting-the-internet",
+    "published": "2026-12-04T14:17:55+00:00",
+    "category_hint": null,
+    "image_url": "https://assets-prd.ignimgs.com/2026/11/23/avengers-doomsday-mask-poster-1795452633173.png",
+    "image_credit": "Photo: IGN",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "IGN All",
+      "national": true,
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1689
+  }
+}
