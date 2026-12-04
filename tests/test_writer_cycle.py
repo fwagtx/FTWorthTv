@@ -3168,3 +3168,41 @@ def test_render_520_rules():
                                    source_url="https://commons.wikimedia.org/wiki/File:Robert_Downey_Jr_2014_Comic_Con_(cropped).jpg",
                                    title="File:Robert Downey Jr 2014 Comic Con (cropped).jpg")
     assert providers.not_a_photo(meme) and not providers.not_a_photo(rdj)
+
+
+def test_render_521_rules(settings, now):
+    """Dec 4, render 521: CultureMap Fort Worth's "John Travolta stars in twisty new film about JFK assassination in Dallas" (a
+    movie review, /november-1963-jfk-movie-review/) was filed as sports for "stars", searched the hockey rink and went out as a
+    sports text card; without "stars" it scored as crime for "assassination" and "murder"."""
+    from datetime import timedelta
+    from ftworthtv import writer
+    from ftworthtv.filters import column_label, filter_stories, infer_category
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "John Travolta stars in twisty new film about JFK assassination in Dallas"
+    url = "https://fortworth.culturemap.com/news/entertainment/november-1963-jfk-movie-review/"
+    summary = ("It has been 63 years since the assassination of President John F. Kennedy, and conspiracy theories regarding his "
+               "murder remain as popular as ever. The film posits that the Mafia played a big part in Kennedy getting elected in 1960.")
+    story = Story(id="jfk", source="CultureMap Fort Worth", source_kind="rss", title=title, url=url, published=now - timedelta(hours=1),
+                  summary=summary, extra={"scope": "dfw"})
+    # 1. a review in its link is a column
+    assert column_label(title, url) and not column_label(title)
+    assert not column_label("Cowboys at Lions: preview and prediction", "https://www.dallasnews.com/sports/cowboys/game-preview/")
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and any(s.id == "jfk" and r == "a column" for s, r in dropped), dropped
+    # 2. a film's star is not the Dallas Stars, and a film about a crime is not a crime story
+    assert infer_category(story) == "culture"
+    assert infer_category(Story(id="s", source="NBC 5", source_kind="rss", title="Robertson scores twice as Stars beat Blues 4-2",
+                                url="https://x/s", published=now, summary="The Dallas Stars beat the St. Louis Blues on Thursday.")) == "sports"
+    assert infer_category(Story(id="c", source="WFAA", source_kind="rss", title="Fort Worth man charged with murder in Stop Six shooting",
+                                url="https://x/c", published=now, summary="Police said the shooting happened Tuesday night.")) == "crime"
+    assert infer_category(Story(id="t", source="CBS Sports", source_kind="rss", url="https://x/t", published=now,
+                                title="Why the Cowboys and Lions always play on Thanksgiving Day",
+                                summary="The Cowboys have hosted a game on Thanksgiving since 1966.")) != "culture"
+    # 3. the hockey rink is the Stars' beat only for a sports story
+    story.category = "culture"
+    assert writer.topic_image_query(story, "DEFAULT") == "DEFAULT"
+    game = Story(id="g", source="NBC 5", source_kind="rss", title="Stars beat Avalanche in overtime", url="https://x/g", published=now,
+                 summary="The Dallas Stars won 3-2 in overtime.", category="sports")
+    assert writer.topic_image_query(game, "DEFAULT") == "hockey arena ice"

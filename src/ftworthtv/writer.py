@@ -1291,6 +1291,8 @@ def topic_image_query(story: Story, default: str) -> str:
             continue
         if key in DISH_KEYS and (category not in DISH_CATEGORIES or not beat_key_in(key, title)):
             continue
+        if key == "stars" and category != "sports":
+            continue                  # Dec 4, render 521: a film's star is not the Dallas Stars' rink
         if key == "police" and category not in POLICE_BEAT_CATEGORIES:
             # Dec 3, render 478: WFAA's story about an Arlington police sergeant's youth mentorship program (community) searched
             # "police car lights" for the word "police" in its lead and found blue police lights over marchers on a night street:

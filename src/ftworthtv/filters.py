@@ -921,11 +921,17 @@ _WORK_REVIEW_RE = re.compile(r"^(?:[‘'\"“][^’'\"”]{1,80}[’'\"”]\s+|(
                              r"Show|Stage|Music|Dining)\s+)[Rr]eview\s*[:|—–-]\s")
 
 
-def column_label(title: str) -> bool:
+# Dec 4, render 521: CultureMap Fort Worth's "John Travolta stars in twisty new film about JFK assassination in Dallas" named no
+# review in its headline; its link did ("/news/entertainment/november-1963-jfk-movie-review/")
+_REVIEW_URL_RE = re.compile(r"[/_-](?:movie|film|album|book|theater|theatre|concert|restaurant|tv|show|stage|music|dining|play|"
+                            r"musical|series|record)[_-]reviews?(?:[/_.-]|$)", re.I)
+
+
+def column_label(title: str, url: str = "") -> bool:
     """"Bob on Business: Biz in the front, party in the back ...", "Opinion: ...": a column speaks in its writer's voice, which is
-    not a caption we can post as news. So does a critic's review of a film, a show or a restaurant."""
+    not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link."""
     t = (title or "").strip()
-    return bool(_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t))
+    return bool(_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or _REVIEW_URL_RE.search(url or ""))
 
 
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
@@ -2616,7 +2622,11 @@ _NOT_BREAKING_RE = re.compile(r"\b(?:active shooter|evacuation|lockdown|shelter 
 # for "Stars" and drawn with a college practice rink: a film's, a show's or a genre's stars are its cast, not the Dallas Stars
 _NOT_SPORTS_RE = re.compile(r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
                             r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
-                            r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b", re.I)
+                            r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b|"
+                            # Dec 4, render 521: CultureMap's "John Travolta stars in twisty new film about JFK assassination in
+                            # Dallas" (a review) was filed as sports for "stars" and became a sports text card
+                            r"\bstars? (?:in|of) (?:the |a |an )?(?:[\w’'-]+ ){0,3}(?:film|movie|biopic|documentary|sequel|musical|"
+                            r"thriller|remake|reboot|miniseries|sitcom)\b", re.I)
 _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|control|insurance|plains?|prevention|protection|"
                              r"risk reduction|infrastructure|bonds?|stud(?:y|ies)|maps?|projects?|channels?)\b"
                              # Nov 26, render 261: the Fort Worth Report's state-bird story ("Others hail the mockingbird") was
@@ -2686,9 +2696,19 @@ _SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:s
                       r"globetrotters)\b", re.I)
 
 
+# Dec 4, render 521: CultureMap's "John Travolta stars in twisty new film about JFK assassination in Dallas" scored as crime
+# for "assassination" and "murder" in the review: a film, a book or an exhibit about a crime is a work, not a crime story
+# ("on" only after a film, a book or an exhibit: the Cowboys and Lions "always play on Thanksgiving Day")
+_WORK_ABOUT_RE = re.compile(r"\b(?:film|movie|documentary|docuseries|biopic|miniseries|book|novel|memoir|podcast|exhibit|exhibition)s?\s+"
+                            r"(?:about|on|chronicling|exploring|revisiting|retelling|based on)\b|"
+                            r"\b(?:play|musical|opera|ballet)s?\s+(?:about|chronicling|exploring|revisiting|retelling|based on)\b", re.I)
+
+
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
+    if _WORK_ABOUT_RE.search(story.title or ""):
+        return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
                                             # sports: a menu takes a picture of the food, never a text card
@@ -2986,7 +3006,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "event" and not story.image_url:
             dropped.append((story, "event listing without its own picture"))  # an original post needs the listing's own picture
             continue
-        if story.source_kind == "rss" and column_label(story.title):
+        if story.source_kind == "rss" and column_label(story.title, story.url):
             dropped.append((story, "a column"))
             continue
         if expert_commentary(story.title):
