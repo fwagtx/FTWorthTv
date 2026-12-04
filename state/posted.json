@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 4
+    "2026-12-04": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -173,6 +173,7 @@
     "2026-12-04": {
       "community": 1,
       "crime": 1,
+      "politics": 1,
       "traffic": 1,
       "weather": 1
     }
@@ -264,7 +265,8 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 4
+      "rss": 4,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -347,7 +349,7 @@
     },
     "2026-12-04": {
       "dfw": 1,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -503,7 +505,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T08:25:27-06:00",
+  "last_post_at": "2026-12-04T08:50:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2440,6 +2442,19 @@
       "source": "Fort Worth Report",
       "title": "Shopping for college? Compare costs after grants at 126 Texas, Tarrant County schools",
       "url": "https://fortworthreport.org/2026/11/30/shopping-for-college-compare-costs-after-grants-at-124-texas-tarrant-county-schools/"
+    },
+    "911291171ff992af": {
+      "at": "2026-12-04T08:50:27-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "454108834",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8208438970484541189",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "Texas Supreme Court weighs in on Tarrant County election dispute involving Democratic candidate",
+      "url": "https://www.youtube.com/watch?v=ipZroNOBjiQ"
     },
     "917ebb94f9f4a2f2": {
       "at": "2026-11-24T17:34:00-06:00",
@@ -4741,6 +4756,11 @@
       "at": "2026-11-20T15:19:26.662237+00:00",
       "reason": "a Dallas park amenity is not Fort Worth news"
     },
+    "9512511cb03980a8": {
+      "at": "2026-12-04T13:22:27.420610+00:00",
+      "reason": "KXAN's 'Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?': an Austin station's own investigation (276 restaur",
+      "title": "Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?"
+    },
     "95311e60509e6a2a": {
       "at": "2026-11-25T15:47:08.310183+00:00",
       "reason": "WFAA's 'What is Weatherford Aerospace?': its lead only restates the fire posted at 9:15, and the question headline goes unanswered; rule add",
@@ -5242,6 +5262,11 @@
       "reason": "NBC 5's Forney house fire from Saturday, told Monday as the family's story: another metro's breaking news, not statewide (rule added)",
       "title": "Woman airlifted, firefighter hospitalized after Forney house fire"
     },
+    "e746452a70bd5fd6": {
+      "at": "2026-12-04T13:22:27.420626+00:00",
+      "reason": "CBS News Texas's Texas Education Freedom Account applications story drafted with UNT's Crumley Hall (a Denton dorm): 'unt ' matched inside '",
+      "title": "Texas Education Freedom Account program opens applications for second year with new priority system"
+    },
     "e841e96042468389": {
       "at": "2026-11-21T16:16:17.467584+00:00",
       "reason": "CultureMap's weekly digest (and more top stories) with an Editor's note caption and a Commons photo of a Peruvian school farm named for a Co"
@@ -5343,7 +5368,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 271,
+  "total_posts": 272,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5416,7 +5441,7 @@
       "title": "The Six Pack: Picks for Utah-Texas Tech, Miami-Wake Forest and Tom Fornelli's lock for Championship Week"
     },
     "a555322177cec6e7": {
-      "at": "2026-12-03T15:45:13.481876+00:00",
+      "at": "2026-12-04T13:22:27.422222+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
@@ -5434,11 +5459,6 @@
       "at": "2026-12-03T21:43:22.621854+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Brian Schottenheimer not worried about job security as Cowboys head coach"
-    },
-    "ce1dfd788696386f": {
-      "at": "2026-12-03T12:46:55.591840+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Jerry Jones commits to Schottenheimer as Cowboys coach through season, not beyond"
     },
     "d33b2251293b5548": {
       "at": "2026-12-03T18:47:20.631453+00:00",
