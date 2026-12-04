@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 7
+    "2026-12-04": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -171,7 +171,7 @@
       "weather": 2
     },
     "2026-12-04": {
-      "community": 2,
+      "community": 3,
       "crime": 1,
       "politics": 1,
       "sports": 1,
@@ -266,7 +266,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 5,
+      "rss": 6,
       "video": 2
     }
   },
@@ -351,7 +351,7 @@
     "2026-12-04": {
       "dfw": 1,
       "local": 5,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -507,7 +507,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T09:40:27-06:00",
+  "last_post_at": "2026-12-04T10:05:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3085,6 +3085,19 @@
       "title": "Burleson police investigate possible road rage in deadly Thanksgiving crash",
       "url": "https://www.fox4news.com/news/burleson-police-investigate-possible-road-rage-deadly-thanksgiving-crash"
     },
+    "c367b724c78830bb": {
+      "at": "2026-12-04T10:05:27-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454235756",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8899882773805317062",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "NBC 5 DFW",
+      "title": "Applications for Texas' school voucher program open Dec. 8 for 2027 school year",
+      "url": "https://www.nbcdfw.com/news/local/applications-for-texas-school-voucher-program-open-dec-8-for-2027-school-year/4114175/"
+    },
     "c48c5f07be7096ff": {
       "at": "2026-12-03T11:21:00-06:00",
       "category": "community",
@@ -4205,6 +4218,11 @@
       "reason": "WFAA's full interview video on the FWPD pursuit-policy changes: the same news as last night's 6:49 pm pursuit-policy post",
       "title": "Full interview: Fort Worth Police Chief Eddie Garcia discusses changes to FWPD's pursuit policy"
     },
+    "287adca9a7544cec": {
+      "at": "2026-12-04T14:56:17.572523+00:00",
+      "reason": "ESPN NHL's 'Rangers explode for first 10-goal game since 1998 in blowout of Sharks' is the New York Rangers (10-3 over San Jose): not Fort W",
+      "title": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks"
+    },
     "290a1c5982d4d382": {
       "at": "2026-12-03T17:49:45.396883+00:00",
       "reason": "WFAA's NBA-arena price story: the fourth post on the Mavericks' downtown arena deal in 30 hours (the deal, the Wings, Plano's Stars arena), ",
@@ -4438,6 +4456,11 @@
       "at": "2026-11-27T14:46:06.856016+00:00",
       "reason": "a predictions show (the Cowboys' remaining schedule), not news, and a link post",
       "title": "Predicting the Cowboys' Tough Final Stretch | Special Edition"
+    },
+    "4bb4b2a69a5ed038": {
+      "at": "2026-12-04T14:56:17.572537+00:00",
+      "reason": "Fort Worth Report's holiday roundup: no holiday file was found for 'holiday parade downtown night', and the skyline fallback put a June-gree",
+      "title": "Holiday happenings ‘yule’ look forward to across Fort Worth"
     },
     "4e86eb6e02556dab": {
       "at": "2026-11-26T19:13:49.684641+00:00",
@@ -5411,7 +5434,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 274,
+  "total_posts": 275,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5585,6 +5608,7 @@
     "commons-148694890",
     "lib-boerne-heb-02-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri"
   ],
   "version": 1
