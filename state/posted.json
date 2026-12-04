@@ -534,6 +534,11 @@
       "at": "2026-12-04T19:55:23.269672+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police search for two men accused of stealing, cashing checks"
+    },
+    "fb893ee64003a2f6": {
+      "at": "2026-12-04T20:16:39.903120+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Holiday events postponed due to Saturday’s severe storms"
     }
   },
   "flags": {},
@@ -4400,6 +4405,11 @@
       "reason": "CBS Sports' Texas A&M season analysis ('a cautionary tale', 'the collapse has been stunning', 'hapless Arkansas'), with Kyle Field standing ",
       "title": "One year after 11-0 start, Texas A&M enters rivalry week as a cautionary tale"
     },
+    "364cc87807925258": {
+      "at": "2026-12-04T20:16:39.902149+00:00",
+      "reason": "IGN's Denis Villeneuve hoping the Dune and Avengers: Doomsday opening weekend will be a 'celebration of cinema': national entertainment, not",
+      "title": "Denis Villeneuve Prays Dunesday Will Be a 'Celebration of Cinema' After Dune: Part 3's Release Date Was Crashed by Avengers: Doomsday"
+    },
     "36c6eefc62dd3ee5": {
       "at": "2026-11-27T14:16:21.566298+00:00",
       "reason": "a day-old attempted arson at a Dallas store, put out quickly with no one hurt: another city's blotter",
@@ -5582,12 +5592,12 @@
       "title": "GOODWILL NORTH CENTRAL TEXAS’ GOODWILL WORKS CLIENTS TO RECEIVE NEW SOCKS THROUGH BOMBAS PARTNERSHIP"
     },
     "1af1b762a8722373": {
-      "at": "2026-12-04T17:46:24.166751+00:00",
+      "at": "2026-12-04T20:16:39.903846+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "2e94f39679129f7b": {
-      "at": "2026-12-04T17:46:24.166747+00:00",
+      "at": "2026-12-04T20:16:39.903854+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
