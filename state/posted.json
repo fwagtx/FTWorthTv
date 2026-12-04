@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 2
+    "2026-12-04": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -172,7 +172,9 @@
     },
     "2026-12-04": {
       "community": 1,
-      "traffic": 1
+      "crime": 1,
+      "traffic": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -262,7 +264,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 2
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -344,7 +346,8 @@
       "texas": 2
     },
     "2026-12-04": {
-      "local": 2
+      "dfw": 1,
+      "local": 3
     }
   },
   "deferred": {
@@ -500,7 +503,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T07:10:27-06:00",
+  "last_post_at": "2026-12-04T08:25:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1976,6 +1979,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: Breezy, near-freezing ‘festive chill’ grips North Texas for Thanksgiving",
       "url": "https://www.fox4news.com/weather/dallas-weather-breezy-near-freezing-festive-chill-grips-north-texas-thanksgiving"
+    },
+    "74bd230d3811f177": {
+      "at": "2026-12-04T07:35:27-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454061013",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7709334838661828153",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Strong to severe storms threaten North Texas this weekend, bringing possible hail and dangerous winds",
+      "url": "https://www.cbsnews.com/texas/news/dallas-severe-weather-chances-fort-worth-clima-rain-forecast-dec-4/"
     },
     "751b3ffb1cb11010": {
       "at": "2026-12-03T07:36:00-06:00",
@@ -3592,6 +3608,19 @@
       "title": "Utah visits TCU, close to Big 12 title game with Scalley part of all 10-0 starts",
       "url": "https://www.nbcdfw.com/news/sports/ncaaf/no-2-utah-visits-tcu-close-to-big-12-title-game-berth-with-scalley-part-of-all-10-0-starts/4108205/"
     },
+    "f2d0c8a6608be6b7": {
+      "at": "2026-12-04T08:25:27-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454061142",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4588218288732061980",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "'She was loved': Family searching for answers after Fort Worth woman killed in Arkansas",
+      "url": "https://www.fox4news.com/news/fort-worth-woman-killed-in-arkansas-update"
+    },
     "f5811767b01325e7": {
       "at": "2026-11-29T11:34:00-06:00",
       "category": "culture",
@@ -4448,6 +4477,11 @@
     "5f29a2aee52f0b26": {
       "at": "2026-11-24T12:21:45.940128+00:00",
       "reason": "City of Arlington's People Library (Dec. 5): captioned only with the city's promotional blurb, no time and no place, eleven days out; rule a"
+    },
+    "602ab254466af69f": {
+      "at": "2026-12-04T12:46:31.370969+00:00",
+      "reason": "the same news as 'Fort Worth Mayor Mattie Parker won't seek reelection in 2027', posted Dec 3 at 8:26 am: WFAA's interview lead is her decis",
+      "title": "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office"
     },
     "610f84058f8bd367": {
       "at": "2026-11-22T15:49:39.045409+00:00",
@@ -5309,7 +5343,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 269,
+  "total_posts": 271,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5320,6 +5354,11 @@
       "at": "2026-12-03T15:15:24.687340+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Fantasy football Week 13 Start 'Em & Sit 'Em: Sam Darnold soldifies Seahawks QB1 vs. Cowboys"
+    },
+    "1af1b762a8722373": {
+      "at": "2026-12-04T12:46:31.372483+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "3cf16cef202a9a4d": {
       "at": "2026-12-03T15:15:24.687338+00:00",
