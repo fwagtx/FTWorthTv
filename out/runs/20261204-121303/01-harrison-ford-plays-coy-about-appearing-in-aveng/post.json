@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-121303/01-harrison-ford-plays-coy-about-appearing-in-aveng/post.jpg",
+    "credit": "Photo: DUNCAN KIRK d'Alene, United States via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:N6GU_Citation_Sovereign,_Harrison_Ford,_Sedona_02-12-26_(55111446824).jpg",
+    "photo_id": "commons-184814110",
+    "subject": "entity:harrison ford"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-121303/01-harrison-ford-plays-coy-about-appearing-in-aveng/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’: ‘Better Red Than Dead’",
+    "caption": "Harrison Ford remains tightlipped -- but jokey -- when asked if he makes an appearance in \"Avengers: Doomsday.\" Harrison Ford is just one of the many MCU veterans who may or may not be in “ Avengers: Doomsday.”",
+    "first_comment": "Source: Variety https://variety.com/2026/film/columns/harrison-ford-avengers-doomsday-better-red-than-dead-1236965489/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c4810aea788468f9",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’: ‘Better Red Than Dead’",
+    "summary": "Harrison Ford remains tightlipped -- but jokey -- when asked if he makes an appearance in \"Avengers: Doomsday.\" Harrison Ford is just one of the many MCU veterans who may or may not be in “ Avengers: Doomsday .” Speculation ramped up when Ford’s Marvel movie, “Captain America: Brave New World,” was among the 15 titles in marvel.com ’s list of “curated selection of films and TV series” to “dive into” ahead of the theatrical release of “Doomsday” on Dec. 18.",
+    "url": "https://variety.com/2026/film/columns/harrison-ford-avengers-doomsday-better-red-than-dead-1236965489/",
+    "published": "2026-12-04T18:02:28+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/2026-Paley-Honors-Fall-Gala-MCDCAAM-WD012-1000.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2756
+  }
+}
