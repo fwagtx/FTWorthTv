@@ -634,5 +634,30 @@
   "mode": "entity",
   "first_topic": "mattie-parker",
   "lesson": "Dec 3 (render 474): every outlet's story of the mayor's decision went without a picture, since no one is searched for unseen and City Hall is not the mayor; her portrait, looked at and filed in the library, leads"
+ },
+ {
+  "title": "Texas Education Freedom Account program opens applications for second year with new priority system",
+  "body": "Families hoping to receive state funding for private school or homeschooling through the Texas Education Freedom Account (TEFA) program can begin applying for the 2027-28 school year on Dec. 8.",
+  "category": "community",
+  "mode": "search",
+  "not_topics": [
+   "unt",
+   "unt-football"
+  ],
+  "lesson": "Dec 4 (render 509): the program's name drew UNT's Crumley Hall, a Denton dorm, because \"unt \" sits inside \"account \"; a topic phrase matches a name only as whole words"
+ },
+ {
+  "title": "Fort Worth ISD relocates students from South Hi Mount Elementary",
+  "body": "The school was closed last month for repairs.",
+  "category": "community",
+  "mode": "institution",
+  "not_topics": [
+   "unt",
+   "unt-football"
+  ],
+  "fallback": [
+   "school-bus"
+  ],
+  "lesson": "Dec 4 (render 509 corpus check): \"South Hi Mount Elementary\" drew the UNT topic through \"mount \" (the story was skipped as a duplicate before it went out); the district's school buses depict it"
  }
 ]
