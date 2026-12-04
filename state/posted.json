@@ -337,11 +337,6 @@
     }
   },
   "deferred": {
-    "03d3f0adf969288d": {
-      "at": "2026-12-02T04:13:08.088917+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Dallas advances $3.2 billion Mavericks arena deal downtown"
-    },
     "099e4d00e36a5881": {
       "at": "2026-12-04T01:13:09.380133+00:00",
       "reason": "daily cap for crime reached",
@@ -371,6 +366,11 @@
       "at": "2026-12-04T03:42:44.225726+00:00",
       "reason": "daily cap for sports reached",
       "title": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks"
+    },
+    "2e94f39679129f7b": {
+      "at": "2026-12-04T04:43:24.319503+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
     "30b9d774bbfb0064": {
       "at": "2026-12-04T02:12:39.908379+00:00",
