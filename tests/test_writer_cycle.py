@@ -2728,3 +2728,35 @@ def test_render_507_rules(settings, now, tmp_path, monkeypatch):
         assert homes, scope
         assert homes[0] == (True, FORT_WORTH if scope == "local" else None), (scope, homes)
         homes.clear()
+
+
+def test_render_508_rules(settings, now):
+    """Dec 4, render 508: WFAA's "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office", whose
+    lead tells of "her decision not to seek re-election in 2027", a day after "Fort Worth Mayor Mattie Parker won't seek
+    reelection in 2027" went out."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, same_reelection_news
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    posted = "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027"
+    title = "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office"
+    summary = ("“I knew it was time for me to pass the torch to someone new to be mayor,” Fort Worth Mattie Parker said. FORT WORTH, "
+               "Texas — Mayor Mattie Parker says she knew it was time to pass the torch and let someone new lead Fort Worth. In a "
+               "one-on-one interview with WFAA at City Hall, Parker was candid about her decision not to seek re-election in 2027 , "
+               "ending her time as mayor after two terms.")
+    assert same_reelection_news(title, summary, posted)
+    assert same_reelection_news("Keller mayor says she plans not to run again", "", "Keller Mayor Armin Mizani will not run again")
+    assert not same_reelection_news("Mayor Mattie Parker reflects on Fort Worth milestones", "She took office in 2021.", posted)
+    assert not same_reelection_news("Coach tells players not to run again after the whistle", "", posted)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    first = Story(id="p1", source="NBC 5 DFW", source_kind="rss", title=posted, summary="", url="https://x/p1",
+                  published=now - timedelta(hours=23), category_hint="politics", extra={"scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=22), day)
+    again = Story(id="w1", source="WFAA", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/news/local/mayor-mattie-parker-reflects-on-fort-worth-milestones/287-x",
+                  published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "local"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted")

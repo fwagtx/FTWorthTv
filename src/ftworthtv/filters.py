@@ -1697,9 +1697,12 @@ def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
 # Dec 3, render 485: CultureMap's "Fort Worth Mayor Mattie Parker will not run for another term in office" was drafted four hours
 # after "Fort Worth Mayor Mattie Parker won't seek reelection in 2027" went out: an office-holder's decision not to run again is
 # one piece of news, however each outlet words it
+# Dec 4, render 508: WFAA's "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office" ("her
+# decision not to seek re-election in 2027") came a day after "Fort Worth Mayor Mattie Parker won't seek reelection in 2027"
+# went out: "a decision not to seek", "plans not to run" say it too
 _NOT_RUNNING_RE = re.compile(
     r"\b(?:won['’]?t|will not|wouldn['’]?t|isn['’]?t|is not|not|declines? to|declined to|decided not to|chooses? not to|"
-    r"chose not to|opts? not to|opted not to)\s+(?:be\s+)?(?:seek(?:ing)?|run(?:ning)?)\s+(?:for\s+)?"
+    r"chose not to|opts? not to|opted not to)\s+(?:to\s+)?(?:be\s+)?(?:seek(?:ing)?|run(?:ning)?)\s+(?:for\s+)?"
     r"(?:re-?election|another term|a (?:second|third|fourth|fifth|new|full) term|again)\b", re.I)
 _OFFICE_RE = re.compile(r"\b((?:[A-Z][a-z]+\s){1,2})((?i:mayor|county judge|sheriff|superintendent|district attorney|"
                         r"commissioner|council ?member|councilman|councilwoman|state senator|state representative|"
