@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T14:38:10.185014+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-081310/02-sarkisian-focused-on-sec-championship-not-cfp-im/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-081310/02-sarkisian-focused-on-sec-championship-not-cfp-im/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Sarkisian focused on SEC championship, not CFP implications",
+    "caption": "Despite the College Football Playoff implications surrounding Saturday's matchup with No. 1 Georgia, Texas head coach Steve Sarkisian says the Longhorns' focus remains on winning an SEC championship.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/sports-general/horns-report/sarkisian-focused-on-sec-championship-not-cfp-implications/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2e1396d1534e3d42",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Sarkisian focused on SEC championship, not CFP implications",
+    "summary": "Despite the College Football Playoff implications surrounding Saturday's matchup with No. 1 Georgia, Texas head coach Steve Sarkisian says the Longhorns' focus remains on winning an SEC championship.",
+    "url": "https://www.kxan.com/sports-general/horns-report/sarkisian-focused-on-sec-championship-not-cfp-implications/",
+    "published": "2026-12-04T14:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/AP26332166036326.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7947
+  }
+}

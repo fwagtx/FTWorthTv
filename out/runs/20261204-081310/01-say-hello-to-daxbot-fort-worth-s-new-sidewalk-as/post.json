@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=oTauRvizfaE",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot",
+    "caption": "WATCH: Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot\n\nRobots that roll with advanced GPS technology and a suite of onboard measuring systems will soon begin generating sidewalk inventories in Fort Worth.\n\nVideo: City of Fort Worth on YouTube",
+    "first_comment": "Source: City of Fort Worth on YouTube https://www.youtube.com/watch?v=oTauRvizfaE\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a17edd26d5aeb641",
+    "source": "City of Fort Worth",
+    "source_kind": "video",
+    "title": "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot | City of Fort Worth",
+    "summary": "Robots that roll with advanced GPS technology and a suite of onboard measuring systems will soon begin generating sidewalk inventories in Fort Worth.",
+    "url": "https://www.youtube.com/watch?v=oTauRvizfaE",
+    "published": "2026-12-04T14:00:34+00:00",
+    "category_hint": "community",
+    "image_url": "https://i4.ytimg.com/vi/oTauRvizfaE/hqdefault.jpg",
+    "image_credit": "Video: City of Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.9,
+    "extra": {
+      "video_id": "oTauRvizfaE",
+      "channel": "City of Fort Worth",
+      "handle": "@CityofFortWorth",
+      "views": 2,
+      "feed_title": "City of Fort Worth",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 1.0796
+  }
+}
