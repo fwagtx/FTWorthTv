@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 13
+    "2026-12-04": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -173,6 +173,7 @@
     "2026-12-04": {
       "community": 3,
       "crime": 2,
+      "events": 1,
       "politics": 1,
       "sports": 3,
       "traffic": 1,
@@ -266,7 +267,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -350,7 +351,7 @@
     },
     "2026-12-04": {
       "dfw": 2,
-      "local": 9,
+      "local": 10,
       "texas": 2
     }
   },
@@ -419,6 +420,11 @@
       "at": "2026-12-04T00:13:00.577323+00:00",
       "reason": "daily cap for community reached",
       "title": "The Sale of Boca Chica State Park to Elon Musk’s SpaceX is Back on the Agenda"
+    },
+    "5eff8bdcb72e9eb8": {
+      "at": "2026-12-04T21:13:45.313173+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arrest made in Frisco aggravated assault from July"
     },
     "60e33527576a379b": {
       "at": "2026-12-04T15:17:59.472978+00:00",
@@ -542,7 +548,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T14:38:42-06:00",
+  "last_post_at": "2026-12-04T15:18:35-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3479,6 +3485,19 @@
       "title": "Arlington residents complain about the maintenance of a canal running through a neighborhood",
       "url": "https://www.youtube.com/watch?v=xZ3FSU0qiNw"
     },
+    "dc38e26db37471b8": {
+      "at": "2026-12-04T15:18:35-06:00",
+      "category": "events",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454737897",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6774655189300168014",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Know Before You Go: Interlochen Holiday Lights 2026",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Interlochen-Holiday-Lights-2026"
+    },
     "dc582b93108be2aa": {
       "at": "2026-11-20T12:44:00-06:00",
       "category": "community",
@@ -5574,7 +5593,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 280,
+  "total_posts": 281,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5612,7 +5631,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-04T18:49:44.341051+00:00",
+      "at": "2026-12-04T21:13:45.314114+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
