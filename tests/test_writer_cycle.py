@@ -2963,3 +2963,33 @@ def test_render_512_rules(settings, now, tmp_path, monkeypatch):
     assert "Head to the Stockyards’ 25th annual Christmas celebration" in got
     assert "What: 25th Annual Christmas in the Stockyards. " in got
     assert "UPDATE: The parade route has moved to Exchange Avenue this year." in got
+
+
+def test_render_513_rules(settings, now):
+    """Dec 4, render 513: WFAA's "DEA seizes 160 pounds of meth in Arlington hotel bust, 5 charged in federal indictment" was
+    captioned with its dek alone ("Alongside federal drug distribution counts, one suspect faces ..."): the lede that says who is
+    charged with what ran 235 characters, over the limit only by ", federal prosecutors announced.", and was dropped whole."""
+    from ftworthtv.models import Story
+    from ftworthtv.writer import _sentences, template_copy
+    dek = ("Alongside federal drug distribution counts, one suspect faces an additional illegal firearm possession charge following "
+           "searches by DEA Dallas agents.")
+    lede = ("Five people are facing federal charges in connection with a North Texas methamphetamine trafficking ring after "
+            "investigators seized more than 160 pounds of the drug across several vehicles and residences, federal prosecutors announced.")
+    summary = (f"{dek} ARLINGTON, Texas — {lede} A federal grand jury returned an indictment on Dec. 1 charging Karen Perez, Luis "
+               "Jacinto Figueroa, Basil Trey Duke III, Lacey Mann, and Joe Sharpton with conspiracy to distribute and possess with intent "
+               "to distribute 500 grams or more of a methamphetamine mixture, according to U.S. Attorney Ryan Raybould.")
+    title = "DEA seizes 160 pounds of meth in Arlington hotel bust, 5 charged in federal indictment"
+    assert _sentences(summary, title=title)[:2] == [lede, dek]           # the lede keeps its attribution and opens
+    story = Story(id="dea", source="WFAA", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/news/crime/x", published=now, category_hint="crime")
+    story.category = "crime"
+    assert template_copy(story, settings, now).caption.startswith("Five people are facing federal charges")
+    # an additive opener never opens, whatever it adds to
+    also = ("Also on Tuesday, the council approved a new contract for the city's trash pickup. Fort Worth City Council voted 7-2 to "
+            "raise water rates by 4% starting in January, the city said in a statement.")
+    assert _sentences(also, title="Fort Worth raises water rates")[0].startswith("Fort Worth City Council voted")
+    # the extra room is for an attribution, never for a run-on: CBS Sports' dek ran into its lede without a full stop
+    run_on = ("The former Texas high school coach clinched a spot in the American Conference title game on Friday. The former Texas "
+              "high school coaching legend, who went 61-28 with three 10-win seasons at UTSA, takes over in Waco after Dave Aranda "
+              "was fired in October Baylor is set to hire UTSA coach Jeff Traylor to the same position, according to CBS Sports' Matt Zenitz.")
+    assert not any("October Baylor" in s for s in _sentences(run_on, title="Baylor set to hire UTSA coach Jeff Traylor"))

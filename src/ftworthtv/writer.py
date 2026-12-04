@@ -499,6 +499,20 @@ _DEMONSTRATIVE_RE = re.compile(r"^(?:That|This|These|Those|Such)\s+(?:is|are|was
                                r"comes?|came|would|will|could|can|has|have|had|led|leads?|follows?|marks?|marked|makes?|made)\b")
 # "The Frogs' five losses before that ...": a sentence that points back at one we did not keep cannot open the caption
 _DANGLING_RE = re.compile(r"\b(?:before that|after that|since then|at that point|that loss|that win|that game|that decision)\b", re.I)
+# Dec 4, render 513: WFAA's dek "Alongside federal drug distribution counts, one suspect faces an additional illegal firearm
+# possession charge following searches by DEA Dallas agents." was the whole caption: "alongside" points at counts the reader has
+# not been told about. A sentence that adds to one before it never opens; the lede that says who is charged with what goes first.
+_ADDITIVE_OPENER_RE = re.compile(r"^(?:Alongside|In addition to|On top of|Besides|Additionally|Also|Moreover|Furthermore)\b")
+# ... and that lede ("Five people are facing federal charges in connection with a North Texas methamphetamine trafficking ring
+# after investigators seized more than 160 pounds of the drug across several vehicles and residences, federal prosecutors
+# announced.") ran 235 characters and was dropped whole. A sentence whose overflow is only its attribution keeps it, up to 40
+# characters over: who says so never goes, least of all in a crime story.
+_ATTRIBUTION_TAIL_RE = re.compile(r",\s+(?:[\w.'’-]+\s+){1,5}(?:said|says|announced|reported|confirmed|stated)\.$|"
+                                  r",\s+according to [^,.;]{3,60}\.$")
+# ... but never to a run-on: CBS Sports' dek ran into its lede without a full stop ("... after Dave Aranda was fired in October
+# Baylor is set to hire UTSA coach Jeff Traylor to the same position, according to CBS Sports' Matt Zenitz."), and a long
+# sentence that reads as two gets no extra room
+_RUN_ON_SEAM_RE = re.compile(r"\b(?:[a-z]+|\d+) (?:[A-Z][\w'’.-]+ )+(?:is|are|was|were|has|have|had|will|would|can|could|says|said)\b")
 # "CBS Sports Texas has independently confirmed that TCU fired ...": the outlet is credited in the first comment, the fact leads
 _CONFIRMED_RE = re.compile(r"^(?:[A-Z][\w&.'’-]*\s){1,4}(?:has|have) (?:independently |exclusively )?(?:confirmed|learned) that ")
 # a scraped page's image labels and ad slots that run into the text: "Logo text Justin Timberlake is the subject of ..." (Nov 23,
@@ -891,6 +905,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 # distribution at Globe Life Field from 10:00 a.m. to 1:00 p.m. CT on Tuesday, December 15.") had no clause
                 # to cut, so the caption lost what and when and kept only the parking lots: a lead that says when runs long
                 cap = limit + 40
+            elif (len(part) <= limit + 40 and not trimmed and (tail := _ATTRIBUTION_TAIL_RE.search(part))
+                  and tail.start() <= limit and not _RUN_ON_SEAM_RE.search(part[:tail.start()])):
+                cap = limit + 40      # Dec 4, render 513: "..., federal prosecutors announced." over by its attribution alone
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if len(part) < 25 or len(part) > cap or not part.endswith((".", "!", "?", '"', "”", "’", ")")) or len(part.split()) < 6:
@@ -935,7 +952,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     out = out[:max_n]
 
     def _backref(s: str) -> bool:
-        return bool(_DEFINITE_OPENER_RE.match(s) or _BACKREF_OPENER_RE.match(s) or _ITEMS_OPENER_RE.match(s) or _DANGLING_RE.search(s))
+        return bool(_DEFINITE_OPENER_RE.match(s) or _BACKREF_OPENER_RE.match(s) or _ITEMS_OPENER_RE.match(s) or _DANGLING_RE.search(s)
+                    or _ADDITIVE_OPENER_RE.match(s))
     if len(out) > 1 and _backref(out[0]) and not out[0].endswith("?"):
         lead = next((k for k, s in enumerate(out) if not _backref(s)), None)
         if lead:                              # a nut graf, "At the meeting, ..." or "losses before that" does not open:
