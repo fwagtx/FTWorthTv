@@ -3244,3 +3244,35 @@ def test_render_522_rules(settings, now):
                      summary="As the afternoon rain dried up on the streets of Downtown Arlington, festive violin and saxophone sounds "
                              "poured onto the grassy lawn of Levitt Pavilion. Families lined up to visit Santa.")
     assert light_show(lighting.title) and infer_category(lighting) == "events"
+
+
+def test_render_523_rules(settings, now):
+    """Dec 4, render 523: IGN's "Denis Villeneuve Prays Dunesday Will Be a 'Celebration of Cinema' After Dune: Part 3's Release Date
+    Was Crashed by Avengers: Doomsday" passed as a national moment on "avengers": a name, then a hope in their own quoted words, is
+    an interview's color, not the moment."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, national_feature
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = ("Denis Villeneuve Prays Dunesday Will Be a 'Celebration of Cinema' After Dune: Part 3's Release Date Was Crashed by "
+             "Avengers: Doomsday")
+    url = ("https://www.ign.com/articles/denis-villeneuve-prays-dunesday-will-be-a-celebration-of-cinema-after-dune-part-3s-release-"
+           "date-was-crashed-by-avengers-doomsday")
+    assert national_feature(title, url)
+    assert national_feature("Michael Fassbender Hopes Netflix’s ‘Kennedy’ Has Longevity Of ‘The Crown’")
+    for news in ("Cowboys hope Lamb will return vs. Eagles", "Jerry Jones hopes Cowboys can make playoffs",
+                 "Villeneuve Hopes Dune's Release Goes Well", "Dallas Cowboys Hope to Clinch NFC East Sunday",
+                 "Avengers: Doomsday Breaks Box Office Record With $300 Million Opening"):
+        assert not national_feature(news), news
+    ign = Story(id="i", source="IGN", source_kind="rss", title=title, url=url, published=now - timedelta(hours=1),
+                summary="Director Denis Villeneuve has made peace with Dune: Part 3 sharing a release date with Marvel's Avengers: "
+                        "Doomsday, saying he's at least hoping that the \"weekend will be a celebration of cinema.\"",
+                extra={"national": True})
+    other = Story(id="v", source="Variety", source_kind="rss", published=now - timedelta(hours=2), extra={"national": True},
+                  title="'Avengers: Doomsday' Tickets Go on Sale Nationwide",
+                  url="https://variety.com/2026/film/news/avengers-doomsday-tickets-on-sale-1236965000/",
+                  summary="Tickets for Avengers: Doomsday went on sale on Thursday.")
+    kept, dropped = filter_stories([ign, other], settings, State(settings.state_path), now)
+    assert ign not in kept
+    assert any(s is ign and "feature" in why for s, why in dropped)
