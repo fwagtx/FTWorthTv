@@ -367,6 +367,11 @@
       "reason": "daily cap for sports reached",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
+    "287adca9a7544cec": {
+      "at": "2026-12-04T03:42:44.225726+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks"
+    },
     "30b9d774bbfb0064": {
       "at": "2026-12-04T02:12:39.908379+00:00",
       "reason": "daily cap for community reached",
@@ -381,6 +386,11 @@
       "at": "2026-12-03T17:49:45.397711+00:00",
       "reason": "daily cap for community reached",
       "title": "Flu cases rise early in Texas; health officials urge vaccinations ahead of holidays"
+    },
+    "4ce395fbd7e97561": {
+      "at": "2026-12-04T03:42:44.225718+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Proposed Arlington ISD classroom changes are raising concerns for students and teachers"
     },
     "5a6e7e82cec9b0eb": {
       "at": "2026-12-04T00:13:00.577323+00:00",
@@ -421,6 +431,11 @@
       "at": "2026-12-03T17:49:45.397721+00:00",
       "reason": "daily cap for community reached",
       "title": "Mother, son from Texas City rescued after getting stranded at Big Bend hiking trail"
+    },
+    "93af23f5f48cb7e7": {
+      "at": "2026-12-04T03:42:44.225724+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
     "97576bb2dab64baa": {
       "at": "2026-12-04T00:44:30.228070+00:00",
@@ -466,6 +481,11 @@
       "at": "2026-12-02T15:15:11.560604+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth native, gospel artist Rev. Milton Pace dies at 74"
+    },
+    "ccd35862f2897beb": {
+      "at": "2026-12-04T03:42:44.225720+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas shooting leaves one dead, one hospitalized"
     }
   },
   "flags": {},
