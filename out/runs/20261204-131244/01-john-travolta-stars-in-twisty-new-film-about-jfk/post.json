@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-131244/01-john-travolta-stars-in-twisty-new-film-about-jfk/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-131244/01-john-travolta-stars-in-twisty-new-film-about-jfk/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "John Travolta stars in twisty new film about JFK assassination in Dallas",
+    "caption": "It has been 63 years since the assassination of President John F. Kennedy, and conspiracy theories regarding his murder remain as popular as ever. We’ve already had one 2026 movie - Wild Horse Nine - obliquely proffer its own version of what happened that fateful day, and now comes the straightforwardly named November 1963 to give its own slant on history.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/november-1963-jfk-movie-review/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1610a1b47cd5c2da",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "John Travolta stars in twisty new film about JFK assassination in Dallas",
+    "summary": "It has been 63 years since the assassination of President John F. Kennedy, and conspiracy theories regarding his murder remain as popular as ever. We’ve already had one 2026 movie - Wild Horse Nine - obliquely proffer its own version of what happened that fateful day, and now comes the straightforwardly named November 1963 to give its own slant on history. It has been 63 years since the assassination of President John F. Kennedy, and conspiracy theories regarding his murder remain as popular as ever. We’ve already had one 2026 movie - Wild Horse Nine - obliquely proffer its own version of what happened that fateful day, and now comes the straightforwardly named November 1963 to give its own slant on history. The film posits that the Mafia played a big part in Kennedy getting elected in 1960, with the implicit promise that his administration would turn a blind eye toward organized…",
+    "url": "https://fortworth.culturemap.com/news/entertainment/november-1963-jfk-movie-review/",
+    "published": "2026-12-04T18:56:23+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.81,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1847
+  }
+}
