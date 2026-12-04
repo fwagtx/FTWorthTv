@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T13:39:10.537526+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-071410/02-restaurant-crashes-could-safety-barriers-prevent/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-071410/02-restaurant-crashes-could-safety-barriers-prevent/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?",
+    "caption": "A KXAN investigation found 276 crashes involving restaurants across Texas since 2016, including at least 15 in Austin, according to data compiled by the nonprofit Storefront Safety Council.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/cause-and-effect/restaurant-crashes-could-safety-barriers-prevent-injuries-and-deaths-in-texas/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9512511cb03980a8",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?",
+    "summary": "A KXAN investigation found 276 crashes involving restaurants across Texas since 2016, including at least 15 in Austin, according to data compiled by the nonprofit Storefront Safety Council.",
+    "url": "https://www.kxan.com/cause-and-effect/restaurant-crashes-could-safety-barriers-prevent-injuries-and-deaths-in-texas/",
+    "published": "2026-12-04T13:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/CE-Restaurant-Crashes-12-4-26-Photo.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.6756
+  }
+}

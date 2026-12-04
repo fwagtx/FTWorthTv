@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T14:04:10.537526+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-071410/03-texas-education-freedom-account-program-opens-ap/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Texas_September_2015_05_(Crumley_Hall).jpg",
+    "photo_id": "lib-university-of-north-texas-september-2015-05-crumley-hall-jpg",
+    "subject": "topic:unt"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-071410/03-texas-education-freedom-account-program-opens-ap/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas Education Freedom Account program opens applications for second year with new priority system",
+    "caption": "Families hoping to receive state funding for private school or homeschooling through the Texas Education Freedom Account (TEFA) program can begin applying for the 2027-28 school year on Dec. 8. TEFA, Texas' school choice program, uses taxpayer-funded education accounts to help eligible families cover private school tuition, homeschooling expenses and certain educational services.\n\nThe most significant change for the program's second year is how applicants will be prioritized.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-education-freedom-account-program-opens-applications-for-second-year-with-new-priority-system/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e746452a70bd5fd6",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Texas Education Freedom Account program opens applications for second year with new priority system",
+    "summary": "The application window will remain open through March 4, 2027. Updated on: December 4, 2026 / 7:03 AM CST / CBS Texas Families hoping to receive state funding for private school or homeschooling through the Texas Education Freedom Account (TEFA) program can begin applying for the 2027-28 school year on Dec. 8. The application window will remain open through March 4, 2027. TEFA, Texas' school choice program , uses taxpayer-funded education accounts to help eligible families cover private school tuition, homeschooling expenses and certain educational services. The most significant change for the program's second year is how applicants will be prioritized. Instead of placing all applicants into a single statewide ranking, the state will first sort families into one of three groups: Applicants within each group will then be placed into priority tiers based on disability status and…",
+    "url": "https://www.cbsnews.com/texas/news/texas-education-freedom-account-program-opens-applications-for-second-year-with-new-priority-system/",
+    "published": "2026-12-04T13:03:48+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2025/09/02/aaf3e310-24a1-4abb-84de-c1fdb91904e3/thumbnail/1024x576/37093d6c30d0bb9fa9dbc87b4d2b8fc5/4p-vo-school-safety-wcco8m1o.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5854
+  }
+}
