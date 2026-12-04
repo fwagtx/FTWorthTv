@@ -3053,3 +3053,39 @@ def test_render_515_rules(settings, now):
                      extra={"national": True})]
     kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
     assert not kept, [(s.title, s.extra) for s in kept]
+
+
+def test_render_518_rules(settings, now):
+    """Dec 4, render 518: Variety's interview "Shawn Levy on Breaking 'Star Wars' 'Rules' With 'Starfighter' and How Ryan
+    Gosling's On-Set Improv Shaped His 'Audacious' Character" passed as a national moment: Funko's Star Wars figures headline
+    also ended in "Characters", and nothing knew "<name> on <what they talk about>" for an interview."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, national_feature, shared_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    levy = ("Shawn Levy on Breaking ‘Star Wars’ ‘Rules’ With ‘Starfighter’ and How Ryan Gosling’s On-Set Improv Shaped His "
+            "‘Audacious’ Character")
+    funko = "Funko Unveils Star Wars 50th Anniversary Pop! Figures Featuring Classic Characters"
+
+    # 1. a name, then "on" and what they talk about, is the trades' interview headline
+    assert national_feature(levy)
+    assert national_feature("Hans Zimmer on Scoring ‘Dune: Part Three,’ ‘Harry Potter’ and Why His Emotional Journey Is Just Getting Started")
+    assert national_feature("Peter Berg on the ‘Two Truths’ of War in ‘The Mosquito Bowl’")
+    assert national_feature("Mediawan’s Eric Hannezo on Launching French ‘SNL’ and Winning Over Gen Z Audiences")
+    assert not national_feature("Elf on the run? Woman in costume arrested after low-speed chase in Massachusetts")
+    assert not national_feature("Sunrise on the Reaping Director Reveals That Every Hunger Games Movie Has Initially Been Rated R")
+    assert not national_feature("Kansas City Chiefs on the verge of a Super Bowl return")
+    assert not national_feature("Star Wars: Episode 10 Casting Reportedly Underway, Several Young Actors Are Already in the Mix")
+
+    # 2. "Character" is no subject: an interview and a toy line are not one moment
+    assert not shared_subject(levy, funko, "star wars")
+    stories = [Story(id="levy", source="Variety", source_kind="rss", title=levy,
+                     summary="Shawn Levy reveals that Ryan Gosling improvised many moments in Star Wars: Starfighter.",
+                     url="https://variety.com/2026/film/news/shawn-levy-ryan-gosling-improvisation-star-wars-starfighter-1236965848/",
+                     published=now - timedelta(hours=1), extra={"national": True}),
+               Story(id="funko", source="IGN", source_kind="rss", title=funko, summary="Funko's new wave marks the saga's 50th year.",
+                     url="https://www.ign.com/articles/funko-star-wars-50th-anniversary-pop", published=now - timedelta(hours=1),
+                     extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not any(s.id == "levy" for s in kept), [(s.title, s.extra) for s in kept]

@@ -396,8 +396,18 @@ def celebrity_outing(title: str) -> bool:
     return bool(_SPECTATOR_RE.search(t) and _SPECTATED_RE.search(t))
 
 
+# Dec 4, render 518: Variety's "Shawn Levy on Breaking 'Star Wars' 'Rules' With 'Starfighter' and How Ryan Gosling's On-Set
+# Improv Shaped His 'Audacious' Character" went out as a national moment: a name, then "on" and what they talk about, is the
+# trades' interview headline ("Hans Zimmer on Scoring 'Dune: Part Three'", "Peter Berg on the 'Two Truths' of War"). A name of
+# two or three words, so "Elf on the run?" and "Sunrise on the Reaping" stay out, and never an idiom ("on the brink")
+_INTERVIEW_TITLE_RE = re.compile(r"^(?:[A-Z][\w.'’-]+\s+){1,2}[A-Z][\w.'’-]+\s+on\s+(?:[A-Z][a-z]+ing\b|[Hh]ow\b|[Ww]hy\b|[Ww]hat\b|"
+                                 r"[Tt]he\s+(?!(?:brink|verge|road|rise|move|mend|hot seat|bubble|run|way|clock|board|ballot|line|"
+                                 r"map|market|record|list|air|scene|ground|field|court|ice|mound|bench|cover|radar|horizon|table|"
+                                 r"rebound|loose|lam|block|hook|mat|menu|docket|agenda)\b))")
+
+
 def national_feature(title: str, url: str = "") -> bool:
-    return bool(_FEATURE_TITLE_RE.search(title or "") or _FEATURE_URL_RE.search(url or ""))
+    return bool(_FEATURE_TITLE_RE.search(title or "") or _INTERVIEW_TITLE_RE.search(title or "") or _FEATURE_URL_RE.search(url or ""))
 
 
 # teams that share our teams' nicknames: Nov 25, CBS Sports' "Oklahoma State rewards Eric Morris with contract extension after
@@ -1618,7 +1628,10 @@ _MOMENT_GENERIC = {"season", "series", "official", "final", "first", "trailer", 
                    "name", "names", "named", "confirm", "confirms", "confirmed", "unveil", "unveils", "unveiled", "debut",
                    "debuts", "debuted", "stream", "streams", "streaming", "upcoming", "upcom", "coming", "dates", "launch",
                    "launche", "launches", "launched", "available", "everything", "know", "full", "list", "detail", "details",
-                   "where"}
+                   "where",
+                   # Dec 4, render 518: Variety's Shawn Levy interview ("... Shaped His 'Audacious' Character") and Funko's
+                   # "Star Wars 50th Anniversary Pop! Figures Featuring Classic Characters" were one moment on "Character"
+                   "character", "characters"}
 
 
 def _moment_words(title: str, term: str) -> set[str]:
