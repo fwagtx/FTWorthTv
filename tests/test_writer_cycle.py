@@ -2760,3 +2760,55 @@ def test_render_508_rules(settings, now):
                   published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "local"})
     kept, dropped = filter_stories([again], settings, state, now)
     assert not kept and dropped[0][1].startswith("same story already posted")
+
+
+def test_render_509_rules(settings, now):
+    """Dec 4, render 509: CBS News Texas's "Texas Education Freedom Account program opens applications ..." drew UNT's
+    Crumley Hall ("unt " inside "Account "), and KXAN's "Restaurant Crashes: Could safety barriers prevent injuries and
+    deaths in Texas?" (the station's own count of crashes across Texas) passed as statewide traffic."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, station_investigation, statewide
+    from ftworthtv.images.subject import entity_topics_for, plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Texas Education Freedom Account program opens applications for second year with new priority system"
+    summary = ("Families hoping to receive state funding for private school or homeschooling through the Texas Education Freedom "
+               "Account (TEFA) program can begin applying for the 2027-28 school year on Dec. 8.")
+    plan = plan_subject(title, summary, "community")
+    assert "unt" not in plan.entity_topics and "unt-football" not in plan.entity_topics
+    assert entity_topics_for(["Texas Education Freedom Account"], "community", title, summary) == []
+    assert "unt" not in entity_topics_for(["Hunt County"], "community", "Hunt County commissioners approve new budget", "")
+    assert "unt" not in entity_topics_for(["Mount Vernon"], "community", "Mount Vernon church celebrates 100 years", "")
+    # the campus and its teams still find their pictures
+    assert "unt" in entity_topics_for(["University of North Texas"], "community", "University of North Texas opens research hall", "")
+    assert "unt" in entity_topics_for(["UNT"], "community", "UNT opens new research hall in Denton", "")
+    assert "unt" in entity_topics_for(["UNT's"], "community", "UNT's new research hall opens in Denton", "")
+    assert entity_topics_for(["Mean Green"], "sports", "Mean Green beat Rice to reach bowl eligibility", "")[0] == "unt-football"
+    assert entity_topics_for(["Fort Worth Zoo"], "community", "Fort Worth Zoo welcomes baby giraffe", "") == ["zoo"]
+
+    crashes = Story(id="kx1", source="KXAN Austin", source_kind="rss",
+                    title="Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?",
+                    summary=("A KXAN investigation found 276 crashes involving restaurants across Texas since 2016, including at "
+                             "least 15 in Austin, according to data compiled by the nonprofit Storefront Safety Council."),
+                    url="https://www.kxan.com/cause-and-effect/restaurant-crashes-could-safety-barriers-prevent-injuries-and-deaths-in-texas/",
+                    published=now - timedelta(hours=2))
+    assert station_investigation(crashes) and not statewide(crashes)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([crashes], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "other-metro traffic, not statewide"
+    for words in ("KHOU 11 Investigates found 40 crashes statewide", "A KENS 5 analysis of state data found crashes across Texas",
+                  "A KVUE Defenders investigation found crashes across Texas", "An investigation by KXAN found crashes across Texas"):
+        assert station_investigation(Story(id="x", source="KHOU 11 Houston KENS 5 KVUE KXAN", source_kind="rss", title="Crashes",
+                                           summary=words, url="https://x/x", published=now)), words
+    # what still reaches the whole state: an Amber Alert, a state agency's warning, news counted across Texas by others
+    amber = Story(id="a", source="KXAN Austin", source_kind="rss", title="Amber Alert issued for 2 children",
+                  summary="A KXAN investigation is under way; Texas DPS issued an Amber Alert across Texas.", url="https://x/a",
+                  published=now)
+    assert statewide(amber)
+    flu = Story(id="f", source="KXAN Austin", source_kind="rss", title="Flu cases rise across Texas",
+                summary="Flu cases are rising across Texas, state health officials said.", url="https://x/f", published=now)
+    assert not station_investigation(flu) and statewide(flu)
+    ours = Story(id="n", source="NBC 5 DFW", source_kind="rss", title="Restaurant crashes across Texas",
+                 summary="An NBC 5 investigation found 276 crashes involving restaurants across Texas since 2016.",
+                 url="https://www.nbcdfw.com/investigations/restaurant-crashes/1/", published=now)
+    assert not station_investigation(ours) and statewide(ours)

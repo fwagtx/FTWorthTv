@@ -1317,10 +1317,32 @@ def set_in_other_metro(title: str, summary: str = "") -> bool:
     return other_metro_title(title) or bool(_IN_OTHER_METRO_RE.search(text))
 
 
+# Dec 4, render 509: KXAN's "Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?" ("A KXAN
+# investigation found 276 crashes involving restaurants across Texas since 2016, including at least 15 in Austin") passed as
+# statewide traffic on "across Texas" and was drafted as a text card: an out-of-market station's own investigation counts
+# the state to tell its series' story, and a tally since 2016 is no event the whole state follows today
+_STATION_INVESTIGATION_RE = re.compile(r"\b(?:" + "|".join(OTHER_METRO_STATIONS) + r")(?:[ -]?\d{1,2})?(?: news| defenders)? "
+                                       r"(?:investigat\w*|analysis|data analysis|review of)\b|"
+                                       r"\b(?:investigation|analysis) (?:by|from) (?:" + "|".join(OTHER_METRO_STATIONS) + r")\b")
+
+
+def station_investigation(story) -> bool:
+    """'A KXAN investigation found ...', 'KHOU 11 Investigates', 'a KENS 5 analysis of state data': another metro's station
+    telling its own enterprise story, which no "across Texas" in it turns into statewide news."""
+    src = f"{story.source or ''} {story.url or ''}".lower()
+    if not any(st in src for st in OTHER_METRO_STATIONS):
+        return False
+    return bool(_STATION_INVESTIGATION_RE.search(story.text()))
+
+
 def statewide(story) -> bool:
     """News the whole state follows: an Amber Alert, a manhunt, the grid. An agency's name counts only for a story no other
-    metro claims."""
+    metro claims, and a station's own investigation is that station's series."""
     text = story.text()
+    if any(w in text for w in _STATEWIDE_REACH if w not in ("across texas", "statewide")):
+        return True
+    if station_investigation(story):
+        return False
     if any(w in text for w in _STATEWIDE_REACH):
         return True
     return any(w in text for w in STATEWIDE_WORDS) and not set_in_other_metro(story.title, story.summary or "")

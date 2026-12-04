@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .library import FORT_WORTH_ONLY, OTHER_CITIES, SPORTS_VARIANTS, TOPIC_RULES, topic_excluded, venue_fits
+from .library import FORT_WORTH_ONLY, OTHER_CITIES, SPORTS_VARIANTS, TOPIC_RULES, phrase_in, topic_excluded, venue_fits
 
 # topics that depict one specific subject; everything else in TOPIC_RULES is a beat (police, storm, highway, skyline ...)
 ENTITY_TOPICS = {
@@ -453,7 +453,10 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
         generic = low.strip() in GENERIC_PLACE_WORDS     # Dec 1, render 444: "Hall" (a TCU freshman) drew Bass Performance Hall
         for phrases, topic in TOPIC_RULES:
             # a name inside a longer phrase counts only as whole words: "D" (a letter grade) sits inside "dickies arena"
-            if topic not in ENTITY_TOPICS or not any(p.strip() and (p in low or (not nickname and not generic and whole and whole.search(p)))
+            # and a phrase inside the name counts only as words too: Dec 4, render 509, CBS News Texas's "Texas Education
+            # Freedom Account program opens applications ..." drew UNT's Crumley Hall in Denton, because "unt " sits inside
+            # "account " (and inside "Hunt County" or "Mount Vernon")
+            if topic not in ENTITY_TOPICS or not any(p.strip() and (phrase_in(p, low) or (not nickname and not generic and whole and whole.search(p)))
                                                      for p in phrases):
                 continue
             if _elsewhere(name) and topic in FORT_WORTH_ONLY:        # Dallas City Hall is not Fort Worth City Hall
