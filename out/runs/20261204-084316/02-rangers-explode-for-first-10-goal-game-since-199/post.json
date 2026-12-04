@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T15:08:16.590384+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-084316/02-rangers-explode-for-first-10-goal-game-since-199/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-084316/02-rangers-explode-for-first-10-goal-game-since-199/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks",
+    "caption": "J.T. Miller and Alexis Lafreniere had five points apiece, and the Rangers scored 10 goals in a game for the first time since November 1998 on Thursday in a 10-3 win over the Sharks.",
+    "first_comment": "Source: ESPN NHL https://www.espn.com/nhl/story/_/id/50680852/rangers-explode-first-10-goal-game-98-rout-sharks\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "287adca9a7544cec",
+    "source": "ESPN NHL",
+    "source_kind": "rss",
+    "title": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks",
+    "summary": "J.T. Miller and Alexis Lafreniere had five points apiece, and the Rangers scored 10 goals in a game for the first time since November 1998 on Thursday in a 10-3 win over the Sharks.",
+    "url": "https://www.espn.com/nhl/story/_/id/50680852/rangers-explode-first-10-goal-game-98-rout-sharks",
+    "published": "2026-12-04T13:17:09+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN NHL",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "www.espn.com - NHL",
+      "national": true,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6004
+  }
+}
