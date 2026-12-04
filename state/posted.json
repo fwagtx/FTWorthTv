@@ -15,7 +15,8 @@
     "2026-11-30": 20,
     "2026-12-01": 20,
     "2026-12-02": 11,
-    "2026-12-03": 20
+    "2026-12-03": 20,
+    "2026-12-04": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -168,6 +169,10 @@
       "politics": 2,
       "sports": 6,
       "weather": 2
+    },
+    "2026-12-04": {
+      "community": 1,
+      "traffic": 1
     }
   },
   "daily_by_kind": {
@@ -255,6 +260,9 @@
       "rss": 16,
       "video": 2,
       "wanted": 1
+    },
+    "2026-12-04": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -334,6 +342,9 @@
       "dfw": 5,
       "local": 13,
       "texas": 2
+    },
+    "2026-12-04": {
+      "local": 2
     }
   },
   "deferred": {
@@ -489,7 +500,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-03T18:50:02-06:00",
+  "last_post_at": "2026-12-04T07:10:27-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1049,6 +1060,19 @@
       "title": "Fort Worth could land headquarters for relocating energy company",
       "url": "https://fortworthreport.org/2026/12/01/fort-worth-could-land-headquarters-for-relocating-energy-company/"
     },
+    "30b9d774bbfb0064": {
+      "at": "2026-12-04T06:45:27-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454021989",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7203175982965540618",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Which Arlington ISD schools could close? Committee discuss closures as enrollment declines",
+      "url": "https://www.nbcdfw.com/news/local/arlington-isd-schools-close-committee-leaders-discuss-enrollment-declines/4114055/"
+    },
     "317532eba7095650": {
       "at": "2026-11-24T08:52:00-06:00",
       "category": "community",
@@ -1393,6 +1417,19 @@
       "source": "CBS News Texas",
       "title": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
       "url": "https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/"
+    },
+    "43e025b7b01b885e": {
+      "at": "2026-12-04T07:10:27-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454022193",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7757877971202886151",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "One person killed in Fort Worth crash, police say",
+      "url": "https://www.wfaa.com/article/news/local/one-person-killed-in-fort-worth-crash-police-say/287-01c0d47e-ad03-4748-81e4-65c59cc2c61a"
     },
     "4674400665feac13": {
       "at": "2026-11-19T21:16:00-06:00",
@@ -4819,6 +4856,11 @@
       "reason": "yesterday's forecast: CBS's Dec 2 article opens 'off to a cool and breezy start to Wednesday' and would have posted Thursday morning, the Fi",
       "title": "North Texas temperatures gradually climb ahead of severe weather threat"
     },
+    "abbcff0c3cc1f521": {
+      "at": "2026-12-04T12:26:45.629118+00:00",
+      "reason": "photo shows Natchitoches, Louisiana's Christmas festival of lights, not Fort Worth",
+      "title": "Ultimate guide to Fort Worth's best Christmas lights for 2026"
+    },
     "aca6a69e9b423ec9": {
       "at": "2026-11-21T15:50:03.621342+00:00",
       "reason": "a Bloomberg segment on the Anthropic IPO is not Fort Worth news; a video can only be a link post"
@@ -5267,7 +5309,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 267,
+  "total_posts": 269,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5323,11 +5365,6 @@
       "at": "2026-12-03T22:43:35.714521+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Harmattan AI announces new 100,000-square-foot manufacturing facility coming to Austin"
-    },
-    "92b0030207eed41b": {
-      "at": "2026-12-03T12:16:59.156597+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth Mayor Mattie Parker won't run for reelection"
     },
     "949ca417a38c56a6": {
       "at": "2026-12-04T00:13:00.578346+00:00",
@@ -5430,7 +5467,8 @@
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "commons-148694890",
     "lib-boerne-heb-02-jpg",
-    "lib-2026-05-26-texas-state-capitol-01-jpg"
+    "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri"
   ],
   "version": 1
 }
