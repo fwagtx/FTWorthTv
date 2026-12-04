@@ -411,8 +411,11 @@ _INTERVIEW_TITLE_RE = re.compile(r"^(?:[A-Z][\w.'’-]+\s+){1,2}[A-Z][\w.'’-]+
 # Dec 4, render 523: IGN's "Denis Villeneuve Prays Dunesday Will Be a 'Celebration of Cinema' After Dune: Part 3's Release Date Was
 # Crashed by Avengers: Doomsday" passed as a national moment on "avengers": a name, then what they pray, hope or wish for in their
 # own quoted words, is an interview's color, like their feelings about it (Nov 27, render 306). The quote opens a word ("Dune's"
-# is no quote), and a team's hope with no quote ("Cowboys hope Lamb will return") stays news
-_HOPE_QUOTE_RE = re.compile(r"^(?:[A-Z][\w.'’-]+\s+){1,2}[A-Z][\w.'’-]+\s+(?:[Pp]ray(?:s|ing)?|[Hh]op(?:es|ing)|[Ww]ish(?:es|ing)|"
+# is no quote), and a team's hope with no quote ("Cowboys hope Lamb will return") stays news. (Render 524: Deadline's
+# "‘Dunesday’: Denis Villeneuve Hopes ‘Dune: Part Three’ & ‘Avengers: Doomsday’ Releases ..." puts a quoted kicker and a colon
+# before the name)
+_HOPE_QUOTE_RE = re.compile(r"^(?:[‘'\"“][^‘’'\"“”]{1,40}[’'\"”]\s*:\s*)?"
+                            r"(?:[A-Z][\w.'’-]+\s+){1,2}[A-Z][\w.'’-]+\s+(?:[Pp]ray(?:s|ing)?|[Hh]op(?:es|ing)|[Ww]ish(?:es|ing)|"
                             r"[Ii]s [Hh]oping|[Ii]s [Pp]raying)\b.{0,80}?(?<![\w])[‘'\"“]\w")
 
 

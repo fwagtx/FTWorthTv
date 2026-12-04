@@ -3276,3 +3276,14 @@ def test_render_523_rules(settings, now):
     kept, dropped = filter_stories([ign, other], settings, State(settings.state_path), now)
     assert ign not in kept
     assert any(s is ign and "feature" in why for s, why in dropped)
+
+
+def test_render_524_rules():
+    """Dec 4, render 524: Deadline's version of the Villeneuve interview waited for a picture with a quoted kicker before the name,
+    which the render 523 rule missed."""
+    from ftworthtv.filters import national_feature
+    assert national_feature("‘Dunesday’: Denis Villeneuve Hopes ‘Dune: Part Three’ & ‘Avengers: Doomsday’ Releases “Will Be A "
+                            "Celebration Of Cinema”",
+                            "https://deadline.com/2026/12/dunesday-denis-villeneuve-dune-part-three-avengers-doomsday-releases-1237240958/")
+    for news in ("‘Sinners’: Box Office Hopes Rise for Holiday Run", "'Dunesday': Avengers: Doomsday and Dune: Part Three Open Same Day"):
+        assert not national_feature(news), news
