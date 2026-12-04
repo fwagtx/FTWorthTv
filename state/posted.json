@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 11
+    "2026-12-04": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -176,7 +176,7 @@
       "politics": 1,
       "sports": 3,
       "traffic": 1,
-      "weather": 1
+      "weather": 3
     }
   },
   "daily_by_kind": {
@@ -266,7 +266,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 9,
+      "rss": 11,
       "video": 2
     }
   },
@@ -349,8 +349,8 @@
       "texas": 2
     },
     "2026-12-04": {
-      "dfw": 1,
-      "local": 8,
+      "dfw": 2,
+      "local": 9,
       "texas": 2
     }
   },
@@ -520,14 +520,24 @@
       "reason": "daily cap for crime reached",
       "title": "20-year-old man fatally shot in Arlington business parking lot"
     },
+    "d875d4d05ca9d291": {
+      "at": "2026-12-04T19:55:23.269694+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Homicide on 4200 block of Bridgestone Dr."
+    },
     "dd0071790c44cb43": {
       "at": "2026-12-04T15:45:23.140542+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth ISD Board of Managers to consider $1.4 million in emergency repairs at elementary school"
+    },
+    "ec1090c051b6d943": {
+      "at": "2026-12-04T19:55:23.269672+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth police search for two men accused of stealing, cashing checks"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T11:20:27-06:00",
+  "last_post_at": "2026-12-04T14:38:42-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2379,6 +2389,19 @@
       "title": "Ten Horned Frogs Earn Big 12 Honors",
       "url": "https://gofrogs.com/news/2026/12/3/football-ten-horned-frogs-earn-big-12-honors"
     },
+    "8b1cd561552c0fbd": {
+      "at": "2026-12-04T13:48:42-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454639778",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1855345542567381732",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Severe weather threat forces changes to Christmas events across North Texas",
+      "url": "https://www.nbcdfw.com/news/local/severe-weather-threat-forces-changes-to-christmas-events-across-north-texas/4114173/"
+    },
     "8b4fd0691d844aec": {
       "at": "2026-11-20T10:14:00-06:00",
       "category": "culture",
@@ -2886,6 +2909,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Two killed, two critically injured in late-night two-vehicle crash in south Fort Worth",
       "url": "https://www.fox4news.com/news/two-killed-two-critically-injured-late-night-two-vehicle-crash-south-fort-worth"
+    },
+    "b405ace65dd7e7b3": {
+      "at": "2026-12-04T14:38:42-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454639848",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6412970340452222876",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion",
+      "url": "https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/"
     },
     "b437712d96d893e6": {
       "at": "2026-11-22T06:55:00-06:00",
@@ -4722,6 +4758,11 @@
       "at": "2026-11-20T15:19:26.662256+00:00",
       "reason": "another city's government (Austin mayor pro tem)"
     },
+    "705c2471ea5d271a": {
+      "at": "2026-12-04T19:55:23.268130+00:00",
+      "reason": "Variety: a UK/US film-producer network's alliance with a Manchester collective, not Fort Worth or regional news; it passed as local for the ",
+      "title": "Ex-Sony, Amazon Production Exec Glenn Gainor’s Producers365 Forges U.K. Alliance With Manchester’s House of Dogstar (EXCLUSIVE)"
+    },
     "70dc9b0f8b8849ee": {
       "at": "2026-11-24T16:46:53.487507+00:00",
       "reason": "CBS Texas's 'AT&T Stadium lights up kettle red' video page: the lighting ceremony posted last night at 5:55 pm, with a daytime aerial standi",
@@ -5523,7 +5564,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 278,
+  "total_posts": 280,
   "tried": {
     "0904e4eab480c25f": {
       "at": "2026-12-04T00:13:00.578337+00:00",
@@ -5564,6 +5605,11 @@
       "at": "2026-12-04T18:49:44.341051+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
+    },
+    "56ab000eef3b1280": {
+      "at": "2026-12-04T19:55:23.270773+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Dunesday’: Denis Villeneuve Hopes ‘Dune: Part Three’ & ‘Avengers: Doomsday’ Releases “Will Be A Celebration Of Cinema”"
     },
     "5c6e93ad5d9f1637": {
       "at": "2026-12-04T18:18:42.858287+00:00",
@@ -5688,7 +5734,8 @@
     "lib-boerne-heb-02-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
-    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri"
+    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
+    "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg"
   ],
   "version": 1
 }
