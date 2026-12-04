@@ -654,6 +654,13 @@ _SUBORDINATE_START_RE = re.compile(r"^(?:as|when|whenever|while|if|because|altho
                                    r"whether|even as|even though|now that|so that)\b", re.I)
 _FINITE_VERB_RE = re.compile(r"\b(?:may|might|will|would|could|can|should|must|is|are|was|were|has|have|had|does|do|did|remains?|"
                              r"seems?|appears?|becomes?)\b")
+# Dec 4, render 530: the Fort Worth Report's "Owners Patrick Lai and Erika Ramos said the 100-seat Arlington restaurant, located
+# at 200 E. Front St., Suite 150, has a library-inspired atmosphere and a new menu ..." was cut at ", located" to "... said the
+# 100-seat Arlington restaurant.", a clause with no verb. A phrase that a comma closes ahead of the clause's own verb (", has",
+# ", opens") interrupts the clause instead of trailing it
+_INTERRUPTER_CLOSE_RE = re.compile(r",\s+(?=(?:may|might|will|would|could|can|should|must|is|are|was|were|has|have|had|does|did|"
+                                   r"remains|seems|appears|becomes|became|opens|opened|offers|offered|serves|served|features|"
+                                   r"featured|includes|included|sits|sat|hosts|hosted|holds|held)\b)")
 
 
 _CONGRATS_RE = re.compile(r"^Congratulations to (?:the )?([A-Z][^,]{2,80}?),\s+(?:which|who)\s+(was|were|is|are|has|have|earned|won)\s+")
@@ -745,11 +752,23 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
     best = ""
     if _SUBORDINATE_START_RE.match(sentence):
         return ""                                   # "As North Texans hit the roads, ...": the main clause comes later
+    inside_until = -1
     for m in _TRAILING_PHRASE_RE.finditer(sentence):
+        if m.start() < inside_until:
+            continue                                # a phrase inside an interrupting one: its head has no verb either
         head = sentence[:m.start()].rstrip(" ,;:")
         if len(head) > limit:
             break
         rest = re.split(r"[;:]", sentence[m.end():], maxsplit=1)[0]
+        close = _INTERRUPTER_CLOSE_RE.search(rest)
+        if close:
+            # the phrase sits between the clause's subject and its verb: lift it out whole, or leave the sentence alone
+            lifted = f"{head} {sentence[m.end() + close.end():]}"
+            if (len(lifted) <= limit and len(head.split()) >= 3 and lifted.count('"') % 2 == 0
+                    and lifted.count("“") == lifted.count("”")):
+                return lifted
+            inside_until = m.end() + close.start()
+            continue
         if m.group(0).rstrip().endswith("ing") and _series_item(head, rest):
             continue                                # "to improving healthcare, expanding access, supporting families and ...": a list's item
         verb = _FINITE_VERB_RE.search(rest) if m.group(0).rstrip().endswith("ing") else None

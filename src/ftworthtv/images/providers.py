@@ -771,6 +771,22 @@ FORT_WORTH = (32.7555, -97.3308)   # downtown Fort Worth (config/sources.yaml's 
 HOME_RADIUS_KM = 120               # Dallas, Denton, McKinney, Weatherford, Granbury, Cleburne, Waxahachie; not Waco or Tyler
 
 
+# Dec 4, render 530: NBC 5's "Behind the scenes of Dallas' Lone Star NYE fireworks at Reunion Tower" drew Commons' "The Dallas
+# Convention Center seen from Reunion Tower, May 2024.jpg" as its picture of Reunion Tower: a file that names the subject only as
+# the place the picture was taken from ("seen from", "view from", "from atop") shows what the subject looks out on
+_VANTAGE_BEFORE_RE = re.compile(r"(?:\b(?:seen|viewed|photographed|taken|shot|looking(?: (?:north|south|east|west|northeast|northwest|"
+                                r"southeast|southwest|down|out|over))?|views?|vistas?|panoramas?|sunset|sunrise) from|"
+                                r"\bfrom (?:atop|inside|the top of|the roof of|the deck of|the observation deck of))"
+                                r"(?: the)?(?: (?:top|roof|deck|observation deck) of)?(?: the)? $")
+
+
+def vantage_only(plain: str, subject: str) -> bool:
+    """The file names `subject` only as where it was taken from: "The Dallas Convention Center seen from Reunion Tower".
+    `plain` is the lowercased file name and title with punctuation as spaces."""
+    hits = [m.start() for m in re.finditer(r"(?<![a-z0-9])" + re.escape(subject) + r"(?![a-z0-9])", plain)]
+    return bool(hits) and all(_VANTAGE_BEFORE_RE.search(plain[max(0, h - 60):h]) for h in hits)
+
+
 def km_between(a: tuple[float, float], b: tuple[float, float]) -> float:
     """Great-circle distance between two (latitude, longitude) points, in kilometres."""
     import math
@@ -851,6 +867,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):
                 continue                                      # the subject, whole and in order, in the file name or its title ("hippo|hippopotamus")
+            if require and any(all(vantage_only(plain, alt) for alt in w.split("|") if f" {alt} " in plain) for w in require):
+                continue                                      # "... seen from Reunion Tower": the view from the subject, not the subject
             if taken_after:                                   # an event wants a picture from the event, not from years ago
                 taken = iso_date(cand.taken)
                 if not taken or taken < taken_after:

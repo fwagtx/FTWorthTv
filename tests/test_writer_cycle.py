@@ -3381,3 +3381,38 @@ def test_render_529_rules(settings):
               published=sep - timedelta(hours=1), extra={"national": True})
     kept, dropped = filter_stories([a, b], settings, State(settings.state_path), sep)
     assert {s.id for s in kept} == {"e5", "e6"}, dropped
+
+
+def test_render_530_rules(settings, monkeypatch):
+    """Dec 4, render 530: the Fort Worth Report's Game Theory sentence was cut at ", located" to "Owners Patrick Lai and Erika Ramos
+    said the 100-seat Arlington restaurant." (a clause with no verb), and NBC 5's Lone Star NYE fireworks story drew Commons'
+    "The Dallas Convention Center seen from Reunion Tower, May 2024.jpg" as its picture of Reunion Tower."""
+    from ftworthtv.images import providers
+    from ftworthtv.writer import trim_trailing_phrase
+    s = ("Owners Patrick Lai and Erika Ramos said the 100-seat Arlington restaurant, located at 200 E. Front St., Suite 150, has a "
+         "library-inspired atmosphere and a new menu that differs from the Fort Worth establishment the married couple founded in 2019.")
+    assert trim_trailing_phrase(s, 220) == ("Owners Patrick Lai and Erika Ramos said the 100-seat Arlington restaurant has a "
+                                            "library-inspired atmosphere and a new menu that differs from the Fort Worth establishment "
+                                            "the married couple founded in 2019.")
+    longer = s[:-1] + " after years of hosting game nights for friends, neighbors and strangers in a small rented room downtown."
+    assert not trim_trailing_phrase(longer, 220).endswith("Arlington restaurant.")     # too long lifted out: never the verbless head
+    trailing = ("The Near Southside bakery opened its doors to customers for the first time on Saturday morning after two years of "
+                "work, tucked inside the same building as a century-old print shop that served generations of Fort Worth families.")
+    assert trim_trailing_phrase(trailing, 220) == ("The Near Southside bakery opened its doors to customers for the first time on "
+                                                   "Saturday morning after two years of work.")     # a phrase that trails is still cut
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc",
+                                        provider="wikimedia", title=name,
+                                        source_url=f"https://commons.wikimedia.org/wiki/File:{name.replace(' ', '_')}.jpg")
+    view = cand(1, "The Dallas Convention Center seen from Reunion Tower, May 2024")
+    tower = cand(2, "Reunion Tower at night")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[view, tower]]))
+    assert providers.find_photo([("Reunion Tower", (), ("reunion tower",))], settings, fallback=False) is tower
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[view]]))
+    assert providers.find_photo([("Reunion Tower", (), ("reunion tower",))], settings, fallback=False) is None
+    plain = lambda t: " " + t.lower() + " "
+    assert providers.vantage_only(plain("dallas skyline from atop reunion tower jpg"), "reunion tower")
+    assert providers.vantage_only(plain("view from reunion tower at dusk"), "reunion tower")
+    for keep in ("reunion tower seen from the trinity river", "fireworks over reunion tower new year 2020", "reunion tower at night"):
+        assert not providers.vantage_only(plain(keep), "reunion tower"), keep
