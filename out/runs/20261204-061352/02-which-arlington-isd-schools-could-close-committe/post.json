@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T12:38:52.649191+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-061352/02-which-arlington-isd-schools-could-close-committe/post.jpg",
+    "credit": "Photo: U.S. Army photo by Derika Upshaw via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Back_to_school-_Start_of_school_year_brings_new_goals,_new_friends_(9258831).jpg",
+    "photo_id": "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-061352/02-which-arlington-isd-schools-could-close-committe/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Which Arlington ISD schools could close? Committee discuss closures as enrollment declines",
+    "caption": "The future of about 13 Arlington ISD campuses is uncertain. According to the district's contracted demographer, falling birth rates, more families choosing charter schools and an aging population are contributing to the decline.\n\nBy 2030, the district projects only about 62% of its available elementary school seats will be filled.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/arlington-isd-schools-close-committee-leaders-discuss-enrollment-declines/4114055/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "30b9d774bbfb0064",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Which Arlington ISD schools could close? Committee discuss closures as enrollment declines",
+    "summary": "The future of about 13 Arlington ISD campuses is uncertain. See which schools could close and when recommendations may come. The future of about 13 Arlington Independent School District campuses is uncertain as a special committee weighs potential school closures in response to declining enrollment. According to the district's contracted demographer, falling birth rates, more families choosing charter schools and an aging population are contributing to the decline. By 2030, the district projects only about 62% of its available elementary school seats will be filled. Now, the district's Long-Range Facilities Planning Committee is examining which schools should remain open and which could close, a process that hits close to home for some of the people making the recommendations. \"We've got educators on here, we've got stakeholders, we've got parents, we got a little bit of everything on…",
+    "url": "https://www.nbcdfw.com/news/local/arlington-isd-schools-close-committee-leaders-discuss-enrollment-declines/4114055/",
+    "published": "2026-12-03T19:32:42-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2021/08/Arlington-ISD-Sign.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 1.035
+  }
+}

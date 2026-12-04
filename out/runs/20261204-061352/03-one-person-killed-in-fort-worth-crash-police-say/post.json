@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-04T13:03:52.649191+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-061352/03-one-person-killed-in-fort-worth-crash-police-say/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261204-061352/03-one-person-killed-in-fort-worth-crash-police-say/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "One person killed in Fort Worth crash, police say",
+    "caption": "One person was killed in a Fort Worth crash late Thursday night, police say. Officers responded to an accident in the 800 block of Oak Grove Road just after 11 p.m. where officers found one person ejected from the vehicle.\n\nAccording to police on scene, the driver of the vehicle lost control and crashed. This was a single vehicle accident, and the driver of the vehicle was ejected.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/one-person-killed-in-fort-worth-crash-police-say/287-01c0d47e-ad03-4748-81e4-65c59cc2c61a\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "43e025b7b01b885e",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "One person killed in Fort Worth crash, police say",
+    "summary": "According to police on scene, the driver of the vehicle lost control and crashed. FORT WORTH, Texas — One person was killed in a Fort Worth crash late Thursday night, police say. Officers responded to an accident in the 800 block of Oak Grove Road just after 11 p.m. where officers found one person ejected from the vehicle. According to police on scene, the driver of the vehicle lost control and crashed. This was a single vehicle accident, and the driver of the vehicle was ejected. The victim was pronounced dead on scene.",
+    "url": "https://www.wfaa.com/article/news/local/one-person-killed-in-fort-worth-crash-police-say/287-01c0d47e-ad03-4748-81e4-65c59cc2c61a",
+    "published": "2026-12-04T10:14:28+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/a14cab95-5e97-40ea-a352-803837b5d66c/20261204T100712/a14cab95-5e97-40ea-a352-803837b5d66c_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9138
+  }
+}
