@@ -2646,3 +2646,85 @@ def test_render_491_rules(settings, now):
     assert "youtuber" not in found and "og" not in found
     assert "Stockyards" in entities("Influencer arrested after Stockyards stunt", "") and \
         "Influencer" not in entities("Influencer arrested after Stockyards stunt", "")
+
+
+def test_render_507_rules(settings, now, tmp_path, monkeypatch):
+    """Dec 4, render 507: the beat search "Christmas lights downtown" found "Natchitoches Christmas Lights of 2021 01.jpg" (the
+    Cane River riverbank in Natchitoches, Louisiana) for CultureMap's "Ultimate guide to Fort Worth's best Christmas lights for
+    2026". The file name names only the town; the file's Commons categories and camera location say where it is."""
+    import ftworthtv.images as images
+    from ftworthtv.images import providers
+    from ftworthtv.images.library import avoid_words_for
+    from ftworthtv.images.providers import FORT_WORTH, _candidates_from_pages, find_photo, foreign_place_photo, km_between
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+
+    def page(pid, title, cats, lat=None, lon=None):
+        meta = {"LicenseShortName": {"value": "CC BY-SA 4.0"}, "Artist": {"value": "Wikilester 3"}, "Categories": {"value": cats}}
+        if lat is not None:
+            meta.update({"GPSLatitude": {"value": str(lat)}, "GPSLongitude": {"value": str(lon)}})
+        return {"pageid": pid, "title": f"File:{title}.jpg",
+                "imageinfo": [{"url": f"https://upload.wikimedia.org/{pid}.jpg", "width": 4000, "height": 3000, "extmetadata": meta,
+                               "descriptionurl": "https://commons.wikimedia.org/wiki/File:" + title.replace(" ", "_") + ".jpg"}]}
+    natchitoches, marshall, sundance, nowhere = _candidates_from_pages({"query": {"pages": [
+        page(1, "Natchitoches Christmas Lights of 2021 01", "Brick sidewalks in Louisiana|Cane River Lake at Natchitoches|"
+             "Christmas 2021 in Natchitoches, Louisiana|LED Christmas lighting", 31.759578, -93.086121),
+        page(2, "Wonderland of Lights 2019 03", "Christmas in Texas|Harrison County Courthouse (Texas)", 32.5449, -94.3674),
+        page(3, "Christmas lights in downtown Fort Worth", "Christmas in Fort Worth, Texas|Sundance Square", 32.7537, -97.3327),
+        page(4, "Christmas lights on a porch", "Christmas lights"),
+    ]}})
+    assert "louisiana" in natchitoches.places.lower() and natchitoches.where == (31.759578, -93.086121)
+    assert nowhere.where is None and not nowhere.places.count("|")
+    assert km_between(FORT_WORTH, natchitoches.where) > 400 and km_between(FORT_WORTH, sundance.where) < 1
+    title = "Ultimate guide to Fort Worth's best Christmas lights for 2026"
+    text = (f"{title} All is bright around Fort Worth. Christmas lights are switching on across the city and in surrounding "
+            "communities, perking up districts, streets, and neighborhoods with holiday sparkle this festive season.")
+    # the file's name alone does not say where it is: that is how it got through
+    assert not foreign_place_photo("natchitoches christmas lights of 2021 01.jpg " + natchitoches.title, text)
+
+    def search(*cands, story=text, home=FORT_WORTH):
+        monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([list(cands)]))
+        return find_photo(["commons:Christmas lights downtown"], settings, avoid_words=avoid_words_for(story), fallback=False,
+                          story_text=story, headline=title, stand_in=True, home=home)
+    assert search(natchitoches) is None                         # its categories set it in Louisiana
+    assert search(marshall) is None                             # Texas, but 290 km east: the camera's location says so
+    assert search(natchitoches, marshall, nowhere, sundance) is nowhere      # a file that says nothing of where is not refused
+    assert search(natchitoches, marshall, sundance) is sundance
+    # a Texas story's stand-in may be anywhere in Texas, but a category naming another state is still not Texas
+    assert search(marshall, story="Texas towns light up for Christmas", home=None) is marshall
+    assert search(natchitoches, story="Texas towns light up for Christmas", home=None) is None
+    assert search(natchitoches, story="Natchitoches, Louisiana lights its riverbank", home=None) is natchitoches
+    # a named subject is the same wherever its picture was taken: a player's college categories, mistletoe filed under
+    # Ukraine and a building's camera location are not where the story is (only a stand-in's are)
+    prescott = providers.PhotoCandidate(id="commons-9", url="u", credit="Photo: A via Wikimedia Commons (CC BY-SA 4.0)",
+                                        license="wikimedia-cc", provider="wikimedia", title="Dak Prescott 2023",
+                                        source_url="https://commons.wikimedia.org/wiki/File:Dak_Prescott_2023.jpg",
+                                        places="Mississippi State Bulldogs football players|Dak Prescott", where=(39.9, -75.2))
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[prescott]]))
+    assert find_photo(["Dak Prescott"], settings, fallback=False, story_text="Cowboys QB Dak Prescott throws for 300 yards",
+                      headline="Dak Prescott throws for 300 yards") is prescott
+    mistletoe = providers.PhotoCandidate(id="commons-10", url="u", credit="Photo: B via Wikimedia Commons (CC BY-SA 4.0)",
+                                         license="wikimedia-cc", provider="wikimedia", title="Viscum album 2026 G1",
+                                         source_url="https://commons.wikimedia.org/wiki/File:Viscum_album_2026_G1.jpg",
+                                         places="Viscum album in Ukraine|Ukraine photographs taken on 2026-01-11")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[mistletoe]]))
+    story = "Why we kiss under the mistletoe: a Fort Worth botanist explains"
+    assert find_photo(["mistletoe"], settings, avoid_words=avoid_words_for(story), fallback=False, story_text=story) is mistletoe
+    assert find_photo(["mistletoe"], settings, avoid_words=avoid_words_for(story), fallback=False, story_text=story,
+                      stand_in=True, home=FORT_WORTH) is None
+
+    # the beat search of a local story is a stand-in told where home is; a Texas story's is a stand-in with no home
+    homes = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: homes.append((k.get("stand_in"), k.get("home"))) or None)
+    settings.offline = False
+    for scope in ("local", "texas"):
+        story = Story(id=f"lights-{scope}", source="CultureMap Fort Worth", source_kind="rss", title=title,
+                      summary=text[len(title) + 1:], url="https://fortworth.culturemap.com/news/entertainment/best-christmas-lights-fort-worth/",
+                      published=now, category="events", extra={"scope": scope})
+        copy = PostCopy(category="events", headline=title, caption="All is bright around Fort Worth.",
+                        image_query="Christmas lights downtown")
+        images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / f"{scope}.json"),
+                          tmp_path / scope)
+        assert homes, scope
+        assert homes[0] == (True, FORT_WORTH if scope == "local" else None), (scope, homes)
+        homes.clear()

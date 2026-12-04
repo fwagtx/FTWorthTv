@@ -38,6 +38,8 @@ class PhotoCandidate:
     title: str = ""     # the file's own title (what the uploader called it); descriptions are never trusted for the subject
     taken: str = ""     # when the picture was taken, if the file says (Commons DateTimeOriginal), "YYYY-MM-DD..."
     download_hook: str | None = None   # Unsplash: URL to ping when the photo is used
+    places: str = ""    # the file's Commons categories ("Christmas 2021 in Natchitoches, Louisiana|..."): where the file is set
+    where: tuple[float, float] | None = None   # where the camera stood (Commons GPSLatitude/GPSLongitude), when the file says
 
     @property
     def family(self) -> str:
@@ -121,8 +123,22 @@ def _candidates_from_pages(payload: dict) -> list[PhotoCandidate]:
             alt=strip_html((meta.get("ImageDescription", {}) or {}).get("value", ""))[:200],
             title=re.sub(r"\.(jpe?g|png|webp|tiff?)$", "", str(page.get("title", "")).replace("File:", "")).replace("_", " ")[:200],
             taken=iso_date(strip_html((meta.get("DateTimeOriginal", {}) or {}).get("value", ""))),
+            places=strip_html((meta.get("Categories", {}) or {}).get("value", ""))[:2000],
+            where=_camera_location(meta),
         ))
     return out
+
+
+def _camera_location(meta: dict) -> tuple[float, float] | None:
+    """The camera's latitude and longitude from a Commons file's metadata, or None when the file does not say."""
+    try:
+        lat = float(strip_html(str((meta.get("GPSLatitude", {}) or {}).get("value", ""))).strip())
+        lon = float(strip_html(str((meta.get("GPSLongitude", {}) or {}).get("value", ""))).strip())
+    except (TypeError, ValueError):
+        return None
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (lat, lon) == (0.0, 0.0):
+        return None
+    return lat, lon
 
 
 _ISO_DATE_RE = re.compile(r"\b((?:19|20)\d{2})[-:/.](\d{1,2})[-:/.](\d{1,2})\b")
@@ -727,13 +743,43 @@ def foreign_place_photo(titled: str, story_text: str) -> bool:
     return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))
 
 
+# Dec 4, render 507: the beat search "Christmas lights downtown" found "Natchitoches Christmas Lights of 2021 01.jpg" (the
+# Cane River riverbank in Natchitoches, Louisiana, 410 km away) for CultureMap's guide to Fort Worth's Christmas lights. The
+# file name names only the town; the file's own Commons record says where it is: "Christmas 2021 in Natchitoches, Louisiana"
+# among its categories, and a camera location at 31.76 N, 93.09 W.
+FORT_WORTH = (32.7555, -97.3308)   # downtown Fort Worth (config/sources.yaml's forecast point)
+HOME_RADIUS_KM = 120               # Dallas, Denton, McKinney, Weatherford, Granbury, Cleburne, Waxahachie; not Waco or Tyler
+
+
+def km_between(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Great-circle distance between two (latitude, longitude) points, in kilometres."""
+    import math
+    lat1, lon1, lat2, lon2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 6371.0 * 2 * math.asin(min(1.0, math.sqrt(h)))
+
+
+def placed_elsewhere(cand: "PhotoCandidate", story_text: str, home: tuple[float, float] | None = None,
+                     radius_km: float = HOME_RADIUS_KM) -> bool:
+    """A picture standing in for the story (a beat search) whose own Commons record sets it somewhere the story is not: a
+    category naming a country, another US state or a world city the story never names, or (for a local story, `home` given)
+    a camera more than `radius_km` from home. Only stand-ins are asked: a named subject (a person, a team, a building, a
+    plant) is the same wherever its picture was taken, and Commons files nature and objects by country."""
+    if cand.places and story_text and foreign_place_photo(cand.places, story_text):
+        return True
+    return bool(home and cand.where and km_between(home, cand.where) > radius_km)
+
+
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
-               story_text: str = "", headline: str = "") -> PhotoCandidate | None:
+               story_text: str = "", headline: str = "", stand_in: bool = False,
+               home: tuple[float, float] | None = None) -> PhotoCandidate | None:
     """Pexels first (best quality, simplest license), Wikimedia Commons as the fallback.
 
     Tries the given query/queries in order, then generic city queries, and skips photos used earlier in this run or recently
     posted. `avoid_words` are place names the photo must not be labelled with (a "Texas skyline" hit that is really Houston).
+    `stand_in` marks a beat search (a picture standing in for the story, not of its subject): its file must not be set
+    somewhere the story is not, and for a local story (`home` given) must have been taken near home when it says where.
     """
     city = settings.brand.get("city", "Fort Worth")
     base = [query] if isinstance(query, str) else list(query or [])
@@ -779,6 +825,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 blob = " ".join([name, cand.alt or "", cand.credit or "", cand.url or ""]).lower()
                 if any(w in blob for w in avoid_words):
                     continue
+            if stand_in and placed_elsewhere(cand, story_text, home):
+                continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):
                 continue                                      # the subject, whole and in order, in the file name or its title ("hippo|hippopotamus")
             if taken_after:                                   # an event wants a picture from the event, not from years ago

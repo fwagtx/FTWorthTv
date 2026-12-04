@@ -14,7 +14,7 @@ from ..state import State
 from ..textutil import fmt_time, to_local
 from .card import render_card, render_plain, render_quote_card, render_tweet_card
 from .fetch import download_image
-from .providers import find_photo
+from .providers import FORT_WORTH, find_photo
 
 log = logging.getLogger(__name__)
 
@@ -411,9 +411,13 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 if (copy.category or story.category) == "sports":
                     bar = max(bar, sports_photo_bar(lab, "sports", stamp_all))   # a school in a sports story is its team
                 place_check = place_words(lab, stamp_all, avoid)
+                # Dec 4, render 507: a local story's stand-in picture is taken here when the file says where it was taken
+                # (Natchitoches, Louisiana's riverbank lights were drafted for CultureMap's guide to Fort Worth's lights)
+                stand_in = lab.startswith("beat:")
+                home = FORT_WORTH if stand_in and str(story.extra.get("scope", "local")) == "local" else None
                 cand = find_photo([query], settings, state, exclude=exclude_photos, avoid_words=place_check, fallback=skyline_ok,
                                   story_text=f"{story.title} {story.summary or ''} {story_sport(story.source, story.url)}",
-                                  taken_after=bar, headline=story.title or "")
+                                  taken_after=bar, headline=story.title or "", stand_in=stand_in, home=home)
                 if not cand:
                     continue
                 background = _download(cand.url, workdir / "photo")
