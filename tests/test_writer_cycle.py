@@ -4145,3 +4145,24 @@ def test_render_560_rules(settings, monkeypatch, tmp_path):
     precinct = cand(4, "Dallas Police Department Northeast Patrol Division")
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[precinct]]))
     assert providers.find_photo([("Dallas", (), ("dallas",))], settings, fallback=False) is precinct   # one-word names: unchanged
+
+
+def test_render_562_rules():
+    """Dec 5, render 562: FOX 4's "LIVE Dallas weather: Tornado watch issued for parts of North Texas as severe storms develop"
+    went on the card whole: the live blog's marker in front and a lowercase "weather" let the section label through."""
+    from ftworthtv.writer import strip_section_label
+    assert strip_section_label("LIVE Dallas weather: Tornado watch issued for parts of North Texas as severe storms develop") == \
+        "Tornado watch issued for parts of North Texas as severe storms develop"
+    assert strip_section_label("Dallas weather: Tornado watch issued for parts of North Texas as severe storms develop") == \
+        "Tornado watch issued for parts of North Texas as severe storms develop"
+    assert strip_section_label("LIVE UPDATES: Tornado warning issued for northern Tarrant County") == \
+        "Tornado warning issued for northern Tarrant County"
+    assert strip_section_label("LIVE: Fort Worth Christmas parade rolls through downtown") == \
+        "Fort Worth Christmas parade rolls through downtown"
+    assert strip_section_label("DFW traffic: I-35W closed in both directions near Alliance") == "I-35W closed in both directions near Alliance"
+    for kept in ("Live music returns to Sundance Square this weekend", "Fort Worth forecast: cold, high near 45",
+                 "LIVE: Cowboys win",                                                          # too short to stand alone
+                 "Weather service confirms EF-1 tornado touched down in Haltom City"):
+        assert strip_section_label(kept) == kept, kept
+    assert strip_section_label("Dallas Weather: First freeze warning of the season takes effect tonight across parts of North Texas") == \
+        "First freeze warning of the season takes effect tonight across parts of North Texas"          # Nov 24, render 187

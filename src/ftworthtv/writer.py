@@ -1588,9 +1588,15 @@ def clean_headline_tags(headline: str) -> str:
 
 # an outlet's section label is not part of the headline: FOX 4's "Dallas Weather: First freeze warning of the season takes
 # effect tonight across parts of North Texas" went on a Fort Worth card with "Dallas Weather:" in front (Nov 24)
-_SECTION_LABEL_RE = re.compile(r"^(?:(?:Dallas|DFW|Dallas-Fort Worth|North Texas|Fort Worth|Texas|FOX 4|NBC 5|NBC DFW|WFAA|CBS Texas|"
-                               r"CBS News Texas|KERA|KXAN|KHOU|KVUE|KENS)\s+)?(?:Weather|Traffic|First Alert|Weather Alert|Weather Live|"
-                               r"Weather Update)\s*(?:Live|Update|Alert)?\s*:\s+(?=[A-Z0-9\"“‘'])")
+# Dec 5, render 562: FOX 4's "LIVE Dallas weather: Tornado watch issued for parts of North Texas as severe storms develop" went
+# on the card whole: the live blog's marker in front and a lowercase "weather" let the label through. A live blog's marker
+# ("LIVE:", "LIVE UPDATES:") is the outlet's page furniture too; "Live music returns ..." is a headline.
+_LIVE_MARKER = r"(?:LIVE(?: UPDATES| BLOG| COVERAGE)?|Live (?:updates|blog|coverage))"
+_SECTION_LABEL_RE = re.compile(r"^(?:" + _LIVE_MARKER + r"\s*[:|–-]?\s+)?"
+                               r"(?:(?:Dallas|DFW|Dallas-Fort Worth|North Texas|Fort Worth|Texas|FOX 4|NBC 5|NBC DFW|WFAA|CBS Texas|"
+                               r"CBS News Texas|KERA|KXAN|KHOU|KVUE|KENS)\s+)?(?:[Ww]eather|[Tt]raffic|First Alert|Weather Alert|Weather Live|"
+                               r"Weather Update)\s*(?:[Ll]ive|[Uu]pdates?|[Aa]lert)?\s*:\s+(?=[A-Z0-9\"“‘'])")
+_LIVE_LABEL_RE = re.compile(r"^" + _LIVE_MARKER + r"\s*[:|–-]\s+(?=[A-Z0-9\"“‘'])")
 
 
 # a team's own site writes for its fans: Nov 25, TCU Athletics' "Preview: Fort Myers Tip-Off" named neither TCU nor the sport
@@ -1610,7 +1616,7 @@ def team_headline(headline: str, story: Story) -> str:
 
 
 def strip_section_label(headline: str) -> str:
-    out = _SECTION_LABEL_RE.sub("", headline or "")
+    out = _LIVE_LABEL_RE.sub("", _SECTION_LABEL_RE.sub("", headline or ""))
     return out if len(out.split()) >= 4 else headline
 
 
