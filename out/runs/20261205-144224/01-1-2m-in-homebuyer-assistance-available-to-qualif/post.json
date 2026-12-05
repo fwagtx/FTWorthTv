@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-144224/01-1-2m-in-homebuyer-assistance-available-to-qualif/post.jpg",
+    "credit": "Photo: Patrick Banis | Fort Worth Report Documenters (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-144224/01-1-2m-in-homebuyer-assistance-available-to-qualif/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth",
+    "caption": "The funds were mentioned at the latest Community Development Council meeting. In the last four years, 144 clients have benefited.\n\nThe city has $1.2 million in funding assistance available for first-time homebuyers that they’re looking to allocate in the next year. The money partially comes from the U.S. Department of Housing and Urban Development.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ca7305b8464feffd",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth",
+    "summary": "The funds were mentioned at the latest Community Development Council meeting. In the last four years, 144 clients have benefited. The city has $1.2 million in funding assistance available for first-time homebuyers that they’re looking to allocate in the next year. The money partially comes from the U.S. Department of Housing and Urban Development. The Homebuyer Assistance Program allows Fort Worthians to receive up to $25,000 in payment and interest-free assistance to cover down payment and closing costs. The money, which is forgivable, requires participants to live in the home as their primary residence for at least five years. Some other key requirements for the program include: City staff member Veronica Elizondo informed the Community Development Council last month of the current available funds. Additional program requirements can be found on the city’s website and via the…",
+    "url": "https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/",
+    "published": "2026-12-05T20:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Untitddddled-1-300x225.jpg",
+    "image_credit": "Photo: Patrick Banis | Fort Worth Report Documenters",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Neighborhood Services Department program materials are distributed during the Community Development Council meeting on Nov. 11, 2026. (Patrick Banis | Fort Worth Report Documenters)",
+      "page_credit": "Patrick Banis | Fort Worth Report Documenters"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.0545
+  }
+}
