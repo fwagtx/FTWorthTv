@@ -5231,6 +5231,10 @@
       "at": "2026-11-21T17:16:18.352283+00:00",
       "reason": "a third station video of the day (WFAA weather) is a link post; the feed stays original posts first, two station videos a day"
     },
+    "8ea75e92b5cf6f5b": {
+      "at": "2026-12-05T17:19:54.606359+00:00",
+      "reason": "The Hollywood Reporter's weekend box-office roundup ('Violent Night 2', 'Spider-Man: Brand New Day') is not Fort Worth or regional news; it "
+    },
     "8f7b8f04f43b2b8a": {
       "at": "2026-11-30T13:19:58.159046+00:00",
       "reason": "a 'search ongoing' video of the Arlington shooting posted Nov 28, with nothing new (now an ONGOING_RE rule)",
@@ -5286,6 +5290,10 @@
     "96b1b1546b7d83d3": {
       "at": "2026-11-24T12:45:17.421653+00:00",
       "reason": "CBS Texas freeze conditions: held by the pipeline (the frost photo did not show the story) and a repeat of the 6:47 freeze warning post"
+    },
+    "9711cbc25b023841": {
+      "at": "2026-12-05T17:19:54.606338+00:00",
+      "reason": "AP's 'Georgia and Texas bring the curtain down on 35 years of SEC championship games' is a second preview of tonight's SEC title game (KXAN'"
     },
     "97fdf3135cfeec3b": {
       "at": "2026-11-27T15:16:45.728888+00:00",
@@ -5972,7 +5980,7 @@
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-05T14:44:08.069837+00:00",
+      "at": "2026-12-05T17:19:54.608333+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -5987,7 +5995,7 @@
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-05T14:44:08.069847+00:00",
+      "at": "2026-12-05T17:19:54.608343+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -6042,7 +6050,7 @@
       "title": "Former Theatre Arlington director Penny Patrick dies at 77"
     },
     "c5c8f5f88180dbe8": {
-      "at": "2026-12-05T14:44:08.069844+00:00",
+      "at": "2026-12-05T17:19:54.608339+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     }
