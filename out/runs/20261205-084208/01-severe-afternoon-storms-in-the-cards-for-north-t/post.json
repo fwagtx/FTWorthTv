@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-084208/01-severe-afternoon-storms-in-the-cards-for-north-t/post.jpg",
+    "credit": "Photo: Rollingskyphoto via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Supercell_with_bell-bottom_updraft.jpg",
+    "photo_id": "lib-supercell-with-bell-bottom-updraft-jpg",
+    "subject": "beat:storm"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-084208/01-severe-afternoon-storms-in-the-cards-for-north-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Severe afternoon storms in the cards for North Texas",
+    "caption": "A warm front will push northward, and as it does, more warm, moist, and humid air builds, providing more fuel for the severe storms to form. Saturday is a First Alert Weather Day due to an elevated risk of severe weather.\n\nParts of North Texas are under a Level 2 and Level 3 risk for severe weather. ALL forms of severe weather will be possible, including tornadoes, damaging winds, and large hail.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-severe-storms-forecast-12-5-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ac4636c84b1bbaf1",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Severe afternoon storms in the cards for North Texas",
+    "summary": "A warm front will push northward, and as it does, more warm, moist, and humid air builds, providing more fuel for the severe storms to form. Saturday is a First Alert Weather Day due to an elevated risk of severe weather. Parts of North Texas are under a Level 2 and Level 3 risk for severe weather. ALL forms of severe weather will be possible, including tornadoes, damaging winds, and large hail. Early in the day, we'll see isolated showers and non-severe thunderstorms. As we move throughout the afternoon, especially after 12 p.m., our severe weather threat will continue to increase. A warm front will push northward, and as it does, more warm, moist air builds in, providing more fuel for severe storms to form. The best chance for discrete supercells capable of producing tornadoes will be from mid-afternoon onward, with the best chances occurring from DFW up to Northeast Texas. While…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-severe-storms-forecast-12-5-2026/",
+    "published": "2026-12-05T14:22:43+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/05/4dbb7501-db55-4d74-88b1-b030c969c825/thumbnail/1024x576/53978dfdeeb52c6c9df9e9d2e8d232bf/fawd.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.5373
+  }
+}

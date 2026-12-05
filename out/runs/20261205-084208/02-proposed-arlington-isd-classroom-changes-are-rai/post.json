@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-05T15:07:08.039526+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-084208/02-proposed-arlington-isd-classroom-changes-are-rai/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dell_City_ISD_school_bus.jpg",
+    "photo_id": "lib-dell-city-isd-school-bus-jpg",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-084208/02-proposed-arlington-isd-classroom-changes-are-rai/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Proposed Arlington ISD classroom changes are raising concerns for students and teachers",
+    "caption": "Teachers are overworked as it is right now, the executive director of the United Educators Association said, as Arlington ISD revisits its innovation plan. Steven Poole, the association’s executive director, says some of the latest potential changes could add to teachers’ workloads.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/education/schools/proposed-arlington-isd-classroom-changes-are-raising-concerns-for-students-and-teachers/287-98a49991-fdae-4305-b147-cc9a35ea0ae7\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "4ce395fbd7e97561",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Proposed Arlington ISD classroom changes are raising concerns for students and teachers",
+    "summary": "Before the district's Instructional Decision-Making Committee makes a final plan, parents and teachers can weigh in. . . ARLINGTON, Texas — Teachers are overworked as it is right now, the executive director of the United Educators Association said, as Arlington ISD revisits its innovation plan. Steven Poole, the association’s executive director, says some of the latest potential changes could add to teachers’ workloads. According to a public posting by the district, one suggestion is to look at ways to increase class sizes for pre-K through fourth grade and provide notice to parents when their child’s class exceeds a 22-to-1 student-teacher ratio. Poole says those grade levels are foundational. “Larger class sizes just make it more difficult for the teacher and the students to learn. That’s why you see a lot of response to these proposed Arlington plans from parents,” Poole said. On…",
+    "url": "https://www.wfaa.com/article/news/education/schools/proposed-arlington-isd-classroom-changes-are-raising-concerns-for-students-and-teachers/287-98a49991-fdae-4305-b147-cc9a35ea0ae7",
+    "published": "2026-12-04T04:48:50+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/c18643b5-54bc-477f-b83c-1fbf8f62e4a7/20261204T024526/c18643b5-54bc-477f-b83c-1fbf8f62e4a7_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0179
+  }
+}
