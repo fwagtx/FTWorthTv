@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 6
+    "2026-12-05": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -182,9 +182,10 @@
       "weather": 3
     },
     "2026-12-05": {
+      "community": 1,
       "crime": 2,
       "sports": 3,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -279,7 +280,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 3,
+      "rss": 5,
       "video": 2
     }
   },
@@ -367,7 +368,8 @@
       "texas": 3
     },
     "2026-12-05": {
-      "local": 5,
+      "dfw": 1,
+      "local": 6,
       "texas": 1
     }
   },
@@ -634,7 +636,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T08:56:00-06:00",
+  "last_post_at": "2026-12-05T09:46:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1641,6 +1643,19 @@
       "source": "The Texas Tribune",
       "title": "Railroad Commission investigating Dallas gas utility over alleged safety violations",
       "url": "https://feeds.texastribune.org/link/16799/17540997/texas-railroad-commission-investigates-atmos-energy"
+    },
+    "4ce395fbd7e97561": {
+      "at": "2026-12-05T09:46:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455455351",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5438052468184141688",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Proposed Arlington ISD classroom changes are raising concerns for students and teachers",
+      "url": "https://www.wfaa.com/article/news/education/schools/proposed-arlington-isd-classroom-changes-are-raising-concerns-for-students-and-teachers/287-98a49991-fdae-4305-b147-cc9a35ea0ae7"
     },
     "4e6bc3b21b195952": {
       "at": "2026-12-02T11:19:00-06:00",
@@ -3019,6 +3034,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Bedford police arrest suspected intoxicated driver after chase ends in crash into local business",
       "url": "https://www.fox4news.com/news/bedford-police-arrest-suspected-intoxicated-driver-after-chase-ends-crash-local-business"
+    },
+    "ac4636c84b1bbaf1": {
+      "at": "2026-12-05T09:21:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455455318",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-394765552460280692",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Severe afternoon storms in the cards for North Texas",
+      "url": "https://www.cbsnews.com/texas/news/north-texas-severe-storms-forecast-12-5-2026/"
     },
     "aed8d0a4aa2a3f16": {
       "at": "2026-11-24T06:22:00-06:00",
@@ -5862,7 +5890,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 291,
+  "total_posts": 293,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-05T14:21:44.128940+00:00",
@@ -5895,7 +5923,7 @@
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-05T12:17:36.165245+00:00",
+      "at": "2026-12-05T14:44:08.069837+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -5915,7 +5943,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-05T12:17:36.165243+00:00",
+      "at": "2026-12-05T14:44:08.069847+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -5949,6 +5977,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "East Fort Worth open space could become a housing development. Residents are pushing back"
     },
+    "93af23f5f48cb7e7": {
+      "at": "2026-12-05T14:44:08.069849+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
+    },
     "97f8277223171cf5": {
       "at": "2026-12-04T23:20:10.030389+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5975,7 +6008,7 @@
       "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes"
     },
     "c5c8f5f88180dbe8": {
-      "at": "2026-12-05T12:17:36.165237+00:00",
+      "at": "2026-12-05T14:44:08.069844+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
@@ -6040,7 +6073,9 @@
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "lib-umbrella-california-st-rain-unsplash-jpg"
+    "lib-umbrella-california-st-rain-unsplash-jpg",
+    "lib-supercell-with-bell-bottom-updraft-jpg",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
