@@ -419,6 +419,11 @@
       "reason": "daily cap for sports reached",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
+    "1b51630397989418": {
+      "at": "2026-12-05T20:46:50.091417+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police investigating stabbing death of 65-year-old woman"
+    },
     "287adca9a7544cec": {
       "at": "2026-12-04T03:42:44.225726+00:00",
       "reason": "daily cap for sports reached",
@@ -5994,11 +5999,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
-    "5c6e93ad5d9f1637": {
-      "at": "2026-12-04T20:44:16.059718+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "USC coach Lincoln Riley still stumping for College Football Playoff spot"
-    },
     "7d5f18980b11adca": {
       "at": "2026-12-05T13:44:03.731033+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -6039,8 +6039,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
+    "ca7305b8464feffd": {
+      "at": "2026-12-05T20:46:50.089845+00:00",
+      "reason": "retry: the caption opened on the dek 'The funds were mentioned at the latest Community Development Council meeting.' and only its third sent",
+      "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
+    },
     "f15d333ecbec0676": {
-      "at": "2026-12-05T18:13:43.686051+00:00",
+      "at": "2026-12-05T20:46:50.092513+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     }
