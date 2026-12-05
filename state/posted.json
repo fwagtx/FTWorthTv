@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 17
+    "2026-12-04": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -175,7 +175,7 @@
       "crime": 2,
       "events": 1,
       "food": 1,
-      "politics": 2,
+      "politics": 3,
       "sports": 4,
       "traffic": 1,
       "weather": 3
@@ -268,7 +268,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -353,7 +353,7 @@
     "2026-12-04": {
       "dfw": 2,
       "local": 13,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -589,7 +589,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T19:55:00-06:00",
+  "last_post_at": "2026-12-04T20:27:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3284,6 +3284,19 @@
       "title": "Applications for Texas' school voucher program open Dec. 8 for 2027 school year",
       "url": "https://www.nbcdfw.com/news/local/applications-for-texas-school-voucher-program-open-dec-8-for-2027-school-year/4114175/"
     },
+    "c4880c60c03da0b2": {
+      "at": "2026-12-04T20:27:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454977521",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2083017908662387725",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Democrat who won Texas House District 93 ruled ineligible to serve over past felony conviction",
+      "url": "https://www.fox4news.com/news/texas-house-district-93-winner-ruled-ineligible-serve-over-past-felony-conviction"
+    },
     "c48c5f07be7096ff": {
       "at": "2026-12-03T11:21:00-06:00",
       "category": "community",
@@ -5691,7 +5704,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 284,
+  "total_posts": 285,
   "tried": {
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
@@ -5724,7 +5737,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-04T23:47:32.979188+00:00",
+      "at": "2026-12-05T02:15:14.192345+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -5842,7 +5855,8 @@
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
-    "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg"
+    "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
+    "lib-2026-05-26-texas-state-capitol-09-jpg"
   ],
   "version": 1
 }
