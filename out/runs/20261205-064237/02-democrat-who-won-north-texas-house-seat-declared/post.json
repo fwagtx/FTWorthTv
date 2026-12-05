@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-05T13:07:37.740034+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-064237/02-democrat-who-won-north-texas-house-seat-declared/post.jpg",
+    "credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17557238/texas-house-district-93-ericka-lomick-felony-ineligible-secretary-of-state",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-064237/02-democrat-who-won-north-texas-house-seat-declared/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Democrat who won North Texas House seat declared ineligible by secretary of state",
+    "caption": "Ericka Lomick suspended her campaign weeks before the election but stayed on the ballot and won. The secretary of state said a past fraud conviction barred her from taking office.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17557238/texas-house-district-93-ericka-lomick-felony-ineligible-secretary-of-state\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bfc80889b3c5a097",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Democrat who won North Texas House seat declared ineligible by secretary of state",
+    "summary": "Ericka Lomick suspended her campaign weeks before the election but stayed on the ballot and won. The secretary of state said a past fraud conviction barred her from taking office.",
+    "url": "https://feeds.texastribune.org/link/16799/17557238/texas-house-district-93-ericka-lomick-felony-ineligible-secretary-of-state",
+    "published": "2026-12-05T01:30:32+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Greenlee-Mystic-Senate-Portraits-30.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "dfw",
+      "page_caption": "Democrat Ericka Lomick in the legislative library during new member orientation at the Capitol in Austin on Dec. 1, 2026. Kaylee Greenlee for The Texas Tribune",
+      "page_credit": "Kaylee Greenlee for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.2768
+  }
+}
