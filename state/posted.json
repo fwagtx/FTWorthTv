@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 5
+    "2026-12-05": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -182,7 +182,7 @@
       "weather": 3
     },
     "2026-12-05": {
-      "crime": 1,
+      "crime": 2,
       "sports": 3,
       "weather": 1
     }
@@ -279,7 +279,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 2,
+      "rss": 3,
       "video": 2
     }
   },
@@ -367,7 +367,7 @@
       "texas": 3
     },
     "2026-12-05": {
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -634,7 +634,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T08:31:00-06:00",
+  "last_post_at": "2026-12-05T08:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3649,6 +3649,19 @@
       "title": "Arlington pastor found guilty in real estate fraud case",
       "url": "https://www.nbcdfw.com/news/local/north-texas-pastor-found-guilty-in-real-estate-fraud-case/4109007/"
     },
+    "d875d4d05ca9d291": {
+      "at": "2026-12-05T08:56:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455405028",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3373016488124105112",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Police Department",
+      "title": "Homicide on 4200 block of Bridgestone Dr.",
+      "url": "https://police.fortworthtexas.gov/news-articles/2026/Homicide_on_4200_block_Bridgestone_Dr"
+    },
     "d88cc3a38ae8c5a8": {
       "at": "2026-11-28T15:49:00-06:00",
       "category": "sports",
@@ -5834,7 +5847,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 290,
+  "total_posts": 291,
   "tried": {
     "066532c05f05824e": {
       "at": "2026-12-05T12:52:13.507475+00:00",
@@ -5907,7 +5920,7 @@
       "title": "ESPN Shakes Up C-Suite as Super Bowl Looms"
     },
     "7d5f18980b11adca": {
-      "at": "2026-12-05T03:13:41.615104+00:00",
+      "at": "2026-12-05T13:44:03.731033+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Preview: vs. No. 5 Texas"
     },
