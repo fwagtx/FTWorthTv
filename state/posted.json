@@ -624,6 +624,16 @@
       "reason": "daily cap for politics reached",
       "title": "Texas Secretary of State disqualifies Tarrant County House winner who halted bid over felonies"
     },
+    "f343b5112c07c8ae": {
+      "at": "2026-12-05T21:14:49.340920+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Teens charged in Arlington parking lot robbery, police say"
+    },
+    "f3f9e13556e49fad": {
+      "at": "2026-12-05T21:14:49.340896+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info"
+    },
     "fb893ee64003a2f6": {
       "at": "2026-12-04T20:16:39.903120+00:00",
       "reason": "daily cap for weather reached",
@@ -5968,6 +5978,11 @@
       "at": "2026-12-05T12:17:36.165215+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Judge finds Dallas County man actually innocent after new DNA testing"
+    },
+    "1343ab4b720091c7": {
+      "at": "2026-12-05T21:14:49.341817+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth Zoning Commission backs Camp Bowie code plan changes limiting future uses"
     },
     "173d8b25b6eeb5ba": {
       "at": "2026-12-05T12:17:36.165233+00:00",
