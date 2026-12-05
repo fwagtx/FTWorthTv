@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 10
+    "2026-12-05": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -184,7 +184,7 @@
     "2026-12-05": {
       "community": 1,
       "crime": 2,
-      "sports": 5,
+      "sports": 6,
       "weather": 2
     }
   },
@@ -280,7 +280,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -368,7 +368,7 @@
       "texas": 3
     },
     "2026-12-05": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 6,
       "texas": 3
     }
@@ -641,7 +641,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T10:36:00-06:00",
+  "last_post_at": "2026-12-05T11:01:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1200,6 +1200,19 @@
       "source": "Fort Worth Report",
       "title": "Barnes & Noble returns to central Fort Worth, opening in West 7th District",
       "url": "https://fortworthreport.org/2026/11/18/barnes-noble-returns-to-central-fort-worth-opening-in-west-7th-district/"
+    },
+    "2f12e0d3c0ce3e3f": {
+      "at": "2026-12-05T11:01:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455568499",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2901356463342764935",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals",
+      "url": "https://www.wfaa.com/article/syndication/associatedpress/wembanyama-scores-40-to-lead-the-spurs-to-a-129-122-win-over-the-mavericks-in-nba-cup-quarterfinals/616-bbc61dd2-cb5b-407f-a90b-3ae3f29b8529"
     },
     "2fad5bd0b0d9a4b7": {
       "at": "2026-12-01T18:21:00-06:00",
@@ -5931,10 +5944,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 295,
+  "total_posts": 296,
   "tried": {
     "01e92e238b24f22b": {
-      "at": "2026-12-05T14:21:44.128940+00:00",
+      "at": "2026-12-05T16:49:47.557086+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC’s longest-stay dogs are finding their happily ever after"
     },
@@ -5972,11 +5985,6 @@
       "at": "2026-12-05T03:43:07.668962+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
-    },
-    "49e672f72630155d": {
-      "at": "2026-12-04T16:23:31.224537+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
       "at": "2026-12-05T14:44:08.069847+00:00",
@@ -6033,20 +6041,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Former Theatre Arlington director Penny Patrick dies at 77"
     },
-    "c5402beb2e0b541d": {
-      "at": "2026-12-04T16:43:29.627698+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes"
-    },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-05T14:44:08.069844+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
-    },
-    "d7fceface40e5583": {
-      "at": "2026-12-04T16:23:31.224541+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "A Holiday Concert With a Dementia Care Mission"
     }
   },
   "used_photos": [
