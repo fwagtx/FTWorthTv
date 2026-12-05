@@ -3520,3 +3520,29 @@ def test_render_536_rules(settings, monkeypatch):
     for name in ("Pumpkin patch at the Fort Worth Botanic Garden", "Cotton Patch Cafe in Burleson", "A patch of bluebonnets near Ennis",
                  "Fort Worth police badge pinning ceremony", "911 dispatch center in Fort Worth", "Oil patch near Midland"):
         assert not providers.emblem_file(name), name
+
+
+ARLINGTON_SENTENCING = ("The driver responsible for a fatal crash in Arlington in 2024 was sentenced to eight years in prison this "
+                        "week. ARLINGTON, Texas - The driver responsible for a fatal crash in Arlington in 2024 was sentenced to "
+                        "eight years in prison this week. This week, 23-year-old Kenneth Polk was found guilty of intoxication "
+                        "manslaughter with a deadly weapon and failure to report for his role in a 2024 fatal crash in Arlington. "
+                        "Police say Polk was intoxicated when he ran a red light and hit 43-year-old motorcycle driver Julie "
+                        "Maldonado. She later died at the hospital. Polk was sentenced to eight years in prison.")
+
+
+def test_render_541_rules():
+    """Dec 5, render 541: FOX 4's "Arlington man sentenced for 2024 crash that killed motorcycle driver" was captioned "... was
+    sentenced to eight years in prison this week. This week, 23-year-old Kenneth Polk was found guilty ...": the dek and the
+    lede said "this week" one after the other, so the second sentence drops its opener."""
+    from ftworthtv.writer import _drop_repeated_time_opener
+    got = _sentences(ARLINGTON_SENTENCING, title="Arlington man sentenced for 2024 crash that killed motorcycle driver")
+    assert got[0].endswith("sentenced to eight years in prison this week.")
+    assert got[1].startswith("23-year-old Kenneth Polk was found guilty of intoxication manslaughter")
+    assert not any(s.startswith("This week,") for s in got)
+    assert _drop_repeated_time_opener("The council met on Tuesday.", "On Tuesday, the council also approved the budget.") \
+        == "The council also approved the budget."
+    for prev, s in (("Police said the crash happened Tuesday.", "On Wednesday, the driver was charged with manslaughter."),
+                    ("Storms are expected this week.", "This week's rain will be heaviest in Fort Worth."),
+                    ("Crews worked through the night.", "Today, the road reopened to traffic."),
+                    ("The vote was this week.", "This weekend, the council will hold a town hall.")):
+        assert _drop_repeated_time_opener(prev, s) == s, s

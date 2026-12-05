@@ -1005,7 +1005,29 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         opener = _bare_surname_opener(out[0], title, out)
         if opener:
             out[0] = opener[1] + out[0][len(opener[0]):]
+    for i in range(1, len(out)):
+        out[i] = _drop_repeated_time_opener(out[i - 1], out[i])
     return out
+
+
+# Dec 5, render 541: FOX 4's dek "The driver responsible for a fatal crash in Arlington in 2024 was sentenced to eight years
+# in prison this week." ran into the lede "This week, 23-year-old Kenneth Polk was found guilty ...": a sentence that opens on
+# the time the sentence before it closed on says it twice ("this week. This week,"), so the second one drops it
+_TIME_OPENER_RE = re.compile(r"((?:on\s+)?(?:this (?:week|morning|afternoon|evening|month|year)|today|tonight|yesterday|"
+                             r"last (?:week|night|month)|monday|tuesday|wednesday|thursday|friday|saturday|sunday)),\s+(?=\S)", re.I)
+
+
+def _drop_repeated_time_opener(prev: str, s: str) -> str:
+    """"This week, 23-year-old Kenneth Polk ..." after "... was sentenced to eight years in prison this week." loses its
+    "This week,"; an opener that names another time ("On Wednesday," after "... Tuesday.") stays."""
+    m = _TIME_OPENER_RE.match(s or "")
+    if not m:
+        return s
+    when = re.sub(r"^on\s+", "", m.group(1).lower())
+    if not re.search(rf"\b{re.escape(when)}[.!]?[\"”’)]*$", (prev or "").strip().lower()):
+        return s
+    rest = s[m.end():]
+    return rest[:1].upper() + rest[1:]
 
 
 # after a sentence-opening surname, what marks it as a person: "Bibb, the Dallas Wings' CEO", "Mullins, 32,", "Parker said"
