@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-05T15:02:09.214108+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-081209/03-the-american-dream-story-of-sam-mahrouq/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/The-American-Dream-Story-of-Sam-Mahrouq",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-081209/03-the-american-dream-story-of-sam-mahrouq/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "The American Dream Story of Sam Mahrouq",
+    "caption": "Sam Mahrouq came to the U.S. from Jordan at 18 and built a successful business career in Arlington, starting with buying and selling cars while attending UTA. Today, through his businesses, investments and community involvement, he continues to give back to the city that helped him achieve his American Dream.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/The-American-Dream-Story-of-Sam-Mahrouq\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "60e33527576a379b",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "The American Dream Story of Sam Mahrouq",
+    "summary": "Sam Mahrouq came to the U.S. from Jordan at 18 and built a successful business career in Arlington, starting with buying and selling cars while attending UTA. Today, through his businesses, investments and community involvement, he continues to give back to the city that helped him achieve his American Dream.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/The-American-Dream-Story-of-Sam-Mahrouq",
+    "published": "2026-12-04T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/sam-mahrouq.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/sam-mahrouq.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 1,
+    "score": 0.0636
+  }
+}
