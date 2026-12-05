@@ -414,11 +414,6 @@
       "reason": "daily cap for politics reached",
       "title": "Texas secretary of state can rule on Fort Worth-area House candidate’s eligibility"
     },
-    "185c5f387cc8f978": {
-      "at": "2026-12-03T16:17:09.987039+00:00",
-      "reason": "daily cap for community reached",
-      "title": "DFW National Cemetery reaches Christmas wreath donation goal"
-    },
     "1af1b762a8722373": {
       "at": "2026-12-03T23:13:05.967769+00:00",
       "reason": "daily cap for sports reached",
@@ -433,6 +428,11 @@
       "at": "2026-12-04T04:43:24.319503+00:00",
       "reason": "daily cap for sports reached",
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
+    },
+    "2f12e0d3c0ce3e3f": {
+      "at": "2026-12-05T16:22:29.737135+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals"
     },
     "30b9d774bbfb0064": {
       "at": "2026-12-04T02:12:39.908379+00:00",
@@ -508,6 +508,11 @@
       "at": "2026-12-04T03:42:44.225724+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
+    },
+    "9711cbc25b023841": {
+      "at": "2026-12-05T16:22:29.737134+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Georgia and Texas bring the curtain down on 35 years of SEC championship games"
     },
     "97576bb2dab64baa": {
       "at": "2026-12-04T00:44:30.228070+00:00",
@@ -5914,6 +5919,11 @@
     "fd6bc56f0612b01b": {
       "at": "2026-11-22T17:44:51.352099+00:00",
       "reason": "the photo was another man (Mark Wilson at a hall of fame induction) on a death notice for Tom Jackson; a Denver story, not Fort Worth news ("
+    },
+    "ffb980c6dd9a6d36": {
+      "at": "2026-12-05T16:22:29.735949+00:00",
+      "reason": "the same game already posted: AP's recap of Texas Tech's 34-33 Big 12 title game loss to Utah (with its CFP outlook) after ESPN's 'McGuire t",
+      "title": "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits"
     },
     "forecast-2026-11-26": {
       "at": "2026-11-26T13:17:57.558710+00:00",
