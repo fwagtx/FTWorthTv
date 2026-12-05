@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 3
+    "2026-12-05": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -183,7 +183,8 @@
     },
     "2026-12-05": {
       "crime": 1,
-      "sports": 2
+      "sports": 3,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -277,7 +278,8 @@
       "video": 2
     },
     "2026-12-05": {
-      "rss": 1,
+      "nws_forecast": 1,
+      "rss": 2,
       "video": 2
     }
   },
@@ -365,7 +367,8 @@
       "texas": 3
     },
     "2026-12-05": {
-      "local": 3
+      "local": 4,
+      "texas": 1
     }
   },
   "deferred": {
@@ -631,7 +634,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T07:16:00-06:00",
+  "last_post_at": "2026-12-05T08:31:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1715,6 +1718,19 @@
       "source": "City of Arlington",
       "title": "TCC Makes TIME's Best Community Colleges in America 2027 List",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/TCC-Makes-TIMEs-Best-Community-Colleges-in-America-2027-List"
+    },
+    "52bde5f78e9464d6": {
+      "at": "2026-12-05T08:31:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455383196",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6209807570749310321",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia",
+      "url": "https://www.kxan.com/sports-general/horns-report/no-3-texas-seeks-first-sec-title-elusive-win-over-no-1-georgia/"
     },
     "53f327809e6ab025": {
       "at": "2026-11-21T19:35:00-06:00",
@@ -4292,6 +4308,19 @@
       "title": "Fort Worth forecast for Thursday, December 3",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-05": {
+      "at": "2026-12-05T07:41:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "455382631",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8255552311698372282",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Saturday, December 5",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -5546,6 +5575,11 @@
       "reason": "the officer's arrest already went out Nov 29 at 12:24 pm (now a same_charged_person rule); photo: the downtown skyline for a crime story (no",
       "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
     },
+    "ceb2b33902ce1afb": {
+      "at": "2026-12-05T13:18:40.878501+00:00",
+      "reason": "photo does not fit: a man freed from jail is something that happened, and empty jail cells at a former San Diego police headquarters stand i",
+      "title": "Dallas man freed over 30 years after crime new DNA evidence says he did not commit"
+    },
     "cf227c7f4f2ef4b7": {
       "at": "2026-11-20T20:15:20.921311+00:00",
       "reason": "a nonprofit's hire announcement, not news"
@@ -5800,7 +5834,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 288,
+  "total_posts": 290,
   "tried": {
     "066532c05f05824e": {
       "at": "2026-12-05T12:52:13.507475+00:00",
@@ -5977,7 +6011,8 @@
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "lib-umbrella-california-st-rain-unsplash-jpg"
   ],
   "version": 1
 }
