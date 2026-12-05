@@ -3485,3 +3485,38 @@ def test_render_532_rules():
                            ("Police: driver shot at officers during chase", "The driver shot at officers before crashing, police said."),
                            ("Man shot during argument in east Fort Worth", "He was shot once and taken to a hospital, police said.")):
         assert infer_category(Story(id="c", source="FOX 4", source_kind="rss", url="https://x/c", title=title, summary=summary)) == "crime", title
+
+
+def test_render_536_rules(settings, monkeypatch):
+    """Dec 4, render 536: WFAA's "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor" searched "Pearl
+    Harbor" and drew Commons' "Pearl Harbor Survivors Association Patch" (an embroidered emblem) for a sailor killed in the attack:
+    a place named only in an "N years after ..." clause is history, not the story, and a patch or badge is not a photograph."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import history_only, plan_subject
+    title = "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor"
+    plan = plan_subject(title, "Kenneth Lee Lynch was killed Dec. 7, 1941, in the attack on Pearl Harbor.", "other")
+    assert "Pearl Harbor" not in plan.search_names and plan.primary != "Pearl Harbor"
+    assert history_only("Pearl Harbor", title)
+    assert history_only("Pearl Harbor", "Navy sailor Kenneth Lynch finally to be buried in Texas, 85 years after Pearl Harbor attack")
+    assert not history_only("Pearl Harbor", "Survivors gather at Pearl Harbor 85 years after the attack")       # the story is there
+    assert not history_only("JFK", "63 years since JFK assassination in Dallas")                             # the history is the story
+    assert not history_only("Fort Worth Stockyards", "Months after fire, Fort Worth Stockyards building reopens")
+    assert "Fort Worth Stockyards" in plan_subject("Fort Worth Stockyards reopen two years after fire", "", "other").entities
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc",
+                                        provider="wikimedia", title=name,
+                                        source_url=f"https://commons.wikimedia.org/wiki/File:{name.replace(' ', '_')}.jpg")
+    patch = cand(1, "Pearl Harbor Survivors Association Patch")
+    memorial = cand(2, "USS Arizona Memorial at Pearl Harbor")
+    assert providers.not_a_photo(patch) and not providers.not_a_photo(memorial)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[patch, memorial]]))
+    assert providers.find_photo([("Pearl Harbor", (), ("pearl harbor",))], settings, fallback=False) is memorial
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[patch]]))
+    assert providers.find_photo([("Pearl Harbor", (), ("pearl harbor",))], settings, fallback=False) is None
+    for name in ("Fort Worth Police Department shoulder patch", "Shoulder sleeve insignia of the 36th Infantry Division",
+                 "Coat of arms of Texas", "Emblem of the United States Navy", "Texas Rangers badge"):
+        assert providers.emblem_file(name), name
+    for name in ("Pumpkin patch at the Fort Worth Botanic Garden", "Cotton Patch Cafe in Burleson", "A patch of bluebonnets near Ennis",
+                 "Fort Worth police badge pinning ceremony", "911 dispatch center in Fort Worth", "Oil patch near Midland"):
+        assert not providers.emblem_file(name), name

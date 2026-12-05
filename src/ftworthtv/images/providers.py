@@ -348,6 +348,26 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
 _OPINION_TITLE_RE = re.compile(r"[!?]|\byou better\b|\byour\b.{0,40}\b(?:watch out|beware)\b", re.I)
 
 
+# Dec 4, render 536: "Pearl Harbor" found "Pearl Harbor Survivors Association Patch.jpg", an embroidered emblem, for WFAA's story
+# of a sailor killed in the attack coming home to North Texas: a patch, badge, insignia or coat of arms is an organisation's mark,
+# not a picture of the place, the people or anything that happened. A pumpkin, cotton or oil patch is a field, and "a patch of"
+# bluebonnets is a field too; a badge-pinning ceremony is an event.
+_EMBLEM_RE = re.compile(r"\b(?:emblems?|insignias?|coats? of arms|lapel pins?|challenge coins?|badges?(?!\s+(?:pinning|ceremony))|"
+                        r"(?:([a-z]+)\s+)?patch(?:es)?(?!\s+of\b))\b", re.I)
+_FIELD_PATCH_WORDS = frozenset({"pumpkin", "cotton", "oil", "berry", "strawberry", "blueberry", "blackberry", "raspberry", "melon",
+                                "watermelon", "cabbage", "garden", "vegetable", "veggie", "flower", "sunflower", "bluebonnet",
+                                "wildflower", "corn", "potato", "squash", "pepper", "tomato", "pea", "bean", "ice", "snow", "grass",
+                                "dirt", "briar", "bramble", "weed", "clover", "cactus", "sun", "bald", "pecan", "peach"})
+
+
+def emblem_file(title: str) -> bool:
+    """A file whose name says it is a patch, badge, insignia or coat of arms."""
+    for m in _EMBLEM_RE.finditer(title or ""):
+        if m.group(1) is None or m.group(1).lower() not in _FIELD_PATCH_WORDS:
+            return True
+    return False
+
+
 def not_a_photo(cand: "PhotoCandidate") -> bool:
     """A screenshot, a wallpaper or a schedule graphic is not a photograph of anything: Nov 21, "Mavericks" found an OS X
     Mavericks Launchpad screenshot, and "Dallas Cowboys" a 2010 schedule wallpaper stamped "photo property of the NFL"."""
@@ -358,6 +378,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
         return True                                           # a caricaturist's work, whatever its file is called
     if re.search(r"\bumbra lab\b", cand.credit or "", re.I):
         return True                                           # a radar satellite company's scenes are not photographs
+    if emblem_file(f"{name} {cand.title or ''}"):
+        return True                                           # an organisation's patch or badge (render 536)
     return bool(_NOT_A_PHOTO_RE.search(blob)) or "property of" in blob.lower() or bool(_OPINION_TITLE_RE.search(title))
 
 

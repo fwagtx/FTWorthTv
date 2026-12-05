@@ -1098,6 +1098,26 @@ _VISIT_RE = re.compile(r"\b(?:visit|visits|visiting|travel to|travels to|head to
                        r"([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})")
 _VENUE_NAME_RE = re.compile(r"\b(?:arena|stadium|field|center|centre|park|coliseum|hall|speedway|ballpark|dome|gardens?|club|"
                             r"bowl|course|pavilion|amphitheater|amphitheatre|theater|theatre)\b", re.I)
+# Dec 4, render 536: "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor" searched "Pearl Harbor" and
+# drew the Pearl Harbor Survivors Association's embroidered patch: a place named only after "years after" is where something
+# happened long ago, not this story's subject (a homecoming in North Texas), so it is no picture
+_HISTORY_CLAUSE_RE = re.compile(r"\b(?:years?|decades?|centur(?:y|ies)|generations?)\s+(?:after|since|following)\b([^,:;—–]*)", re.I)
+
+
+_COUNT_WORDS = frozenset("""a an the one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty
+    sixty seventy eighty ninety hundred dozen few several many some nearly almost about over more than just only""".split())
+
+
+def history_only(entity: str, title: str) -> bool:
+    """True when the headline names `entity` only inside an "N years after ..." clause: history, not the story. A headline
+    that opens with the clause ("63 years since JFK assassination in Dallas") is about that history, so it keeps it."""
+    low, name = (title or "").lower(), (entity or "").lower()
+    m = _HISTORY_CLAUSE_RE.search(low)
+    if not m or not name or name not in m.group(1) or name in low[:m.start()] or name in low[m.end():]:
+        return False
+    return any(w not in _COUNT_WORDS for w in re.findall(r"[a-z]+", low[:m.start()]))
+
+
 _OPPONENT_RE = re.compile(r"\b(?:ahead of|before|against|vs\.?|versus|facing|to face|at)\s+(?:the\s+)?(?:No\.\s*\d+\s+)?"
                           r"([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})")
 
@@ -1109,6 +1129,13 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
     fields = [e for e in plan.entities if agency_field(e)]
     if fields:                                         # "Juvenile Justice": a department's field finds strangers, never the story
         plan.entities = [e for e in plan.entities if e not in fields]
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "beat"
+    history = [e for e in plan.entities if not _is_place(e) and history_only(e, title)]
+    if history:                                        # "85 years after attack on Pearl Harbor": then, not now (render 536)
+        plan.entities = [e for e in plan.entities if e not in history]
+        if plan.primary in history:
+            plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "beat"
     from .library import drop_stadiums_off_the_field, off_the_field_title, venue_or_team
