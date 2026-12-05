@@ -1424,16 +1424,29 @@ def set_in_other_metro(title: str, summary: str = "") -> bool:
 # a tornado, a wildfire or a hurricane there is still everyone's.
 _BIG_DISASTER_WORDS = ("flood", "tornado", "wildfire", "hurricane", "explosion", "evacuat", "derail", "outage", "amber alert")
 
+# Dec 5, render 542: CBS News Texas's "Human smuggling leader gets life in prison after Texas border crash killed 3, injured 3
+# others" (a 2024 rollover in Del Rio, a Western District of Texas case) passed as statewide crime on "human smuggling" and was
+# drafted as a text card: the border is a region of its own, and a case set there is the border's news, however the state
+# follows smuggling. Border towns that are also surnames (Zapata, Reynosa, Matamoros, Juárez) count only after "in" or "near";
+# "Del Rio" only as a place
+_BORDER_PLACE_RE = re.compile(
+    r"\b(?:texas border|(?:texas|u\.?s\.?)[- ]mexico border|border (?:city|cities|town|towns|county|counties|community|"
+    r"communities|crossings?|bridge|checkpoint|sector)|ports? of entry|eagle pass|rio grande city|piedras negras|"
+    r"ciudad acu[ñn]a|nuevo laredo|ciudad ju[áa]rez|brackettville|"
+    r"(?:in|near|outside|from|to) (?:del rio|zapata|reynosa|matamoros|ju[áa]rez)|del rio(?:,? (?:texas|tx)| sector| police))\b")
+
 
 def set_in_other_region(title: str, summary: str = "") -> bool:
-    """The headline, or the summary's first sentence, sets the story in another region of Texas ('a West Texas crash') and
-    never in ours, and it is not a disaster the whole state follows."""
+    """The headline, or the summary's first sentence, sets the story in another region of Texas ('a West Texas crash', 'a
+    Texas border crash') and never in ours, and it is not a disaster the whole state follows."""
     lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
     text = f"{title or ''} {lead}".lower()
     if any(w in text for w in _OUR_TITLE_PLACES) or "north central texas" in text:
         return False
     if any(w in text for w in _BIG_DISASTER_WORDS):
         return False
+    if _BORDER_PLACE_RE.search(text):
+        return True
     return any(re.search(r"\b" + re.escape(r) + r"\b", text) for r in OTHER_REGIONS if r != "the valley")
 
 
@@ -2526,6 +2539,49 @@ def same_seat_news(title: str, summary: str, posted_title: str) -> bool:
     if not (_CONTEST_RE.search(title or "") and _CONTEST_RE.search(posted_title or "")):
         return False
     return not _DECISION_RE.search(title or "")
+
+
+# Dec 5, render 542: the Texas Tribune's "Democrat who won North Texas House seat declared ineligible by secretary of state"
+# was drafted the morning after FOX 4's "Democrat who won Texas House District 93 ruled ineligible to serve over past felony
+# conviction" went out. A decision on a numbered seat is news once: a second outlet's report of the same decision is that news
+# again, and the seat can be in the link alone ("North Texas House seat" in the headline, texas-house-district-93 in the link).
+# A different decision on the seat (the ruling overturned, a winner sworn in, a special election called) is new news.
+_SEAT_OUTCOMES = {
+    "ineligible": re.compile(r"\b(?:ineligible|disqualif\w*|not eligible|barred from (?:taking office|serving|office|the ballot)|"
+                             r"removed from (?:the )?ballot|kicked off (?:the )?ballot)\b"),
+    "certified": re.compile(r"\b(?:certif(?:y|ies|ied|ication)|declared (?:the )?winner)\b"),
+    "sworn in": re.compile(r"\b(?:sworn|swears|swearing)[- ]in\b|\btakes? (?:the )?oath\b"),
+    "concedes": re.compile(r"\bconced(?:e|es|ed|ing)\b"),
+    "overturned": re.compile(r"\b(?:overturn\w*|revers\w*|reinstat\w*|blocks? the ruling|appeal\w*)\b"),
+    "upheld": re.compile(r"\b(?:upholds?|upheld|affirm\w*)\b"),
+    "special election": re.compile(r"\bspecial election\b"),
+    "vacant": re.compile(r"\b(?:vacant|vacancy|left empty|stays? empty)\b"),
+}
+
+
+def _slug_text(url: str) -> str:
+    """The words of a link's last path part: '.../texas-house-district-93-ericka-lomick-felony-ineligible' ->
+    'texas house district 93 ericka lomick felony ineligible'."""
+    path = re.sub(r"[?#].*$", "", url or "").rstrip("/")
+    return re.sub(r"[-_]+", " ", path.rsplit("/", 1)[-1]) if "/" in path else ""
+
+
+def _seat_outcomes(text: str) -> set[str]:
+    low = (text or "").lower()
+    return {name for name, rx in _SEAT_OUTCOMES.items() if rx.search(low)}
+
+
+def same_seat_decision(title: str, summary: str, posted_title: str, url: str = "", posted_url: str = "") -> bool:
+    """A post reported a decision on a numbered seat (a winner ruled ineligible, certified, sworn in): a story about the same
+    seat (its number in the headline, the lead or the link) reporting that decision and no other is that news again."""
+    lead = " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=2)[:2])
+    headline = f"{title or ''} {_slug_text(url)}"
+    posted = f"{posted_title or ''} {_slug_text(posted_url)}"
+    a, b = _seat_keys(f"{headline} {lead}"), _seat_keys(posted)
+    if not any(x[1] == y[1] and (x[0] == y[0] or "seat" in (x[0], y[0])) for x in a for y in b):
+        return False
+    done, now_said = _seat_outcomes(posted), _seat_outcomes(headline)     # what each headline (and link) reports
+    return bool(done) and bool(now_said) and now_said <= done
 
 
 # Dec 3, render 484: WFAA's "Most expensive NBA arena? New proposed Mavericks home ranks among priciest in the league" came

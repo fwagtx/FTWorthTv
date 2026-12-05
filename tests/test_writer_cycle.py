@@ -3546,3 +3546,60 @@ def test_render_541_rules():
                     ("Crews worked through the night.", "Today, the road reopened to traffic."),
                     ("The vote was this week.", "This weekend, the council will hold a town hall.")):
         assert _drop_repeated_time_opener(prev, s) == s, s
+
+
+SMUGGLING_LEAD = ("Two accomplices received 25- and 30-year prison terms. A New York man known as \"Ginger\" has been sentenced to "
+                  "life in federal prison for leading a human smuggling enterprise that left three migrants dead in a 2024 crash in "
+                  "the Texas border city of Del Rio , prosecutors said. Carlos Alberto Gonzalez, 34, pleaded guilty in June to "
+                  "conspiracy to illegally transport migrants resulting in death, according to the U.S. Attorney's Office for the "
+                  "Western District of Texas.")
+
+
+def test_render_542_rules(settings, now):
+    """Dec 5, render 542: the Texas Tribune's report of the House District 93 ruling ("North Texas House seat" in its headline,
+    the district in its link) was drafted the morning after FOX 4's report of it went out, and CBS News Texas's sentence in a
+    Del Rio smuggling crash passed as statewide crime on "human smuggling"."""
+    from ftworthtv.filters import filter_stories, same_seat_decision, set_in_other_region, statewide
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    fox = "Democrat who won Texas House District 93 ruled ineligible to serve over past felony conviction"
+    fox_url = "https://www.fox4news.com/news/texas-house-district-93-winner-ruled-ineligible-serve-over-past-felony-conviction"
+    trib = Story(id="trib", source="The Texas Tribune", source_kind="rss",
+                 title="Democrat who won North Texas House seat declared ineligible by secretary of state",
+                 summary="Ericka Lomick suspended her campaign weeks before the election but stayed on the ballot and won. The "
+                         "secretary of state said a past fraud conviction barred her from taking office.",
+                 url="https://feeds.texastribune.org/link/16799/17557238/texas-house-district-93-ericka-lomick-felony-ineligible-"
+                     "secretary-of-state", published=now - timedelta(hours=2), category_hint="politics", always_relevant=True)
+    assert same_seat_decision(trib.title, trib.summary, fox, trib.url, fox_url)
+    # another seat, another decision on the seat, or a post that reported no decision is not the same news
+    assert not same_seat_decision(trib.title, trib.summary, fox, trib.url.replace("district-93", "district-94"), fox_url)
+    for later in ("Court overturns ruling that Texas House District 93 winner is ineligible",
+                  "Texas House District 93 winner sworn in", "Abbott calls special election for Texas House District 93"):
+        assert not same_seat_decision(later, "", fox, "", fox_url), later
+    assert not same_seat_decision(trib.title, trib.summary, "Texas House District 93 winner remains unknown amid eligibility dispute",
+                                  trib.url, "")
+    # end to end: the Tribune's story, after FOX 4's went out, is the same news
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["fox"] = {"at": (now - timedelta(hours=10)).isoformat(), "category": "politics", "scope": "texas",
+                                   "kind": "rss", "source": "FOX 4 Dallas-Fort Worth", "title": fox, "url": fox_url}
+    state.save()
+    report = run(settings, now=now, stories=[trib], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "trib" and r.startswith("same news already posted: Democrat who won Texas House District 93")
+               for s, r in report.skipped)
+
+    cbs = Story(id="cbs", source="CBS News Texas", source_kind="rss",
+                title="Human smuggling leader gets life in prison after Texas border crash killed 3, injured 3 others",
+                summary=SMUGGLING_LEAD, published=now - timedelta(hours=3),
+                url="https://www.cbsnews.com/texas/news/texas-del-rio-human-smuggling-deadly-crash-life-sentence-december-2026/")
+    assert set_in_other_region(cbs.title, cbs.summary) and not statewide(cbs)
+    kept, dropped = filter_stories([cbs], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "other-metro crime, not statewide"
+    # a smuggling case set in our area, an Amber Alert or a flood on the border, and a surname are not the border's own news
+    assert not set_in_other_region("Fort Worth man sentenced in Texas border smuggling case", "")
+    assert not set_in_other_region("Flooding hits Texas border towns", "")
+    assert not set_in_other_region("Officer Jose Del Rio honored for rescue", "")
+    for title in ("Two dead in Eagle Pass shooting", "Migrant found dead in Del Rio rail yard",
+                  "Cartel gunmen ambush troopers near Texas-Mexico border"):
+        assert set_in_other_region(title, ""), title

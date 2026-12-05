@@ -358,7 +358,25 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 twin = twin or next((d.story.title for d in drafts if d.story.source == story.source
                                      and d.story.source_kind != story.source_kind
                                      and same_outlet_story(story.title, story.summary or "", d.story.title)), None)
-            if twin:                   # the lead the article gave names the departure already posted ("Change in Leadership");
+            if not twin:
+                # Dec 5, render 542: the Texas Tribune's report of the House District 93 ruling ("North Texas House seat" in its
+                # headline, the district in its link) was drafted the morning after FOX 4's report of it went out: one decision
+                # on a numbered seat is one post
+                from .filters import same_seat_decision
+                for info in (state.data.get("posted", {}) or {}).values():
+                    if not isinstance(info, dict):
+                        continue
+                    try:
+                        at = datetime.fromisoformat(info.get("at", ""))
+                    except Exception:
+                        continue
+                    if at.tzinfo and abs((now - at).total_seconds()) <= 72 * 3600 and same_seat_decision(
+                            story.title, story.summary or "", info.get("title", ""), story.url or "", info.get("url", "")):
+                        twin = info.get("title", "")
+                        break
+                twin = twin or next((d.story.title for d in drafts if same_seat_decision(
+                    story.title, story.summary or "", d.story.title, story.url or "", d.story.url or "")), None)
+            if twin:                  # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through
         copy, writer = write_copy(story, settings, now, force_template=story.source_kind == "submission")   # a viewer's words stay theirs
