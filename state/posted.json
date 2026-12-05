@@ -5837,6 +5837,11 @@
       "reason": "CBS News Texas's Texas Education Freedom Account applications story drafted with UNT's Crumley Hall (a Denton dorm): 'unt ' matched inside '",
       "title": "Texas Education Freedom Account program opens applications for second year with new priority system"
     },
+    "e800505331a9ba18": {
+      "at": "2026-12-05T21:53:22.074597+00:00",
+      "reason": "photo does not fit: 'Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance' (two shipyard workers coiling a hose on a pier) for W",
+      "title": "WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack"
+    },
     "e841e96042468389": {
       "at": "2026-11-21T16:16:17.467584+00:00",
       "reason": "CultureMap's weekly digest (and more top stories) with an Editor's note caption and a Commons photo of a Peruvian school farm named for a Co"
@@ -5965,7 +5970,7 @@
       "title": "Denis Villeneuve Says He ‘Considered’ Moving the ‘Dune 3’ Release Date to Avoid Premiering on the Same Day as ‘Avengers: Doomsday’"
     },
     "01e92e238b24f22b": {
-      "at": "2026-12-05T19:13:24.087490+00:00",
+      "at": "2026-12-05T21:53:22.077037+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC’s longest-stay dogs are finding their happily ever after"
     },
@@ -6013,6 +6018,11 @@
       "at": "2026-12-05T17:19:54.608343+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
+    },
+    "5852f9b3fcab6352": {
+      "at": "2026-12-05T21:53:22.074577+00:00",
+      "reason": "retry: the card blew the feed's 300-pixel WordPress copy (mayors_BW-300x196.jpg) up to 875 pixels; the original upload is 2300x1500 and is f",
+      "title": "As Parker plans departure, candidates emerge for Fort Worth mayoral election"
     },
     "7d5f18980b11adca": {
       "at": "2026-12-05T13:44:03.731033+00:00",
@@ -6063,6 +6073,11 @@
       "at": "2026-12-05T20:46:50.092513+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
+    },
+    "f978100a95e058ee": {
+      "at": "2026-12-05T21:53:22.077025+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "NBC 5 Forecast: A Tornado Watch is in effect for parts of North Texas; Severe weather threat into Sunday morning"
     }
   },
   "used_photos": [
