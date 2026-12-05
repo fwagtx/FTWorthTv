@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 12
+    "2026-12-05": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -182,6 +182,7 @@
       "weather": 3
     },
     "2026-12-05": {
+      "business": 1,
       "community": 2,
       "crime": 2,
       "sports": 6,
@@ -280,7 +281,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -369,7 +370,7 @@
     },
     "2026-12-05": {
       "dfw": 2,
-      "local": 7,
+      "local": 8,
       "texas": 3
     }
   },
@@ -656,7 +657,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T16:56:00-06:00",
+  "last_post_at": "2026-12-05T17:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3570,6 +3571,19 @@
       "title": "Tarrant County resident arrested after reportedly threatening firefighters putting out barn fire with machete, officials say",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/tarrant-county-resident-arrested-threatening-firefighters-putting-out-barn-fire-with-machete/287-e8c1a73d-1699-4467-bb26-b6b6f894dde1"
     },
+    "ca7305b8464feffd": {
+      "at": "2026-12-05T17:21:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455869275",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=9181604649506128443",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth",
+      "url": "https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/"
+    },
     "cc542b057bf9298e": {
       "at": "2026-12-02T10:54:00-06:00",
       "category": "sports",
@@ -4706,6 +4720,11 @@
       "at": "2026-11-26T14:45:15.724573+00:00",
       "reason": "another city's government: a Dallas police spokesperson reinstated after an internal investigation, not Fort Worth news",
       "title": "Top Dallas Police spokesperson reinstated after public integrity investigation"
+    },
+    "2d460e87e33df08d": {
+      "at": "2026-12-05T22:53:12.108402+00:00",
+      "reason": "card headline kept FOX 4's 'LIVE Dallas weather:' label (fixed by rule b374bb9); the re-render (563) then held the story as a forecast made ",
+      "title": "LIVE Dallas weather: Tornado watch issued for parts of North Texas as severe storms develop"
     },
     "2dc1b7c62e5636fc": {
       "at": "2026-11-25T13:21:38.156721+00:00",
@@ -5990,7 +6009,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 297,
+  "total_posts": 298,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -6093,7 +6112,7 @@
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-05T20:46:50.092513+00:00",
+      "at": "2026-12-05T22:53:11.798801+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
