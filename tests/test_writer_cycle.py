@@ -3941,3 +3941,53 @@ def test_render_551_rules(settings, now):
                  category_hint="sports", extra={"scope": "texas"})
     kept, dropped = filter_stories([late], settings, state, now)
     assert not kept and any(s.id == "kxan" and "Texas tops No. 1 Georgia" in r for s, r in dropped), dropped
+
+
+def test_render_556_rules(settings, now):
+    """Dec 5, render 556: Variety's "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar's Original Song Category" (an
+    awards-season forecast, "likely to make that list") went to a draft as a national moment: Billboard's "Gracie Abrams
+    Credits Taylor Swift for 'Surprise Song' Idea" shared only "Song" with it, and that counted as two outlets carrying one
+    moment."""
+    from datetime import timedelta
+    from ftworthtv.filters import awards_trade, filter_stories, shared_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    variety = "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar’s Original Song Category"
+    billboard = "Gracie Abrams Credits Taylor Swift for ‘Surprise Song’ Idea"
+    # 1. every headline about a singer has a song in it: a song is no shared subject
+    assert not shared_subject(variety, billboard, "taylor swift")
+    assert not shared_subject("Lana Del Rey Drops First Holiday Song ‘Calico Christmas’",
+                              "The 13 Best New Christmas Songs of 2026 (Staff Picks)", "christmas")
+    # (two outlets on one album are still one moment)
+    assert shared_subject("Taylor Swift Announces New Album ‘The Last Waltz’", "Taylor Swift’s New Album Arrives in April",
+                          "taylor swift")
+    # 2. who is in the running for an awards category is the trades' forecast; the nominations and the win are the moments
+    assert awards_trade(variety)
+    assert awards_trade("Golden Globes Category Chaos: When ‘The Drama’ Is a Comedy…")
+    assert awards_trade("TV Academy Tweaks Emmy Rules For Variety Category (Again)")
+    assert not awards_trade("Taylor Swift Wins Oscar for Best Original Song")
+    assert not awards_trade("Oscar Nominations 2027: See the Full List")
+    assert not awards_trade("Grammy Nominations: Taylor Swift Leads With Seven")
+    # end to end: neither headline is a national moment on its own outlet's word
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="var", source="Variety", source_kind="rss", title=variety,
+                     summary=("Veteran observers of the film-music business say this year’s crop of original songs is "
+                              "surprisingly thin. Oscar’s shortlist, to be announced Dec. 15, consists of 15 entries."),
+                     url="https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/",
+                     published=now - timedelta(hours=1), extra={"national": True}),
+               Story(id="bb", source="Billboard", source_kind="rss", title=billboard,
+                     summary="Gracie Abrams says Taylor Swift gave her the idea for a surprise song in her set.",
+                     url="https://www.billboard.com/music/pop/gracie-abrams-taylor-swift-surprise-song-idea-1236100000/",
+                     published=now - timedelta(hours=1), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept, [(s.title, s.extra) for s in kept]
+    assert {s.id for s, r in dropped if r == "national outlet, no watchlist or shared big-moment term"} == {"var", "bb"}, dropped
+    # and when two outlets do carry the same forecast, it is still the trades' awards season, not the moment
+    thr = Story(id="thr", source="The Hollywood Reporter", source_kind="rss",
+                title="Taylor Swift Leads a Thin Oscar Original Song Category",
+                summary="The Academy's music branch will name its 15-song shortlist on Dec. 15.",
+                url="https://www.hollywoodreporter.com/movies/movie-news/oscar-original-song-taylor-swift-1236500000/",
+                published=now - timedelta(hours=1), extra={"national": True})
+    kept, dropped = filter_stories([stories[0], thr], settings, State(settings.state_path), now)
+    assert not kept, [(s.title, s.extra) for s in kept]
+    assert {s.id for s, r in dropped if r == "awards-season trade news about taylor swift, not the moment itself"} == {"var", "thr"}, dropped

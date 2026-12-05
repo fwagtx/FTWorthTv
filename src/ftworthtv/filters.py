@@ -252,7 +252,12 @@ _AWARDS_TRADE_RE = re.compile(r"\b(?:won't|will not|wont|to|doesn't|skips?|skipp
                               r"\bawards?[- ](?:groups?|bodies|voters?|voting|season|campaigns?|push|strategy|screenings?|"
                               r"contenders?|race|circuit|consideration|chances|hopefuls?|predictions?|calendar|qualifying)\b|"
                               r"\bfor your consideration\b|\bfyc\b|\boscars? (?:race|campaign|buzz|contenders?|hopefuls?|predictions?|"
-                              r"chances|push|eligib\w*|shortlist\w*)\b", re.I)
+                              r"chances|push|eligib\w*|shortlist\w*)\b|"
+                              # Dec 5, render 556: Variety's "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar's Original Song
+                              # Category" ("likely to make that list", a shortlist ten days off): who is in the running for a
+                              # category is the trades' forecast; the nominations and the win are the moments
+                              r"\b(?:oscar|academy award|golden globe|grammy|emmy)(?:'s|s'|s)? (?:[a-z-]+ ){0,3}"
+                              r"(?:categor(?:y|ies)|shortlist\w*|frontrunners?|front-runners?)\b", re.I)
 
 
 def awards_trade(title: str) -> bool:
@@ -1735,7 +1740,11 @@ _MOMENT_GENERIC = {"season", "series", "official", "final", "first", "trailer", 
                    "where",
                    # Dec 4, render 518: Variety's Shawn Levy interview ("... Shaped His 'Audacious' Character") and Funko's
                    # "Star Wars 50th Anniversary Pop! Figures Featuring Classic Characters" were one moment on "Character"
-                   "character", "characters"}
+                   "character", "characters",
+                   # Dec 5, render 556: Variety's "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar's Original Song
+                   # Category" (an awards-season forecast) and a second outlet's "Gracie Abrams Credits Taylor Swift for
+                   # 'Surprise Song' Idea" were one moment on "Song": every headline about a singer has a song in it
+                   "song", "songs"}
 
 
 def _moment_words(title: str, term: str) -> set[str]:
