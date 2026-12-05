@@ -707,6 +707,23 @@ def other_sport_photo(titled: str, story_text: str) -> bool:
     return bool(re.search(r"\bwhite house\b", t)) and "white house" not in s
 
 
+# Dec 4, render 531: WFAA's "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?" drew Commons'
+# "Dallas Stars and Seattle Kraken players on the ice 3-31-2025": a game photo that names a team the story never names is some
+# other night's game. Only files that show play count, so "Lightning storm over Dallas" is never read as two teams.
+_GAME_FILE_RE = re.compile(r"\b(?:vs\.?|v\.|versus|game|games|match|matchup|players?|on the ice|face-?off|playing|played|tip-?off|"
+                           r"kick-?off|scrimmage|at bat|pitch(?:es|ing)?|goal(?:ie|tender)?|batting|dunk|layup|touchdown|"
+                           r"quarterback)\b", re.I)
+
+
+def other_team_photo(titled: str, story_text: str) -> bool:
+    """A game photo whose file names a team (nickname, alias or school) the story, which names teams of its own, never names."""
+    if not story_text or not _GAME_FILE_RE.search(titled or ""):
+        return False
+    from ..filters import _named_teams
+    story = _named_teams(story_text)
+    return bool(story) and bool(_named_teams(titled) - story)
+
+
 # Dec 3, render 480: "Wikimania 2026 Celebration by Wiki Advocates Philippines" illustrated the Fort Worth Business Press's
 # healthcare honorees: a file its title sets in another country belongs to that country's story. Words that are also common
 # English words or names (Turkey, Chad, Jordan, China, Guinea, Georgia) stay out.
@@ -844,6 +861,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # another place's grand opening is not this one
             if other_sport_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # a volleyball team at the White House is not a football story
+            if other_team_photo(name + " " + (cand.title or ""), story_text):
+                continue                  # the Stars against the Kraken last March is not the Stars' arena question
             if politician_photo(name + " " + (cand.title or ""), cand.credit or "", story_text):
                 continue                  # a president holding the jersey is not the team's new pitcher
             if unnamed_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):

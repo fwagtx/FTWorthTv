@@ -3416,3 +3416,51 @@ def test_render_530_rules(settings, monkeypatch):
     assert providers.vantage_only(plain("view from reunion tower at dusk"), "reunion tower")
     for keep in ("reunion tower seen from the trinity river", "fireworks over reunion tower new year 2020", "reunion tower at night"):
         assert not providers.vantage_only(plain(keep), "reunion tower"), keep
+
+
+def test_render_531_rules(settings, monkeypatch):
+    """Dec 4, render 531: WFAA's "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?" drew Commons'
+    "Dallas Stars and Seattle Kraken players on the ice 3-31-2025" (another night's game) and a caption that said "the team would
+    build an arena" without ever naming the Mavericks or the Stars."""
+    from ftworthtv.checks import caption_problems, unnamed_team
+    from ftworthtv.images import providers
+    from ftworthtv.models import PostCopy
+    title = "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?"
+    summary = ("The economic development deal paves the way for a new multi-billion dollar arena and entertainment complex. Under the "
+               "deal, the team would build an arena in between a newly-renovated Kay Bailey Hutchison Convention Center and City Hall, "
+               "which was saved as well.")
+    story = Story(id="w", source="WFAA Sports", source_kind="rss", title=title, summary=summary, url="https://x/w")
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc",
+                                        provider="wikimedia", title=f"File:{name}.jpg",
+                                        source_url=f"https://commons.wikimedia.org/wiki/File:{name.replace(' ', '_')}.jpg")
+    kraken = cand(1, "Dallas Stars and Seattle Kraken players on the ice 3-31-2025")
+    arena = cand(2, "American Airlines Center Dallas Stars game night")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[kraken, arena]]))
+    got = providers.find_photo([("Dallas Stars", (), ("dallas stars",))], settings, fallback=False, story_text=f"{title} {summary}",
+                               headline=title)
+    assert got is arena
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[kraken]]))
+    assert providers.find_photo([("Dallas Stars", (), ("dallas stars",))], settings, fallback=False,
+                                story_text=f"{title} {summary}", headline=title) is None
+    assert providers.other_team_photo("Dallas Stars and Seattle Kraken players on the ice", title)
+    assert not providers.other_team_photo("Dallas Stars and Seattle Kraken players on the ice",
+                                          "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")
+    assert not providers.other_team_photo("Lightning storm over Dallas", "Storm brings hail to Fort Worth")   # not a game
+    assert not providers.other_team_photo("Stars vs Kraken game", "Fort Worth council approves budget")      # story names no team
+    assert providers.other_team_photo("TCU Horned Frogs vs Baylor Bears football game", "Frogs host SMU in the Iron Skillet")
+
+    sports = lambda cap: PostCopy(headline="h", caption=cap, first_comment="Source", category="sports")
+    assert any("never names the team" in p for p in caption_problems(sports(summary), story))
+    assert unnamed_team(summary, title)
+    named = summary.replace("the team would", "the Mavericks would")
+    assert not unnamed_team(named, title)
+    assert not any("never names the team" in p for p in caption_problems(sports(named), story))
+    assert not unnamed_team("The team broke ground on the new practice field Monday.", "Fort Worth ISD opens new practice field")
+    assert unnamed_team("This page will be updated throughout the offseason to reflect the team's latest transactions.",
+                        "Latest Rangers injuries & transactions")
+    assert not unnamed_team("Kyrie Irving scored 25 points and Cooper Flagg had 22 points.",
+                            "Kyrie Irving scores 25, Cooper Flagg 22 as the Mavericks top the Clippers 110-100")
+    assert not unnamed_team("Trailing by nine, TCU fought back before the Frogs fell to the team from Omaha, 95-87.",
+                            "Horned Frogs Fall to Blue Jays, 95-87")      # "Frogs" names the Horned Frogs

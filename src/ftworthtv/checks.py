@@ -146,6 +146,10 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
         off = off_subject(caption, story.title or "")
         if off:
             problems.append(off)
+    if story.source_kind in ("rss", "video"):
+        unnamed = unnamed_team(caption, story.title or "")
+        if unnamed:
+            problems.append(unnamed)
     problems += weekday_mismatches(caption, story.published)
     problems += name_spellings(caption)
     clash = status_clash(story.title or "", caption)
@@ -163,6 +167,23 @@ def off_subject(caption: str, headline: str) -> str:
     if len(title) >= 2 and body and not (title & body):
         return "the caption never names what the headline is about"
     return ""
+
+
+_THE_TEAM_RE = re.compile(r"\bthe (?:team|club|franchise)\b", re.I)
+
+
+def unnamed_team(caption: str, headline: str) -> str:
+    """Dec 4, render 531: WFAA's "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?" came with
+    "The economic development deal paves the way for a new multi-billion dollar arena ... Under the deal, the team would build an
+    arena ...": it shares "deal" with its headline, so off_subject let it through, but the headline names two teams and the caption
+    says "the team" without naming either, and the reader never learns which team it means."""
+    if not _THE_TEAM_RE.search(caption or ""):
+        return ""
+    from .filters import _named_teams
+    teams = _named_teams(headline)
+    if not teams or _named_teams(caption) & teams:
+        return ""
+    return 'the caption says "the team" but never names the team the headline is about'
 
 
 # Nov 25: Billboard's "Macy's 100th Thanksgiving Day Parade Has Been Postponed: Here's the New Date" came with the dek "The
