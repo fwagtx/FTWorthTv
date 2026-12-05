@@ -5034,6 +5034,10 @@
       "reason": "Fort Worth Weekly's 'Film Shorts // November 25 – December 1, 2026': a weekly listings column of movie capsules, drafted with the Stockyards",
       "title": "Film Shorts // November 25 – December 1, 2026"
     },
+    "93024a505f0c48f5": {
+      "at": "2026-12-05T00:46:52.657709+00:00",
+      "reason": "the Fort Worth Business Press printed Ty Stimpson's own first-person campaign statement verbatim: a candidate's rhetoric, not our news (a re"
+    },
     "9428392a765ff728": {
       "at": "2026-11-20T15:19:26.662237+00:00",
       "reason": "a Dallas park amenity is not Fort Worth news"
@@ -5588,6 +5592,10 @@
       "reason": "ESPN's 'Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win': the Longhorns' basketball recruiting, skipped yesterday as a",
       "title": "Men's 2027 commit fits: No. 1 Beckham Black gives Texas a massive win"
     },
+    "ee062a237f74edef": {
+      "at": "2026-12-05T00:46:52.657694+00:00",
+      "reason": "Deadline's 'Avengers: Doomsday' tribute to Chadwick Boseman is Hollywood news, not Fort Worth or regional news (held back as crime for a cam"
+    },
     "ef6d8ee4082d08d6": {
       "at": "2026-11-24T15:45:40.458458+00:00",
       "reason": "WFAA's Texas A&M interim AD: the same news skipped yesterday from ESPN, with Kyle Field standing in for a job change again ('Dr.' hid it); r",
@@ -5717,6 +5725,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "ESPN Shakes Up C-Suite as Super Bowl Looms"
     },
+    "7d5f18980b11adca": {
+      "at": "2026-12-05T00:46:52.659482+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Preview: vs. No. 5 Texas"
+    },
     "83b9aed88fbc4d4c": {
       "at": "2026-12-04T23:20:10.030379+00:00",
       "reason": "no picture of the subject that we may use",
@@ -5738,7 +5751,7 @@
       "title": "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor"
     },
     "bb2413bd6b86e802": {
-      "at": "2026-12-04T22:16:28.691285+00:00",
+      "at": "2026-12-05T00:46:52.659488+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Former Theatre Arlington director Penny Patrick dies at 77"
     },
