@@ -16,7 +16,7 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 16
+    "2026-12-04": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -176,7 +176,7 @@
       "events": 1,
       "food": 1,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "traffic": 1,
       "weather": 3
     }
@@ -268,7 +268,7 @@
       "wanted": 1
     },
     "2026-12-04": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -352,7 +352,7 @@
     },
     "2026-12-04": {
       "dfw": 2,
-      "local": 12,
+      "local": 13,
       "texas": 2
     }
   },
@@ -589,7 +589,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T17:55:00-06:00",
+  "last_post_at": "2026-12-04T19:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2540,6 +2540,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth plan commission approves platting waivers, closing an alley for development",
       "url": "https://fortworthreport.org/2026/11/21/fort-worth-plan-commission-approves-platting-waivers-closing-an-alley-for-development/"
+    },
+    "8df689abe1f45764": {
+      "at": "2026-12-04T19:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "454957928",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2669399225964540601",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "North Crowley football mom battling breast cancer finds a team behind her",
+      "url": "https://www.wfaa.com/article/news/local/north-crowley-football-mom-battling-breast-cancer-finds-team-behind-her/287-d0c28283-7f53-4a06-896c-94b62146eb15"
     },
     "8f29a75602d654b4": {
       "at": "2026-11-27T19:49:00-06:00",
@@ -5678,7 +5691,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 283,
+  "total_posts": 284,
   "tried": {
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
@@ -5689,6 +5702,11 @@
       "at": "2026-12-04T15:45:23.141369+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS’ GOODWILL WORKS CLIENTS TO RECEIVE NEW SOCKS THROUGH BOMBAS PARTNERSHIP"
+    },
+    "173d8b25b6eeb5ba": {
+      "at": "2026-12-05T01:46:01.334959+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas secretary of state can rule on Fort Worth-area House candidate’s eligibility"
     },
     "1af1b762a8722373": {
       "at": "2026-12-04T22:45:48.248444+00:00",
@@ -5731,7 +5749,7 @@
       "title": "Preview: vs. No. 5 Texas"
     },
     "83b9aed88fbc4d4c": {
-      "at": "2026-12-04T23:20:10.030379+00:00",
+      "at": "2026-12-05T01:46:01.334968+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin sushi leads wave of openings at Fort Worth's Shops at Clearfork"
     },
