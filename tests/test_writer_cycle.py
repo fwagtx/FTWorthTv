@@ -3847,3 +3847,60 @@ def test_render_549_rules(settings, now, monkeypatch):
     report = run(settings, now=when, stories=[ap], publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "ap" and r.startswith("same news already posted: McGuire touts Texas Tech") for s, r in report.skipped), report.skipped
+
+
+def test_render_550_rules(settings, now, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import _final_scores, result_sentence, same_game, same_game_told
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    # a record with the conference record and its name is a record: AP's preview of the SEC title game has no score
+    records = "No. 1 Georgia (11-1, 8-1 Southeastern Conference, No. 1 CFP) and No. 5 Texas (10-2, 7-2 SEC, No. 3 CFP)"
+    assert _final_scores(records) == set()
+    assert _final_scores("Texas (10-2, 7-2 in the SEC) beat Georgia 27-24") == {(27, 24)}
+    assert _final_scores("Utah (12-1, 9-0 Big 12) won 34-33") == {(34, 33)}
+    assert _final_scores("Horned Frogs beat Baylor (34-33, OT) in a thriller") == {(34, 33)}      # a score in brackets stays one
+    title = "Georgia and Texas bring the curtain down on 35 years of SEC championship games"
+    lead = ("ATLANTA(AP) — Before they scoop up the last piece of confetti in Atlanta on Saturday night, the winner of the SEC "
+            "championship will already be moving on to bigger and better things. It's the reason that this game — a time-honored "
+            "tradition that has headlined the first weekend in December for the past 35 years in college football — will be the "
+            "last of its kind. The shifting stakes, the risk of injury, the idea of being penalized by a fickle College Football "
+            "Playoff committee for playing an extra game — all play into the reason the winner between " + records +
+            " will be the last to be showered with confetti and crowned SEC champion.")
+    assert result_sentence(lead) == ""
+    # "Texas" of Texas Tech and "CFP" are not two teams: the SEC game is not the Big 12 game ESPN's McGuire story told
+    mcguire = "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'"
+    assert not same_game_told(title, lead, mcguire)
+    result = "No. 5 Texas beats No. 1 Georgia 27-24 for first SEC title"
+    told = ("Arch Manning threw two touchdown passes and No. 5 Texas (11-2, 8-2 SEC, No. 3 CFP) beat No. 1 Georgia 27-24 in the "
+            "last SEC championship game Saturday night.")
+    assert not same_game_told(result, told, mcguire)
+    assert not same_game("Texas rolls past Arkansas 45-3, climbs in CFP", "Texas Tech tops Baylor in CFP push")
+    # the 549 case still holds: one team in the headline, the other and the score in the lead
+    ap_lead = ("The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead over the final 17 minutes, falling to No. 2 Utah "
+               "34-33 when Devon Dampier threw a 5-yard touchdown pass to Wayshawn Parker with 3 seconds remaining in the Big 12 "
+               "title game Friday night.")
+    assert same_game_told("No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits",
+                          ap_lead, mcguire)
+    # end to end: the SEC preview, drafted half an hour after the McGuire story went out, is not skipped as that game
+    when = datetime(2026, 12, 5, 16, 42, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    espn = Story(id="espn", source="ESPN College Football", source_kind="rss", title=mcguire, summary="", url="https://x/espn",
+                 published=when - timedelta(hours=1), category_hint="sports", extra={"scope": "texas"})
+    state.record(PostDraft(story=espn, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="2"), when - timedelta(minutes=31), when.astimezone(settings.tz).date().isoformat())
+    state.save()
+    sec = Story(id="sec", source="WFAA Sports", source_kind="rss", title=title, summary=lead,
+                url="https://www.wfaa.com/article/syndication/associatedpress/georgia-and-texas-bring-the-curtain-down/616-327ed840",
+                published=when - timedelta(minutes=49), category_hint="sports", extra={"scope": "dfw"})
+
+    def no_net(*a, **k):                # the story goes on to the photo search: fail fast instead
+        raise OSError("network blocked in this test")
+    import socket
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setattr(socket, "create_connection", no_net)
+    report = run(settings, now=when, stories=[sec], publisher_name="dryrun")
+    assert not any(s.id == "sec" for s, _ in report.dropped), report.dropped
+    assert not any(s.id == "sec" and r.startswith("same news already posted") for s, r in report.skipped), report.skipped

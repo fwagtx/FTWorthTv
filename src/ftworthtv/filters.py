@@ -1523,6 +1523,9 @@ TEAM_ALIASES = {"longhorns": "texas", "horns": "texas", "razorbacks": "arkansas"
                 "fighting irish": "notre dame", "wildcats": "kansas state", "cyclones": "iowa state", "jayhawks": "kansas"}
 _TEAM_STOP = {"no", "the", "a", "on", "in", "at", "senior", "day", "night", "week", "game", "series", "season", "home", "finale",
               "big", "sec", "nfl", "nba", "mlb", "nhl", "mls", "college", "football", "playoff", "playoffs", "title", "after", "as",
+              # Dec 5, render 550: AP's SEC title game preview and ESPN's Texas Tech story shared "Texas" (of Texas Tech) and
+              # "CFP", two "teams": the playoff, a conference and a weekday are no team
+              "cfp", "conference", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
               # places and people are not teams (Nov 22: "Fort" + "Worth" made a van crash and a house fire "the same game"
               # as a shooting, and both were dropped)
               "fort", "worth", "tarrant", "county", "city", "police", "north", "south", "east", "west", "downtown", "man", "woman",
@@ -1636,8 +1639,11 @@ def _named_teams(title: str) -> set[str]:
 _RECORD_RE = re.compile(r"\b(?:finish(?:es|ed)?|improves?|improved|moves?|moved|goes|go|went|stays?|stayed|falls?|fell|drops?|"
                         r"dropped|climbs?|climbed|remains?|remained|now|at|to)\s+(?:to\s+)?\d{1,3}-\d{1,3}\b|"
                         # Dec 5, render 549: AP's "The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead": a record
-                        # with a ranking after it is still a record
-                        r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3})?(?:,\s*No\.\s*\d{1,2}\b[^)]{0,20})?\)|"
+                        # with a ranking after it is still a record. Render 550: and so is one with the conference record and
+                        # its name, "No. 1 Georgia (11-1, 8-1 Southeastern Conference, No. 1 CFP) and No. 5 Texas (10-2, 7-2 SEC,
+                        # No. 3 CFP)" in AP's preview of the SEC title game ("(34-33, OT)" stays a score)
+                        r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3}(?:\s+[a-z][\w&.-]*(?:\s+[a-z0-9][\w&.-]*){0,2})?)?"
+                        r"(?:,\s*No\.\s*\d{1,2}\b[^)]{0,20})?\)|"
                         r"\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season)\b", re.I)
 
 
