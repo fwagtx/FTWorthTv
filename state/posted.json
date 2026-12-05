@@ -577,6 +577,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police search for two men accused of stealing, cashing checks"
     },
+    "ee062a237f74edef": {
+      "at": "2026-12-05T00:14:45.519077+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "‘Avengers: Doomsday’ To Pay Tribute To Chadwick Boseman, ‘Black Panther’s Letitia Wright Says"
+    },
     "fb893ee64003a2f6": {
       "at": "2026-12-04T20:16:39.903120+00:00",
       "reason": "daily cap for weather reached",
@@ -4991,6 +4996,11 @@
       "at": "2026-11-23T15:28:46.350712+00:00",
       "reason": "Billboard's GTA VI soundtrack cover feature: a magazine feature, not a national moment, under a PlayStation controller stand-in; rule added"
     },
+    "8d837fda87b51479": {
+      "at": "2026-12-05T00:14:45.518010+00:00",
+      "reason": "photo does not fit: a March 2025 Stars-Kraken game in Seattle with Kraken players in front, for a story about the Stars' arena future (no ga",
+      "title": "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?"
+    },
     "8e92ba58e0d48b39": {
       "at": "2026-11-21T17:16:18.352283+00:00",
       "reason": "a third station video of the day (WFAA weather) is a link post; the feed stays original posts first, two station videos a day"
@@ -5662,11 +5672,6 @@
   },
   "total_posts": 283,
   "tried": {
-    "0904e4eab480c25f": {
-      "at": "2026-12-04T00:13:00.578337+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth councilmember Michael Crain cleared of DWI charge after lab results show BAC below legal limit"
-    },
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -5716,11 +5721,6 @@
       "at": "2026-12-04T23:20:10.030379+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin sushi leads wave of openings at Fort Worth's Shops at Clearfork"
-    },
-    "949ca417a38c56a6": {
-      "at": "2026-12-04T00:13:00.578346+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "FOX 4 looks back at 77 years on air"
     },
     "97f8277223171cf5": {
       "at": "2026-12-04T23:20:10.030389+00:00",
