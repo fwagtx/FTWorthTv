@@ -4914,6 +4914,11 @@
       "reason": "the same news as 'Fort Worth Mayor Mattie Parker won't seek reelection in 2027', posted Dec 3 at 8:26 am: WFAA's interview lead is her decis",
       "title": "Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office"
     },
+    "60e33527576a379b": {
+      "at": "2026-12-05T14:21:44.126074+00:00",
+      "reason": "the City of Arlington's profile of a businessman: the city's promotion, not news, captioned with its promotional line",
+      "title": "The American Dream Story of Sam Mahrouq"
+    },
     "610f84058f8bd367": {
       "at": "2026-11-22T15:49:39.045409+00:00",
       "reason": "the same game as 'Arch Manning steps up as Longhorns blow out Arkansas', posted Nov 21 at 7:35 pm (rule added)"
@@ -5379,6 +5384,11 @@
       "reason": "a national celebrity death (WWE's Bronson Reed), not Fort Worth or regional news, with a run-on dek about unconfirmed injuries",
       "title": "Bronson Reed dies at 38: WWE superstar passes unexpectedly due to medical complications"
     },
+    "af79aebb022e4a10": {
+      "at": "2026-12-05T14:21:44.126068+00:00",
+      "reason": "a city's call to register for kids' winter camps: a notice that reads like an ad, not news",
+      "title": "A Season of Fun! Register Now for Arlington Parks' Winter Camps"
+    },
     "afedf4c5ad5c0bcb": {
       "at": "2026-12-05T02:49:27.529589+00:00",
       "reason": "the photo is the Pearl Harbor Survivors Association's embroidered patch, not the sailor or his homecoming, and he was killed in the attack, ",
@@ -5804,6 +5814,11 @@
       "reason": "a national slate of other teams' playoff games (no local team) with a 2018 media-day photo",
       "title": "Week 13 College Football Playoff impact games: USC-UCLA, Alabama-Auburn hold major implications"
     },
+    "f7dee48b368398d2": {
+      "at": "2026-12-05T14:21:44.126045+00:00",
+      "reason": "same story already posted: the City of Fort Worth's video \"Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot\" went out Dec 4 a",
+      "title": "Robots will soon roam Fort Worth sidewalks to assess accessibility"
+    },
     "f840d89370c9c699": {
       "at": "2026-12-02T14:14:46.479820+00:00",
       "reason": "a check presentation video (Mansfield ISD donations to Toys for Tots, no description): a ceremony for the cameras, not clearly news; now a v",
@@ -5849,15 +5864,15 @@
   },
   "total_posts": 291,
   "tried": {
+    "01e92e238b24f22b": {
+      "at": "2026-12-05T14:21:44.128940+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "FWACC’s longest-stay dogs are finding their happily ever after"
+    },
     "066532c05f05824e": {
       "at": "2026-12-05T12:52:13.507475+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Secretary of State blocks Democratic state rep-elect from taking office"
-    },
-    "1105819628dce3b5": {
-      "at": "2026-12-04T13:46:32.465073+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
     "110ed475e158a640": {
       "at": "2026-12-04T15:45:23.141369+00:00",
