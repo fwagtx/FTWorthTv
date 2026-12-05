@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 8
+    "2026-12-05": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -184,7 +184,7 @@
     "2026-12-05": {
       "community": 1,
       "crime": 2,
-      "sports": 3,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -280,7 +280,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 7,
       "video": 2
     }
   },
@@ -370,7 +370,7 @@
     "2026-12-05": {
       "dfw": 1,
       "local": 6,
-      "texas": 1
+      "texas": 3
     }
   },
   "deferred": {
@@ -636,7 +636,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T09:46:00-06:00",
+  "last_post_at": "2026-12-05T10:36:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3486,6 +3486,19 @@
       "title": "Downton Fort Worth restaurant reopens three years after an explosion",
       "url": "https://www.youtube.com/watch?v=EFoDpQ7VQMk"
     },
+    "c8064e596498abe6": {
+      "at": "2026-12-05T10:36:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455513405",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-591781342819366226",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "ESPN Top Headlines",
+      "title": "Sources: Texas getting star pass rusher Simmons back for SEC title game",
+      "url": "https://www.espn.com/college-football/story/_/id/50692353/sources-texas-colin-simmons-set-play-sec-title-game"
+    },
     "c8425095b9b0874d": {
       "at": "2026-11-20T13:59:00-06:00",
       "category": "other",
@@ -4208,6 +4221,19 @@
       "source": "City of Arlington",
       "title": "Holiday Cooking and Potluck Food Safety Tips",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Holiday-Cooking-and-Potluck-Food-Safety-Tips"
+    },
+    "ff26fa6787e718df": {
+      "at": "2026-12-05T10:11:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455513359",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7108683971156490193",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "ESPN College Football",
+      "title": "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'",
+      "url": "https://www.espn.com/college-football/story/_/id/50690422/texas-tech-confident-top-8-cfp-seed-awaits-loss-utah"
     },
     "ff58f9465c716a6a": {
       "at": "2026-11-24T13:21:00-06:00",
@@ -5387,6 +5413,11 @@
       "at": "2026-11-21T15:50:03.621342+00:00",
       "reason": "a Bloomberg segment on the Anthropic IPO is not Fort Worth news; a video can only be a link post"
     },
+    "ad1bd6ea604fd89a": {
+      "at": "2026-12-05T15:51:24.823938+00:00",
+      "reason": "a prediction-market ad: CBS Sports' Kalshi piece ('according to Kalshi', 'Kalshi promo code CBSSPORTS55', a $55 sign-up bonus) passed the be",
+      "title": "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi"
+    },
     "adab0e98a6cc0329": {
       "at": "2026-11-28T13:15:51.196174+00:00",
       "reason": "CBS Texas's regional high school football roundup video (many games), not one Fort Worth story",
@@ -5890,7 +5921,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 293,
+  "total_posts": 295,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-05T14:21:44.128940+00:00",
@@ -5901,11 +5932,6 @@
       "at": "2026-12-05T12:52:13.507475+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Secretary of State blocks Democratic state rep-elect from taking office"
-    },
-    "110ed475e158a640": {
-      "at": "2026-12-04T15:45:23.141369+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "GOODWILL NORTH CENTRAL TEXAS’ GOODWILL WORKS CLIENTS TO RECEIVE NEW SOCKS THROUGH BOMBAS PARTNERSHIP"
     },
     "12bcc3662159b818": {
       "at": "2026-12-05T12:17:36.165215+00:00",
@@ -5986,11 +6012,6 @@
       "at": "2026-12-04T23:20:10.030389+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Final Four previews, rivalry games, more to watch this December"
-    },
-    "a555322177cec6e7": {
-      "at": "2026-12-04T15:45:23.141362+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "What a new Mavericks arena could mean for downtown Dallas"
     },
     "afedf4c5ad5c0bcb": {
       "at": "2026-12-04T23:47:32.979177+00:00",
