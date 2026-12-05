@@ -16,7 +16,8 @@
     "2026-12-01": 20,
     "2026-12-02": 11,
     "2026-12-03": 20,
-    "2026-12-04": 18
+    "2026-12-04": 18,
+    "2026-12-05": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -179,6 +180,10 @@
       "sports": 4,
       "traffic": 1,
       "weather": 3
+    },
+    "2026-12-05": {
+      "crime": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -270,6 +275,10 @@
     "2026-12-04": {
       "rss": 16,
       "video": 2
+    },
+    "2026-12-05": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -354,6 +363,9 @@
       "dfw": 2,
       "local": 13,
       "texas": 3
+    },
+    "2026-12-05": {
+      "local": 2
     }
   },
   "deferred": {
@@ -619,7 +631,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-04T20:27:00-06:00",
+  "last_post_at": "2026-12-05T06:51:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2941,6 +2953,19 @@
       "title": "CONCACAF W tourney taking over TX Nov. 27-Dec. 5; USWNT to play at least 2 games",
       "url": "https://www.nbcdfw.com/news/sports/concacaf-w-tournament-taking-over-texas-nov-27-dec-5-uswnt-will-play-at-least-two-games/4108241/"
     },
+    "a8f8f2d2603174a4": {
+      "at": "2026-12-05T06:26:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "455334540",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8508089660824007073",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Big 12 Championship at AT&T Stadium",
+      "url": "https://www.youtube.com/watch?v=59WZW2zD9i0"
+    },
     "a9091db50c1ea660": {
       "at": "2026-11-21T17:50:00-06:00",
       "category": "community",
@@ -3133,6 +3158,19 @@
       "source": "KXAN Austin",
       "title": "Largest enrollment drop in Texas’ recorded history means challenges for public schools, Morath says",
       "url": "https://www.kxan.com/news/texas/declining-enrollment-texas/"
+    },
+    "b84e660fc86a5e06": {
+      "at": "2026-12-05T06:51:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455335859",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7683058754722221237",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Arlington man sentenced for 2024 crash that killed motorcycle driver",
+      "url": "https://www.fox4news.com/news/arlington-man-sentenced-2024-crash-killed-motorcycle-driver"
     },
     "b8e98488bc8899a9": {
       "at": "2026-11-21T14:17:00-06:00",
@@ -5739,7 +5777,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 285,
+  "total_posts": 287,
   "tried": {
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
@@ -5751,15 +5789,30 @@
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS’ GOODWILL WORKS CLIENTS TO RECEIVE NEW SOCKS THROUGH BOMBAS PARTNERSHIP"
     },
+    "12bcc3662159b818": {
+      "at": "2026-12-05T12:17:36.165215+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Judge finds Dallas County man actually innocent after new DNA testing"
+    },
     "173d8b25b6eeb5ba": {
-      "at": "2026-12-05T01:46:01.334959+00:00",
+      "at": "2026-12-05T12:17:36.165233+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Texas secretary of state can rule on Fort Worth-area House candidate’s eligibility"
+      "title": "Texas secretary of state declares Democrat ineligible for Fort Worth-area House"
     },
     "1af1b762a8722373": {
       "at": "2026-12-04T22:45:48.248444+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
+    },
+    "1f77cd0fe916f10f": {
+      "at": "2026-12-05T12:17:36.165245+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
+    },
+    "29140d896f0d2030": {
+      "at": "2026-12-05T12:17:36.165240+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas volleyball sweeps Pepperdine, advances to second round of NCAA Tournament"
     },
     "2e94f39679129f7b": {
       "at": "2026-12-05T03:43:07.668962+00:00",
@@ -5772,7 +5825,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-05T04:43:01.495991+00:00",
+      "at": "2026-12-05T12:17:36.165243+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -5832,7 +5885,7 @@
       "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes"
     },
     "c5c8f5f88180dbe8": {
-      "at": "2026-12-05T04:43:01.495984+00:00",
+      "at": "2026-12-05T12:17:36.165237+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
