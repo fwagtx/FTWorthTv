@@ -4030,3 +4030,39 @@ def test_render_557_rules(settings, now):
     recent = Story(id="recent", source="Fort Worth Report", source_kind="rss", title=title, url="https://x/recent", published=pub,
                    summary="The city outlined an $80 million flood mitigation project at a public meeting Dec. 1 at Southwest Library.")
     assert not stale_meeting_recap(soon, pub) and not stale_meeting_recap(recent, pub)
+
+
+def test_render_558_rules(settings, now):
+    """Dec 5, render 558: the Fort Worth Report's "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
+    opened its caption on the dek "The funds were mentioned at the latest Community Development Council meeting. In the last
+    four years, 144 clients have benefited.", and only the third sentence said which funds."""
+    from datetime import datetime, timezone
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.models import Story
+    from ftworthtv.writer import write_copy
+    settings.writer = "template"
+    title = "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
+    summary = ("The funds were mentioned at the latest Community Development Council meeting. In the last four years, 144 clients "
+               "have benefited. The city has $1.2 million in funding assistance available for first-time homebuyers that they’re "
+               "looking to allocate in the next year. The money partially comes from the U.S. Department of Housing and Urban "
+               "Development. The Homebuyer Assistance Program allows Fort Worthians to receive up to $25,000 in payment and "
+               "interest-free assistance to cover down payment and closing costs.")
+    # 1. "the funds" that the headline never names give way to the sentence that says which funds; the rest keep their order
+    sents = _sentences(summary, title=title)
+    assert sents[0].startswith("The city has $1.2 million in funding assistance"), sents
+    assert sents[1].startswith("The funds were mentioned"), sents
+    # 2. a dek that names its own subject keeps its place, and a sentence that leans on another never opens
+    lomick = _sentences("Ericka Lomick suspended her campaign weeks before the election but stayed on the ballot and won. The "
+                        "secretary of state said a past fraud conviction barred her from taking office.",
+                        title="Democrat who won North Texas House seat declared ineligible by secretary of state")
+    assert lomick[0].startswith("Ericka Lomick"), lomick
+    leaning = _sentences("The funds were set aside at the latest council meeting after a long debate. It will pay for new "
+                         "sidewalks along Hemphill Street near the elementary schools.", title="Hemphill Street gets new sidewalks")
+    assert leaning[0].startswith("The funds were set aside"), leaning
+    # end to end: the caption opens on the news and the source supports every sentence
+    story = Story(id="hap", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/",
+                  published=datetime(2026, 12, 5, 20, 30, tzinfo=timezone.utc), always_relevant=True)
+    copy, writer = write_copy(story, settings, datetime(2026, 12, 5, 20, 45, tzinfo=timezone.utc))
+    assert not copy.skip and copy.caption.startswith("The city has $1.2 million in funding assistance"), copy.caption
+    assert caption_problems(copy, story, writer=writer) == []

@@ -570,6 +570,12 @@ _BACKREF_OPENER_RE = re.compile(r"^(?:At|During|In|After|Before) (?:the|that|thi
 _ITEMS_OPENER_RE = re.compile(r"^The (?:\w+ )?(?:programs?|plans?|projects?|proposals?|changes?|measures?|initiatives?|strategies|options|items) "
                               r"(?:highlighted|mentioned|discussed|described|outlined|presented|listed)\b")   # "The city programs highlighted use..."
 _MONEY_RE = re.compile(r"\$\s?\d[\d,.]*(?:\s?(?:million|billion|thousand))?", re.I)
+# a sentence about "the funds" or "the plan" that never says which (Dec 5, render 558), and one that leans on the sentence
+# before it: a pronoun for someone named earlier, or a conjunction carrying on from it
+_VAGUE_THING_OPENER_RE = re.compile(r"^(?:The|These|Those|This|That) (?:[a-z]+ )?(?:funds?|money|funding|dollars|grants?|plans?|"
+                                    r"programs?|projects?|proposals?|efforts?|initiatives?|measures?|changes?|decisions?|deals?|"
+                                    r"polic(?:y|ies)|ordinances?|cuts?|increases?|fees?|rates?|improvements?|upgrades?)\b")
+_LEANING_OPENER_RE = re.compile(r"^(?:But|And|So|Yet|Or|Still|However|It|Its|They|Their|Them|He|His|She|Her|This|That|These|Those)\b")
 _MEETING_DATE_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:,? (\d{4}))?\b[^.]{0,80}?"
                               r"\b(?:meeting|hearing|session)\b", re.I)
 # Dec 5, render 557: the Fort Worth Report's "Flood mitigation and improvement slated for McCart-Berry corridor in Fort Worth"
@@ -1008,6 +1014,20 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     def _backref(s: str) -> bool:
         return bool(_DEFINITE_OPENER_RE.match(s) or _BACKREF_OPENER_RE.match(s) or _ITEMS_OPENER_RE.match(s) or _DANGLING_RE.search(s)
                     or _ADDITIVE_OPENER_RE.match(s))
+    # Dec 5, render 558: the Fort Worth Report's dek "The funds were mentioned at the latest Community Development Council
+    # meeting. In the last four years, 144 clients have benefited." opened the caption of "$1.2M in homebuyer assistance
+    # available to qualified citizens in Fort Worth", and only its third sentence said which funds ("The city has $1.2 million
+    # in funding assistance available for first-time homebuyers ..."): a summary that opens on "the funds" (the plan, the
+    # program) without saying which, in words the headline never uses (`checks.off_subject`), lets the first sentence that
+    # names the headline's subject open, and the rest follow in order. A dek that names its own subject ("Ericka Lomick
+    # suspended her campaign ...") keeps its place, and a sentence that leans on another ("... barred her", "But ...") never opens
+    if title and len(out) > 1 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and _VAGUE_THING_OPENER_RE.match(out[0]):
+        from .checks import off_subject
+        if off_subject(out[0], title):
+            named = next((k for k, s in enumerate(out) if k and not off_subject(s, title) and not _backref(s)
+                          and not _LEANING_OPENER_RE.match(s) and not _VAGUE_THING_OPENER_RE.match(s)), None)
+            if named:
+                out.insert(0, out.pop(named))
     if len(out) > 1 and _backref(out[0]) and not out[0].endswith("?"):
         lead = next((k for k, s in enumerate(out) if not _backref(s)), None)
         if lead:                              # a nut graf, "At the meeting, ..." or "losses before that" does not open:
