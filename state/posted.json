@@ -392,6 +392,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man shot and killed overnight following a fight in Uptown Dallas, police say"
     },
+    "173d8b25b6eeb5ba": {
+      "at": "2026-12-05T02:49:27.530611+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas secretary of state can rule on Fort Worth-area House candidate’s eligibility"
+    },
     "185c5f387cc8f978": {
       "at": "2026-12-03T16:17:09.987039+00:00",
       "reason": "daily cap for community reached",
@@ -507,6 +512,11 @@
       "reason": "daily cap for crime reached",
       "title": "Deadly Shooting Investigation - Report #2026-03380044"
     },
+    "a5c4efb80e1c8594": {
+      "at": "2026-12-05T02:49:27.530654+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas Supreme Court signals Secretary of State can block Democrat from sitting in Texas House"
+    },
     "a5d502ce7dffec27": {
       "at": "2026-12-03T23:43:11.779276+00:00",
       "reason": "daily cap for sports reached",
@@ -581,6 +591,11 @@
       "at": "2026-12-05T00:14:45.519077+00:00",
       "reason": "daily cap for crime reached",
       "title": "‘Avengers: Doomsday’ To Pay Tribute To Chadwick Boseman, ‘Black Panther’s Letitia Wright Says"
+    },
+    "f00fe91810144897": {
+      "at": "2026-12-05T02:49:27.530672+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas Secretary of State disqualifies Tarrant County House winner who halted bid over felonies"
     },
     "fb893ee64003a2f6": {
       "at": "2026-12-04T20:16:39.903120+00:00",
@@ -5255,6 +5270,11 @@
       "at": "2026-11-28T13:47:01.905314+00:00",
       "reason": "a national celebrity death (WWE's Bronson Reed), not Fort Worth or regional news, with a run-on dek about unconfirmed injuries",
       "title": "Bronson Reed dies at 38: WWE superstar passes unexpectedly due to medical complications"
+    },
+    "afedf4c5ad5c0bcb": {
+      "at": "2026-12-05T02:49:27.529589+00:00",
+      "reason": "the photo is the Pearl Harbor Survivors Association's embroidered patch, not the sailor or his homecoming, and he was killed in the attack, ",
+      "title": "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor"
     },
     "b0347add7751d0a8": {
       "at": "2026-11-28T14:15:27.718999+00:00",
