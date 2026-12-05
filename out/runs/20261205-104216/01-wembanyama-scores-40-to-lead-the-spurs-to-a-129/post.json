@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-104216/01-wembanyama-scores-40-to-lead-the-spurs-to-a-129/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-104216/01-wembanyama-scores-40-to-lead-the-spurs-to-a-129/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals",
+    "caption": "Victor Wembanyama had 40 points, six rebounds and two blocks and Dylan Harper had 31 points as the San Antonio Spurs beat the Dallas Mavericks 129-122 in an NBA Cup quarterfinals game Friday night. The Spurs advance to play Saturday night’s Portland-Memphis winner in the semifinals on Tuesday on the road.\n\nSan Antonio — now in the Cup semifinals for the second straight year — has won five of its past six games.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/wembanyama-scores-40-to-lead-the-spurs-to-a-129-122-win-over-the-mavericks-in-nba-cup-quarterfinals/616-bbc61dd2-cb5b-407f-a90b-3ae3f29b8529\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2f12e0d3c0ce3e3f",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals",
+    "summary": "Victor Wembanyama had 40 points, six rebounds, and two blocks and Dylan Harper had 31 points as the San Antonio Spurs beat the Dallas Mavericks 129-122 in an NBA... DALLAS(AP) — Victor Wembanyama had 40 points, six rebounds and two blocks and Dylan Harper had 31 points as the San Antonio Spurs beat the Dallas Mavericks 129-122 in an NBA Cup quarterfinals game Friday night. The Spurs advance to play Saturday night’s Portland-Memphis winner in the semifinals on Tuesday on the road. San Antonio — now in the Cup semifinals for the second straight year — has won five of its past six games. Dallas lost its third consecutive game after winning its previous five. Stephon Castle and Harper hit consecutive 3-pointers to push the Spurs’ lead to 117-110 with 3:13 remaining after the Mavs had closed to within one. De’Aaron Fox finished with his first triple-double since 2018 — 19 points, 13…",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/wembanyama-scores-40-to-lead-the-spurs-to-a-129-122-win-over-the-mavericks-in-nba-cup-quarterfinals/616-bbc61dd2-cb5b-407f-a90b-3ae3f29b8529",
+    "published": "2026-12-05T06:38:23+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/ac1e5cc2-8558-487e-914b-f59586d351bd/20261205T063643/ac1e5cc2-8558-487e-914b-f59586d351bd_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3398
+  }
+}
