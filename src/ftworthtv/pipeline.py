@@ -248,6 +248,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 # on its feed teaser; the lead the page gave opened "... in this sponsored article by Central Market/H-E-B"
                 report.skipped.append((story, "a sponsored article: an ad, not news"))
                 continue
+            from .filters import betting_promo
+            if betting_promo(story.title, story.summary or "", story.url or ""):
+                # Dec 5, render 548: CBS Sports' Kalshi piece on the Cowboys' playoff odds passed the filter on its one-line
+                # feed teaser; the lead the page gave carried "Kalshi promo code CBSSPORTS55" and a $55 sign-up bonus
+                report.skipped.append((story, "sports betting picks or promo, not news"))
+                continue
             if undated:
                 # the feed stamps every item with its build time: the article page's date decides (Nov 28, NBC 5)
                 window = float(settings.since_hours or 14)

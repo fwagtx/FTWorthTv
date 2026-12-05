@@ -3710,3 +3710,63 @@ def test_render_545_rules(settings, now):
     assert reasons["camps"] == "a call to apply for a program: a notice, not news"
     assert reasons["sam"] == "a city's profile of a resident or business owner: its promotion, not news"
     assert reasons["nbc"].startswith("same story already posted (another outlet or format): Say Hello to Daxbot"), reasons["nbc"]
+
+
+def test_render_548_rules(settings, now, monkeypatch):
+    from datetime import timedelta
+    from ftworthtv.filters import betting_promo, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    import ftworthtv.sources.article as article
+    # a prediction market's prices are its own pitch, whatever team they are about
+    assert betting_promo("Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi")
+    assert betting_promo("Where Seahawks playoff chances stand entering NFL Week 13, according to Kalshi")
+    assert betting_promo("Texas vs. Georgia", "Kalshi's trading prices list the Longhorns as underdogs in Atlanta.")
+    assert betting_promo("Polymarket odds put the Mavericks behind the Thunder")
+    # news about the markets themselves names no prices and stays news
+    assert not betting_promo("Lakers latest in NBA to establish prediction market partnership")
+    assert not betting_promo("Texas sues Kalshi over sports event contracts")
+    assert not betting_promo("Where Cowboys playoff chances stand after the Thanksgiving loss to the Eagles")
+    # a sports site's betting or prediction desk is a betting column, whatever its headline says
+    parlays = "College football conference title bets: Miami, Texas Tech part of expert's parlays for favorites, underdogs"
+    assert betting_promo(parlays, "", "https://www.cbssports.com/betting/news/college-football-conference-title-bets-miami-texas-tech/")
+    assert betting_promo("Where Cowboys playoff chances stand entering NFL Week 13", "",
+                         "https://www.cbssports.com/prediction/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13/")
+    assert not betting_promo("Where Cowboys playoff chances stand entering NFL Week 13", "",
+                             "https://www.cbssports.com/nfl/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13/")
+    assert not betting_promo("Texas Tech's Behren Morton makes his case", "",
+                             "https://www.espn.com/college-football/story/_/id/1/predictions-are-for-the-birds")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    # the draft as render 548 had it: the feed gave one sentence, the headline and the desk say what it is
+    kalshi = Story(id="cbs", source="CBS Sports", source_kind="rss",
+                   title="Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi",
+                   summary="Kalshi's trading prices list the Dallas Cowboys as a long shot to reach the playoffs.",
+                   url="https://www.cbssports.com/prediction/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13-according-to-kalshi/",
+                   published=now - timedelta(minutes=30), category_hint="sports", extra={"scope": "local"})
+    kept, dropped = filter_stories([kalshi], settings, state, now)
+    assert not kept and dropped[0][1] == "sports betting picks or promo, not news", dropped
+    # a pitch only the article's own lead (read after the filter) shows is an ad too
+    teaser = Story(id="cbs2", source="CBS Sports", source_kind="rss",
+                   title="Where Cowboys playoff chances stand entering NFL Week 13",
+                   summary="The Dallas Cowboys are clinging to playoff hopes by a thread.",
+                   url="https://www.cbssports.com/nfl/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13/",
+                   published=now - timedelta(minutes=30), category_hint="sports", extra={"scope": "local"})
+    assert filter_stories([teaser], settings, state, now)[0], "the teaser alone passes the filter"
+
+    def lead(s, min_len=160):
+        s.summary = ("The Dallas Cowboys are clinging to playoff hopes by a thread. Kalshi customers can trade on the game with "
+                     "the best Kalshi promo code CBSSPORTS55, and receive a $55 bonus after $25 in trades.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+
+    def no_net(*a, **k):                # a draft that got past the check would search for photos: fail fast instead
+        raise OSError("network blocked in this test")
+    import socket
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setattr(socket, "create_connection", no_net)
+    settings.offline = False
+    report = run(settings, now=now, stories=[teaser], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "cbs2" and r == "sports betting picks or promo, not news" for s, r in report.skipped), report.skipped

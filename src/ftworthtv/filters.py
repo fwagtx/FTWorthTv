@@ -5,6 +5,7 @@ import logging
 import re
 import unicodedata
 from datetime import datetime
+from urllib.parse import urlsplit
 
 from .config import Settings
 from .models import CATEGORIES, Story
@@ -183,8 +184,17 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          # Nov 29, render 367: CBS Sports' "College football conference championship odds: Georgia favored over Texas,
                          # Indiana a two-touchdown favorite" drafted as a sports text card: a betting line is the sportsbooks' story
                          r"(?:championship|title game|bowl|playoff|super bowl|week \d+|game|opening|futures) odds|"
-                         r"(?:point|two-touchdown|touchdown|\d+(?:\.\d)?-point) (?:favou?rites?|underdogs?)|odds:)\b",
+                         r"(?:point|two-touchdown|touchdown|\d+(?:\.\d)?-point) (?:favou?rites?|underdogs?)|odds:|"
+                         # Dec 5, render 548: CBS Sports' "Where Cowboys playoff chances stand entering NFL Week 13, according
+                         # to Kalshi" (its prediction desk: "Kalshi's trading prices list the Dallas Cowboys as a long shot",
+                         # then a promo code and a $55 bonus) was drafted as a Cowboys story: a prediction market's prices are
+                         # its own pitch. News about the market itself ("Texas sues Kalshi") names no prices and stays
+                         r"according to (?:kalshi|polymarket|prediction markets?)|"
+                         r"(?:kalshi|polymarket)(?:[’']s)? (?:odds|prices|trading prices|traders|customers|promo)|"
+                         r"prediction[- ]markets?[’']? (?:odds|prices))\b",
                          re.I)
+# a sports site's betting or prediction-market desk: CBS Sports files its Kalshi pieces under /prediction/
+_BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/")
 
 
 # Nov 23, Fort Worth Weekly: "Game Show Sets Have Found a Second Life on Interactive Live Streams" ("Some streams let adults
@@ -506,10 +516,13 @@ def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
     return ""
 
 
-def betting_promo(title: str, summary: str = "") -> bool:
+def betting_promo(title: str, summary: str = "", url: str = "") -> bool:
     """'Cowboys vs. Eagles odds, picks, best bets', 'Get almost $4,000 in bonuses from betting apps': a sportsbook pitch
-    carries a team name, so the DFW tier would keep it; it is an ad, not news."""
-    return bool(_BETTING_RE.search(title or "") or _BETTING_RE.search((summary or "")[:300]))
+    carries a team name, so the DFW tier would keep it; it is an ad, not news. So is anything filed under a sports site's
+    betting or prediction-market desk."""
+    path = urlsplit(url or "").path.lower()
+    return bool(_BETTING_RE.search(title or "") or _BETTING_RE.search((summary or "")[:300])
+                or any(seg in path for seg in _BETTING_PATHS))
 
 
 _GAME_NOTES_RE = re.compile(r"^(?:(?:post|pre)-?game|game|weekly|match|series|week \d+)\s+(?:notes|quotes|notebook|stats)\b|"
@@ -3050,7 +3063,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # Nov 24: CBS Sports' "Why the Cowboys and Lions always play on Thanksgiving Day" passed on the Cowboys' name
             dropped.append((story, "a national outlet's magazine feature or explainer, not news"))
             continue
-        if betting_promo(story.title, story.summary or ""):
+        if betting_promo(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "sports betting picks or promo, not news"))
             continue
         if not story.official and _RECIPE_RE.search(story.title or ""):
