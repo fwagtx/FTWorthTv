@@ -4166,3 +4166,29 @@ def test_render_562_rules():
         assert strip_section_label(kept) == kept, kept
     assert strip_section_label("Dallas Weather: First freeze warning of the season takes effect tonight across parts of North Texas") == \
         "First freeze warning of the season takes effect tonight across parts of North Texas"          # Nov 24, render 187
+
+
+def test_render_565_rules():
+    """Dec 5, render 565: WFAA's "Army veteran receives keys to new mortgage-free home in Weatherford" took the story's "Army
+    Capt. Mark Little" for a first name and a surname, searched "Army Capt" and drew Capt. Sanchez briefing a fitness
+    challenge in Germany. A service branch is no one's first name, a rank cut short is no surname, "Army veteran" is the
+    veteran, and a key handover before 100 people is a ceremony: a picture of it, or none."""
+    from ftworthtv.images.subject import describes_person, full_name, happened, plan_subject
+    title = "Army veteran receives keys to new mortgage-free home in Weatherford"
+    body = ("WEATHERFORD, Texas — An Army veteran who was severely injured while serving in Iraq received the keys to a new, "
+            "specially adapted, mortgage-free home Saturday in Weatherford, just weeks before Christmas. About 100 people "
+            "gathered for a ceremony to present Army Capt. Mark Little with the keys to his new home, according to the "
+            "nonprofit organization Homes For Our Troops.")
+    assert full_name("Army", body) == "Army"
+    assert full_name("Navy", "Navy Lt. Jane Doe spoke at the dedication.") == "Navy"
+    assert full_name("Little", "They gathered to present Sgt Little and his wife with the keys. Capt. Mark Little thanked them.") == \
+        "Mark Little"                                                   # a rank before the surname is no first name
+    assert full_name("Sandra", "the novel by author Sandra Brown sold out") == "Sandra Brown"       # Nov 25: unchanged
+    assert full_name("Paxton", "Attorney General Ken Paxton said Tuesday") == "Ken Paxton"
+    assert describes_person("Army", title)
+    assert not describes_person("Army", "Army beats Navy in the 127th meeting")
+    plan = plan_subject(title, body, "community")
+    assert plan.primary is None and plan.mode == "beat" and "Army Capt" not in plan.entities
+    assert happened(title)
+    assert happened("Fort Worth family gets the keys to their new Habitat for Humanity home")
+    assert not happened("Keys to a calmer holiday season, according to Fort Worth counselors")

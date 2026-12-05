@@ -565,14 +565,26 @@ def _strip_trailing_verb(name: str) -> str:
     return " ".join(words)
 
 
+# Dec 5, render 565: WFAA's "Army veteran receives keys to new mortgage-free home in Weatherford" took the story's "Army Capt.
+# Mark Little" for a first name and a surname, searched "Army Capt" and found Capt. Sanchez briefing a fitness challenge in
+# Germany: a service branch is never a first name, and a rank or title cut short with a period is never a surname
+SERVICE_BRANCHES = frozenset({"army", "navy", "marine", "marines", "airman", "guard", "military", "veteran", "veterans"})
+RANK_ABBREVIATIONS = frozenset({"capt", "cpt", "sgt", "ssgt", "msgt", "sfc", "lt", "col", "gen", "maj", "pvt", "pfc", "cpl", "spc",
+                                "adm", "cmdr", "cdr", "ens", "det", "ofc", "dr", "mr", "mrs", "ms", "st", "rev", "hon", "gov", "sen",
+                                "rep", "jr", "sr"})
+
+
 def full_name(name: str, body: str) -> str:
     """A bare surname in a headline ("Paxton") takes the full name the story itself gives ("Ken Paxton"): a surname alone
     finds relatives and namesakes (Angela Paxton, Bill Paxton)."""
     if len(name.split()) != 1 or not name[:1].isupper() or name.isupper() or _known_subject(name.lower()):
         return name
+    if name.lower() in SERVICE_BRANCHES:
+        return name                                   # "Army Capt. Mark Little": the Army is no one's first name (render 565)
     # (Dec 1, render 444: "Jessie-May Hall announced herself ..." gave "Hall" no first name: a hyphenated first name is one name)
     found = re.findall(r"\b([A-Z][a-z]+(?:-[A-Z][a-z]+)?(?: [A-Z]\.)?) " + re.escape(name) + r"\b", body or "")
     firsts = [f for f in found if f.lower() not in STOP and f.lower() not in ADJECTIVES and not _TITLED_RE.match(f"{f} {name}")
+              and f.lower() not in RANK_ABBREVIATIONS and f.lower() not in SERVICE_BRANCHES
               and f.lower() not in ("attorney", "general", "gov", "governor", "sen", "senator", "rep", "mayor", "president", "judge",
                                     "coach", "chief", "commissioner", "sheriff", "officer", "deputy", "lt", "former", "acting")]
     if firsts:
@@ -580,7 +592,7 @@ def full_name(name: str, body: str) -> str:
     # a bare first name takes the surname the story gives: Nov 25, "Sandra brown’s novel ..." searched "Sandra" and found two
     # strangers at Wikimania; the story says "author Sandra Brown"
     lasts = [l for l in re.findall(r"\b" + re.escape(name) + r" ([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b", body or "")
-             if looks_like_person(f"{name} {l}") and not _is_place(f"{name} {l}")]
+             if looks_like_person(f"{name} {l}") and not _is_place(f"{name} {l}") and l.lower() not in RANK_ABBREVIATIONS]
     return f"{name} {max(set(lasts), key=lasts.count)}" if lasts and not _is_place(name) else name
 
 
@@ -588,7 +600,8 @@ def full_name(name: str, body: str) -> str:
 # drew a school bus at an Army post's school from the district's institution fallback: "Fort Worth ISD teen" is the teen,
 # and the district is only where she studies
 _DESCRIBES_PERSON = (r"(?:'s|’s)?\s+(?:teens?|teenagers?|students?|seniors?|juniors?|sophomores?|freshm[ae]n|grads?|graduates?|"
-                     r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?)\b")
+                     r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?|"
+                     r"veterans?)\b")    # "Army veteran receives keys ...": the veteran, never the Army (render 565)
 
 
 def describes_person(name: str, title: str) -> bool:
@@ -857,6 +870,11 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   # Nov 24: "Affidavit: Dallas mother ambushed on her birthday by brother-in-law, nephew" drew the Dallas skyline
                   " ambushed", " ambush ", "gunned down",
                   " fired", "resigns", "resigned", "steps down", "walks out", "protest", "ceremony", "ribbon", "reopens", "debut",
+                  # Dec 5, render 565: "Army veteran receives keys to new mortgage-free home in Weatherford" was a ceremony of
+                  # 100 people, and the search found Capt. Sanchez briefing a fitness test in Germany: a key handover is a happening
+                  "receives keys", "receive keys", "received keys", "receives the keys", "received the keys", "gets keys",
+                  "gets the keys", "handed the keys", "hands the keys", "hands over the keys", "keys to new home", "keys to a new home",
+                  "keys to his new home", "keys to her new home", "keys to their new home", "key ceremony",
                   "convicted", "found guilty", "pleads guilty", "pleaded guilty", "acquitted", "verdict", "sentenced to", "raided",
                   # game results (Nov 22: "TCU Falls to Utah in Home Finale" went out with an empty Amon G. Carter Stadium from 2017)
                   " falls to ", " fall to ", " falls in ", " fell to ", " drops ", " dropped ", " edges ", " edged ", " tops ", " topped ",
