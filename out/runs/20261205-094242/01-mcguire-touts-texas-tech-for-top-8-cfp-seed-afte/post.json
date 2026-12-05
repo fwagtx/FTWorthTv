@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-094242/01-mcguire-touts-texas-tech-for-top-8-cfp-seed-afte/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-094242/01-mcguire-touts-texas-tech-for-top-8-cfp-seed-afte/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'",
+    "caption": "Texas Tech coach Joey McGuire believes the Red Raiders should have a shot at a CFP home game after a heartbreaking 34-33 loss to Utah.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50690422/texas-tech-confident-top-8-cfp-seed-awaits-loss-utah\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "ff26fa6787e718df",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'",
+    "summary": "Texas Tech coach Joey McGuire believes the Red Raiders should have a shot at a CFP home game after a heartbreaking 34-33 loss to Utah. ARLINGTON, Texas -- Despite a 34-33 loss to Utah in the Big 12 championship game Friday night, Texas Tech coach Joey McGuire believes the Red Raiders proved they are worthy of a College Football Playoff spot, potentially even a home game. The No. 9 Red Raiders squandered a 19-point lead against the No. 2 Utes, who scored the winning touchdown on a 5-yard pass from Devon Dampier to Wayshawn Parker with three seconds remaining in the Big 12's final championship game at AT&T Stadium. \"Hats off to the No. 2 team in the country,\" McGuire said. \"I started the week off saying that if I had a Heisman vote, I'd vote for Dampier. The guy was as advertised, did such a phenomenal job. We just went toe-to-toe with the No. 2 team in the country and took a lead into…",
+    "url": "https://www.espn.com/college-football/story/_/id/50690422/texas-tech-confident-top-8-cfp-seed-awaits-loss-utah",
+    "published": "2026-12-05T15:31:15+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8088
+  }
+}

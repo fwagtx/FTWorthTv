@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-05T16:07:42.289955+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-094242/02-where-cowboys-playoff-chances-stand-entering-nfl/post.jpg",
+    "credit": "Photo: EvanTech10 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_Inside_(Dec_2025).jpg",
+    "photo_id": "lib-at-t-stadium-inside-dec-2025-jpg",
+    "subject": "topic:att-stadium"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-094242/02-where-cowboys-playoff-chances-stand-entering-nfl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi",
+    "caption": "Kalshi's trading prices list the Dallas Cowboys as a long shot to reach the playoffs. America's Team is clinging to playoff hopes by a thread.\n\nDespite averaging an NFL-best 31.3 points per game, the Cowboys' defensive struggles have doomed them this season. They blew a 31-10 lead on Thanksgiving against the division rival Eagles to lose 39-38 at home.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/prediction/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13-according-to-kalshi/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ad1bd6ea604fd89a",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi",
+    "summary": "Kalshi's trading prices list the Dallas Cowboys as a long shot to reach the playoffs. For the Dallas Cowboys' upcoming Monday Night Football game with the Seattle Seahawks in Week 13, Kalshi customers can trade on the game with the best Kalshi promo code CBSSPORTS55, and receive a $55 bonus here after $25 in trades : Dallas own a 5-7 record and sits at 11th place in the NFC. America's Team is clinging to playoff hopes by a thread. Despite averaging an NFL-best 31.3 points per game, the Cowboys' defensive struggles have doomed them this season. They blew a 31-10 lead on Thanksgiving against the division rival Eagles to lose 39-38 at home. Kalshi's prices reflect just how remote Dallas' postseason hopes are at this point. New users can act on the Kalshi promo code to receive this offer. Users who haven't signed up for Kalshi and wish to take advantage of a $55 bonus can follow the steps…",
+    "url": "https://www.cbssports.com/prediction/news/where-cowboys-playoff-chances-stand-entering-nfl-week-13-according-to-kalshi/",
+    "published": "2026-12-05T15:12:28+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/09/28/37e19948-de7f-418c-9823-7b869018391b/dak-prescott-dallas-cowboys-imagn-images-8.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.712
+  }
+}
