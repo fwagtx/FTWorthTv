@@ -3991,3 +3991,42 @@ def test_render_556_rules(settings, now):
     kept, dropped = filter_stories([stories[0], thr], settings, State(settings.state_path), now)
     assert not kept, [(s.title, s.extra) for s in kept]
     assert {s.id for s, r in dropped if r == "awards-season trade news about taylor swift, not the moment itself"} == {"var", "thr"}, dropped
+
+
+def test_render_557_rules(settings, now):
+    """Dec 5, render 557: the Fort Worth Report's "Flood mitigation and improvement slated for McCart-Berry corridor in Fort
+    Worth" (published Dec. 5, a Documenters report on a Nov. 12 public meeting) was skipped as "the caption never names what
+    the headline is about": its caption was the page's dek alone ("... the plan is currently valued at $80 million, according to
+    the city."), the lede that names the project went as its repeat ("$80 million" twice), and the meeting's date, after the
+    meeting, read as no meeting recap."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.writer import stale_meeting_recap, write_copy
+    settings.writer = "template"
+    title = "Flood mitigation and improvement slated for McCart-Berry corridor in Fort Worth"
+    summary = ("As outlined by Fort Worth Transportation and Public Works Department the plan is currently valued at $80 million, "
+               "according to the city. An $80 million flood mitigation and improvement project is currently being outlined for the "
+               "McCart Avenue-Berry Street area. The plan was outlined by the Fort Worth Transportation and Public Works Department at "
+               "a public meeting Nov. 12. Project manager Benjamin Thompson explained Phase I of the city’s plan to improve the "
+               "flooding problems that historically plague the McCart-Berry corridor.")
+    # 1. a dek that never names what the headline is about gives way to the lede that does, even when the lede repeats its figure
+    sents = _sentences(summary, title=title)
+    assert sents[0].startswith("An $80 million flood mitigation and improvement project"), sents
+    assert not any("currently valued" in s for s in sents)
+    # (a dek that names the subject keeps its place, and its figure said again is still the nut graf repeating itself)
+    kept = _sentences("Fort Worth will spend $7 million on a new library in the Wedgwood neighborhood, the city said. "
+                      "The $7 million library is scheduled to open in the fall of 2027, according to a city release.",
+                      title="Fort Worth plans new Wedgwood library")
+    assert len(kept) == 1 and kept[0].startswith("Fort Worth will spend $7 million on a new library"), kept
+    # 2. a meeting whose date comes after it is a meeting too: more than a week before the story, a late recap
+    pub = datetime(2026, 12, 5, 20, 0, tzinfo=timezone.utc)
+    story = Story(id="fwr", source="Fort Worth Report", source_kind="rss", title=title, summary=summary, published=pub,
+                  url="https://fortworthreport.org/2026/12/05/flood-mitigation-and-improvement-slated-for-mccart-berry-corridor-in-fort-worth/")
+    assert stale_meeting_recap(story, pub)
+    copy, _ = write_copy(story, settings, pub)
+    assert copy.skip and copy.skip_reason == "a meeting recap more than a week old"
+    soon = Story(id="soon", source="Fort Worth Report", source_kind="rss", title=title, url="https://x/soon", published=pub,
+                 summary="The city will outline an $80 million flood mitigation project at a public meeting Dec. 15 at Southwest Library.")
+    recent = Story(id="recent", source="Fort Worth Report", source_kind="rss", title=title, url="https://x/recent", published=pub,
+                   summary="The city outlined an $80 million flood mitigation project at a public meeting Dec. 1 at Southwest Library.")
+    assert not stale_meeting_recap(soon, pub) and not stale_meeting_recap(recent, pub)

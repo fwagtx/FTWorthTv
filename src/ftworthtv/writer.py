@@ -572,6 +572,11 @@ _ITEMS_OPENER_RE = re.compile(r"^The (?:\w+ )?(?:programs?|plans?|projects?|prop
 _MONEY_RE = re.compile(r"\$\s?\d[\d,.]*(?:\s?(?:million|billion|thousand))?", re.I)
 _MEETING_DATE_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:,? (\d{4}))?\b[^.]{0,80}?"
                               r"\b(?:meeting|hearing|session)\b", re.I)
+# Dec 5, render 557: the Fort Worth Report's "Flood mitigation and improvement slated for McCart-Berry corridor in Fort Worth"
+# (published Dec. 5, a Documenters report: "The plan was outlined by the Fort Worth Transportation and Public Works Department
+# at a public meeting Nov. 12.") put the date after the meeting
+_MEETING_THEN_DATE_RE = re.compile(r"\b(?:at|during|in) (?:an?|the|its|their) (?:[\w-]+ ){0,3}(?:meeting|hearing)\s+(?:on\s+)?"
+                                   r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:,? (\d{4}))?\b", re.I)
 
 
 # Nov 28, render 340: the Fort Worth Report's "Landmark Commission approves 9 waivers for new Stockyards boutique hotel"
@@ -593,7 +598,8 @@ def stale_meeting_recap(story: Story, now: datetime) -> bool:
     more than a week old is not news for a daily page. A meeting still to come is never stale."""
     from datetime import date as _date
     lead = " ".join(_split_sentences(collapse_ws(story.summary or ""))[:3])
-    m = _MEETING_DATE_RE.search(lead) or _BODY_ACTED_RE.search(lead) or _BODY_HEARD_RE.search(lead)
+    m = (_MEETING_DATE_RE.search(lead) or _MEETING_THEN_DATE_RE.search(lead) or _BODY_ACTED_RE.search(lead)
+         or _BODY_HEARD_RE.search(lead))
     if not m:
         return False
     months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
@@ -837,6 +843,16 @@ _FAITH_CLAIM_RE = re.compile(r"\b(?:the Lord|God|Allah|the Almighty|Waheguru|Jes
 _RELEASE_TODAY_RE = re.compile(r"\btoday announced\b|\bannounced today\b(?!['’])")
 
 
+def _fuller_than_dek(out: list[str], part: str, title: str, raw_first: str) -> bool:
+    """Is `part`, about to go as a repeat of the caption's only sentence, the lede that names what a vague dek did not? Only
+    a dek alone in the caption (the summary's first sentence) that shares no word with the headline gives way, and only to
+    a sentence that does (the words `checks.off_subject` reads: never "Fort Worth" or "city" alone)."""
+    if not title or len(out) != 1 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first:
+        return False
+    from .checks import off_subject
+    return bool(off_subject(out[0], title)) and not off_subject(part, title)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -948,11 +964,17 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "The ultimate feel-good show ... presented by PNC Bank" (Nov 24)
         if any(w in part.lower() for w in BOILERPLATE) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
-        if any(_similar(part, prev) or shared_run(prev, part) for prev in out):     # og:description often repeats the first paragraph
-            continue
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
-        if money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out):
-            continue                                          # "$7 million" a second time is the nut graf repeating itself
+        if (any(_similar(part, prev) or shared_run(prev, part) for prev in out)      # og:description often repeats the first paragraph
+                or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)):
+            # ("$7 million" a second time is the nut graf repeating itself) ... unless what repeats is a dek that never names
+            # what the headline is about: Dec 5, render 557, the Fort Worth Report's dek "... the plan is currently valued at
+            # $80 million, according to the city." kept the caption and its lede, "An $80 million flood mitigation and
+            # improvement project is currently being outlined for the McCart Avenue-Berry Street area.", went as its repeat;
+            # the caption never said what the plan was. The sentence that names it takes the dek's place
+            if not _fuller_than_dek(out, part, title, raw_first):
+                continue
+            out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
         if _QUESTION_REF_RE.search(part):
