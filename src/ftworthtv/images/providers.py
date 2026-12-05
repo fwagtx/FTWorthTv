@@ -826,6 +826,31 @@ def vantage_only(plain: str, subject: str) -> bool:
     return bool(hits) and all(_VANTAGE_BEFORE_RE.search(plain[max(0, h - 60):h]) for h in hits)
 
 
+# Dec 5, render 560: "Pearl Harbor" found "Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance" (two shipyard
+# workers coiling a hose on a pier) for WWII veterans flying to Hawaii for the attack's 85th anniversary, as render 536's search
+# had found the "Pearl Harbor Survivors Association Patch": the subject's name was only the first half of an institution's
+# name. Of all past Commons picks for a named subject, those two are the only files whose name reads so.
+_INSTITUTION_TAIL_RE = re.compile(r"(?:naval (?:shipyard|station|base|air station)|shipyard|navy yard|joint base|air force base|"
+                                  r"survivors association|association|foundation|society|high school|middle school|elementary|"
+                                  r"independent school district|isd|university|college|hospital|medical center|airport|"
+                                  r"police department|fire department|chamber of commerce|national cemetery|cemetery)(?![a-z0-9])")
+
+
+def institution_named_after(plain: str, subject: str, story_text: str = "") -> bool:
+    """The file names `subject` only as the start of an institution's name ("Pearl Harbor Naval Shipyard", "Pearl Harbor
+    Survivors Association") that the story does not name: that institution's picture, not the subject's. `plain` is the
+    lowercased file name and title with punctuation as spaces."""
+    hits = list(re.finditer(r"(?<![a-z0-9])" + re.escape(subject) + r" ", plain))
+    if not hits:
+        return False
+    story = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", (story_text or "").lower()) + " "
+    for h in hits:
+        m = _INSTITUTION_TAIL_RE.match(plain, h.end())
+        if not m or f" {subject} {m.group(0)} " in story:
+            return False                     # the subject itself, or the institution the story is about
+    return True
+
+
 def km_between(a: tuple[float, float], b: tuple[float, float]) -> float:
     """Great-circle distance between two (latitude, longitude) points, in kilometres."""
     import math
@@ -910,6 +935,9 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                                      # the subject, whole and in order, in the file name or its title ("hippo|hippopotamus")
             if require and any(all(vantage_only(plain, alt) for alt in w.split("|") if f" {alt} " in plain) for w in require):
                 continue                                      # "... seen from Reunion Tower": the view from the subject, not the subject
+            if require and len(require[0].split()) > 1 and \
+                    all(institution_named_after(plain, alt, story_text) for alt in require[0].split("|") if f" {alt} " in plain):
+                continue                                      # "Pearl Harbor Naval Shipyard ...": the shipyard, not Pearl Harbor (render 560)
             if taken_after:                                   # an event wants a picture from the event, not from years ago
                 taken = iso_date(cand.taken)
                 if not taken or taken < taken_after:

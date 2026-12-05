@@ -1101,7 +1101,10 @@ _VENUE_NAME_RE = re.compile(r"\b(?:arena|stadium|field|center|centre|park|colise
 # Dec 4, render 536: "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor" searched "Pearl Harbor" and
 # drew the Pearl Harbor Survivors Association's embroidered patch: a place named only after "years after" is where something
 # happened long ago, not this story's subject (a homecoming in North Texas), so it is no picture
-_HISTORY_CLAUSE_RE = re.compile(r"\b(?:years?|decades?|centur(?:y|ies)|generations?)\s+(?:after|since|following)\b([^,:;—–]*)", re.I)
+# Dec 5, render 560: "WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack" searched "Pearl
+# Harbor" and drew a shipyard crew coiling a hose: "the 85th anniversary of" names history the same way "85 years after" does
+_HISTORY_CLAUSE_RE = re.compile(r"(?:\b(?:years?|decades?|centur(?:y|ies)|generations?)\s+(?:after|since|following)|"
+                                r"(?:\b[\w-]+(?:st|nd|rd|th)\s+)?\banniversary\s+of)\b([^,:;—–]*)", re.I)
 
 
 _COUNT_WORDS = frozenset("""a an the one two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty

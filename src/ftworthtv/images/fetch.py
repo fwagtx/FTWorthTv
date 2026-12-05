@@ -5,7 +5,20 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+import re
+
 from .. import http
+
+# Dec 5, render 560: the Fort Worth Report's feed gives each story's photo as WordPress's 300-pixel copy
+# ("mayors_BW-300x196.jpg") and the card blew it up to 875 pixels, soft as a fax; 42 of its past posts went out that way. The
+# upload without the "-WxH" tail is the original (here 2300x1500), which WordPress always keeps.
+_WP_SIZE_RE = re.compile(r"(/wp-content/uploads/[^?#]+?)-\d{2,4}x\d{2,4}(\.(?:jpe?g|png|webp|gif))(?=$|[?#])", re.I)
+
+
+def wp_original(url: str) -> str | None:
+    """The original upload behind a WordPress size copy ("photo-300x196.jpg" -> "photo.jpg"), or None when `url` is not one."""
+    m = _WP_SIZE_RE.search(url or "")
+    return url[:m.start()] + m.group(1) + m.group(2) if m else None
 
 
 def download_image(url: str, dest: Path, *, headers: dict | None = None, max_side: int = 3000) -> Path:

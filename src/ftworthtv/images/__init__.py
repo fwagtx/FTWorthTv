@@ -123,11 +123,15 @@ def immigration_enforcement(text: str) -> bool:
 
 
 def _download(url: str, dest: Path, headers: dict | None = None) -> Path | None:
-    try:
-        return download_image(url, dest, headers=headers)
-    except Exception as exc:
-        log.warning("image download failed %s: %s", url, exc)
-        return None
+    from .fetch import wp_original
+    for attempt in (wp_original(url), url):      # a WordPress size copy: the original upload first (render 560), the copy if not
+        if not attempt:
+            continue
+        try:
+            return download_image(attempt, dest, headers=headers)
+        except Exception as exc:
+            log.warning("image download failed %s: %s", attempt, exc)
+    return None
 
 
 _THIRD_PARTY_RE = re.compile(r"\b(courtesy|rendering|renderings|getty|ap photo|associated press|reuters|afp|handout|screenshot|screen grab|file photo|"

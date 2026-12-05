@@ -4066,3 +4066,82 @@ def test_render_558_rules(settings, now):
     copy, writer = write_copy(story, settings, datetime(2026, 12, 5, 20, 45, tzinfo=timezone.utc))
     assert not copy.skip and copy.caption.startswith("The city has $1.2 million in funding assistance"), copy.caption
     assert caption_problems(copy, story, writer=writer) == []
+
+
+def test_render_560_rules(settings, monkeypatch, tmp_path):
+    """Dec 5, render 560: the Fort Worth Report's "As Parker plans departure, candidates emerge" card blew the feed's 300-pixel
+    WordPress copy ("mayors_BW-300x196.jpg") up to 875 pixels while the original upload is 2300x1500; and "WWII veterans travel to
+    Hawaii to commemorate 85th anniversary of Pearl Harbor attack" searched "Pearl Harbor" and drew "Pearl Harbor Naval Shipyard
+    Supports AUKUS Submarine Maintenance" (two shipyard workers coiling a hose on a pier)."""
+    import ftworthtv.images as images
+    from ftworthtv.images import providers
+    from ftworthtv.images.fetch import wp_original
+    from ftworthtv.images.subject import history_only, plan_subject
+
+    # the original upload, never WordPress's size copy
+    base = "https://fortworthreport.org/wp-content/uploads/2026/12/"
+    assert wp_original(base + "mayors_BW-300x196.jpg") == base + "mayors_BW.jpg"
+    assert wp_original(base + "Untitddddled-1-300x225.jpg") == base + "Untitddddled-1.jpg"
+    assert wp_original(base + "0801-BenbrookLake-02-1024x683.jpg?w=640") == base + "0801-BenbrookLake-02.jpg"
+    assert wp_original(base + "logo-150x150.png") == base + "logo.png"
+    for url in (base + "mayors_BW.jpg", base + "1203-MC-MayorParker-03.jpg", "https://example.com/img/photo-300x196.jpg",
+                "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/camp-bowie-boulevard.png?fit=1140%2C955&ssl=1", ""):
+        assert wp_original(url) is None, url
+    tried: list[str] = []
+
+    def fake_download(url, dest, headers=None):
+        tried.append(url)
+        if fail_original and url == base + "mayors_BW.jpg":
+            raise OSError("404")
+        return dest.with_suffix(".jpg")
+    monkeypatch.setattr(images, "download_image", fake_download)
+    fail_original = False
+    assert images._download(base + "mayors_BW-300x196.jpg", tmp_path / "source") == tmp_path / "source.jpg"
+    assert tried == [base + "mayors_BW.jpg"]                                   # the original, first and only
+    tried.clear()
+    fail_original = True
+    assert images._download(base + "mayors_BW-300x196.jpg", tmp_path / "source") == tmp_path / "source.jpg"
+    assert tried == [base + "mayors_BW.jpg", base + "mayors_BW-300x196.jpg"]   # the copy when the original will not come
+    tried.clear()
+    images._download("https://www.fortworthtexas.gov/files/assets/public/v/1/news/photo.jpg", tmp_path / "x")
+    assert tried == ["https://www.fortworthtexas.gov/files/assets/public/v/1/news/photo.jpg"]
+
+    # "the 85th anniversary of" names history the way "85 years after" does
+    title = "WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack"
+    body = ("American Airlines hosted 85 veterans and Rosie the Riveters on a flight from DFW Airport to Honolulu on Dec. 3. Dec. 7 "
+            "marks the 85th anniversary of the 1941 Japanese surprise attack on Pearl Harbor.")
+    assert history_only("Pearl Harbor", title)
+    assert "Pearl Harbor" not in plan_subject(title, body, "culture").search_names
+    assert history_only("Pearl Harbor", "American Airlines to bring more than 85 World War II veterans to Hawaii for 85th "
+                                        "anniversary of the attack on Pearl Harbor")
+    assert not history_only("Pearl Harbor", "The 85th anniversary of Pearl Harbor attack draws survivors to Hawaii")  # it is the story
+    assert not history_only("Pearl Harbor", "Survivors gather at Pearl Harbor for 85th anniversary of the attack")    # the story is there
+    assert not history_only("Fort Worth Zoo", "Fort Worth Zoo marks 100th anniversary of its opening")
+    assert history_only("Pearl Harbor", "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor")   # render 536
+
+    # a file that names the subject only as the start of an institution's name is the institution's picture
+    assert providers.institution_named_after(" pearl harbor naval shipyard supports aukus submarine maintenance 10058888 jpg ",
+                                             "pearl harbor")
+    assert providers.institution_named_after(" pearl harbor survivors association patch jpg ", "pearl harbor")
+    assert providers.institution_named_after(" fort worth police department headquarters jpg ", "fort worth")
+    assert not providers.institution_named_after(" uss arizona memorial at pearl harbor jpg ", "pearl harbor")
+    assert not providers.institution_named_after(" pearl harbor naval shipyard and battleship row at pearl harbor ", "pearl harbor")
+    assert not providers.institution_named_after(" pearl harbor naval shipyard drydock jpg ", "pearl harbor",
+                                                 "Pearl Harbor Naval Shipyard workers finish the drydock")   # the story's own shipyard
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc",
+                                        provider="wikimedia", title=name,
+                                        source_url=f"https://commons.wikimedia.org/wiki/File:{name.replace(' ', '_')}.jpg")
+    shipyard = cand(3, "Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance (10058888)")
+    row = cand(2, "Aerial view of Pearl Harbor")
+    query = [("Pearl Harbor", (), ("pearl harbor",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[shipyard, row]]))
+    assert providers.find_photo(query, settings, fallback=False, story_text=f"{title} {body}") is row
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[shipyard]]))
+    assert providers.find_photo(query, settings, fallback=False, story_text=f"{title} {body}") is None
+    assert providers.find_photo(query, settings, fallback=False,
+                                story_text="Pearl Harbor Naval Shipyard sends a crew to Australia for AUKUS submarine work") is shipyard
+    precinct = cand(4, "Dallas Police Department Northeast Patrol Division")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[precinct]]))
+    assert providers.find_photo([("Dallas", (), ("dallas",))], settings, fallback=False) is precinct   # one-word names: unchanged
