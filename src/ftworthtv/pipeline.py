@@ -382,6 +382,29 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         break
                 twin = twin or next((d.story.title for d in drafts if same_seat_decision(
                     story.title, story.summary or "", d.story.title, story.url or "", d.story.url or "")), None)
+            if not twin and cat == "sports":
+                # Dec 5, render 549: AP's "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot
+                # likely awaits" was drafted 50 minutes after ESPN's "McGuire touts Texas Tech for top-8 CFP seed after taking
+                # Utah 'down to the wire'" went out: its headline names one team, the lead's score sentence the other. A game is
+                # one post; a game the lead puts on a later day than the post went out is another game
+                from .filters import game_day as _game_day, same_game_told
+                game_day = _game_day(story.summary or "", now.astimezone(settings.tz))
+                for info in (state.data.get("posted", {}) or {}).values():
+                    if not isinstance(info, dict) or info.get("category") != "sports":
+                        continue
+                    try:
+                        at = datetime.fromisoformat(info.get("at", ""))
+                    except Exception:
+                        continue
+                    if not at.tzinfo or abs((now - at).total_seconds()) > 24 * 3600:
+                        continue
+                    if game_day and at.astimezone(settings.tz).date() < game_day:
+                        continue
+                    if same_game_told(story.title, story.summary or "", info.get("title", "")):
+                        twin = info.get("title", "")
+                        break
+                twin = twin or next((d.story.title for d in drafts if (d.copy.category or d.story.category) == "sports"
+                                     and same_game_told(story.title, story.summary or "", d.story.title)), None)
             if twin:                  # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through

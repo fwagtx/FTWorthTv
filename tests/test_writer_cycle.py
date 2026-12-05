@@ -3770,3 +3770,80 @@ def test_render_548_rules(settings, now, monkeypatch):
     report = run(settings, now=now, stories=[teaser], publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "cbs2" and r == "sports betting picks or promo, not news" for s, r in report.skipped), report.skipped
+
+
+def test_render_549_rules(settings, now, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import _final_scores, filter_stories, game_day, result_sentence, same_game, same_game_told
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    # a preview that "seeks" a win is the game still to come, "win over" or not: the night's result is its own post
+    preview = "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia"
+    assert not same_game("No. 3 Texas tops No. 1 Georgia 27-24 for first SEC title", preview)
+    assert not same_game("Georgia beats Texas 31-20 in SEC championship game", preview)
+    assert same_game("No. 5 Texas avoids letdown, routs Arkansas 45-3 on Senior Day", "Arch Manning steps up as Longhorns blow out Arkansas")
+    assert same_game("Real Madrid stumble in La Liga title chase with 2-1 loss to Alaves", "Alaves stun Real Madrid 2-1")   # a title chase is no preview
+    # a record with a ranking after it is a record, not a score
+    lead = ("No. 8 Texas Tech will have to forget about the collapse that cost the Red Raiders a second consecutive Big 12 "
+            "championship. There’s probably at least one more meaningful game to play for a program determined to show it "
+            "belongs on the College Football Playoff stage. The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead "
+            "over the final 17 minutes, falling to No. 2 Utah 34-33 when Devon Dampier threw a 5-yard touchdown pass to "
+            "Wayshawn Parker with 3 seconds remaining in the Big 12 title game Friday night. “A lot of guys upset.")
+    assert result_sentence(lead).startswith("The Red Raiders (11-2, No. 9 CFP) couldn't hold") and result_sentence(lead).endswith("Friday night.")
+    assert _final_scores(result_sentence(lead)) == {(34, 33)}
+    # a headline that names one team, a lead that gives the other and the score: the game already posted
+    recap = "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits"
+    mcguire = "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'"
+    assert not same_game(recap, mcguire) and same_game_told(recap, lead, mcguire)
+    assert not same_game_told(recap, lead, "12-0 Utah, defending champ Texas Tech, go into Big 12 title")      # the preview
+    assert not same_game_told(recap, lead, "Sources: Texas getting star pass rusher Simmons back for SEC title game")
+    # news the lead ties to a score is its own story, and so is a preview that recalls the last meeting
+    assert not same_game_told("TCU fires Sonny Dykes four years after making CFP championship game",
+                              "TCU fired coach Sonny Dykes on Sunday, a day after a 31-14 loss to Utah in its home finale.",
+                              "TCU Falls to Utah in Home Finale")
+    assert not same_game_told("Cowboys' Jones backing Schottenheimer despite 'damning setbacks'",
+                              "Jerry Jones said Friday he backs his coach after the Cowboys blew a 21-point lead in a 39-38 loss to the Eagles.",
+                              "Cowboys blow 21-point lead in 39-38 Thanksgiving loss to Eagles")
+    assert not same_game_told("Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage",
+                              "The Mavericks beat the Suns 120-110 in Dallas last month.",
+                              "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play")
+    # the weekday in the score sentence dates the game: a post from before that day told another game of the series
+    sat = datetime(2026, 12, 5, 22, 0)
+    assert game_day(lead, sat) == datetime(2026, 12, 4).date()
+    assert game_day("The Rangers beat the Houston Astros 4-2 on Saturday night to even the series.", sat) == sat.date()
+    assert game_day("The Rangers beat the Astros 4-2.", sat) is None
+    # end to end: the preview posted in the morning does not hold back the night's result
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    pre = Story(id="kxan", source="KXAN Austin", source_kind="rss", title=preview, summary="", url="https://x/kxan",
+                published=now - timedelta(hours=11), category_hint="sports", extra={"scope": "texas"})
+    state.record(PostDraft(story=pre, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=10), day)
+    result = Story(id="wfaa", source="WFAA Sports", source_kind="rss", title="No. 3 Texas tops No. 1 Georgia 27-24 for first SEC title",
+                   summary="Arch Manning threw two touchdown passes as No. 3 Texas beat No. 1 Georgia 27-24 in Atlanta.",
+                   url="https://www.wfaa.com/article/sports/texas-georgia", published=now - timedelta(minutes=20),
+                   category_hint="sports", extra={"scope": "texas"})
+    kept, dropped = filter_stories([result], settings, state, now)
+    assert [s.id for s in kept] == ["wfaa"], dropped
+    # end to end: AP's recap, drafted 50 minutes after ESPN's story of the same game went out, is skipped as that game
+    when = datetime(2026, 12, 5, 16, 12, tzinfo=timezone.utc)
+    state2 = State(settings.state_path)
+    espn = Story(id="espn", source="ESPN College Football", source_kind="rss", title=mcguire, summary="", url="https://x/espn",
+                 published=when - timedelta(hours=1), category_hint="sports", extra={"scope": "texas"})
+    state2.record(PostDraft(story=espn, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                  PublishResult(ok=True, publisher="dryrun", post_id="2"), when - timedelta(minutes=1), when.astimezone(settings.tz).date().isoformat())
+    state2.save()
+    ap = Story(id="ap", source="WFAA Sports", source_kind="rss", title=recap, summary=lead,
+               url="https://www.wfaa.com/article/syndication/associatedpress/no-8-texas-techs-collapse/616-20ff4e77",
+               published=when - timedelta(minutes=18), category_hint="sports", extra={"scope": "dfw"})
+
+    def no_net(*a, **k):                # a draft that got past the check would search for photos: fail fast instead
+        raise OSError("network blocked in this test")
+    import socket
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setattr(socket, "create_connection", no_net)
+    report = run(settings, now=when, stories=[ap], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "ap" and r.startswith("same news already posted: McGuire touts Texas Tech") for s, r in report.skipped), report.skipped

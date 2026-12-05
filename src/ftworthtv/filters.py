@@ -1635,7 +1635,10 @@ def _named_teams(title: str) -> set[str]:
 # a team's record is not a final score: "finish 4-0 in NBA Cup group play", "improve to 5-2", "(9-3)", "a 4-0 start"
 _RECORD_RE = re.compile(r"\b(?:finish(?:es|ed)?|improves?|improved|moves?|moved|goes|go|went|stays?|stayed|falls?|fell|drops?|"
                         r"dropped|climbs?|climbed|remains?|remained|now|at|to)\s+(?:to\s+)?\d{1,3}-\d{1,3}\b|"
-                        r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3})?\)|\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season)\b", re.I)
+                        # Dec 5, render 549: AP's "The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead": a record
+                        # with a ranking after it is still a record
+                        r"\(\d{1,3}-\d{1,3}(?:,\s*\d{1,3}-\d{1,3})?(?:,\s*No\.\s*\d{1,2}\b[^)]{0,20})?\)|"
+                        r"\b\d{1,3}-\d{1,3}\s+(?:start|record|mark|season)\b", re.I)
 
 
 # Dec 3, render 488: "12-0 Utah, defending champ Texas Tech, go into Big 12 title" leads with a team's record, not a score
@@ -1759,11 +1762,21 @@ def term_is_subject(term: str, title: str) -> bool:
     return lead.startswith(term)
 
 
+# Dec 5, render 549: KXAN's "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia", a preview that went out at
+# 8:31, read as a result on "win over": the result of that game, that night, would have been dropped as its repeat
+_PREVIEW_INTENT_RE = re.compile(r"\b(?:seeks?|seeking|eyes|eyeing|aims? (?:for|to)|aiming (?:for|to)|looks? to|looking to|chases|"
+                                r"chasing|to chase|hopes? to|hoping to|bids? for|ready to|prepares? for|preparing for|previews?|"
+                                r"how to watch|what to watch|keys to|to face|will face|elusive|in search of|tries to|trying to)\b",
+                                re.I)
+
+
 def same_game(a: str, b: str) -> bool:
     """'Arch Manning steps up as Longhorns blow out Arkansas' and 'No. 5 Texas avoids letdown, routs Arkansas 45-3' are one
     game (Nov 22: the second was drafted the morning after the first went out): two results that name the same two teams."""
     from .images.subject import happened
     def _result(t: str) -> bool:
+        if _PREVIEW_INTENT_RE.search(t or ""):
+            return False                                  # "seeks ... elusive win over No. 1 Georgia" is a game still to come
         return happened(t) or bool(_SCORE_RE.search(_LEAD_RECORD_RE.sub(" ", t or "")) or _RESULT_RE.search(t or ""))
     if not (_result(a) and _result(b)):
         return False                                      # a preview and a result are two stories
@@ -1784,6 +1797,66 @@ def same_game(a: str, b: str) -> bool:
     teams = ta | tb
     units = {k if k in teams else next((t for t in sorted(teams) if k in t.split()), k) for k in shared}
     return len(units) >= 2
+
+
+_WEEKDAY_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
+
+
+def result_sentence(summary: str) -> str:
+    """The first sentence of a lead that gives a game's final score ("... falling to No. 2 Utah 34-33 when Devon Dampier threw
+    a 5-yard touchdown pass ... in the Big 12 title game Friday night"); a record ("(11-2, No. 9 CFP)") is no score."""
+    from .writer import _split_sentences
+    for sent in _split_sentences(re.sub(r"\s+", " ", (summary or "")[:1500])):
+        if _final_scores(sent):
+            return sent.strip()
+    return ""
+
+
+# news of its own that a game's score sits under: a firing, a hire, a signing, an owner backing his coach, an injury, a column
+_OFF_FIELD_RE = re.compile(r"\b(?:fires?|fired|firing|hires?|hired|names?|named|resigns?|resigned|steps? down|stepped down|"
+                           r"retires?|retired|extensions?|contracts?|signs?|signed|trades?|traded|waived?|released?|suspend(?:s|ed)?|"
+                           r"suspensions?|back(?:s|ing)|stands? by|supports?|commits?|transfers?|portal|injur(?:y|ies|ed)|surgery|"
+                           r"ruled out|out for|arrest(?:s|ed)?|charged|lawsuits?|sues?|sued|fined?|ejected|ejections?|grades?|"
+                           r"power rankings?|rankings?|polls?|top 25|mock drafts?|awards?|heisman)\b", re.I)
+
+
+def _reads_as_result(t: str) -> bool:
+    from .images.subject import happened
+    return happened(t) or bool(_SCORE_RE.search(_LEAD_RECORD_RE.sub(" ", t or "")) or _RESULT_RE.search(t or ""))
+
+
+def same_game_told(title: str, summary: str, posted_title: str) -> bool:
+    """Dec 5, render 549: AP's "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely
+    awaits" names one team; its lead names the other and the score. Read with that sentence, it is the game ESPN's "McGuire
+    touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'" told 50 minutes earlier: one game, one post.
+    A firing or a signing the lead ties to a score is news of its own ("TCU fires Sonny Dykes ..."), and so is a preview
+    whose lead recalls the last meeting ("Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage")."""
+    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or ""):
+        return False
+    if _GAME_PREVIEW_RE.search(title or "") and not _reads_as_result(title):
+        return False
+    sent = result_sentence(summary)
+    return bool(sent) and same_game(f"{title} {sent}", posted_title)
+
+
+def game_weekday(summary: str) -> str:
+    """The weekday the lead's score sentence puts the game on ("... Friday night"), in lower case, or ""."""
+    m = _WEEKDAY_RE.search(result_sentence(summary))
+    return m.group(1).lower() if m else ""
+
+
+_WEEKDAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def game_day(summary: str, local_now: datetime):
+    """The date of the game the lead's score sentence names a weekday for: the latest such day on or before today. A post
+    that went out before that day told an earlier game (a series plays on consecutive nights). None when no day is named."""
+    weekday = game_weekday(summary)
+    if not weekday:
+        return None
+    from datetime import timedelta
+    back = (local_now.weekday() - _WEEKDAY_NAMES.index(weekday)) % 7
+    return (local_now - timedelta(days=back)).date()
 
 
 _GAME_PREVIEW_RE = re.compile(r"\b(?:vs\.?|versus|plays?|playing|face|faces|facing|hosts?|hosting|visits?|visiting|meets?|"
@@ -1843,13 +1916,29 @@ def same_ceremony(title: str, posted_title: str) -> bool:
 
 def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     """Two headlines about the same event (an outlet's and a station's): the shorter one's content words are mostly
-    contained in the other's, and at least four of them match."""
+    contained in the other's, and at least four of them match. A game's preview and its result are two stories."""
+    a0, b0 = a, b
     a, b = _digits_to_words(a), _digits_to_words(b)          # "3 years" and "three years" are the same words
     ka, kb = {_stem(w) for w in title_key(a)}, {_stem(w) for w in title_key(b)}
     if len(ka) < 3 or len(kb) < 3:
         return False
     shared = len(ka & kb)
-    return shared >= 4 and shared / min(len(ka), len(kb)) >= threshold
+    if not (shared >= 4 and shared / min(len(ka), len(kb)) >= threshold):
+        return False
+    return not preview_and_result(a0, b0)
+
+
+def preview_and_result(a: str, b: str) -> bool:
+    """Dec 5, render 549: KXAN's preview "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia" went out at 8:31,
+    and the night's result ("No. 3 Texas tops No. 1 Georgia 27-24 for first SEC title") shares "first", "SEC", "title" and
+    "Georgia" with it: one headline looks ahead to a game, the other gives its result, and that is two stories."""
+    def preview(t: str) -> bool:
+        return bool(_PREVIEW_INTENT_RE.search(t or ""))
+
+    def result(t: str) -> bool:          # a final score or a result verb, in a game headline that is no betting column
+        return (not preview(t) and _sports_result(t) and not betting_promo(t)
+                and bool(_final_scores(t) or _RESULT_RE.search(t or "")))
+    return (preview(a) and result(b)) or (preview(b) and result(a))
 
 
 # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" was drafted the morning
