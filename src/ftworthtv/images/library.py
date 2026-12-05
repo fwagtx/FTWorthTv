@@ -354,6 +354,13 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   # season" (shelter donation drives) drew the downtown skyline: animals take animals or nothing
                                   r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?|"
                                   r"(?:food )?pantr(?:y|ies)|food banks?)\b", re.I)
+# Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
+# picture of that thing or none; a city view is a stand-in for it
+_THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-driving|autonomous|scooters?|e-?bikes?|sensors?|"
+                               r"sidewalks?|crosswalks?|curb ramps?|bike lanes?|accessib(?:le|ility))\b", re.I)
+# the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
+_CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
+                    "skyline-night": ("skyline",)}
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
@@ -453,6 +460,13 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if category == "politics" or (title and _THING_SUBJECT_RE.search(title)):
+        # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" (a city plan the
+        # council discussed) drew the downtown skyline when City Hall's one photo had just been used: a city's government is
+        # an institution like a district or a department, and a city view stands in for it, as it does for the robots and the
+        # sidewalks the story is about. City Hall, the courthouse, the Capitol or the thing itself, or no picture; a headline
+        # that names downtown, Sundance Square or the skyline keeps that view
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):
         # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown

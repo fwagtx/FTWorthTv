@@ -3640,3 +3640,73 @@ def test_render_543_rules(settings, now, tmp_path, monkeypatch):
     copy = copy.model_copy(update={"category": "crime"})
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert calls == [] and asset.provider in ("card", "placeholder") and "jail" not in (asset.subject or "")
+
+
+def test_render_545_rules(settings, now):
+    """Dec 5, render 545: three drafts were skipped by hand. The City of Arlington's "A Season of Fun! Register Now for
+    Arlington Parks' Winter Camps" (a call to register, after a slogan), its "The American Dream Story of Sam Mahrouq" (a
+    city's profile of a businessman), and NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" with
+    the downtown skyline, the morning after the City of Fort Worth's own video of the same robot went out."""
+    from ftworthtv.filters import call_to_apply, city_profile_feature, filter_stories, same_new_thing, same_story
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    from ftworthtv.state import State
+    camps = "A Season of Fun! Register Now for Arlington Parks' Winter Camps"
+    assert call_to_apply(camps)
+    assert call_to_apply("Holiday break plans? Sign up for Fort Worth Library coding workshops")
+    for t in ("Register now for free flu shots at Fort Worth libraries", "Fun! Register to vote before the runoff",
+              "Winter camps fill up fast as parents scramble"):
+        assert not call_to_apply(t), t
+    profile = "The American Dream Story of Sam Mahrouq"
+    assert city_profile_feature(profile, True)
+    assert not city_profile_feature(profile, False)          # a newsroom's feature is judged as news
+    for t in ("The story of Fort Worth's first library", "The Story of Christmas in the Stockyards"):
+        assert not city_profile_feature(t, True), t
+    # the robots: City Hall or no picture, never a city view; a headline that names downtown keeps it
+    robots = "Robots will soon roam Fort Worth sidewalks to assess accessibility"
+    lead = ("Fort Worth plans to deploy robots to assess parks, trails, intersections and sidewalks for accessibility concerns. "
+            "During a special meeting of the Fort Worth City Council, councilmembers discussed the plan.")
+    for cat in ("politics", "community", "other"):
+        assert not GENERIC_CITY_TOPICS & set(topics_for(f"{robots} {lead}".lower(), cat, "local", title=robots)), cat
+    t = "Fort Worth council approves downtown redevelopment plan"
+    assert "downtown" in topics_for(t.lower(), "politics", "local", title=t)
+    t = "City Council sets final 2026 meeting for Tuesday"
+    assert not GENERIC_CITY_TOPICS & set(topics_for(t.lower(), "politics", "local", title=t))
+    t = "Fort Worth economy keeps growing, report says"
+    assert GENERIC_CITY_TOPICS & set(topics_for(t.lower(), "business", "local", title=t))   # a city-wide business story keeps it
+    # the same robot, a day after the city's own video went out, is the same story
+    daxbot = "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot | City of Fort Worth"
+    assert same_new_thing(robots, daxbot) and not same_story(robots, daxbot)
+    assert same_new_thing("Fort Worth Police propose drones to reduce high-speed chases",
+                          "Fort Worth police seek millions for drones to reduce dangerous vehicle chases")
+    for a, b in (("Robots will soon roam Dallas sidewalks", daxbot),
+                 ("The best robot vacuums we've tested are up to 60 percent off for Black Friday",
+                  "Inside the Amazon warehouse where 4,000 robots are stress-testing your Eeros"),
+                 ("Drone show lights up Panther Island in Fort Worth", "Fort Worth police use drone to find suspect")):
+        assert not same_new_thing(a, b), a
+    # end to end: the filter drops all three
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["dax"] = {"at": (now - timedelta(hours=24)).isoformat(), "category": "community", "scope": "local",
+                                   "kind": "video", "source": "City of Fort Worth", "title": daxbot,
+                                   "url": "https://www.youtube.com/watch?v=daxbot"}
+    state.save()
+    city = "https://www.arlingtontx.gov/News-Articles/2026/December/"
+    stories = [
+        Story(id="camps", source="City of Arlington", source_kind="rss", title=camps, official=True, always_relevant=True,
+              summary="Looking for affordable, fun activities to keep the kids entertained during your school's winter break? "
+                      "Arlington Parks, Recreation & Culture offers Winter Camps for children ages 5 to 12.",
+              url=city + "A-Season-of-Fun-Register-Now-for-Arlington-Parks-Winter-Camps", published=now - timedelta(hours=3)),
+        Story(id="sam", source="City of Arlington", source_kind="rss", title=profile, official=True, always_relevant=True,
+              summary="Sam Mahrouq came to the U.S. from Jordan at 18 and built a successful business career in Arlington, "
+                      "starting with buying and selling cars while attending UTA.",
+              url=city + "The-American-Dream-Story-of-Sam-Mahrouq", published=now - timedelta(hours=3)),
+        Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=robots, summary=lead, published=now - timedelta(hours=2),
+              url="https://www.nbcdfw.com/news/local/sidewalk-assessing-robots-will-soon-take-to-fort-worth-streets-to-assess-"
+                  "accessibility/4113457/"),
+    ]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, [s.title for s in kept]
+    assert reasons["camps"] == "a call to apply for a program: a notice, not news"
+    assert reasons["sam"] == "a city's profile of a resident or business owner: its promotion, not news"
+    assert reasons["nbc"].startswith("same story already posted (another outlet or format): Say Hello to Daxbot"), reasons["nbc"]

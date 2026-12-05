@@ -1086,13 +1086,26 @@ def sponsored(title: str, summary: str = "") -> bool:
 
 # Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident class that
 # meets March to May) was drafted captioned with its class hours: a call to apply for a program is a notice, not news
-_CALL_TO_APPLY_RE = re.compile(r"^\W*(?:apply|register|sign up|enroll|nominate)\b(?:\s+(?:now|today|by \w+ \d+))?\s+(?:for|to)\b.{0,70}\b"
-                               r"(?:university|academy|class(?:es)?|course|program|cohort|session|workshop|institute|camp|"
-                               r"fellowship|internship|leadership)\b", re.I)
+# Dec 5, render 545: the City of Arlington's "A Season of Fun! Register Now for Arlington Parks' Winter Camps" (sign-ups for
+# kids' winter-break camps) was drafted as community news: the call came after a slogan, and "Camps" was plural
+_CALL_TO_APPLY_RE = re.compile(r"(?:^|[!?.:;]\s+|\s[-–—|]\s+)\W*(?:apply|register|sign up|enroll|nominate)\b(?:\s+(?:now|today|by \w+ \d+))?\s+"
+                               r"(?:for|to)\b.{0,70}\b(?:universit(?:y|ies)|academ(?:y|ies)|class(?:es)?|courses?|programs?|cohorts?|"
+                               r"sessions?|workshops?|institutes?|camps?|fellowships?|internships?|leadership)\b", re.I)
 
 
 def call_to_apply(title: str) -> bool:
     return bool(_CALL_TO_APPLY_RE.search(title or ""))
+
+
+# Dec 5, render 545: the City of Arlington's "The American Dream Story of Sam Mahrouq" (a city feature on a businessman who
+# "continues to give back to the city that helped him achieve his American Dream") was drafted as community news: a city
+# press room's profile of a resident or a business owner is the city's own promotion, not news
+_STORY_OF_PERSON_RE = re.compile(r"(?i:\bstory of)\s+(?!(?:Fort|North|South|East|West|Lake|Texas|Tarrant|Arlington|Dallas|Downtown)\b)"
+                                 r"[A-Z][a-z’'.-]+(?:\s+[A-Z][a-z’'.-]+){0,2}\s+[A-Z][\w’'-]+")
+
+
+def city_profile_feature(title: str, official: bool) -> bool:
+    return bool(official and _STORY_OF_PERSON_RE.search(title or ""))
 
 
 _TIE_IN_RE = re.compile(r"\blimited[- ]edition\b|\btie-?in (?:menu|product|collection|merch\w*)\b|\bcollab(?:oration)? (?:drop|collection)\b|"
@@ -1824,6 +1837,28 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
         return False
     shared = len(ka & kb)
     return shared >= 4 and shared / min(len(ka), len(kb)) >= threshold
+
+
+# Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" was drafted the morning
+# after the City of Fort Worth's video "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot" went out: the
+# headlines share only "robot" and "sidewalk", under same_story's four words. A new kind of machine in town (a robot, a
+# drone, a scooter) is rare news, so two headlines that name the same one and the same North Texas place and share another
+# content word are one story (a robot vacuum sale or the UN's "killer robots" names no place of ours)
+_NOVEL_THING_WORDS = ("robot", "robots", "robotic", "drone", "drones", "scooter", "scooters", "e-bike", "e-bikes", "ebike",
+                      "ebikes", "robotaxi", "robotaxis", "driverless", "self-driving", "autonomous")
+
+
+def same_new_thing(title: str, posted_title: str) -> bool:
+    ka = {_stem(w) for w in title_key(_digits_to_words(title))}
+    kb = {_stem(w) for w in title_key(_digits_to_words(posted_title))}
+    shared = ka & kb
+    if len(shared) < 2 or not shared & {_stem(w) for w in _NOVEL_THING_WORDS}:
+        return False
+
+    def places(text: str) -> set[str]:
+        low = (text or "").lower()
+        return {p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES if re.search(r"\b" + re.escape(p) + r"\b", low)}
+    return bool(places(title) & places(posted_title))        # a Dallas drone and a Fort Worth drone are two stories
 
 
 _NOT_NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march", "april",
@@ -2975,6 +3010,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if call_to_apply(story.title):
             dropped.append((story, "a call to apply for a program: a notice, not news"))
             continue
+        if city_profile_feature(story.title, story.official):
+            dropped.append((story, "a city's profile of a resident or business owner: its promotion, not news"))
+            continue
         if meal_offer(story.title):
             dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
             continue
@@ -3096,6 +3134,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a hire announcement, not news"))
             continue
         twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
+                                       or same_new_thing(x, y)
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
                                        or same_store_news(x, story.summary or "", y))
