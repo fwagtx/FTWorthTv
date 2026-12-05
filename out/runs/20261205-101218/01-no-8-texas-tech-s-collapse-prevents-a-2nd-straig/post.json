@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-101218/01-no-8-texas-tech-s-collapse-prevents-a-2nd-straig/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-101218/01-no-8-texas-tech-s-collapse-prevents-a-2nd-straig/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits",
+    "caption": "No. 8 Texas Tech will have to forget about the collapse that cost the Red Raiders a second consecutive Big 12 championship. There’s probably at least one more meaningful game to play for a program determined to show it belongs on the College Football Playoff stage a year after getting shut out in its CFP debut.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/no-8-texas-techs-collapse-prevents-a-2nd-straight-big-12-title-but-playoff-spot-likely-awaits/616-20ff4e77-80c8-49df-a7e5-9a6b67605c83\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "ffb980c6dd9a6d36",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits",
+    "summary": "No. 8 Texas Tech will have to forget about the collapse that cost the Red Raiders a second consecutive Big 12 championship. There’s probably at least one more... ARLINGTON, Texas(AP) — No. 8 Texas Tech will have to forget about the collapse that cost the Red Raiders a second consecutive Big 12 championship. There’s probably at least one more meaningful game to play for a program determined to show it belongs on the College Football Playoff stage a year after getting shut out in its CFP debut. The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead over the final 17 minutes, falling to No. 2 Utah 34-33 when Devon Dampier threw a 5-yard touchdown pass to Wayshawn Parker with 3 seconds remaining in the Big 12 title game Friday night. “A lot of guys upset. A lot of tears going on in that locker room,” coach Joey McGuire said. “I told them you’ve got 24 hours and then on Sunday…",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/no-8-texas-techs-collapse-prevents-a-2nd-straight-big-12-title-but-playoff-spot-likely-awaits/616-20ff4e77-80c8-49df-a7e5-9a6b67605c83",
+    "published": "2026-12-05T15:53:55+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/b1531ee4-fe93-44ad-9939-e7dd77954ad2/20261205T070522/b1531ee4-fe93-44ad-9939-e7dd77954ad2_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0489
+  }
+}
