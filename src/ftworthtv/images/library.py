@@ -367,6 +367,19 @@ _LEGISLATURE_RE = re.compile(r"\b(?:legislat\w*|lawmakers?|texas (?:house|senate
                              r"constitutional amendments?)\b", re.I)
 
 
+# something that happened to a person in custody or on the way there, as a headline tells it; and a person cleared of a crime
+_CUSTODY_EVENT_RE = re.compile(r"\b(?:freed|frees|walks? free|released|exonerat\w*|acquitt\w*|cleared|wrongful(?:ly)?|"
+                               r"overturn\w*|vacated|innocen\w*|escap(?:e|es|ed|ing|ee|ees)|booked|jailed|arrest(?:s|ed)?|dies|died|death|"
+                               r"found dead|killed|sentenced|convicted|pleads?|pleaded|charged|indicted|accused|attacked|"
+                               r"assaulted|stabbed|shot|shooting|transferred|extradited)\b", re.I)
+_CLEARED_RE = re.compile(r"\b(?:freed|walks? free|exonerat\w*|acquitt\w*|cleared of|wrongful(?:ly)?|"
+                         r"convictions? (?:overturned|tossed|vacated|reversed|thrown out)|did not commit|innocen\w*)\b", re.I)
+# the jail itself is the subject: "Texas agency recommends jail release for pregnant inmates charged with misdemeanors"
+_JAIL_AS_SUBJECT_RE = re.compile(r"\b(?:recommend\w*|polic(?:y|ies)|proposals?|proposed|bills?|laws?|budgets?|contracts?|"
+                                 r"staffing|population|overcrowd\w*|crowding|audits?|stud(?:y|ies)|plans?|votes?|approv\w*|"
+                                 r"funding|expansion|conditions|standards|inspections?|reforms?)\b", re.I)
+
+
 def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):
@@ -445,6 +458,14 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown
         # skyline when no police photo fit: a crime, a crash or a fire takes a picture of it, the police beat, or a text card
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if title and _CUSTODY_EVENT_RE.search(title) and not _JAIL_AS_SUBJECT_RE.search(title):
+        # Dec 5, render 543: FOX 4's "Dallas man freed over 30 years after crime new DNA evidence says he did not commit" drew
+        # "Jail cells at the former police headquarters in San Diego": a man walking free is something that happened, and
+        # empty cells (in another city, at that) stand in for it. The jail is the picture of a story about the jail (its
+        # budget, its staff, its crowding), never of a person's release, escape, death, sentence or booking
+        out = [t for t in out if t != "jail"]
+    if title and _CLEARED_RE.search(title) and "police" not in title.lower():
+        out = [t for t in out if t != "police"]        # nor is a man cleared of a crime a story for the police beat
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a

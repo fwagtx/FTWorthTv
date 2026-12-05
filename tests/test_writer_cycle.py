@@ -3603,3 +3603,40 @@ def test_render_542_rules(settings, now):
     for title in ("Two dead in Eagle Pass shooting", "Migrant found dead in Del Rio rail yard",
                   "Cartel gunmen ambush troopers near Texas-Mexico border"):
         assert set_in_other_region(title, ""), title
+
+
+def test_render_543_rules(settings, now, tmp_path, monkeypatch):
+    """Dec 5, render 543: FOX 4's "Dallas man freed over 30 years after crime new DNA evidence says he did not commit" drew
+    "Jail cells at the former police headquarters in San Diego": a man walking free is something that happened, and empty
+    cells stand in for it. The jail is the picture of a story about the jail, never of a person's release, escape, death,
+    sentence or booking, and a man cleared of a crime is no story for the police beat either."""
+    import ftworthtv.images as images
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Dallas man freed over 30 years after crime new DNA evidence says he did not commit"
+    lead = ("A Dallas man was released from jail on Friday and could be fully exonerated for a 1991 murder after new DNA testing "
+            "found other individuals' DNA on the victim's body.")
+    assert not {"jail", "police"} & set(topics_for(f"{title} {lead}".lower(), "crime", "dfw", title=title))
+    for t in ("Inmate dies at Tarrant County jail", "Pregnant inmate with Houston-area ties back in custody after New Mexico escape",
+              "Fort Worth police arrest man in deadly shooting"):
+        assert "jail" not in topics_for(f"{t} booked into the jail".lower(), "crime", "local", title=t), t
+    # a story about the jail itself keeps it; a police department named in the headline keeps its beat
+    for t in ("Tarrant County jail population hits record high", "Texas agency recommends jail release for pregnant inmates charged "
+              "with misdemeanors", "Tarrant County commissioners approve jail staffing contract"):
+        assert "jail" in topics_for(f"{t} the jail".lower(), "politics", "local", title=t), t
+    assert "police" in topics_for("fort worth police clear man wrongly accused in robbery", "crime", "local",
+                                  title="Fort Worth police clear man wrongly accused in robbery")
+    # end to end: no jail cells, no web search; the post is a text card
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append(a) or None)
+    settings.offline = False
+    story = Story(id="dna", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=lead,
+                  url="https://www.fox4news.com/news/dallas-man-freed-33-years-after-crime-new-dna-evidence-says-he-did-not-commit",
+                  published=now - timedelta(hours=9), category_hint="crime")
+    story.category = "crime"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "crime"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls == [] and asset.provider in ("card", "placeholder") and "jail" not in (asset.subject or "")
