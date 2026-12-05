@@ -583,3 +583,22 @@ def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(se
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert not report.drafts
     assert any(s.id == "khou1" and r == "other-metro crime, not statewide" for s, r in report.skipped)
+
+
+def test_render_534_session_queue_leaves_time_to_look(settings, now, monkeypatch):
+    """Dec 4, renders 530 and 534: the queue proposed six minutes after it ran, and the session had to push the post back by hand
+    both times; a proposal now leaves twelve minutes for the review and falls on a whole minute."""
+    from datetime import datetime, timezone
+    from ftworthtv import session
+    from ftworthtv.session import build_manifest
+
+    class QueueClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 5, 1, 42, 58, 562834, tzinfo=timezone.utc)      # 7:42:58 pm Central
+    monkeypatch.setattr(session, "datetime", QueueClock)
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=example_stories(settings, now), publisher_name="dryrun")
+    live = [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo") if not r.get("skip")]
+    assert live[0]["at"] == "2026-12-04T19:55:00-06:00"
+    assert live[0]["metricool"]["post"]["publicationDate"]["dateTime"] == "2026-12-04T19:55:00"

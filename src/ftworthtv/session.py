@@ -97,6 +97,16 @@ def in_posting_window(when: datetime, posting: dict) -> datetime:
     return when
 
 
+# Dec 4, renders 530 and 534: the queue proposed six minutes after it ran (17:48 and 19:48 pm), and both times the session had
+# to push the post back by hand (to 17:55 and 19:55) because looking at the card and the caption takes longer than that
+SESSION_LEAD_MINUTES = 12
+
+
+def _ceil_minute(t: datetime) -> datetime:
+    """Round up to the whole minute: a post goes out at 7:55, not at 7:54:58.562834."""
+    return t if (t.second, t.microsecond) == (0, 0) else (t + timedelta(minutes=1)).replace(second=0, microsecond=0)
+
+
 def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str, start: datetime | None = None,
                    spacing_minutes: int | None = None) -> list[dict]:
     """One entry per draft folder: what to look at, what to check, what to send. Posts already in the memory are skipped
@@ -106,7 +116,7 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
     spacing = int(spacing_minutes or posting.get("min_minutes_between_posts", 25))
     networks = [str(n) for n in (posting.get("networks") or ["facebook", "instagram"])]   # the brand's networks, not an env var
     tz = settings.tz
-    when = (start or datetime.now(timezone.utc) + timedelta(minutes=6)).astimezone(tz)
+    when = _ceil_minute((start or datetime.now(timezone.utc) + timedelta(minutes=SESSION_LEAD_MINUTES)).astimezone(tz))
     latest = latest_scheduled(state)
     if latest is not None and latest + timedelta(minutes=spacing) > when:   # posts already scheduled ahead: queue behind them
         when = (latest + timedelta(minutes=spacing)).astimezone(tz)
