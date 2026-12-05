@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 11
+    "2026-12-05": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -182,7 +182,7 @@
       "weather": 3
     },
     "2026-12-05": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
       "sports": 6,
       "weather": 2
@@ -280,7 +280,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -369,7 +369,7 @@
     },
     "2026-12-05": {
       "dfw": 2,
-      "local": 6,
+      "local": 7,
       "texas": 3
     }
   },
@@ -494,6 +494,11 @@
       "reason": "daily cap for community reached",
       "title": "Texas parks officials revive proposed sale of Boca Chica State Park to Elon Musk’s SpaceX"
     },
+    "8da531474a6e992c": {
+      "at": "2026-12-05T22:47:05.213679+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas woman dead after stabbing call, disturbance"
+    },
     "93af23f5f48cb7e7": {
       "at": "2026-12-04T03:42:44.225724+00:00",
       "reason": "daily cap for community reached",
@@ -534,6 +539,11 @@
       "reason": "daily cap for sports reached",
       "title": "Taylor Swift & Travis Kelce Sang a Duet at Their Wedding, According to This Guest: ‘I Was So Impressed’"
     },
+    "a89df0f545c04e47": {
+      "at": "2026-12-05T22:47:05.213654+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Two women shot, injured in early morning Dallas shooting"
+    },
     "ab117d460f776d7c": {
       "at": "2026-12-04T00:44:30.228065+00:00",
       "reason": "daily cap for community reached",
@@ -553,6 +563,11 @@
       "at": "2026-12-05T04:13:17.931056+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arlington man sentenced for 2024 crash that killed motorcycle driver"
+    },
+    "bb5e8fa0167fd1d8": {
+      "at": "2026-12-05T22:47:05.213683+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "FSU hires Ohio State assistant Guerreri, Cowboys assistant Uzu-Diribe as DCs"
     },
     "bfc80889b3c5a097": {
       "at": "2026-12-05T04:43:01.495183+00:00",
@@ -641,7 +656,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T11:01:00-06:00",
+  "last_post_at": "2026-12-05T16:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1814,6 +1829,19 @@
       "source": "WFAA Sports",
       "title": "Kyrie Irving scores 25, Cooper Flagg 22 as the Mavericks top the Clippers 110-100",
       "url": "https://www.wfaa.com/article/syndication/kyrie-irving-scores-25-cooper-flagg-22-as-the-mavericks-top-the-clippers-110-100/616-330158e8-ea40-4da0-b0f2-aa9ae7468b4f"
+    },
+    "55f2b892e2bf5c19": {
+      "at": "2026-12-05T16:56:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "455865114",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3866737093332258241",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Three churches, one roof: congregations share home in east Fort Worth",
+      "url": "https://fortworthreport.org/2026/12/05/three-churches-one-roof-congregations-share-home-in-east-fort-worth/"
     },
     "56865477238e9092": {
       "at": "2026-11-20T08:59:00-06:00",
@@ -5962,7 +5990,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 296,
+  "total_posts": 297,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -5993,11 +6021,6 @@
       "at": "2026-12-05T12:17:36.165233+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas secretary of state declares Democrat ineligible for Fort Worth-area House"
-    },
-    "1af1b762a8722373": {
-      "at": "2026-12-04T22:45:48.248444+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Dallas Mavericks host San Antonio Spurs Friday in NBA Cup Quarterfinals"
     },
     "1f77cd0fe916f10f": {
       "at": "2026-12-05T22:13:43.674526+00:00",
