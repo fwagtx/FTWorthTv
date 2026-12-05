@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=59WZW2zD9i0",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Big 12 Championship at AT&T Stadium",
+    "caption": "WATCH: Big 12 Championship at AT&T Stadium\n\nTexas Tech football eyes a 2nd straight Big 12 Championship, but Utah stands in its way\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=59WZW2zD9i0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a8f8f2d2603174a4",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Big 12 Championship at AT&T Stadium",
+    "summary": "Texas Tech football eyes a 2nd straight Big 12 Championship, but Utah stands in its way",
+    "url": "https://www.youtube.com/watch?v=59WZW2zD9i0",
+    "published": "2026-12-05T04:17:19+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/59WZW2zD9i0/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "59WZW2zD9i0",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 1582,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4015
+  }
+}
