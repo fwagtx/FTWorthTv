@@ -3904,3 +3904,40 @@ def test_render_550_rules(settings, now, monkeypatch):
     report = run(settings, now=when, stories=[sec], publisher_name="dryrun")
     assert not any(s.id == "sec" for s, _ in report.dropped), report.dropped
     assert not any(s.id == "sec" and r.startswith("same news already posted") for s, r in report.skipped), report.skipped
+
+
+def test_render_551_rules(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, infer_category, same_game, same_story
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    # a box-office report is about films: culture, whatever its films' plots say
+    thr = Story(id="thr", source="The Hollywood Reporter", source_kind="rss",
+                title="‘Violent Night 2’ Eyes Third Place at Box Office as ‘Spider-Man: Brand New Day’ Returns in Sleepy Weekend",
+                summary="Universal released the action-comedy sequel, in which Santa takes on a gang of thieves, in 3,025 theaters "
+                        "on Friday, with an opening of $3 million.", url="https://x/thr", published=now)
+    assert infer_category(thr) == "culture"
+    assert infer_category(Story(id="nbc", source="NBC 5 DFW", source_kind="rss", url="https://x/nbc", published=now,
+                                title="‘The Hunger Games' dominates Thanksgiving box office while Disney's ‘Hexed' starts slow",
+                                summary="")) == "culture"
+    assert infer_category(Story(id="wfaa", source="WFAA", source_kind="rss", url="https://x/wfaa", published=now, summary="",
+                                title="Man arrested after robbing movie theater box office in Arlington")) == "crime"
+    # a result after its preview is news; a preview after its result is stale (one way: the newer headline first)
+    preview = "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia"
+    result = "No. 3 Texas tops No. 1 Georgia 27-24 for first SEC title"
+    assert not same_story(result, preview) and not same_game(result, preview)
+    assert same_story(preview, result) and same_game(preview, result)
+    # end to end: the morning after the result went out, the evening's preview is no post
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    res = Story(id="res", source="WFAA Sports", source_kind="rss", title=result, summary="", url="https://x/res",
+                published=now - timedelta(hours=4), category_hint="sports", extra={"scope": "texas"})
+    state.record(PostDraft(story=res, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), now - timedelta(hours=3), day)
+    late = Story(id="kxan", source="KXAN Austin", source_kind="rss", title=preview,
+                 summary="Texas plays No. 1 Georgia in the SEC championship game in Atlanta.",
+                 url="https://www.kxan.com/sports/texas-seeks-first-sec-title", published=now - timedelta(hours=10),
+                 category_hint="sports", extra={"scope": "texas"})
+    kept, dropped = filter_stories([late], settings, state, now)
+    assert not kept and any(s.id == "kxan" and "Texas tops No. 1 Georgia" in r for s, r in dropped), dropped

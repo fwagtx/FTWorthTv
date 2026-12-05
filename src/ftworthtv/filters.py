@@ -1781,9 +1781,11 @@ def same_game(a: str, b: str) -> bool:
     game (Nov 22: the second was drafted the morning after the first went out): two results that name the same two teams."""
     from .images.subject import happened
     def _result(t: str) -> bool:
-        if _PREVIEW_INTENT_RE.search(t or ""):
-            return False                                  # "seeks ... elusive win over No. 1 Georgia" is a game still to come
         return happened(t) or bool(_SCORE_RE.search(_LEAD_RECORD_RE.sub(" ", t or "")) or _RESULT_RE.search(t or ""))
+    if _PREVIEW_INTENT_RE.search(b or "") and not _PREVIEW_INTENT_RE.search(a or ""):
+        return False                                      # "seeks ... elusive win over No. 1 Georgia" was a game still to come:
+                                                          # its result, a (the newer headline), is news of its own. Dec 5, render
+                                                          # 551: one-way, since a preview that comes after the result is stale
     if not (_result(a) and _result(b)):
         return False                                      # a preview and a result are two stories
     if venue_project(a) or venue_project(b):
@@ -1937,14 +1939,16 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
 def preview_and_result(a: str, b: str) -> bool:
     """Dec 5, render 549: KXAN's preview "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia" went out at 8:31,
     and the night's result ("No. 3 Texas tops No. 1 Georgia 27-24 for first SEC title") shares "first", "SEC", "title" and
-    "Georgia" with it: one headline looks ahead to a game, the other gives its result, and that is two stories."""
+    "Georgia" with it: one headline looks ahead to a game, the other gives its result, and that is two stories. One way only
+    (render 551): `a` is the newer headline, `b` the one already posted; a preview that comes after the result is stale, and
+    same_story still calls it the story the result told."""
     def preview(t: str) -> bool:
         return bool(_PREVIEW_INTENT_RE.search(t or ""))
 
     def result(t: str) -> bool:          # a final score or a result verb, in a game headline that is no betting column
         return (not preview(t) and _sports_result(t) and not betting_promo(t)
                 and bool(_final_scores(t) or _RESULT_RE.search(t or "")))
-    return (preview(a) and result(b)) or (preview(b) and result(a))
+    return preview(b) and result(a)
 
 
 # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" was drafted the morning
@@ -2978,10 +2982,16 @@ _WORK_ABOUT_RE = re.compile(r"\b(?:film|movie|documentary|docuseries|biopic|mini
                             r"\b(?:play|musical|opera|ballet)s?\s+(?:about|chronicling|exploring|revisiting|retelling|based on)\b", re.I)
 
 
+# Dec 5, render 551: The Hollywood Reporter's "'Violent Night 2' Eyes Third Place at Box Office as 'Spider-Man: Brand New Day'
+# Returns in Sleepy Weekend" was held back as crime: the film's plot ("thieves") tied "comedy" and "opening", and crime comes
+# first. Past box-office reports landed in community (a Thanksgiving weekend), business, events or other: they are about films
+_BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
+
+
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
-    if _WORK_ABOUT_RE.search(story.title or ""):
+    if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):
         return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
