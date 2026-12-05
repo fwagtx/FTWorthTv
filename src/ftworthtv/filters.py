@@ -2735,7 +2735,16 @@ _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purch
 _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            r"|\b(?:texas |state )?bar (?:foundation|association|exam|of texas)\b|\bstate bar\b"
                            r"|\bgrand theft auto\b"
-                           r"|\b(?:a |the )?new sheriff in town\b", re.I)
+                           r"|\b(?:a |the )?new sheriff in town\b"
+                           # Dec 4, render 532: Deadline's "'Avengers: Doomsday' To Pay Tribute To Chadwick Boseman" was held back as
+                           # crime for its lead's "we're gonna change the whole shot": a camera's shot, a flu shot and a jump shot are
+                           # no shooting
+                           r"|\b(?:whole|entire|camera|drone|aerial|tracking|establishing|close-up|opening|closing) shots?\b"
+                           r"|\bshot(?:-for-shot| lists?\b| on (?:film|location)\b)"
+                           r"|\b(?:flu|booster|covid(?:-19)?|vaccine|measles|rsv|allergy|tetanus|shingles) shots?\b|\bshot in the arm\b"
+                           r"|\bshot clock\b|\b(?:jump|slap|wrist|tee|(?:three|3)-point|game-(?:winning|tying)|buzzer-beating) shots?\b"
+                           r"|\b(?:blocked shots?|shots? on (?:goal|target)|shooting (?:guard|percentage|slump))\b"
+                           r"|\b(?:a long shot|big shots|call(?:s|ed|ing)? the shots|parting shot)\b", re.I)
 # ("Texas Bar Foundation" is lawyers, not a bar: Nov 22 a young lawyers' grant was filed as food; "Grand Theft Auto VI" is a
 # game, and its "theft" filed The Verge's GTA headlines as crime, which no national moment may be; "there's a new sheriff in
 # town" is an idiom: Dec 1, render 454, MLB.com's Rangers introduction of Shota Imanaga)

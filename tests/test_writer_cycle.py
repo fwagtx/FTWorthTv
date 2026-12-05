@@ -3464,3 +3464,24 @@ def test_render_531_rules(settings, monkeypatch):
                             "Kyrie Irving scores 25, Cooper Flagg 22 as the Mavericks top the Clippers 110-100")
     assert not unnamed_team("Trailing by nine, TCU fought back before the Frogs fell to the team from Omaha, 95-87.",
                             "Horned Frogs Fall to Blue Jays, 95-87")      # "Frogs" names the Horned Frogs
+
+
+def test_render_532_rules():
+    """Dec 4, render 532: Deadline's "'Avengers: Doomsday' To Pay Tribute To Chadwick Boseman, 'Black Panther's Letitia Wright Says"
+    was held back as crime: the article lead quotes the directors offering to "change the whole shot", and a camera's shot was read
+    as a shooting."""
+    from ftworthtv.filters import infer_category
+    lead = ("Letitia Wright revealed that Avengers: Doomsday will pay homage to the late Black Panther star Chadwick Boseman. During a "
+            "panel at CCXP, Wright shared a special moment during filming of the Russo Brothers-directed movie. “An emotional part for "
+            "me was seeing the Russos stop filming and come up to me and say: ‘Hey, we see the Black Panther in you, and we wanna do "
+            "something that will honor you and honor your brother, and we’re gonna change the whole shot to do that.’”")
+    film = Story(id="d", source="Deadline", source_kind="rss", url="https://x/d", summary=lead,
+                 title="‘Avengers: Doomsday’ To Pay Tribute To Chadwick Boseman, ‘Black Panther’s Letitia Wright Says")
+    assert infer_category(film) != "crime"
+    flu = Story(id="f", source="NBC 5 DFW", source_kind="rss", url="https://x/f", title="Tarrant County opens free clinics this weekend",
+                summary="Residents can get free flu shots and booster shots at three county clinics on Saturday.")
+    assert infer_category(flu) != "crime"
+    for title, summary in (("Fort Worth man shot outside convenience store", "A man was shot in the leg Tuesday night, police said."),
+                           ("Police: driver shot at officers during chase", "The driver shot at officers before crashing, police said."),
+                           ("Man shot during argument in east Fort Worth", "He was shot once and taken to a hospital, police said.")):
+        assert infer_category(Story(id="c", source="FOX 4", source_kind="rss", url="https://x/c", title=title, summary=summary)) == "crime", title
