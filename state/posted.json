@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 2
+    "2026-12-05": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -183,7 +183,7 @@
     },
     "2026-12-05": {
       "crime": 1,
-      "sports": 1
+      "sports": 2
     }
   },
   "daily_by_kind": {
@@ -278,7 +278,7 @@
     },
     "2026-12-05": {
       "rss": 1,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -365,7 +365,7 @@
       "texas": 3
     },
     "2026-12-05": {
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -631,7 +631,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T06:51:00-06:00",
+  "last_post_at": "2026-12-05T07:16:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3249,6 +3249,19 @@
       "title": "Arlington Holiday Lights Parade Returns on Dec. 12, 2026",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Arlington-Holiday-Lights-Parade-Returns-on-Dec.-12-2026"
     },
+    "be14c3afc31b3522": {
+      "at": "2026-12-05T07:16:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "455355813",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=733730106233275645",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Big Game Friday: Southlake Carroll vs. Denton Guyer highlights",
+      "url": "https://www.youtube.com/watch?v=Xorgo5RmJT4"
+    },
     "be179f7aa07eb5f5": {
       "at": "2026-11-23T16:23:00-06:00",
       "category": "politics",
@@ -5377,6 +5390,11 @@
       "reason": "a weekend roundup whose 19 picks did not come with the feed: the caption named none of them and pointed 'below' to a list the post does not ",
       "title": "These are the 19 best things to do in Fort Worth this weekend"
     },
+    "b6e32dd61760ce70": {
+      "at": "2026-12-05T12:52:13.505403+00:00",
+      "reason": "not Fort Worth or regional news: a 2024 smuggling crash in Del Rio on the border, a Western District of Texas case",
+      "title": "Human smuggling leader gets life in prison after Texas border crash killed 3, injured 3 others"
+    },
     "ba06f9326f6b48f2": {
       "at": "2026-11-30T14:23:35.979520+00:00",
       "reason": "IGN's GTA 6 soundtrack topping the Billboard 200: national gaming/chart news, not Fort Worth or regional news, eleven days after the launch ",
@@ -5426,6 +5444,11 @@
       "at": "2026-11-26T15:44:10.661580+00:00",
       "reason": "a store's promotion under its own slogan (H-E-B holiday savings and coupons, a San Antonio station's piece): reads like an ad",
       "title": "Here, everything’s better: H-E-B offers holiday savings to help fill the family table"
+    },
+    "bfc80889b3c5a097": {
+      "at": "2026-12-05T12:52:13.505380+00:00",
+      "reason": "same news already posted: the Texas Tribune's report of the House District 93 ruling (Ericka Lomick ruled ineligible) came after FOX 4's rep",
+      "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
     },
     "c0bd1402482091bb": {
       "at": "2026-11-21T13:20:14.600210+00:00",
@@ -5777,8 +5800,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 287,
+  "total_posts": 288,
   "tried": {
+    "066532c05f05824e": {
+      "at": "2026-12-05T12:52:13.507475+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Secretary of State blocks Democratic state rep-elect from taking office"
+    },
     "1105819628dce3b5": {
       "at": "2026-12-04T13:46:32.465073+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -5855,7 +5883,7 @@
       "title": "Austin sushi leads wave of openings at Fort Worth's Shops at Clearfork"
     },
     "870ded31b559e0ac": {
-      "at": "2026-12-05T03:43:07.668951+00:00",
+      "at": "2026-12-05T12:52:13.507462+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "East Fort Worth open space could become a housing development. Residents are pushing back"
     },
