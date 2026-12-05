@@ -542,6 +542,11 @@
       "reason": "daily cap for crime reached",
       "title": "Arlington man sentenced for 2024 crash that killed motorcycle driver"
     },
+    "bfc80889b3c5a097": {
+      "at": "2026-12-05T04:43:01.495183+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
+    },
     "c463591663bbc5d1": {
       "at": "2026-12-04T00:13:00.577289+00:00",
       "reason": "daily cap for community reached",
@@ -5767,7 +5772,7 @@
       "title": "Mavericks' arena reversal leaves Valley View Mall site facing another setback"
     },
     "5488c49985acdd6c": {
-      "at": "2026-12-05T02:15:14.192345+00:00",
+      "at": "2026-12-05T04:43:01.495991+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
@@ -5825,6 +5830,11 @@
       "at": "2026-12-04T16:43:29.627698+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes"
+    },
+    "c5c8f5f88180dbe8": {
+      "at": "2026-12-05T04:43:01.495984+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
     "d7fceface40e5583": {
       "at": "2026-12-04T16:23:31.224541+00:00",
