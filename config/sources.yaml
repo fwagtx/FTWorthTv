@@ -76,6 +76,7 @@ rss:
     social_tag: "@TexasTribune"
   - name: KERA News
     url: https://www.keranews.org/news.rss
+    enabled: false                 # Dec 2026: the feed now redirects to kera.org/news, an HTML page that answers bots with a Cloudflare block (403); the weekly check still tries it
     weight: 0.8
     image_policy: none
     verify: true
