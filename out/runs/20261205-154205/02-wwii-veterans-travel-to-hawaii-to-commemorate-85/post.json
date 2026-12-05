@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-05T22:07:05.531790+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-154205/02-wwii-veterans-travel-to-hawaii-to-commemorate-85/post.jpg",
+    "credit": "Photo: U.S. Navy photo by Trice Denny via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pearl_Harbor_Naval_Shipyard_Supports_AUKUS_Submarine_Maintenance_(10058888).jpg",
+    "photo_id": "commons-202436059",
+    "subject": "entity:pearl harbor"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-154205/02-wwii-veterans-travel-to-hawaii-to-commemorate-85/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack",
+    "caption": "American Airlines hosted 85 veterans and Rosie the Riveters on a flight from DFW Airport to Honolulu on Dec. 3. Dec. 7 marks the 85th anniversary of the 1941 Japanese surprise attack on Pearl Harbor that drew the United States into World War II.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/05/wwii-veterans-travel-to-hawaii-to-commemorate-85th-anniversary-of-pearl-harbor-attack/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e800505331a9ba18",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack",
+    "summary": "American Airlines hosted 85 veterans and Rosie the Riveters on a flight from DFW Airport to Honolulu on Dec. 3. Dec. 7 marks the 85th anniversary of the 1941 Japanese surprise attack on Pearl Harbor that drew the United States into World War II. On the afternoon of Dec. 3, American Airlines flew 85 WWII veterans and women once collectively known as Rosie the Riveters — for their support work during the war — from DFW Airport to Honolulu for a special week of remembrance and reflection. While in Hawaii, the group will participate in commemorative events at Pearl Harbor, attend the For Love of Country Gala in historic Hangar 79 at the Pearl Harbor Aviation Museum, and pay respects at the USS Arizona Memorial. The group includes veterans from across the country who served in the European and Pacific theaters during the war. The average age of the veterans is just over 100 years — the…",
+    "url": "https://fortworthreport.org/2026/12/05/wwii-veterans-travel-to-hawaii-to-commemorate-85th-anniversary-of-pearl-harbor-attack/",
+    "published": "2026-12-05T21:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Group-Photo-Courtesy-of-American-Airlines-300x124.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "World War II veterans and women once known as Rosie the Riveters — for their roles in the war effort — participate in a welcome ceremony at American Airlines headquarters in Fort Worth on Dec. 3 prior to their flight from DFW Airport to Hon",
+      "page_credit": ""
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.3189
+  }
+}
