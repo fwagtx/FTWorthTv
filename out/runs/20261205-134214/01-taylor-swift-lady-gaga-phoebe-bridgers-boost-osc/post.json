@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-134214/01-taylor-swift-lady-gaga-phoebe-bridgers-boost-osc/post.jpg",
+    "credit": "Photo: SaffaGuy via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taylor-Swift-Eras01.jpg",
+    "photo_id": "commons-200065247",
+    "subject": "entity:taylor swift"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261205-134214/01-taylor-swift-lady-gaga-phoebe-bridgers-boost-osc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar’s Original Song Category",
+    "caption": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar's Original Song Category. Veteran observers of the film-music business say this year’s crop of original songs is surprisingly thin.\n\nOscar’s shortlist, to be announced Dec. 15, consists of 15 entries, but finding even that many quality tunes this year has been a challenge.",
+    "first_comment": "Source: Variety https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "729eadc821d9c30e",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar’s Original Song Category",
+    "summary": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar's Original Song Category. Veteran observers of the film-music business say this year’s crop of original songs is surprisingly thin. Oscar’s shortlist, to be announced Dec. 15, consists of 15 entries, but finding even that many quality tunes this year has been a challenge. In alphabetical order by song title, likely to make that list:",
+    "url": "https://variety.com/2026/artisans/news/taylor-swift-oscars-original-song-category-1236966263/",
+    "published": "2026-12-05T19:20:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/06/KM_11391_4iCFveQX.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "scope": "national",
+      "national_term": "taylor swift"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.3593
+  }
+}
