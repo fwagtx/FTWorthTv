@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=W-cMZtMha6Y",
+  "scheduled_at": "2026-12-06T14:07:21.041514+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Severe storms cause damage in North Texas, but some events go on",
+    "caption": "WATCH: Severe storms cause damage in North Texas, but some events go on\n\nVideo: FOX 4 Dallas-Fort Worth on YouTube",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth on YouTube https://www.youtube.com/watch?v=W-cMZtMha6Y\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b49bd28ef2da3239",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "video",
+    "title": "Severe storms cause damage in North Texas, but some events go on",
+    "summary": "North Texas faced the risk of severe storms Saturday, leading to some events being postponed. But a holiday tradition in Denton went on.",
+    "url": "https://www.youtube.com/watch?v=W-cMZtMha6Y",
+    "published": "2026-12-06T03:19:12+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/W-cMZtMha6Y/hqdefault.jpg",
+    "image_credit": "Video: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "W-cMZtMha6Y",
+      "channel": "FOX 4 Dallas-Fort Worth",
+      "handle": "@fox4news",
+      "views": 17958,
+      "feed_title": "FOX 4 Dallas-Fort Worth",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1596
+  }
+}

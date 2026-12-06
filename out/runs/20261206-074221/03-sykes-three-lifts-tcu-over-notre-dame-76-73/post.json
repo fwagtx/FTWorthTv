@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-06T14:32:21.041514+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-074221/03-sykes-three-lifts-tcu-over-notre-dame-76-73/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-074221/03-sykes-three-lifts-tcu-over-notre-dame-76-73/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Sykes Three Lifts TCU over Notre Dame, 76-73",
+    "caption": "SOUTH BEND, Ind. – A 3-pointer by Gavin Sykes with 14 seconds remaining was the difference in a 76-73 win by TCU at Notre Dame on Saturday at Purcell Pavilion.",
+    "first_comment": "Source: TCU Athletics (men's basketball) https://gofrogs.com/news/2026/12/5/mens-basketball-sykes-three-lifts-tcu-over-notre-dame-76-73\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8a4e79c88d52f027",
+    "source": "TCU Athletics (men's basketball)",
+    "source_kind": "rss",
+    "title": "Sykes Three Lifts TCU over Notre Dame, 76-73",
+    "summary": "SOUTH BEND, Ind. – A 3-pointer by Gavin Sykes with 14 seconds remaining was the difference in a 76-73 win by TCU at Notre Dame on Saturday at Purcell Pavilion.",
+    "url": "https://gofrogs.com/news/2026/12/5/mens-basketball-sykes-three-lifts-tcu-over-notre-dame-76-73",
+    "published": "2026-12-06T00:28:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/5/OA_00296.jpg",
+    "image_credit": "Photo: TCU Athletics (men's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1706
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-074221/01-north-texas-gets-a-cooler-windy-sunday/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-074221/01-north-texas-gets-a-cooler-windy-sunday/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas gets a cooler, windy Sunday",
+    "caption": "Sunday is off to a cooler, windier start as North Texas heads into next week. Expect a few low rain chances around the mid-week mark, but overall we're expecting a dry weather pattern.\n\nSunday afternoon will feature clearing skies and wind. Afternoon highs will stay in the mid-60s with north winds gusting over 20mph.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dfw-forecast-sunday-12-6-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8fcb634aa107e3ee",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas gets a cooler, windy Sunday",
+    "summary": "Afternoon highs will stay in the mid-60s with north winds gusting over 20mph. Sunday is off to a cooler, windier start as North Texas heads into next week. Expect a few low rain chances around the mid-week mark, but overall we're expecting a dry weather pattern. Sunday afternoon will feature clearing skies and wind. Afternoon highs will stay in the mid-60s with north winds gusting over 20mph. Sunday night will be clear, breezy, and cooler. Overnight lows will dip into the low 40s with north winds dropping some wind chills into the 30s. Monday will be cooler, but also sunny and breezy. High temps will stay in the mid-50s. Tuesday starts off cold, with lows in the 30s. After that, we'll see partly cloudy skies with highs in the mid-50s. Rain chances move in late Tuesday into Wednesday. The rest of the week will see that quiet, dry weather pattern continue. Highs will eventually rebound…",
+    "url": "https://www.cbsnews.com/texas/news/dfw-forecast-sunday-12-6-2026/",
+    "published": "2026-12-06T13:05:41+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/06/939f499a-9280-45dc-a4ea-1b1c5390c416/thumbnail/1024x576/c41ede62c121cb231c0afca93320c98b/2.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9564
+  }
+}
