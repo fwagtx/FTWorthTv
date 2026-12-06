@@ -662,6 +662,48 @@ def other_person_photo(title: str, headline: str) -> bool:
     return bool(named) and last.lower() not in headline.lower()
 
 
+# Dec 5, render 571: the Fort Worth Report's "Buffett leaves long, billion-dollar legacy of investment in Fort Worth" drew
+# "Billionaires Warren Buffett and Sandro Salsano lunch in Omaha", a blurred snapshot marked CC0 by an account named after
+# Berkshire Hathaway: a file that names someone beside the subject whom neither the story nor the search names is that
+# person's picture with a famous man, never the story's, and whoever uploads it seldom took it
+_COMPANION_NAME = r"[A-Z][a-z]+(?:-[A-Z][a-z]+)?(?: [A-Z]\.)? [A-Z][a-z]+(?:-[A-Z][a-z]+)?"
+_COMPANION_RE = re.compile(rf"\b({_COMPANION_NAME}),? (?:and|&|with|meets|meeting|alongside|joined by|(?:at )?(?:lunch|dinner|"
+                           rf"breakfast) with) ({_COMPANION_NAME})\b")
+_PLACE_WORDS = {"stadium", "center", "centre", "hall", "park", "building", "museum", "school", "university", "college", "field",
+                "arena", "library", "bridge", "street", "avenue", "boulevard", "road", "tower", "house", "church", "plaza", "theater",
+                "theatre", "airport", "lake", "river", "county", "elementary", "high", "middle", "memorial", "hospital",
+                "courthouse", "garden", "gardens", "zoo", "station", "square", "mountain", "mountains", "creek", "island", "beach",
+                "hill", "hills", "valley", "canyon", "falls", "trail", "highway", "freeway", "parkway", "drive", "lane", "railway",
+                "railroad", "hotel", "restaurant", "steakhouse", "grill", "cafe", "market", "mall", "ranch", "farm", "stockyards"}
+
+
+_GROUP_WORDS = {"players", "player", "fans", "cheerleaders", "visit", "visits", "members", "staff", "family", "friends", "students",
+                "kids", "children", "teammates", "officials", "officers", "artwork", "crew", "guests", "volunteers", "employees",
+                "workers", "supporters", "lawyer", "advocate", "people", "residents", "leaders", "first", "prime", "minister"}
+
+
+def companion_photo(title: str, query: str, story_text: str) -> bool:
+    """The file names a person the story names beside one it never names ("Warren Buffett and Sandro Salsano")."""
+    from .subject import looks_like_person
+    if not story_text:
+        return False
+    low = f"{story_text} {query or ''}".lower()
+
+    def person(name: str) -> bool:               # "Sundance Square", "Texas Rangers", "Cheerleaders Visit": no one's name
+        first, last = name.split()[0].lower(), name.split()[-1].lower()
+        return not ({first, last} & (_GROUP_WORDS | _NOT_A_PERSON_WORD) or first in _NOT_A_FIRST_NAME or
+                    last in _NOT_A_SURNAME or last in _PLACE_WORDS) and looks_like_person(name)
+
+    def named(name: str) -> bool:
+        return bool(re.search(r"\b" + re.escape(name.split()[-1].lower()) + r"\b", low))
+
+    for m in _COMPANION_RE.finditer(title or ""):
+        a, b = m.group(1), m.group(2)
+        if person(a) and person(b) and named(a) != named(b):
+            return True
+    return False
+
+
 # an opening is one place: Nov 24, "Toys R Us department in Macy's Center City Philadelphia" went out for the Toys "R" Us pop-up
 # that opened at Tanger Outlets Fort Worth. For a story about a store, restaurant or branch opening, a file titled with somewhere
 # the story never names is another location of the brand.
@@ -927,6 +969,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a stranger's portrait: the worst mistake a page can make
             if other_person_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), headline):
                 continue                  # the injured teammate is not the new signing
+            if companion_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
+                continue                  # Buffett at lunch with a man the story never names (render 571)
             if person_aircraft_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
                 continue                  # Harrison Ford's jet is not Harrison Ford
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):

@@ -4223,3 +4223,44 @@ def test_render_566_rules():
     assert not subject_fits("Berkshire Hathaway names new chief executive", body, "business", "entity:warren buffett")[0]
     assert not subject_fits("Army veteran receives keys to new mortgage-free home in Weatherford",
                             "present Army Capt. Mark Little with the keys", "community", "entity:army capt")[0]   # render 565
+
+
+def test_render_571_rules(monkeypatch):
+    """Dec 5, render 571: the Fort Worth Report's "Buffett leaves long, billion-dollar legacy of investment in Fort Worth" drew
+    "Billionaires Warren Buffett and Sandro Salsano lunch in Omaha", a blurred snapshot marked CC0 by an account named after
+    Berkshire Hathaway: the file names a man beside Buffett whom the story never mentions, so it is that man's picture."""
+    from types import SimpleNamespace
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import PhotoCandidate, companion_photo
+
+    body = ("Buffett leaves long, billion-dollar legacy of investment in Fort Worth. Warren Buffett, the Oracle of Omaha, died "
+            "last week after a career that began with Berkshire Hathaway. The list includes BNSF Railway, TTI, Mouser, Justin "
+            "Brands and Acme Brick. It all began with one phone call, as the late John Roach recounted.")
+    for title in ("Billionaires Warren Buffett and Sandro Salsano lunch in Omaha", "Warren Buffett with Sandro Salsano",
+                  "Warren Buffett at lunch with Sandro Salsano", "Warren Buffett & Sandro Salsano, 2019",
+                  "Sandro Salsano meets Warren Buffett", "Warren Buffett and Charlie Munger at the 2015 Berkshire meeting"):
+        assert companion_photo(title, "Warren Buffett", body), title
+    for title in ("Warren Buffett KU Visit", "Warren Buffett at the 2015 SelectUSA Investment Summit",
+                  "Warren Buffett and John Roach at Acme Brick", "Sundance Square and Bass Hall at night",
+                  "Texas Rangers and Houston Astros at Globe Life Field", "Fort Worth skyline and Trinity River",
+                  "Acme Brick and Justin Brands offices", "Eagle Mountain Lake and Lake Worth",
+                  "Dallas Cowboys Players and Cheerleaders Visit Fort Sill", "Davao City & Avengers Artwork",
+                  "Thomas Edison and Connie Mack at a Fort Myers ballpark"):   # no one the story names: other rules' business
+        assert not companion_photo(title, "Warren Buffett", body), title
+    assert not companion_photo("Billionaires Warren Buffett and Sandro Salsano lunch in Omaha", "Warren Buffett", "")
+    assert not companion_photo("Mattie Parker and Eddie Garcia at the State of the City", "Mattie Parker",
+                               "Mayor Mattie Parker and Police Chief Eddie Garcia spoke at the State of the City.")
+    assert companion_photo("Mattie Parker and Eric Johnson at the Dallas-Fort Worth summit", "Mattie Parker",
+                           "Mayor Mattie Parker gave her State of the City address.")
+
+    def commons(name, pid):
+        return PhotoCandidate(id=pid, url="https://upload.wikimedia.org/x.jpg", credit="Photo: A via Wikimedia Commons (CC0)",
+                              license="wikimedia-cc", provider="wikimedia",
+                              source_url="https://commons.wikimedia.org/wiki/File:" + name.replace(" ", "_"), title=name.rsplit(".", 1)[0])
+    lunch = commons("Billionaires Warren Buffett and Sandro Salsano lunch in Omaha.jpg", "commons-148056266")
+    visit = commons("Warren Buffett KU Visit.jpg", "commons-2")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[lunch, visit]]))
+    settings = SimpleNamespace(brand={"city": "Fort Worth"})
+    got = providers.find_photo([("Warren Buffett", (), ("warren buffett",))], settings, fallback=False, story_text=body,
+                               headline="Buffett leaves long, billion-dollar legacy of investment in Fort Worth")
+    assert got is visit
