@@ -4519,3 +4519,37 @@ def test_render_585_rules(settings):
                   published=sunday - timedelta(hours=10))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), sunday.astimezone(timezone.utc))
     assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
+
+
+def test_render_587_rules(settings):
+    """Dec 6, render 587: MLB.com's "The best native Texans to play for the Rangers" was drafted as a sports text card for 12:06,
+    captioned with the article's windup and naming no one on the list."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import all_time_list, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+
+    title = "The best native Texans to play for the Rangers"
+    assert all_time_list(title)
+    for same in ("Best Rangers of all time, by jersey number", "The 5 best trades in Astros history",
+                 "The top 5 moments in Globe Life Park history", "Best Astros player to wear each uni number",
+                 "The 10 greatest Cowboys of all time", "Top 5 TCU players to ever suit up for the Horned Frogs",
+                 "Mavericks all-time starting five", "The Stars' Mount Rushmore"):
+        assert all_time_list(same), same
+    for news in ("TCU's best start in program history comes with a win over Notre Dame",       # a record set today
+                 "Rantanen has 2 goals and an assist in the Stars' win over the Canucks",
+                 "Top players to watch in the Big 12 title game", "Best bets for Panthers-Buccaneers on 'Monday Night Football'",
+                 "Greatest comeback in Stars history: Dallas rallies from four down", "Dirk Nowitzki passes Kareem on the all-time list",
+                 "The best way I can describe it is being on a roller coaster"):
+        assert not all_time_list(news), news
+
+    when = datetime(2026, 12, 6, 11, 12, tzinfo=ZoneInfo("America/Chicago"))
+    lead = ("The state of Texas is well known for its wealth of athletic talent across all sports, but particularly football. But "
+            "the Lone Star State has no lack of baseball talent coming out of it over the last 50 years. Since the Senators relocated "
+            "to Arlington in 1972 and changed their name to the Rangers, several highly regarded Texans have appeared for the club. "
+            "The lone Hall of Famer on this list, Ryan does not lead the list in WAR, but earns the top spot by being well ... Nolan "
+            "Ryan. With the Rangers, Ryan collected his sixth and seventh no-hitters, as well as his 5,000th strikeout and 300th win.")
+    story = Story(id="texans", source="Texas Rangers (MLB.com)", source_kind="rss", category="sports", title=title, summary=lead,
+                  url="https://www.mlb.com/rangers/news/rangers-best-players-from-texas", published=when - timedelta(minutes=15))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), when.astimezone(timezone.utc))
+    assert not kept and dropped[0][1] == "a team's all-time list (the best to play for it), a history feature, not news", dropped

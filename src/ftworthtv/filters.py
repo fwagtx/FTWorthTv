@@ -794,6 +794,31 @@ def evergreen_explainer(title: str) -> bool:
     return bool(_EVERGREEN_RE.search(title or ""))
 
 
+# Dec 6, render 587: MLB.com's "The best native Texans to play for the Rangers" (Nolan Ryan first, "the lone Hall of Famer on this
+# list") was drafted as a sports text card captioned with the article's windup ("The state of Texas is well known for its wealth
+# of athletic talent ..."), naming no one: a team's all-time list is a history feature, not news. The saved headlines hold four
+# more of the same feature: "Best Rangers of all time, by jersey number", "The 5 best trades in Astros history", "The top 5
+# moments in Globe Life Park history" and "Best Astros player to wear each uni number"
+_ALL_TIME_TEAMS = (r"rangers|cowboys|mavericks|mavs|stars|horned frogs|frogs|longhorns|aggies|red raiders|mustangs|wings|texans|"
+                   r"astros|rockets|spurs")
+_ALL_TIME_LIST_RE = re.compile(
+    r"^\W*(?:the\s+)?(?:\d+\s+)?(?:best|greatest|top(?:\s+\d+)?)\s+(?:[\w'’.-]+\s+){0,3}?"
+    r"(?:players|natives|pitchers|hitters|sluggers|quarterbacks|qbs|receivers|running backs|linebackers|coaches|managers|"
+    r"draft picks|trades|signings|free agents|seasons|teams|rosters|games|moments|home runs|homers|goals|dunks|"
+    + _ALL_TIME_TEAMS + r")\s+"
+    r"(?:to (?:ever )?(?:play|pitch|suit up|wear|coach|manage)\b|in (?:[\w'’ .&-]{0,30}\s)?history\b|of all[- ]time\b|ever\b)|"
+    r"^\W*(?:the\s+)?best\s+[\w'’ .-]{0,30}?\bto wear (?:each|every) (?:uni(?:form)?|jersey) number\b|"
+    r",\s*by (?:jersey|uniform|uni) number\s*$|"
+    r"\ball[- ]time (?:team|roster|lineup|starting (?:five|lineup|rotation))\b|\b[\w.]+['’]s?\s+mount rushmore\b|\bmount rushmore of\b",
+    re.I)
+
+
+def all_time_list(title: str) -> bool:
+    """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history': a ranked list of a team's past
+    is a history feature. A record set today ('TCU's best start in program history') does not open the headline and stays."""
+    return bool(_ALL_TIME_LIST_RE.search(title or ""))
+
+
 def rankings_list(title: str) -> bool:
     """'Coaches Poll top 25: Texas, Tennessee climb; UCLA, Indiana tumble': a national ranking is a list, and two sentences
     from the middle of it ('Previously slotted at No. 13, Iowa remained there...') are not a post (Nov 22, render 123).
@@ -3316,6 +3341,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and all_time_list(story.title):
+            dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587
             continue
         if story.source_kind == "rss" and rankings_list(story.title):
             dropped.append((story, "a national rankings list with no local team in it"))
