@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 7
+    "2026-12-06": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -191,8 +191,8 @@
       "weather": 2
     },
     "2026-12-06": {
-      "community": 1,
-      "crime": 1,
+      "community": 2,
+      "crime": 2,
       "politics": 1,
       "sports": 3,
       "weather": 1
@@ -295,7 +295,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 4,
+      "rss": 6,
       "video": 2
     }
   },
@@ -388,8 +388,8 @@
       "texas": 4
     },
     "2026-12-06": {
-      "dfw": 1,
-      "local": 5,
+      "dfw": 2,
+      "local": 6,
       "texas": 1
     }
   },
@@ -408,11 +408,6 @@
       "at": "2026-12-04T23:20:10.029446+00:00",
       "reason": "daily cap for crime reached",
       "title": "Judge finds Dallas County man actually innocent after new DNA testing"
-    },
-    "13a1b92b8e6f198f": {
-      "at": "2026-12-04T16:43:29.626930+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man shot and killed overnight following a fight in Uptown Dallas, police say"
     },
     "13d6a8f904670006": {
       "at": "2026-12-06T02:48:58.943322+00:00",
@@ -514,11 +509,6 @@
       "reason": "daily cap for crime reached",
       "title": "Avengers: Doomsday Gets Special Anti-Piracy Collaboration at Japanese Movie Theaters"
     },
-    "ccb19e98048ebfd2": {
-      "at": "2026-12-04T16:43:29.626905+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington shooting leaves 20-year-old man dead in parking lot"
-    },
     "cded4fce993144b9": {
       "at": "2026-12-04T22:45:48.247714+00:00",
       "reason": "daily cap for crime reached",
@@ -528,11 +518,6 @@
       "at": "2026-12-04T23:20:10.029427+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man freed over 30 years after crime new DNA evidence says he did not commit"
-    },
-    "d8547c25aa0d059c": {
-      "at": "2026-12-04T16:23:31.223656+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "20-year-old man fatally shot in Arlington business parking lot"
     },
     "d875d4d05ca9d291": {
       "at": "2026-12-04T19:55:23.269694+00:00",
@@ -571,7 +556,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T10:51:00-06:00",
+  "last_post_at": "2026-12-06T11:41:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -921,6 +906,19 @@
       "source": "WFAA",
       "title": "Home workshop sparks early morning fire on Thanksgiving in Fort Worth",
       "url": "https://www.youtube.com/watch?v=8coUQks3Jjc"
+    },
+    "1b51630397989418": {
+      "at": "2026-12-06T11:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456583825",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4259023767325854743",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Dallas police investigating stabbing death of 65-year-old woman",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/dallas-police-investigating-stabbing-death-65-year-old-woman/287-c0813525-3244-4e02-9c61-34306c249b5f"
     },
     "1bd4e4a16334863a": {
       "at": "2026-11-29T07:09:00-06:00",
@@ -1770,6 +1768,19 @@
       "source": "Fort Worth Report",
       "title": "Three churches, one roof: congregations share home in east Fort Worth",
       "url": "https://fortworthreport.org/2026/12/05/three-churches-one-roof-congregations-share-home-in-east-fort-worth/"
+    },
+    "5657960c99fed2ec": {
+      "at": "2026-12-06T11:16:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456583798",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=974468119914761888",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field",
+      "url": "https://www.nbcdfw.com/news/local/tarrant-area-food-bank-holiday-food-distribution-globe-life-field/4112755/"
     },
     "56865477238e9092": {
       "at": "2026-11-20T08:59:00-06:00",
@@ -6072,7 +6083,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 306,
+  "total_posts": 308,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -6243,7 +6254,8 @@
     "lib-umbrella-california-st-rain-unsplash-jpg",
     "lib-supercell-with-bell-bottom-updraft-jpg",
     "lib-dell-city-isd-school-bus-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "commons-163262459"
   ],
   "version": 1
 }
