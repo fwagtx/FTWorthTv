@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-161221/01-made-in-tarrant-vietnamese-coffee-brings-neighbo/post.jpg",
+    "credit": "Photo: Dang Le | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/06/made-in-tarrant-vietnamese-coffee-brings-neighbors-to-a-north-fort-worth-front-porch/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-161221/01-made-in-tarrant-vietnamese-coffee-brings-neighbo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Made in Tarrant: Vietnamese coffee brings neighbors to a north Fort Worth front porch",
+    "caption": "Christina Nguyen’s Mai Cà Phê joins Fort Worth’s porch coffee scene with bold Vietnamese brews, cookie butter and rotating flavors. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County.\n\nCoffee was a family affair for Christina Nguyen long before it became a business. At 9, she made coffee for her dad and sneaked sips by the teaspoon.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/06/made-in-tarrant-vietnamese-coffee-brings-neighbors-to-a-north-fort-worth-front-porch/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "632d545c89dac893",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Made in Tarrant: Vietnamese coffee brings neighbors to a north Fort Worth front porch",
+    "summary": "Christina Nguyen’s Mai Cà Phê joins Fort Worth’s porch coffee scene with bold Vietnamese brews, cookie butter and rotating flavors. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County. Submit your business here . Coffee was a family affair for Christina Nguyen long before it became a business. At 9, she made coffee for her dad and sneaked sips by the teaspoon. Now, she runs Mai Cà Phê — cà phê means coffee in Vietnamese — named after her youngest daughter, Mai. Her oldest daughter, 17, helps her photograph drinks and post on social media. A ddress: Halwin Drive, Fort Worth, 76131. In what might have been an on-the-nose move, she runs Mai Cà Phê on the front porch of her north Fort Worth home. Nguyen, who opened her business in September, is among a growing number of Fort Worth residents turning the fronts of their homes into porch…",
+    "url": "https://fortworthreport.org/2026/12/06/made-in-tarrant-vietnamese-coffee-brings-neighbors-to-a-north-fort-worth-front-porch/",
+    "published": "2026-12-06T22:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_7197-300x225.jpg",
+    "image_credit": "Photo: Dang Le | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Christina Nguyen operates her coffee business, Mai Cà Phê, on the front porch of her north Fort Worth home, Dec. 2, 2026. (Dang Le | Fort Worth Report)",
+      "page_credit": "Dang Le | Fort Worth Report"
+    },
+    "category": "food",
+    "relevance": 4,
+    "score": 1.661
+  }
+}
