@@ -1835,6 +1835,34 @@ def introduce_speakers(caption: str, text: str) -> str:
     return out
 
 
+# the person a speaker talked to, by surname alone: Dec 6, render 590, CBS News Texas's Mattie Parker interview was captioned
+# "And she further explained to Fink that her father was diagnosed with dementia over a year ago." after the sentence naming
+# "CBS News Texas political reporter Jack Fink" was left out
+_BARE_LISTENER_RE = re.compile(r"\b(?:told|tells|telling|asked|asks|(?:explained|explains|said|says|described|admitted|confided|"
+                               r"revealed|shared|spoke|speaks|speaking|talked|talks|talking|opened up) (?:to|with))\s+"
+                               r"([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b(?![ \t]+[A-Z])(?!['’])")
+_JOURNALIST_ROLE = r"(?:(?:[A-Z][\w.&'’-]*\s+){0,4}(?:[a-z]+\s+){0,2}(?:reporter|anchor|correspondent|host|journalist|editor|columnist)\s+)"
+
+
+def introduce_listeners(caption: str, text: str) -> str:
+    """A reporter or anyone else a speaker talked to, named by surname alone after the sentence that introduced them was cut,
+    takes the article's first reference ("CBS News Texas political reporter Jack Fink"), the way introduce_speakers does."""
+    out = caption or ""
+    for m in list(_BARE_LISTENER_RE.finditer(out)):
+        surname = m.group(1)
+        if surname in _NOT_FIRST_NAMES or any(f.group(1) not in _NOT_FIRST_NAMES for f in
+                                              re.finditer(r"\b([A-Z][a-z]+)(?: [A-Z]\.)? " + re.escape(surname) + r"\b", out[:m.start(1)])):
+            continue                                            # a place, or already introduced earlier in the caption
+        for f in re.finditer(r"\b((?:" + _JOURNALIST_ROLE + r"|" + _ROLE_TITLE + r"\s+)?([A-Z][a-z]+)(?: [A-Z]\.)? "
+                             + re.escape(surname) + r")\b", text or ""):
+            if f.group(2) in _NOT_FIRST_NAMES:
+                continue
+            out = out[:m.start(1)] + f.group(1) + out[m.end(1):]
+            break
+        break                                                   # one listener per caption: the offsets above moved
+    return out
+
+
 # an announcement that only tells the reader to do something, with no time and no place, is the organizer's ad copy: Nov 24,
 # the City of Arlington's "Discover Unique Stories at the 'People Library' on Dec. 5" captioned only "“Borrow” time with
 # community members ... Ask questions, share conversations and discover new perspectives."
@@ -2101,6 +2129,7 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out.caption = headline_spelling(out.caption, story.title or "")
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
     out.caption = introduce_speakers(out.caption, story.summary or "")
+    out.caption = introduce_listeners(out.caption, story.summary or "")
     if story.source_kind == "rss" and promo_blurb(out.caption):
         return out.model_copy(update={"skip": True, "skip_reason": "a promotional blurb: it only tells the reader to do something, "
                                                                      "with no time and no place"}), writer

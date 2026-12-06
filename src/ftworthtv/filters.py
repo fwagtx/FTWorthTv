@@ -2157,7 +2157,7 @@ def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
 _NOT_RUNNING_RE = re.compile(
     r"\b(?:won['’]?t|will not|wouldn['’]?t|isn['’]?t|is not|not|declines? to|declined to|decided not to|chooses? not to|"
     r"chose not to|opts? not to|opted not to)\s+(?:to\s+)?(?:be\s+)?(?:seek(?:ing)?|run(?:ning)?)\s+(?:for\s+)?"
-    r"(?:re-?election|another term|a (?:second|third|fourth|fifth|new|full) term|again)\b", re.I)
+    r"(?:re-?election|another term|(?:a )?(?:second|third|fourth|fifth|new|full) term|again)\b", re.I)
 _OFFICE_RE = re.compile(r"\b((?:[A-Z][a-z]+\s){1,2})((?i:mayor|county judge|sheriff|superintendent|district attorney|"
                         r"commissioner|council ?member|councilman|councilwoman|state senator|state representative|"
                         r"congress(?:man|woman)))\b")
@@ -2179,6 +2179,20 @@ def same_reelection_news(title: str, summary: str, posted_title: str) -> bool:
     from .images.subject import _is_place, looks_like_person
     names = [n for n in _FULL_NAME_RE.findall(posted_title or "") if looks_like_person(n) and not _is_place(n)]
     return any(n in text for n in names) or bool(_office_keys(posted_title) & _office_keys(text))
+
+
+# Dec 6, render 590: CBS News Texas's "Fort Worth Mayor Mattie Parker not seeking reelection, looks forward to family life after
+# third term ends: 'It's just time'" (an interview about her reasons, the one the page had shared as a video at 10:51) was drafted
+# for 12:55 that Sunday, 76 hours after "Fort Worth Mayor Mattie Parker won't seek reelection in 2027" went out (Thursday, 8:26),
+# past the 48- and 72-hour repeat windows. A decision not to run again is told once a term: a later headline that says it again
+# of the same person or office is that news, for weeks. A headline that only names the race ("As Parker plans departure,
+# candidates emerge for Fort Worth mayoral election") is news of its own
+REELECTION_REPEAT_HOURS = 30 * 24
+
+
+def same_reelection_headline(title: str, posted_title: str) -> bool:
+    """The headline itself says again that an office-holder a post already told about will not run again."""
+    return bool(_NOT_RUNNING_RE.search(title or "")) and same_reelection_news(title, "", posted_title)
 
 
 # Dec 3, render 487: NBC 5's "H-E-B confirms expansion plans include North Arlington" went out at 1:20 pm while FOX 4's "H-E-B
@@ -3414,6 +3428,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_store_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
+            continue
+        twin = state.recent_title_like(story.title, now, hours=REELECTION_REPEAT_HOURS, match=same_reelection_headline)
+        if twin:
+            dropped.append((story, f"an office-holder's decision not to run again, already posted: {twin[:60]}"))   # render 590
             continue
         twin = state.recent_title_like(story.title, now, hours=SEASON_PROMO_REPEAT_HOURS, match=same_season_promotions)
         if twin:

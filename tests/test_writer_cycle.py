@@ -4654,3 +4654,59 @@ def test_render_589_rules(settings):
                   published=render - timedelta(minutes=30))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), render.astimezone(timezone.utc))
     assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
+
+
+def test_render_590_rules(settings):
+    """Dec 6, render 590: CBS News Texas's "Fort Worth Mayor Mattie Parker not seeking reelection, looks forward to family life
+    after third term ends" was drafted for 12:55 that Sunday, 76 hours after "Fort Worth Mayor Mattie Parker won't seek
+    reelection in 2027" went out, past the 48- and 72-hour repeat windows; and its caption read "And she further explained to Fink
+    that ..." with the sentence naming CBS News Texas political reporter Jack Fink cut."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, same_reelection_headline
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import introduce_listeners
+
+    tz = ZoneInfo("America/Chicago")
+    render = datetime(2026, 12, 6, 12, 42, tzinfo=tz)
+    posted = "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027"
+    title = ("Fort Worth Mayor Mattie Parker not seeking reelection, looks forward to family life after third term ends: "
+             "\"It's just time\"")
+    lead = ("Fort Worth Mayor Mattie Parker is looking forward to being a regular citizen, a more present parent, and a full-time "
+            "employee in healthcare as she prepares to step away from her role after serving three terms, she shared in an "
+            "interview with CBS News Texas political reporter Jack Fink. After 14 years at City Hall, Parker announced Thursday that "
+            "she was not seeking reelection to serve a fourth term as mayor. The number one reason: her family. And she further "
+            "explained to Fink that her father was diagnosed with dementia over a year ago.")
+
+    # a decision not to run again is told once a term: a headline that says it again is that news, for weeks
+    assert same_reelection_headline(title, posted)
+    assert same_reelection_headline("Fort Worth Mayor Parker not seeking fourth term, former Dallas mayors talk Mavs development deal",
+                                    posted)
+    assert not same_reelection_headline("As Parker plans departure, candidates emerge for Fort Worth mayoral election", posted)
+    assert not same_reelection_headline("Mayor Mattie Parker reflects on Fort Worth milestones as she prepares to leave office", posted)
+    assert not same_reelection_headline("Tarrant County Judge Tim O'Hare won't seek reelection", posted)   # another office, another name
+
+    def run(at):
+        state = State(settings.state_path)
+        state.data["posted"]["fwr"] = {"at": at.isoformat(), "title": posted}
+        story = Story(id="cbs", source="CBS News Texas", source_kind="rss", title=title, summary=lead,
+                      url="https://www.cbsnews.com/texas/news/fort-worth-mayor-mattie-parker-future-plans-2026/",
+                      published=render - timedelta(minutes=42))
+        return filter_stories([story], settings, state, render.astimezone(timezone.utc))
+    kept, dropped = run(datetime(2026, 12, 3, 8, 26, tzinfo=tz))
+    assert not kept and dropped[0][1].startswith("an office-holder's decision not to run again, already posted"), dropped
+    kept, dropped = run(datetime(2026, 11, 2, 8, 26, tzinfo=tz))                     # a month and more: news again
+    assert not any(r.startswith("an office-holder's decision") for _, r in dropped), dropped
+
+    # the person a speaker talked to takes the article's first reference, like a speaker does
+    cap = ("After 14 years at City Hall, Parker announced Thursday that she was not seeking reelection to serve a fourth term as "
+           "mayor. The number one reason: her family.\n\nAnd she further explained to Fink that her father was diagnosed with "
+           "dementia over a year ago.")
+    assert introduce_listeners(cap, lead).endswith(
+        "And she further explained to CBS News Texas political reporter Jack Fink that her father was diagnosed with dementia over "
+        "a year ago.")
+    assert introduce_listeners("She told Fort Worth police the car was stolen.", lead) == "She told Fort Worth police the car was stolen."
+    assert introduce_listeners("Jack Fink asked first. She told Fink no.", lead) == "Jack Fink asked first. She told Fink no."
+    assert introduce_listeners("He told Parker's staff.", lead) == "He told Parker's staff."
+    assert introduce_listeners("She told Smith the plan.", "She spoke with Mayor Jane Smith.") == "She told Mayor Jane Smith the plan."
+    assert introduce_listeners("She told Smith the plan.", "Nobody else is named.") == "She told Smith the plan."
