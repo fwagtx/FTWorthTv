@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 5
+    "2026-12-06": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -191,6 +191,7 @@
       "weather": 2
     },
     "2026-12-06": {
+      "community": 1,
       "crime": 1,
       "sports": 3,
       "weather": 1
@@ -293,7 +294,8 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 4
+      "rss": 4,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -386,7 +388,7 @@
     },
     "2026-12-06": {
       "dfw": 1,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -593,7 +595,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T08:13:00-06:00",
+  "last_post_at": "2026-12-06T08:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4009,6 +4011,19 @@
       "title": "Frogs Head to Lubbock for Thanksgiving Showdown",
       "url": "https://gofrogs.com/news/2026/11/25/football-frogs-head-to-lubbock-for-thanksgiving-showdown"
     },
+    "ebfb2aed1b0f02a1": {
+      "at": "2026-12-06T08:55:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "456460510",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4522925981255289111",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "How you can cut down your own Christmas tree in Crowley",
+      "url": "https://www.youtube.com/watch?v=8UNgnqzD40Y"
+    },
     "ec2899fe2fb747a6": {
       "at": "2026-12-02T09:39:00-06:00",
       "category": "sports",
@@ -6063,7 +6078,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 304,
+  "total_posts": 305,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -6151,7 +6166,7 @@
       "title": "Two women shot, injured in early morning Dallas shooting"
     },
     "b276e8e4db7fc8cc": {
-      "at": "2026-12-06T12:19:20.396685+00:00",
+      "at": "2026-12-06T14:43:08.049812+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
