@@ -2022,6 +2022,28 @@ _HIRE_RE = re.compile(r"\b(?:names?|named|hires?|hired|tabs?|promotes?|promoted|
 _FULL_NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:\s[A-Z][a-z]+){1,2})\b")
 
 
+# Dec 6, render 578: NBC 5's "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways" was drafted five
+# days after CultureMap's "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone" went out: a team announces its
+# season's giveaways once, whoever writes it up and whichever item they lead with, so a later write-up is a repeat for weeks
+_SEASON_PROMO_RE = re.compile(r"\b(?:promotional (?:schedule|calendar|dates|nights?|giveaways?|lineup)|promotions? (?:schedule|calendar|lineup)|"
+                              r"(?:all-fan|fan|stadium|ballpark) giveaways?|giveaway (?:schedule|dates|calendar|nights?|lineup)|"
+                              r"bobbleheads?|theme nights?|20\d\d (?:home )?promotions)\b", re.I)
+_SEASON_RE = re.compile(r"\b(20\d\d)\b")
+SEASON_PROMO_REPEAT_HOURS = 30 * 24
+
+
+def same_season_promotions(title: str, posted_title: str) -> bool:
+    """Two headlines about the same local team's giveaways or promotional schedule for the same season."""
+    def key(text: str):
+        if not _SEASON_PROMO_RE.search(text or ""):
+            return None
+        teams = {m.group(0).lower() for m in _LOCAL_TEAMS_RE.finditer(text or "")}
+        seasons = set(_SEASON_RE.findall(text or ""))
+        return (teams, seasons) if teams and seasons else None
+    a, b = key(title), key(posted_title)
+    return bool(a and b and a[0] & b[0] and a[1] & b[1])
+
+
 def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
     """'TCU Football Announces Change in Leadership' after 'TCU fires Sonny Dykes ...' is the same firing in the school's
     own words (Nov 22): when a post in the last two days reported a person's firing or resignation, a story whose title or
@@ -3270,6 +3292,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_store_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SEASON_PROMO_REPEAT_HOURS, match=same_season_promotions)
+        if twin:
+            dropped.append((story, f"a team's season promotions already posted: {twin[:60]}"))   # render 578
             continue
         if state.has(story.id):
             dropped.append((story, "already posted"))

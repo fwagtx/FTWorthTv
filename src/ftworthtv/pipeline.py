@@ -452,7 +452,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         undated = fresh
         if undated != (copy.caption or ""):            # Nov 30: "on Saturday morning" nine days after a Nov. 21 shootout
             copy = copy.model_copy(update={"caption": undated})
-        window = passed_window(copy.caption or "", now.astimezone(settings.tz))
+        window = passed_window(copy.caption or "", now.astimezone(settings.tz),
+                               story.published.astimezone(settings.tz) if story.published else None)
         if window:                     # Nov 24: "will escort the remains ... between 6 and 7 a.m. Tuesday", drafted Tuesday at 1:42 pm
             report.skipped.append((story, f"its time window has passed: {window}"))
             continue

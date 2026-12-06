@@ -5,7 +5,7 @@ import difflib
 import json
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from dateutil import parser as dtparse
 
@@ -1954,9 +1954,16 @@ def drop_passed_commute(caption: str, at_local: datetime) -> str:
     return "\n\n".join(paras) if changed else (caption or "")
 
 
-def passed_window(caption: str, now_local: datetime) -> str:
+_WEATHER_PRODUCT_RE = re.compile(r"\b(?:watch|warning|advisory|alert|weather day)\b", re.I)
+
+
+def passed_window(caption: str, now_local: datetime, published_local: datetime | None = None) -> str:
     """A time window the caption announces in the future tense that has already closed today: "will escort the remains ...
-    between 6 and 7 a.m. Tuesday" drafted Tuesday afternoon. Returns the window, or "" when none has passed."""
+    between 6 and 7 a.m. Tuesday" drafted Tuesday afternoon. Returns the window, or "" when none has passed.
+
+    Dec 6, render 578: WFAA's "Some showers still expected overnight - areas under tornado watch" (posted at 11:37 pm) said
+    only "under tornado watch till 5am", no day, and was queued for 8:13 the next morning. A watch, warning or advisory runs
+    to the first such hour after the story was published (`published_local`), so it is over once that hour has passed."""
     weekday = now_local.strftime("%A").lower()
     text = caption or ""
     for m in _WINDOW_RE.finditer(text):
@@ -1972,10 +1979,20 @@ def passed_window(caption: str, now_local: datetime) -> str:
     # alert or closure "until" a time today is over once that time has passed
     for m in _UNTIL_RE.finditer(text):
         around = f"{text[max(0, m.start() - 80):m.start()]} {text[m.end():m.end() + 24]}".lower()
-        if not re.search(r"\b(?:this morning|today|this afternoon|this evening|tonight|" + weekday + r")\b", around):
-            continue
         hour = int(m.group(1)) % 12 + (12 if m.group(3).lower().startswith("p") else 0)
-        if now_local > now_local.replace(hour=hour, minute=int(m.group(2) or 0), second=0, microsecond=0):
+        minute = int(m.group(2) or 0)
+        if not re.search(r"\b(?:this morning|today|this afternoon|this evening|tonight|" + weekday + r")\b", around):
+            if published_local is None or not _WEATHER_PRODUCT_RE.search(text[max(0, m.start() - 60):m.start()]):
+                continue
+            if re.search(r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)\b", around):
+                continue                          # another day named: not a bare hour
+            end = published_local.astimezone(now_local.tzinfo).replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if end <= published_local:
+                end += timedelta(days=1)          # "till 5am" written at 11:37 pm is the next morning's 5 am
+            if now_local > end:
+                return m.group(0)
+            continue
+        if now_local > now_local.replace(hour=hour, minute=minute, second=0, microsecond=0):
             return m.group(0)
     return ""
 

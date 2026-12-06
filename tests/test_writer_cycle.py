@@ -4302,3 +4302,55 @@ def test_render_576_rules():
     sents = _sentences(summary, title=title)
     assert not any("in Dallas" in s for s in sents)
     assert any("S. Cooper Street" in s for s in sents)
+
+
+def test_render_578_rules(settings, now):
+    """Dec 6, render 578: WFAA's video "DFW Weather: Some showers still expected overnight - areas under tornado watch",
+    posted at 11:37 pm and saying only "under tornado watch till 5am", was queued as a link for 8:13 the next morning; and
+    NBC 5's "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways" was drafted five days after
+    CultureMap's "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone" went out."""
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv.filters import filter_stories, same_season_promotions
+    from ftworthtv.state import State
+    from ftworthtv.writer import passed_window
+
+    tz = ZoneInfo("America/Chicago")
+    cap = ("WATCH: DFW Weather: Some showers still expected overnight - areas under tornado watch\n\n"
+           "Some areas of North Texas under tornado watch till 5am.\n\nVideo: WFAA on YouTube")
+    late = datetime(2026, 12, 5, 23, 37, tzinfo=tz)
+    assert passed_window(cap, datetime(2026, 12, 6, 8, 13, tzinfo=tz), late).startswith("till 5am")
+    assert passed_window(cap, datetime(2026, 12, 6, 4, 30, tzinfo=tz), late) == ""          # the watch still runs
+    assert passed_window(cap, datetime(2026, 12, 6, 8, 13, tzinfo=tz)) == ""                # no publication time: no guess
+    morning = datetime(2026, 12, 6, 7, 0, tzinfo=tz)                                         # written after 5 am: tomorrow's
+    assert passed_window(cap, datetime(2026, 12, 6, 8, 13, tzinfo=tz), morning) == ""
+    assert passed_window("A Wind Advisory is in effect until 6 p.m.", datetime(2026, 12, 6, 18, 30, tzinfo=tz),
+                         datetime(2026, 12, 6, 9, 0, tzinfo=tz)) == "until 6 p.m."
+    assert passed_window("A Freeze Warning runs until 9 a.m. Tuesday.", datetime(2026, 12, 6, 10, 0, tzinfo=tz),
+                         datetime(2026, 12, 6, 9, 0, tzinfo=tz)) == ""                       # another day named
+    assert passed_window("The market is open till 5 p.m.", datetime(2026, 12, 6, 18, 0, tzinfo=tz),
+                         datetime(2026, 12, 6, 9, 0, tzinfo=tz)) == ""                       # no watch or warning: hours, not a window
+
+    bobbleheads = "Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone"
+    schedule = "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways"
+    assert same_season_promotions(schedule, bobbleheads)
+    for a, b in (("Dallas Stars announce 2027 promotional schedule", bobbleheads),             # another team
+                 ("Texas Rangers' 2026 bobbleheads include Adolis García", schedule),           # another season
+                 ("Thousands of cars line up at AT&T Stadium for Thanksgiving food giveaway", bobbleheads),
+                 ("Texas Rangers sign Shota Imanaga to a 2027 deal", bobbleheads),             # news about the team, not its giveaways
+                 ("Cowboys host 2026 holiday food giveaway", "Cowboys 2026 bobblehead night set for Thanksgiving")):
+        assert not same_season_promotions(a, b), a
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["bobble"] = {"at": (now - timedelta(days=5)).isoformat(), "category": "sports", "scope": "local",
+                                      "kind": "rss", "source": "CultureMap Fort Worth", "title": bobbleheads,
+                                      "url": "https://fortworth.culturemap.com/news/entertainment/texas-rangers-2027-promotions-bobbleheads/"}
+    state.save()
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=schedule, published=now - timedelta(hours=1),
+                  summary="The Texas Rangers announced a schedule of promotional dates for the 2027 regular season at Globe Life "
+                          "Field in Arlington, including four all-fan giveaways.", category_hint="sports",
+                  url="https://www.nbcdfw.com/news/sports/red-fever/the-texas-rangers-announce-their-2027-home-promotional-"
+                      "schedule-including-4-all-fan-giveaways/4112489/")
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a team's season promotions already posted: Texas Rangers' 2027 bobbleheads"), dropped

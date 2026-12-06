@@ -144,7 +144,8 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
                 draft.copy = draft.copy.model_copy(update={"caption": fresh})
             else:
                 problems.append(f"its only sentence looks ahead to a commute that is over by {when:%H:%M}")
-        window = passed_window(draft.copy.caption or "", when)
+        window = passed_window(draft.copy.caption or "", when,
+                               draft.story.published.astimezone(when.tzinfo) if draft.story.published else None)
         if window:
             problems.append(f"its time window has passed by {when:%H:%M}: {window}")
         im = draft.image
