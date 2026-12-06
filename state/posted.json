@@ -416,11 +416,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
-    "2e94f39679129f7b": {
-      "at": "2026-12-04T04:43:24.319503+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
-    },
     "2f12e0d3c0ce3e3f": {
       "at": "2026-12-05T16:22:29.737135+00:00",
       "reason": "daily cap for sports reached",
@@ -5523,6 +5518,11 @@
       "reason": "not Fort Worth or regional news: a 2024 smuggling crash in Del Rio on the border, a Western District of Texas case",
       "title": "Human smuggling leader gets life in prison after Texas border crash killed 3, injured 3 others"
     },
+    "b8fca3baa325e527": {
+      "at": "2026-12-06T12:19:20.393237+00:00",
+      "reason": "another city's government: former Dallas mayors' views on the City of Dallas's $3.2 billion Mavericks arena and City Hall deal, from a polit",
+      "title": "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development deal"
+    },
     "ba06f9326f6b48f2": {
       "at": "2026-11-30T14:23:35.979520+00:00",
       "reason": "IGN's GTA 6 soundtrack topping the Billboard 200: national gaming/chart news, not Fort Worth or regional news, eleven days after the launch ",
@@ -5970,30 +5970,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Draws 19 Million Players, Sets Record for Largest Live Event in Game’s History"
     },
-    "12bcc3662159b818": {
-      "at": "2026-12-05T12:17:36.165215+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Judge finds Dallas County man actually innocent after new DNA testing"
-    },
     "1343ab4b720091c7": {
       "at": "2026-12-05T21:14:49.341817+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Zoning Commission backs Camp Bowie code plan changes limiting future uses"
     },
-    "173d8b25b6eeb5ba": {
-      "at": "2026-12-05T12:17:36.165233+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas secretary of state declares Democrat ineligible for Fort Worth-area House"
-    },
     "1f77cd0fe916f10f": {
       "at": "2026-12-06T03:13:58.175497+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
-    },
-    "29140d896f0d2030": {
-      "at": "2026-12-05T12:17:36.165240+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas volleyball sweeps Pepperdine, advances to second round of NCAA Tournament"
     },
     "4eda42e6cb40348d": {
       "at": "2026-12-06T02:48:58.944881+00:00",
@@ -6011,8 +5996,8 @@
       "title": "As Parker plans departure, candidates emerge for Fort Worth mayoral election"
     },
     "6e8ca9e10cf35db9": {
-      "at": "2026-12-06T02:48:58.941424+00:00",
-      "reason": "retry: the photo, Commons' 'Billionaires Warren Buffett and Sandro Salsano lunch in Omaha', is a blurred snapshot of Buffett beside a man th",
+      "at": "2026-12-06T12:19:20.396652+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
     },
     "7d5f18980b11adca": {
@@ -6041,7 +6026,7 @@
       "title": "‘Road House 2’ Reveals Release Date"
     },
     "b276e8e4db7fc8cc": {
-      "at": "2026-12-06T03:13:58.175505+00:00",
+      "at": "2026-12-06T12:19:20.396685+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
