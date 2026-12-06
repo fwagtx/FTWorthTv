@@ -544,11 +544,6 @@
       "at": "2026-12-05T21:14:49.340896+00:00",
       "reason": "daily cap for sports reached",
       "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info"
-    },
-    "fb893ee64003a2f6": {
-      "at": "2026-12-04T20:16:39.903120+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Holiday events postponed due to Saturday’s severe storms"
     }
   },
   "flags": {},
@@ -6168,7 +6163,7 @@
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T18:18:45.730174+00:00",
+      "at": "2026-12-06T20:43:14.906439+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -6201,6 +6196,11 @@
       "at": "2026-12-06T12:19:20.396652+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
+    },
+    "81442e8d07b6fa06": {
+      "at": "2026-12-06T20:43:14.906501+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Natural Christmas trees running out across North Texas farms"
     },
     "8da531474a6e992c": {
       "at": "2026-12-06T15:12:40.848766+00:00",
@@ -6248,12 +6248,12 @@
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
     },
     "e1318615883a228f": {
-      "at": "2026-12-06T18:18:45.730188+00:00",
+      "at": "2026-12-06T20:43:14.906491+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-06T18:18:45.730192+00:00",
+      "at": "2026-12-06T20:43:14.906498+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
