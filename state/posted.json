@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 4
+    "2026-12-06": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -192,7 +192,7 @@
     },
     "2026-12-06": {
       "crime": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -293,7 +293,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 3
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -386,7 +386,7 @@
     },
     "2026-12-06": {
       "dfw": 1,
-      "local": 2,
+      "local": 3,
       "texas": 1
     }
   },
@@ -593,7 +593,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T07:48:00-06:00",
+  "last_post_at": "2026-12-06T08:13:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2496,6 +2496,19 @@
       "source": "KXAN Austin",
       "title": "Texas legislators file over 100 bills to repeal state laws; school vouchers, abortion ban targeted",
       "url": "https://www.kxan.com/news/texas-politics/texas-legislators-file-over-100-bills-to-repeal-state-laws-school-vouchers-abortion-ban-targeted/"
+    },
+    "8a4e79c88d52f027": {
+      "at": "2026-12-06T08:13:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456402047",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1361070392469242385",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "Sykes Three Lifts TCU over Notre Dame, 76-73",
+      "url": "https://gofrogs.com/news/2026/12/5/mens-basketball-sykes-three-lifts-tcu-over-notre-dame-76-73"
     },
     "8a6ec26f9fe8a685": {
       "at": "2026-11-23T06:47:00-06:00",
@@ -5298,6 +5311,11 @@
       "reason": "a 'search ongoing' video of the Arlington shooting posted Nov 28, with nothing new (now an ONGOING_RE rule)",
       "title": "Search ongoing for deadly Arlington shooting suspect"
     },
+    "8fcb634aa107e3ee": {
+      "at": "2026-12-06T13:45:30.189737+00:00",
+      "reason": "the same forecast as the NWS forecast for Fort Worth scheduled 25 minutes earlier (7:48: sunny, high 66): a station's everyday forecast with",
+      "title": "North Texas gets a cooler, windy Sunday"
+    },
     "8fd80ca409874112": {
       "at": "2026-11-22T20:45:53.903721+00:00",
       "reason": "a CBS Sports highlight-clip page ('Watch Titans rookie Carnell Tate score...') mid-game: the clip cannot ride a card; rule added"
@@ -5589,6 +5607,11 @@
       "at": "2026-11-27T18:16:06.866629+00:00",
       "reason": "another metro's crime: a DPS trooper's pursuit in downtown San Antonio is San Antonio news, not statewide",
       "title": "Suspect arrested after alleged shooting, pursuit involving DPS trooper in downtown San Antonio"
+    },
+    "b49bd28ef2da3239": {
+      "at": "2026-12-06T13:45:30.189761+00:00",
+      "reason": "not Fort Worth news: FOX 4's video on Saturday's storms puts the story in Denton (a holiday tradition went on) and names nothing on our side",
+      "title": "Severe storms cause damage in North Texas, but some events go on"
     },
     "b63b3aa2d0febebc": {
       "at": "2026-12-03T14:17:12.064170+00:00",
@@ -6035,7 +6058,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 303,
+  "total_posts": 304,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -6086,11 +6109,6 @@
       "at": "2026-12-06T12:19:20.396652+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
-    },
-    "7d5f18980b11adca": {
-      "at": "2026-12-05T13:44:03.731033+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Preview: vs. No. 5 Texas"
     },
     "8da531474a6e992c": {
       "at": "2026-12-06T12:48:22.759309+00:00",
