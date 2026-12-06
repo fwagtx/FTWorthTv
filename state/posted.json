@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 10
+    "2026-12-06": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -194,7 +194,7 @@
       "community": 2,
       "crime": 2,
       "politics": 1,
-      "sports": 3,
+      "sports": 4,
       "traffic": 1,
       "weather": 1
     }
@@ -296,7 +296,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -391,7 +391,7 @@
     "2026-12-06": {
       "dfw": 2,
       "local": 7,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -515,20 +515,10 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man freed over 30 years after crime new DNA evidence says he did not commit"
     },
-    "d875d4d05ca9d291": {
-      "at": "2026-12-04T19:55:23.269694+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Homicide on 4200 block of Bridgestone Dr."
-    },
     "e1318615883a228f": {
       "at": "2026-12-06T17:49:01.516178+00:00",
       "reason": "daily cap for community reached",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
-    },
-    "ec1090c051b6d943": {
-      "at": "2026-12-04T19:55:23.269672+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police search for two men accused of stealing, cashing checks"
     },
     "ee062a237f74edef": {
       "at": "2026-12-05T00:14:45.519077+00:00",
@@ -562,7 +552,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T12:25:00-06:00",
+  "last_post_at": "2026-12-06T14:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3992,6 +3982,19 @@
       "title": "1 man sentenced after feds arrest 8 'known gang members' in Dallas, seizing guns, drugs and a live alligator",
       "url": "https://www.wfaa.com/article/news/crime/dallas-texas-operation-blue-laces-dead-end-fed-takedown-alligator/287-c92f1745-50db-435e-9cac-1d25ca19b401"
     },
+    "e897535d5f4bf657": {
+      "at": "2026-12-06T14:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456797266",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8251354550743969828",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA Sports",
+      "title": "Texas football, Arch Manning return home for opening round of College Football Playoff",
+      "url": "https://www.wfaa.com/article/sports/ncaa/texas-football-arch-manning-return-home-for-opening-round-of-college-football-playoff/287-0e5f9f85-f8f9-46b8-a056-fda15c900024"
+    },
     "eb72e1365c1ecbe6": {
       "at": "2026-11-26T12:45:00-06:00",
       "category": "community",
@@ -4621,6 +4624,11 @@
     "105f049f04122d0a": {
       "at": "2026-11-22T19:19:33.795690+00:00",
       "reason": "KVUE's 1963 JFK archive replay to watch on its site, not today's news (archive rule added)"
+    },
+    "1207396212280a8b": {
+      "at": "2026-12-06T20:13:48.459291+00:00",
+      "reason": "problem: photo does not show the subject: a downtown skyline on a clear day for gusty winds and a cold front",
+      "title": "Dallas weather: Gusty winds and a second cold front move into North Texas"
     },
     "143060e44e837281": {
       "at": "2026-12-06T17:49:01.515168+00:00",
@@ -6132,7 +6140,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 309,
+  "total_posts": 310,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6163,6 +6171,11 @@
       "at": "2026-12-06T18:18:45.730174+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
+    },
+    "2ad368262ce7f001": {
+      "at": "2026-12-06T20:13:48.461376+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "2026 College Football Playoff bracket: Full schedule for 12-team field with dates, kickoff times, locations"
     },
     "487ce49430e17136": {
       "at": "2026-12-06T17:49:01.516954+00:00",
@@ -6225,7 +6238,7 @@
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5f2fbffa75757f4": {
-      "at": "2026-12-06T17:49:01.516951+00:00",
+      "at": "2026-12-06T20:13:48.461372+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
@@ -6250,9 +6263,9 @@
       "title": "College Football Playoff snubs and surprises: Indiana disrespected, Notre Dame rewarded"
     },
     "f978100a95e058ee": {
-      "at": "2026-12-05T21:53:22.077025+00:00",
+      "at": "2026-12-06T20:13:48.461356+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "NBC 5 Forecast: A Tornado Watch is in effect for parts of North Texas; Severe weather threat into Sunday morning"
+      "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
     }
   },
   "used_photos": [
