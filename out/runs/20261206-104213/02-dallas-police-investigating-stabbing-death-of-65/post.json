@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-06T17:07:13.266382+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-104213/02-dallas-police-investigating-stabbing-death-of-65/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-104213/02-dallas-police-investigating-stabbing-death-of-65/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas police investigating stabbing death of 65-year-old woman",
+    "caption": "No arrest has been announced at this time, but police say the case will be examined by a grand jury. Dallas police say they are investigating the stabbing death of a 65-year-old woman.\n\nAccording to the Dallas Police Department, they were called to the stabbing at about 10 a.m. Friday in the 5900 block of Highland Village Drive. A preliminary investigation found Sandra Hicks was the victim of the stabbing and that she was involved in a disturbance at the location.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/dallas-county/dallas-police-investigating-stabbing-death-65-year-old-woman/287-c0813525-3244-4e02-9c61-34306c249b5f\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1b51630397989418",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Dallas police investigating stabbing death of 65-year-old woman",
+    "summary": "No arrest has been announced at this time, but police say the case will be examined by a grand jury. DALLAS — Dallas police say they are investigating the stabbing death of a 65-year-old woman. According to the Dallas Police Department, they were called to the stabbing at about 10 a.m. Friday in the 5900 block of Highland Village Drive. A preliminary investigation found Sandra Hicks was the victim of the stabbing and that she was involved in a disturbance at the location. Dallas Fire-Rescue also responded, police say, and they transported Hicks to the hospital where she was later pronounced dead. No information was provided by police regarding why the stabbing occurred and no information was provided regarding an arrest. The case will be referred to a Grand Jury, police say.",
+    "url": "https://www.wfaa.com/article/news/local/dallas-county/dallas-police-investigating-stabbing-death-65-year-old-woman/287-c0813525-3244-4e02-9c61-34306c249b5f",
+    "published": "2026-12-05T20:14:53+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/f95e8a5a-579e-413c-a481-22c491a52007/20251116T230949/f95e8a5a-579e-413c-a481-22c491a52007_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.08
+  }
+}
