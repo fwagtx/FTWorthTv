@@ -960,6 +960,23 @@ def stale_result(title: str, summary: str, now_local) -> bool:
     return old_game_recap(title, summary, now_local, now_local, days=2)
 
 
+# Dec 6, render 585: NBC 5's (AP) "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home
+# game" ("... will go into Selection Sunday set to receive first-round byes") was drafted for 10:26 that Sunday, with the
+# bracket it waits on due the same morning: a team waiting on Selection Sunday, read on that Sunday, is overtaken by the
+# bracket itself, which is the story to post
+_AWAITS_RE = re.compile(r"\b(?:awaits?|awaiting|waits? (?:on|for)|waiting (?:on|for)|sweats? out|sweating out|"
+                        r"(?:learns?|learn|find out) (?:its|their) fate)\b", re.I)
+_SELECTION_RE = re.compile(r"\bselection (?:sunday|day|show)\b", re.I)
+
+
+def waits_on_todays_selection(title: str, summary: str, now_local) -> bool:
+    """'Texas awaits word on bye or home game' with a lead that names Selection Sunday, read on a Sunday: the selection is
+    today, and the bracket answers the wait within hours. Saturday night it is still tomorrow's question."""
+    if now_local.weekday() != 6:
+        return False
+    return bool(_AWAITS_RE.search(title or "") and _SELECTION_RE.search(f"{title or ''} {(summary or '')[:700]}"))
+
+
 def expert_commentary(title: str) -> bool:
     """'Medical ethicist weighs in on North Texas transplant case': an outside expert's opinion of a story, not the story
     (Nov 22: two outlets' versions reached review an hour apart)."""
@@ -3536,6 +3553,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.category == "sports" and story.source_kind == "rss" and \
                 stale_result(story.title, story.summary or "", now.astimezone(settings.tz)):
             dropped.append((story, "a game result two or more days old"))
+            continue
+        if story.category == "sports" and waits_on_todays_selection(story.title, story.summary or "", now.astimezone(settings.tz)):
+            dropped.append((story, "a wait on today's Selection Sunday: the bracket itself is the story"))   # render 585
             continue
         if story.category in ("breaking", "crime", "traffic") and story.source_kind == "rss":
             gone = stale_happening(story.title, story.summary or "", now.astimezone(settings.tz))

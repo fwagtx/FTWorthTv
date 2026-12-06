@@ -4490,3 +4490,32 @@ def test_render_581_rules(settings, monkeypatch):
     assert game_notes("How to watch the NFL's Thanksgiving Day games")
     assert not game_notes("Texas falls to Georgia: how the Longhorns lost the SEC title")
     assert not game_notes("How to help families facing hunger this holiday season")
+
+
+def test_render_585_rules(settings):
+    """Dec 6, render 585: NBC 5's (AP) "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home
+    game" was drafted for 10:26 that Sunday, with the bracket it waits on due the same morning."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, waits_on_todays_selection
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+
+    tz = ZoneInfo("America/Chicago")
+    sunday = datetime(2026, 12, 6, 10, 12, tzinfo=tz)
+    title = "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home game"
+    lead = ("The Bulldogs and Utes will go into Selection Sunday set to receive first-round byes, the Demon Deacons might have "
+            "done enough to get one, too. Indiana, Georgia and Wake Forest won their conference championship games Saturday to earn "
+            "College Football Playoff automatic bids, just as Utah did a day earlier. Indiana's 31-21 victory over UCLA in "
+            "Indianapolis wrapped up the final Championship Saturday before the playoff expands from 12 to 24 teams next year.")
+    assert waits_on_todays_selection(title, lead, sunday)
+    assert not waits_on_todays_selection(title, lead, datetime(2026, 12, 5, 23, 50, tzinfo=tz))    # Saturday night: tomorrow's
+    assert not waits_on_todays_selection("Texas gets a first-round bye as the No. 4 seed in the College Football Playoff",
+                                         "The committee revealed the bracket on Selection Sunday.", sunday)   # the bracket itself
+    assert not waits_on_todays_selection("Texas awaits word on Arch Manning's ankle", "He is day to day.", sunday)
+    assert waits_on_todays_selection("TCU sweats out Selection Sunday", "", datetime(2027, 3, 14, 9, 0, tzinfo=tz))  # March's too
+
+    story = Story(id="cfp", source="NBC 5 DFW", source_kind="rss", category="sports", title=title, summary=lead,
+                  url="https://www.nbcdfw.com/news/sports/ncaaf/indiana-georgia-wake-forest-utah-cfp-college-football-playoff/4114792/",
+                  published=sunday - timedelta(hours=10))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), sunday.astimezone(timezone.utc))
+    assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
