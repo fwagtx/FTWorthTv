@@ -102,9 +102,15 @@ def names_our_place(title: str, desc: str = "") -> bool:
         return False
     if _TRIP_FROM_RE.search(text):
         return False
+    low_desc = (desc or "").lower()
     if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text):
-        low_desc = (desc or "").lower()
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
+    # Dec 6, render 580: FOX 4's "Severe storms cause damage in North Texas, but some events go on" ("... some events being
+    # postponed. But a holiday tradition in Denton went on."): a regional title whose description sets the story in other
+    # cities and never on our side is those cities' news
+    from ..filters import _IN_ELSEWHERE_RE
+    if low_desc and _IN_ELSEWHERE_RE.search(low_desc) and not any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS):
+        return False
     stripped = text
     for p in REGIONAL_WORDS:
         stripped = stripped.replace(p, " ")

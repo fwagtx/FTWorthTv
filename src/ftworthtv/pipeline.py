@@ -193,6 +193,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if cat == "weather" and story.source_kind in ("rss", "video") and _same_outlet_forecast(state, story, now):
             report.skipped.append((story, "this outlet's forecast already went out in the last 12 hours"))
             continue
+        if cat == "weather" and story.source_kind in ("rss", "video") and not story.is_urgent and _nws_forecast_near(state, story, now):
+            report.skipped.append((story, f"the NWS forecast for Fort Worth went out at {_nws_forecast_near(state, story, now)}: "
+                                          "a station's everyday forecast is the same forecast"))
+            continue
         if cat == "weather" and story.source_kind in ("rss", "video") and not story.is_urgent and _recent_weather_story(state, now):
             report.skipped.append((story, "a weather story already went out in the last six hours"))
             continue
@@ -435,6 +439,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 report.skipped.append((story, f"daily cap for {final_cat} reached"))
                 continue
             if final_cat == "weather" and story.source_kind in ("rss", "video") and not story.is_urgent:
+                if _nws_forecast_near(state, story, now):
+                    report.skipped.append((story, f"the NWS forecast for Fort Worth went out at {_nws_forecast_near(state, story, now)}: "
+                                                  "a station's everyday forecast is the same forecast"))
+                    continue
                 if _same_outlet_forecast(state, story, now):
                     report.skipped.append((story, "this outlet's forecast already went out in the last 12 hours"))
                     continue
@@ -727,6 +735,35 @@ def _tried_recently(state, story, now, tz) -> str | None:
     if timedelta(0) <= now - at < timedelta(hours=RETRY_HOURS):
         return f"tried at {at.astimezone(tz).strftime('%H:%M')} ({info.get('reason', '')}): tried again after {RETRY_HOURS} hours"
     return None
+
+
+# Dec 6, render 580: CBS News Texas's "North Texas gets a cooler, windy Sunday" (clearing skies, highs in the mid-60s, a dry
+# week ahead) was drafted for 8:13, 25 minutes after the NWS forecast for Fort Worth ("Sunny and a high of 66"). A station's
+# everyday forecast is the morning's forecast already posted; storms, a watch or a warning, a freeze or record heat are news.
+_WEATHER_HAZARD_RE = re.compile(r"\b(?:warnings?|advisor(?:y|ies)|severe|storms?(?! team)|thunder\w*|tornado(?:es)?|hail|"
+                                r"flood\w*|freez\w*|frost|ice|icy|sleet|snow\w*|wintry|winter weather|heat|record|fire weather|"
+                                r"red flag|blizzard|damaging|weather (?:alert |impact |aware )?days?|(?:tornado|flood|winter storm|"
+                                r"fire weather|freeze|frost) watch(?:es)?)\b", re.I)
+
+
+def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
+    """The NWS forecast post for Fort Worth within `hours` of now (gone out or scheduled ahead), when the station story is an
+    everyday forecast: no hazard in its title or lead. Returns the posted forecast's local time ('07:48'), or ''."""
+    from datetime import datetime as _dt, timezone as _tz
+    if _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}"):
+        return ""
+    for info in (state.data.get("posted", {}) or {}).values():
+        if not isinstance(info, dict) or info.get("kind") != "nws_forecast":
+            continue
+        try:
+            at = _dt.fromisoformat(str(info.get("at", "")))
+        except ValueError:
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=_tz.utc)
+        if abs((now - at).total_seconds()) <= hours * 3600:
+            return at.strftime("%H:%M")
+    return ""
 
 
 def _same_forecast_cycle(state, story, hours: float = 6) -> str:

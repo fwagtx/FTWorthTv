@@ -549,7 +549,13 @@ _UPDATED_RE = re.compile(r"(?:(?:(?:Updated|Published) on:\s*)?(?:January|Februa
                          r"(?:CBS News Texas|CBS Texas|CBS News|CBS/AP|AP|CBS)\s+"
                          r"|(?:Updated|Published) on:[^/]{5,40}/[^/]{3,20}/\s*[A-Z]{2,}(?:/[A-Z]{2,})*(?:\s+(?:News\s+)?Texas\b)?\s+)")
 
-_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:Texas|TX|Okla\.|La\.|N\.M\.)|[A-Z][A-Z .'’-]{2,40}"
+# Dec 6, render 580: TCU's "Sykes Three Lifts TCU over Notre Dame, 76-73" opened its caption "SOUTH BEND, Ind. – A 3-pointer
+# by Gavin Sykes ...": a road game's dateline names another state, so any state's AP abbreviation, name or postal code counts
+_DATELINE_STATES = (r"Texas|TX|Ala\.|Ariz\.|Ark\.|Calif\.|Colo\.|Conn\.|Del\.|Fla\.|Ga\.|Ill\.|Ind\.|Kan\.|Ky\.|La\.|Md\.|"
+                    r"Mass\.|Mich\.|Minn\.|Miss\.|Mo\.|Mont\.|Neb\.|Nev\.|N\.H\.|N\.J\.|N\.M\.|N\.Y\.|N\.C\.|N\.D\.|Okla\.|"
+                    r"Ore\.|Pa\.|R\.I\.|S\.C\.|S\.D\.|Tenn\.|Vt\.|Va\.|Wash\.|W\.Va\.|Wis\.|Wyo\.|Alaska|Hawaii|Idaho|Iowa|"
+                    r"Maine|Ohio|Utah|Oklahoma|Louisiana|New Mexico|Arkansas|California|Florida|Georgia|Indiana|[A-Z]{2}")
+_DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:" + _DATELINE_STATES + r")|[A-Z][A-Z .'’-]{2,40}"
                           r"|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, (?:Texas|TX)) ?(?:\((?:AP|Reuters)\) ?)?"
                           r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "; a release's "Arlington, Texas — " (Dec 3)
 _CAPTION_RE = re.compile(r"\b(?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\.$")

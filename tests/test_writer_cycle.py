@@ -4398,3 +4398,55 @@ def test_render_579_rules():
     pub = datetime(2026, 12, 5, 14, 43, tzinfo=ZoneInfo("America/Chicago"))            # a Saturday afternoon
     assert incident_date(lead, pub).isoformat() == "2026-12-04"                        # Friday: before our Sunday post
     assert "same_dated_incident" in inspect.getsource(pipeline)
+
+
+def test_render_580_rules(settings, now):
+    """Dec 6, render 580: TCU's "Sykes Three Lifts TCU over Notre Dame, 76-73" opened its caption with the road game's dateline
+    "SOUTH BEND, Ind. –"; CBS News Texas's everyday forecast "North Texas gets a cooler, windy Sunday" was drafted 25 minutes
+    after the NWS forecast for Fort Worth; and FOX 4's YouTube "Severe storms cause damage in North Texas, but some events go
+    on" put its story in Denton."""
+    from datetime import timedelta
+    from ftworthtv import pipeline
+    from ftworthtv.models import Story
+    from ftworthtv.sources.youtube import names_our_place
+    from ftworthtv.state import State
+    from ftworthtv.writer import _DATELINE_RE
+
+    lead = ("SOUTH BEND, Ind. – A 3-pointer by Gavin Sykes with 14 seconds remaining was the difference in a 76-73 win by TCU at "
+            "Notre Dame on Saturday at Purcell Pavilion.")
+    assert _DATELINE_RE.sub("", lead).startswith("A 3-pointer by Gavin Sykes")
+    for line, rest in (("LAS VEGAS, NV — The Rangers", "The Rangers"), ("COLUMBUS, Ohio -- TCU", "TCU"),
+                       ("FRISCO, Texas -- The Cowboys", "The Cowboys"), ("SEATTLE (AP) — The Mariners", "The Mariners")):
+        assert _DATELINE_RE.sub("", line) == rest, line
+    assert _DATELINE_RE.sub("", "Fort Worth, Ind. is not a place") == "Fort Worth, Ind. is not a place"   # no dash: a sentence
+
+    title = "Severe storms cause damage in North Texas, but some events go on"
+    desc = ("North Texas faced the risk of severe storms Saturday, leading to some events being postponed. But a holiday tradition "
+            "in Denton went on.")
+    assert not names_our_place(title.lower(), desc)
+    assert names_our_place(title.lower(), desc + " In Fort Worth, crews cleared trees.")       # our side named: ours
+    assert names_our_place(title.lower(), "Storm damage across North Texas.")                  # the region as a whole stays ours
+
+    state = State(settings.state_path)
+    state.data = {"posted": {"forecast-x": {"at": (now - timedelta(minutes=25)).isoformat(), "category": "weather",
+                                            "kind": "nws_forecast", "title": "Fort Worth forecast for Thursday, November 19",
+                                            "source": "National Weather Service Fort Worth", "scope": "local"}}}
+    state.save()
+    cbs = Story(id="cbs", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/dfw-forecast-1/",
+                title="North Texas gets a cooler, windy Thursday", category="weather", published=now - timedelta(hours=1),
+                summary="Thursday is off to a cooler, windier start as North Texas heads into the weekend. Expect a few low rain "
+                        "chances around the mid-week mark, but overall we're expecting a dry weather pattern. Afternoon highs will "
+                        "stay in the mid-60s with north winds gusting over 20mph.", extra={"scope": "dfw"})
+    report = pipeline.run(settings, now=now, stories=[cbs], publisher_name="dryrun")
+    held = {s.id: r for s, r in report.skipped}
+    assert held.get("cbs", "").startswith("the NWS forecast for Fort Worth went out at"), held
+    storm = Story(id="storm", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/storms-1/",
+                  title="Severe storms possible Thursday night in North Texas", category="weather", published=now - timedelta(hours=1),
+                  summary="A line of severe thunderstorms could bring damaging winds and large hail to North Texas Thursday night.",
+                  extra={"scope": "dfw"})
+    assert not pipeline._nws_forecast_near(state, storm, now)                                  # a storm threat is news of its own
+    assert pipeline._nws_forecast_near(state, cbs, now)
+    assert not pipeline._nws_forecast_near(state, cbs, now + timedelta(hours=7))               # an evening forecast is a new one
+    nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="video", url="https://www.youtube.com/watch?v=x", category="weather",
+                title="NBC 5 Storm Team forecast: sunny and mild", summary="Sunny and mild with highs in the 60s.", published=now)
+    assert pipeline._nws_forecast_near(state, nbc, now)                                        # a station's brand is not a storm
