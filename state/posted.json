@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 13
+    "2026-12-06": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -193,6 +193,7 @@
     "2026-12-06": {
       "community": 2,
       "crime": 3,
+      "culture": 1,
       "food": 1,
       "politics": 1,
       "sports": 4,
@@ -297,7 +298,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -391,7 +392,7 @@
     },
     "2026-12-06": {
       "dfw": 2,
-      "local": 9,
+      "local": 10,
       "texas": 2
     }
   },
@@ -486,11 +487,6 @@
       "reason": "daily cap for politics reached",
       "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
     },
-    "cded4fce993144b9": {
-      "at": "2026-12-04T22:45:48.247714+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington Police Department's 'On Call' Newsletter for December 2026"
-    },
     "ceb2b33902ce1afb": {
       "at": "2026-12-04T23:20:10.029427+00:00",
       "reason": "daily cap for crime reached",
@@ -500,6 +496,11 @@
       "at": "2026-12-06T17:49:01.516178+00:00",
       "reason": "daily cap for community reached",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
+    },
+    "e87aa5fe3c7b709f": {
+      "at": "2026-12-06T23:13:49.540698+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington police investigating after man found fatally shot Sunday afternoon"
     },
     "ee062a237f74edef": {
       "at": "2026-12-05T00:14:45.519077+00:00",
@@ -528,7 +529,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T16:56:00-06:00",
+  "last_post_at": "2026-12-06T17:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3713,6 +3714,19 @@
       "title": "Tarrant County Sikhs celebrate founder of faith with parade at Euless temple",
       "url": "https://fortworthreport.org/2026/11/30/tarrant-county-sikhs-celebrate-founder-of-faith-with-parade-at-euless-temple/"
     },
+    "d574f3aa52d59d08": {
+      "at": "2026-12-06T17:26:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456964650",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1151229301090596554",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Keller-based music store speaks out against tariffs",
+      "url": "https://fortworthreport.org/2026/12/06/keller-based-music-store-speaks-out-against-tariffs/"
+    },
     "d592bcf5d26f5ba3": {
       "at": "2026-12-03T08:51:00-06:00",
       "category": "other",
@@ -6152,7 +6166,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 312,
+  "total_posts": 313,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6175,7 +6189,7 @@
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T20:43:14.906439+00:00",
+      "at": "2026-12-06T23:13:49.541431+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -6205,7 +6219,7 @@
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
     },
     "81442e8d07b6fa06": {
-      "at": "2026-12-06T20:43:14.906501+00:00",
+      "at": "2026-12-06T23:13:49.541447+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Natural Christmas trees running out across North Texas farms"
     },
@@ -6255,12 +6269,12 @@
       "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
     "e1318615883a228f": {
-      "at": "2026-12-06T20:43:14.906491+00:00",
+      "at": "2026-12-06T23:13:49.541442+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-06T20:43:14.906498+00:00",
+      "at": "2026-12-06T23:13:49.541445+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
