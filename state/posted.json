@@ -394,11 +394,6 @@
     }
   },
   "deferred": {
-    "01e92e238b24f22b": {
-      "at": "2026-12-04T17:13:24.724117+00:00",
-      "reason": "daily cap for community reached",
-      "title": "FWACC’s longest-stay dogs are finding their happily ever after"
-    },
     "0d1a47794b3bd75f": {
       "at": "2026-12-04T22:16:28.690523+00:00",
       "reason": "daily cap for crime reached",
@@ -5911,6 +5906,11 @@
       "at": "2026-11-27T17:46:38.011901+00:00",
       "reason": "an Austin watch party (KXAN things-to-do), with Kyle Field standing in for a theater event",
       "title": "State Theatre to host free Texas vs. Texas A&M rivalry watch party"
+    },
+    "e374d49c3348520f": {
+      "at": "2026-12-06T17:15:45.214295+00:00",
+      "reason": "a team's all-time list (MLB.com, the best native Texans to play for the Rangers): a history feature, not news, and the caption is its windup",
+      "title": "The best native Texans to play for the Rangers"
     },
     "e3ad3592f0a2f098": {
       "at": "2026-11-27T16:14:36.901588+00:00",
