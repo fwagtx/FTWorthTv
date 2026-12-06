@@ -89,6 +89,18 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
 PLACE_WORDS = ("texas", "fort worth", "dallas", "arlington", "dfw", "north texas", "houston", "austin", "san antonio", "el paso", "lubbock",
                "waco", "cowboys", "rangers", "mavericks", "mavs", "dallas stars", "spurs", "astros", "rockets", "texans", "longhorns", "aggies",
                "tcu", "horned frogs", "smu", "baylor", "texas tech", "at&t stadium", "globe life", "ercot", "h-e-b", "buc-ee", "whataburger")
+# Dec 6, render 589: IGN's "Power Rangers: Battle for the Grid Suddenly Delisting Across All Platforms" (a fighting game leaving
+# the stores) passed as DFW news on "Rangers" and went to a sports text card: the Rangers here are the ballclub, never the TV
+# franchise, a park's, a forest's or the Army's rangers, or another league's Rangers
+_OTHER_RANGERS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state park|forest|army|new york|ny|queens park|glasgow) rangers?\b|"
+                               r"\brangers f\.?c\b\.?", re.I)
+
+
+def without_other_rangers(text: str) -> str:
+    """The text with every Rangers that is not the Texas Rangers taken out, for the place and team checks."""
+    return _OTHER_RANGERS_RE.sub(" ", text or "")
+
+
 OTHER_METROS = ("austin", "san antonio", "houston", "el paso", "waco", "lubbock", "amarillo", "corpus christi", "dallas", "denton", "plano",
                 "frisco", "mckinney", "tyler", "laredo", "midland", "odessa", "abilene", "killeen", "temple", "bryan", "college station",
                 "beaumont", "galveston", "the woodlands", "round rock", "new braunfels", "san marcos", "oklahoma city", "tulsa", "shreveport",
@@ -1002,6 +1014,15 @@ _SELECTION_RE = re.compile(r"\bselection (?:sunday|day|show)\b", re.I)
 _HOPES_ALIVE_RE = re.compile(r"\b(?:keeps?|kept|keeping)\s+(?:[\w'’.&-]+\s+){0,3}?hopes?\s+alive\b|\bhopes?\s+(?:still\s+)?alive\b", re.I)
 _CFP_RE = re.compile(r"\b(?:cfp|college football playoff)\b", re.I)
 CFP_REVEAL_HOUR = 11       # the selection show starts at noon Eastern
+# Dec 6, render 589: ESPN's "Sarkisian urges Texas to 'flush' frustrating SEC title loss, look ahead to CFP" (the coach's words
+# after Saturday's loss) was drafted at 12:12 for 12:50 that Sunday, an hour after the field was out: a team looking ahead to the
+# playoff, read once the bracket is out, is overtaken by the bracket, which says whom it plays. A headline that names the draw
+# ("lands No. 6 seed", "will face Ohio State") is the bracket's own news
+_LOOKS_AHEAD_RE = re.compile(r"\b(?:look(?:s|ing)? ahead|turns? (?:its |their |the )?(?:focus|attention|page)|"
+                             r"shifts? (?:its |their |the )?focus|sets? (?:its |their )?sights|eyes|eyeing)\s+"
+                             r"(?:to(?:ward)?s?\s+|on\s+)?(?:the\s+)?(?:cfp|college football playoff)\b", re.I)
+_DRAW_RE = re.compile(r"\b(?:seed(?:s|ed)?|matchup|rematch|vs\.?|versus|bye|draws?|lands?|earns?|(?:will|to) (?:face|play|host|visit|meet))\b",
+                      re.I)
 
 
 def cfp_selection_day(now_local) -> bool:
@@ -1013,14 +1034,15 @@ def cfp_selection_day(now_local) -> bool:
 def waits_on_todays_selection(title: str, summary: str, now_local) -> bool:
     """'Texas awaits word on bye or home game' with a lead that names Selection Sunday, read on a Sunday: the selection is
     today, and the bracket answers the wait within hours. Saturday night it is still tomorrow's question. On the College
-    Football Playoff's selection day, once the field is out, 'keep CFP hopes alive' is answered too."""
+    Football Playoff's selection day, once the field is out, 'keep CFP hopes alive' and 'look ahead to CFP' are answered too."""
     if now_local.weekday() != 6:
         return False
     text = f"{title or ''} {(summary or '')[:700]}"
     if _AWAITS_RE.search(title or "") and _SELECTION_RE.search(text):
         return True
     return bool(cfp_selection_day(now_local) and now_local.hour >= CFP_REVEAL_HOUR and _CFP_RE.search(text)
-                and (_HOPES_ALIVE_RE.search(title or "") or _AWAITS_RE.search(title or "")))
+                and (_HOPES_ALIVE_RE.search(title or "") or _AWAITS_RE.search(title or "")
+                     or (_LOOKS_AHEAD_RE.search(title or "") and not _DRAW_RE.search(title or ""))))
 
 
 def expert_commentary(title: str) -> bool:
@@ -3019,7 +3041,8 @@ _NOT_BREAKING_RE = re.compile(r"\b(?:active shooter|evacuation|lockdown|shelter 
 # scheduled Dec. 1" (a Texas Water Development Board grant for "Lebow Flood Mitigation") was filed as weather and held by its cap
 # Dec 3, render 482: The Hollywood Reporter's "'Dune' Stars Weigh in on Going Up Against 'Avengers: Doomsday'" was filed as sports
 # for "Stars" and drawn with a college practice rink: a film's, a show's or a genre's stars are its cast, not the Dallas Stars
-_NOT_SPORTS_RE = re.compile(r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
+_NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state park|forest|army) rangers?\b|"   # Dec 6, render 589
+                            r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
                             r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
                             r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b|"
                             # Dec 4, render 521: CultureMap's "John Travolta stars in twisty new film about JFK assassination in
@@ -3462,9 +3485,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             tier = None
             # a national outlet is only "Texas news" when its headline names the place or the team, never on words
             # like "lawmakers" or "governor" that any state's story carries
-            place_in_title = any(w in _plain(unquote_titles(story.title)) for w in PLACE_WORDS)
+            place_in_title = any(w in _plain(without_other_rangers(unquote_titles(story.title))) for w in PLACE_WORDS)
             import dataclasses as _dc
-            scored = _dc.replace(story, title=unquote_titles(story.title))   # a song called "Choosin' Texas" is not Texas
+            scored = _dc.replace(story, title=without_other_rangers(unquote_titles(story.title)),   # a song called "Choosin' Texas"
+                                 summary=without_other_rangers(story.summary or ""))                # is not Texas, nor Power Rangers
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):
                 tier_keys = rel.get(f"{name}_keywords", []) or []
                 if story.extra.get("national") and not place_in_title:

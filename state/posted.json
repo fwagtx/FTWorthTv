@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 9
+    "2026-12-06": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -195,6 +195,7 @@
       "crime": 2,
       "politics": 1,
       "sports": 3,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -295,7 +296,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -389,7 +390,7 @@
     },
     "2026-12-06": {
       "dfw": 2,
-      "local": 6,
+      "local": 7,
       "texas": 1
     }
   },
@@ -566,7 +567,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T11:41:00-06:00",
+  "last_post_at": "2026-12-06T12:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1509,6 +1510,19 @@
       "source": "WFAA Sports",
       "title": "The Mavericks will sell Cooper Flag's secret weapon outside the AAC this weekend",
       "url": "https://www.wfaa.com/article/sports/basketball/cooper-flagg-peanut-butter-and-jelly-pop-up-aac-the-jam-box/287-690d7924-7be8-4a56-9879-75d7a226e1cc"
+    },
+    "41d108e765cc3ca3": {
+      "at": "2026-12-06T12:25:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456683927",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2259873529203503110",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Spectator watching street race killed in North Fort Worth hit-and-run crash",
+      "url": "https://www.fox4news.com/news/spectator-watching-street-race-killed-north-fort-worth-hit-and-run-crash"
     },
     "422b065f5486de98": {
       "at": "2026-12-01T13:44:00-06:00",
@@ -5473,6 +5487,11 @@
       "at": "2026-11-22T14:47:12.892548+00:00",
       "reason": "an expert commentary piece, the second outlet's version of the one skipped at 8:12 (rule added)"
     },
+    "9fd7b3a8d0a071ab": {
+      "at": "2026-12-06T18:18:45.727911+00:00",
+      "reason": "a video game (Power Rangers), not Rangers news or regional news: read as sports on 'Rangers' (rule added)",
+      "title": "Power Rangers: Battle for the Grid Suddenly Delisting Across All Platforms"
+    },
     "a035095a69473ccc": {
       "at": "2026-11-25T13:49:47.643027+00:00",
       "reason": "Texas Tribune TJJD travel story: no picture we may use (the Tribune's is an uncredited TJJD website headshot; searches for 'Juvenile Justice",
@@ -5918,6 +5937,11 @@
       "reason": "a New Mexico prison escape (CBS Texas), not Texas or Fort Worth news, with a Whataburger restaurant standing in for the escape",
       "title": "Pregnant prisoner escapes in corrections vehicle after officers stop at Whataburger in New Mexico"
     },
+    "e0b4c75703234df7": {
+      "at": "2026-12-06T18:18:45.727889+00:00",
+      "reason": "a look ahead to the CFP on Selection Sunday, an hour after the field was out: the bracket itself is the story (rule added)",
+      "title": "Sarkisian urges Texas to 'flush' frustrating SEC title loss, look ahead to CFP"
+    },
     "e1601bb252b09275": {
       "at": "2026-11-23T20:50:26.817368+00:00",
       "reason": "IGN's Fortnite streamer going viral with GTA 6: not a national moment, and the photo was a Monster Jam x Fortnite truck; rule added"
@@ -6108,7 +6132,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 308,
+  "total_posts": 309,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6136,7 +6160,7 @@
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T15:12:40.848762+00:00",
+      "at": "2026-12-06T18:18:45.730174+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -6206,12 +6230,12 @@
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
     },
     "e1318615883a228f": {
-      "at": "2026-12-06T15:12:40.848756+00:00",
+      "at": "2026-12-06T18:18:45.730188+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-06T15:12:40.848764+00:00",
+      "at": "2026-12-06T18:18:45.730192+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },

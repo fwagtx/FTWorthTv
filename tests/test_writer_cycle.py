@@ -4604,3 +4604,53 @@ def test_render_588_rules(settings):
                   published=render - timedelta(hours=12))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), render.astimezone(timezone.utc))
     assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
+
+
+def test_render_589_rules(settings):
+    """Dec 6, render 589: IGN's "Power Rangers: Battle for the Grid Suddenly Delisting Across All Platforms" (a fighting game
+    leaving the stores) passed as DFW news on "Rangers" and went to a sports text card; and ESPN's "Sarkisian urges Texas to
+    'flush' frustrating SEC title loss, look ahead to CFP" was drafted at 12:12 for 12:50 that Sunday, after the bracket was out."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, infer_category, waits_on_todays_selection, without_other_rangers
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+
+    tz = ZoneInfo("America/Chicago")
+    render = datetime(2026, 12, 6, 12, 12, tzinfo=tz)
+
+    # the Rangers are the ballclub, never the TV franchise, a park's or the Army's rangers, or another league's Rangers
+    title = "Power Rangers: Battle for the Grid Suddenly Delisting Across All Platforms"
+    game = Story(id="pr", source="IGN", source_kind="rss", title=title,
+                 summary=("Developer nWay has announced its 2019 fighting game, Power Rangers: Battle for the Grid, will be "
+                          "delisted across all platforms, with online support set to end later this month."),
+                 url="https://www.ign.com/articles/power-rangers-battle-for-the-grid-suddenly-delisting-across-all-platforms",
+                 published=render - timedelta(hours=1), extra={"national": True})
+    assert infer_category(game) != "sports"
+    kept, dropped = filter_stories([game], settings, State(settings.state_path), render.astimezone(timezone.utc))
+    assert not kept, kept
+    assert without_other_rangers("Park rangers rescue hikers; Rangers sign closer").strip() == "rescue hikers; Rangers sign closer"
+    assert "Rangers" in without_other_rangers("Texas Rangers trade for All-Star closer")
+    assert "rangers" not in without_other_rangers("Mighty Morphin Power Rangers reboot, New York Rangers win, Rangers FC").lower()
+    ballclub = Story(id="tr", source="ESPN MLB", source_kind="rss", title="Rangers land All-Star closer in trade with Padres",
+                     summary="The Texas Rangers acquired the closer for two prospects, the team announced Sunday.",
+                     url="https://www.espn.com/mlb/story/_/id/1/rangers-closer", published=render - timedelta(hours=1),
+                     extra={"national": True})
+    assert infer_category(ballclub) == "sports"
+    kept, dropped = filter_stories([ballclub], settings, State(settings.state_path), render.astimezone(timezone.utc))
+    assert [s.extra.get("scope") for s in kept] == ["dfw"], dropped
+
+    # once the College Football Playoff's field is out, "look ahead to CFP" is answered; a headline with the draw is the bracket
+    sark = "Sarkisian urges Texas to 'flush' frustrating SEC title loss, look ahead to CFP"
+    lead = ("Texas coach Steve Sarkisian said the negative feelings from Saturday's loss to Georgia can't linger, emphasizing that "
+            "the Longhorns must shift their focus to the College Football Playoff.")
+    assert waits_on_todays_selection(sark, lead, render)
+    assert not waits_on_todays_selection(sark, lead, datetime(2026, 12, 6, 9, 30, tzinfo=tz))      # before the reveal
+    assert not waits_on_todays_selection(sark, lead, datetime(2026, 12, 13, 12, 12, tzinfo=tz))    # a week later
+    assert waits_on_todays_selection("TCU turns its focus to the College Football Playoff", "", render)
+    assert not waits_on_todays_selection("Texas looks ahead to CFP rematch with Ohio State", "", render)
+    assert not waits_on_todays_selection("Longhorns eye CFP after landing No. 7 seed", "", render)
+    story = Story(id="sark", source="ESPN College Football", source_kind="rss", category="sports", title=sark, summary=lead,
+                  url="https://www.espn.com/college-football/story/_/id/50698546/steve-sarkisian-urges-texas-flush-sec-title-loss-georgia",
+                  published=render - timedelta(minutes=30))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), render.astimezone(timezone.utc))
+    assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
