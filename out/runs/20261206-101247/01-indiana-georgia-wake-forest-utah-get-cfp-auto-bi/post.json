@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-101247/01-indiana-georgia-wake-forest-utah-get-cfp-auto-bi/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-101247/01-indiana-georgia-wake-forest-utah-get-cfp-auto-bi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home game",
+    "caption": "Indiana, Georgia and Wake Forest won their conference championship games Saturday to earn College Football Playoff automatic bids, just as Utah did a day earlier. The Bulldogs and Utes will go into Selection Sunday set to receive first-round byes, the Demon Deacons might have done enough to get one, too.\n\nIndiana's 31-21 victory over UCLA in Indianapolis wrapped up the final Championship Saturday before the playoff expands from 12 to 24 teams next year.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/indiana-georgia-wake-forest-utah-cfp-college-football-playoff/4114792/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8356309c54d3e263",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home game",
+    "summary": "The Bulldogs and Utes will go into Selection Sunday set to receive first-round byes, the Demon Deacons might have done enough to get one, too. Indiana, Georgia and Wake Forest won their conference championship games Saturday to earn College Football Playoff automatic bids, just as Utah did a day earlier. The Bulldogs and Utes will go into Selection Sunday set to receive first-round byes, the Demon Deacons might have done enough to get one, too, and the defending national champion Hoosiers are safely in for a third consecutive year after backing into and winning a second straight Big Ten title game. Indiana's 31-21 victory over UCLA in Indianapolis wrapped up the final Championship Saturday before the playoff expands from 12 to 24 teams next year. The No. 10 Hoosiers (11-2) entered the game No. 11 in the CFP rankings and should improve their seeding, but the question is whether it will…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/indiana-georgia-wake-forest-utah-cfp-college-football-playoff/4114792/",
+    "published": "2026-12-05T23:48:37-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AP26340044494793.jpg?quality=85&strip=all&fit=5194,3463",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.945
+  }
+}
