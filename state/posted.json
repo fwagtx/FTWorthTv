@@ -397,11 +397,6 @@
     }
   },
   "deferred": {
-    "12bcc3662159b818": {
-      "at": "2026-12-04T23:20:10.029446+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Judge finds Dallas County man actually innocent after new DNA testing"
-    },
     "13d6a8f904670006": {
       "at": "2026-12-06T02:48:58.943322+00:00",
       "reason": "daily cap for sports reached",
@@ -426,11 +421,6 @@
       "at": "2026-12-05T16:22:29.737135+00:00",
       "reason": "daily cap for sports reached",
       "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals"
-    },
-    "5ae819e1f89a964b": {
-      "at": "2026-12-04T23:20:10.029449+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police respond to shooting outside an Oak Cliff Kroger, one man shot and injured"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T00:15:33.739909+00:00",
@@ -486,11 +476,6 @@
       "at": "2026-12-05T04:43:01.495183+00:00",
       "reason": "daily cap for politics reached",
       "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
-    },
-    "ceb2b33902ce1afb": {
-      "at": "2026-12-04T23:20:10.029427+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas man freed over 30 years after crime new DNA evidence says he did not commit"
     },
     "e1318615883a228f": {
       "at": "2026-12-06T17:49:01.516178+00:00",
@@ -6222,6 +6207,11 @@
       "at": "2026-12-06T23:13:49.541447+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Natural Christmas trees running out across North Texas farms"
+    },
+    "85488b59b078410a": {
+      "at": "2026-12-06T23:42:51.821466+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
     },
     "8da531474a6e992c": {
       "at": "2026-12-06T15:12:40.848766+00:00",
