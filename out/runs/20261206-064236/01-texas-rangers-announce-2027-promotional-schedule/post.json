@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-064236/01-texas-rangers-announce-2027-promotional-schedule/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-064236/01-texas-rangers-announce-2027-promotional-schedule/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways",
+    "caption": "The Rangers just signed three new players: Shota Imanaga, Cedric Mullins, and Luke Raley. The Texas Rangers announced a schedule of promotional dates for the 2027 regular season at Globe Life Field in Arlington, including four all-fan giveaways.\n\nThe team said dates and items are subject to change. Most giveaways are for the first 10,000 fans to enter the stadium.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/red-fever/sun-6-am-the-texas-rangers-announce-their-2027-home-promotional-schedule-including-4-all-fan-giveaways/4112489/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "5886d315d5468fc3",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways",
+    "summary": "The Rangers just signed three new players: Shota Imanaga, Cedric Mullins, and Luke Raley. The Texas Rangers announced a schedule of promotional dates for the 2027 regular season at Globe Life Field in Arlington, including four all-fan giveaways. The team said dates and items are subject to change. Most giveaways are for the first 10,000 fans to enter the stadium. The club’s full list of 2027 promotional dates can be found below and online (The four all-fan giveaways are in BOLD ): Tickets, premium packages and suite rentals for the 2027 season are available now. Call 972-RANGERS or visit their website .",
+    "url": "https://www.nbcdfw.com/news/sports/red-fever/sun-6-am-the-texas-rangers-announce-their-2027-home-promotional-schedule-including-4-all-fan-giveaways/4112489/",
+    "published": "2026-12-06T06:00:00-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/GettyImages-2165264573.jpg?quality=85&strip=all&fit=7144,4765",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.05
+  }
+}
