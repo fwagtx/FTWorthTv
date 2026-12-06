@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-171225/01-keller-based-music-store-speaks-out-against-tari/post.jpg",
+    "credit": "Photo: Joseph Morgan | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/06/keller-based-music-store-speaks-out-against-tariffs/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-171225/01-keller-based-music-store-speaks-out-against-tari/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Keller-based music store speaks out against tariffs",
+    "caption": "Feds propose raising tariffs against trading partners by 10% to 35%. Tarrant shop owners keep track of direct impact of hikes on their sales.\n\nThe latest slew of tariffs against some of the largest trading partners in the U.S. drew criticism from small businesses across the country, including a music store in northeast Tarrant County.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/06/keller-based-music-store-speaks-out-against-tariffs/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Keller Texas",
+    "location": "Keller, TX"
+  },
+  "story": {
+    "id": "d574f3aa52d59d08",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Keller-based music store speaks out against tariffs",
+    "summary": "Feds propose raising tariffs against trading partners by 10% to 35%. Tarrant shop owners keep track of direct impact of hikes on their sales. The latest slew of tariffs against some of the largest trading partners in the U.S. drew criticism from small businesses across the country, including a music store in northeast Tarrant County. The Office of the United States Trade Representative flagged 13 countries and the European Union as burdening or restricting U.S. commerce due to overproduction and trade surplus of manufactured goods, according to a news release Nov. 25. In response, over 1,000 U.S. small businesses rallied against the proposed actions as part of We Pay the Tariffs, a national grassroots coalition representing small businesses. Their letter to Congress included a comment by Houghton Horns business manager Kacie Wright saying the tariffs impacted her Keller store’s holiday…",
+    "url": "https://fortworthreport.org/2026/12/06/keller-based-music-store-speaks-out-against-tariffs/",
+    "published": "2026-12-06T22:53:52+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/06/6_12Morgan-HoughtonHorns2-300x169.jpg",
+    "image_credit": "Photo: Joseph Morgan | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Derek and Kacie Wright are co-owners of Houghton Horns in Keller. (Joseph Morgan | Fort Worth Report)",
+      "page_credit": "Joseph Morgan | Fort Worth Report"
+    },
+    "category": "culture",
+    "relevance": 3,
+    "score": 1.4329
+  }
+}
