@@ -385,9 +385,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 if story.source_kind in ("event", "event_roundup") and venue:
                     # generic genre photo first; a venue photo only when the file is clearly of the building, never another artist's show
                     from .providers import PERFORMANCE_WORDS
+                    from .subject import venue_interior_avoid
+                    venue_avoid = PERFORMANCE_WORDS + venue_interior_avoid(story.title)   # never its locker room (render 581)
                     venue_words = tuple(w for w in venue.lower().split() if len(w) > 2)
-                    queries = [(f"category:{venue}", PERFORMANCE_WORDS), copy.image_query,
-                               (f"{venue} exterior", PERFORMANCE_WORDS, venue_words), (f"{venue} building", PERFORMANCE_WORDS, venue_words)]
+                    queries = [(f"category:{venue}", venue_avoid), copy.image_query,
+                               (f"{venue} exterior", venue_avoid, venue_words), (f"{venue} building", venue_avoid, venue_words)]
                     labels = [f"entity:{venue.lower()}", f"beat:{copy.image_query}", f"entity:{venue.lower()}", f"entity:{venue.lower()}"]
             from .judge import photo_fits
             if sp.mode not in ("entity", "search"):

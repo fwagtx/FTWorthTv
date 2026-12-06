@@ -4450,3 +4450,43 @@ def test_render_580_rules(settings, now):
     nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="video", url="https://www.youtube.com/watch?v=x", category="weather",
                 title="NBC 5 Storm Team forecast: sunny and mild", summary="Sunny and mild with highs in the 60s.", published=now)
     assert pipeline._nws_forecast_near(state, nbc, now)                                        # a station's brand is not a storm
+
+
+def test_render_581_rules(settings, monkeypatch):
+    """Dec 6, render 581: a venue's locker room is not the venue; a crime story never searches the web for the agency that
+    responds; a viewing guide behind a label ("SEC Championship: How to watch ...") is a viewing guide."""
+    from ftworthtv.filters import game_notes
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import plan_subject, provider_queries, responder_agency
+    # 1. the ballpark, not its visitors' locker room
+    title = "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field"
+    plan = plan_subject(title, "A large-scale holiday mobile food distribution is planned Dec. 15 from 10 a.m. to 1 p.m.", "community")
+    venue_q = [q for q, label in provider_queries(plan, title, "community") if label == "entity:globe life field"]
+    assert venue_q and all("locker room" in q[1] and "clubhouse" in q[1] for q in venue_q)
+    locker = providers.PhotoCandidate(id="commons-1", url="https://x/a.jpg", credit="Photo: Chew", license="wikimedia-cc",
+                                      provider="wikimedia", title="Globe Life Field Visitor Locker Room (2023)",
+                                      source_url="https://commons.wikimedia.org/wiki/File:Globe_Life_Field_Visitor_Locker_Room_(2023).jpg")
+    outside = providers.PhotoCandidate(id="commons-2", url="https://x/b.jpg", credit="Photo: B", license="wikimedia-cc",
+                                       provider="wikimedia", title="Globe Life Field from the east lot",
+                                       source_url="https://commons.wikimedia.org/wiki/File:Globe_Life_Field_from_the_east_lot.jpg")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[locker, outside]]))
+    assert providers.find_photo([venue_q[0]], settings, fallback=False).id == "commons-2"
+    room = "Rangers show off renovated clubhouse at Globe Life Field"           # a story about the room may show the room
+    room_q = [q for q, label in provider_queries(plan_subject(room, "", "sports"), room, "sports") if label == "entity:globe life field"]
+    assert room_q and all("clubhouse" not in q[1] and "locker room" in q[1] for q in room_q)
+    # 2. the agency that responds is a crime story's beat, never a web search
+    crime = "Dallas police investigating stabbing death of 65-year-old woman"
+    crime_plan = plan_subject(crime, "Dallas police say they are investigating the stabbing death of a 65-year-old woman.", "crime")
+    assert "Dallas police" in crime_plan.search_names
+    assert not [label for _, label in provider_queries(crime_plan, crime, "crime")]
+    assert not [label for _, label in provider_queries(crime_plan, crime, "breaking")]
+    assert [label for _, label in provider_queries(crime_plan, crime, "community")] == ["entity:dallas police"] * 2
+    for agency in ("Tarrant County Sheriff's Office", "FWPD", "Fort Worth Fire Department", "Texas DPS", "ICE", "MedStar"):
+        assert responder_agency(agency), agency
+    for other in ("Tarrant Area Food Bank", "Ice Cube", "Globe Life Field", "Chicago Fire", "Marshall"):
+        assert not responder_agency(other), other
+    # 3. a viewing guide is a viewing guide, label or not
+    assert game_notes("SEC Championship: How to watch Texas vs. Georgia, ticket info")
+    assert game_notes("How to watch the NFL's Thanksgiving Day games")
+    assert not game_notes("Texas falls to Georgia: how the Longhorns lost the SEC title")
+    assert not game_notes("How to help families facing hunger this holiday season")

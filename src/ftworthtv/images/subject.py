@@ -744,6 +744,33 @@ VENUE_WORDS = ("arena", "stadium", "field", "center", "centre", "hall", "theater
 PERFORMANCE_WORDS = ("concert", "live", "performing", "performs", "tour", "festival", "show", "gig", "on stage", "onstage", "k-pop",
                      "kpop", "band", "singer", "rapper", "dj ", "fans", "crowd", "halftime", "vs", "game", "match")
 
+# Dec 6, render 581: NBC 5's "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field" (in the lots south
+# of the ballpark) drew "Globe Life Field Visitor Locker Room (2023).jpg" from the venue's Commons category: a room inside a
+# venue is not the venue, unless the headline is about that room ("Rangers unveil a new clubhouse")
+VENUE_INTERIOR_WORDS = ("locker room", "locker-room", "lockerroom", "clubhouse", "dugout", "bullpen", "press box", "pressbox",
+                        "suite", "tunnel", "weight room", "training room", "interview room", "media room", "press room",
+                        "restroom", "bathroom", "kitchen", "elevator", "stairwell", "boardroom", "conference room")
+
+
+def venue_interior_avoid(title: str) -> tuple[str, ...]:
+    """The rooms inside a venue that a picture of the venue must not be, minus any the headline names."""
+    low = (title or "").lower()
+    return tuple(w for w in VENUE_INTERIOR_WORDS if w not in low)
+
+
+# Dec 6, render 581: WFAA's "Dallas police investigating stabbing death of 65-year-old woman" searched "Dallas police" as the
+# headline's named subject and drew a Flickr photo of a Dallas police SUV parked by a 7-Eleven. In a crime or breaking story
+# the agency that responds is the beat, and a crime never searches the web for its beat (Dec 1, renders 433-434): a picture
+# of the crime itself, the library's police beat checked for the agency, or a text card
+_RESPONDER_RE = re.compile(r"\b(?:police|[a-z]{0,4}pd|sheriff(?:'s|’s|s)?|constables?|marshals?|troopers?|dps|highway patrol|"
+                           r"fire (?:department|dept\.?|rescue|marshal)|fire-rescue|firefighters?|ems|medstar|fbi|atf|dea|"
+                           r"border patrol|homeland security|department of public safety|crime stoppers|swat)\b", re.I)
+
+
+def responder_agency(name: str) -> bool:
+    """'Dallas police', 'Tarrant County Sheriff's Office', 'Fort Worth Fire Department', 'ICE': the agency that responds."""
+    return bool(_RESPONDER_RE.search(name or "") or re.search(r"\bICE\b", name or ""))
+
 
 # Nov 24: "board of education", "Texas Dems" and "Texas Cyber Command" read as people (a three-year photo bar and no other-city
 # check), and a Georgia county's board of education building went on a Texas State Board of Education story
@@ -1041,6 +1068,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
     performer_story = category in ("events", "culture") or any(w in low_title for w in ("concert", "tour", "live", "festival", "show"))
     out: list[tuple[tuple, str]] = []
     for name in plan.search_names[:3]:
+        if category in ("crime", "breaking") and responder_agency(name):
+            continue                                   # the police SUV is the beat, not the stabbing (render 581)
         if category == "sports" and len(name.split()) <= 2 and name.lower() in TEAM_FULL_NAMES:
             from ..filters import other_teams_nickname
             if other_teams_nickname(title or ""):
@@ -1081,11 +1110,12 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
         if looks_like_person(name) and not people_allowed:
             continue                                   # a stranger with the same name is the worst mistake a page can make
         if is_venue(name) and not animal:              # a zoo with an animal in the headline is searched for the animal, not the gate
-            out += [((f"category:{name}", PERFORMANCE_WORDS, words), label),
-                    ((f"{name} exterior", PERFORMANCE_WORDS, words), label),
-                    ((f"{name} building", PERFORMANCE_WORDS, words), label),
-                    ((f"fresh:{name}", PERFORMANCE_WORDS, words), label),
-                    ((name, PERFORMANCE_WORDS, words), label)]
+            venue_avoid = PERFORMANCE_WORDS + venue_interior_avoid(title)   # the building, not its locker room (render 581)
+            out += [((f"category:{name}", venue_avoid, words), label),
+                    ((f"{name} exterior", venue_avoid, words), label),
+                    ((f"{name} building", venue_avoid, words), label),
+                    ((f"fresh:{name}", venue_avoid, words), label),
+                    ((name, venue_avoid, words), label)]
         else:
             avoid = () if performer_story else PERFORMANCE_WORDS
             avoid = avoid + tuple(w for w in ART_WORDS if w not in low_title)
