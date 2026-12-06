@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 6
+    "2026-12-06": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -193,6 +193,7 @@
     "2026-12-06": {
       "community": 1,
       "crime": 1,
+      "politics": 1,
       "sports": 3,
       "weather": 1
     }
@@ -295,7 +296,7 @@
     "2026-12-06": {
       "nws_forecast": 1,
       "rss": 4,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -388,7 +389,7 @@
     },
     "2026-12-06": {
       "dfw": 1,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -478,11 +479,6 @@
       "reason": "daily cap for community reached",
       "title": "Luces Navideñas de Interlochen 2026"
     },
-    "a25e21b81da85758": {
-      "at": "2026-12-04T15:45:23.140563+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Deadly Shooting Investigation - Report #2026-03380044"
-    },
     "a5c4efb80e1c8594": {
       "at": "2026-12-05T02:49:27.530654+00:00",
       "reason": "daily cap for politics reached",
@@ -543,11 +539,6 @@
       "reason": "daily cap for crime reached",
       "title": "Homicide on 4200 block of Bridgestone Dr."
     },
-    "dd0071790c44cb43": {
-      "at": "2026-12-04T15:45:23.140542+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth ISD Board of Managers to consider $1.4 million in emergency repairs at elementary school"
-    },
     "ec1090c051b6d943": {
       "at": "2026-12-04T19:55:23.269672+00:00",
       "reason": "daily cap for crime reached",
@@ -580,7 +571,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T08:55:00-06:00",
+  "last_post_at": "2026-12-06T10:51:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2342,6 +2333,19 @@
       "source": "The Hollywood Reporter",
       "title": "Justin Timberlake Documentary Trailer: “He’s Not Who I Thought He Was”",
       "url": "https://www.hollywoodreporter.com/tv/tv-news/justin-timberlake-documentary-trailer-apple-1236761080/"
+    },
+    "7f96edcb7498468b": {
+      "at": "2026-12-06T10:51:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "456550499",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4086267097154929759",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "What type of mayor does Fort Worth need, Mattie Parker responds",
+      "url": "https://www.youtube.com/watch?v=EiSv2uj2k0k"
     },
     "802b6426fca92519": {
       "at": "2026-11-29T10:19:00-06:00",
@@ -5259,6 +5263,11 @@
       "reason": "volunteers preparing meals (a happening) with a stock family carving a turkey at home; a community post takes a picture of it or none",
       "title": "North Texas volunteers prepare 7,000 Thanksgiving meals for neighbors in need"
     },
+    "8356309c54d3e263": {
+      "at": "2026-12-06T16:17:35.524852+00:00",
+      "reason": "a wait on today's Selection Sunday: the bracket comes out this morning, and the caption is a roundup of other teams' title games that never ",
+      "title": "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home game"
+    },
     "84265f099341c2ad": {
       "at": "2026-11-28T16:46:40.152606+00:00",
       "reason": "a WWE match-card listing for an event in Houston, not Fort Worth news; caption leaned on column rhetoric (now a digest_title rule)",
@@ -6063,7 +6072,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 305,
+  "total_posts": 306,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
