@@ -994,12 +994,33 @@ _AWAITS_RE = re.compile(r"\b(?:awaits?|awaiting|waits? (?:on|for)|waiting (?:on|
 _SELECTION_RE = re.compile(r"\bselection (?:sunday|day|show)\b", re.I)
 
 
+# Dec 6, render 588: WFAA's (AP) "McCown, UTSA beat North Texas 38-37 to win American Conference championship, keep CFP hopes
+# alive" (the lead: "to keep its hope for a berth in the College Football Playoff alive") was drafted at 11:42 for 12:31 that
+# Sunday, when the same feeds already carried CBS Sports' "College Football Playoff bracket: Georgia, Utah, Notre Dame, Wake
+# Forest earn byes ...": once the field is out, a hope kept alive for it is answered. Before the reveal it is still the night's
+# result, and an NFL team's playoff hopes are not the College Football Playoff's
+_HOPES_ALIVE_RE = re.compile(r"\b(?:keeps?|kept|keeping)\s+(?:[\w'’.&-]+\s+){0,3}?hopes?\s+alive\b|\bhopes?\s+(?:still\s+)?alive\b", re.I)
+_CFP_RE = re.compile(r"\b(?:cfp|college football playoff)\b", re.I)
+CFP_REVEAL_HOUR = 11       # the selection show starts at noon Eastern
+
+
+def cfp_selection_day(now_local) -> bool:
+    """The College Football Playoff's field is picked the Sunday after the first Saturday of December, the conference
+    championship games (Dec 3 2023, Dec 8 2024, Dec 7 2025, Dec 6 2026); Sunday Dec 1 is still rivalry weekend."""
+    return now_local.month == 12 and now_local.weekday() == 6 and 2 <= now_local.day <= 8
+
+
 def waits_on_todays_selection(title: str, summary: str, now_local) -> bool:
     """'Texas awaits word on bye or home game' with a lead that names Selection Sunday, read on a Sunday: the selection is
-    today, and the bracket answers the wait within hours. Saturday night it is still tomorrow's question."""
+    today, and the bracket answers the wait within hours. Saturday night it is still tomorrow's question. On the College
+    Football Playoff's selection day, once the field is out, 'keep CFP hopes alive' is answered too."""
     if now_local.weekday() != 6:
         return False
-    return bool(_AWAITS_RE.search(title or "") and _SELECTION_RE.search(f"{title or ''} {(summary or '')[:700]}"))
+    text = f"{title or ''} {(summary or '')[:700]}"
+    if _AWAITS_RE.search(title or "") and _SELECTION_RE.search(text):
+        return True
+    return bool(cfp_selection_day(now_local) and now_local.hour >= CFP_REVEAL_HOUR and _CFP_RE.search(text)
+                and (_HOPES_ALIVE_RE.search(title or "") or _AWAITS_RE.search(title or "")))
 
 
 def expert_commentary(title: str) -> bool:

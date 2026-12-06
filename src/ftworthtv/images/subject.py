@@ -338,8 +338,18 @@ def entities(title: str, body: str = "") -> list[str]:
     quoted = [(a or b).strip() for a, b in _QUOTED_RE.findall(title or "") if len((a or b).strip().split()) >= 2]
     if quoted:                       # "'Hunger Games: Sunrise on the Reaping' Slays $120M": the work's title is one subject,
         title = _QUOTED_RE.sub(" | ", title or "")     # never its words (Nov 22: "Sunrise" found a sunrise over a mosque)
+    # Dec 6, render 588: the Fort Worth Report's "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends
+    # don't know" searched "Even" and found Even Sapir, a village outside Jerusalem. A question or exclamation ends a sentence:
+    # the word after it is capitalised for the new sentence, and a name never runs on across it ("Skubal to Mets? MLB ...").
+    # The break is not a new segment, so a Title Case headline still reads as one (its verbs end names the same way)
+    sentence_starts: set[int] = set()
     for segment in re.split(r"[,;:|()\[\]\u2013\u2014]|\s-\s", title or ""):   # "Dickies Arena, Sun, Nov 22" is three segments
-        seg = _TOKEN.findall(segment)
+        seg: list[str] = []
+        for n, sentence in enumerate(re.split(r"[?!](?=\s)", segment)):
+            words_in = _TOKEN.findall(sentence)
+            if n and words_in and seg:
+                sentence_starts.add(len(tokens) + len(seg))
+            seg += words_in
         if seg:
             tokens += seg + ["|"]
     body_mid = set()
@@ -359,18 +369,19 @@ def entities(title: str, body: str = "") -> list[str]:
     i = 0
     while i < len(tokens):
         tok = tokens[i]
-        if tok == "|" or not _capitalised(tok) or _clean(tok).lower() in STOP and (i == 0 or tokens[i - 1] == "|") and not tok.endswith(("'s", "’s")):
+        if tok == "|" or not _capitalised(tok) or _clean(tok).lower() in STOP and (i == 0 or tokens[i - 1] == "|" or i in sentence_starts) and not tok.endswith(("'s", "’s")):
             i += 1
             continue
         run = [tok]
         j = i + 1
-        while j < len(tokens) and tokens[j] != "|" and (_capitalised(tokens[j]) or (tokens[j].lower() in ("of", "&", "and") or _ORDINAL_RE.match(tokens[j]))
-                                                         and j + 1 < len(tokens) and _capitalised(tokens[j + 1])):
+        while j < len(tokens) and tokens[j] != "|" and j not in sentence_starts and (
+                _capitalised(tokens[j]) or (tokens[j].lower() in ("of", "&", "and") or _ORDINAL_RE.match(tokens[j]))
+                and j + 1 < len(tokens) and _capitalised(tokens[j + 1])):
             run.append(tokens[j])
             j += 1
         while run and run[-1].lower() in ("of", "&", "and"):
             run.pop()
-        if j < len(tokens) and tokens[j].lower() in INSTITUTION_FALLBACK:    # "Fort Worth police", "Tarrant County jail"
+        if j < len(tokens) and j not in sentence_starts and tokens[j].lower() in INSTITUTION_FALLBACK:    # "Fort Worth police", "Tarrant County jail"
             run.append(tokens[j])
             j += 1
         if (j < len(tokens) and _clean(tokens[j]).lower() in ATTRIBUTION
@@ -379,7 +390,7 @@ def entities(title: str, body: str = "") -> list[str]:
             continue
         words = [_clean(w) for w in run]
         words = [w for w in words if w]
-        seg_start = i == 0 or tokens[i - 1] == "|"
+        seg_start = i == 0 or tokens[i - 1] == "|" or i in sentence_starts
         if (words and words[0].lower() in STOP and len(words) > 1 and not " ".join(words).lower().startswith(NUMBER_NAMES)
                 and (seg_start or words[0].lower() not in NAME_LEADERS)):
             words = words[1:]                              # "Big crash on I-35W" -> no "Big"; "at Big Bear's Smokehouse" keeps it

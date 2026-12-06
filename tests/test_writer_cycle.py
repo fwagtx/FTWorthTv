@@ -4553,3 +4553,54 @@ def test_render_587_rules(settings):
                   url="https://www.mlb.com/rangers/news/rangers-best-players-from-texas", published=when - timedelta(minutes=15))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), when.astimezone(timezone.utc))
     assert not kept and dropped[0][1] == "a team's all-time list (the best to play for it), a history feature, not news", dropped
+
+
+def test_render_588_rules(settings):
+    """Dec 6, render 588: the Fort Worth Report's "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends
+    don't know" drew Even Sapir, a village outside Jerusalem, under "entity:even"; and WFAA's (AP) "McCown, UTSA beat North Texas
+    38-37 to win American Conference championship, keep CFP hopes alive" was drafted for 12:31 that Sunday, after the bracket
+    was out."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, waits_on_todays_selection
+    from ftworthtv.images.subject import entities, plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+
+    # a question ends a sentence: the word after it is capitalised for the next one, never a name of its own
+    title = "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends don’t know"
+    body = ("This Fort Worth-area PTO president has a long list of volunteer roles. She knows exactly why she keeps going. Paula "
+            "Harwell stopped listing her volunteer work and laughed. She serves on the Eagle Mountain-Saginaw ISD Education "
+            "Foundation board.")
+    assert "Even" not in entities(title, body)
+    assert plan_subject(title, body, "community").primary != "Even"
+    assert entities("Holiday stress adding up? North Texas experts share tips", "") == ["North Texas"]
+    assert "Rantanen" in entities("Stars win! Rantanen scores twice in Vancouver",            # a name the text writes as one stays
+                                  "Mikko Rantanen had two goals and an assist as the Stars beat the Canucks 5-2.")
+
+    # once the College Football Playoff's field is out, "keep CFP hopes alive" is answered
+    tz = ZoneInfo("America/Chicago")
+    utsa = "McCown, UTSA beat North Texas 38-37 to win American Conference championship, keep CFP hopes alive"
+    lead = ("Owen McCown had three touchdown passes, added a 67-yard TD reception and hit Mekhi Anderson for a 2-point conversion in "
+            "overtime and UTSA beat North Texas 38-37 on Saturday night to win the American Conference championship. UTSA (11-2) has "
+            "won four consecutive games since a 60-29 loss to Florida Atlantic, beginning with a 35-16 home win over the Mean Green "
+            "on Nov. 14, to keep its hope for a berth in the College Football Playoff alive.")
+    render = datetime(2026, 12, 6, 11, 42, tzinfo=tz)
+    assert waits_on_todays_selection(utsa, lead, render)
+    assert not waits_on_todays_selection(utsa, lead, datetime(2026, 12, 6, 6, 30, tzinfo=tz))     # before the reveal: the result
+    assert not waits_on_todays_selection(utsa, lead, datetime(2026, 12, 5, 23, 50, tzinfo=tz))    # Saturday night
+    assert not waits_on_todays_selection("TCU keeps CFP hopes alive with win over Baylor", "",
+                                         datetime(2026, 11, 29, 12, 0, tzinfo=tz))                # a November Sunday
+    assert not waits_on_todays_selection("Texas keeps CFP hopes alive in rivalry win", "",
+                                         datetime(2024, 12, 1, 12, 0, tzinfo=tz))                 # rivalry weekend's Sunday
+    assert waits_on_todays_selection("Texas keeps CFP hopes alive with SEC title", "", datetime(2024, 12, 8, 12, 0, tzinfo=tz))
+    assert not waits_on_todays_selection("Cowboys keep playoff hopes alive with win over the Giants", "",
+                                         datetime(2026, 12, 6, 15, 30, tzinfo=tz))                # the NFL's playoff
+    assert waits_on_todays_selection("No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but CFP spot likely awaits",
+                                     "", render)
+
+    story = Story(id="utsa", source="WFAA Sports", source_kind="rss", category="sports", title=utsa, summary=lead,
+                  url="https://www.wfaa.com/article/syndication/associatedpress/mccown-utsa-beat-north-texas-38-37-to-win-american-"
+                      "conference-championship-keep-cfp-hopes-alive/616-844fed57-f3f5-4d5b-8090-befbaf1399b2",
+                  published=render - timedelta(hours=12))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), render.astimezone(timezone.utc))
+    assert not kept and dropped[0][1] == "a wait on today's Selection Sunday: the bracket itself is the story", dropped
