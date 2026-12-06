@@ -61,10 +61,16 @@ _REGIONAL_PERSON_RE = re.compile(
     # Nov 27, render 294: WFAA's "Macy's parade delay leaves North Texas performers scrambling to stay" (dance teams stuck
     # in New York, no town named) was drafted as a link post
     r"performers?|dance teams?|teams?|fans?|travel(?:l)?ers?|shoppers?|workers?|employees?|drivers?|riders?|customers?|"
-    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?|"
-    # Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
-    # what comes after the midterms; no town in its title or description) was drafted as a link post
-    r"leaders?|lawmakers?|legislators?|officials?|politicians?|representatives?|delegations?|candidates?|mayors?|"
+    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?)\b", re.I)
+
+# Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
+# what comes after the midterms; no town in its title or description) was drafted as a link post. The region's leaders and
+# lawmakers are any of 13 counties'. "DFW officials" in a headline are the airport's ("DFW officials take extra steps to prepare
+# for busy holiday travel"), so bare "DFW" and the airport's name do not count here.
+_REGIONAL_OFFICIALS_RE = re.compile(
+    r"\b(?:north texas|metroplex|dallas-fort worth|dallas/fort worth)(?!\s+(?:international\s+)?airports?\b)(?:-area| area)?\s+"
+    r"(?:[a-z0-9'-]+\s+){0,2}?"
+    r"(?:leaders?|lawmakers?|legislators?|officials?|politicians?|representatives?|delegations?|candidates?|mayors?|"
     r"council ?members?|congress(?:m[ae]n|wom[ae]n|members?)|senators?)\b", re.I)
 
 
@@ -96,7 +102,7 @@ def names_our_place(title: str, desc: str = "") -> bool:
         return False
     if _TRIP_FROM_RE.search(text):
         return False
-    if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text):
+    if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text):
         low_desc = (desc or "").lower()
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
     stripped = text

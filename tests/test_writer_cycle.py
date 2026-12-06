@@ -4375,6 +4375,11 @@ def test_render_579_rules():
     assert names_our_place("north texas lawmakers react to new transit plan", "Fort Worth and Arlington lawmakers back the plan.")
     assert names_our_place("fort worth leaders look ahead to 2027", "")
     assert names_our_place("dfw weather: some showers still expected overnight", "")      # the region's weather stays ours
+    # the corpus check: "DFW officials" in a headline are the airport's, and the airport is ours
+    for airport in ("DFW Airport officials share tips ahead of busiest travel day for Thanksgiving",
+                    "DFW officials take extra steps to prepare for busy holiday travel following nationwide ground stop",
+                    "Dallas-Fort Worth International Airport officials expect record crowds"):
+        assert names_our_place(airport.lower(), ""), airport
 
     posted = "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
     wfaa = "Teens charged in Arlington parking lot robbery, police say"
@@ -4386,6 +4391,10 @@ def test_render_579_rules():
                   "Arlington teens hurt in crash on Interstate 20",                    # another kind of incident
                   "Arlington man charged in parking lot robbery, police say"):        # other people
         assert not same_dated_incident(other, "", posted), other
+    # the corpus check: a death in one headline and only injuries in the other are two incidents
+    for killed in ("Vigil held for 15-year-old Arlington boy killed in shooting", "Teenage boy found shot, killed in East Arlington"):
+        assert not same_dated_incident(killed, "", posted), killed
+        assert not same_dated_incident(posted, "", killed), killed
     pub = datetime(2026, 12, 5, 14, 43, tzinfo=ZoneInfo("America/Chicago"))            # a Saturday afternoon
     assert incident_date(lead, pub).isoformat() == "2026-12-04"                        # Friday: before our Sunday post
     assert "same_dated_incident" in inspect.getsource(pipeline)

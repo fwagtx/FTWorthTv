@@ -2543,13 +2543,23 @@ _WHO_GROUPS = (("teen", re.compile(r"\b(?:teens?|teenagers?|teenage|juveniles?|m
                ("officer", re.compile(r"\b(?:officers?|deput(?:y|ies)|troopers?|cops?|police officers?)\b", re.I)))
 
 
+# a death in one headline and only injuries in the other are two incidents: the corpus check of render 579 found eleven
+# headlines on an Arlington 15-year-old's killing ("Vigil held for 15-year-old Arlington boy killed in shooting") that would
+# have matched "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
+_INJURED_RE = re.compile(r"\b(?:injured|injuries|injuring|wounded|wounding|hurt|hospitali[sz]ed|survives?|survived)\b", re.I)
+
+
 def same_dated_incident(title: str, summary: str, posted_title: str) -> bool:
     city = _incident_city(title)
     if not city or city != _incident_city(posted_title):
         return False
     if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _DATED_KINDS):
         return False
-    return any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _WHO_GROUPS)
+    a, b = title or "", posted_title or ""
+    for x, y in ((a, b), (b, a)):
+        if _DEATH_RE.search(x) and _INJURED_RE.search(y) and not _DEATH_RE.search(y):
+            return False
+    return any(rx.search(a) and rx.search(b) for _, rx in _WHO_GROUPS)
 
 
 # Nov 26, render 265: FOX 4's "Fort Worth country singer found not guilty after murder trial" a day after CBS's "Fort Worth
