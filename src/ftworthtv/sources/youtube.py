@@ -61,7 +61,11 @@ _REGIONAL_PERSON_RE = re.compile(
     # Nov 27, render 294: WFAA's "Macy's parade delay leaves North Texas performers scrambling to stay" (dance teams stuck
     # in New York, no town named) was drafted as a link post
     r"performers?|dance teams?|teams?|fans?|travel(?:l)?ers?|shoppers?|workers?|employees?|drivers?|riders?|customers?|"
-    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?)\b", re.I)
+    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?|"
+    # Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
+    # what comes after the midterms; no town in its title or description) was drafted as a link post
+    r"leaders?|lawmakers?|legislators?|officials?|politicians?|representatives?|delegations?|candidates?|mayors?|"
+    r"council ?members?|congress(?:m[ae]n|wom[ae]n|members?)|senators?)\b", re.I)
 
 
 # Dec 1, render 432: CBS Texas's "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven" passed on

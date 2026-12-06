@@ -320,7 +320,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                                    match=lambda x, y: _sfi_ongoing(x, story.summary or "", y))
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
-                from .filters import incident_date, lead_day, same_fatal_incident as _sfi, same_people
+                from .filters import incident_date, lead_day, same_dated_incident, same_fatal_incident as _sfi, same_people
                 published_local = (story.published or now).astimezone(settings.tz)
                 inc_day = incident_date(story.summary or "", published_local)
                 said_day = lead_day(story.summary or "", published_local)
@@ -337,7 +337,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     if not 0 <= age <= 72 * 3600:
                         continue
                     posted_day, posted_title = at.astimezone(settings.tz).date(), info.get("title", "")
-                    if inc_day and inc_day <= posted_day and _sfi(story.title, story.summary or "", posted_title):
+                    if inc_day and inc_day <= posted_day and (_sfi(story.title, story.summary or "", posted_title)
+                                                              or same_dated_incident(story.title, story.summary or "", posted_title)):
                         twin = posted_title
                         break
                     # Dec 3, render 478: ESPN's "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond" (lead:

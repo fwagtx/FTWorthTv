@@ -4354,3 +4354,38 @@ def test_render_578_rules(settings, now):
                       "schedule-including-4-all-fan-giveaways/4112489/")
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a team's season promotions already posted: Texas Rangers' 2027 bobbleheads"), dropped
+
+
+def test_render_579_rules():
+    """Dec 6, render 579: CBS Texas's video "North Texas elected leaders moving on and looking ahead" (a politics show's
+    interviews, no town in its title or description) was drafted as a link post; and WFAA's "Teens charged in Arlington parking
+    lot robbery, police say" (lead: "... shots were reportedly fired at about 9:30 p.m. Friday") was drafted an hour after NBC
+    5's "2 teens arrested, victims injured after Arlington attempted robbery and shooting" went out."""
+    import inspect
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv import pipeline
+    from ftworthtv.filters import incident_date, same_dated_incident
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+
+    title = "North Texas elected leaders moving on and looking ahead"
+    desc = "Hear from North Texas' elected leaders about what's next in the wake of the 2026 midterm elections."
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title({"title_must_name_place": True}, title, desc=desc)
+    assert names_our_place("north texas lawmakers react to new transit plan", "Fort Worth and Arlington lawmakers back the plan.")
+    assert names_our_place("fort worth leaders look ahead to 2027", "")
+    assert names_our_place("dfw weather: some showers still expected overnight", "")      # the region's weather stays ours
+
+    posted = "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
+    wfaa = "Teens charged in Arlington parking lot robbery, police say"
+    lead = ("After responding to a reported shooting in Arlington, police arrested two 17-year-olds on aggravated robbery charges. "
+            "An Arlington Police Department official confirmed that two suspects were taken into custody after leaving a scene "
+            "where shots were reportedly fired at about 9:30 p.m. Friday.")
+    assert same_dated_incident(wfaa, lead, posted)
+    for other in ("Teens charged in Dallas parking lot robbery, police say",          # another city
+                  "Arlington teens hurt in crash on Interstate 20",                    # another kind of incident
+                  "Arlington man charged in parking lot robbery, police say"):        # other people
+        assert not same_dated_incident(other, "", posted), other
+    pub = datetime(2026, 12, 5, 14, 43, tzinfo=ZoneInfo("America/Chicago"))            # a Saturday afternoon
+    assert incident_date(lead, pub).isoformat() == "2026-12-04"                        # Friday: before our Sunday post
+    assert "same_dated_incident" in inspect.getsource(pipeline)

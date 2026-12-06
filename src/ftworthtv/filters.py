@@ -2531,6 +2531,27 @@ def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
     return not _NEWER_FACT_RE.search(title or "")
 
 
+# Dec 6, render 579: WFAA's "Teens charged in Arlington parking lot robbery, police say" (lead: "... shots were reportedly fired
+# at about 9:30 p.m. Friday") was drafted an hour after NBC 5's "2 teens arrested, victims injured after Arlington attempted
+# robbery and shooting" went out: nobody died, so the deadly-incident match never looked, and the headlines share three words.
+# An incident the new lead dates on or before our post's day (the pipeline checks the day), in the same city, of the same kind,
+# done by or to the same kind of people (teens, children, students, officers), is the incident we posted, whatever followed.
+_DATED_KINDS = _INCIDENT_KINDS + (("robbery", re.compile(r"\b(?:robbery|robberies|robbed|robbing|carjack(?:ing|ed)|hold-?up)\b", re.I)),)
+_WHO_GROUPS = (("teen", re.compile(r"\b(?:teens?|teenagers?|teenage|juveniles?|minors?|1[3-9]-year-olds?)\b", re.I)),
+               ("child", re.compile(r"\b(?:child|children|kids?|boys?|girls?|toddlers?|infants?|bab(?:y|ies))\b", re.I)),
+               ("student", re.compile(r"\b(?:students?)\b", re.I)),
+               ("officer", re.compile(r"\b(?:officers?|deput(?:y|ies)|troopers?|cops?|police officers?)\b", re.I)))
+
+
+def same_dated_incident(title: str, summary: str, posted_title: str) -> bool:
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _DATED_KINDS):
+        return False
+    return any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _WHO_GROUPS)
+
+
 # Nov 26, render 265: FOX 4's "Fort Worth country singer found not guilty after murder trial" a day after CBS's "Fort Worth
 # recording artist acquitted of murder in 2025 shooting death of man": one verdict, told twice
 _VERDICT_CLASSES = (("acquittal", re.compile(r"\b(?:acquitted|acquittal|found not guilty|not guilty)\b", re.I)),
