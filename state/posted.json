@@ -17,7 +17,8 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 14
+    "2026-12-05": 14,
+    "2026-12-06": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -188,6 +189,10 @@
       "politics": 1,
       "sports": 6,
       "weather": 2
+    },
+    "2026-12-06": {
+      "crime": 1,
+      "sports": 2
     }
   },
   "daily_by_kind": {
@@ -284,6 +289,9 @@
       "nws_forecast": 1,
       "rss": 11,
       "video": 2
+    },
+    "2026-12-06": {
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -373,6 +381,11 @@
       "dfw": 2,
       "local": 8,
       "texas": 4
+    },
+    "2026-12-06": {
+      "dfw": 1,
+      "local": 1,
+      "texas": 1
     }
   },
   "deferred": {
@@ -578,7 +591,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T21:25:00-06:00",
+  "last_post_at": "2026-12-06T07:23:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1046,6 +1059,19 @@
       "source": "CultureMap Fort Worth",
       "title": "These are the 14 best things to do in Fort Worth this weekend",
       "url": "https://fortworth.culturemap.com/news/entertainment/weekend-events-11-19-26/"
+    },
+    "262f9d8ad467e2a6": {
+      "at": "2026-12-06T07:23:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456334750",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8558688020198606377",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Rantanen has 2 goals and an assist in the Stars' win over the Canucks",
+      "url": "https://www.nbcdfw.com/news/sports/stars-central/rantanen-has-2-goals-and-an-assist-in-the-stars-win-over-the-canucks/4114806/"
     },
     "269b28b38fc09f05": {
       "at": "2026-12-01T16:09:00-06:00",
@@ -2005,6 +2031,19 @@
       "title": "What to know about the Fort Worth YMCA Turkey Trot this year",
       "url": "https://www.youtube.com/watch?v=3FQ7W_7bIOk"
     },
+    "69f045c2dbb42baf": {
+      "at": "2026-12-06T06:33:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456334691",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1736390958570819141",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "2 teens arrested, victims injured after Arlington attempted robbery and shooting",
+      "url": "https://www.nbcdfw.com/news/local/teens-arrested-attempted-robbery-shooting-arlington/4114734/"
+    },
     "6a16042c29c33339": {
       "at": "2026-11-27T07:37:00-06:00",
       "category": "sports",
@@ -2222,6 +2261,19 @@
       "source": "The Texas Tribune",
       "title": "Tarrant County Republicans, stung by defeat, are soul-searching and finger-pointing",
       "url": "https://feeds.texastribune.org/link/16799/17536120/texas-tarrant-county-republicans-future-matt-krause"
+    },
+    "79085987cbe28c0c": {
+      "at": "2026-12-06T06:58:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456334719",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2300945536735986965",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "No. 3 Texas falls to No. 1 Georgia 34-17 in final SEC Championship Game",
+      "url": "https://www.kxan.com/sports-general/horns-report/live-updates-no-3-texas-vs-no-1-georgia/"
     },
     "7be27b45a3d3be02": {
       "at": "2026-11-19T18:30:00+00:00",
@@ -5948,7 +6000,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 299,
+  "total_posts": 302,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -5966,7 +6018,7 @@
       "title": "Texas Secretary of State blocks Democratic state rep-elect from taking office"
     },
     "1169c1a6d2d700bd": {
-      "at": "2026-12-06T03:42:51.788086+00:00",
+      "at": "2026-12-06T12:23:38.778171+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Draws 19 Million Players, Sets Record for Largest Live Event in Game’s History"
     },
