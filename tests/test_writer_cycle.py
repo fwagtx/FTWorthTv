@@ -4264,3 +4264,41 @@ def test_render_571_rules(monkeypatch):
     got = providers.find_photo([("Warren Buffett", (), ("warren buffett",))], settings, fallback=False, story_text=body,
                                headline="Buffett leaves long, billion-dollar legacy of investment in Fort Worth")
     assert got is visit
+
+
+def test_render_576_rules():
+    """Dec 6, render 576: CBS News Texas's "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena
+    development deal" went through as a sports text card ("mayor" never matched "mayors"); and NBC 5's "2 teens arrested,
+    victims injured after Arlington attempted robbery and shooting" carried the article's slip "... an attempted robbery turned
+    shooting in Dallas ..." into the caption, under a headline and a story that put it on Arlington's S. Cooper Street."""
+    from ftworthtv.filters import another_dfw_citys_government
+    from ftworthtv.writer import _sentences, misplaced_incident
+
+    for title in ("Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development deal",
+                  "Former Dallas mayors praise proposed $3.2 billion Mavericks deal",
+                  "McKinney council members facing May recall election say they will not resign",
+                  "Dallas police chiefs past and present gather for memorial"):
+        assert another_dfw_citys_government(title), title
+    for title in ("Fort Worth mayors past and present gather for tree lighting", "Arlington council members approve new budget",
+                  "Mavericks beat the Lakers behind Flagg's 31 points", "Rantanen has 2 goals and an assist in the Stars' win over the Canucks"):
+        assert not another_dfw_citys_government(title), title
+
+    title = "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
+    slip = ("Two 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at "
+            "least one person injured.")
+    assert misplaced_incident(slip, title)
+    assert not misplaced_incident("Arlington police officers responded to a business parking lot in the 5400 block of S. Cooper "
+                                  "Street at around 9:30 p.m. on Dec. 4 following reports of shots fired near that location.", title)
+    assert not misplaced_incident("He was wanted for a shooting in Dallas last month.",
+                                  "Arlington police arrest man after crash on I-20")            # another incident than the headline's
+    assert not misplaced_incident("The shooting in Dallas left one man dead.", "Fort Worth man charged in Dallas shooting")
+    assert not misplaced_incident("The crash in North Richland Hills closed Loop 820.", "North Richland Hills crash closes Loop 820")
+    assert misplaced_incident("The crash in Plano closed the tollway for hours.", "Grapevine crash closes SH 114 for hours")
+    assert not misplaced_incident(slip, "Police: 2 teens arrested after attempted robbery and shooting")   # no city in the headline
+
+    summary = ("Police say a designer clothing sale went wrong, ending with pistol whipping, gunfire and injuries. Drones helped "
+               "track down two suspects. " + slip + " Arlington police officers responded to a business parking lot in the 5400 "
+               "block of S. Cooper Street at around 9:30 p.m. on Dec. 4 following reports of shots fired near that location.")
+    sents = _sentences(summary, title=title)
+    assert not any("in Dallas" in s for s in sents)
+    assert any("S. Cooper Street" in s for s in sents)

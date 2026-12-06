@@ -1001,10 +1001,13 @@ def other_metro_forecast(source: str, title: str, url: str) -> bool:
 
 # Nov 26, render 264: FOX 4's "Top Dallas Police spokesperson reinstated after public integrity investigation" (a crime text
 # card): another DFW city's officials, hires, leaves and votes are that city's news. A crime there is still a crime story.
-_DFW_CIVIC_RE = re.compile(r"\b(?:mayor|mayor pro tem|city council|council ?(?:member|man|woman)|city manager|police chief|fire chief|"
-                           r"spokes(?:person|man|woman)|public integrity|reinstated|placed on (?:administrative )?leave|isd board|"
-                           r"school board|trustees|county judge|commissioners court|city hall|zoning|city budget|tax rate|bond election)\b",
-                           re.I)
+# Dec 6, render 576: CBS News Texas's "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development
+# deal" (their views on the city's $3.2 billion arena-and-City-Hall deal, from a politics show) was drafted as a sports text
+# card: "mayor" never matched "mayors". The plural is the same office.
+_DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?:members?|man|men|woman|women)|city managers?|"
+                           r"police chiefs?|fire chiefs?|spokes(?:persons?|people|man|men|woman|women)|public integrity|reinstated|"
+                           r"placed on (?:administrative )?leave|isd board|school board|trustees|county judges?|commissioners court|"
+                           r"city hall|zoning|city budget|tax rate|bond election)\b", re.I)
 
 
 def another_dfw_citys_government(title: str) -> bool:

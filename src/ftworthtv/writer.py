@@ -859,6 +859,34 @@ def _fuller_than_dek(out: list[str], part: str, title: str, raw_first: str) -> b
     return bool(off_subject(out[0], title)) and not off_subject(part, title)
 
 
+# Dec 6, render 576: NBC 5's "2 teens arrested, victims injured after Arlington attempted robbery and shooting" opened "Two
+# 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one
+# person injured." and then sent Arlington officers to a parking lot on S. Cooper Street: a sentence that puts the headline's
+# incident in another of the region's cities than the one the headline names is the article's slip, never a fact we post
+_INCIDENT_STEMS = ("shooting", "stabbing", "robbery", "homicide", "murder", "crash", "wreck", "collision", "fire", "blaze",
+                   "explosion", "carjacking", "burglary", "assault", "standoff", "chase", "pursuit", "attack", "rollover")
+_INCIDENT_IN_RE = re.compile(r"\b(" + "|".join(_INCIDENT_STEMS) + r")s?\s+(?:(?:that|which)\s+(?:occurred|happened|took place)\s+)?"
+                             r"(?:in|near)\s+((?:[A-Z][a-z]+)(?:\s+[A-Z][a-z]+){0,2})\b")
+
+
+def misplaced_incident(sentence: str, title: str) -> bool:
+    """The headline sets its incident in one of the region's cities and the sentence puts that incident in another."""
+    from .filters import _NON_TARRANT_PLACES, _TARRANT_PLACES
+    region = tuple(p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES if p not in ("tarrant", "fair park"))
+    low_title = (title or "").lower()
+    home = {p for p in region if re.search(r"\b" + re.escape(p) + r"\b", low_title)}
+    if not home:
+        return False
+    for m in _INCIDENT_IN_RE.finditer(sentence or ""):
+        if not re.search(r"\b" + m.group(1) + r"s?\b", low_title):
+            continue                                  # another incident than the headline's: "wanted for a shooting in Dallas"
+        place = m.group(2).lower()
+        named = next((p for p in region if place == p or place.startswith(p + " ")), None)
+        if named and named not in home and not any(named in h or h in named for h in home):
+            return True
+    return False
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -934,6 +962,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             part = head.group(1)
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
+        if title and misplaced_incident(part, title):
+            continue                                          # "... turned shooting in Dallas" under an Arlington headline (render 576)
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
         if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
