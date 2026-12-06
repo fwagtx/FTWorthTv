@@ -440,11 +440,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police respond to shooting outside an Oak Cliff Kroger, one man shot and injured"
     },
-    "5eff8bdcb72e9eb8": {
-      "at": "2026-12-04T21:13:45.313173+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arrest made in Frisco aggravated assault from July"
-    },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T00:15:33.739909+00:00",
       "reason": "daily cap for crime reached",
@@ -5208,6 +5203,11 @@
       "reason": "CBS Texas's 'AT&T Stadium lights up kettle red' video page: the lighting ceremony posted last night at 5:55 pm, with a daytime aerial standi",
       "title": "AT&T Stadium lights up kettle red"
     },
+    "7138fd4d466b0328": {
+      "at": "2026-12-06T21:19:45.192751+00:00",
+      "reason": "photo does not fit: UNT's Avenue C campus dorms in Denton for a bowl game (rule added: a sports story never falls back to its school's campu",
+      "title": "UNT will face Buffalo in the 2026 Frisco Football Classic"
+    },
     "7154d9b7e3239f3a": {
       "at": "2026-11-23T14:22:51.705165+00:00",
       "reason": "the Bedford chase-and-crash from Sunday morning, captioned 'happened overnight' on Monday; rule added"
@@ -6152,11 +6152,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Judge finds Dallas County man actually innocent after new DNA testing"
     },
-    "1343ab4b720091c7": {
-      "at": "2026-12-05T21:14:49.341817+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth Zoning Commission backs Camp Bowie code plan changes limiting future uses"
-    },
     "1b51630397989418": {
       "at": "2026-12-06T14:18:14.825812+00:00",
       "reason": "retry: the photo was a stock Dallas police SUV, not the stabbing; a crime story no longer searches the web for the agency, so it comes back ",
@@ -6241,11 +6236,6 @@
       "at": "2026-12-06T20:13:48.461372+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
-    },
-    "ca7305b8464feffd": {
-      "at": "2026-12-05T20:46:50.089845+00:00",
-      "reason": "retry: the caption opened on the dek 'The funds were mentioned at the latest Community Development Council meeting.' and only its third sent",
-      "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
     },
     "e1318615883a228f": {
       "at": "2026-12-06T20:43:14.906491+00:00",

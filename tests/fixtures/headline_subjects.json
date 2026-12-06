@@ -15,7 +15,10 @@
   "category": "sports",
   "mode": "entity",
   "first_topic": "tcu-football",
-  "lesson": "a football story wants the stadium, not a campus chapel"
+  "lesson": "a football story wants the stadium, not a campus chapel",
+  "not_topics": [
+   "tcu"
+  ]
  },
  {
   "title": "Northwest ISD approves revised high school boundaries after parents speak out",
@@ -258,8 +261,12 @@
   "body": "Texas Christian University fired head football coach Sonny Dykes.",
   "category": "sports",
   "lesson": "Nov 22: 'fires' was not an event word, so an empty Amon G. Carter Stadium stood in for a coach's firing (an event takes a picture of it or a text card)",
-  "mode": "entity",
-  "happened": true
+  "mode": "search",
+  "happened": true,
+  "not_topics": [
+   "tcu",
+   "tcu-football"
+  ]
  },
  {
   "title": "Made in Tarrant: Gobble up barbecue at Big Bear’s Smokehouse",
@@ -659,5 +666,16 @@
    "school-bus"
   ],
   "lesson": "Dec 4 (render 509 corpus check): \"South Hi Mount Elementary\" drew the UNT topic through \"mount \" (the story was skipped as a duplicate before it went out); the district's school buses depict it"
+ },
+ {
+  "title": "UNT will face Buffalo in the 2026 Frisco Football Classic",
+  "body": "North Texas will open its 2026 season against Buffalo in the Frisco Football Classic at Toyota Stadium.",
+  "category": "sports",
+  "mode": "entity",
+  "first_topic": "unt-football",
+  "not_topics": [
+   "unt"
+  ],
+  "lesson": "Dec 6 (render 595): WFAA's bowl-game story drew UNT's Avenue C dorms in Denton: the library has no UNT football photo and the campus stayed behind the team topic as a fallback. A sports story takes its team, its stadium or a sports card, never the campus"
  }
 ]

@@ -32,7 +32,7 @@ def test_publish_time_check_rejects_a_photo_that_rhymes_with_the_story():
     assert subject_fits(title, body, "business", "entity:anthropic")[0] is True
     assert subject_fits(title, body, "business", None)[0] is False
     assert subject_fits("Utah visits TCU, close to Big 12 title game", "", "sports", "topic:tcu-football")[0] is True
-    assert subject_fits("Utah visits TCU, close to Big 12 title game", "", "sports", "topic:tcu")[0] is True
+    assert subject_fits("Utah visits TCU, close to Big 12 title game", "", "sports", "topic:tcu")[0] is False   # render 595: not the campus
     assert subject_fits("Utah visits TCU, close to Big 12 title game", "", "sports", "beat:skyline")[0] is False
 
 
@@ -242,7 +242,7 @@ def test_team_nicknames_are_searched_by_the_full_team_name_and_teams_age():
     now = datetime(2026, 11, 22, tzinfo=timezone.utc)
     assert photo_age_bar("entity:dallas cowboys", now) == "2023-11-23"                      # a 2010 Romo wallpaper is not the 2026 team
     assert photo_age_bar("entity:dickies arena", now) == "" and photo_age_bar("entity:fort worth isd", now) == ""
-    assert "uta" in plan_subject("UTA Mavericks beat Abilene Christian in overtime", "", "sports").entity_topics
+    assert plan_subject("UTA Mavericks beat Abilene Christian in overtime", "", "sports").entity_topics == ["uta-sports"]  # never the campus
 
 
 def test_a_school_in_a_sports_headline_is_searched_as_its_team_and_artworks_are_not_news_photos():

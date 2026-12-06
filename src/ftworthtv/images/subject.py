@@ -479,8 +479,9 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
             variant = SPORTS_VARIANTS.get(topic) if category == "sports" else None
             if variant and variant not in out and (title is None or venue_fits(variant, f"{title} {body}", title)):
                 out.append(variant)        # Nov 24: "A wave of emotions for TCU after Dykes firing" drew an empty 2017 stadium
-            if topic not in out:
-                out.append(topic)
+            if topic not in out and not variant:
+                out.append(topic)          # Dec 6, render 595: a sports story never falls back to the campus (UNT's Avenue C
+                                           # dorms for "UNT will face Buffalo in the 2026 Frisco Football Classic")
     return out
 
 

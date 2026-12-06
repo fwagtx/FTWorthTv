@@ -4710,3 +4710,38 @@ def test_render_590_rules(settings):
     assert introduce_listeners("He told Parker's staff.", lead) == "He told Parker's staff."
     assert introduce_listeners("She told Smith the plan.", "She spoke with Mayor Jane Smith.") == "She told Mayor Jane Smith the plan."
     assert introduce_listeners("She told Smith the plan.", "Nobody else is named.") == "She told Smith the plan."
+
+
+def test_render_595_rules(settings, tmp_path):
+    """Dec 6, render 595: WFAA's "UNT will face Buffalo in the 2026 Frisco Football Classic" (a bowl game) drew UNT's Avenue C
+    dorms in Denton: the library has no UNT football photo, and the campus stayed behind the team topic as a fallback. A sports
+    story takes its school's team or stadium, or a sports card; the campus is never the picture of a game."""
+    from ftworthtv.images import plan_image
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "UNT will face Buffalo in the 2026 Frisco Football Classic"
+    body = "North Texas will open its 2026 season against Buffalo in the Frisco Football Classic at Toyota Stadium."
+    plan = plan_subject(title, body, "sports")
+    assert plan.mode == "entity" and plan.entity_topics == ["unt-football"]
+    assert subject_fits(title, body, "sports", "topic:unt")[0] is False
+    assert subject_fits(title, body, "sports", "topic:unt-football")[0] is True
+    for t, campus in (("TCU fires Sonny Dykes four years after making CFP championship game", "tcu"),
+                      ("Sykes Three Lifts TCU over Notre Dame, 76-73", "tcu"),
+                      ("UTA Mavericks beat Abilene Christian in overtime", "uta")):
+        assert campus not in plan_subject(t, "", "sports").entity_topics, t
+        assert campus not in topics_for(t.lower(), "sports", "dfw", title=t), t
+    # the campus is still the picture of the school itself
+    assert plan_subject("UNT announces tuition freeze for in-state students", "", "community").entity_topics == ["unt"]
+    assert topics_for("tcu opens a new nursing building on campus", "community", "local", title="TCU opens a new nursing building")[0] == "tcu"
+    # the post itself: there is no UNT football photo in the library, so the card goes out without the dorms
+    now = datetime(2026, 12, 6, 21, 0, tzinfo=timezone.utc)
+    story = Story(id="wfaa", source="WFAA Sports", source_kind="rss", title=title, summary=body,
+                  url="https://www.wfaa.com/article/sports/unt-buffalo-frisco-football-classic/", published=now - timedelta(hours=1),
+                  category_hint="sports", extra={"scope": "dfw"})
+    story.category = "sports"
+    copy, writer = write_copy(story, settings, now)
+    asset = plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is None or (asset.subject != "topic:unt" and "crumley" not in str(asset.photo_id or "").lower()), asset

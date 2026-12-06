@@ -484,10 +484,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a
         # Thanksgiving "record" drew the Tarrant County Courthouse for CBS Sports' Cowboys-and-Lions explainer
-        for i, t in enumerate(list(out)):
-            variant = SPORTS_VARIANTS.get(t)
-            if variant and variant not in out:
-                out.insert(i, variant)
+        # Dec 6, render 595: WFAA's "UNT will face Buffalo in the 2026 Frisco Football Classic" (a bowl game) went out with UNT's
+        # Avenue C dorms: the library has no UNT football photo, and the campus stayed behind its sports variant as a fallback.
+        # A sports story takes its school's team or stadium, or a sports card; the campus is never the picture of a game
+        out = list(dict.fromkeys(SPORTS_VARIANTS.get(t, t) for t in out))
     return out
 
 

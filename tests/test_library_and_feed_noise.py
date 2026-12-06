@@ -54,7 +54,7 @@ def test_sports_story_about_a_school_wants_its_stadium():
     from ftworthtv.images.library import topics_for
     text = "No. 2 Utah (10-0) comes to Fort Worth on Saturday night and can clinch a spot in the Big 12 championship game with a win over TCU. The Horned Frogs need to win one of their last two games."
     topics = topics_for(text, "sports", "local", title="Utah visits TCU, close to Big 12 title game")
-    assert topics[0] == "tcu-football" and "tcu" in topics
+    assert topics[0] == "tcu-football" and "tcu" not in topics       # Dec 6, render 595: a game never falls back to the campus
     campus = topics_for("TCU opens a new nursing building on campus", "community", "local", title="TCU opens a new nursing building")
     assert campus[0] == "tcu" and "tcu-football" not in campus
 
@@ -246,7 +246,8 @@ def test_unt_health_is_not_the_denton_campus_and_a_pantry_is_not_the_skyline():
     t = "UNT Health Fort Worth food pantry helps future caregivers care for their own families"
     got = set(topics_for(t.lower() + " students across the fort worth campus", "community", "local", title=t))
     assert not got & ({"unt", "school-bus", "schools"} | GENERIC_CITY_TOPICS)
-    assert "unt" in topics_for("unt mean green beat rice", "sports", "dfw", title="UNT Mean Green beat Rice")
+    game = topics_for("unt mean green beat rice", "sports", "dfw", title="UNT Mean Green beat Rice")
+    assert game[0] == "unt-football" and "unt" not in game          # Dec 6, render 595: the team, never the Denton dorms
 
 
 def test_a_story_about_violence_at_home_never_takes_a_city_view(settings, now):
