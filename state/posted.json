@@ -400,6 +400,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man shot and killed overnight following a fight in Uptown Dallas, police say"
     },
+    "13d6a8f904670006": {
+      "at": "2026-12-06T02:48:58.943322+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas' CFP status up in the air after Longhorns' lopsided SEC Championship loss to Georgia"
+    },
     "173d8b25b6eeb5ba": {
       "at": "2026-12-05T02:49:27.530611+00:00",
       "reason": "daily cap for politics reached",
@@ -454,6 +459,11 @@
       "at": "2026-12-06T00:15:33.739909+00:00",
       "reason": "daily cap for crime reached",
       "title": "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
+    },
+    "79085987cbe28c0c": {
+      "at": "2026-12-06T02:48:58.943316+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "No. 3 Texas falls to No. 1 Georgia 34-17 in final SEC Championship Game"
     },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T00:44:10.267263+00:00",
@@ -5952,7 +5962,7 @@
       "title": "Denis Villeneuve Says He ‘Considered’ Moving the ‘Dune 3’ Release Date to Avoid Premiering on the Same Day as ‘Avengers: Doomsday’"
     },
     "01e92e238b24f22b": {
-      "at": "2026-12-06T00:15:33.740856+00:00",
+      "at": "2026-12-06T02:48:58.944899+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC’s longest-stay dogs are finding their happily ever after"
     },
@@ -5997,8 +6007,8 @@
       "title": "No. 15 TCU Dials Up Defense, Defeats Memphis 69-50"
     },
     "4eda42e6cb40348d": {
-      "at": "2026-12-05T23:46:51.628859+00:00",
-      "reason": "retry: the picture was Commons' 'Army Capt Sanchez Briefs Fitness Challenge' (another captain, soldiers on a field in Germany) found by sear",
+      "at": "2026-12-06T02:48:58.944881+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Army veteran receives keys to new mortgage-free home in Weatherford"
     },
     "5488c49985acdd6c": {
@@ -6012,8 +6022,8 @@
       "title": "As Parker plans departure, candidates emerge for Fort Worth mayoral election"
     },
     "6e8ca9e10cf35db9": {
-      "at": "2026-12-06T00:15:33.738707+00:00",
-      "reason": "retry: the picture was Commons' 'Story of a Successful Investor Lessons from Warren Buffett', a brokerage's social-media graphic (logo, head",
+      "at": "2026-12-06T02:48:58.941424+00:00",
+      "reason": "retry: the photo, Commons' 'Billionaires Warren Buffett and Sandro Salsano lunch in Omaha', is a blurred snapshot of Buffett beside a man th",
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
     },
     "7d5f18980b11adca": {
