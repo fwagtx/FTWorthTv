@@ -1227,6 +1227,17 @@ def _similar(a: str, b: str) -> bool:
     return shared >= max(3, 0.6 * min(len(sa), len(sb)))
 
 
+# Dec 6, render 598: NBC 5's "Arlington police is investigating a homicide that left a man dead near Stovall Park ..." went into a
+# caption as written: "police" takes a plural verb, as agency_phrase writes it ("Arlington police are"); "the police department
+# is" and "the police chief is" are left alone
+_POLICE_VERB = {"is": "are", "was": "were", "has": "have"}
+_POLICE_SINGULAR_RE = re.compile(r"\b([Pp]olice) (is|was|has)\b")
+
+
+def police_agreement(text: str) -> str:
+    return _POLICE_SINGULAR_RE.sub(lambda m: f"{m.group(1)} {_POLICE_VERB[m.group(2)]}", text or "")
+
+
 def agency_phrase(agency: str) -> str:
     """'Fort Worth Police Department' -> 'Fort Worth police are', 'Texas DPS' -> 'Texas DPS is'."""
     a = agency.replace("Police Department", "police").strip()
@@ -2138,6 +2149,7 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
     out.caption = introduce_speakers(out.caption, story.summary or "")
     out.caption = introduce_listeners(out.caption, story.summary or "")
+    out.caption = police_agreement(out.caption)
     if story.source_kind == "rss" and promo_blurb(out.caption):
         return out.model_copy(update={"skip": True, "skip_reason": "a promotional blurb: it only tells the reader to do something, "
                                                                      "with no time and no place"}), writer

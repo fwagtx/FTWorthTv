@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 12
+    "2026-12-06": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -192,7 +192,7 @@
     },
     "2026-12-06": {
       "community": 2,
-      "crime": 2,
+      "crime": 3,
       "food": 1,
       "politics": 1,
       "sports": 4,
@@ -297,7 +297,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -391,7 +391,7 @@
     },
     "2026-12-06": {
       "dfw": 2,
-      "local": 8,
+      "local": 9,
       "texas": 2
     }
   },
@@ -528,7 +528,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T16:25:00-06:00",
+  "last_post_at": "2026-12-06T16:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3470,6 +3470,19 @@
       "title": "Donations to Arlington's Care and Share Program Help Residents In Need",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Donations-to-Arlingtons-Care-and-Share-Program-Help-Residents-In-Need"
     },
+    "c4af857da2489a03": {
+      "at": "2026-12-06T16:56:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456937842",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3171459810400159627",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Man found shot, killed near Stovall Park in Arlington",
+      "url": "https://www.nbcdfw.com/news/local/man-found-shot-killed-near-stovall-park-in-arlington/4114956/"
+    },
     "c56c5548b6d63e59": {
       "at": "2026-11-25T11:49:00-06:00",
       "category": "community",
@@ -6139,7 +6152,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 311,
+  "total_posts": 312,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6232,7 +6245,7 @@
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5f2fbffa75757f4": {
-      "at": "2026-12-06T20:13:48.461372+00:00",
+      "at": "2026-12-06T22:45:20.274338+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
@@ -6257,7 +6270,7 @@
       "title": "College Football Playoff snubs and surprises: Indiana disrespected, Notre Dame rewarded"
     },
     "f978100a95e058ee": {
-      "at": "2026-12-06T20:13:48.461356+00:00",
+      "at": "2026-12-06T22:45:20.274316+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
     }

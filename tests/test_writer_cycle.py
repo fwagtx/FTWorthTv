@@ -4788,3 +4788,25 @@ def test_render_597_rules(settings, now):
                 published=now - timedelta(hours=1), extra={"scope": "local"})
     kept, dropped = filter_stories([fwr], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_598_rules(settings, now):
+    """Dec 6, render 598: NBC 5's "Arlington police is investigating a homicide that left a man dead near Stovall Park ..." went
+    into the caption as written: "police" takes a plural verb, as agency_phrase writes it."""
+    from ftworthtv.writer import police_agreement, write_copy
+    assert police_agreement("Arlington police is investigating a homicide.") == "Arlington police are investigating a homicide."
+    assert police_agreement("Police was called at 2 a.m.") == "Police were called at 2 a.m."
+    assert police_agreement("Fort Worth police has not released his name.") == "Fort Worth police have not released his name."
+    for same in ("The Fort Worth Police Department is investigating.", "The police chief is retiring.",
+                 "Arlington police are looking for him.", "A police officer was hurt."):
+        assert police_agreement(same) == same
+    lead = ("Authorities have not made any arrests and said the investigation is still in its early stages. Arlington police is "
+            "investigating a homicide that left a man dead near Stovall Park on Sunday afternoon. Officers responded to the 2800 "
+            "block of Redstone Drive after receiving reports of multiple shots fired in the area around 2:30 p.m. Upon arrival, a man "
+            "was found with apparent gunshot wounds. He was pronounced dead at the scene sometime later. The circumstances regarding "
+            "the shooting are unknown. Authorities have not made any arrests and said the investigation is still in its early stages.")
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="Man found shot, killed near Stovall Park in Arlington",
+                  summary=lead, url="https://www.nbcdfw.com/news/local/man-found-shot-killed-near-stovall-park-in-arlington/4114956/",
+                  published=now - timedelta(hours=1), category_hint="crime", extra={"scope": "local"})
+    copy, _ = write_copy(story, settings, now)
+    assert "police is" not in copy.caption and "Arlington police are investigating a homicide" in copy.caption, copy.caption
