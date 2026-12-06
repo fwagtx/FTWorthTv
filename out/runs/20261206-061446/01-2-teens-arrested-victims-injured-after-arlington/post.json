@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-061446/01-2-teens-arrested-victims-injured-after-arlington/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-061446/01-2-teens-arrested-victims-injured-after-arlington/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "2 teens arrested, victims injured after Arlington attempted robbery and shooting",
+    "caption": "Police say a designer clothing sale went wrong, ending with pistol whipping, gunfire and injuries. Drones helped track down two suspects.\n\nTwo 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one person injured. Arlington police officers responded to a business parking lot in the 5400 block of S. Cooper Street at around 9:30 p.m. on Dec. 4 following reports of shots fired near that location.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/teens-arrested-attempted-robbery-shooting-arlington/4114734/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "69f045c2dbb42baf",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "2 teens arrested, victims injured after Arlington attempted robbery and shooting",
+    "summary": "Police say a designer clothing sale went wrong, ending with pistol whipping, gunfire and injuries. Drones helped track down two suspects. Two 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one person injured. Arlington police officers responded to a business parking lot in the 5400 block of S. Cooper Street at around 9:30 p.m. on Dec. 4 following reports of shots fired near that location. Upon their arrival, only broken glass was found in the parking lot. Witnesses at the scene told officers they saw a vehicle drive away from the parking lot and two people run away from the area after hearing a gunshot. Dispatch then released the Arlington Police Department Aviation Unit drones to search for the two suspects who ran from the area. The first of two 17-year-olds who ran was found while attempting to enter an Uber.…",
+    "url": "https://www.nbcdfw.com/news/local/teens-arrested-attempted-robbery-shooting-arlington/4114734/",
+    "published": "2026-12-05T17:20:55-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/10/arlington-police.png?fit=513,289&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 1.15
+  }
+}
