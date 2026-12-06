@@ -4192,3 +4192,34 @@ def test_render_565_rules():
     assert happened(title)
     assert happened("Fort Worth family gets the keys to their new Habitat for Humanity home")
     assert not happened("Keys to a calmer holiday season, according to Fort Worth counselors")
+
+
+def test_render_566_rules():
+    """Dec 5, render 566: the Fort Worth Report's "Buffett leaves long, billion-dollar legacy of investment in Fort Worth" drew
+    "Story of a Successful Investor Lessons from Warren Buffett.jpg", a brokerage's social-media graphic marked CC0 by the
+    brokerage's own account; and the subject check held the post although the headline's "Buffett" is the story's Warren Buffett."""
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    from ftworthtv.images.subject import subject_fits
+
+    def commons(name, alt=""):
+        return PhotoCandidate(id="commons-1", url="https://upload.wikimedia.org/x.jpg", credit="Photo: A via Wikimedia Commons (CC0)",
+                              license="wikimedia-cc", provider="wikimedia", alt=alt,
+                              source_url="https://commons.wikimedia.org/wiki/File:" + name.replace(" ", "_"), title=name.rsplit(".", 1)[0])
+    for graphic in ("Story of a Successful Investor Lessons from Warren Buffett.jpg", "5 Tips for Holiday Travel at DFW Airport.jpg",
+                    "Top 10 Quotes by Warren Buffett.jpg", "Investment lessons from Charlie Munger.jpg",
+                    "Warren Buffett Success Story.jpg", "Inspirational quotes for traders.jpg"):
+        assert not_a_photo(commons(graphic)), graphic
+    for photo in ("Warren Buffett at the 2015 SelectUSA Investment Summit.jpg", "Warren Buffett KU Visit.jpg",
+                  "How to Train Your Dragon premiere in London.jpg", "Motivational speaker Les Brown at TEDxFortWorth.jpg",
+                  "Acme Brick plant in Denton, Texas.jpg", "BNSF Railway headquarters in Fort Worth.jpg",
+                  "Ten Mile Creek in Dallas County.jpg"):
+        assert not not_a_photo(commons(photo)), photo
+    title = "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
+    body = ("Warren Buffett, the Oracle of Omaha, died last week after a career that began with Berkshire Hathaway, a small "
+            "textile company. Along the way, Buffett became a major contributor to the North Texas economy, in particular Fort Worth.")
+    assert subject_fits(title, body, "business", "entity:warren buffett")[0]
+    assert not subject_fits(title, "Berkshire Hathaway's companies employ thousands in Fort Worth.", "business",
+                            "entity:warren buffett")[0]                         # the story never gives the full name
+    assert not subject_fits("Berkshire Hathaway names new chief executive", body, "business", "entity:warren buffett")[0]
+    assert not subject_fits("Army veteran receives keys to new mortgage-free home in Weatherford",
+                            "present Army Capt. Mark Little with the keys", "community", "entity:army capt")[0]   # render 565

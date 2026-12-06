@@ -346,6 +346,15 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
 # Nov 22, render 128: "Medicare" found DonkeyHotey's "Dr. Oz Is In Charge of Your Medicare and Medicaid. You Better Watch
 # Out!", a caricature captioned "Medicare for All Sucks, Go Trumpcare!", for a Medicare counseling story
 _OPINION_TITLE_RE = re.compile(r"[!?]|\byou better\b|\byour\b.{0,40}\b(?:watch out|beware)\b", re.I)
+# Dec 5, render 566: the Fort Worth Report's "Buffett leaves long, billion-dollar legacy of investment in Fort Worth" drew "Story
+# of a Successful Investor Lessons from Warren Buffett.jpg", a brokerage's social-media graphic (its logo, a headline, four bullet
+# points and a cut-out portrait) marked CC0 by the brokerage's own account: a file named like a post ("lessons from", "tips for",
+# "5 ways to", "quotes by", "success story") is a graphic made to sell something, never a photograph of anyone
+_PROMO_TITLE_RE = re.compile(r"\b(?:lessons? (?:from|of|learned|learnt)|tips? (?:for|from|to|on)|"
+                             r"(?:\d+|three|four|five|six|seven|eight|nine|ten|top)\s+(?:best\s+)?(?:ways|tips|lessons|rules|habits|secrets|"
+                             r"quotes|facts|reasons|steps|mistakes)|quotes? (?:by|from|of|about)|(?:motivational|inspirational) quotes?|"
+                             r"success(?:ful)? (?:stor(?:y|ies)|investors?|mindset|habits|tips|formula)|"
+                             r"(?:investing|investment|trading|stock market|money|wealth) (?:tips|lessons|secrets|rules|mantras?))\b", re.I)
 
 
 # Dec 4, render 536: "Pearl Harbor" found "Pearl Harbor Survivors Association Patch.jpg", an embroidered emblem, for WFAA's story
@@ -380,6 +389,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
         return True                                           # a radar satellite company's scenes are not photographs
     if emblem_file(f"{name} {cand.title or ''}"):
         return True                                           # an organisation's patch or badge (render 536)
+    if _PROMO_TITLE_RE.search(f"{name} {cand.title or ''}"):
+        return True                                           # a post's graphic: "Lessons from Warren Buffett" (render 566)
     return bool(_NOT_A_PHOTO_RE.search(blob)) or "property of" in blob.lower() or bool(_OPINION_TITLE_RE.search(title))
 
 

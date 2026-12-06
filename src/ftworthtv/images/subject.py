@@ -671,6 +671,11 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         # ("Dallas Cowboys"); the team's short name in the headline names the same team
         shorts = [k for k, full in TEAM_FULL_NAMES.items() if full.lower() == value]
         named = bare(value) in bare(title) or any(re.search(r"\b" + re.escape(k) + r"\b", bare(title)) for k in shorts)
+        if not named and not shorts and looks_like_person(value) and bare(value) in bare(body):
+            # Dec 5, render 566: "Buffett leaves long, billion-dollar legacy ..." was held although the search had named the man
+            # the story names ("Warren Buffett, the Oracle of Omaha, died last week"): a surname in the headline names the
+            # person whose full name the story itself gives (full_name), as a team's short name names the team
+            named = bool(re.search(r"\b" + re.escape(bare(value).split()[-1]) + r"\b", bare(title)))
         return named, f"headline no longer names {value!r}"
     if kind == "topic":
         ok = value in plan.entity_topics or value in plan.fallback_topics
