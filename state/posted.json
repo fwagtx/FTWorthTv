@@ -17,7 +17,7 @@
     "2026-12-02": 11,
     "2026-12-03": 20,
     "2026-12-04": 18,
-    "2026-12-05": 13
+    "2026-12-05": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -185,6 +185,7 @@
       "business": 1,
       "community": 2,
       "crime": 2,
+      "politics": 1,
       "sports": 6,
       "weather": 2
     }
@@ -281,7 +282,7 @@
     },
     "2026-12-05": {
       "nws_forecast": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -371,7 +372,7 @@
     "2026-12-05": {
       "dfw": 2,
       "local": 8,
-      "texas": 3
+      "texas": 4
     }
   },
   "deferred": {
@@ -602,7 +603,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-05T17:21:00-06:00",
+  "last_post_at": "2026-12-05T21:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3992,6 +3993,19 @@
       "title": "Man in custody after allegedly shooting wife, hours-long standoff in Arlington, police say",
       "url": "https://www.youtube.com/watch?v=J2VsiZdXCKI"
     },
+    "ec924f54b7fbdcfc": {
+      "at": "2026-12-05T21:25:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456013118",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2271443377915476121",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Texas House Republicans pick their leaders for new Democrat-led era",
+      "url": "https://feeds.texastribune.org/link/16799/17558357/republicans-texas-house-leadership"
+    },
     "ed15214e870dca8c": {
       "at": "2026-12-01T17:19:00-06:00",
       "category": "culture",
@@ -5954,7 +5968,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 298,
+  "total_posts": 299,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -5992,8 +6006,8 @@
       "title": "Texas secretary of state declares Democrat ineligible for Fort Worth-area House"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T00:44:10.268138+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-06T03:13:58.175497+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
     "29140d896f0d2030": {
@@ -6056,10 +6070,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "‘Road House 2’ Reveals Release Date"
     },
-    "bb2413bd6b86e802": {
-      "at": "2026-12-05T03:13:41.615114+00:00",
+    "b276e8e4db7fc8cc": {
+      "at": "2026-12-06T03:13:58.175505+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Former Theatre Arlington director Penny Patrick dies at 77"
+      "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-05T17:19:54.608339+00:00",
