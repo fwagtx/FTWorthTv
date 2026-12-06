@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=CSwzjRIn-BA",
+  "scheduled_at": "2026-12-06T13:37:19.101134+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "North Texas elected leaders moving on and looking ahead",
+    "caption": "WATCH: North Texas elected leaders moving on and looking ahead\n\nHear from North Texas' elected leaders about what's next in the wake of the 2026 midterm elections.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=CSwzjRIn-BA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "92ea1d25fbfe9983",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "North Texas elected leaders moving on and looking ahead",
+    "summary": "Hear from North Texas' elected leaders about what's next in the wake of the 2026 midterm elections.",
+    "url": "https://www.youtube.com/watch?v=CSwzjRIn-BA",
+    "published": "2026-12-06T12:59:05+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/CSwzjRIn-BA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "CSwzjRIn-BA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 2,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5166
+  }
+}

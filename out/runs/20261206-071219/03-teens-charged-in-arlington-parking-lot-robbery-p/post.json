@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-06T14:02:19.101134+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-071219/03-teens-charged-in-arlington-parking-lot-robbery-p/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-071219/03-teens-charged-in-arlington-parking-lot-robbery-p/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Teens charged in Arlington parking lot robbery, police say",
+    "caption": "After responding to a reported shooting in Arlington, police arrested two 17-year-olds on aggravated robbery charges.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/teens-charged-aggravated-robbery-arlington-parking-lot-incident-police/287-a04fcc55-b482-453e-b000-2842e4108377\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "f343b5112c07c8ae",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Teens charged in Arlington parking lot robbery, police say",
+    "summary": "After responding to a reported shooting in Arlington, police arrested two 17-year-olds on aggravated robbery charges. ARLINGTON, Texas — Two 17-year-olds were arrested and charged on multiple counts, including Aggravated Robbery, after reportedly leading Arlington police on a pursuit following a violent attempt at robbing two other teens. An Arlington Police Department official confirmed with WFAA that two suspects - Kayvien Beaudoin and Qanyia Wilson - were taken into custody after leaving a scene where shots were reportedly fired at about 9:30 p.m. Friday. Police say officers responded to a business parking lot in the 5400 block of South Cooper Street to investigate reports of shots fired there. According to police, when officers arrived at the scene no one involved in the reported incident was in the area, but witnesses informed them that a vehicle drove away from the parking lot…",
+    "url": "https://www.wfaa.com/article/news/crime/teens-charged-aggravated-robbery-arlington-parking-lot-incident-police/287-a04fcc55-b482-453e-b000-2842e4108377",
+    "published": "2026-12-05T20:43:04+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/c7b7b4e7-f6ce-49f0-9245-98dc99223ebe/20250320T024506/c7b7b4e7-f6ce-49f0-9245-98dc99223ebe_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1489
+  }
+}
