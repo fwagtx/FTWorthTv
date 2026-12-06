@@ -4981,6 +4981,11 @@
       "reason": "a human-interest road-trip video (three strangers from DFW Airport to Tucson), not Fort Worth news",
       "title": "3 strangers, 1 rental car: An unlikely road trip from DFW to Tucson"
     },
+    "5886d315d5468fc3": {
+      "at": "2026-12-06T12:48:22.756496+00:00",
+      "reason": "a team's season promotions already posted: Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone (Dec 1); the caption also o",
+      "title": "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways"
+    },
     "592cd66e8c067eff": {
       "at": "2026-11-24T19:47:10.058403+00:00",
       "reason": "WFAA's copy of the AP follow-up to the Dykes firing already posted (NBC 5's copy was skipped as the same news), with an empty 2017 Amon G. C",
@@ -5472,6 +5477,11 @@
       "at": "2026-12-04T12:26:45.629118+00:00",
       "reason": "photo shows Natchitoches, Louisiana's Christmas festival of lights, not Fort Worth",
       "title": "Ultimate guide to Fort Worth's best Christmas lights for 2026"
+    },
+    "ac550681e56b0a65": {
+      "at": "2026-12-06T12:48:22.756523+00:00",
+      "reason": "its time window has passed: the tornado watch it describes ran till 5am, and the overnight showers it looks ahead to are over",
+      "title": "DFW Weather: Some showers still expected overnight - areas under tornado watch"
     },
     "aca6a69e9b423ec9": {
       "at": "2026-11-21T15:50:03.621342+00:00",
@@ -6022,18 +6032,23 @@
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Draws 19 Million Players, Sets Record for Largest Live Event in Game’s History"
     },
+    "12bcc3662159b818": {
+      "at": "2026-12-06T12:48:22.759297+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Judge finds Dallas County man actually innocent after new DNA testing"
+    },
     "1343ab4b720091c7": {
       "at": "2026-12-05T21:14:49.341817+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Zoning Commission backs Camp Bowie code plan changes limiting future uses"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T03:13:58.175497+00:00",
+      "at": "2026-12-06T12:48:22.759302+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
     "4eda42e6cb40348d": {
-      "at": "2026-12-06T02:48:58.944881+00:00",
+      "at": "2026-12-06T12:48:22.759314+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Army veteran receives keys to new mortgage-free home in Weatherford"
     },
@@ -6062,6 +6077,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "East Fort Worth open space could become a housing development. Residents are pushing back"
     },
+    "8da531474a6e992c": {
+      "at": "2026-12-06T12:48:22.759309+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Dallas woman dead after stabbing call, disturbance"
+    },
     "8ee253e5154c76ee": {
       "at": "2026-12-06T04:13:06.253720+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6076,6 +6096,11 @@
       "at": "2026-12-06T04:13:06.253723+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Road House 2’ Reveals Release Date"
+    },
+    "a89df0f545c04e47": {
+      "at": "2026-12-06T12:48:22.759275+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Two women shot, injured in early morning Dallas shooting"
     },
     "b276e8e4db7fc8cc": {
       "at": "2026-12-06T12:19:20.396685+00:00",
@@ -6093,13 +6118,13 @@
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth"
     },
     "e1318615883a228f": {
-      "at": "2026-12-06T04:13:06.253708+00:00",
+      "at": "2026-12-06T12:48:22.759311+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-06T03:42:51.788079+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-06T12:48:22.759306+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f978100a95e058ee": {
