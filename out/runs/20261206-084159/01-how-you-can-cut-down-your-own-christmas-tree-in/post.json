@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=8UNgnqzD40Y",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "How you can cut down your own Christmas tree in Crowley",
+    "caption": "WATCH: How you can cut down your own Christmas tree in Crowley\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=8UNgnqzD40Y\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Crowley, TX"
+  },
+  "story": {
+    "id": "ebfb2aed1b0f02a1",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "How you can cut down your own Christmas tree in Crowley",
+    "summary": "Dawn White shares how you can bring home your own live Christmas tree!",
+    "url": "https://www.youtube.com/watch?v=8UNgnqzD40Y",
+    "published": "2026-12-06T14:04:36+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/8UNgnqzD40Y/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "8UNgnqzD40Y",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 8,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6961
+  }
+}
