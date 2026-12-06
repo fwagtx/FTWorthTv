@@ -4745,3 +4745,46 @@ def test_render_595_rules(settings, tmp_path):
     copy, writer = write_copy(story, settings, now)
     asset = plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asset is None or (asset.subject != "topic:unt" and "crumley" not in str(asset.photo_id or "").lower()), asset
+
+
+def test_render_597_rules(settings, now):
+    """Dec 6, render 597: the Fort Worth Report's "Made in Tarrant" Q&A carried its "Editor’s note: Made in Tarrant is an
+    occasional Q&A series ..." into the caption (the boilerplate list had a straight apostrophe, the outlet typed a curly one),
+    and the Report's "Five noteworthy events through a Tarrant County lens", its look back at 2026, was drafted with a firefighter
+    before a 9/11 quilt and "The Fort Worth Report was there to cover them with stories and visuals"."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    from ftworthtv.writer import is_boilerplate, write_copy
+    # the outlet's notes about itself go, whatever apostrophe it types
+    assert is_boilerplate("Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County.")
+    assert is_boilerplate("Editor's note: this story has been updated.")
+    assert not is_boilerplate("Coffee was a family affair for Christina Nguyen long before it became a business.")
+    summary = ("Christina Nguyen’s Mai Cà Phê joins Fort Worth’s porch coffee scene with bold Vietnamese brews, cookie butter and "
+               "rotating flavors. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant "
+               "County. Submit your business here . Coffee was a family affair for Christina Nguyen long before it became a business. "
+               "At 9, she made coffee for her dad and sneaked sips by the teaspoon. Now, she runs Mai Cà Phê — cà phê means coffee in "
+               "Vietnamese — named after her youngest daughter, Mai.")
+    story = Story(id="fwr", source="Fort Worth Report", source_kind="rss",
+                  title="Made in Tarrant: Vietnamese coffee brings neighbors to a north Fort Worth front porch", summary=summary,
+                  url="https://fortworthreport.org/2026/12/06/made-in-tarrant-vietnamese-coffee-brings-neighbors-to-a-north-fort-worth-front-porch/",
+                  published=now - timedelta(hours=1), extra={"scope": "local"})
+    copy, _ = write_copy(story, settings, now)
+    assert "editor" not in copy.caption.lower() and "occasional q&a series" not in copy.caption.lower(), copy.caption
+    assert copy.caption.startswith("Christina Nguyen’s Mai Cà Phê joins Fort Worth’s porch coffee scene"), copy.caption
+
+    # an outlet's look back at its year is not news
+    lead = ("Residents in Tarrant County saw many notable events in their own communities throughout 2026. Tarrant County was the "
+            "stage for many notable events this year on a national and global scale. The Fort Worth Report was there to cover them "
+            "with stories and visuals.")
+    assert year_lookback("Five noteworthy events through a Tarrant County lens", lead)
+    assert year_lookback("2026 in photos: the year in Fort Worth") and year_lookback("The top stories of the year in Tarrant County")
+    assert year_lookback("Looking back at 2026: Fort Worth's biggest stories")
+    assert not year_lookback("Five noteworthy events through a Tarrant County lens", "The events happen Saturday at the Stockyards.")
+    assert not year_lookback("5 notable events this weekend in Fort Worth", "The biggest parade this year rolls Saturday.")
+    assert not year_lookback("Five things to know about Fort Worth's bond election", lead)
+    assert not year_lookback("TCU caps its best season in years with a bowl bid", lead)
+    fwr = Story(id="fwr2", source="Fort Worth Report", source_kind="rss", title="Five noteworthy events through a Tarrant County lens",
+                summary=lead, url="https://fortworthreport.org/2026/12/06/five-noteworthy-events-through-a-tarrant-county-lens/",
+                published=now - timedelta(hours=1), extra={"scope": "local"})
+    kept, dropped = filter_stories([fwr], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped

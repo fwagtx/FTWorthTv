@@ -443,6 +443,14 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom")
 
 
+def is_boilerplate(text: str) -> bool:
+    """A sentence that is the outlet talking about itself or its page, not the story. Dec 6, render 597: the Fort Worth
+    Report's "Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County." went
+    into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
+    low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
+    return any(w in low for w in BOILERPLATE)
+
+
 # Dec 2, render 468: WFAA's YouTube "Wienerschnitzel plans new Fort Worth location" came with the description ", adding to its
 # 40 other Texas locations." (its opening clause was cut), and the link post's caption carried the fragment: a sentence that
 # opens with punctuation or a lowercase word is the tail of one we do not have
@@ -455,7 +463,7 @@ def _first_sentence(text: str, limit: int = 170) -> str:
     text = collapse_ws(text)
     parts = _split_sentences(text)                                # abbreviation-aware: "Primrose School of N.E. Fort Worth" is one sentence
     first = (parts[0] if parts else text).strip()
-    if any(w in first.lower() for w in BOILERPLATE) or len(first) < 25 or looks_like_photo_caption(first):
+    if is_boilerplate(first) or len(first) < 25 or looks_like_photo_caption(first):
         return ""
     if _FRAGMENT_START_RE.match(first) and not re.match(r"^i[A-Z]", first):     # "iPhone" opens a real sentence
         return ""
@@ -1004,7 +1012,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue
         if _PROMO_SENTENCE_RE.search(part):
             continue                                          # "The ultimate feel-good show ... presented by PNC Bank" (Nov 24)
-        if any(w in part.lower() for w in BOILERPLATE) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
+        if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         if (any(_similar(part, prev) or shared_run(prev, part) for prev in out)      # og:description often repeats the first paragraph

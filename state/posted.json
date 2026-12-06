@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 11
+    "2026-12-06": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -193,6 +193,7 @@
     "2026-12-06": {
       "community": 2,
       "crime": 2,
+      "food": 1,
       "politics": 1,
       "sports": 4,
       "traffic": 1,
@@ -296,7 +297,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -390,16 +391,11 @@
     },
     "2026-12-06": {
       "dfw": 2,
-      "local": 7,
+      "local": 8,
       "texas": 2
     }
   },
   "deferred": {
-    "0d1a47794b3bd75f": {
-      "at": "2026-12-04T22:16:28.690523+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Texas Monthly Takes Home Prestigious Lone Star Emmys"
-    },
     "12bcc3662159b818": {
       "at": "2026-12-04T23:20:10.029446+00:00",
       "reason": "daily cap for crime reached",
@@ -430,11 +426,6 @@
       "reason": "daily cap for sports reached",
       "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals"
     },
-    "4bd2df755869649a": {
-      "at": "2026-12-04T22:16:28.690493+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "New York man sentenced to life in prison for role in deadly Texas smuggling crash"
-    },
     "5ae819e1f89a964b": {
       "at": "2026-12-04T23:20:10.029449+00:00",
       "reason": "daily cap for crime reached",
@@ -464,11 +455,6 @@
       "at": "2026-12-05T16:22:29.737134+00:00",
       "reason": "daily cap for sports reached",
       "title": "Georgia and Texas bring the curtain down on 35 years of SEC championship games"
-    },
-    "a1ed5f7c3243b701": {
-      "at": "2026-12-04T22:16:28.690504+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Luces Navideñas de Interlochen 2026"
     },
     "a5c4efb80e1c8594": {
       "at": "2026-12-05T02:49:27.530654+00:00",
@@ -542,7 +528,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T14:26:00-06:00",
+  "last_post_at": "2026-12-06T16:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1931,6 +1917,19 @@
       "source": "TCU Athletics",
       "title": "Frogs Add 14 in First Two Days of Early Signing Period",
       "url": "https://gofrogs.com/news/2026/12/3/football-frogs-add-14-in-first-two-days-of-early-signing-period"
+    },
+    "632d545c89dac893": {
+      "at": "2026-12-06T16:25:00-06:00",
+      "category": "food",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "456910507",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-600977096094170815",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Made in Tarrant: Vietnamese coffee brings neighbors to a north Fort Worth front porch",
+      "url": "https://fortworthreport.org/2026/12/06/made-in-tarrant-vietnamese-coffee-brings-neighbors-to-a-north-fort-worth-front-porch/"
     },
     "634dc3df0920d55e": {
       "at": "2026-12-04T10:55:27-06:00",
@@ -4853,6 +4852,11 @@
       "at": "2026-11-20T21:18:54.918609+00:00",
       "reason": "a conviction with no picture of the defendant or the courtroom; the render offered AT&T Stadium"
     },
+    "3a331f93ace38654": {
+      "at": "2026-12-06T22:17:44.119617+00:00",
+      "reason": "an outlet's look back at the year, not news (the Report's own 2026 coverage, captioned 'The Fort Worth Report was there to cover them'); its",
+      "title": "Five noteworthy events through a Tarrant County lens"
+    },
     "3a9c8d1f429d7910": {
       "at": "2026-11-25T13:49:47.643053+00:00",
       "reason": "KHOU's Tomball pharmacy recall drafted with the downtown Fort Worth skyline, and its one-line caption cannot say which medications or how to",
@@ -6135,7 +6139,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 310,
+  "total_posts": 311,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6182,11 +6186,6 @@
       "reason": "retry: the photo was Globe Life Field's visitors' locker room, not the ballpark or the food bank (the distribution is in the lots south of t",
       "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field"
     },
-    "5852f9b3fcab6352": {
-      "at": "2026-12-05T21:53:22.074577+00:00",
-      "reason": "retry: the card blew the feed's 300-pixel WordPress copy (mayors_BW-300x196.jpg) up to 875 pixels; the original upload is 2300x1500 and is f",
-      "title": "As Parker plans departure, candidates emerge for Fort Worth mayoral election"
-    },
     "6e8ca9e10cf35db9": {
       "at": "2026-12-06T12:19:20.396652+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6213,7 +6212,7 @@
       "title": "College Football Playoff bracket: Georgia, Utah, Notre Dame, Wake Forest earn byes with BYU home over Indiana"
     },
     "9dca000f255fca3d": {
-      "at": "2026-12-06T19:44:48.559775+00:00",
+      "at": "2026-12-06T22:17:44.121337+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Decemberists singer-songwriter and author Colin Meloy on the decades-long journey of his fantasy novel and film ‘Wildwood’"
     },
@@ -6236,6 +6235,11 @@
       "at": "2026-12-06T20:13:48.461372+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
+    },
+    "de325741947368c8": {
+      "at": "2026-12-06T22:17:44.121325+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
     "e1318615883a228f": {
       "at": "2026-12-06T20:43:14.906491+00:00",

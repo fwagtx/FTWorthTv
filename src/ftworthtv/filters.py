@@ -786,6 +786,36 @@ def hypothetical_sports(title: str) -> bool:
     return bool(_SCENARIO_RE.search(title or ""))
 
 
+# Dec 6, render 597: the Fort Worth Report's "Five noteworthy events through a Tarrant County lens" (the Report's look back at
+# its 2026: the Buddhist monks' Walk for Peace, the 250th ...) was drafted for 4:50 with a firefighter before a 9/11 victims'
+# quilt and a caption that said "The Fort Worth Report was there to cover them with stories and visuals": an outlet's look back
+# at its year retells stories already told, and its picture is one of several of them. December brings many of these
+_YEAR_LOOKBACK_TITLE_RE = re.compile(
+    r"\byear in (?:review|photos|pictures)\b|\b20\d\d in (?:review|photos|pictures|images)\b|"
+    r"\b(?:best|top|biggest|most[- ]read|defining|memorable|notable|noteworthy|unforgettable)\s+(?:local\s+)?"
+    r"(?:stories|photos|pictures|images|moments|events|headlines)\s+of\s+(?:the\s+year|20\d\d)\b|"
+    r"\blook(?:ing|s)? back (?:at|on) (?:the year|20\d\d)\b", re.I)
+_COUNTED_EVENTS_RE = re.compile(
+    r"^\W*(?:the\s+)?(?:\d+|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s+"
+    r"(?:noteworthy|notable|memorable|biggest|defining|unforgettable|remarkable|historic|top)\s+"
+    r"(?:events|moments|stories|photos|pictures|images|headlines)\b", re.I)
+_YEAR_SCOPE_RE = re.compile(r"\b(?:this year|throughout (?:the year|20\d\d)|(?:this |the )?past year|over the (?:past|last) (?:year|12 months))\b",
+                            re.I)
+_COMING_UP_RE = re.compile(r"\b(?:this weekend|next week|to attend|happening|upcoming|coming up|to see|to catch|tonight)\b", re.I)
+
+
+def year_lookback(title: str, summary: str = "") -> bool:
+    """'Five noteworthy events through a Tarrant County lens', '2026 in photos', 'The top stories of the year': an outlet's look
+    back at its year is a retrospective, not news. A counted list ('Five noteworthy events') counts when its lead speaks of the
+    year gone by ('throughout 2026', 'this year'); a guide to what is coming ('5 notable events this weekend') and 'Five things
+    to know about the bond' do not."""
+    t = title or ""
+    if _YEAR_LOOKBACK_TITLE_RE.search(t):
+        return True
+    return bool(_COUNTED_EVENTS_RE.search(t) and not _COMING_UP_RE.search(t)
+                and _YEAR_SCOPE_RE.search(f"{t} {(summary or '')[:300]}"))
+
+
 def roundup_column(title: str) -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports)."""
@@ -3396,6 +3426,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or ""):
+            dropped.append((story, "an outlet's look back at the year, not news"))   # render 597
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
