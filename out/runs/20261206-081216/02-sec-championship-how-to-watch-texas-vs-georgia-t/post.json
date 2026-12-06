@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-06T14:37:16.138491+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-081216/02-sec-championship-how-to-watch-texas-vs-georgia-t/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-081216/02-sec-championship-how-to-watch-texas-vs-georgia-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "SEC Championship: How to watch Texas vs. Georgia, ticket info",
+    "caption": "The two will square off in the 2026 SEC Championship game, the final scheduled SEC Championship due to the continued expansion of the College Football Playoff.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/ncaaf/sec-championship-texas-georgia-watch-stream-channel-8-wfaa/287-58c1b4d1-c103-4bfc-a97a-f0f95093aa05\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f3f9e13556e49fad",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info",
+    "summary": "The SEC Championship game featuring Texas and Georgia can be watched for free over-the-air on WFAA. . . ATLANTA — The No. 3 ranked Texas Longhorns take on the No. 1 ranked Georgia Bulldogs in a rematch of the 2024 SEC Championship on national television, including on WFAA! The two will square off in the 2026 SEC Championship game, the final scheduled SEC Championship due to the continued expansion of the College Football Playoff. This is the second game in part of a triple header of conference championships on ABC. Texas comes into the game 10-2, winners of six straight games after their October dip that included back-to-back 27-24 losses against Oklahoma and Florida. Georgia's only loss was a heartbreaking 27-24 loss at home to Auburn earlier in the season. The Bulldogs are 8.5-point favorites in the game, according to DraftKings. Tickets for the game are as low as $226 . WFAA will be…",
+    "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/sec-championship-texas-georgia-watch-stream-channel-8-wfaa/287-58c1b4d1-c103-4bfc-a97a-f0f95093aa05",
+    "published": "2026-12-05T21:04:38+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/cc4261ac-2848-46fd-a6ae-46a029b1958d/20261203T030326/cc4261ac-2848-46fd-a6ae-46a029b1958d_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1503
+  }
+}
