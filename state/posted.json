@@ -445,11 +445,6 @@
       "reason": "daily cap for community reached",
       "title": "Proposed Arlington ISD classroom changes are raising concerns for students and teachers"
     },
-    "5a6e7e82cec9b0eb": {
-      "at": "2026-12-04T00:13:00.577323+00:00",
-      "reason": "daily cap for community reached",
-      "title": "The Sale of Boca Chica State Park to Elon Musk’s SpaceX is Back on the Agenda"
-    },
     "5ae819e1f89a964b": {
       "at": "2026-12-04T23:20:10.029449+00:00",
       "reason": "daily cap for crime reached",
@@ -469,6 +464,11 @@
       "at": "2026-12-04T00:44:30.228063+00:00",
       "reason": "daily cap for sports reached",
       "title": "Preview: at Notre Dame"
+    },
+    "69f045c2dbb42baf": {
+      "at": "2026-12-06T00:15:33.739909+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
     },
     "6e4462864e639889": {
       "at": "2026-12-04T01:13:09.380142+00:00",
@@ -549,11 +549,6 @@
       "at": "2026-12-05T04:43:01.495183+00:00",
       "reason": "daily cap for politics reached",
       "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
-    },
-    "c463591663bbc5d1": {
-      "at": "2026-12-04T00:13:00.577289+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Gun violence awareness forum seeks solutions through conversation"
     },
     "c81f515870c0d321": {
       "at": "2026-12-04T18:49:44.339996+00:00",
@@ -5987,7 +5982,7 @@
       "title": "Denis Villeneuve Says He ‘Considered’ Moving the ‘Dune 3’ Release Date to Avoid Premiering on the Same Day as ‘Avengers: Doomsday’"
     },
     "01e92e238b24f22b": {
-      "at": "2026-12-05T21:53:22.077037+00:00",
+      "at": "2026-12-06T00:15:33.740856+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC’s longest-stay dogs are finding their happily ever after"
     },
@@ -6041,6 +6036,11 @@
       "reason": "retry: the card blew the feed's 300-pixel WordPress copy (mayors_BW-300x196.jpg) up to 875 pixels; the original upload is 2300x1500 and is f",
       "title": "As Parker plans departure, candidates emerge for Fort Worth mayoral election"
     },
+    "6e8ca9e10cf35db9": {
+      "at": "2026-12-06T00:15:33.738707+00:00",
+      "reason": "retry: the picture was Commons' 'Story of a Successful Investor Lessons from Warren Buffett', a brokerage's social-media graphic (logo, head",
+      "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
+    },
     "7d5f18980b11adca": {
       "at": "2026-12-05T13:44:03.731033+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -6070,11 +6070,6 @@
       "at": "2026-12-05T23:13:40.176684+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Road House 2’ Reveals Release Date"
-    },
-    "afedf4c5ad5c0bcb": {
-      "at": "2026-12-04T23:47:32.979177+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "North Texas sailor returns home nearly 85 years after attack on Pearl Harbor"
     },
     "bb2413bd6b86e802": {
       "at": "2026-12-05T03:13:41.615114+00:00",
