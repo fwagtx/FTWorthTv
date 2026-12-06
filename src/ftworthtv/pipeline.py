@@ -113,6 +113,14 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         gap_fill = True                # ... a DFW one, never another metro's statewide news (Nov 29, render 381: KHOU's
         # "Another Republican leader has a message for Texans ..." filled the gap ahead of NBC 5's and WFAA's North Texas stories)
         report.notes.append("the page has had no post for a while: one DFW story may fill the gap past the day's share")
+    # Dec 6 morning check-in: on Saturday, Dec 5, the page went quiet from 11:01 am to 4:56 pm and from 5:21 to 9:25 pm while
+    # "20-year-old man fatally shot in Arlington business parking lot" and FWPD's "Deadly Shooting Investigation" waited on
+    # the day's two crime posts. When the page has had no post for a while, one local story whose category is used up may
+    # fill the gap, a couple of times a day; the caps keep the mix on a busy day.
+    cap_fill = quiet_feed(state, now, float(mix.get("cap_fill_after_minutes", 120))) \
+        and state.cap_fills_on(day) < int(mix.get("cap_fill_max_per_day", 2))
+    if cap_fill:
+        report.notes.append("the page has had no post for a while: one local story may fill the gap past its category's cap")
     national_day_left = int(mix.get("national_per_day", 2)) - state.posts_on_scope(day, "national")
     videos_day_left = int((settings.sources.get("youtube", {}) or {}).get("max_per_day", 4)) - state.posts_on_kind(day, "video")
     clips_day_left = int((settings.sources.get("submissions", {}) or {}).get("max_per_day", 2)) - state.posts_on_kind(day, "submission")
@@ -156,7 +164,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         caps = (settings.brand.get("content_mix", {}) or {}).get("caps_per_day", {}) or {}
         cat = story.category or "other"
         if cat in caps and story.source_kind not in ("wanted", "submission"):
-            if cap_used(state, day, cat, story, settings.tz) >= int(caps[cat]):
+            if cap_used(state, day, cat, story, settings.tz) >= int(caps[cat]) and not (cap_fill and cap_fill_story(story)):
                 return f"daily cap for {cat} reached"
         if story.extra.get("scope") in ("texas", "national") and story.source_kind == "rss" and _source_posts_on(state, story.source, day) >= 1:
             return "this statewide outlet already had its post today"
@@ -232,7 +240,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         def cap_reached(c: str) -> bool:
             if c not in caps or story.is_urgent or story.source_kind in ("wanted", "submission"):
                 return False            # bulletins have their own daily cap (wanted.max_per_day), viewer clips theirs
-            return cap_used(state, day, c, story, settings.tz, drafts) >= int(caps[c])
+            if cap_used(state, day, c, story, settings.tz, drafts) < int(caps[c]):
+                return False
+            if cap_fill and cap_fill_story(story) and not any(d.story.extra.get("cap_fill") for d in drafts):
+                story.extra["cap_fill"] = True     # the quiet page's one story past its category's cap this run
+                return False
+            return True
 
         if cap_reached(cat):
             report.skipped.append((story, f"daily cap for {cat} reached"))
@@ -772,6 +785,19 @@ def quiet_feed(state: State, now: datetime, minutes: float = 90.0) -> bool:
     waited on the day's regional share and Fort Worth's own news had run dry."""
     last = state.last_post_at
     return last is not None and (now - last).total_seconds() >= minutes * 60
+
+
+# a department's newsletter or a weekly roundup is not news, whatever its category: it never fills a quiet page
+_NOT_A_FILL_RE = re.compile(r"\b(?:newsletters?|e-?news|week in review|weekly (?:recap|roundup|update)|annual report|podcast|"
+                            r"most[- ]read|popular stories|this week in)\b", re.I)
+
+
+def cap_fill_story(story: Story) -> bool:
+    """A story that may fill a quiet page past its category's daily cap: Fort Worth / Tarrant County news, never a video,
+    a viewer's clip or a bulletin (each has its own share of the day), and never a newsletter or a roundup."""
+    if story.extra.get("scope", "local") != "local" or story.source_kind in ("video", "submission", "wanted"):
+        return False
+    return not _NOT_A_FILL_RE.search(story.title or "")
 
 
 def wanted_too_soon(state: State, now: datetime, hours: float = 3.0) -> bool:

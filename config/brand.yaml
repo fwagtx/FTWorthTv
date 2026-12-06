@@ -28,6 +28,10 @@ content_mix:
   non_local_per_day: 8         # ... and eight a day: Texas teams, new Texas bills, H-E-B, gas prices, outages, like the Dallas page
   non_local_fill_after_minutes: 90   # when the page has had no post this long, one more regional story may fill the gap ...
   non_local_fill_max_per_day: 12     # ... up to this many regional posts a day (Nov 29: two hours of silence on a quiet Sunday)
+  # Dec 6: on Saturday, Dec 5, the page went quiet from 11:01 am to 4:56 pm while two local fatal shootings waited on the day's
+  # two crime posts. When the page has had no post this long, one local story whose category is used up may fill the gap ...
+  cap_fill_after_minutes: 120
+  cap_fill_max_per_day: 2            # ... a couple of times a day; on a busy day the caps keep the mix
   national_per_day: 2          # of those, at most two national moments a day (a launch, a finale, a jackpot, a tour announcement)
   # see docs/CONTENT_PLAYBOOK.md for the Dallas page's pillars and how each one is sourced here
 culture_calendar:

@@ -135,6 +135,11 @@ class State:
     def posts_on_kind(self, day: str, kind: str) -> int:
         return int(self.data.get("daily_by_kind", {}).get(day, {}).get(kind, 0))
 
+    def cap_fills_on(self, day: str) -> int:
+        """Posts on `day` that went out past their category's daily cap because the page had gone quiet."""
+        return sum(1 for info in (self.data.get("posted", {}) or {}).values()
+                   if isinstance(info, dict) and info.get("fill") == "cap" and str(info.get("at", ""))[:10] == day)
+
     def photo_recently_used(self, photo_id: str | None) -> bool:
         if not photo_id:
             return False
@@ -178,6 +183,7 @@ class State:
             "post_url": result.url,
             "mode": draft.mode,
             "scope": story.extra.get("scope", "local"),   # the one-post-a-day rule counts an outlet's statewide/national posts only
+            **({"fill": "cap"} if story.extra.get("cap_fill") else {}),   # a quiet page's post past its category's cap
         }
         prev = self.last_post_at
         if prev is None or when > prev:               # a session records several posts in any order: keep the latest time

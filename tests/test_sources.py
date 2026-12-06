@@ -1423,3 +1423,63 @@ def test_a_food_giveaway_at_the_ballpark_is_community_news():
     s2 = Story(id="y", source="WFAA Sports", source_kind="rss", title="Rangers beat Astros 5-3 at Globe Life Field",
                summary="The Rangers won.", url="")
     assert infer_category(s2) == "sports"
+
+
+def test_a_quiet_page_takes_one_local_story_past_its_category_cap(settings, now):
+    """Dec 6 morning check-in: on Saturday, Dec 5, the page went quiet from 11:01 am to 4:56 pm and from 5:21 to 9:25 pm while
+    "20-year-old man fatally shot in Arlington business parking lot" and FWPD's "Deadly Shooting Investigation" waited on the
+    day's two crime posts. After two hours of silence one local story may go out past its category's cap, twice a day."""
+    from datetime import timedelta
+    from ftworthtv import pipeline
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    day = now.astimezone(settings.tz).date().isoformat()
+    settings.brand["content_mix"]["caps_per_day"] = {"crime": 0}
+    settings.max_posts = 3                             # room for more than one draft: the fill is still one a run
+
+    def stories():
+        return [Story(id="arl", source="FOX 4 Dallas-Fort Worth", source_kind="rss", url="https://www.fox4news.com/news/arlington-shooting",
+                      title="20-year-old man fatally shot in Arlington business parking lot",
+                      summary="A 20-year-old man was shot and killed in the parking lot of an Arlington business Thursday afternoon, "
+                              "police said. Officers found him with a gunshot wound in the 2200 block of East Lamar Boulevard, and no arrest "
+                              "has been made.", published=now - timedelta(hours=1)),
+                Story(id="fw", source="NBC 5 DFW", source_kind="rss", url="https://www.nbcdfw.com/news/local/fort-worth-checks/2/",
+                      title="Fort Worth police search for two men accused of stealing, cashing checks",
+                      summary="Fort Worth police are asking for help finding two men accused of stealing checks from mailboxes in west "
+                              "Fort Worth and cashing them at banks across the city, police said Thursday.",
+                      published=now - timedelta(hours=1)),
+                Story(id="dal", source="NBC 5 DFW", source_kind="rss", url="https://www.nbcdfw.com/news/local/uptown/3/",
+                      title="Man arrested, charged after fatal shooting in Uptown Dallas",
+                      summary="Dallas police arrested a man and charged him with murder after a fatal shooting in Uptown Dallas on "
+                              "Thursday.", published=now - timedelta(hours=1), extra={"scope": "dfw"})]
+
+    def run(last_post_minutes: int, fills_today: int = 0):
+        state = State(settings.state_path)
+        state.data = {"last_post_at": (now - timedelta(minutes=last_post_minutes)).isoformat(),
+                      "posted": {f"f{i}": {"at": f"{day}T09:0{i}:00-06:00", "title": f"fill {i}", "category": "crime", "fill": "cap"}
+                                 for i in range(fills_today)}}
+        state.save()
+        return pipeline.run(settings, now=now, stories=stories(), publisher_name="dryrun")
+
+    busy = run(50)                                     # a post 50 minutes ago: the cap holds
+    assert not busy.drafts
+    assert {s.id for s, r in busy.skipped if r == "daily cap for crime reached"} >= {"arl", "fw"}
+
+    quiet = run(180)                                   # three hours of silence: one local story fills the gap
+    assert len(quiet.drafts) == 1 and quiet.drafts[0].story.id in ("arl", "fw")
+    assert quiet.drafts[0].story.extra.get("cap_fill") is True
+    held = {s.id: r for s, r in quiet.skipped}
+    assert held.get({"arl": "fw", "fw": "arl"}[quiet.drafts[0].story.id]) == "daily cap for crime reached"   # one a run
+    assert "dal" not in {d.story.id for d in quiet.drafts}                                                  # local news only
+
+    spent = run(180, fills_today=2)                    # two fills already today
+    assert not spent.drafts
+
+    # the state counts a fill, and a newsletter never fills a gap
+    state = State(settings.state_path)
+    state.data = {"posted": {"a": {"at": f"{day}T12:00:00-06:00", "fill": "cap"}, "b": {"at": f"{day}T13:00:00-06:00"}}}
+    assert state.cap_fills_on(day) == 1
+    letter = Story(id="n", source="Arlington Police Department", source_kind="rss", url="https://www.arlingtontx.gov/x",
+                   title="Arlington Police Department's 'On Call' Newsletter for December 2026", summary="", published=now)
+    assert not pipeline.cap_fill_story(letter)
+    assert pipeline.cap_fill_story(stories()[0]) and not pipeline.cap_fill_story(stories()[2])
