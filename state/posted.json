@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 3
+    "2026-12-06": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -192,7 +192,8 @@
     },
     "2026-12-06": {
       "crime": 1,
-      "sports": 2
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -291,6 +292,7 @@
       "video": 2
     },
     "2026-12-06": {
+      "nws_forecast": 1,
       "rss": 3
     }
   },
@@ -384,7 +386,7 @@
     },
     "2026-12-06": {
       "dfw": 1,
-      "local": 1,
+      "local": 2,
       "texas": 1
     }
   },
@@ -591,7 +593,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T07:23:00-06:00",
+  "last_post_at": "2026-12-06T07:48:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4434,6 +4436,19 @@
       "title": "Fort Worth forecast for Saturday, December 5",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-06": {
+      "at": "2026-12-06T07:48:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "456375747",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=799979928392319856",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Sunday, December 6",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -5307,6 +5322,11 @@
       "reason": "Fort Worth Weekly's 'Film Shorts // November 25 – December 1, 2026': a weekly listings column of movie capsules, drafted with the Stockyards",
       "title": "Film Shorts // November 25 – December 1, 2026"
     },
+    "92ea1d25fbfe9983": {
+      "at": "2026-12-06T13:14:33.667411+00:00",
+      "reason": "a YouTube link that is not clearly Fort Worth news: CBS Texas's politics-show segment of North Texas elected leaders on what comes after the",
+      "title": "North Texas elected leaders moving on and looking ahead"
+    },
     "93024a505f0c48f5": {
       "at": "2026-12-05T00:46:52.657709+00:00",
       "reason": "the Fort Worth Business Press printed Ty Stimpson's own first-person campaign statement verbatim: a candidate's rhetoric, not our news (a re"
@@ -5947,6 +5967,11 @@
       "reason": "The Hollywood Reporter's 'Dune' cast on the Avengers weekend (a national movie story) read as Dallas Stars sports, with an Arizona State pra",
       "title": "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’ for “Dunesday” Weekend"
     },
+    "f343b5112c07c8ae": {
+      "at": "2026-12-06T13:14:33.667441+00:00",
+      "reason": "same incident already posted at 6:33 am (2 teens arrested, victims injured after Arlington attempted robbery and shooting): WFAA's write-up ",
+      "title": "Teens charged in Arlington parking lot robbery, police say"
+    },
     "f53af5dd5b9ebb9e": {
       "at": "2026-12-01T18:44:34.009796+00:00",
       "reason": "not Fort Worth or regional news: a Hays County (Wimberley) wastewater dispute from an Austin station, with a historic house in Wimberley as ",
@@ -6010,7 +6035,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 302,
+  "total_posts": 303,
   "tried": {
     "00e9d5c2c773cafd": {
       "at": "2026-12-05T17:43:02.587551+00:00",
@@ -6021,11 +6046,6 @@
       "at": "2026-12-06T02:48:58.944899+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "FWACC’s longest-stay dogs are finding their happily ever after"
-    },
-    "066532c05f05824e": {
-      "at": "2026-12-05T12:52:13.507475+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Secretary of State blocks Democratic state rep-elect from taking office"
     },
     "1169c1a6d2d700bd": {
       "at": "2026-12-06T12:23:38.778171+00:00",
@@ -6071,11 +6091,6 @@
       "at": "2026-12-05T13:44:03.731033+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Preview: vs. No. 5 Texas"
-    },
-    "870ded31b559e0ac": {
-      "at": "2026-12-05T12:52:13.507462+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "East Fort Worth open space could become a housing development. Residents are pushing back"
     },
     "8da531474a6e992c": {
       "at": "2026-12-06T12:48:22.759309+00:00",
@@ -6190,7 +6205,8 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-umbrella-california-st-rain-unsplash-jpg",
     "lib-supercell-with-bell-bottom-updraft-jpg",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
