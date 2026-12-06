@@ -419,6 +419,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
+    "1f77cd0fe916f10f": {
+      "at": "2026-12-06T17:49:01.516180+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
+    },
     "2f12e0d3c0ce3e3f": {
       "at": "2026-12-05T16:22:29.737135+00:00",
       "reason": "daily cap for sports reached",
@@ -519,6 +524,11 @@
       "reason": "daily cap for crime reached",
       "title": "Homicide on 4200 block of Bridgestone Dr."
     },
+    "e1318615883a228f": {
+      "at": "2026-12-06T17:49:01.516178+00:00",
+      "reason": "daily cap for community reached",
+      "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
+    },
     "ec1090c051b6d943": {
       "at": "2026-12-04T19:55:23.269672+00:00",
       "reason": "daily cap for crime reached",
@@ -533,6 +543,11 @@
       "at": "2026-12-05T02:49:27.530672+00:00",
       "reason": "daily cap for politics reached",
       "title": "Texas Secretary of State disqualifies Tarrant County House winner who halted bid over felonies"
+    },
+    "f15d333ecbec0676": {
+      "at": "2026-12-06T17:49:01.516182+00:00",
+      "reason": "daily cap for community reached",
+      "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f343b5112c07c8ae": {
       "at": "2026-12-05T21:14:49.340920+00:00",
@@ -4598,6 +4613,11 @@
       "at": "2026-11-22T19:19:33.795690+00:00",
       "reason": "KVUE's 1963 JFK archive replay to watch on its site, not today's news (archive rule added)"
     },
+    "143060e44e837281": {
+      "at": "2026-12-06T17:49:01.515168+00:00",
+      "reason": "the CFP field was out by 11:30 (CBS Sports' bracket story in the same feeds), so 'keep CFP hopes alive' was already answered for 12:31; the ",
+      "title": "McCown, UTSA beat North Texas 38-37 to win American Conference championship, keep CFP hopes alive"
+    },
     "1610a1b47cd5c2da": {
       "at": "2026-12-04T19:17:19.768204+00:00",
       "reason": "CultureMap movie review (November 1963, a JFK film with John Travolta) in the critic's voice, a column, not news; it was filed as sports for",
@@ -5383,6 +5403,11 @@
       "reason": "FC Dallas highlights from a playoff win in Portland as a link post: regional, not clearly Fort Worth news (now title_must_name_tarrant on th",
       "title": "FC Dallas at Portland Timbers Highlights | November 28, 2026"
     },
+    "96223eaff58a9cab": {
+      "at": "2026-12-06T17:49:01.515147+00:00",
+      "reason": "the photo was Even Sapir, a village outside Jerusalem, searched for the word 'Even' after the question mark; the story is a 52 Faces of Comm",
+      "title": "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends don’t know"
+    },
     "96b1b1546b7d83d3": {
       "at": "2026-11-24T12:45:17.421653+00:00",
       "reason": "CBS Texas freeze conditions: held by the pipeline (the frost photo did not show the story) and a repeat of the 6:47 freeze warning post"
@@ -6085,11 +6110,6 @@
   },
   "total_posts": 308,
   "tried": {
-    "00e9d5c2c773cafd": {
-      "at": "2026-12-05T17:43:02.587551+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Denis Villeneuve Says He ‘Considered’ Moving the ‘Dune 3’ Release Date to Avoid Premiering on the Same Day as ‘Avengers: Doomsday’"
-    },
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6120,15 +6140,15 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
+    "487ce49430e17136": {
+      "at": "2026-12-06T17:49:01.516954+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Sunrise On The Reaping’ Sings Past Half Billion At Global Box Office; ‘Focker In-Law’ Nears $100M WW"
+    },
     "4eda42e6cb40348d": {
       "at": "2026-12-06T12:48:22.759314+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Army veteran receives keys to new mortgage-free home in Weatherford"
-    },
-    "5488c49985acdd6c": {
-      "at": "2026-12-05T17:19:54.608343+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Fort Worth pastor Milton Pace leaves a legacy of faith, music and service"
     },
     "5657960c99fed2ec": {
       "at": "2026-12-06T14:18:14.825776+00:00",
@@ -6155,6 +6175,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fortnite Breaks World Record After More Than 19 Million Players Tune in to Drake's Out of Time Concert"
     },
+    "950deccdc69a0871": {
+      "at": "2026-12-06T17:49:01.516942+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "College Football Playoff bracket: Georgia, Utah, Notre Dame, Wake Forest earn byes with BYU home over Indiana"
+    },
     "9e27940f82b8a490": {
       "at": "2026-12-06T04:13:06.253723+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6170,10 +6195,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
-    "c5c8f5f88180dbe8": {
-      "at": "2026-12-05T17:19:54.608339+00:00",
+    "c5f2fbffa75757f4": {
+      "at": "2026-12-06T17:49:01.516951+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
+      "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
     "ca7305b8464feffd": {
       "at": "2026-12-05T20:46:50.089845+00:00",
