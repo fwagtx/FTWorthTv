@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-101253/01-tesla-spacex-call-off-merger-plans-after-failing/post.jpg",
+    "credit": "Photo: NOAA / NODD via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SpaceX_Starbase_Launch_Site_Early_2026.jpg",
+    "photo_id": "commons-186574482",
+    "subject": "entity:spacex"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-101253/01-tesla-spacex-call-off-merger-plans-after-failing/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Tesla, SpaceX call off merger plans after failing to reach deal",
+    "caption": "Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal terms, including a valuation, according to a securities filing Monday.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/national-news/tesla-spacex-call-off-merger-plans-after-failing-to-reach-deal/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "08ed8ec803cc8ebf",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Tesla, SpaceX call off merger plans after failing to reach deal",
+    "summary": "Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal terms, including a valuation, according to a securities filing Monday.",
+    "url": "https://www.kxan.com/news/national-news/tesla-spacex-call-off-merger-plans-after-failing-to-reach-deal/",
+    "published": "2026-12-07T16:06:50+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/696ac696182088.59400215-e1794671426619.jpeg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3892
+  }
+}
