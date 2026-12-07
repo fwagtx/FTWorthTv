@@ -426,7 +426,7 @@ def charge_phrase(charge: str) -> str:
     return f"for {c}" if c else "on a warrant"
 
 
-BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "read more", "learn more", "stay informed", "follow us", "check back",
+BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "read more", "stay informed", "follow us", "check back",
                "enjoy reading the news again", "welcome to the", "pick something out of this list", "this article", "photo by", "courtesy of",
                "biweekly", "weekly column", "in this week", "scroll down", "latest updates from the", "weather impact team",
                "editor's note", "read on for", "hottest headlines", "top stories", "weekly series", "is sponsored by",
@@ -448,7 +448,17 @@ def is_boilerplate(text: str) -> bool:
     Report's "Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County." went
     into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
-    return any(w in low for w in BOILERPLATE)
+    return any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low))
+
+
+# Dec 6, render 603: WFAA's "Conference officials are working with both universities and local authorities to learn more." was
+# cut from the UNT-UTSA postgame incident caption as a call to action, leaving one sentence. "Learn more" is the outlet's only
+# when it speaks to the reader ("Learn more about ... in this sponsored article", "To learn more, visit", "learn more at");
+# investigators and officials who work "to learn more" or release details "as they learn more" are the story
+_LEARN_MORE_CTA_RE = re.compile(
+    r"^\W*(?:to |you can |want to )?learn more\b|"
+    r"\blearn more\s*(?::|at\b|here\b|online\b|by (?:visiting|clicking|calling|going)\b|on (?:our|the|their|its) (?:web)?(?:site|page)\b|via\b)|"
+    r"\b(?:click|tap|visit|go to|head to|check out|you can|want to|would like to|wish to)\b[^.]{0,60}?\blearn more\b", re.I)
 
 
 # Dec 2, render 468: WFAA's YouTube "Wienerschnitzel plans new Fort Worth location" came with the description ", adding to its

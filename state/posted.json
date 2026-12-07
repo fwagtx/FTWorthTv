@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 14
+    "2026-12-06": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -196,7 +196,7 @@
       "culture": 1,
       "food": 1,
       "politics": 1,
-      "sports": 4,
+      "sports": 5,
       "traffic": 1,
       "weather": 1
     }
@@ -298,7 +298,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -391,7 +391,7 @@
       "texas": 4
     },
     "2026-12-06": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 10,
       "texas": 2
     }
@@ -509,7 +509,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T17:26:00-06:00",
+  "last_post_at": "2026-12-06T19:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3282,6 +3282,19 @@
       "source": "CultureMap Fort Worth",
       "title": "U2 will bring 'Greatest Show' to Arlington on 2027 world tour",
       "url": "https://fortworth.culturemap.com/news/entertainment/u2-2027-world-tour-arlington/"
+    },
+    "bcd9a16f160cd1bd": {
+      "at": "2026-12-06T19:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457054282",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6493061118295323305",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "American Conference looking into incident following UNT-UTSA football championship game",
+      "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/american-conference-incident-unt-utsa-football-championship-game/287-bc26d49c-e7af-4099-abfe-cd95fdadfc9e"
     },
     "bcdc590a3bc37079": {
       "at": "2026-11-25T06:20:00-06:00",
@@ -6151,7 +6164,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 313,
+  "total_posts": 314,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6249,7 +6262,7 @@
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5f2fbffa75757f4": {
-      "at": "2026-12-06T22:45:20.274338+00:00",
+      "at": "2026-12-07T01:15:47.698735+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
@@ -6274,7 +6287,7 @@
       "title": "College Football Playoff snubs and surprises: Indiana disrespected, Notre Dame rewarded"
     },
     "f978100a95e058ee": {
-      "at": "2026-12-06T22:45:20.274316+00:00",
+      "at": "2026-12-07T01:15:47.698725+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
     }

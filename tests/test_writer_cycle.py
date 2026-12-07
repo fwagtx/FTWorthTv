@@ -4857,3 +4857,28 @@ def test_render_601_rules(settings, now):
     assert city_view_misfit("Arlington council approves budget", "politics")
     assert not city_view_misfit("Fort Worth council approves downtown plan", "politics", ("downtown",))
     assert city_view_misfit("Keller teachers rally for raises", "community")
+
+
+def test_render_603_rules(settings, now):
+    """Dec 6, render 603: WFAA's "American Conference looking into incident following UNT-UTSA football championship game"
+    lost its second sentence, "Conference officials are working with both universities and local authorities to learn more.",
+    to the boilerplate list's "learn more": the words are a call to action only when they speak to the reader."""
+    from ftworthtv.writer import is_boilerplate, write_copy
+    for news in ("Conference officials are working with both universities and local authorities to learn more.",
+                 "Investigators expect to release additional details as they learn more.",
+                 "The investigation is ongoing and more information will be released as police learn more.",
+                 "Police are still trying to learn more about what led to the shooting."):
+        assert not is_boilerplate(news), news
+    for cta in ("Learn more about the Kimbell Art Museum's holiday gift options in this sponsored article by Kimbell Art Museum.",
+                "To learn more, visit fortworthtexas.gov.", "Residents can learn more at fortworthtexas.gov.",
+                "Click the link to learn more.", "You can learn more about the program on the city's website.",
+                "Learn more: fortworthtexas.gov/holiday", "Want to learn more? Visit the zoo's website."):
+        assert is_boilerplate(cta), cta
+    lead = ("Video of the postgame incident has circulated widely on social media. Conference officials are working with both "
+            "universities and local authorities to learn more.")
+    story = Story(id="wfaa", source="WFAA Sports", source_kind="rss",
+                  title="American Conference looking into incident following UNT-UTSA football championship game", summary=lead,
+                  url="https://www.wfaa.com/article/sports/ncaa/ncaaf/american-conference-incident-unt-utsa-football-championship-game/287-bc26d49c",
+                  published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "dfw"})
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert "local authorities to learn more" in copy.caption, copy.caption
