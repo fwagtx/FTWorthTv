@@ -517,6 +517,52 @@ _CLIP_LEAD_RE = re.compile(r"\s*(?:watch|check out|see|listen to|take a look at)
 # (Nov 22, Fort Worth Report's water story): a demonstrative opener needs the sentence right before it
 _DEMONSTRATIVE_RE = re.compile(r"^(?:That|This|These|Those|Such)\s+(?:is|are|was|were|involves?|included?|includes|means?|meant|"
                                r"comes?|came|would|will|could|can|has|have|had|led|leads?|follows?|marks?|marked|makes?|made)\b")
+# Dec 6, render 609: CBS News Texas's "Pedestrian killed in street racing incident, Fort Worth police say" kept "He is not
+# yet in custody." after "Officials said the suspect driver, 19-year-old Riley Balli, left the scene." went as a repeat of the
+# dek, and the caption read "... a vehicle involved in a street race hit a male pedestrian. He is not yet in custody.": a
+# sentence that opens on a pronoun goes when a sentence we dropped since the last one we kept brings in someone the caption
+# does not name (a role, "19-year-old Riley Balli", or a subject by name): the pronoun may be theirs. One whose dropped
+# sentences name no one new ("Between challenging classes ... is something of an art form.") or the same person ("Parker,
+# 43, has served as mayor ...") still points at the person the caption names, and stays
+_PRONOUN_OPENER_RE = re.compile(r"^(?:He|She|His|Her|Him|They|Their|Them)\b")
+_ROLE_NOUN_RE = re.compile(r"\b(suspects?|drivers?|shooters?|gunm[ae]n|victims?|officers?|deput(?:y|ies)|troopers?|detectives?|"
+                           r"m[ae]n|wom[ae]n|boys?|girls?|teens?|teenagers?|child(?:ren)?|toddlers?|infants?|pedestrians?|"
+                           r"passengers?|motorists?|cyclists?|witness(?:es)?|attorneys?|lawyers?|judges?|prosecutors?|"
+                           r"defendants?|inmates?)\b", re.I)
+_AGE_NAME_RE = re.compile(r"\b\d{1,3}-year-old\s+(?:[a-z]+\s+){0,2}?([A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+)*)")
+_LEAD_NAME_RE = re.compile(r"^([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]+){0,2})(?=[\s,])")
+_NOT_A_NAME = frozenset("""The A An But And Or So Yet Still However In On At After Before During When While Between Since Until For
+    From With Without As If Though Although Because According This That These Those It Its There Here He She They His Her Their
+    We Our I My You Your Some Many Most Several Both Each Every All No One Two Three Last Next Earlier Later Then Now Today
+    Tonight Yesterday Monday Tuesday Wednesday Thursday Friday Saturday Sunday Just Also About More Other Another Officials
+    Police Authorities Investigators""".split())
+
+
+def _role_set(text: str) -> set[str]:
+    irregular = {"men": "man", "women": "woman", "gunmen": "gunman", "children": "child", "deputies": "deputy",
+                 "witnesses": "witness"}
+    out = set()
+    for m in _ROLE_NOUN_RE.finditer(text):
+        w = m.group(1).lower()
+        out.add(irregular.get(w, w[:-1] if w.endswith("s") and not w.endswith("ss") else w))
+    return out
+
+
+def _brings_in_someone(dropped: list[str], kept: list[str]) -> bool:
+    """a sentence we dropped names someone the kept ones do not (render 609's "the suspect driver, 19-year-old Riley Balli")"""
+    have = " ".join(kept)
+
+    def known(word: str) -> bool:
+        return re.search(rf"\b{re.escape(word)}\b", have, re.I) is not None
+    if _role_set(" ".join(dropped)) - _role_set(have):
+        return True
+    for s in dropped:
+        if any(not known(m.group(1).split()[-1]) for m in _AGE_NAME_RE.finditer(s)):
+            return True
+        lead = _LEAD_NAME_RE.match(s)
+        if lead and lead.group(1).split()[0] not in _NOT_A_NAME and not known(lead.group(1).split()[-1]):
+            return True
+    return False
 # "The Frogs' five losses before that ...": a sentence that points back at one we did not keep cannot open the caption
 _DANGLING_RE = re.compile(r"\b(?:before that|after that|since then|at that point|that loss|that win|that game|that decision)\b", re.I)
 # Dec 4, render 513: WFAA's dek "Alongside federal drug distribution counts, one suspect faces an additional illegal firearm
@@ -1037,6 +1083,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
+        if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], out):
+            continue                                          # "He is not yet in custody." with the suspect's sentence gone (render 609)
         if _QUESTION_REF_RE.search(part):
             if not prev_q or len(out) + 2 > max_n:
                 continue                                      # "that question" with no question before it reads as a cut

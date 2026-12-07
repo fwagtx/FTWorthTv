@@ -4882,3 +4882,51 @@ def test_render_603_rules(settings, now):
                   published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "dfw"})
     copy, _ = write_copy(story, settings, now, force_template=True)
     assert "local authorities to learn more" in copy.caption, copy.caption
+
+
+def test_render_609_rules(settings, now):
+    """Dec 6, render 609: CBS News Texas's "Pedestrian killed in street racing incident, Fort Worth police say" lost
+    "Officials said the suspect driver, 19-year-old Riley Balli, left the scene." as a repeat of its dek and kept the next
+    sentence, "He is not yet in custody.", right after "... a vehicle involved in a street race hit a male pedestrian.": the
+    caption said the pedestrian was not in custody. A sentence that opens on a pronoun for someone named in the sentence
+    before it goes when that sentence did not stay."""
+    from ftworthtv.writer import _sentences, write_copy
+    summary = ("Officials said the driver left the scene. Police said a pedestrian died after a street racing incident late "
+               "Saturday night. Just before 1:30 a.m. Sunday, Fort Worth police were called to the 4700 block of Liberty Way for "
+               "a major accident. According to the initial investigation, a vehicle involved in a street race hit a male "
+               "pedestrian. Officials said the suspect driver, 19-year-old Riley Balli, left the scene. He is not yet in custody. "
+               "The pedestrian was pronounced dead at the scene. He has not been identified yet. The Traffic Investigation Unit "
+               "is investigating.")
+    title = "Pedestrian killed in street racing incident, Fort Worth police say"
+    picked = _sentences(summary, title=title)
+    assert "He is not yet in custody." not in picked, picked
+    assert "The pedestrian was pronounced dead at the scene." in picked, picked
+    # a pronoun whose person stays in the sentence before it is kept
+    kept = _sentences("Fort Worth Mayor Mattie Parker said Thursday she will not seek reelection next year. She plans to stay "
+                      "on the job through the end of her term in June.", title="Mattie Parker won't seek reelection")
+    assert any(s.startswith("She plans") for s in kept), kept
+    # ... and so is one whose dropped sentence names the same person: "Parker, 43, ..." went as a repeat of the dek
+    parker = _sentences("After taking office in 2021, Parker led Fort Worth during its rise to 10th largest U.S. city. Fort Worth "
+                        "Mayor Mattie Parker won’t seek reelection next year, she announced Thursday morning. Parker, 43, has "
+                        "served as mayor since June of 2021, leading Fort Worth during its rise from 12th to 10th largest city in "
+                        "the country. She headed the city council through massive economic growth and development.",
+                        title="Fort Worth Mayor Mattie Parker won’t seek reelection in 2027")
+    assert "She headed the city council through massive economic growth and development." in parker, parker
+    from ftworthtv.writer import _brings_in_someone
+    lede = ["Officials said the driver left the scene.",
+            "According to the initial investigation, a vehicle involved in a street race hit a male pedestrian."]
+    assert _brings_in_someone(["Officials said the suspect driver, 19-year-old Riley Balli, left the scene."], lede)
+    assert _brings_in_someone(["Officials identified him as 19-year-old Riley Balli."], ["A pedestrian died after a street race."])
+    assert _brings_in_someone(["Smith's attorney, Jane Doe, said the charges are false."], ["John Smith was arrested Friday."])
+    assert _brings_in_someone(["Coach Sonny Dykes said the team will recover."], ["TCU lost to Baylor on Saturday."])
+    assert not _brings_in_someone(["Parker, 43, has served as mayor since June of 2021."],
+                                  ["Fort Worth Mayor Mattie Parker won’t seek reelection next year, she announced Thursday."])
+    assert not _brings_in_someone(["Between challenging classes, all-star cheerleading and a nonprofit she founded, finding extra "
+                                   "hours in the day is something of an art form."],
+                                  ["Averly Rose Johnson, a student at FWISD's Paschal High School, was named to the 18 Under 18 list."])
+    story = Story(id="cbs-racing", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbsnews.com/texas/news/pedestrian-killed-street-racing-fort-worth-police-12062026/",
+                  published=now - timedelta(hours=1), category_hint="crime", extra={"scope": "local"})
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert "not yet in custody" not in copy.caption, copy.caption
+    assert "hit a male pedestrian" in copy.caption, copy.caption
