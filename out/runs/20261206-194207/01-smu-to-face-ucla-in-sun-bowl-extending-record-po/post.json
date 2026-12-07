@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-194207/01-smu-to-face-ucla-in-sun-bowl-extending-record-po/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-194207/01-smu-to-face-ucla-in-sun-bowl-extending-record-po/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "SMU to face UCLA in Sun Bowl, extending record postseason streak",
+    "caption": "The Mustangs will face the Bruins on New Year's Eve in El Paso, marking SMU's eighth consecutive postseason appearance, a program record. SMU's football team is headed to El Paso for the postseason after accepting an invitation Sunday to play in the 93rd annual Old El Paso Sun Bowl.\n\nThe Mustangs will face No. 15 UCLA on Thursday, Dec. 31, at Sun Bowl Stadium. Kickoff is scheduled for 1 p.m. Central time.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/smu/smu-face-ucla-sun-bowl-extending-record-postseason-streak/287-bc135f58-727a-42ae-872c-7589b4234d66\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a65a506b6fda9217",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "SMU to face UCLA in Sun Bowl, extending record postseason streak",
+    "summary": "The Mustangs will face the Bruins on New Year's Eve in El Paso, marking SMU's eighth consecutive postseason appearance, a program record. DALLAS — SMU's football team is headed to El Paso for the postseason after accepting an invitation Sunday to play in the 93rd annual Old El Paso Sun Bowl. The Mustangs will face No. 15 UCLA on Thursday, Dec. 31, at Sun Bowl Stadium. Kickoff is scheduled for 1 p.m. Central time. The matchup will be the first between the two programs since 1994. The selection also marks SMU's eighth consecutive postseason appearance, the longest streak in program history, according to the university. Under head coach Rhett Lashlee, the Mustangs finished the 2026 regular season with a 7-5 overall record, including a 5-4 mark in Atlantic Coast Conference play. SMU opened the season with a 27-24 road victory over Florida State and won six of its first seven games…",
+    "url": "https://www.wfaa.com/article/sports/ncaa/smu/smu-face-ucla-sun-bowl-extending-record-postseason-streak/287-bc135f58-727a-42ae-872c-7589b4234d66",
+    "published": "2026-12-07T01:38:37+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/a845bec5-8520-4288-91f2-29aac6444156/20261025T024324/a845bec5-8520-4288-91f2-29aac6444156_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.2202
+  }
+}
