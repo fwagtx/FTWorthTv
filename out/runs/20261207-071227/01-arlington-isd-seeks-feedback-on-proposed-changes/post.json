@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=riGv6rqIh-o",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington ISD seeks feedback on proposed changes to its class size",
+    "caption": "WATCH: Arlington ISD seeks feedback on proposed changes to its class size\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=riGv6rqIh-o\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "f90144fb5639066d",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Arlington ISD seeks feedback on proposed changes to its class size",
+    "summary": "as it tries to bridge a multi-million funding gap.",
+    "url": "https://www.youtube.com/watch?v=riGv6rqIh-o",
+    "published": "2026-12-07T12:28:58+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/riGv6rqIh-o/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "riGv6rqIh-o",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 10,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.688
+  }
+}
