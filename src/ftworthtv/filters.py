@@ -2806,6 +2806,53 @@ def same_school_move(title: str, summary: str, posted_title: str) -> bool:
                for c in _INCIDENT_CITIES)
 
 
+# Dec 7, render 613: WFAA's video "Arlington ISD seeks feedback on proposed changes to its class size" was drafted half an hour
+# after FOX 4's "Arlington ISD to review District of Innovation Plan ahead of board vote" (lead: "a plan that could bring major
+# changes to class sizes, parent complaint deadlines, school calendars and hiring") was scheduled: one district's plan under
+# review is one story, whichever of its changes a headline leads with. A District of Innovation plan is the list of state rules
+# a district exempts itself from (class sizes, the calendar, teacher certification and hiring, attendance for credit), so a
+# headline about one of those changes is about that plan
+_DISTRICT_NAME_RE = re.compile(r"\b([A-Z][\w'’.]*(?:[ -][A-Z][\w'’.]*){0,3})\s+(?:C?ISD|Independent School District|"
+                               r"[Ss]chool [Dd]istrict|[Pp]ublic [Ss]chools)\b")
+_PENDING_PLAN_RE = re.compile(r"\b(?:plans?|proposals?|propos(?:e|es|ed|ing)|(?:changes?|overhaul|revisions?) (?:to|in|for)|"
+                              r"consider(?:s|ing)?|review(?:s|ing)?|weigh(?:s|ing)?|feedback|input|surveys?|public hearings?|"
+                              r"town halls?|ahead of (?:a |the |its )?(?:board )?vote|(?:to|will) vote|votes? on)\b", re.I)
+_PLAN_TOPICS = (("district of innovation", r"district of innovation"), ("class size", r"class[- ]sizes?|class[- ]size ratios?"),
+                ("calendar", r"(?:school )?calendars?|(?:first|start) (?:day|date)s? of school|school start dates?"),
+                ("certification", r"teacher certification|certif\w+ requirements?|uncertified teachers?"),
+                ("hiring", r"hiring|probationary contracts?"), ("attendance", r"attendance (?:rules?|requirements?|for credit)"),
+                ("complaints", r"(?:parent )?complaint (?:deadlines?|process)|grievances?"),
+                ("closures", r"(?:school |campus )?closures?|consolidat\w+|clos(?:e|ing) (?:schools|campuses)"),
+                ("boundaries", r"(?:attendance )?boundar(?:y|ies)|rezoning"), ("bell schedule", r"bell schedules?|start times?"),
+                ("budget", r"budget(?: cuts?| deficit| shortfall)?|funding gap|deficit"), ("bond", r"bond (?:election|package|proposal)"),
+                ("tax rate", r"tax rate"), ("dress code", r"uniforms?|dress code"), ("phones", r"cell ?phones?|phone ban"),
+                ("four-day week", r"four-day (?:school )?weeks?"), ("grading", r"grading (?:polic\w+|scale)"))
+_DOI_EXEMPTIONS = {"class size", "calendar", "certification", "hiring", "attendance", "complaints"}
+
+
+def _plan_topics(text: str) -> set[str]:
+    found = {key for key, pattern in _PLAN_TOPICS if re.search(rf"\b(?:{pattern})\b", text or "", re.I)}
+    return found | _DOI_EXEMPTIONS if "district of innovation" in found else found
+
+
+def _districts(text: str) -> list[str]:
+    return [m.group(1).lower() for m in _DISTRICT_NAME_RE.finditer(text or "")]
+
+
+def same_district_plan(title: str, summary: str, posted_title: str) -> bool:
+    """A post in the last two days said a school district is weighing a plan; a story that says the same district is weighing a
+    plan on the same thing (a District of Innovation plan covers its exemptions) is the same news. Only the headlines name the
+    district: a lead's mention of another district is background."""
+    mine = f"{title or ''} {(summary or '')[:300]}"
+    if not (_PENDING_PLAN_RE.search(mine) and _PENDING_PLAN_RE.search(posted_title or "")):
+        return False
+    # a headline in title case can run words into the name ("Parents Push Back As Arlington ISD ..."): one name ending the other
+    if not any(a == b or a.endswith(" " + b) or b.endswith(" " + a)
+               for a in _districts(title) for b in _districts(posted_title)):
+        return False
+    return bool(_plan_topics(mine) & _plan_topics(posted_title))
+
+
 # Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school" came
 # thirteen hours after FOX 4's "Man arrested after stealing Keller ISD middle school student's phone" went out (Fossil Hill
 # Middle School is a Keller ISD campus in north Fort Worth): one theft, the family's reaction is not news of its own

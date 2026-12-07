@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 4
+    "2026-12-07": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -204,6 +204,7 @@
     "2026-12-07": {
       "community": 1,
       "crime": 1,
+      "culture": 1,
       "sports": 1,
       "weather": 1
     }
@@ -309,7 +310,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 3,
+      "rss": 4,
       "video": 1
     }
   },
@@ -408,7 +409,7 @@
     },
     "2026-12-07": {
       "dfw": 1,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -524,7 +525,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T07:42:00-06:00",
+  "last_post_at": "2026-12-07T08:07:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3482,6 +3483,19 @@
       "title": "Freeze Warning: Montague; Cooke; Young; Jack; Wise; Denton; Stephens; Palo Pinto; Parker; Tarrant; Eastland; Erath; Hood; Somervell; Johnson",
       "url": "https://forecast.weather.gov/MapClick.php?zoneid=TXZ118"
     },
+    "c1d2b5133da2d8d9": {
+      "at": "2026-12-07T08:07:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457726772",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3244458805988707765",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "How private investors are transforming Fort Worth’s Historic Southside",
+      "url": "https://fortworthreport.org/2026/12/07/how-private-investors-are-transforming-fort-worths-historic-southside/"
+    },
     "c2dc10ff632831c2": {
       "at": "2026-11-20T11:04:00-06:00",
       "category": "sports",
@@ -6225,6 +6239,11 @@
       "reason": "a check presentation video (Mansfield ISD donations to Toys for Tots, no description): a ceremony for the cameras, not clearly news; now a v",
       "title": "Mansfield ISD presents check donations to Toys for Tots"
     },
+    "f90144fb5639066d": {
+      "at": "2026-12-07T13:18:35.396297+00:00",
+      "reason": "same news already posted: Arlington ISD to review District of Innovation Plan ahead of board vote (the plan is the class-size change)",
+      "title": "Arlington ISD seeks feedback on proposed changes to its class size"
+    },
     "fa4a6d9632df3805": {
       "at": "2026-12-02T13:46:10.449023+00:00",
       "reason": "the Texas Tribune partner Austin Current's Austin ISD story: another city's school district, not Fort Worth or regional news; its caption ca",
@@ -6268,7 +6287,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 320,
+  "total_posts": 321,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T12:46:56.022985+00:00",
@@ -6286,7 +6305,7 @@
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-07T04:21:07.327415+00:00",
+      "at": "2026-12-07T13:18:35.398024+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -6300,15 +6319,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "‘Sunrise On The Reaping’ Sings Past Half Billion At Global Box Office; ‘Focker In-Law’ Nears $100M WW"
     },
-    "4eda42e6cb40348d": {
-      "at": "2026-12-06T12:48:22.759314+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Army veteran receives keys to new mortgage-free home in Weatherford"
-    },
     "5657960c99fed2ec": {
       "at": "2026-12-06T14:18:14.825776+00:00",
       "reason": "retry: the photo was Globe Life Field's visitors' locker room, not the ballpark or the food bank (the distribution is in the lots south of t",
       "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field"
+    },
+    "5bebd15b945ec9e0": {
+      "at": "2026-12-07T13:18:35.398018+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
     "81442e8d07b6fa06": {
       "at": "2026-12-07T04:21:07.327426+00:00",
@@ -6350,8 +6369,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
+    "d2893b1ffcd9e153": {
+      "at": "2026-12-07T13:18:35.398004+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
+    },
     "de325741947368c8": {
-      "at": "2026-12-07T03:13:04.657684+00:00",
+      "at": "2026-12-07T13:18:35.398022+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
@@ -6366,7 +6390,7 @@
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-07T04:21:07.327419+00:00",
+      "at": "2026-12-07T13:18:35.398026+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },

@@ -297,7 +297,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             from .filters import (explainer_of_posted, same_count_incident, same_fire, same_hit_and_run, same_incident,
                                   same_personnel_news, same_seat_news, same_verdict, same_vote_of_confidence, same_hire,
                                   same_signing, same_charged_person, same_school_move, same_theft, same_release,
-                                  same_reaction, same_reelection_news, same_store_news)
+                                  same_reaction, same_reelection_news, same_store_news, same_district_plan)
 
             def _same_news(x: str, y: str) -> bool:
                 return (same_personnel_news(x, story.summary or "", y) or same_seat_news(x, story.summary or "", y)
@@ -311,7 +311,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_release(x, story.summary or "", y)
                         or same_reaction(x, story.summary or "", y)
                         or same_reelection_news(x, story.summary or "", y)
-                        or same_store_news(x, story.summary or "", y))
+                        or same_store_news(x, story.summary or "", y)
+                        or same_district_plan(x, story.summary or "", y))
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
             # a hire reported as expected is the same news when it is made official days later: Nov 30, render 399, NBC 5's

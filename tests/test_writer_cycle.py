@@ -4976,3 +4976,55 @@ def test_render_612_rules():
                                 "New Avengers: Doomsday Teaser Shows Steve Rogers in Latveria")         # Nov 27's fighter, %-escaped
     assert other_person_photo("File:Evan%20Carter%2C%20Texas%20Rangers%209%2C%20Tampa%20Bay%20Rays%203.jpg",
                               "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins")
+
+
+def test_render_613_rules(settings, monkeypatch):
+    """Dec 7, render 613: WFAA's video "Arlington ISD seeks feedback on proposed changes to its class size" was drafted half an
+    hour before FOX 4's "Arlington ISD to review District of Innovation Plan ahead of board vote" (lead: "a plan that could bring
+    major changes to class sizes, parent complaint deadlines, school calendars and hiring") was due out: one district's plan
+    under review is one story, whichever of its changes a headline leads with."""
+    from ftworthtv.filters import same_district_plan
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    posted = "Arlington ISD to review District of Innovation Plan ahead of board vote"
+    wfaa = "Arlington ISD seeks feedback on proposed changes to its class size"
+    assert same_district_plan(wfaa, "as it tries to bridge a multi-million funding gap.", posted)
+    assert same_district_plan("Parents Push Back As Arlington ISD Weighs Class Size Plan", "", posted)    # title case runs into the name
+    assert same_district_plan("Arlington ISD board to vote on school calendar changes", "", posted)      # another exemption in the plan
+    assert not same_district_plan("Fort Worth ISD seeks feedback on proposed changes to its class size", "", posted)  # another district
+    assert not same_district_plan("Lake Worth ISD to review District of Innovation plan", "",
+                                  "Fort Worth ISD to review District of Innovation plan")               # a name inside another
+    assert not same_district_plan("Arlington ISD seeks input on proposed bell schedule changes", "", posted)  # not in the plan
+    assert not same_district_plan("Arlington ISD names new principal at Martin High School", "", posted)   # no plan under review
+    assert not same_district_plan("Fort Worth ISD board approves budget", "",
+                                  "Fort Worth ISD seeks input on budget cuts")                           # a decision, not a plan
+    # end to end: the video, drafted with FOX 4's post due out at 7:42, is skipped as that news
+    when = datetime(2026, 12, 7, 13, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    fox = Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=posted,
+                summary=("An Arlington ISD committee will meet tonight to review a plan that could bring major changes to class "
+                         "sizes, parent complaint deadlines, school calendars and hiring."),
+                url="https://www.fox4news.com/news/arlington-isd-review-district-innovation-plan-ahead-board-vote",
+                published=when - timedelta(hours=2), category_hint="community", extra={"scope": "local"})
+    state.record(PostDraft(story=fox, copy=PostCopy(category="community", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="457678739"), when + timedelta(minutes=30),
+                 when.astimezone(settings.tz).date().isoformat())
+    state.save()
+    video = Story(id="riGv6rqIh-o", source="WFAA", source_kind="video", title=wfaa,
+                  summary="as it tries to bridge a multi-million funding gap.", url="https://www.youtube.com/watch?v=riGv6rqIh-o",
+                  published=when - timedelta(minutes=43), category_hint="community", always_relevant=True,
+                  extra={"video_id": "riGv6rqIh-o", "channel": "WFAA", "scope": "local"})
+
+    def no_net(*a, **k):
+        raise OSError("network blocked in this test")
+    import socket
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setattr(socket, "create_connection", no_net)
+    settings.max_posts = 1
+    report = run(settings, now=when, stories=[video], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "riGv6rqIh-o" and r.startswith("same news already posted: Arlington ISD to review District")
+               for s, r in report.skipped), report.skipped
