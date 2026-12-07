@@ -18,7 +18,7 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 15
+    "2026-12-06": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -196,7 +196,7 @@
       "culture": 1,
       "food": 1,
       "politics": 1,
-      "sports": 5,
+      "sports": 6,
       "traffic": 1,
       "weather": 1
     }
@@ -298,7 +298,7 @@
     },
     "2026-12-06": {
       "nws_forecast": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -391,7 +391,7 @@
       "texas": 4
     },
     "2026-12-06": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 10,
       "texas": 2
     }
@@ -509,7 +509,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T19:26:00-06:00",
+  "last_post_at": "2026-12-06T19:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2987,6 +2987,19 @@
       "source": "CBS Sports",
       "title": "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate to replace Sonny Dykes",
       "url": "https://www.cbssports.com/college-football/news/tcu-hires-jason-eck-horned-frogs-coach/"
+    },
+    "a65a506b6fda9217": {
+      "at": "2026-12-06T19:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457072050",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4505159396556425484",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "SMU to face UCLA in Sun Bowl, extending record postseason streak",
+      "url": "https://www.wfaa.com/article/sports/ncaa/smu/smu-face-ucla-sun-bowl-extending-record-postseason-streak/287-bc135f58-727a-42ae-872c-7589b4234d66"
     },
     "a6ea3e7042a06af0": {
       "at": "2026-11-20T13:09:00-06:00",
@@ -6164,7 +6177,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 314,
+  "total_posts": 315,
   "tried": {
     "01e92e238b24f22b": {
       "at": "2026-12-06T02:48:58.944899+00:00",
@@ -6187,7 +6200,7 @@
       "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
-      "at": "2026-12-06T23:13:49.541431+00:00",
+      "at": "2026-12-07T01:43:15.951495+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
@@ -6217,7 +6230,7 @@
       "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
     },
     "81442e8d07b6fa06": {
-      "at": "2026-12-06T23:13:49.541447+00:00",
+      "at": "2026-12-07T01:43:15.951515+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Natural Christmas trees running out across North Texas farms"
     },
@@ -6272,12 +6285,12 @@
       "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
     "e1318615883a228f": {
-      "at": "2026-12-06T23:13:49.541442+00:00",
+      "at": "2026-12-07T01:43:15.951507+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-06T23:13:49.541445+00:00",
+      "at": "2026-12-07T01:43:15.951512+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
