@@ -485,6 +485,11 @@
       "reason": "daily cap for sports reached",
       "title": "St. Louis City beats Dallas 2-0 to advance to first Western Conference final"
     },
+    "culture-stockyards-christmas-2026-0": {
+      "at": "2026-12-07T15:15:05.123858+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "The Stockyards in December is a whole vibe"
+    },
     "d3263a6fbcfdf6b3": {
       "at": "2026-12-07T04:42:54.105765+00:00",
       "reason": "daily cap for sports reached",
@@ -5869,6 +5874,11 @@
       "reason": "an advice piece (experts' holiday-stress tips), not news, with the Fort Worth skyline standing in",
       "title": "Holiday stress adding up? North Texas experts share tips to protect your mental health"
     },
+    "b0c323c2a3e2fecd": {
+      "at": "2026-12-07T15:15:05.122919+00:00",
+      "reason": "a national college basketball ranking (Illinois, Houston, Vanderbilt) with no Fort Worth or regional team in it: not our news",
+      "title": "First college basketball NET rankings released by NCAA: Illinois debuts at No. 1 ahead of Houston, Vanderbilt"
+    },
     "b0d02a7515d38b45": {
       "at": "2026-11-23T14:22:51.705143+00:00",
       "reason": "ESPN's Houston Rockets feature with a Toyota Center stand-in and an 'Original uploader was' credit; rules added"
@@ -6380,14 +6390,9 @@
   "total_posts": 327,
   "tried": {
     "0953ae6a362541a0": {
-      "at": "2026-12-07T12:46:56.022985+00:00",
+      "at": "2026-12-07T15:15:05.124544+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
-    },
-    "12bcc3662159b818": {
-      "at": "2026-12-06T15:12:40.848760+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Judge finds Dallas County man actually innocent after new DNA testing"
     },
     "1f77cd0fe916f10f": {
       "at": "2026-12-07T13:18:35.398024+00:00",
@@ -6488,6 +6493,11 @@
       "at": "2026-12-07T03:42:59.471711+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
+    },
+    "ff76891dd2aec6f4": {
+      "at": "2026-12-07T15:15:05.124553+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas to host Boise State in first round of College Football Playoff on Dec. 19"
     }
   },
   "used_photos": [

@@ -598,6 +598,11 @@ _ARCHIVE_RE = re.compile(r"^(?:watch|replay|rewind)\b[^.]{0,160}?\b(?:as it happ
 
 _RANKINGS_RE = re.compile(r"\b(?:top 25|top-25|power rankings?|coaches poll|ap poll|cfp rankings?|playoff rankings?|"
                           r"college (?:football|basketball) rankings?|bracketology|"
+                          # Dec 7, render 617: CBS Sports' "First college basketball NET rankings released by NCAA: Illinois debuts
+                          # at No. 1 ahead of Houston, Vanderbilt" was drafted as Texas sports on "Houston"; the selection
+                          # committee's metrics and the computer ratings are national lists too
+                          r"college (?:football|basketball) (?:net|kenpom|bpi|fpi|sp\+|rpi) (?:rankings?|ratings?)|"
+                          r"net (?:rankings?|ratings?)|kenpom (?:rankings?|ratings?)|(?:bpi|fpi|sp\+|rpi) (?:rankings?|ratings?)|"
                           # Nov 26, render 274: CBS Sports' "Week 13 College Football Playoff impact games: USC-UCLA, Alabama-Auburn
                           # hold major implications", a national slate with a 2018 media-day photo
                           r"(?:playoff )?impact games|games to watch|must-watch games|games with (?:playoff |major |bowl )?implications)\b", re.I)

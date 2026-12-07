@@ -5140,3 +5140,28 @@ def test_render_616_rules(settings, now):
              "Harrison Ford is just one of the many MCU veterans who may or may not be in the film.",
              "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’")):
         assert unglue_dek(text, head) == text, text
+
+
+def test_render_617_rules(settings, now):
+    """Dec 7, render 617: CBS Sports' "First college basketball NET rankings released by NCAA: Illinois debuts at No. 1 ahead of
+    Houston, Vanderbilt" was drafted as Texas sports on "Houston": a national ranking with no local team in it."""
+    from ftworthtv.filters import rankings_list
+    from ftworthtv.pipeline import run
+    title = "First college basketball NET rankings released by NCAA: Illinois debuts at No. 1 ahead of Houston, Vanderbilt"
+    assert rankings_list(title)
+    assert rankings_list("KenPom ratings: Houston stays on top after beating Alabama")
+    assert rankings_list("SP+ rankings after Week 14: Texas and Ohio State lead the way")
+    assert not rankings_list("NET rankings: TCU climbs into the top 30 after its win over Michigan")   # our team's news
+    assert not rankings_list("Fort Worth net income rises as sales tax collections hold up")
+    summary = ("The Fighting Illini and Cougars are at the top of the NCAA's metric for evaluating teams for the NCAA Tournament. The "
+               "first official men's college basketball NET rankings debuted Monday with Illinois at No. 1 and Houston at No. 2. The "
+               "NET replaced the RPI as an official selection committee criterion before the start of the 2018-19 season.")
+    story = Story(id="net", source="CBS Sports", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbssports.com/college-basketball/news/net-ncaa-tournament-rankings-illinois-houston/",
+                  published=now - timedelta(hours=1), category_hint="sports",
+                  extra={"feed_title": "CBS Sports Headlines", "national": True})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "net" and r == "a national rankings list with no local team in it"
+               for s, r in report.dropped + report.skipped), report.dropped
