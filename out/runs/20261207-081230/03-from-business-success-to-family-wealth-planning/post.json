@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T15:02:30.223660+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-081230/03-from-business-success-to-family-wealth-planning/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-081230/03-from-business-success-to-family-wealth-planning/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "From Business Success to Family Wealth: Planning the Next Chapter for DFW Owners",
+    "caption": "A Q&A with Southlake Merrill Wealth Management Advisor Jeff Price on succession, liquidity and preparing for the next generation. An estimated $124 trillion is expected to pass between generations, and it’s more than a transfer of assets.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/banking/from-business-success-to-family-wealth-planning-the-next-chapter-for-dfw-owners/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Southlake, TX"
+  },
+  "story": {
+    "id": "5348975397383171",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "From Business Success to Family Wealth: Planning the Next Chapter for DFW Owners",
+    "summary": "A Q&A with Southlake Merrill Wealth Management Advisor Jeff Price on succession, liquidity and preparing for the next generation. Q: Why is the current wealth transfer described as historic, and what is the scope of it? An estimated $124 trillion is expected to pass between generations, and it’s more than a transfer of assets. This is a critical planning moment where families must account for longer life expectancies, modern business transitions, and changing generational values. For business owners and entrepreneurs with much of their wealth tied up in the business, how and when ownership of a family business, transitions to the next generation. Q: Why does this matter for DFW families and business owners? Dallas-Fort Worth is home to many entrepreneurs, family-owned businesses and multigenerational families. For many local owners, their business is both a source of income and a major…",
+    "url": "https://fortworthbusiness.com/banking/from-business-success-to-family-wealth-planning-the-next-chapter-for-dfw-owners/",
+    "published": "2026-12-07T12:34:31+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 1,
+    "score": 0.4658
+  }
+}
