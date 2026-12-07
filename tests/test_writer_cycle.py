@@ -5424,3 +5424,48 @@ def test_render_625_rules():
               "Police chief arrested on DWI charge in Parker County", "Former police chief named in lawsuit over 2024 shooting"):
         assert not chief_personnel(t), t
         assert cat(t) == "crime", t
+
+
+LIBRARY_PAGE = """<html><head>
+<meta property="og:title" content="Library seeks public input to help shape flagship library">
+<meta property="og:description" content="The space will allow construction of a modern, destination library, anticipated to encompass between 20,000 and 30,000 square feet, depending on how much additional private funding is raised.">
+</head><body><div class="article">
+<h1>Library seeks public input to help shape flagship library</h1>
+<p>Fort Worth residents are encouraged to share what they would like to see in a flagship public library.</p>
+<p>About 1.38 acres in the 900 block of Summit Avenue were purchased this past June. The space will allow construction of a modern, destination library, anticipated to encompass between 20,000 and 30,000 square feet, depending on how much additional private funding is raised.</p>
+<p>&#8220;This new flagship library will be designed to meet the needs of Fort Worth residents and be a point of pride for the community,&#8221; said Library Director Midori Clark. &#8220;I can&#8217;t wait to see what this collaborative process will create.&#8221;</p>
+<p>Three public input sessions are scheduled in December:</p>
+<ul><li>1-3 p.m. Saturday, Dec. 12, at the Southwest Regional Library, 4001 Library Lane.</li></ul>
+</div></body></html>"""
+
+
+def test_render_626_rules(settings, now, monkeypatch):
+    """Dec 7, render 626: the city's flagship library release came with its third sentence as the feed summary ("The space will
+    allow construction ..."), and the caption opened on a space it never named. A description from further down the page
+    gives way to the page's own lead."""
+    from ftworthtv.sources import article
+    url = "https://www.fortworthtexas.gov/news/2026/12/Library-seeks-public-input-to-help-shape-flagship-library"
+    third = ("The space will allow construction of a modern, destination library, anticipated to encompass between 20,000 and 30,000 "
+             "square feet, depending on how much additional private funding is raised.")
+    monkeypatch.setattr(article, "fetch_article", lambda u: article.parse_article(LIBRARY_PAGE, u))
+    story = Story(id="lib", source="City of Fort Worth", source_kind="rss", title="Library seeks public input to help shape flagship library",
+                  summary=third, url=url, official=True, category_hint="community", extra={"scope": "local"},
+                  published=now - timedelta(minutes=30))
+    article.enrich(story)
+    assert story.summary.startswith("Fort Worth residents are encouraged to share"), story.summary
+    copy = template_copy(story, settings, now)
+    assert copy.caption.startswith("Fort Worth residents are encouraged to share"), copy.caption
+    assert "900 block of Summit Avenue" in copy.caption
+    body = article.parse_article(LIBRARY_PAGE, url)["summary"]
+    assert article.later_excerpt(third, body)
+    assert not article.later_excerpt("Fort Worth residents are encouraged to share what they would like to see in a flagship public "
+                                     "library.", body)                         # the lead itself stays
+    dated = "FORT WORTH, Texas (Dec. 7, 2026) — Fort Worth residents are encouraged to share what they would like to see in a library."
+    assert not article.later_excerpt("Fort Worth residents are encouraged to share what they would like to see in a library.", dated)
+    lead = Story(id="lead", source="City of Fort Worth", source_kind="rss", title="Library seeks public input to help shape flagship library",
+                 summary="Fort Worth residents are encouraged to share what they would like to see in a flagship public library, the city "
+                         "said Monday, as it plans three public input sessions in December.",
+                 url=url, official=True, category_hint="community", extra={"scope": "local"}, published=now - timedelta(minutes=30))
+    before = lead.summary
+    article.enrich(lead)
+    assert lead.summary == before                                              # a summary the page does not hold further down stays

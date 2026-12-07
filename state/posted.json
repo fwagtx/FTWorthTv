@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 13
+    "2026-12-07": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -202,7 +202,7 @@
       "weather": 1
     },
     "2026-12-07": {
-      "community": 2,
+      "community": 3,
       "crime": 3,
       "culture": 2,
       "sports": 4,
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -410,7 +410,7 @@
     },
     "2026-12-07": {
       "dfw": 3,
-      "local": 9,
+      "local": 10,
       "national": 1
     }
   },
@@ -542,7 +542,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T12:53:00-06:00",
+  "last_post_at": "2026-12-07T14:03:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3100,6 +3100,19 @@
       "source": "Fort Worth Report",
       "title": "A fond farewell: East Fort Worth community print shop closes after 45 years",
       "url": "https://fortworthreport.org/2026/11/27/a-fond-farewell-east-fort-worth-community-print-shop-closes-after-50-years/"
+    },
+    "a27617efbf517518": {
+      "at": "2026-12-07T14:03:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458335603",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2042554650706359082",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Library seeks public input to help shape flagship library",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/Library-seeks-public-input-to-help-shape-flagship-library"
     },
     "a2a9d1282220d047": {
       "at": "2026-11-22T21:19:00-06:00",
@@ -6453,7 +6466,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 329,
+  "total_posts": 330,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T17:48:26.255351+00:00",
@@ -6470,6 +6483,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "2026 College Football Playoff bracket: Full schedule for 12-team field with dates, kickoff times, locations"
     },
+    "2aef6ab14f97a398": {
+      "at": "2026-12-07T19:53:59.161905+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Booming Texas ranks among 10 best states for jobs in 2026"
+    },
     "4641ad5d1c59370b": {
       "at": "2026-12-07T18:25:05.823200+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6480,10 +6498,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
+    "662fc90dc2fd2944": {
+      "at": "2026-12-07T19:53:59.161903+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Acme Brick Company Wins Four Awards in National Architecture Competition"
+    },
     "732d979970364ad8": {
-      "at": "2026-12-07T17:23:34.575647+00:00",
-      "reason": "retry: the downtown skyline stood in for a burn unit at Texas Health Harris Methodist Hospital Fort Worth; a hospital's unit now takes the h",
+      "at": "2026-12-07T19:53:59.161906+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "First-ever burn unit to open in Fort Worth this month, officials say"
+    },
+    "7a4e546bcd49ea2e": {
+      "at": "2026-12-07T19:53:59.161901+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
     "81442e8d07b6fa06": {
       "at": "2026-12-07T13:52:13.993719+00:00",
@@ -6541,7 +6569,7 @@
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
     "d35aad1066dd8a47": {
-      "at": "2026-12-07T17:23:34.577736+00:00",
+      "at": "2026-12-07T19:53:59.161892+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
     },
@@ -6570,11 +6598,6 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
-    "f4c379c45512ed31": {
-      "at": "2026-12-06T19:44:48.559763+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "College Football Playoff snubs and surprises: Indiana disrespected, Notre Dame rewarded"
-    },
     "f8e852630f966e16": {
       "at": "2026-12-07T18:47:09.738206+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6586,7 +6609,7 @@
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
     },
     "f9ce724840bea3b2": {
-      "at": "2026-12-07T17:23:34.577721+00:00",
+      "at": "2026-12-07T19:53:59.161898+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Chicago and Styx team up for 2027 tour coming to Fort Worth"
     },

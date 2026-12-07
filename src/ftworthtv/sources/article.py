@@ -158,6 +158,25 @@ def parse_article(html: str, base_url: str) -> dict:
     }
 
 
+# Dec 7, render 626: the City of Fort Worth's "Library seeks public input to help shape flagship library" came with the page's
+# description, the release's third sentence ("The space will allow construction of a modern, destination library ..."), and the
+# caption opened on a space it never named: the 1.38 acres on Summit Avenue and the residents asked for ideas were in the two
+# sentences before it. A release's description is whichever sentence its editor picked; when it comes from further down the
+# page, the page's own lead goes first
+_WS_RE = re.compile(r"\s+")
+
+
+def later_excerpt(summary: str, article: str) -> bool:
+    """Is the feed's summary a passage from further down the article, with whole sentences of the article before it?"""
+    s = _WS_RE.sub(" ", strip_html(summary or "")).strip()
+    a = _WS_RE.sub(" ", strip_html(article or "")).strip()
+    if len(s) < 40 or not a:
+        return False
+    i = a.lower().find(s[:60].lower())
+    # a whole sentence ends before it ("... this past June. The space"); a dateline's "Dec. 7" ends none
+    return i > 0 and bool(re.search(r"[a-z0-9)][.!?][\"'”’)]?\s+[\"“‘(]?[A-Z]", a[:i] + s[:1]))
+
+
 def fetch_article(url: str) -> dict:
     resp = http.get(url, headers={"Accept": "text/html,application/xhtml+xml"})
     return parse_article(resp.text, str(resp.url))
@@ -179,7 +198,8 @@ def enrich(story: Story) -> Story:
         story.image_credit = f"Photo: {info['credit']}"
         if story.source.lower() not in info["credit"].lower():
             story.image_credit += f" / {story.source}"
-    if len(story.summary) < 120 and (info.get("summary") or info.get("description")):
+    if ((len(story.summary) < 120 or later_excerpt(story.summary, info.get("summary", "")))
+            and (info.get("summary") or info.get("description"))):
         story.summary = info.get("summary") or info["description"]
     if story.published is None and info.get("published"):
         story.published = info["published"]
