@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-221339/01-pedestrian-killed-in-street-racing-incident-fort/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-221339/01-pedestrian-killed-in-street-racing-incident-fort/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Pedestrian killed in street racing incident, Fort Worth police say",
+    "caption": "Police said a pedestrian died after a street racing incident late Saturday night. Just before 1:30 a.m. Sunday, Fort Worth police were called to the 4700 block of Liberty Way for a major accident.\n\nAccording to the initial investigation, a vehicle involved in a street race hit a male pedestrian. He is not yet in custody.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/pedestrian-killed-street-racing-fort-worth-police-12062026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "341018e3faa62617",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Pedestrian killed in street racing incident, Fort Worth police say",
+    "summary": "Officials said the driver left the scene. Police said a pedestrian died after a street racing incident late Saturday night. Just before 1:30 a.m. Sunday, Fort Worth police were called to the 4700 block of Liberty Way for a major accident. According to the initial investigation, a vehicle involved in a street race hit a male pedestrian. Officials said the suspect driver, 19-year-old Riley Balli, left the scene. He is not yet in custody. The pedestrian was pronounced dead at the scene. He has not been identified yet. The Traffic Investigation Unit is investigating.",
+    "url": "https://www.cbsnews.com/texas/news/pedestrian-killed-street-racing-fort-worth-police-12062026/",
+    "published": "2026-12-07T04:05:15+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/01/07/1f917399-b01c-4286-8421-275c6700a22d/thumbnail/1024x576/669b48548423caf98183cd025c66cab5/snapshot-2026-01-06t163205-171.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8609
+  }
+}
