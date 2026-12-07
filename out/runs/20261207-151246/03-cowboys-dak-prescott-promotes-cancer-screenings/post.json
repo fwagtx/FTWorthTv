@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T22:02:46.389043+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-151246/03-cowboys-dak-prescott-promotes-cancer-screenings/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-151246/03-cowboys-dak-prescott-promotes-cancer-screenings/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign",
+    "caption": "Dallas Cowboys quarterback Dak Prescott teams up with Baylor Scott & White for My Cause My Cleats.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/in-depth-insight/cowboys-dak-prescott-promotes-cancer-screenings-with-my-cause-my-cleats-campaign/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bdb679b2549fe3e4",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign",
+    "summary": "Dallas Cowboys quarterback Dak Prescott teams up with Baylor Scott & White for My Cause My Cleats.",
+    "url": "https://www.kxan.com/in-depth-insight/cowboys-dak-prescott-promotes-cancer-screenings-with-my-cause-my-cleats-campaign/",
+    "published": "2026-12-07T20:31:54+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2025/12/694dc40c165d62.32413879.jpeg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7279
+  }
+}

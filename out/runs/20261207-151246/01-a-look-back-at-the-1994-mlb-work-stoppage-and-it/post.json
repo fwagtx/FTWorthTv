@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-151246/01-a-look-back-at-the-1994-mlb-work-stoppage-and-it/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-151246/01-a-look-back-at-the-1994-mlb-work-stoppage-and-it/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "A look back at the 1994 MLB work stoppage and its impact on Arlington",
+    "caption": "Grunge music is still playing on the radio, “Forrest Gump” is a couple of months from being released in theaters, and O.J. Simpson will soon be the topic of national controversy. In Arlington, city leaders are celebrating their shiny new stadium in what is now the Entertainment District.\n\nThe Ballpark in Arlington opened to fanfare and the music of Van Cliburn in April of that year, and residents looked forward to the upcoming Texas Rangers baseball season.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/07/a-look-back-at-the-1994-mlb-work-stoppage-and-its-impact-on-arlington/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "cd7cb707d1df72da",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "A look back at the 1994 MLB work stoppage and its impact on Arlington",
+    "summary": "The players’ strike occurred on the heels of the opening of the Ballpark in Arlington — in a much different city than today’s. Flash back to spring 1994, if you will. Grunge music is still playing on the radio, “Forrest Gump” is a couple of months from being released in theaters, and O.J. Simpson will soon be the topic of national controversy. In Arlington, city leaders are celebrating their shiny new stadium in what is now the Entertainment District. The Ballpark in Arlington opened to fanfare and the music of Van Cliburn in April of that year, and residents looked forward to the upcoming Texas Rangers baseball season. Video footage from the KXAS-TV/NBC station in Fort Worth, about the opening of the Ballpark in Arlington in 1994. (NBC5/KXAS-TV | UNT Libraries Special Collections via Portal to Texas History) All the excitement dissipated a few months later when a players’ strike…",
+    "url": "https://fortworthreport.org/2026/12/07/a-look-back-at-the-1994-mlb-work-stoppage-and-its-impact-on-arlington/",
+    "published": "2026-12-07T21:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/11/10004770-300x203.jpg",
+    "image_credit": "Photo: Fort Worth Star-Telegram Collection / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Arlington Mayor Richard Greene, at the microphone, begins a campaign for sales tax to finance a new Texas Stadium for the Texas Rangers baseball team. Nolan Ryan is at the far right, Elzie Odom is helping hold the sign that reads “Home Run ",
+      "page_credit": "Fort Worth Star-Telegram Collection"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.3831
+  }
+}
