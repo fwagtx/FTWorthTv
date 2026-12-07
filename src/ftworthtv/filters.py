@@ -1552,6 +1552,19 @@ _STATEWIDE_SECTIONS = {"texas", "state", "statewide", "politics", "education", "
                        "studentnewsnow", "student-news-now"}   # and any "texas-..." series ("texas-missing": a Fort Worth cold case)
 
 
+# Dec 7, render 619: KXAN's "Tesla, SpaceX call off merger plans after failing to reach deal" (kxan.com/news/national-news/...)
+# passed as Texas news on "Tesla" and "SpaceX", two Texas-based companies on the Texas keyword list, and went to an aerial of the
+# Starbase launch site. A station's national section carries the wire's national stories: one whose headline names no Texas
+# place or team is not Texas news for the companies in it.
+_NATIONAL_SECTION_RE = re.compile(r"/(?:national-news|national-international|national|nation-world|nation-now|nation|us-news|us-world|"
+                                  r"world-news|world)/", re.I)
+
+
+def national_section_url(url: str) -> bool:
+    path = re.sub(r"^[a-z]+://[^/]+", "", (url or "").lower())
+    return bool(_NATIONAL_SECTION_RE.search(path))
+
+
 def other_metro_url(url: str) -> bool:
     """A station that files a story under its own city ("kxan.com/news/local/austin/...") calls it that city's local news:
     Nov 24, KXAN's "Save Muny deal sparks concerns about future of Austin research lab" (a golf course deal) passed as Texas
@@ -3694,9 +3707,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             import dataclasses as _dc
             scored = _dc.replace(story, title=without_other_rangers(unquote_titles(story.title)),   # a song called "Choosin' Texas"
                                  summary=without_other_rangers(story.summary or ""))                # is not Texas, nor Power Rangers
+            wire_national = not story.extra.get("national") and national_section_url(story.url)
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):
                 tier_keys = rel.get(f"{name}_keywords", []) or []
-                if story.extra.get("national") and not place_in_title:
+                if (story.extra.get("national") or wire_national) and not place_in_title:
                     continue
                 if tier_keys and relevance_score(scored, tier_keys) >= 2:
                     if name == "texas" and relevance_score(scored, [k for k in tier_keys if str(k).lower() not in _GENERIC_STATE_WORDS]) == 0:
@@ -3756,6 +3770,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if hit:
                     tier = ("national", 0.6)
                     story.extra["national_term"] = hit
+            if tier is None and wire_national:
+                dropped.append((story, "a station's national-news story with no Texas place in its headline"))   # render 619
+                continue
             if tier is None:
                 why = "national outlet, no watchlist or shared big-moment term" if story.extra.get("national") else f"not local enough (relevance {story.relevance} < {min_rel})"
                 dropped.append((story, why))

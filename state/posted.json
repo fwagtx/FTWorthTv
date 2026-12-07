@@ -460,6 +460,11 @@
       "reason": "daily cap for crime reached",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
+    "81fc5d274399dc2d": {
+      "at": "2026-12-07T16:15:38.037771+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Tesla and SpaceX give up on their mega merger"
+    },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T00:44:10.267263+00:00",
       "reason": "daily cap for sports reached",
@@ -4797,6 +4802,11 @@
       "reason": "same news already posted: each signing in the roundup went out (Imanaga Nov 29 9:50 am, Raley Nov 29 11:09 am, Mullins Nov 30 2:20 pm)",
       "title": "Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley"
     },
+    "08ed8ec803cc8ebf": {
+      "at": "2026-12-07T16:15:38.036837+00:00",
+      "reason": "national business news from KXAN's national-news section (Tesla and SpaceX call off a merger), not Fort Worth or regional news; the Starbase",
+      "title": "Tesla, SpaceX call off merger plans after failing to reach deal"
+    },
     "09421d20533e0b5b": {
       "at": "2026-11-22T19:26:15.235108+00:00",
       "reason": "a national Coaches Poll list captioned from its middle (Iowa at No. 13); rankings rule added"
@@ -6465,7 +6475,7 @@
       "title": "Two women shot, injured in early morning Dallas shooting"
     },
     "c5c8f5f88180dbe8": {
-      "at": "2026-12-07T13:52:13.993704+00:00",
+      "at": "2026-12-07T16:15:38.038463+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
@@ -6490,7 +6500,7 @@
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "ea5a5fc2e035d6a3": {
-      "at": "2026-12-07T13:52:13.993725+00:00",
+      "at": "2026-12-07T16:15:38.038474+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },

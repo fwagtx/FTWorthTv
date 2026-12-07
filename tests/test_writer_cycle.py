@@ -5234,3 +5234,31 @@ def test_render_618_rules(settings):
                      "higher-rents/287-d726960f-a0c8-4e7f-8a13-38bc4d2dfed3")
     kept, dropped = filter_stories([wfaa], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "another city's downtown business story", dropped
+
+
+def test_render_619_rules(settings):
+    """Dec 7, render 619: KXAN's "Tesla, SpaceX call off merger plans after failing to reach deal" (kxan.com/news/national-news/)
+    passed as Texas news on two Texas-based companies' names and went to an aerial of the Starbase launch site."""
+    from ftworthtv.filters import filter_stories, national_section_url
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 7, 16, 15, tzinfo=timezone.utc)
+    url = "https://www.kxan.com/news/national-news/tesla-spacex-call-off-merger-plans-after-failing-to-reach-deal/"
+    assert national_section_url(url)
+    assert national_section_url("https://www.wfaa.com/article/news/nation-world/some-story/507-1a2b")
+    assert national_section_url("https://www.nbcdfw.com/news/national-international/some-story/4114000/")
+    for local in ("https://www.kxan.com/news/texas/some-story/", "https://www.cbsnews.com/texas/news/some-story/",
+                  "https://www.fox4news.com/news/some-story", "https://www.example.com/worldwide/some-story/"):
+        assert not national_section_url(local), local
+    kxan = Story(id="kxan", source="KXAN Austin", source_kind="rss", title="Tesla, SpaceX call off merger plans after failing to reach deal",
+                 summary=("Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal "
+                          "terms, including a valuation, according to a securities filing Monday."),
+                 url=url, published=now - timedelta(minutes=10))
+    kept, dropped = filter_stories([kxan], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a station's national-news story with no Texas place in its headline", dropped
+    # a national-section story whose headline names Texas is still weighed as Texas news
+    texas = Story(id="kxan-tx", source="KXAN Austin", source_kind="rss",
+                  title="Tesla to build a second Texas factory near Austin, filing shows",
+                  summary="Tesla plans a second factory in Texas, near its Austin headquarters, according to a filing Monday.",
+                  url="https://www.kxan.com/news/national-news/tesla-second-texas-factory/", published=now - timedelta(minutes=10))
+    kept, dropped = filter_stories([texas], settings, State(settings.state_path), now)
+    assert not any(r == "a station's national-news story with no Texas place in its headline" for _, r in dropped), dropped
