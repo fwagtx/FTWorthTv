@@ -5492,3 +5492,48 @@ def test_render_627_rules():
                   "Leadership Fort Worth awarded $100,000 grant | NBCDFW"):
         assert not meeting_recording(title), title
     assert wanted_title({}, "Tarrant County Commissioners Court approves $10M for jail health care")
+
+
+def test_render_628_rules(settings, now):
+    """Dec 7, render 628: KXAN's "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign" ("Dallas
+    Cowboys quarterback Dak Prescott teams up with Baylor Scott & White for My Cause My Cleats.") was turned down as a column
+    for its "My". A phrase the headline quotes is a name wherever the caption repeats it; single quotation marks are quotes."""
+    from ftworthtv.checks import caption_problems, first_person_voice
+    title = "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign"
+    story = Story(id="dak", source="KXAN Austin", source_kind="rss", title=title,
+                  summary="Dallas Cowboys quarterback Dak Prescott teams up with Baylor Scott & White for My Cause My Cleats.",
+                  url="https://www.kxan.com/in-depth-insight/cowboys-dak-prescott-promotes-cancer-screenings-with-my-cause-my-cleats-campaign/",
+                  category_hint="sports", extra={"scope": "local"}, published=now - timedelta(minutes=20))
+    copy = template_copy(story, settings, now)
+    assert "My Cause My Cleats" in copy.caption, copy.caption
+    assert not any("own voice" in p for p in caption_problems(copy, story)), caption_problems(copy, story)
+    assert not first_person_voice("Prescott teams up with Baylor Scott & White for My Cause My Cleats.", title)
+    assert not first_person_voice("Prescott teams up with Baylor Scott & White for My Cause, My Cleats.", title)
+    assert not first_person_voice("He wore cleats for ‘My Cause My Cleats’ on Sunday.")
+    assert not first_person_voice("He wore cleats for 'My Cause My Cleats' on Sunday.")
+    # a name the headline does not quote, or first person outside the quoted name, is still the writer's voice
+    assert first_person_voice("Prescott teams up with Baylor Scott & White for My Cause My Cleats.") == "My"
+    assert first_person_voice("My family loved the cleats he wore for My Cause My Cleats.", title) == "My"
+    assert first_person_voice("Nothing like the smell of turkey roasting to remind me: Happy Thanksgiving!", "'Weekend Worthy' picks") == "me"
+    assert first_person_voice("Prescott's cleats remind me of my dad's.") == "me"          # a possessive opens no quotation
+
+
+def test_render_628_national_night_out_is_community():
+    """Dec 7, render 628: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was filed as crime for the
+    police department its summary named, and with room under the crime cap would have gone out on a crime text card."""
+    from ftworthtv.filters import infer_category, police_community_event
+
+    def story(title, summary):
+        return Story(id="nno", source="City of Arlington", source_kind="rss", title=title, summary=summary,
+                     url="https://www.arlingtontx.gov/News-Articles/2026/December/x", official=True,
+                     category_hint="community", extra={"scope": "local"})
+    nno = story("Arlington Ranked #1 in 2026 National Night Out Awards",
+                "The City of Arlington has been ranked No. 1 in the nation in the 2026 National Night Out awards, the Arlington "
+                "Police Department announced.")
+    assert infer_category(nno) == "community"
+    assert infer_category(story("Fort Worth officers take 200 kids on Shop with a Cop holiday spree",
+                                "Fort Worth police officers helped children buy gifts.")) == "community"
+    assert not police_community_event("Man arrested after fight at National Night Out party in Fort Worth")
+    assert not police_community_event("Shooting near National Night Out block party leaves one hurt")
+    assert infer_category(story("Man arrested after fight at National Night Out party in Fort Worth",
+                                "Fort Worth police arrested a man after a fight at a block party.")) == "crime"

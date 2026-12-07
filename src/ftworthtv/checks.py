@@ -104,9 +104,31 @@ _OUTLET_VOICE_RE = re.compile(r"(?<![\w’'-])[Ww]e(?:’ve|'ve)?\s+(?:break(?:s
                               r"(?<![\w’'-])[Ww]e (?:aren’t|aren't|are not|’re not|'re not) (?:talking|looking)\b")
 
 
-def first_person_voice(caption: str) -> str:
-    """The first-person word a caption uses outside quotation marks ('' when none), or an outlet's "we break down"."""
+# Dec 7, render 628: KXAN's "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign" ("Dallas
+# Cowboys quarterback Dak Prescott teams up with Baylor Scott & White for My Cause My Cleats.") was turned down as a column
+# for its "My": a name the headline puts in quotation marks (the NFL's My Cause My Cleats, a show called 'My Fair Lady') is the
+# subject's name wherever the caption repeats it, not the writer's voice. Single quotation marks count as quotes too.
+_HEADLINE_QUOTED_RE = re.compile(r"[\"“‘]([^\"“”‘’]{6,80})[\"”’]|(?:^|(?<=[\s(]))'(?!\s)([^']{6,80}?)(?<!\s)'(?=[\s.,;:!?)]|$)")
+_SINGLE_QUOTED_SPAN_RE = re.compile(r"‘[^‘’]{2,120}’(?![\w])|(?:^|(?<=[\s(]))'(?!\s)[^']{2,120}?(?<!\s)'(?=[\s.,;:!?)]|$)")
+
+
+def _headline_names(title: str) -> list[re.Pattern]:
+    """Patterns for the phrases a headline quotes (two words or more), spaced and punctuated as the caption may have them."""
+    out = []
+    for a, b in _HEADLINE_QUOTED_RE.findall(title or ""):
+        words = re.findall(r"[\w’'&]+", a or b)
+        if len(words) >= 2:
+            out.append(re.compile(r"(?<![\w’'-])" + r"[\W_]{1,3}".join(re.escape(w) for w in words) + r"(?![\w’'-])"))
+    return out
+
+
+def first_person_voice(caption: str, title: str = "") -> str:
+    """The first-person word a caption uses outside quotation marks ('' when none), or an outlet's "we break down".
+    A phrase the headline quotes ("'My Cause My Cleats' campaign") is a name wherever the caption repeats it."""
     text = _QUOTED_SPAN_RE.sub(" ", caption or "")
+    for name in _headline_names(title):
+        text = name.sub(" ", text)
+    text = _SINGLE_QUOTED_SPAN_RE.sub(" ", text)
     m = _FIRST_PERSON_RE.search(text) or _OUTLET_VOICE_RE.search(text)
     return m.group(0) if m else ""
 
@@ -120,7 +142,7 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
     src_digits = _digits(src)
     problems: list[str] = []
     caption = copy.caption or ""
-    voice = first_person_voice(caption) if story.source_kind in ("rss", "video") else ""
+    voice = first_person_voice(caption, story.title) if story.source_kind in ("rss", "video") else ""
     if voice:
         problems.append(f"the caption speaks in a writer's own voice ({voice!r}): a column, not our news")
     check_sentences = not (writer == "template" and story.source_kind in STRUCTURED_KINDS)

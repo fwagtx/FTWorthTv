@@ -3313,6 +3313,23 @@ def chief_personnel(title: str | None) -> bool:
     return bool(_CHIEF_PERSONNEL_RE.search(title or ""))
 
 
+# Dec 7, render 628: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was filed as crime for the
+# police department its summary named and waited behind the day's crime cap; with room under it, it would have gone out on a
+# crime text card. National Night Out, Shop with a Cop and the like are neighborhoods meeting their officers: community news,
+# with a picture of the event or none. A shooting or an arrest at one is still crime.
+_POLICE_COMMUNITY_RE = re.compile(r"\bnational night out\b|\b(?:coffee|shop|shopping) with (?:a |the )?cops?\b|\bblue santa\b|"
+                                  r"\bcitizens?(?:'|’)? police academy\b|\bpolice athletic league\b", re.I)
+_INCIDENT_WORDS_RE = re.compile(r"\b(?:shot|shoot(?:ing|ings)?|stabb(?:ed|ing)|kill(?:ed|ing|s)?|dead|death|died|arrest(?:ed|s)?|"
+                                r"crash(?:ed|es)?|robb(?:ed|ery|eries)|assault(?:ed|s)?|charged|suspects?|stolen|theft)\b", re.I)
+
+
+def police_community_event(title: str | None) -> bool:
+    """'Arlington Ranked #1 in 2026 National Night Out Awards': the neighborhoods' night with their officers, not a crime
+    (Dec 7, render 628). 'Man arrested after fight at National Night Out party' is still one."""
+    t = title or ""
+    return bool(_POLICE_COMMUNITY_RE.search(t)) and not _INCIDENT_WORDS_RE.search(t)
+
+
 # a headline about a fire that happened is a fire story, whatever day it fell on: Nov 26, render 260, WFAA's "Home workshop
 # sparks early morning fire on Thanksgiving in Fort Worth" was filed as community (its "Thanksgiving" outscored the fire)
 _FIRE_TITLE_RE = re.compile(
@@ -3419,6 +3436,8 @@ def infer_category(story: Story) -> str:
         return "politics"                   # "Work session, special called meeting scheduled Dec. 1" is the council's business
     if chief_personnel(story.title) and story.category_hint != "sports":
         return "politics"                   # a city's new police chief is its personnel news (render 625)
+    if police_community_event(story.title) and story.category_hint != "sports":
+        return "community"                  # National Night Out is the neighborhoods' night with their officers (render 628)
     text = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.text()))   # "Runner in cardiac arrest saved by nurses" is not a crime story
     title = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.title.lower()))
     # training for an emergency is not the emergency: Nov 25, KVUE's "Texas State's ALERRT Center receives $10M to expand active
