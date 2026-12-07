@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-124251/01-rangers-top-5-catchers-of-all-time/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-124251/01-rangers-top-5-catchers-of-all-time/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Rangers' Top 5 catchers of all time",
+    "caption": "These rankings are for fun and debate purposes only. Here is MLB.com's ranking of the top 5 catchers in Rangers history.\n\nIvan Rodriguez 1991-2002, 2009 Key facts: 11 full seasons with the Rangers, 10 All-Star Games, 10 Gold Gloves, 1999 American League Most Valuable Player Award winner.",
+    "first_comment": "Source: Texas Rangers (MLB.com) https://www.mlb.com/rangers/news/rangers-catchers-all-time-ranking\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6e0789e3c4c95a31",
+    "source": "Texas Rangers (MLB.com)",
+    "source_kind": "rss",
+    "title": "Rangers' Top 5 catchers of all time",
+    "summary": "No one loves a good debate quite like baseball fans, and with that in mind, we asked each of our beat reporters to rank the top five players by position in the history of their franchise, based on their career while playing for that club. These rankings are for fun and debate purposes only. Here is MLB.com's ranking of the top 5 catchers in Rangers history. 1. Ivan Rodriguez 1991-2002, 2009 Key facts: 11 full seasons with the Rangers, 10 All-Star Games, 10 Gold Gloves, 1999 American League Most Valuable Player Award winner. Was there any doubt? Is there anything left to say about a catcher who is one of the best ever and went into the Hall of Fame as a Ranger? Rodriguez played for the Rangers from 1991-2002 and then was allowed to leave as a free agent after three injury-marred seasons. There was a feeling in the organization that Rodriguez, 30, was done as a full-time catcher. Except…",
+    "url": "https://www.mlb.com/rangers/news/rangers-catchers-all-time-ranking",
+    "published": "2026-12-07T18:09:00+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: Texas Rangers (MLB.com)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "Rangers News",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8854
+  }
+}
