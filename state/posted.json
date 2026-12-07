@@ -477,6 +477,11 @@
       "reason": "daily cap for politics reached",
       "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
     },
+    "c720376c584e098c": {
+      "at": "2026-12-07T02:13:01.348177+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "St. Louis City beats Dallas 2-0 to advance to first Western Conference final"
+    },
     "e1318615883a228f": {
       "at": "2026-12-06T17:49:01.516178+00:00",
       "reason": "daily cap for community reached",
@@ -506,6 +511,11 @@
       "at": "2026-12-05T21:14:49.340896+00:00",
       "reason": "daily cap for sports reached",
       "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info"
+    },
+    "ff76891dd2aec6f4": {
+      "at": "2026-12-07T02:13:01.348216+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas to host Boise State in first round of College Football Playoff on Dec. 19"
     }
   },
   "flags": {},
@@ -6235,7 +6245,7 @@
       "title": "Natural Christmas trees running out across North Texas farms"
     },
     "85488b59b078410a": {
-      "at": "2026-12-06T23:42:51.821466+00:00",
+      "at": "2026-12-07T02:13:01.349314+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
     },
