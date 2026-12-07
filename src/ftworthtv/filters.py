@@ -879,6 +879,12 @@ _ALL_TIME_LIST_RE = re.compile(
     + _ALL_TIME_TEAMS + r")\s+"
     r"(?:to (?:ever )?(?:play|pitch|suit up|wear|coach|manage)\b|in (?:[\w'’ .&-]{0,30}\s)?history\b|of all[- ]time\b|ever\b)|"
     r"^\W*(?:the\s+)?best\s+[\w'’ .-]{0,30}?\bto wear (?:each|every) (?:uni(?:form)?|jersey) number\b|"
+    # Dec 7, render 624: MLB.com's "Rangers' Top 5 catchers of all time" ("These rankings are for fun and debate purposes
+    # only"; one of a series that ranks every position) went to a sports text card: the team's name ahead of a numbered list
+    # is the same feature. A record set today ("Rangers' best start in franchise history") numbers nothing and stays
+    r"^\W*(?:the\s+)?(?:(?:texas|dallas|houston|san antonio|north texas)\s+)?(?:" + _ALL_TIME_TEAMS + r"|tcu)['’]s?\s+"
+    r"(?:all[- ]time\s+)?(?:top\s+\d+|\d+\s+(?:best|greatest))\s+[\w'’ .&-]{2,40}?\s+"
+    r"(?:of all[- ]time|in (?:[\w'’ .&-]{0,30}\s)?history|ever)\b|"
     r",\s*by (?:jersey|uniform|uni) number\s*$|"
     r"\ball[- ]time (?:team|roster|lineup|starting (?:five|lineup|rotation))\b|\b[\w.]+['’]s?\s+mount rushmore\b|\bmount rushmore of\b",
     re.I)

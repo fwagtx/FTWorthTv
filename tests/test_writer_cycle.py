@@ -5377,3 +5377,28 @@ def test_render_623_rules():
     for t in ("TCU beats Baylor 31-17", "TCU's College Football Playoff hopes rest on Saturday",
               "TCU football coach Sonny Dykes signs extension", "Horned Frogs add a transfer quarterback from Baylor"):
         assert infer_category(Story(id="s", source="x", source_kind="rss", title=t, summary="", url="https://x")) == "sports", t
+
+
+def test_render_624_rules(settings):
+    """Dec 7, render 624: MLB.com's "Rangers' Top 5 catchers of all time" (a "for fun and debate" ranking, one of a series that
+    ranks every position) went to a sports text card: a team's name ahead of a numbered all-time list is a history feature."""
+    from ftworthtv.filters import all_time_list, filter_stories
+    from ftworthtv.state import State
+    for t in ("Rangers' Top 5 catchers of all time", "Rangers' Top 5 left-handed starters of all time",
+              "Cowboys' 10 greatest players ever", "Stars' top 5 goals in franchise history",
+              "Dallas Mavericks' Top 10 trades in team history", "TCU's top 5 quarterbacks of all time"):
+        assert all_time_list(t), t
+    for t in ("Rangers' best start in franchise history", "TCU's best start in program history",
+              "Cowboys' top 3 takeaways from Sunday's win", "Mavericks' Top 10 plays of the season",
+              "Rangers' top prospect named to All-Star Futures Game", "Rangers hire new hitting coach"):
+        assert not all_time_list(t), t
+    now = datetime(2026, 12, 7, 18, 45, tzinfo=timezone.utc)
+    story = Story(id="c5", source="Texas Rangers (MLB.com)", source_kind="rss", title="Rangers' Top 5 catchers of all time",
+                  summary=("No one loves a good debate quite like baseball fans, and with that in mind, we asked each of our beat "
+                           "reporters to rank the top five players by position in the history of their franchise. These rankings "
+                           "are for fun and debate purposes only."),
+                  url="https://www.mlb.com/rangers/news/rangers-catchers-all-time-ranking", category_hint="sports",
+                  extra={"scope": "dfw"}, published=now - timedelta(minutes=36))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped
