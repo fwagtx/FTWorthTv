@@ -402,11 +402,6 @@
       "reason": "daily cap for sports reached",
       "title": "Texas' CFP status up in the air after Longhorns' lopsided SEC Championship loss to Georgia"
     },
-    "173d8b25b6eeb5ba": {
-      "at": "2026-12-05T02:49:27.530611+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas secretary of state can rule on Fort Worth-area House candidate’s eligibility"
-    },
     "1b51630397989418": {
       "at": "2026-12-05T20:46:50.091417+00:00",
       "reason": "daily cap for crime reached",
@@ -416,6 +411,11 @@
       "at": "2026-12-06T17:49:01.516180+00:00",
       "reason": "daily cap for community reached",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
+    },
+    "216e190017f053f7": {
+      "at": "2026-12-07T03:13:04.656474+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Horned Frogs Fall to No. 5 Texas at Ariat Arena"
     },
     "2f12e0d3c0ce3e3f": {
       "at": "2026-12-05T16:22:29.737135+00:00",
@@ -446,11 +446,6 @@
       "at": "2026-12-05T16:22:29.737134+00:00",
       "reason": "daily cap for sports reached",
       "title": "Georgia and Texas bring the curtain down on 35 years of SEC championship games"
-    },
-    "a5c4efb80e1c8594": {
-      "at": "2026-12-05T02:49:27.530654+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas Supreme Court signals Secretary of State can block Democrat from sitting in Texas House"
     },
     "a89df0f545c04e47": {
       "at": "2026-12-05T22:47:05.213654+00:00",
@@ -491,11 +486,6 @@
       "at": "2026-12-06T23:13:49.540698+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arlington police investigating after man found fatally shot Sunday afternoon"
-    },
-    "f00fe91810144897": {
-      "at": "2026-12-05T02:49:27.530672+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas Secretary of State disqualifies Tarrant County House winner who halted bid over felonies"
     },
     "f15d333ecbec0676": {
       "at": "2026-12-06T17:49:01.516182+00:00",
@@ -6189,11 +6179,6 @@
   },
   "total_posts": 315,
   "tried": {
-    "01e92e238b24f22b": {
-      "at": "2026-12-06T02:48:58.944899+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "FWACC’s longest-stay dogs are finding their happily ever after"
-    },
     "1169c1a6d2d700bd": {
       "at": "2026-12-06T12:23:38.778171+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6265,7 +6250,7 @@
       "title": "College Football Playoff bracket: Georgia, Utah, Notre Dame, Wake Forest earn byes with BYU home over Indiana"
     },
     "9dca000f255fca3d": {
-      "at": "2026-12-07T00:43:16.249191+00:00",
+      "at": "2026-12-07T03:13:04.657703+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Decemberists singer-songwriter and author Colin Meloy on the decades-long journey of his fantasy novel and film ‘Wildwood’"
     },
@@ -6290,7 +6275,7 @@
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
     "de325741947368c8": {
-      "at": "2026-12-07T00:43:16.249168+00:00",
+      "at": "2026-12-07T03:13:04.657684+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
