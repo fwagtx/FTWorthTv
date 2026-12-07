@@ -966,11 +966,38 @@ def misplaced_incident(sentence: str, title: str) -> bool:
     return False
 
 
+# Dec 7, render 616: The Hollywood Reporter's feed glued its dek to the article's first sentence with no period ("The singer earns
+# her sixth nomination and the fifth in the category for her song in 'Toy Story 5' Taylor Swift has earned yet another Golden
+# Globe nomination."), and the caption was that run-on. Where a quoted title ('Toy Story 5', not a possessive such as Rangers')
+# is followed by the headline's own lead name opening a clause ("... 'Toy Story 5' Taylor Swift has ..."), with no sentence
+# ended before it, the dek ended at the quote.
+_DEK_QUOTE = r"(?:^|\s)[‘'“\"][^‘'“\"’”\n]{1,80}[’'”\"]"
+
+
+def unglue_dek(text: str, title: str) -> str:
+    lead: list[str] = []
+    for tok in (title or "").split()[:4]:
+        tok = tok.strip("‘’'\"“”:,")
+        if not tok or not tok[0].isupper():
+            break
+        lead.append(re.sub(r"(?:'s|’s)$", "", tok))
+    head = (text or "")[:600]
+    for k in (3, 2):
+        if len(lead) < k:
+            continue
+        m = re.search(_DEK_QUOTE + r"(?=\s+" + re.escape(" ".join(lead[:k])) + r"\s+[a-z])", head)
+        if m and m.end() > 30 and not re.search(r"[.!?][’'”\"]?\s", head[:m.end() + 1]):    # "Doomsday." already ended it
+            return f"{text[:m.end()]}.{text[m.end():]}"
+    return text
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
     out: list[str] = []
     text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
+    if title:
+        text = unglue_dek(text, title)                                 # "... in 'Toy Story 5' Taylor Swift has earned ..." (render 616)
     # Dec 4, render 520: IGN's text opened "as its official release date nears." ahead of the sentence it was cut from ("More
     # previously unseen clips of Avengers: Doomsday are hitting the internet as its official release date nears."); the
     # fragment became the caption's opener, capitalized, and pushed the full sentence out as its repeat. Text that opens on a

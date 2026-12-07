@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 8
+    "2026-12-07": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -204,8 +204,8 @@
     "2026-12-07": {
       "community": 1,
       "crime": 2,
-      "culture": 1,
-      "sports": 2,
+      "culture": 2,
+      "sports": 4,
       "traffic": 1,
       "weather": 1
     }
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 6,
+      "rss": 9,
       "video": 2
     }
   },
@@ -409,8 +409,9 @@
       "texas": 2
     },
     "2026-12-07": {
-      "dfw": 2,
-      "local": 6
+      "dfw": 3,
+      "local": 7,
+      "national": 1
     }
   },
   "deferred": {
@@ -526,7 +527,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T09:22:00-06:00",
+  "last_post_at": "2026-12-07T10:37:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3651,6 +3652,19 @@
       "title": "Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony",
       "url": "https://www.youtube.com/watch?v=G_CBVJV2olg"
     },
+    "c720376c584e098c": {
+      "at": "2026-12-07T10:37:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457862089",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=59960876624725781",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "St. Louis City beats Dallas 2-0 to advance to first Western Conference final",
+      "url": "https://www.wfaa.com/article/sports/soccer/fc-dallas/st-louis-city-beats-dallas-2-0-to-advance-to-first-western-conference-final/616-343b41e8-3a96-4ca3-9a04-d687b32a761d"
+    },
     "c72b466f5037ee45": {
       "at": "2026-11-23T17:25:00-06:00",
       "category": "politics",
@@ -3815,6 +3829,19 @@
       "source": "CBS News Texas",
       "title": "Fiery crash in Arlington after driver allegedly flees from police, officials say",
       "url": "https://www.cbsnews.com/texas/news/fiery-crash-in-arlington-after-driver-allegedly-flees-from-police-officials-say/"
+    },
+    "d3263a6fbcfdf6b3": {
+      "at": "2026-12-07T10:12:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457861988",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2276336019912374190",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame",
+      "url": "https://www.wfaa.com/article/sports/mlb/rangers/texas-rangers-manager-bruce-bochy-elected-national-baseball-hall-of-fame/287-11568fd5-7ee6-4841-b109-2f93a7599301"
     },
     "d4892f3657aef1fd": {
       "at": "2026-12-03T16:18:46-06:00",
@@ -4386,6 +4413,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Tina BRANUM",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "f9a0dc2eb82a4753": {
+      "at": "2026-12-07T09:47:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457861908",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7961423707112977993",
+      "publisher": "metricool-session",
+      "scope": "national",
+      "source": "The Hollywood Reporter",
+      "title": "Taylor Swift Earns Golden Globes Nomination for “I Knew It, I Knew You”",
+      "url": "https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/"
     },
     "f9a5844c1fc9a565": {
       "at": "2026-11-29T09:14:00-06:00",
@@ -6337,7 +6377,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 324,
+  "total_posts": 327,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T12:46:56.022985+00:00",
@@ -6348,11 +6388,6 @@
       "at": "2026-12-06T15:12:40.848760+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Judge finds Dallas County man actually innocent after new DNA testing"
-    },
-    "1b51630397989418": {
-      "at": "2026-12-06T14:18:14.825812+00:00",
-      "reason": "retry: the photo was a stock Dallas police SUV, not the stabbing; a crime story no longer searches the web for the agency, so it comes back ",
-      "title": "Dallas police investigating stabbing death of 65-year-old woman"
     },
     "1f77cd0fe916f10f": {
       "at": "2026-12-07T13:18:35.398024+00:00",
@@ -6368,11 +6403,6 @@
       "at": "2026-12-06T17:49:01.516954+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Sunrise On The Reaping’ Sings Past Half Billion At Global Box Office; ‘Focker In-Law’ Nears $100M WW"
-    },
-    "5657960c99fed2ec": {
-      "at": "2026-12-06T14:18:14.825776+00:00",
-      "reason": "retry: the photo was Globe Life Field's visitors' locker room, not the ballpark or the food bank (the distribution is in the lots south of t",
-      "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field"
     },
     "5bebd15b945ec9e0": {
       "at": "2026-12-07T13:18:35.398018+00:00",
@@ -6413,11 +6443,6 @@
       "at": "2026-12-07T12:46:56.022969+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Two women shot, injured in early morning Dallas shooting"
-    },
-    "b276e8e4db7fc8cc": {
-      "at": "2026-12-06T14:43:08.049812+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-07T13:52:13.993704+00:00",
@@ -6526,7 +6551,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-163262459",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "commons-200065247"
   ],
   "version": 1
 }

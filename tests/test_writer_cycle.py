@@ -5106,3 +5106,37 @@ def test_render_615_rules(settings, now):
     report = run(settings, now=now, stories=[fwbp], publisher_name="dryrun")
     assert not report.drafts
     assert any(s.id == "fwbp-qa" and r.startswith("an adviser's Q&A") for s, r in report.dropped + report.skipped), report.dropped
+
+
+def test_render_616_rules(settings, now):
+    """Dec 7, render 616: The Hollywood Reporter's feed glued its dek to the article's first sentence with no period, and the
+    caption read "... for her song in 'Toy Story 5' Taylor Swift has earned yet another Golden Globe nomination." """
+    from ftworthtv.writer import unglue_dek
+    title = "Taylor Swift Earns Golden Globes Nomination for “I Knew It, I Knew You”"
+    summary = ("The singer earns her sixth nomination and the fifth in the category for her song in 'Toy Story 5' Taylor Swift has "
+               "earned yet another Golden Globe nomination. The pop star has earned a nod in the best original song, motion picture "
+               "category for her song “I Knew It, I Knew You” from Toy Story 5 . The song, co-written and co-produced by Swift’s "
+               "frequent collaborator and Bleacher’s frontman Jack Antonoff, is inspired by the film’s iconic character Jessie.")
+    fixed = unglue_dek(summary, title)
+    assert fixed.startswith("The singer earns her sixth nomination and the fifth in the category for her song in 'Toy Story 5'. "
+                            "Taylor Swift has earned yet another Golden Globe nomination."), fixed
+    story = Story(id="thr-swift", source="The Hollywood Reporter", source_kind="rss", title=title, summary=summary,
+                  url="https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/",
+                  published=now - timedelta(hours=1), category_hint="culture", extra={"scope": "national"})
+    story.category = "culture"
+    caption = template_copy(story, settings, now).caption
+    assert "'Toy Story 5' Taylor Swift" not in caption and "'Toy Story 5'. Taylor Swift has earned" in caption, caption
+    # left alone: a dek that already ends its sentence; a possessive (Rangers' Bruce Bochy); a quoted title followed by someone
+    # else's name; a quote inside the opening words; a quote after a sentence has already ended
+    for text, head in (
+            ("The singer earns her sixth nomination for her song in 'Toy Story 5'. Taylor Swift has earned another nod.", title),
+            ("The 2023 World Series champion Texas Rangers' Bruce Bochy was elected to the Hall of Fame on Sunday night.",
+             "Bruce Bochy elected to National Baseball Hall of Fame"),
+            ("The band closed its long set at Dickies Arena with 'Hey Jude' Paul McCartney said was his favorite.", title),
+            ("In 'Toy Story 5' Taylor Swift has a song that takes her back to country pop.", title),
+            ("Swift is nominated again this year. The album she called 'Midnights' Taylor Swift fans still love sold millions.",
+             title),
+            ('Harrison Ford remains tightlipped -- but jokey -- when asked if he makes an appearance in "Avengers: Doomsday." '
+             "Harrison Ford is just one of the many MCU veterans who may or may not be in the film.",
+             "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’")):
+        assert unglue_dek(text, head) == text, text
