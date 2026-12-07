@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass
+from urllib.parse import unquote
 
 from .. import http
 from ..state import State
@@ -600,8 +601,12 @@ _PLACE_STOP = {"the", "a", "an", "of", "at", "in", "on", "and", "for", "with", "
 # justice director, a different woman. A venue named for a person ("Amon G. Carter Stadium") is not a portrait.
 # Nov 27, render 302: 'John "Doomsday" Howard in 2025' (a fighter) went out for IGN's Avengers: Doomsday teaser: a nickname in
 # quotes between the names is still a person's portrait
-_PERSON_START_RE = re.compile(r"^(?:File:)?\s*([A-Z][a-z]+)(?: ([A-Z])\.?)?(?: [\"“'‘][^\"”'’]{1,24}[\"”'’])? "
-                              r"([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b(?!['’]s)"
+# Dec 7, render 612: The Hollywood Reporter's "Golden Globes: Nominations List (Updating Live)" drew "João Brasio e Cela Lopes no
+# Golden Globes 2026", two guests at a Rio tribute gala whom the story never names: "João" fell outside [a-z], so the name went
+# unread. A name is read in any Latin letters (José, Zoë, Ñúñez), and a file name's %-escapes are decoded first
+_UPPER, _LOWER = "A-ZÀ-ÖØ-Þ", "a-zß-öø-ÿ"
+_PERSON_START_RE = re.compile(rf"^(?:File:)?\s*([{_UPPER}][{_LOWER}]+)(?: ([A-Z])\.?)?(?: [\"“'‘][^\"”'’]{{1,24}}[\"”'’])? "
+                              rf"([{_UPPER}][{_LOWER}]+(?:-[{_UPPER}][{_LOWER}]+)?)\b(?!['’]s)"
                               r"(?!\s+(?:Stadium|Center|Centre|Hall|Park|Building|Museum|School|University|College|Field|Arena|"
                               r"Library|Bridge|Street|Avenue|Boulevard|Road|Tower|House|Church|Plaza|Theater|Theatre|Airport|Lake|"
                               r"River|County|Elementary|High|Middle|Memorial|Hospital|Courthouse|Gardens?|Zoo|Station|Square)\b)")
@@ -630,7 +635,7 @@ def person_aircraft_photo(title: str, query: str, story_text: str) -> bool:
 
 def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     """The file is a portrait of a person whom neither the story nor the search names."""
-    m = _PERSON_START_RE.match((title or "").strip())
+    m = _PERSON_START_RE.match(unquote(title or "").strip())
     if not m or not story_text:
         return False
     first, last = m.group(1), m.group(3)
@@ -653,7 +658,7 @@ _NOT_A_PERSON_WORD = {"rangers", "cowboys", "mavericks", "stars", "horned", "fro
 
 def other_person_photo(title: str, headline: str) -> bool:
     """The file is titled with a person, the headline names a person, and they are not the same person."""
-    m = _PERSON_START_RE.match((title or "").strip())
+    m = _PERSON_START_RE.match(unquote(title or "").strip())
     if not m or not headline:
         return False
     first, last = m.group(1), m.group(3)

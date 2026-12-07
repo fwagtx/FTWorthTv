@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 2
+    "2026-12-07": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -202,7 +202,9 @@
       "weather": 1
     },
     "2026-12-07": {
+      "community": 1,
       "crime": 1,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -307,7 +309,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 1,
+      "rss": 3,
       "video": 1
     }
   },
@@ -406,7 +408,7 @@
     },
     "2026-12-07": {
       "dfw": 1,
-      "local": 1
+      "local": 3
     }
   },
   "deferred": {
@@ -522,7 +524,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T06:52:00-06:00",
+  "last_post_at": "2026-12-07T07:42:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1965,6 +1967,19 @@
       "title": "Preview: at Notre Dame",
       "url": "https://gofrogs.com/news/2026/12/3/mens-basketball-preview-at-notre-dame"
     },
+    "636954169488f5bf": {
+      "at": "2026-12-07T07:17:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457678663",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8759303083710695071",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "No. 5 Texas hands No. 15 TCU first loss in 72-57 win at Ariat Arena in Fort Worth",
+      "url": "https://www.cbsnews.com/texas/news/texas-tcu-game-score-madison-booker-ariat-arena-fort-worth-dec-6/"
+    },
     "63cd7227c8336ff5": {
       "at": "2026-11-23T08:27:00-06:00",
       "category": "community",
@@ -2181,6 +2196,19 @@
       "source": "CBS News Texas",
       "title": "Recount begins in Collin County race separated by just 7 votes",
       "url": "https://www.cbsnews.com/texas/news/colling-county-texas-house-race-recount-12-1-2026/"
+    },
+    "73d15fcbb18c90ad": {
+      "at": "2026-12-07T07:42:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457678739",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1577236552678919039",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Arlington ISD to review District of Innovation Plan ahead of board vote",
+      "url": "https://www.fox4news.com/news/arlington-isd-review-district-innovation-plan-ahead-board-vote"
     },
     "73da3c13ef537eaf": {
       "at": "2026-11-26T06:43:00-06:00",
@@ -5208,6 +5236,11 @@
       "reason": "a living schedule-and-scores page (NBC 5's HS football regional round), not a story",
       "title": "Texas High School Football Playoffs: Regional round scores"
     },
+    "652f56e0f98124b5": {
+      "at": "2026-12-07T12:46:56.021497+00:00",
+      "reason": "photo does not fit: two guests at a Rio Golden Globes tribute gala whom the story never names (João Brasio and Cela Lopes), not the nominati",
+      "title": "Golden Globes: Nominations List (Updating Live)"
+    },
     "65578296630cfcbd": {
       "at": "2026-11-25T16:45:08.067273+00:00",
       "reason": "CBS Sports' Cowboys-Eagles Thanksgiving prediction: held by the photo check (a Cowboys players' and cheerleaders' visit to Fort Sill), and a",
@@ -6235,12 +6268,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 318,
+  "total_posts": 320,
   "tried": {
-    "1169c1a6d2d700bd": {
-      "at": "2026-12-06T12:23:38.778171+00:00",
+    "0953ae6a362541a0": {
+      "at": "2026-12-07T12:46:56.022985+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Drake’s ‘Fortnite’ Concert Draws 19 Million Players, Sets Record for Largest Live Event in Game’s History"
+      "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
     },
     "12bcc3662159b818": {
       "at": "2026-12-06T15:12:40.848760+00:00",
@@ -6277,11 +6310,6 @@
       "reason": "retry: the photo was Globe Life Field's visitors' locker room, not the ballpark or the food bank (the distribution is in the lots south of t",
       "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field"
     },
-    "6e8ca9e10cf35db9": {
-      "at": "2026-12-06T12:19:20.396652+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Buffett leaves long, billion-dollar legacy of investment in Fort Worth"
-    },
     "81442e8d07b6fa06": {
       "at": "2026-12-07T04:21:07.327426+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6308,7 +6336,7 @@
       "title": "The Decemberists singer-songwriter and author Colin Meloy on the decades-long journey of his fantasy novel and film ‘Wildwood’"
     },
     "a89df0f545c04e47": {
-      "at": "2026-12-06T15:12:40.848730+00:00",
+      "at": "2026-12-07T12:46:56.022969+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Two women shot, injured in early morning Dallas shooting"
     },
@@ -6413,7 +6441,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-163262459",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }

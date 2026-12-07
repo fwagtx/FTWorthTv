@@ -4956,3 +4956,23 @@ def test_render_611_rules(settings, now, tmp_path):
                   published=now - timedelta(hours=1))
     _, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), now)
     assert any("live stream" in reason for s, reason in dropped if s.id == "thr-globes"), dropped
+
+
+def test_render_612_rules():
+    """Dec 7, render 612: The Hollywood Reporter's "Golden Globes: Nominations List (Updating Live)" drew "João Brasio e Cela Lopes
+    no Golden Globes 2026", two guests at a Rio tribute gala whom the story never names: the stranger's-portrait rule read names
+    in [A-Z][a-z] only, so "João" went unread, and a file name's %-escapes ("Jo%C3%A3o", "John %22Doomsday%22 Howard") hid
+    the name from it too."""
+    from ftworthtv.images.providers import other_person_photo, unnamed_person_photo
+    story = ("Golden Globes: Nominations List (Updating Live). Cara Delevingne and Mike Colter are announcing this year's nominees "
+             "on Monday morning ahead of the Jan. 10, 2027 awards show, hosted for the third time by Nikki Glaser.")
+    assert unnamed_person_photo("File:João Brasio e Cela Lopes no Golden Globes 2026.jpg", "golden globes", story)
+    assert unnamed_person_photo("File:Jo%C3%A3o Brasio e Cela Lopes no Golden Globes 2026.jpg", "golden globes", story)
+    assert not unnamed_person_photo("File:Cara Delevingne 2019.jpg", "golden globes", story)           # named in the story
+    assert not unnamed_person_photo("File:Golden Globe Awards statuette.jpg", "golden globes", story)   # the awards themselves
+    assert not unnamed_person_photo("File:José Ramírez 2024.jpg", "jose ramirez",
+                                    "Guardians star José Ramírez signs an extension")                   # the story's own man
+    assert unnamed_person_photo("File:John %22Doomsday%22 Howard in 2025.jpg", "avengers doomsday",
+                                "New Avengers: Doomsday Teaser Shows Steve Rogers in Latveria")         # Nov 27's fighter, %-escaped
+    assert other_person_photo("File:Evan%20Carter%2C%20Texas%20Rangers%209%2C%20Tampa%20Bay%20Rays%203.jpg",
+                              "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins")
