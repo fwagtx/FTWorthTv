@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-181350/01-arlington-nursing-graduate-enters-high-demand-fi/post.jpg",
+    "credit": "Photo: University of Texas at Arlington Photograph Collection via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Homecoming_parade_for_Arlington_State_College_(10004675).jpg",
+    "photo_id": "commons-89046529",
+    "subject": "beat:Arlington Texas downtown"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261206-181350/01-arlington-nursing-graduate-enters-high-demand-fi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington nursing graduate enters high-demand field as Texas faces shortage",
+    "caption": "Texas hospitals report a 16.4% RN vacancy rate. Meet a new nursing graduate stepping into a progressive care unit job.\n\nAs college graduates across North Texas celebrate commencement ceremonies this weekend and next, one Arlington native is leaving school with more than a diploma. She already has a job waiting for her in a field facing a significant workforce shortage.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/arlington-nursing-graduate-high-demand-field-texas-nurse-shortage/4114979/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "81158f7c4c6dce7e",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Arlington nursing graduate enters high-demand field as Texas faces shortage",
+    "summary": "Texas hospitals report a 16.4% RN vacancy rate. Meet a new nursing graduate stepping into a progressive care unit job. As college graduates across North Texas celebrate commencement ceremonies this weekend and next, one Arlington native is leaving school with more than a diploma. She already has a job waiting for her in a field facing a significant workforce shortage. Ava Carrasco, 22, graduated Saturday from Concordia University Texas after completing the university’s 16-month Accelerated Bachelor of Science in Nursing track at the Farmers Branch campus. Carrasco has accepted a position as a nurse in the progressive care unit at Baylor Scott & White Medical Center - Grapevine, fulfilling a career goal she has had since high school. Her graduation comes as Texas continues to face a shortage of registered nurses. Texas hospitals have reported an RN vacancy rate of 16.4%, according to…",
+    "url": "https://www.nbcdfw.com/news/local/arlington-nursing-graduate-high-demand-field-texas-nurse-shortage/4114979/",
+    "published": "2026-12-06T17:22:26-06:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/split-2-diagonal-1200x675-35.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_date_unreliable": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.9
+  }
+}
