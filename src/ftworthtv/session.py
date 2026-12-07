@@ -234,7 +234,11 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
             # Dec 7, render 615: the session posted the caption a writer rule fixed the same cycle (the opinion lede gone);
             # the log keeps what went out, not what was rendered
             draft.copy = draft.copy.model_copy(update={"caption": info["caption"]})
-        when = datetime.fromisoformat(info["at"]) if info.get("at") else datetime.now(timezone.utc)
+        if info.get("category"):
+            # Dec 7, render 621: the City of Arlington's Colonial Estates street project was rendered as sports (the golf
+            # tournament's "Colonial"); the day's category counts keep what the post is, so the sports cap is not spent on it
+            draft.copy = draft.copy.model_copy(update={"category": str(info["category"])})
+        when =datetime.fromisoformat(info["at"]) if info.get("at") else datetime.now(timezone.utc)
         result = PublishResult(ok=True, publisher="metricool-session", post_id=str(info.get("post_id") or ""),
                                url=info.get("url"), detail=f"scheduled from a session; story {info.get('story_post_id', '')}")
         day = when.astimezone(settings.tz).date().isoformat()

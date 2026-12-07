@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 11
+    "2026-12-07": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -202,7 +202,7 @@
       "weather": 1
     },
     "2026-12-07": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
       "culture": 2,
       "sports": 4,
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -410,7 +410,7 @@
     },
     "2026-12-07": {
       "dfw": 3,
-      "local": 7,
+      "local": 8,
       "national": 1
     }
   },
@@ -439,6 +439,11 @@
       "at": "2026-12-07T03:42:59.470896+00:00",
       "reason": "daily cap for crime reached",
       "title": "Pedestrian killed in street racing incident, Fort Worth police say"
+    },
+    "35a40687a3c8824e": {
+      "at": "2026-12-07T17:23:34.576873+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "Netflix Stuffs Kids Stockings With ‘Sing’ and ‘Steps’ Shorts, New Animated Film ‘Eddie and the Beanstalk’"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T00:15:33.739909+00:00",
@@ -532,7 +537,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T10:37:00-06:00",
+  "last_post_at": "2026-12-07T11:28:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1872,6 +1877,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Fort Worth country club expels Bo French after social media controversies",
       "url": "https://www.fox4news.com/news/fort-worth-country-club-expels-bo-french-after-social-media-controversies"
+    },
+    "5d3e30a308b09013": {
+      "at": "2026-12-07T11:28:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458111152",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4804819440318499392",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood"
     },
     "5e77cdaf8ea31f66": {
       "at": "2026-11-28T08:10:00-06:00",
@@ -5379,6 +5397,11 @@
       "reason": "a Nov. 28 recap of what the downtown TIRZ board heard on Nov. 4 (24 days old); the convention center's arena dome stood in for downtown's fo",
       "title": "Downtown Fort Worth could see $2.9B in economic activity by 2030"
     },
+    "677dc29bf3fa8506": {
+      "at": "2026-12-07T17:23:34.575674+00:00",
+      "reason": "Austin's match (the USWNT at Q2 Stadium in April), not Fort Worth or regional news",
+      "title": "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup"
+    },
     "6840542cfadd6ea0": {
       "at": "2026-12-02T15:15:11.559431+00:00",
       "reason": "same news already posted: 'Dallas County Sheriff signs controversial agreement with ICE' went out Dec 1 at 9:50 am; advocates' reactions add",
@@ -6402,7 +6425,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 327,
+  "total_posts": 328,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T15:15:05.124544+00:00",
@@ -6428,6 +6451,11 @@
       "at": "2026-12-07T15:49:27.351004+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
+    },
+    "732d979970364ad8": {
+      "at": "2026-12-07T17:23:34.575647+00:00",
+      "reason": "retry: the downtown skyline stood in for a burn unit at Texas Health Harris Methodist Hospital Fort Worth; a hospital's unit now takes the h",
+      "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "81442e8d07b6fa06": {
       "at": "2026-12-07T13:52:13.993719+00:00",
@@ -6479,6 +6507,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
+    "d35aad1066dd8a47": {
+      "at": "2026-12-07T17:23:34.577736+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
+      "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
+    },
     "de325741947368c8": {
       "at": "2026-12-07T13:18:35.398022+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6513,6 +6546,11 @@
       "at": "2026-12-07T03:42:59.471711+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
+    },
+    "f9ce724840bea3b2": {
+      "at": "2026-12-07T17:23:34.577721+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Chicago and Styx team up for 2027 tour coming to Fort Worth"
     },
     "ff76891dd2aec6f4": {
       "at": "2026-12-07T15:15:05.124553+00:00",

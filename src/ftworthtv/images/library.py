@@ -353,6 +353,16 @@ _HARM_RE = re.compile(r"\b(?:domestic violence|family violence|dating violence|i
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
                                   r"community centers?|senior centers?|fire stations?|aquatic centers?|(?:swimming )?pools?|"
                                   r"clinics?|nature center|botanic(?:al)? garden|"
+                                  # Dec 7, render 621: WFAA's "First-ever burn unit to open in Fort Worth this month, officials
+                                  # say" (a new unit at Texas Health Harris Methodist Hospital Fort Worth) drew the downtown
+                                  # skyline: a hospital's unit, ward or center is a building and the people in it, as the
+                                  # hospital is
+                                  r"burn (?:units?|centers?|wards?)|trauma (?:centers?|units?)|emergency (?:rooms?|departments?)|"
+                                  r"intensive care(?: units?)?|icus?|nicus?|picus?|maternity (?:wards?|units?)|labor and delivery|"
+                                  r"cancer (?:centers?|institutes?)|medical (?:centers?|campus(?:es)?)|urgent care|"
+                                  r"surgical (?:centers?|units?)|psychiatric (?:hospitals?|units?)|"
+                                  r"behavioral health (?:centers?|hospitals?|units?)|hospices?|nursing homes?|"
+                                  r"dialysis (?:centers?|clinics?)|"
                                   # Nov 30, render 413: the Fort Worth Report's "Where to help Tarrant area pets this holiday
                                   # season" (shelter donation drives) drew the downtown skyline: animals take animals or nothing
                                   r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?|"

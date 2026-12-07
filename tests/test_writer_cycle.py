@@ -5262,3 +5262,49 @@ def test_render_619_rules(settings):
                   url="https://www.kxan.com/news/national-news/tesla-second-texas-factory/", published=now - timedelta(minutes=10))
     kept, dropped = filter_stories([texas], settings, State(settings.state_path), now)
     assert not any(r == "a station's national-news story with no Texas place in its headline" for _, r in dropped), dropped
+
+
+def test_render_621_rules(settings):
+    """Dec 7, render 621: the City of Arlington's "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood" was filed
+    as sports for "Colonial"; WFAA's "First-ever burn unit to open in Fort Worth this month, officials say" drew the downtown
+    skyline; KVUE's "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup" passed as Texas sports."""
+    from ftworthtv.filters import filter_stories, infer_category, other_metro_game
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, city_view_misfit, topics_for
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 7, 17, 15, tzinfo=timezone.utc)
+    # a neighborhood named Colonial is no golf; the tournament still is
+    arl = Story(id="arl", source="City of Arlington", source_kind="rss", official=True,
+                title="$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
+                summary=("Beginning in January 2027, the City of Arlington Public Works Department will initiate construction to "
+                         "improve the streets in the Colonial Estates Neighborhood."),
+                url="https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood",
+                published=now - timedelta(minutes=20))
+    assert infer_category(arl) != "sports"
+    for golf in ("Scottie Scheffler wins at Colonial for the second time", "Colonial field set for the Charles Schwab Challenge"):
+        assert infer_category(Story(id="g", source="WFAA", source_kind="rss", title=golf, summary="", url="https://x.test/g")) == "sports", golf
+    # a hospital's unit takes the hospital or no picture, never a city view
+    burn = "First-ever burn unit to open in Fort Worth this month, officials say"
+    lead = ("Tarrant County will soon have access to its first-ever dedicated burn unit, according to a press release from Texas "
+            "Health Resources. The county's first dedicated burn unit will open at Texas Health Harris Methodist Hospital Fort Worth.")
+    assert city_view_misfit(burn, "business")
+    topics = topics_for(f"{burn} {lead}", "business", "local", title=burn)
+    assert topics and not set(topics) & GENERIC_CITY_TOPICS, topics
+    for unit in ("New trauma center opens in north Fort Worth", "Cook Children's expands its NICU", "Urgent care clinic opens in Keller"):
+        assert city_view_misfit(unit, "business"), unit
+    assert not city_view_misfit("Downtown Fort Worth plan heads to the council", "business")
+    # another metro's game with none of our teams in it is that city's calendar
+    title = "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup"
+    assert other_metro_game(title)
+    assert other_metro_game("Houston to host USMNT friendly at NRG Stadium in March")
+    for ours in ("TCU falls at Houston in Big 12 opener", "Longhorns top Aggies in Austin", "Cowboys at Houston: what to watch",
+                 "USWNT qualifies for 2027 FIFA Women's World Cup with win in North Texas", "Texas beats Michigan in Austin"):
+        assert not other_metro_game(ours), ours
+    kvue = Story(id="kvue", source="KVUE Austin", source_kind="rss", title=title,
+                 summary=("The U.S. women's national soccer team's ties to Austin go back to June 2021. AUSTIN, Texas — The U.S. "
+                          "women's national soccer team (USWNT) has announced the first three matches of a five-game \"Road to "
+                          "Brazil\" series ahead of the 2027 Women's World Cup, including a match in Austin."),
+                 url="https://www.kvue.com/article/sports/soccer/us-womens-national-soccer-team-austin-fifa-womens-world-cup/269-7f7bb2b4",
+                 published=now - timedelta(minutes=15))
+    kept, dropped = filter_stories([kvue], settings, State(settings.state_path), now)
+    assert not kept and dropped, (kept, dropped)
+    assert dropped[0][1] in ("another metro's game: none of the teams we follow", "another metro's local story"), dropped

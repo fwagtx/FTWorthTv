@@ -772,6 +772,14 @@ def other_metro_team(title: str) -> bool:
     return bool(_OTHER_METRO_TEAM_RE.search(title or "")) and not _DFW_TEAM_RE.search(title or "")
 
 
+# Dec 7, render 621: KVUE's "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup" (an April friendly in
+# Austin) passed as Texas sports and was drafted as a sports text card: Texas teams are followed like local news, but a game
+# another metro hosts, with none of the teams we follow in it, is that city's sports calendar
+def other_metro_game(title: str) -> bool:
+    """A sports headline set in another Texas metro ("Austin's Q2 Stadium") that names none of the teams we follow."""
+    return other_metro_title(title) and not _DFW_TEAM_RE.search(title or "")
+
+
 # Nov 29, render 374: CBS Sports' "Joe Milton resisted leaving Cowboys after being signed by Eagles but may have found a home in
 # Philly", a feature on the Eagles' quarterback three days after his Thanksgiving comeback: a DFW team named only as a player's
 # old team, in a story about the team he plays for now, is that city's sports feature
@@ -3247,6 +3255,12 @@ _NOT_BREAKING_RE = re.compile(r"\b(?:active shooter|evacuation|lockdown|shelter 
 # Dec 3, render 482: The Hollywood Reporter's "'Dune' Stars Weigh in on Going Up Against 'Avengers: Doomsday'" was filed as sports
 # for "Stars" and drawn with a college practice rink: a film's, a show's or a genre's stars are its cast, not the Dallas Stars
 _NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state park|forest|army) rangers?\b|"   # Dec 6, render 589
+                            # Dec 7, render 621: the City of Arlington's "$3.7 Million Asphalt Reclamation in Colonial Estates
+                            # Neighborhood" was filed as sports for "Colonial" (the PGA Tour stop at Colonial Country Club): a
+                            # neighborhood, a street, a school or a church named Colonial, or the colonial era, is no golf
+                            r"\bcolonial[- ](?:estates|hills|heights|park|village|acres|gardens|place|manor|terrace|oaks|woods|"
+                            r"parkway|pkwy|drive|street|avenue|road|lane|court|circle|apartments|homes|neighborhoods?|elementary|"
+                            r"middle|high|school|church|baptist|era|style|styled|revival|times|williamsburg)\b|"
                             r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
                             r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
                             r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b|"
@@ -3794,6 +3808,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if tier[0] == "texas" and cat not in ("sports", "politics", "business") and other_metro_title(story.title) \
                     and not statewide(story):
                 dropped.append((story, "another metro's local story"))         # a body found in a downtown Houston elevator shaft is Houston's news
+                continue
+            if tier[0] == "texas" and cat == "sports" and other_metro_game(story.title) and not statewide(story):
+                dropped.append((story, "another metro's game: none of the teams we follow"))   # the USWNT in Austin (render 621)
                 continue
             if tier[0] in ("texas", "dfw") and another_states_story(story.title):
                 dropped.append((story, "another state's story"))                # a New Mexico prison escape is New Mexico's news
