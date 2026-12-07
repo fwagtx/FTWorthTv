@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-091240/01-first-college-basketball-net-rankings-released-b/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-091240/01-first-college-basketball-net-rankings-released-b/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "First college basketball NET rankings released by NCAA: Illinois debuts at No. 1 ahead of Houston, Vanderbilt",
+    "caption": "The Fighting Illini and Cougars are at the top of the NCAA's metric for evaluating teams for the NCAA Tournament. The NET replaced the RPI as an official selection committee criterion before the start of the 2018-19 season.\n\nIt is a results- and prediction-based metric.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-basketball/news/net-ncaa-tournament-rankings-illinois-houston/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b0c323c2a3e2fecd",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "First college basketball NET rankings released by NCAA: Illinois debuts at No. 1 ahead of Houston, Vanderbilt",
+    "summary": "The Fighting Illini and Cougars are at the top of the NCAA's metric for evaluating teams for the NCAA Tournament. The first official men's college basketball NET rankings — a ranking system utilized as a sorting tool for the NCAA Tournament selection committee that factors in winning percentage, game results, strength of schedule, game location, wins and losses quality, and team efficiency — debuted Monday with Illinois at No. 1 and Houston at No. 2. The NET replaced the RPI as an official selection committee criterion before the start of the 2018-19 season. It is a results- and prediction-based metric. Since the introduction of the NET in 2018-19, the eventual national champion has been ranked in the top 10 of the NET in six of the seven years the NCAA Tournament was held. Last season, Michigan debuted at No. 1 in the rankings and went on to win the national title. Florida debuted at…",
+    "url": "https://www.cbssports.com/college-basketball/news/net-ncaa-tournament-rankings-illinois-houston/",
+    "published": "2026-12-07T14:59:42+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/07/8966ce31-9ca5-4e35-8b14-8e00c9f24326/untitled-design-88.png",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6625
+  }
+}
