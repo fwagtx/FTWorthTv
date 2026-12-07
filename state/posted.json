@@ -18,7 +18,8 @@
     "2026-12-03": 20,
     "2026-12-04": 18,
     "2026-12-05": 14,
-    "2026-12-06": 17
+    "2026-12-06": 17,
+    "2026-12-07": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -199,6 +200,10 @@
       "sports": 6,
       "traffic": 1,
       "weather": 1
+    },
+    "2026-12-07": {
+      "crime": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -300,6 +305,10 @@
       "nws_forecast": 1,
       "rss": 14,
       "video": 2
+    },
+    "2026-12-07": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -394,6 +403,10 @@
       "dfw": 4,
       "local": 11,
       "texas": 2
+    },
+    "2026-12-07": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -462,11 +475,6 @@
       "reason": "daily cap for sports reached",
       "title": "FSU hires Ohio State assistant Guerreri, Cowboys assistant Uzu-Diribe as DCs"
     },
-    "bfc80889b3c5a097": {
-      "at": "2026-12-05T04:43:01.495183+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
-    },
     "c720376c584e098c": {
       "at": "2026-12-07T02:13:01.348177+00:00",
       "reason": "daily cap for sports reached",
@@ -514,7 +522,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-06T22:27:00-06:00",
+  "last_post_at": "2026-12-07T06:52:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -981,6 +989,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "2 pets die, 1 rescued as Fort Worth firefighters respond to multiple fires amid cold weather",
       "url": "https://www.fox4news.com/news/2-pets-die-1-rescued-fort-worth-firefighters-respond-multiple-fires-amid-cold-weather"
+    },
+    "24764bbc187e24eb": {
+      "at": "2026-12-07T06:27:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457637539",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2353387350709977541",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Temperatures will be slow to warm this week as mornings start in 30s, 40s across North Texas",
+      "url": "https://www.cbsnews.com/texas/news/dallas-texas-weather-today-fort-worth-forecast-temperatures-cold-dec-7/"
     },
     "24b87d7eea5e8a9f": {
       "at": "2026-11-19T22:00:00+00:00",
@@ -3147,6 +3168,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Two killed, two critically injured in late-night two-vehicle crash in south Fort Worth",
       "url": "https://www.fox4news.com/news/two-killed-two-critically-injured-late-night-two-vehicle-crash-south-fort-worth"
+    },
+    "b33272d4ce5d5da5": {
+      "at": "2026-12-07T06:52:00-06:00",
+      "category": "crime",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "457637655",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8362366417720986964",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth High School mourns the suspected murder of an assistant principal",
+      "url": "https://www.youtube.com/watch?v=r_5g65ipnQU"
     },
     "b405ace65dd7e7b3": {
       "at": "2026-12-04T14:38:42-06:00",
@@ -5367,6 +5401,11 @@
       "reason": "volunteers preparing meals (a happening) with a stock family carving a turkey at home; a community post takes a picture of it or none",
       "title": "North Texas volunteers prepare 7,000 Thanksgiving meals for neighbors in need"
     },
+    "826a8afb39d18e7f": {
+      "at": "2026-12-07T12:18:32.138105+00:00",
+      "reason": "not Fort Worth or regional news: a national entertainment page that offers the Golden Globes nominations livestream (a stream a card cannot ",
+      "title": "Watch the Golden Globes Nominations Livestream"
+    },
     "8356309c54d3e263": {
       "at": "2026-12-06T16:17:35.524852+00:00",
       "reason": "a wait on today's Selection Sunday: the bracket comes out this morning, and the caption is a roundup of other teams' title games that never ",
@@ -6196,7 +6235,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 316,
+  "total_posts": 318,
   "tried": {
     "1169c1a6d2d700bd": {
       "at": "2026-12-06T12:23:38.778171+00:00",
@@ -6373,7 +6412,8 @@
     "lib-supercell-with-bell-bottom-updraft-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "commons-163262459"
+    "commons-163262459",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }

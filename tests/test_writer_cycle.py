@@ -4930,3 +4930,29 @@ def test_render_609_rules(settings, now):
     copy, _ = write_copy(story, settings, now, force_template=True)
     assert "not yet in custody" not in copy.caption, copy.caption
     assert "hit a male pedestrian" in copy.caption, copy.caption
+
+
+def test_render_611_rules(settings, now, tmp_path):
+    """Dec 7, render 611: The Hollywood Reporter's "Watch the Golden Globes Nominations Livestream" (a page to bookmark and
+    "livestream the announcement right here") was drafted as a culture post: a title that offers a live stream to watch is a
+    viewing guide, and its point is a stream a card cannot play."""
+    from ftworthtv.filters import filter_stories, stream_guide
+    from ftworthtv.state import State
+    for guide in ("Watch the Golden Globes Nominations Livestream",
+                  "College Football Playoff selection show live stream: Watch online, TV channel, time, 2026 bowl games, picks",
+                  "Grammy nominations live-stream: watch it live here"):
+        assert stream_guide(guide), guide
+    for news in ('Trump calls off plan to livestream Fort Hood shooter\'s execution, says people "would rather not watch him die"',
+                 "Game Show Sets Have Found a Second Life on Interactive Live Streams",
+                 "Watch Live: Fort Worth leaders host Panther Island groundbreaking ceremony",
+                 "Watch live: GM Financial Parade of Lights to return to Fort Worth for the 2026 holiday season",
+                 "Fort Worth ISD board to livestream budget hearings after complaints"):
+        assert not stream_guide(news), news
+    story = Story(id="thr-globes", source="The Hollywood Reporter", source_kind="rss",
+                  title="Watch the Golden Globes Nominations Livestream",
+                  summary=("The 2027 Golden Globe nominations are being announced early Monday morning. You can bookmark this "
+                           "page and livestream the announcement right here when it starts Monday morning."),
+                  url="https://www.hollywoodreporter.com/movies/movie-news/watch-2027-golden-globes-nominations-livestream-online-1236769197/",
+                  published=now - timedelta(hours=1))
+    _, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), now)
+    assert any("live stream" in reason for s, reason in dropped if s.id == "thr-globes"), dropped

@@ -552,6 +552,22 @@ _GAME_NOTES_RE = re.compile(r"^(?:(?:post|pre)-?game|game|weekly|match|series|we
                            # Dec 6, render 581: WFAA's "SEC Championship: How to watch Texas vs. Georgia, ticket info" was
                            # drafted the morning after the game, once its result had gone out: a label before the colon
                            r"(?:^|:\s*)how to (?:watch|stream|listen)\b|\bwhere to (?:watch|stream)\b|\bwhat channel\b|\btv schedule\b", re.I)
+# Dec 7, render 611: The Hollywood Reporter's "Watch the Golden Globes Nominations Livestream" (a page to bookmark and
+# "livestream the announcement right here") was drafted as a culture post with a photo of two guests at last year's
+# ceremony: a title that offers a live stream to watch is a viewing guide, like "how to watch", and its point is a stream
+# a card cannot play. News about a stream ("Trump calls off plan to livestream ...") offers nothing to watch and stays
+_STREAM_GUIDE_RE = re.compile(r"\blive[- ]?stream", re.I)
+_WATCH_OFFER_RE = re.compile(r"(?:^|[:|—–-]\s*)[\"'‘“]?watch\b|\bwatch (?:it )?(?:online|live|free|here|now)\b", re.I)
+
+
+def stream_guide(title: str) -> bool:
+    """'Watch the Golden Globes Nominations Livestream', 'College Football Playoff selection show live stream: Watch online,
+    TV channel, time': a page that offers a live stream to watch (Dec 7, render 611). "... says people 'would rather not
+    watch him die'" is news about a stream and offers nothing"""
+    t = title or ""
+    return bool(_STREAM_GUIDE_RE.search(t) and _WATCH_OFFER_RE.search(t))
+
+
 _GRADES_RE = re.compile(r"\bgrades\s*:|\breport cards?\b", re.I)          # CBS's grades column, but only for a game: a school's
                                                                           # A-F grades or report card are education news
 
@@ -3380,6 +3396,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if game_notes(story.title):
             dropped.append((story, "a team's game notes or quotes sheet, not a story"))
+            continue
+        if story.source_kind == "rss" and stream_guide(story.title):
+            dropped.append((story, "a page that offers a live stream to watch: its point is a stream we cannot show"))
             continue
         if story.source_kind in ("rss", "video") and retail_promotion(story.title):
             dropped.append((story, "a store's promotion (reads like an ad)"))
