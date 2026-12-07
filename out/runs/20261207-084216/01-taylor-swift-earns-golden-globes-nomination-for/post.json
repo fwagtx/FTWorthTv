@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-084216/01-taylor-swift-earns-golden-globes-nomination-for/post.jpg",
+    "credit": "Photo: SaffaGuy via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taylor-Swift-Eras01.jpg",
+    "photo_id": "commons-200065247",
+    "subject": "entity:taylor swift"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-084216/01-taylor-swift-earns-golden-globes-nomination-for/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Taylor Swift Earns Golden Globes Nomination for “I Knew It, I Knew You”",
+    "caption": "The singer earns her sixth nomination and the fifth in the category for her song in 'Toy Story 5' Taylor Swift has earned yet another Golden Globe nomination.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f9a0dc2eb82a4753",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Taylor Swift Earns Golden Globes Nomination for “I Knew It, I Knew You”",
+    "summary": "The singer earns her sixth nomination and the fifth in the category for her song in 'Toy Story 5' Taylor Swift has earned yet another Golden Globe nomination. The pop star has earned a nod in the best original song, motion picture category for her song “I Knew It, I Knew You” from Toy Story 5 . “I Knew It, I Knew You” will go up against other nominees La Bola Negra’ s “La Nieve,” Wildwood’ s “The Better Part of Bravery,” The Debut’ s “Jesse Eisenberg,” The Odyssey’s “When I’m Home” and Behemoth! ‘s “Your God is Sleeping” at the Golden Globes . The song, co-written and co-produced by Swift’s frequent collaborator and Bleacher’s frontman Jack Antonoff, is inspired by the film’s iconic character Jessie. “I Knew It, I Knew You” takes the pop star back to her country pop roots for the first time in over a decade. It’s also a rare moment of mainstream chart crossover for a film soundtrack…",
+    "url": "https://www.hollywoodreporter.com/music/film-tv-music-news/taylor-swift-golden-globes-nomination-toy-story-5-1236770616/",
+    "published": "2026-12-07T14:15:03+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "golden globes"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.4092
+  }
+}
