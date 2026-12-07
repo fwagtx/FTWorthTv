@@ -677,5 +677,22 @@
    "unt"
   ],
   "lesson": "Dec 6 (render 595): WFAA's bowl-game story drew UNT's Avenue C dorms in Denton: the library has no UNT football photo and the campus stayed behind the team topic as a fallback. A sports story takes its team, its stadium or a sports card, never the campus"
+ },
+ {
+  "title": "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?",
+  "body": "Taylor Swift was nominated for a Golden Globe for her \"Toy Story 5\" song \"I Knew It, I Knew You\": Will the 5th time be the charm? We knew it: Taylor Swift and Jack Antonoff's \"I Knew It, I Knew You\" from Toy Story 5 was nominated for a Golden Globe bright and early on Monday morning (Dec. 7). This is Swift's fifth Golden Globe nomination.",
+  "category": "events",
+  "mode": "search",
+  "search": [
+   "Taylor Swift"
+  ],
+  "not_search": [
+   "Taylor Swift Nominated"
+  ],
+  "rejected_photos": [
+   "Hanna of Cowes au départ du Golden Globe 2026.jpg",
+   "Hanna_of_Cowes_au_d%C3%A9part_du_Golden_Globe_2026.jpg"
+  ],
+  "lesson": "Dec 7 (render 614): the \"th\" of \"5th\" kept Billboard's Title Case headline from being read as Title Case, so \"Taylor Swift Nominated\" was searched as a name, found nothing, and \"Golden Globe\" found a yacht at the start of the Golden Globe Race. An ordinal is no word, and a name that means two things takes only files of the story's meaning"
  }
 ]

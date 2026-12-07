@@ -220,6 +220,7 @@ HEADLINE_VERBS = {
     "returned", "launches", "launched", "debuts", "debuted", "slams", "slammed", "responds", "addresses", "denies", "denied",
     "files", "filed", "sues", "sued", "settles", "settled", "celebrates", "honors", "honored", "unveils", "unveiled", "books",
     "booked", "cancels", "canceled", "cancelled", "renews", "renewed", "hires", "hired", "fires", "fired", "names", "named",
+    "nominates", "nominated", "snubbed",
     "taps", "tapped", "picks", "picked", "plays", "played", "performs", "performed", "tops", "topped", "hits", "breaks",
     "explains", "details", "recalls", "remembers", "admits", "apologizes", "calls", "called", "criticizes", "defends", "praises",
     "thanks", "welcomes", "mourns", "pays", "gives", "wants", "plans", "hosts", "hosted", "headlines", "leads", "nabs", "scores",
@@ -238,7 +239,11 @@ HEADLINE_VERBS = {
 
 
 def _title_case(tokens: list[str]) -> bool:
-    words = [t for t in tokens if t != "|" and len(_clean(t)) >= 2 and _clean(t).lower() not in _MINOR]
+    # the "th" left of "5th" is no word: Dec 7, render 614, Billboard's "Taylor Swift Nominated for a Golden Globe: Will the 5th
+    # Time Be the Charm?" counted it as a lowercase word, so the headline was not read as Title Case, "Taylor Swift Nominated"
+    # stayed one name, found nothing, and the search fell to "Golden Globe" and a yacht in the Golden Globe Race
+    words = [t for t in tokens if t != "|" and len(_clean(t)) >= 2 and _clean(t).lower() not in _MINOR
+             and not _ORDINAL_RE.match(_clean(t))]
     return len(words) >= 4 and sum(1 for t in words if _capitalised(t)) >= 0.9 * len(words)
 
 

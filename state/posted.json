@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 5
+    "2026-12-07": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -206,6 +206,7 @@
       "crime": 1,
       "culture": 1,
       "sports": 1,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -311,7 +312,7 @@
     },
     "2026-12-07": {
       "rss": 4,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -409,7 +410,7 @@
     },
     "2026-12-07": {
       "dfw": 1,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -525,7 +526,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T08:07:00-06:00",
+  "last_post_at": "2026-12-07T08:32:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -761,6 +762,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "AFFIDAVIT: Fort Worth narcotics officer charged with fentanyl possession after overdose",
       "url": "https://www.fox4news.com/news/affidavit-fort-worth-narcotics-officer-charged-fentanyl-possession-after-apparent-overdose"
+    },
+    "11fe08ed9fb16d47": {
+      "at": "2026-12-07T08:32:00-06:00",
+      "category": "traffic",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "457771508",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6772158508243007100",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Semi carrying produce catches fire overnight in Fort Worth, police say",
+      "url": "https://www.youtube.com/watch?v=0gMCfPoPB3g"
     },
     "15be76b7ed9e72bc": {
       "at": "2026-11-25T13:55:00-06:00",
@@ -4720,6 +4734,11 @@
       "at": "2026-11-23T14:22:51.705168+00:00",
       "reason": "a Dallas youth tournament four months away (March 2027), captioned with West Ham's relegation instead of the news"
     },
+    "0e356df28bdbb454": {
+      "at": "2026-12-07T13:52:13.992149+00:00",
+      "reason": "the photo is a yacht at the start of the Golden Globe Race (sailing), not the Golden Globe Awards or Taylor Swift",
+      "title": "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?"
+    },
     "0e9f09cd424fe7e9": {
       "at": "2026-11-22T13:45:41.339341+00:00",
       "reason": "TCU's postgame notes sheet for the game the 7:45 recap already covered; a stats page, not a story (rule added)"
@@ -6287,7 +6306,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 321,
+  "total_posts": 322,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T12:46:56.022985+00:00",
@@ -6330,7 +6349,7 @@
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
     "81442e8d07b6fa06": {
-      "at": "2026-12-07T04:21:07.327426+00:00",
+      "at": "2026-12-07T13:52:13.993719+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Natural Christmas trees running out across North Texas farms"
     },
@@ -6340,7 +6359,7 @@
       "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
     },
     "8da531474a6e992c": {
-      "at": "2026-12-06T15:12:40.848766+00:00",
+      "at": "2026-12-07T13:52:13.993723+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas woman dead after stabbing call, disturbance"
     },
@@ -6364,6 +6383,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
+    "c5c8f5f88180dbe8": {
+      "at": "2026-12-07T13:52:13.993704+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
+    },
     "c5f2fbffa75757f4": {
       "at": "2026-12-07T03:42:59.471735+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6385,7 +6409,7 @@
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
     "ea5a5fc2e035d6a3": {
-      "at": "2026-12-07T04:21:07.327422+00:00",
+      "at": "2026-12-07T13:52:13.993725+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },

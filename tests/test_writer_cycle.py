@@ -5028,3 +5028,38 @@ def test_render_613_rules(settings, monkeypatch):
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "riGv6rqIh-o" and r.startswith("same news already posted: Arlington ISD to review District")
                for s, r in report.skipped), report.skipped
+
+
+def test_render_614_rules(settings, monkeypatch):
+    """Dec 7, render 614: Billboard's "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?" searched
+    "Taylor Swift Nominated" (the "th" of "5th" kept the headline from reading as Title Case), found nothing, and "Golden Globe"
+    found Commons' "Hanna of Cowes au départ du Golden Globe 2026": a yacht at the start of the Golden Globe Race."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import PhotoCandidate, homonym_photo
+    from ftworthtv.images.subject import plan_subject
+    title = "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?"
+    body = ("Taylor Swift was nominated for a Golden Globe for her \"Toy Story 5\" song \"I Knew It, I Knew You\". This is Swift's "
+            "fifth Golden Globe nomination. She is widely expected to win not only the Globe, but also the Oscar.")
+    story = f"{title} {body}"
+    plan = plan_subject(title, body, "events")
+    assert plan.search_names[0] == "Taylor Swift" and "Taylor Swift Nominated" not in plan.search_names, plan.search_names
+    assert plan_subject(title, "", "events").search_names == ["Taylor Swift"]       # with no text, "Nominated" ends the name
+    for name in ("Hanna of Cowes au départ du Golden Globe 2026.jpg", "file:hanna of cowes au d%c3%a9part du golden globe 2026.jpg",
+                 "Golden Globe Race 2018 start Les Sables-d'Olonne.jpg", "Golden Globe yacht Suhaili.jpg"):
+        assert homonym_photo(name, "Golden Globe", story), name
+        assert homonym_photo(name, "Golden Globe", story + " Swift leads the race for best original song."), name
+    for name in ("Golden Globe Awards statuette.jpg", "Taylor Swift at the 2020 Golden Globes.jpg", "Cowes harbour.jpg"):
+        assert not homonym_photo(name, "Golden Globe", story), name
+    race = "Kirsten Neuschäfer wins the Golden Globe Race, sailing alone around the world in her yacht Minnehaha."
+    assert not homonym_photo("Minnehaha au départ du Golden Globe 2022.jpg", "Golden Globe Race", race)
+    boat = PhotoCandidate(id="commons-199110263", url="https://x/a.jpg", credit="Photo: Jihel12 via Wikimedia Commons (CC BY-SA 4.0)",
+                          license="wikimedia-cc", provider="wikimedia", alt="Hanna of Cowes",
+                          source_url="https://commons.wikimedia.org/wiki/File:Hanna_of_Cowes_au_d%C3%A9part_du_Golden_Globe_2026.jpg",
+                          title="File:Hanna of Cowes au départ du Golden Globe 2026.jpg")
+    statuette = PhotoCandidate(id="commons-2", url="https://x/b.jpg", credit="Photo: B via Wikimedia Commons (CC BY 2.0)",
+                               license="wikimedia-cc", provider="wikimedia", alt="Golden Globe statuette",
+                               source_url="https://commons.wikimedia.org/wiki/File:Golden_Globe_Awards_statuette.jpg",
+                               title="File:Golden Globe Awards statuette.jpg")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[boat, statuette]]))
+    got = providers.find_photo("Golden Globe", settings, story_text=story, headline=title, fallback=False)
+    assert got is not None and got.id == "commons-2", got

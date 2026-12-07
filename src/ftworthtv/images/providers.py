@@ -758,6 +758,32 @@ def other_event_photo(titled: str, query: str, story_text: str) -> bool:
     return bool(words) and not (words & story)
 
 
+# Dec 7, render 614: Billboard's "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?" drew Commons'
+# "Hanna of Cowes au départ du Golden Globe 2026": a yacht at the start of the Golden Globe Race, the solo sailing race around
+# the world, for a story about the film awards. A name with two meanings: the file's other words name the meaning the story
+# is not about. name -> (that other meaning's words in a file title, the same meaning's words in a story). A story says
+# "awards race" too, so "race" alone never puts a story on the water.
+_HOMONYMS = {
+    r"golden globes?": (r"race|racing|sail\w*|yacht\w*|voiliers?|bateaux?|boats?|skippers?|regattas?|ketch|sloop|d[ée]part|"
+                        r"ggr|sables|cowes|circumnavigat\w*|round[- ]the[- ]world|tour du monde",
+                        r"sail\w*|yacht\w*|voiliers?|skippers?|boats?|regattas?|circumnavigat\w*|round[- ]the[- ]world|"
+                        r"golden globe race"),
+}
+
+
+def homonym_photo(titled: str, query: str, story_text: str) -> bool:
+    """The story and the file share a name that means two things (the Golden Globe awards, the Golden Globe yacht race) and
+    the file's other words say it is the meaning the story is not about."""
+    t = unquote(titled or "").replace("_", " ")
+    mine = f"{query or ''} {story_text or ''}"
+    for name, (file_sense, story_sense) in _HOMONYMS.items():
+        if not (re.search(rf"\b{name}\b", t, re.I) and re.search(rf"\b{name}\b", mine, re.I)):
+            continue
+        if re.search(rf"\b(?:{file_sense})\b", t, re.I) and not re.search(rf"\b(?:{story_sense})\b", story_text or "", re.I):
+            return True
+    return False
+
+
 # Nov 26, render 286: KXAN's "Texas football grateful ahead of Texas A&M game" drew "Texas A&M Women's Volleyball at White House
 # 2026": another sport, the opponent, and a visit to the White House the story never mentions
 _SPORT_NAMES = ("football", "basketball", "baseball", "softball", "volleyball", "soccer", "hockey", "golf", "tennis", "swimming",
@@ -967,6 +993,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Nov 24: "Acacia cyclops 452574694.jpg" (seed pods) for the X-Men's Cyclops
             if other_event_photo(name + " " + (cand.title or ""), q, story_text):
                 continue                  # another place's grand opening is not this one
+            if homonym_photo(name + " " + (cand.title or ""), q, story_text):
+                continue                  # a yacht in the Golden Globe Race is not the Golden Globe awards (render 614)
             if other_sport_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # a volleyball team at the White House is not a football story
             if other_team_photo(name + " " + (cand.title or ""), story_text):
