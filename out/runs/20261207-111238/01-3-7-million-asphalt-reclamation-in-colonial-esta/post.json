@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/01-3-7-million-asphalt-reclamation-in-colonial-esta/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/01-3-7-million-asphalt-reclamation-in-colonial-esta/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
+    "caption": "Beginning in January 2027, the City of Arlington Public Works Department will initiate construction to improve the streets in the Colonial Estates Neighborhood.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "5d3e30a308b09013",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
+    "summary": "Beginning in January 2027, the City of Arlington Public Works Department will initiate construction to improve the streets in the Colonial Estates Neighborhood.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood",
+    "published": "2026-12-07T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-colonial-estates-asphalt-reclamation-12-07-2026.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-colonial-estates-asphalt-reclamation-12-07-2026.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 1,
+    "score": 0.7655
+  }
+}

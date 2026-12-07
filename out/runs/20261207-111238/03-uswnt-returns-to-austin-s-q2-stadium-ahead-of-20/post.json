@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T18:02:38.328143+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/03-uswnt-returns-to-austin-s-q2-stadium-ahead-of-20/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/03-uswnt-returns-to-austin-s-q2-stadium-ahead-of-20/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup",
+    "caption": "The U.S. women's national soccer team's ties to Austin go back to June 2021. The team was first to play at Q2 Stadium, beating Nigeria 2-0.\n\nThe series includes three matches in April 2027 and two in June 2027. U.S. Soccer said the June matches will be announced soon.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/sports/soccer/us-womens-national-soccer-team-austin-fifa-womens-world-cup/269-7f7bb2b4-edf5-4a07-b5ba-243f87b27563\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "677dc29bf3fa8506",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "USWNT returns to Austin's Q2 Stadium ahead of 2027 FIFA Women's World Cup",
+    "summary": "The U.S. women's national soccer team's ties to Austin go back to June 2021. The team was first to play at Q2 Stadium, beating Nigeria 2-0. AUSTIN, Texas — The U.S. women's national soccer team (USWNT) has announced the first three matches of a five-game \"Road to Brazil\" series ahead of the 2027 Women's World Cup, including a match in Austin. The series includes three matches in April 2027 and two in June 2027. U.S. Soccer said the June matches will be announced soon. The April matches are: April 18: vs. Nigeria at Snapdragon Stadium in San Diego. April 21: vs. Nigeria at PayPal Park in San Jose, California. April 24: vs. Uruguay at Q2 Stadium in Austin. The 2027 FIFA Women's World Cup will be played next summer in Brazil. The announcement follows the USWNT's team's third-place finish at the 2026 Concacaf W Championship, where it beat Mexico 3-1 at Shell Energy Stadium in Houston. The…",
+    "url": "https://www.kvue.com/article/sports/soccer/us-womens-national-soccer-team-austin-fifa-womens-world-cup/269-7f7bb2b4-edf5-4a07-b5ba-243f87b27563",
+    "published": "2026-12-07T17:00:30+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KVUE/images/d59b8f72-4682-4b65-a8bc-e110d30b86b3/20261207T161140/d59b8f72-4682-4b65-a8bc-e110d30b86b3_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6924
+  }
+}

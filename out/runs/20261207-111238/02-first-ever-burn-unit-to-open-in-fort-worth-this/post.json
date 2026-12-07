@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T17:37:38.328143+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/02-first-ever-burn-unit-to-open-in-fort-worth-this/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-111238/02-first-ever-burn-unit-to-open-in-fort-worth-this/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "First-ever burn unit to open in Fort Worth this month, officials say",
+    "caption": "Fort Worth will soon have its own dedicated burn unit as growth drives demand from \"a handful of patients a year to serving hundreds.\" Tarrant County will soon have access to its first-ever dedicated burn unit, according to a press release from Texas Health Resources.\n\nAs the population of Fort Worth has grown, so too has the need for advanced inpatient care for burn victims, the release states. The county's first dedicated burn unit will open at Texas Health Harris Methodist Hospital Fort Worth this month, the release states.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/health/burn-unit-fort-worth-opening-december-texas-health-methodist/287-ca25183a-6da9-46a2-b98b-55395219a062\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "732d979970364ad8",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "First-ever burn unit to open in Fort Worth this month, officials say",
+    "summary": "Fort Worth will soon have its own dedicated burn unit as growth drives demand from \"a handful of patients a year to serving hundreds.\" FORT WORTH, Texas — Tarrant County will soon have access to its first-ever dedicated burn unit, according to a press release from Texas Health Resources. As the population of Fort Worth has grown, so too has the need for advanced inpatient care for burn victims, the release states. The county's first dedicated burn unit will open at Texas Health Harris Methodist Hospital Fort Worth this month, the release states. The unit will be located on the fifth floor of the Jane and John Justin Tower and is part of a broader expansion including a remodeled floor for new mothers and their babies. The new unit will be equipped to treat a range of burn injuries, with plans to expand its capabilities over time. The expansion comes after the hospital has seen demand…",
+    "url": "https://www.wfaa.com/article/news/health/burn-unit-fort-worth-opening-december-texas-health-methodist/287-ca25183a-6da9-46a2-b98b-55395219a062",
+    "published": "2026-12-07T16:59:44+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/f1bb7383-73f2-442e-9fcc-011075f49ffe/20261207T154853/f1bb7383-73f2-442e-9fcc-011075f49ffe_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.7316
+  }
+}
