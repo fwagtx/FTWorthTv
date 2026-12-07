@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-174252/01-collaborative-business-environment-fueled-hispan/post.jpg",
+    "credit": "Photo: Eric E. Garcia | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/07/collaborative-business-environment-fueled-hispanic-chambers-growth/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-174252/01-collaborative-business-environment-fueled-hispan/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Collaborative business environment fueled Hispanic chamber’s growth",
+    "caption": "The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million in contracts in 2026. In addition, about $70,000 grants were awarded to small businesses to aid in their growth.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/07/collaborative-business-environment-fueled-hispanic-chambers-growth/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c1388db7d6fa5239",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Collaborative business environment fueled Hispanic chamber’s growth",
+    "summary": "The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million in contracts in 2026. The theme for the day was clear: “You will never build alone.” That was the message city and business leaders emphasized during the Fort Worth Hispanic Chamber of Commerce’s 2026 year-end luncheon at Cullen Yards on Dec. 2. That collaborative business environment led to chamber members receiving $7.2 million in small business contracts in 2026 — up from $1.9 million last year. In addition, about $70,000 grants were awarded to small businesses to aid in their growth. “Nothing in Fort Worth occurs in a silo,” Fort Worth Mayor Pro Tem Carlos Flores said. “We are a collaborative city. That’s how we roll. And that’s how we should (be) in business and relationships. It only makes us stronger when we do so.” The Hispanic chamber had robust growth in 2026 with its 865 active members and…",
+    "url": "https://fortworthreport.org/2026/12/07/collaborative-business-environment-fueled-hispanic-chambers-growth/",
+    "published": "2026-12-07T23:21:21+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/55970-300x225.jpeg",
+    "image_credit": "Photo: Eric E. Garcia | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Economic development",
+        "Fort Worth",
+        "Hispanic chamber"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The Fort Worth Hispanic Chamber of Commerce held its 2026 State of the Chamber luncheon at Cullen Yards on Dec. 2, 2026. (Eric E. Garcia | Fort Worth Report)",
+      "page_credit": "Eric E. Garcia | Fort Worth Report"
+    },
+    "category": "politics",
+    "relevance": 1,
+    "score": 1.2822
+  }
+}
