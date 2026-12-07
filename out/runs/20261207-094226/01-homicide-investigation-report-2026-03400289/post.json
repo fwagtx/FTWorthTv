@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-094226/01-homicide-investigation-report-2026-03400289/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-094226/01-homicide-investigation-report-2026-03400289/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Homicide Investigation - Report 2026-03400289",
+    "caption": "The Arlington Police Department is investigating a shooting that resulted in the death of a 30-year-old man. On Sunday, December 6, 2026, at 2:30 p.m., officers responded to the 2800 block of Redstone Drive, which backs up to Stovall Park, after receiving reports of a shooting in the area.\n\nWhen they arrived, they located the 30-year-old man lying unresponsive near a trail behind one of the homes there. He had multiple apparent gunshot wounds and was pronounced deceased at the scene.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Homicide-Investigation-Report-2026-03400289\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "e76ee03450dd4f6e",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Homicide Investigation - Report #2026-03400289",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. The Arlington Police Department is investigating a shooting that resulted in the death of a 30-year-old man. On Sunday, December 6, 2026, at 2:30 p.m., officers responded to the 2800 block of Redstone Drive, which backs up to Stovall Park, after receiving reports of a shooting in the area. When they arrived, they located the 30-year-old man lying unresponsive near a trail behind one of the homes there. He had multiple apparent gunshot wounds and was pronounced deceased at the scene. Homicide detectives are currently following up on leads in the case. At this time, no arrests have been made. Based on their investigation, they do not believe this was a random incident. Anyone with information about this case is asked to call Detective Allen at (817) 459-8613. Tipsters can also remain anonymous by calling Crime…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Homicide-Investigation-Report-2026-03400289",
+    "published": "2026-12-07T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/articles-police-apd-news-release-new.jpg",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 1,
+    "score": 0.675
+  }
+}
