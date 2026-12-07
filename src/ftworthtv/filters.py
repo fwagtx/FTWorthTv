@@ -3297,6 +3297,22 @@ def meeting_notice(title: str | None) -> bool:
     return bool(_MEETING_TITLE_RE.search(title or ""))
 
 
+# Dec 7, render 625: WFAA's "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief" waited
+# behind the crime cap, and with room under it would have gone out as a crime text card: a department's chief being named,
+# hired, sworn in or retiring is the city's personnel news, never a crime story. "Former Uvalde School Police Chief's lawyers
+# seek names of Border Patrol witnesses" (a trial) and "Police chief arrested ..." stay crime
+_CHIEF_PERSONNEL_RE = re.compile(
+    r"\b(?:police|fire) chief\b[^.!?]{0,60}?\b(?:retire[sd]?|retiring|retirement|steps? down|stepping down)\b|"
+    r"\b(?:appoints?|appointed|names?|named|selects?|selected|hires?|hired|picks?|picked|taps?|tapped|swears? in|sworn in|"
+    r"welcomes?|introduces?)\b[^.!?]{0,80}?\b(?:police|fire) chief\b|"
+    r"\b(?:new|next|interim) (?:police|fire) chief\b|\b(?:police|fire) chief (?:finalists?|search|candidates?)\b", re.I)
+
+
+def chief_personnel(title: str | None) -> bool:
+    """'Frisco names next fire chief', 'Georgetown police chief announces retirement': who runs a department, not a crime."""
+    return bool(_CHIEF_PERSONNEL_RE.search(title or ""))
+
+
 # a headline about a fire that happened is a fire story, whatever day it fell on: Nov 26, render 260, WFAA's "Home workshop
 # sparks early morning fire on Thanksgiving in Fort Worth" was filed as community (its "Thanksgiving" outscored the fire)
 _FIRE_TITLE_RE = re.compile(
@@ -3401,6 +3417,8 @@ def infer_category(story: Story) -> str:
         return "sports"                     # a final score is a game, whichever sport the keywords miss
     if meeting_notice(story.title) and story.category_hint != "sports":
         return "politics"                   # "Work session, special called meeting scheduled Dec. 1" is the council's business
+    if chief_personnel(story.title) and story.category_hint != "sports":
+        return "politics"                   # a city's new police chief is its personnel news (render 625)
     text = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.text()))   # "Runner in cardiac arrest saved by nurses" is not a crime story
     title = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.title.lower()))
     # training for an emergency is not the emergency: Nov 25, KVUE's "Texas State's ALERRT Center receives $10M to expand active

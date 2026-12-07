@@ -5402,3 +5402,25 @@ def test_render_624_rules(settings):
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept
     assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped
+
+
+def test_render_625_rules():
+    """Dec 7, render 625: WFAA's "City of Justin appoints ... as new police chief" waited behind the crime cap and could have gone
+    out as a crime text card: a department's chief being named, hired, sworn in or retiring is the city's personnel news."""
+    from ftworthtv.filters import chief_personnel, infer_category
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="c", source="WFAA", source_kind="rss", title=title, summary=summary, url="https://x.test/c"))
+
+    justin = "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
+    assert chief_personnel(justin)
+    assert cat(justin, "The Justin Police Department will be led by Mark Hamilton, a veteran of the Denton County Sheriff's "
+                       "Office, the city said. Police Chief Hamilton starts Jan. 5.") == "politics"
+    for t in ("Georgetown Police Chief Cory Tchida announces retirement after 30 years",
+              "San Marcos Police Chief Stan Standridge to retire after 6 years", "Frisco names next fire chief, set to start in January",
+              "Fort Worth police chief finalists to meet the public Tuesday"):
+        assert chief_personnel(t) and cat(t) == "politics", t
+    for t in ("Former Uvalde School Police Chief's lawyers seek names of Border Patrol witnesses",
+              "Police chief arrested on DWI charge in Parker County", "Former police chief named in lawsuit over 2024 shooting"):
+        assert not chief_personnel(t), t
+        assert cat(t) == "crime", t
