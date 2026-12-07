@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T13:32:15.100631+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-064215/03-golden-globes-nominations-list-updating-live/post.jpg",
+    "credit": "Photo: Gabriel Augusto via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Brasio_e_Cela_Lopes_no_Golden_Globes_2026.jpg",
+    "photo_id": "commons-200424698",
+    "subject": "entity:golden globes"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-064215/03-golden-globes-nominations-list-updating-live/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Golden Globes: Nominations List (Updating Live)",
+    "caption": "Cara Delevingne and Mike Colter are announcing this year's nominees on Monday morning ahead of the Jan. 10, 2027 awards show, hosted for the third time by Nikki Glaser. The 2027 Golden Globe nominations are being announced early Monday morning.\n\nCara Delevingne ( Club Kid ) and Mike Colter ( Cupertino ) will reveal this year’s nominees starting at 4:55 a.m. PT, with 11 categories shared exclusively on CBS Mornings at 5:15 a.m. PT. Awards observers can also watch a livestream of the 2027 Golden Globes nominations announcement on CBS News’ YouTube and TikTok channels and the Golden Globes‘ TikTok channel.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/movies/movie-news/golden-globes-nominations-2027-nominees-list-1236770475/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "652f56e0f98124b5",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Golden Globes: Nominations List (Updating Live)",
+    "summary": "Cara Delevingne and Mike Colter are announcing this year's nominees on Monday morning ahead of the Jan. 10, 2027 awards show, hosted for the third time by Nikki Glaser. The 2027 Golden Globe nominations are being announced early Monday morning. Cara Delevingne ( Club Kid ) and Mike Colter ( Cupertino ) will reveal this year’s nominees starting at 4:55 a.m. PT, with 11 categories shared exclusively on CBS Mornings at 5:15 a.m. PT. Awards observers can also watch a livestream of the 2027 Golden Globes nominations announcement on CBS News’ YouTube and TikTok channels and the Golden Globes‘ TikTok channel. The Golden Globes will honor the best of 2026 in film, TV and podcasts across 28 categories. In addition to best motion picture and TV series, acting awards in film and TV and director and screenplay honors in film, the Globes recognize the best performance in stand-up comedy on TV and…",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/golden-globes-nominations-2027-nominees-list-1236770475/",
+    "published": "2026-12-07T12:30:00+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "golden globes"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.2747
+  }
+}

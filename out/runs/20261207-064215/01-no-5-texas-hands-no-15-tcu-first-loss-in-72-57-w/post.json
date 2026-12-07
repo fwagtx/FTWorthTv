@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-064215/01-no-5-texas-hands-no-15-tcu-first-loss-in-72-57-w/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-064215/01-no-5-texas-hands-no-15-tcu-first-loss-in-72-57-w/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "No. 5 Texas hands No. 15 TCU first loss in 72-57 win at Ariat Arena in Fort Worth",
+    "caption": "Texas star Madison Booker had 21 points and eight rebounds. Jayda Clark had 14 points and seven assists for the Longhorns (10-0), who beat a ranked opponent at Ariat Arena for the second time in two weeks after a 75-61 victory over then-No. 19 Ohio State on Nov. 22.\n\nIt's the same venue where Texas won twice to advance to its second consecutive Final Four last spring. The Longhorns lost in the national semifinals both times.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-tcu-game-score-madison-booker-ariat-arena-fort-worth-dec-6/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "636954169488f5bf",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "No. 5 Texas hands No. 15 TCU first loss in 72-57 win at Ariat Arena in Fort Worth",
+    "summary": "Texas star Madison Booker had 21 points and eight rebounds. Madison Booker had 21 points and eight rebounds, and Bryanna Preston scored 17 points, and No. 5 Texas beat No. 15 TCU 72-57 on Sunday in a neutral-site game not far from the Horned Frogs' campus. Jayda Clark had 14 points and seven assists for the Longhorns (10-0), who beat a ranked opponent at Ariat Arena for the second time in two weeks after a 75-61 victory over then-No. 19 Ohio State on Nov. 22. It's the same venue where Texas won twice to advance to its second consecutive Final Four last spring. The Longhorns lost in the national semifinals both times. Clara Silva scored 22 points for TCU (11-1), which is now 48-3 in non-conference games since coach Mark Campbell took over in 2023-24. Lanie Grant had 15 points, and Jadyn Wooten added 14. Texas had 10-0 runs in each of the second and third quarters, but the Horned Frogs…",
+    "url": "https://www.cbsnews.com/texas/news/texas-tcu-game-score-madison-booker-ariat-arena-fort-worth-dec-6/",
+    "published": "2026-12-07T12:21:59+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/07/5846a33e-2f04-487a-9de3-434ba29ffb0c/thumbnail/1024x576/6d957cf58441ccc7a0acc7f4d8ece949/ap26340834538690.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 1.3784
+  }
+}
