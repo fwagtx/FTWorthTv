@@ -422,6 +422,11 @@
       "reason": "daily cap for sports reached",
       "title": "Wembanyama scores 40 to lead the Spurs to a 129-122 win over the Mavericks in NBA Cup quarterfinals"
     },
+    "341018e3faa62617": {
+      "at": "2026-12-07T03:42:59.470896+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Pedestrian killed in street racing incident, Fort Worth police say"
+    },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T00:15:33.739909+00:00",
       "reason": "daily cap for crime reached",
@@ -476,6 +481,11 @@
       "at": "2026-12-07T02:13:01.348177+00:00",
       "reason": "daily cap for sports reached",
       "title": "St. Louis City beats Dallas 2-0 to advance to first Western Conference final"
+    },
+    "d35aad1066dd8a47": {
+      "at": "2026-12-07T03:42:59.470864+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
     },
     "e1318615883a228f": {
       "at": "2026-12-06T17:49:01.516178+00:00",
@@ -6270,7 +6280,7 @@
       "title": "Drake Fortnite Concert Sets Global Digital Concert Record With 19 Million Players"
     },
     "c5f2fbffa75757f4": {
-      "at": "2026-12-07T01:15:47.698735+00:00",
+      "at": "2026-12-07T03:42:59.471735+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
@@ -6295,7 +6305,7 @@
       "title": "College Football Playoff snubs and surprises: Indiana disrespected, Notre Dame rewarded"
     },
     "f978100a95e058ee": {
-      "at": "2026-12-07T01:15:47.698725+00:00",
+      "at": "2026-12-07T03:42:59.471711+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "NBC 5 Forecast: Cooler air will continue to funnel into North Texas"
     }
