@@ -4810,3 +4810,50 @@ def test_render_598_rules(settings, now):
                   published=now - timedelta(hours=1), category_hint="crime", extra={"scope": "local"})
     copy, _ = write_copy(story, settings, now)
     assert "police is" not in copy.caption and "Arlington police are investigating a homicide" in copy.caption, copy.caption
+
+
+def test_render_601_rules(settings, now):
+    """Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched
+    "Arlington Texas downtown" for the word "Arlington" and found "Homecoming parade for Arlington State College", a 1950s
+    parade under Confederate flags from the University of Texas at Arlington Photograph Collection. A person's story takes the
+    person or no picture (a community story with no picture is dropped), and a library's photograph collection is an archive."""
+    from ftworthtv.images.library import city_view_misfit, topics_for, GENERIC_CITY_TOPICS
+    from ftworthtv.images.providers import PhotoCandidate, archive_photo
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, topic_image_query, write_copy
+    parade = PhotoCandidate(id="commons-89046529", url="https://upload.wikimedia.org/x.jpg",
+                            credit="Photo: University of Texas at Arlington Photograph Collection via Wikimedia Commons (CC BY 4.0)",
+                            license="wikimedia-cc", provider="wikimedia", title="Homecoming parade for Arlington State College",
+                            source_url="https://commons.wikimedia.org/wiki/File:Homecoming_parade_for_Arlington_State_College_(10004675).jpg")
+    assert archive_photo(parade)
+    today = PhotoCandidate(id="commons-1", url="https://upload.wikimedia.org/y.jpg", credit="Photo: Jane Doe via Wikimedia Commons (CC BY-SA 4.0)",
+                           license="wikimedia-cc", provider="wikimedia", title="Downtown Arlington, Texas, 2024",
+                           source_url="https://commons.wikimedia.org/wiki/File:Downtown_Arlington_Texas_2024.jpg")
+    assert not archive_photo(today)
+    lead = ("Texas hospitals report a 16.4% RN vacancy rate. Meet a new nursing graduate stepping into a progressive care unit job. "
+            "As college graduates across North Texas celebrate commencement ceremonies this weekend and next, one Arlington native "
+            "is leaving school with more than a diploma. She already has a job waiting for her in a field facing a significant "
+            "workforce shortage.")
+    title = "Arlington nursing graduate enters high-demand field as Texas faces shortage"
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead,
+                  url="https://www.nbcdfw.com/news/local/arlington-nursing-graduate-high-demand-field-texas-nurse-shortage/4114979/",
+                  published=now - timedelta(hours=1), category_hint="community", extra={"scope": "local"})
+    story.category = "community"
+    assert city_view_misfit(title, "community")
+    assert topic_image_query(story, DEFAULT_IMAGE_QUERIES["community"]) == DEFAULT_IMAGE_QUERIES["community"]
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.image_query == DEFAULT_IMAGE_QUERIES["community"], copy.image_query   # the pipeline makes no beat search for it
+    fw = topics_for(f"fort worth nursing graduate enters high-demand field {lead}".lower(), "community", "local",
+                    title="Fort Worth nursing graduate enters high-demand field as Texas faces shortage")
+    assert not set(fw) & GENERIC_CITY_TOPICS, fw
+    # a story about the place itself keeps its view
+    place = Story(id="arl", source="NBC 5 DFW", source_kind="rss", title="Arlington ranks among the best places to live in Texas",
+                  summary="Arlington landed in the top ten of a new ranking of Texas cities.", url="https://example.com/a",
+                  published=now - timedelta(hours=1), category_hint="community", extra={"scope": "local"})
+    place.category = "community"
+    assert not city_view_misfit(place.title, "community")
+    assert topic_image_query(place, DEFAULT_IMAGE_QUERIES["community"]) == "Arlington Texas downtown"
+    # a crash, a city's government or a thing takes no city view; a headline naming downtown keeps it
+    assert city_view_misfit("Two hurt in Arlington crash on Cooper Street", "traffic")
+    assert city_view_misfit("Arlington council approves budget", "politics")
+    assert not city_view_misfit("Fort Worth council approves downtown plan", "politics", ("downtown",))
+    assert city_view_misfit("Keller teachers rally for raises", "community")

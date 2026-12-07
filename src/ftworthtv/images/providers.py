@@ -396,9 +396,12 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
 
 # an archive's account holds history, not today: Nov 24, "gasoline pump nozzle fueling car" found Orange County Archives'
 # 1970s pump priced at 51.8 cents a gallon for FOX 4's "DFW gas prices drop below $3 ahead of Thanksgiving travel rush"
+# Dec 6, render 601: "Arlington Texas downtown" found "Homecoming parade for Arlington State College (10004675).jpg", credited to
+# the "University of Texas at Arlington Photograph Collection" (a 1950s parade under Confederate flags, uploaded to Commons in
+# 2020 with no date taken), for NBC 5's Arlington nursing graduate: a library's photograph collection is an archive too
 _ARCHIVE_RE = re.compile(r"\b(?:archives?|historical society|history center|history museum|heritage (?:society|center|collection)|"
                          r"library of congress|state library|digital collections?|special collections|vintage|retro|circa|"
-                         r"(?:18|19)\d0s)\b", re.I)
+                         r"photo(?:graph(?:ic)?)? collections?|(?:18|19)\d0s)\b", re.I)
 
 
 STALE_PHOTO_YEARS = 10

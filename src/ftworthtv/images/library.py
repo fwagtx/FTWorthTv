@@ -343,8 +343,11 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 r"moms?|dads?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|founded|creates?|created|"
                                 r"launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|collected|donates?|donated)\b",
                                 re.I)
+# Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched "Arlington
+# Texas downtown": a graduate, a nurse or a teacher is a person, and a city view stands in for them as it does for students
 _PEOPLE_SUBJECT_RE = re.compile(r"\b(?:nonprofits?|non-profits?|charit(?:y|ies)|foundations?|scholarships?|students?|volunteers?|"
-                                r"families|teens?|kids|children|veterans?)\b", re.I)
+                                r"families|teens?|kids|children|veterans?|graduates?|grads?|nurses?|nursing|teachers?|doctors?|"
+                                r"physicians?|caregivers?)\b", re.I)
 _HARM_RE = re.compile(r"\b(?:domestic violence|family violence|dating violence|intimate partner|child abuse|elder abuse|abuse[ds]?|"
                       r"abusive|human trafficking|sex trafficking|trafficking|suicides?|overdoses?|self-harm|sexual assault)\b", re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
@@ -361,6 +364,23 @@ _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-dr
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
                     "skyline-night": ("skyline",)}
+
+
+def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()) -> bool:
+    """A city view (a skyline, a downtown street, a suburb's streets) stands in only for a story about the place: never for
+    a person, the people a group serves, harm at home, a building and the people in it, a crime, a crash or breaking news;
+    nor for a city's government or a thing unless the headline names the view (`view_words`: "Downtown Fort Worth plan").
+    The reading topics_for gives the library's city views, for the writer's beat searches (Dec 6, render 601: an Arlington
+    nursing graduate searched "Arlington Texas downtown")."""
+    t = title or ""
+    cat = category or "other"
+    if _PERSON_PROFILE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or _FACILITY_SUBJECT_RE.search(t):
+        return True
+    if cat in ("crime", "breaking", "traffic"):
+        return True
+    if cat == "politics" or _THING_SUBJECT_RE.search(t):
+        return not any(w in t.lower() for w in view_words)
+    return False
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)

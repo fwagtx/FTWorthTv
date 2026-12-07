@@ -1396,6 +1396,9 @@ TOPIC_IMAGE_QUERIES = [  # first match wins; specific landmarks before generic b
 ]
 
 
+# the beat searches that are a view of a place (a downtown street, a suburb), not of anything the story is about
+CITY_VIEW_KEYS = {"downtown", "arlington", "haslet", "keller"}
+
 # a dish is the picture only for a food or business story whose headline names it: "officers stop at Whataburger in New Mexico"
 # is a prisoner's escape, and an Italian restaurant whose menu lists pizza is not a pizza story
 DISH_KEYS = {"pizza", "hamburger", "burger", "whataburger", "donut", "doughnut"}
@@ -1413,7 +1416,7 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import _FACILITY_SUBJECT_RE, topic_excluded
+    from .images.library import _FACILITY_SUBJECT_RE, city_view_misfit, topic_excluded
     text = story.text()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
@@ -1431,6 +1434,11 @@ def topic_image_query(story: Story, default: str) -> str:
             continue
         if key == "stars" and category != "sports":
             continue                  # Dec 4, render 521: a film's star is not the Dallas Stars' rink
+        if key in CITY_VIEW_KEYS and city_view_misfit(story.title or "", category, ("downtown",) if key == "downtown" else ()):
+            # Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched
+            # "Arlington Texas downtown" for the word "Arlington" and found a 1950s Arlington State College homecoming parade:
+            # a place's name says where the story is, and a view of the place stands in only for a story about the place
+            continue
         if key == "police" and category not in POLICE_BEAT_CATEGORIES:
             # Dec 3, render 478: WFAA's story about an Arlington police sergeant's youth mentorship program (community) searched
             # "police car lights" for the word "police" in its lead and found blue police lights over marchers on a night street:
