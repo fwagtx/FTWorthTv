@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-061353/01-temperatures-will-be-slow-to-warm-this-week-as-m/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "sunshine-lib-downtown-fort-worth-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-061353/01-temperatures-will-be-slow-to-warm-this-week-as-m/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Temperatures will be slow to warm this week as mornings start in 30s, 40s across North Texas",
+    "caption": "It's a cold, breezy start to Monday morning, with temperatures in the 40s. It's about 10-20 degrees colder compared to Sunday morning.\n\nExpect a mix of sunshine and clouds on Monday, with highs staying cool in the lower 50s. Temperatures will be much colder Tuesday morning, in the upper 20s for some of the Red River counties to the upper 30s across Fort Worth and Dallas.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-texas-weather-today-fort-worth-forecast-temperatures-cold-dec-7/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "24764bbc187e24eb",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Temperatures will be slow to warm this week as mornings start in 30s, 40s across North Texas",
+    "summary": "Expect a mix of sunshine and clouds on Monday, with highs staying cool in the lower 50s. It's a cold, breezy start to Monday morning, with temperatures in the 40s. It's about 10-20 degrees colder compared to Sunday morning. Expect a mix of sunshine and clouds on Monday, with highs staying cool in the lower 50s. Temperatures will be much colder Tuesday morning, in the upper 20s for some of the Red River counties to the upper 30s across Fort Worth and Dallas. It'll warm into the lower 60s on Wednesday, with a weak front moving through that doesn't change temperatures much. Southerly flow returns Friday, warming DFW to 70° on Saturday, ahead of another front that will bring temperatures back to the 50s by Sunday. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/dallas-texas-weather-today-fort-worth-forecast-temperatures-cold-dec-7/",
+    "published": "2026-12-07T12:09:48+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/07/7e5e78e2-0454-4139-9c25-33192ffce5f7/thumbnail/1024x576/2dea151ff503b34c2d56adf20e16d584/weather-1.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8855
+  }
+}

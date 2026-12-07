@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-07T13:03:53.709861+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-061353/03-watch-the-golden-globes-nominations-livestream/post.jpg",
+    "credit": "Photo: Gabriel Augusto via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Brasio_e_Cela_Lopes_no_Golden_Globes_2026.jpg",
+    "photo_id": "commons-200424698",
+    "subject": "entity:golden globes"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-061353/03-watch-the-golden-globes-nominations-livestream/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Watch the Golden Globes Nominations Livestream",
+    "caption": "The 2027 Golden Globe nominations are being announced early Monday morning. Eleven exclusive categories will be unveiled on CBS Mornings at 8:15 a.m. ET / 5:15 a.m. PT.\n\nThe livestream will additionally be available to watch on CBS News’ YouTube and TikTok channels and the Golden Globes ‘ TikTok channel.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/movies/movie-news/watch-2027-golden-globes-nominations-livestream-online-1236769197/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "826a8afb39d18e7f",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Watch the Golden Globes Nominations Livestream",
+    "summary": "Cara Delevingne and Mike Colter will reveal the nominees early Monday morning. The 2027 Golden Globe nominations are being announced early Monday morning. Cara Delevingne and Mike Colter will reveal this year’s nominees on Monday morning at at 7:55 a.m. ET / 4:55 a.m. PT. Eleven exclusive categories will be unveiled on CBS Mornings at 8:15 a.m. ET / 5:15 a.m. PT. You can bookmark this page and livestream the announcement right here when it starts Monday morning. The livestream will additionally be available to watch on CBS News’ YouTube and TikTok channels and the Golden Globes ‘ TikTok channel. Related Stories Movies LAFCA Award Winners: 'Possible Love' Named Best Picture of the Year Movies BIFAs: 'I See Buildings Fall Like Lightning' Steals the Night With 5 Awards, 'Elsinore' Shut Out, 'La Bola Negra' Wins Best Int'l Film. Nominees will be announced across all 28 categories, with…",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/watch-2027-golden-globes-nominations-livestream-online-1236769197/",
+    "published": "2026-12-07T05:00:00+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "scope": "national",
+      "national_term": "golden globes"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.122
+  }
+}
