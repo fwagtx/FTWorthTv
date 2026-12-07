@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-134252/01-library-seeks-public-input-to-help-shape-flagshi/post.jpg",
+    "credit": "Photo: City of Fort Worth",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.fortworthtexas.gov/news/2026/12/Library-seeks-public-input-to-help-shape-flagship-library",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-134252/01-library-seeks-public-input-to-help-shape-flagshi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Library seeks public input to help shape flagship library",
+    "caption": "The space will allow construction of a modern, destination library, anticipated to encompass between 20,000 and 30,000 square feet, depending on how much additional private funding is raised.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/Library-seeks-public-input-to-help-shape-flagship-library\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a27617efbf517518",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "Library seeks public input to help shape flagship library",
+    "summary": "The space will allow construction of a modern, destination library, anticipated to encompass between 20,000 and 30,000 square feet, depending on how much additional private funding is raised.",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/Library-seeks-public-input-to-help-shape-flagship-library",
+    "published": "2026-12-07T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.fortworthtexas.gov/files/assets/public/v/1/library/images/future-dwn-library/flagship-library-design-input-meeting.jpg",
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/library/images/future-dwn-library/flagship-library-design-input-meeting.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.6379
+  }
+}
