@@ -538,8 +538,23 @@ HOLIDAY_WORDS = ("christmas|xmas|holiday|holidays|santa|wreath|wreaths|ornament|
                  "carol|carols|nativity|reindeer|gingerbread|poinsettia|poinsettias")
 
 
+# Dec 7, render 622: the City of Fort Worth's "Fort Worth has a sleigh full of hearty holiday traditions" (Leonard's Toyland,
+# the community Christmas tree in Burnett Park, a turkey from Amon) was filed as community and drew the downtown skyline: a
+# community story whose subject is the season itself (its traditions, festivities, celebrations) takes the season's picture or
+# none. Christmas magic brought to a couple or to families is about those people, and a season's picture would stand in for them
+_SEASON_SUBJECT_RE = re.compile(r"\b(?:holiday|holidays|christmas|xmas|yule|yuletide|hanukkah|chanukah|kwanzaa)\s+(?:traditions?|"
+                                r"festivities|celebrations?|happenings|memories|nostalgia|history)\b|"
+                                r"\b(?:traditions?|festivities|celebrations?|memories)\s+of\s+(?:the\s+)?(?:holidays?|christmas|"
+                                r"hanukkah|kwanzaa|yuletide)\b", re.I)
+_SEASON_PEOPLE_RE = re.compile(r"\b(?:couples?|patients?|famil(?:y|ies)|kids|children|students|veterans|seniors|residents|"
+                               r"neighbors|troops|soldiers|foster|orphans?|survivors?|victims?|homeless)\b", re.I)
+
+
 def holiday_season(title: str, category: str = "") -> bool:
-    return category in ("culture", "events") and bool(_HOLIDAY_SEASON_RE.search(title or ""))
+    if category in ("culture", "events"):
+        return bool(_HOLIDAY_SEASON_RE.search(title or ""))
+    return (category in ("community", "other") and bool(_SEASON_SUBJECT_RE.search(title or ""))
+            and not _SEASON_PEOPLE_RE.search(title or ""))
 
 
 def light_show(title: str) -> bool:

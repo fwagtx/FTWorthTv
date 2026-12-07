@@ -5308,3 +5308,40 @@ def test_render_621_rules(settings):
     kept, dropped = filter_stories([kvue], settings, State(settings.state_path), now)
     assert not kept and dropped, (kept, dropped)
     assert dropped[0][1] in ("another metro's game: none of the teams we follow", "another metro's local story"), dropped
+
+
+def test_render_622_rules(settings, now, tmp_path, monkeypatch):
+    """Dec 7, render 622: the City of Fort Worth's "Fort Worth has a sleigh full of hearty holiday traditions" (Leonard's
+    Toyland, the community Christmas tree in Burnett Park) was filed as community and drew the downtown skyline."""
+    import ftworthtv.images as images
+    from ftworthtv.images.subject import HOLIDAY_WORDS, holiday_season
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Fort Worth has a sleigh full of hearty holiday traditions"
+    assert holiday_season(title, "community")
+    for season in ("Christmas memories of downtown Fort Worth's Leonard's Toyland", "Holiday festivities fill Burnett Park",
+                   "Traditions of the holidays in Tarrant County"):
+        assert holiday_season(season, "community"), season
+    for own in ("Fort Worth's holiday closures: what's open and closed", "North Texas nonprofits seek holiday donations",
+                "Holiday travel: DFW Airport expects record crowds", "Toy drive collects 5,000 gifts for Christmas",
+                "Frisco holiday celebration brings Christmas magic to families facing childhood cancer",
+                "Garland community brings Christmas magic to couple during hospice care"):
+        assert not holiday_season(own, "community"), own
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: calls.append((queries, k)) or None)
+    settings.offline = False
+    story = Story(id="fwf", source="City of Fort Worth", source_kind="rss", official=True, title=title,
+                  summary=("Holidays gone by meant Leonard’s Toyland, the community Christmas tree in Burnett Park and, if you "
+                           "were extra good, a turkey from Amon."),
+                  url="https://www.fortworthtexas.gov/news/2026/12/fwf-christmas-traditions", published=now)
+    story.category = "community"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "community"})
+    draft = PostDraft(story=story, copy=copy, writer=writer)
+    images.plan_image(draft, settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls, "the season is still looked for"
+    assert all(k.get("fallback") is False for _, k in calls), calls              # no skyline standing in
+    assert all(HOLIDAY_WORDS in str(q) for qs, _ in calls for q in qs), calls    # the file must name the season
+    im = draft.image
+    assert im is None or "skyline" not in str(im.subject or "") and "downtown" not in str(im.subject or ""), im
