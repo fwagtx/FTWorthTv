@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-114220/01-fort-worth-has-a-sleigh-full-of-hearty-holiday-t/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-114220/01-fort-worth-has-a-sleigh-full-of-hearty-holiday-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth has a sleigh full of hearty holiday traditions",
+    "caption": "Fort Worth has a sleigh full of hearty holiday traditions",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/fwf-christmas-traditions\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a0e7976d0fd10450",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth has a sleigh full of hearty holiday traditions",
+    "summary": "Holidays gone by meant Leonard’s Toyland, the community Christmas tree in Burnett Park and, if you were extra good, a turkey from Amon.",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/fwf-christmas-traditions",
+    "published": "2026-12-07T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/news/images/city-news-fwfiles-christmas-traditions-cover.jpg",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.9
+  }
+}
