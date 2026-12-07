@@ -3261,6 +3261,15 @@ _NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state pa
                             r"\bcolonial[- ](?:estates|hills|heights|park|village|acres|gardens|place|manor|terrace|oaks|woods|"
                             r"parkway|pkwy|drive|street|avenue|road|lane|court|circle|apartments|homes|neighborhoods?|elementary|"
                             r"middle|high|school|church|baptist|era|style|styled|revival|times|williamsburg)\b|"
+                            # Dec 7, render 623: the Fort Worth Report's "Chambliss named dean of TCU's Davis College of Science
+                            # & Engineering" was filed as sports for "TCU" and drafted as a sports text card: TCU's colleges,
+                            # deans, faculty and trustees are the university, never the Horned Frogs
+                            r"\b(?:tcu|texas christian university)(?:['’]s)?\s+(?:(?!football|basketball|baseball|softball|soccer|"
+                            r"volleyball|athletic|golf|tennis|track|swim|rifle|equestrian|beach)[\w&.’'-]+\s+){0,3}?"
+                            r"(?:(?:college|school|institute|department) of|divinity school|honors college|deans?|provost|"
+                            r"chancellor|professors?|faculty|researchers?|scientists?|trustees|regents|library)\b|"
+                            r"\b(?:deans?|provost|chancellor|professors?|faculty|researchers?|scientists?) (?:at|of|for|from) "
+                            r"(?:tcu|texas christian university)\b|"
                             r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
                             r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
                             r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b|"

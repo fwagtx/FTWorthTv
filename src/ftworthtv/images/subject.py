@@ -106,9 +106,16 @@ def _clean(tok: str) -> str:
     return re.sub(r"(?:'s|’s|'|’)$", "", tok).strip(".,:;!?\"'’“”()")
 
 
+# Dec 7, render 623: "... Plans for Future Campus in West Fort Worth" kept "West Fort Worth" as a name to search once the
+# text's "James L. West" counted as a capital: a side of a big city is still the city, a place and never the subject. Only
+# the big cities: "North Crowley", "South Grand Prairie" and "North Garland" are high schools (their teams are subjects)
+_CITY_SIDE_RE = re.compile(r"^(?:far\s+)?(?:north|south|east|west|northeast|northwest|southeast|southwest)\s+"
+                           r"(?:fort worth|dallas|arlington|austin|houston|san antonio|el paso)$")
+
+
 def _is_place(entity: str) -> bool:
     low = re.sub(r"[-\s]+area$", "", entity.lower())       # "Fort Worth-area" is Fort Worth (Nov 30, render 395)
-    return low in PLACES or low.endswith(" county")
+    return low in PLACES or low.endswith(" county") or bool(_CITY_SIDE_RE.match(low))
 
 
 def _elsewhere(entity: str) -> bool:
@@ -262,6 +269,28 @@ def _known_spans(tokens: list[str]) -> set[int]:
     return keep
 
 
+# Dec 7, render 623: the Fort Worth Business Press's "James L. West Center for Dementia Care Announces Preliminary Plans for
+# Future Campus in West Fort Worth" searched "James L" and drew a portrait of Judge James L. Noel: the text's "James L. West
+# Center" was read as a sentence ending at the initial, "West" opening the next one, so the lead's "in west Fort Worth" lowered
+# "West" in the headline and cut the name in two. A capital after a middle initial (or "U.S.") is mid-sentence: the name runs on
+_CAPITAL_WORD_RE = re.compile(r"\b([A-Z][A-Za-z0-9&'’.-]+)")
+_INITIALS_END_RE = re.compile(r"(?:^|[\s(])(?:[A-Z]\.){1,3}\s$")
+
+
+def _mid_capitals(text: str) -> set[str]:
+    """The words the text capitalises mid-sentence (a name, not a sentence's first word), lowercased."""
+    out: set[str] = set()
+    for m in _CAPITAL_WORD_RE.finditer(text or ""):
+        start = m.start(1)
+        if start == 0:
+            continue
+        before = text[max(0, start - 10):start]
+        if re.search(r"[.!?]\s$", before) and not _INITIALS_END_RE.search(before):
+            continue                                   # a new sentence's first word says nothing about names
+        out.add(_clean(m.group(1)).lower())
+    return out
+
+
 def _sentence_case(tokens: list[str], title: str, body: str) -> tuple[list[str], set[str]]:
     """A Title Case headline rewritten the way the story text writes it: words the text never capitalises are lowered, so
     they end a run. Acronyms, places and library subjects stay ("TCU Falls to Utah" -> "TCU", "Utah"). With no text to go
@@ -276,7 +305,7 @@ def _sentence_case(tokens: list[str], title: str, body: str) -> tuple[list[str],
         caps, lower = set(), set()
         for w in words:
             (caps if w[0].isupper() else lower).add(_clean(w).lower())
-        mid = {_clean(m.group(1)).lower() for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][A-Za-z0-9&'’.-]+)", text)}
+        mid = _mid_capitals(text)
         proper = mid | (caps - lower)
         for k, tok in enumerate(tokens):
             word = _clean(tok)
@@ -357,9 +386,7 @@ def entities(title: str, body: str = "") -> list[str]:
             seg += words_in
         if seg:
             tokens += seg + ["|"]
-    body_mid = set()
-    for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][A-Za-z0-9&'’.-]+)", body or ""):
-        body_mid.add(_clean(m.group(1)).lower())
+    body_mid = _mid_capitals(body or "")
     # Dec 3, render 480: the Fort Worth Business Press's "2027 Advocates for Healthcare: Champions Making a Difference" searched
     # "Advocates" (the body's "Class of Advocates for Healthcare") and found Wikimania 2026 by Wiki Advocates Philippines. A
     # lone word the text also writes in lowercase ("the advocates who believe", "improving healthcare") is a common word in

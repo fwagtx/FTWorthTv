@@ -5345,3 +5345,35 @@ def test_render_622_rules(settings, now, tmp_path, monkeypatch):
     assert all(HOLIDAY_WORDS in str(q) for qs, _ in calls for q in qs), calls    # the file must name the season
     im = draft.image
     assert im is None or "skyline" not in str(im.subject or "") and "downtown" not in str(im.subject or ""), im
+
+
+def test_render_623_rules():
+    """Dec 7, render 623: "James L. West Center" was cut at its middle initial and drew a portrait of Judge James L. Noel; once
+    whole, the text's "James L. West" made "West Fort Worth" a name to search; and a TCU dean went out as a sports text card."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.subject import _is_place, _mid_capitals, entities, plan_subject
+    title = "James L. West Center for Dementia Care Announces Preliminary Plans for Future Campus in West Fort Worth"
+    body = ("James L. West Center for Dementia Care is taking a significant step toward the future of dementia care in Fort Worth, "
+            "announcing plans for an innovative, state-of-the-art dementia care and senior living community on approximately 110 "
+            "acres in west Fort Worth. The nonprofit organization has entered into an agreement for the land.")
+    ents = entities(title, body)
+    assert "James L West Center" in ents and "James L" not in ents, ents
+    plan = plan_subject(title, body, "community")
+    assert plan.primary == "James L West Center", plan
+    assert plan.search_names == ["James L West Center"], plan.search_names      # the side of town is where, not who
+    assert "west" in _mid_capitals("The CEO of James L. West Center said so.")
+    assert "steel" in _mid_capitals("Shares of U.S. Steel rose on Monday.")
+    assert "the" not in _mid_capitals("It rained. The game went on.")          # a new sentence's first word is still no name
+    for side in ("West Fort Worth", "North Fort Worth", "Far North Dallas", "East Arlington", "South Austin"):
+        assert _is_place(side), side
+    for school in ("North Crowley", "South Grand Prairie", "North Garland", "Western Hills", "Southwest Airlines"):
+        assert not _is_place(school), school
+    dean = Story(id="d", source="Fort Worth Report", source_kind="rss",
+                 title="Chambliss named dean of TCU’s Davis College of Science & Engineering",
+                 summary=("Texas Christian University today announced C. Kevin Chambliss as the Louise Dilworth Davis Endowed Dean of "
+                          "the Davis College of Science & Engineering, effective April 30, 2027."),
+                 url="https://fortworthreport.org/2026/12/07/chambliss-named-dean/")
+    assert infer_category(dean) != "sports"
+    for t in ("TCU beats Baylor 31-17", "TCU's College Football Playoff hopes rest on Saturday",
+              "TCU football coach Sonny Dykes signs extension", "Horned Frogs add a transfer quarterback from Baylor"):
+        assert infer_category(Story(id="s", source="x", source_kind="rss", title=t, summary="", url="https://x")) == "sports", t
