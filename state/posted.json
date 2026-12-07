@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 14
+    "2026-12-07": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -205,7 +205,7 @@
       "community": 3,
       "crime": 3,
       "culture": 2,
-      "sports": 4,
+      "sports": 5,
       "traffic": 1,
       "weather": 1
     }
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -410,7 +410,7 @@
     },
     "2026-12-07": {
       "dfw": 3,
-      "local": 10,
+      "local": 11,
       "national": 1
     }
   },
@@ -550,16 +550,6 @@
       "reason": "daily cap for community reached",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
-    "f343b5112c07c8ae": {
-      "at": "2026-12-05T21:14:49.340920+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Teens charged in Arlington parking lot robbery, police say"
-    },
-    "f3f9e13556e49fad": {
-      "at": "2026-12-05T21:14:49.340896+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info"
-    },
     "ff76891dd2aec6f4": {
       "at": "2026-12-07T02:13:01.348216+00:00",
       "reason": "daily cap for sports reached",
@@ -567,7 +557,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T14:03:00-06:00",
+  "last_post_at": "2026-12-07T16:16:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3537,6 +3527,19 @@
       "title": "Arlington Holiday Lights Parade Returns on Dec. 12, 2026",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Arlington-Holiday-Lights-Parade-Returns-on-Dec.-12-2026"
     },
+    "bdb679b2549fe3e4": {
+      "at": "2026-12-07T16:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458447361",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7397480386379597205",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "KXAN Austin",
+      "title": "Cowboys' Dak Prescott promotes cancer screenings with 'My Cause My Cleats' campaign",
+      "url": "https://www.kxan.com/in-depth-insight/cowboys-dak-prescott-promotes-cancer-screenings-with-my-cause-my-cleats-campaign/"
+    },
     "be14c3afc31b3522": {
       "at": "2026-12-05T07:16:00-06:00",
       "category": "sports",
@@ -5662,6 +5665,11 @@
       "reason": "a column's ranked list (ten disappointing college football teams) in the outlet's voice ('we're going to take a look at'), not news",
       "title": "Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college football season"
     },
+    "85589bec68efd430": {
+      "at": "2026-12-07T21:18:56.924575+00:00",
+      "reason": "not Fort Worth news: a trade outlet's piece on Netflix's box office and the 45-day theatrical window; the photo is a TV remote, not Ted Sara",
+      "title": "Netflix’s Ted Sarandos On “Unfilled Demand” Of Cliff Booth & What Streamer Doesn’t Know About The 45-Day Window"
+    },
     "87195d5bd1e39005": {
       "at": "2026-12-01T16:46:24.344056+00:00",
       "reason": "not Fort Worth or regional news: a streaming service's bundle update (industry trade), with a generic TV remote",
@@ -6182,6 +6190,11 @@
       "reason": "Billboard's Taylor Swift at a Chiefs away game (the Rams in Los Angeles) with MGK and Dakota Johnson: national celebrity news, not Fort Wort",
       "title": "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson"
     },
+    "cd7cb707d1df72da": {
+      "at": "2026-12-07T21:18:56.924552+00:00",
+      "reason": "photo does not fit: the downtown Fort Worth skyline for an Arlington story (the 1994 players' strike and the Ballpark in Arlington); and a l",
+      "title": "A look back at the 1994 MLB work stoppage and its impact on Arlington"
+    },
     "ce4a16792892ca83": {
       "at": "2026-11-30T13:46:39.129520+00:00",
       "reason": "the officer's arrest already went out Nov 29 at 12:24 pm (now a same_charged_person rule); photo: the downtown skyline for a crime story (no",
@@ -6491,7 +6504,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 330,
+  "total_posts": 331,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T20:16:31.594855+00:00",
@@ -6619,7 +6632,7 @@
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f8e852630f966e16": {
-      "at": "2026-12-07T18:47:09.738206+00:00",
+      "at": "2026-12-07T21:18:56.926274+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas to consider new zoning rules for data centers as industry expands across North Texas"
     },
@@ -6634,7 +6647,7 @@
       "title": "Chicago and Styx team up for 2027 tour coming to Fort Worth"
     },
     "fe3c92fb54bb30b2": {
-      "at": "2026-12-07T18:47:09.738202+00:00",
+      "at": "2026-12-07T21:18:56.926283+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
     },

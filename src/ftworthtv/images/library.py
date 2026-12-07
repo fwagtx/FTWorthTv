@@ -434,6 +434,13 @@ def topic_excluded(topic: str, text: str) -> bool:
     return any(p in low for p in TOPIC_EXCLUDE.get(topic, ()))
 
 
+def headline_elsewhere(title: str | None) -> bool:
+    """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629)."""
+    head = (title or "").lower()
+    return (bool(head) and "fort worth" not in head and "tarrant" not in head
+            and any(phrase_in(c, head) for c in OTHER_CITIES))
+
+
 def topics_for(text: str, category: str, scope: str, title: str | None = None) -> list[str]:
     """Ordered library topics worth trying for a story: specific subject first, then category and scope defaults.
     A story set in another city never gets a Fort Worth landmark (its own city's skyline, a generic subject, or nothing)."""
@@ -442,8 +449,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     head = " " + _NOT_WEATHER_RE.sub(" ", (title if title is not None else text or "").lower()) + " "
     # Nov 25: KHOU's "Texas pharmacy recalls medications nationwide" (a Tomball pharmacy) was drafted with the downtown Fort Worth
     # skyline. A statewide or national story that never names Fort Worth or Tarrant County gets no Fort Worth landmark either.
-    ours = "fort worth" in low or "tarrant" in low
-    elsewhere = not ours and (any(c in low for c in OTHER_CITIES) or scope in ("texas", "national"))
+    # Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" drew the
+    # downtown Fort Worth skyline because its summary credited footage to "the KXAS-TV/NBC station in Fort Worth": a headline
+    # that names another city and neither Fort Worth nor Tarrant County is set there, whatever the body mentions in passing
+    ours = ("fort worth" in low or "tarrant" in low) and not headline_elsewhere(title)
+    elsewhere = not ours and (any(c in low for c in OTHER_CITIES) or scope in ("texas", "national") or headline_elsewhere(title))
     whole = f"{title or ''} {text or ''}"                      # original case: another venue's name is read from capitals
     out: list[str] = []
     for phrases, topic in TOPIC_RULES:

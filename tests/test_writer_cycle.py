@@ -5537,3 +5537,45 @@ def test_render_628_national_night_out_is_community():
     assert not police_community_event("Shooting near National Night Out block party leaves one hurt")
     assert infer_category(story("Man arrested after fight at National Night Out party in Fort Worth",
                                 "Fort Worth police arrested a man after a fight at a block party.")) == "crime"
+
+
+def test_render_629_rules(settings):
+    """Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" (a
+    history feature told in the present tense) was drafted with the downtown Fort Worth skyline, which its summary let in by
+    crediting footage to "the KXAS-TV/NBC station in Fort Worth"; Deadline's Netflix piece on "the 45-Day Window" passed as a
+    national moment and was drafted with a TV remote."""
+    from ftworthtv.filters import filter_stories, industry_trade, look_back_feature
+    from ftworthtv.images.library import FORT_WORTH_ONLY, headline_elsewhere, topics_for
+    from ftworthtv.state import State
+    title = "A look back at the 1994 MLB work stoppage and its impact on Arlington"
+    summary = ("The players’ strike occurred on the heels of the opening of the Ballpark in Arlington — in a much different city than "
+               "today’s. Flash back to spring 1994, if you will. Grunge music is still playing on the radio. Video footage from the "
+               "KXAS-TV/NBC station in Fort Worth, about the opening of the Ballpark in Arlington in 1994.")
+    # a look back is a history feature
+    assert look_back_feature(title)
+    assert look_back_feature("Looking back on the 'Eighth Wonder of the World': The Astrodome")
+    assert not look_back_feature("DFW Weather: Looking back at warm, dry fall; 7 day forecast")
+    assert not look_back_feature("Looking back at Saturday's storms: EF-1 tornado confirmed in Keller")
+    assert not look_back_feature("Rangers players look back at 1994 strike as lockout looms")       # not the opening words
+    now = datetime(2026, 12, 7, 21, 15, tzinfo=timezone.utc)
+    story = Story(id="lb", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/07/a-look-back-at-the-1994-mlb-work-stoppage-and-its-impact-on-arlington/",
+                  extra={"scope": "local"}, published=now - timedelta(minutes=15))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["a look back (a history feature), not news"], dropped
+    # a headline set in another city takes no Fort Worth landmark, whatever the body mentions in passing
+    assert headline_elsewhere(title)
+    assert not headline_elsewhere("Fort Worth police arrest Arlington man after chase")
+    assert not headline_elsewhere("Tarrant County approves Arlington road funds")
+    assert not any(t in FORT_WORTH_ONLY for t in topics_for(f"{title} {summary}", "sports", "local", title=title))
+    body = "The council voted Tuesday, the second city after Fort Worth to do so."
+    fw, arl = "Fort Worth City Council approves budget", "Arlington City Council approves budget"
+    assert "city-hall" in topics_for(f"{fw} {body}", "politics", "local", title=fw)
+    assert not any(t in FORT_WORTH_ONLY for t in topics_for(f"{arl} {body}", "politics", "local", title=arl))
+    # how long a film plays in theaters before streaming is the trades' business beat
+    assert industry_trade("Netflix’s Ted Sarandos On “Unfilled Demand” Of Cliff Booth & What Streamer Doesn’t Know About The "
+                          "45-Day Window", "https://deadline.com/2026/12/netflix-ted-sarandos-cliff-booth-box-office-bomb-windows-1237243134/")
+    assert industry_trade("Theater chains push studios to keep the theatrical window at 45 days")
+    assert not industry_trade("Netflix raises subscription prices again")
+    assert not industry_trade("AMC to reopen its Fort Worth theater after renovation")

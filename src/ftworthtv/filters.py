@@ -302,7 +302,13 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 # (a price hike stays a moment: it is what every subscriber pays, Nov 23)
                                 r"fubo|sling tv)\W.{0,60}\b(?:adds?|bundl\w*|add-ons?|integrat\w*|merg\w*|"
                                 r"app (?:update|expansion|redesign)|live tv)\b|"
-                                r"\bstreaming (?:platforms?|services?) (?:keep )?bundl\w*\b",
+                                r"\bstreaming (?:platforms?|services?) (?:keep )?bundl\w*\b|"
+                                # Dec 7, render 629: Deadline's "Netflix's Ted Sarandos On "Unfilled Demand" Of Cliff Booth & What
+                                # Streamer Doesn't Know About The 45-Day Window" (a co-CEO's remarks at an investment bank's media
+                                # conference) passed as a moment on "netflix" and was drafted with a TV remote: how long a film plays
+                                # in theaters before streaming is the trades' business beat
+                                r"\b(?:\d{2}|forty-five|thirty|ninety|seventeen)-day (?:theatrical |exclusive |release )?windows?\b|"
+                                r"\btheatrical (?:release )?windows?\b|\bexclusive theatrical (?:run|window)s?\b",
                                 re.I)
 
 
@@ -843,6 +849,22 @@ def year_lookback(title: str, summary: str = "") -> bool:
         return True
     return bool(_COUNTED_EVENTS_RE.search(t) and not _COMING_UP_RE.search(t)
                 and _YEAR_SCOPE_RE.search(f"{t} {(summary or '')[:300]}"))
+
+
+# Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" (a history
+# feature: "Flash back to spring 1994, if you will. Grunge music is still playing on the radio ...") was drafted as sports for
+# 3:26 with the downtown Fort Worth skyline and a caption that told 1994 in the present tense
+_LOOK_BACK_RE = re.compile(r"^\W*(?:a\s+)?(?:look|looking|glance)\s+back\s+(?:at|on|to)\b|^\W*(?:flashback|throwback)\b|"
+                           r"^\W*(?:on this day|this day in (?:history|fort worth|texas))\b", re.I)
+_RECENT_DAY_RE = re.compile(r"\b(?:today|tonight|yesterday|this (?:week|weekend|morning)|last (?:week|night|weekend)|"
+                            r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:['’]s)?|storms?|forecast)\b", re.I)
+
+
+def look_back_feature(title: str) -> bool:
+    """'A look back at the 1994 MLB work stoppage ...', 'Looking back on the Astrodome': a headline that opens on a look back
+    is a history feature, not news. 'Looking back at Saturday's storms' recaps the week's news and stays (render 629)."""
+    t = title or ""
+    return bool(_LOOK_BACK_RE.search(t)) and not _RECENT_DAY_RE.search(t)
 
 
 def roundup_column(title: str) -> bool:
@@ -3662,6 +3684,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or ""):
             dropped.append((story, "an outlet's look back at the year, not news"))   # render 597
+            continue
+        if story.source_kind in ("rss", "video") and look_back_feature(story.title):
+            dropped.append((story, "a look back (a history feature), not news"))   # render 629
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
