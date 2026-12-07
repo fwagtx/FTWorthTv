@@ -5617,3 +5617,42 @@ As the Army looks to extend the aircraft's service life, the Chinook Block II ma
     assert reasons.get("The Strategic Importance of the Chinook Block II") == "an opinion piece (the feed files it under Opinion), not news"
     assert "Mattie Parker will not seek a fourth term as Mayor." not in {s.title for s, r in dropped
                                                                          if r.startswith("an opinion piece")}
+
+
+def test_render_632_rules(settings):
+    """Dec 7, render 632: NBC 5's "Dallas County reports second pediatric flu death of 2026-2027 season" was dropped as an obituary
+    (any two years with a dash between them read as life dates), and KXAN's "The New York Times plans to buy film review site
+    Letterboxd for $330 million" as a column (its link's "film-review-site" read as a film review)."""
+    from ftworthtv.filters import blocked, column_label, filter_stories, life_dates_title
+    from ftworthtv.state import State
+    # life dates: a birth year, a dash, then the death date or year
+    for obit in ("Anna Gail Apke – Aug. 17, 1942 – Nov. 28, 2026", "Salvatore Matarese — June 20, 1941 — Sept. 7, 2026",
+                 "Nolyn Maurice Tutson – July 31, 2024 – Nov. 21, 2026", "Clovis M. Watts – Sep 4, 1931 – Nov. 18, 2026",
+                 "Pamela Rose Hiles – June 29, 1932 – November 8, 2026", "Jane Doe (1932-2026)"):
+        assert life_dates_title(obit), obit
+    # a season, a run, a school year, a budget, or a hyphenated word between two years is not
+    for title in ("Dallas County reports second pediatric flu death of 2026-2027 season",
+                  "MLS to replace conferences with five divisions, shrink playoff field in 2027-2028 season",
+                  "Miami Heat to host 2028 NBA All-Star Weekend, first time since 1990",
+                  "P!nk Live at Sphere 2027-2028: Here’s Where to Shop Affordable Tickets Online",
+                  "Fort Worth ISD board approves 2026-2027 school calendar", "Tarrant County adopts 2026-2030 transportation plan"):
+        assert not life_dates_title(title), title
+    flu = Story(id="flu", source="NBC 5 DFW", source_kind="rss", title="Dallas County reports second pediatric flu death of 2026-2027 season",
+                summary="Dallas County Health and Human Services reported the county's second pediatric flu death of the season.",
+                url="https://www.nbcdfw.com/news/health/dallas-county-second-pediatric-flu-death/4012345/")
+    assert blocked(flu, []) is None
+    obit = Story(id="ob", source="Fort Worth Report", source_kind="rss", title="Anna Gail Apke – Aug. 17, 1942 – Nov. 28, 2026",
+                 summary="Anna Gail Apke was born in Fort Worth.", url="https://fortworthreport.org/obituaries/anna-gail-apke/")
+    assert blocked(obit, []) == "obituary (name + life dates)"
+    now = datetime(2026, 12, 7, 22, 50, tzinfo=timezone.utc)
+    cal = Story(id="cal", source="Fort Worth Report", source_kind="rss", title="Fort Worth ISD board approves 2026-2027 school calendar",
+                summary="Fort Worth ISD trustees approved the 2026-2027 school calendar Tuesday, with classes starting Aug. 12.",
+                url="https://fortworthreport.org/2026/12/07/fort-worth-isd-board-approves-2026-2027-school-calendar/",
+                published=now - timedelta(minutes=20))
+    _, dropped = filter_stories([cal], settings, State(settings.state_path), now)
+    assert not any(r.startswith("blocklist: obituary") for _, r in dropped), dropped
+    # a review site is a business; a review is still a column
+    assert not column_label("The New York Times plans to buy film review site Letterboxd for $330 million",
+                            "https://www.kxan.com/news/business/the-new-york-times-plans-to-buy-film-review-site-letterboxd-for-330-million/")
+    assert column_label("‘Wicked: For Good’ is a spectacle", "https://www.dallasnews.com/arts-entertainment/movies/2026/12/05/wicked-for-good-movie-review/")
+    assert column_label("Hexed: ‘Cause It’s Witchcraft", "https://fortworthweekly.com/film-reviews/hexed/")

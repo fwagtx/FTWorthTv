@@ -451,10 +451,20 @@
       "reason": "daily cap for culture reached",
       "title": "Netflix Stuffs Kids Stockings With ‘Sing’ and ‘Steps’ Shorts, New Animated Film ‘Eddie and the Beanstalk’"
     },
+    "40a3ab68f8d0bf8b": {
+      "at": "2026-12-07T22:47:24.851005+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Cowboys' Joey Porter Jr. to shadow Seahawks' Jaxon Smith-Njigba on 'MNF?'"
+    },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T00:15:33.739909+00:00",
       "reason": "daily cap for crime reached",
       "title": "2 teens arrested, victims injured after Arlington attempted robbery and shooting"
+    },
+    "76b16c8864728b4f": {
+      "at": "2026-12-07T22:47:24.850998+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "Where to eat in Fort Worth right now: 5 new restaurants for December"
     },
     "79085987cbe28c0c": {
       "at": "2026-12-06T02:48:58.943316+00:00",
@@ -486,25 +496,10 @@
       "reason": "daily cap for sports reached",
       "title": "Sykes Three Lifts TCU over Notre Dame, 76-73"
     },
-    "8da531474a6e992c": {
-      "at": "2026-12-05T22:47:05.213679+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas woman dead after stabbing call, disturbance"
-    },
     "a0e7976d0fd10450": {
       "at": "2026-12-07T20:16:31.593799+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth has a sleigh full of hearty holiday traditions"
-    },
-    "a89df0f545c04e47": {
-      "at": "2026-12-05T22:47:05.213654+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Two women shot, injured in early morning Dallas shooting"
-    },
-    "bb5e8fa0167fd1d8": {
-      "at": "2026-12-05T22:47:05.213683+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "FSU hires Ohio State assistant Guerreri, Cowboys assistant Uzu-Diribe as DCs"
     },
     "c720376c584e098c": {
       "at": "2026-12-07T02:13:01.348177+00:00",
@@ -6526,7 +6521,7 @@
   "total_posts": 332,
   "tried": {
     "0953ae6a362541a0": {
-      "at": "2026-12-07T20:16:31.594855+00:00",
+      "at": "2026-12-07T22:47:24.851712+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
     },

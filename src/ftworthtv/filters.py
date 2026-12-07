@@ -1146,8 +1146,11 @@ _WORK_REVIEW_RE = re.compile(r"^(?:[‘'\"“][^’'\"”]{1,80}[’'\"”]\s+|(
 
 # Dec 4, render 521: CultureMap Fort Worth's "John Travolta stars in twisty new film about JFK assassination in Dallas" named no
 # review in its headline; its link did ("/news/entertainment/november-1963-jfk-movie-review/")
+# Dec 7, render 632: KXAN's "The New York Times plans to buy film review site Letterboxd for $330 million" (.../the-new-york-times-
+# plans-to-buy-film-review-site-letterboxd-...) was dropped as a column: a review site, app or platform is a business, not a review
 _REVIEW_URL_RE = re.compile(r"[/_-](?:movie|film|album|book|theater|theatre|concert|restaurant|tv|show|stage|music|dining|play|"
-                            r"musical|series|record)[_-]reviews?(?:[/_.-]|$)", re.I)
+                            r"musical|series|record)[_-]reviews?(?:[/_.]|-(?!(?:sites?|apps?|platforms?|aggregators?|websites?|"
+                            r"company|startup|service)(?:[/_.-]|$))|$)", re.I)
 
 
 # Dec 7, render 630: the Fort Worth Business Press's "The Strategic Importance of the Chinook Block II" (a contributor's case for an
@@ -3222,7 +3225,22 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
     return score
 
 
-OBIT_TITLE_RE = re.compile(r"\b(19|20)\d{2}\b.*[–\-—].*\b(19|20)\d{2}\b")   # "Jane Doe – June 29, 1932 – Nov. 8, 2026"
+# Dec 7, render 632: NBC 5's "Dallas County reports second pediatric flu death of 2026-2027 season" was dropped as an obituary:
+# any two years with a dash anywhere between them read as life dates, and so did a season ("shrink playoff field in 2027-2028
+# season"), a show's run ("P!nk Live at Sphere 2027-2028") and a hyphenated word between two years ("2028 NBA All-Star Weekend,
+# first time since 1990"); a school calendar ("2026-2027") would have gone the same way. Life dates are a birth year, a dash and
+# the death date ("Aug. 17, 1942 – Nov. 28, 2026"), or a bare lifetime ("1932-2026"); a span of a few years is a season, a school
+# year, a budget or a plan.
+_LIFE_DATES_RE = re.compile(r"\b((?:19|20)\d{2})\s*[–—-]\s*((?:[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+)?)((?:19|20)\d{2})\b")
+
+
+def life_dates_title(title: str) -> bool:
+    """"Jane Doe – June 29, 1932 – Nov. 8, 2026" or "Jane Doe (1932-2026)": a birth year, a dash, then the death date or year."""
+    for m in _LIFE_DATES_RE.finditer(title or ""):
+        born, died = int(m.group(1)), int(m.group(3))
+        if died >= born and (m.group(2) or died - born >= 10):
+            return True
+    return False
 
 
 def blocked(story: Story, blocklist: list[str]) -> str | None:
@@ -3230,7 +3248,7 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
     for term in blocklist or []:
         if term.lower() in text:
             return term
-    if OBIT_TITLE_RE.search(story.title) and len(story.title) < 90:
+    if life_dates_title(story.title) and len(story.title) < 90:
         return "obituary (name + life dates)"
     if re.search(r"/obit", story.url or "", re.I) or re.search(r"\b(passed away|in loving memory|funeral services?)\b", text):
         return "obituary"
