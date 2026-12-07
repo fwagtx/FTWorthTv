@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 16
+    "2026-12-07": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -205,6 +205,7 @@
       "community": 3,
       "crime": 3,
       "culture": 2,
+      "politics": 1,
       "sports": 6,
       "traffic": 1,
       "weather": 1
@@ -311,7 +312,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -410,7 +411,7 @@
     },
     "2026-12-07": {
       "dfw": 3,
-      "local": 11,
+      "local": 12,
       "national": 1,
       "texas": 1
     }
@@ -511,6 +512,11 @@
       "reason": "daily cap for sports reached",
       "title": "Sykes Three Lifts TCU over Notre Dame, 76-73"
     },
+    "98684a6c290f7c38": {
+      "at": "2026-12-07T23:45:59.238146+00:00",
+      "reason": "daily cap for community reached",
+      "title": "UTA launches innovative AI-driven architecture research lab"
+    },
     "9da4f9eae1c5be3e": {
       "at": "2026-12-07T23:15:35.231694+00:00",
       "reason": "daily cap for community reached",
@@ -578,7 +584,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T16:41:00-06:00",
+  "last_post_at": "2026-12-07T17:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3627,6 +3633,19 @@
       "title": "Freeze Warning: Montague; Cooke; Young; Jack; Wise; Denton; Stephens; Palo Pinto; Parker; Tarrant; Eastland; Erath; Hood; Somervell; Johnson",
       "url": "https://forecast.weather.gov/MapClick.php?zoneid=TXZ118"
     },
+    "c1388db7d6fa5239": {
+      "at": "2026-12-07T17:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458615635",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=313414768142795452",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Collaborative business environment fueled Hispanic chamber’s growth",
+      "url": "https://fortworthreport.org/2026/12/07/collaborative-business-environment-fueled-hispanic-chambers-growth/"
+    },
     "c1d2b5133da2d8d9": {
       "at": "2026-12-07T08:07:00-06:00",
       "category": "culture",
@@ -6538,7 +6557,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 332,
+  "total_posts": 333,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T22:47:24.851712+00:00",
@@ -6665,8 +6684,18 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
+    "f52751f2bf7e07b1": {
+      "at": "2026-12-07T23:45:59.238909+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
+    },
+    "f81c334f34bd27ab": {
+      "at": "2026-12-07T23:45:59.238919+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Worthington Bank relocating to City Center Tower One, expanding downtown operations"
+    },
     "f8e852630f966e16": {
-      "at": "2026-12-07T21:18:56.926274+00:00",
+      "at": "2026-12-07T23:45:59.238921+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas to consider new zoning rules for data centers as industry expands across North Texas"
     },
@@ -6681,7 +6710,7 @@
       "title": "Chicago and Styx team up for 2027 tour coming to Fort Worth"
     },
     "fe3c92fb54bb30b2": {
-      "at": "2026-12-07T21:18:56.926283+00:00",
+      "at": "2026-12-07T23:45:59.238916+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
     },

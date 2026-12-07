@@ -62,7 +62,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 "band", "album", "single", "song", "singer", "residency", "music", "mural", "artist",
                 "zoo", "botanic", "theater", "theatre", "gallery", "mural", "historic", "film", "cinema", "documentary", "film festival"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
-                 "apartments", "retail", "store", "company", "startup", "acquisition"],
+                 "apartments", "retail", "store", "company", "startup", "acquisition",
+                 # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
+                 # was filed as politics for the mayor pro tem quoted at the luncheon: a chamber of commerce and the contracts its
+                 # small businesses won are business news
+                 "chamber of commerce", "small business", "small businesses"],
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
                  "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",

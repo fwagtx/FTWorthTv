@@ -5656,3 +5656,23 @@ def test_render_632_rules(settings):
                             "https://www.kxan.com/news/business/the-new-york-times-plans-to-buy-film-review-site-letterboxd-for-330-million/")
     assert column_label("‘Wicked: For Good’ is a spectacle", "https://www.dallasnews.com/arts-entertainment/movies/2026/12/05/wicked-for-good-movie-review/")
     assert column_label("Hexed: ‘Cause It’s Witchcraft", "https://fortworthweekly.com/film-reviews/hexed/")
+
+
+def test_render_634_chamber_of_commerce_is_business():
+    """Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth" was filed
+    as politics for the mayor pro tem quoted at the chamber's luncheon."""
+    from ftworthtv.filters import infer_category
+    summary = ("The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million in contracts in 2026. The theme "
+               "for the day was clear: “You will never build alone.” That was the message city and business leaders emphasized "
+               "during the Fort Worth Hispanic Chamber of Commerce’s 2026 year-end luncheon at Cullen Yards on Dec. 2. That "
+               "collaborative business environment led to chamber members receiving $7.2 million in small business contracts in "
+               "2026 — up from $1.9 million last year. In addition, about $70,000 grants were awarded to small businesses to aid in "
+               "their growth. “Nothing in Fort Worth occurs in a silo,” Fort Worth Mayor Pro Tem Carlos Flores said.")
+    story = Story(id="hcc", source="Fort Worth Report", source_kind="rss", title="Collaborative business environment fueled Hispanic "
+                  "chamber’s growth", summary=summary,
+                  url="https://fortworthreport.org/2026/12/07/collaborative-business-environment-fueled-hispanic-chambers-growth/")
+    assert infer_category(story) == "business"
+    council = Story(id="cc", source="Fort Worth Report", source_kind="rss", title="Fort Worth City Council approves 2027 budget",
+                    summary="The council voted 8-1 Tuesday. Mayor Mattie Parker said the budget protects core services.",
+                    url="https://fortworthreport.org/2026/12/07/budget/")
+    assert infer_category(council) == "politics"
