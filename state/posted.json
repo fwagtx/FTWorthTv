@@ -470,6 +470,11 @@
       "reason": "daily cap for crime reached",
       "title": "Tesla and SpaceX give up on their mega merger"
     },
+    "85488b59b078410a": {
+      "at": "2026-12-07T20:16:31.593796+00:00",
+      "reason": "daily cap for community reached",
+      "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
+    },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T00:44:10.267263+00:00",
       "reason": "daily cap for sports reached",
@@ -479,6 +484,11 @@
       "at": "2026-12-05T22:47:05.213679+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas woman dead after stabbing call, disturbance"
+    },
+    "a0e7976d0fd10450": {
+      "at": "2026-12-07T20:16:31.593799+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
     "a89df0f545c04e47": {
       "at": "2026-12-05T22:47:05.213654+00:00",
@@ -515,10 +525,20 @@
       "reason": "daily cap for community reached",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },
+    "e32b0559410457ff": {
+      "at": "2026-12-07T20:16:31.593803+00:00",
+      "reason": "daily cap for community reached",
+      "title": "James L. West Center for Dementia Care Announces Preliminary Plans for Future Campus in West Fort Worth"
+    },
     "e87aa5fe3c7b709f": {
       "at": "2026-12-06T23:13:49.540698+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arlington police investigating after man found fatally shot Sunday afternoon"
+    },
+    "ea5a5fc2e035d6a3": {
+      "at": "2026-12-07T20:16:31.593794+00:00",
+      "reason": "daily cap for community reached",
+      "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
     "f15d333ecbec0676": {
       "at": "2026-12-06T17:49:01.516182+00:00",
@@ -6469,7 +6489,7 @@
   "total_posts": 330,
   "tried": {
     "0953ae6a362541a0": {
-      "at": "2026-12-07T17:48:26.255351+00:00",
+      "at": "2026-12-07T20:16:31.594855+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
     },
@@ -6477,11 +6497,6 @@
       "at": "2026-12-07T13:18:35.398024+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
-    },
-    "2ad368262ce7f001": {
-      "at": "2026-12-06T20:13:48.461376+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "2026 College Football Playoff bracket: Full schedule for 12-team field with dates, kickoff times, locations"
     },
     "2aef6ab14f97a398": {
       "at": "2026-12-07T19:53:59.161905+00:00",
@@ -6619,7 +6634,7 @@
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
     },
     "ff76891dd2aec6f4": {
-      "at": "2026-12-07T17:48:26.255361+00:00",
+      "at": "2026-12-07T20:16:31.594868+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas to host Boise State in first round of College Football Playoff on Dec. 19"
     }

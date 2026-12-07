@@ -5469,3 +5469,26 @@ def test_render_626_rules(settings, now, monkeypatch):
     before = lead.summary
     article.enrich(lead)
     assert lead.summary == before                                              # a summary the page does not hold further down stays
+
+
+def test_render_627_rules():
+    """Dec 7, render 627: Tarrant County's "Tarrant County Commissioners Court: December 8th, 2026." waited for a video share.
+    A public body's name and a date, and nothing else, is the meeting's recording, not news; a title that says what the body
+    did still gets in."""
+    from ftworthtv.sources.youtube import meeting_recording, wanted_title
+    for title in ("Tarrant County Commissioners Court: December 8th, 2026.",
+                  "Public Safety Committee | December 1, 2026",
+                  "Fort Worth City Council - 12/9/2026",
+                  "Arlington City Council: Dec. 9, 2025",
+                  "Tarrant County Commissioners Court | Tuesday, December 8, 2026",
+                  "Keller ISD Board of Trustees Special Called - Dec. 4"):
+        assert meeting_recording(title), title
+        assert not wanted_title({}, title), title
+    for title in ("Tarrant County Commissioners Court approves $10M for jail health care",
+                  "Commissioners Court votes on new map December 8",
+                  "City Council approves budget Dec. 9",
+                  "Fort Worth forecast for December 8",
+                  "Texas Rangers sign closer Dec. 8, 2026",
+                  "Leadership Fort Worth awarded $100,000 grant | NBCDFW"):
+        assert not meeting_recording(title), title
+    assert wanted_title({}, "Tarrant County Commissioners Court approves $10M for jail health care")

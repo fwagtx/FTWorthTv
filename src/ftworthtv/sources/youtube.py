@@ -136,6 +136,24 @@ _CEREMONY_RE = re.compile(r"\bpresents? (?:a |the )?(?:big |giant |\$[\d,.]+(?:k
                           r"\bcheck presentations?\b|\bpresents? donations? to\b", re.I)
 
 
+# Dec 7, render 627: Tarrant County's "Tarrant County Commissioners Court: December 8th, 2026." waited for a video share: a
+# public body's name and a date, and nothing else, is the meeting's hours-long recording (the "meeting" and "session" titles
+# are skipped already), not news. A station's "Commissioners Court approves ..." names what happened and still gets in.
+_MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|"
+          r"nov(?:ember)?|dec(?:ember)?)")
+_MEETING_RECORDING_RE = re.compile(
+    r"^[\w.'’&\s-]{0,40}?\b(?:commissioners(?:'|’)? court|(?:city|town) council|council|school board|(?:isd )?board of "
+    r"(?:trustees|directors|education|adjustment)|planning (?:and|&) zoning(?: commission)?|zoning commission|commission|"
+    r"committee|board)\b[\s:|–—,.-]+(?:(?:regular|special|called)[\s-]+)*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?"
+    r"(?:" + _MONTH + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\.?\s*$", re.I)
+
+
+def meeting_recording(title: str) -> bool:
+    """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
+    date is the recording of its meeting (Dec 7, render 627)."""
+    return bool(_MEETING_RECORDING_RE.match(collapse_ws(title or "")))
+
+
 def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: str = "") -> bool:
     """The per-channel caution: a station's video must name the place in its own title; a team's video must be a result,
     highlights or a move; hours-long recordings and filler never qualify."""
@@ -147,6 +165,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a business profile is a feature, and a video only goes out as news
     if _CEREMONY_RE.search(low):
         return False                    # a check presentation is a ceremony for the cameras, not news
+    if meeting_recording(title):
+        return False                    # a body's name and a date is its meeting's recording (render 627)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
