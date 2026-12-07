@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=0gMCfPoPB3g",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Semi carrying produce catches fire overnight in Fort Worth, police say",
+    "caption": "WATCH: Semi carrying produce catches fire overnight in Fort Worth, police say\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=0gMCfPoPB3g\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "11fe08ed9fb16d47",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Semi carrying produce catches fire overnight in Fort Worth, police say",
+    "summary": "A semi carrying produce on northbound I-35W near Meacham Boulevard in Fort Worth overnight caught fire, closing the northbound lanes.",
+    "url": "https://www.youtube.com/watch?v=0gMCfPoPB3g",
+    "published": "2026-12-07T13:24:15+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/0gMCfPoPB3g/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "0gMCfPoPB3g",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 2,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 4,
+    "score": 1.1065
+  }
+}
