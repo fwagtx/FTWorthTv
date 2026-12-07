@@ -455,6 +455,11 @@
       "reason": "daily cap for sports reached",
       "title": "No. 3 Texas falls to No. 1 Georgia 34-17 in final SEC Championship Game"
     },
+    "7a4e546bcd49ea2e": {
+      "at": "2026-12-07T15:49:27.350277+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
+    },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T00:44:10.267263+00:00",
       "reason": "daily cap for sports reached",
@@ -5495,6 +5500,11 @@
       "reason": "CultureMap's Za Zoom drive-thru pizza story drafted with a turtle at the Fort Worth Zoo: the beat table found \"zoo\" in \"zooms\" and \"Za Zoom\"",
       "title": "Speedy new drive-thru pizza concept zooms toward north Fort Worth"
     },
+    "7b8698e34278363d": {
+      "at": "2026-12-07T15:49:27.349293+00:00",
+      "reason": "another city's downtown business story (downtown Dallas retail and rents, from the Dallas Business Journal), drafted as sports on a text car",
+      "title": "Mavericks arena deal may bring downtown retail revival — as well as higher rents"
+    },
     "7c13c0bbcea25cc0": {
       "at": "2026-11-26T17:44:48.881183+00:00",
       "reason": "another city's lifestyle feature (Dallas private social clubs) with the Dallas skyline standing in for the clubs",
@@ -6247,6 +6257,11 @@
       "reason": "CBS News Texas's Texas Education Freedom Account applications story drafted with UNT's Crumley Hall (a Denton dorm): 'unt ' matched inside '",
       "title": "Texas Education Freedom Account program opens applications for second year with new priority system"
     },
+    "e76ee03450dd4f6e": {
+      "at": "2026-12-07T15:49:27.349270+00:00",
+      "reason": "the same Arlington shooting already posted Dec 6 at 4:56 pm (Man found shot, killed near Stovall Park in Arlington): the city's release adds",
+      "title": "Homicide Investigation - Report #2026-03400289"
+    },
     "e800505331a9ba18": {
       "at": "2026-12-05T21:53:22.074597+00:00",
       "reason": "photo does not fit: 'Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance' (two shipyard workers coiling a hose on a pier) for W",
@@ -6410,7 +6425,7 @@
       "title": "‘Sunrise On The Reaping’ Sings Past Half Billion At Global Box Office; ‘Focker In-Law’ Nears $100M WW"
     },
     "5bebd15b945ec9e0": {
-      "at": "2026-12-07T13:18:35.398018+00:00",
+      "at": "2026-12-07T15:49:27.351004+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
@@ -6460,7 +6475,7 @@
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
     "d2893b1ffcd9e153": {
-      "at": "2026-12-07T13:18:35.398004+00:00",
+      "at": "2026-12-07T15:49:27.350992+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
@@ -6480,7 +6495,7 @@
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
     "f15d333ecbec0676": {
-      "at": "2026-12-07T13:18:35.398026+00:00",
+      "at": "2026-12-07T15:49:27.351008+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },

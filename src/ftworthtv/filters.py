@@ -1167,6 +1167,37 @@ def another_citys_community_feature(title: str) -> bool:
     return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in _NON_TARRANT_PLACES)
 
 
+# Dec 7, render 618: WFAA's copy of the Dallas Business Journal's "Mavericks arena deal may bring downtown retail revival — as well
+# as higher rents" (lead: "DALLAS — ... the planned departure of its headquarters from downtown Dallas") was drafted as DFW sports
+# on a text card: the team's name made it sports, and the story is downtown Dallas's shops, restaurants and rents.
+_DOWNTOWN_TRADE = (r"retail\w*|rents?|rental rates?|leas(?:e|es|ing)|office (?:space|market|vacancy|towers?)|offices|storefronts?|"
+                   r"shops|restaurants|vacanc(?:y|ies)|real estate|landlords?|tenants?|merchants|businesses")
+_DOWNTOWN_BUSINESS_RE = re.compile(rf"\bdowntown\b[^.?!]{{0,60}}\b(?:{_DOWNTOWN_TRADE})\b|"
+                                   rf"\b(?:{_DOWNTOWN_TRADE})\b[^.?!]{{0,60}}\bdowntown\b", re.I)
+_DATELINE_RE = re.compile(r"(?:^|[.!?]\s+)([a-z][a-z .'-]{2,30}?)(?:,\s*(?:texas|tx))?\s*(?:—|–|--)\s")
+
+
+def another_citys_downtown_business(title: str, summary: str = "") -> bool:
+    """A DFW outlet's story about another city's downtown shops, offices and rents is that city's business news. Whose
+    downtown it is: the city the headline names, else the lead's dateline or its "downtown <city>". Ours stays, and so does
+    the news itself ("Dallas advances $3.2 billion Mavericks arena deal downtown" names no shops or rents)."""
+    t = _plain(title)
+    if not _DOWNTOWN_BUSINESS_RE.search(t):
+        return False
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in _OUR_TITLE_PLACES + _TARRANT_PLACES):
+        return False
+    elsewhere = tuple(dict.fromkeys(_NON_TARRANT_PLACES + OTHER_METROS))
+    if any(re.search(r"\b" + re.escape(m) + r"\b", t) for m in elsewhere):
+        return True
+    lead = _plain((summary or "")[:600])
+    if re.search(r"\bdowntown (?:" + "|".join(re.escape(w) for w in _TARRANT_PLACES) + r")\b", lead):
+        return False
+    m = _DATELINE_RE.search(lead)
+    if m and m.group(1).strip() in elsewhere:
+        return True
+    return bool(re.search(r"\bdowntown (?:" + "|".join(re.escape(w) for w in elsewhere) + r")\b", lead))
+
+
 def other_metro_local(title: str) -> bool:
     """'Austin Mayor Pro Tem announces resignation, run for Texas Senate': another city's government is that city's news."""
     low = (title or "").lower()
@@ -2730,6 +2761,39 @@ def same_dated_incident(title: str, summary: str, posted_title: str) -> bool:
     return any(rx.search(a) and rx.search(b) for _, rx in _WHO_GROUPS)
 
 
+# Dec 7, render 618: the City of Arlington's police release "Homicide Investigation - Report #2026-03400289" (lead: "The Arlington
+# Police Department is investigating a shooting that resulted in the death of a 30-year-old man. On Sunday, December 6, 2026, at
+# 2:30 p.m., officers responded to the 2800 block of Redstone Drive, which backs up to Stovall Park ...") was drafted the morning
+# after NBC 5's "Man found shot, killed near Stovall Park in Arlington" went out. An official release never met the same-news
+# checks, and its headline is a case number: the city, the kind of incident and the death are in its lead.
+_LEAD_NEWER_RE = re.compile(r"\b(?:arrested|charged with|in custody|identified (?:as|him|her)|has been identified|was identified|"
+                            r"surrender(?:ed|s)|indicted|booked into|turned (?:himself|herself) in)\b", re.I)
+_NEGATION_RE = re.compile(r"\b(?:no|not|never|yet to|unknown)\b|n['’]t\b", re.I)
+
+
+def same_released_incident(title: str, summary: str, posted_title: str) -> bool:
+    """An official release whose headline names no city, read through its lead: the same city and kind of incident as a
+    posted headline, a death in both (or, with no death, the same kind of people), and nothing newer in the lead (an arrest,
+    a charge, a name; "no arrests have been made" is not one). The pipeline checks only posts made on or after the day the
+    lead gives the incident."""
+    if _incident_city(title):
+        return False                        # a headline that names its city is matched as it stands
+    lead = (summary or "")[:600]
+    head = f"{title or ''}. {lead}"
+    city = _incident_city(lead)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not any(rx.search(head) and rx.search(posted_title or "") for _, rx in _DATED_KINDS):
+        return False
+    if bool(_DEATH_RE.search(head)) != bool(_DEATH_RE.search(posted_title or "")):
+        return False
+    if not _DEATH_RE.search(head) and not any(rx.search(head) and rx.search(posted_title or "") for _, rx in _WHO_GROUPS):
+        return False
+    # an arrest or a name can come late in a release: read further for those than for the city
+    facts = [part for part in re.split(r"(?<=[.!?])\s+", (summary or "")[:1500]) if not _NEGATION_RE.search(part)]
+    return not any(_LEAD_NEWER_RE.search(part) for part in facts)
+
+
 # Nov 26, render 265: FOX 4's "Fort Worth country singer found not guilty after murder trial" a day after CBS's "Fort Worth
 # recording artist acquitted of murder in 2025 shooting death of man": one verdict, told twice
 _VERDICT_CLASSES = (("acquittal", re.compile(r"\b(?:acquitted|acquittal|found not guilty|not guilty)\b", re.I)),
@@ -3755,6 +3819,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] in ("texas", "dfw") and other_metro_roundup(story.title):
                 dropped.append((story, "another city's weekend roundup"))      # "Austin weekend: theater, Bastrop B-day" is KXAN's calendar
+                continue
+            if tier[0] in ("texas", "dfw") and another_citys_downtown_business(story.title, story.summary or ""):
+                dropped.append((story, "another city's downtown business story"))   # downtown Dallas's shops and rents (render 618)
                 continue
             story.extra["scope"] = tier[0]
             story.weight *= tier[1]

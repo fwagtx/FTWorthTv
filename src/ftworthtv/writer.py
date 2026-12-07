@@ -440,7 +440,10 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "accommodations are available", "accessibility requirements", "accessibility accommodations", "request accommodations",
                # Dec 2, render 466: the Texas Tribune's partner line "Austin Current is a nonprofit local news organization supported
                # by The Texas Tribune, reporting on Austin government, education and community." opened a caption's second sentence
-               "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom")
+               "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom",
+               # Dec 7, render 618: WFAA's copy of a Dallas Business Journal story kept "Read the original article and more business
+               # content here." in its caption (the line before it, "This article was originally published in ...", was dropped)
+               "read the original article", "originally published in", "originally appeared in", "more business content")
 
 
 def is_boilerplate(text: str) -> bool:

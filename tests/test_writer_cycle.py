@@ -5165,3 +5165,72 @@ def test_render_617_rules(settings, now):
     assert not report.drafts
     assert any(s.id == "net" and r == "a national rankings list with no local team in it"
                for s, r in report.dropped + report.skipped), report.dropped
+
+
+def test_render_618_rules(settings):
+    """Dec 7, render 618: the City of Arlington's police release "Homicide Investigation - Report #2026-03400289" was drafted the
+    morning after NBC 5's "Man found shot, killed near Stovall Park in Arlington" went out (an official release met no same-news
+    check, and its headline is a case number); WFAA's copy of the Dallas Business Journal's "Mavericks arena deal may bring
+    downtown retail revival — as well as higher rents" was drafted as DFW sports, its caption carrying "Read the original article
+    and more business content here." """
+    from ftworthtv.filters import another_citys_downtown_business, filter_stories, same_released_incident
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    from ftworthtv.writer import is_boilerplate
+    now = datetime(2026, 12, 7, 15, 45, tzinfo=timezone.utc)                     # Monday, 9:45 am Central
+    lead = ("Stay informed with this twice-weekly e-newsletter sent right to your inbox. The Arlington Police Department is "
+            "investigating a shooting that resulted in the death of a 30-year-old man. On Sunday, December 6, 2026, at 2:30 p.m., "
+            "officers responded to the 2800 block of Redstone Drive, which backs up to Stovall Park, after receiving reports of a "
+            "shooting in the area. When they arrived, they located the 30-year-old man lying unresponsive near a trail behind one of "
+            "the homes there. He had multiple apparent gunshot wounds and was pronounced deceased at the scene. Homicide detectives "
+            "are currently following up on leads in the case. At this time, no arrests have been made.")
+    title = "Homicide Investigation - Report #2026-03400289"
+    posted = "Man found shot, killed near Stovall Park in Arlington"
+    assert same_released_incident(title, lead, posted)
+    # an arrest is news; another city's or another kind of incident is another incident; a headline with its city is matched
+    # by the outlet checks as it stands
+    assert not same_released_incident(title, lead.replace("At this time, no arrests have been made.",
+                                                          "A 24-year-old man was arrested Monday and charged with murder."), posted)
+    assert not same_released_incident(title, lead, "Fort Worth police investigate deadly shooting on East Lancaster")
+    assert not same_released_incident(title, lead, "Arlington man killed in crash on Interstate 20")
+    assert not same_released_incident("Arlington homicide investigation", lead, posted)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["nbc"] = {"at": "2026-12-06T16:56:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                   "source": "NBC 5 DFW", "title": posted,
+                                   "url": "https://www.nbcdfw.com/news/local/man-found-shot-killed-near-stovall-park-in-arlington/4114956/"}
+    state.save()
+    settings.max_posts = 1
+
+    def release(story_id: str, text: str) -> Story:
+        return Story(id=story_id, source="City of Arlington", source_kind="rss", title=title, summary=text, official=True,
+                     always_relevant=True, category_hint="crime", published=now - timedelta(minutes=30), extra={"scope": "local"},
+                     url=f"https://www.arlingtontx.gov/News-Articles/2026/December/Homicide-Investigation-{story_id}")
+    report = run(settings, now=now, stories=[release("apd", lead)], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "apd" and r.startswith("same news already posted: Man found shot") for s, r in report.skipped), report.skipped
+    # an incident the release dates after our post is another one
+    later = lead.replace("On Sunday, December 6, 2026, at 2:30 p.m.", "On Monday, December 7, 2026, at 6:30 a.m.")
+    report = run(settings, now=now, stories=[release("apd2", later)], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == ["apd2"], report.skipped
+
+    dbj_title = "Mavericks arena deal may bring downtown retail revival — as well as higher rents"
+    dbj_lead = ("Arena plan includes 145,000 square feet of new retail and restaurant space. DALLAS — This article was originally "
+                "published in the Dallas Business Journal. Read the original article and more business content here . After a series "
+                "of setbacks to downtown’s retail scene, a silver lining has emerged. When AT&T Inc. announced the planned departure of "
+                "its headquarters from downtown Dallas at the start of the year, surrounding retailers worried about the loss of "
+                "business from its thousands-strong workforce.")
+    assert another_citys_downtown_business(dbj_title, dbj_lead)
+    assert another_citys_downtown_business("Downtown Dallas office vacancy hits a record high", "")
+    assert another_citys_downtown_business("New restaurants coming to downtown this spring", "PLANO, Texas — Downtown Plano adds three.")
+    assert not another_citys_downtown_business("Dallas advances $3.2 billion Mavericks arena deal downtown", "DALLAS — The vote.")
+    assert not another_citys_downtown_business("Downtown Fort Worth retail rebounds as new restaurants open", "")
+    assert not another_citys_downtown_business("New restaurants coming to downtown this spring",
+                                               "FORT WORTH, Texas — Sundance Square adds three.")
+    assert is_boilerplate("Read the original article and more business content here .")
+    assert is_boilerplate("This article was originally published in the Dallas Business Journal.")
+    wfaa = Story(id="dbj", source="WFAA", source_kind="rss", title=dbj_title, summary=dbj_lead, published=now - timedelta(hours=1),
+                 url="https://www.wfaa.com/article/news/local/mavericks-arena-deal-may-bring-downtown-retail-revival-as-well-as-"
+                     "higher-rents/287-d726960f-a0c8-4e7f-8a13-38bc4d2dfed3")
+    kept, dropped = filter_stories([wfaa], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "another city's downtown business story", dropped

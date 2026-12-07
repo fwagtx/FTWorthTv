@@ -268,6 +268,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if adviser_qa(story.title, story.summary or ""):
                 report.skipped.append((story, "an adviser's Q&A on what the firm sells: an ad, not news"))
                 continue
+            from .filters import another_citys_downtown_business
+            if story.extra.get("scope") in ("dfw", "texas") and another_citys_downtown_business(story.title, story.summary or ""):
+                report.skipped.append((story, "another city's downtown business story"))   # render 618: the dateline is in the lead
+                continue
             from .filters import betting_promo
             if betting_promo(story.title, story.summary or "", story.url or ""):
                 # Dec 5, render 548: CBS Sports' Kalshi piece on the Cowboys' playoff odds passed the filter on its one-line
@@ -430,6 +434,31 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if twin:                  # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through
+        if story.source_kind == "rss" and story.official:
+            # Dec 7, render 618: the City of Arlington's "Homicide Investigation - Report #2026-03400289" was drafted the morning
+            # after NBC 5's "Man found shot, killed near Stovall Park in Arlington" went out: an official release about an
+            # incident we posted, dated in its lead on or before our post's day, with nothing newer, is the news we posted
+            from .filters import incident_date as _rel_day, same_released_incident
+            rel_day = _rel_day(story.summary or "", (story.published or now).astimezone(settings.tz))
+            twin = None
+            for info in ((state.data.get("posted", {}) or {}).values() if rel_day else ()):
+                if not isinstance(info, dict):
+                    continue
+                try:
+                    at = datetime.fromisoformat(info.get("at", ""))
+                except Exception:
+                    continue
+                if not at.tzinfo or not -24 * 3600 <= (now - at).total_seconds() <= 72 * 3600:
+                    continue
+                if rel_day <= at.astimezone(settings.tz).date() and same_released_incident(story.title, story.summary or "",
+                                                                                          info.get("title", "")):
+                    twin = info.get("title", "")
+                    break
+            twin = twin or next((d.story.title for d in drafts
+                                 if same_released_incident(story.title, story.summary or "", d.story.title)), None)
+            if twin:
+                report.skipped.append((story, f"same news already posted: {twin[:60]}"))
+                continue
         copy, writer = write_copy(story, settings, now, force_template=story.source_kind == "submission")   # a viewer's words stay theirs
         if copy.skip:
             report.skipped.append((story, copy.skip_reason or "writer skipped"))
