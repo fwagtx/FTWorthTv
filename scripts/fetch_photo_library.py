@@ -98,8 +98,9 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     "heat": ([], ["Texas summer sun heat"]),
     # Dec 7: from November to February one file of the sunshine beat is in season ("Downtown Fort Worth", bare trees), so every
     # sunny forecast drew it: six of the last 61 photos, the Dec 6 and Dec 7 forecasts back to back. Clear days over the city
-    "sunshine": (["Trinity River in Fort Worth, Texas"], ["Fort Worth skyline blue sky", "Fort Worth Trinity River downtown",
-                                                          "Fort Worth skyline winter", "Fort Worth Texas sunny day"]),
+    # (the first fetch found summer bridges and a rainy Dallas tour: a file named for a winter month is a winter picture)
+    "sunshine": (["Trinity River in Fort Worth, Texas"], ["Fort Worth December", "Fort Worth January", "Fort Worth February",
+                                                          "Fort Worth skyline winter", "Fort Worth skyline blue sky"]),
     "bbq": (["Barbecue in Texas"], ["Texas barbecue brisket plate"]),
     "tacos": ([], ["tacos plate Texas"]),
     "power": ([], ["transmission lines Texas", "ERCOT"]),
