@@ -1238,6 +1238,22 @@ def sponsored(title: str, summary: str = "") -> bool:
     return bool(_SPONSORED_RE.search(f"{title or ''} {(summary or '')[:400]}"))
 
 
+# Dec 7, render 615: the Fort Worth Business Press's "From Business Success to Family Wealth: Planning the Next Chapter for DFW
+# Owners" ("A Q&A with Southlake Merrill Wealth Management Advisor Jeff Price on succession, liquidity and preparing for the
+# next generation") was drafted as local culture over the downtown skyline: an adviser answering questions about the planning
+# his firm sells is the firm's advertisement, whoever prints it. A Q&A with an official, a coach or a newsmaker is not this.
+_ADVISER_QA_RE = re.compile(r"\b(?:Q ?& ?A|Q and A|interview|conversation|chat|sit-down) with\b[^.?!]{0,80}?\b(?:"
+                            r"(?:wealth|financial|investment|retirement|tax|estate|insurance|mortgage)(?: management| planning)? "
+                            r"(?:advis[eo]rs?|planners?|managers?|consultants?|specialists?|strateg(?:ist|ists))|"
+                            r"wealth management|financial planners?|certified financial|CFP|realtors?|real estate agents?|"
+                            r"mortgage (?:lenders?|brokers?|bankers?|loan officers?)|loan officers?|insurance agents?|"
+                            r"estate(?: planning)? (?:attorneys?|lawyers?))\b", re.I)
+
+
+def adviser_qa(title: str, summary: str = "") -> bool:
+    return bool(_ADVISER_QA_RE.search(f"{title or ''} {(summary or '')[:400]}"))
+
+
 # Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident class that
 # meets March to May) was drafted captioned with its class hours: a call to apply for a program is a notice, not news
 # Dec 5, render 545: the City of Arlington's "A Season of Fun! Register Now for Arlington Parks' Winter Camps" (sign-ups for
@@ -3384,6 +3400,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if sponsored(story.title, story.summary or ""):
             dropped.append((story, "a sponsored article: an ad, not news"))
+            continue
+        if adviser_qa(story.title, story.summary or ""):
+            dropped.append((story, "an adviser's Q&A on what the firm sells: an ad, not news"))
             continue
         if call_to_apply(story.title):
             dropped.append((story, "a call to apply for a program: a notice, not news"))

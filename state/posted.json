@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 6
+    "2026-12-07": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -203,9 +203,9 @@
     },
     "2026-12-07": {
       "community": 1,
-      "crime": 1,
+      "crime": 2,
       "culture": 1,
-      "sports": 1,
+      "sports": 2,
       "traffic": 1,
       "weather": 1
     }
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 4,
+      "rss": 6,
       "video": 2
     }
   },
@@ -409,8 +409,8 @@
       "texas": 2
     },
     "2026-12-07": {
-      "dfw": 1,
-      "local": 5
+      "dfw": 2,
+      "local": 6
     }
   },
   "deferred": {
@@ -526,7 +526,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T08:32:00-06:00",
+  "last_post_at": "2026-12-07T09:22:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2160,6 +2160,19 @@
       "title": "Texas volleyball earns No. 5 seed, will face Pepperdine in NCAA Tournament",
       "url": "https://www.kxan.com/sports-general/horns-report/texas-volleyball-earns-no-5-seed-will-face-pepperdine-in-ncaa-tournament/"
     },
+    "6ec001fe3e21c662": {
+      "at": "2026-12-07T08:57:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457816079",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1936897518036011827",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas police investigate possibly stolen truck driven into Fish Trap Lake",
+      "url": "https://www.fox4news.com/news/dallas-police-investigate-possibly-stolen-truck-driven-fish-trap-lake"
+    },
     "713d1254c04d9f99": {
       "at": "2026-11-23T10:58:00-06:00",
       "category": "sports",
@@ -2276,6 +2289,19 @@
       "source": "WFAA",
       "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say",
       "url": "https://www.wfaa.com/article/news/crime/fort-worth-narcotics-officer-arrested-for-possession-of-controlled-substance-officials-say/287-e1b0e5c4-74c9-4fa1-8549-aef5d9b7fff2"
+    },
+    "775abf4cbd9a7161": {
+      "at": "2026-12-07T09:22:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "457816165",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6358795934083100906",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Sports",
+      "title": "Has being the NFL's highest-paid kicker changed Cowboys' Brandon Aubrey? Why Dallas doesn't think so",
+      "url": "https://www.cbssports.com/nfl/news/has-being-nfls-highest-paid-kicker-changed-cowboys-brandon-aubrey/"
     },
     "77886cedb8df0cac": {
       "at": "2026-11-25T08:25:00-06:00",
@@ -5179,6 +5205,11 @@
       "at": "2026-11-23T19:21:26.509554+00:00",
       "reason": "Variety's Super Bowl IMAX screening announcement as a text card, captioned 'Worry not, because Imax is bringing ...': an announcement, not a"
     },
+    "5348975397383171": {
+      "at": "2026-12-07T14:17:37.385259+00:00",
+      "reason": "an adviser's Q&A (a Merrill wealth management advisor on succession planning): reads like an ad, and the downtown skyline stands for nothing",
+      "title": "From Business Success to Family Wealth: Planning the Next Chapter for DFW Owners"
+    },
     "537967cbccceee1d": {
       "at": "2026-12-01T12:48:20.158182+00:00",
       "reason": "same news already posted: WFAA's 'Fort Worth elementary school students face move after safety concerns force campus closure' (South Hi Moun",
@@ -6306,7 +6337,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 322,
+  "total_posts": 324,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T12:46:56.022985+00:00",
@@ -6354,9 +6385,14 @@
       "title": "Natural Christmas trees running out across North Texas farms"
     },
     "85488b59b078410a": {
-      "at": "2026-12-07T04:21:07.327424+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-07T14:17:37.388397+00:00",
+      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
+    },
+    "8c34116528ac95fc": {
+      "at": "2026-12-07T14:17:37.388404+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Welcome to NFL draft season: 30 questions on QBs, standout prospects and teams to watch"
     },
     "8da531474a6e992c": {
       "at": "2026-12-07T13:52:13.993723+00:00",
@@ -6404,7 +6440,7 @@
       "title": "Klyde Warren Park Tree Lighting kicks off DFW holiday season"
     },
     "e1318615883a228f": {
-      "at": "2026-12-07T04:21:07.327402+00:00",
+      "at": "2026-12-07T14:17:37.388362+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
     },

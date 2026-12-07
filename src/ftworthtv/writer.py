@@ -886,6 +886,15 @@ _VERDICT_RE = re.compile(r"\b(?:is|was|would be|will be|could be|'s|’s)\s+(?:a
                          r"\b(?:grand slam|knockout) hire\b", re.I)
 
 
+# Dec 7, render 615: CBS Sports' "Has being the NFL's highest-paid kicker changed Cowboys' Brandon Aubrey?" was captioned "It is
+# undeniable that Dallas Cowboys kicker Brandon Aubrey is one of the NFL's best at what he does.": a writer's certainty about a
+# judgment ("it is undeniable", "make no mistake", "there's no denying") is the column's voice, never a fact in ours
+_CERTAINTY_RE = re.compile(r"(?:it is|it's|it’s) (?:undeniable|unquestionable|indisputable|beyond (?:doubt|dispute)|no secret)\b|"
+                           r"there(?: is|'s|’s) no (?:denying|doubt(?:ing)?|question|disputing)\b|make no mistake\b|"
+                           r"(?:no doubt about it|without (?:a|any) doubt|undeniably|unquestionably|indisputably|"
+                           r"it goes without saying|let(?:'s|’s| us) be (?:clear|honest|real))\b", re.I)
+
+
 # Dec 1, render 431: the Fort Worth Report's "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
 # was captioned with the profile's own prose ("finding extra hours in the day is something of an art form", "the effort is
 # worth it, especially when it means making a difference in someone else's life") and never said what the nonprofit does
@@ -1038,6 +1047,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
         if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
             continue                                          # "Eck ... is a big coup for TCU": the outlet's verdict, not a fact we can post
+        if _CERTAINTY_RE.match(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
+            continue                                          # "It is undeniable that Aubrey is one of the NFL's best" (render 615)
         if _FAITH_CLAIM_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|believe|believes|teach|teaches|taught)\b", part):
             continue                                          # "The Lord listened ... and sent Guru Nanak": a hymn's words, not our news
         if _FEATURE_PROSE_RE.search(part) and not re.search(r"\b(?:said|says|according to|told)\b", part):

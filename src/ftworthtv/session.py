@@ -230,12 +230,16 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
         if not draft or draft.story.id not in posted or state.has(draft.story.id):
             continue
         info = posted[draft.story.id]
+        if info.get("caption"):
+            # Dec 7, render 615: the session posted the caption a writer rule fixed the same cycle (the opinion lede gone);
+            # the log keeps what went out, not what was rendered
+            draft.copy = draft.copy.model_copy(update={"caption": info["caption"]})
         when = datetime.fromisoformat(info["at"]) if info.get("at") else datetime.now(timezone.utc)
         result = PublishResult(ok=True, publisher="metricool-session", post_id=str(info.get("post_id") or ""),
                                url=info.get("url"), detail=f"scheduled from a session; story {info.get('story_post_id', '')}")
         day = when.astimezone(settings.tz).date().isoformat()
         state.record(draft, result, when, day)
-        review_log(settings, draft, result, when, extra={k: info[k] for k in ("image_url", "networks") if info.get(k)})
+        review_log(settings, draft, result, when, extra={k: info[k] for k in ("image_url", "networks", "caption") if info.get(k)})
         n += 1
     state.prune(datetime.now(timezone.utc))
     state.save()

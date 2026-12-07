@@ -81,6 +81,20 @@ def test_session_manifest_and_record(settings, now):
     assert any(r.get("skip") == "already posted" for r in rows2)
 
 
+def test_session_record_keeps_the_caption_that_went_out(settings, now):
+    """Dec 7, render 615: the session posted the caption a writer rule fixed the same cycle; the review log keeps that one."""
+    import json as _json
+    from ftworthtv.session import build_manifest, record_posted
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=example_stories(settings, now), publisher_name="dryrun")
+    live = [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo", start=now) if not r.get("skip")]
+    sid = live[0]["story_id"]
+    assert record_posted(report.run_dir, settings, {sid: {"post_id": "9", "at": now.isoformat(), "caption": "The caption that went out."}}) == 1
+    day = now.astimezone(settings.tz).date().isoformat()
+    rows = [_json.loads(x) for x in (settings.state_path.parent / "review" / f"{day}.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert rows[-1]["caption"] == "The caption that went out."
+
+
 def test_session_manifest_uses_the_brand_networks(settings, now):
     from ftworthtv.session import build_manifest
     settings.brand.setdefault("posting", {})["networks"] = ["facebook", "instagram"]

@@ -5063,3 +5063,46 @@ def test_render_614_rules(settings, monkeypatch):
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[boat, statuette]]))
     got = providers.find_photo("Golden Globe", settings, story_text=story, headline=title, fallback=False)
     assert got is not None and got.id == "commons-2", got
+
+
+def test_render_615_rules(settings, now):
+    """Dec 7, render 615: CBS Sports' Brandon Aubrey feature was captioned "It is undeniable that Dallas Cowboys kicker Brandon
+    Aubrey is one of the NFL's best at what he does." (the column's voice in ours), and the Fort Worth Business Press's Q&A with
+    a Merrill wealth management advisor on succession planning was drafted as local culture over the downtown skyline."""
+    from ftworthtv.filters import adviser_qa
+    from ftworthtv.pipeline import run
+    title = "Has being the NFL's highest-paid kicker changed Cowboys' Brandon Aubrey? Why Dallas doesn't think so"
+    summary = ("Aubrey's six missed field goals are one shy of his career high from 2024, but there's belief in Aubrey's mentality amid "
+               "field goal team's struggles. FRISCO, Texas -- It is undeniable that Dallas Cowboys kicker Brandon Aubrey is one of the "
+               "NFL's best at what he does. Aubrey earned three Pro Bowls and three All-Pro selections (a first-team nod in 2023 and "
+               "second-team selections in 2024 and 2025) in his first three seasons from 2023 to 2025. Nobody has made more total field "
+               "goals than Aubrey's 133 since he entered the league in 2023.")
+    story = Story(id="aubrey", source="CBS Sports", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbssports.com/nfl/news/has-being-nfls-highest-paid-kicker-changed-cowboys-brandon-aubrey/",
+                  published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "local"})
+    story.category = "sports"
+    caption = template_copy(story, settings, now).caption
+    assert "undeniable" not in caption and "Nobody has made more total field goals" in caption, caption
+    for lede in ("Make no mistake, the Rangers' rotation is the best in baseball this spring.",
+                 "There's no denying the Mavericks have been the NBA's most disappointing team this season.",
+                 "Without a doubt, this is the biggest game of the year for the Horned Frogs at Amon G. Carter Stadium."):
+        assert lede not in _sentences(f"{lede} The Rangers signed Shota Imanaga to a three-year deal on Monday afternoon.")
+    said = "It is undeniable that the drought hurt the harvest across Tarrant County, the county agent said."
+    assert said in _sentences(f"{said} Farmers lost about a third of their wheat crop to the dry spring this year.")
+    qa = ("A Q&A with Southlake Merrill Wealth Management Advisor Jeff Price on succession, liquidity and preparing for the next "
+          "generation. Q: Why is the current wealth transfer described as historic, and what is the scope of it?")
+    assert adviser_qa("From Business Success to Family Wealth: Planning the Next Chapter for DFW Owners", qa)
+    assert adviser_qa("Ask the expert", "An interview with a Fort Worth financial planner on saving for retirement.")
+    assert adviser_qa("Buying in 2027", "A conversation with Arlington realtor Jane Doe on what buyers should know.")
+    for t, s in (("Q&A: Fort Worth's new police chief on his first 100 days", "A Q&A with Chief Eddie Garcia on staffing."),
+                 ("TCU's Jason Eck sits down with us", "A conversation with TCU coach Jason Eck about his first recruiting class."),
+                 ("Mayor's office adds an aide", "An interview with the mayor's new policy advisor on the city budget.")):
+        assert not adviser_qa(t, s), t
+    fwbp = Story(id="fwbp-qa", source="Fort Worth Business Press", source_kind="rss",
+                 title="From Business Success to Family Wealth: Planning the Next Chapter for DFW Owners", summary=qa + " " + ("x " * 80),
+                 url="https://fortworthbusiness.com/banking/from-business-success-to-family-wealth-planning-the-next-chapter-for-dfw-owners/",
+                 published=now - timedelta(hours=1), category_hint="business", extra={"scope": "local"})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[fwbp], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "fwbp-qa" and r.startswith("an adviser's Q&A") for s, r in report.dropped + report.skipped), report.dropped

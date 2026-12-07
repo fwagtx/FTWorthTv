@@ -259,11 +259,14 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "") or undated):
             from .sources.article import enrich_summary
             enrich_summary(story)      # the feed gave a teaser (short, or cut off with "..."): read the article lead
-            from .filters import sponsored
+            from .filters import adviser_qa, sponsored
             if sponsored(story.title, story.summary or ""):
                 # Dec 3, render 485: the Fort Worth Report's "Be the Host with the Most this Holiday Season" passed the filter
                 # on its feed teaser; the lead the page gave opened "... in this sponsored article by Central Market/H-E-B"
                 report.skipped.append((story, "a sponsored article: an ad, not news"))
+                continue
+            if adviser_qa(story.title, story.summary or ""):
+                report.skipped.append((story, "an adviser's Q&A on what the firm sells: an ad, not news"))
                 continue
             from .filters import betting_promo
             if betting_promo(story.title, story.summary or "", story.url or ""):

@@ -231,7 +231,7 @@ def build_parser() -> argparse.ArgumentParser:
     se.add_argument("--branch", default="", help="renders/<run>-<n> branch the run folder was pushed to")
     se.add_argument("--repo", default="fwagtx/FTWorthTv")
     se.add_argument("--spacing", type=int, default=None, help="minutes between posts (default: brand.yaml)")
-    se.add_argument("--posted", default="{}", help="JSON file or string: {story_id: {post_id, story_post_id, at, url}}")
+    se.add_argument("--posted", default="{}", help="JSON file or string: {story_id: {post_id, story_post_id, at, url[, caption]}}")
     se.add_argument("--skipped", default="{}", help="JSON file or string: {story_id: reason} for drafts the session did not post "
                     "(a reason starting 'retry:' tries the story again later)")
     se.set_defaults(func=cmd_session)
