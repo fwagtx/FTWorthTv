@@ -207,6 +207,8 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
             always_relevant=bool(cfg.get("always_relevant", False)),
             weight=float(cfg.get("weight", 1.0)),
             extra={"feed_title": strip_html(parsed.feed.get("title", "")) if parsed.feed else "", "national": bool(cfg.get("national", False)),
+                   # every section and tag the feed files the item under ("Featured", "Opinion", ...): Dec 7, render 630
+                   "feed_tags": [t for t in (str((tag or {}).get("term") or "").strip() for tag in (entry.get("tags") or [])[:20]) if t],
                    **({"social_tag": cfg["social_tag"]} if cfg.get("social_tag") else {})},
         ))
     unreliable_feed_dates(stories)

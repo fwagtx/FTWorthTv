@@ -5579,3 +5579,41 @@ def test_render_629_rules(settings):
     assert industry_trade("Theater chains push studios to keep the theatrical window at 45 days")
     assert not industry_trade("Netflix raises subscription prices again")
     assert not industry_trade("AMC to reopen its Fort Worth theater after renovation")
+
+
+def test_render_630_opinion_section_is_a_column(settings):
+    """Dec 7, render 630: the Fort Worth Business Press's "The Strategic Importance of the Chinook Block II" waited in the pool as
+    local business news for a picture. Its headline names no column, but the feed files it under "Opinion" (after "Featured")."""
+    from ftworthtv.filters import filter_stories, opinion_section
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    assert opinion_section(["Featured", "Opinion", "Transportation"])
+    assert opinion_section(["Commentary"]) and opinion_section(["Letters to the Editor"]) and opinion_section([" op-ed "])
+    assert not opinion_section(["Featured", "Government", "Mayor Mattie Parker"])
+    assert not opinion_section(["Opinion poll", "Elections"])          # a tag that only starts with the word is not the section
+    assert not opinion_section([]) and not opinion_section(None)
+    now = datetime(2026, 12, 7, 21, 50, tzinfo=timezone.utc)
+    feed = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fort Worth Business Press</title><link>https://fortworthbusiness.com</link><description>x</description>
+<item><title>The Strategic Importance of the Chinook Block II</title>
+<link>https://fortworthbusiness.com/featured/the-strategic-importance-of-the-chinook-block-ii/</link>
+<pubDate>Mon, 07 Dec 2026 18:20:26 +0000</pubDate>
+<category><![CDATA[Featured]]></category><category><![CDATA[Opinion]]></category><category><![CDATA[Transportation]]></category>
+<description>For more than six decades, the CH-47 Chinook has been one of the most trusted and recognizable aircraft in the U.S. military.
+As the Army looks to extend the aircraft's service life, the Chinook Block II matters.</description></item>
+<item><title>Mattie Parker will not seek a fourth term as Mayor.</title>
+<link>https://fortworthbusiness.com/featured/mattie-parker-will-not-seek-a-fourth-term-as-mayor/</link>
+<pubDate>Mon, 07 Dec 2026 18:00:00 +0000</pubDate>
+<category><![CDATA[Featured]]></category><category><![CDATA[Government]]></category><category><![CDATA[Mayor Mattie Parker]]></category>
+<description>Fort Worth Mayor Mattie Parker will not seek a fourth term as mayor, she said Monday at City Hall.</description></item>
+</channel></rss>"""
+    cfg = {"name": "Fort Worth Business Press", "url": "https://fortworthbusiness.com/feed/", "always_relevant": True,
+           "category_hint": "business", "image_policy": "none"}
+    stories = parse_feed(cfg, feed, now)
+    assert [s.extra.get("feed_tags") for s in stories] == [["Featured", "Opinion", "Transportation"],
+                                                         ["Featured", "Government", "Mayor Mattie Parker"]]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    reasons = {s.title: r for s, r in dropped}
+    assert reasons.get("The Strategic Importance of the Chinook Block II") == "an opinion piece (the feed files it under Opinion), not news"
+    assert "Mattie Parker will not seek a fourth term as Mayor." not in {s.title for s, r in dropped
+                                                                         if r.startswith("an opinion piece")}

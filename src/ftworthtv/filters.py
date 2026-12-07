@@ -1150,6 +1150,19 @@ _REVIEW_URL_RE = re.compile(r"[/_-](?:movie|film|album|book|theater|theatre|conc
                             r"musical|series|record)[_-]reviews?(?:[/_.-]|$)", re.I)
 
 
+# Dec 7, render 630: the Fort Worth Business Press's "The Strategic Importance of the Chinook Block II" (a contributor's case for an
+# Army helicopter program) waited in the pool as local business news for a picture; the headline names no column, but the feed
+# files the item under "Opinion" (after "Featured"), and an opinion piece is a column whatever its headline says
+_OPINION_TAGS = {"opinion", "opinions", "op-ed", "op-eds", "oped", "commentary", "commentaries", "editorial", "editorials", "column",
+                 "columns", "columnist", "columnists", "guest column", "guest columns", "letters to the editor", "letter to the editor",
+                 "viewpoint", "viewpoints"}
+
+
+def opinion_section(tags) -> bool:
+    """The feed itself files the item under Opinion, Commentary, Editorial or a column (any of its tags, not only the first)."""
+    return any(str(t or "").strip().lower() in _OPINION_TAGS for t in (tags or ()))
+
+
 def column_label(title: str, url: str = "") -> bool:
     """"Bob on Business: Biz in the front, party in the back ...", "Opinion: ...": a column speaks in its writer's voice, which is
     not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link."""
@@ -3768,6 +3781,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and column_label(story.title, story.url):
             dropped.append((story, "a column"))
+            continue
+        if story.source_kind == "rss" and opinion_section(story.extra.get("feed_tags")):
+            dropped.append((story, "an opinion piece (the feed files it under Opinion), not news"))
             continue
         if expert_commentary(story.title):
             dropped.append((story, "an expert's commentary, not news"))

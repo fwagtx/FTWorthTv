@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 15
+    "2026-12-07": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -205,7 +205,7 @@
       "community": 3,
       "crime": 3,
       "culture": 2,
-      "sports": 5,
+      "sports": 6,
       "traffic": 1,
       "weather": 1
     }
@@ -311,7 +311,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -411,7 +411,8 @@
     "2026-12-07": {
       "dfw": 3,
       "local": 11,
-      "national": 1
+      "national": 1,
+      "texas": 1
     }
   },
   "deferred": {
@@ -557,7 +558,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T16:16:00-06:00",
+  "last_post_at": "2026-12-07T16:41:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4248,6 +4249,19 @@
       "title": "1 man sentenced after feds arrest 8 'known gang members' in Dallas, seizing guns, drugs and a live alligator",
       "url": "https://www.wfaa.com/article/news/crime/dallas-texas-operation-blue-laces-dead-end-fed-takedown-alligator/287-c92f1745-50db-435e-9cac-1d25ca19b401"
     },
+    "e6cf48cccea7e79f": {
+      "at": "2026-12-07T16:41:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458492923",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4744107762059332043",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "ESPN College Football",
+      "title": "CFP rewards Wake Forest with No. 4 seed, bye over Texas; BYU gets home game",
+      "url": "https://www.espn.com/college-football/story/_/id/50703619/wake-forest-gets-no-4-seed-texas-college-football-playoff"
+    },
     "e897535d5f4bf657": {
       "at": "2026-12-06T14:26:00-06:00",
       "category": "sports",
@@ -6504,7 +6518,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 331,
+  "total_posts": 332,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-07T20:16:31.594855+00:00",
@@ -6527,7 +6541,7 @@
       "title": "The Strategic Importance of the Chinook Block II"
     },
     "5bebd15b945ec9e0": {
-      "at": "2026-12-07T18:47:09.738208+00:00",
+      "at": "2026-12-07T21:56:09.303661+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
@@ -6582,7 +6596,7 @@
       "title": "Two women shot, injured in early morning Dallas shooting"
     },
     "c5c8f5f88180dbe8": {
-      "at": "2026-12-07T18:47:09.738210+00:00",
+      "at": "2026-12-07T21:56:09.303668+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
@@ -6592,7 +6606,7 @@
       "title": "Drake’s ‘Fortnite’ Concert Makes History With Record-Breaking Global Turnout"
     },
     "ca05341074541b82": {
-      "at": "2026-12-07T18:47:09.738199+00:00",
+      "at": "2026-12-07T21:56:09.303642+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DFW housing market slows as prices dip and homes sit longer, Realtor.com report shows"
     },
