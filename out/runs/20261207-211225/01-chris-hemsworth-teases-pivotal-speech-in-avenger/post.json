@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-211225/01-chris-hemsworth-teases-pivotal-speech-in-avenger/post.jpg",
+    "credit": "Photo: Gage Skidmore via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_by_Gage_Skidmore_3.jpg",
+    "photo_id": "commons-151174343",
+    "subject": "entity:chris hemsworth"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-211225/01-chris-hemsworth-teases-pivotal-speech-in-avenger/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Chris Hemsworth Teases “Pivotal” Speech In ‘Avengers: Doomsday’ Was “Written The Day Before” It Was Filmed",
+    "caption": "Chris Hemsworth is teasing a \"pivotal\" speech his character, Thor, delivers in Avengers: Doomsday. In a new interview, the actor said the moment was inspired by a conversation he had with co-director Joe Russo and “was written the day before” it was filmed.",
+    "first_comment": "Source: Deadline https://deadline.com/2026/12/chris-hemsworth-pivotal-speech-avengers-doomsday-1237243797/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b6e85d59848e9b99",
+    "source": "Deadline",
+    "source_kind": "rss",
+    "title": "Chris Hemsworth Teases “Pivotal” Speech In ‘Avengers: Doomsday’ Was “Written The Day Before” It Was Filmed",
+    "summary": "Chris Hemsworth is teasing a \"pivotal\" speech his character, Thor, delivers in Avengers: Doomsday. Chris Hemsworth is teasing a “pivotal” speech his character, Thor, delivers in Avengers: Doomsday . In a new interview, the actor said the moment was inspired by a conversation he had with co-director Joe Russo and “was written the day before” it was filmed.",
+    "url": "https://deadline.com/2026/12/chris-hemsworth-pivotal-speech-avengers-doomsday-1237243797/",
+    "published": "2026-12-08T02:25:46+00:00",
+    "category_hint": null,
+    "image_url": "https://deadline.com/wp-content/uploads/2026/12/chris-hemsworth-thor-avengers-doomsday.jpg",
+    "image_credit": "Photo: Deadline",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Deadline",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Avengers: Doomsday",
+        "Chris Hemsworth",
+        "Marvel Studios"
+      ],
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2571
+  }
+}
