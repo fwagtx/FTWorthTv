@@ -5725,6 +5725,11 @@
       "reason": "photo: the convention center building (June 2016) standing in for a person named general manager; a job changing hands takes the person's pi",
       "title": "McNamara returns to Fort Worth Convention Center as general manager"
     },
+    "640b39125329f1ec": {
+      "at": "2026-12-08T14:18:18.265932+00:00",
+      "reason": "repeat: WFAA's dark-web meth sentencing (200 months) was scheduled for 8:57; same woman, same term",
+      "title": "Fort Worth woman sentenced to over 16 years for selling meth disguised as Adderall on dark web"
+    },
     "64d6219a44779688": {
       "at": "2026-11-28T16:13:55.547871+00:00",
       "reason": "a living schedule-and-scores page (NBC 5's HS football regional round), not a story",
@@ -6094,6 +6099,11 @@
       "at": "2026-11-27T15:16:45.728888+00:00",
       "reason": "Jones AT&T Stadium in Lubbock stood in for a Big 12 title game at AT&T Stadium in Arlington",
       "title": "2026 Big 12 Championship Game: Utah vs. Texas Tech set as final league title matchup carries heavy CFP stakes"
+    },
+    "98684a6c290f7c38": {
+      "at": "2026-12-08T14:18:18.265955+00:00",
+      "reason": "photo is UT Arlington's own (credit UT Arlington - Herschel Heath), outside the Fort Worth Report's CC terms",
+      "title": "UTA launches innovative AI-driven architecture research lab"
     },
     "986e3876f5533509": {
       "at": "2026-11-23T21:22:10.422646+00:00",
@@ -6875,29 +6885,14 @@
       "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "7a4e546bcd49ea2e": {
-      "at": "2026-12-08T00:50:29.114973+00:00",
+      "at": "2026-12-08T14:18:18.268571+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
-    },
-    "81442e8d07b6fa06": {
-      "at": "2026-12-07T13:52:13.993719+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Natural Christmas trees running out across North Texas farms"
     },
     "85488b59b078410a": {
       "at": "2026-12-07T18:47:09.738203+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
-    },
-    "8c34116528ac95fc": {
-      "at": "2026-12-07T14:17:37.388404+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Welcome to NFL draft season: 30 questions on QBs, standout prospects and teams to watch"
-    },
-    "8da531474a6e992c": {
-      "at": "2026-12-07T13:52:13.993723+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Dallas woman dead after stabbing call, disturbance"
     },
     "967055dc2e6e1bab": {
       "at": "2026-12-08T13:45:33.712385+00:00",
@@ -6955,7 +6950,7 @@
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-08T02:26:55.084689+00:00",
+      "at": "2026-12-08T14:18:18.268554+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
