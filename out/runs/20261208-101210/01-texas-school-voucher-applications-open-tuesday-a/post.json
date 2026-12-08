@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-101210/01-texas-school-voucher-applications-open-tuesday-a/post.jpg",
+    "credit": "Photo: U.S. Army photo by Derika Upshaw via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Back_to_school-_Start_of_school_year_brings_new_goals,_new_friends_(9258831).jpg",
+    "photo_id": "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-101210/01-texas-school-voucher-applications-open-tuesday-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future",
+    "caption": "Texas families can apply for Education Freedom Accounts starting Dec. 8, but the $1 billion voucher program’s future is up for debate in January. Starting on Tuesday, families across Texas can apply for thousands of dollars in state funding to help pay for private school.\n\nBut the application window is opening just weeks before a new governor takes office, one who has promised to challenge the school voucher program and even potentially end it.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/texas-school-voucher-applications-open-tuesday-as-lawmakers-prepare-to-debate-programs-future/4115516/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f03cc7987049bbb5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future",
+    "summary": "Texas families can apply for Education Freedom Accounts starting Dec. 8, but the $1 billion voucher program’s future is up for debate in January. Starting on Tuesday, families across Texas can apply for thousands of dollars in state funding to help pay for private school. But the application window is opening just weeks before a new governor takes office, one who has promised to challenge the school voucher program and even potentially end it. Applications for Texas Education Freedom Accounts for the 2027-28 school year open at 9 a.m. on Dec. 8 and will remain open until 11:59 p.m. on March 4, 2027. The application process is being conducted through an online portal. The $1 billion program provides state funding to help families cover the cost of private school tuition or homeschooling expenses. Under the program, families can receive about $10,400 for students attending private…",
+    "url": "https://www.nbcdfw.com/news/local/texas-school-voucher-applications-open-tuesday-as-lawmakers-prepare-to-debate-programs-future/4115516/",
+    "published": "2026-12-08T15:13:19+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/02/image-12-9.jpg?quality=85&strip=all&fit=1500,846",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5625
+  }
+}
