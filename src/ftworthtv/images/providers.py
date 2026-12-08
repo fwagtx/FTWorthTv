@@ -951,22 +951,50 @@ def placed_elsewhere(cand: "PhotoCandidate", story_text: str, home: tuple[float,
     """A picture standing in for the story (a beat search) whose own Commons record sets it somewhere the story is not: a
     category naming a country, another US state or a world city the story never names, or (for a local story, `home` given)
     a camera more than `radius_km` from home. Only stand-ins are asked: a named subject (a person, a team, a building, a
-    plant) is the same wherever its picture was taken, and Commons files nature and objects by country."""
+    plant) is the same wherever its picture was taken, and Commons files nature and objects by country. (A company's picture
+    taken abroad, for a story set here, is `set_abroad`'s.)"""
     if cand.places and story_text and foreign_place_photo(cand.places, story_text):
         return True
     return bool(home and cand.where and km_between(home, cand.where) > radius_km)
 
 
+# Dec 8, render 658: WFAA's "Waymo expands service area in Dallas" drew "Waymo muc 20261030 152229.jpg", "Waymo test and
+# surveying car in Munich, Germany" ("2026 in Munich" among its categories), German plates and German lettering on the tailgate.
+# A company's car, store or plane is the company wherever it was photographed, but a story set here shown with a scene abroad
+# reads as another country's news. People stay out: a person is the same person on a visit to Munich.
+_ABROAD_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES + _WORLD_CITIES, key=len, reverse=True))
+                        + r")(?![a-z])")
+HOME_SCOPES = ("local", "dfw", "texas")
+
+
+def set_abroad(cand: "PhotoCandidate", story_text: str) -> bool:
+    """The file's own record (its description or its Commons categories) sets it in another country, or a world city, that the
+    story never names: "Waymo test and surveying car in Munich, Germany" for Waymo's Dallas service area."""
+    blob = re.sub(r"[_\s]+", " ", f"{cand.alt or ''} {cand.places or ''}".lower())
+    story = (story_text or "").lower()
+    return any(m.group(1) not in story for m in _ABROAD_RE.finditer(blob))
+
+
+def abroad_matters(label: str, scope: str) -> bool:
+    """A named subject other than a person (a company, its cars, stores or planes, a product) in a story set here (local, DFW
+    or Texas): its picture must not be a scene abroad."""
+    if not (label or "").startswith("entity:") or (scope or "local") not in HOME_SCOPES:
+        return False
+    from .subject import looks_like_person
+    return not looks_like_person(label.split(":", 1)[1])
+
+
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
                story_text: str = "", headline: str = "", stand_in: bool = False,
-               home: tuple[float, float] | None = None) -> PhotoCandidate | None:
+               home: tuple[float, float] | None = None, at_home: bool = False) -> PhotoCandidate | None:
     """Pexels first (best quality, simplest license), Wikimedia Commons as the fallback.
 
     Tries the given query/queries in order, then generic city queries, and skips photos used earlier in this run or recently
     posted. `avoid_words` are place names the photo must not be labelled with (a "Texas skyline" hit that is really Houston).
     `stand_in` marks a beat search (a picture standing in for the story, not of its subject): its file must not be set
     somewhere the story is not, and for a local story (`home` given) must have been taken near home when it says where.
+    `at_home` marks a named subject other than a person in a story set here: its file must not be a scene abroad.
     """
     city = settings.brand.get("city", "Fort Worth")
     base = [query] if isinstance(query, str) else list(query or [])
@@ -1020,6 +1048,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 blob = " ".join([name, cand.alt or "", cand.credit or "", cand.url or ""]).lower()
                 if any(w in blob for w in avoid_words):
                     continue
+            if at_home and set_abroad(cand, story_text):
+                continue                  # Dec 8, render 658: a Waymo test car in Munich for Waymo's Dallas service area
             if stand_in and placed_elsewhere(cand, story_text, home):
                 continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):

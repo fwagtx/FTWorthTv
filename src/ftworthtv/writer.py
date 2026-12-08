@@ -32,6 +32,14 @@ _EMOJI_BEFORE_CAPITAL_RE = re.compile(r"(?<=[^\W_])" + _EMOJI_RUN + r"(?=[A-Z])"
 _EMOJI_BETWEEN_WORDS_RE = re.compile(r"(?<=[\w.!?,;:)\"'’”])" + _EMOJI_RUN + r"(?=[\w(\"'‘“])")
 URL_RE = re.compile(r"https?://\S+")
 HASHTAG_RE = re.compile(r"(?<!\w)#(?!\d{1,2}\b)\w+")   # "#11 Texas Tech" is a ranking, not a hashtag (Nov 25)
+# Dec 8, render 658: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" went on the card as
+# "Arlington Ranked 1 in 2026 National Night Out Awards": the headline lost every "#". A rank's number sign is said "No."
+RANK_SIGN_RE = re.compile(r"(?<![\w&])#(?=\d)")
+
+
+def headline_marks(headline: str) -> str:
+    """'Arlington Ranked #1 in ...' -> 'Arlington Ranked No. 1 in ...'; a hashtag's or a handle's mark is dropped."""
+    return re.sub(r"[#@]", "", RANK_SIGN_RE.sub("No. ", headline or ""))
 
 
 # --------------------------------------------------------------------------- prompt
@@ -1781,7 +1789,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
         first_comment = first_comment.replace(f"Source: {story.source} ", f"Source: {story.source} {tag} ", 1) if f"Source: {story.source} " in first_comment else f"{tag}\n" + first_comment
     if "{photo_credit}" not in first_comment:
         first_comment += "\n{photo_credit}"
-    headline = re.sub(r"[#@]", "", copy.headline).strip().rstrip(".")
+    headline = headline_marks(copy.headline).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
     headline = clean_headline_tags(headline)

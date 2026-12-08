@@ -14,7 +14,7 @@ from ..state import State
 from ..textutil import fmt_time, to_local
 from .card import render_card, render_plain, render_quote_card, render_tweet_card
 from .fetch import download_image
-from .providers import FORT_WORTH, find_photo
+from .providers import FORT_WORTH, abroad_matters, find_photo
 
 log = logging.getLogger(__name__)
 
@@ -443,9 +443,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 # (Natchitoches, Louisiana's riverbank lights were drafted for CultureMap's guide to Fort Worth's lights)
                 stand_in = lab.startswith("beat:")
                 home = FORT_WORTH if stand_in and str(story.extra.get("scope", "local")) == "local" else None
+                # Dec 8, render 658: a Waymo test car in Munich (German plates) for Waymo's Dallas service area
+                at_home = abroad_matters(lab, str(story.extra.get("scope", "local")))
                 cand = find_photo([query], settings, state, exclude=exclude_photos, avoid_words=place_check, fallback=skyline_ok,
                                   story_text=f"{story.title} {story.summary or ''} {story_sport(story.source, story.url)}",
-                                  taken_after=bar, headline=story.title or "", stand_in=stand_in, home=home)
+                                  taken_after=bar, headline=story.title or "", stand_in=stand_in, home=home, at_home=at_home)
                 if not cand:
                     continue
                 background = _download(cand.url, workdir / "photo")

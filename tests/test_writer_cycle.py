@@ -6132,3 +6132,66 @@ def test_render_648_a_teams_shopping_spree_for_sick_children_is_not_its_arena(se
     copy = copy.model_copy(update={"category": "community"})
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asset.provider in ("card", "placeholder") and "stars" not in (asset.subject or ""), (asset.provider, asset.subject)
+
+
+def test_render_658_a_ranks_number_sign_stays_on_the_card_as_no(settings):
+    """Dec 8, render 658: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was drafted for the
+    card as "Arlington Ranked 1 in 2026 National Night Out Awards": the headline lost every "#"."""
+    from ftworthtv.writer import write_copy
+    st = Story(id="152bead8e85213b0", source="City of Arlington", source_kind="rss",
+               url="https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Ranked-1-in-2026-National-Night-Out-Awards",
+               published=datetime.now(timezone.utc), title="Arlington Ranked #1 in 2026 National Night Out Awards",
+               summary="The National Association of Town Watch recently announced that Arlington earned first place in its 2026 "
+                       "National Night Out Awards program, which recognizes communities for outstanding participation and "
+                       "engagement during the annual event.")
+    st.category = "community"
+    copy, _ = write_copy(st, settings, datetime.now(timezone.utc), force_template=True)
+    assert copy.headline == "Arlington Ranked No. 1 in 2026 National Night Out Awards"
+
+
+def test_headline_marks_say_a_rank_and_drop_tags():
+    from ftworthtv.writer import headline_marks
+    assert headline_marks("#11 Texas Tech rolls past TCU") == "No. 11 Texas Tech rolls past TCU"
+    assert headline_marks("No. 22 Arizona edges TCU") == "No. 22 Arizona edges TCU"
+    assert headline_marks("#TCU fans pack @DickiesArena") == "TCU fans pack DickiesArena"
+
+
+def _waymo_files():
+    from ftworthtv.images.providers import PhotoCandidate
+    munich = PhotoCandidate(id="commons-1", url="https://upload.wikimedia.org/a.jpg", credit="Photo: H-stt via Wikimedia Commons (CC BY-SA 4.0)",
+                            license="wikimedia-cc", provider="wikimedia",
+                            source_url="https://commons.wikimedia.org/wiki/File:Waymo_muc_20261030_152229.jpg", width=4000, height=3000,
+                            alt="Waymo test and surveying car in Munich, Germany", title="Waymo muc 20261030 152229",
+                            taken="2026-10-30T15:22:29", places="Self-published work|2026 in Munich|Jaguar I-Pace (Waymo)")
+    phoenix = PhotoCandidate(id="commons-2", url="https://upload.wikimedia.org/b.jpg", credit="Photo: A. Driver via Wikimedia Commons (CC BY 4.0)",
+                             license="wikimedia-cc", provider="wikimedia",
+                             source_url="https://commons.wikimedia.org/wiki/File:Waymo_robotaxi_in_Phoenix_2026.jpg", width=4000,
+                             height=3000, alt="A Waymo robotaxi in Phoenix, Arizona", title="Waymo robotaxi in Phoenix 2026",
+                             taken="2026-06-01T10:00:00", places="Waymo|Jaguar I-Pace (Waymo)|Transport in Phoenix, Arizona")
+    return munich, phoenix
+
+
+def test_render_658_a_companys_car_abroad_is_not_the_picture_of_its_dallas_service(settings, monkeypatch):
+    """Dec 8, render 658: WFAA's "Waymo expands service area in Dallas" was drafted with "Waymo muc 20261030 152229.jpg", "Waymo
+    test and surveying car in Munich, Germany", German plates on the bumper."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import abroad_matters, find_photo
+    munich, phoenix = _waymo_files()
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: [[munich, phoenix]])
+    story = ("Waymo expands service area in Dallas The autonomous taxi company announced that 35 square miles are being added to "
+             "the Waymo service area in Dallas.")
+    got = find_photo(["fresh:Waymo"], settings, None, fallback=False, story_text=story, headline="Waymo expands service area in Dallas",
+                     at_home=abroad_matters("entity:waymo", "dfw"))
+    assert got is phoenix
+
+
+def test_a_scene_abroad_counts_only_for_a_company_in_a_story_set_here():
+    from ftworthtv.images.providers import abroad_matters, set_abroad
+    munich, phoenix = _waymo_files()
+    dallas = "Waymo expands service area in Dallas"
+    assert set_abroad(munich, dallas) and not set_abroad(phoenix, dallas)
+    assert not set_abroad(munich, "Waymo begins testing its robotaxis in Munich, Germany")     # the story is there
+    assert abroad_matters("entity:waymo", "dfw") and abroad_matters("entity:american airlines", "local")
+    assert not abroad_matters("entity:greg abbott", "texas")          # a person is the same person on a visit abroad
+    assert not abroad_matters("entity:waymo", "national")             # a national story is not set here
+    assert not abroad_matters("beat:capitol", "texas")                # stand-ins have their own check (placed_elsewhere)
