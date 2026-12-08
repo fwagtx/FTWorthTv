@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 7
+    "2026-12-08": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -213,7 +213,7 @@
     },
     "2026-12-08": {
       "community": 2,
-      "crime": 1,
+      "crime": 2,
       "other": 1,
       "politics": 1,
       "sports": 1,
@@ -325,7 +325,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 6,
+      "rss": 7,
       "video": 1
     }
   },
@@ -430,7 +430,7 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 5,
+      "local": 6,
       "texas": 1
     }
   },
@@ -554,6 +554,11 @@
       "at": "2026-12-07T22:16:34.731566+00:00",
       "reason": "daily cap for sports reached",
       "title": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back"
+    },
+    "7e1d660b6d815af5": {
+      "at": "2026-12-08T14:49:16.304112+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police changing how 911 calls are prioritized to speed up response times"
     },
     "81fc5d274399dc2d": {
       "at": "2026-12-07T16:15:38.037771+00:00",
@@ -702,7 +707,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T08:57:00-06:00",
+  "last_post_at": "2026-12-08T09:47:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1662,6 +1667,19 @@
       "source": "ESPN NFL",
       "title": "Dak Prescott's red-hot November goes to waste for Cowboys",
       "url": "https://www.espn.com/nfl/story/_/id/50634829/dallas-cowboys-dak-prescott-thanksgiving-eagles"
+    },
+    "3df38796db30fa1f": {
+      "at": "2026-12-08T09:47:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459419566",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2801411392715143383",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "North Texas man indicted for running Fort Worth drug stash house, selling stolen guns",
+      "url": "https://www.fox4news.com/news/north-texas-man-indicted-running-fort-worth-drug-stash-house-selling-stolen-guns"
     },
     "3df3aed9f4c9b948": {
       "at": "2026-11-22T15:49:00-06:00",
@@ -5881,6 +5899,11 @@
       "reason": "the same Baylor hire of UTSA's Jeff Traylor as the 8:10 post (CBS Sports' version), with a run-on caption",
       "title": "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights"
     },
+    "78c313e8fd1e4af1": {
+      "at": "2026-12-08T14:49:16.302824+00:00",
+      "reason": "repeat: Baylor's hire of UTSA's Jeff Traylor went out Nov 28; this is his introduction, another city's program",
+      "title": "New Baylor coach Jeff Traylor believes timing and situation were right after 7 years at UTSA"
+    },
     "796cc4847e43e54b": {
       "at": "2026-12-08T12:47:04.110209+00:00",
       "reason": "caption broken: \"According to a release from the U.S. Attorney's Office for the Northern District of Texas, alleged member of 8block, a crim",
@@ -6842,7 +6865,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 342,
+  "total_posts": 343,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6860,7 +6883,7 @@
       "title": "The Strategic Importance of the Chinook Block II"
     },
     "5160dab12d61b570": {
-      "at": "2026-12-08T12:18:28.526314+00:00",
+      "at": "2026-12-08T14:49:16.304902+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
     },
