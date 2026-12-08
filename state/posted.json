@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 8
+    "2026-12-08": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -214,7 +214,7 @@
     "2026-12-08": {
       "community": 2,
       "crime": 2,
-      "other": 1,
+      "other": 2,
       "politics": 1,
       "sports": 1,
       "weather": 1
@@ -326,7 +326,7 @@
     },
     "2026-12-08": {
       "rss": 7,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -430,7 +430,7 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 6,
+      "local": 7,
       "texas": 1
     }
   },
@@ -707,7 +707,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T09:47:00-06:00",
+  "last_post_at": "2026-12-08T11:27:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3278,6 +3278,19 @@
       "source": "ESPN Top Headlines",
       "title": "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'",
       "url": "https://www.espn.com/nfl/story/_/id/50608969/cowboys-jerry-jones-backs-coach-damning-setbacks"
+    },
+    "a1160e2cb66f5e79": {
+      "at": "2026-12-08T11:27:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "459638893",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8130292090548536734",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "The TCU School of Business has a new resident🤖A robot named Benji.",
+      "url": "https://www.youtube.com/watch?v=ZNWFOiNNNr4"
     },
     "a134375d40301764": {
       "at": "2026-11-30T09:15:00-06:00",
@@ -6885,7 +6898,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 343,
+  "total_posts": 344,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6896,6 +6909,11 @@
       "at": "2026-12-08T03:47:44.953403+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Booming Texas ranks among 10 best states for jobs in 2026"
+    },
+    "37b9128728724b03": {
+      "at": "2026-12-08T17:18:16.800353+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "4641ad5d1c59370b": {
       "at": "2026-12-07T20:49:53.069396+00:00",
@@ -6918,7 +6936,7 @@
       "title": "After 36-10 loss, Jones adamant Cowboys won't make coaching change in season"
     },
     "61ce3a763086959f": {
-      "at": "2026-12-08T15:13:29.812821+00:00",
+      "at": "2026-12-08T17:18:16.800333+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
