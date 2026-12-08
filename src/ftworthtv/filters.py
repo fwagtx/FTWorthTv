@@ -60,7 +60,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                "parade", "fireworks", "mayfest", "oktoberfest", "arts festival", "tickets", "show at", "comedy"],
     "culture": ["museum", "kimbell", "amon carter", "modern art", "stockyards", "cattle drive", "sundance square", "cultural district",
                 "band", "album", "single", "song", "singer", "residency", "music", "mural", "artist",
-                "zoo", "botanic", "theater", "theatre", "gallery", "mural", "historic", "film", "cinema", "documentary", "film festival"],
+                "zoo", "botanic", "theater", "theatre", "gallery", "mural", "historic", "film", "cinema", "documentary", "film festival",
+                # Dec 7, render 641: Deadline's "Chris Hemsworth Teases "Pivotal" Speech In 'Avengers: Doomsday' Was "Written The
+                # Day Before" It Was Filmed" was filed as other and drafted past the day's culture cap, which had held IGN's
+                # Avengers story ("... Only Victor Von Doom in the Film") an hour earlier: a movie is culture, said "film" or not
+                "movie", "movies", "actor", "actress", "co-star", "co-director", "sequel", "screenplay", "hollywood",
+                "avengers", "star wars", "pixar", "marvel studios", "mcu", "superhero"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition",
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"

@@ -5926,3 +5926,27 @@ def test_render_640_a_game_preview_from_the_betting_desk_is_not_news(settings, n
     settings.state_path.parent.mkdir(parents=True, exist_ok=True)
     kept, dropped = filter_stories([game], settings, State(settings.state_path), now)
     assert not kept and dropped and "betting" in dropped[0][1], (kept, dropped)
+
+
+def test_render_641_a_movie_is_culture_whether_or_not_it_says_film(settings, now):
+    """Dec 7, render 641: Deadline's "Chris Hemsworth Teases "Pivotal" Speech In 'Avengers: Doomsday' Was "Written The Day
+    Before" It Was Filmed" was filed as other and drafted for 9:30 pm, past the day's culture cap of two, which had held IGN's
+    Avengers story an hour earlier for its "... in the Film'". The session skipped it: a press-tour tease for a film."""
+    from ftworthtv.filters import infer_category
+    summary = ("Chris Hemsworth is teasing a \"pivotal\" speech his character, Thor, delivers in Avengers: Doomsday. In a new "
+               "interview, the actor said the moment was inspired by a conversation he had with co-director Joe Russo and “was "
+               "written the day before” it was filmed.")
+    for title, text in (("Chris Hemsworth Teases “Pivotal” Speech In ‘Avengers: Doomsday’ Was “Written The Day Before” It Was Filmed", summary),
+                        ("Marvel Releases Full Clip Showing Steve Rogers and Thor Reuniting in Avengers: Doomsday", ""),
+                        ("Marvel Boss Kevin Feige Says AI Wasn't Used in Avengers: Doomsday, but It Could Be Used in the Future", ""),
+                        ("Pedro Pascal joins the cast of the next Star Wars movie", ""),
+                        ("Fort Worth actress lands lead role in Hollywood sequel", "")):
+        story = Story(id="m", source="Deadline", source_kind="rss", title=title, summary=text, url="https://deadline.com/2026/12/x/",
+                      published=now - timedelta(hours=1), extra={"scope": "national", "national": True})
+        assert infer_category(story) == "culture", title
+    # the words stay out of other beats' news
+    for title, text, cat in (("Fort Worth police arrest man after downtown shooting", "Officers said the suspect fled on foot.", "crime"),
+                             ("Fort Worth City Council approves budget for new library", "The council voted 8-1 on Tuesday.", "politics")):
+        story = Story(id="n", source="NBC 5 DFW", source_kind="rss", title=title, summary=text, url="https://x/y",
+                      published=now - timedelta(hours=1))
+        assert infer_category(story) == cat, title
