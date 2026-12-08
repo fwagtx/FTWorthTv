@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=v7J5uKx_Tvc",
+  "scheduled_at": "2026-12-08T12:38:43.054235+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Train derails in Saginaw overnight",
+    "caption": "WATCH: Train derails in Saginaw overnight\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=v7J5uKx_Tvc\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Saginaw, TX"
+  },
+  "story": {
+    "id": "e673c10dee4d1dca",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Train derails in Saginaw overnight",
+    "summary": "A train derailed in Saginaw overnight. It is not clear what may have caused the incident.",
+    "url": "https://www.youtube.com/watch?v=v7J5uKx_Tvc",
+    "published": "2026-12-08T11:44:16+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/v7J5uKx_Tvc/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "v7J5uKx_Tvc",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 32,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5891
+  }
+}
