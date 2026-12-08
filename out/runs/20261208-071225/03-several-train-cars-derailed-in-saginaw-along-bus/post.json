@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=XRoHeAm_DUY",
+  "scheduled_at": "2026-12-08T14:02:25.535197+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars…",
+    "caption": "WATCH: Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars…\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=XRoHeAm_DUY\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Saginaw, TX"
+  },
+  "story": {
+    "id": "dd4ee700b57e3b75",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars…",
+    "summary": "Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars and set them back on the track.",
+    "url": "https://www.youtube.com/watch?v=XRoHeAm_DUY",
+    "published": "2026-12-08T12:04:30+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/XRoHeAm_DUY/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "XRoHeAm_DUY",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 16,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.547
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T13:37:25.535197+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-071225/02-about-1-billion-was-spent-in-texas-this-election/post.jpg",
+    "credit": "Photo: Leila Saidane for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17561958/texas-general-election-billion-dollars-us-senate-blue-wave",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-071225/02-about-1-billion-was-spent-in-texas-this-election/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "About $1 billion was spent in Texas this election cycle. Here’s what else that money could have bought",
+    "caption": "If the money were split among each Texas resident, every person would get about $32. The Senate race was the most expensive federal, non-presidential election ever.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17561958/texas-general-election-billion-dollars-us-senate-blue-wave\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bfea22fed0c5972a",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "About $1 billion was spent in Texas this election cycle. Here’s what else that money could have bought.",
+    "summary": "If the money were split among each Texas resident, every person would get about $32. The Senate race was the most expensive federal, non-presidential election ever.",
+    "url": "https://feeds.texastribune.org/link/16799/17561958/texas-general-election-billion-dollars-us-senate-blue-wave",
+    "published": "2026-12-08T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/05/Paxton-Talarico-01.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Leila Saidane for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Congress",
+        "Politics",
+        "2026 elections",
+        "Bobby Pulido",
+        "campaign finance",
+        "James Talarico",
+        "Ken Paxton",
+        "Monica De La Cruz",
+        "Vicente Gonzalez",
+        "Well A Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "From left: Attorney General Ken Paxton and U.S. Sen.-elect James Talarico. Talarico beat Paxton in the Senate race, the most expensive in state history. Shelby Tauber and Leila Saidane for The Texas Tribune",
+      "page_credit": "Leila Saidane for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6444
+  }
+}
