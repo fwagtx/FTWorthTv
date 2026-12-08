@@ -417,6 +417,11 @@
     }
   },
   "deferred": {
+    "06c8b758398176b9": {
+      "at": "2026-12-08T02:26:55.083733+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas man freed after 30+ years in prison for wrongful murder conviction"
+    },
     "13d6a8f904670006": {
       "at": "2026-12-06T02:48:58.943322+00:00",
       "reason": "daily cap for sports reached",
@@ -6733,17 +6738,17 @@
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-07T23:45:59.238909+00:00",
+      "at": "2026-12-08T02:26:55.084689+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f81c334f34bd27ab": {
-      "at": "2026-12-07T23:45:59.238919+00:00",
+      "at": "2026-12-08T02:26:55.084676+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Worthington Bank relocating to City Center Tower One, expanding downtown operations"
     },
     "f8e852630f966e16": {
-      "at": "2026-12-07T23:45:59.238921+00:00",
+      "at": "2026-12-08T02:26:55.084695+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas to consider new zoning rules for data centers as industry expands across North Texas"
     },
@@ -6763,7 +6768,7 @@
       "title": "First images from NASA's Roman Space Telescope capture the universe like never before"
     },
     "fe3c92fb54bb30b2": {
-      "at": "2026-12-07T23:45:59.238916+00:00",
+      "at": "2026-12-08T02:26:55.084693+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
     },

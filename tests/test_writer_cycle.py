@@ -5814,3 +5814,53 @@ def test_render_637_a_headline_that_presents_pictures_takes_one_of_them(settings
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asset.provider in ("card", "placeholder") and asset.photo_id != "commons:roman", asset
     assert all(after for _, after in calls), calls       # only pictures taken in the days around the story were looked for
+
+
+def test_render_639_a_state_bill_is_the_legislatures_news(settings, now):
+    """Dec 7, render 639: KVUE's "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off"
+    was filed as traffic for its toll roads and dropped as "other-metro traffic, not statewide" (CBS's new Texas law on alcohol
+    ID scans and KHOU's lottery and college-betting bills went the same way as traffic, events and food); KXAN's "Texas Blue
+    Alert" stories were dropped as Austin's crime; KVUE's "Central Texas holiday gift drives ..." was dropped as a shopping
+    guide."""
+    from ftworthtv.filters import filter_stories, infer_category, shopping_guide, state_legislation, statewide
+    from ftworthtv.state import State
+    for t in ("Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off",
+              "Mother of dead teen grateful for new Texas law requiring alcohol ID scans",
+              "Powerball, Mega Millions and scratch-offs: What two Texas bills could change",
+              "Texas bill could sideline college athletes who bet on their own games",
+              "Texas Senate passes property tax bill in Austin", "New law Jan. 1 establishes 5-step booster seat test for kids 15 and under",
+              "State lawmakers file bills to repeal Texas' bans on DEI in public schools, higher education"):
+        assert state_legislation(t), t
+    for t in ("Harris County Sheriff's Office prepares for ICE agreement under new Texas law",
+              "Travis County sheriff signs ICE agreement ahead of Texas deadline, calls for law to change",
+              "Woman shot, killed by brother-in-law on Texas highway amid impending divorce, docs say",
+              "Paxton drops series of high-profile Texas lawsuits after election loss",
+              "Texas A&M opens new law school building in downtown Fort Worth", "Texas law enforcement officers honored at ceremony",
+              "Fort Worth water bills could rise next year", "Austin police enforce new Texas law on street takeovers",
+              "Buffalo Bills beat the Cowboys in overtime"):
+        assert not state_legislation(t), t
+    toll = Story(id="kvue-toll", source="KVUE Austin", source_kind="rss",
+                 title="Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off",
+                 summary=("The bill would stop new toll projects on Texas highway corridors and make each tollway free once its "
+                          "debt is paid off. Supporters say drivers stuck in traffic have paid enough."),
+                 url="https://www.kvue.com/article/news/politics/texas-toll-roads-bill/269-0d5f1c8e", published=now - timedelta(hours=1))
+    assert infer_category(toll) == "politics"            # the toll roads it regulates made it traffic
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([toll], settings, State(settings.state_path), now)
+    assert kept and not dropped, dropped                 # was "other-metro traffic, not statewide"
+    # a Blue Alert goes to the whole state, like an Amber Alert
+    blue = Story(id="kxan-blue", source="KXAN Austin", source_kind="rss",
+                 title="Texas Blue Alert: Man sought after injuring law enforcement officer",
+                 summary="DPS issued the Blue Alert after a suspect shot a deputy during a traffic stop, the sheriff's office said.",
+                 url="https://www.kxan.com/news/texas/texas-blue-alert-man-sought/", published=now - timedelta(hours=1))
+    assert infer_category(blue) == "crime" and statewide(blue)
+    kept, dropped = filter_stories([blue], settings, State(settings.state_path), now)
+    assert kept and not dropped, dropped                 # was "other-metro crime, not statewide"
+    # a gift drive is a charity drive, not a shopping guide
+    assert not shopping_guide("Central Texas holiday gift drives work to ensure teens aren't overlooked")
+    assert shopping_guide("The Verge’s 2026 holiday gift guide") and shopping_guide("The Ultimate Hollywood Holiday Gift Guide")
+    assert shopping_guide("This 62-Movie Disney Blu-ray Collection Is the Ultimate Holiday Gift for Disney Lovers")
+    drive = Story(id="gift", source="Fort Worth Report", source_kind="rss",
+                  title="Tarrant County holiday gift drives work to ensure teens aren't overlooked",
+                  summary="Gift drives across Tarrant County are asking donors to remember teenagers.", url="https://x/gift", published=now)
+    assert infer_category(drive) == "community"

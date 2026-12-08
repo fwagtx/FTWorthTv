@@ -144,7 +144,9 @@ _CIVIC_RE = re.compile(r"\b(mayor|mayor pro tem|city council|council ?(?:member|
                        r"bond election|zoning|city budget|tax rate)\b", re.I)
 
 
-_SHOPPING_RE = re.compile(r"\b(gift guide|gifts? of 20\d\d|best gifts|holiday gift|black friday deals|deals? (?:on|for)|where to buy|shopping guide|"
+# Dec 7, render 639: KVUE's "Central Texas holiday gift drives work to ensure teens aren't overlooked" was dropped as a
+# shopping guide for "holiday gift": a gift drive collects presents for children in need, a charity drive like a toy drive
+_SHOPPING_RE = re.compile(r"\b(gift guide|gifts? of 20\d\d|best gifts|holiday gift(?!s? drives?\b)|black friday deals|deals? (?:on|for)|where to buy|shopping guide|"
                           r"top \d+ (?:gifts|products)|stocking stuffers)\b", re.I)
 
 
@@ -1692,7 +1694,9 @@ STATEWIDE_WORDS = ("amber alert", "manhunt", "statewide", "across texas", "texas
 # passed as statewide news for "A Texas DPS trooper" in its summary. An agency's name says who answered the call, not how far
 # the news reaches: DPS troopers, Border Patrol agents and the Texas Rangers work every city in the state, so a story its
 # headline or first line sets in another metro stays that metro's news. Only a word about the story's reach carries it.
-_STATEWIDE_REACH = ("amber alert", "manhunt", "statewide", "across texas", "ercot")
+# (Dec 7, render 639: KXAN's "Texas Blue Alert: Man sought after injuring law enforcement officer" was dropped as Austin's
+# crime: DPS sends a Blue Alert to the whole state, like an Amber Alert)
+_STATEWIDE_REACH = ("amber alert", "blue alert", "manhunt", "statewide", "across texas", "ercot")
 _IN_OTHER_METRO_RE = re.compile(r"\bin (?:downtown |north |south |east |west |northwest |northeast |southwest |southeast )?(?:"
                                 + "|".join(re.escape(m) for m in OTHER_METROS) + r")\b")
 
@@ -1710,7 +1714,8 @@ def set_in_other_metro(title: str, summary: str = "") -> bool:
 # (a single-vehicle crash on I-10 near Van Horn, an Oklahoma family) passed as statewide traffic on "Texas DPS": the agency
 # works every highway, and a crash, a death or a shooting set in another part of the state is that region's news. A flood,
 # a tornado, a wildfire or a hurricane there is still everyone's.
-_BIG_DISASTER_WORDS = ("flood", "tornado", "wildfire", "hurricane", "explosion", "evacuat", "derail", "outage", "amber alert")
+_BIG_DISASTER_WORDS = ("flood", "tornado", "wildfire", "hurricane", "explosion", "evacuat", "derail", "outage", "amber alert",
+                       "blue alert")
 
 # Dec 5, render 542: CBS News Texas's "Human smuggling leader gets life in prison after Texas border crash killed 3, injured 3
 # others" (a 2024 rollover in Del Rio, a Western District of Texas case) passed as statewide crime on "human smuggling" and was
@@ -1754,6 +1759,30 @@ def station_investigation(story) -> bool:
     if not any(st in src for st in OTHER_METRO_STATIONS):
         return False
     return bool(_STATION_INVESTIGATION_RE.search(story.text()))
+
+
+# Dec 7, render 639: KVUE's "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off" was
+# filed as traffic for its toll roads and dropped as "other-metro traffic, not statewide"; CBS News Texas's "Mother of dead teen
+# grateful for new Texas law requiring alcohol ID scans", KHOU's "Powerball, Mega Millions and scratch-offs: What two Texas bills
+# could change" and "Texas bill could sideline college athletes who bet on their own games" went the same way as traffic, events
+# and food. A bill or a new state law is the Legislature's news for the whole state, whatever it regulates: politics. A headline
+# that sets it in another metro ("Harris County Sheriff's Office prepares for ICE agreement under new Texas law") stays that
+# metro's story; "in Austin" is the Capitol.
+_LAW_NOUN = (r"(?:bills?|laws?|legislation)\b(?! (?:firms?|schools?|offices?|enforcement|clinics?|centers?|library|degrees?|students?|"
+             r"graduates?|practice|partners?|professors?|deans?|review|journal|payments?|pay|due|collectors?)\b)")
+_STATE_LAW_RE = re.compile(r"\btexas " + _LAW_NOUN + r"|\b(?:new|proposed) (?:state |texas )?" + _LAW_NOUN +
+                           r"|\b(?:house|senate) bills?\b|\b(?:hb|sb) ?\d+\b|\btexas (?:house|senate)\b|"
+                           r"\b(?:bill|legislation) (?:passes|passed|filed|signed|advances|clears|heads to)\b|"
+                           r"\b(?:texas|state) (?:lawmakers?|legislators?|legislature)\b", re.I)
+
+
+def state_legislation(title: str) -> bool:
+    """A Texas bill or a new state law in the headline, set in no other metro: the Legislature's news, for the whole state."""
+    low = (title or "").lower()
+    if not _STATE_LAW_RE.search(low):
+        return False
+    low = re.sub(r"\b(?:in|to|from|at) austin\b", " ", low)       # the Capitol, not the city's own news
+    return not any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in OTHER_METROS + OTHER_METRO_AGENCIES)
 
 
 def statewide(story) -> bool:
@@ -3477,7 +3506,7 @@ def active_scene(title: str) -> bool:
     return bool(_ACTIVE_SCENE_RE.search(title or "")) and not _SCENE_OVER_RE.search(title or "")
 
 
-_CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply) drive|"
+_CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply|gift) drives?|"
                                r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution))\b", re.I)
 
 
@@ -3503,6 +3532,8 @@ _BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
+    if state_legislation(story.title):
+        return "politics"                   # Dec 7, render 639: "Could Texas ban new toll roads? New bill aims ..." was traffic
     if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):
         return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
     if re.search(r"\bmenus?\b", story.title or "", re.I):
