@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-191209/01-here-are-the-first-photos-from-nasa-s-new-roman/post.jpg",
+    "credit": "Photo: NASA/Jolearra Tshiteya via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Over_the_course_of_several_hours,_technicians_meticulously_connected_the_inner_and_outer_segments_of_NASA%E2%80%99s_Nancy_Grace_Roman_Space_Telescope_(nasas-nancy-grace-roman-space-telescope-completed).jpg",
+    "photo_id": "commons-179439756",
+    "subject": "entity:nasa"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-191209/01-here-are-the-first-photos-from-nasa-s-new-roman/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Here are the first photos from NASA’s new Roman Space Telescope",
+    "caption": "The Milky Way in 10 billion pixels. The telescope’s first batch of images show distant stars, galaxies, nebulas, and the center of the Milky Way.\n\nNASA released the first seven images from the Nancy Grace Roman Space Telescope that launched in August to study exoplanets, dark matter, and dark energy.",
+    "first_comment": "Source: The Verge https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b3ba0359e45b769f",
+    "source": "The Verge",
+    "source_kind": "rss",
+    "title": "Here are the first photos from NASA’s new Roman Space Telescope",
+    "summary": "The Milky Way in 10 billion pixels. The telescope’s first batch of images show distant stars, galaxies, nebulas, and the center of the Milky Way. NASA released the first seven images from the Nancy Grace Roman Space Telescope that launched in August to study exoplanets, dark matter, and dark energy. They include a 10-gigapixel image of the center of the Milky Way, a “billion-pixel image” of the Carina Nebula Complex, and the “first-ever high-resolution, panoramic view” of the Fornax A (NGC 1316) galaxy. There are also wallpaper-worthy views of the Large Magellanic Cloud, the Abell 3128 galaxy cluster, the Orion Nebula, and a video of the star Beta Carinae. You can view all the images on NASA’s website , which has a fullscreen mode with “points of interest” describing what’s in each image. NASA administrator Jared Isaacman said on Monday that the Roman Space Telescope’s surveys “will…",
+    "url": "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos",
+    "published": "2026-12-07T23:46:01+00:00",
+    "category_hint": null,
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa-roman-first-images-carina-featured.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "image_credit": "Photo: The Verge",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Verge",
+      "national": true,
+      "feed_tags": [
+        "NASA",
+        "News",
+        "Science",
+        "Space"
+      ],
+      "scope": "national",
+      "national_term": "nasa"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.274
+  }
+}
