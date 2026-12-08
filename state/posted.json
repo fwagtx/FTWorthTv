@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 12
+    "2026-12-08": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -212,6 +212,7 @@
       "weather": 1
     },
     "2026-12-08": {
+      "business": 1,
       "community": 3,
       "crime": 2,
       "other": 2,
@@ -325,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -430,7 +431,7 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 9,
+      "local": 10,
       "texas": 2
     }
   },
@@ -732,7 +733,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T13:21:00-06:00",
+  "last_post_at": "2026-12-08T14:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3112,6 +3113,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth recommends experienced developer for convention center hotel project",
       "url": "https://fortworthreport.org/2026/11/24/fort-worth-recommends-experienced-developer-for-convention-center-hotel-project/"
+    },
+    "930432f6255c09c4": {
+      "at": "2026-12-08T14:26:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459874205",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7813454659336386802",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Arlington Water Utilities to Receive $35 Million in State Funding",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Water-Utilities-to-Receive-35-Million-in-State-Funding"
     },
     "9393ab4e851866b4": {
       "at": "2026-11-24T07:12:00-06:00",
@@ -6972,7 +6986,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 347,
+  "total_posts": 348,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -6985,7 +6999,7 @@
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
     },
     "231f126eb864dc34": {
-      "at": "2026-12-08T17:47:20.726301+00:00",
+      "at": "2026-12-08T20:15:26.507988+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
     },
@@ -7000,7 +7014,7 @@
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "3e457d87559f283d": {
-      "at": "2026-12-08T17:47:20.726281+00:00",
+      "at": "2026-12-08T20:15:26.507972+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
     },
@@ -7065,9 +7079,9 @@
       "title": "JPS sues patient’s daughter in attempt to transfer patient to long-term care facility"
     },
     "9758f9608c6f1bea": {
-      "at": "2026-12-08T17:47:20.722903+00:00",
-      "reason": "retry: a speech filed before it was given: KXAN's lead says Abbott 'will deliver remarks' at an Operation Lone Star task force meeting east ",
-      "title": "Abbott delivers remarks on border response amid wait for federal reimbursement"
+      "at": "2026-12-08T20:15:26.505674+00:00",
+      "reason": "retry: a speech still to come: KXAN's page is now 'LIVE: Abbott to deliver remarks ...' over the same 'will deliver remarks' lead, nothing o",
+      "title": "LIVE: Abbott to deliver remarks on border response amid wait for federal reimbursement"
     },
     "a0e7976d0fd10450": {
       "at": "2026-12-08T18:16:00.212333+00:00",
@@ -7089,18 +7103,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
-    "d35aad1066dd8a47": {
-      "at": "2026-12-07T19:53:59.161892+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
-    },
     "d7c24af515784acf": {
       "at": "2026-12-08T18:16:00.212315+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
     "eaa9af2a38d2e75b": {
-      "at": "2026-12-08T17:47:20.726307+00:00",
+      "at": "2026-12-08T20:15:26.507990+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Saginaw Boulevard reopened after early morning train derailment"
     },
@@ -7110,7 +7119,7 @@
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f5a768c8a127dde8": {
-      "at": "2026-12-08T17:47:20.726304+00:00",
+      "at": "2026-12-08T20:15:26.507985+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
     },
