@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 14
+    "2026-12-08": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -213,7 +213,7 @@
     },
     "2026-12-08": {
       "business": 2,
-      "community": 3,
+      "community": 4,
       "crime": 2,
       "other": 2,
       "politics": 2,
@@ -326,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -431,7 +431,7 @@
     },
     "2026-12-08": {
       "dfw": 2,
-      "local": 10,
+      "local": 11,
       "texas": 2
     }
   },
@@ -535,6 +535,11 @@
       "at": "2026-12-08T04:48:29.674239+00:00",
       "reason": "daily cap for sports reached",
       "title": "Seahawks dominate Cowboys 36-10"
+    },
+    "5ac2786e0d532c3f": {
+      "at": "2026-12-08T23:44:47.434598+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown"
     },
     "5af80297c4e7b9d0": {
       "at": "2026-12-08T20:51:49.860394+00:00",
@@ -681,6 +686,11 @@
       "reason": "daily cap for crime reached",
       "title": "3 Dallas men indicted on federal drug trafficking charges after police find drugs, and AR-style rifle"
     },
+    "d8547c25aa0d059c": {
+      "at": "2026-12-08T23:44:47.434592+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington police arrest 19-year-old suspect in fatal parking lot shooting"
+    },
     "da8bbbce645d8750": {
       "at": "2026-12-08T03:47:44.951891+00:00",
       "reason": "daily cap for sports reached",
@@ -700,11 +710,6 @@
       "at": "2026-12-07T20:49:53.068685+00:00",
       "reason": "daily cap for crime reached",
       "title": "3 Dallas men indicted on federal drug and firearm charges"
-    },
-    "e87aa5fe3c7b709f": {
-      "at": "2026-12-06T23:13:49.540698+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington police investigating after man found fatally shot Sunday afternoon"
     },
     "e992dc8c8cfa0056": {
       "at": "2026-12-08T03:47:44.951921+00:00",
@@ -758,7 +763,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T15:26:00-06:00",
+  "last_post_at": "2026-12-08T17:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4091,6 +4096,20 @@
       "title": "Man found shot, killed near Stovall Park in Arlington",
       "url": "https://www.nbcdfw.com/news/local/man-found-shot-killed-near-stovall-park-in-arlington/4114956/"
     },
+    "c4d29de5269373e6": {
+      "at": "2026-12-08T17:56:00-06:00",
+      "category": "community",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460101907",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1901370738526602120",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Keller ISD considers smaller bond, greater transparency after voters reject $828M package",
+      "url": "https://fortworthreport.org/2026/12/08/keller-isd-considers-smaller-bond-greater-transparency-after-voters-reject-828m-package/"
+    },
     "c56c5548b6d63e59": {
       "at": "2026-11-25T11:49:00-06:00",
       "category": "community",
@@ -7034,7 +7053,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 349,
+  "total_posts": 350,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7090,6 +7109,11 @@
       "at": "2026-12-08T00:17:42.528386+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
+    },
+    "5d51a74b7b65dd6a": {
+      "at": "2026-12-08T23:44:47.436329+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Fort Worth demolishes problem home near Texas Wesleyan as part of city NET Force program"
     },
     "5fd1fc8b0e007ae3": {
       "at": "2026-12-08T12:18:28.526291+00:00",
@@ -7151,6 +7175,11 @@
       "reason": "retry: the card says clouds ('Expect more clouds than sunshine') where the caption, CBS's updated forecast, says 'mostly sunny skies for the",
       "title": "Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek"
     },
+    "c5b31dddbc35658b": {
+      "at": "2026-12-08T23:44:47.436305+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth tears down another nuisance property through 'NET Force' program"
+    },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-08T00:17:42.528392+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7160,11 +7189,6 @@
       "at": "2026-12-08T03:47:44.953432+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DFW housing market slows as prices dip and homes sit longer, Realtor.com report shows"
-    },
-    "d2893b1ffcd9e153": {
-      "at": "2026-12-07T23:15:35.243309+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
     "d7c24af515784acf": {
       "at": "2026-12-08T23:12:54.536758+00:00",
