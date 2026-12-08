@@ -1571,3 +1571,37 @@ def test_a_day_behind_its_pace_takes_one_local_story_one_past_its_category_cap(s
     state.record(PostDraft(story=story, copy=PostCopy(headline="x", caption="x", category="community"), writer="template"),
                  PublishResult(ok=True, publisher="dryrun", post_id="1", url=""), when(21, 55), day)
     assert state.data["posted"][story.id]["fill"] == "pace" and state.cap_fills_on(day) == 0
+
+
+def test_render_649_one_sentence_told_in_months_and_in_years(tmp_path):
+    """Dec 8, render 649: FOX 4's "Fort Worth woman sentenced to over 16 years for selling meth disguised as Adderall on dark
+    web" was drafted for 9:22, 25 minutes after WFAA's "Fort Worth woman convicted of running dark web methamphetamine
+    operation gets 200 months in prison" went out (200 months is 16 years and 8 months)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import _VERDICT_CLASSES, same_verdict, sentence_months
+    from ftworthtv.state import State
+    posted = "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison"
+    fox4 = "Fort Worth woman sentenced to over 16 years for selling meth disguised as Adderall on dark web"
+    assert same_verdict(fox4, "", posted) and same_verdict(posted, "", fox4)
+    assert sentence_months(posted) == (200, 200) and sentence_months(fox4) == (192, 204)
+    assert sentence_months("Arlington man sentenced to nearly 10 years") == (108, 120)
+    assert sentence_months("Fort Worth man sentenced to life for 2023 murder") is None
+    # another term, another kind of person or another crime is another case
+    assert not same_verdict("Fort Worth woman sentenced to 5 years for selling meth on dark web", "", posted)
+    assert not same_verdict("Fort Worth man sentenced to over 16 years for selling meth on dark web", "", posted)
+    assert not same_verdict("Fort Worth woman sentenced to over 16 years for fraud scheme", "", posted)
+    assert not same_verdict("Dallas woman sentenced to over 16 years for selling meth", "", posted)
+    # time served and a possible term are no sentence
+    sentence = dict(_VERDICT_CLASSES)["sentence"]
+    assert sentence.search(posted) and sentence.search("Human smuggling leader gets life in prison after Texas border crash")
+    assert not sentence.search("Dallas man freed after 30+ years in prison for wrongful murder conviction")
+    assert not sentence.search("Fort Worth man faces up to 20 years in prison")
+    # the earlier verdict cases stand
+    assert not same_verdict("Fort Worth man sentenced to life for 2023 murder", "", "Fort Worth woman sentenced for murder of toddler")
+    # the post scheduled for 8:57 holds the 8:12 render's twin back, though its time is still ahead
+    tz = ZoneInfo("America/Chicago")
+    state = State(tmp_path / "posted.json")
+    state.data["posted"]["26f123300012465f"] = {"at": datetime(2026, 12, 8, 8, 57, tzinfo=tz).isoformat(), "title": posted}
+    now = datetime(2026, 12, 8, 8, 12, tzinfo=tz)
+    assert state.recent_title_like(fox4, now, hours=48, match=lambda x, y: same_verdict(x, "", y)) == posted

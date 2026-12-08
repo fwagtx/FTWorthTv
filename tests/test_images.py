@@ -650,3 +650,32 @@ def test_another_citys_or_the_nations_institution_takes_no_fort_worth_stand_in(s
         images.plan_image(draft, settings, State(tmp_path / "s.json"), tmp_path / "w")
         assert not (draft.image and draft.image.subject in ("topic:courthouse", "topic:police", "topic:city-hall"))
     assert not any(t in library.FORT_WORTH_ONLY for topics in asked for t in topics)
+
+
+def test_render_649_a_universitys_photo_on_the_outlets_page_is_not_its_own(monkeypatch):
+    """Dec 8, render 649: the Fort Worth Report's "UTA launches innovative AI-driven architecture research lab" came with the
+    university's photo of its lab ("Credit: UT Arlington - Herschel Heath", CAPPA-AI-Lab-10082026_004.jpg), credited on our card
+    as "Photo: UT Arlington - Herschel Heath / Fort Worth Report (CC BY-ND)"."""
+    from ftworthtv.images import institution_credit, third_party_photo
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"caption": "Credit: UT Arlington - Herschel Heath",
+                                                                "credit": "UT Arlington - Herschel Heath"})
+    s = Story(id="98684a6c290f7c38", source="Fort Worth Report", source_kind="rss",
+              title="UTA launches innovative AI-driven architecture research lab", summary="",
+              url="https://fortworthreport.org/2026/12/07/uta-launches-innovative-ai-driven-architecture-research-lab/",
+              image_url="https://fortworthreport.org/wp-content/uploads/2026/12/CAPPA-AI-Lab-10082026_004.jpg", image_policy="source_image")
+    assert third_party_photo(s)
+
+    def credited(credit, source="Fort Worth Report"):
+        story = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="")
+        story.extra["page_credit"] = credit
+        return institution_credit(story)
+    for theirs in ("UT Arlington - Herschel Heath", "Fort Worth ISD", "City of Fort Worth", "TCU Athletics",
+                   "Cook Children's Health Care System", "University of Texas at Arlington", "Tarrant County College", "Kimbell Art Museum"):
+        assert credited(theirs), theirs
+    # the newsroom's own photographers (as the Fort Worth Report and the Texas Tribune credit them) are untouched
+    for ours in ("Nicole Lopez", "Maria Crane | Fort Worth Report", "Mica Magday | Arlington Report", "Elvis Martinez-Cartagena",
+                 "Patrick Banis | Fort Worth Report Documenters", "Uta Schmidt", ""):
+        assert not credited(ours), ours
+    assert not credited("Bob Daemmrich for The Texas Tribune", source="The Texas Tribune")

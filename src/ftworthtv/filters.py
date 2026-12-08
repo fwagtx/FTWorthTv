@@ -2966,13 +2966,48 @@ def same_released_incident(title: str, summary: str, posted_title: str) -> bool:
 # recording artist acquitted of murder in 2025 shooting death of man": one verdict, told twice
 _VERDICT_CLASSES = (("acquittal", re.compile(r"\b(?:acquitted|acquittal|found not guilty|not guilty)\b", re.I)),
                     ("conviction", re.compile(r"\b(?:convicted|found guilty|guilty verdict|pleads? guilty|pleaded guilty)\b", re.I)),
-                    ("sentence", re.compile(r"\bsentenced\b", re.I)),
+                    # Dec 8, render 649: "gets 200 months in prison" is a sentence as much as "sentenced to over 16 years" is
+                    # (not "freed after 30 years in prison": time served is no sentence)
+                    ("sentence", re.compile(r"\b(?:sentenced|(?:gets|got|receives|received|given|handed|draws)\s+(?:(?:more than|over|"
+                                            r"nearly|almost|about)\s+)?(?:\d{1,3}\s+(?:years?|months?)|life)\s+(?:in|behind)\s+"
+                                            r"(?:federal\s+|state\s+)?(?:prison|bars))\b", re.I)),
                     ("mistrial", re.compile(r"\bmistrial\b", re.I)))
 _VERDICT_CRIME_RE = re.compile(r"\b(?:capital murder|murder|manslaughter|assault|robbery|shooting|killing|death|sexual assault|kidnapping)\b", re.I)
+# meth on one outlet's headline is methamphetamine on another's: one kind of crime
+_VERDICT_DRUG_RE = re.compile(r"\b(?:meth|methamphetamine|fentanyl|cocaine|heroin|drugs?|narcotics|opioids?|adderall)\b", re.I)
 _VERDICT_PLACES = ("fort worth", "arlington", "tarrant", "keller", "mansfield", "grapevine", "dallas", "denton", "plano", "parker county",
                    "johnson county", "weatherford", "burleson")
 _VERDICT_PEOPLE = (("singer", "artist", "rapper", "musician"), ("officer", "deputy", "cop", "trooper"), ("teacher", "coach", "principal"),
                    ("pastor", "priest", "minister"), ("doctor", "nurse"), ("mayor", "councilman", "councilwoman", "council member"))
+# Dec 8, render 649: FOX 4's "Fort Worth woman sentenced to over 16 years for selling meth disguised as Adderall on dark web"
+# came 25 minutes before WFAA's "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in
+# prison" went out: 200 months is 16 years and 8 months. A plain "woman" or "man" is the same person when both headlines give
+# the same prison term
+_VERDICT_GENDERS = (re.compile(r"\b(?:woman|mother|mom|wife|girlfriend|grandmother|daughter)\b", re.I),
+                    re.compile(r"\b(?:man|father|dad|husband|boyfriend|grandfather|son)\b", re.I))
+_VERDICT_TERM_RE = re.compile(r"\b(?:(more than|over|nearly|almost|about|roughly)\s+)?(\d{1,3})\s+(years?|months?)\b", re.I)
+
+
+def sentence_months(title: str) -> tuple[float, float] | None:
+    """The prison term a headline gives, in months, as a range: "200 months" is (200, 200), "over 16 years" (192, 204)."""
+    m = _VERDICT_TERM_RE.search(title or "")
+    if not m:
+        return None
+    qualifier, number, unit = (m.group(1) or "").lower(), int(m.group(2)), m.group(3).lower()
+    step = 12 if unit.startswith("year") else 1
+    months = number * step
+    if qualifier in ("more than", "over"):
+        return (months, months + step)
+    if qualifier in ("nearly", "almost"):
+        return (months - step, months)
+    if qualifier in ("about", "roughly"):
+        return (months - step, months + step)
+    return (months, months)
+
+
+def _verdict_crimes(text: str) -> set[str]:
+    found = {m.lower() for m in _VERDICT_CRIME_RE.findall(text)}
+    return found | ({"drugs"} if _VERDICT_DRUG_RE.search(text) else set())
 
 
 def same_verdict(title: str, summary: str, posted_title: str) -> bool:
@@ -2985,13 +3020,19 @@ def same_verdict(title: str, summary: str, posted_title: str) -> bool:
     if not shared:
         return False
     la, lb = (title or "").lower(), (posted_title or "").lower()
-    if not {m.lower() for m in _VERDICT_CRIME_RE.findall(la)} & {m.lower() for m in _VERDICT_CRIME_RE.findall(lb)}:
+    if not _verdict_crimes(la) & _verdict_crimes(lb):
         return False
     if not {p for p in _VERDICT_PLACES if p in la} & {p for p in _VERDICT_PLACES if p in lb}:
         return False
     if shared & {"acquittal", "mistrial"}:
         return True
-    return any(any(w in la for w in group) and any(w in lb for w in group) for group in _VERDICT_PEOPLE)
+    if any(any(w in la for w in group) and any(w in lb for w in group) for group in _VERDICT_PEOPLE):
+        return True
+    if "sentence" in shared:
+        ta, tb = sentence_months(la), sentence_months(lb)
+        if ta and tb and ta[0] <= tb[1] + 1 and tb[0] <= ta[1] + 1:
+            return any(rx.search(la) and rx.search(lb) for rx in _VERDICT_GENDERS)
+    return False
 
 
 # Nov 26, render 266: FOX 4's "Fort Worth shooting leaves three men hospitalized after fight" after NBC 5's "Investigation

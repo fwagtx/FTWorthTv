@@ -139,6 +139,22 @@ _THIRD_PARTY_RE = re.compile(r"\b(courtesy|rendering|renderings|getty|ap photo|a
 # Nov 25: the Fort Worth Report's House 93 story carried the candidates' own headshots, credited "Ericka Lomick and Alan Blaylock
 # campaigns": a campaign's, a family's or a company's photo on a newsroom's page is theirs, not the newsroom's to license
 _WIRE_TAG_RE = re.compile(r"\b(?:AP|AFP|UPI|EPA)\b")          # case-sensitive: "(Damian Dovarganes | AP archives)" is a wire photo
+# Dec 8, render 649: the Fort Worth Report's "UTA launches innovative AI-driven architecture research lab" carried the university's
+# own photo, credited "UT Arlington - Herschel Heath" with no "courtesy": a credit that names a university, a school district, a
+# city or county office, a hospital, a museum, a team's athletics office or a company, and not the outlet, is that
+# institution's photo, and the outlet's CC terms do not cover it (case-sensitive, so "Uta" the first name is not UTA)
+_INSTITUTION_CREDIT_RE = re.compile(
+    r"\b(?:UT[ -](?:Arlington|Austin|Dallas|Tyler|Southwestern|Health)|UTA|UNT|UTSW|TCU|SMU|TWU|TCC|Texas Wesleyan|"
+    r"Universit(?:y|ies)|College|ISD|School District|Schools|City of|County|Police|Sheriff|Fire Department|Fire Rescue|"
+    r"Department|Hospital|Health|Medical|Museum|Zoo|Foundation|Chamber|Athletics|Inc|LLC|Corp|Company)\b")
+
+
+def institution_credit(story: Story) -> bool:
+    """The page credits an institution, not the outlet or its photographer ("UT Arlington - Herschel Heath", "Fort Worth ISD")."""
+    credit = (story.extra.get("page_credit") or "").strip()
+    if not credit or (story.source or "").lower() in credit.lower():
+        return False
+    return bool(_INSTITUTION_CREDIT_RE.search(credit))
 
 
 def named_credit(story: Story) -> bool:
@@ -165,7 +181,7 @@ def third_party_photo(story: Story) -> bool:
                 log.info("could not read the page credit for %s: %s", story.url, exc)
         story.extra["page_caption"], story.extra["page_credit"] = caption, credit
     text = f"{story.extra.get('page_caption') or ''} {story.extra.get('page_credit') or ''}"
-    return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text))
+    return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story))
 
 
 def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path, exclude_photos: set[str] | None = None) -> ImageAsset | None:
