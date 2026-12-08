@@ -536,6 +536,11 @@
       "reason": "daily cap for sports reached",
       "title": "Seahawks dominate Cowboys 36-10"
     },
+    "5af80297c4e7b9d0": {
+      "at": "2026-12-08T20:51:49.860394+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Rethink waste during the holidays"
+    },
     "61ce3a763086959f": {
       "at": "2026-12-08T19:20:30.115461+00:00",
       "reason": "daily cap for community reached",
@@ -6201,6 +6206,11 @@
       "at": "2026-11-20T15:19:26.662237+00:00",
       "reason": "a Dallas park amenity is not Fort Worth news"
     },
+    "94ec7e9215803600": {
+      "at": "2026-12-08T20:51:49.859133+00:00",
+      "reason": "a national brand licensing deal (Star Wars x Magic: The Gathering card sets) that reads like an ad, not Fort Worth or regional news; photo w",
+      "title": "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in 2027"
+    },
     "9512511cb03980a8": {
       "at": "2026-12-04T13:22:27.420610+00:00",
       "reason": "KXAN's 'Restaurant Crashes: Could safety barriers prevent injuries and deaths in Texas?': an Austin station's own investigation (276 restaur",
@@ -7018,11 +7028,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
     },
-    "4641ad5d1c59370b": {
-      "at": "2026-12-07T20:49:53.069396+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "The Strategic Importance of the Chinook Block II"
-    },
     "5160dab12d61b570": {
       "at": "2026-12-08T18:16:00.212330+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7064,7 +7069,7 @@
       "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "7a4e546bcd49ea2e": {
-      "at": "2026-12-08T18:16:00.212325+00:00",
+      "at": "2026-12-08T20:51:49.861293+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
@@ -7104,7 +7109,7 @@
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
     "d7c24af515784acf": {
-      "at": "2026-12-08T18:16:00.212315+00:00",
+      "at": "2026-12-08T20:51:49.861258+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
@@ -7144,7 +7149,7 @@
       "title": "First images from NASA's Roman Space Telescope capture the universe like never before"
     },
     "fced1be026288544": {
-      "at": "2026-12-08T17:47:20.726311+00:00",
+      "at": "2026-12-08T20:51:49.861249+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Could Texas soon make drinking water out of thin air?"
     },
@@ -7152,11 +7157,6 @@
       "at": "2026-12-08T04:48:29.675475+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
-    },
-    "ff76891dd2aec6f4": {
-      "at": "2026-12-07T20:16:31.594868+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas to host Boise State in first round of College Football Playoff on Dec. 19"
     }
   },
   "used_photos": [
