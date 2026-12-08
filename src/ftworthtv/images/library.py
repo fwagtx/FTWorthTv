@@ -394,6 +394,9 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
                                 r"private)\s+(?:school|academy)\b|\bacademy\b", re.I)
 _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transportation)\b", re.I)
+# a headline about a school, its people or its buses; "district" alone stays out ("district attorney", "district judge")
+_SCHOOL_TITLE_RE = re.compile(r"\b(?:schools?|isds?|school districts?|students?|teachers?|educators?|principals?|superintendents?|"
+                              r"campus(?:es)?|classrooms?|pupils?|kindergarten\w*|pre-?k|elementary|bus|buses|busing|bussing)\b", re.I)
 
 
 # Dec 4, render 511: WFAA's "Texas environmental agency, employee retirement system confirm "cyber incidents" but few details"
@@ -520,6 +523,12 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t != "jail"]
     if title and _CLEARED_RE.search(title) and "police" not in title.lower():
         out = [t for t in out if t != "police"]        # nor is a man cleared of a crime a story for the police beat
+    if category in ("crime", "breaking", "traffic") and title and not _SCHOOL_TITLE_RE.search(title):
+        # Dec 8, render 645: CBS News Texas's "Dallas man freed after 30+ years in prison for wrongful murder conviction" drew
+        # a Dell City ISD school bus because its body said the 1991 victim was stabbed "while walking near H. Grady Spruce High
+        # School": a school named as the place something happened is where, not what. A crime, a crash or a fire takes the
+        # school-bus or schools topic only when its headline is about a school, its students, its staff or its buses
+        out = [t for t in out if t not in ("school-bus", "schools")]
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a

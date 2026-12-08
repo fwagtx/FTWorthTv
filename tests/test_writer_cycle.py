@@ -5950,3 +5950,44 @@ def test_render_641_a_movie_is_culture_whether_or_not_it_says_film(settings, now
         story = Story(id="n", source="NBC 5 DFW", source_kind="rss", title=title, summary=text, url="https://x/y",
                       published=now - timedelta(hours=1))
         assert infer_category(story) == cat, title
+
+
+def test_render_645_a_school_named_as_where_a_crime_happened_is_not_the_picture(settings, now, tmp_path, monkeypatch):
+    """Dec 8, render 645: CBS News Texas's "Dallas man freed after 30+ years in prison for wrongful murder conviction" was
+    drafted with a Dell City ISD school bus: its body said the 1991 victim was stabbed "while walking near H. Grady Spruce
+    High School in Dallas", and "high school" chose the school-bus topic once the jail and the police beat were ruled out.
+    A school named as the place something happened is where, not what: a crime, a crash or a fire takes the school-bus or
+    schools topic only when its headline is about a school, its students, its staff or its buses."""
+    import ftworthtv.images as images
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Dallas man freed after 30+ years in prison for wrongful murder conviction"
+    summary = ("A Dallas man who spent over 30 years in prison for a murder that prosecutors now admit he didn't commit is finally "
+               "free. Jesse Eldridge always said he wasn't responsible for the 1991 murder he was convicted of. In 1991, 53-year-old "
+               "Keow Gove was stabbed to death while walking near H. Grady Spruce High School in Dallas. Eldridge was convicted of "
+               "her murder and sentenced to life in prison, mostly because of his brother's testimony.")
+    for cat in ("crime", "breaking"):
+        got = topics_for(f"{title} {summary}".lower(), cat, "dfw", title=title)
+        assert not {"school-bus", "schools"} & set(got), (cat, got)
+    t = "Fort Worth police investigate shooting near Polytechnic High School"
+    assert "school-bus" in topics_for(f"{t} officers said".lower(), "crime", "local", title=t)   # the headline names the school
+    t = "Wreck on Loop 820 sends two to hospital"
+    body = "The crash happened near Haltom High School during the morning commute."
+    assert not {"school-bus", "schools"} & set(topics_for(f"{t} {body}".lower(), "traffic", "local", title=t))
+    t = "School bus carrying Keller ISD students crashes on I-35W"
+    assert "school-bus" in topics_for(f"{t} no one was hurt".lower(), "traffic", "local", title=t)
+    t = "Fort Worth ISD names new superintendent"
+    assert "school-bus" in topics_for(f"{t} the school board voted".lower(), "community", "local", title=t)   # not a happening
+    # end to end: no school bus; the post is a text card (crime takes one)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    story = Story(id="eldridge", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbsnews.com/texas/news/dallas-man-free-30-years-prison-wrongful-murder-conviction-12-07-26/",
+                  published=now - timedelta(hours=5), category_hint="crime")
+    story.category = "crime"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "crime"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset.provider in ("card", "placeholder") and "school" not in (asset.subject or ""), (asset.provider, asset.subject)

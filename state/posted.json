@@ -19,7 +19,8 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 19
+    "2026-12-07": 19,
+    "2026-12-08": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -209,6 +210,10 @@
       "sports": 6,
       "traffic": 1,
       "weather": 1
+    },
+    "2026-12-08": {
+      "other": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -314,6 +319,10 @@
     "2026-12-07": {
       "rss": 17,
       "video": 2
+    },
+    "2026-12-08": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -414,6 +423,10 @@
       "local": 12,
       "national": 1,
       "texas": 3
+    },
+    "2026-12-08": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -684,7 +697,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T20:55:00-06:00",
+  "last_post_at": "2026-12-08T06:52:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3680,6 +3693,19 @@
       "title": "Arlington Holiday Lights Parade Returns on Dec. 12, 2026",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Arlington-Holiday-Lights-Parade-Returns-on-Dec.-12-2026"
     },
+    "bdb111b855fe3ad7": {
+      "at": "2026-12-08T06:27:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459225894",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7392342562028733060",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: Chilly Tuesday morning gives way to cool, partly sunny afternoon in North Texas",
+      "url": "https://www.fox4news.com/news/dallas-weather-chilly-tuesday-morning-gives-way-cool-partly-sunny-afternoon-north-texas"
+    },
     "bdb679b2549fe3e4": {
       "at": "2026-12-07T16:16:00-06:00",
       "category": "sports",
@@ -4414,6 +4440,19 @@
       "title": "1 man sentenced after feds arrest 8 'known gang members' in Dallas, seizing guns, drugs and a live alligator",
       "url": "https://www.wfaa.com/article/news/crime/dallas-texas-operation-blue-laces-dead-end-fed-takedown-alligator/287-c92f1745-50db-435e-9cac-1d25ca19b401"
     },
+    "e673c10dee4d1dca": {
+      "at": "2026-12-08T06:52:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "459225933",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8560770361685621328",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Train derails in Saginaw overnight",
+      "url": "https://www.youtube.com/watch?v=v7J5uKx_Tvc"
+    },
     "e6cf48cccea7e79f": {
       "at": "2026-12-07T16:41:00-06:00",
       "category": "sports",
@@ -5033,6 +5072,11 @@
       "at": "2026-11-27T14:46:06.856033+00:00",
       "reason": "the Eagles' side of the 39-38 game already posted at 8:22 p.m.",
       "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
+    },
+    "06c8b758398176b9": {
+      "at": "2026-12-08T12:18:28.523268+00:00",
+      "reason": "photo does not fit: a Dell City ISD school bus for a Dallas man freed after 30 years for a wrongful murder conviction (the body's 'near H. G",
+      "title": "Dallas man freed after 30+ years in prison for wrongful murder conviction"
     },
     "076b963f4e28c763": {
       "at": "2026-11-25T14:45:13.571750+00:00",
@@ -6703,7 +6747,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 335,
+  "total_posts": 337,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6726,7 +6770,7 @@
       "title": "The Strategic Importance of the Chinook Block II"
     },
     "5160dab12d61b570": {
-      "at": "2026-12-08T02:52:42.669715+00:00",
+      "at": "2026-12-08T12:18:28.526314+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
     },
@@ -6734,6 +6778,11 @@
       "at": "2026-12-08T00:17:42.528386+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
+    },
+    "5fd1fc8b0e007ae3": {
+      "at": "2026-12-08T12:18:28.526291+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "After 36-10 loss, Jones adamant Cowboys won't make coaching change in season"
     },
     "662fc90dc2fd2944": {
       "at": "2026-12-08T03:47:44.953425+00:00",
