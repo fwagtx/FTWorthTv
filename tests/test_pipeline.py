@@ -633,3 +633,28 @@ def test_render_534_session_queue_leaves_time_to_look(settings, now, monkeypatch
     live = [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo") if not r.get("skip")]
     assert live[0]["at"] == "2026-12-04T19:55:00-06:00"
     assert live[0]["metricool"]["post"]["publicationDate"]["dateTime"] == "2026-12-04T19:55:00"
+
+
+def test_render_636_a_third_write_up_of_one_street_racing_death_is_the_same_news(settings, now):
+    """Dec 7, render 636: CBS's "Pedestrian killed in street racing incident, Fort Worth police say" went out 20 hours before NBC
+    5's "Teen killed in suspected Fort Worth street racing crash days before 20th birthday" was drafted."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(hours=20, minutes=15)).isoformat(), "category": "crime", "scope": "local",
+                                   "title": "Pedestrian killed in street racing incident, Fort Worth police say"}
+    state.save()
+    settings.max_posts = 1
+    nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="rss",
+                title="Teen killed in suspected Fort Worth street racing crash days before 20th birthday",
+                summary=("Police say Alejandro Martinez was on foot when he was struck by a suspected street racer who did not stop to "
+                         "help. A suspected street racing crash in Fort Worth left a 19-year-old dead and another teen facing "
+                         "criminal charges. A 19-year-old driver was arrested on a charge of racing on highway causing serious "
+                         "bodily injury, according to online court records."),
+                url="https://www.nbcdfw.com/news/local/teen-killed-in-suspected-fort-worth-street-racing-crash-days-before-20th-birthday/4115397/",
+                published=now - timedelta(hours=1), always_relevant=True)
+    report = run(settings, now=now, stories=[nbc], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Pedestrian killed in street racing") for _, why in report.skipped), report.skipped

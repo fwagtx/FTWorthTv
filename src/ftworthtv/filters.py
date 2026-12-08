@@ -2799,6 +2799,31 @@ def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
     return not _NEWER_FACT_RE.search(title or "")
 
 
+# Dec 7, render 636: NBC 5's "Teen killed in suspected Fort Worth street racing crash days before 20th birthday" was drafted for
+# 7:00 pm after the same Liberty Way death had gone out twice: FOX 4's "Spectator watching street race killed in North Fort Worth
+# hit-and-run crash" (Dec 6, 12:25 pm) and CBS's "Pedestrian killed in street racing incident, Fort Worth police say" (10:27 pm).
+# A "street racing incident" was no crash to the deadly-incident match, and its 18 hours had passed by the third write-up. A
+# street-racing death, a wrong-way crash, a murder-suicide or a plane crash is rare enough that two in one city inside the
+# 48-hour window are one, unless the newer headline reports an arrest, a charge or a name
+_RARE_FATAL_KINDS = (("street racing", re.compile(r"\b(?:street|drag)[- ]?rac(?:e|es|ing|ers?)\b", re.I)),
+                     ("wrong-way", re.compile(r"\bwrong[- ]way\b", re.I)),
+                     ("murder-suicide", re.compile(r"\bmurder[- ]suicide\b", re.I)),
+                     ("plane crash", re.compile(r"\b(?:plane|aircraft|helicopter|jet)\s+(?:crash(?:es|ed)?|went down)\b", re.I)))
+
+
+def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
+    """One rare deadly incident (a street race, a wrong-way crash, a murder-suicide, a plane crash) in one city, told again with
+    nothing newer in the headline."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _RARE_FATAL_KINDS):
+        return False
+    if not (_DEATH_RE.search(title or "") and _DEATH_RE.search(posted_title or "")):
+        return False
+    return not _NEWER_FACT_RE.search(title or "")
+
+
 # Dec 6, render 579: WFAA's "Teens charged in Arlington parking lot robbery, police say" (lead: "... shots were reportedly fired
 # at about 9:30 p.m. Friday") was drafted an hour after NBC 5's "2 teens arrested, victims injured after Arlington attempted
 # robbery and shooting" went out: nobody died, so the deadly-incident match never looked, and the headlines share three words.

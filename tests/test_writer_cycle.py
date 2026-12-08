@@ -5735,3 +5735,27 @@ def test_render_635_an_svg_path_is_not_a_paragraph():
     assert summary.startswith("The telescope’s first batch of images")
     assert summary.count("The telescope’s first batch of images") == 1
     assert "NASA released the first seven images" in summary and "Carina Nebula Complex." in summary
+
+
+def test_render_636_one_street_racing_death_is_one_story():
+    """Dec 7, render 636: NBC 5's "Teen killed in suspected Fort Worth street racing crash days before 20th birthday" was drafted
+    for 7:00 pm after FOX 4's (Dec 6, 12:25 pm) and CBS's (10:27 pm) write-ups of the same Liberty Way death had both gone out."""
+    from ftworthtv.filters import same_rare_fatal_incident
+    fox = "Spectator watching street race killed in North Fort Worth hit-and-run crash"
+    cbs = "Pedestrian killed in street racing incident, Fort Worth police say"
+    nbc = "Teen killed in suspected Fort Worth street racing crash days before 20th birthday"
+    assert same_rare_fatal_incident(cbs, "", fox)              # Dec 6: the second post of the death
+    assert same_rare_fatal_incident(nbc, "", cbs) and same_rare_fatal_incident(nbc, "", fox)
+    assert same_rare_fatal_incident("Fort Worth family mourns teen killed in street racing incident", "", cbs)
+    # an arrest, a charge or a name in the headline is news; another city, no death or another kind of incident is another story
+    for title in ("Driver arrested in Fort Worth street racing crash that killed teen",
+                  "Fort Worth street racer charged in death of 19-year-old pedestrian",
+                  "Arlington street racing crash leaves 1 dead",
+                  "Fort Worth police crack down on street racing after weekend takeover",
+                  "Teen killed in Fort Worth crash days before 20th birthday",
+                  "Wrong-way driver killed in Fort Worth crash"):
+        assert not same_rare_fatal_incident(title, "", cbs), title
+    assert same_rare_fatal_incident("2 dead in wrong-way crash on I-35W in Fort Worth",
+                                    "", "Wrong-way driver causes deadly crash on Fort Worth highway")
+    assert same_rare_fatal_incident("Fort Worth murder-suicide leaves 2 dead, police say", "",
+                                    "Police: 2 found dead in apparent murder-suicide in Fort Worth home")
