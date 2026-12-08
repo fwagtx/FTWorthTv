@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-154211/01-expect-more-clouds-than-sunshine-across-north-te/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-154211/01-expect-more-clouds-than-sunshine-across-north-te/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek",
+    "caption": "Expect mostly sunny skies for the rest of the day and calm winds this evening. Tuesday was cooler than average; typically, the high is around 60 degrees this time of year.\n\nWednesday morning will be cool once again, with lows in the upper 30s and low 40s. Temperatures will climb in the afternoon into the low 60s.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-tx-weather-forecast-today-dec-8-fort-worth-clima-7-day/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bb5d85c3f6fee1fd",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek",
+    "summary": "The weather is right where it should be for this time of year! It's another cool and beautiful day across North Texas! Expect mostly sunny skies for the rest of the day and calm winds this evening. Tuesday was cooler than average; typically, the high is around 60 degrees this time of year. Wednesday morning will be cool once again, with lows in the upper 30s and low 40s. Temperatures will climb in the afternoon into the low 60s. Expect decreasing cloud cover throughout the day and winds from the northwest at 5 to 10mph. A disturbance and weak front move through the area Wednesday. A few sprinkles are possible across the area, but rain chances are higher to the south and in central Texas. A ridge of high pressure builds throughout the week; expect sunny skies and temperatures eventually reaching into the 70s by Saturday. The next front is bringing a chance of rain and a cool down on…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-tx-weather-forecast-today-dec-8-fort-worth-clima-7-day/",
+    "published": "2026-12-08T21:33:11+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2025/04/25/18b93604-2c16-4552-af0d-731fa66478b5/thumbnail/1024x576/00fc8c9a3b6f0613c8ca57bdfab897f6/gettyimages-1315897738.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Weather",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8771
+  }
+}
