@@ -3339,7 +3339,17 @@ _NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state pa
                             # Dec 4, render 521: CultureMap's "John Travolta stars in twisty new film about JFK assassination in
                             # Dallas" (a review) was filed as sports for "stars" and became a sports text card
                             r"\bstars? (?:in|of) (?:the |a |an )?(?:[\w’'-]+ ){0,3}(?:film|movie|biopic|documentary|sequel|musical|"
-                            r"thriller|remake|reboot|miniseries|sitcom)\b", re.I)
+                            r"thriller|remake|reboot|miniseries|sitcom)\b|"
+                            # Dec 7, render 635: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" became
+                            # sports once its lead was read ("distant stars, galaxies, nebulas, and the center of the Milky Way") and
+                            # waited behind the sports cap for a sports text card: the stars in the sky are astronomy, not the Stars
+                            r"\b(?:distant|dying|newborn|neutron|binary|dwarf|exploding|shooting|falling|variable|sun-like|massive|"
+                            r"ancient|faraway|far-off|(?:billions|millions|trillions|thousands|hundreds) of|clusters? of) stars\b|"
+                            r"\bstars,? (?:and |or )?(?:galaxies|planets|nebulas|nebulae|black holes|exoplanets|comets|moons|asteroids|"
+                            r"supernovae|supernovas)\b|"
+                            r"\b(?:galaxies|planets|nebulas|nebulae|black holes|exoplanets|comets|moons|asteroids|supernovae|"
+                            r"supernovas),? (?:and |or )(?:[\w-]+ ){0,2}stars\b|"
+                            r"\bstars (?:in|across|over|of|filling|light(?:ing)? up) the (?:[\w-]+ )?sky\b|\bunder the stars\b", re.I)
 _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|control|insurance|plains?|prevention|protection|"
                              r"risk reduction|infrastructure|bonds?|stud(?:y|ies)|maps?|projects?|channels?)\b"
                              # Nov 26, render 261: the Fort Worth Report's state-bird story ("Others hail the mockingbird") was

@@ -5676,3 +5676,32 @@ def test_render_634_chamber_of_commerce_is_business():
                     summary="The council voted 8-1 Tuesday. Mayor Mattie Parker said the budget protects core services.",
                     url="https://fortworthreport.org/2026/12/07/budget/")
     assert infer_category(council) == "politics"
+
+
+def test_render_635_the_stars_in_the_sky_are_not_the_dallas_stars():
+    """Dec 7, render 635: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" became sports once the
+    article lead was read ("distant stars, galaxies, nebulas, and the center of the Milky Way") and waited behind the sports
+    cap for a sports text card."""
+    from ftworthtv.filters import infer_category
+    lead = ("The Milky Way in 10 billion pixels. Science News Space Here are the first photos from NASA’s new Roman Space Telescope "
+            "The telescope’s first batch of images show distant stars, galaxies, nebulas, and the center of the Milky Way. NASA "
+            "released the first seven images from the Nancy Grace Roman Space Telescope that launched in August to study "
+            "exoplanets, dark matter, and dark energy. They include a 10-gigapixel image of the center of the Milky Way, a "
+            "“billion-pixel image” of the Carina Nebula Complex, and the “first-ever high-resolution, panoramic view” of the Fornax…")
+    roman = Story(id="roman", source="The Verge", source_kind="rss", title="Here are the first photos from NASA’s new Roman Space "
+                  "Telescope", summary=lead, url="https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos")
+    roman.extra["scope"] = "national"
+    assert infer_category(roman) != "sports"
+    for title, summary in (
+            ("Geminid meteor shower peaks tonight: where to see shooting stars around Fort Worth", "Look northeast after 10 p.m."),
+            ("Webb telescope spots the most distant stars ever seen", "Astronomers counted billions of stars in the image."),
+            ("Movies under the stars return to Sundance Square", "The free screenings start Friday at 7 p.m."),
+            ("Fort Worth Museum of Science and History opens a new planetarium show",
+             "Visitors can watch the stars across the night sky and planets, moons and stars of the solar system.")):
+        story = Story(id=title[:8], source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url="https://example.test/a")
+        assert infer_category(story) != "sports", title
+    for title, summary in (
+            ("Stars beat Blues 4-2 behind Robertson's two goals", "Jason Robertson scored twice as Dallas won its third straight."),
+            ("Dallas Stars sign Wyatt Johnston to an eight-year extension", "The Stars locked up their young center through 2034.")):
+        story = Story(id=title[:8], source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url="https://example.test/b")
+        assert infer_category(story) == "sports", title
