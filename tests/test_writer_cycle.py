@@ -1413,6 +1413,30 @@ def test_a_video_posts_watch_line_has_no_channel_tag(settings):
     assert copy.caption.startswith("WATCH: First look inside Fort Worth's Sandman Signature Hotel ahead of reopening after explosion\n")
 
 
+def test_render_655_an_emoji_between_two_words_leaves_a_separator(settings):
+    """Dec 8, render 655: FOX 4's YouTube Short "The TCU School of Business has a new resident🤖A robot named Benji." was drafted
+    for 11:27 as "WATCH: The TCU School of Business has a new residentA robot named Benji." once the emoji was stripped."""
+    from datetime import datetime, timezone
+    from ftworthtv.writer import write_copy
+    st = Story(id="a1160e2cb66f5e79", source="FOX 4 Dallas-Fort Worth", source_kind="video",
+               url="https://www.youtube.com/watch?v=ZNWFOiNNNr4", published=datetime.now(timezone.utc),
+               title="The TCU School of Business has a new resident🤖A robot named Benji.", summary="")
+    st.category = "other"
+    copy, _ = write_copy(st, settings, datetime.now(timezone.utc), force_template=True)
+    assert copy.caption.startswith("WATCH: The TCU School of Business has a new resident: A robot named Benji.\n")
+
+
+def test_strip_emoji_keeps_words_apart_and_drops_the_rest():
+    from ftworthtv.writer import strip_emoji
+    assert strip_emoji("has a new resident🤖A robot named Benji.") == "has a new resident: A robot named Benji."
+    assert strip_emoji("Go🐸frogs") == "Go frogs"
+    assert strip_emoji("Dec 8🎄Holiday market opens") == "Dec 8: Holiday market opens"
+    assert strip_emoji("🚨 Crash on I-30 🚧") == " Crash on I-30 "            # spaces already there: finalize collapses them
+    assert strip_emoji("Fort Worth 🤠") == "Fort Worth "
+    assert strip_emoji("Game day!🏈The Frogs host Baylor") == "Game day! The Frogs host Baylor"
+    assert strip_emoji("a new resident🤖.") == "a new resident."
+
+
 def test_a_lead_that_adds_more_than_it_shares_is_not_a_restatement():
     from ftworthtv.writer import _similar
     t = "First look inside Fort Worth's Sandman Signature Hotel ahead of reopening after explosion"

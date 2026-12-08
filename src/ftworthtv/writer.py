@@ -27,6 +27,9 @@ TOPIC_HASHTAGS = {
     "near southside": ["#NearSouthside"], "magnolia": ["#MagnoliaAve"], "west 7th": ["#West7th"], "cultural district": ["#CulturalDistrict"],
 }
 EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F]")
+_EMOJI_RUN = r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+"
+_EMOJI_BEFORE_CAPITAL_RE = re.compile(r"(?<=[^\W_])" + _EMOJI_RUN + r"(?=[A-Z])")
+_EMOJI_BETWEEN_WORDS_RE = re.compile(r"(?<=[\w.!?,;:)\"'’”])" + _EMOJI_RUN + r"(?=[\w(\"'‘“])")
 URL_RE = re.compile(r"https?://\S+")
 HASHTAG_RE = re.compile(r"(?<!\w)#(?!\d{1,2}\b)\w+")   # "#11 Texas Tech" is a ranking, not a hashtag (Nov 25)
 
@@ -1713,6 +1716,16 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
 
 
 # --------------------------------------------------------------------------- finalize
+def strip_emoji(text: str) -> str:
+    """Dec 8, render 655: FOX 4's YouTube title "The TCU School of Business has a new resident🤖A robot named Benji." lost its
+    emoji and the caption read "has a new residentA robot named Benji." An emoji set between two words is their separator:
+    after a word and before a capital it opens the next phrase (": "); between any other two words, or after a sentence's
+    end ("Game day!🏈The Frogs"), it is a space."""
+    text = _EMOJI_BEFORE_CAPITAL_RE.sub(": ", text or "")
+    text = _EMOJI_BETWEEN_WORDS_RE.sub(" ", text)
+    return EMOJI_RE.sub("", text)
+
+
 def name_the_womens_team(caption: str, headline: str, source: str, url: str) -> str:
     """Nov 28, render 346: TCU women's basketball's "No. 15 TCU led by as many as 21 points ... 89-74 victory over Mississippi
     State" never said which TCU team played; the men's team was playing the same week. When a team's own feed is a women's
@@ -1737,7 +1750,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     if len(caption) > 900:
         caption = truncate(caption, 900)
     if not cap_cfg.get("emoji", True):
-        caption = EMOJI_RE.sub("", caption)
+        caption = strip_emoji(caption)
         caption = re.sub(r"[ \t]+\n", "\n", caption)
         caption = re.sub(r"\n[ \t]+", "\n", caption)          # "📍 Keller" -> "Keller", not " Keller"
         caption = re.sub(r"[ \t]{2,}", " ", caption).strip()
