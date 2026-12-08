@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T14:37:22.695557+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-081222/02-uta-launches-innovative-ai-driven-architecture-r/post.jpg",
+    "credit": "Photo: UT Arlington - Herschel Heath / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/07/uta-launches-innovative-ai-driven-architecture-research-lab/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-081222/02-uta-launches-innovative-ai-driven-architecture-r/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "UTA launches innovative AI-driven architecture research lab",
+    "caption": "With the architecture school’s new interactive research studio, students learn to evaluate and fine-tune their design projects. When Shermeen Yousif came to the University of Texas at Arlington as an associate professor of architecture last fall, she had a vision.\n\nShe wanted an immersive environment with an AI-driven research process, including a huge screen to visualize and animate student designs.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/07/uta-launches-innovative-ai-driven-architecture-research-lab/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "98684a6c290f7c38",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "UTA launches innovative AI-driven architecture research lab",
+    "summary": "With the architecture school’s new interactive research studio, students learn to evaluate and fine-tune their design projects. When Shermeen Yousif came to the University of Texas at Arlington as an associate professor of architecture last fall, she had a vision. She wanted an immersive environment with an AI-driven research process, including a huge screen to visualize and animate student designs. Last month, UTA held the grand opening of its Performative AI Lab — an AI research studio where architecture students can use AI-driven workflows to help evaluate and fine-tune their building designs. “Shermeen has been with us for just a year and a half, and already there’s been an incredible and steep growth curve in how students are engaged with AI,” said David Franco Santa Cruz, director of the school of architecture at UT Arlington. “You could see how she already has a big influence in…",
+    "url": "https://fortworthreport.org/2026/12/07/uta-launches-innovative-ai-driven-architecture-research-lab/",
+    "published": "2026-12-07T23:36:54+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/CAPPA-AI-Lab-10082026_004-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "#ARLead",
+        "#ArlingtonReport",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "Credit: UT Arlington - Herschel Heath",
+      "page_credit": "UT Arlington - Herschel Heath"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.1801
+  }
+}
