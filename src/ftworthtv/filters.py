@@ -1050,6 +1050,21 @@ def in_game_update(title: str, summary: str = "") -> bool:
     return bool(_IN_GAME_LEAD_RE.search(lead))
 
 
+_REMARKS_GIVEN_RE = re.compile(r"\b(?:delivers|gives|makes|offers) (?:[\w-]+ ){0,2}remarks\b|\bspeaks (?:on|about|at|to)\b", re.I)
+_REMARKS_AHEAD_RE = re.compile(r"\b(?:will|(?:is|are) (?:set|scheduled|expected|slated) to) (?:deliver|give|make|offer) "
+                               r"(?:[\w-]+ ){0,2}remarks\b|\b(?:will|(?:is|are) (?:set|scheduled|expected|slated) to) speak\b", re.I)
+
+
+def remarks_not_yet_given(title: str, summary: str = "") -> bool:
+    """Dec 8, render 656: KXAN's "Abbott delivers remarks on border response amid wait for federal reimbursement" opened
+    "Greg Abbott, in one of his last public appearances as governor of Texas, will deliver remarks at an Operation Lone Star
+    (OLS) task force meeting east of San Antonio": filed ahead of the speech, its caption could only say that he was going to
+    talk, and nothing of what he said or of the reimbursement. A headline that has the remarks given over a lead that says
+    they will be is the schedule, not the news; the outlet's update, with what was said, can still come through."""
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0]
+    return bool(_REMARKS_GIVEN_RE.search(title or "") and _REMARKS_AHEAD_RE.search(lead))
+
+
 def archive_replay(title: str) -> bool:
     """'Watch the breaking news, coverage of President JFK's assassination in Dallas as it happened in 1963': a station's
     archive broadcast to watch on its site is history, not today's news, and has nothing to post but a link (Nov 22, KVUE)."""
@@ -4008,6 +4023,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and in_game_update(story.title, story.summary or ""):
             dropped.append((story, "an in-game score update: the final is the post"))
+            continue
+        if story.source_kind == "rss" and remarks_not_yet_given(story.title, story.summary or ""):
+            dropped.append((story, "a speech filed before it was given: the news is what is said"))
             continue
         if story.source_kind == "rss" and archive_replay(story.title):
             dropped.append((story, "an archive broadcast to watch on the station's site, not news"))

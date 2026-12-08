@@ -1426,6 +1426,16 @@ def test_render_655_an_emoji_between_two_words_leaves_a_separator(settings):
     assert copy.caption.startswith("WATCH: The TCU School of Business has a new resident: A robot named Benji.\n")
 
 
+def test_render_656_a_wire_tag_after_the_dateline_goes_with_it():
+    """Dec 8, render 656: KXAN's Abbott story was drafted with "HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his
+    last public appearances ..." as its caption: the dateline pattern knew only the (AP) and (Reuters) tags."""
+    lead = ("HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances as governor of Texas, will "
+            "deliver remarks at an Operation Lone Star (OLS) task force meeting east of San Antonio.")
+    assert _sentences(lead)[0].startswith("Greg Abbott, in one of his last public appearances")
+    assert _sentences("AUSTIN (Nexstar) — The Texas Senate adjourned Tuesday without a vote on the property tax bill.")[0] \
+        .startswith("The Texas Senate adjourned")
+
+
 def test_strip_emoji_keeps_words_apart_and_drops_the_rest():
     from ftworthtv.writer import strip_emoji
     assert strip_emoji("has a new resident🤖A robot named Benji.") == "has a new resident: A robot named Benji."

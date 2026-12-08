@@ -1743,3 +1743,30 @@ def test_render_654_a_team_getting_destroyed_in_the_first_half_is_the_game_still
                   published=now - timedelta(hours=2), category_hint="sports", extra={"scope": "local"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an in-game score update: the final is the post"
+
+
+def test_render_656_a_speech_filed_before_it_was_given_waits_for_what_was_said(settings, now):
+    """Dec 8, render 656: KXAN's "Abbott delivers remarks on border response amid wait for federal reimbursement" was drafted
+    for 11:56 with a caption that said only that he "will deliver remarks at an Operation Lone Star (OLS) task force meeting
+    east of San Antonio", nothing of what he said or of the reimbursement."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    lead = ("HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances as governor of Texas, will "
+            "deliver remarks at an Operation Lone Star (OLS) task force meeting east of San Antonio. Abbott launched OLS in "
+            "March 2021 in response to a surge of migrants crossing the southern border during the Biden Administration.")
+    story = Story(id="9758f9608c6f1bea", source="KXAN Austin", source_kind="rss",
+                  title="Abbott delivers remarks on border response amid wait for federal reimbursement", summary=lead,
+                  url="https://www.kxan.com/news/texas/abbott-delivers-remarks-on-border-response-amid-wait-for-federal-reimbursement/",
+                  published=now - timedelta(minutes=20), category_hint="politics", extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a speech filed before it was given: the news is what is said"
+    # the outlet's update, with what was said, comes through
+    said = Story(id="9758f9608c6f1bea", source="KXAN Austin", source_kind="rss", title=story.title, url=story.url,
+                 summary=("HALLETTSVILLE, Texas (Nexstar) -- Gov. Greg Abbott said Tuesday that Texas is still waiting on $11 "
+                          "billion in federal reimbursement for Operation Lone Star."),
+                 published=now - timedelta(minutes=20), category_hint="politics", extra={"scope": "texas"})
+    _, dropped = filter_stories([said], settings, State(settings.state_path), now)
+    assert not any(reason == "a speech filed before it was given: the news is what is said" for _, reason in dropped)
