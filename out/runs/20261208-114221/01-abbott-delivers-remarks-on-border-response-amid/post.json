@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-114221/01-abbott-delivers-remarks-on-border-response-amid/post.jpg",
+    "credit": "Photo: NASA Johnson Space Center / NASA-JSC/ROBERT MARKOWITZ via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Greg_Abbott_at_NASA_2024_(3x4_cropped).jpg",
+    "photo_id": "commons-193999286",
+    "subject": "entity:greg abbott"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-114221/01-abbott-delivers-remarks-on-border-response-amid/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Abbott delivers remarks on border response amid wait for federal reimbursement",
+    "caption": "HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances as governor of Texas, will deliver remarks at an Operation Lone Star (OLS) task force meeting east of San Antonio. Abbott launched OLS in March 2021 in response to a surge of migrants crossing the southern border during the Biden Administration.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/abbott-delivers-remarks-on-border-response-amid-wait-for-federal-reimbursement/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9758f9608c6f1bea",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Abbott delivers remarks on border response amid wait for federal reimbursement",
+    "summary": "HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances as governor of Texas, will deliver remarks at an Operation Lone Star (OLS) task force meeting east of San Antonio. Abbott launched OLS in March 2021 in response to a surge of migrants crossing the southern border during the Biden Administration. Over …",
+    "url": "https://www.kxan.com/news/texas/abbott-delivers-remarks-on-border-response-amid-wait-for-federal-reimbursement/",
+    "published": "2026-12-08T17:33:21+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2025/11/GettyImages-2196073120-1.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "News",
+        "Texas Politics",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5676
+  }
+}
