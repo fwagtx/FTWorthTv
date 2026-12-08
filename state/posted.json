@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 10
+    "2026-12-08": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -212,10 +212,10 @@
       "weather": 1
     },
     "2026-12-08": {
-      "community": 2,
+      "community": 3,
       "crime": 2,
       "other": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 2,
       "weather": 1
     }
@@ -325,7 +325,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 8,
+      "rss": 10,
       "video": 2
     }
   },
@@ -430,8 +430,8 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 8,
-      "texas": 1
+      "local": 9,
+      "texas": 2
     }
   },
   "deferred": {
@@ -525,6 +525,11 @@
       "reason": "daily cap for sports reached",
       "title": "Seahawks dominate Cowboys 36-10"
     },
+    "6b6c8f41f0ea4f6d": {
+      "at": "2026-12-08T18:51:08.571282+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Two police officers sue Dallas for sex discrimination after the women were cut from \"high risk\" roles"
+    },
     "6cb2718e14c31a1d": {
       "at": "2026-12-07T23:15:35.231675+00:00",
       "reason": "daily cap for community reached",
@@ -615,6 +620,11 @@
       "reason": "daily cap for sports reached",
       "title": "St. Louis City beats Dallas 2-0 to advance to first Western Conference final"
     },
+    "cce1ac1c12025c81": {
+      "at": "2026-12-08T18:51:08.571265+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington murder suspect arrested after fatally shooting ex's new boyfriend"
+    },
     "culture-stockyards-christmas-2026-0": {
       "at": "2026-12-07T15:15:05.123858+00:00",
       "reason": "daily cap for culture reached",
@@ -629,6 +639,11 @@
       "at": "2026-12-07T03:42:59.470864+00:00",
       "reason": "daily cap for sports reached",
       "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
+    },
+    "d75522d47cd098b5": {
+      "at": "2026-12-08T18:51:08.571279+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "3 Dallas men indicted on federal drug trafficking charges after police find drugs, and AR-style rifle"
     },
     "da8bbbce645d8750": {
       "at": "2026-12-08T03:47:44.951891+00:00",
@@ -692,7 +707,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T12:25:00-06:00",
+  "last_post_at": "2026-12-08T13:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -954,6 +969,19 @@
       "source": "WFAA",
       "title": "Semi carrying produce catches fire overnight in Fort Worth, police say",
       "url": "https://www.youtube.com/watch?v=0gMCfPoPB3g"
+    },
+    "152bead8e85213b0": {
+      "at": "2026-12-08T13:21:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459767242",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2468210720576455114",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Arlington Ranked #1 in 2026 National Night Out Awards",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Ranked-1-in-2026-National-Night-Out-Awards"
     },
     "15be76b7ed9e72bc": {
       "at": "2026-11-25T13:55:00-06:00",
@@ -4114,6 +4142,19 @@
       "title": "Texas Christian University hires new head football coach",
       "url": "https://fortworthreport.org/2026/12/01/texas-christian-university-hires-new-head-football-coach/"
     },
+    "cc6e509e801aa5c0": {
+      "at": "2026-12-08T12:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459761097",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4053273117296868319",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
+      "url": "https://www.cbsnews.com/texas/news/texas-lawmakers-propose-banning-or-restricting-flock-cameras/"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -6896,8 +6937,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 345,
+  "total_posts": 347,
   "tried": {
+    "005c6402f349dba9": {
+      "at": "2026-12-08T18:51:08.572201+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
+    },
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6933,6 +6979,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
     },
+    "52eb6240de6436f0": {
+      "at": "2026-12-08T18:51:08.570187+00:00",
+      "reason": "retry: photo from another country: Commons' 'Waymo muc 20261030 152229.jpg' (H-stt, CC BY-SA 4.0) is 'Waymo test and surveying car in Munich",
+      "title": "Waymo expands service area in Dallas"
+    },
     "5bebd15b945ec9e0": {
       "at": "2026-12-08T00:17:42.528386+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6967,11 +7018,6 @@
       "at": "2026-12-08T18:16:00.212325+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
-    },
-    "85488b59b078410a": {
-      "at": "2026-12-07T18:47:09.738203+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
     },
     "967055dc2e6e1bab": {
       "at": "2026-12-08T16:16:19.726307+00:00",
@@ -7013,30 +7059,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
-    "e1318615883a228f": {
-      "at": "2026-12-07T18:47:09.738212+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
-    },
-    "e32b0559410457ff": {
-      "at": "2026-12-07T18:25:05.821430+00:00",
-      "reason": "retry: a portrait of Judge James L. Noel, a different man, stood in for the James L. West Center; the name is no longer cut at its middle in",
-      "title": "James L. West Center for Dementia Care Announces Preliminary Plans for Future Campus in West Fort Worth"
-    },
-    "ea5a5fc2e035d6a3": {
-      "at": "2026-12-07T18:47:09.738186+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
-    },
     "eaa9af2a38d2e75b": {
       "at": "2026-12-08T17:47:20.726307+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Saginaw Boulevard reopened after early morning train derailment"
-    },
-    "f15d333ecbec0676": {
-      "at": "2026-12-07T18:25:05.823186+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
     },
     "f52751f2bf7e07b1": {
       "at": "2026-12-08T16:45:03.225108+00:00",
@@ -7148,7 +7174,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "commons-200065247",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "lib-2026-05-26-texas-state-capitol-06-jpg"
+    "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "lib-2026-05-26-texas-state-capitol-11-jpg"
   ],
   "version": 1
 }
