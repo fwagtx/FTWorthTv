@@ -177,6 +177,10 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
     clash = status_clash(story.title or "", caption)
     if clash:
         problems.append(clash)
+    if "weather" in (story.category or "", story.category_hint or ""):
+        sky = sky_clash(copy.headline or story.title or "", caption)
+        if sky:
+            problems.append(sky)
     return problems
 
 
@@ -220,6 +224,33 @@ def status_clash(headline: str, caption: str) -> str:
         return "caption says canceled where the headline says postponed"
     if _CANCELED_RE.search(headline) and _POSTPONED_RE.search(caption) and not _POSTPONED_RE.search(headline):
         return "caption says postponed where the headline says canceled"
+    return ""
+
+
+# Dec 8, render 664: CBS News Texas's "Expect more clouds than sunshine across North Texas before temperatures return to 60s
+# midweek" came over its updated forecast, "Expect mostly sunny skies for the rest of the day and calm winds this evening.": the
+# card said clouds and the caption said sun. An outlet's daily forecast page keeps its morning headline over a rewritten body.
+_CLOUDY_RE = re.compile(r"\bmore clouds than sun(?:shine)?\b|\bmostly cloudy\b|\bcloudy (?:skies|day|afternoon|today)\b|\bovercast\b|"
+                        r"\bgr[ae]y skies\b|\bclouds (?:hang|stick|linger)\w*\b", re.I)
+_SUNNY_RE = re.compile(r"\bmore sun(?:shine)? than clouds\b|\bmostly sunny\b|\bsunny skies\b|\bplenty of sun(?:shine)?\b|\bclear skies\b|"
+                       r"\babundant sunshine\b|\bsunshine (?:returns|is back)\b", re.I)
+# a sky that changes, or another day's sky, is no contradiction
+_SKY_TURN_RE = re.compile(r"\b(?:give way|giving way|gives way|clearing|clear out|decreasing clouds|increasing clouds|then|turning|"
+                          r"becoming|by (?:the )?(?:afternoon|evening)|later)\b", re.I)
+_LATER_RE = re.compile(r"\b(?:tomorrow|tonight|overnight|weekend|midweek|later this week|next week|monday|tuesday|wednesday|thursday|"
+                       r"friday|saturday|sunday)\b", re.I)
+
+
+def sky_clash(headline: str, caption: str) -> str:
+    """A weather card that says clouds over a caption that says sun for the same day, or the other way round."""
+    clause = re.split(r"\s+(?:before|ahead of|as|but|while|until|with)\s+|[,;:–—]", headline or "")[0]
+    first = re.split(r"(?<=[.!?])\s+", (caption or "").strip())[0]
+    if any(r.search(t) for r in (_SKY_TURN_RE, _LATER_RE) for t in (clause, first)):
+        return ""
+    if _CLOUDY_RE.search(clause) and not _SUNNY_RE.search(clause) and _SUNNY_RE.search(first) and not _CLOUDY_RE.search(first):
+        return "the card says clouds where the caption says sun"
+    if _SUNNY_RE.search(clause) and not _CLOUDY_RE.search(clause) and _CLOUDY_RE.search(first) and not _SUNNY_RE.search(first):
+        return "the card says sun where the caption says clouds"
     return ""
 
 

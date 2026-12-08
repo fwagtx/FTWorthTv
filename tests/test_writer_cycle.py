@@ -6260,3 +6260,41 @@ def test_render_662_a_mural_of_a_subject_is_a_painted_wall_not_the_subject(setti
     assert not street_art_photo(mural, "Tárnok unveils a Star Wars mural on its railway noise barrier")
     assert street_art_photo(ride.__class__(**{**ride.__dict__, "places": "Graffiti in Fort Worth"}), "Fort Worth skyline at night")
     assert not street_art_photo(ride, story)
+
+
+_CBS_FORECAST = ("The weather is right where it should be for this time of year! It's another cool and beautiful day across North "
+                 "Texas! Expect mostly sunny skies for the rest of the day and calm winds this evening. Tuesday was cooler than "
+                 "average; typically, the high is around 60 degrees this time of year. Wednesday morning will be cool once again, "
+                 "with lows in the upper 30s and low 40s. Temperatures will climb in the afternoon into the low 60s.")
+
+
+def test_render_664_a_forecast_card_that_says_clouds_over_a_caption_that_says_sun_is_held(settings):
+    """Dec 8, render 664: CBS News Texas's "Expect more clouds than sunshine across North Texas before temperatures return to 60s
+    midweek" was drafted for 3:55 pm as a weather card over its updated forecast, "Expect mostly sunny skies for the rest of the
+    day and calm winds this evening.": the card said clouds and the caption said sun."""
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.writer import write_copy
+    st = Story(id="bb5d85c3f6fee1fd", source="CBS News Texas", source_kind="rss",
+               url="https://www.cbsnews.com/texas/news/dallas-tx-weather-forecast-today-dec-8-fort-worth-clima-7-day/",
+               published=datetime.now(timezone.utc),
+               title="Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek",
+               summary=_CBS_FORECAST)
+    st.category = "weather"
+    copy, writer = write_copy(st, settings, datetime.now(timezone.utc), force_template=True)
+    assert copy.caption.startswith("Expect mostly sunny skies for the rest of the day")
+    assert "the card says clouds where the caption says sun" in caption_problems(copy, st, writer=writer)
+    # the same words in a story that is not a forecast are not read as one
+    st.category = "community"
+    assert "the card says clouds where the caption says sun" not in caption_problems(copy, st, writer=writer)
+
+
+def test_sky_clash_reads_one_day_and_lets_the_sky_change():
+    from ftworthtv.checks import sky_clash
+    assert sky_clash("Mostly sunny and mild across North Texas", "Expect mostly cloudy skies today with a few sprinkles.") == (
+        "the card says sun where the caption says clouds")
+    # a sky that turns, or another day's sky, is no contradiction
+    assert not sky_clash("Clouds give way to sunshine across North Texas", "Expect mostly sunny skies this afternoon.")
+    assert not sky_clash("Mostly cloudy today", "Clear skies tonight with lows in the 30s.")
+    assert not sky_clash("Mostly cloudy Wednesday, warmer by Saturday", "Expect mostly sunny skies for the rest of the day.")
+    assert not sky_clash("Overcast and cool across North Texas", "Expect overcast skies and a light breeze.")
+    assert not sky_clash("Freeze warning issued for North Texas", "Expect clear skies and lows near 28 degrees.")
