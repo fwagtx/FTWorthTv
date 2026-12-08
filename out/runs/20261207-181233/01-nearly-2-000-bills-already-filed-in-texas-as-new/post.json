@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-181233/01-nearly-2-000-bills-already-filed-in-texas-as-new/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_09.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-181233/01-nearly-2-000-bills-already-filed-in-texas-as-new/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Nearly 2,000 bills already filed in Texas as new leaders prepare to take power in Austin",
+    "caption": "From expanding Medicaid to increasing public school funding, Texas lawmakers will have just 140 days to navigate a legislative process filled with hurdles. Nearly 2,000 bills have already been filed ahead of the 2027 Texas legislative session, but if history is any indication, most proposals will never become law.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/politics/lone-star-politics/nearly-2000-bills-already-filed-in-texas-as-new-leaders-prepare-to-take-power-in-austin/4115377/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9e3750b916f0fd56",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Nearly 2,000 bills already filed in Texas as new leaders prepare to take power in Austin",
+    "summary": "From expanding Medicaid to increasing public school funding, Texas lawmakers will have just 140 days to navigate a legislative process filled with hurdles. Nearly 2,000 bills have already been filed ahead of the 2027 Texas legislative session, but if history is any indication, most proposals will never become law. With Gov.-elect Gina Hinojosa, Lt. Gov.-elect Vikki Goodwin and likely Texas House Speaker Senfronia Thompson poised to usher in a new era of leadership in Austin, lawmakers will have just 140 days during the regular session to turn their legislative priorities into reality. “There are 30, if not 40, if 50 steps along the way in which any of those proposals can fail,” said Scott Braddock, editor of Quorum Report. “And at the same time, there's only one path to success.” Proposals range from expanding Medicaid and increasing public school funding to House Bill 1090, which…",
+    "url": "https://www.nbcdfw.com/news/politics/lone-star-politics/nearly-2000-bills-already-filed-in-texas-as-new-leaders-prepare-to-take-power-in-austin/4115377/",
+    "published": "2026-12-07T23:02:06+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-55.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7732
+  }
+}
