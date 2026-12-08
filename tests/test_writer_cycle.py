@@ -6030,3 +6030,26 @@ def test_render_646_an_attribution_with_no_one_named_and_nothing_said_is_not_a_s
                      "According to the district, the head of security resigned.",
                      "Members of 8block, a criminal street gang, were indicted."):
         assert not _bare_attribution(sentence), sentence
+
+
+def test_render_647_one_derailment_in_one_city_is_one_story():
+    """Dec 8, render 647: two WFAA videos of one Saginaw derailment two hours apart share the city and the derailment and
+    nothing else. A rare incident (a derailment, a sinkhole, a gas explosion, a chemical leak, a collapse) in one city is
+    told once in 48 hours unless the newer headline reports something new."""
+    from ftworthtv.filters import same_rare_incident
+    posted = "Train derails in Saginaw overnight"
+    assert same_rare_incident("Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars…",
+                              "", posted)
+    assert same_rare_incident("Crews clean up after Saginaw train derailment", "", posted)
+    assert same_rare_incident("Sinkhole swallows part of Arlington street", "", "Large sinkhole opens on Arlington road")
+    assert same_rare_incident("Gas explosion rocks Fort Worth neighborhood", "", "Fort Worth homes evacuated after gas explosion")
+    # another city, another kind of incident, a new fact or a second incident is another story
+    for title in ("Train derails in Haltom City overnight",
+                  "Two hurt in Saginaw train derailment",
+                  "Business 287 reopens in Saginaw after train derailment",
+                  "Cause of Saginaw train derailment released",
+                  "Another train derails in Saginaw",
+                  "Saginaw police investigate string of car break-ins",
+                  "Saginaw approves new rail quiet zone"):
+        assert not same_rare_incident(title, "", posted), title
+    assert not same_rare_incident("Cowboys collapse in fourth quarter in Seattle", "", "Parking garage collapses in Fort Worth")

@@ -2870,6 +2870,34 @@ def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> boo
     return not _NEWER_FACT_RE.search(title or "")
 
 
+# Dec 8, render 647: WFAA's YouTube "Several train cars derailed in Saginaw along Business 287. Crews are working to upright the
+# cars…" was drafted for 8:57 am, two hours after the station's "Train derails in Saginaw overnight" went out at 6:52: the
+# headlines share a city and a derailment and nothing else. A derailment, a sinkhole, a gas explosion, a chemical leak or a
+# building collapse is rare enough that two in one city inside the 48-hour window are one, unless the newer headline reports
+# something the first did not (a death, an injury, a cause, an arrest, a reopening, the all-clear) or another one
+_RARE_INCIDENT_KINDS = (("derailment", re.compile(r"\bderail(?:s|ed|ing|ments?)?\b", re.I)),
+                        ("sinkhole", re.compile(r"\bsinkholes?\b", re.I)),
+                        ("gas explosion", re.compile(r"\bgas (?:leaks?|explosions?|line (?:break|rupture)s?)\b", re.I)),
+                        ("chemical leak", re.compile(r"\b(?:chemical (?:leaks?|spills?|releases?)|hazmat (?:situations?|incidents?|spills?))\b",
+                                                     re.I)),
+                        ("collapse", re.compile(r"\b(?:building|roof|structure|parking garage|bridge|crane|balcony)\s+collaps(?:e|es|ed|ing)\b|"
+                                                r"\bcollaps(?:e|es|ed|ing)\s+(?:of\s+)?(?:an?\s+|the\s+)?(?:building|roof|structure|"
+                                                r"parking garage|bridge|crane|balcony)\b", re.I)))
+
+
+def same_rare_incident(title: str, summary: str, posted_title: str) -> bool:
+    """One rare incident (a derailment, a sinkhole, a gas explosion, a chemical leak, a collapse) in one city, told again with
+    nothing newer in the headline."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _RARE_INCIDENT_KINDS):
+        return False
+    new_facts = ({w.lower() for w in _FOLLOW_UP_RE.findall(title or "")}
+                 - {w.lower() for w in _FOLLOW_UP_RE.findall(posted_title or "")})
+    return not new_facts and not _NEWER_FACT_RE.search(title or "")
+
+
 # Dec 6, render 579: WFAA's "Teens charged in Arlington parking lot robbery, police say" (lead: "... shots were reportedly fired
 # at about 9:30 p.m. Friday") was drafted an hour after NBC 5's "2 teens arrested, victims injured after Arlington attempted
 # robbery and shooting" went out: nobody died, so the deadly-incident match never looked, and the headlines share three words.

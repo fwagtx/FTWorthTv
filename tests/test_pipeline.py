@@ -658,3 +658,25 @@ def test_render_636_a_third_write_up_of_one_street_racing_death_is_the_same_news
     report = run(settings, now=now, stories=[nbc], publisher_name="dryrun")
     assert not report.drafts
     assert any(why.startswith("same news already posted: Pedestrian killed in street racing") for _, why in report.skipped), report.skipped
+
+
+def test_render_647_a_second_video_of_one_derailment_is_the_same_news(settings, now):
+    """Dec 8, render 647: WFAA's YouTube "Several train cars derailed in Saginaw along Business 287. Crews are working to upright
+    the cars…" was drafted for 8:57 am, two hours after the station's "Train derails in Saginaw overnight" went out."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa-1"] = {"at": (now - timedelta(hours=2, minutes=5)).isoformat(), "category": "other", "scope": "local",
+                                      "title": "Train derails in Saginaw overnight"}
+    state.save()
+    settings.max_posts = 1
+    video = Story(id="wfaa-2", source="WFAA", source_kind="video",
+                  title="Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars…",
+                  summary="Several train cars derailed in Saginaw along Business 287. Crews are working to upright the cars and set "
+                          "them back on the track.",
+                  url="https://www.youtube.com/watch?v=XRoHeAm_DUY", published=now - timedelta(hours=1), always_relevant=True)
+    report = run(settings, now=now, stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Train derails in Saginaw") for _, why in report.skipped), report.skipped
