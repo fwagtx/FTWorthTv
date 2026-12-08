@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T19:37:39.337687+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-131239/02-trotter-s-trends-unpacking-the-eight-remaining-u/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-131239/02-trotter-s-trends-unpacking-the-eight-remaining-u/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and High Point",
+    "caption": "Digging into the secret sauces behind the eight undefeated teams left in college basketball, plus a look into the crystal ball of how long the streaks will last. Getting through November is no easy task, especially as numerous high-major coaches have thrown caution to the wind and adopted the \"anybody, anywhere\" mantra after the NCAA Tournament field expanded to 76 teams.\n\nIt would have been nine, but Buffalo beat the Redhawks of Miami University 75-72 on Saturday. Travis Steele's boys earned national buzz last year on their way to a perfect 31-0 regular-season record.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-basketball/news/remaining-undefeated-teams-houston-texas-lsu-vanderbilt-indiana-high-point/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "406cd93266706fa1",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and High Point",
+    "summary": "Digging into the secret sauces behind the eight undefeated teams left in college basketball, plus a look into the crystal ball of how long the streaks will last. Getting through November is no easy task, especially as numerous high-major coaches have thrown caution to the wind and adopted the \"anybody, anywhere\" mantra after the NCAA Tournament field expanded to 76 teams. Only eight unblemished teams remain. It would have been nine, but Buffalo beat the Redhawks of Miami University 75-72 on Saturday. Travis Steele's boys earned national buzz last year on their way to a perfect 31-0 regular-season record. Another perfect regular season will not be in the cards for Miami University, but some real-deal squads have a chance to make a run at supremacy. Let's dive into what makes these undefeated teams just a little different than the rest. Houston's superpower : Its relentlessness makes…",
+    "url": "https://www.cbssports.com/college-basketball/news/remaining-undefeated-teams-houston-texas-lsu-vanderbilt-indiana-high-point/",
+    "published": "2026-12-08T19:08:09+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/08/55023973-bd00-4bf6-a177-0462dad4b3bd/undefeated-splice.png",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5855
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-131239/01-north-texas-mascots-up-for-multiple-honors-in-20/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-131239/01-north-texas-mascots-up-for-multiple-honors-in-20/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote",
+    "caption": "North Texas mascots, including Biscuit the Bulldog and Buzzy the Hornet, vie for top honors in the 2026 Mascot Awards. Fans can vote online through Dec. 20.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/2026-mascot-awards-vote/287-a3ad8af9-c9e8-4b4b-8ebe-158db78b80c9\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "07eea7ad25d9bee5",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote.",
+    "summary": "North Texas mascots, including Biscuit the Bulldog and Buzzy the Hornet, vie for top honors in the 2026 Mascot Awards. Fans can vote online through Dec. 20.",
+    "url": "https://www.wfaa.com/article/sports/2026-mascot-awards-vote/287-a3ad8af9-c9e8-4b4b-8ebe-158db78b80c9",
+    "published": "2026-12-08T19:10:40+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/fbbc1ee1-a015-442d-a5a3-7822a7fb032a/20261208T184450/fbbc1ee1-a015-442d-a5a3-7822a7fb032a_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "sports",
+        "local-sports"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9414
+  }
+}
