@@ -2633,6 +2633,62 @@ def same_introduced_hire(title: str, summary: str, posted_title: str) -> bool:
     return len(_hire_orgs(title) & _hire_orgs(posted_title)) >= 2
 
 
+# Dec 8, render 653: NBC 5's "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future" was
+# drafted for 10:25 on Tuesday, Dec 8, four days after the page posted NBC 5's "Applications for Texas' school voucher program
+# open Dec. 8 for 2027 school year" (the same school-bus photo, the same uncertain future under the governor-elect): a window
+# for applications, enrollment, registration or tickets is news once, when its date is announced, and the day it opens is that
+# news again. Both headlines name the window, the same day ("Dec. 8"; "Tuesday" or "today" on Dec. 8) and the same thing. A
+# place that opens (a library, a store) is an event of its own on its day and stays
+_WINDOW_OPENS_RE = re.compile(r"\b(?:applications?|enrollment|registration|sign-?ups?|tickets?|pre-?sales?|portal|wait ?lists?)\b"
+                              r"[^.;:!?]{0,60}?\b(?:opens?|opening|begins?|starts?|launch(?:es)?|go(?:es)? on sale|on sale|"
+                              r"available|now open)\b|"
+                              r"\b(?:opens?|begins?|starts?|launch(?:es)?)\s+(?:\w+\s+){0,3}?(?:applications?|enrollment|"
+                              r"registration|sign-?ups?)\b", re.I)
+_MONTH_DAY_RE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
+_OPEN_DAY_RE = re.compile(r"\b(today|tonight|this morning|now open|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
+                          re.I)
+_WINDOW_STOP = {"application", "applications", "enrollment", "registration", "signup", "signups", "sign-up", "sign-ups", "ticket",
+                "tickets", "presale", "presales", "pre-sale", "pre-sales", "portal", "waitlist", "open", "opens", "opening", "begin",
+                "begins", "start", "starts", "launch", "launches", "available", "sale", "today", "tonight", "morning", "this",
+                "that", "with", "from", "into", "will", "after", "ahead", "before", "about", "their", "they", "your", "what",
+                "when", "where", "texas", "north", "fort", "worth", "dallas", "year", "years", "week", "weeks", "news", "says",
+                "said", "here", "how", "now"} | set(_MONTHS) | set(_WEEKDAYS)
+
+
+def _window_words(title: str) -> set[str]:
+    words = {re.sub(r"(?:'s|’s|'|’)$", "", w) for w in re.findall(r"[a-z][a-z'’-]{3,}", (title or "").lower())}
+    return {w for w in words if len(w) >= 4 and w not in _WINDOW_STOP}
+
+
+def _window_day(title: str, day):
+    """The calendar day a headline names for its window, as (month, day): 'Dec. 8', or 'Tuesday' / 'today' counted from `day`."""
+    m = _MONTH_DAY_RE.search(title or "")
+    if m:
+        return ("jan feb mar apr may jun jul aug sep oct nov dec".split().index(m.group(1).lower()[:3]) + 1, int(m.group(2)))
+    m = _OPEN_DAY_RE.search(title or "")
+    if not m or day is None:
+        return None
+    word = m.group(1).lower()
+    if word in _WEEKDAYS:
+        from datetime import timedelta
+        day = day + timedelta(days=(_WEEKDAYS.index(word) - day.weekday()) % 7)
+    return (day.month, day.day)
+
+
+def same_window_opening(title: str, posted_title: str, day) -> bool:
+    """'Texas school voucher applications open Tuesday ...' on Tuesday, Dec. 8, after 'Applications for Texas' school voucher
+    program open Dec. 8 ...' went out: one window, one day, told when it was announced and again when it opened. `day` is the
+    local date of the new story, from which its 'Tuesday' or 'today' is counted; the posted headline must name its date."""
+    if not (_WINDOW_OPENS_RE.search(title or "") and _WINDOW_OPENS_RE.search(posted_title or "")):
+        return False
+    if not _MONTH_DAY_RE.search(posted_title or ""):
+        return False
+    ours, theirs = _window_day(title, day), _window_day(posted_title, day)
+    if not ours or ours != theirs:
+        return False
+    return len(_window_words(title) & _window_words(posted_title)) >= 2
+
+
 # Nov 29, render 368: MLB.com's "Rangers adding Imanaga to rotation (source)" and ESPN's "Sources: Left-hander Imanaga, Rangers
 # agree to 3-year contract" were drafted in one run: one free-agent signing from two outlets, the headlines sharing two words
 # Dec 1, render 433: WFAA's "Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley" came after

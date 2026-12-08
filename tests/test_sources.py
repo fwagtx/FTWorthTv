@@ -1674,3 +1674,44 @@ def test_render_652_a_brokers_release_about_its_own_deal_is_an_ad(settings, now)
                   image_policy="none", extra={"scope": "local", "feed_title": "The Business Press"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "a broker's release about a deal it brokered (reads like an ad)"
+
+
+def test_render_653_an_application_window_told_when_announced_and_again_the_day_it_opens(settings):
+    """Dec 8, render 653: NBC 5's "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future"
+    was drafted for 10:25 on Tuesday, Dec 8, four days after the page posted NBC 5's "Applications for Texas' school voucher program
+    open Dec. 8 for 2027 school year" with the same school-bus photo and the same uncertain future under the governor-elect."""
+    from datetime import date, datetime, timedelta, timezone
+    from ftworthtv import pipeline
+    from ftworthtv.filters import same_window_opening
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Applications for Texas' school voucher program open Dec. 8 for 2027 school year"
+    today = "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future"
+    tuesday = date(2026, 12, 8)
+    assert same_window_opening(today, posted, tuesday)
+    assert same_window_opening(today, posted, date(2026, 12, 7))            # Monday night's story of Tuesday's opening
+    assert same_window_opening("Texas school voucher applications now open", posted, tuesday)
+    assert same_window_opening("Garth Brooks tickets go on sale today", "Tickets for Garth Brooks at Dickies Arena go on sale Dec. 11",
+                               date(2026, 12, 11))
+    # another day, another window, or a place that opens (an event of its own on its day) is other news
+    assert not same_window_opening(today, posted, date(2026, 12, 9))
+    assert not same_window_opening(today, "Applications for Texas' school voucher program open Jan. 5 for 2027 school year", tuesday)
+    assert not same_window_opening("TCU early decision applications open Tuesday", posted, tuesday)
+    assert not same_window_opening("Fort Worth's new library opens Saturday", "Fort Worth's new library opens Dec. 12", date(2026, 12, 12))
+    assert not same_window_opening(today, "Texas lawmakers to debate school voucher program's future in January", tuesday)
+    assert pipeline.WINDOW_OPENING_HOURS == 24 * 30
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 8, 10, 12, tzinfo=tz)
+    state = State(settings.state_path)
+    state.data = {"posted": {"c367b724c78830bb": {"at": datetime(2026, 12, 4, 10, 5, tzinfo=tz).isoformat(), "title": posted,
+                                                  "category": "community", "scope": "texas", "kind": "rss"}}}
+    state.save()
+    story = Story(id="f03cc7987049bbb5", source="NBC 5 DFW", source_kind="rss", title=today,
+                  url="https://www.nbcdfw.com/news/local/texas-school-voucher-applications-open-tuesday/4115516/",
+                  summary="Texas families can apply for Education Freedom Accounts starting Dec. 8, but the $1 billion voucher program’s "
+                          "future is up for debate in January.",
+                  category_hint="community", published=now - timedelta(hours=2), extra={"scope": "texas"})
+    report = pipeline.run(settings, now=now.astimezone(timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert ("f03cc7987049bbb5", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]

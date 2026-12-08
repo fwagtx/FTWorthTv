@@ -66,6 +66,7 @@ def in_quiet_hours(local: datetime, window) -> bool:
 WRITER_POOL_MIN = 12      # ranked candidates the writer may look at in one run, however few posts it needs
 RETRY_HOURS = 2           # a story the writer could not use is tried again this long after, not every run
 INTRODUCED_HIRE_HOURS = 24 * 14   # another city's new coach introduced after his hire went out: the same hire for two weeks
+WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for a date, then reported on that date (render 653)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
 
 
@@ -352,6 +353,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             from .filters import same_introduced_hire
             twin = twin or state.recent_title_like(story.title, now, hours=INTRODUCED_HIRE_HOURS,
                                                    match=lambda x, y: same_introduced_hire(x, story.summary or "", y))
+            # Dec 8, render 653: a window for applications posted when its date was announced is the same news the day it opens
+            from .filters import same_window_opening
+            open_day = (story.published or now).astimezone(settings.tz).date()
+            twin = twin or state.recent_title_like(story.title, now, hours=WINDOW_OPENING_HOURS,
+                                                   match=lambda x, y: same_window_opening(x, y, open_day))
             if not twin:
                 from .filters import same_fatal_incident
                 # one deadly incident, two outlets, hours apart (Nov 28, render 342: Arlington's fatal parking-lot shooting)
