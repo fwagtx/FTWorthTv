@@ -706,6 +706,11 @@
       "reason": "daily cap for community reached",
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
+    "ed3984ae4daa5ef0": {
+      "at": "2026-12-08T21:45:32.629531+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Two North Texas men arrested in undercover Little Elm online child solicitation stings"
+    },
     "ef03a70d0bce5ef7": {
       "at": "2026-12-08T04:48:29.674381+00:00",
       "reason": "daily cap for crime reached",
@@ -7072,7 +7077,7 @@
       "title": "Acme Brick Company Wins Four Awards in National Architecture Competition"
     },
     "72996a273cd1a3e3": {
-      "at": "2026-12-08T19:20:30.116298+00:00",
+      "at": "2026-12-08T21:45:32.630501+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
     },
@@ -7101,10 +7106,20 @@
       "reason": "retry: a speech still to come: KXAN's page is now 'LIVE: Abbott to deliver remarks ...' over the same 'will deliver remarks' lead, nothing o",
       "title": "LIVE: Abbott to deliver remarks on border response amid wait for federal reimbursement"
     },
+    "a0716aab579a2d12": {
+      "at": "2026-12-08T21:45:32.630490+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
+    },
     "a0e7976d0fd10450": {
       "at": "2026-12-08T18:16:00.212333+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth has a sleigh full of hearty holiday traditions"
+    },
+    "bb5d85c3f6fee1fd": {
+      "at": "2026-12-08T21:45:32.628361+00:00",
+      "reason": "retry: the card says clouds ('Expect more clouds than sunshine') where the caption, CBS's updated forecast, says 'mostly sunny skies for the",
+      "title": "Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek"
     },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-08T00:17:42.528392+00:00",
@@ -7132,7 +7147,7 @@
       "title": "Saginaw Boulevard reopened after early morning train derailment"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-08T19:20:30.116317+00:00",
+      "at": "2026-12-08T21:45:32.630505+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
