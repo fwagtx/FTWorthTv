@@ -705,3 +705,40 @@ def test_render_652_a_districts_conference_takes_no_school_bus():
         assert "school-bus" in topics_for(keep, "community", "local", title=keep), keep
     assert not gathering_title("Fort Worth ISD superintendent holds news conference on test scores")
     assert not gathering_title("Fort Worth Convention Center expansion gets council approval")
+
+
+def test_render_665_a_partner_stations_photo_on_the_outlets_page_is_not_its_own(monkeypatch):
+    """Dec 8, render 665: the Fort Worth Report carried KERA News' "Tarrant Democratic commissioners break quorum amid vote to
+    honor outgoing Republican leaders" (by Penelope Rivera | KERA News) with KERA's file photo of the commissioners from a
+    meeting last year, credited on the page "(Yfat Yossifor | KERA)" and on our card "Photo: Yfat Yossifor | KERA / Fort Worth
+    Report (CC BY-ND)"; skipped: the Report's CC terms cover its own photographers, and a station's photo is never ours."""
+    from ftworthtv.images import newsroom_credit, third_party_photo
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    caption = ("Commissioners Roderick Miles Jr. and Alisa Simmons, and County Judge Tim O'Hare during a meeting last year. "
+               "(Yfat Yossifor | KERA)")
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"caption": caption, "credit": "Yfat Yossifor | KERA"})
+    s = Story(id="1c6eb9ae5d070b77", source="Fort Worth Report", source_kind="rss",
+              title="Tarrant Democratic commissioners break quorum amid vote to honor outgoing Republican leaders", summary="",
+              url="https://fortworthreport.org/2026/12/08/tarrant-democratic-commissioners-break-quorum-amid-vote-to-honor-"
+                  "outgoing-republican-leaders/",
+              image_url="https://fortworthreport.org/wp-content/uploads/2026/12/hu7a3063-2048x1366-1.jpg", image_policy="source_image")
+    assert third_party_photo(s) and newsroom_credit(s) == "KERA"
+
+    def credited(credit, source="Fort Worth Report", caption=""):
+        story = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="")
+        story.extra["page_credit"], story.extra["page_caption"] = credit, caption
+        return newsroom_credit(story)
+    for theirs in ("Fort Worth Star-Telegram Collection", "Juan Figueroa | The Dallas Morning News", "NBC 5", "Jane Doe | WFAA",
+                   "Smiley N. Pool/Dallas Morning News", "Jason Garza for The Texas Tribune", "Keren Carrión | KERA News"):
+        assert credited(theirs), theirs
+    assert credited("Jane Doe | Fort Worth Report", source="The Texas Tribune")          # the Report's photo is not the Tribune's
+    assert credited("", caption="The commissioners at the dais. (Keren Carrión | KERA)")  # the caption's closing credit
+    # the newsroom's own photographers, its sister site and its Documenters stay; so do names that merely look like a station's
+    for ours in ("Maria Crane | Fort Worth Report", "Mica Magday | Arlington Report", "Patrick Banis | Fort Worth Report Documenters",
+                 "Nicole Lopez", "Michael Fox", "Kera Smith", "Christine Vo", ""):
+        assert not credited(ours), ours
+    for ours in ("Shelby Tauber for The Texas Tribune", "Bob Daemmrich for The Texas Tribune", "Eddie Gaspar/The Texas Tribune"):
+        assert not credited(ours, source="The Texas Tribune"), ours
+    # a newsroom named in what the caption says is not who took the photo
+    assert not credited("Nicole Lopez", caption="Simmons told KERA News she hopes meetings will be calmer. (Nicole Lopez | Fort Worth Report)")

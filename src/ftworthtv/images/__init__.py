@@ -157,6 +157,30 @@ def institution_credit(story: Story) -> bool:
     return bool(_INSTITUTION_CREDIT_RE.search(credit))
 
 
+# Dec 8, render 665: the Fort Worth Report carried KERA News' "Tarrant Democratic commissioners break quorum amid vote to honor
+# outgoing Republican leaders" with KERA's own file photo of the commissioners, credited "Yfat Yossifor | KERA": a partner
+# station's or another newsroom's photo on the outlet's page is that newsroom's, and the outlet's CC terms cover only its own
+# photographers (call letters are case-sensitive, so "Kera" the first name and "Fox" the surname are names)
+_NEWSROOM_CREDIT_RE = re.compile(
+    r"\b(?:KERA|KXAS|KDFW|KTVT|KTXA|WFAA|KXAN|KVUE|KUT|KRLD|NBC|NBCDFW|FOX|CBS|ABC|CNN|NPR|PBS|Fox (?:4|News|Sports)|"
+    r"Telemundo|Univision|Spectrum News|Star-Telegram|Dallas Morning News|Houston Chronicle|Express-News|American-Statesman|"
+    r"Dallas Observer|D Magazine|Texas Monthly|Fort Worth Weekly|Fort Worth Business Press|Fort Worth Magazine|Dallas Express|"
+    r"Houston Public Media|Texas Standard|Texas Tribune|Fort Worth Report|New York Times|Washington Post|USA Today|Bloomberg)\b")
+_OWN_NEWSROOMS = {"fort worth report": ("Fort Worth Report", "Arlington Report"), "the texas tribune": ("Texas Tribune",)}
+
+
+def newsroom_credit(story: Story) -> str:
+    """The page credits another newsroom or a station ("Yfat Yossifor | KERA", "Fort Worth Star-Telegram Collection"): its
+    name, else "". The credit line and the caption's closing (credit) are read, never the caption's own words."""
+    tail = re.search(r"\(([^()]{3,80})\)\s*$", (story.extra.get("page_caption") or "").strip())
+    text = " ".join([story.extra.get("page_credit") or "", tail.group(1) if tail else ""])
+    for own in _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",)):
+        if own:
+            text = re.sub(re.escape(own), " ", text, flags=re.I)
+    m = _NEWSROOM_CREDIT_RE.search(text)
+    return m.group(0) if m else ""
+
+
 def named_credit(story: Story) -> bool:
     """A newsroom's photo credit names the photographer ("Maria Crane | Fort Worth Report", "Michael Cavazos for The Texas
     Tribune"). Nov 25: a former agency head's official headshot in a Texas Tribune graphic came with no credit line at all,
@@ -181,7 +205,7 @@ def third_party_photo(story: Story) -> bool:
                 log.info("could not read the page credit for %s: %s", story.url, exc)
         story.extra["page_caption"], story.extra["page_credit"] = caption, credit
     text = f"{story.extra.get('page_caption') or ''} {story.extra.get('page_credit') or ''}"
-    return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story))
+    return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story) or newsroom_credit(story))
 
 
 def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path, exclude_photos: set[str] | None = None) -> ImageAsset | None:
