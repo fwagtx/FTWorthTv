@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T14:07:15.969732+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-074215/02-dallas-stars-bring-holiday-cheer-to-north-texas/post.jpg",
+    "credit": "Photo: BullDawg2021 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_Interior_2026.jpg",
+    "photo_id": "lib-american-airlines-center-interior-2026-jpg",
+    "subject": "topic:stars-ice"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-074215/02-dallas-stars-bring-holiday-cheer-to-north-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses",
+    "caption": "Dallas Stars players traded their hockey sticks for shopping carts Monday, helping children facing life-threatening medical conditions pick out Christmas presents during a special shopping spree in Dallas. Christmas came a little early for several North Texas families Monday, thanks to some familiar faces from the ice.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/stars-central/dallas-stars-bring-holiday-cheer-to-north-texas-children-facing-serious-illnesses/4115402/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "25e49f53e01c2739",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses",
+    "summary": "Dallas Stars players traded their hockey sticks for shopping carts Monday, helping children facing life-threatening medical conditions pick out Christmas presents during a special shopping spree in Dallas. Christmas came a little early for several North Texas families Monday, thanks to some familiar faces from the ice. Dallas Stars players, including Wyatt Johnston, Jamie Benn, Tyler Seguin and Jake Oettinger, joined the Dallas Stars Foundation and nonprofit HopeKids for a holiday shopping spree at The Toy Maven in Dallas' Preston Hollow neighborhood. The players helped children facing serious medical conditions pick out Christmas gifts, giving families a chance to set aside their daily challenges and make holiday memories together. \"Just allowing the kids to kind of get what they want and, you know, have some, you know, make some great memories,\" Johnston said. Johnston also got a…",
+    "url": "https://www.nbcdfw.com/news/sports/stars-central/dallas-stars-bring-holiday-cheer-to-north-texas-children-facing-serious-illnesses/4115402/",
+    "published": "2026-12-07T23:57:43+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-56.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.1564
+  }
+}

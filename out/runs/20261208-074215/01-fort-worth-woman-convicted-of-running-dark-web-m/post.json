@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-074215/01-fort-worth-woman-convicted-of-running-dark-web-m/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-074215/01-fort-worth-woman-convicted-of-running-dark-web-m/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison",
+    "caption": "Officials say the 50-year-old woman was trafficking meth on dark web marketplaces while on release in another federal drug trafficking case.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-woman-convicted-of-running-dark-web-methamphetamine-operation-gets-200-months-in-prison/287-d5389917-e0bf-4cc9-832a-02929beb94be\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "26f123300012465f",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison",
+    "summary": "Officials say the 50-year-old woman was trafficking meth on dark web marketplaces while on release in another federal drug trafficking case. FORT WORTH, Texas — A Fort Worth woman has been sentenced to 200 months in prison after being convicted of trafficking methamphetamine on the dark web while on release in another federal drug trafficking case, officials say. According to the United States Attorney's Office for the Northern District of Texas, 50-year-old Breccia Marie McDermed was sentenced on Dec. 3 after being convicted of conspiracy to possess with intent to distribute methamphetamine. That sentence will run concurrently with her 121-month sentence she received earlier this year in another case involving similar drug-trafficking activity over the dark web, officials said. Court records say McDermed was continuing to sell meth while awaiting sentencing in the first case…",
+    "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-woman-convicted-of-running-dark-web-methamphetamine-operation-gets-200-months-in-prison/287-d5389917-e0bf-4cc9-832a-02929beb94be",
+    "published": "2026-12-08T04:00:06+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/b524335e-b4ed-40f8-9b4b-070577bb5990/20261117T010338/b524335e-b4ed-40f8-9b4b-070577bb5990_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "tarrant-county",
+        "news",
+        "crime",
+        "local"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.326
+  }
+}
