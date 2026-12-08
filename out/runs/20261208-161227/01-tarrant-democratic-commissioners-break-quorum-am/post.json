@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-161227/01-tarrant-democratic-commissioners-break-quorum-am/post.jpg",
+    "credit": "Photo: Yfat Yossifor | KERA / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/08/tarrant-democratic-commissioners-break-quorum-amid-vote-to-honor-outgoing-republican-leaders/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-161227/01-tarrant-democratic-commissioners-break-quorum-am/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Tarrant Democratic commissioners break quorum amid vote to honor outgoing Republican leaders",
+    "caption": "Alisa Simmons and Roderick Miles Jr. exited the dais before the vote at the last commissioners court meeting under a Republican majority. Tarrant County won’t honor the exiting Republican county leaders after the two Democrats on the commissioners court broke quorum during Tuesday’s meeting.\n\nCommissioner Matt Krause, the sole Republican left on the five-member court after the midterm election, proposed resolutions to honor the Republicans who lost their bids in November.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/08/tarrant-democratic-commissioners-break-quorum-amid-vote-to-honor-outgoing-republican-leaders/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1c6eb9ae5d070b77",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Tarrant Democratic commissioners break quorum amid vote to honor outgoing Republican leaders",
+    "summary": "Alisa Simmons and Roderick Miles Jr. exited the dais before the vote at the last commissioners court meeting under a Republican majority. Tarrant County won’t honor the exiting Republican county leaders after the two Democrats on the commissioners court broke quorum during Tuesday’s meeting. Tuesday marked the last commissioners court meeting under a Republican majority and under County Judge Tim O’Hare’s leadership. Commissioner Matt Krause, the sole Republican left on the five-member court after the midterm election, proposed resolutions to honor the Republicans who lost their bids in November. That included O’Hare, Commissioner Manny Ramirez, County Clerk Mary Louise Nicholson, District Attorney Phil Sorrells and District Clerk Tom Wilder. But the resolutions were left without a vote as the two Democrats on the court, commissioners Alisa Simmons and Roderick Miles Jr. exited the…",
+    "url": "https://fortworthreport.org/2026/12/08/tarrant-democratic-commissioners-break-quorum-amid-vote-to-honor-outgoing-republican-leaders/",
+    "published": "2026-12-08T22:08:34+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/hu7a3063-2048x1366-1-300x200.jpg",
+    "image_credit": "Photo: Yfat Yossifor | KERA / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "KERA"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Commissioners Roderick Miles Jr. and Alisa Simmons, and County Judge Tim O'Hare during a meeting last year. (Yfat Yossifor | KERA)",
+      "page_credit": "Yfat Yossifor | KERA"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.4739
+  }
+}
