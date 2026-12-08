@@ -1025,6 +1025,15 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     merged: list[str] = []
     # "the Tennessee Titans , stripping" closes up; "a .723 OPS" keeps its space (Nov 29, render 370: "a.723 OPS")
     parts = [re.sub(r"\s+([,.;:!?])(?!\d)", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p))) for p in parts]
+    # Dec 7, render 640: KVUE's dek ended "... a nontolled highway. . AUSTIN, Texas — ...", and the caption carried "highway.."
+    # (an ellipsis keeps its three dots)
+    parts = [re.sub(r"(?<![.\s])\.\.(?!\.)", ".", p) for p in parts]
+    # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens
+    # with the same sentence: FOX 4's "The driver responsible for a fatal crash in Arlington ... this week. ARLINGTON, Texas -
+    # The driver responsible for a fatal crash ..." (Dec 5, render 541) is the lede, said twice
+    dek_dated = (len(parts) > 1 and bool(_DATELINE_RE.match(parts[1]))
+                 and re.sub(r"\W+", " ", parts[0]).strip().lower() == raw_first
+                 and not _similar(parts[0], _DATELINE_RE.sub("", parts[1])))
     # a dateline after the dek opens the article's own first sentence: FOX 4's "... Tarrant counties. DALLAS - North Texas
     # faces a gloomy, chilly Tuesday ..." (Nov 24)
     parts = [_DATELINE_RE.sub("", p) for p in parts]
@@ -1151,6 +1160,15 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     elif (title and len(out) >= 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
             and not (_content_stems(out[0]) & _content_stems(title)) and (_content_stems(out[1]) & _content_stems(title))
             and any(_restates_clause(out[0], s) for s in whole[1:] if re.sub(r"\W+", " ", s).strip().lower() != raw_first)):
+        out.pop(0)
+    # Dec 7, render 640: KVUE's "The bill would also tighten rules to restrict toll projects on all or part of a nontolled
+    # highway. AUSTIN, Texas — A new bill filed ahead of the upcoming Texas legislative session would ban ..." put the web
+    # producer's dek ahead of the article's dateline. The dek borrowed the article's own words ("Under the proposal, all or
+    # part of a nontolled highway could not be converted ...", which then went as its repeat), and once the lede moved ahead
+    # of it the caption said "would also tighten" twice with the Senate Bill 437 sentence. A dek ahead of the dateline that
+    # the article says again further down is a teaser: the article's own sentences carry the caption
+    elif (dek_dated and len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
+            and any(shared_run(out[0], s) for s in whole[1:] if re.sub(r"\W+", " ", s).strip().lower() != raw_first)):
         out.pop(0)
     out = out[:max_n]
 

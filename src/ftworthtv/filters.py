@@ -209,10 +209,22 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          # its own pitch. News about the market itself ("Texas sues Kalshi") names no prices and stays
                          r"according to (?:kalshi|polymarket|prediction markets?)|"
                          r"(?:kalshi|polymarket)(?:[’']s)? (?:odds|prices|trading prices|traders|customers|promo)|"
-                         r"prediction[- ]markets?[’']? (?:odds|prices))\b",
+                         r"prediction[- ]markets?[’']? (?:odds|prices)|"
+                         # Dec 7, render 640: CBS Sports' "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle,
+                         # Dallas aim to bounce back": a guess at a game's winner is the prediction desk's question, not news
+                         r"who(?: will|['’]ll) come out on top)\b",
                          re.I)
 # a sports site's betting or prediction-market desk: CBS Sports files its Kalshi pieces under /prediction/
 _BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/")
+# Dec 7, render 640: the same Seahawks-Cowboys piece named no odds in its headline; its address did ("/nfl/news/
+# seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/"), and it was drafted for 9:20 p.m., two hours after the kickoff
+# it previewed. An address that names two of the betting desk's words is the betting desk's preview
+_BETTING_SLUG_WORDS = {"odds", "prediction", "predictions", "picks", "spread", "props", "parlay", "parlays", "sportsbook", "bets"}
+
+
+def _betting_slug(path: str) -> bool:
+    slug = next((seg for seg in reversed(path.split("/")) if seg), "")
+    return len(set(re.split(r"[-_]+", slug)) & _BETTING_SLUG_WORDS) >= 2
 
 
 # Nov 23, Fort Worth Weekly: "Game Show Sets Have Found a Second Life on Interactive Live Streams" ("Some streams let adults
@@ -551,7 +563,7 @@ def betting_promo(title: str, summary: str = "", url: str = "") -> bool:
     betting or prediction-market desk."""
     path = urlsplit(url or "").path.lower()
     return bool(_BETTING_RE.search(title or "") or _BETTING_RE.search((summary or "")[:300])
-                or any(seg in path for seg in _BETTING_PATHS))
+                or any(seg in path for seg in _BETTING_PATHS) or _betting_slug(path))
 
 
 _GAME_NOTES_RE = re.compile(r"^(?:(?:post|pre)-?game|game|weekly|match|series|week \d+)\s+(?:notes|quotes|notebook|stats)\b|"

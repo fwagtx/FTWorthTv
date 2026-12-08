@@ -19,7 +19,7 @@
     "2026-12-04": 18,
     "2026-12-05": 14,
     "2026-12-06": 17,
-    "2026-12-07": 18
+    "2026-12-07": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -205,7 +205,7 @@
       "community": 3,
       "crime": 3,
       "culture": 2,
-      "politics": 2,
+      "politics": 3,
       "sports": 6,
       "traffic": 1,
       "weather": 1
@@ -312,7 +312,7 @@
       "video": 2
     },
     "2026-12-07": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -413,7 +413,7 @@
       "dfw": 3,
       "local": 12,
       "national": 1,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -421,11 +421,6 @@
       "at": "2026-12-08T02:26:55.083733+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man freed after 30+ years in prison for wrongful murder conviction"
-    },
-    "13d6a8f904670006": {
-      "at": "2026-12-06T02:48:58.943322+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Texas' CFP status up in the air after Longhorns' lopsided SEC Championship loss to Georgia"
     },
     "152bead8e85213b0": {
       "at": "2026-12-07T20:49:53.068690+00:00",
@@ -446,6 +441,11 @@
       "at": "2026-12-07T03:13:04.656474+00:00",
       "reason": "daily cap for sports reached",
       "title": "Horned Frogs Fall to No. 5 Texas at Ariat Arena"
+    },
+    "25736ad77c686a23": {
+      "at": "2026-12-08T02:52:42.668679+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "Avengers: Doomsday Director Kills Cillian Murphy Theories by Confirming Robert Downey Jr. Is the 'Only Victor Von Doom in the Film'"
     },
     "25e49f53e01c2739": {
       "at": "2026-12-08T00:50:29.113853+00:00",
@@ -497,11 +497,6 @@
       "reason": "daily cap for culture reached",
       "title": "Where to eat in Fort Worth right now: 5 new restaurants for December"
     },
-    "79085987cbe28c0c": {
-      "at": "2026-12-06T02:48:58.943316+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "No. 3 Texas falls to No. 1 Georgia 34-17 in final SEC Championship Game"
-    },
     "7a4e546bcd49ea2e": {
       "at": "2026-12-07T15:49:27.350277+00:00",
       "reason": "daily cap for crime reached",
@@ -546,6 +541,11 @@
       "at": "2026-12-08T00:17:42.527425+00:00",
       "reason": "daily cap for sports reached",
       "title": "Here are the first photos from NASA’s new Roman Space Telescope"
+    },
+    "b5e05fe983adb1de": {
+      "at": "2026-12-08T02:52:42.668663+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas man indicted on federal machine gun charge over modified handgun"
     },
     "b72df0f0be2c28ec": {
       "at": "2026-12-08T00:50:29.113856+00:00",
@@ -614,7 +614,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-07T18:28:00-06:00",
+  "last_post_at": "2026-12-07T20:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2955,6 +2955,19 @@
       "source": "WFAA",
       "title": "One person life flighted after house fire in Crowley",
       "url": "https://www.youtube.com/watch?v=T25hPYrmuuQ"
+    },
+    "93d8d4bdeacc6197": {
+      "at": "2026-12-07T20:55:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "458754115",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-385733816171475807",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KVUE Austin",
+      "title": "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off",
+      "url": "https://www.kvue.com/article/news/politics/texas-legislature/texas-toll-road-ban-bill-proposal/269-288f6620-5cc8-425e-a6e7-83358aeedbfd"
     },
     "9439b54aaa132e21": {
       "at": "2026-11-30T17:50:00-06:00",
@@ -5683,6 +5696,11 @@
       "at": "2026-11-20T16:46:40.176561+00:00",
       "reason": "Georgia vs. LSU is not Texas news; the SEC keyword let it through"
     },
+    "7a6a01272be436a8": {
+      "at": "2026-12-08T02:52:42.667073+00:00",
+      "reason": "the betting desk's game preview (address: how-to-watch-odds-preview-prediction; 'Who will come out on top'), drafted for 9:20 pm, two hours ",
+      "title": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back"
+    },
     "7ae8753df24b55e5": {
       "at": "2026-12-04T16:23:31.222257+00:00",
       "reason": "CultureMap's Za Zoom drive-thru pizza story drafted with a turtle at the Fort Worth Zoo: the beat table found \"zoo\" in \"zooms\" and \"Za Zoom\"",
@@ -6610,7 +6628,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 334,
+  "total_posts": 335,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6631,6 +6649,11 @@
       "at": "2026-12-07T20:49:53.069396+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Strategic Importance of the Chinook Block II"
+    },
+    "5160dab12d61b570": {
+      "at": "2026-12-08T02:52:42.669715+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
     },
     "5bebd15b945ec9e0": {
       "at": "2026-12-08T00:17:42.528386+00:00",
@@ -6841,7 +6864,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "commons-200065247",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "lib-2026-05-26-texas-state-capitol-06-jpg"
   ],
   "version": 1
 }

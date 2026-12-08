@@ -5864,3 +5864,65 @@ def test_render_639_a_state_bill_is_the_legislatures_news(settings, now):
                   title="Tarrant County holiday gift drives work to ensure teens aren't overlooked",
                   summary="Gift drives across Tarrant County are asking donors to remember teenagers.", url="https://x/gift", published=now)
     assert infer_category(drive) == "community"
+
+
+TOLL_SUMMARY = ("The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway. . AUSTIN, Texas — "
+                "A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and "
+                "require existing toll roads to become free once they are paid off. Senate Bill 437, filed by Republican State Sen. Bob "
+                "Hall, would also tighten restrictions on converting existing free highway lanes into toll facilities. Under the "
+                "proposal, all or part of a nontolled highway could not be converted into a toll road. That could affect projects like "
+                "the MoPac Express Lane in Austin, which added a toll lane while keeping the highway's existing number of free lanes. "
+                "The proposal comes as drivers across Central Texas have mixed opinions about toll roads and how they should be "
+                "funded. Some drivers say toll roads provide a convenient way to avoid traffic and…")
+
+
+def test_render_640_a_dek_ahead_of_the_dateline_that_the_article_repeats_goes(settings, now):
+    """Dec 7, render 640: KVUE's dek sat ahead of the article's dateline and borrowed its words ("all or part of a nontolled
+    highway"); the caption carried it as "... highway.." after the lede, and then said "would also tighten" a second time with
+    the Senate Bill 437 sentence. The caption was fixed by hand: the lede and the bill's sentence, without the dek."""
+    title = "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off"
+    story = Story(id="kvue-toll", source="KVUE Austin", source_kind="rss", title=title, summary=TOLL_SUMMARY,
+                  url="https://www.kvue.com/article/news/politics/texas-legislature/texas-toll-road-ban-bill-proposal/269-288f6620",
+                  published=now - timedelta(hours=1), extra={"scope": "texas"})
+    caption = template_copy(story, settings, now).caption
+    assert caption.startswith("A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects"), caption
+    assert "Senate Bill 437, filed by Republican State Sen. Bob Hall" in caption
+    assert "tighten rules to restrict toll projects" not in caption and ".." not in caption, caption
+    # the same dek with no dateline after it is the article's own first sentence: it stays (and loses the stray full stop)
+    plain = _sentences(TOLL_SUMMARY.replace("AUSTIN, Texas — ", ""), max_n=3, title=title)
+    assert any(s.startswith("The bill would also tighten rules") and s.endswith("highway.") for s in plain), plain
+    # a dek ahead of the dateline that the article never says again stays too
+    fresh = ("Drivers on the Chisholm Trail Parkway would pay nothing once its bonds are retired. . AUSTIN, Texas — A new bill filed "
+             "ahead of the upcoming Texas legislative session would ban new toll road projects across the state. Senate Bill 437 "
+             "was filed by Republican State Sen. Bob Hall on Monday, his office said. Lawmakers meet in January.")
+    kept = _sentences(fresh, max_n=3, title=title)
+    assert kept and kept[0].startswith(("Drivers on the Chisholm Trail Parkway", "A new bill")), kept
+    assert any(s.startswith("Drivers on the Chisholm Trail Parkway") for s in kept), kept
+    # an ellipsis keeps its three dots
+    assert _sentences("The mayor said the plan... would cost the city about $5 million over two years, officials said Monday.",
+                      max_n=2) == ["The mayor said the plan... would cost the city about $5 million over two years, officials said Monday."]
+
+
+def test_render_640_a_game_preview_from_the_betting_desk_is_not_news(settings, now):
+    """Dec 7, render 640: CBS Sports' "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce
+    back" was drafted for 9:20 p.m., two hours after the kickoff it previewed, with a photo of the Seahawks' Super Bowl parade.
+    Its headline asked the prediction desk's question and its address named the desk ("how-to-watch-odds-preview-prediction")."""
+    from ftworthtv.filters import betting_promo, filter_stories
+    from ftworthtv.state import State
+    url = "https://www.cbssports.com/nfl/news/seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/"
+    title = "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back"
+    summary = ("In the Week 13 edition of \"Monday Night Football,\" the defending Super Bowl champion Seattle Seahawks play host to "
+               "the Dallas Cowboys.")
+    assert betting_promo(title, summary, url)
+    assert betting_promo("Seahawks vs. Cowboys on 'MNF'", summary, url)                      # the address alone
+    assert betting_promo(title, summary, "https://www.cbssports.com/nfl/news/seahawks-cowboys-mnf/")   # the headline alone
+    for t, u in (("Cowboys beat Seahawks 27-20 on 'Monday Night Football'", "https://www.cbssports.com/nfl/news/cowboys-beat-seahawks-mnf-takeaways/"),
+                 ("Against all odds: Fort Worth teen finishes marathon", "https://www.nbcdfw.com/news/local/against-all-odds-fort-worth-teen/3999/"),
+                 ("Cowboys trade two draft picks for edge rusher", "https://www.dallasnews.com/sports/cowboys/2026/12/07/cowboys-trade-draft-picks/"),
+                 ("Who will be Fort Worth's next mayor? Candidates line up", "https://fortworthreport.org/2026/12/07/fort-worth-mayor-race/")):
+        assert not betting_promo(t, "", u), t
+    game = Story(id="cbs-mnf", source="CBS Sports", source_kind="rss", title=title, summary=summary, url=url,
+                 published=now - timedelta(hours=1), category_hint="sports")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([game], settings, State(settings.state_path), now)
+    assert not kept and dropped and "betting" in dropped[0][1], (kept, dropped)
