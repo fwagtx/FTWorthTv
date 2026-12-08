@@ -21,7 +21,11 @@ log = logging.getLogger(__name__)
 _META_RE = re.compile(r"<meta\s+[^>]*>", re.I)
 _ATTR_RE = re.compile(r'([a-zA-Z:_-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')')
 _IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"'][^>]*>", re.I)
-_P_RE = re.compile(r"<p[^>]*>(.*?)</p>", re.I | re.S)
+# Dec 7, render 635: "<p[^>]*>" also opened on an SVG icon's <path ...> (and <picture>, <param>, <pre>), so The Verge's
+# lead ran from the byline's icon through the share buttons and the author card to the first real </p>: "Stevie Bonifield
+# Dec 7, 2026, 11:46 PM UTC Link Share Gift Stevie Bonifield is a news writer covering all things consumer tech. Stevie
+# started out at Laptop Mag ..." (Nov 27, render 316: the Yooka-Laylee draft's caption carried the weekend editor's bio)
+_P_RE = re.compile(r"<p(?:\s[^>]*)?>(.*?)</p>", re.I | re.S)
 _SKIP_IMG = ("logo", "icon", "sprite", "badge", "seal", ".svg", "pixel", "spacer", "avatar", "facebook", "twitter", "instagram", "youtube")
 _FIGCAPTION_RE = re.compile(r"<figcaption[^>]*>(.*?)</figcaption>", re.I | re.S)
 _NOT_STORY_RE = re.compile(r"<(figure|figcaption|aside|style|script|noscript)[^>]*>.*?</\1>", re.I | re.S)   # a photo caption or a sidebar is not a paragraph of the story
@@ -31,7 +35,7 @@ _NOT_STORY_RE = re.compile(r"<(figure|figcaption|aside|style|script|noscript)[^>
 _SITE_NOTICE_RE = re.compile(r"\b(?:get articles like this|subscribe to city news|accommodations are available|accessibility (?:requirements|"
                              r"accommodations)|request accommodations|solicitud de acomodaci|get email updates|get connected\. stay informed|"
                              r"mailing/physical address)|\{[^{}]*:[^{}]*;", re.I)
-_CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)[^>]*class=\"[^\"]*(?:caption|credit|photo-info|image-info)[^\"]*\"[^>]*>.*?</\1>", re.I | re.S)
+_CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)\b[^>]*class=\"[^\"]*(?:caption|credit|photo-info|image-info)[^\"]*\"[^>]*>.*?</\1>", re.I | re.S)
 _BYLINE_TAIL_RE = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")   # "Michael Cavazos for The Texas Tribune", "(Cristian ArguetaSoto | Fort Worth Report)"
 _BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")
 # a byline in parentheses is the whole name: "(Mary Abby Goss | Fort Worth Report)" lost "Mary" to the two-word rule (Nov 23)
@@ -50,6 +54,7 @@ _REPEAT_RE = re.compile(r"^((?:\S+\s+){1,3}?\S+)\s+\1(?=\s|$)")
 _BOLD_LINE_RE = re.compile(r"^\s*(?:<a\b[^>]*>\s*)?<(strong|b)\b[^>]*>(?:(?!</?(?:strong|b)\b).)*</\1>\s*(?:</a>\s*)?$", re.I | re.S)
 _NOTICE_LINE_RE = re.compile(r"^(?:update[ds]?|editor'?s note|correction|breaking)\b", re.I)
 _CHROME_LINE_RE = re.compile(r"^(?:related(?: stories| story| coverage)?|read more|see also|also read|recommended)\s*:", re.I)
+_ZERO_WIDTH_RE = re.compile("[\u200b\u200c\u200d\u2060\ufeff]")
 _SENTENCE_END_RE = re.compile(r"[.!?…\"'”’)\]:;,]$")
 # a page's dateline or byline on a line of its own ("December 3, 2026 / 10:33 PM CST / CBS Texas", "By Paul L. Underwood")
 _DATELINE_LINE_RE = re.compile(r"^(?:(?:updated|published|posted)(?: on)?:?\s*)?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? "
@@ -61,7 +66,7 @@ _BYLINE_LINE_RE = re.compile(r"^By\s+[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,4
 
 def story_paragraph(raw: str) -> str:
     """One <p>'s text as a sentence of the story: '' for a heading or the site's own line, a full stop for a line without one."""
-    text = strip_html(raw).strip()
+    text = _ZERO_WIDTH_RE.sub("", strip_html(raw)).strip()   # The Verge closes its dek with a zero-width no-break space
     if _DATELINE_LINE_RE.match(text) or _BYLINE_LINE_RE.match(text):
         return ""
     if not text or _SENTENCE_END_RE.search(text):
@@ -131,6 +136,7 @@ def parse_article(html: str, base_url: str) -> dict:
         image = urljoin(base_url, image)
     paragraphs = [story_paragraph(p) for p in _P_RE.findall(_CAPTION_BLOCK_RE.sub(" ", _NOT_STORY_RE.sub(" ", body)))]
     paragraphs = [p for p in paragraphs if len(p) > 40 and not _SITE_NOTICE_RE.search(p)]
+    paragraphs = list(dict.fromkeys(paragraphs))   # a dek set twice (one for phones, one for desktops) is said once
     published = None
     for key in ("article:published_time", "og:updated_time", "date", "dc.date", "pubdate"):
         if meta.get(key):

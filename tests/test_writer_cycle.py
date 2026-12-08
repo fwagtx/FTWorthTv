@@ -5705,3 +5705,33 @@ def test_render_635_the_stars_in_the_sky_are_not_the_dallas_stars():
             ("Dallas Stars sign Wyatt Johnston to an eight-year extension", "The Stars locked up their young center through 2034.")):
         story = Story(id=title[:8], source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url="https://example.test/b")
         assert infer_category(story) == "sports", title
+
+
+def test_render_635_an_svg_path_is_not_a_paragraph():
+    """Dec 7, render 635: the article reader's "<p[^>]*>" opened on the byline icon's <path ...>, and The Verge's lead ran through
+    the timestamp, the share buttons and the author card: "Stevie Bonifield Dec 7, 2026, 11:46 PM UTC Link Share Gift Stevie
+    Bonifield is a news writer covering all things consumer tech. ..." (render 316's Yooka-Laylee draft carried the same)."""
+    from ftworthtv.sources.article import parse_article
+    dek = "The telescope’s first batch of images show distant stars, galaxies, nebulas, and the center of the Milky Way.﻿"
+    html = ('<html><head><meta property="og:title" content="Here are the first photos from NASA’s new Roman Space Telescope">'
+            '<meta property="og:description" content="The Milky Way in 10 billion pixels."></head><body><article>'
+            '<h1>Here are the first photos from NASA’s new Roman Space Telescope</h1>'
+            f'<p class="dek">{dek}</p><p class="dek dek-mobile">{dek}</p>'
+            '<div class="byline"><span><svg width="9" height="9"><path d="M5 0H4V4H0V5H4V9H5V5H9V4H5V0Z"></path></svg></span>'
+            '<span>Stevie Bonifield</span> <time dateTime="2026-12-07T23:46:01+00:00">Dec 7, 2026, 11:46 PM UTC</time>'
+            '<ul><li><button aria-label="Copy link"><svg><title>Link</title><path d="M16.9 32.9"></path></svg></button></li>'
+            '<li><button><svg><title>Share</title><path d="M1 1"></path></svg></button></li>'
+            '<li><button><svg><title>Gift</title><path d="M2 2"></path></svg></button></li></ul>'
+            '<div class="author-card"><span>Stevie Bonifield is a news writer covering all things consumer tech. Stevie started out '
+            'at Laptop Mag writing news and reviews on hardware, gaming, and AI.</span></div></div>'
+            '<p>NASA released the first seven images from the Nancy Grace Roman Space Telescope that launched in August to study '
+            'exoplanets, dark matter, and dark energy.</p>'
+            '<picture><source srcset="a.webp"><img src="https://example.test/carina.jpg"></picture>'
+            '<p>They include a 10-gigapixel image of the center of the Milky Way and a “billion-pixel image” of the Carina Nebula '
+            'Complex.</p></article></body></html>')
+    summary = parse_article(html, "https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos")["summary"]
+    for chrome in ("Bonifield", "Laptop Mag", "11:46 PM", "Link Share Gift", "﻿"):
+        assert chrome not in summary, chrome
+    assert summary.startswith("The telescope’s first batch of images")
+    assert summary.count("The telescope’s first batch of images") == 1
+    assert "NASA released the first seven images" in summary and "Carina Nebula Complex." in summary
