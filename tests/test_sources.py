@@ -1770,3 +1770,59 @@ def test_render_656_a_speech_filed_before_it_was_given_waits_for_what_was_said(s
                  published=now - timedelta(minutes=20), category_hint="politics", extra={"scope": "texas"})
     _, dropped = filter_stories([said], settings, State(settings.state_path), now)
     assert not any(reason == "a speech filed before it was given: the news is what is said" for _, reason in dropped)
+
+
+def test_render_659_a_writers_named_feature_is_a_column(settings, now):
+    """Dec 8, render 659: CBS Sports' "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to
+    Houston and High Point" was drafted for 14:11 as a Texas sports text card on "Texas" and "Houston", its caption in the
+    writer's voice ("Travis Steele's boys", "a look into the crystal ball"). A writer's named feature is a column."""
+    from datetime import timedelta
+    from ftworthtv.filters import column_label, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and High Point"
+    story = Story(id="406cd93266706fa1", source="CBS Sports", source_kind="rss", title=title,
+                  summary=("Digging into the secret sauces behind the eight undefeated teams left in college basketball, plus a look "
+                           "into the crystal ball of how long the streaks will last. Only eight unblemished teams remain."),
+                  url=("https://www.cbssports.com/college-basketball/news/"
+                       "remaining-undefeated-teams-houston-texas-lsu-vanderbilt-indiana-high-point/"),
+                  published=now - timedelta(minutes=10), category_hint="sports", extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a column", dropped
+    for t in ("Snyder's Soapbox: MLB says a salary cap is about the fans, but we can barely afford to get in the gate",
+              "Karabell's notebook: Was Paul George this season's biggest draft-day steal?",
+              "An Agent's Take: Deshaun Watson's expensive exit from his Cleveland Browns contract",
+              "Tom Fornelli's CFP Vibe Check: Big Ten bloodbath leaves league on brink as Big 12 surges",
+              "Kiper's Big Board: Ranking the top 25 NFL draft prospects",
+              "Reid's midseason NFL mock draft: 32 prospect landing spots, four QBs and one big trade"):
+        assert column_label(t), t
+    for t in ("Fort Worth's housing trends: prices fall for a third month", "TCU's Sonny Dykes: 'We have to be better'",
+              "Trump's picks: who would lead the Pentagon", "Texas' new laws: what changes Jan. 1",
+              "Women's Feast Week guide: Silva leads TCU to 10-0 start",
+              "Parker's State of the City: Fort Worth mayor lays out 2027 plans"):
+        assert not column_label(t), t
+
+
+def test_render_659_a_call_to_vote_in_a_contest_is_not_news(settings, now):
+    """Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." was
+    drafted for 13:46 as a sports text card; the caption ended "Fans can vote online through Dec. 20." and could not say whose
+    mascots Biscuit the Bulldog and Buzzy the Hornet are. How to vote in an election stays news."""
+    from datetime import timedelta
+    from ftworthtv.filters import contest_vote_call, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="07eea7ad25d9bee5", source="WFAA Sports", source_kind="rss",
+                  title="North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote.",
+                  summary=("North Texas mascots, including Biscuit the Bulldog and Buzzy the Hornet, vie for top honors in the "
+                           "2026 Mascot Awards. Fans can vote online through Dec. 20."),
+                  url="https://www.wfaa.com/article/sports/2026-mascot-awards-vote/287-a3ad8af9-c9e8-4b4b-8ebe-158db78b80c9",
+                  published=now - timedelta(minutes=10), category_hint="sports", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a call to vote in a contest, not news", dropped
+    assert contest_vote_call("Photo of the Month poll: Vote for the best viewer photo of November")
+    assert not contest_vote_call("Tarrant County runoff: Here's how to vote")
+    assert not contest_vote_call("Early voting opens Nov. 30 for Tarrant Appraisal District runoff election")
+    assert not contest_vote_call("Fort Worth bond election: How to vote and where")
+    assert not contest_vote_call("Fort Worth council votes to approve budget")

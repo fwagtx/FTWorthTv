@@ -6195,3 +6195,32 @@ def test_a_scene_abroad_counts_only_for_a_company_in_a_story_set_here():
     assert not abroad_matters("entity:greg abbott", "texas")          # a person is the same person on a visit abroad
     assert not abroad_matters("entity:waymo", "national")             # a national story is not set here
     assert not abroad_matters("beat:capitol", "texas")                # stand-ins have their own check (placed_elsewhere)
+
+
+def test_render_659_the_outlets_teaser_after_the_headline_is_cut_from_the_card(settings):
+    """Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." went on
+    the card whole, with a teaser that points at WFAA's article, which the post does not carry."""
+    from ftworthtv.writer import write_copy
+    st = Story(id="07eea7ad25d9bee5", source="WFAA Sports", source_kind="rss",
+               url="https://www.wfaa.com/article/sports/2026-mascot-awards-vote/287-a3ad8af9-c9e8-4b4b-8ebe-158db78b80c9",
+               published=datetime.now(timezone.utc),
+               title="North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote.",
+               summary="North Texas mascots, including Biscuit the Bulldog and Buzzy the Hornet, vie for top honors in the 2026 "
+                       "Mascot Awards. Fans can vote online through Dec. 20.")
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, datetime.now(timezone.utc), force_template=True)
+    assert copy.headline == "North Texas mascots up for multiple honors in 2026 Mascot Awards"
+
+
+def test_drop_headline_teaser_keeps_a_headlines_own_news():
+    from ftworthtv.writer import drop_headline_teaser
+    assert drop_headline_teaser("Freeze warning issued for North Texas Tuesday through Wednesday. Here’s what to know") == (
+        "Freeze warning issued for North Texas Tuesday through Wednesday")
+    assert drop_headline_teaser("MLB officially enters lockout: What to know") == "MLB officially enters lockout"
+    # a question keeps the teaser that answers it, a colon tail with more is the news, a short label keeps its tail
+    assert drop_headline_teaser("Flying out of DFW for Thanksgiving? Here's what to know") == (
+        "Flying out of DFW for Thanksgiving? Here's what to know")
+    t = "2026 Concacaf W Championship: What to know, how to watch as USWNT aim to punch ticket to World Cup"
+    assert drop_headline_teaser(t) == t
+    assert drop_headline_teaser("Holiday trash schedule. Here's what to know") == "Holiday trash schedule. Here's what to know"
+    assert drop_headline_teaser("Fort Worth council approves budget") == "Fort Worth council approves budget"

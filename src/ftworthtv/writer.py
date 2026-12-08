@@ -1792,7 +1792,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     headline = headline_marks(copy.headline).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
-    headline = clean_headline_tags(headline)
+    headline = drop_headline_teaser(clean_headline_tags(headline))
     headline = smart_headline(headline, 120) if len(headline) > 120 else headline
     return copy.model_copy(update={"caption": caption, "hashtags": tags, "first_comment": first_comment,
                                    "headline": headline or smart_headline(story.title, 110)})
@@ -1812,6 +1812,29 @@ def clean_headline_tags(headline: str) -> str:
     if first and first[0] in _POSITION_ABBR:
         h = _POSITION_ABBR[first[0]] + (" " + first[1] if len(first) > 1 else "")
     return h
+
+
+# Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." went on the
+# card whole: the outlet's teaser points at its own article, which our post does not carry (the caption already drops teaser
+# sentences, `_TEASER_RE`). A teaser sentence after a whole first sentence, or a bare ": What to know" / ": How to watch" tail,
+# is cut from the card. A question before it stays with its teaser ("Flying out of DFW? Here's what to know"), and a colon tail
+# that carries more ("What to know, how to watch as USWNT aim to ...") is the headline's own news.
+_HEADLINE_TEASER_RE = re.compile(
+    r"(?<=[.!])\s+(?:here[’']s|here is|here are|find out|learn|see|this is|what (?:to|we) know|what you need to know|"
+    r"how to (?:watch|vote|stream|listen|apply|help))\b[^.!?]*[.!?]?\s*$|"
+    r":\s+(?:what (?:to|we) know|what you need to know|how to (?:watch|vote|stream|listen))\s*[.!]?\s*$", re.I)
+
+
+def drop_headline_teaser(headline: str) -> str:
+    """'North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote' -> 'North Texas mascots up for
+    multiple honors in 2026 Mascot Awards'; 'MLB officially enters lockout: What to know' -> 'MLB officially enters lockout'.
+    What is left must still be a headline (four words or more)."""
+    h = headline or ""
+    m = _HEADLINE_TEASER_RE.search(h)
+    if not m:
+        return h
+    head = h[:m.start()].rstrip(" .:;,–—-")
+    return head if len(head.split()) >= 4 else h
 
 
 # an outlet's section label is not part of the headline: FOX 4's "Dallas Weather: First freeze warning of the season takes

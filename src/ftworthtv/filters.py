@@ -615,6 +615,15 @@ def game_notes(title: str) -> bool:
 
 _COLUMN_RE = re.compile(r"^(?:[A-Z][a-z]+ on [A-Z][a-z]+|Opinion|Column|Commentary|Editorial|Letters?(?: to the [Ee]ditor)?|Analysis|Perspective|"
                         r"Guest column|Op-Ed|Essay|Review|Where I Live|My Fort Worth|Diary|Notebook|Letter from [A-Z][a-z]+|First Person|Voices)\s*[:|—–-]\s")
+# Dec 8, render 659: CBS Sports' "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and
+# High Point" was drafted as a Texas sports text card, its caption in the writer's voice ("Travis Steele's boys", "crystal ball").
+# A writer's named feature ("Trotter's Trends", "Snyder's Soapbox", "Karabell's notebook", "Kiper's Big Board", "An Agent's Take",
+# "Tom Fornelli's CFP Vibe Check", "Reid's midseason NFL mock draft") is a column. "Fort Worth's housing trends: ..." stays news.
+_NAMED_COLUMN_RE = re.compile(
+    r"^(?:An?\s+)?(?:[A-Z][\w.'’-]*\s+){0,2}[A-Z][\w-]*['’]s\s+(?:"
+    r"(?:Trends|Take|Takes|Soapbox|Musings|Ramblings|Thoughts|Observations|Corner|Column|Mailbag|Notebook)"
+    r"|(?i:(?:[\w-]+\s+){0,3}?(?:vibe check|big board|mock draft|power ratings|notebook|mailbag|soapbox|report card)))"
+    r"\s*[:|—–]\s")
 
 
 _EXPERT_RE = re.compile(r"\b(?:experts?|ethicists?|analysts?|professors?|economists?|attorneys?|lawyers?|historians?|psychologists?|"
@@ -894,6 +903,26 @@ def roundup_column(title: str) -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports)."""
     return bool(_COLUMN_ROUNDUP_RE.search(title or ""))
+
+
+# Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." was drafted
+# as a sports text card whose caption ended "Fans can vote online through Dec. 20." and could not say whose mascots Biscuit the
+# Bulldog and Buzzy the Hornet are: a call to vote in an awards contest or a station's poll is the contest's promotion, not
+# news. How to vote in an election is news and stays.
+_CONTEST_VOTE_RE = re.compile(r"\b(?:how to vote|vote (?:now|today|here|online|daily)|cast (?:your|a) vote|fans? can vote|"
+                              r"vote for (?:your|our|their|the best|the top|him|her|them)\b|voting (?:is )?(?:now )?open\b)", re.I)
+_ELECTION_RE = re.compile(r"\b(?:elections?|electoral|runoffs?|ballots?|early voting|voters?|polling (?:places?|locations?)|"
+                          r"precincts?|primar(?:y|ies)|referendums?|bonds?|propositions?|constitutional amendments?|candidates?|"
+                          r"voter registration|appraisal district|city council|mayor|commissioners?|trustees?|school board|"
+                          r"legislature|lawmakers)\b", re.I)
+
+
+def contest_vote_call(title: str, summary: str = "") -> bool:
+    """'North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote.' is a contest's call to vote;
+    'Early voting opens Nov. 30 for Tarrant Appraisal District runoff election' and 'Tarrant County runoff: Here's how to
+    vote' are elections."""
+    t = title or ""
+    return bool(_CONTEST_VOTE_RE.search(t)) and not _ELECTION_RE.search(f"{t} {summary or ''}")
 
 
 # Nov 26, render 263: CBS News Texas's "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history"
@@ -1249,9 +1278,10 @@ def opinion_section(tags) -> bool:
 
 def column_label(title: str, url: str = "") -> bool:
     """"Bob on Business: Biz in the front, party in the back ...", "Opinion: ...": a column speaks in its writer's voice, which is
-    not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link."""
+    not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link,
+    and a writer's named feature ("Trotter's Trends: ...", "Snyder's Soapbox: ...")."""
     t = (title or "").strip()
-    return bool(_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or _REVIEW_URL_RE.search(url or ""))
+    return bool(_COLUMN_RE.match(t) or _NAMED_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or _REVIEW_URL_RE.search(url or ""))
 
 
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
@@ -4005,6 +4035,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and contest_vote_call(story.title, story.summary or ""):
+            dropped.append((story, "a call to vote in a contest, not news"))   # render 659
             continue
         if story.source_kind in ("rss", "video") and year_lookback(story.title, story.summary or ""):
             dropped.append((story, "an outlet's look back at the year, not news"))   # render 597
