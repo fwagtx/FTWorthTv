@@ -142,3 +142,18 @@ def test_a_weekday_that_disagrees_with_its_date_is_a_problem():
     assert weekday_mismatches("The closure is expected to remain in place until 6 a.m. Monday, Nov. 26.", sunday)
     assert not weekday_mismatches("The closure ends at 6 a.m. Monday, Nov. 23.", sunday)
     assert not weekday_mismatches("Kickoff is Thursday, November 26 at 3:30 p.m.", sunday)
+
+
+def test_render_655_a_date_in_a_sentence_that_names_next_year_is_that_years_date():
+    """Dec 8, render 655: CultureMap's Lynyrd Skynyrd and Foreigner show was held back twice as "Thursday, Sep 9 is a Wednesday
+    in 2026"; the sentence names the 2027 tour, and Sep 9, 2027 is a Thursday."""
+    from datetime import datetime, timezone
+    from ftworthtv.checks import weekday_mismatches
+    published = datetime(2026, 12, 8, 16, 27, tzinfo=timezone.utc)
+    text = ("Lynyrd Skynyrd and Foreigner will once again join forces for the 2027 co-headlining Double Trouble Double Vision "
+            "Tour, which will include a stop at Ariat Arena in Fort Worth on Thursday, September 9.")
+    assert not weekday_mismatches(text, published)
+    assert weekday_mismatches(text.replace("Thursday", "Friday"), published)        # wrong in 2026 and in 2027 alike
+    assert not weekday_mismatches("The '27 tour stops in Fort Worth on Thursday, Sept. 9.", published)
+    assert not weekday_mismatches("The 2026-27 season resumes Friday, Jan. 8 at Dickies Arena.", published)   # Jan 8, 2027
+    assert weekday_mismatches("The festival returns Thursday, March 12. Tickets for 2026 sold out.", published)  # another sentence's year

@@ -252,16 +252,37 @@ _WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
 _MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
 _WEEKDAY_DATE_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
                               r"[a-z]*\.?\s+(\d{1,2})\b")
+_YEAR_CUE_RE = re.compile(r"\b(20\d{2})\b|['’](\d{2})\b")
+_SENTENCE_END_RE = re.compile(r"[.!?]\s+(?=[A-Z\"“])")
+
+
+def _sentence_years(text: str, start: int, end: int) -> set[int]:
+    """The years named in the sentence around text[start:end] ("the 2027 tour", "Sept. 9, 2027", "the '27 tour")."""
+    begin = max((m.end() for m in _SENTENCE_END_RE.finditer(text, 0, start + 1)), default=0)
+    stop = next((m.start() for m in _SENTENCE_END_RE.finditer(text, end)), len(text))
+    return {int(a) if a else 2000 + int(b) for a, b in _YEAR_CUE_RE.findall(text[begin:stop])}
 
 
 def weekday_mismatches(text: str, published=None) -> list[str]:
     """'until 6 a.m. Monday, Nov. 26' in a story published Nov 22, 2026 (a Sunday): Nov. 26 is a Thursday. A weekday that
-    disagrees with its date means one of them is wrong (often a recycled article), and the page must not repeat it."""
+    disagrees with its date means one of them is wrong (often a recycled article), and the page must not repeat it.
+    A sentence that names the year settles it: Dec 8, render 655, CultureMap's "the 2027 co-headlining Double Trouble Double
+    Vision Tour, which will include a stop at Ariat Arena in Fort Worth on Thursday, September 9" was held back as "Thursday,
+    Sep 9 is a Wednesday in 2026"; Sep 9, 2027 is a Thursday."""
     from datetime import date, datetime, timezone
     ref = (published or datetime.now(timezone.utc)).date() if hasattr(published or datetime.now(timezone.utc), "date") else date.today()
     out = []
-    for wd, mon, day in _WEEKDAY_DATE_RE.findall(text or ""):
+    for match in _WEEKDAY_DATE_RE.finditer(text or ""):
+        wd, mon, day = match.groups()
         m, d = _MONTHS[mon.lower()[:3]], int(day)
+        named = []
+        for year in _sentence_years(text, match.start(), match.end()):
+            try:
+                named.append(_WEEKDAYS[date(year, m, d).weekday()])
+            except ValueError:
+                continue
+        if wd.lower() in named:
+            continue
         for year in (ref.year, ref.year + 1, ref.year - 1):
             try:
                 when = date(year, m, d)
