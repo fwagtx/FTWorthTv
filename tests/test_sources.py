@@ -1483,3 +1483,91 @@ def test_a_quiet_page_takes_one_local_story_past_its_category_cap(settings, now)
                    title="Arlington Police Department's 'On Call' Newsletter for December 2026", summary="", published=now)
     assert not pipeline.cap_fill_story(letter)
     assert pipeline.cap_fill_story(stories()[0]) and not pipeline.cap_fill_story(stories()[2])
+
+
+def test_a_day_behind_its_pace_takes_one_local_story_one_past_its_category_cap(settings):
+    """Dec 8 morning check-in: Dec 5, 6 and 7 ended at 14, 17 and 19 posts (the page runs 20 a day). On Dec 7 the overnight
+    backlog had used up the day's community and crime posts by 12:53 pm; after the 8:55 pm toll-roads post the Fort Worth
+    Report's James L. West campus and WFAA's dark-web meth sentence waited on those caps until the window closed, and the
+    two-hour quiet rule never fired (46, 76 and 106 minutes at the 9:41, 10:11 and 10:41 pm renders)."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv import pipeline
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    day = "2026-12-07"
+    settings.brand["content_mix"]["caps_per_day"] = {"community": 3, "crime": 2, "culture": 0}
+    settings.max_posts = 3                             # room for more than one draft: the fill is still one a run
+    when = lambda h, m: datetime(2026, 12, 7, h, m, tzinfo=timezone(timedelta(hours=-6)))
+
+    def stories(now):
+        return [Story(id="jlw", source="Fort Worth Report", source_kind="rss", url="https://fortworthreport.org/2026/12/07/james-l-west/",
+                      title="It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth",
+                      summary="The James L. West Center for Dementia Care will build a 110-acre campus and a new headquarters in west "
+                              "Fort Worth, the nonprofit announced Monday, as the number of North Texans living with dementia grows.",
+                      category_hint="community", published=now - timedelta(hours=1)),
+                Story(id="meth", source="WFAA", source_kind="rss", url="https://www.wfaa.com/article/news/crime/fort-worth-dark-web/1",
+                      title="Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison",
+                      summary="A Fort Worth woman who ran a dark web methamphetamine operation was sentenced to 200 months in federal "
+                              "prison, prosecutors said Monday.", published=now - timedelta(hours=1)),
+                Story(id="trail", source="WFAA", source_kind="rss", url="https://www.wfaa.com/article/news/crime/arlington-trail/2",
+                      title="Man, 30, fatally shot near Arlington trail; police say attack wasn't random",
+                      summary="A 30-year-old man was shot and killed near a trail in Arlington on Monday evening, and police said the "
+                              "attack was not random.", published=now - timedelta(hours=1)),
+                Story(id="mg", source="FOX 4 Dallas-Fort Worth", source_kind="rss", url="https://www.fox4news.com/news/dallas-machine-gun",
+                      title="Dallas man indicted on federal machine gun charge over modified handgun",
+                      summary="A Dallas man was indicted on a federal machine gun charge after police found a modified handgun, "
+                              "prosecutors said.", published=now - timedelta(hours=1), extra={"scope": "dfw"})]
+
+    def run(h, m, posts=19, community=3, last=(20, 55)):
+        now = when(h, m)
+        posted = {f"p{i}": {"at": when(6 + i // 3, (i % 3) * 20).isoformat(), "title": f"post {i}", "category": "politics",
+                            "scope": "local", "kind": "rss"} for i in range(posts - community - 2)}
+        posted.update({f"c{i}": {"at": when(7, 40 + i).isoformat(), "title": f"community {i}", "category": "community",
+                                 "scope": "local", "kind": "rss"} for i in range(community)})
+        posted.update({f"k{i}": {"at": when(12, 50 + i).isoformat(), "title": f"crime {i}", "category": "crime",
+                                 "scope": "local", "kind": "rss"} for i in range(2)})
+        state = State(settings.state_path)
+        state.data = {"last_post_at": when(*last).isoformat(), "posted": posted, "daily": {day: posts},
+                      "daily_by_category": {day: {"politics": posts - community - 2, "community": community, "crime": 2}},
+                      "daily_by_scope": {day: {"local": posts}}, "daily_by_kind": {day: {"rss": posts}}}
+        state.save()
+        return pipeline.run(settings, now=now.astimezone(timezone.utc), stories=stories(now), publisher_name="dryrun")
+
+    on_pace = run(21, 11)                              # 19 posts at 9:11 pm: the pace asks for 18.4, the caps hold
+    assert not on_pace.drafts
+    assert {s.id for s, r in on_pace.skipped if r.startswith("daily cap for")} >= {"jlw", "meth", "trail"}
+
+    behind = run(21, 41)                               # 19 posts at 9:41 pm: the pace asks for 19.0, one local story fills
+    assert len(behind.drafts) == 1 and behind.drafts[0].story.id in ("jlw", "meth", "trail")
+    assert behind.drafts[0].story.extra.get("cap_fill") == "pace"
+    assert ("mg", "daily cap for crime reached") in [(s.id, r) for s, r in behind.skipped]                   # local only
+
+    roomy = run(21, 41, posts=17)                      # room for three more today: still one fill a run
+    assert len(roomy.drafts) == 1 and roomy.drafts[0].story.id in ("meth", "trail")
+    assert any(s.id in ("meth", "trail") and r == "daily cap for crime reached" for s, r in roomy.skipped)
+
+    # one past the cap at most: with a fourth community post already out, the campus story is held by its cap
+    over = run(21, 41, posts=19, community=4)
+    assert dict((s.id, r) for s, r in over.skipped).get("jlw") == "daily cap for community reached"
+    assert len(over.drafts) == 1 and over.drafts[0].story.id in ("meth", "trail")
+    # a cap of nothing stays nothing, and the window's close ends the day's pace
+    settings.brand["content_mix"]["caps_per_day"] = {"community": 0, "crime": 0}
+    assert not run(21, 41).drafts
+    settings.brand["content_mix"]["caps_per_day"] = {"community": 3, "crime": 2}
+    posting = {"daily_cap": 20, "last_post_local": "22:30"}
+    state = State(settings.state_path)
+    state.data = {"daily": {day: 19}}
+    assert pipeline.behind_pace(state, day, when(22, 11), posting)
+    assert not pipeline.behind_pace(state, day, when(22, 41), posting)       # the draft would go out tomorrow at 6:30
+    assert not pipeline.behind_pace(state, day, when(5, 50), posting)
+    state.data = {"daily": {day: 20}}
+    assert not pipeline.behind_pace(state, day, when(22, 11), posting)
+
+    # the state keeps a pace fill apart from the quiet page's two a day
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    story = behind.drafts[0].story
+    state = State(settings.state_path)
+    state.data = {"posted": {}}
+    state.record(PostDraft(story=story, copy=PostCopy(headline="x", caption="x", category="community"), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1", url=""), when(21, 55), day)
+    assert state.data["posted"][story.id]["fill"] == "pace" and state.cap_fills_on(day) == 0

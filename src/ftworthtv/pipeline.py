@@ -121,6 +121,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         and state.cap_fills_on(day) < int(mix.get("cap_fill_max_per_day", 2))
     if cap_fill:
         report.notes.append("the page has had no post for a while: one local story may fill the gap past its category's cap")
+    # Dec 8 morning check-in: Dec 5, 6 and 7 ended at 14, 17 and 19 posts while Fort Worth's own evening news waited on the
+    # categories the overnight backlog had used up by noon. A day behind its pace takes one local story a run, one past its
+    # category's cap at most.
+    pace_fill = behind_pace(state, day, local, posting)
+    if pace_fill and not cap_fill:
+        report.notes.append("the day is behind its pace: one local story may go one past its category's cap")
     national_day_left = int(mix.get("national_per_day", 2)) - state.posts_on_scope(day, "national")
     videos_day_left = int((settings.sources.get("youtube", {}) or {}).get("max_per_day", 4)) - state.posts_on_kind(day, "video")
     clips_day_left = int((settings.sources.get("submissions", {}) or {}).get("max_per_day", 2)) - state.posts_on_kind(day, "submission")
@@ -164,7 +170,9 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         caps = (settings.brand.get("content_mix", {}) or {}).get("caps_per_day", {}) or {}
         cat = story.category or "other"
         if cat in caps and story.source_kind not in ("wanted", "submission"):
-            if cap_used(state, day, cat, story, settings.tz) >= int(caps[cat]) and not (cap_fill and cap_fill_story(story)):
+            used = cap_used(state, day, cat, story, settings.tz)
+            if used >= int(caps[cat]) and not (cap_fill and cap_fill_story(story)) \
+                    and not (pace_fill and cap_fill_story(story) and 0 < int(caps[cat]) == used):
                 return f"daily cap for {cat} reached"
         if story.extra.get("scope") in ("texas", "national") and story.source_kind == "rss" and _source_posts_on(state, story.source, day) >= 1:
             return "this statewide outlet already had its post today"
@@ -244,11 +252,16 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         def cap_reached(c: str) -> bool:
             if c not in caps or story.is_urgent or story.source_kind in ("wanted", "submission"):
                 return False            # bulletins have their own daily cap (wanted.max_per_day), viewer clips theirs
-            if cap_used(state, day, c, story, settings.tz, drafts) < int(caps[c]):
+            used = cap_used(state, day, c, story, settings.tz, drafts)
+            if used < int(caps[c]):
                 return False
-            if cap_fill and cap_fill_story(story) and not any(d.story.extra.get("cap_fill") for d in drafts):
-                story.extra["cap_fill"] = True     # the quiet page's one story past its category's cap this run
-                return False
+            if cap_fill_story(story) and not any(d.story.extra.get("cap_fill") for d in drafts):
+                if cap_fill:
+                    story.extra["cap_fill"] = True     # the quiet page's one story past its category's cap this run
+                    return False
+                if pace_fill and 0 < int(caps[c]) == used:
+                    story.extra["cap_fill"] = "pace"   # a day behind its pace: one story, one past the cap at most
+                    return False
             return True
 
         if cap_reached(cat):
@@ -850,6 +863,22 @@ def _national_result(title: str) -> bool:
     from .images.subject import happened
     head = re.split(r"\b(?:after|as|when|while|following|before)\b", title or "", maxsplit=1, flags=re.I)[0]
     return happened(head)     # Nov 23: "Taylor Swift Shares the Sweetest Moment With Her Niece After Travis Kelce Scores ..." is gossip
+
+
+def behind_pace(state: State, day: str, local: datetime, posting: dict) -> bool:
+    """Dec 8 morning check-in: Dec 5, 6 and 7 ended at 14, 17 and 19 posts (the page runs 20 a day). The overnight backlog
+    drains from 6 am and uses up the day's community, crime and culture posts by noon; on Dec 7, after the 8:55 pm toll-roads
+    post, the Fort Worth Report's "James L. West announces 110-acre campus, new HQ in west Fort Worth", WFAA's dark-web meth
+    sentence for a Fort Worth woman and CBS's QR-code parking scam downtown waited on those caps until the window closed.
+    A day is behind its pace when its posts (out and scheduled) are fewer than the daily count's share of the posting window
+    (6 am to the last post time) gone by. Once the window has closed, a draft goes out the next morning, under that day's caps."""
+    cap = int(posting.get("daily_cap", 20))
+    opens = local.replace(hour=6, minute=0, second=0, microsecond=0)
+    last_h, last_m = (int(x) for x in str(posting.get("last_post_local", "22:30")).split(":"))
+    closes = local.replace(hour=last_h, minute=last_m, second=0, microsecond=0)
+    if not opens < local < closes:
+        return False
+    return state.posts_on(day) < cap * (local - opens) / (closes - opens)
 
 
 def quiet_feed(state: State, now: datetime, minutes: float = 90.0) -> bool:

@@ -32,6 +32,8 @@ content_mix:
   # two crime posts. When the page has had no post this long, one local story whose category is used up may fill the gap ...
   cap_fill_after_minutes: 120
   cap_fill_max_per_day: 2            # ... a couple of times a day; on a busy day the caps keep the mix
+  # Dec 8: a day behind its pace (fewer posts than posting.daily_cap's share of 6 am to last_post_local gone by) lets one
+  # local story a run go one past its category's cap (pipeline.behind_pace; recorded as fill: pace)
   national_per_day: 2          # of those, at most two national moments a day (a launch, a finale, a jackpot, a tour announcement)
   # see docs/CONTENT_PLAYBOOK.md for the Dallas page's pillars and how each one is sourced here
 culture_calendar:

@@ -183,7 +183,8 @@ class State:
             "post_url": result.url,
             "mode": draft.mode,
             "scope": story.extra.get("scope", "local"),   # the one-post-a-day rule counts an outlet's statewide/national posts only
-            **({"fill": "cap"} if story.extra.get("cap_fill") else {}),   # a quiet page's post past its category's cap
+            # a quiet page's post past its category's cap ("cap"), or a day behind its pace's ("pace", not one of the quiet two)
+            **({"fill": "pace" if story.extra.get("cap_fill") == "pace" else "cap"} if story.extra.get("cap_fill") else {}),
         }
         prev = self.last_post_at
         if prev is None or when > prev:               # a session records several posts in any order: keep the latest time
