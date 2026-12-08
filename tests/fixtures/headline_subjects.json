@@ -694,5 +694,23 @@
    "Hanna_of_Cowes_au_d%C3%A9part_du_Golden_Globe_2026.jpg"
   ],
   "lesson": "Dec 7 (render 614): the \"th\" of \"5th\" kept Billboard's Title Case headline from being read as Title Case, so \"Taylor Swift Nominated\" was searched as a name, found nothing, and \"Golden Globe\" found a yacht at the start of the Golden Globe Race. An ordinal is no word, and a name that means two things takes only files of the story's meaning"
+ },
+ {
+  "title": "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses",
+  "body": "Dallas Stars players traded their hockey sticks for shopping carts Monday, helping children facing life-threatening medical conditions pick out Christmas presents during a special shopping spree in Dallas. Dallas Stars players, including Wyatt Johnston, Jamie Benn, Tyler Seguin and Jake Oettinger, joined the Dallas Stars Foundation and nonprofit HopeKids for a holiday shopping spree at The Toy Maven in Dallas' Preston Hollow neighborhood.",
+  "category": "community",
+  "mode": "entity",
+  "not_topics": [
+   "stars-ice",
+   "aac"
+  ],
+  "not_fallback": [
+   "stars-ice",
+   "aac"
+  ],
+  "not_search": [
+   "Dallas Stars"
+  ],
+  "lesson": "Dec 8 (render 648): NBC 5's story on Stars players at a HopeKids shopping spree in a Preston Hollow toy store drew the Stars' ice at the American Airlines Center on a game night: the ice was not a stadium topic, and a shopping spree, a nonprofit and children facing serious illnesses did not say the team was off the field. A team's visit, spree or hospital day takes a picture of it or none"
  }
 ]

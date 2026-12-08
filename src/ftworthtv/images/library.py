@@ -542,21 +542,27 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
 
 # a team's stadium stands for its games, never for a blood drive, a toy drive or a job fair held there: Nov 23, "Dallas Cowboys
 # partner with Carter BloodCare to host blood drive ahead of Thanksgiving" went out with an empty June 2020 AT&T Stadium
-STADIUM_TOPICS = {"att-stadium", "globe-life-field", "aac", "toyota-stadium", "daikin-park", "nrg-stadium", "frost-bank-center",
-                  "toyota-center", "texas-motor-speedway", "tcu-football", "texas-am", "texas-tech", "baylor", "smu"}
+# Dec 8, render 648: the Stars' ice under the American Airlines Center's lights is the arena on a game night like the others
+STADIUM_TOPICS = {"att-stadium", "globe-life-field", "aac", "stars-ice", "toyota-stadium", "daikin-park", "nrg-stadium",
+                  "frost-bank-center", "toyota-center", "texas-motor-speedway", "tcu-football", "texas-am", "texas-tech", "baylor", "smu"}
 # Nov 26, render 282: WFAA's "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities" (50 people
 # at the condiment stations) drew the stands at a Wisconsin bowl game: the people at work there are the story, not the field
+# Dec 8, render 648: NBC 5's "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses" (players at a
+# HopeKids shopping spree at a Preston Hollow toy store) drew the Stars' ice at the American Airlines Center on a game night
+_OFF_FIELD_WORDS = (r"shopping spree|nonprofits?|holiday cheer|serious(?:ly)? ill(?:ness(?:es)?)?|life-threatening|"
+                    r"hospital visits?|visit(?:s|ed|ing)? (?:sick |young )?(?:kids|children|patients)")
 _NOT_A_GAME_RE = re.compile(r"\b(?:blood drive|toy drive|food drive|coat drive|clothing drive|donors?|donat\w*|volunteers?|charity|"
                             r"fundraiser|job fair|hiring event|vaccin\w*|clinic|graduation|commencement|lighting ceremony|"
                             r"partnership|giveaway|turkey|jobs?|employ\w*|workers?|staffers?|disabilit\w*|condiments?|"
-                            r"concessions?|vendors?|watch (?:party|parties)|viewing (?:party|parties))\b", re.I)
+                            r"concessions?|vendors?|watch (?:party|parties)|viewing (?:party|parties)|" + _OFF_FIELD_WORDS + r")\b", re.I)
 
 
 # the headline itself says the story is people off the field (a drive, a job, workers), so the venue and the team are where
 # it happens, not whom it is about; "turkey", "partnership" and "giveaway" stay out: a Thanksgiving game recap may use them
 _OFF_FIELD_TITLE_RE = re.compile(r"\b(?:blood drive|toy drive|food drive|coat drive|clothing drive|donors?|volunteers?|charity|"
                                  r"fundraiser|job fair|hiring event|jobs?|employ\w*|workers?|staffers?|disabilit\w*|condiments?|"
-                                 r"concessions?|vendors?|watch (?:party|parties)|viewing (?:party|parties))\b", re.I)
+                                 r"concessions?|vendors?|watch (?:party|parties)|viewing (?:party|parties)|" + _OFF_FIELD_WORDS + r")\b",
+                                 re.I)
 
 
 def off_the_field_title(title: str) -> bool:

@@ -6053,3 +6053,48 @@ def test_render_647_one_derailment_in_one_city_is_one_story():
                   "Saginaw approves new rail quiet zone"):
         assert not same_rare_incident(title, "", posted), title
     assert not same_rare_incident("Cowboys collapse in fourth quarter in Seattle", "", "Parking garage collapses in Fort Worth")
+
+
+STARS_SPREE_SUMMARY = (
+    "Dallas Stars players traded their hockey sticks for shopping carts Monday, helping children facing life-threatening medical "
+    "conditions pick out Christmas presents during a special shopping spree in Dallas. Christmas came a little early for several "
+    "North Texas families Monday, thanks to some familiar faces from the ice. Dallas Stars players, including Wyatt Johnston, "
+    "Jamie Benn, Tyler Seguin and Jake Oettinger, joined the Dallas Stars Foundation and nonprofit HopeKids for a holiday shopping "
+    "spree at The Toy Maven in Dallas' Preston Hollow neighborhood.")
+
+
+def test_render_648_a_teams_shopping_spree_for_sick_children_is_not_its_arena(settings, now, tmp_path, monkeypatch):
+    """Dec 8, render 648: NBC 5's "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses" (players
+    at a HopeKids shopping spree in a Preston Hollow toy store) was drafted with the Stars' ice at the American Airlines Center
+    on a game night (BullDawg2021, CC BY 4.0); skipped. The Stars' ice was not among the stadium topics that stand for games
+    only, and a shopping spree, a nonprofit and children facing serious illnesses were not among the words that say a team
+    is off the field. A team's visit, spree or hospital day takes a picture of it or none."""
+    import ftworthtv.images as images
+    from ftworthtv.images.library import STADIUM_TOPICS, drop_stadiums_off_the_field, off_the_field_title
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses"
+    assert "stars-ice" in STADIUM_TOPICS
+    assert drop_stadiums_off_the_field(["stars-ice", "aac"], f"{title} {STARS_SPREE_SUMMARY}") == []
+    assert off_the_field_title(title)
+    for t in ("Cowboys players visit patients at Cook Children's", "Rangers make hospital visits before Christmas",
+              "Mavericks team up with nonprofit to rebuild a court in south Dallas", "Stars host shopping spree for HopeKids families"):
+        assert off_the_field_title(t), t
+    # the games keep their ice and their stadiums
+    for t, body in (("Stars beat Flames 4-3 in overtime at American Airlines Center", "Wyatt Johnston scored the winner."),
+                    ("Cowboys host Eagles at AT&T Stadium on Sunday night", "Kickoff is at 7:20 p.m."),
+                    ("Rangers' foundation of young arms carries them past Houston", "The rotation held the Astros to two runs.")):
+        assert drop_stadiums_off_the_field(["stars-ice", "att-stadium", "globe-life-field"], f"{t} {body}"), t
+        assert not off_the_field_title(t), t
+    # end to end: no arena; a community story with no picture of its happening is not posted (no text card for community)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    story = Story(id="stars-spree", source="NBC 5 DFW", source_kind="rss", title=title, summary=STARS_SPREE_SUMMARY,
+                  url="https://www.nbcdfw.com/news/sports/stars-central/dallas-stars-bring-holiday-cheer-to-north-texas-children-facing-serious-illnesses/4115402/",
+                  published=now - timedelta(hours=14), category_hint="community", extra={"scope": "dfw"})
+    story.category = "community"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "community"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset.provider in ("card", "placeholder") and "stars" not in (asset.subject or ""), (asset.provider, asset.subject)
