@@ -646,6 +646,11 @@
       "reason": "daily cap for sports reached",
       "title": "Mariah Carey Set to Sing National Anthem at 2027 Super Bowl"
     },
+    "c4d29de5269373e6": {
+      "at": "2026-12-08T23:12:54.535683+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Keller ISD considers smaller bond, greater transparency after voters reject $828M package"
+    },
     "c720376c584e098c": {
       "at": "2026-12-07T02:13:01.348177+00:00",
       "reason": "daily cap for sports reached",
@@ -725,6 +730,11 @@
       "at": "2026-12-08T00:50:29.113841+00:00",
       "reason": "daily cap for community reached",
       "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake"
+    },
+    "f14b1185702b7fb5": {
+      "at": "2026-12-08T23:12:54.535708+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
     },
     "f1d7d245ad5c265c": {
       "at": "2026-12-08T19:20:30.115457+00:00",
@@ -7031,10 +7041,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
+    "08877ee620af3f9c": {
+      "at": "2026-12-08T23:12:54.536739+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
+    },
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
+    },
+    "0b2095fbc3e24bf0": {
+      "at": "2026-12-08T23:12:54.536752+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
     "231f126eb864dc34": {
       "at": "2026-12-08T22:43:08.369243+00:00",
@@ -7097,7 +7117,7 @@
       "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "7a4e546bcd49ea2e": {
-      "at": "2026-12-08T20:51:49.861293+00:00",
+      "at": "2026-12-08T23:12:54.536761+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
@@ -7147,7 +7167,7 @@
       "title": "What powers will Texas’ new Democratic lieutenant governor have? That depends on the GOP-controlled Senate."
     },
     "d7c24af515784acf": {
-      "at": "2026-12-08T20:51:49.861258+00:00",
+      "at": "2026-12-08T23:12:54.536758+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
@@ -7187,7 +7207,7 @@
       "title": "First images from NASA's Roman Space Telescope capture the universe like never before"
     },
     "fced1be026288544": {
-      "at": "2026-12-08T20:51:49.861249+00:00",
+      "at": "2026-12-08T23:12:54.536755+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Could Texas soon make drinking water out of thin air?"
     },
