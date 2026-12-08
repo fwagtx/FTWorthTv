@@ -814,6 +814,32 @@ _MISSING_OBJECT_RE = re.compile(r"\b(?:spoke|speaks|speaking|talked|talks|talkin
                                 r"(?!\s+(?:\d|(?:a (?:dozen|hundred|thousand|half)|one|two|three|four|five|six|seven|eight|nine|ten|"
                                 r"twenty|thirty|forty|fifty|sixty|hundreds|thousands|dozens|half)\b))", re.I)
 
+# Dec 8, render 646: KENS 5's "According to a release from the U.S. Attorney's Office for the Northern District of Texas,
+# alleged member of 8block, a criminal street gang." (the man's name had gone to the next sentence, "Daylen Demond Nixon was
+# charged ...") reached the caption: an attribution followed by a description of someone, with no one named and nothing said
+_ATTRIBUTION_HEAD_RE = re.compile(r"^(?:according to|per)\s+[^,]{3,200},\s+", re.I)
+_ROLE_PHRASE_RE = re.compile(r"^(?:(?:an?|the)\s+)?(?:[\w’'-]+\s+){0,3}(?:members?|leaders?|associates?|affiliates?|founders?|"
+                             r"co-founders?|heads?|boss(?:es)?|presidents?|chiefs?|owners?|operators?|managers?|directors?|"
+                             r"employees?|residents?|veterans?|officers?|deput(?:y|ies)|spokes(?:man|woman|person))\s+(?:of|at|for|with)\b",
+                             re.I)
+_DESCRIPTIVE_PARTICIPLE_RE = re.compile(r"\b(?:alleged|reputed|suspected|accused|documented|validated|admitted|self-described|"
+                                        r"purported|convicted|armed|unidentified|unnamed|retired|elected|appointed|licensed)\b", re.I)
+_CLAUSE_VERB_RE = re.compile(r"\b(?:may|might|will|would|could|can|should|must|is|are|was|were|be|been|has|have|had|does|do|did|"
+                             r"faces?|faced|says?|said|told|took|got|went|led|ran|fled|shot|hit|stole|sold|left|made|held|"
+                             r"found|kept|gave|became|remains?|seems?|appears?|\w+ed)\b", re.I)
+
+
+def _bare_attribution(sentence: str) -> bool:
+    """'According to a release ..., alleged member of 8block, a criminal street gang.': who said it, and a description of
+    someone, but no one named and no verb."""
+    head = _ATTRIBUTION_HEAD_RE.match(sentence or "")
+    if not head:
+        return False
+    rest = sentence[head.end():]
+    if not _ROLE_PHRASE_RE.match(rest):
+        return False
+    return not _CLAUSE_VERB_RE.search(_DESCRIPTIVE_PARTICIPLE_RE.sub(" ", rest))
+
 
 # Dec 3, render 481: the AP's Big 12 title preview on NBC 5 has a game line with no period ("No. 2 Utah (12-0, CFP No. 2) vs.
 # No. 8 Texas Tech (11-1, CFP No. 9), Friday, 7 p.m. CT (ABC)"), and the feed ran it into the next paragraph, so the caption
@@ -1048,6 +1074,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # post does not carry: a sentence that points below, above or to the outlet's calendar or gallery is the page's, not ours
     parts = [p for p in parts if not _POINTER_RE.search(p)]
     parts = [p for p in parts if not _MISSING_OBJECT_RE.search(p)]   # "Shoko Nakajima spoke with about TJPW's third tour"
+    parts = [p for p in parts if not _bare_attribution(p)]          # "According to a release ..., alleged member of 8block, ..."
     parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"
                                               r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
     parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]

@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 2
+    "2026-12-08": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -212,7 +212,9 @@
       "weather": 1
     },
     "2026-12-08": {
+      "community": 1,
       "other": 1,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -321,7 +323,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 1,
+      "rss": 3,
       "video": 1
     }
   },
@@ -426,7 +428,7 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 1
+      "local": 3
     }
   },
   "deferred": {
@@ -697,7 +699,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T06:52:00-06:00",
+  "last_post_at": "2026-12-08T07:42:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2050,6 +2052,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Fort Worth country club expels Bo French after social media controversies",
       "url": "https://www.fox4news.com/news/fort-worth-country-club-expels-bo-french-after-social-media-controversies"
+    },
+    "5a1cacf59cc25729": {
+      "at": "2026-12-08T07:17:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459260139",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=967144550836028662",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Seahawks dominate Cowboys 36-10",
+      "url": "https://www.cbsnews.com/texas/news/seahawks-dominate-cowboys-36-10-12-07-26/"
     },
     "5d3e30a308b09013": {
       "at": "2026-12-07T11:28:00-06:00",
@@ -4595,6 +4610,19 @@
       "title": "Dallas Weather: Rain heading to North Texas on Thursday after mild, windy Wednesday",
       "url": "https://www.fox4news.com/weather/dallas-weather-rain-heading-north-texas-thursday-after-mild-windy-wednesday"
     },
+    "f0dc3ec2d36c6490": {
+      "at": "2026-12-08T07:42:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459260197",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8832706598925938743",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake",
+      "url": "https://fortworthreport.org/2026/12/07/fix-it-together-jewish-community-encapsulates-spirit-of-hanukkah-lights-in-southlake/"
+    },
     "f288f7af12924966": {
       "at": "2026-11-19T21:00:00+00:00",
       "category": "sports",
@@ -5801,6 +5829,11 @@
       "reason": "the same Baylor hire of UTSA's Jeff Traylor as the 8:10 post (CBS Sports' version), with a run-on caption",
       "title": "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights"
     },
+    "796cc4847e43e54b": {
+      "at": "2026-12-08T12:47:04.110209+00:00",
+      "reason": "caption broken: \"According to a release from the U.S. Attorney's Office for the Northern District of Texas, alleged member of 8block, a crim",
+      "title": "Alleged gang member indicted on federal 'machinegun' charge in Dallas"
+    },
     "79edd98f008b11a6": {
       "at": "2026-11-23T22:15:30.424563+00:00",
       "reason": "ESPN's Texas A&M interim athletic director: College Station's athletics office is not Fort Worth news, and Kyle Field stood in for a job cha",
@@ -6747,7 +6780,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 337,
+  "total_posts": 339,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6829,11 +6862,6 @@
       "reason": "retry: the downtown skyline stood in for the city's holiday traditions feature (Leonard's Toyland, the Burnett Park tree); a community story",
       "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
-    "a89df0f545c04e47": {
-      "at": "2026-12-07T12:46:56.022969+00:00",
-      "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
-      "title": "Two women shot, injured in early morning Dallas shooting"
-    },
     "c5c8f5f88180dbe8": {
       "at": "2026-12-08T00:17:42.528392+00:00",
       "reason": "no picture of the subject that we may use",
@@ -6873,6 +6901,11 @@
       "at": "2026-12-07T18:47:09.738186+00:00",
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
+    },
+    "eaa9af2a38d2e75b": {
+      "at": "2026-12-08T12:47:04.112048+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Train derailment in Saginaw closes all lanes of Saginaw Boulevard"
     },
     "f15d333ecbec0676": {
       "at": "2026-12-07T18:25:05.823186+00:00",

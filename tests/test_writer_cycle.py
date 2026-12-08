@@ -5991,3 +5991,42 @@ def test_render_645_a_school_named_as_where_a_crime_happened_is_not_the_picture(
     copy = copy.model_copy(update={"category": "crime"})
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asset.provider in ("card", "placeholder") and "school" not in (asset.subject or ""), (asset.provider, asset.subject)
+
+
+MACHINEGUN_SUMMARY = (
+    "Daylen Nixon is accused of possessing a Glock converted to fire automatically, found during an Oct. 30 stop at a Dallas "
+    "apartment complex. DALLAS — A federal grand jury in Dallas has indicted an alleged gang member on federal 'machine gun' "
+    "charges as part of Operation Deep Cover case. According to a release from the U.S. Attorney's Office for the Northern "
+    "District of Texas, alleged member of 8block, a criminal street gang. Daylen Demond Nixon was charged with one count of "
+    "possession of a machine gun following a criminal complaint in November. Officials say on October 30, Dallas Police "
+    "surveilled Terrance at the Southern Oaks apartment complex, which they say the city of Dallas has designated as a "
+    "high-crime area.")
+
+
+def test_render_646_an_attribution_with_no_one_named_and_nothing_said_is_not_a_sentence(settings, now):
+    """Dec 8, render 646: KENS 5's "Alleged gang member indicted on federal 'machinegun' charge in Dallas" was drafted with
+    "According to a release from the U.S. Attorney's Office for the Northern District of Texas, alleged member of 8block, a
+    criminal street gang." in its caption: the release's description of the man, whose name had gone on to the next sentence,
+    with no verb. The draft was skipped. A sentence that says who said it and then only describes someone is no sentence."""
+    title = "Alleged gang member indicted on federal 'machinegun' charge in Dallas"
+    story = Story(id="kens-8block", source="KENS 5 San Antonio", source_kind="rss", title=title, summary=MACHINEGUN_SUMMARY,
+                  url="https://www.kens5.com/article/news/local/texas/alleged-gang-member-indicted-federal-machinegun-charge-dallas/"
+                      "287-789ee477-7b26-4d17-ba3f-aea7f3d64c1a",
+                  published=now - timedelta(hours=3), extra={"scope": "dfw"})
+    caption = template_copy(story, settings, now).caption
+    assert "alleged member of 8block, a criminal street gang." not in caption, caption
+    assert "Daylen Demond Nixon was charged with one count of possession of a machine gun" in caption, caption
+    from ftworthtv.writer import _bare_attribution
+    for fragment in ("According to a release from the U.S. Attorney's Office for the Northern District of Texas, alleged member "
+                     "of 8block, a criminal street gang.", "Per police, a known associate of the Crips gang.",
+                     "According to the sheriff's office, former owner of the Lake Worth bait shop."):
+        assert _bare_attribution(fragment), fragment
+    # an attribution followed by a clause keeps its sentence, a role named in it included
+    for sentence in ("According to police, a member of the gang was arrested Friday.",
+                     "According to the release, Nixon is an alleged member of 8block, a criminal street gang.",
+                     "According to officials, members of the gang face federal charges.",
+                     "According to police, the man ran from officers.",
+                     "According to the city, residents of the Fairmount neighborhood packed the meeting.",
+                     "According to the district, the head of security resigned.",
+                     "Members of 8block, a criminal street gang, were indicted."):
+        assert not _bare_attribution(sentence), sentence
