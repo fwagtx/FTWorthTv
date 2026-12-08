@@ -992,6 +992,35 @@ def press_release(title: str, summary: str = "") -> bool:
     return bool(_PRESS_RELEASE_RE.search(f"{title or ''} {(summary or '')[:600]}"))
 
 
+# Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in Flower Mound" was the
+# brokerage's own release ("FLOWER MOUND, TX – December 2026 – Vision Commercial Real Estate has completed the sale of a
+# 14,785-square-foot office property ... The property offers excellent accessibility ... Vision Commercial's Founder and
+# Principal, Roger Smeltzer, and Associate, Isaac Blandford, represented the seller ... About Vision Commercial Founded in"):
+# a firm announcing the deal it brokered is its advertisement, whoever prints it. A news story about a sale ("Netflix closes
+# $380 million acquisition of Radford Studio Center") leads with the buyer or the property, and credits no broker of its own
+_DEAL_TITLE_RE = re.compile(r"^(?P<firm>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,4}?)\s+(?i:completes|closes|brokers|arranges|"
+                            r"negotiates|finalizes|facilitates|represents|secures)\b(?i:.{0,60}?\b(?:sales?|leases?|leasing|"
+                            r"acquisitions?|purchases?|dispositions?|financing|transactions?|loans?))\b")
+_BROKER_CREDIT_RE = re.compile(r"\b(?:represented|advised) the (?:seller|buyer|landlord|tenant|owner|purchaser|lessor|lessee|borrower|"
+                               r"lender)s?\b|\b(?:brokered|arranged|negotiated) the (?:sale|lease|transaction|deal|financing|loan)\b", re.I)
+
+
+def brokerage_release(title: str, summary: str = "") -> bool:
+    """'Vision Commercial Completes Significant Office Sale in Flower Mound', whose text says Vision Commercial's people
+    'represented the seller' or closes with 'About Vision Commercial': a broker's release about its own deal."""
+    m = _DEAL_TITLE_RE.match((title or "").strip())
+    if not m:
+        return False
+    words = [w for w in m.group("firm").split() if w.lower() not in ("the", "a", "an")]
+    if not words:
+        return False
+    firm, text = words[0], summary or ""
+    if re.search(r"\bAbout (?:the )?" + re.escape(firm) + r"\b", text):
+        return True                  # the release's own boilerplate: "About Vision Commercial Founded in ..."
+    return any(_BROKER_CREDIT_RE.search(s) and re.search(r"\b" + re.escape(firm.lower()) + r"\b", s.lower())
+               for s in re.split(r"(?<=[.!?])\s+", text))
+
+
 _IN_GAME_RE = re.compile(r"\b(?:at halftime|at the half|at the break|halftime (?:lead|score|deficit|update)|lead[s]? .{0,40} at halftime|"
                          r"after (?:the )?(?:first|second|third|1st|2nd|3rd) (?:quarter|period|half|inning)|through \d+ innings|"
                          r"live updates?|live score|live blog|live coverage|in progress)\b", re.I)
@@ -3848,6 +3877,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and press_release(story.title, story.summary or ""):
             dropped.append((story, "an organization's press release, not news"))
+            continue
+        if story.source_kind == "rss" and not story.official and brokerage_release(story.title, story.summary or ""):
+            dropped.append((story, "a broker's release about a deal it brokered (reads like an ad)"))   # Dec 8, render 652
             continue
         if story.source_kind == "rss" and other_city_civic(story.title):
             dropped.append((story, "another city's street or park dedication"))

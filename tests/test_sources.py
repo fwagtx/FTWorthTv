@@ -1640,3 +1640,37 @@ def test_render_650_another_citys_new_coach_introduced_is_the_hire_already_poste
     report = pipeline.run(settings, now=now.astimezone(timezone.utc), stories=[story], publisher_name="dryrun")
     assert not report.drafts
     assert ("78c313e8fd1e4af1", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]
+
+
+def test_render_652_a_brokers_release_about_its_own_deal_is_an_ad(settings, now):
+    """Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in Flower Mound"
+    was the brokerage's own release, drafted as business news with its pitch for a caption ("The property offers excellent
+    accessibility ... making it an attractive location for professional office users")."""
+    from datetime import timedelta
+    from ftworthtv.filters import brokerage_release, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Vision Commercial Completes Significant Office Sale in Flower Mound"
+    body = ("FLOWER MOUND, TX – December 2026 – Vision Commercial Real Estate has completed the sale of a 14,785-square-foot office "
+            "property at 3360 Long Prairie Road in Flower Mound, acquired by an undisclosed buyer for its legal practice. The "
+            "transaction closed October 9, 2026, bringing a prominent professional law firm to one of Flower Mound’s major "
+            "intersections. The property offers excellent accessibility and proximity to the area’s established retail, dining, and "
+            "business destinations, making it an attractive location for professional office users. Vision Commercial’s Founder and "
+            "Principal, Roger Smeltzer, and Associate, Isaac Blandford, represented the seller. Chase Traughber, Vice President of "
+            "Axis Realty Group, represented the buyer. About Vision Commercial Founded in…")
+    assert brokerage_release(title, body)
+    assert brokerage_release(title, body.split(" About Vision")[0])          # its people credited with the seller's side
+    assert brokerage_release("Vision Commercial closes office lease in Southlake", "About Vision Commercial Founded in 2009")
+    # news of a sale, a signing or a deal that credits no broker of its own stays
+    assert not brokerage_release(title, "The transaction closed October 9, 2026.")
+    assert not brokerage_release("Netflix Closes $380 Million Acquisition of Radford Studio Center", "CBRE represented the seller.")
+    assert not brokerage_release("Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins", "")
+    assert not brokerage_release("Burnett Plaza sells to Dallas investor", "Vision Commercial represented the seller.")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="71cbc17f11958e7e", source="Fort Worth Business Press", source_kind="rss", title=title, summary=body,
+                  url="https://fortworthbusiness.com/featured/vision-commercial-completes-significant-office-sale-in-flower-mound/",
+                  published=now - timedelta(hours=1), category_hint="business", always_relevant=True, weight=0.5,
+                  image_policy="none", extra={"scope": "local", "feed_title": "The Business Press"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a broker's release about a deal it brokered (reads like an ad)"

@@ -16,7 +16,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .library import FORT_WORTH_ONLY, OTHER_CITIES, SPORTS_VARIANTS, TOPIC_RULES, phrase_in, topic_excluded, venue_fits
+from .library import (FORT_WORTH_ONLY, OTHER_CITIES, SCHOOL_TOPICS, SPORTS_VARIANTS, TOPIC_RULES, gathering_title, phrase_in,
+                      topic_excluded, venue_fits)
 
 # topics that depict one specific subject; everything else in TOPIC_RULES is a beat (police, storm, highway, skyline ...)
 ENTITY_TOPICS = {
@@ -508,6 +509,8 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
                 continue
             if topic_excluded(topic, f"{name} {title or ''} {body}"):
                 continue                                   # "Baylor University Medical Center" is a Dallas hospital, not the Waco campus
+            if topic in SCHOOL_TOPICS and gathering_title(title):
+                continue                                   # Dec 8, render 652: a district's school is no picture of its conference
             variant = SPORTS_VARIANTS.get(topic) if category == "sports" else None
             if variant and variant not in out and (title is None or venue_fits(variant, f"{title} {body}", title)):
                 out.append(variant)        # Nov 24: "A wave of emotions for TCU after Dykes firing" drew an empty 2017 stadium
@@ -698,7 +701,10 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
                 continue                   # Dec 3, render 479: the U.S. Supreme Court is not the Tarrant County Courthouse
             # Dec 1, render 430: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew the Tarrant County
             # Courthouse: the library's courthouse, police cars and fire trucks are Fort Worth's, never another county's agency
-            fallback += [t for t in INSTITUTION_FALLBACK[word] if t not in fallback and not (_elsewhere(name) and t in FORT_WORTH_ONLY)]
+            # Dec 8, render 652: "Arlington ISD welcoming educational leaders ... to educational leadership conference" drew a
+            # school bus as the district's picture: the district's bus stands for the district, never for a gathering it hosts
+            fallback += [t for t in INSTITUTION_FALLBACK[word] if t not in fallback and not (_elsewhere(name) and t in FORT_WORTH_ONLY)
+                         and not (t in SCHOOL_TOPICS and gathering_title(title))]
     plan.fallback_topics = fallback
     plan.mode = "institution" if fallback else "search"
     return plan

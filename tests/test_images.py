@@ -679,3 +679,29 @@ def test_render_649_a_universitys_photo_on_the_outlets_page_is_not_its_own(monke
                  "Patrick Banis | Fort Worth Report Documenters", "Uta Schmidt", ""):
         assert not credited(ours), ours
     assert not credited("Bob Daemmrich for The Texas Tribune", source="The Texas Tribune")
+
+
+def test_render_652_a_districts_conference_takes_no_school_bus():
+    """Dec 8, render 652: WFAA's "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership
+    conference" (three days of sessions for educators) was drafted with a Dell City ISD school bus as the district's picture."""
+    from ftworthtv.images.library import SCHOOL_TOPICS, gathering_title, topics_for
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    title = "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership conference"
+    body = "The three-day conference is centered around continuous learning as well as safety, wellness and belonging."
+    assert gathering_title(title)
+    plan = plan_subject(title, body, "community")
+    assert not set(SCHOOL_TOPICS) & set(plan.fallback_topics + plan.entity_topics)
+    assert not subject_fits(title, body, "community", "topic:school-bus")[0]
+    assert not set(SCHOOL_TOPICS) & set(topics_for(f"{title} {body}", "community", "local", title=title))
+    for other in ("Keller ISD hosts STEM summit for students", "Fort Worth ISD teachers gather for annual convention",
+                  "Northwest ISD workshop trains new principals", "Arlington ISD hosts college and career expo"):
+        p = plan_subject(other, "", "community")
+        assert not set(SCHOOL_TOPICS) & set(p.fallback_topics + p.entity_topics), other
+        assert not set(SCHOOL_TOPICS) & set(topics_for(other, "community", "local", title=other)), other
+    # a district's own news keeps its bus, and so does a gathering about buses; a building's name and a news conference
+    # (where the news is told) are no gatherings
+    for keep in ("Fort Worth ISD board votes to close 18 schools", "Arlington ISD bus drivers attend safety conference"):
+        assert "school-bus" in plan_subject(keep, "", "community").fallback_topics, keep
+        assert "school-bus" in topics_for(keep, "community", "local", title=keep), keep
+    assert not gathering_title("Fort Worth ISD superintendent holds news conference on test scores")
+    assert not gathering_title("Fort Worth Convention Center expansion gets council approval")

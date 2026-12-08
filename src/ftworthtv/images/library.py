@@ -166,7 +166,11 @@ OTHER_CITIES = ("dallas", "houston", "austin", "san antonio", "arlington", "dent
                 "san marcos", "new braunfels", "round rock", "the woodlands", "killeen", "laredo", "midland", "odessa", "abilene",
                 "beaumont", "kerrville", "georgetown", "pflugerville", "cedar park", "san angelo", "wichita falls", "brownsville",
                 "mcallen", "harlingen", "nacogdoches", "lufkin", "texarkana", "longview", "conroe", "sugar land", "pearland",
-                "league city", "baytown", "seguin", "boerne", "san marcos, texas")
+                "league city", "baytown", "seguin", "boerne", "san marcos, texas",
+                # Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in
+                # Flower Mound" searched "Flower Mound" as its subject and found "Nicole's Fairy Tree Chalkbox in Flower Mound
+                # TX": a Denton County town is where a story happens, like the cities above, never what its photo shows
+                "flower mound", "lewisville", "highland village", "little elm", "coppell")
 
 
 VENUE_NAMES = {"att-stadium": ("at&t stadium",), "globe-life-field": ("globe life",), "aac": ("american airlines center",),
@@ -397,6 +401,19 @@ _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transpo
 # a headline about a school, its people or its buses; "district" alone stays out ("district attorney", "district judge")
 _SCHOOL_TITLE_RE = re.compile(r"\b(?:schools?|isds?|school districts?|students?|teachers?|educators?|principals?|superintendents?|"
                               r"campus(?:es)?|classrooms?|pupils?|kindergarten\w*|pre-?k|elementary|bus|buses|busing|bussing)\b", re.I)
+# Dec 8, render 652: WFAA's "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership
+# conference" (three days of sessions for educators) drew a Dell City ISD school bus: a conference, a summit or a convention
+# is people gathered for it, and a district's bus or a school building is no picture of them. A headline about such a
+# gathering takes a photo of it or none ("convention center" names a building; a news conference only carries the news)
+_GATHERING_RE = re.compile(r"\b(?<!news )(?<!press )(?:conferences?|summits?|conventions?(?!\s+cent(?:er|re))|symposi(?:um|ums|a)|"
+                           r"workshops?|expos?)\b", re.I)
+SCHOOL_TOPICS = ("school-bus", "schools", "keller-isd", "northwest-isd")
+
+
+def gathering_title(title: str | None) -> bool:
+    """'... to educational leadership conference': the headline is about people gathered somewhere, not about a school; a
+    headline about buses keeps its bus."""
+    return bool(_GATHERING_RE.search(title or "")) and not _BUS_RE.search(title or "")
 
 
 # Dec 4, render 511: WFAA's "Texas environmental agency, employee retirement system confirm "cyber incidents" but few details"
@@ -529,6 +546,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # School": a school named as the place something happened is where, not what. A crime, a crash or a fire takes the
         # school-bus or schools topic only when its headline is about a school, its students, its staff or its buses
         out = [t for t in out if t not in ("school-bus", "schools")]
+    if gathering_title(title):
+        out = [t for t in out if t not in SCHOOL_TOPICS]     # Dec 8, render 652: a conference of educators is not a school bus
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a

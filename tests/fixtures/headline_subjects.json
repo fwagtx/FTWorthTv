@@ -712,5 +712,33 @@
    "Dallas Stars"
   ],
   "lesson": "Dec 8 (render 648): NBC 5's story on Stars players at a HopeKids shopping spree in a Preston Hollow toy store drew the Stars' ice at the American Airlines Center on a game night: the ice was not a stadium topic, and a shopping spree, a nonprofit and children facing serious illnesses did not say the team was off the field. A team's visit, spree or hospital day takes a picture of it or none"
+ },
+ {
+  "title": "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership conference",
+  "body": "The three-day conference is centered around continuous learning as well as safety, wellness and belonging.",
+  "category": "community",
+  "mode": "search",
+  "not_topics": [
+   "school-bus",
+   "schools"
+  ],
+  "not_fallback": [
+   "school-bus",
+   "schools"
+  ],
+  "search": [
+   "Arlington ISD"
+  ],
+  "lesson": "Dec 8 (render 652): WFAA's story on a three-day leadership conference Arlington ISD was hosting for educators from dozens of districts drew a Dell City ISD school bus, as the district's picture: a district's bus stands for the district and its schools, never for a conference, a summit or a convention it holds. A gathering takes a picture of it or none"
+ },
+ {
+  "title": "Vision Commercial Completes Significant Office Sale in Flower Mound",
+  "body": "FLOWER MOUND, TX – December 2026 – Vision Commercial Real Estate has completed the sale of a 14,785-square-foot office property at 3360 Long Prairie Road in Flower Mound, acquired by an undisclosed buyer for its legal practice.",
+  "category": "business",
+  "mode": "search",
+  "not_search": [
+   "Flower Mound"
+  ],
+  "lesson": "Dec 8 (render 652): the Fort Worth Business Press's reprint of a brokerage's release searched \"Flower Mound\" as its subject and found \"Nicole's Fairy Tree Chalkbox in Flower Mound TX\": a Denton County town is where a story happens, like Plano or Denton, never what its photo shows"
  }
 ]
