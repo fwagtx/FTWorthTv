@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-104216/01-pack-it-up-the-cowboys-are-getting-destroyed-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-104216/01-pack-it-up-the-cowboys-are-getting-destroyed-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Pack it up. The Cowboys are getting destroyed in Seattle",
+    "caption": "It's been an embarrassing first half for the Dallas Cowboys on Monday Night Football.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nfl/cowboys/pack-it-up-cowboys-getting-destroyed-in-seattle/287-12d6ee15-e3c8-4181-bf2a-f312b95f2caf\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e14ac6e5560d726d",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Pack it up. The Cowboys are getting destroyed in Seattle.",
+    "summary": "It's been an embarrassing first half for the Dallas Cowboys on Monday Night Football.",
+    "url": "https://www.wfaa.com/article/sports/nfl/cowboys/pack-it-up-cowboys-getting-destroyed-in-seattle/287-12d6ee15-e3c8-4181-bf2a-f312b95f2caf",
+    "published": "2026-12-08T03:00:37+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/a5c85efd-2646-40cc-b910-3f012e15149c/20261208T040726/a5c85efd-2646-40cc-b910-3f012e15149c_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "cowboys",
+        "sports",
+        "nfl"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.2158
+  }
+}
