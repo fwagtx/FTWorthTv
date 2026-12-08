@@ -435,6 +435,11 @@
     }
   },
   "deferred": {
+    "005c6402f349dba9": {
+      "at": "2026-12-08T19:20:30.115453+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
+    },
     "06c8b758398176b9": {
       "at": "2026-12-08T02:26:55.083733+00:00",
       "reason": "daily cap for crime reached",
@@ -495,6 +500,11 @@
       "reason": "daily cap for culture reached",
       "title": "Netflix Stuffs Kids Stockings With ‘Sing’ and ‘Steps’ Shorts, New Animated Film ‘Eddie and the Beanstalk’"
     },
+    "37b9128728724b03": {
+      "at": "2026-12-08T19:20:30.115468+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
+    },
     "40a3ab68f8d0bf8b": {
       "at": "2026-12-07T22:47:24.851005+00:00",
       "reason": "daily cap for sports reached",
@@ -524,6 +534,11 @@
       "at": "2026-12-08T04:48:29.674239+00:00",
       "reason": "daily cap for sports reached",
       "title": "Seahawks dominate Cowboys 36-10"
+    },
+    "61ce3a763086959f": {
+      "at": "2026-12-08T19:20:30.115461+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
     "6b6c8f41f0ea4f6d": {
       "at": "2026-12-08T18:51:08.571282+00:00",
@@ -579,6 +594,11 @@
       "at": "2026-12-07T23:45:59.238146+00:00",
       "reason": "daily cap for community reached",
       "title": "UTA launches innovative AI-driven architecture research lab"
+    },
+    "992de8f7210c1820": {
+      "at": "2026-12-08T19:20:30.115464+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Practicing safe gun storage? Make sure you can check all the boxes"
     },
     "9da4f9eae1c5be3e": {
       "at": "2026-12-07T23:15:35.231694+00:00",
@@ -689,6 +709,11 @@
       "at": "2026-12-08T00:50:29.113841+00:00",
       "reason": "daily cap for community reached",
       "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake"
+    },
+    "f1d7d245ad5c265c": {
+      "at": "2026-12-08T19:20:30.115457+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Lawyers demand release of 8-year-old girl held 400 miles from North Texas family after ICE arrest"
     },
     "f52751f2bf7e07b1": {
       "at": "2026-12-08T04:48:29.674386+00:00",
@@ -5227,6 +5252,11 @@
       "at": "2026-11-24T14:19:38.948091+00:00",
       "reason": "Texas Monthly's Shana Feste profile: a magazine culture feature with a Flanders art-history chart for a Netflix film; rules added"
     },
+    "07eea7ad25d9bee5": {
+      "at": "2026-12-08T19:20:30.114351+00:00",
+      "reason": "a call to vote in an awards contest, not news: the caption could not say whose mascots Biscuit and Buzzy are, and the card carried WFAA's 'H",
+      "title": "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote."
+    },
     "08026028f9fef8cf": {
       "at": "2026-12-01T14:19:20.154767+00:00",
       "reason": "same news already posted: each signing in the roundup went out (Imanaga Nov 29 9:50 am, Raley Nov 29 11:09 am, Mullins Nov 30 2:20 pm)",
@@ -5582,6 +5612,11 @@
       "at": "2026-11-25T22:45:44.870336+00:00",
       "reason": "Fort Worth Weekly's 'Hexed: 'Cause It's Witchcraft': a Disney film review (Film Reviews section) with a column's rhetoric, drafted with the ",
       "title": "Hexed: ’Cause It’s Witchcraft"
+    },
+    "406cd93266706fa1": {
+      "at": "2026-12-08T19:20:30.114371+00:00",
+      "reason": "a national college-basketball column (Trotter's Trends), not Fort Worth or regional news; the caption was the writer's voice",
+      "title": "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and High Point"
     },
     "4075c301fc5fae74": {
       "at": "2026-11-25T23:44:18.814697+00:00",
@@ -7005,7 +7040,7 @@
       "title": "Acme Brick Company Wins Four Awards in National Architecture Competition"
     },
     "72996a273cd1a3e3": {
-      "at": "2026-12-08T16:45:03.225097+00:00",
+      "at": "2026-12-08T19:20:30.116298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
     },
@@ -7065,7 +7100,7 @@
       "title": "Saginaw Boulevard reopened after early morning train derailment"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-08T16:45:03.225108+00:00",
+      "at": "2026-12-08T19:20:30.116317+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
