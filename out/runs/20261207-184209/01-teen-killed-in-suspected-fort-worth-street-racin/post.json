@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-184209/01-teen-killed-in-suspected-fort-worth-street-racin/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-184209/01-teen-killed-in-suspected-fort-worth-street-racin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Teen killed in suspected Fort Worth street racing crash days before 20th birthday",
+    "caption": "Police say Alejandro Martinez was on foot when he was struck by a suspected street racer who did not stop to help. A suspected street racing crash in Fort Worth left a 19-year-old dead and another teen facing criminal charges.\n\nA 19-year-old driver was arrested on a charge of racing on highway causing serious bodily injury, according to online court records. Police said the driver did not stop to help.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/teen-killed-in-suspected-fort-worth-street-racing-crash-days-before-20th-birthday/4115397/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f164e025b0d6d9c4",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Teen killed in suspected Fort Worth street racing crash days before 20th birthday",
+    "summary": "Police say Alejandro Martinez was on foot when he was struck by a suspected street racer who did not stop to help. The driver faces charges. A suspected street racing crash in Fort Worth left a 19-year-old dead and another teen facing criminal charges. Fort Worth police said Alejandro Martinez, known to his loved ones as AJ, was not racing but was on foot when he was struck by a car on Liberty Way over the weekend. A 19-year-old driver was arrested on a charge of racing on highway causing serious bodily injury, according to online court records. Police said the driver did not stop to help. The driver has been released from jail on bond as of Monday afternoon. In a statement, the driver's attorney said the driver \"contacted the Fort Worth Police Department and voluntarily surrendered. He has cooperated fully and will continue to respect the legal process.\" A witness who shared video of…",
+    "url": "https://www.nbcdfw.com/news/local/teen-killed-in-suspected-fort-worth-street-racing-crash-days-before-20th-birthday/4115397/",
+    "published": "2026-12-07T23:54:06+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AJ-memorial.png?fit=725,408&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 1.0484
+  }
+}
