@@ -507,6 +507,11 @@
       "reason": "daily cap for sports reached",
       "title": "Sources: Missouri QB Simmons, Dart's backup at Ole Miss, declares for NFL draft"
     },
+    "5a1cacf59cc25729": {
+      "at": "2026-12-08T04:48:29.674239+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Seahawks dominate Cowboys 36-10"
+    },
     "6cb2718e14c31a1d": {
       "at": "2026-12-07T23:15:35.231675+00:00",
       "reason": "daily cap for community reached",
@@ -647,6 +652,11 @@
       "reason": "daily cap for community reached",
       "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
+    "ef03a70d0bce5ef7": {
+      "at": "2026-12-08T04:48:29.674381+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Plano woman warns of QR code parking fee scam in Downtown Fort Worth"
+    },
     "f0dc3ec2d36c6490": {
       "at": "2026-12-08T00:50:29.113841+00:00",
       "reason": "daily cap for community reached",
@@ -656,6 +666,11 @@
       "at": "2026-12-06T17:49:01.516182+00:00",
       "reason": "daily cap for community reached",
       "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
+    },
+    "f52751f2bf7e07b1": {
+      "at": "2026-12-08T04:48:29.674386+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f718fef653613d38": {
       "at": "2026-12-08T03:47:44.951925+00:00",
@@ -6755,6 +6770,11 @@
       "reason": "older than the window by the article page's own date (the feed's dates are its build time)",
       "title": "Dallas woman dead after stabbing call, disturbance"
     },
+    "967055dc2e6e1bab": {
+      "at": "2026-12-08T04:48:29.675456+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "JPS sues patient’s daughter in attempt to transfer patient to long-term care facility"
+    },
     "a0e7976d0fd10450": {
       "at": "2026-12-07T17:48:26.253602+00:00",
       "reason": "retry: the downtown skyline stood in for the city's holiday traditions feature (Leonard's Toyland, the Burnett Park tree); a community story",
@@ -6816,12 +6836,12 @@
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f81c334f34bd27ab": {
-      "at": "2026-12-08T02:26:55.084676+00:00",
+      "at": "2026-12-08T04:48:29.675470+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Worthington Bank relocating to City Center Tower One, expanding downtown operations"
     },
     "f8e852630f966e16": {
-      "at": "2026-12-08T02:26:55.084695+00:00",
+      "at": "2026-12-08T04:48:29.675477+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas to consider new zoning rules for data centers as industry expands across North Texas"
     },
@@ -6836,7 +6856,7 @@
       "title": "First images from NASA's Roman Space Telescope capture the universe like never before"
     },
     "fe3c92fb54bb30b2": {
-      "at": "2026-12-08T02:26:55.084693+00:00",
+      "at": "2026-12-08T04:48:29.675475+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Not Your Grandmother’s Christmas Carol Casa Mañana puts a new spin on a classic story"
     },
