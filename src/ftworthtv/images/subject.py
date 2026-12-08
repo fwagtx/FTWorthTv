@@ -1008,6 +1008,29 @@ def happened(title: str, kind: str = "rss") -> bool:
     return True
 
 
+# Dec 7, render 637: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" drew NASA's 2025 photo of
+# the telescope standing in Goddard's clean room (entity:nasa). On the card, "Here are the first photos" sits over the picture
+# and says the picture is one of them. A headline that presents pictures takes one of those pictures, taken in the days around
+# the story, or none: a file photo of the subject is a stand-in, like the stadium for a play.
+_PICTURE_NOUNS = r"(?:photos?|photographs?|images?|pictures?|pics|footage|snapshots?)"
+_PRESENTS_PICTURES_RE = re.compile(
+    r"\b(?:here(?:'s|’s| are| is)|see|look at|take a look at|check out)\s+(?:[\w’'-]+\s+){0,4}?" + _PICTURE_NOUNS + r"\b|"
+    r"\bfirst(?:-ever)?\s+(?:[\w’'-]+\s+){0,2}?" + _PICTURE_NOUNS +
+    r"(?=\s+(?:from|of|by|taken|captured|shot|inside|show|shows|reveal|reveals)\b|\s*$|\s*[:,;.!?—–])|"
+    r"\b(?:new|latest|stunning|striking|incredible|rare|never-before-seen|dramatic)\s+(?:[\w’'-]+\s+)?" + _PICTURE_NOUNS +
+    r"\s+(?:from|of|show|shows|showed|reveal|reveals|revealed|capture|captures|captured)\b|"
+    r"\b(?:photo|photograph|image|picture|video|footage|snapshot)\s+(?:shows|showed|reveals|revealed|captures|captured)\b|"
+    r"\b(?:photos|photographs|images|pictures|videos|snapshots)\s+(?:show|showed|reveal|revealed|capture|captured)\b|"
+    r"^\s*(?:photos?|pictures|in (?:photos|pictures)|photo gallery|gallery)\s*[:|–—-]", re.I)
+
+
+def presents_pictures(title: str, kind: str = "rss") -> bool:
+    """A headline that presents pictures ("Here are the first photos from NASA's new Roman Space Telescope", "Photos show
+    the damage", "PHOTOS: ..."): the picture under it reads as one of them, so a file photo of the subject will not do.
+    Only an outlet's article is affected; a video link carries its own frame."""
+    return kind == "rss" and bool(_PRESENTS_PICTURES_RE.search(title or ""))
+
+
 _NAMED_TO_ROLE_RE = re.compile(r"\b(?:names?|named|appoints?|appointed|taps|tapped|tabs|tabbed)\b(?:[^.]|\b(?:dr|jr|sr|st|mr|mrs|ms|lt|sgt|gen|col|rev)\.){0,50}?\b(?:interim |acting |new )?"
                                r"(?:head coach|coach|athletic director|coordinator|police chief|fire chief|chief|superintendent|"
                                r"president|ceo|director|manager|chancellor|provost|dean|principal|commissioner)\b|"

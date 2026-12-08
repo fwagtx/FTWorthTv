@@ -6110,6 +6110,11 @@
       "reason": "a speculative ranking column (CBS Sports' coach-candidate tiers), not news",
       "title": "A premature, unauthorized, tiered ranking of every possible Dallas Cowboys coach -- should Jerry Jones need it"
     },
+    "b3ba0359e45b769f": {
+      "at": "2026-12-08T01:19:55.037554+00:00",
+      "reason": "photo does not fit: under \"Here are the first photos from NASA's new Roman Space Telescope\" the card showed NASA's 2025 file photo of the te",
+      "title": "Here are the first photos from NASA’s new Roman Space Telescope"
+    },
     "b4685252cc9be1f2": {
       "at": "2026-11-27T18:16:06.866629+00:00",
       "reason": "another metro's crime: a DPS trooper's pursuit in downtown San Antonio is San Antonio news, not statewide",
@@ -6603,7 +6608,7 @@
   "total_posts": 334,
   "tried": {
     "0953ae6a362541a0": {
-      "at": "2026-12-07T22:47:24.851712+00:00",
+      "at": "2026-12-08T01:19:55.039434+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Vision Commercial Secures Two New Restaurant Leases Along South Cooper Street in Arlington"
     },

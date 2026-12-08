@@ -301,8 +301,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 sp.mode = "entity"
         log.info("photo subject for %r: %s (%s)", story.title[:60], sp.mode, sp.primary or ", ".join(lib_topics[:3]))
         avoid = avoid_words_for(story.text())
-        from .subject import happened as _happened
+        from .subject import happened as _happened, presents_pictures
         visual_event = _happened(story.title, story.source_kind)   # a play, a crash, a ceremony: a picture of it or none, never the venue
+        # "Here are the first photos from NASA's new Roman Space Telescope": one of those photos or none, never the telescope
+        # in its clean room a year before (render 637)
+        visual_event = visual_event or presents_pictures(story.title, story.source_kind)
         library_first = (sp.mode in ("entity", "institution") or (copy.category not in PROVIDER_FIRST and story.source_kind not in ("event", "event_roundup"))) and not visual_event
 
         # a culture moment is what its picture shows: Dec 1, render 429, the calendar's "The Stockyards in December is a

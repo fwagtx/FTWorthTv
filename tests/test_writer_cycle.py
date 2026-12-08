@@ -5759,3 +5759,58 @@ def test_render_636_one_street_racing_death_is_one_story():
                                     "", "Wrong-way driver causes deadly crash on Fort Worth highway")
     assert same_rare_fatal_incident("Fort Worth murder-suicide leaves 2 dead, police say", "",
                                     "Police: 2 found dead in apparent murder-suicide in Fort Worth home")
+
+
+def test_render_637_a_headline_that_presents_pictures_takes_one_of_them(settings, now, tmp_path, monkeypatch):
+    """Dec 7, render 637: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" drew NASA's 2025 photo
+    of the telescope standing in Goddard's clean room (entity:nasa). Under "Here are the first photos" the picture reads as one
+    of them. A headline that presents pictures takes one of those pictures, taken in the days around the story, or none; a
+    national story with none is not a text card, so it is not posted."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images.providers import PhotoCandidate
+    from ftworthtv.images.subject import presents_pictures
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Here are the first photos from NASA’s new Roman Space Telescope"
+    for t in (title, "Here are the first photos from NASA's new Roman Space Telescope",
+              "First images from NASA's Roman Space Telescope capture the universe like never before",
+              "2027 BRIT Awards Trophy Designed by ‘One of Britain’s Greatest Living Artists’: See Photos",
+              "Olivia Rodrigo, RAYE, Hilary Duff Headline Jingle Ball 2026: See the Best Pics",
+              "Photos: A deluge of rain triggers flooding and mudslides in Southern California",
+              "PHOTOS: Thousands line Main Street for the Fort Worth Parade of Lights",
+              "Photos show damage after storms tear through Haltom City",
+              "New images from NASA's Juno show Jupiter's south pole", "Webb telescope's first images",
+              "See the first-ever images of a black hole's shadow", "Drone footage shows flooding along the Trinity River"):
+        assert presents_pictures(t), t
+    for t in ("Apple’s Top Podcasts Of 2026: ‘Crime Junkie’ Topples Joe Rogan While Paige DeSorbo & Hannah Berner’s ‘Giggly Squad’ "
+              "Takes Video Show Crown", "NASA's Roman Space Telescope launches to study dark energy",
+              "Here's where to see Christmas lights in Fort Worth", "Here's how to see the Geminid meteor shower this week",
+              "Fort Worth photographer opens a gallery in the Near Southside", "Police release photos of suspects in Arlington robbery",
+              "Here's what to know about the Fort Worth bond election", "Amon Carter Museum opens photography exhibit",
+              "First look at the new Dickies Arena concourse", "Here are the council members' views on the stadium deal"):
+        assert not presents_pictures(t), t
+    assert not presents_pictures(title, "video")          # a video link carries its own frame
+    # the post itself: the planner is offered the clean-room file and must not take it, nor any older file
+    still = tmp_path / "roman.jpg"
+    Image.new("RGB", (1200, 800), (200, 200, 210)).save(still)
+    roman = PhotoCandidate(id="commons:roman", url="https://upload.wikimedia.org/roman.jpg", credit="Photo: NASA/Jolearra Tshiteya",
+                           license="wikimedia-cc", provider="wikimedia", title="File:Over the course of several hours, technicians "
+                           "meticulously connected the inner and outer segments of NASA’s Nancy Grace Roman Space Telescope.jpg",
+                           source_url="https://commons.wikimedia.org/wiki/File:Roman_Space_Telescope_completed.jpg", width=1200, height=800)
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: calls.append((queries, k.get("taken_after"))) or roman)
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
+    settings.offline = False
+    body = ("The Milky Way in 10 billion pixels. The telescope’s first batch of images show distant stars, galaxies, nebulas, and "
+            "the center of the Milky Way. NASA released the first seven images from the Nancy Grace Roman Space Telescope that "
+            "launched in August to study exoplanets, dark matter, and dark energy.")
+    story = Story(id="verge", source="The Verge", source_kind="rss", title=title, summary=body,
+                  url="https://www.theverge.com/science/1051726/nasa-roman-space-telescope-photos", published=now - timedelta(minutes=30),
+                  category_hint="other", extra={"scope": "national"})
+    story.category = "other"
+    copy, writer = write_copy(story, settings, now)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset.provider in ("card", "placeholder") and asset.photo_id != "commons:roman", asset
+    assert all(after for _, after in calls), calls       # only pictures taken in the days around the story were looked for
