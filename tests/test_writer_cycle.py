@@ -6224,3 +6224,39 @@ def test_drop_headline_teaser_keeps_a_headlines_own_news():
     assert drop_headline_teaser(t) == t
     assert drop_headline_teaser("Holiday trash schedule. Here's what to know") == "Holiday trash schedule. Here's what to know"
     assert drop_headline_teaser("Fort Worth council approves budget") == "Fort Worth council approves budget"
+
+
+def _tarnok_files():
+    from ftworthtv.images.providers import PhotoCandidate
+    mural = PhotoCandidate(id="commons-190555941", url="https://upload.wikimedia.org/c.jpg",
+                           credit="Photo: Globetrotter19 via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc", provider="wikimedia",
+                           source_url="https://commons.wikimedia.org/wiki/File:Bahnhof,_L%C3%A4rmschutzwand_SO,_Star_Wars,_2026_T%C3%A1rnok.jpg",
+                           width=4000, height=3000,
+                           alt="noise barrier with murals by the members of the TCH Art Association of Tárnok. Mural related to Star War film",
+                           title="Bahnhof, Lärmschutzwand SO, Star Wars, 2026 Tárnok", taken="2026-04-12T10:00:00",
+                           places="Street art of Star Wars|Noise barriers of Tárnok railway station - murals|April 2026 Hungary photographs")
+    ride = PhotoCandidate(id="commons-2", url="https://upload.wikimedia.org/d.jpg", credit="Photo: A. Visitor via Wikimedia Commons (CC BY 4.0)",
+                          license="wikimedia-cc", provider="wikimedia",
+                          source_url="https://commons.wikimedia.org/wiki/File:Star_Wars_Galaxy%27s_Edge_Millennium_Falcon_2026.jpg",
+                          width=4000, height=3000, alt="The Millennium Falcon at Star Wars: Galaxy's Edge, Disneyland",
+                          title="Star Wars Galaxy's Edge Millennium Falcon 2026", taken="2026-05-01T12:00:00",
+                          places="Star Wars: Galaxy's Edge (Disneyland)|Millennium Falcon")
+    return mural, ride
+
+
+def test_render_662_a_mural_of_a_subject_is_a_painted_wall_not_the_subject(settings, monkeypatch):
+    """Dec 8, render 662: Variety's Star Wars and Magic: The Gathering story was drafted with "Bahnhof, Lärmschutzwand SO, Star
+    Wars, 2026 Tárnok.jpg", a fan's mural on a railway noise barrier in Hungary; only its description ("noise barrier with
+    murals") and its categories ("Street art of Star Wars") said so."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import find_photo, street_art_photo
+    mural, ride = _tarnok_files()
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: [[mural, ride]])
+    story = ("Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in 2027 Magic: The "
+             "Gathering is going to a galaxy far, far away.")
+    got = find_photo(["fresh:Star Wars"], settings, None, fallback=False, story_text=story, headline="Star Wars and Magic: The Gathering")
+    assert got is ride
+    # a story about the wall takes the wall, and graffiti is a painted wall too
+    assert not street_art_photo(mural, "Tárnok unveils a Star Wars mural on its railway noise barrier")
+    assert street_art_photo(ride.__class__(**{**ride.__dict__, "places": "Graffiti in Fort Worth"}), "Fort Worth skyline at night")
+    assert not street_art_photo(ride, story)

@@ -975,6 +975,18 @@ def set_abroad(cand: "PhotoCandidate", story_text: str) -> bool:
     return any(m.group(1) not in story for m in _ABROAD_RE.finditer(blob))
 
 
+# Dec 8, render 662: "Bahnhof, Lärmschutzwand SO, Star Wars, 2026 Tárnok.jpg" (its description "noise barrier with murals by the
+# members of the TCH Art Association of Tárnok", its categories "Street art of Star Wars") went to Variety's story on Star Wars
+# Magic: The Gathering sets: a mural, graffiti or street art of a subject is a wall someone painted, not the subject, unless the
+# story is about the wall. The file name rarely says so; its description and categories do.
+_STREET_ART_RE = re.compile(r"\b(?:murals?|graffiti|graffito|street[- ]art)\b", re.I)
+
+
+def street_art_photo(cand: "PhotoCandidate", story_text: str) -> bool:
+    blob = re.sub(r"[_\s]+", " ", " ".join([cand.source_url.rsplit("/", 1)[-1], cand.title or "", cand.alt or "", cand.places or ""]))
+    return bool(_STREET_ART_RE.search(blob)) and not _STREET_ART_RE.search(story_text or "")
+
+
 def abroad_matters(label: str, scope: str) -> bool:
     """A named subject other than a person (a company, its cars, stores or planes, a product) in a story set here (local, DFW
     or Texas): its picture must not be a scene abroad."""
@@ -1041,6 +1053,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a company's hangar is not its satellite approval
             if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # Wiki Advocates Philippines are not Fort Worth's healthcare honorees
+            if street_art_photo(cand, story_text):
+                continue                  # Dec 8, render 662: a fan's Star Wars mural on a railway noise wall in Hungary
             if avoid and (any(w in titled for w in avoid) or " - " in titled):   # "Artist - Venue, 2022.jpg" is a performance photo
                 continue
             plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", titled).strip() + " "    # "Ty_Myers_2025.jpg" -> " ty myers 2025 jpg "

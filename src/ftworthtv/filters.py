@@ -333,6 +333,17 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 r"\b(?:\d{2}|forty-five|thirty|ninety|seventeen)-day (?:theatrical |exclusive |release )?windows?\b|"
                                 r"\btheatrical (?:release )?windows?\b|\bexclusive theatrical (?:run|window)s?\b",
                                 re.I)
+# Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in
+# 2027" (Wizards of the Coast's licensing deal with Lucasfilm for a run of Star Wars card sets) passed as a moment on "star wars"
+# (IGN carried it too) and was drafted with a fan's Star Wars mural on a Hungarian railway noise wall: two brands' partnership and
+# the products it makes are the trades' business beat, and on the page they read as an ad. The lead says it when the headline
+# does not ("... in a new multiyear collaboration deal between the Wizards of the Coast tabletop trading card game and Star Wars")
+_BRAND_DEAL_RE = re.compile(r"\b(?:multi[- ]?year|long-term|strategic|licensing|brand|global|exclusive)[\s-]+"
+                            r"(?:partnerships?|collaborations?|collabs?|alliances?)\b|"
+                            r"\b(?:partnership|collaboration|collab)[\s-]+(?:deals?|agreements?|pacts?)\b|"
+                            r"\bcrossover[\s-]+(?:sets?(?![\s-](?:to|for)\b)|lines?|collections?|cards?|products?|merch\w*)\b|"
+                            r"\b(?:fast-food|food|restaurant|brand|merch(?:andise)?|toy|fashion|sneaker|apparel)[\s-]+collab(?:oration)?s?\b",
+                            re.I)
 
 
 # Dec 1, render 438: the City of Arlington's "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene" (its Spanish
@@ -369,8 +380,10 @@ def outlet_press_room(url: str) -> bool:
     return bool(_PRESS_ROOM_RE.search(url or ""))
 
 
-def industry_trade(title: str, url: str = "") -> bool:
-    return bool(_INDUSTRY_TRADE_RE.search(title or "") or _INDUSTRY_TRADE_RE.search(url or ""))
+def industry_trade(title: str, url: str = "", summary: str = "") -> bool:
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0][:400]
+    return bool(_INDUSTRY_TRADE_RE.search(title or "") or _INDUSTRY_TRADE_RE.search(url or "")
+                or any(_BRAND_DEAL_RE.search(x) for x in (title or "", url or "", lead)))
 
 
 # Dec 3, render 477: Variety's "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka's Chocolate
@@ -3919,6 +3932,16 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         key, mine = watch_term(term), watch_title(story.title)
         return {src for src, title in watch_titles.get(key, [])
                 if src == story.source and title == mine or shared_subject(title, mine, key)}
+
+    # Dec 8, render 662: IGN's "Magic the Gathering Is Getting Multiple Star Wars Sets, Starting in 2027" waited behind Variety's
+    # "... Set Multiyear Partnership ..." (trade news): another outlet's version of a deal is the same deal, in this run (a
+    # national headline that is trade news marks its moment) and after the session skipped it
+    trade_titles = [s.title for s in stories if s.extra.get("national") and industry_trade(s.title, s.url, s.summary or "")]
+
+    def same_moment_as(term: str, story: Story, titles: list[str]) -> str | None:
+        key, mine = watch_term(term), watch_title(story.title)
+        return next((t for t in titles if t != story.title and key in watch_title(t) and shared_subject(watch_title(t), mine, key)),
+                    None)
     for story in stories:
         if state.skipped(story.id):
             dropped.append((story, "skipped by the reviewing session"))
@@ -4208,7 +4231,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if seen and awards_trade(story.title):
                     dropped.append((story, f"awards-season trade news about {seen}, not the moment itself"))
                     continue
-                if seen and industry_trade(story.title, story.url):
+                if seen and (industry_trade(story.title, story.url, story.summary or "") or same_moment_as(seen, story, trade_titles)):
                     dropped.append((story, f"industry trade news about {seen}, not the moment itself"))
                     continue
                 far = elsewhere_opening(story.title, story.summary or "") if seen else ""
@@ -4217,6 +4240,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     continue
                 if seen and any(watch_term(seen) in watch_title(t) for t in recent_titles):
                     dropped.append((story, f"national moment already covered: {seen}"))
+                    continue
+                skipped_twin = same_moment_as(seen, story, skipped_titles) if seen else None
+                if skipped_twin:
+                    dropped.append((story, f"another outlet's version of a {seen} story the session skipped: {skipped_twin[:60]}"))
                     continue
                 if seen and watch_term(seen) in LAUNCH_TERMS and any(watch_term(seen) in watch_title(t) for t in launch_titles):
                     dropped.append((story, f"{seen} after the page covered its launch: the gaming and tech press's beat, not a new moment"))

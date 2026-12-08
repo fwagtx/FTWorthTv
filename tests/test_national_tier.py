@@ -407,3 +407,48 @@ def test_another_regions_county_in_a_station_url_is_its_local_story():
     assert other_metro_url("https://www.khou.com/article/news/local/harris-county/x/285-1")
     assert not other_metro_url("https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-students/287-1")
     assert not other_metro_url("https://www.wfaa.com/article/news/local/collin-county/recount/287-2")
+
+
+_MAGIC_VARIETY = "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in 2027"
+_MAGIC_IGN = "Magic the Gathering Is Getting Multiple Star Wars Sets, Starting in 2027"
+
+
+def test_render_662_two_brands_partnership_is_trade_news(settings, now):
+    """Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released
+    in 2027" passed as a national moment on "star wars" (IGN carried it too) and was drafted with a fan's Star Wars mural on a
+    Hungarian railway noise wall: a licensing deal and the products it makes are the trades' business beat, and read as an ad."""
+    from ftworthtv.filters import industry_trade
+    assert industry_trade(_MAGIC_VARIETY)
+    assert industry_trade("Dune Gets First Fast-Food Collaboration With KFC, Introducing the Spice of Arrakis to Colonel Sanders' Secret Recipe")
+    assert industry_trade("Pokémon Gets Runway Ready With 30th Anniversary GCDS Luxury Fashion Collab")
+    # the lead says it when the headline does not
+    assert industry_trade("Magic: The Gathering Heads to a Galaxy Far, Far Away", summary=(
+        "Magic: The Gathering is going to a galaxy far, far away in a new multiyear collaboration deal between the Wizards of the "
+        "Coast tabletop trading card game and Star Wars. Per Wizards of the Coast and Lucasfilm, the first set arrives in 2027."))
+    # a crossover film "set to" open is no product line, and a moment's lead is not read past its first sentence
+    assert not industry_trade("Marvel and DC crossover set to hit theaters in 2028")
+    assert not industry_trade("Netflix raises prices again for US subscribers", summary=(
+        "Netflix is raising prices again. The streamer also extended its exclusive partnership with the NFL."))
+    # in one run, Variety's version and IGN's are one deal
+    kept, dropped = filter_stories([_s(1, "Variety", _MAGIC_VARIETY, now=now), _s(2, "IGN", _MAGIC_IGN, now=now)], settings,
+                                   State(settings.state_path), now)
+    assert not kept
+    assert sorted(s.id for s, _ in dropped) == ["n1", "n2"]
+    assert all(why == "industry trade news about star wars, not the moment itself" for _, why in dropped)
+
+
+def test_render_662_another_outlets_version_of_a_skipped_national_story(settings, now):
+    """Dec 8, render 662: the session skipped Variety's Star Wars and Magic: The Gathering deal; IGN's "Magic the Gathering Is
+    Getting Multiple Star Wars Sets, Starting in 2027" waited behind it for the next run, in words no trade rule reads."""
+    state = State(settings.state_path)
+    state.mark_skipped("94ec7e9215803600", "a licensing deal that reads like an ad", now - timedelta(minutes=30), title=_MAGIC_VARIETY)
+    stories = [_s(2, "IGN", _MAGIC_IGN, now=now),
+               _s(3, "Polygon", "Star Wars Magic: The Gathering sets are coming in 2027", now=now),
+               # another Star Wars moment is its own story
+               _s(4, "Variety", "Disney moves Star Wars: Starfighter to May 2028", now=now),
+               _s(5, "The Hollywood Reporter", "Star Wars: Starfighter delayed to May 2028 as Disney reshuffles", now=now)]
+    kept, dropped = filter_stories(stories, settings, state, now)
+    why = {s.id: r for s, r in dropped}
+    assert why["n2"].startswith("another outlet's version of a star wars story the session skipped")
+    assert "story the session skipped" in why["n3"]           # (this one the general same-story check already knew)
+    assert {"n4", "n5"} <= {s.id for s in kept}
