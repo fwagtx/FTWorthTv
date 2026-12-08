@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 13
+    "2026-12-08": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -212,7 +212,7 @@
       "weather": 1
     },
     "2026-12-08": {
-      "business": 1,
+      "business": 2,
       "community": 3,
       "crime": 2,
       "other": 2,
@@ -326,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -430,7 +430,7 @@
       "texas": 3
     },
     "2026-12-08": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 10,
       "texas": 2
     }
@@ -738,7 +738,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T14:26:00-06:00",
+  "last_post_at": "2026-12-08T15:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1992,6 +1992,19 @@
       "source": "KXAN Austin",
       "title": "No. 3 Texas seeks first SEC title, elusive win over No. 1 Georgia",
       "url": "https://www.kxan.com/sports-general/horns-report/no-3-texas-seeks-first-sec-title-elusive-win-over-no-1-georgia/"
+    },
+    "52eb6240de6436f0": {
+      "at": "2026-12-08T15:26:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459944744",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3105099143112799152",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Waymo expands service area in Dallas",
+      "url": "https://www.wfaa.com/article/news/community/transportation/waymo-dallas-texas-expanding/287-e58d677a-b61e-4543-b891-914155bb56b6"
     },
     "53f327809e6ab025": {
       "at": "2026-11-21T19:35:00-06:00",
@@ -6996,7 +7009,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 348,
+  "total_posts": 349,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7224,7 +7237,8 @@
     "commons-200065247",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
-    "lib-2026-05-26-texas-state-capitol-11-jpg"
+    "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "commons-199090254"
   ],
   "version": 1
 }
