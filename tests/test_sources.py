@@ -1605,3 +1605,38 @@ def test_render_649_one_sentence_told_in_months_and_in_years(tmp_path):
     state.data["posted"]["26f123300012465f"] = {"at": datetime(2026, 12, 8, 8, 57, tzinfo=tz).isoformat(), "title": posted}
     now = datetime(2026, 12, 8, 8, 12, tzinfo=tz)
     assert state.recent_title_like(fox4, now, hours=48, match=lambda x, y: same_verdict(x, "", y)) == posted
+
+
+def test_render_650_another_citys_new_coach_introduced_is_the_hire_already_posted(settings):
+    """Dec 8, render 650: WFAA's "New Baylor coach Jeff Traylor believes timing and situation were right after 7 years at UTSA"
+    (his introduction on Monday, Dec 7) was drafted for 9:22, ten days after "Baylor football expected to hire UTSA head coach"
+    went out (Nov 28, 8:10 am) and after CBS Sports' and NBC 5's versions of that hire were skipped as repeats."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv import pipeline
+    from ftworthtv.filters import same_hire, same_introduced_hire
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Baylor football expected to hire UTSA head coach"
+    intro = "New Baylor coach Jeff Traylor believes timing and situation were right after 7 years at UTSA"
+    assert same_introduced_hire(intro, "", posted)
+    assert not same_hire(intro, "", posted)                 # no hiring word in the introduction's headline
+    assert same_introduced_hire("Baylor introduces UTSA's Jeff Traylor as football coach", "", posted)
+    # a home team's new coach speaking is news of its own; another program's introduction is another hire
+    assert not same_introduced_hire("New TCU coach Jason Eck believes Horned Frogs can win now", "", "TCU names New Mexico coach Jason Eck")
+    assert not same_introduced_hire("New Texas A&M coach introduced after Aggies' coaching search", "", posted)
+    assert not same_introduced_hire("Baylor's Jeff Traylor hires UTSA staff", "", posted)
+    assert pipeline.INTRODUCED_HIRE_HOURS == 24 * 14
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 8, 8, 42, tzinfo=tz)
+    state = State(settings.state_path)
+    state.data = {"posted": {"baylor-hire": {"at": datetime(2026, 11, 28, 8, 10, tzinfo=tz).isoformat(), "title": posted,
+                                             "category": "sports", "scope": "texas", "kind": "rss"}}}
+    state.save()
+    story = Story(id="78c313e8fd1e4af1", source="WFAA Sports", source_kind="rss", title=intro,
+                  url="https://www.wfaa.com/article/sports/football/new-baylor-coach-jeff-traylor/500-1",
+                  summary="Two days after UTSA won the American Conference title, Traylor was introduced Monday as Baylor’s coach.",
+                  category_hint="sports", published=now - timedelta(hours=2), extra={"scope": "texas"})
+    report = pipeline.run(settings, now=now.astimezone(timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert ("78c313e8fd1e4af1", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]

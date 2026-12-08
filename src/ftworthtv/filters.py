@@ -2577,11 +2577,31 @@ def same_hire(title: str, summary: str, posted_title: str) -> bool:
         return False
     if official_hire(title) and not official_hire(posted_title) and _LOCAL_TEAMS_RE.search(title or ""):
         return False
+    return len(_hire_orgs(title) & _hire_orgs(posted_title)) >= 2
 
-    def orgs(text: str) -> set[str]:
-        return {w.lower() for w in re.findall(r"\b(?:[A-Z]{2,5}|[A-Z][a-z]{3,})\b", text or "")} - _NOT_SURNAMES - \
-            {"football", "basketball", "coach", "head", "after", "leading", "expected", "hire", "hires", "names", "with", "from"}
-    return len(orgs(title) & orgs(posted_title)) >= 2
+
+def _hire_orgs(text: str) -> set[str]:
+    """The capitalized names in a hire headline: the team, the coach's school, the coach ("Baylor", "UTSA", "Traylor")."""
+    return {w.lower() for w in re.findall(r"\b(?:[A-Z]{2,5}|[A-Z][a-z]{3,})\b", text or "")} - _NOT_SURNAMES - \
+        {"football", "basketball", "coach", "head", "after", "leading", "expected", "hire", "hires", "names", "with", "from"}
+
+
+# Dec 8, render 650: WFAA's "New Baylor coach Jeff Traylor believes timing and situation were right after 7 years at UTSA" (his
+# introduction on Monday, Dec 7) was drafted ten days after "Baylor football expected to hire UTSA head coach" went out (Nov 28),
+# with CBS Sports' and NBC 5's versions of that hire skipped in between. A coach's introduction or first words, for another
+# city's program, is the hire already posted for two weeks (pipeline: INTRODUCED_HIRE_HOURS); a home team's is news of its own
+_INTRODUCED_COACH_RE = re.compile(r"\b(?:[Nn]ew\s+(?:[A-Z][\w&.'-]*\s+){1,3}(?:[Hh]ead\s+)?[Cc]oach(?:es)?|[Ii]ntroduc(?:es|ed|ing)|"
+                                  r"[Ii]ntroductory|first (?:news |press )?conference|first words)\b")
+
+
+def same_introduced_hire(title: str, summary: str, posted_title: str) -> bool:
+    """A new coach's introduction or first words ("New Baylor coach Jeff Traylor believes ...") after a post reported the hire:
+    the team and the coach's old school (or his name) in both headlines. Not for a home team's coach."""
+    if not _INTRODUCED_COACH_RE.search(title or "") or _LOCAL_TEAMS_RE.search(title or ""):
+        return False
+    if not _HIRING_RE.search(posted_title or ""):
+        return False
+    return len(_hire_orgs(title) & _hire_orgs(posted_title)) >= 2
 
 
 # Nov 29, render 368: MLB.com's "Rangers adding Imanaga to rotation (source)" and ESPN's "Sources: Left-hander Imanaga, Rangers
