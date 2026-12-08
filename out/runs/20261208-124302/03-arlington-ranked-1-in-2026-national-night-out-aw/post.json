@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T19:33:02.357907+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/03-arlington-ranked-1-in-2026-national-night-out-aw/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Ranked-1-in-2026-National-Night-Out-Awards",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/03-arlington-ranked-1-in-2026-national-night-out-aw/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington Ranked 1 in 2026 National Night Out Awards",
+    "caption": "The National Association of Town Watch recently announced that Arlington earned first place in its 2026 National Night Out Awards program.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Ranked-1-in-2026-National-Night-Out-Awards\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "152bead8e85213b0",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Arlington Ranked #1 in 2026 National Night Out Awards",
+    "summary": "The National Association of Town Watch recently announced that Arlington earned first place in its 2026 National Night Out Awards program, which recognizes communities for outstanding participation and engagement during the annual event.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Ranked-1-in-2026-National-Night-Out-Awards",
+    "published": "2026-12-07T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-police-2026-nno-awards-2026-12-07.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-police-2026-nno-awards-2026-12-07.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0482
+  }
+}

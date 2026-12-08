@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/01-texas-lawmakers-push-to-restrict-or-ban-flock-ca/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_11.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/01-texas-lawmakers-push-to-restrict-or-ban-flock-ca/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
+    "caption": "One bill would ban government use of license plate readers, while another would require warrants and limit their use to violent crime investigations. Texas lawmakers have filed bills that could sharply restrict or even ban government use of automated license plate readers (ALPRs), including cameras made by Flock Safety.\n\nThe proposals follow growing concerns about how Flock cameras collect and share vehicle location data, as well as reported cases of law enforcement officers using the technology for personal reasons.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-lawmakers-propose-banning-or-restricting-flock-cameras/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cc6e509e801aa5c0",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
+    "summary": "One bill would ban government use of license plate readers, while another would require warrants and limit their use to violent crime investigations. Texas lawmakers have filed bills that could sharply restrict or even ban government use of automated license plate readers (ALPRs), including cameras made by Flock Safety. The proposals follow growing concerns about how Flock cameras collect and share vehicle location data, as well as reported cases of law enforcement officers using the technology for personal reasons. State Rep. John Bucy III, an Austin Democrat, filed House Bill 331 , which would ban Texas government agencies from using automatic license plate readers. Meanwhile, state Rep. Brian Harrison, a Midlothian Republican, has proposed a bill that would allow police to continue using the cameras, but with restrictions. His bill, HB 847, would require law enforcement to obtain a…",
+    "url": "https://www.cbsnews.com/texas/news/texas-lawmakers-propose-banning-or-restricting-flock-cameras/",
+    "published": "2026-12-08T18:09:54+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/11/11/e219e711-f5f6-49ba-b548-aa811bc09ef9/thumbnail/1024x576/c37901ffdecaf95a6ab9e7cf719a0c8f/brian.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Investigators"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7269
+  }
+}

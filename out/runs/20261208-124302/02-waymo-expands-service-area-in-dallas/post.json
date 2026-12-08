@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T19:08:02.357907+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/02-waymo-expands-service-area-in-dallas/post.jpg",
+    "credit": "Photo: H-stt via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Waymo_muc_20261030_152229.jpg",
+    "photo_id": "commons-202470245",
+    "subject": "entity:waymo"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-124302/02-waymo-expands-service-area-in-dallas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Waymo expands service area in Dallas",
+    "caption": "The autonomous taxi company announced that 35 square miles are being added to the Waymo service area in Dallas.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/community/transportation/waymo-dallas-texas-expanding/287-e58d677a-b61e-4543-b891-914155bb56b6\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "52eb6240de6436f0",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Waymo expands service area in Dallas",
+    "summary": "The autonomous taxi company announced that 35 square miles are being added to the Waymo service area in Dallas.",
+    "url": "https://www.wfaa.com/article/news/community/transportation/waymo-dallas-texas-expanding/287-e58d677a-b61e-4543-b891-914155bb56b6",
+    "published": "2026-12-08T18:30:53+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/da7ca6e6-d54b-4eec-afcb-1938afc48970/20261208T182748/da7ca6e6-d54b-4eec-afcb-1938afc48970_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "transportation",
+        "news",
+        "community",
+        "dallas-county",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.6643
+  }
+}
