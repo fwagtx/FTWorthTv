@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T13:07:21.044414+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-064221/02-fix-it-together-jewish-community-encapsulates-sp/post.jpg",
+    "credit": "Photo: Marissa Greene / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/07/fix-it-together-jewish-community-encapsulates-spirit-of-hanukkah-lights-in-southlake/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-064221/02-fix-it-together-jewish-community-encapsulates-sp/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake",
+    "caption": "Chabad of Southlake persevered through annual Hanukkah celebrations Dec. 6 despite cold winds blowing over a Lego menorah. Effrem Phillips held his 2-year-old son close Sunday evening.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/07/fix-it-together-jewish-community-encapsulates-spirit-of-hanukkah-lights-in-southlake/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Southlake, TX"
+  },
+  "story": {
+    "id": "f0dc3ec2d36c6490",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake",
+    "summary": "Chabad of Southlake persevered through annual Hanukkah celebrations Dec. 6 despite cold winds blowing over a Lego menorah. Effrem Phillips held his 2-year-old son close Sunday evening, bracing him against cold gusts of wind as the two bounced to the beat of Hanukkah-themed dance music pouring out of the speaker and across the lawn of Southlake Town Square. Family scenes of all kinds surrounded them: kids hitching shoulder rides from their parents, kids sporting necklaces with blue light-up necklaces that say “Am Yisrael Chai!” and grandparents watching the excitement from nearby benches. The Dec. 6 gathering at the town square was in celebration of the third night of Hanukkah, traditionally spelled Chanukah, an eight-day wintertime festival of lights. For 12 years, the Chabad of Southlake has organized an event for the Jewish community to come together for a public menorah lighting…",
+    "url": "https://fortworthreport.org/2026/12/07/fix-it-together-jewish-community-encapsulates-spirit-of-hanukkah-lights-in-southlake/",
+    "published": "2026-12-08T00:35:38+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/20261206_MYG_menorah-29-300x200.jpg",
+    "image_credit": "Photo: Marissa Greene / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Religion"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Chabad of Southlake hosts its 12th annual Chanukah at Southlake Town Square event on Dec. 6, 2026. (Marissa Greene | Fort Worth Report) Credit: Marissa Greene",
+      "page_credit": "Marissa Greene"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2998
+  }
+}

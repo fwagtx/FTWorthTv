@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-064221/01-seahawks-dominate-cowboys-36-10/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-064221/01-seahawks-dominate-cowboys-36-10/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Seahawks dominate Cowboys 36-10",
+    "caption": "Zach Charbonnet rushed for 111 yards and two touchdowns, and Seattle forced three turnovers by Dallas quarterback Dak Prescott as the Seahawks routed the Cowboys 36-10.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/seahawks-dominate-cowboys-36-10-12-07-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5a1cacf59cc25729",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Seahawks dominate Cowboys 36-10",
+    "summary": "Zach Charbonnet rushed for 111 yards and two touchdowns, and Seattle forced three turnovers by Dallas quarterback Dak Prescott as the Seahawks routed the Cowboys 36-10.",
+    "url": "https://www.cbsnews.com/texas/news/seahawks-dominate-cowboys-36-10-12-07-26/",
+    "published": "2026-12-08T04:27:49+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/08/9cddd4c1-2eb2-48fc-beec-b0f943bcea37/thumbnail/1024x576/14cf160267c10314262c570955160958/gettyimages-2308764168.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Sports",
+        "Cowboys"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3545
+  }
+}
