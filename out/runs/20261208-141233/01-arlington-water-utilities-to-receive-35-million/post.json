@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-141233/01-arlington-water-utilities-to-receive-35-million/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Water-Utilities-to-Receive-35-Million-in-State-Funding",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-141233/01-arlington-water-utilities-to-receive-35-million/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Arlington Water Utilities to Receive $35 Million in State Funding",
+    "caption": "The Texas Water Development Board (TWDB) awarded a $35 million grant to the City of Arlington on Dec. 3 as part of the state’s Water Supply and Infrastructure Grants opportunity.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Water-Utilities-to-Receive-35-Million-in-State-Funding\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "930432f6255c09c4",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Arlington Water Utilities to Receive $35 Million in State Funding",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. The Texas Water Development Board (TWDB) awarded a $35 million grant to the City of Arlington on Dec. 3 as part of the state’s Water Supply and Infrastructure Grants opportunity. The funding will be used to replace approximately 64,662 linear feet, or about 12 miles, of aging water pipeline infrastructure and 36,000 aging water meters throughout Arlington to improve the reliability, efficiency, and long-term sustainability of the water distribution system. House Bill 500, passed during the 89th Legislative Regular Session, appropriated $1.038 billion in funds for water supply and infrastructure projects. The TWDB, which oversees the funds, awarded $579,911,984 awarded at its Thursday, Dec. 3 meeting to 18 communities. Those funds were offered through a one-time opportunity that drew 695 applications from Texas…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-Water-Utilities-to-Receive-35-Million-in-State-Funding",
+    "published": "2026-12-08T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-water-utilities-employees-meter-replacement.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-water-utilities-employees-meter-replacement.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.502
+  }
+}
