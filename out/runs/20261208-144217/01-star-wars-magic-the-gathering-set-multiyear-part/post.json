@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-144217/01-star-wars-magic-the-gathering-set-multiyear-part/post.jpg",
+    "credit": "Photo: Globetrotter19 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bahnhof,_L%C3%A4rmschutzwand_SO,_Star_Wars,_2026_T%C3%A1rnok.jpg",
+    "photo_id": "commons-190555941",
+    "subject": "entity:star wars"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-144217/01-star-wars-magic-the-gathering-set-multiyear-part/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in 2027",
+    "caption": "Magic: The Gathering is going to a galaxy far, far away in a new multiyear collaboration deal between the Wizards of the Coast tabletop trading card game and Star Wars.",
+    "first_comment": "Source: Variety https://variety.com/2026/gaming/news/magic-the-gathering-star-wars-set-release-2027-1236969191/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "94ec7e9215803600",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in 2027",
+    "summary": "Magic: The Gathering is going to a galaxy far, far away in a new multiyear collaboration deal between the Wizards of the Coast tabletop trading card game and Star Wars. Per Wizards of the Coast and Lucasfilm, “Part of Universes Beyond, Magic’s collaborations with the world’s most beloved stories and worlds, this collaboration unites two …",
+    "url": "https://variety.com/2026/gaming/news/magic-the-gathering-star-wars-set-release-2027-1236969191/",
+    "published": "2026-12-08T20:33:58+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2024/09/star-wars-a-new-hope-James-Earl-Jones.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Magic: The Gathering",
+        "Star Wars",
+        "Wizards of the Coast"
+      ],
+      "scope": "national",
+      "national_term": "star wars"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.369
+  }
+}
