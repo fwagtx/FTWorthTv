@@ -1715,3 +1715,31 @@ def test_render_653_an_application_window_told_when_announced_and_again_the_day_
     report = pipeline.run(settings, now=now.astimezone(timezone.utc), stories=[story], publisher_name="dryrun")
     assert not report.drafts
     assert ("f03cc7987049bbb5", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]
+
+
+def test_render_654_a_team_getting_destroyed_in_the_first_half_is_the_game_still_on(settings, now):
+    """Dec 8, render 654: WFAA's "Pack it up. The Cowboys are getting destroyed in Seattle." ("It's been an embarrassing first half
+    for the Dallas Cowboys on Monday Night Football"), filed at 9 p.m. during the game, was drafted at 10:55 the next morning as a
+    sports text card, three and a half hours after the final ("Seahawks dominate Cowboys 36-10") went out."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, in_game_update
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Pack it up. The Cowboys are getting destroyed in Seattle."
+    lead = "It's been an embarrassing first half for the Dallas Cowboys on Monday Night Football."
+    assert in_game_update(title, lead)
+    assert in_game_update(title)                                       # a home team "getting destroyed" is a game still on
+    assert in_game_update("Cowboys vs. Seahawks: Monday Night Football", lead)
+    assert in_game_update("Mavericks can't buy a bucket in Denver", "It has been a nightmare second half for the Mavericks.")
+    # a season's first half, a recap that tells the halves, and a building "getting destroyed" are not a game in progress
+    assert not in_game_update("Mavericks at the All-Star break", "It's been a strong first half of the season for the Mavericks.")
+    assert not in_game_update("Seahawks dominate Cowboys 36-10", "The Cowboys had an embarrassing first half. Seattle won 36-10.")
+    assert not in_game_update("Fort Worth's historic hotel is getting destroyed by neglect", "")
+    assert not in_game_update("Post Malone to headline Cowboys Thanksgiving halftime show", "")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="e14ac6e5560d726d", source="WFAA Sports", source_kind="rss", title=title, summary=lead,
+                  url="https://www.wfaa.com/article/sports/nfl/cowboys/pack-it-up-cowboys-getting-destroyed-in-seattle/287-12d6ee15",
+                  published=now - timedelta(hours=2), category_hint="sports", extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an in-game score update: the final is the post"

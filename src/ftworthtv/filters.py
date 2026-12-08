@@ -1026,14 +1026,28 @@ _IN_GAME_RE = re.compile(r"\b(?:at halftime|at the half|at the break|halftime (?
                          r"live updates?|live score|live blog|live coverage|in progress)\b", re.I)
 
 
-def in_game_update(title: str) -> bool:
+# Dec 8, render 654: WFAA's "Pack it up. The Cowboys are getting destroyed in Seattle." ("It's been an embarrassing first half
+# for the Dallas Cowboys on Monday Night Football"), filed at 9 p.m. during the game, was drafted the next morning as a sports
+# text card, three and a half hours after the final ("Seahawks dominate Cowboys 36-10") went out: a team "getting destroyed"
+# and "an embarrassing first half" are the game while it is still on. A season's first half is no game's
+_IN_GAME_PROGRESS_RE = re.compile(r"\b(?:are|is) getting (?:destroyed|crushed|blown out|routed|smoked|hammered|pummeled|embarrassed|"
+                                  r"dominated|torched|shredded|run over|beat up|beaten up)\b", re.I)
+_IN_GAME_LEAD_RE = re.compile(r"\b(?:it[’']s|it has|has|have) been (?:a|an) (?:[\w-]+ ){0,2}(?:first|second) half\b(?!\s+of\b)", re.I)
+
+
+def in_game_update(title: str, summary: str = "") -> bool:
     """'Dominant Cowboys offense shines as they lead Titans 27-9 at halftime': a score while the game is still on is stale
     the moment it ends, and the final is the post (Nov 22: a daily cap deferred it to the next morning). A halftime show
-    is an event, not a score."""
+    is an event, not a score. So is a team 'getting destroyed' and a lead that says 'It's been an embarrassing first half'."""
     t = title or ""
     if re.search(r"\bhalftime (?:show|performance|performer|act)\b", t, re.I):
         return False
-    return bool(_IN_GAME_RE.search(t))
+    if _IN_GAME_RE.search(t):
+        return True
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0]
+    if _IN_GAME_PROGRESS_RE.search(t) and _LOCAL_TEAMS_RE.search(t):
+        return True
+    return bool(_IN_GAME_LEAD_RE.search(lead))
 
 
 def archive_replay(title: str) -> bool:
@@ -3992,7 +4006,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and rankings_list(story.title):
             dropped.append((story, "a national rankings list with no local team in it"))
             continue
-        if story.source_kind in ("rss", "video") and in_game_update(story.title):
+        if story.source_kind in ("rss", "video") and in_game_update(story.title, story.summary or ""):
             dropped.append((story, "an in-game score update: the final is the post"))
             continue
         if story.source_kind == "rss" and archive_replay(story.title):
