@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 9
+    "2026-12-08": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -216,7 +216,7 @@
       "crime": 2,
       "other": 2,
       "politics": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -325,7 +325,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -430,7 +430,7 @@
     },
     "2026-12-08": {
       "dfw": 1,
-      "local": 7,
+      "local": 8,
       "texas": 1
     }
   },
@@ -449,11 +449,6 @@
       "at": "2026-12-08T03:47:44.951895+00:00",
       "reason": "daily cap for sports reached",
       "title": "Mariah Carey to Sing National Anthem at Super Bowl; John Legend and Lainey Wilson Also Set to Perform"
-    },
-    "1f77cd0fe916f10f": {
-      "at": "2026-12-06T17:49:01.516180+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Arlington's 150th anniversary cookbook offers a taste of home for the holidays"
     },
     "206fea55d5679227": {
       "at": "2026-12-07T23:15:35.231683+00:00",
@@ -640,11 +635,6 @@
       "reason": "daily cap for sports reached",
       "title": "Mariah Carey, John Legend, Lainey Wilson to Perform During 2027 Super Bowl LXI Pregame Ceremony"
     },
-    "e1318615883a228f": {
-      "at": "2026-12-06T17:49:01.516178+00:00",
-      "reason": "daily cap for community reached",
-      "title": "North Texas WWII sailor laid to rest 8 decades after his death at Pearl Harbor"
-    },
     "e14ac6e5560d726d": {
       "at": "2026-12-08T03:20:12.232191+00:00",
       "reason": "daily cap for sports reached",
@@ -685,11 +675,6 @@
       "reason": "daily cap for community reached",
       "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake"
     },
-    "f15d333ecbec0676": {
-      "at": "2026-12-06T17:49:01.516182+00:00",
-      "reason": "daily cap for community reached",
-      "title": "North Texas students can win $1,250 and have their artwork displayed on DART vehicles"
-    },
     "f52751f2bf7e07b1": {
       "at": "2026-12-08T04:48:29.674386+00:00",
       "reason": "daily cap for politics reached",
@@ -707,7 +692,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T11:27:00-06:00",
+  "last_post_at": "2026-12-08T12:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3457,6 +3442,19 @@
       "source": "The Texas Tribune",
       "title": "Texas Sports Academy, tied to AI-driven Alpha School, is Texas’ biggest voucher recipient so far",
       "url": "https://feeds.texastribune.org/link/16799/17537271/texas-school-vouchers-alpha-sports-academy-ai"
+    },
+    "a988d9b00f6937fb": {
+      "at": "2026-12-08T12:25:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "459721096",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7700980374483912592",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Five Horned Frogs Tabbed All-Texas Selections",
+      "url": "https://gofrogs.com/news/2026/12/8/football-five-horned-frogs-tabbed-all-texas-selections"
     },
     "aa57a172837d72b4": {
       "at": "2026-11-28T12:19:00-06:00",
@@ -6898,7 +6896,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 344,
+  "total_posts": 345,
   "tried": {
     "0953ae6a362541a0": {
       "at": "2026-12-08T01:19:55.039434+00:00",
@@ -6931,7 +6929,7 @@
       "title": "The Strategic Importance of the Chinook Block II"
     },
     "5160dab12d61b570": {
-      "at": "2026-12-08T14:49:16.304902+00:00",
+      "at": "2026-12-08T18:16:00.212330+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
     },
@@ -6966,7 +6964,7 @@
       "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "7a4e546bcd49ea2e": {
-      "at": "2026-12-08T14:18:18.268571+00:00",
+      "at": "2026-12-08T18:16:00.212325+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
@@ -6986,8 +6984,8 @@
       "title": "Abbott delivers remarks on border response amid wait for federal reimbursement"
     },
     "a0e7976d0fd10450": {
-      "at": "2026-12-07T17:48:26.253602+00:00",
-      "reason": "retry: the downtown skyline stood in for the city's holiday traditions feature (Leonard's Toyland, the Burnett Park tree); a community story",
+      "at": "2026-12-08T18:16:00.212333+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
     "c5c8f5f88180dbe8": {
@@ -7011,7 +7009,7 @@
       "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
     },
     "d7c24af515784acf": {
-      "at": "2026-12-08T15:55:37.489890+00:00",
+      "at": "2026-12-08T18:16:00.212315+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
