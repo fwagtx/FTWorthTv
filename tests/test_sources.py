@@ -1826,3 +1826,28 @@ def test_render_659_a_call_to_vote_in_a_contest_is_not_news(settings, now):
     assert not contest_vote_call("Early voting opens Nov. 30 for Tarrant Appraisal District runoff election")
     assert not contest_vote_call("Fort Worth bond election: How to vote and where")
     assert not contest_vote_call("Fort Worth council votes to approve budget")
+
+
+def test_render_661_a_speech_still_to_come_in_the_headline_is_the_schedule_too(settings, now):
+    """Dec 8, render 661: two hours after render 656 the same KXAN page came back as "LIVE: Abbott to deliver remarks on border
+    response amid wait for federal reimbursement", over the same lead ("... will deliver remarks at an Operation Lone Star (OLS)
+    task force meeting east of San Antonio"), and was drafted for 14:51 with Abbott's portrait."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, remarks_not_yet_given
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    lead = ("HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances as governor of Texas, will "
+            "deliver remarks at an Operation Lone Star (OLS) task force meeting east of San Antonio. Abbott launched OLS in "
+            "March 2021 in response to a surge of migrants crossing the southern border during the Biden Administration.")
+    url = "https://www.kxan.com/news/texas/abbott-delivers-remarks-on-border-response-amid-wait-for-federal-reimbursement/"
+    title = "LIVE: Abbott to deliver remarks on border response amid wait for federal reimbursement"
+    story = Story(id="9758f9608c6f1bea", source="KXAN Austin", source_kind="rss", title=title, summary=lead, url=url,
+                  published=now - timedelta(minutes=30), extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a speech filed before it was given: the news is what is said", dropped
+    # the page updated with what was said comes through; a speech announced with no lead about it is not this rule's
+    assert not remarks_not_yet_given(title, "HALLETTSVILLE, Texas (Nexstar) -- Gov. Greg Abbott said Tuesday that Texas is "
+                                            "still waiting on $11 billion in federal reimbursement for Operation Lone Star.")
+    assert remarks_not_yet_given("Parker to speak on Fort Worth's budget at noon", "Mayor Mattie Parker will speak at noon.")
+    assert not remarks_not_yet_given("Parker says Fort Worth budget is balanced", "Mayor Mattie Parker will speak at noon.")

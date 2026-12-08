@@ -1082,6 +1082,11 @@ def in_game_update(title: str, summary: str = "") -> bool:
 _REMARKS_GIVEN_RE = re.compile(r"\b(?:delivers|gives|makes|offers) (?:[\w-]+ ){0,2}remarks\b|\bspeaks (?:on|about|at|to)\b", re.I)
 _REMARKS_AHEAD_RE = re.compile(r"\b(?:will|(?:is|are) (?:set|scheduled|expected|slated) to) (?:deliver|give|make|offer) "
                                r"(?:[\w-]+ ){0,2}remarks\b|\b(?:will|(?:is|are) (?:set|scheduled|expected|slated) to) speak\b", re.I)
+# Dec 8, render 661: two hours later the same KXAN page came back as "LIVE: Abbott to deliver remarks on border response amid
+# wait for federal reimbursement", over the same "will deliver remarks" lead: a headline that has the speech still to come
+# ("to deliver remarks", "to speak on") is the schedule as much as one that has it given
+_HEADLINE_REMARKS_AHEAD_RE = re.compile(r"\b(?:to|will) (?:deliver|give|make|offer) (?:[\w-]+ ){0,2}remarks\b|"
+                                        r"\b(?:to|will) speak (?:on|about|at|to)\b", re.I)
 
 
 def remarks_not_yet_given(title: str, summary: str = "") -> bool:
@@ -1089,9 +1094,11 @@ def remarks_not_yet_given(title: str, summary: str = "") -> bool:
     "Greg Abbott, in one of his last public appearances as governor of Texas, will deliver remarks at an Operation Lone Star
     (OLS) task force meeting east of San Antonio": filed ahead of the speech, its caption could only say that he was going to
     talk, and nothing of what he said or of the reimbursement. A headline that has the remarks given over a lead that says
-    they will be is the schedule, not the news; the outlet's update, with what was said, can still come through."""
+    they will be is the schedule, not the news; the outlet's update, with what was said, can still come through. So is a
+    headline that has them still to come ("LIVE: Abbott to deliver remarks on ...", render 661) over the same lead."""
     lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0]
-    return bool(_REMARKS_GIVEN_RE.search(title or "") and _REMARKS_AHEAD_RE.search(lead))
+    t = title or ""
+    return bool((_REMARKS_GIVEN_RE.search(t) or _HEADLINE_REMARKS_AHEAD_RE.search(t)) and _REMARKS_AHEAD_RE.search(lead))
 
 
 def archive_replay(title: str) -> bool:
