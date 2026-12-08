@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-204205/01-could-texas-ban-new-toll-roads-new-bill-aims-to/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_06.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-204205/01-could-texas-ban-new-toll-roads-new-bill-aims-to/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off",
+    "caption": "A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and require existing toll roads to become free once they are paid off. The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway..\n\nSenate Bill 437, filed by Republican State Sen. Bob Hall, would also tighten restrictions on converting existing free highway lanes into toll facilities.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/politics/texas-legislature/texas-toll-road-ban-bill-proposal/269-288f6620-5cc8-425e-a6e7-83358aeedbfd\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "93d8d4bdeacc6197",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "Could Texas ban new toll roads? New bill aims to make existing toll roads free once paid off",
+    "summary": "The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway. . AUSTIN, Texas — A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and require existing toll roads to become free once they are paid off. Senate Bill 437, filed by Republican State Sen. Bob Hall, would also tighten restrictions on converting existing free highway lanes into toll facilities. Under the proposal, all or part of a nontolled highway could not be converted into a toll road. That could affect projects like the MoPac Express Lane in Austin, which added a toll lane while keeping the highway's existing number of free lanes. The proposal comes as drivers across Central Texas have mixed opinions about toll roads and how they should be funded. Some drivers say toll roads provide a convenient way to avoid traffic and…",
+    "url": "https://www.kvue.com/article/news/politics/texas-legislature/texas-toll-road-ban-bill-proposal/269-288f6620-5cc8-425e-a6e7-83358aeedbfd",
+    "published": "2026-12-07T23:11:58+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KVUE/images/b69739d0-2a55-4d2c-82fd-2d1afbe8ded6/b69739d0-2a55-4d2c-82fd-2d1afbe8ded6_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "texas-legislature",
+        "news",
+        "politics",
+        "traffic",
+        "texas",
+        "local",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.501
+  }
+}

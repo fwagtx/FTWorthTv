@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-08T03:07:05.033041+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-204205/02-seahawks-vs-cowboys-on-mnf-who-will-come-out-on/post.jpg",
+    "credit": "Photo: Washington National Guard via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seattle_Seahawks_Players_at_Super_Bowl_LX_Victory_Parade_FG1A0394.jpg",
+    "photo_id": "commons-185761966",
+    "subject": "entity:seattle seahawks"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261207-204205/02-seahawks-vs-cowboys-on-mnf-who-will-come-out-on/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back",
+    "caption": "In the Week 13 edition of \"Monday Night Football,\" the defending Super Bowl champion Seattle Seahawks play host to the Dallas Cowboys. Seattle enters this game after dropping to 6-5 thanks to a loss against the division rival San Francisco 49ers.\n\nThe Seahawks turned the ball over twice against San Francisco, marking the fifth time in 11 games that they've had at least two giveaways. The defense largely did its job in holding the Niners to just 20 points, but the offense did not hold up its end of the bargain.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7a6a01272be436a8",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back",
+    "summary": "In the Week 13 edition of \"Monday Night Football,\" the defending Super Bowl champion Seattle Seahawks play host to the Dallas Cowboys . Seattle enters this game after dropping to 6-5 thanks to a loss against the division rival San Francisco 49ers . The Seahawks turned the ball over twice against San Francisco, marking the fifth time in 11 games that they've had at least two giveaways. The defense largely did its job in holding the Niners to just 20 points, but the offense did not hold up its end of the bargain. Now, Seattle needs to perform at a high level down the stretch in order to make a run back to the playoffs. The Cowboys come in having lost in embarrassing fashion against the division rival Philadelphia Eagles on Thanksgiving. Dallas led 31-10 near the end of the third quarter but squandered that lead as it allowed Joe Milton to fire the ball all over the AT&T Stadium yard. The…",
+    "url": "https://www.cbssports.com/nfl/news/seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/",
+    "published": "2026-12-07T23:25:02+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/07/c3ed28a8-49fb-434a-a666-80dcdf7f727a/prescott-cowboys.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4491
+  }
+}
