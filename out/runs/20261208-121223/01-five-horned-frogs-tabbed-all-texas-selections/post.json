@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-121223/01-five-horned-frogs-tabbed-all-texas-selections/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-121223/01-five-horned-frogs-tabbed-all-texas-selections/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Five Horned Frogs Tabbed All-Texas Selections",
+    "caption": "Five members of the TCU football team have been named to Dave Campbell's Texas Football 2026 All-Texas College Football Team. Hudson Hooper and Vernon Glover highlight the group as first-team honorees.",
+    "first_comment": "Source: TCU Athletics https://gofrogs.com/news/2026/12/8/football-five-horned-frogs-tabbed-all-texas-selections\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a988d9b00f6937fb",
+    "source": "TCU Athletics",
+    "source_kind": "rss",
+    "title": "Five Horned Frogs Tabbed All-Texas Selections",
+    "summary": "FORT WORTH – Five members of the TCU football team have been named to Dave Campbell's Texas Football 2026 All-Texas College Football Team. Hudson Hooper and Vernon Glover highlight the group as first-team honorees.",
+    "url": "https://gofrogs.com/news/2026/12/8/football-five-horned-frogs-tabbed-all-texas-selections",
+    "published": "2026-12-08T17:41:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/11/14/261114_GAME10_FirstHalf_TW-4439__Custom_.jpg",
+    "image_credit": "Photo: TCU Athletics",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Football"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.8896
+  }
+}
