@@ -196,7 +196,11 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 # Hit Official Billboard Number 1" searched "Album" (the body's "GTA 6: The Album") and found mistletoe, Viscum album;
                 # "Billboard" alone finds a roadside sign, never the chart
                 "album", "albums", "soundtrack", "soundtracks", "billboard", "chart", "charts", "song", "songs", "single", "singles",
-                "playlist"}
+                "playlist",
+                # the words an award or a cause uses for people are not a name: Dec 9, render 679, the Business Press's "2027
+                # Business Press Advocates for Healthcare" searched "Advocates" and found Wikimedia volunteers in Manila
+                "advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
+ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
 
 
 HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll")
@@ -458,6 +462,9 @@ def entities(title: str, body: str = "") -> list[str]:
         if len(words) == 1 and words[0].isupper() and len(words[0]) > 5:
             i = max(j, i + 1)                              # "RAINWATER": a work's title in capitals, never a picture search
             continue
+        if len(words) > 1 and words[-1].lower() in ROLE_NOUNS:
+            i = max(j, i + 1)                              # "Press Advocates", "Healthcare Honorees": who a group is, not a name
+            continue                                       # (Dec 9, render 679)
         if low in BROADCASTERS and i > 0 and tokens[i - 1].lower() in ("on", "via"):
             i = max(j, i + 1)                              # "Mavs enter NBA Cup matchup on NBC": where it airs, never the picture
             continue

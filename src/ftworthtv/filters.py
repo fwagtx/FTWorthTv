@@ -938,6 +938,24 @@ def contest_vote_call(title: str, summary: str = "") -> bool:
     return bool(_CONTEST_VOTE_RE.search(t)) and not _ELECTION_RE.search(f"{t} {summary or ''}")
 
 
+# Dec 9, render 679: the Fort Worth Business Press's "2027 Business Press Advocates for Healthcare" (its own awards event: "Join
+# us as we celebrate their impact ... Tickets available https://fortworthbusiness.com/shop/individual-ticket-advocates-for-
+# healthcare/") was drafted as events news with Wikimedia volunteers at a summit in Manila for a picture (a search for
+# "Advocates"): an outlet selling tickets to its own event, through its own shop or as its host ("join us"), is promoting it
+_JOIN_US_RE = re.compile(r"\bjoin us\b", re.I)
+_TICKET_SALE_RE = re.compile(r"\b(?:tickets?|tables?|seats?|sponsorships?)(?: are| is)?(?: now)? (?:available|on sale)\b|"
+                             r"\b(?:buy|get|purchase|reserve|grab) (?:your |a )?(?:tickets?|tables?|seats?)\b", re.I)
+
+
+def own_event_promotion(summary: str, url: str) -> bool:
+    """An outlet's item selling tickets to its own event: a link into its own shop, or "join us" with tickets for sale."""
+    text = summary or ""
+    host = (urlsplit(url or "").hostname or "").lower().removeprefix("www.")
+    if host and re.search(rf"https?://(?:www\.)?{re.escape(host)}/(?:shop|store|product|tickets?|checkout|cart)/", text, re.I):
+        return True
+    return bool(_JOIN_US_RE.search(text) and _TICKET_SALE_RE.search(text))
+
+
 # Nov 26, render 263: CBS News Texas's "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history"
 # (CBS Detroit's 1934 Portsmouth Spartans story) as a sports text card: the history of a tradition is a feature, not news
 _EVERGREEN_RE = re.compile(r"[?:.]\s*(?:the|its|a brief|a short) history\b|^(?:the )?history of\b|"
@@ -4053,6 +4071,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if adviser_qa(story.title, story.summary or ""):
             dropped.append((story, "an adviser's Q&A on what the firm sells: an ad, not news"))
+            continue
+        if story.source_kind == "rss" and not story.official and own_event_promotion(story.summary or "", story.url or ""):
+            dropped.append((story, "an outlet selling tickets to its own event: its promotion, not news"))   # render 679
             continue
         if call_to_apply(story.title):
             dropped.append((story, "a call to apply for a program: a notice, not news"))

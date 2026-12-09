@@ -975,3 +975,42 @@ def test_render_676_two_crime_headlines_in_two_cities_are_two_stories():
                           "Man arrested after stealing Keller ISD middle school student's phone")
     assert two_cities("1 person killed in a single-vehicle crash, Dallas police say", "One person killed in Fort Worth crash, police say")
     assert two_cities(dallas, arlington)
+
+
+def test_render_679_an_outlets_own_ticketed_event_is_its_promotion_and_advocates_is_not_a_name(settings, now, tmp_path):
+    # Dec 9, render 679: the Fort Worth Business Press's own awards event, sold through its own shop, drafted as events news with
+    # Wikimedia volunteers at a summit in Manila for a picture (a search for "Advocates")
+    from ftworthtv.filters import own_event_promotion
+    from ftworthtv.images.subject import entities
+    from ftworthtv.models import Story
+    title = "2027 Business Press Advocates for Healthcare"
+    url = "https://fortworthbusiness.com/featured/2027-business-press-advocates-for-healthcare/"
+    summary = ("In today’s rapidly changing healthcare landscape, this event honors the remarkable individuals and organizations "
+               "making a true difference. These Advocates for Healthcare honorees exemplify dedication and support across every "
+               "facet of the medical field. Join us as we celebrate their impact, passion, and unwavering commitment to those who "
+               "care for us all. Tickets available https://fortworthbusiness.com/shop/individual-ticket-advocates-for-healthcare/")
+    assert own_event_promotion(summary, url)
+    # a link into its own shop alone, or "join us" with tickets for sale, is enough
+    assert own_event_promotion("Reserve a table: https://www.fortworthbusiness.com/shop/table-of-ten/", url)
+    assert own_event_promotion("Join us for the CultureMap Tastemaker Awards. Tickets are on sale now.",
+                               "https://fortworth.culturemap.com/news/restaurants/tastemakers/")
+    # news of someone else's event is not the outlet's promotion
+    assert not own_event_promotion("Lynyrd Skynyrd and Foreigner will play Dickies Arena. Tickets go on sale Friday at 10 a.m. "
+                                   "through Ticketmaster.", "https://fortworth.culturemap.com/news/entertainment/skynyrd/")
+    assert not own_event_promotion("Tickets are available at the garden's website.", "https://www.star-telegram.com/news/x.html")
+    assert not own_event_promotion("'Join us,' the organizers said at the vigil.", "https://www.fox4news.com/news/vigil")
+    # the words an award uses for people are not a name to search for
+    assert entities(title, summary) == [] and entities(title, "") == []
+    assert entities("Immigration advocates criticize Dallas County sheriff", "") == ["Dallas County sheriff"]
+    # and the filter drops it before a writer or a photo search sees it; a city's own "join us" stays
+    state = State(tmp_path / "s.json")
+    press = Story(id="fwbp", source="Fort Worth Business Press", source_kind="rss", title=title, summary=summary, url=url,
+                  published=now, always_relevant=True)
+    city = Story(id="city", source="City of Fort Worth", source_kind="rss", official=True,
+                 title="Fort Worth tree lighting returns to Sundance Square Plaza",
+                 summary="Join us for the tree lighting downtown. Tickets are available for the reserved seating area.",
+                 url="https://www.fortworthtexas.gov/news/2026/12/tree-lighting", published=now, always_relevant=True)
+    kept, dropped = filter_stories([press, city], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons.get("fwbp", "").startswith("an outlet selling tickets to its own event")
+    assert "city" not in reasons or not reasons["city"].startswith("an outlet selling tickets")
