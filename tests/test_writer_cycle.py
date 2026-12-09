@@ -6734,3 +6734,72 @@ def test_render_699_rules(settings):
     why = {s.id: r for s, r in dropped}
     assert "e1" in why and "e1" not in {s.id for s in kept}, why
     assert [s.id for s in kept] == ["e2"], why                # the trophy's own night is still the moment, from one wire
+
+
+def test_render_700_rules(settings):
+    """Dec 9, render 700: Fort Worth Weekly's Pentatonix cover story was filed under "Cover", "Holidays" and "Living Local" and
+    drafted with a downtown skyline; NBC 5's UNT caption said its dek again in its next two sentences; CBS's morning forecast
+    ("By this afternoon, highs will warm ...") was queued for 5:21 pm."""
+    import inspect
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    import yaml
+    from ftworthtv import session
+    from ftworthtv.sources.rss import parse_feed, skipped_section
+    from ftworthtv.writer import passed_daypart
+    # the Weekly's sections, wherever WordPress lists them among the item's categories
+    weekly = next(c for c in yaml.safe_load((settings.root / "config" / "sources.yaml").read_text(encoding="utf-8"))["rss"]
+                  if c["name"] == "Fort Worth Weekly")
+    skip = weekly["skip_sections"]
+    tags = lambda *names: [{"term": n} for n in names]
+    assert skipped_section(tags("Cover", "Holidays", "Living Local", "817", "events", "Pentatonix"), skip)
+    assert skipped_section(tags("Blotch", "Film Reviews", "Screen", "film"), skip)
+    assert skipped_section(tags("film reviews"), skip)                       # the first term matches in any case, as before
+    assert not skipped_section(tags("News", "art", "fort worth"), skip)      # a lowercase tag is not the "Art" section
+    assert not skipped_section(tags("Cover", "Holidays", "events"), skip)
+    assert not skipped_section([], skip) and not skipped_section(tags("Living Local"), [])
+
+    def item(title, *cats):
+        c = "".join(f"<category><![CDATA[{x}]]></category>" for x in cats)
+        return (f"<item><title>{title}</title><link>https://www.fwweekly.com/{abs(hash(title))}/</link>{c}"
+                f"<description>{title}: the story, in Fort Worth.</description></item>")
+    feed = ("<rss><channel><title>Fort Worth Weekly</title>"
+            + item("Happy Days Are Here Again", "Cover", "Holidays", "Living Local", "817", "live music", "Pentatonix")
+            + item("Almost Vision-ary", "Blotch", "Film Reviews", "Screen", "film")
+            + item("City council delays the vote on the Camp Bowie code", "News", "art", "fort worth", "Tarrant County")
+            + "</channel></rss>")
+    got = parse_feed(weekly, feed, datetime(2026, 12, 9, 22, 50, tzinfo=ZoneInfo("UTC")))
+    assert [s.title for s in got] == ["City council delays the vote on the Camp Bowie code"]
+
+    # a dek the next two sentences say again between them
+    title = "UNT football to honor late assistant athletics director at Frisco Football Classic"
+    text = ("UNT players will wear helmet decals to honor Quinn Arrington, a longtime athletics staff member, during the Frisco "
+            "Football Classic. The University of North Texas football team will honor Quinn Arrington, the university’s late "
+            "assistant director of facilities and athletic events, when the Mean Green take on Buffalo in the Frisco Football "
+            "Classic. Players will wear helmet decals in memory of Arrington, who spent more than a decade at UNT in Denton, "
+            "starting as a student before building a career within the athletics department. For his older brother, Zach "
+            "Arrington, the tribute carries special meaning.")
+    for kw in ({}, {"title": title}):
+        sents = _sentences(text, **kw)
+        assert sents[0].startswith("The University of North Texas football team will honor Quinn Arrington"), sents
+        assert not any(s.startswith("UNT players will wear helmet decals") for s in sents)
+        assert any(s.startswith("Players will wear helmet decals in memory of Arrington") for s in sents)
+    # ... and one that adds what the rest does not say stays
+    kept = _sentences("The Fort Worth City Council will hold a work session at 2 p.m. Tuesday, Dec. 1. The meeting will be held "
+                      "at City Hall, 100 Fort Worth Trail. City Council will hold a special called meeting at noon Tuesday in the "
+                      "Council Chamber at City Hall to discuss a flood grant.")
+    assert kept[0].startswith("The Fort Worth City Council will hold a work session at 2 p.m.")
+
+    # a look-ahead to this morning or this afternoon, read at the time the post goes out
+    tz = ZoneInfo("America/Chicago")
+    at = lambda h, m=0: datetime(2026, 12, 9, h, m, tzinfo=tz)
+    cbs = ("By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. A weak front moves "
+           "through but doesn't do much to the temperatures.\n\nAny rain activity will stay south across Central Texas.")
+    assert passed_daypart(cbs, at(17, 21)).startswith("By this afternoon, highs will warm")
+    assert passed_daypart(cbs, at(16, 43)) == ""
+    assert passed_daypart("Crews expect to reopen the road by this afternoon.", at(17, 30))
+    assert passed_daypart("Rain moves out this morning. Later this morning, skies will clear.", at(12, 5))
+    assert passed_daypart("Rain moves out this morning. Later this morning, skies will clear.", at(11, 55)) == ""
+    assert passed_daypart("This morning, officials said the road will stay closed through Friday.", at(13)) == ""
+    assert passed_daypart("A man was shot early this morning in east Fort Worth, police said.", at(18)) == ""
+    assert "passed_daypart(draft.copy.caption" in inspect.getsource(session.build_manifest)

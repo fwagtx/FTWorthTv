@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 15
+    "2026-12-09": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -228,6 +228,7 @@
       "crime": 4,
       "other": 1,
       "politics": 3,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -340,7 +341,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 12,
+      "rss": 13,
       "video": 2,
       "wanted": 1
     }
@@ -450,7 +451,7 @@
       "texas": 2
     },
     "2026-12-09": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 11,
       "texas": 2
     }
@@ -485,6 +486,11 @@
       "at": "2026-12-09T01:17:37.188598+00:00",
       "reason": "daily cap for business reached",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
+    },
+    "0dd0639289606c87": {
+      "at": "2026-12-09T22:54:36.776890+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police search for suspect after crash near school"
     },
     "10b656c4d825894e": {
       "at": "2026-12-09T03:45:32.201627+00:00",
@@ -566,11 +572,6 @@
       "reason": "daily cap for politics reached",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
     },
-    "40a3ab68f8d0bf8b": {
-      "at": "2026-12-07T22:47:24.851005+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Cowboys' Joey Porter Jr. to shadow Seahawks' Jaxon Smith-Njigba on 'MNF?'"
-    },
     "41cfd1ce59240ad5": {
       "at": "2026-12-08T03:20:12.232223+00:00",
       "reason": "daily cap for culture reached",
@@ -651,20 +652,10 @@
       "reason": "daily cap for business reached",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
     },
-    "76b16c8864728b4f": {
-      "at": "2026-12-07T22:47:24.850998+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Where to eat in Fort Worth right now: 5 new restaurants for December"
-    },
     "796cc4847e43e54b": {
       "at": "2026-12-08T03:47:44.951873+00:00",
       "reason": "daily cap for crime reached",
       "title": "Alleged gang member indicted on federal 'machinegun' charge in Dallas"
-    },
-    "7a6a01272be436a8": {
-      "at": "2026-12-07T22:16:34.731566+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back"
     },
     "7e1d660b6d815af5": {
       "at": "2026-12-08T14:49:16.304112+00:00",
@@ -878,7 +869,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T15:41:00-06:00",
+  "last_post_at": "2026-12-09T16:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4549,6 +4540,19 @@
       "title": "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
       "url": "https://www.cbsnews.com/texas/news/texas-lawmakers-propose-banning-or-restricting-flock-cameras/"
     },
+    "cd3351c6d606c85c": {
+      "at": "2026-12-09T16:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461606088",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1938254256594894944",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "UNT football to honor late assistant athletics director at Frisco Football Classic",
+      "url": "https://www.nbcdfw.com/news/local/unt-football-honor-late-assistant-athletics-director-frisco-football-classic/4116185/"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -6364,6 +6368,11 @@
       "reason": "the same news as ESPN's 8:52 post (Jones backing Schottenheimer despite 'damning setbacks'), in WFAA's words",
       "title": "Jerry Jones says he still believes in Brian Schottenheimer despite mounting meltdowns by Cowboys"
     },
+    "6912879da29b5d34": {
+      "at": "2026-12-09T22:54:36.775438+00:00",
+      "reason": "Fort Worth Weekly's 'Happy Days Are Here Again': the holiday issue's Pentatonix concert preview (filed under Living Local, a section the fee",
+      "title": "Happy Days Are Here Again"
+    },
     "6b1a048744be7d60": {
       "at": "2026-12-03T18:19:34.302573+00:00",
       "reason": "CultureMap's 'Fort Worth Mayor Mattie Parker will not run for another term in office': the same news as 'Fort Worth Mayor Mattie Parker won'",
@@ -7472,7 +7481,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 369,
+  "total_posts": 370,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7513,11 +7522,6 @@
       "at": "2026-12-09T16:46:43.618190+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
-    },
-    "231f126eb864dc34": {
-      "at": "2026-12-08T22:43:08.369243+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
     },
     "27c796c9a098fa81": {
       "at": "2026-12-09T21:13:10.544662+00:00",
@@ -7649,6 +7653,11 @@
       "reason": "retry: the photo was a district school bus for a voucher story (vouchers pay for private school or homeschooling), and the caption read \"On,",
       "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
+    "acb9fd526ca6234a": {
+      "at": "2026-12-09T22:54:36.777699+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Reel Worth: ‘Hook’ Returns"
+    },
     "ad8f1f8e417cf94b": {
       "at": "2026-12-09T21:47:08.479657+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -7660,8 +7669,8 @@
       "title": "Gary Patterson Inducted to College Football Hall of Fame Class of 2026"
     },
     "afe075dc28203eb7": {
-      "at": "2026-12-09T17:51:17.638618+00:00",
-      "reason": "retry: WFAA's weather video went out at 6:52, under six hours earlier; the six-hour weather hold missed it because the article lead made it ",
+      "at": "2026-12-09T22:54:36.775418+00:00",
+      "reason": "retry: CBS News Texas's morning forecast opened 'By this afternoon, highs will warm into the mid-60s' and its slot was 5:21 pm, after the af",
       "title": "North Texas to warm slightly over the next few days as wind picks up"
     },
     "b2475ab7019bc1d3": {
@@ -7713,11 +7722,6 @@
       "at": "2026-12-09T01:47:44.703721+00:00",
       "reason": "retry: the page's photo is KERA News' 2021 file photo of a Northeast Texas timber farm (caption credit 'Keren Carrión | KERA News'), credite",
       "title": "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols"
-    },
-    "eaa9af2a38d2e75b": {
-      "at": "2026-12-08T22:43:08.369274+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Saginaw Boulevard reopened after early morning train derailment"
     },
     "ef77ffcd145c5f13": {
       "at": "2026-12-09T15:24:24.652958+00:00",

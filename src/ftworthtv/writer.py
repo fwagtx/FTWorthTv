@@ -1217,8 +1217,13 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # ... but only when that sentence holds the dek's whole first clause: Nov 25, the City of Fort Worth's lead "The Fort Worth
     # City Council will hold a work session at 2 p.m. Tuesday, Dec. 1." shares "City Council will hold a" with the next
     # meeting's sentence, and the caption opened "The meeting will be held at City Hall" with no meeting named
+    # Dec 9, render 700: NBC 5's dek "UNT players will wear helmet decals to honor Quinn Arrington, a longtime athletics staff
+    # member, during the Frisco Football Classic." opened the caption ahead of the lede "The University of North Texas football
+    # team will honor Quinn Arrington, ... in the Frisco Football Classic." and "Players will wear helmet decals in memory of
+    # Arrington, ...": no one sentence holds the dek's first clause, the two after it do between them
     if (len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
-            and any(shared_run(out[0], s, n=5) and _restates_clause(out[0], s) for s in out[1:])):
+            and (any(shared_run(out[0], s, n=5) and _restates_clause(out[0], s) for s in out[1:])
+                 or (any(shared_run(out[0], s, n=5) for s in out[1:3]) and _restates_clause(out[0], " ".join(out[1:3]))))):
         out.pop(0)
     # Nov 29, render 373: the Fort Worth Report's dek "College-readiness results fell below spring benchmarks, with 5.3% meeting
     # math standards ..." opened the caption of "Lake Worth ISD superintendent plans to stay amid uncertainty over state
@@ -2284,6 +2289,29 @@ def drop_passed_commute(caption: str, at_local: datetime) -> str:
         if keep:
             paras.append(" ".join(keep) if dropped else para)
     return "\n\n".join(paras) if changed else (caption or "")
+
+
+# Dec 9, render 700: CBS's morning forecast "By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for
+# a few days." was drafted at 4:43 pm and queued for 5:21: a sentence that looks ahead to this morning or this afternoon is
+# over once the post goes out at noon or at 5 pm
+_DAYPART_RE = re.compile(r"(?:^(?:by |later |early |late )?|\b(?:by|until|through|into) )this (morning|afternoon)\b", re.I)
+_REPORTED_RE = re.compile(r"\b(?:said|says|announced|reported|told|confirmed)\b", re.I)
+
+
+def passed_daypart(caption: str, at_local: datetime) -> str:
+    """The first sentence that looks ahead to this morning (from noon on) or this afternoon (from 5 pm on), or "". "This
+    morning, officials said the road will stay closed through Friday" reports this morning; it does not look ahead to it."""
+    for s in _split_sentences(collapse_ws(caption or "")):
+        m = _DAYPART_RE.search(s)
+        if not m or at_local.hour < (12 if m.group(1).lower() == "morning" else 17):
+            continue
+        after = s[m.end():m.end() + 60]
+        ahead = _AHEAD_RE.search(after)
+        if ahead and not _REPORTED_RE.search(after[:ahead.start()]):
+            return s                                  # "By this afternoon, highs will warm into the mid-60s"
+        if m.start() > 0 and _AHEAD_RE.search(s[max(0, m.start() - 80):m.start()]):
+            return s                                  # "Crews expect to reopen the road by this afternoon."
+    return ""
 
 
 _WEATHER_PRODUCT_RE = re.compile(r"\b(?:watch|warning|advisory|alert|weather day)\b", re.I)

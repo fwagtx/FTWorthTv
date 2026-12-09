@@ -177,6 +177,20 @@ def _stem(word: str) -> str:
     return word
 
 
+def skipped_section(tags, skip_sections) -> bool:
+    """Is the item filed under one of the sections the feed's config skips? Dec 9, render 700: Fort Worth Weekly's holiday
+    cover story on Pentatonix ("Happy Days Are Here Again") was filed under "Cover", "Holidays" and "Living Local", and only
+    the first was read: WordPress lists an item's categories in alphabetical order, so the section can come anywhere among
+    them. The first term matches in any case, as before; the later ones by their exact name, since the feed's lowercase tags
+    ("art", "film", "events") follow its categories and are not sections."""
+    names = {str(x).strip() for x in (skip_sections or []) if str(x).strip()}
+    terms = [str((t or {}).get("term") or "").strip() for t in (tags or [])]
+    terms = [t for t in terms if t]
+    if not names or not terms:
+        return False
+    return terms[0].lower() in {n.lower() for n in names} or any(t in names for t in terms[1:])
+
+
 def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
     """Parse one feed's body into Stories. Pure function so it is testable without network."""
     parsed = feedparser.parse(drop_photo_captions(content))
@@ -199,8 +213,7 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
         # a weekly's reviews, listings and advertorials are not news: Nov 25, Fort Worth Weekly's "Hexed: 'Cause It's Witchcraft"
         # (Film Reviews), "Film Shorts // ..." (Film Shorts), "Ate Days of Thanksgiving Leftovers" and a sweepstakes-casino
         # pitch (Living Local); the feed names each item's section first
-        section = str(((entry.get("tags") or [{}])[0] or {}).get("term") or "").strip().lower()
-        if section and section in {str(x).lower() for x in (cfg.get("skip_sections") or [])}:
+        if skipped_section(entry.get("tags"), cfg.get("skip_sections")):
             continue
         # a feed's own column names ("The Dish:" at the Fort Worth Report, Dec 1, render 449) are skipped by title
         if any(str(x).lower() in title.lower() for x in (cfg.get("skip_in_title") or [])):

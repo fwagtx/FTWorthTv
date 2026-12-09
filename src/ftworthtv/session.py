@@ -137,13 +137,17 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
         problems = preflight(draft, network=False)
         # Dec 3, render 476: CBS's "... will become widespread during the morning commute." was rendered at 7:43 and queued
         # for 9:41, behind the posts already scheduled: the caption is read at the time the post goes out
-        from .writer import drop_passed_commute, passed_window
+        from .writer import drop_passed_commute, passed_daypart, passed_window
         fresh = drop_passed_commute(draft.copy.caption or "", when)
         if fresh != (draft.copy.caption or ""):
             if fresh.strip():
                 draft.copy = draft.copy.model_copy(update={"caption": fresh})
             else:
                 problems.append(f"its only sentence looks ahead to a commute that is over by {when:%H:%M}")
+        # Dec 9, render 700: a morning forecast's "By this afternoon, highs will warm ..." queued for 5:21 pm
+        stale = passed_daypart(draft.copy.caption or "", when)
+        if stale:
+            problems.append(f"it looks ahead to a time of day that is over by {when:%H:%M}: {stale[:90]}")
         window = passed_window(draft.copy.caption or "", when,
                                draft.story.published.astimezone(when.tzinfo) if draft.story.published else None)
         if window:
