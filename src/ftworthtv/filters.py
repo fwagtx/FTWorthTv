@@ -1893,11 +1893,16 @@ def station_investigation(story) -> bool:
 # and food. A bill or a new state law is the Legislature's news for the whole state, whatever it regulates: politics. A headline
 # that sets it in another metro ("Harris County Sheriff's Office prepares for ICE agreement under new Texas law") stays that
 # metro's story; "in Austin" is the Capitol.
+# Dec 8, render 671: the Fort Worth Report's "Bill seeks to shut off water projects 50 years in planning, including Marvin
+# Nichols" (HB 1328, which would drop the reservoir from state water planning) was filed as business for the Texas Water
+# Development Board in its lead and held by the day's business cap: a bill that seeks, aims, targets or proposes is the
+# Legislature's news too. Only the singular "bill" opens the phrase, so "Bills aim to clinch the AFC East" stays sports.
 _LAW_NOUN = (r"(?:bills?|laws?|legislation)\b(?! (?:firms?|schools?|offices?|enforcement|clinics?|centers?|library|degrees?|students?|"
              r"graduates?|practice|partners?|professors?|deans?|review|journal|payments?|pay|due|collectors?)\b)")
 _STATE_LAW_RE = re.compile(r"\btexas " + _LAW_NOUN + r"|\b(?:new|proposed) (?:state |texas )?" + _LAW_NOUN +
                            r"|\b(?:house|senate) bills?\b|\b(?:hb|sb) ?\d+\b|\btexas (?:house|senate)\b|"
-                           r"\b(?:bill|legislation) (?:passes|passed|filed|signed|advances|clears|heads to)\b|"
+                           r"\b(?:bill|legislation) (?:passes|passed|filed|signed|advances|clears|heads to|"
+                           r"seeks|aims|targets|proposes)\b|"
                            r"\b(?:texas|state) (?:lawmakers?|legislators?|legislature)\b", re.I)
 
 

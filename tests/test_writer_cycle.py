@@ -5900,6 +5900,34 @@ def test_render_639_a_state_bill_is_the_legislatures_news(settings, now):
     assert infer_category(drive) == "community"
 
 
+def test_render_671_a_bill_that_seeks_is_the_legislatures_news(now):
+    """Dec 8, render 671: the Fort Worth Report's "Bill seeks to shut off water projects 50 years in planning, including Marvin
+    Nichols" (House Bill 1328) was filed as business for the Texas Water Development Board in its lead and held by the day's
+    business cap, with politics at two of three."""
+    from ftworthtv.filters import infer_category, state_legislation
+    title = "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols"
+    nichols = Story(id="fwr-nichols", source="Fort Worth Report", source_kind="rss", title=title,
+                    summary=("An incoming East Texas legislator has filed a bill that would scrap proposed state reservoir projects "
+                             "that have been part of water planning for five decades but have yet to see construction, potentially "
+                             "removing the Marvin Nichols Reservoir as an option for North Texas. State Rep.-elect Chris Spencer, "
+                             "R-District 1, filed House Bill 1328 on Dec. 2, with the goal of removing the Marvin Nichols Reservoir "
+                             "from planning. If passed, the bill would require the Texas Water Development Board — the state "
+                             "agency responsible for future water needs — to remove a site’s eligibility as a reservoir if "
+                             "construction on a proposed water supply project has not begun 50 years after its initial inclusion "
+                             "in planning."),
+                    url=("https://fortworthreport.org/2026/12/08/"
+                         "bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-marvin-nichols/"),
+                    published=now - timedelta(minutes=20))
+    assert state_legislation(title)
+    assert infer_category(nichols) == "politics"         # was business, for the Water Development Board
+    for t in ("Bill aims to cap property appraisals for homesteads", "New legislation targets catalytic converter thefts",
+              "Bill proposes later start times for Texas high schools"):
+        assert state_legislation(t), t
+    for t in ("Bills aim to clinch the AFC East against the Jets", "Bill Self targets a return to the bench this week",
+              "Fort Worth water bill seekers line up at City Hall", "Your electric bill would rise under Oncor's rate request"):
+        assert not state_legislation(t), t
+
+
 TOLL_SUMMARY = ("The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway. . AUSTIN, Texas — "
                 "A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and "
                 "require existing toll roads to become free once they are paid off. Senate Bill 437, filed by Republican State Sen. Bob "
