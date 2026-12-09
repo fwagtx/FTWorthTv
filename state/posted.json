@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 7
+    "2026-12-09": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -222,6 +222,7 @@
       "weather": 1
     },
     "2026-12-09": {
+      "business": 1,
       "community": 2,
       "crime": 3,
       "politics": 1,
@@ -337,7 +338,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 5,
+      "rss": 6,
       "video": 2
     }
   },
@@ -447,7 +448,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 5
+      "local": 6
     }
   },
   "deferred": {
@@ -741,11 +742,6 @@
       "reason": "daily cap for crime reached",
       "title": "Arlington murder suspect arrested after fatally shooting ex's new boyfriend"
     },
-    "culture-stockyards-christmas-2026-0": {
-      "at": "2026-12-07T15:15:05.123858+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "The Stockyards in December is a whole vibe"
-    },
     "d42728ef512c74ca": {
       "at": "2026-12-09T04:43:05.718252+00:00",
       "reason": "daily cap for politics reached",
@@ -848,7 +844,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T09:30:00-06:00",
+  "last_post_at": "2026-12-09T10:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3398,6 +3394,19 @@
       "source": "Fort Worth Report",
       "title": "Your mileage may vary: Latest housing stats highlight market differences",
       "url": "https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/"
+    },
+    "96b2c45c3640f0dd": {
+      "at": "2026-12-09T10:20:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461004127",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6202685657770182958",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "H-E-B to Anchor Major Mixed-Use Development in Arlington",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington"
     },
     "981c655dd4f75ac7": {
       "at": "2026-12-01T12:19:00-06:00",
@@ -7318,10 +7327,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 361,
+  "total_posts": 362,
   "tried": {
     "005c6402f349dba9": {
-      "at": "2026-12-08T18:51:08.572201+00:00",
+      "at": "2026-12-09T15:24:24.655325+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
@@ -7381,7 +7390,7 @@
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "37fde67cee8e5af3": {
-      "at": "2026-12-09T12:50:07.778144+00:00",
+      "at": "2026-12-09T15:24:24.655311+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
     },
@@ -7485,6 +7494,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas lost half of its $10 million Bitcoin investment"
     },
+    "d2f57e72e8c0c58b": {
+      "at": "2026-12-09T15:24:24.652984+00:00",
+      "reason": "retry: photo does not fit: a map of the longest place names in Europe, found by searching 'Place' from 'Children's Place' (render 685 rule)",
+      "title": "Children's Place to close all Fort Worth-area stores in nationwide exit"
+    },
     "d7c24af515784acf": {
       "at": "2026-12-09T02:13:28.334792+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7499,6 +7513,11 @@
       "at": "2026-12-08T22:43:08.369274+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Saginaw Boulevard reopened after early morning train derailment"
+    },
+    "ef77ffcd145c5f13": {
+      "at": "2026-12-09T15:24:24.652958+00:00",
+      "reason": "retry: photo does not fit: an American Airlines A320 landing at Reagan National (DCA) for an emergency at DFW; an emergency landing is break",
+      "title": "American Airlines flight lands safely at DFW Airport after midair issue"
     },
     "f14b1185702b7fb5": {
       "at": "2026-12-09T14:45:06.463007+00:00",
