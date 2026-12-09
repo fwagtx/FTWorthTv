@@ -947,3 +947,31 @@ def test_a_team_names_the_place_of_one_indictment_and_indicts_is_a_happening():
     assert same_charged_person("Grand jury indicts former TCU player accused of aggravated assault against teammate", "", posted)
     assert not same_charged_person("Former SMU player arrested for DWI", "", posted)                       # another team
     assert happened("Grand jury indicts former TCU player accused of aggravated assault against teammate")
+
+
+def test_render_676_two_crime_headlines_in_two_cities_are_two_stories():
+    # Dec 8, render 676: WFAA's South Dallas arrest was dropped as the story of Arlington's parking lot shooting arrest,
+    # posted at 7:21 pm, on a crime headline's stock words alone (arrest, fatal, police, shooting, year-old)
+    from ftworthtv.filters import same_story
+    dallas = "Juvenile arrested, charged in November fatal shooting of 29-year-old woman in South Dallas, police say"
+    arlington = "Arlington police arrest 19-year-old suspect in fatal parking lot shooting"
+    assert not same_story(dallas, arlington)
+    assert not same_story(arlington, dallas)
+    # one story from two outlets is still one: the same city, or a name both headlines share
+    assert same_story("Arlington woman killed; Fort Worth police arrest man in fatal shooting",
+                      "Fort Worth police arrest man in fatal shooting of Arlington woman")
+    assert same_story("Tarrant County jury convicts Fort Worth man in 2024 fatal shooting",
+                      "Fort Worth man convicted in 2024 fatal shooting, Tarrant County DA says")
+    assert same_story("Dallas Cowboys star arrested in Frisco on DWI charge, police say",
+                      "Cowboys star arrested on DWI charge in Frisco, police say")
+    from ftworthtv.filters import two_cities
+    # a team's city is the team's, a county holds its cities, and "Dallas-area" or "near" only places a story near a city
+    assert not two_cities("Dallas Cowboys star arrested on DWI charge, police say", "Frisco police arrest NFL star on DWI charge")
+    assert not two_cities("Tarrant County jury convicts man in fatal shooting", "Fort Worth man convicted in fatal shooting")
+    assert not two_cities("Dallas-area teen killed in crash on I-30", "Grand Prairie teen killed in crash")
+    assert not two_cities("Man killed in crash near Arlington", "Grand Prairie man killed in crash")
+    # a school district spans cities: Keller ISD's middle schools include north Fort Worth's
+    assert not two_cities("Man used \"bear hug\" to steal middle school student's phone, Fort Worth police say",
+                          "Man arrested after stealing Keller ISD middle school student's phone")
+    assert two_cities("1 person killed in a single-vehicle crash, Dallas police say", "One person killed in Fort Worth crash, police say")
+    assert two_cities(dallas, arlington)

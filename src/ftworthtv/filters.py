@@ -2358,7 +2358,55 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     shared = len(ka & kb)
     if not (shared >= 4 and shared / min(len(ka), len(kb)) >= threshold):
         return False
+    if two_cities(a0, b0):
+        return False
     return not preview_and_result(a0, b0)
+
+
+# Dec 8, render 676: WFAA's "Juvenile arrested, charged in November fatal shooting of 29-year-old woman in South Dallas, police
+# say" was dropped as the story of "Arlington police arrest 19-year-old suspect in fatal parking lot shooting", posted at 7:21
+# pm: the two shared only a crime headline's stock words (arrest, fatal, police, shooting, year-old). Headlines that name two
+# different cities, and no name or other proper word in common, are two stories. Counties, regions, states and countries
+# hold or span cities ("Tarrant County" is Fort Worth's too), and a team's city is the team's ("Dallas Cowboys" in Arlington)
+_NOT_CITY_PLACES = frozenset({
+    "alabama", "alaska", "america", "arizona", "arkansas", "big bend", "brazos valley", "california", "canada", "carolina",
+    "central texas", "coastal bend", "colorado", "connecticut", "dakota", "deep east texas", "delaware", "east texas", "florida",
+    "georgia", "gulf coast", "hawaii", "hill country", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana",
+    "maine", "maryland", "massachusetts", "mexico", "michigan", "minnesota", "mississippi", "missouri", "montana", "nebraska",
+    "nevada", "new hampshire", "new jersey", "new mexico", "new york", "north carolina", "north central texas", "north dakota",
+    "ohio", "oklahoma", "oregon", "panhandle", "pennsylvania", "permian basin", "rhode island", "rio grande valley",
+    "south carolina", "south central texas", "south dakota", "south texas", "southeast texas", "tarrant", "tennessee",
+    "texas panhandle", "the valley", "utah", "vermont", "virginia", "washington", "west texas", "west virginia", "wisconsin",
+    "wyoming"})
+
+
+# "Dallas-area", "near Arlington", "outside Fort Worth": a headline that only places the story near a city
+_NEAR_A_CITY_RE = re.compile(r"(?:\b|-)area\b|\bnear\b|\boutside\b|\bsuburbs?\b|\bmetro\b", re.I)
+_TEAM_WITH_CITY: list[re.Pattern] = []
+
+
+def _headline_cities(title: str) -> set[str]:
+    if not _TEAM_WITH_CITY:
+        from .images.subject import PLACES
+        places = "|".join(re.escape(p) for p in sorted(PLACES, key=len, reverse=True))
+        teams = "|".join(re.escape(t) for t in _ALL_TEAM_NAMES)
+        _TEAM_WITH_CITY.append(re.compile(rf"(?<![\w])(?:(?:{places})\s+)?(?:{teams})(?![\w])|"
+                                          rf"(?<![\w])(?:{places})(?:-(?:{places}))?\s+(?:ISD|independent school district|"
+                                          rf"school district|schools)(?![\w])", re.I))
+    # "Dallas Cowboys" is a team, wherever it plays; "Keller ISD" spans Keller, north Fort Worth and five more cities (Dec 8: a
+    # "Fort Worth police say" phone theft was the "Keller ISD middle school student" story from another outlet)
+    text = _TEAM_WITH_CITY[0].sub(" ", title or "")
+    return {p for p in _title_places(text) if "county" not in p and p not in _NOT_CITY_PLACES}
+
+
+def two_cities(a: str, b: str) -> bool:
+    """Do two headlines name different cities and no city, name or other proper word in common?"""
+    if _NEAR_A_CITY_RE.search(a or "") or _NEAR_A_CITY_RE.search(b or ""):
+        return False
+    ca, cb = _headline_cities(a), _headline_cities(b)
+    if not ca or not cb or ca & cb:
+        return False
+    return not (_brand_tokens(a) & _brand_tokens(b))
 
 
 def preview_and_result(a: str, b: str) -> bool:
