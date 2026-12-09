@@ -68,7 +68,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 # Day Before" It Was Filmed" was filed as other and drafted past the day's culture cap, which had held IGN's
                 # Avengers story ("... Only Victor Von Doom in the Film") an hour earlier: a movie is culture, said "film" or not
                 "movie", "movies", "actor", "actress", "co-star", "co-director", "sequel", "screenplay", "hollywood",
-                "avengers", "star wars", "pixar", "marvel studios", "mcu", "superhero"],
+                "avengers", "star wars", "pixar", "marvel studios", "mcu", "superhero",
+                # Dec 9, render 698: the Fort Worth Report's "Fort Worth Symphony Orchestra surpasses $4 million artistic
+                # excellence campaign goal" (the feed files it under Arts & Culture) was filed as politics for its fundraising
+                # "campaign" and held back by the politics cap: an orchestra, an opera or a ballet company is the arts
+                "symphony", "orchestra", "philharmonic", "opera", "ballet"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition",
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
@@ -84,7 +88,13 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # Dec 9, render 686: WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says" was
                  # filed as other and drew the downtown skyline: a county's budget and its judge are county government
                  "county judge", "commissioners court", "county commissioners", "budget deficit", "structural deficit",
-                 "no-new-revenue", "county budget"],
+                 "no-new-revenue", "county budget",
+                 # Dec 9, render 698: the Fort Worth Report's "Fort Worth council delays vote on Camp Bowie Boulevard form-based
+                 # code changes" (the feed files it under Local Government) was filed as culture for the "historic" boulevard and
+                 # the "cultural district" in its lead: a council's vote, taken or put off, and a city's zoning code are city hall
+                 "council delays", "council delayed", "council votes", "council voted", "council approves", "council approved",
+                 "council rejects", "council rejected", "council postpones", "council postponed", "council tables",
+                 "council tabled", "delays vote", "delayed a vote", "delayed the vote", "form-based code", "form-based codes"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
@@ -1387,6 +1397,19 @@ _OPINION_TAGS = {"opinion", "opinions", "op-ed", "op-eds", "oped", "commentary",
 def opinion_section(tags) -> bool:
     """The feed itself files the item under Opinion, Commentary, Editorial or a column (any of its tags, not only the first)."""
     return any(str(t or "").strip().lower() in _OPINION_TAGS for t in (tags or ()))
+
+
+# Dec 9, render 698: the Fort Worth Report runs organizations' announcements word for word and files them under "Press Release"
+# after the section ("Arts & Culture", "Press Release"): the Fort Worth Symphony Orchestra's "surpasses $4 million artistic
+# excellence campaign goal" ("FORT WORTH, Texas (Dec. 9, 2026) — The Fort Worth Symphony Orchestra (FWSO) has surpassed ...") is
+# the orchestra's own word, as the Cliburn's release the same day was. Sponsored content is an ad by its own label
+_RELEASE_TAGS = {"press release", "press releases", "news release", "news releases", "sponsored", "sponsored content", "paid content",
+                 "paid post", "partner content", "advertorial"}
+
+
+def release_section(tags) -> bool:
+    """The feed itself files the item under Press Release or as sponsored content (any of its tags, not only the first)."""
+    return any(str(t or "").strip().lower() in _RELEASE_TAGS for t in (tags or ()))
 
 
 def column_label(title: str, url: str = "") -> bool:
@@ -4423,6 +4446,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and opinion_section(story.extra.get("feed_tags")):
             dropped.append((story, "an opinion piece (the feed files it under Opinion), not news"))
+            continue
+        if story.source_kind == "rss" and not story.official and release_section(story.extra.get("feed_tags")):
+            dropped.append((story, "a press release (the feed files it under Press Release), not news"))
             continue
         if expert_commentary(story.title):
             dropped.append((story, "an expert's commentary, not news"))

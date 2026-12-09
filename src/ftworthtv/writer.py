@@ -788,8 +788,10 @@ _INTERRUPTER_CLOSE_RE = re.compile(r",\s+(?=(?:may|might|will|would|could|can|sh
 _CONGRATS_RE = re.compile(r"^Congratulations to (?:the )?([A-Z][^,]{2,80}?),\s+(?:which|who)\s+(was|were|is|are|has|have|earned|won)\s+")
 # a company's announcement of a hire, in press-release form: Nov 24, "LEWISVILLE, TEXAS (November 23, 2026) – McAdams ...
 # announced today the appointment of Marilyn Ramirez as vice president of Energy + Power"
-_PRESS_RELEASE_RE = re.compile(r"^[A-Z][A-Z .'’-]+,\s+[A-Z][A-Za-z .]+\s*\((?:January|February|March|April|May|June|July|August|"
-                               r"September|October|November|December) \d{1,2}, \d{4}\)\s*[–—-]|\b(?:FOR IMMEDIATE RELEASE|"
+# (Dec 9, render 698: the month is abbreviated as often as not: "FORT WORTH, Texas (Dec. 9, 2026) — The Fort Worth Symphony
+# Orchestra (FWSO) has surpassed ...")
+_PRESS_RELEASE_RE = re.compile(r"^[A-Z][A-Z .'’-]+,\s+[A-Z][A-Za-z .]+\s*\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
+                               r"[a-z]*\.? \d{1,2}, \d{4}\)\s*[–—-]|\b(?:FOR IMMEDIATE RELEASE|"
                                r"PRNewswire|Business Wire|GLOBE NEWSWIRE)\b")
 # "announced today" is a release's phrase only beside a company's description of itself: Dec 3, render 474, WFAA's "Fort
 # Worth Mayor Mattie Parker will not seek reelection in May 2027" was dropped as "a company press release"

@@ -6641,3 +6641,60 @@ def test_render_695_rules(settings, monkeypatch):
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[castle, burger]]))
     found = providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}")
     assert found is not None and found.id == "commons-2"
+
+
+def test_render_698_rules(settings):
+    """Dec 9, render 698: the Fort Worth Report's Symphony release (filed under "Arts & Culture" and "Press Release") was filed as
+    politics for its fundraising campaign and held back by the politics cap, and its "(Dec. 9, 2026)" dateline escaped the
+    press-release check that caught the Cliburn's "Dec. 8, 2026—" release the same day; the council's delayed Camp Bowie vote
+    (filed under "Local Government") was filed as culture for the boulevard's history and the Cultural District."""
+    from ftworthtv.filters import filter_stories, infer_category, release_section
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    from ftworthtv.writer import press_release
+    assert release_section(["Arts & Culture", "Press Release"]) and release_section([" Sponsored Content "])
+    assert not release_section(["Business", "Local Government", "Economic development"])
+    assert not release_section(["Press Release Archive"]) and not release_section([]) and not release_section(None)
+    lead = ("FORT WORTH, Texas (Dec. 9, 2026) — The Fort Worth Symphony Orchestra (FWSO) has surpassed the original $4 million goal "
+            "of its Artistic Excellence Campaign ahead of schedule and is raising the campaign goal to $6 million . A $750,000 "
+            "commitment from John and Marsha Kleinheinz and the Kleinheinz Family Foundation, together with matching gifts from the "
+            "Amon G. Carter Foundation and FWSO Executive Committee Chairman Paul Wehba, helped bring the campaign past its original "
+            "target.")
+    assert press_release(lead)
+    assert press_release("ARLINGTON, Texas (Sept. 3, 2026) – Acme Corp. opened its new plant in Arlington on Thursday.")
+    assert press_release("FORT WORTH, Texas (December 9, 2026) — The orchestra has passed its goal.")     # the long form still is
+    assert not press_release("The Fort Worth Symphony Orchestra passed its goal on Tuesday (Dec. 9, 2026), the orchestra said.")
+    now = datetime(2026, 12, 9, 21, 50, tzinfo=timezone.utc)
+    feed = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fort Worth Report</title><link>https://fortworthreport.org</link><description>x</description>
+<item><title>Fort Worth Symphony Orchestra surpasses $4 million artistic excellence campaign goal</title>
+<link>https://fortworthreport.org/2026/12/09/fort-worth-symphony-orchestra-surpasses-4-million-artistic-excellence-campaign-goal/</link>
+<pubDate>Wed, 09 Dec 2026 20:18:42 +0000</pubDate>
+<category><![CDATA[Arts & Culture]]></category><category><![CDATA[Press Release]]></category>
+<description><![CDATA[""" + lead + """]]></description></item>
+<item><title>Fort Worth council delays vote on Camp Bowie Boulevard form-based code changes</title>
+<link>https://fortworthreport.org/2026/12/09/fort-worth-council-delays-vote-on-camp-bowie-boulevard-form-based-code-changes/</link>
+<pubDate>Wed, 09 Dec 2026 19:27:34 +0000</pubDate>
+<category><![CDATA[Business]]></category><category><![CDATA[Local Government]]></category>
+<category><![CDATA[Economic development]]></category>
+<description><![CDATA[The changes will provide a framework for future development on one of the city’s key economic thoroughfares. Plans for a
+revision of the form-based codes along Camp Bowie Boulevard will wait until next year as the Fort Worth City Council delayed a vote
+on the changes. The council was scheduled to consider the changes that could impact future business uses along one of its most
+successful and historic business corridors — Camp Bowie Boulevard — at its Dec. 8 meeting, but voted to continue the zoning case to
+its Jan. 12, 2027, meeting. The district runs for about 6 miles, from Montgomery Street in the Cultural District to Irene Street in
+the Ridglea North neighborhood.]]></description></item>
+</channel></rss>"""
+    cfg = {"name": "Fort Worth Report", "url": "https://fortworthreport.org/feed/", "always_relevant": True,
+           "image_policy": "source_image", "image_license": "cc-by-nd"}
+    symphony, bowie = parse_feed(cfg, feed, now)
+    assert symphony.extra.get("feed_tags") == ["Arts & Culture", "Press Release"]
+    assert infer_category(symphony) == "culture"            # an orchestra is the arts, whatever its fundraising is called
+    assert infer_category(bowie) == "politics"              # a council's vote, put off or taken, is city hall
+    kept, dropped = filter_stories([symphony, bowie], settings, State(settings.state_path), now)
+    reasons = {s.title: r for s, r in dropped}
+    assert reasons.get(symphony.title) == "a press release (the feed files it under Press Release), not news"
+    assert bowie.title in [s.title for s in kept] and [s.category for s in kept if s is bowie] == ["politics"]
+    # a city's own feed files its announcements under Press Release too: those are its news
+    city = parse_feed({**cfg, "name": "City of Fort Worth", "official": True}, feed, now)[0]
+    kept, dropped = filter_stories([city], settings, State(settings.state_path), now)
+    assert "a press release (the feed files it under Press Release), not news" not in [r for _, r in dropped]
