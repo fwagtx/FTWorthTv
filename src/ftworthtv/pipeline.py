@@ -320,7 +320,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                   same_personnel_news, same_seat_news, same_verdict, same_vote_of_confidence, same_hire,
                                   same_signing, same_charged_person, same_school_move, same_theft, same_release,
                                   same_reaction, same_reelection_news, same_store_news, same_district_plan,
-                                  same_rare_fatal_incident, same_rare_incident)
+                                  same_rare_fatal_incident, same_rare_incident, same_honor)
 
             def _same_news(x: str, y: str) -> bool:
                 return (same_personnel_news(x, story.summary or "", y) or same_seat_news(x, story.summary or "", y)
@@ -337,7 +337,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_store_news(x, story.summary or "", y)
                         or same_district_plan(x, story.summary or "", y)
                         or same_rare_fatal_incident(x, story.summary or "", y)    # one street-racing death told three times (render 636)
-                        or same_rare_incident(x, story.summary or "", y))         # one Saginaw derailment, two videos (render 647)
+                        or same_rare_incident(x, story.summary or "", y)          # one Saginaw derailment, two videos (render 647)
+                        or same_honor(x, story.summary or "", y))                 # one Hall of Fame vote, told again (render 672)
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)
             # a hire reported as expected is the same news when it is made official days later: Nov 30, render 399, NBC 5's
@@ -348,7 +349,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             twin = twin or state.recent_title_like(story.title, now, hours=24 * 7,
                                                    match=lambda x, y: same_hire(x, story.summary or "", y)
                                                    or same_signing(x, story.summary or "", y)
-                                                   or same_release(x, story.summary or "", y))
+                                                   or same_release(x, story.summary or "", y)
+                                                   or same_honor(x, story.summary or "", y))
             # Dec 8, render 650: another city's new coach introduced ten days after his hire went out is that hire again
             from .filters import same_introduced_hire
             twin = twin or state.recent_title_like(story.title, now, hours=INTRODUCED_HIRE_HOURS,

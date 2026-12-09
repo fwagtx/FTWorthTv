@@ -2851,6 +2851,37 @@ def same_release(title: str, summary: str, posted_title: str) -> bool:
     return bool(names(title) & names(posted_title))
 
 
+# Dec 8, render 672: MLB.com's "Bochy's return to manage Rangers helped him earn unanimous HOF election" was drafted 33 hours
+# after "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame" went out (Dec 7, 10:12 am): one person
+# voted into a hall of fame, told again as a feature, is the same news ("HOF" is the hall, "election" the vote). A finalist who
+# advances in the voting has not been voted in yet.
+_HALL_RE = re.compile(r"\b(?:hall[ -]of[ -]fam(?:e|ers?)|hof)\b", re.I)
+_HONOR_VOTE_RE = re.compile(r"\b(?:elect(?:s|ed|ion)?|voted (?:in|into|to)|induct(?:s|ed|ion|ee|ees)?|enshrine(?:s|d|ment)?|"
+                            r"named to)\b", re.I)
+_HONOR_STOP = {"national", "baseball", "football", "basketball", "college", "pro", "hockey", "soccer", "softball", "sports",
+               "athletics", "class", "former", "legend", "legendary", "longtime", "unanimous", "unanimously", "first-ballot",
+               "ballot", "committee", "era", "ceremony", "speech", "plaque", "museum", "cooperstown", "canton", "return", "returns",
+               "to", "of", "his", "her", "him", "its", "their", "into", "from", "how", "why", "what", "who", "helped", "helps",
+               "help", "earn", "earns", "earned", "gets", "joins", "honor", "honored", "honors", "becomes", "will", "manage",
+               "managed", "manager", "coach", "player", "star"}
+
+
+def same_honor(title: str, summary: str, posted_title: str) -> bool:
+    """One person voted into a hall of fame, reported twice: both headlines name a hall of fame and its vote or induction,
+    and share the person's name."""
+    if not all(_HALL_RE.search(t or "") and _HONOR_VOTE_RE.search(t or "") for t in (title, posted_title)):
+        return False
+
+    def names(text: str) -> set[str]:
+        t = _HONOR_VOTE_RE.sub(" ", _HALL_RE.sub(" ", (text or "").replace("’", "'")))
+        for team in _ALL_TEAM_NAMES:
+            t = _blank(t, team)
+        words = {re.sub(r"'s$", "", w.lower()) for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}
+        return {w for w in words if len(w) > 2} - _HONOR_STOP - _SIGNING_STOP - _NOT_SURNAMES - _HEADLINE_WORDS \
+            - _TEAM_STOP - _NOT_NAMES
+    return bool(names(title) & names(posted_title))
+
+
 # a numbered seat is one race: Nov 25, the Fort Worth Report's "Texas Supreme Court mulls candidate's eligibility in House 93 race"
 # came the morning after FOX 4's "Texas House District 93 winner remains unknown amid eligibility dispute" went out. Until there
 # is a decision (a ruling, a winner certified or sworn in, a concession), it is the same news.

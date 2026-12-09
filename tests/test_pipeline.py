@@ -680,3 +680,41 @@ def test_render_647_a_second_video_of_one_derailment_is_the_same_news(settings, 
     report = run(settings, now=now, stories=[video], publisher_name="dryrun")
     assert not report.drafts
     assert any(why.startswith("same news already posted: Train derails in Saginaw") for _, why in report.skipped), report.skipped
+
+
+def test_render_672_a_hall_of_fame_vote_told_again_is_the_same_news(settings, now):
+    """Dec 8, render 672: MLB.com's "Bochy's return to manage Rangers helped him earn unanimous HOF election" was drafted for
+    8:21 pm, 33 hours after "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame" went out."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_honor
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["hof"] = {"at": (now - timedelta(hours=33, minutes=30)).isoformat(), "category": "sports", "scope": "dfw",
+                                   "title": posted}
+    state.save()
+    settings.max_posts = 1
+    feature = Story(id="mlb-bochy", source="Texas Rangers (MLB.com)", source_kind="rss",
+                    title="Bochy's return to manage Rangers helped him earn unanimous HOF election",
+                    summary="Bruce Bochy was undoubtedly a Hall of Famer well before he even stepped onto the podium at Globe Life Field "
+                            "and was introduced as the 20th full-time manager of the Texas Rangers in October 2022.",
+                    url="https://www.mlb.com/rangers/news/bruce-bochy-on-managing-rangers-after-hall-of-fame-election",
+                    published=now - timedelta(minutes=20), category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[feature], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Former Texas Rangers manager Bruce Bochy") for _, why in report.skipped), \
+        report.skipped
+    # the same vote told by another outlet, in title case or naming both managers, is that news too
+    for t in ("Former managers Bochy, Baker unanimously voted into baseball's Hall of Fame",
+              "Bochy's Return To Manage Rangers Helped Him Earn Unanimous HOF Election"):
+        assert same_honor(t, "", posted), t
+    # another person voted in, a finalist still in the voting, or the same man in other news is not
+    for t, other in (("Dusty Baker elected to Baseball Hall of Fame", posted),
+                     ("Gary Patterson Inducted to College Football Hall of Fame Class of 2026",
+                      "Andy Dalton Elected To College Football Hall Of Fame"),
+                     ("Big Ben, Peterson, Gronk, AB, Sherman advance in Pro Football HOF voting",
+                      "Adrian Peterson elected to Pro Football Hall of Fame"),
+                     ("Rangers' Bochy to retire after season", posted)):
+        assert not same_honor(t, "", other), t
