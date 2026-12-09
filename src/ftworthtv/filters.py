@@ -2818,6 +2818,13 @@ _WINDOW_OPENS_RE = re.compile(r"\b(?:applications?|enrollment|registration|sign-
 _MONTH_DAY_RE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b", re.I)
 _OPEN_DAY_RE = re.compile(r"\b(today|tonight|this morning|now open|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b",
                           re.I)
+# Dec 9, render 682: CBS News Texas's "Texas school choice program opens applications with new priorities for families seeking
+# funding" (10:25 pm on Tuesday, Dec 8, the day the window opened) named no day, and came back the next morning after the
+# community cap held it overnight: a headline that says a window opens or opened, with nothing ahead of it ("next week", "will",
+# "soon", "in January"), tells of the day its story was published
+_OPENS_NOW_RE = re.compile(r"\b(?:opens|opened|reopens|reopened|launches|launched|begins|began|starts|started)\b", re.I)
+_OPENS_LATER_RE = re.compile(r"\b(?:will|to (?:open|reopen|begin|start|launch)|set to|soon|next|upcoming|later|coming|"
+                             r"in (?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*)\b", re.I)
 _WINDOW_STOP = {"application", "applications", "enrollment", "registration", "signup", "signups", "sign-up", "sign-ups", "ticket",
                 "tickets", "presale", "presales", "pre-sale", "pre-sales", "portal", "waitlist", "open", "opens", "opening", "begin",
                 "begins", "start", "starts", "launch", "launches", "available", "sale", "today", "tonight", "morning", "this",
@@ -2837,7 +2844,12 @@ def _window_day(title: str, day):
     if m:
         return ("jan feb mar apr may jun jul aug sep oct nov dec".split().index(m.group(1).lower()[:3]) + 1, int(m.group(2)))
     m = _OPEN_DAY_RE.search(title or "")
-    if not m or day is None:
+    if day is None:
+        return None
+    if not m:
+        # a window that "opens" or "opened", with nothing ahead of it, opened the day its story was published (render 682)
+        if _OPENS_NOW_RE.search(title or "") and not _OPENS_LATER_RE.search(title or ""):
+            return (day.month, day.day)
         return None
     word = m.group(1).lower()
     if word in _WEEKDAYS:
@@ -3771,7 +3783,13 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              r"traffickers?|(?:for|in|of) (?:[\w-]+ ){0,2}trafficking|trafficking (?:charges?|ring|case|conviction|sting|"
                              r"operation|bust|investigation|scheme|conspiracy|network)|"
                              r"(?<!spent )(?<!served )(?<!spending )(?<!serving )(?:\d+|life) (?:years? )?(?:in (?:federal |state )?prison|"
-                             r"behind bars))\b", re.I)
+                             r"behind bars)|"
+                             # Dec 9, render 682: FOX 4's "Texas man gets 20 years for 2025 Fort Worth crash that killed two
+                             # 19-year-olds" (a Tarrant County jury's manslaughter verdict) was filed as traffic for "crash" and
+                             # spent no crime post: a prison term handed down for a crash is a court story, and so is manslaughter
+                             # ("I Got 26 Months for Under £200" is a Game Pass deal: years or life, and never "got")
+                             r"(?:gets|given|handed|receives?|received|draws?|drew)\s+(?:\d+|life)(?:\s+years?)?\s+"
+                             r"(?:for|after|in|behind)\b|(?:intoxication\s+)?manslaughter)\b", re.I)
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime

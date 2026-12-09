@@ -1717,6 +1717,43 @@ def test_render_653_an_application_window_told_when_announced_and_again_the_day_
     assert ("f03cc7987049bbb5", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]
 
 
+def test_render_682_an_opening_day_headline_that_names_no_day_is_the_window_already_posted(settings):
+    """Dec 9, render 682: CBS News Texas's "Texas school choice program opens applications with new priorities for families
+    seeking funding" (10:25 pm on Tuesday, Dec 8, the day the window opened) was drafted for 9:30 the next morning with the
+    same school-bus photo, after the community cap held it overnight: the page posted "Applications for Texas' school voucher
+    program open Dec. 8 for 2027 school year" on Dec 4, and NBC 5's "... open Tuesday" was skipped as that news on Dec 8."""
+    from datetime import date, datetime, timedelta, timezone
+    from ftworthtv import pipeline
+    from ftworthtv.filters import same_window_opening
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Applications for Texas' school voucher program open Dec. 8 for 2027 school year"
+    cbs = "Texas school choice program opens applications with new priorities for families seeking funding"
+    assert same_window_opening(cbs, posted, date(2026, 12, 8))
+    assert same_window_opening("Texas Education Freedom Accounts program opens applications for 2027-28 school year", posted,
+                               date(2026, 12, 8))
+    # announced before its day, or a window still ahead, is not the opening day
+    assert not same_window_opening(cbs, posted, date(2026, 12, 4))
+    assert not same_window_opening("Texas school choice program opens applications next week for families", posted,
+                                   date(2026, 12, 8))
+    assert not same_window_opening("TCU opens early decision applications", posted, date(2026, 12, 8))
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 9, 6, 41, tzinfo=tz)
+    state = State(settings.state_path)
+    state.data = {"posted": {"c367b724c78830bb": {"at": datetime(2026, 12, 4, 10, 5, tzinfo=tz).isoformat(), "title": posted,
+                                                  "category": "community", "scope": "texas", "kind": "rss"}}}
+    state.save()
+    story = Story(id="dee97de2c25f9a04", source="CBS News Texas", source_kind="rss", title=cbs,
+                  url="https://www.cbsnews.com/texas/news/texas-education-freedom-accounts-school-choice-2027-28-applications/",
+                  summary="Siblings of current participants will get first priority. A growing number of Texas families are "
+                          "turning to taxpayer-funded education accounts to help pay for private school and homeschooling.",
+                  category_hint="community", published=datetime(2026, 12, 8, 22, 25, tzinfo=tz), extra={"scope": "texas"})
+    report = pipeline.run(settings, now=now.astimezone(timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert ("dee97de2c25f9a04", f"same news already posted: {posted[:60]}") in [(s.id, r) for s, r in report.skipped]
+
+
 def test_render_654_a_team_getting_destroyed_in_the_first_half_is_the_game_still_on(settings, now):
     """Dec 8, render 654: WFAA's "Pack it up. The Cowboys are getting destroyed in Seattle." ("It's been an embarrassing first half
     for the Dallas Cowboys on Monday Night Football"), filed at 9 p.m. during the game, was drafted at 10:55 the next morning as a

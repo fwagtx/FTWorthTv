@@ -1062,3 +1062,22 @@ def test_render_680_a_blade_by_another_name_is_the_stabbing_already_posted_and_a
                     "The family of a North Texas man is turning to social media and a new website in hopes of finding a kidney "
                     "donor. So far, the campaign continues to reach more potential donors online.")
     assert infer_category(kidney) == "community"
+
+
+def test_render_682_a_prison_term_for_a_crash_is_a_court_story_not_traffic():
+    """Dec 9, render 682: FOX 4's "Texas man gets 20 years for 2025 Fort Worth crash that killed two 19-year-olds" was drafted for
+    8:40 as traffic for "crash", so the day's local crime count stayed at one and NBC 5's demolition crackdown came next as a
+    second crime text card: four crime cards (a stabbing, a fraud ring, a sentencing, a crackdown) by 9:05 am."""
+    sentence = _story("Texas man gets 20 years for 2025 Fort Worth crash that killed two 19-year-olds",
+                      "A Tarrant County jury found Brian Hoy guilty of manslaughter and sentenced him to 20 years in prison in "
+                      "connection with an April 2025 chain-reaction crash that killed at least three people in south Fort Worth.")
+    assert infer_category(sentence) == "crime"
+    assert infer_category(_story("Driver given 15 years after deadly I-35W wreck", "The crash killed a mother of two.")) == "crime"
+    assert infer_category(_story("Manslaughter charge for driver in Fort Worth crash", "Police say the driver ran a red light.")) == "crime"
+    # a crash itself, a contract's years and a time served before stay what they are
+    assert infer_category(_story("2 dead after crash on I-35W in north Fort Worth", "Lanes were closed for hours.")) == "traffic"
+    assert infer_category(_story("Fort Worth man who spent 20 years in prison for a crash now mentors drivers",
+                                 "He talks to teens about the crash on the highway.")) != "crime"
+    assert infer_category(_story("TCU coach gets 5 more years in contract extension", "The Horned Frogs extended the coach.")) != "crime"
+    assert infer_category(_story("How To Get Cheap Game Pass Ultimate This Black Friday – I Got 26 Months for Under £200",
+                                 "A neat trick for the subscription.")) != "crime"
