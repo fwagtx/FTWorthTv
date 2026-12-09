@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-131244/01-rethink-waste-during-the-holidays/post.jpg",
+    "credit": "Photo: City of Fort Worth",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-131244/01-rethink-waste-during-the-holidays/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Rethink waste during the holidays",
+    "caption": "The holiday season brings plenty of reasons to celebrate, but it can also bring extra waste from gift packaging, decorations, holiday meals and gatherings. Consider ways to rethink your holiday waste this season.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5af80297c4e7b9d0",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "Rethink waste during the holidays",
+    "summary": "The holiday season brings plenty of reasons to celebrate, but it can also bring extra waste from gift packaging, decorations, holiday meals and gatherings. Consider ways to rethink your holiday waste this season.",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays",
+    "published": "2026-12-08T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.fortworthtexas.gov/files/assets/public/v/1/rethinkwaste_holiday_citynews_final.jpg",
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/rethinkwaste_holiday_citynews_final.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.0422
+  }
+}
