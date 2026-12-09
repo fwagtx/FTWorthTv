@@ -97,7 +97,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # Nov 27, render 319: FOX 4's "Dallas-bound American Airlines flight clips wings with another plane at Reagan
                  # National" was filed as business: an aviation incident is breaking news
                  "clips wings", "clipped wings", "clip wings", "wingtips", "wingtip", "emergency landing", "runway incursion",
-                 "near miss", "near-miss", "planes collide", "plane crash", "aircraft collided", "collided on the taxiway"],
+                 "near miss", "near-miss", "planes collide", "plane crash", "aircraft collided", "collided on the taxiway",
+                 # Dec 9, render 685: FOX 4's "American Airlines flight lands safely at DFW Airport after midair issue" ("Emergency
+                 # vehicles are surrounding an American Airlines plane ...") was filed as other and drew an A320 landing at DCA
+                 "lands safely", "landed safely", "midair issue", "mid-air issue", "midair collision", "mid-air collision",
+                 "in-flight emergency", "inflight emergency", "emergency vehicles surround"],
 }
 
 

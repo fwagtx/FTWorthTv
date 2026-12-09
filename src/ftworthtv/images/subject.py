@@ -186,6 +186,9 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 "restaurants", "school", "schools", "police", "fire", "weather", "storm", "storms", "traffic", "shooting", "crash", "council",
                 "city", "county", "court", "judge", "zoo", "park", "parks", "lake", "river", "airport", "stadium", "arena", "museum", "library",
                 "church", "hospital", "bridge", "road", "highway", "street", "mall", "hotel", "bar", "club", "band", "team", "coach", "player",
+                # Dec 9, render 685: "Children's Place to close all Fort Worth-area stores" searched "Place" and drew a map of "The
+                # longest place names in Europe": a lone "Place" names nothing
+                "place", "places",
                 "fans", "kids", "students", "teachers", "voters", "residents", "families", "workers", "update", "updates", "video", "photos",
                 "watch", "live", "breaking", "exclusive", "report", "news", "forecast", "birthday", "b-day", "christmas", "thanksgiving",
                 "college", "football", "basketball", "baseball", "softball", "soccer", "hockey", "volleyball", "grades", "week", "stats",
@@ -242,6 +245,7 @@ _QUOTED_RE = re.compile(r"[‘“\"]([^’”\"]{3,80})[’”\"]|(?<![\w])'([^'
 # names that begin with a number word, which the run builder would otherwise strip as "Two Fort Worth men" (Nov 22:
 # "'Holiday in the Park' kicks off at Six Flags Over Texas" searched for "Flags Over Texas")
 # adjectives and numbers that open names when they sit mid-headline ("at Big Bear's Smokehouse", "at First Baptist")
+NAME_POSSESSIVES = {"children", "people"}     # "Children's Place", "People's Choice Awards" (render 685)
 NAME_LEADERS = {"big", "six", "five", "four", "three", "two", "one", "ten", "first", "good", "happy", "new", "major", "best",
                 "free", "last", "local", "national", "little", "grand", "great", "old"}
 NUMBER_NAMES = ("six flags", "five guys", "four seasons", "three rivers", "one world", "two rivers", "seven seas", "ten mile",
@@ -458,9 +462,20 @@ def entities(title: str, body: str = "") -> list[str]:
         words = [_clean(w) for w in run]
         words = [w for w in words if w]
         seg_start = i == 0 or tokens[i - 1] == "|" or i in sentence_starts
-        if (words and words[0].lower() in STOP and len(words) > 1 and not " ".join(words).lower().startswith(NUMBER_NAMES)
+        # Dec 9, render 685: CultureMap's "Children's Place to close all Fort Worth-area stores in nationwide exit" dropped
+        # "Children's" as a common word and kept "Place" for the possessive it had lost, and the search found a map of "The
+        # longest place names in Europe". "Children's" and "People's" before a capitalised word open the name itself
+        # ("Children's Place", "Children's Health", "People's Choice Awards"), written as it is so the file title matches;
+        # any other dropped possessive ("Sunday's Cowboys game", "Family's Fort Worth home") takes its 's with it
+        owner = (len(run) > 1 and run[0].endswith(("'s", "’s")) and _clean(run[0]).lower() in NAME_POSSESSIVES
+                 and _capitalised(run[1]) and _clean(run[0]) == (words[0] if words else ""))
+        dropped_first = False
+        if owner:
+            words[0] = run[0].strip(".,:;!?\"“”()")
+        elif (words and words[0].lower() in STOP and len(words) > 1 and not " ".join(words).lower().startswith(NUMBER_NAMES)
                 and (seg_start or words[0].lower() not in NAME_LEADERS)):
             words = words[1:]                              # "Big crash on I-35W" -> no "Big"; "at Big Bear's Smokehouse" keeps it
+            dropped_first = True
         words = [w for w in words if not _ORDINAL_RE.match(w)]    # "Macy's 100th Thanksgiving Day Parade" -> the parade, not "Macy"
         if len(words) == 1 and words[0].islower() and words[0] in INSTITUTION_FALLBACK:
             # Dec 2, render 472: "No. 2 metro" left "metro" once the number went, and the photo search found Stockholm's Stadion
@@ -469,7 +484,7 @@ def entities(title: str, body: str = "") -> list[str]:
             continue
         phrase = " ".join(words)
         low = phrase.lower()
-        possessive = any(w.endswith(("'s", "’s")) for w in run)
+        possessive = any(w.endswith(("'s", "’s")) for w in (run[1:] if dropped_first else run))
         # an acronym is short (TCU, NASA, ERCOT): Nov 25, "RAINWATER" (a novel's title in capitals) was searched and would find rain
         acronym = len(words) == 1 and words[0].isupper() and 2 <= len(words[0]) <= 5 and low not in ACRONYM_STOP
         if re.match(r"^(prop|proposition|measure|amendment|item|district|precinct|zone|lot|phase|section)\b\.? ?[a-z0-9]{0,4}$", low):
@@ -993,6 +1008,10 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   " shoves ", " shoved ", " shoving ", "brawl", "scuffle", "altercation", " punched ", " punches ",
                   # Nov 27, render 319: two American Airlines jets that clipped wings at Reagan National drew a chart
                   "clips wings", "clipped wings", "wingtip", "emergency landing", "runway incursion", "near miss", "near-miss",
+                  # Dec 9, render 685: FOX 4's "American Airlines flight lands safely at DFW Airport after midair issue" drew
+                  # "American Airlines A320 landing at DCA", a file photo of another plane at another airport
+                  "lands safely", "landed safely", "midair", "mid-air", "in-flight emergency", "inflight emergency",
+                  "emergency vehicles surround",
                   "place at the table", " gather in ", " gather for ", " gathered ", "served thanksgiving", "served hundreds",
                   "served thousands", "fed hundreds", "fed thousands", "welcomed hundreds", "welcomed thousands",
                   "rescued", "pulled from", " dies ", " died ", "killed", " dead ", "arrested", "charged with", "indicted", "sentenced",

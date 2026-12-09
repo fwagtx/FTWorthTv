@@ -462,7 +462,17 @@ def is_boilerplate(text: str) -> bool:
     Report's "Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County." went
     into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
-    return any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low))
+    return any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
+
+
+# Dec 9, render 685: FOX 4's "FOX 4 is working to gather more details." closed the American Airlines caption: the newsroom's
+# own reporting, never the story. Investigators "working to gather more details" are the story, and so is a spokesman's
+# quoted "We are working to restore power": only a sentence the outlet opens with its own name
+_NEWSROOM_AT_WORK_RE = re.compile(
+    r"^\s*(?:fox ?4(?: news)?|nbc ?5|nbc dfw|wfaa|kera(?: news)?|cbs news texas|cbs texas|kdfw|kxas|ktvt|"
+    r"(?:the )?(?:fort worth )?star-telegram|(?:the )?fort worth report)\b"
+    r"[^.!?]{0,40}?\b(?:is|are|has|have|has been|have been)\s+(?:working|trying|attempting|reaching out|reached out|"
+    r"asking|waiting)\b")
 
 
 # Dec 6, render 603: WFAA's "Conference officials are working with both universities and local authorities to learn more." was
@@ -705,6 +715,9 @@ def stale_meeting_recap(story: Story, now: datetime) -> bool:
 
 
 _FIRST_PERSON_RE = re.compile(r"^(?:I|I'm|I’m|I've|I’ve|I'd|I’d|My)\b")
+# Dec 9, render 685: CultureMap's "After decades of wearing its rompers and pajamas, it seems America has outgrown The Children's
+# Place." opened a store-closing caption: "it seems" is the writer's guess, never a fact, unless somebody is quoted saying it
+_WRITER_GUESS_RE = re.compile(r"\bit (?:seems|would seem|appears|looks like|sounds like)\b", re.I)
 _DEFINITE_OPENER_RE = re.compile(r"^The (?:effort|plan|program|initiative|project|move|deal|change|decision|measure|proposal|event|ordinance|"
                                  r"policy|agreement|lawsuit|case|funding|money|vote|ruling|order|bill|law|ban|closure|expansion|partnership|"
                                  r"contract) (?:is|was|will|would|has|had|comes|came|includes|aims|calls)\b")
@@ -1122,6 +1135,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "... turned shooting in Dallas" under an Arlington headline (render 576)
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
+        if _WRITER_GUESS_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|stated)\b", part):
+            continue                                          # "it seems America has outgrown ...": the writer's guess (render 685)
         if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
             continue                                          # "Eck ... is a big coup for TCU": the outlet's verdict, not a fact we can post
         if _CERTAINTY_RE.match(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):

@@ -6388,3 +6388,56 @@ def test_render_684_a_citys_taxpayers_and_public_subsidies_are_its_government(se
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept
     assert [r for _, r in dropped] == ["another city's government"], dropped
+
+
+def test_render_685_an_emergency_landing_is_breaking_news_and_a_happening(settings):
+    """Dec 9, render 685: FOX 4's "American Airlines flight lands safely at DFW Airport after midair issue" was filed as other
+    and drew "American Airlines A320 landing at DCA", a file photo of another plane at another airport; its caption ended with
+    the newsroom's own "FOX 4 is working to gather more details." """
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.subject import happened
+    from ftworthtv.writer import _sentences, is_boilerplate
+    title = "American Airlines flight lands safely at DFW Airport after midair issue"
+    summary = ("Emergency vehicles are surrounding an American Airlines plane at Dallas-Fort Worth International Airport following "
+               "an emergency. FOX 4 is working to gather more details.")
+    story = Story(id="aa685", source="FOX 4 News", source_kind="rss", title=title, summary=summary, url="https://example.com/aa")
+    assert infer_category(story) == "breaking"
+    assert happened(title)
+    assert _sentences(summary, title=title) == [summary.split(" FOX 4")[0]]
+    assert is_boilerplate("FOX 4 has reached out to American Airlines for comment.")
+    # an airline's ordinary news stays what it is, and investigators or a quoted spokesman at work are the story
+    other = Story(id="aa685b", source="FOX 4 News", source_kind="rss", title="American Airlines adds nonstop flights from DFW to Rome",
+                  summary="The airline will fly daily between DFW Airport and Rome starting in May.", url="https://example.com/rome")
+    assert infer_category(other) != "breaking" and not happened(other.title)
+    assert not is_boilerplate("Police are working to gather more details about the crash.")
+    assert not is_boilerplate('"We are working to restore power as quickly as possible," Oncor said.')
+
+
+def test_render_685_childrens_place_is_the_name_and_place_alone_is_nothing(settings, monkeypatch):
+    """Dec 9, render 685: CultureMap's "Children's Place to close all Fort Worth-area stores in nationwide exit" searched "Place"
+    (the dropped "Children's" left its possessive behind) and drew a map of "The longest place names in Europe"; the caption
+    opened with the writer's own "it seems America has outgrown The Children's Place." """
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import entities
+    from ftworthtv.writer import _sentences
+    title = "Children's Place to close all Fort Worth-area stores in nationwide exit"
+    summary = ("After decades of wearing its rompers and pajamas, it seems America has outgrown The Children's Place. The kids' "
+               "clothing retailer is closing all 495 of its stores in the U.S., Puerto Rico and Canada, including 15 Dallas-Fort "
+               "Worth area locations.")
+    found = entities(title, summary)
+    assert "Children's Place" in found and "Place" not in found
+    assert entities("Should Places That Serve Tacos Have Dress Codes?", "") == []
+    assert "People's Choice Awards" in entities("People's Choice Awards nominees announced", "")
+    # any other possessive that opens a headline is the sentence's, and takes its 's with it
+    assert entities("Sunday's Cowboys game moved to Saturday night", "") == ["Cowboys"]
+    assert entities("Family's Fort Worth home destroyed in fire", "") == ["Fort Worth"]
+    assert entities("Children's hospital opens new wing in Fort Worth", "") == ["Fort Worth"]
+    assert _sentences(summary, title=title)[0].startswith("The kids' clothing retailer is closing")
+    assert _sentences("It appears the driver lost control, police said. The road reopened at noon.")[0].startswith("It appears")
+    # the name is compared with the file title the way the title is read: the chain's store, never another "Place"
+    store = providers.PhotoCandidate(id="commons-685", url="https://x/a.jpg", credit="c", license="wikimedia-cc", provider="wikimedia",
+                                     source_url="https://commons.wikimedia.org/wiki/File:The_Children's_Place_store.jpg",
+                                     title="The Children's Place store")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[store]]))
+    assert providers.find_photo([("Children's Place", (), ("children's place",))], settings, fallback=False) is store
+    assert providers.find_photo([("Children's Place", (), ("children's museum",))], settings, fallback=False) is None

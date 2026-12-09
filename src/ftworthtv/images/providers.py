@@ -1016,7 +1016,10 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
         avoid: tuple[str, ...] = ()
         require: tuple[str, ...] = ()
         if isinstance(item, tuple):  # (query, words that disqualify a file name[, words the file name must contain])
-            require = tuple(item[2]) if len(item) > 2 else ()
+            # Dec 9, render 685: the name is read the way the file title is ("Children's Place" -> "children s place"), or a
+            # possessive or an initial in it ("Portillo's", "St. Nick") could never match the title it names
+            require = tuple("|".join(a for a in (re.sub(r"[\s_\-,.:;()'’\"]+", " ", alt.lower()).strip() for alt in w.split("|")) if a)
+                            for w in item[2]) if len(item) > 2 else ()
             item, avoid = item[0], tuple(item[1])
         q = re.sub(r"\s+", " ", item or "").strip()
         if not q or q.lower() in tried:
