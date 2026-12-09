@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-194223/01-bill-seeks-to-shut-off-water-projects-50-years-i/post.jpg",
+    "credit": "Photo: Keren Carrión / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/08/bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-marvin-nichols/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-194223/01-bill-seeks-to-shut-off-water-projects-50-years-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols",
+    "caption": "The East Texas site has been a proposed state reservoir since 1968. Incoming lawmaker Chris Spencer’s HB 1328 could make it ineligible.\n\nState Rep.-elect Chris Spencer, R-District 1, filed House Bill 1328 on Dec. 2, with the goal of removing the Marvin Nichols Reservoir from planning.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/08/bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-marvin-nichols/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e65da197d009a31d",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols",
+    "summary": "The East Texas site has been a proposed state reservoir since 1968. Incoming lawmaker Chris Spencer’s HB 1328 could make it ineligible. An incoming East Texas legislator has filed a bill that would scrap proposed state reservoir projects that have been part of water planning for five decades but have yet to see construction, potentially removing the Marvin Nichols Reservoir as an option for North Texas. State Rep.-elect Chris Spencer, R-District 1, filed House Bill 1328 on Dec. 2, with the goal of removing the Marvin Nichols Reservoir from planning. If passed, the bill would require the Texas Water Development Board — the state agency responsible for future water needs — to remove a site’s eligibility as a reservoir if construction on a proposed water supply project has not begun 50 years after its initial inclusion in planning. That restriction would prohibit the Marvin Nichols…",
+    "url": "https://fortworthreport.org/2026/12/08/bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-marvin-nichols/",
+    "published": "2026-12-09T01:02:47+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2023/11/image3-300x200.png",
+    "image_credit": "Photo: Keren Carrión / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Environment"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Timber farms, such as this one pictured in June 2021, are found throughout Northeast Texas, where harvesting and selling hardwood and pine trees is the livelihood of many. (Keren Carrión | KERA News) Credit: Keren Carrión | KERA News",
+      "page_credit": "Keren Carrión"
+    },
+    "category": "politics",
+    "relevance": 0,
+    "score": 1.1008
+  }
+}
