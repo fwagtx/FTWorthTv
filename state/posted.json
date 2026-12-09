@@ -634,11 +634,6 @@
       "reason": "daily cap for crime reached",
       "title": "Alleged gang member indicted on federal 'machinegun' charge in Dallas"
     },
-    "7a4e546bcd49ea2e": {
-      "at": "2026-12-07T15:49:27.350277+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
-    },
     "7a6a01272be436a8": {
       "at": "2026-12-07T22:16:34.731566+00:00",
       "reason": "daily cap for sports reached",
@@ -648,11 +643,6 @@
       "at": "2026-12-08T14:49:16.304112+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police changing how 911 calls are prioritized to speed up response times"
-    },
-    "81fc5d274399dc2d": {
-      "at": "2026-12-07T16:15:38.037771+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Tesla and SpaceX give up on their mega merger"
     },
     "82936fec1e5f73e0": {
       "at": "2026-12-08T22:43:08.367957+00:00",
@@ -6929,6 +6919,11 @@
       "at": "2026-11-21T13:20:14.600210+00:00",
       "reason": "a U.S. Navy PTSD Awareness Month poster is a graphic, not a picture of the subject, and the caption was the headline alone"
     },
+    "c1574ac717a06623": {
+      "at": "2026-12-09T16:18:33.259669+00:00",
+      "reason": "not Fort Worth or regional news: a New York Knicks player's national award (TIME Athlete of the Year, an NBC network exclusive); its only Te",
+      "title": "Jalen Brunson named TIME's 2026 Athlete of the Year"
+    },
     "c1b8b90f8f7ed988": {
       "at": "2026-11-26T15:44:10.661610+00:00",
       "reason": "held: the photo does not show the subject (a Cowboys players' visit to Fort Sill for a Paul Quinn College farm story)",
@@ -7378,12 +7373,12 @@
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
     "10b656c4d825894e": {
-      "at": "2026-12-09T13:50:06.004786+00:00",
+      "at": "2026-12-09T16:18:33.261451+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
     "1bdd23ad6f6045dc": {
-      "at": "2026-12-09T12:50:07.778160+00:00",
+      "at": "2026-12-09T16:18:33.261456+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "MAP: Flu cases are surging, especially in Texas, these other states"
     },
@@ -7403,7 +7398,7 @@
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
     },
     "2a429316d41c8fac": {
-      "at": "2026-12-09T13:50:06.004795+00:00",
+      "at": "2026-12-09T16:18:33.261454+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Hinojosa talks disaster preparedness, criticizes ICE's tactics as 'reckless' and 'dangerous' during San Antonio visit"
     },
@@ -7457,6 +7452,11 @@
       "reason": "retry: photo from another country: Commons' 'Waymo muc 20261030 152229.jpg' (H-stt, CC BY-SA 4.0) is 'Waymo test and surveying car in Munich",
       "title": "Waymo expands service area in Dallas"
     },
+    "5a9b9a8299916225": {
+      "at": "2026-12-09T16:18:33.261446+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
+    },
     "5ac2786e0d532c3f": {
       "at": "2026-12-09T13:50:06.003178+00:00",
       "reason": "retry: held for the crime cap: FOX 4's crash sentencing (8:40 am) is the day's second local crime post once a prison term counts as crime (r",
@@ -7491,11 +7491,6 @@
       "at": "2026-12-09T03:20:42.614979+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys"
-    },
-    "967055dc2e6e1bab": {
-      "at": "2026-12-08T16:16:19.726307+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "JPS sues patient’s daughter in attempt to transfer patient to long-term care facility"
     },
     "9758f9608c6f1bea": {
       "at": "2026-12-09T02:44:24.499080+00:00",
