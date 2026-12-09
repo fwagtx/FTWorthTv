@@ -80,7 +80,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",
                  # Dec 3, render 479: KHOU's "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" was filed as
                  # crime for "gun violence" in its lead: a case before the justices is the law being made, not a crime
-                 "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments"],
+                 "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments",
+                 # Dec 9, render 686: WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says" was
+                 # filed as other and drew the downtown skyline: a county's budget and its judge are county government
+                 "county judge", "commissioners court", "county commissioners", "budget deficit", "structural deficit",
+                 "no-new-revenue", "county budget"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community

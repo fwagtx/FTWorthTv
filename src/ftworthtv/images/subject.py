@@ -724,6 +724,18 @@ def describes_person(name: str, title: str) -> bool:
     return bool(name) and bool(re.search(re.escape(name) + _DESCRIBES_PERSON, title or "", re.I))
 
 
+_COUNTY_GOVERNMENT_RE = re.compile(r"\b(?:budget|deficits?|shortfall|tax rates?|property tax(?:es)?|commissioners?(?: court)?|"
+                                   r"county judge|county administrator|redistricting|bond (?:election|package|proposal))\b", re.I)
+
+
+def county_government(names: list[str], title: str) -> str | None:
+    """'Tarrant County faces structural budget deficit': the county named as a government (its budget, judge or
+    commissioners), not as the place something happened. Returns the county's name."""
+    if not _COUNTY_GOVERNMENT_RE.search(title or ""):
+        return None
+    return next((n for n in names if re.search(r"\bcounty$", n, re.I)), None)
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     found = entities(title, body)
     kin = [n for n in found if private_person(n, title)]
@@ -744,6 +756,15 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         plan.mode = "entity"
         return plan
     if not subjects:
+        county = county_government(names, title) if category == "politics" else None
+        if county:
+            # Dec 9, render 686: WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says" drew
+            # the downtown skyline from the Trinity as the beat: a county acting as a government (its budget, judge or
+            # commissioners) is the institution, and its picture is the courthouse. The library's courthouse is Tarrant
+            # County's, so another county's government has no stand-in at all
+            plan.fallback_topics = list(INSTITUTION_FALLBACK["county"]) if county.lower().startswith("tarrant") else []
+            plan.mode = "institution"
+            return plan
         plan.mode = "beat"
         return plan
     fallback: list[str] = []

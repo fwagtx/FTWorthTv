@@ -6441,3 +6441,24 @@ def test_render_685_childrens_place_is_the_name_and_place_alone_is_nothing(setti
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[store]]))
     assert providers.find_photo([("Children's Place", (), ("children's place",))], settings, fallback=False) is store
     assert providers.find_photo([("Children's Place", (), ("children's museum",))], settings, fallback=False) is None
+
+
+def test_render_686_a_county_budget_is_county_government_and_takes_the_courthouse(settings):
+    """Dec 9, render 686: WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says" was filed as
+    other and drew the downtown Fort Worth skyline from the Trinity: county government takes the courthouse, never the skyline."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.subject import plan_subject
+    title = "Tarrant County faces 'structural budget deficit' incoming County Judge says"
+    summary = ('Incoming Tarrant County Judge Alisa Simmons said years of setting a tax rate below the "no-new-revenue" rate '
+               'have put the county in a difficult financial position.')
+    story = Story(id="tc686", source="WFAA", source_kind="rss", title=title, summary=summary, url="https://example.com/tc")
+    assert infer_category(story) == "politics"
+    plan = plan_subject(title, summary, "politics")
+    assert plan.mode == "institution" and plan.fallback_topics == ["courthouse"]
+    commissioners = plan_subject("Tarrant County commissioners clash ahead of shift to Democratic majority", "", "politics")
+    assert commissioners.mode == "institution" and commissioners.fallback_topics == ["courthouse"]
+    # another county's government has no stand-in (the library's courthouse is Tarrant County's), and a county named as
+    # the place something happened stays a place
+    other = plan_subject("Parker County faces budget shortfall, commissioners say", "", "politics")
+    assert other.mode == "institution" and other.fallback_topics == []
+    assert plan_subject("Tarrant County man arrested after chase on Loop 820", "", "crime").mode != "institution"
