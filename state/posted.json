@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 2
+    "2026-12-09": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -222,7 +222,9 @@
       "weather": 1
     },
     "2026-12-09": {
-      "crime": 1,
+      "community": 1,
+      "crime": 2,
+      "politics": 1,
       "weather": 1
     }
   },
@@ -335,8 +337,8 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 1,
-      "video": 1
+      "rss": 3,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -444,8 +446,8 @@
       "texas": 2
     },
     "2026-12-09": {
-      "dfw": 1,
-      "local": 1
+      "dfw": 2,
+      "local": 3
     }
   },
   "deferred": {
@@ -841,7 +843,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T06:52:00-06:00",
+  "last_post_at": "2026-12-09T08:15:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1104,6 +1106,19 @@
       "title": "Semi carrying produce catches fire overnight in Fort Worth, police say",
       "url": "https://www.youtube.com/watch?v=0gMCfPoPB3g"
     },
+    "121b7ffcb0514eb4": {
+      "at": "2026-12-09T07:25:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460826471",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8457647108843944894",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Fort Worth ISD reports projected academic gains across grade levels amid state takeover",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-isd-academic-growth-12-9-2026/"
+    },
     "152bead8e85213b0": {
       "at": "2026-12-08T13:21:00-06:00",
       "category": "community",
@@ -1230,6 +1245,19 @@
       "source": "WFAA",
       "title": "Home workshop sparks early morning fire on Thanksgiving in Fort Worth",
       "url": "https://www.youtube.com/watch?v=8coUQks3Jjc"
+    },
+    "1a0eab89db3f7ec9": {
+      "at": "2026-12-09T07:50:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "460826515",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4684199075763499471",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "Tarrant County commissioners clash ahead of shift to Democratic majority",
+      "url": "https://www.youtube.com/watch?v=5b7oTc0egrg"
     },
     "1b51630397989418": {
       "at": "2026-12-06T11:41:00-06:00",
@@ -1609,6 +1637,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Voters will likely decide Dallas City Hall’s future in May election",
       "url": "https://www.fox4news.com/news/voters-will-likely-decide-dallas-city-halls-future-may-election"
+    },
+    "336a19c1e3842010": {
+      "at": "2026-12-09T08:15:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460826549",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6004049561210501910",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties",
+      "url": "https://www.nbcdfw.com/news/local/730-million-health-insurance-fraud-case-has-north-texas-ties/4115842/"
     },
     "33d4bb6401476f2d": {
       "at": "2026-12-03T10:06:00-06:00",
@@ -7231,7 +7272,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 356,
+  "total_posts": 359,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7461,7 +7502,8 @@
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "commons-199090254",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
