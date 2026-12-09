@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 17
+    "2026-12-08": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -213,7 +213,7 @@
     },
     "2026-12-08": {
       "business": 3,
-      "community": 4,
+      "community": 5,
       "crime": 3,
       "other": 2,
       "politics": 2,
@@ -326,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -431,7 +431,7 @@
     },
     "2026-12-08": {
       "dfw": 2,
-      "local": 13,
+      "local": 14,
       "texas": 2
     }
   },
@@ -455,6 +455,11 @@
       "at": "2026-12-09T01:17:37.188598+00:00",
       "reason": "daily cap for business reached",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
+    },
+    "10b656c4d825894e": {
+      "at": "2026-12-09T03:45:32.201627+00:00",
+      "reason": "daily cap for community reached",
+      "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
     "152bead8e85213b0": {
       "at": "2026-12-07T20:49:53.068690+00:00",
@@ -505,11 +510,6 @@
       "at": "2026-12-07T18:25:05.822434+00:00",
       "reason": "daily cap for crime reached",
       "title": "Uncle Nearest whiskey founders arrested in DFW and Georgia in alleged $250 million fraud scheme"
-    },
-    "341018e3faa62617": {
-      "at": "2026-12-07T03:42:59.470896+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Pedestrian killed in street racing incident, Fort Worth police say"
     },
     "355e11e95a6c83be": {
       "at": "2026-12-07T23:15:35.231685+00:00",
@@ -711,11 +711,6 @@
       "reason": "daily cap for sports reached",
       "title": "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame"
     },
-    "d35aad1066dd8a47": {
-      "at": "2026-12-07T03:42:59.470864+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Cinemark to bring Cowboys gameday experience to big screen for Seahawks matchup"
-    },
     "d75522d47cd098b5": {
       "at": "2026-12-08T18:51:08.571279+00:00",
       "reason": "daily cap for crime reached",
@@ -803,7 +798,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T19:21:00-06:00",
+  "last_post_at": "2026-12-08T21:57:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2196,6 +2191,20 @@
       "source": "Trinity Metro",
       "title": "Lost 'N Sound 2026",
       "url": "https://www.youtube.com/watch?v=yBgJ99dnLVk"
+    },
+    "58fc6c07dc36d660": {
+      "at": "2026-12-08T21:57:00-06:00",
+      "category": "community",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460279280",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6167440143232842849",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Texas Christian University ends women and gender studies major. Faculty question process",
+      "url": "https://fortworthreport.org/2026/12/08/texas-christian-university-ends-women-and-gender-studies-major-faculty-question-process/"
     },
     "59f2ab8099878dd8": {
       "at": "2026-11-19T20:51:00-06:00",
@@ -7125,7 +7134,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 352,
+  "total_posts": 353,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7173,7 +7182,7 @@
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "3e457d87559f283d": {
-      "at": "2026-12-09T01:17:37.189931+00:00",
+      "at": "2026-12-09T03:45:32.202506+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
     },
@@ -7288,7 +7297,7 @@
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f5a768c8a127dde8": {
-      "at": "2026-12-09T01:17:37.189911+00:00",
+      "at": "2026-12-09T03:45:32.202498+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
     },
