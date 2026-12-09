@@ -15,6 +15,27 @@ from ..textutil import collapse_ws, stable_id, strip_html, truncate
 log = logging.getLogger(__name__)
 _IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
 
+# Dec 8, render 675: NBC 5's items carry their photo's caption (<media:description> inside <media:content>) ahead of the item's
+# own <description>. feedparser files both under one key: the first became the summary and the description was moved to
+# content, so "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys" had "Dallas Cowboys
+# head coach Brian Schottenheimer speaks to reporters ... (AP Photo/Lindsey Wasson)" for a summary and was skipped as a
+# headline with nothing under it (35 of the feed's 50 items had their photo's caption for a summary). A photo's caption
+# belongs to the photo: where an item has a description of its own, the caption is dropped before the feed is parsed
+_ITEM_PARTS = (r"<item\b.*?</item\s*>", r"<description\b", r"<media:description\b[^>]*?(?:/>|>.*?</media:description\s*>)")
+_ITEM_RES = {str: [re.compile(p, re.S | re.I) for p in _ITEM_PARTS],
+             bytes: [re.compile(p.encode(), re.S | re.I) for p in _ITEM_PARTS]}
+
+
+def drop_photo_captions(content: bytes | str) -> bytes | str:
+    """The feed body with each item's media:description removed where the item has a <description> of its own."""
+    item_re, description_re, caption_re = _ITEM_RES[bytes if isinstance(content, bytes) else str]
+    empty = content[:0]
+
+    def one(m: re.Match) -> bytes | str:
+        item = m.group(0)
+        return caption_re.sub(empty, item) if description_re.search(item) else item
+    return item_re.sub(one, content)
+
 
 _AMPM_RE = re.compile(r"\b\d{1,2}:\d{2}(?::\d{2})?\s*[AP]\.?M\b", re.I)
 _TZ_TAIL_RE = re.compile(r"(?:[+-]\d{2}:?\d{2}|\b(?:GMT|UTC|UT|Z)\b)\s*$", re.I)
@@ -158,7 +179,7 @@ def _stem(word: str) -> str:
 
 def parse_feed(cfg: dict, content: bytes | str, now: datetime) -> list[Story]:
     """Parse one feed's body into Stories. Pure function so it is testable without network."""
-    parsed = feedparser.parse(content)
+    parsed = feedparser.parse(drop_photo_captions(content))
     name = cfg["name"]
     stories: list[Story] = []
     seen: dict[str, set[str]] = {}               # the same description under different headlines is a broken feed

@@ -1851,3 +1851,38 @@ def test_render_661_a_speech_still_to_come_in_the_headline_is_the_schedule_too(s
                                             "still waiting on $11 billion in federal reimbursement for Operation Lone Star.")
     assert remarks_not_yet_given("Parker to speak on Fort Worth's budget at noon", "Mayor Mattie Parker will speak at noon.")
     assert not remarks_not_yet_given("Parker says Fort Worth budget is balanced", "Mayor Mattie Parker will speak at noon.")
+
+
+def test_render_675_a_photo_caption_is_not_the_story_summary():
+    """Dec 8, render 675: NBC 5's items carry their photo's caption (media:description inside media:content) ahead of their
+    own description; feedparser made the caption the summary, and "Jerry Jones insists that Brian Schottenheimer will finish
+    the season for the fading Cowboys" was skipped as a headline with nothing under it."""
+    from datetime import datetime, timezone
+    from ftworthtv.sources.rss import drop_photo_captions, parse_feed
+    caption = ('<media:description type="html"><![CDATA[<p>Dallas Cowboys head coach Brian Schottenheimer speaks to reporters '
+               'following an NFL football game against the Seattle Seahawks, in Seattle, Monday, Dec. 7, 2026. (AP Photo/Lindsey '
+               'Wasson)</p>\n]]></media:description>')
+    description = ('<description>\n<![CDATA[\n<p>Jerry Jones is getting more agitated with questions about the future of Dallas '
+                   'Cowboys coach Brian Schottenheimer.</p>\n<p>The Dallas owner and general manager, a bit edgy in the moments '
+                   'after a 36-10 loss to Seattle, was more reflective on his radio show Tuesday morning, about 10 hours after the '
+                   'effective squashing of what was left of the Cowboys&#8217; fading playoff hopes.</p>\n]]></description>')
+    item = ('<item >\n<title>Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys</title>\n'
+            '<link>https://www.nbcdfw.com/news/sports/blue-star/jerry-jones-brian-schottenheimer-season-cowboys/4115636/</link>\n'
+            '<guid isPermaLink="false">4115636</guid>\n<pubDate>Tue, 08 Dec 2026 18:52:24 +0000</pubDate>\n'
+            '<media:content url="https://media.nbcdfw.com/2026/12/AP26342169954565.jpg" medium="image" type="image/jpeg">\n'
+            '<media:title type="html"><![CDATA[Cowboys Seahawks Football]]></media:title>\n' + caption + '\n'
+            '<media:credit>AP Photo/Lindsey Wasson</media:credit>\n</media:content>\n'
+            '<excerpt><![CDATA[The Dallas Cowboys next play against the Los Angeles Rams on Dec. 20.]]></excerpt>\n'
+            + description + '\n</item>')
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">'
+            f'<channel><title>NBC 5 Dallas-Fort Worth</title>\n{item}\n</channel></rss>')
+    now = datetime(2026, 12, 9, 3, 12, tzinfo=timezone.utc)
+    for body in (feed, feed.encode("utf-8")):
+        [story] = rss.parse_feed({"name": "NBC 5 DFW"}, body, now)
+        assert story.summary.startswith("Jerry Jones is getting more agitated with questions about the future"), story.summary
+        assert "AP Photo" not in story.summary and "speaks to reporters" not in story.summary
+    # an item with no description of its own keeps the media:description, the only text it has
+    bare = feed.replace(description, "")
+    assert caption in drop_photo_captions(bare)
+    assert drop_photo_captions(bare.encode("utf-8")) == bare.encode("utf-8")
+    assert parse_feed is rss.parse_feed
