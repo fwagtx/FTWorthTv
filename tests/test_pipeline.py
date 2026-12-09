@@ -616,6 +616,45 @@ def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(se
     assert any(s.id == "khou1" and r == "other-metro crime, not statewide" for s, r in report.skipped)
 
 
+def test_render_690_a_story_its_lead_makes_weather_meets_the_weather_holds(settings, now, monkeypatch):
+    """Dec 9, render 690: CBS News Texas's "North Texas to warm slightly over the next few days as wind picks up" read as
+    "other" on its title and teaser, became weather on its article lead, and was drafted 4 h 50 min after WFAA's weather video
+    went out: the weather holds ran under the teaser's category, and the writer kept the lead's weather, so the re-check after
+    the writer saw no change. A story whose category changed after the holds ran meets them again."""
+    from datetime import timedelta
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    day = now.astimezone(settings.tz).date().isoformat()
+    state = State(settings.state_path)
+    wfaa = Story(id="wfaa1", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=YQIFM1BGUkc",
+                 published=now - timedelta(hours=5), title="DFW Weather: Heading into a warm-up before another major cool-down",
+                 summary="", extra={"scope": "dfw"})
+    state.record(PostDraft(story=wfaa, copy=PostCopy(category="weather", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), now - timedelta(hours=4, minutes=50), day)
+    state.save()
+    story = Story(id="cbs1", source="CBS News Texas", source_kind="rss",
+                  url="https://www.cbsnews.com/texas/news/north-texas-dfw-weather-forecast-12-9-2026/",
+                  published=now - timedelta(minutes=10),
+                  title="North Texas to warm slightly over the next few days as wind picks up",
+                  summary="Highs warm into the mid-60s.", extra={"scope": "dfw"})
+
+    def lead(s, min_len=160):
+        s.summary = ("By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. North Texas "
+                     "was less cold Wednesday morning, with temperatures in the 30s and 40s. A weak front moves through but doesn't do "
+                     "much to the temperatures. Expect an uptick in winds over the next couple of days with gusts between 15 and 25 mph.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts, why
+    assert why.get("cbs1") == "a weather story already went out in the last six hours"
+
+
 def test_render_534_session_queue_leaves_time_to_look(settings, now, monkeypatch):
     """Dec 4, renders 530 and 534: the queue proposed six minutes after it ran, and the session had to push the post back by hand
     both times; a proposal now leaves twelve minutes for the review and falls on a whole minute."""

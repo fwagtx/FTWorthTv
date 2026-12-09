@@ -199,7 +199,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             report.skipped.append((story, "wanted bulletins for today are used up"))   # a feed is not a registry
             continue
         caps = (settings.brand.get("content_mix", {}) or {}).get("caps_per_day", {}) or {}
-        cat = story.category or "other"
+        cat = held_cat = story.category or "other"          # held_cat: the category the weather holds below run under
         if cat == "weather" and story.source_kind in ("rss", "video") and _same_outlet_forecast(state, story, now):
             report.skipped.append((story, "this outlet's forecast already went out in the last 12 hours"))
             continue
@@ -496,10 +496,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             report.skipped.append((story, copy.skip_reason or "writer skipped"))
             continue
         final_cat = copy.category or "other"
-        if final_cat != cat:
+        if final_cat != held_cat:
             # Nov 26, render 267: NBC 5's "Fort Worth prepared to provide emergency overflow shelter as cold settles in" passed
             # the weather checks under its feed category and came out of the writer as weather, three and a half hours after
-            # FOX 4's forecast: the category the post goes out under is the one the day's rules count
+            # FOX 4's forecast: the category the post goes out under is the one the day's rules count.
+            # Dec 9, render 690: CBS News Texas's "North Texas to warm slightly ..." read as "other" on its teaser and became
+            # weather on its article lead (above), so the writer's weather matched and nothing was checked again, 4 h 50 min
+            # after WFAA's weather video: the holds ran under the teaser's category, and any change since then meets them again
             if cap_reached(final_cat):
                 report.skipped.append((story, f"daily cap for {final_cat} reached"))
                 continue
