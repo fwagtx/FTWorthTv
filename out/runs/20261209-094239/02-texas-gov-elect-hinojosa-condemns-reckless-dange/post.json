@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T16:07:39.626023+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-094239/02-texas-gov-elect-hinojosa-condemns-reckless-dange/post.jpg",
+    "credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17565826/texas-gina-hinojosa-san-antonio-ice-shooting",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-094239/02-texas-gov-elect-hinojosa-condemns-reckless-dange/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids",
+    "caption": "Gina Hinojosa said her office will roll out specific policy goals to “keep Texans safe when it comes to these ICE raids.” Gov.-elect Gina Hinojosa criticized Immigration and Customs Enforcement raids in Texas as “reckless, dangerous and violent” Tuesday in the wake of the third shooting by an ICE officer in Texas this year.\n\nAn ICE agent shot José Marcos Izaguirre, a 44-year-old Honduran man, from behind in a San Antonio strip mall Friday.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17565826/texas-gina-hinojosa-san-antonio-ice-shooting\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d5583b044e088ddc",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids",
+    "summary": "Hinojosa said her office will roll out specific policy goals to “keep Texans safe when it comes to these ICE raids.” SAN ANTONIO — Gov.-elect Gina Hinojosa criticized Immigration and Customs Enforcement raids in Texas as “reckless, dangerous and violent” Tuesday in the wake of the third shooting by an ICE officer in Texas this year. An ICE agent shot José Marcos Izaguirre, a 44-year-old Honduran man, from behind in a San Antonio strip mall Friday, prompting questions for Hinojosa during an unrelated news conference about preparing for emergencies, one of the Texas governor’s duties. Hinojosa said ICE agents were not properly trained before entering the field and blamed former Department of Homeland Security Secretary Kristi Noem for the deficiency. “What we know is that thousands of these officers were brought in by Kristi Noem and not properly trained, and we are seeing the mess that…",
+    "url": "https://feeds.texastribune.org/link/16799/17565826/texas-gina-hinojosa-san-antonio-ice-shooting",
+    "published": "2026-12-08T23:59:57+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Gina-Hinojosa-San-Antonio-presser-1.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Immigration",
+        "Department of Homeland Security",
+        "Gina Hinojosa",
+        "Houston",
+        "law enforcement",
+        "San Antonio",
+        "Well C Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "scope": "texas",
+      "page_caption": "Gov.-elect Gina Hinojosa speaks at a news conference with local elected officials as San Antonio Mayor Gina Ortiz looks on at the Emergency Operations Center in San Antonio on Dec. 8, 2026. Hinojosa also answered questions about last week's",
+      "page_credit": "Brenda Bazán for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.1354
+  }
+}

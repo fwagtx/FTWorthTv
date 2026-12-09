@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-094239/01-american-airlines-flight-lands-safely-at-dfw-air/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-094239/01-american-airlines-flight-lands-safely-at-dfw-air/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "American Airlines flight lands safely at DFW Airport after midair issue",
+    "caption": "Emergency vehicles are surrounding an American Airlines plane at Dallas-Fort Worth International Airport following an emergency.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/developing-emergency-vehicles-surround-american-airlines-flight-dfw-airport\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ef77ffcd145c5f13",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "American Airlines flight lands safely at DFW Airport after midair issue",
+    "summary": "Emergency vehicles are surrounding an American Airlines plane at Dallas-Fort Worth International Airport following an emergency. FOX 4 is working to gather more details.",
+    "url": "https://www.fox4news.com/news/developing-emergency-vehicles-surround-american-airlines-flight-dfw-airport",
+    "published": "2026-12-09T14:38:33+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/dfw-airport-kdfweme003_07_02_56_mpg_00.03.24.50.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "breaking",
+    "relevance": 3,
+    "score": 1.5556
+  }
+}
