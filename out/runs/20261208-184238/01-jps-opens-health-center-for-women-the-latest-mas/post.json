@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-184238/01-jps-opens-health-center-for-women-the-latest-mas/post.jpg",
+    "credit": "Photo: McKinnon Rice / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/08/jps-opens-health-center-for-women-the-latest-master-facility-plan-completion/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261208-184238/01-jps-opens-health-center-for-women-the-latest-mas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "JPS opens Health Center for Women, the latest master facility plan completion",
+    "caption": "The more than 20,000-square-foot building was designed specifically with women’s healthcare needs in mind, hospital officials said. JPS Health Network marked the completion of its latest master facility plan project Dec. 8 with the opening of a new Health Center for Women on West Magnolia Avenue.\n\n“From that entire span of the reproductive health lifespan of women is what we will be serving in this new clinic,” said Dr. Stephanie Carson-Henderson, who chairs the division of women and infants.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/08/jps-opens-health-center-for-women-the-latest-master-facility-plan-completion/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Near Southside",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cae768a1d87c0342",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "JPS opens Health Center for Women, the latest master facility plan completion",
+    "summary": "The more than 20,000-square-foot building was designed specifically with women’s healthcare needs in mind, hospital officials said. JPS Health Network marked the completion of its latest master facility plan project Dec. 8 with the opening of a new Health Center for Women on West Magnolia Avenue. The more than 20,000-square-foot building was designed specifically with women’s healthcare needs in mind. “From that entire span of the reproductive health lifespan of women is what we will be serving in this new clinic,” said Dr. Stephanie Carson-Henderson, who chairs the division of women and infants. “We’re really excited.” In addition to general obstetrics and gynecology care, the new center is home to services including pediatric and adolescent gynecology, high-risk pregnancy, urogynecology, gynecologic oncology and menopause care. It houses a new fourth trimester clinic, aimed at…",
+    "url": "https://fortworthreport.org/2026/12/08/jps-opens-health-center-for-women-the-latest-master-facility-plan-completion/",
+    "published": "2026-12-09T00:38:56+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/rice_JPSwomenshealthcenter_09-300x192.jpg",
+    "image_credit": "Photo: McKinnon Rice / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Health",
+        "Fort Worth",
+        "JPS Health Network",
+        "Tarrant county"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The JPS Health Center for Women opened Dec. 8, 2026. (McKinnon Rice | Fort Worth Report) Credit: McKinnon Rice",
+      "page_credit": "McKinnon Rice"
+    },
+    "category": "business",
+    "relevance": 0,
+    "score": 0.9865
+  }
+}
