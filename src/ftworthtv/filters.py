@@ -976,6 +976,30 @@ def evergreen_explainer(title: str) -> bool:
     return bool(_EVERGREEN_RE.search(title or ""))
 
 
+# Dec 9, render 683: WFAA's "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video" went to a
+# sports text card captioned with its lead: "'Jerry Jones age' became a top Google Trend in the hours after the Cowboys loss ...".
+# A piece written for what people are searching (a person's age or fortune, fans' comments on their health or looks) reports no
+# event, and on the page it would spread the speculation it describes. A news story that mentions a search trend leads with its
+# event, so the lead is read in its first sentence only
+_SEARCH_TREND_TITLE_RE = re.compile(
+    r"^\W*how (?:old|tall|rich|much is \w+(?: \w+)? worth)\b(?! is too)|"
+    r"\b(?:what|how much) is [A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+){0,3}['’]s? net worth\b|\bnet worth\b.{0,40}\?|"
+    r"\b(?:fans|social media|internet|viewers|people|users)\s+(?:comment|react|weigh in|speculate|chime in|sound off|buzz(?:ing)?|"
+    r"talk(?:ing)?)\w*\s+(?:on|to|about|over)\s+(?:[\w'’.-]+\s+){0,4}?(?:age|health|weight|looks|appearance|hair|outfit|face|"
+    r"voice)\b", re.I)
+_SEARCH_TREND_LEAD_RE = re.compile(r"\b(?:became|becomes|was|is|were|are) (?:a |the )?(?:top |trending |hot )?(?:google|search) "
+                                   r"trends?\b|\btrend(?:ed|ing) on google\b|\b(?:top|most) (?:google )?search(?:ed)? "
+                                   r"(?:term|query|trend)\b", re.I)
+
+
+def search_trend_piece(title: str, summary: str = "") -> bool:
+    """'How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video' (render 683)."""
+    if _SEARCH_TREND_TITLE_RE.search(title or ""):
+        return True
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    return bool(_SEARCH_TREND_LEAD_RE.search(lead))
+
+
 # Dec 6, render 587: MLB.com's "The best native Texans to play for the Rangers" (Nolan Ryan first, "the lone Hall of Famer on this
 # list") was drafted as a sports text card captioned with the article's windup ("The state of Texas is well known for its wealth
 # of athletic talent ..."), naming no one: a team's all-time list is a history feature, not news. The saved headlines hold four
@@ -4249,6 +4273,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
             continue
+        if story.source_kind in ("rss", "video") and search_trend_piece(story.title, story.summary or ""):
+            dropped.append((story, "a search-trend piece (a person's age or fortune, fans' comments on their health), not news"))
+            continue                                                                                       # render 683
         if story.source_kind in ("rss", "video") and all_time_list(story.title):
             dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587
             continue

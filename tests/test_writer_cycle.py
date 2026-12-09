@@ -6326,3 +6326,35 @@ def test_sky_clash_reads_one_day_and_lets_the_sky_change():
     assert not sky_clash("Mostly cloudy Wednesday, warmer by Saturday", "Expect mostly sunny skies for the rest of the day.")
     assert not sky_clash("Overcast and cool across North Texas", "Expect overcast skies and a light breeze.")
     assert not sky_clash("Freeze warning issued for North Texas", "Expect clear skies and lows near 28 degrees.")
+
+
+def test_render_683_a_search_trend_piece_is_not_news(settings):
+    """Dec 9, render 683: WFAA's "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video"
+    went to a sports text card captioned "'Jerry Jones age' became a top Google Trend ...": a piece written for what people
+    search reports no event, and the page would spread the health speculation it describes."""
+    from ftworthtv.filters import filter_stories, search_trend_piece
+    from ftworthtv.state import State
+    title = "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video"
+    summary = ("\"Jerry Jones age\" became a top Google Trend in the hours after the Cowboys loss and when his post-game media "
+               "gaggle video went viral.")
+    assert search_trend_piece(title, summary)
+    assert search_trend_piece("How much is Jerry Jones worth? The Cowboys owner's fortune, explained")
+    assert search_trend_piece("Jerry Jones net worth: how rich is the Cowboys owner?")
+    assert search_trend_piece("Fans react to Jerry Jones' health after viral post-game clip")
+    assert search_trend_piece("Jerry Jones trends after post-game clip", "\"Jerry Jones age\" became a top Google Trend Sunday night.")
+    # news that names an age, a fan crowd or a search trend after its event stays
+    assert not search_trend_piece("Cowboys owner Jerry Jones, 84, says Schottenheimer will return next season")
+    assert not search_trend_piece("Fans pack Dickies Arena for TCU's win over Baylor")
+    assert not search_trend_piece("How the Rangers rebuilt their bullpen over the winter")
+    assert not search_trend_piece("How old is too old to trick-or-treat? Fort Worth parents weigh in")
+    assert not search_trend_piece("Tornado damages homes in north Fort Worth",
+                                  "A tornado touched down in north Fort Worth early Tuesday. \"Fort Worth tornado\" became the top "
+                                  "Google search trend in Texas within the hour.")
+    now = datetime(2026, 12, 9, 14, 12, tzinfo=timezone.utc)
+    story = Story(id="f6764ea5ed6e30ee", source="WFAA Sports", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/sports/nfl/cowboys/jerry-jones-age-dallas-cowboys/287-d2df6e99-e4f6-4689-aead-3106e33f6550",
+                  extra={"scope": "local", "feed_tags": ["cowboys", "sports", "local-sports", "nfl"]},
+                  published=now - timedelta(minutes=12))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["a search-trend piece (a person's age or fortune, fans' comments on their health), not news"], dropped
