@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 12
+    "2026-12-09": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -224,7 +224,7 @@
     "2026-12-09": {
       "breaking": 1,
       "business": 1,
-      "community": 2,
+      "community": 3,
       "crime": 3,
       "other": 1,
       "politics": 3,
@@ -340,7 +340,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -450,7 +450,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 9,
+      "local": 10,
       "texas": 1
     }
   },
@@ -530,6 +530,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison"
     },
+    "2a429316d41c8fac": {
+      "at": "2026-12-09T19:14:16.923689+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Gov.-elect Hinojosa talks disaster preparedness, criticizes ICE's tactics as 'reckless' and 'dangerous' during San Antonio visit"
+    },
     "336a19c1e3842010": {
       "at": "2026-12-09T04:14:56.247959+00:00",
       "reason": "daily cap for crime reached",
@@ -544,6 +549,11 @@
       "at": "2026-12-08T19:20:30.115468+00:00",
       "reason": "daily cap for community reached",
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
+    },
+    "37fde67cee8e5af3": {
+      "at": "2026-12-09T19:14:16.923687+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
     },
     "40a3ab68f8d0bf8b": {
       "at": "2026-12-07T22:47:24.851005+00:00",
@@ -574,6 +584,11 @@
       "at": "2026-12-08T00:17:42.527396+00:00",
       "reason": "daily cap for community reached",
       "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
+    },
+    "529c337403cee178": {
+      "at": "2026-12-09T19:14:16.923683+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
     "54da40ca98982b6c": {
       "at": "2026-12-08T00:17:42.527410+00:00",
@@ -842,7 +857,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T12:55:00-06:00",
+  "last_post_at": "2026-12-09T13:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2352,6 +2367,19 @@
       "source": "CBS News Texas",
       "title": "Seahawks dominate Cowboys 36-10",
       "url": "https://www.cbsnews.com/texas/news/seahawks-dominate-cowboys-36-10-12-07-26/"
+    },
+    "5af80297c4e7b9d0": {
+      "at": "2026-12-09T13:26:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461351613",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3685453017812285590",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Rethink waste during the holidays",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays"
     },
     "5d3e30a308b09013": {
       "at": "2026-12-07T11:28:00-06:00",
@@ -7397,7 +7425,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 366,
+  "total_posts": 367,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7405,7 +7433,7 @@
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
     "08877ee620af3f9c": {
-      "at": "2026-12-09T16:46:43.618183+00:00",
+      "at": "2026-12-09T19:14:16.924494+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
     },
@@ -7415,17 +7443,17 @@
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
     "10b656c4d825894e": {
-      "at": "2026-12-09T16:18:33.261451+00:00",
+      "at": "2026-12-09T19:14:16.924492+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
     "1bdd23ad6f6045dc": {
-      "at": "2026-12-09T16:18:33.261456+00:00",
+      "at": "2026-12-09T19:14:16.924489+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "MAP: Flu cases are surging, especially in Texas, these other states"
     },
     "1dcafe357fbedc15": {
-      "at": "2026-12-09T13:50:06.004799+00:00",
+      "at": "2026-12-09T19:14:16.924495+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas asks judge to make TikTok have a warning label and have higher age rating"
     },
@@ -7515,12 +7543,12 @@
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
     "721e20c191340056": {
-      "at": "2026-12-09T15:48:46.421711+00:00",
+      "at": "2026-12-09T19:14:16.924486+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Health adds beds to new McKinney hospital, bumps back opening"
     },
     "72996a273cd1a3e3": {
-      "at": "2026-12-09T00:13:03.070527+00:00",
+      "at": "2026-12-09T19:14:16.924498+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
     },
@@ -7583,6 +7611,11 @@
       "at": "2026-12-09T14:45:06.462999+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas lost half of its $10 million Bitcoin investment"
+    },
+    "d243e0c5ccac7532": {
+      "at": "2026-12-09T19:14:16.924475+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
     "d2f57e72e8c0c58b": {
       "at": "2026-12-09T17:51:17.640354+00:00",
