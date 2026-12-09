@@ -4046,6 +4046,23 @@ def fire_incident(title: str | None) -> bool:
     return bool(_FIRE_TITLE_RE.search(t)) and not _FIRE_NOT_INCIDENT_RE.search(t)
 # "a windy weekend in store", "what's in store for ...": the idiom is not a shop (Nov 28, render 337)
 _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purchases?|sales?|credit|deals?|prices?))", re.I)
+# Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
+# rezoning) was filed as traffic for "Residents worry about traffic": in a land-use story, neighbors' worry that a project
+# will bring traffic is the project's news, never a crash or a closure (and never a traffic text card)
+_LAND_USE_RE = re.compile(r"\b(?:propos(?:al|als|ed|es)|rezon\w*|zoning|annex\w*|developments?|subdivisions?|"
+                          r"(?:distribution|fulfil?lment|data) cent(?:er|re)s?|warehouses?|apartments?|townhomes?|acres?)\b", re.I)
+_TRAFFIC_WORRY_RE = re.compile(r"\b(?:worr(?:y|ies|ied)|concerns?|concerned|fears?|feared|complain\w*|questions?|questioning)\b"
+                               r"[^.]{0,60}?\btraffic\b|"
+                               r"\btraffic\b(?=[^.]{0,30}?\b(?:concerns?|worries|fears|impacts?|stud(?:y|ies)|and noise)\b)|"
+                               r"\b(?:increase|increases|increased|increasing|more|added|additional|extra|bring|brings|bringing|"
+                               r"generate|generates|draw|draws)\s+(?:\w+\s+){0,2}traffic\b", re.I)
+
+
+def land_use_traffic(title: str, text: str) -> str:
+    """`text` with "traffic" taken out wherever a land-use story's neighbors worry a project will bring it."""
+    if not _LAND_USE_RE.search(title or ""):
+        return text
+    return _TRAFFIC_WORRY_RE.sub(lambda m: re.sub(r"\btraffic\b", " ", m.group(0), flags=re.I), text)
 _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            r"|\b(?:texas |state )?bar (?:foundation|association|exam|of texas)\b|\bstate bar\b"
                            r"|\bgrand theft auto\b"
@@ -4138,6 +4155,7 @@ def infer_category(story: Story) -> str:
     text, title = _NOT_BREAKING_RE.sub(" ", text), _NOT_BREAKING_RE.sub(" ", title)
     text, title = _NOT_SPORTS_RE.sub(" ", text), _NOT_SPORTS_RE.sub(" ", title)
     text, title = _NOT_BUSINESS_RE.sub(" in ", text), _NOT_BUSINESS_RE.sub(" in ", title)
+    text = land_use_traffic(story.title, text)                 # neighbors' worry about a project's traffic (render 702)
     # another region's story is breaking news only when its headline says so: Nov 23, KVUE's "Mexico demands SpaceX clean up
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))

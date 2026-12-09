@@ -367,7 +367,13 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # whole vibe" (Christmas in the Stockyards) drew the Stock Yards arch under June-green trees. A moment with
         # photo words takes a file that names one of them (christmas, wreaths, fireworks ...) or no picture at all.
         moment_words = str(story.extra.get("photo_words") or "") if story.source_kind == "culture" else ""
-        from .subject import HOLIDAY_TREE_WORDS, HOLIDAY_WORDS, holiday_season, holiday_tree
+        from .subject import HOLIDAY_TREE_WORDS, HOLIDAY_WORDS, HOME_LIGHT_WORDS, holiday_season, holiday_tree, home_lights
+        home_lit = home_lights(story.title)
+        if home_lit:
+            # Dec 9, render 702: "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights" drew a giant lit gift
+            # box in a Warsaw square: lights on homes are a house in lights, from the library's Christmas files or none
+            moment_words = HOME_LIGHT_WORDS
+            lib_topics = [t for t in lib_topics if t == "christmas"]
         if not moment_words and holiday_tree(story.title):
             moment_words = HOLIDAY_TREE_WORDS              # Dec 2, render 471: a tree's arrival is not the plaza in spring
         if not moment_words and sp.mode == "beat" and holiday_season(story.title, copy.category):
@@ -420,6 +426,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     # Nov 25: the culture default ("Fort Worth Stockyards") went on a Disney film review and a weekly film
                     # listings page; a story with no subject of its own gets no landmark standing in for it
                     queries, labels = [], []
+                if home_lit:
+                    # a house in lights, found by what the file shows (a holiday word and a house word), never downtown
+                    from .subject import HOME_LIGHT_AVOID, HOME_LIGHT_FILE_WORDS
+                    queries = [("commons:christmas lights house", HOME_LIGHT_AVOID, (HOME_LIGHT_FILE_WORDS,))]
+                    labels = ["beat:christmas lights house"]
                 if story.source_kind in ("nws_forecast", "nws_alert") or copy.category == "weather":
                     # Nov 25: the NWS "sunny, high near 54" went out with a summer skyline; a weather picture comes from the
                     # library's weather topics, checked for the season, or the post is a text card (never a web search)

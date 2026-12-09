@@ -522,11 +522,6 @@
       "reason": "daily cap for politics reached",
       "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
     },
-    "206fea55d5679227": {
-      "at": "2026-12-07T23:15:35.231683+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership conference"
-    },
     "231f126eb864dc34": {
       "at": "2026-12-09T01:17:37.188614+00:00",
       "reason": "daily cap for business reached",
@@ -561,11 +556,6 @@
       "at": "2026-12-09T04:14:56.247959+00:00",
       "reason": "daily cap for crime reached",
       "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties"
-    },
-    "355e11e95a6c83be": {
-      "at": "2026-12-07T23:15:35.231685+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police seek Deep Ellum safety ideas from other cities"
     },
     "37b9128728724b03": {
       "at": "2026-12-08T19:20:30.115468+00:00",
@@ -617,6 +607,11 @@
       "reason": "daily cap for politics reached",
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
+    "52c5cf1ed943d9ea": {
+      "at": "2026-12-09T23:56:42.624482+00:00",
+      "reason": "daily cap for community reached",
+      "title": "‘Beacon of shining light’: DFW Airport chaplains honored for service to travelers, staff"
+    },
     "54da40ca98982b6c": {
       "at": "2026-12-08T00:17:42.527410+00:00",
       "reason": "daily cap for sports reached",
@@ -652,11 +647,6 @@
       "reason": "daily cap for crime reached",
       "title": "Two police officers sue Dallas for sex discrimination after the women were cut from \"high risk\" roles"
     },
-    "6cb2718e14c31a1d": {
-      "at": "2026-12-07T23:15:35.231675+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Keller ISD unveils proposed school boundaries ahead of intermediate school closures"
-    },
     "72996a273cd1a3e3": {
       "at": "2026-12-09T01:17:37.188618+00:00",
       "reason": "daily cap for business reached",
@@ -687,20 +677,10 @@
       "reason": "daily cap for crime reached",
       "title": "Homicide Investigation on 3900 Block of E. Belknap St."
     },
-    "98684a6c290f7c38": {
-      "at": "2026-12-07T23:45:59.238146+00:00",
-      "reason": "daily cap for community reached",
-      "title": "UTA launches innovative AI-driven architecture research lab"
-    },
     "992de8f7210c1820": {
       "at": "2026-12-08T19:20:30.115464+00:00",
       "reason": "daily cap for community reached",
       "title": "Practicing safe gun storage? Make sure you can check all the boxes"
-    },
-    "9da4f9eae1c5be3e": {
-      "at": "2026-12-07T23:15:35.231694+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Join Conversation on Potential New York Avenue Redevelopment Dec. 10"
     },
     "a0716aab579a2d12": {
       "at": "2026-12-09T04:43:05.718262+00:00",
@@ -836,6 +816,11 @@
       "at": "2026-12-09T01:17:37.188562+00:00",
       "reason": "daily cap for business reached",
       "title": "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols"
+    },
+    "e8c984fa52bd9d41": {
+      "at": "2026-12-09T23:56:42.624494+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "You could soon get a warning or ticket in Houston if you don't properly tie down your cargo load"
     },
     "e992dc8c8cfa0056": {
       "at": "2026-12-08T03:47:44.951921+00:00",
@@ -5666,6 +5651,11 @@
       "at": "2026-11-23T23:50:26.016678+00:00",
       "reason": "FOX 4's Cowboys blood-drive raffle: the same Cowboys and Carter BloodCare blood drive posted at 12:15, with AT&T Stadium standing in for a b"
     },
+    "0371ea918b3d54b5": {
+      "at": "2026-12-09T23:56:42.622957+00:00",
+      "reason": "photo: the library's 'Big Christmas present' (a giant lit gift box in a square in Warsaw) stood in for Fort Worth-area homes and neighborhoo",
+      "title": "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights"
+    },
     "045d600936d6ac43": {
       "at": "2026-11-23T13:46:46.663078+00:00",
       "reason": "KXAN's SEC title game scenarios for the Longhorns: a what-if piece, not Fort Worth news; rule added"
@@ -7544,9 +7534,14 @@
       "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
     },
     "27c796c9a098fa81": {
-      "at": "2026-12-09T21:13:10.544662+00:00",
+      "at": "2026-12-09T23:56:42.625603+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "What happened to Richard W. Powell? Fort Worth teen missing since 1984"
+    },
+    "28053041d956dcd7": {
+      "at": "2026-12-09T23:56:42.625592+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Homeland Security Secretary says Texas' $7.5B border security reimbursement 'isn’t guaranteed'"
     },
     "2a429316d41c8fac": {
       "at": "2026-12-09T16:18:33.261454+00:00",
@@ -7609,7 +7604,7 @@
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
     "5a9b9a8299916225": {
-      "at": "2026-12-09T21:13:10.544653+00:00",
+      "at": "2026-12-09T23:56:42.625599+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
@@ -7662,6 +7657,11 @@
       "at": "2026-12-09T23:14:23.612923+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "North Texas man rides Six Flags’ Tormenta 1,000 times in ride’s first four months"
+    },
+    "a023a0bf427b1d80": {
+      "at": "2026-12-09T23:56:42.622976+00:00",
+      "reason": "retry: photo: 'Walmart Spill Station' (a cleanup cart in a store aisle) for a 164-acre Walmart distribution center rezoning in southwest For",
+      "title": "Walmart distribution center proposal raises concerns among Fort Worth neighbors"
     },
     "a0716aab579a2d12": {
       "at": "2026-12-09T02:44:24.499062+00:00",

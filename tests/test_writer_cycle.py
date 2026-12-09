@@ -6803,3 +6803,70 @@ def test_render_700_rules(settings):
     assert passed_daypart("This morning, officials said the road will stay closed through Friday.", at(13)) == ""
     assert passed_daypart("A man was shot early this morning in east Fort Worth, police said.", at(18)) == ""
     assert "passed_daypart(draft.copy.caption" in inspect.getsource(session.build_manifest)
+
+
+def test_render_702_rules(settings, now, tmp_path, monkeypatch):
+    """Dec 9, render 702: CultureMap's "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights" drew the library's
+    only Christmas file, a giant lit gift box in a square in Warsaw; NBC 5's "Walmart distribution center proposal raises concerns
+    among Fort Worth neighbors" drew "Walmart Spill Station" (a cleanup cart in a store aisle) and was filed as traffic for
+    "Residents worry about traffic"."""
+    import ftworthtv.images as images
+    from ftworthtv.filters import infer_category, land_use_traffic
+    from ftworthtv.images.subject import (HOME_LIGHT_FILE_WORDS, HOME_LIGHT_WORDS, facility_words, home_lights, plan_subject,
+                                          provider_queries)
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. holiday lights on homes take a house in lights, or no picture: never the library's gift box in a European square
+    title = "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights"
+    assert home_lights(title)
+    assert home_lights("Fort Worth neighborhood's Christmas light display draws crowds")
+    assert home_lights("Arlington homeowners' holiday lights")
+    assert not home_lights("Holiday lights at the Fort Worth Botanic Garden")
+    assert not home_lights("Christmas lights bring families to Texas Motor Speedway")
+    assert not home_lights("White House Christmas decorations unveiled")
+    assert not home_lights("Home Depot Christmas decorations sale starts")
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: calls.append((queries, k)) or None)
+    settings.offline = False
+    story = Story(id="lights", source="CultureMap Fort Worth", source_kind="rss", title=title,
+                  summary=("Fort Worth-area homeowners are making spirits bright in 2026, turning front yards, rooftops, and entire "
+                           "neighborhoods into Christmas wonderlands that would make Clark Griswold proud."),
+                  url="https://fortworth.culturemap.com/news/city-life/best-christmas-lights-2026/", published=now,
+                  category_hint="culture")
+    story.category = infer_category(story)
+    copy, writer = write_copy(story, settings, now)
+    copy.image_query = "Christmas lights downtown"
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is None or "christmas-present" not in str(asset.photo_id or ""), asset
+    assert calls, "a house in lights is still looked for"
+    assert all(HOME_LIGHT_WORDS in str(q) and HOME_LIGHT_FILE_WORDS in str(q) for qs, _ in calls for q in qs), calls
+    assert not any("downtown" in str(q).lower() for qs, _ in calls for q in qs), calls
+
+    # 2. a company's distribution center is that kind of building: the file names the company and the facility
+    walmart = Story(id="walmart", source="NBC 5 DFW", source_kind="rss",
+                    title="Walmart distribution center proposal raises concerns among Fort Worth neighbors",
+                    summary=("A plan to rezone 164 acres for a Walmart distribution center is moving forward. Residents worry about "
+                             "traffic and whether infrastructure can keep up. As industrial development expands across North Texas, "
+                             "some southwest Fort Worth residents are questioning whether their community's infrastructure can "
+                             "keep up with the rapid growth. Residents worry the developments could increase traffic on an "
+                             "already limited road network and change the character of their neighborhoods."),
+                    url="https://www.nbcdfw.com/news/local/walmart-distribution-center-proposal/4116226/", published=now)
+    plan = plan_subject(walmart.title, walmart.summary, "business")
+    pairs = provider_queries(plan, walmart.title, "business")
+    assert pairs and all("walmart" in words and any("distribution" in w and "warehouse" in w for w in words)
+                         for (q, avoid, words), lab in pairs), pairs
+    assert "data center" in facility_words("Google data center planned in Midlothian")
+    assert "factory" in facility_words("Tesla factory expansion in Austin")
+    assert facility_words("Walmart to raise prices on toys") == "" and facility_words("Fort Worth plant sale at the garden") == ""
+
+    # 3. neighbors' worry that a project will bring traffic is the project's news, never a traffic story or a traffic card
+    assert infer_category(walmart) != "traffic"
+    assert "traffic" not in land_use_traffic(walmart.title, walmart.summary.lower())
+    crash = Story(id="crash", source="NBC 5 DFW", source_kind="rss", title="Crash shuts down lanes on I-35W in north Fort Worth",
+                  summary="A crash has traffic backed up for miles; drivers worry about traffic into the evening.",
+                  url="https://www.nbcdfw.com/news/local/crash/1/", published=now)
+    assert infer_category(crash) == "traffic"
+    assert land_use_traffic(crash.title, crash.summary) == crash.summary          # not a land-use story: left alone

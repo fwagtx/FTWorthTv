@@ -646,6 +646,50 @@ def light_show(title: str) -> bool:
     return bool(_LIGHT_SHOW_RE.search(title or ""))
 
 
+# Dec 9, render 702: CultureMap's "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights" (front yards and
+# rooftops) drew the library's only Christmas file, a giant lit gift box in a square in Warsaw: lights on homes take a
+# picture of a house or a street of houses in lights, or none
+_HOME_WORDS = (r"(?:homes?|homeowners?|houses?|neighborhoods?|neighbourhoods?|yards?|porch(?:es)?|rooftops?|subdivisions?|"
+               r"residential|residences?|cul-de-sacs?)")
+_HOLIDAY_LIGHTS = r"(?:christmas|holiday|xmas|festive)\s+(?:lights?|light displays?|lighting|displays?|decorations?)"
+_HOME_LIGHTS_RE = re.compile(rf"\b{_HOLIDAY_LIGHTS}\b[^.]{{0,60}}?\b{_HOME_WORDS}\b|\b{_HOME_WORDS}\b[^.]{{0,60}}?\b{_HOLIDAY_LIGHTS}\b",
+                             re.I)
+_NOT_HOMES_RE = re.compile(r"\b(?:white|opera|state|texas|u\.s\.|haunted|open) house\b|\bhouse of\b|\bstatehouse\b|"
+                           r"\bhome ?(?:depot|goods)\b", re.I)
+HOME_LIGHT_WORDS = ("house|houses|home|homes|yard|yards|front yard|porch|lawn|neighborhood|neighborhoods|neighbourhood|"
+                    "residential|residence|suburban|rooftop|roof|cul de sac")
+HOME_LIGHT_FILE_WORDS = "christmas|xmas|holiday|holidays|lights|lighting|lit|decorations|decorated|illuminated|illumination"
+HOME_LIGHT_AVOID = ("white house", "opera house", "state house", "statehouse", "house of", "palace", "castle", "cathedral",
+                    "church", "square", "plaza", "market", "mall", "store", "hotel", "museum", "zoo", "botanic")
+
+
+def home_lights(title: str) -> bool:
+    """'Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights': holiday lights on houses, not a light show."""
+    return bool(_HOME_LIGHTS_RE.search(_NOT_HOMES_RE.sub(" ", title or "")))
+
+
+# Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
+# rezoning in southwest Fort Worth) searched "Walmart" and drew "Walmart Spill Station", a cleanup cart in a store aisle: a
+# company's distribution center, warehouse, data center or plant is that kind of building, never one of its stores
+_FACILITY_KINDS = (
+    (re.compile(r"\b(?:distribution|fulfil?lment|logistics|sortation|shipping) (?:centers?|centres?|hubs?|facilit(?:y|ies)|"
+                r"warehouses?)\b|\bwarehouses?\b", re.I),
+     "distribution|fulfillment|fulfilment|warehouse|warehouses|logistics|depot|dc"),
+    (re.compile(r"\bdata cent(?:er|re)s?\b", re.I), "data center|data centre|datacenter|data centers|server|servers"),
+    (re.compile(r"\b(?:manufacturing|assembly|production) (?:plants?|facilit(?:y|ies))\b|\bfactor(?:y|ies)\b|"
+                r"\b(?:car|truck|chip|battery|steel) plants?\b", re.I),
+     "plant|factory|factories|assembly|manufacturing|works"),
+)
+
+
+def facility_words(title: str) -> str:
+    """The words a company's file must name when the headline is about one of its facilities, or ""."""
+    for pat, words in _FACILITY_KINDS:
+        if pat.search(title or ""):
+            return words
+    return ""
+
+
 _HIGHER_COURT_RE = re.compile(r"\b(?:supreme|appeals?|appellate|federal|circuit|u\.s\.|criminal appeals)\b", re.I)
 
 
@@ -1306,6 +1350,11 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
         if restaurant_chain(name, title or "", category) and not brand_spelled:
             words = words + (RESTAURANT_WORDS,)         # White Castle the burger chain, never the castle in Wales (render 695);
                                                         # "Portillo's" spelled as the brand already is the chain
+        facility = facility_words(title or "")
+        if facility and not is_venue(name):
+            from .library import names_any
+            if not names_any(name, facility):
+                words = words + (facility,)             # Walmart's distribution center, never a Walmart store aisle (render 702)
         label = f"entity:{name.lower()}"
         if looks_like_person(name) and not people_allowed:
             continue                                   # a stranger with the same name is the worst mistake a page can make
