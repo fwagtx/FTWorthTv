@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T18:37:11.270822+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-121211/02-texas-dps-trooper-shoots-kills-man-during-early/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-121211/02-texas-dps-trooper-shoots-kills-man-during-early/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Texas DPS trooper shoots, kills man during early morning traffic stop",
+    "caption": "A Texas Department of Public Safety trooper shot and killed a passenger during a traffic stop early Wednesday. Around 1 a.m. Wednesday, a DPS Highway Patrol trooper pulled over a car for a traffic violation along North Central Expressway.\n\nDPS says a physical struggle broke out involving a passenger. According to DPS, the man reached for a gun.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/man-hospitalized-after-shooting-involving-police-mckinney-gas-station\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "17445553dd46ca9e",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Texas DPS trooper shoots, kills man during early morning traffic stop",
+    "summary": "A Texas Department of Public Safety trooper shot and killed a passenger during a traffic stop early Wednesday. MCKINNEY, Texas - A Texas Department of Public Safety trooper shot and killed a passenger during a traffic stop early Wednesday. Around 1 a.m. Wednesday, a DPS Highway Patrol trooper pulled over a car for a traffic violation along North Central Expressway. DPS says a physical struggle broke out involving a passenger. According to DPS, the man reached for a gun. That's when the trooper shot him. The man was taken to the hospital where he later died. Officials said the driver and both troopers at the scene were not hurt. Officials have not released the name of the man who died or the names of the troopers involved. DPS also has not shared what traffic violation led to the stop or what sparked the initial struggle. The Texas Rangers are leading the investigation. DPS officials…",
+    "url": "https://www.fox4news.com/news/man-hospitalized-after-shooting-involving-police-mckinney-gas-station",
+    "published": "2026-12-09T17:36:08+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/mckinney-shooting-b-roll_2026_12_09t0403ct_6664_mp_04.18.38.06.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.751
+  }
+}
