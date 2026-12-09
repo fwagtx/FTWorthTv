@@ -710,6 +710,11 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas solar salesman pleads guilty to federal wire fraud conspiracy"
     },
+    "a79fa4b8da25395d": {
+      "at": "2026-12-09T19:45:14.592501+00:00",
+      "reason": "daily cap for community reached",
+      "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
+    },
     "b3ba0359e45b769f": {
       "at": "2026-12-08T00:17:42.527425+00:00",
       "reason": "daily cap for sports reached",
@@ -749,6 +754,11 @@
       "at": "2026-12-08T18:51:08.571265+00:00",
       "reason": "daily cap for crime reached",
       "title": "Arlington murder suspect arrested after fatally shooting ex's new boyfriend"
+    },
+    "d243e0c5ccac7532": {
+      "at": "2026-12-09T19:45:14.592506+00:00",
+      "reason": "daily cap for community reached",
+      "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
     "d42728ef512c74ca": {
       "at": "2026-12-09T04:43:05.718252+00:00",
@@ -854,6 +864,11 @@
       "at": "2026-12-08T03:47:44.951925+00:00",
       "reason": "daily cap for culture reached",
       "title": "Marvel Releases Full Clip Showing Steve Rogers and Thor Reuniting in Avengers: Doomsday"
+    },
+    "fc482edf87bc91b3": {
+      "at": "2026-12-09T19:45:14.592496+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth residents can help shape future of new downtown library"
     }
   },
   "flags": {},
@@ -7432,13 +7447,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
+    "00c61eb8da710799": {
+      "at": "2026-12-09T19:45:14.593304+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth council delays vote on Camp Bowie Boulevard form-based code changes"
+    },
     "08877ee620af3f9c": {
       "at": "2026-12-09T19:14:16.924494+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
     },
     "0b2095fbc3e24bf0": {
-      "at": "2026-12-09T17:13:14.410232+00:00",
+      "at": "2026-12-09T19:45:14.593307+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
@@ -7478,7 +7498,7 @@
       "title": "Gov.-elect Hinojosa talks disaster preparedness, criticizes ICE's tactics as 'reckless' and 'dangerous' during San Antonio visit"
     },
     "2b19808a4fb66611": {
-      "at": "2026-12-09T17:13:14.410228+00:00",
+      "at": "2026-12-09T19:45:14.593305+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas Cowboys Cheerleaders announce first-ever UK live shows"
     },
@@ -7503,7 +7523,7 @@
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
     },
     "427d197eddb14e3c": {
-      "at": "2026-12-09T17:13:14.410234+00:00",
+      "at": "2026-12-09T19:45:14.593298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Does your pet need insurance? What Texans should know before buying a policy"
     },
@@ -7623,9 +7643,14 @@
       "title": "Children's Place to close all Fort Worth-area stores in nationwide exit"
     },
     "d7c24af515784acf": {
-      "at": "2026-12-09T02:13:28.334792+00:00",
+      "at": "2026-12-09T19:45:14.593302+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
+    },
+    "db469a7cbf356936": {
+      "at": "2026-12-09T19:45:14.593285+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Source: Heisman Trophy winner Weinke returning to FSU as QB coach"
     },
     "e65da197d009a31d": {
       "at": "2026-12-09T01:47:44.703721+00:00",
@@ -7648,7 +7673,7 @@
       "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-09T02:44:24.499074+00:00",
+      "at": "2026-12-09T19:45:14.593309+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
