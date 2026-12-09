@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T00:09:41.806842+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-174441/02-walmart-distribution-center-proposal-raises-conc/post.jpg",
+    "credit": "Photo: Ktkvtsh via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Walmart_Spill_Station.jpg",
+    "photo_id": "commons-193821242",
+    "subject": "entity:walmart"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-174441/02-walmart-distribution-center-proposal-raises-conc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Walmart distribution center proposal raises concerns among Fort Worth neighbors",
+    "caption": "A plan to rezone 164 acres for a Walmart distribution center is moving forward. Residents worry about traffic and whether infrastructure can keep up.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/walmart-distribution-center-proposal-raises-concerns-among-fort-worth-neighbors/4116226/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a023a0bf427b1d80",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Walmart distribution center proposal raises concerns among Fort Worth neighbors",
+    "summary": "A plan to rezone 164 acres for a Walmart distribution center is moving forward. Residents worry about traffic and whether infrastructure can keep up. As industrial development expands across North Texas, some southwest Fort Worth residents are questioning whether their community's infrastructure can keep up with the rapid growth. Neighbors are raising concerns about a proposal to rezone 164 acres for a new Walmart distribution center, as well as the construction of a massive data center continues nearby. Residents worry the developments could increase traffic on an already limited road network and change the character of their neighborhoods. For Laura Flurry, who has lived in the area for 17 years, the changes are particularly striking. \"I watched this whole cul-de-sac being built, all the new development that way and that way,\" Flurry said. Now, with dirt turning on the Edged data…",
+    "url": "https://www.nbcdfw.com/news/local/walmart-distribution-center-proposal-raises-concerns-among-fort-worth-neighbors/4116226/",
+    "published": "2026-12-09T22:49:35+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-3.png?fit=560,315&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 1.0342
+  }
+}
