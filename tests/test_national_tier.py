@@ -452,3 +452,29 @@ def test_render_662_another_outlets_version_of_a_skipped_national_story(settings
     assert why["n2"].startswith("another outlet's version of a star wars story the session skipped")
     assert "story the session skipped" in why["n3"]           # (this one the general same-story check already knew)
     assert {"n4", "n5"} <= {s.id for s in kept}
+
+
+def test_render_688_a_trade_papers_business_desk_is_not_a_moment(settings, now):
+    """Dec 9, render 688: The Hollywood Reporter's "Disney+ to Stream Telenovela 'Family Secrets' Episodes Early in Portugal
+    Under Deal With TVI" passed as a national moment on "disney+" and was drafted with a Walt Disney World souvenir hairbrush."""
+    from ftworthtv.filters import trade_business_desk
+    url = "https://www.hollywoodreporter.com/business/business-news/disney-plus-stream-portugal-telenovela-family-secrets-tvi-1236772870/"
+    assert trade_business_desk(url)
+    assert trade_business_desk("https://www.hollywoodreporter.com/business/digital/disney-adds-hulu-live-tv-paramount-starz-app/")
+    assert trade_business_desk("https://variety.com/2026/biz/news/some-deal-1236000000/")
+    for other in ("https://www.hollywoodreporter.com/tv/tv-news/justin-timberlake-documentary-trailer-apple-1236761080/",
+                  "https://variety.com/2026/film/news/some-film-1236000001/", "https://www.fox4news.com/news/business-news"):
+        assert not trade_business_desk(other), other
+    title = "Disney+ to Stream Telenovela ‘Family Secrets’ Episodes Early in Portugal Under Deal With TVI"
+    summary = ("“With several generations of women at the heart of the story, ‘Segredos de Família’ explores money, family, pride "
+               "and love,” Disney says, adding to its local content.")
+    deadline = Story(id="deadline", source="Deadline", source_kind="rss", title="Disney+ Strikes Deal For Portuguese Telenovela ‘Family Secrets’",
+                     summary="Disney+ has struck a deal with Portugal’s TVI to stream the telenovela ‘Family Secrets’ ahead of its broadcast.",
+                     url="https://deadline.com/2026/12/disney-plus-tvi-family-secrets-telenovela-1237250000/",
+                     published=now - timedelta(minutes=30), extra={"national": True})
+    for desk, dropped_as_trade in ((url, True), ("https://www.hollywoodreporter.com/tv/tv-news/disney-plus-family-secrets-1236772870/", False)):
+        thr = Story(id="thr", source="The Hollywood Reporter", source_kind="rss", title=title, summary=summary, url=desk,
+                    published=now - timedelta(minutes=30), extra={"national": True})
+        kept, dropped = filter_stories([thr, deadline], settings, State(settings.state_path), now)
+        reason = next((r for s, r in dropped if s.id == "thr"), "")
+        assert reason.startswith("industry trade news about disney+") is dropped_as_trade, (desk, kept, dropped)

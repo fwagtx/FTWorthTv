@@ -417,6 +417,20 @@ def industry_trade(title: str, url: str = "", summary: str = "") -> bool:
                 or any(_BRAND_DEAL_RE.search(x) for x in (title or "", url or "", lead)))
 
 
+# Dec 9, render 688: The Hollywood Reporter's "Disney+ to Stream Telenovela 'Family Secrets' Episodes Early in Portugal Under
+# Deal With TVI" (hollywoodreporter.com/business/business-news/) passed as a national moment on "disney+" and was drafted with a
+# Walt Disney World souvenir hairbrush. A trade paper's business desk covers the business of making entertainment (deals,
+# carriage, bundles, foreign markets, venues), and every draft that came from it was skipped by hand: Netflix's Las Vegas venue,
+# YouTube's Oscars deal, Disney+'s Hulu + Live TV bundle and this one. Only the story itself is held back: another outlet's
+# version of the same news is weighed on its own
+_TRADE_BUSINESS_DESK_RE = re.compile(r"\bhollywoodreporter\.com/business/|\bvariety\.com/\d{4}/biz/", re.I)
+
+
+def trade_business_desk(url: str) -> bool:
+    """A story from a trade paper's business desk: The Hollywood Reporter's /business/ or Variety's /biz/ section."""
+    return bool(_TRADE_BUSINESS_DESK_RE.search(url or ""))
+
+
 # Dec 3, render 477: Variety's "Netflix to Open Las Vegas Entertainment Venue in Summer 2027, Including Wonka's Chocolate
 # Factory Tour" passed as a national moment on "netflix" (The Hollywood Reporter carried it too): a company opening a venue,
 # store or attraction in a far city is that city's news
@@ -4460,7 +4474,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if seen and awards_trade(story.title):
                     dropped.append((story, f"awards-season trade news about {seen}, not the moment itself"))
                     continue
-                if seen and (industry_trade(story.title, story.url, story.summary or "") or same_moment_as(seen, story, trade_titles)):
+                if seen and (industry_trade(story.title, story.url, story.summary or "") or trade_business_desk(story.url)
+                             or same_moment_as(seen, story, trade_titles)):
                     dropped.append((story, f"industry trade news about {seen}, not the moment itself"))
                     continue
                 far = elsewhere_opening(story.title, story.summary or "") if seen else ""
