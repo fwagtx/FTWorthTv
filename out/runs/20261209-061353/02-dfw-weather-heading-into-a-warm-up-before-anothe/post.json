@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=YQIFM1BGUkc",
+  "scheduled_at": "2026-12-09T12:38:53.943700+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Heading into a warm-up before another major cool-down",
+    "caption": "WATCH: DFW Weather: Heading into a warm-up before another major cool-down\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=YQIFM1BGUkc\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c8bd6f14a64a728b",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "DFW Weather: Heading into a warm-up before another major cool-down",
+    "summary": "DFW Weather: Heading into a warm-up before another major cool-down",
+    "url": "https://www.youtube.com/watch?v=YQIFM1BGUkc",
+    "published": "2026-12-09T11:53:59+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/YQIFM1BGUkc/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "YQIFM1BGUkc",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 45,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.816
+  }
+}
