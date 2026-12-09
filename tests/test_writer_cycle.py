@@ -6462,3 +6462,32 @@ def test_render_686_a_county_budget_is_county_government_and_takes_the_courthous
     other = plan_subject("Parker County faces budget shortfall, commissioners say", "", "politics")
     assert other.mode == "institution" and other.fallback_topics == []
     assert plan_subject("Tarrant County man arrested after chase on Loop 820", "", "crime").mode != "institution"
+
+
+def test_render_687_a_texas_team_named_only_as_the_opponent_is_not_texas_news(settings):
+    """Dec 9, render 687: NBC 5's "Jalen Brunson named TIME's 2026 Athlete of the Year" (a New York Knicks story, an NBC network
+    exclusive) passed as Texas sports news on its summary's "The Knicks beat the San Antonio Spurs": the two Texas hits were
+    the other team's name."""
+    from ftworthtv.filters import filter_stories, without_texas_opponents
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 9, 16, 12, tzinfo=timezone.utc)
+    summary = ("The point guard presided over one of the most dominant postseason runs in NBA history when the New York Knicks won "
+               "13 consecutive games. Jalen Brunson cemented his place as a legend to generations of Knicks fans when he helped lead "
+               "the team to its first NBA championship in 53 years. The Knicks beat the San Antonio Spurs to win their first title "
+               "since 1973, and Brunson was named the Most Valuable Player of the NBA Finals.")
+    brunson = Story(id="brunson", source="NBC 5 DFW", source_kind="rss", title="Jalen Brunson named TIME's 2026 Athlete of the Year",
+                    summary=summary, url="https://www.nbcdfw.com/nba/jalen-brunson-time-athlete-of-the-year-2026/4116019/",
+                    published=now - timedelta(minutes=10))
+    kept, dropped = filter_stories([brunson], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("not local enough"), dropped
+    assert without_texas_opponents("The Knicks beat the San Antonio Spurs to win") == "The Knicks beat the  to win"
+    assert without_texas_opponents("a 5-3 win over the Dallas Stars") == "a 5-3 win over the "
+    # the Spurs as the subject, or a headline that names them, are still Texas news
+    for title, text in (("Wembanyama posts triple-double in win at Portland",
+                         "Victor Wembanyama had 25 points, 12 rebounds and 10 blocks as the San Antonio Spurs beat the Trail Blazers."),
+                        ("Knicks beat Spurs in Game 5 to win first NBA title since 1973",
+                         "The Knicks beat the San Antonio Spurs 104-98 on Monday night.")):
+        spurs = Story(id=title[:12], source="NBC 5 DFW", source_kind="rss", title=title, summary=text,
+                      url="https://www.nbcdfw.com/nba/some-story/4116020/", published=now - timedelta(minutes=10))
+        kept, dropped = filter_stories([spurs], settings, State(settings.state_path), now)
+        assert not any(r.startswith("not local enough") for _, r in dropped), (title, dropped)

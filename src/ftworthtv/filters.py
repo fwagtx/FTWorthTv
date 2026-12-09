@@ -124,6 +124,23 @@ def without_other_rangers(text: str) -> str:
     return _OTHER_RANGERS_RE.sub(" ", text or "")
 
 
+# Dec 9, render 687: NBC 5's "Jalen Brunson named TIME's 2026 Athlete of the Year" (a New York Knicks story, an NBC network
+# exclusive) passed as Texas sports news on its summary's "The Knicks beat the San Antonio Spurs to win their first title":
+# "san antonio" and "spurs" were the two Texas hits, and both were the other team. A Texas team the summary names only as
+# someone else's opponent is not what the story is about; a headline that names the team still counts
+_TEXAS_TEAM = (r"(?:(?:san antonio|houston|austin|dallas|texas|north texas|texas a&m|texas tech|texas state|el paso)\s+)?"
+               r"(?:spurs|rockets|astros|texans|dynamo|dash|cougars|longhorns|aggies|red raiders|bobcats|mean green|roadrunners|"
+               r"mavericks|mavs|cowboys|stars|wings|mustangs|bears|fc)")
+_OPPONENT_RE = re.compile(r"\b(?:beat|beats|beating|defeat(?:s|ed|ing)?|swept|sweeps?|sweeping|topped|tops|edged|edges|routed|routs|"
+                          r"eliminat(?:e|es|ed|ing)|knock(?:s|ed|ing)? off|outlast(?:s|ed|ing)?|over|against|vs\.?|versus|"
+                          r"lost to|loses to|fell to|falls to)\s+(?:the\s+)?(" + _TEXAS_TEAM + r")\b", re.I)
+
+
+def without_texas_opponents(text: str) -> str:
+    """The text with each Texas team named only as another team's opponent ("the Knicks beat the San Antonio Spurs") taken out."""
+    return _OPPONENT_RE.sub(lambda m: m.group(0)[: m.start(1) - m.start(0)], text or "")
+
+
 OTHER_METROS = ("austin", "san antonio", "houston", "el paso", "waco", "lubbock", "amarillo", "corpus christi", "dallas", "denton", "plano",
                 "frisco", "mckinney", "tyler", "laredo", "midland", "odessa", "abilene", "killeen", "temple", "bryan", "college station",
                 "beaumont", "galveston", "the woodlands", "round rock", "new braunfels", "san marcos", "oklahoma city", "tulsa", "shreveport",
@@ -4406,6 +4423,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 tier_keys = rel.get(f"{name}_keywords", []) or []
                 if (story.extra.get("national") or wire_national) and not place_in_title:
                     continue
+                if name == "texas":        # the Spurs as the Knicks' Finals opponent are not the story (render 687)
+                    scored = _dc.replace(scored, summary=without_texas_opponents(scored.summary))
                 if tier_keys and relevance_score(scored, tier_keys) >= 2:
                     if name == "texas" and relevance_score(scored, [k for k in tier_keys if str(k).lower() not in _GENERIC_STATE_WORDS]) == 0:
                         # Nov 30, render 411: CBS News Texas's national wire story "Nvidia expands chip export controls and
