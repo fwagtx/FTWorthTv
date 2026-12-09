@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T18:07:17.709926+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-114217/02-north-texas-to-warm-slightly-over-the-next-few-d/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "sunshine-lib-downtown-fort-worth-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-114217/02-north-texas-to-warm-slightly-over-the-next-few-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas to warm slightly over the next few days as wind picks up",
+    "caption": "By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. North Texas was less cold Wednesday morning, with temperatures in the 30s and 40s.\n\nIt was still cold enough to require jackets, though. A weak front moves through but doesn't do much to the temperatures.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-dfw-weather-forecast-12-9-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "afe075dc28203eb7",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas to warm slightly over the next few days as wind picks up",
+    "summary": "By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. North Texas was less cold Wednesday morning, with temperatures in the 30s and 40s. It was still cold enough to require jackets, though. Wednesday afternoon, highs warm into the mid-60s, and will stay in the 60s for a few days. A weak front moves through but doesn't do much to the temperatures. Any rain activity will stay south across Central Texas. Expect an uptick in winds over the next couple of days with gusts between 15 and 25 mph. High pressure builds in and shifts the wind direction to the south/southwest, which will help drive temperatures close to 70° on Friday. The First Alert Weather Team is watching the next system that may bring some rain on Sunday, but timing is still up in the air. The American model brings the rain in earlier, while the Euro brings it in by early afternoon…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-dfw-weather-forecast-12-9-2026/",
+    "published": "2026-12-09T17:33:48+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/09/954c2c3c-5013-44df-bef1-acfaaa5da20c/thumbnail/1024x576/b833efe66430af465443f6070e40a3c4/dma-temps.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Weather"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.6311
+  }
+}
