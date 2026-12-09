@@ -3856,7 +3856,12 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              # spent no crime post: a prison term handed down for a crash is a court story, and so is manslaughter
                              # ("I Got 26 Months for Under £200" is a Game Pass deal: years or life, and never "got")
                              r"(?:gets|given|handed|receives?|received|draws?|drew)\s+(?:\d+|life)(?:\s+years?)?\s+"
-                             r"(?:for|after|in|behind)\b|(?:intoxication\s+)?manslaughter)\b", re.I)
+                             r"(?:for|after|in|behind)\b|(?:intoxication\s+)?manslaughter|"
+                             # Dec 9, render 691: FOX 4's "Texas DPS trooper shoots, kills man during early morning traffic stop" (a
+                             # passenger shot dead in McKinney) was filed as traffic for "traffic stop" and drafted as a traffic text
+                             # card after the day's crime posts were used up: someone shooting someone dead is crime, wherever it was
+                             r"(?:shoots?|shot)(?:,|\s+and)\s+kill(?:s|ed)?|fatally (?:shoots?|shot|stabs?|stabbed)|"
+                             r"shot (?:dead|to death))\b", re.I)
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime

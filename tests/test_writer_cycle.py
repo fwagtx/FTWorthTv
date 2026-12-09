@@ -6491,3 +6491,37 @@ def test_render_687_a_texas_team_named_only_as_the_opponent_is_not_texas_news(se
                       url="https://www.nbcdfw.com/nba/some-story/4116020/", published=now - timedelta(minutes=10))
         kept, dropped = filter_stories([spurs], settings, State(settings.state_path), now)
         assert not any(r.startswith("not local enough") for _, r in dropped), (title, dropped)
+
+
+def test_render_691_rules(settings):
+    """Dec 9, render 691: FOX 4's "Texas DPS trooper shoots, kills man during early morning traffic stop" was filed as traffic for
+    "traffic stop" and drafted as a traffic text card after the day's crime posts were used up (CBS News Texas's version of the
+    same McKinney shooting had been held by the crime cap an hour earlier), and WFAA's "Texas lawmaker files bill to consider
+    jail time and vasectomies for fathers who owe child support" drew "Jail cells at the former police headquarters in San Diego"."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.library import topic_excluded, topics_for
+    from ftworthtv.models import Story
+    now = datetime(2026, 12, 9, 18, 12, tzinfo=timezone.utc)
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="x", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=summary,
+                                    url="https://www.fox4news.com/news/x", published=now))
+    # someone shooting someone dead is crime, whatever "traffic stop" adds
+    assert cat("Texas DPS trooper shoots, kills man during early morning traffic stop",
+               "A Texas Department of Public Safety trooper shot and killed a passenger during a traffic stop early Wednesday.") == "crime"
+    assert cat("Deputies shoot and kill armed man in Weatherford") == "crime"
+    assert cat("Man fatally shot outside east Fort Worth convenience store") == "crime"
+    # a crash that kills is still traffic, and a shooting percentage is still a game
+    assert cat("Wrong-way crash kills man on I-35W in north Fort Worth") == "traffic"
+    assert cat("Doncic shoots 50% as Mavericks beat Suns 120-110") == "sports"
+    # a jail term in a bill is a penalty, not a jail: the bill takes the Capitol
+    t = "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
+    s = ("A proposed Texas bill by Rep. Jolanda Jones seeks to criminalize overdue child support from fathers of children born to "
+         "mothers unable to access abortions.")
+    topics = topics_for(f"{t} {s}".lower(), "politics", "texas", title=t)
+    assert "jail" not in topics and topics[:1] == ["capitol"]
+    assert topic_excluded("jail", "Man faces up to a year in jail for missed child support payments")
+    # the jail itself, its staff and the people in it: the cells still stand for them
+    assert not topic_excluded("jail", "Tarrant County jail inmate population hits a record")
+    assert not topic_excluded("jail", "County commissioners approve jail staffing contract")

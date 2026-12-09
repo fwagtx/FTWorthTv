@@ -431,6 +431,15 @@ _CUSTODY_EVENT_RE = re.compile(r"\b(?:freed|frees|walks? free|released|exonerat\
                                r"assaulted|stabbed|shot|shooting|transferred|extradited)\b", re.I)
 _CLEARED_RE = re.compile(r"\b(?:freed|walks? free|exonerat\w*|acquitt\w*|cleared of|wrongful(?:ly)?|"
                          r"convictions? (?:overturned|tossed|vacated|reversed|thrown out)|did not commit|innocen\w*)\b", re.I)
+# Dec 9, render 691: WFAA's "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
+# drew "Jail cells at the former police headquarters in San Diego": a jail term is a penalty someone may face, as a bill, a plea
+# deal or a verdict tells it, never a jail. The cells are the picture of a story about a jail or the people in it; a bill
+# takes the Capitol
+_JAIL_PENALTY_RE = re.compile(r"\bjail (?:time|terms?|sentences?|stints?)\b|"
+                              r"\b(?:\d+|a|one|two|three|several|few) (?:days?|nights?|weeks?|months?|years?) (?:in|of) jail\b|"
+                              r"\b(?:face|faces|facing|faced|risk|risks|risking|avoid|avoids|avoided|avoiding|spared|"
+                              r"punishable by|up to) (?:possible |potential |a |more )?jail\b", re.I)
+_JAIL_WORDS_RE = re.compile(r"\bjail|\binmates?\b|\bdetention center|\bbooked into\b", re.I)
 # the jail itself is the subject: "Texas agency recommends jail release for pregnant inmates charged with misdemeanors"
 _JAIL_AS_SUBJECT_RE = re.compile(r"\b(?:recommend\w*|polic(?:y|ies)|proposals?|proposed|bills?|laws?|budgets?|contracts?|"
                                  r"staffing|population|overcrowd\w*|crowding|audits?|stud(?:y|ies)|plans?|votes?|approv\w*|"
@@ -451,6 +460,8 @@ def topic_excluded(topic: str, text: str) -> bool:
         return True                  # nor is another state's governor
     if topic in ("thanksgiving", "christmas") and _HOLIDAY_AS_TIME_RE.search(low) and not _HOLIDAY_SUBJECT_RE.search(low):
         return True                  # "Gas prices drop ahead of Thanksgiving": the holiday is when, not what (Nov 22)
+    if topic == "jail" and not _JAIL_WORDS_RE.search(_JAIL_PENALTY_RE.sub(" ", low)):
+        return True                  # "jail time" is a penalty, not a jail (render 691)
     return any(p in low for p in TOPIC_EXCLUDE.get(topic, ()))
 
 
