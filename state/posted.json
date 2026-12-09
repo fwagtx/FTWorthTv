@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 8
+    "2026-12-09": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -222,10 +222,11 @@
       "weather": 1
     },
     "2026-12-09": {
+      "breaking": 1,
       "business": 1,
       "community": 2,
       "crime": 3,
-      "politics": 1,
+      "politics": 2,
       "weather": 1
     }
   },
@@ -338,7 +339,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 6,
+      "rss": 8,
       "video": 2
     }
   },
@@ -448,7 +449,8 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 6
+      "local": 7,
+      "texas": 1
     }
   },
   "deferred": {
@@ -667,6 +669,11 @@
       "reason": "daily cap for sports reached",
       "title": "NFL draft prep ahead of the CFP: Nine experts on 30 questions, just under five months out from Round 1"
     },
+    "945c2d5a1b1543a6": {
+      "at": "2026-12-09T15:48:46.421011+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Homicide Investigation on 3900 Block of E. Belknap St."
+    },
     "98684a6c290f7c38": {
       "at": "2026-12-07T23:45:59.238146+00:00",
       "reason": "daily cap for community reached",
@@ -844,7 +851,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T10:20:00-06:00",
+  "last_post_at": "2026-12-09T11:10:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4578,6 +4585,19 @@
       "title": "Tarrant County Sikhs celebrate founder of faith with parade at Euless temple",
       "url": "https://fortworthreport.org/2026/11/30/tarrant-county-sikhs-celebrate-founder-of-faith-with-parade-at-euless-temple/"
     },
+    "d5583b044e088ddc": {
+      "at": "2026-12-09T11:10:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461054318",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3071275114483397782",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids",
+      "url": "https://feeds.texastribune.org/link/16799/17565826/texas-gina-hinojosa-san-antonio-ice-shooting"
+    },
     "d574f3aa52d59d08": {
       "at": "2026-12-06T17:26:00-06:00",
       "category": "culture",
@@ -5056,6 +5076,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: Rain heading to North Texas on Thursday after mild, windy Wednesday",
       "url": "https://www.fox4news.com/weather/dallas-weather-rain-heading-north-texas-thursday-after-mild-windy-wednesday"
+    },
+    "ef77ffcd145c5f13": {
+      "at": "2026-12-09T10:45:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461054249",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3374396434918520408",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "American Airlines flight lands safely at DFW Airport after midair issue",
+      "url": "https://www.fox4news.com/news/developing-emergency-vehicles-surround-american-airlines-flight-dfw-airport"
     },
     "f0dc3ec2d36c6490": {
       "at": "2026-12-08T07:42:00-06:00",
@@ -7327,7 +7360,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 362,
+  "total_posts": 364,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T15:24:24.655325+00:00",
@@ -7409,6 +7442,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
     },
+    "4c1530b7d0efa658": {
+      "at": "2026-12-09T15:48:46.420249+00:00",
+      "reason": "retry: photo does not fit: the downtown Fort Worth skyline from the Trinity for Tarrant County's budget deficit; county government takes the",
+      "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
+    },
     "5160dab12d61b570": {
       "at": "2026-12-08T18:16:00.212330+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7430,9 +7468,14 @@
       "title": "Fort Worth demolishes problem home near Texas Wesleyan as part of city NET Force program"
     },
     "61ce3a763086959f": {
-      "at": "2026-12-08T17:18:16.800333+00:00",
+      "at": "2026-12-09T15:48:46.421718+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
+    },
+    "721e20c191340056": {
+      "at": "2026-12-09T15:48:46.421711+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Health adds beds to new McKinney hospital, bumps back opening"
     },
     "72996a273cd1a3e3": {
       "at": "2026-12-09T00:13:03.070527+00:00",
