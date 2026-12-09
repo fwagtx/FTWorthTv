@@ -487,6 +487,11 @@
       "reason": "daily cap for business reached",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
+    "0c1e763284202a16": {
+      "at": "2026-12-09T23:14:23.612044+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Chisholm Trail overpass would ease access to Tarleton State campus in southwest Fort Worth"
+    },
     "0dd0639289606c87": {
       "at": "2026-12-09T22:54:36.776890+00:00",
       "reason": "daily cap for crime reached",
@@ -571,6 +576,11 @@
       "at": "2026-12-09T19:14:16.923687+00:00",
       "reason": "daily cap for politics reached",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
+    },
+    "39385e294734bd2a": {
+      "at": "2026-12-09T23:14:23.612077+00:00",
+      "reason": "daily cap for community reached",
+      "title": "With weeks left in office, Comptroller Don Huffines hires former Abbott adviser Nate Schatzline"
     },
     "41cfd1ce59240ad5": {
       "at": "2026-12-08T03:20:12.232223+00:00",
@@ -696,6 +706,11 @@
       "at": "2026-12-09T04:43:05.718262+00:00",
       "reason": "daily cap for politics reached",
       "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
+    },
+    "a2105c7c1197a2b7": {
+      "at": "2026-12-09T23:14:23.612069+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "‘A structural budget deficit’: Tarrant County Judge-elect Simmons raises concerns over revenue"
     },
     "a25e21b81da85758": {
       "at": "2026-12-09T00:13:03.069241+00:00",
@@ -7508,6 +7523,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
+    "1ac1488cfb55d69c": {
+      "at": "2026-12-09T23:14:23.612899+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Outgoing comptroller names controversial former State Rep. Schatzline to advisor position"
+    },
     "1bdd23ad6f6045dc": {
       "at": "2026-12-09T19:14:16.924489+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7554,8 +7574,8 @@
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
     },
     "3e25ce0ec61b26a4": {
-      "at": "2026-12-09T20:22:26.080918+00:00",
-      "reason": "retry: the photo is the ruined White Castle in Monmouthshire, Wales (a stone window), not the White Castle restaurant chain; the restaurant-",
+      "at": "2026-12-09T23:14:23.612921+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
     },
     "3e457d87559f283d": {
@@ -7639,7 +7659,7 @@
       "title": "Texas may not get full $7.5 billion in border security reimbursement it was promised"
     },
     "9fe5722029ef2225": {
-      "at": "2026-12-09T20:43:24.396705+00:00",
+      "at": "2026-12-09T23:14:23.612923+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "North Texas man rides Six Flags’ Tormenta 1,000 times in ride’s first four months"
     },
@@ -7699,12 +7719,12 @@
       "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
     "d2f57e72e8c0c58b": {
-      "at": "2026-12-09T20:22:26.082975+00:00",
+      "at": "2026-12-09T23:14:23.612919+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Children's Place to close all Fort Worth-area stores in nationwide exit"
     },
     "d7c24af515784acf": {
-      "at": "2026-12-09T19:45:14.593302+00:00",
+      "at": "2026-12-09T23:14:23.612927+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
@@ -7714,7 +7734,7 @@
       "title": "Source: Heisman Trophy winner Weinke returning to FSU as QB coach"
     },
     "db667d05bdc8334e": {
-      "at": "2026-12-09T20:43:24.396697+00:00",
+      "at": "2026-12-09T23:14:23.612915+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "College Football Playoff expansion was sold as the ultimate prize, but coaches aren't buying it"
     },
@@ -7734,7 +7754,7 @@
       "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
     },
     "f52751f2bf7e07b1": {
-      "at": "2026-12-09T19:45:14.593309+00:00",
+      "at": "2026-12-09T23:14:23.612929+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
@@ -7744,7 +7764,7 @@
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
     },
     "f7c715026326d00b": {
-      "at": "2026-12-09T20:22:26.082984+00:00",
+      "at": "2026-12-09T23:14:23.612925+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Commission report weighs $15.4B casino boom against crime concerns"
     },
