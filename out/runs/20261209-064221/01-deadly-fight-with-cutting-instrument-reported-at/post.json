@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=30Y1mBAq2Ds",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Deadly fight with \"cutting instrument\" reported at Fort Worth bar",
+    "caption": "WATCH: Deadly fight with \"cutting instrument\" reported at Fort Worth bar\n\nPolice say a man is dead and another is in critical condition after a fight around 2 a.m. Wednesday morning.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=30Y1mBAq2Ds\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "581cb30062ffe1bb",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Deadly fight with \"cutting instrument\" reported at Fort Worth bar",
+    "summary": "Police say a man is dead and another is in critical condition after a fight around 2 a.m. Wednesday morning. Officers said a sharp weapon was used.",
+    "url": "https://www.youtube.com/watch?v=30Y1mBAq2Ds",
+    "published": "2026-12-09T12:20:15+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/30Y1mBAq2Ds/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "30Y1mBAq2Ds",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 10,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 0.8364
+  }
+}
