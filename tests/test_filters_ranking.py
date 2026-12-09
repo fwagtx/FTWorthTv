@@ -1014,3 +1014,29 @@ def test_render_679_an_outlets_own_ticketed_event_is_its_promotion_and_advocates
     reasons = {s.id: r for s, r in dropped}
     assert reasons.get("fwbp", "").startswith("an outlet selling tickets to its own event")
     assert "city" not in reasons or not reasons["city"].startswith("an outlet selling tickets")
+
+
+def test_render_679_the_blocklist_matches_words_not_letters_inside_words(settings):
+    terms = settings.relevance["blocklist"]              # the live list in config/sources.yaml
+    # Dec 9, render 679: "rape" fired inside "skyscraper" and inside "Grapevine", a Tarrant County city
+    assert blocked(_story("Iran-backed Houthi rebels strike skyscraper in Saudi capital"), terms) is None
+    assert blocked(_story("Grapevine, the Christmas Capital of Texas, kicks off 2026 holiday season"), terms) is None
+    assert blocked(_story("Customers support mom-and-pop stores", "Shoppers filled Main Street in Grapevine."), terms) is None
+    assert blocked(_story("Bob on Business: GameStop, eBay in joystick battle", "The Grapevine-based retailer said..."), terms) is None
+    assert blocked(_story("Fort Worth trumpet player joins the symphony"), terms) is None
+    assert blocked(_story("GTA VI's pretentious puzzler makes indie developers feel part of larger culture"), terms) is None
+    from ftworthtv.filters import blocklist_hit
+    assert not blocklist_hit("rape", "grapevine grapes drapes trapeze scraped")
+    # the words themselves, their plurals and the longer forms listed on purpose still block
+    assert blocked(_story("Man charged with rape in Fort Worth"), terms) == "rape"
+    assert blocked(_story("Arlington man accused of having raped a teen"), terms) == "raped"
+    assert blocked(_story("Convicted rapists' parole hearing set"), terms) == "rapist"
+    assert blocked(_story("Teacher faces child sexual assault charge"), terms) == "child sexual"
+    assert blocked(_story("Conroe ISD teacher arrested on child pornography charges"), terms) == "child pornography"
+    assert blocked(_story("Death penalty opponents press governor to curb Texas executions"), terms) == "execution"
+    assert blocked(_story("Apple Reveals Top Podcasts of 2026"), terms) == "podcast"
+    assert blocked(_story("Trump's tariffs hit Texas ranchers"), terms) == "trump"
+    assert blocked(_story("Team discusses show's Trumpian villain"), terms) == "trumpian"
+    assert blocked(_story("Photos: Stock Show parade downtown"), terms) == "photos:"
+    assert blocked(_story("WFAA+ streams the parade live"), terms) == "wfaa+"
+    assert blocklist_hit("quiz", "News quiz: how well do you know Cowtown?")

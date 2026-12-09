@@ -499,20 +499,28 @@ relevance:
     - fwfd
   # stories matching these are never posted (brand safety)
   blocklist:
+    # each term is a whole word (its plural included): "rape" no longer fires inside "Grapevine" or "skyscraper" (Dec 9,
+    # render 679), so a longer form that must still block is its own term ("child sexual", "child pornography", "raped")
     - suicide
     - child sex
+    - child sexual
     - sexual assault
     - child porn
+    - child pornography
     - rape
+    - raped
+    - rapist
     - obituary
     - obituaries
     - execution
     - trump
+    - trumpian
     - white house
     # feed filler that is never worth a post
     - trivia
     - puzzle
     - quiz
+    - quizzes
     - crossword
     - word wrangler        # Texas Monthly's daily word game (Nov 22: "Word Wrangler: November 22, 2026" reached the writer)
     - wordle

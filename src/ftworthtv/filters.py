@@ -3688,10 +3688,33 @@ def life_dates_title(title: str) -> bool:
     return False
 
 
+# Dec 9, render 679: the blocklist matched letters, not words: "rape" fired inside "skyscraper" (NPR's Houthi strike on
+# Riyadh) and inside "Grapevine", a Tarrant County city, so every Grapevine story since late November was dropped (the
+# Christmas Capital of Texas kickoff, Carol of Lights, Small Business Saturday, a Grapevine High coach on leave, GameStop's
+# hometown news); "trump" fired inside "trumpet" and "puzzle" inside "puzzler". A term is a whole word now, its plural
+# included ("executions", "podcasts"); the longer forms the old match caught on purpose are listed in the config
+# ("child sexual", "child pornography", "raped", "rapist", "trumpian"); a term with punctuation ("photos:", "wfaa+") stays
+# as written. A replay of every blocklist drop since Nov 22: 12 headlines pass now, 8 of them Grapevine stories
+_BLOCK_RE: dict[str, "re.Pattern[str]"] = {}
+
+
+def blocklist_hit(term: str, text: str) -> bool:
+    """Does the text carry the blocklist term as a word (or its plural), not as letters inside another word?"""
+    t = (term or "").lower().strip()
+    if not t:
+        return False
+    pat = _BLOCK_RE.get(t)
+    if pat is None:
+        left = r"(?<![a-z0-9])" if t[0].isalnum() else ""
+        right = r"(?:e?s)?(?![a-z0-9])" if t[-1].isalnum() else ""
+        pat = _BLOCK_RE[t] = re.compile(left + re.escape(t) + right)
+    return bool(pat.search((text or "").lower()))
+
+
 def blocked(story: Story, blocklist: list[str]) -> str | None:
     text = story.text()
     for term in blocklist or []:
-        if term.lower() in text:
+        if blocklist_hit(term, text):
             return term
     if life_dates_title(story.title) and len(story.title) < 90:
         return "obituary (name + life dates)"
