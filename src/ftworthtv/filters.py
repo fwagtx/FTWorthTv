@@ -2305,8 +2305,29 @@ def shared_subject(a: str, b: str, term: str) -> bool:
     return bool(_moment_words(a, term) & _moment_words(b, term))
 
 
+# Dec 9, render 699: ESPN's "Source: Heisman Trophy winner Weinke returning to FSU as QB coach" (a coaching hire at Florida
+# State) waited in the pool as a national moment on "heisman trophy" in Heisman month: the trophy is the man's title there, won
+# in 2000. An event's name before "winner", "champion", "MVP" or "finalist" and then a name ("Heisman Trophy winner Weinke",
+# "Super Bowl MVP Patrick Mahomes", "Super Bowl-winning coach Andy Reid"), or after "former" or "two-time", says who someone
+# is, not what happened. "Heisman Trophy winner announced" still is the event, and so is a Title Case "Heisman Trophy Winner ..."
+_EPITHET_BEFORE = r"(?i:\b(?:former|ex-|onetime|one-time|two-time|three-time|four-time|five-time|\d+-time)\s+)"
+_EPITHET_AFTER = r"(?:-winning(?:\s+[a-z]+){0,2}|\s+(?:winner|winners|champion|champions|champ|MVP|finalist|finalists))\s+[A-Z]"
+
+
+def event_epithet(title: str, term: str) -> bool:
+    """The headline names the event only as someone's title: "Heisman Trophy winner Weinke returning to FSU as QB coach"."""
+    if not term:
+        return False
+    t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", title or "")).replace("’", "'")
+    name = r"(?i:\b" + r"[\s-]+".join(re.escape(w) for w in term.split()) + r")"
+    return bool(re.search(_EPITHET_BEFORE + name, t) or re.search(name + _EPITHET_AFTER, t))
+
+
 def term_is_subject(term: str, title: str) -> bool:
-    """A big-moment term counts for a headline unless it is a platform the headline only mentions in passing."""
+    """A big-moment term counts for a headline unless it is a platform the headline only mentions in passing, or an event the
+    headline names only as someone's title ("Heisman Trophy winner Weinke")."""
+    if event_epithet(title, term):
+        return False
     if term not in PLATFORM_TERMS:
         return True
     lead = re.sub(r"^[\s'\"‘’“”]+", "", _plain(title))
@@ -4498,6 +4519,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 hit = watchlist_hit(watchlist, story.title)
                 if hit and hit in SPORTS_EVENT_TERMS and _HYPOTHETICAL_RE.search(title):
                     hit = None                    # "building a World Series contender?": a feature that names the event, not the event
+                if hit and event_epithet(story.title, hit):
+                    hit = None                    # "Heisman Trophy winner Weinke returning to FSU": the man's title (render 699)
                 lone = None
                 # a big game is a moment from one wire only in its own months; out of season it is any other watchlist subject
                 off_season = bool(hit) and hit in SPORTS_EVENT_TERMS and not sports_event_in_season(hit, now.astimezone(settings.tz))

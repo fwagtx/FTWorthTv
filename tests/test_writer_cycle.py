@@ -6698,3 +6698,39 @@ the Ridglea North neighborhood.]]></description></item>
     city = parse_feed({**cfg, "name": "City of Fort Worth", "official": True}, feed, now)[0]
     kept, dropped = filter_stories([city], settings, State(settings.state_path), now)
     assert "a press release (the feed files it under Press Release), not news" not in [r for _, r in dropped]
+
+
+def test_render_699_rules(settings):
+    """Dec 9, render 699: ESPN's "Source: Heisman Trophy winner Weinke returning to FSU as QB coach" waited in the pool as a
+    national moment on "heisman trophy" in Heisman month: the trophy is the man's title, not the event."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import event_epithet, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    assert event_epithet("Source: Heisman Trophy winner Weinke returning to FSU as QB coach", "heisman trophy")
+    assert event_epithet("Super Bowl MVP Patrick Mahomes signs extension", "super bowl")
+    assert event_epithet("Super Bowl-winning coach Andy Reid weighs retirement", "super bowl")
+    assert event_epithet("Former Heisman Trophy winner opens restaurant", "heisman trophy")
+    assert event_epithet("Two-time World Series champion re-signs with Dodgers", "world series")
+    assert not event_epithet("Heisman Trophy winner announced: Indiana's Fernando Mendoza", "heisman trophy")   # the event itself
+    assert not event_epithet("Heisman Trophy Winner To Be Announced Saturday", "heisman trophy")             # Title Case: can't tell
+    assert not event_epithet("Mendoza wins Heisman Trophy in landslide", "heisman trophy")
+    assert not event_epithet("Heisman Trophy finalists announced", "heisman trophy")
+    assert not event_epithet("", "heisman trophy") and not event_epithet("Heisman Trophy winner Weinke", "")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 9, 22, 12, tzinfo=timezone.utc)
+
+    def espn(i, title, summary):
+        return Story(id=f"e{i}", source="ESPN College Football", source_kind="rss", title=title, summary=summary,
+                     url=f"https://www.espn.com/college-football/story/{i}", published=now - timedelta(hours=1),
+                     extra={"national": True})
+
+    weinke = espn(1, "Source: Heisman Trophy winner Weinke returning to FSU as QB coach",
+                  "Chris Weinke, who won the Heisman Trophy at Florida State in 2000, is returning to the Seminoles as their "
+                  "quarterbacks coach, a source told ESPN.")
+    result = espn(2, "Mendoza wins Heisman Trophy in landslide",
+                  "Indiana quarterback Fernando Mendoza won the Heisman Trophy in New York, the first Hoosier to win it.")
+    kept, dropped = filter_stories([weinke, result], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert "e1" in why and "e1" not in {s.id for s in kept}, why
+    assert [s.id for s in kept] == ["e2"], why                # the trophy's own night is still the moment, from one wire
