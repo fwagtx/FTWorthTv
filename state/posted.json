@@ -481,6 +481,11 @@
       "reason": "daily cap for business reached",
       "title": "Texas asks judge to make TikTok have a warning label and have higher age rating"
     },
+    "1e89364a19e9c26d": {
+      "at": "2026-12-09T04:43:05.718251+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
+    },
     "206fea55d5679227": {
       "at": "2026-12-07T23:15:35.231683+00:00",
       "reason": "daily cap for community reached",
@@ -545,6 +550,11 @@
       "at": "2026-12-08T03:47:44.951932+00:00",
       "reason": "daily cap for culture reached",
       "title": "Marvel Boss Kevin Feige Says AI Wasn't Used in Avengers: Doomsday, but It Could Be Used in the Future"
+    },
+    "471649c5e6a38e6c": {
+      "at": "2026-12-09T04:43:05.718247+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
     },
     "5160dab12d61b570": {
       "at": "2026-12-08T00:17:42.527396+00:00",
@@ -656,6 +666,11 @@
       "reason": "daily cap for community reached",
       "title": "Join Conversation on Potential New York Avenue Redevelopment Dec. 10"
     },
+    "a0716aab579a2d12": {
+      "at": "2026-12-09T04:43:05.718262+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
+    },
     "a0e7976d0fd10450": {
       "at": "2026-12-07T20:16:31.593799+00:00",
       "reason": "daily cap for community reached",
@@ -711,10 +726,15 @@
       "reason": "daily cap for culture reached",
       "title": "The Stockyards in December is a whole vibe"
     },
-    "d3263a6fbcfdf6b3": {
-      "at": "2026-12-07T04:42:54.105765+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame"
+    "d42728ef512c74ca": {
+      "at": "2026-12-09T04:43:05.718252+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "TribCast: How will Democrats reshape Texas education?"
+    },
+    "d5583b044e088ddc": {
+      "at": "2026-12-09T04:43:05.718249+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids"
     },
     "d75522d47cd098b5": {
       "at": "2026-12-08T18:51:08.571279+00:00",
@@ -735,6 +755,11 @@
       "at": "2026-12-08T03:47:44.951891+00:00",
       "reason": "daily cap for sports reached",
       "title": "Mariah Carey, John Legend, Lainey Wilson to Perform During 2027 Super Bowl LXI Pregame Ceremony"
+    },
+    "dee97de2c25f9a04": {
+      "at": "2026-12-09T04:43:05.718238+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas school choice program opens applications with new priorities for families seeking funding"
     },
     "e14ac6e5560d726d": {
       "at": "2026-12-08T03:20:12.232191+00:00",
@@ -7210,7 +7235,7 @@
       "title": "Waymo expands service area in Dallas"
     },
     "5d51a74b7b65dd6a": {
-      "at": "2026-12-09T02:13:28.334773+00:00",
+      "at": "2026-12-09T04:43:05.719090+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Fort Worth demolishes problem home near Texas Wesleyan as part of city NET Force program"
     },
@@ -7270,7 +7295,7 @@
       "title": "Expect more clouds than sunshine across North Texas before temperatures return to 60s midweek"
     },
     "c5b31dddbc35658b": {
-      "at": "2026-12-09T02:13:28.334797+00:00",
+      "at": "2026-12-09T04:43:05.719100+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth tears down another nuisance property through 'NET Force' program"
     },
