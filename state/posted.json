@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 15
+    "2026-12-08": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -212,9 +212,9 @@
       "weather": 1
     },
     "2026-12-08": {
-      "business": 2,
+      "business": 3,
       "community": 4,
-      "crime": 2,
+      "crime": 3,
       "other": 2,
       "politics": 2,
       "sports": 2,
@@ -326,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 13,
+      "rss": 15,
       "video": 2
     }
   },
@@ -431,7 +431,7 @@
     },
     "2026-12-08": {
       "dfw": 2,
-      "local": 11,
+      "local": 13,
       "texas": 2
     }
   },
@@ -768,7 +768,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T17:56:00-06:00",
+  "last_post_at": "2026-12-08T19:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4230,6 +4230,19 @@
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth",
       "url": "https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/"
     },
+    "cae768a1d87c0342": {
+      "at": "2026-12-08T18:56:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460151491",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5656080411241302459",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "JPS opens Health Center for Women, the latest master facility plan completion",
+      "url": "https://fortworthreport.org/2026/12/08/jps-opens-health-center-for-women-the-latest-master-facility-plan-completion/"
+    },
     "cc542b057bf9298e": {
       "at": "2026-12-02T10:54:00-06:00",
       "category": "sports",
@@ -4434,6 +4447,20 @@
       "source": "NBC 5 DFW",
       "title": "Arlington pastor found guilty in real estate fraud case",
       "url": "https://www.nbcdfw.com/news/local/north-texas-pastor-found-guilty-in-real-estate-fraud-case/4109007/"
+    },
+    "d8547c25aa0d059c": {
+      "at": "2026-12-08T19:21:00-06:00",
+      "category": "crime",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460151525",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1744104450742962907",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Arlington police arrest 19-year-old suspect in fatal parking lot shooting",
+      "url": "https://www.wfaa.com/article/news/crime/arlington-police-deadly-parking-lot-shooting-suspect-arrested/287-00054005-f88d-4a6a-b635-d7d918a726af"
     },
     "d875d4d05ca9d291": {
       "at": "2026-12-05T08:56:00-06:00",
@@ -7058,7 +7085,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 350,
+  "total_posts": 352,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7085,6 +7112,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas asks judge to make TikTok have a warning label and have higher age rating"
     },
+    "1e89364a19e9c26d": {
+      "at": "2026-12-09T00:47:15.904091+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
+    },
     "231f126eb864dc34": {
       "at": "2026-12-08T22:43:08.369243+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7094,6 +7126,11 @@
       "at": "2026-12-08T03:47:44.953403+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Booming Texas ranks among 10 best states for jobs in 2026"
+    },
+    "3370af73908dcc74": {
+      "at": "2026-12-09T00:47:15.904113+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Cousin of Fort Worth street race hit-and-run victim recounts the scene afterward"
     },
     "37b9128728724b03": {
       "at": "2026-12-08T17:18:16.800353+00:00",
@@ -7114,11 +7151,6 @@
       "at": "2026-12-08T18:51:08.570187+00:00",
       "reason": "retry: photo from another country: Commons' 'Waymo muc 20261030 152229.jpg' (H-stt, CC BY-SA 4.0) is 'Waymo test and surveying car in Munich",
       "title": "Waymo expands service area in Dallas"
-    },
-    "5bebd15b945ec9e0": {
-      "at": "2026-12-08T00:17:42.528386+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "A-LA Auto Insurance Acquires ANM Auto Insurance, Expanding to 28 Offices Across Texas"
     },
     "5d51a74b7b65dd6a": {
       "at": "2026-12-08T23:44:47.436329+00:00",
@@ -7156,7 +7188,7 @@
       "title": "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief"
     },
     "8d228ca9f0a8fccc": {
-      "at": "2026-12-08T22:20:16.936463+00:00",
+      "at": "2026-12-09T00:47:15.904117+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys"
     },
@@ -7180,6 +7212,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
+    "adc83c9a94e5c791": {
+      "at": "2026-12-09T00:47:15.904108+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Gary Patterson Inducted to College Football Hall of Fame Class of 2026"
+    },
     "bb5d85c3f6fee1fd": {
       "at": "2026-12-08T21:45:32.628361+00:00",
       "reason": "retry: the card says clouds ('Expect more clouds than sunshine') where the caption, CBS's updated forecast, says 'mostly sunny skies for the",
@@ -7189,11 +7226,6 @@
       "at": "2026-12-08T23:44:47.436305+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth tears down another nuisance property through 'NET Force' program"
-    },
-    "c5c8f5f88180dbe8": {
-      "at": "2026-12-08T00:17:42.528392+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "AMERICAN NATIONAL BANK OF TEXAS NAMES ED ZOSS SENIOR EXECUTIVE VICE PRESIDENT AND CHIEF RISK OFFICER"
     },
     "ca05341074541b82": {
       "at": "2026-12-08T03:47:44.953432+00:00",
