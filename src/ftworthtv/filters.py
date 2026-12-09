@@ -2593,6 +2593,21 @@ def same_vote_of_confidence(title: str, summary: str, posted_title: str) -> bool
     return len(names(title) & names(posted_title)) >= 2
 
 
+# a headline that says the coach is out: never the backing it ends ("not firing" is the backing, so only the deed counts)
+_COACH_OUT_RE = re.compile(r"\b(?:fires|fired|dismiss(?:es|ed)|part(?:s|ed)? ways|relieved of|out as|resign(?:s|ed)|steps? down|"
+                           r"stepped down|ousts?|ousted|interim (?:head )?coach)\b", re.I)
+
+
+def same_backing(title: str, posted_title: str) -> bool:
+    """Dec 8, render 675: NBC 5's "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys"
+    came six days after "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return" went
+    out: the same owner saying again, within the week, that the same coach stays is the backing we posted. Headlines only (a
+    firing's lead recalls the backing it ends), and never a headline that says the coach is out."""
+    if _COACH_OUT_RE.search(title or ""):
+        return False
+    return same_vote_of_confidence(title, "", posted_title)
+
+
 # Dec 3, render 478: ESPN's "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond" (lead: "Jones said on 105.3
 # The Fan in Dallas on Wednesday morning") was drafted the morning after CBS Sports' "Cowboys' Jerry Jones says Brian
 # Schottenheimer will finish season, won't guarantee 2027 return" went out on Wednesday: what the same two people said or did on

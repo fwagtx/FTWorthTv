@@ -718,3 +718,38 @@ def test_render_672_a_hall_of_fame_vote_told_again_is_the_same_news(settings, no
                       "Adrian Peterson elected to Pro Football Hall of Fame"),
                      ("Rangers' Bochy to retire after season", posted)):
         assert not same_honor(t, "", other), t
+
+
+def test_render_675_an_owners_backing_said_again_within_the_week_is_the_same_news(settings, now):
+    """Dec 8, render 675: NBC 5's "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys"
+    came six days after "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return" went out."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_backing
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    posted = "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["backing"] = {"at": (now - timedelta(days=6, hours=2)).isoformat(), "category": "sports", "scope": "dfw",
+                                       "title": posted}
+    state.save()
+    settings.max_posts = 1
+    story = Story(id="nbc-jones", source="NBC 5 DFW", source_kind="rss",
+                  title="Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys",
+                  summary="Jerry Jones is getting more agitated with questions about the future of Dallas Cowboys coach Brian "
+                          "Schottenheimer. Jones' stance hadn't changed, though. Schottenheimer will coach to the end of his second "
+                          "season, even though he's one defeat from clinching another losing record.",
+                  url="https://www.nbcdfw.com/news/sports/blue-star/jerry-jones-brian-schottenheimer-season-cowboys/4115636/",
+                  published=now - timedelta(minutes=30), category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Cowboys' Jerry Jones says Brian Schottenheimer")
+               for _, why in report.skipped), report.skipped
+    # the same backing worded another way is that news too
+    assert same_backing("Jones backs Schottenheimer for the rest of the season despite 36-10 loss", posted)
+    # the coach let go, or another owner backing another coach, is news
+    for t, other in (("Jerry Jones fires Brian Schottenheimer after Cowboys' loss to Rams", posted),
+                     ("Cowboys part ways with Brian Schottenheimer; Jerry Jones names interim coach", posted),
+                     ("Jerry Jones insists that Brian Schottenheimer will finish the season",
+                      "Texans owner Cal McNair backs DeMeco Ryans for the rest of the season")):
+        assert not same_backing(t, other), t
