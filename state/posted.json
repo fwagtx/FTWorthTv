@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 6
+    "2026-12-09": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -222,7 +222,7 @@
       "weather": 1
     },
     "2026-12-09": {
-      "community": 1,
+      "community": 2,
       "crime": 3,
       "politics": 1,
       "weather": 1
@@ -337,7 +337,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 4,
+      "rss": 5,
       "video": 2
     }
   },
@@ -447,7 +447,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -848,7 +848,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T08:40:00-06:00",
+  "last_post_at": "2026-12-09T09:30:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3255,6 +3255,19 @@
       "source": "The Texas Tribune",
       "title": "“We need to be compensated”: Texas Tech chair pushed Fermi data center company for lucrative deals, despite university ties",
       "url": "https://feeds.texastribune.org/link/16799/17536360/texas-tech-cody-campbell-board-fermi-data-center-matador"
+    },
+    "905da0fd339ccfff": {
+      "at": "2026-12-09T09:30:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460918620",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5848383524083515127",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Tee Up for Toys: Arlington Golf’s Annual Holiday Toy Drive",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Tee-Up-for-Toys-Arlington-Golf’s-Annual-Holiday-Toy-Drive"
     },
     "905ee047451c5f9e": {
       "at": "2026-11-27T17:58:00-06:00",
@@ -7232,6 +7245,11 @@
       "reason": "not Fort Worth or regional news: a Hays County (Wimberley) wastewater dispute from an Austin station, with a historic house in Wimberley as ",
       "title": "Wimberley residents voice concerns over proposed Aqua Texas wastewater expansion plan"
     },
+    "f6764ea5ed6e30ee": {
+      "at": "2026-12-09T14:16:49.521545+00:00",
+      "reason": "not news: WFAA's 'How old is Jerry Jones now? Cowboys fans comment on age, health' is a search-trend piece (its lead: 'Jerry Jones age' beca",
+      "title": "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video"
+    },
     "f74614b5cb16472b": {
       "at": "2026-11-26T19:44:53.059765+00:00",
       "reason": "a national slate of other teams' playoff games (no local team) with a 2018 media-day photo",
@@ -7295,7 +7313,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 360,
+  "total_posts": 361,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7303,12 +7321,12 @@
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
     "08877ee620af3f9c": {
-      "at": "2026-12-08T23:12:54.536739+00:00",
+      "at": "2026-12-09T14:16:49.523469+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
     },
     "0b2095fbc3e24bf0": {
-      "at": "2026-12-08T23:12:54.536752+00:00",
+      "at": "2026-12-09T14:16:49.523465+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
@@ -7366,6 +7384,11 @@
       "at": "2026-12-09T03:45:32.202506+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
+    },
+    "471649c5e6a38e6c": {
+      "at": "2026-12-09T14:16:49.523456+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
     },
     "5160dab12d61b570": {
       "at": "2026-12-08T18:16:00.212330+00:00",
