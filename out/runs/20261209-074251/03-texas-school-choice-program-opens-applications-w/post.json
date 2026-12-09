@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T14:32:51.509966+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-074251/03-texas-school-choice-program-opens-applications-w/post.jpg",
+    "credit": "Photo: U.S. Army photo by Derika Upshaw via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Back_to_school-_Start_of_school_year_brings_new_goals,_new_friends_(9258831).jpg",
+    "photo_id": "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-074251/03-texas-school-choice-program-opens-applications-w/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas school choice program opens applications with new priorities for families seeking funding",
+    "caption": "Siblings of current participants will get first priority. A growing number of Texas families are turning to taxpayer-funded education accounts to help pay for private school and homeschooling.\n\nBut as applications open for the next school year, the program faces questions about its future. Delilah Crosby's family moved to Mansfield for its schools.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-education-freedom-accounts-school-choice-2027-28-applications/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "dee97de2c25f9a04",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Texas school choice program opens applications with new priorities for families seeking funding",
+    "summary": "Siblings of current participants will get first priority. A growing number of Texas families are turning to taxpayer-funded education accounts to help pay for private school and homeschooling. But as applications open for the next school year, the program faces questions about its future. Delilah Crosby's family moved to Mansfield for its schools. But she eventually pulled two of her three children out of the district and enrolled them in private school. Crosby said the Texas Education Freedom Accounts, or TEFA, program made that possible by helping her family cover the cost. \"My daughter constantly felt like they were relearning things all the time in school and not moving forward,\" Crosby said. While Crosby said she has been pleased with the opportunity, she gave the program a B-plus, citing challenges with the application and enrollment processes. \"There was a lot of hurdles. You…",
+    "url": "https://www.cbsnews.com/texas/news/texas-education-freedom-accounts-school-choice-2027-28-applications/",
+    "published": "2026-12-09T04:25:55+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/09/ba20d1d5-f5e8-44b2-8ffd-8a9acdc1598d/thumbnail/1024x576/5cfb204668edf6caf96c8808680b1e37/amelia.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2452
+  }
+}

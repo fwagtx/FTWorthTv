@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T14:07:51.509966+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-074251/02-fort-worth-targets-crime-ridden-properties-in-on/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-074251/02-fort-worth-targets-crime-ridden-properties-in-on/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown",
+    "caption": "Fort Worth demolished an abandoned home linked to drug activity, prostitution and assaults as the NET Force crackdown expands. An abandoned Fort Worth home that police said had become a hotbed for criminal activity was reduced to rubble Tuesday as part of an ongoing city crackdown on troubled properties.\n\nThe demolition of 3300 E. Rosedale Street marks the city's second in just two days, and officials said more could follow in the coming weeks.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/fort-worth-targets-crime-ridden-properties-in-ongoing-demolition-crackdown/4115749/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5ac2786e0d532c3f",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown",
+    "summary": "Fort Worth demolished an abandoned home linked to drug activity, prostitution and assaults as the NET Force crackdown expands. An abandoned Fort Worth home that police said had become a hotbed for criminal activity was reduced to rubble Tuesday as part of an ongoing city crackdown on troubled properties. The demolition of 3300 E. Rosedale Street marks the city's second in just two days, and officials said more could follow in the coming weeks. Fort Worth police said the abandoned home had been linked to drug activity, prostitution, squatting, assaults and even a stabbing in the spring. For some nearby college students, watching the property come down was a welcome surprise. \"I was like, oh my gosh, they're really taking down a trap house. I was, like, this is lowkey crazy,\" college student Ariana Guinn said. Fort Worth Code Compliance Superintendent Oscar Reyes said the property had…",
+    "url": "https://www.nbcdfw.com/news/local/fort-worth-targets-crime-ridden-properties-in-ongoing-demolition-crackdown/4115749/",
+    "published": "2026-12-08T22:21:16+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/FW-house-demolition.png?fit=869,489&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1696
+  }
+}
