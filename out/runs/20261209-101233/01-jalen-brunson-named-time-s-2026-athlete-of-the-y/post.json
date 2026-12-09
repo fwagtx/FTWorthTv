@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-101233/01-jalen-brunson-named-time-s-2026-athlete-of-the-y/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-101233/01-jalen-brunson-named-time-s-2026-athlete-of-the-y/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jalen Brunson named TIME's 2026 Athlete of the Year",
+    "caption": "The point guard presided over one of the most dominant postseason runs in NBA history when the New York Knicks won 13 consecutive games. In a sports year that featured the spectacle of a Winter Olympics and a World Cup, it was an undersized point guard on the New York Knicks who shined the brightest.\n\nJalen Brunson cemented his place as a legend to generations of Knicks fans when he helped lead the team to its first NBA championship in 53 years, a five-game run that galvanized the nation’s largest city.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/nba/jalen-brunson-time-athlete-of-the-year-2026/4116019/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c1574ac717a06623",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Jalen Brunson named TIME's 2026 Athlete of the Year",
+    "summary": "The point guard presided over one of the most dominant postseason runs in NBA history when the New York Knicks won 13 consecutive games. In a sports year that featured the spectacle of a Winter Olympics and a World Cup , it was an undersized point guard on the New York Knicks who shined the brightest. Jalen Brunson cemented his place as a legend to generations of Knicks fans when he helped lead the team to its first NBA championship in 53 years, a five-game run that galvanized the nation’s largest city. The Knicks beat the San Antonio Spurs to win their first title since 1973, and Brunson was named the Most Valuable Player of the NBA Finals. The 30-year-old point guard and NBA All-Star was announced as the TIME Athlete of the Year exclusively on TODAY Dec. 9, capping a year in which he joined the Mount Rushmore of New York sports stars. “No athlete better represented a will to win…",
+    "url": "https://www.nbcdfw.com/nba/jalen-brunson-time-athlete-of-the-year-2026/4116019/",
+    "published": "2026-12-09T15:02:03+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/web-261209-jalen-brunson-time.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9488
+  }
+}
