@@ -167,13 +167,28 @@ _NEWSROOM_CREDIT_RE = re.compile(
     r"Dallas Observer|D Magazine|Texas Monthly|Fort Worth Weekly|Fort Worth Business Press|Fort Worth Magazine|Dallas Express|"
     r"Houston Public Media|Texas Standard|Texas Tribune|Fort Worth Report|New York Times|Washington Post|USA Today|Bloomberg)\b")
 _OWN_NEWSROOMS = {"fort worth report": ("Fort Worth Report", "Arlington Report"), "the texas tribune": ("Texas Tribune",)}
+# Dec 8, render 672: the Report's "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols" led with
+# KERA's 2021 photo of a Northeast Texas timber farm, its caption closing "(Keren Carrión | KERA News) Credit: Keren Carrión |
+# KERA News". The credit line kept only "Keren Carrión" (a "|" ends a credit) and the (credit) was no longer the caption's last
+# word, so the card said "Photo: Keren Carrión / Fort Worth Report (CC BY-ND)". A closing "Credit:" line is read whole, and the
+# (credit) just before it too.
+_CLOSING_CREDIT_RE = re.compile(r"\b(?:photo\s+)?credit:\s*([^()\n]{3,80})$", re.I)
 
 
 def newsroom_credit(story: Story) -> str:
     """The page credits another newsroom or a station ("Yfat Yossifor | KERA", "Fort Worth Star-Telegram Collection"): its
-    name, else "". The credit line and the caption's closing (credit) are read, never the caption's own words."""
-    tail = re.search(r"\(([^()]{3,80})\)\s*$", (story.extra.get("page_caption") or "").strip())
-    text = " ".join([story.extra.get("page_credit") or "", tail.group(1) if tail else ""])
+    name, else "". The credit line and the caption's closing (credit) and "Credit:" line are read, never the caption's own
+    words."""
+    caption = (story.extra.get("page_caption") or "").strip()
+    credits = [story.extra.get("page_credit") or ""]
+    closing = _CLOSING_CREDIT_RE.search(caption)
+    if closing:
+        credits.append(closing.group(1))
+        caption = caption[:closing.start()].rstrip()
+    tail = re.search(r"\(([^()]{3,80})\)\s*$", caption)
+    if tail:
+        credits.append(tail.group(1))
+    text = " ".join(credits)
     for own in _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",)):
         if own:
             text = re.sub(re.escape(own), " ", text, flags=re.I)

@@ -742,3 +742,35 @@ def test_render_665_a_partner_stations_photo_on_the_outlets_page_is_not_its_own(
         assert not credited(ours, source="The Texas Tribune"), ours
     # a newsroom named in what the caption says is not who took the photo
     assert not credited("Nicole Lopez", caption="Simmons told KERA News she hopes meetings will be calmer. (Nicole Lopez | Fort Worth Report)")
+
+
+def test_render_672_a_closing_credit_line_is_read_whole(monkeypatch):
+    """Dec 8, render 672: the Fort Worth Report's "Bill seeks to shut off water projects 50 years in planning, including Marvin
+    Nichols" led with KERA's 2021 photo of a Northeast Texas timber farm; the page's credit line gave "Keren Carrión" (the "|"
+    ends a credit), the caption closed "(Keren Carrión | KERA News) Credit: Keren Carrión | KERA News", and our card said "Photo:
+    Keren Carrión / Fort Worth Report (CC BY-ND)". Skipped by hand: a station's photo is never ours."""
+    from ftworthtv.images import newsroom_credit, third_party_photo
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    caption = ("Timber farms, such as this one pictured in June 2021, are found throughout Northeast Texas, where harvesting and "
+               "selling hardwood and pine trees is the livelihood of many. (Keren Carrión | KERA News) Credit: Keren Carrión | KERA News")
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"caption": caption, "credit": "Keren Carrión"})
+    s = Story(id="e65da197d009a31d", source="Fort Worth Report", source_kind="rss",
+              title="Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols", summary="",
+              url="https://fortworthreport.org/2026/12/08/bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-"
+                  "marvin-nichols/", image_policy="source_image")
+    assert third_party_photo(s) and newsroom_credit(s) == "KERA"   # read through the page, as the render does
+
+    def credited(credit, caption, source="Fort Worth Report"):
+        story = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="")
+        story.extra["page_credit"], story.extra["page_caption"] = credit, caption
+        return newsroom_credit(story)
+    assert credited("Keren Carrión", "Pine trees in Titus County. Credit: Keren Carrión | KERA News")     # the line alone
+    assert credited("Jane Doe", "The dais. (Jane Doe | The Dallas Morning News) Photo credit: Jane Doe | The Dallas Morning News")
+    # the Report's own photographers stay, whatever the caption says about a station
+    for ours in ("Council members listen. (Cristian ArguetaSoto | Fort Worth Report) Credit: Cristian ArguetaSoto | Fort Worth Report",
+                 "Simmons told KERA News she hopes meetings will be calmer. (Nicole Lopez | Fort Worth Report) Credit: Nicole Lopez | "
+                 "Fort Worth Report",
+                 "A Documenters volunteer takes notes. Credit: Patrick Banis | Fort Worth Report Documenters",
+                 "The crowd at the KERA studio open house. Credit: Maria Crane | Fort Worth Report"):
+        assert not credited("x", ours), ours
