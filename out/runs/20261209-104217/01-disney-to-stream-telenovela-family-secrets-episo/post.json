@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-104217/01-disney-to-stream-telenovela-family-secrets-episo/post.jpg",
+    "credit": "Photo: Hello Im Zach via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Walt_Disney_World_Rush_Brush.jpg",
+    "photo_id": "commons-204520222",
+    "subject": "entity:disney"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-104217/01-disney-to-stream-telenovela-family-secrets-episo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Disney+ to Stream Telenovela ‘Family Secrets’ Episodes Early in Portugal Under Deal With TVI",
+    "caption": "“With several generations of women at the heart of the story, ‘Segredos de Família’ explores money, family, pride and love,” Disney says, adding to its local content.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/business/business-news/disney-plus-stream-portugal-telenovela-family-secrets-tvi-1236772870/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "12325b89d8d6f4e7",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Disney+ to Stream Telenovela ‘Family Secrets’ Episodes Early in Portugal Under Deal With TVI",
+    "summary": "“With several generations of women at the heart of the story, ‘Segredos de Família’ explores money, family, pride and love,” Disney says, adding to its local content.",
+    "url": "https://www.hollywoodreporter.com/business/business-news/disney-plus-stream-portugal-telenovela-family-secrets-tvi-1236772870/",
+    "published": "2026-12-09T16:15:00+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "feed_tags": [
+        "Business",
+        "Business News",
+        "Disney",
+        "disney+",
+        "international"
+      ],
+      "scope": "national",
+      "national_term": "disney+"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2669
+  }
+}
