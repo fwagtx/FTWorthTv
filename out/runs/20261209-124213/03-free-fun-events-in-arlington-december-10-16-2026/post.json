@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T19:32:13.085504+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-124213/03-free-fun-events-in-arlington-december-10-16-2026/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Free-Fun-Events-in-Arlington-December-10-16-2026",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-124213/03-free-fun-events-in-arlington-december-10-16-2026/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Free & Fun Events in Arlington: December 10 - 16, 2026",
+    "caption": "Enjoy these free and fun events scheduled across The American Dream City from December 10-16, 2026.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Free-Fun-Events-in-Arlington-December-10-16-2026\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "d514bd97aa0aa9b8",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Free & Fun Events in Arlington: December 10 - 16, 2026",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. Enjoy these free and fun events scheduled across The American Dream City from December 10-16, 2026. Check back each week for a new list of family-friendly activities! Not feeling the holiday spirit? Holly Winters isn't either! Find out what changes her mind during A Very Holly Holiday , presented by Theatre Arlington’s TAG Players, on Thursday, Dec. 10, from 2–2:30 p.m. at Southeast Branch Library . This free, 30-minute readers theatre performance takes Holly on a journey through holidays past, present and future, filled with laughter, familiar holiday memories and a reminder of what matters most: the joy of being together. The performance is free and open to the public! Give your holiday gifts a little extra personality at Stationerdy: The Art of Gift-Wrapping on Thursday, Dec. 10, from 6–8 p.m. at George W.…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Free-Fun-Events-in-Arlington-December-10-16-2026",
+    "published": "2026-12-09T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/free-fun-in-arlington-2026.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/free-fun-in-arlington-2026.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.8588
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-124213/01-tarrant-county-faces-structural-budget-deficit-i/post.jpg",
+    "credit": "Photo: Jruizalvarez via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tarrant_County_Courthouse,_Fort_Worth,_TX.jpg",
+    "photo_id": "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
+    "subject": "topic:courthouse"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-124213/01-tarrant-county-faces-structural-budget-deficit-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Tarrant County faces 'structural budget deficit' incoming County Judge says",
+    "caption": "Incoming Tarrant County Judge Alisa Simmons said years of setting a tax rate below the \"no-new-revenue\" rate have put the county in a difficult financial position.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/politics/tarrant-county-judge-alisa-simmons-budget-deficit/287-419e470c-6418-4a81-a919-ba34d4e46bdd\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4c1530b7d0efa658",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says",
+    "summary": "Incoming Tarrant County Judge Alisa Simmons said years of setting a tax rate below the \"no-new-revenue\" rate have put the county in a difficult financial position.",
+    "url": "https://www.wfaa.com/article/news/politics/tarrant-county-judge-alisa-simmons-budget-deficit/287-419e470c-6418-4a81-a919-ba34d4e46bdd",
+    "published": "2026-12-09T14:50:18+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/7667be06-54a6-4bdb-9400-fafb633cbc8a/20261104T232209/7667be06-54a6-4bdb-9400-fafb633cbc8a_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "politics",
+        "news",
+        "tarrant-county",
+        "local"
+      ],
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7038
+  }
+}
