@@ -481,11 +481,6 @@
       "reason": "daily cap for community reached",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
-    "152bead8e85213b0": {
-      "at": "2026-12-07T20:49:53.068690+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington Ranked #1 in 2026 National Night Out Awards"
-    },
     "1928d7f426128107": {
       "at": "2026-12-09T01:17:37.188600+00:00",
       "reason": "daily cap for business reached",
@@ -716,6 +711,11 @@
       "reason": "daily cap for community reached",
       "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
+    "ab75d25fb59261f0": {
+      "at": "2026-12-09T21:13:10.543890+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Start Your Christmas Shopping Early and Save Big During the Sonos Recertified Sale"
+    },
     "b3ba0359e45b769f": {
       "at": "2026-12-08T00:17:42.527425+00:00",
       "reason": "daily cap for sports reached",
@@ -776,6 +776,11 @@
       "reason": "daily cap for politics reached",
       "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids"
     },
+    "d6860054bae34fe2": {
+      "at": "2026-12-09T21:13:10.543881+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "'Satirical' bill filed to ban Hitler, Stalin, some Texas Democrats from gun shops"
+    },
     "d75522d47cd098b5": {
       "at": "2026-12-08T18:51:08.571279+00:00",
       "reason": "daily cap for crime reached",
@@ -810,11 +815,6 @@
       "at": "2026-12-09T18:17:04.020513+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man sentenced to over 21 years in federal prison for trafficking meth in Dallas area"
-    },
-    "e446bd8eb05fa68c": {
-      "at": "2026-12-07T20:49:53.068685+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "3 Dallas men indicted on federal drug and firearm charges"
     },
     "e65da197d009a31d": {
       "at": "2026-12-09T01:17:37.188562+00:00",
@@ -7510,7 +7510,7 @@
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
     },
     "27c796c9a098fa81": {
-      "at": "2026-12-09T18:54:19.189078+00:00",
+      "at": "2026-12-09T21:13:10.544662+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "What happened to Richard W. Powell? Fort Worth teen missing since 1984"
     },
@@ -7570,7 +7570,7 @@
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
     "5a9b9a8299916225": {
-      "at": "2026-12-09T18:54:19.189071+00:00",
+      "at": "2026-12-09T21:13:10.544653+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
