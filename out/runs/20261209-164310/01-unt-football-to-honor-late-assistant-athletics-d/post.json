@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-164310/01-unt-football-to-honor-late-assistant-athletics-d/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-164310/01-unt-football-to-honor-late-assistant-athletics-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "UNT football to honor late assistant athletics director at Frisco Football Classic",
+    "caption": "UNT players will wear helmet decals to honor Quinn Arrington, a longtime athletics staff member, during the Frisco Football Classic. The University of North Texas football team will honor Quinn Arrington, the university’s late assistant director of facilities and athletic events, when the Mean Green take on Buffalo in the Frisco Football Classic.\n\nPlayers will wear helmet decals in memory of Arrington, who spent more than a decade at UNT in Denton, starting as a student before building a career within the athletics department. For his older brother, Zach Arrington, the tribute carries special meaning.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/unt-football-honor-late-assistant-athletics-director-frisco-football-classic/4116185/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cd3351c6d606c85c",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "UNT football to honor late assistant athletics director at Frisco Football Classic",
+    "summary": "UNT players will wear helmet decals to honor Quinn Arrington, a longtime athletics staff member, during the Frisco Football Classic. The University of North Texas football team will honor Quinn Arrington, the university’s late assistant director of facilities and athletic events, when the Mean Green take on Buffalo in the Frisco Football Classic. Players will wear helmet decals in memory of Arrington, who spent more than a decade at UNT in Denton, starting as a student before building a career within the athletics department. For his older brother, Zach Arrington, the tribute carries special meaning. Sitting on his porch, Zach Arrington looked back on a lifetime of memories with his younger brother, flipping through photographs of family moments and adventures they shared. “He was a mentor, a guide. He was a hard worker. He could do and accomplish anything,” Zach Arrington said. His…",
+    "url": "https://www.nbcdfw.com/news/local/unt-football-honor-late-assistant-athletics-director-frisco-football-classic/4116185/",
+    "published": "2026-12-09T21:49:08+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/split-2-diagonal-1200x675-36-1.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8516
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T23:33:10.775965+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-164310/03-happy-days-are-here-again/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-164310/03-happy-days-are-here-again/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Happy Days Are Here Again",
+    "caption": "Three-time Grammy Award-winning vocal quintet Pentatonix have embarked on a new leg of their massively successful Christmas in the City tour.",
+    "first_comment": "Source: Fort Worth Weekly https://www.fwweekly.com/2026/12/09/happy-days-are-here-again/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6912879da29b5d34",
+    "source": "Fort Worth Weekly",
+    "source_kind": "rss",
+    "title": "Happy Days Are Here Again",
+    "summary": "Three-time Grammy Award-winning vocal quintet Pentatonix have embarked on a new leg of their massively successful Christmas in the City tour. Following last year’s successful holiday run, Pentatonix is bringing their signature harmonies, festive spirit, and unforgettable performances to 28 cities across North America, including ours. The group will perform at 7pm on Wed, Dec 16,…",
+    "url": "https://www.fwweekly.com/2026/12/09/happy-days-are-here-again/",
+    "published": "2026-12-09T22:13:56+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Weekly",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Fort Worth Weekly",
+      "national": false,
+      "feed_tags": [
+        "Cover",
+        "Holidays",
+        "Living Local",
+        "817",
+        "events",
+        "features",
+        "fort worth",
+        "live music",
+        "local",
+        "music",
+        "Pentatonix"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 0,
+    "score": 0.6617
+  }
+}
