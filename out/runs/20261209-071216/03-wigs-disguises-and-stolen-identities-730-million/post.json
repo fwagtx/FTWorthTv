@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T14:02:16.841759+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-071216/03-wigs-disguises-and-stolen-identities-730-million/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-071216/03-wigs-disguises-and-stolen-identities-730-million/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties",
+    "caption": "Federal prosecutors indicted 31 people in an alleged $730 million health insurance fraud scheme involving stolen identities and North Texas ties.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/730-million-health-insurance-fraud-case-has-north-texas-ties/4115842/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "336a19c1e3842010",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties",
+    "summary": "Federal prosecutors indicted 31 people in an alleged $730 million health insurance fraud scheme involving stolen identities and North Texas ties. Wigs, makeup and dresses were allegedly among the tools used in a health insurance fraud scheme that federal prosecutors say cost taxpayers approximately $730 million and has ties to North Texas. Federal prosecutors have indicted 31 people accused of participating in a scheme that involved using stolen identities to obtain fraudulent insurance broker licenses and enroll more than half a million nonexistent people in subsidized health insurance plans. Authorities allege some defendants disguised themselves as women to take insurance broker exams under other people's identities. Among those accused is Jose Hernandez, whose address is listed in Lewisville. Federal officials presented images they said showed Hernandez wearing disguises as part of…",
+    "url": "https://www.nbcdfw.com/news/local/730-million-health-insurance-fraud-case-has-north-texas-ties/4115842/",
+    "published": "2026-12-09T02:35:51+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-63.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2496
+  }
+}

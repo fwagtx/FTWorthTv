@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=5b7oTc0egrg",
+  "scheduled_at": "2026-12-09T13:37:16.841759+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Tarrant County commissioners clash ahead of shift to Democratic majority",
+    "caption": "WATCH: Tarrant County commissioners clash ahead of shift to Democratic majority\n\nTensions surfaced Tuesday during a Tarrant County Commissioners Court meeting as a commissioner proposed resolutions honoring five outgoing Republican elected officials.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=5b7oTc0egrg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1a0eab89db3f7ec9",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Tarrant County commissioners clash ahead of shift to Democratic majority",
+    "summary": "Tensions surfaced Tuesday during a Tarrant County Commissioners Court meeting as a commissioner proposed resolutions honoring five outgoing Republican elected officials.",
+    "url": "https://www.youtube.com/watch?v=5b7oTc0egrg",
+    "published": "2026-12-09T03:41:11+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/5b7oTc0egrg/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "5b7oTc0egrg",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 2307,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.3045
+  }
+}
