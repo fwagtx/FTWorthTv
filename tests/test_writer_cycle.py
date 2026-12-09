@@ -6358,3 +6358,33 @@ def test_render_683_a_search_trend_piece_is_not_news(settings):
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept
     assert [r for _, r in dropped] == ["a search-trend piece (a person's age or fortune, fans' comments on their health), not news"], dropped
+
+
+def test_render_684_a_citys_taxpayers_and_public_subsidies_are_its_government(settings):
+    """Dec 9, render 684: NBC 5's "Dallas taxpayers could be on hook for nearly $2B under Mavs arena deal: economists" (what the
+    City of Dallas's arena subsidy may cost its taxpayers) was drafted as a sports text card. A city's taxpayers and its public
+    subsidies are its government's business; the deal itself, which names neither, stays."""
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories
+    from ftworthtv.state import State
+    title = "Dallas taxpayers could be on hook for nearly $2B under Mavs arena deal: economists"
+    assert another_dfw_citys_government(title)
+    assert another_dfw_citys_government("Plano weighs public subsidies for a new Stars arena")
+    assert another_dfw_citys_government("Frisco taxpayer-funded PGA campus draws scrutiny")
+    # the deal itself, our cities' taxpayers and the state's stay
+    assert not another_dfw_citys_government("Dallas advances $3.2 billion Mavericks arena deal downtown")
+    assert not another_dfw_citys_government("Fort Worth taxpayers could save $40M under new bond plan")
+    assert not another_dfw_citys_government("Arlington taxpayers to cover Texas Live! expansion")
+    assert not another_dfw_citys_government("Texas taxpayers footed $3 billion for border security, audit finds")
+    summary = ("The city’s $885 million pledge could grow with interest, while a tax break and a future purchase option could cost "
+               "taxpayers more and limit other downtown projects. Dallas officials say their deal with the Mavericks to let the team "
+               "build an entertainment district near City Hall will cost $885 million in public subsidies, but sports economists say "
+               "the plan could cost taxpayers nearly $2 billion.")
+    now = datetime(2026, 12, 9, 14, 42, tzinfo=timezone.utc)
+    story = Story(id="0fb60fc93b18e807", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/sports/dallas-mavericks/dallas-taxpayers-could-be-on-the-hook-for-nearly-2b-under-"
+                      "mavericks-arena-deal-economists-warn/4115969/",
+                  extra={"feed_title": "NBC 5 Dallas-Fort Worth", "national": False, "feed_tags": ["post"]},
+                  published=now - timedelta(minutes=35))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["another city's government"], dropped

@@ -1373,10 +1373,14 @@ def other_metro_forecast(source: str, title: str, url: str) -> bool:
 # Dec 6, render 576: CBS News Texas's "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development
 # deal" (their views on the city's $3.2 billion arena-and-City-Hall deal, from a politics show) was drafted as a sports text
 # card: "mayor" never matched "mayors". The plural is the same office.
+# Dec 9, render 684: NBC 5's "Dallas taxpayers could be on hook for nearly $2B under Mavs arena deal: economists" (what the City of
+# Dallas's arena subsidy may cost its taxpayers) was drafted as a sports text card: a city's taxpayers and its public subsidies are
+# its government's business. The deal itself ("Dallas advances $3.2 billion Mavericks arena deal downtown") names neither and stays
 _DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?:members?|man|men|woman|women)|city managers?|"
                            r"police chiefs?|fire chiefs?|spokes(?:persons?|people|man|men|woman|women)|public integrity|reinstated|"
                            r"placed on (?:administrative )?leave|isd board|school board|trustees|county judges?|commissioners court|"
-                           r"city hall|zoning|city budget|tax rate|bond election)\b", re.I)
+                           r"city hall|zoning|city budget|tax rate|bond election|taxpayers?|taxpayer[- ](?:funded|money|dollars)|"
+                           r"public (?:subsid(?:y|ies)|financing|funding|money|dollars))\b", re.I)
 
 
 def another_dfw_citys_government(title: str) -> bool:
