@@ -570,6 +570,11 @@
       "reason": "daily cap for politics reached",
       "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
     },
+    "4c1530b7d0efa658": {
+      "at": "2026-12-09T18:17:04.020528+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
+    },
     "5160dab12d61b570": {
       "at": "2026-12-08T00:17:42.527396+00:00",
       "reason": "daily cap for community reached",
@@ -774,6 +779,11 @@
       "at": "2026-12-08T03:20:12.232191+00:00",
       "reason": "daily cap for sports reached",
       "title": "Pack it up. Cowboys getting destroyed in Seattle."
+    },
+    "e261fd397292fdcb": {
+      "at": "2026-12-09T18:17:04.020513+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man sentenced to over 21 years in federal prison for trafficking meth in Dallas area"
     },
     "e32b0559410457ff": {
       "at": "2026-12-07T20:16:31.593803+00:00",
@@ -5679,6 +5689,11 @@
       "reason": "CultureMap movie review (November 1963, a JFK film with John Travolta) in the critic's voice, a column, not news; it was filed as sports for",
       "title": "John Travolta stars in twisty new film about JFK assassination in Dallas"
     },
+    "17445553dd46ca9e": {
+      "at": "2026-12-09T18:17:04.019683+00:00",
+      "reason": "a trooper shooting a man dead at a McKinney traffic stop is crime, not traffic, and the day's crime posts are used up (CBS News Texas's vers",
+      "title": "Texas DPS trooper shoots, kills man during early morning traffic stop"
+    },
     "17d95716459e3730": {
       "at": "2026-11-26T14:16:03.077113+00:00",
       "reason": "the overnight forecast filed as community with a smoked-turkey photo; as weather it repeats FOX 4's 6:43 forecast",
@@ -7456,10 +7471,10 @@
       "reason": "retry: photo does not fit: the downtown Fort Worth skyline from the Trinity for Tarrant County's budget deficit; county government takes the",
       "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
     },
-    "5160dab12d61b570": {
-      "at": "2026-12-08T18:16:00.212330+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
+    "529c337403cee178": {
+      "at": "2026-12-09T18:17:04.019662+00:00",
+      "reason": "retry: photo: jail cells in San Diego for a lawmaker's bill; a jail term is a penalty, not a jail (rule fixed: the bill takes the Capitol)",
+      "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
     "52eb6240de6436f0": {
       "at": "2026-12-08T18:51:08.570187+00:00",
@@ -7482,7 +7497,7 @@
       "title": "Fort Worth demolishes problem home near Texas Wesleyan as part of city NET Force program"
     },
     "61ce3a763086959f": {
-      "at": "2026-12-09T15:48:46.421718+00:00",
+      "at": "2026-12-09T18:17:04.021224+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
@@ -7511,15 +7526,15 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas may not get full $7.5 billion in border security reimbursement it was promised"
     },
+    "9fe5722029ef2225": {
+      "at": "2026-12-09T18:17:04.021229+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "North Texas man rides Six Flags’ Tormenta 1,000 times in ride’s first four months"
+    },
     "a0716aab579a2d12": {
       "at": "2026-12-09T02:44:24.499062+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
-    },
-    "a0e7976d0fd10450": {
-      "at": "2026-12-08T18:16:00.212333+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
     "adc83c9a94e5c791": {
       "at": "2026-12-09T03:20:42.614976+00:00",
