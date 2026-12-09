@@ -774,3 +774,35 @@ def test_render_672_a_closing_credit_line_is_read_whole(monkeypatch):
                  "A Documenters volunteer takes notes. Credit: Patrick Banis | Fort Worth Report Documenters",
                  "The crowd at the KERA studio open house. Credit: Maria Crane | Fort Worth Report"):
         assert not credited("x", ours), ours
+
+
+def test_render_680_a_family_name_in_quotes_is_a_private_person_never_a_beat(settings, now, tmp_path, monkeypatch):
+    """Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" drew a Dallas
+    skyline: the quoted name was cut like a work's title and the beat filled in."""
+    from ftworthtv import images
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "North Texas family launches website to find kidney donor for 'Uncle Mike'"
+    body = ("The family of a North Texas man is turning to social media and a new website in hopes of finding a kidney donor. "
+            "Mike McAuliffe has had diabetes since he was a child, which led to kidney failure.")
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append(a) or None)
+    settings.offline = False
+    story = Story(id="kidney", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=body,
+                  url="https://www.fox4news.com/news/north-texas-family-launches-website-find-kidney-donor-uncle-mike", published=now)
+    story.category = "politics"                                 # as render 680 filed it: the politics beat is the skyline
+    story.extra["scope"] = "dfw"
+    copy, writer = write_copy(story, settings, now)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is None or asset.provider == "card", asset.subject   # no skyline, no namesake: the writer skips it
+    assert calls == []
+    from ftworthtv.images.subject import entities, kin_name, plan_subject, private_person, provider_queries
+    assert "Uncle Mike" in entities(title, body)
+    plan = plan_subject(title, body, "community")
+    assert plan.private and plan.entity_topics == [] and provider_queries(plan, title, "community", people_allowed=True) == []
+    assert private_person("Grandma Rose", "Fort Worth family asks for help finding 'Grandma Rose'")
+    assert private_person("Baby Liam", "Arlington family raises money for 'Baby Liam' surgery")
+    # a chain's name is possessive: "Papa John's" and "Uncle Julio's" are businesses, searched as before
+    assert not kin_name("Papa John's") and not kin_name("Uncle Julio's")
+    assert not plan_subject("Papa John's opens its first Fort Worth store in a decade", "", "business").private

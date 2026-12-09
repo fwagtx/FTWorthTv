@@ -97,6 +97,7 @@ class SubjectPlan:
     entity_topics: list[str] = field(default_factory=list)   # library topics that depict a named subject
     fallback_topics: list[str] = field(default_factory=list) # beat topics acceptable for an institution in the headline
     mode: str = "beat"                      # entity | institution | search | beat
+    private: bool = False                   # the subject is a private person ('Uncle Mike'): no photo exists that we may use
 
     @property
     def search_names(self) -> list[str]:
@@ -200,6 +201,35 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 # the words an award or a cause uses for people are not a name: Dec 9, render 679, the Business Press's "2027
                 # Business Press Advocates for Healthcare" searched "Advocates" and found Wikimedia volunteers in Manila
                 "advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
+
+
+# Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" drew a Dallas skyline:
+# the quoted name was cut from the headline like a work's title, nothing was left to name, and the beat filled in. A family's
+# name for one of its own ('Uncle Mike', 'Grandma Rose', 'Baby Liam') is a private person: the story is about them, no picture
+# of them exists that we may use (a namesake on Commons is somebody else), and no beat stands in for them
+KINSHIP_WORDS = {"uncle", "aunt", "auntie", "grandma", "grandpa", "granny", "grandmother", "grandfather", "nana", "papa",
+                 "mama", "baby", "cousin"}
+
+
+_FAMILY_RE = re.compile(r"\b(?:family|families|nephew|niece|grandson|granddaughter|grandchildren|grandkids|relatives)\b", re.I)
+
+
+def kin_name(phrase: str) -> bool:
+    """'Uncle Mike', 'Grandma Rose', 'Baby Liam': a family's name for one of its own (never a chain: "Papa John's",
+    "Uncle Julio's" are possessive)."""
+    words = (phrase or "").strip().split()
+    return (2 <= len(words) <= 3 and words[0].lower() in KINSHIP_WORDS and all(w[:1].isupper() for w in words)
+            and not any(w.endswith(("'s", "’s", "'", "’")) for w in words))
+
+
+def private_person(name: str, title: str) -> bool:
+    """A family's name for one of its own, quoted in the headline or in a story about a family: a private person."""
+    if not kin_name(name):
+        return False
+    quoted = {(a or b).strip() for a, b in _QUOTED_RE.findall(title or "")}
+    return name in quoted or bool(_FAMILY_RE.search(title or ""))
+
+
 ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
 
 
@@ -481,6 +511,7 @@ def entities(title: str, body: str = "") -> list[str]:
         if keep and phrase not in out:
             out.append(phrase)
         i = max(j, i + 1)
+    out += [q for q in quoted if kin_name(q) and q not in out]   # 'Uncle Mike' in quotes is a person, not a title (render 680)
     return out
 
 
@@ -679,7 +710,11 @@ def describes_person(name: str, title: str) -> bool:
 
 
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
-    names = [n for n in (resolve_titled(x, body) for x in entities(title, body)) if n]
+    found = entities(title, body)
+    kin = [n for n in found if private_person(n, title)]
+    if kin and not any(n not in kin and not _is_place(n) for n in found):
+        return SubjectPlan(primary=kin[0], entities=kin, mode="search", private=True)   # no beat, no search (render 680)
+    names = [n for n in (resolve_titled(x, body) for x in found if x not in kin) if n]
     names = [full_name(_strip_trailing_verb(n), body) for n in names]
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
@@ -1162,6 +1197,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
     low_title = (title or "").lower()
     performer_story = category in ("events", "culture") or any(w in low_title for w in ("concert", "tour", "live", "festival", "show"))
     out: list[tuple[tuple, str]] = []
+    if plan.private:
+        return []                                      # 'Uncle Mike': a private person, whose namesakes are strangers (render 680)
     for name in plan.search_names[:3]:
         if category in ("crime", "breaking") and responder_agency(name):
             continue                                   # the police SUV is the beat, not the stabbing (render 581)

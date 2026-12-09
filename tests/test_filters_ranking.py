@@ -1040,3 +1040,25 @@ def test_render_679_the_blocklist_matches_words_not_letters_inside_words(setting
     assert blocked(_story("Photos: Stock Show parade downtown"), terms) == "photos:"
     assert blocked(_story("WFAA+ streams the parade live"), terms) == "wfaa+"
     assert blocklist_hit("quiz", "News quiz: how well do you know Cowtown?")
+
+
+def test_render_680_a_blade_by_another_name_is_the_stabbing_already_posted_and_a_bar_fight_is_crime():
+    from ftworthtv.filters import same_fatal_incident
+    posted = "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"       # FOX 4, scheduled for 6:27 am Dec 9
+    video = 'Deadly fight with "cutting instrument" reported at Fort Worth bar'      # CBS Texas on YouTube, drafted for 7:17
+    lead = ("Police say a man is dead and another is in critical condition after a fight around 2 a.m. Wednesday morning. "
+            "Officers said a sharp weapon was used.")
+    assert same_fatal_incident(video, lead, posted)
+    assert same_fatal_incident("Man dies after knife attack in Fort Worth, police say", "", posted)
+    # another city, another kind of incident, or news the first did not have is not the same story
+    assert not same_fatal_incident('Deadly fight with "cutting instrument" reported at Arlington bar', "", posted)
+    assert not same_fatal_incident("Deadly shooting at Fort Worth bar", "", posted)
+    assert not same_fatal_incident('Suspect arrested in deadly "cutting instrument" fight at Fort Worth bar', "", posted)
+    # the fight and the weapon are the story, the bar is where: crime, never food
+    assert infer_category(_story(video, lead)) == "crime"
+    assert infer_category(_story("New cocktail bar opens on Magnolia Avenue", "The bar serves small plates and cocktails.")) == "food"
+    # a family's search for a kidney donor is community, whatever its "campaign" for donors is called
+    kidney = _story("North Texas family launches website to find kidney donor for 'Uncle Mike'",
+                    "The family of a North Texas man is turning to social media and a new website in hopes of finding a kidney "
+                    "donor. So far, the campaign continues to reach more potential donors online.")
+    assert infer_category(kidney) == "community"

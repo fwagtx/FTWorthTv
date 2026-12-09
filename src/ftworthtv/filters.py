@@ -29,6 +29,9 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 "i-35", "i-35e", "i-45", "i-820", "northbound", "southbound", "eastbound", "westbound", "tollway", "frontage road",
                 "traffic", "pileup", "18-wheeler", "trinity metro", "texrail", "dfw airport delays"],
     "crime": ["police", "shooting", "shot", "arrested", "arrest", "stabbing", "robbery", "homicide", "murder", "suspect", "steal", "stole",
+              # Dec 9, render 680: CBS Texas's "Deadly fight with "cutting instrument" reported at Fort Worth bar" was filed as
+              # food for "bar": a deadly fight and the weapon police name are the story, the bar is where
+              "stabbed", "cutting instrument", "sharp weapon", "deadly fight", "fatal fight",
               "stolen", "theft", "thieves", "bandit", "burglar", "carjack", "wanted", "sentenced", "indicted",
               "fwpd", "deputies", "sheriff", "charged with", "manhunt", "burglary", "carjack",
               # Nov 27, render 311: CBS Texas's "Pregnant prisoner escapes in corrections vehicle ..." was filed as "other"
@@ -79,6 +82,9 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # crime for "gun violence" in its lead: a case before the justices is the law being made, not a crime
                  "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
+                  # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
+                  # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
+                  "kidney donor", "organ donor", "living donor", "transplant", "bone marrow",
                   "church", "celebration", "enrollment", "isd", "superintendent", "teachers",
                   "teacher", "classroom", "campus", "families", "foster", "adoption",
                   # Dec 3, render 476: WFAA's "Arlington mother said her son's life has improved thanks to a local youth program"
@@ -3036,7 +3042,11 @@ _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "bu
                     "midlothian", "waxahachie", "red oak", "glenn heights", "roanoke", "trophy club", "haslet", "aledo",
                     "willow park", "granbury", "springtown", "decatur", "celina", "forney", "university park", "highland park")
 _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman)\b", re.I)),
-                   ("stabbing", re.compile(r"\b(?:stabbing|stabbed)\b", re.I)),
+                   # Dec 9, render 680: CBS Texas's YouTube "Deadly fight with "cutting instrument" reported at Fort Worth bar"
+                   # was drafted for 7:17 am after FOX 4's "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"
+                   # went out at 6:27: police words for a blade are a stabbing too
+                   ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stab wounds?|cutting instrument|sharp(?:-edged)? weapon|"
+                                           r"knife attack)\b", re.I)),
                    ("crash", re.compile(r"\b(?:crash|wreck|collision|hit-and-run)\b", re.I)),
                    ("fire", re.compile(r"\b(?:fire|blaze)\b", re.I)))
 
