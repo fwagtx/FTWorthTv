@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T15:37:24.404033+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-091224/02-h-e-b-to-anchor-major-mixed-use-development-in-a/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-091224/02-h-e-b-to-anchor-major-mixed-use-development-in-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "H-E-B to Anchor Major Mixed-Use Development in Arlington",
+    "caption": "Arlington City Council approved a Contract of Sale with H-E-B, LP for 14.183 acres at 1608 North Collins Street. H-E-B plans to build a grocery store that will serve as the commercial anchor for the recently approved Master Development Agreement with Hines to master plan and develop 27 acres of property at I-30 and Collins Street.\n\n“We are excited about our plans for our first H-E-B in Arlington and look forward to becoming part of this dynamic community,” said Mabrie Jackson, Managing Director of Public Affairs for H‑E‑B and Central Market.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "96b2c45c3640f0dd",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "H-E-B to Anchor Major Mixed-Use Development in Arlington",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. Arlington City Council approved a Contract of Sale with H-E-B, LP for 14.183 acres at 1608 North Collins Street. H-E-B plans to build a grocery store that will serve as the commercial anchor for the recently approved Master Development Agreement with Hines to master plan and develop 27 acres of property at I-30 and Collins Street. “We are excited about our plans for our first H-E-B in Arlington and look forward to becoming part of this dynamic community,” said Mabrie Jackson, Managing Director of Public Affairs for H‑E‑B and Central Market. “We continue to work through our plans and look forward to sharing more details soon.” The City and the Arlington Economic Development Corporation (EDC) own approximately 42 acres vacant acres near the corner of I-30 and Collins Street, one of the largest land assemblages…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington",
+    "published": "2026-12-09T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-heb-2026-12-08.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-heb-2026-12-08.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.648
+  }
+}
