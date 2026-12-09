@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 14
+    "2026-12-09": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -225,7 +225,7 @@
       "breaking": 1,
       "business": 2,
       "community": 3,
-      "crime": 3,
+      "crime": 4,
       "other": 1,
       "politics": 3,
       "weather": 1
@@ -341,7 +341,8 @@
     },
     "2026-12-09": {
       "rss": 12,
-      "video": 2
+      "video": 2,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -450,7 +451,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 10,
+      "local": 11,
       "texas": 2
     }
   },
@@ -529,6 +530,11 @@
       "at": "2026-12-08T04:13:05.246300+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison"
+    },
+    "27ec5a06a84a3187": {
+      "at": "2026-12-09T20:43:24.395843+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Fort Worth Symphony Orchestra surpasses $4 million artistic excellence campaign goal"
     },
     "2a429316d41c8fac": {
       "at": "2026-12-09T19:14:16.923689+00:00",
@@ -862,7 +868,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T15:16:00-06:00",
+  "last_post_at": "2026-12-09T15:41:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3732,6 +3738,19 @@
       "source": "CBS Sports",
       "title": "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate to replace Sonny Dykes",
       "url": "https://www.cbssports.com/college-football/news/tcu-hires-jason-eck-horned-frogs-coach/"
+    },
+    "a404c92e0d3b4aad": {
+      "at": "2026-12-09T15:41:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "461465841",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4976936845098698727",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Police Department",
+      "title": "WANTED: Gerardo Coronado Hernandez",
+      "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
     },
     "a42362cd96ad25ba": {
       "at": "2026-12-08T08:07:00-06:00",
@@ -7443,7 +7462,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 368,
+  "total_posts": 369,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7596,7 +7615,7 @@
       "title": "Texas may not get full $7.5 billion in border security reimbursement it was promised"
     },
     "9fe5722029ef2225": {
-      "at": "2026-12-09T18:17:04.021229+00:00",
+      "at": "2026-12-09T20:43:24.396705+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "North Texas man rides Six Flags’ Tormenta 1,000 times in ride’s first four months"
     },
@@ -7659,6 +7678,11 @@
       "at": "2026-12-09T19:45:14.593285+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Source: Heisman Trophy winner Weinke returning to FSU as QB coach"
+    },
+    "db667d05bdc8334e": {
+      "at": "2026-12-09T20:43:24.396697+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "College Football Playoff expansion was sold as the ultimate prize, but coaches aren't buying it"
     },
     "e65da197d009a31d": {
       "at": "2026-12-09T01:47:44.703721+00:00",
