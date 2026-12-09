@@ -6525,3 +6525,17 @@ def test_render_691_rules(settings):
     # the jail itself, its staff and the people in it: the cells still stand for them
     assert not topic_excluded("jail", "Tarrant County jail inmate population hits a record")
     assert not topic_excluded("jail", "County commissioners approve jail staffing contract")
+
+
+def test_render_691_a_city_is_not_what_an_explainer_is_about():
+    """Dec 9, render 691: KHOU's "What happened to Richard W. Powell? Fort Worth teen missing since 1984" was skipped as the same
+    news as the morning's "Fort Worth ISD reports projected academic gains across grade levels amid state takeover": the
+    explainer check took "Fort Worth" for the subject. A place is where a story happens, never what an explainer is about."""
+    from ftworthtv.filters import explainer_of_posted
+    khou = "What happened to Richard W. Powell? Fort Worth teen missing since 1984"
+    assert not explainer_of_posted(khou, "", "Fort Worth ISD reports projected academic gains across grade levels amid state takeover")
+    assert not explainer_of_posted("What we know about the Tarrant County budget gap", "",
+                                   "Tarrant County deputies arrest man in Haltom City chase")
+    # the person or the thing the explainer names is still the story posted
+    assert explainer_of_posted(khou, "", "Fort Worth police reopen Richard W. Powell disappearance case")
+    assert explainer_of_posted("What is Weatherford Aerospace?", "", "Crews battle fire at Weatherford Aerospace on West 3rd Street")

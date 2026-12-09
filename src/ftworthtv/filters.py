@@ -3613,11 +3613,21 @@ def same_hit_and_run(title: str, summary: str, posted_title: str) -> bool:
     return any(re.search(r"\b" + re.escape(c) + r"\b", low) and re.search(r"\b" + re.escape(c) + r"\b", posted) for c in _FIRE_PLACES)
 
 
+# Dec 9, render 691: KHOU's "What happened to Richard W. Powell? Fort Worth teen missing since 1984" (a 1984 missing-person case)
+# was skipped as the same news as the morning's "Fort Worth ISD reports projected academic gains across grade levels amid state
+# takeover": "Fort Worth" was taken for the explainer's subject. A city, a county or the region is where a story happens, never
+# what an explainer is about
+_EXPLAINER_PLACES = frozenset(_TARRANT_PLACES + _NON_TARRANT_PLACES + _INCIDENT_CITIES + OTHER_METROS) | _BROAD_PLACES | {
+    "tarrant county", "dallas county", "denton county", "collin county", "parker county", "johnson county", "north texas",
+    "south texas", "east texas", "west texas", "central texas"}
+
+
 def explainer_of_posted(title: str, summary: str, posted_title: str) -> bool:
     """A 'What is X?' or 'What we know about X' piece about a subject a post already covered is that story again."""
     if not _EXPLAINER_RE.search((title or "").strip()):
         return False
     names = [n.lower() for n in _PROPER_RUN_RE.findall(title or "") if n.split()[0].lower() not in ("what", "who", "here's", "here’s")]
+    names = [n for n in names if n not in _EXPLAINER_PLACES]
     return any(n in (posted_title or "").lower() for n in names)
 
 
