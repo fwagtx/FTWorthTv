@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 10
+    "2026-12-09": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -226,6 +226,7 @@
       "business": 1,
       "community": 2,
       "crime": 3,
+      "other": 1,
       "politics": 2,
       "weather": 1
     }
@@ -339,7 +340,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -449,7 +450,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 7,
+      "local": 8,
       "texas": 1
     }
   },
@@ -543,11 +544,6 @@
       "at": "2026-12-07T23:15:35.231685+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police seek Deep Ellum safety ideas from other cities"
-    },
-    "35a40687a3c8824e": {
-      "at": "2026-12-07T17:23:34.576873+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Netflix Stuffs Kids Stockings With ‘Sing’ and ‘Steps’ Shorts, New Animated Film ‘Eddie and the Beanstalk’"
     },
     "37b9128728724b03": {
       "at": "2026-12-08T19:20:30.115468+00:00",
@@ -841,7 +837,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T11:10:00-06:00",
+  "last_post_at": "2026-12-09T11:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1413,6 +1409,19 @@
       "source": "NBC 5 DFW",
       "title": "Rantanen has 2 goals and an assist in the Stars' win over the Canucks",
       "url": "https://www.nbcdfw.com/news/sports/stars-central/rantanen-has-2-goals-and-an-assist-in-the-stars-win-over-the-canucks/4114806/"
+    },
+    "26582ed29cc2449b": {
+      "at": "2026-12-09T11:55:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461230257",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7534915807779667133",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "UNT Health Fort Worth researchers receive grant to study dementia care, infection outcomes in nursing homes",
+      "url": "https://fortworthreport.org/2026/12/09/unt-health-fort-worth-researchers-receive-grant-to-study-dementia-care-infection-outcomes-in-nursing-homes/"
     },
     "269b28b38fc09f05": {
       "at": "2026-12-01T16:09:00-06:00",
@@ -7360,10 +7369,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 364,
+  "total_posts": 365,
   "tried": {
     "005c6402f349dba9": {
-      "at": "2026-12-09T15:24:24.655325+00:00",
+      "at": "2026-12-09T17:51:17.640352+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
     },
@@ -7423,7 +7432,7 @@
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "37fde67cee8e5af3": {
-      "at": "2026-12-09T15:24:24.655311+00:00",
+      "at": "2026-12-09T17:51:17.640348+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
     },
@@ -7517,6 +7526,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Gary Patterson Inducted to College Football Hall of Fame Class of 2026"
     },
+    "afe075dc28203eb7": {
+      "at": "2026-12-09T17:51:17.638618+00:00",
+      "reason": "retry: WFAA's weather video went out at 6:52, under six hours earlier; the six-hour weather hold missed it because the article lead made it ",
+      "title": "North Texas to warm slightly over the next few days as wind picks up"
+    },
     "b2475ab7019bc1d3": {
       "at": "2026-12-09T16:46:43.618196+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7538,8 +7552,8 @@
       "title": "Texas lost half of its $10 million Bitcoin investment"
     },
     "d2f57e72e8c0c58b": {
-      "at": "2026-12-09T15:24:24.652984+00:00",
-      "reason": "retry: photo does not fit: a map of the longest place names in Europe, found by searching 'Place' from 'Children's Place' (render 685 rule)",
+      "at": "2026-12-09T17:51:17.640354+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Children's Place to close all Fort Worth-area stores in nationwide exit"
     },
     "d7c24af515784acf": {
@@ -7576,6 +7590,11 @@
       "at": "2026-12-09T03:45:32.202498+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
+    },
+    "f7c715026326d00b": {
+      "at": "2026-12-09T17:51:17.640334+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas Commission report weighs $15.4B casino boom against crime concerns"
     },
     "fc482edf87bc91b3": {
       "at": "2026-12-09T17:13:14.410220+00:00",
