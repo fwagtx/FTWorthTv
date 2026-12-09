@@ -20,7 +20,7 @@
     "2026-12-05": 14,
     "2026-12-06": 17,
     "2026-12-07": 19,
-    "2026-12-08": 18
+    "2026-12-08": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -216,7 +216,7 @@
       "community": 5,
       "crime": 3,
       "other": 2,
-      "politics": 2,
+      "politics": 3,
       "sports": 2,
       "weather": 1
     }
@@ -326,7 +326,7 @@
       "video": 2
     },
     "2026-12-08": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -431,7 +431,7 @@
     },
     "2026-12-08": {
       "dfw": 2,
-      "local": 14,
+      "local": 15,
       "texas": 2
     }
   },
@@ -510,6 +510,11 @@
       "at": "2026-12-07T18:25:05.822434+00:00",
       "reason": "daily cap for crime reached",
       "title": "Uncle Nearest whiskey founders arrested in DFW and Georgia in alleged $250 million fraud scheme"
+    },
+    "336a19c1e3842010": {
+      "at": "2026-12-09T04:14:56.247959+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties"
     },
     "355e11e95a6c83be": {
       "at": "2026-12-07T23:15:35.231685+00:00",
@@ -798,7 +803,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-08T21:57:00-06:00",
+  "last_post_at": "2026-12-08T22:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4739,6 +4744,19 @@
       "title": "1 man sentenced after feds arrest 8 'known gang members' in Dallas, seizing guns, drugs and a live alligator",
       "url": "https://www.wfaa.com/article/news/crime/dallas-texas-operation-blue-laces-dead-end-fed-takedown-alligator/287-c92f1745-50db-435e-9cac-1d25ca19b401"
     },
+    "e65da197d009a31d": {
+      "at": "2026-12-08T22:25:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460297334",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8025163384920584394",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols",
+      "url": "https://fortworthreport.org/2026/12/08/bill-seeks-to-shut-off-water-projects-50-years-in-planning-including-marvin-nichols/"
+    },
     "e673c10dee4d1dca": {
       "at": "2026-12-08T06:52:00-06:00",
       "category": "other",
@@ -7134,7 +7152,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 353,
+  "total_posts": 354,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7165,11 +7183,6 @@
       "at": "2026-12-08T22:43:08.369243+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
-    },
-    "2aef6ab14f97a398": {
-      "at": "2026-12-08T03:47:44.953403+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Booming Texas ranks among 10 best states for jobs in 2026"
     },
     "3370af73908dcc74": {
       "at": "2026-12-09T03:20:42.614949+00:00",
@@ -7211,20 +7224,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
-    "662fc90dc2fd2944": {
-      "at": "2026-12-08T03:47:44.953425+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Acme Brick Company Wins Four Awards in National Architecture Competition"
-    },
     "72996a273cd1a3e3": {
       "at": "2026-12-09T00:13:03.070527+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
-    },
-    "732d979970364ad8": {
-      "at": "2026-12-08T03:47:44.953435+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "First-ever burn unit to open in Fort Worth this month, officials say"
     },
     "7a4e546bcd49ea2e": {
       "at": "2026-12-09T01:17:37.189927+00:00",
@@ -7271,11 +7274,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth tears down another nuisance property through 'NET Force' program"
     },
-    "ca05341074541b82": {
-      "at": "2026-12-08T03:47:44.953432+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "DFW housing market slows as prices dip and homes sit longer, Realtor.com report shows"
-    },
     "d7c24af515784acf": {
       "at": "2026-12-09T02:13:28.334792+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7311,13 +7309,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "Dallas to consider new zoning rules for data centers as industry expands across North Texas"
     },
-    "fa601d8b2063421b": {
-      "at": "2026-12-08T03:47:44.953438+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "First images from NASA's Roman Space Telescope capture the universe like never before"
-    },
     "fced1be026288544": {
-      "at": "2026-12-09T01:17:37.189933+00:00",
+      "at": "2026-12-09T04:14:56.248924+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Could Texas soon make drinking water out of thin air?"
     },
@@ -7393,7 +7386,8 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
-    "commons-199090254"
+    "commons-199090254",
+    "lib-2026-05-26-texas-state-capitol-09-jpg"
   ],
   "version": 1
 }
