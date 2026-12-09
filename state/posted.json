@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 13
+    "2026-12-09": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -223,7 +223,7 @@
     },
     "2026-12-09": {
       "breaking": 1,
-      "business": 1,
+      "business": 2,
       "community": 3,
       "crime": 3,
       "other": 1,
@@ -340,7 +340,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -451,7 +451,7 @@
     "2026-12-09": {
       "dfw": 2,
       "local": 10,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -580,6 +580,11 @@
       "reason": "daily cap for politics reached",
       "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
     },
+    "511d7582b24c3300": {
+      "at": "2026-12-09T20:22:26.082097+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
+    },
     "5160dab12d61b570": {
       "at": "2026-12-08T00:17:42.527396+00:00",
       "reason": "daily cap for community reached",
@@ -660,11 +665,6 @@
       "reason": "daily cap for crime reached",
       "title": "Leader of $62 million global fraud scheme involving disguises and North Texas victims pleads guilty"
     },
-    "85488b59b078410a": {
-      "at": "2026-12-07T20:16:31.593796+00:00",
-      "reason": "daily cap for community reached",
-      "title": "North Texas nonprofits seek holiday donations as gift deadlines approach"
-    },
     "8c34116528ac95fc": {
       "at": "2026-12-08T00:17:42.527415+00:00",
       "reason": "daily cap for sports reached",
@@ -694,11 +694,6 @@
       "at": "2026-12-09T04:43:05.718262+00:00",
       "reason": "daily cap for politics reached",
       "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
-    },
-    "a0e7976d0fd10450": {
-      "at": "2026-12-07T20:16:31.593799+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth has a sleigh full of hearty holiday traditions"
     },
     "a25e21b81da85758": {
       "at": "2026-12-09T00:13:03.069241+00:00",
@@ -749,6 +744,11 @@
       "at": "2026-12-09T13:50:06.004047+00:00",
       "reason": "daily cap for crime reached",
       "title": "1 transported to hospital after shooting involving Texas DPS trooper at McKinney gas station, authorities say"
+    },
+    "caf80f0fa1b1dae8": {
+      "at": "2026-12-09T20:22:26.082096+00:00",
+      "reason": "daily cap for community reached",
+      "title": "UT chose an architect of Texas’ college DEI ban as a lobbyist. One state senator said he’s not welcome"
     },
     "cce1ac1c12025c81": {
       "at": "2026-12-08T18:51:08.571265+00:00",
@@ -805,11 +805,6 @@
       "reason": "daily cap for crime reached",
       "title": "Man sentenced to over 21 years in federal prison for trafficking meth in Dallas area"
     },
-    "e32b0559410457ff": {
-      "at": "2026-12-07T20:16:31.593803+00:00",
-      "reason": "daily cap for community reached",
-      "title": "James L. West Center for Dementia Care Announces Preliminary Plans for Future Campus in West Fort Worth"
-    },
     "e446bd8eb05fa68c": {
       "at": "2026-12-07T20:49:53.068685+00:00",
       "reason": "daily cap for crime reached",
@@ -824,11 +819,6 @@
       "at": "2026-12-08T03:47:44.951921+00:00",
       "reason": "daily cap for culture reached",
       "title": "Marvel Shares Touching Tribute to Sir Patrick Stewart at London Fan Event Ahead of Avengers: Doomsday Release"
-    },
-    "ea5a5fc2e035d6a3": {
-      "at": "2026-12-07T20:16:31.593794+00:00",
-      "reason": "daily cap for community reached",
-      "title": "‘Hate has no place here': North Texas community rallies after attack on Sikh man"
     },
     "ed3984ae4daa5ef0": {
       "at": "2026-12-08T21:45:32.629531+00:00",
@@ -872,7 +862,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T13:26:00-06:00",
+  "last_post_at": "2026-12-09T15:16:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1496,6 +1486,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Keidasty Walton",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "28cc73b0d7c857c6": {
+      "at": "2026-12-09T15:16:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461432100",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3663594141888263578",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Buc-ee's and Georgia's Teddy's Market reach tentative deal in fight over mascot logos",
+      "url": "https://www.cbsnews.com/texas/news/buc-ees-and-georgias-teddys-market-reach-preliminary-settlement-in-branding-dispute/"
     },
     "29848cc312fa74c8": {
       "at": "2026-11-30T08:50:00-06:00",
@@ -7440,7 +7443,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 367,
+  "total_posts": 368,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7516,6 +7519,11 @@
       "at": "2026-12-09T17:51:17.640348+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
+    },
+    "3e25ce0ec61b26a4": {
+      "at": "2026-12-09T20:22:26.080918+00:00",
+      "reason": "retry: the photo is the ruined White Castle in Monmouthshire, Wales (a stone window), not the White Castle restaurant chain; the restaurant-",
+      "title": "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
     },
     "3e457d87559f283d": {
       "at": "2026-12-09T03:45:32.202506+00:00",
@@ -7638,7 +7646,7 @@
       "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
     "d2f57e72e8c0c58b": {
-      "at": "2026-12-09T17:51:17.640354+00:00",
+      "at": "2026-12-09T20:22:26.082975+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Children's Place to close all Fort Worth-area stores in nationwide exit"
     },
@@ -7683,7 +7691,7 @@
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
     },
     "f7c715026326d00b": {
-      "at": "2026-12-09T17:51:17.640334+00:00",
+      "at": "2026-12-09T20:22:26.082984+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Commission report weighs $15.4B casino boom against crime concerns"
     },
@@ -7696,6 +7704,11 @@
       "at": "2026-12-09T04:14:56.248924+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Could Texas soon make drinking water out of thin air?"
+    },
+    "fd6e323935258aec": {
+      "at": "2026-12-09T20:22:26.080904+00:00",
+      "reason": "retry: the card and caption read 'wanted for sexual abuse of a child and under 14': FWPD's charge is 'Sexual Abuse of a Child, Under 14' (an",
+      "title": "WANTED: Efren Hernandez-Montantes"
     }
   },
   "used_photos": [
@@ -7767,7 +7780,8 @@
     "commons-199090254",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-dell-city-isd-school-bus-jpg",
-    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
+    "lib-bucceedsc05393-05-jpg"
   ],
   "version": 1
 }

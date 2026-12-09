@@ -1226,6 +1226,29 @@ AIRLINE_NAMES = {"american airlines", "southwest airlines", "southwest", "delta 
                  "frontier airlines", "alaska airlines", "jetblue", "envoy air", "american eagle"}
 AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|embraer|737|757|767|777|787|a319|a320|a321|a330|livery|terminal"
 
+# Dec 9, render 695: FOX 4's "White Castle sells 210,000 sliders in first week in Texas" searched "White Castle" and drew
+# "2025-07-11 White Castle top West window.jpg", the ruined White Castle in Monmouthshire, Wales: a stone window and two
+# jackdaws. A restaurant chain's picture is its restaurant, its sign or its food, and a chain's name is a castle, a hut, a
+# garden, a queen, a king or a cartoon sailor as often as it is the chain: the file must say it is the restaurant
+RESTAURANT_CHAIN_NAMES = {"white castle", "waffle house", "pizza hut", "pizza inn", "olive garden", "shake shack", "taco bell",
+                          "dairy queen", "burger king", "jack in the box", "golden corral", "golden chick", "red lobster",
+                          "cracker barrel", "texas roadhouse", "sonic", "sonic drive-in", "subway", "wendy's", "popeyes", "chili's",
+                          "denny's", "arby's", "twin peaks", "hooters", "bahama buck's", "babe's"}
+RESTAURANT_WORDS = ("restaurant|restaurants|burger|burgers|hamburger|hamburgers|slider|sliders|fast food|drive thru|drive through|"
+                    "drive in|diner|menu|storefront|store|location|sign|signage|franchise|eatery|food|meal|meals|pizza|taco|tacos|"
+                    "fries|chicken|coffee|cafe|kitchen|grill")
+_RESTAURANT_TITLE_RE = re.compile(r"\b(?:restaurants?|burgers?|hamburgers?|sliders?|fast[- ]food|drive[- ]thrus?|drive[- ]ins?|"
+                                  r"menus?|diners?|eatery|eateries|franchisees?)\b", re.I)
+
+
+def restaurant_chain(name: str, title: str, category: str) -> bool:
+    """A restaurant chain named in a headline: one whose name means something else too ("White Castle", "Olive Garden"), or
+    any company a food or business headline calls a restaurant ("... sells 210,000 sliders"). Its photo must say restaurant."""
+    low = " ".join((name or "").lower().split())
+    if low in RESTAURANT_CHAIN_NAMES:
+        return True
+    return category in ("food", "business") and bool(_RESTAURANT_TITLE_RE.search(title or "")) and not is_venue(name)
+
 
 def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_allowed: bool = False, city: str = "") -> list[tuple[tuple, str]]:
     """(query tuple, subject label) pairs for the search providers, one named subject at a time.
@@ -1250,10 +1273,12 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
         elif category == "sports" and len(name.split()) == 1 and not name.isupper():
             continue                                   # "Clippers", "Timbers": a bare nickname finds hair clippers and lumber
         words = (" ".join(name.lower().split()),)      # the whole name, in order: "Ty Myers" is not "Ty Cobb at Fort Myers"
+        brand_spelled = False
         if len(name.split()) == 1:
             m = re.search(re.escape(name) + r"(?:'s|’s)\s+(\w+)", title or "", re.I)
             if m and m.group(1).lower() in BRAND_POSSESSIVE_VERBS:
                 words = (f"{name.lower()}'s|{name.lower()}’s|{name.lower()}s",)   # "Portillo's closes": the chain, never a Coronel Pedro Portillo
+                brand_spelled = True
         if city and is_generic_event(name) and city.lower() not in name.lower():
             words = words + (city.lower(),)             # a generic event name needs the city too: Lake Mead has a Parade of Lights
         animal = animal_in(title)
@@ -1278,6 +1303,9 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             # Nov 30, render 422: "American Airlines to bring more than 85 World War II veterans to Hawaii" drew a Flickr
             # snapshot of a flight attendant and a passenger in a 1970s cabin: an airline's picture is its aircraft
             words = words + (AIRCRAFT_WORDS,)
+        if restaurant_chain(name, title or "", category) and not brand_spelled:
+            words = words + (RESTAURANT_WORDS,)         # White Castle the burger chain, never the castle in Wales (render 695);
+                                                        # "Portillo's" spelled as the brand already is the chain
         label = f"entity:{name.lower()}"
         if looks_like_person(name) and not people_allowed:
             continue                                   # a stranger with the same name is the worst mistake a page can make

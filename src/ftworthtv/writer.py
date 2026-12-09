@@ -413,6 +413,13 @@ _CHARGE_QUALIFIERS = {"deadly weapon": "with a deadly weapon", "a deadly weapon"
                       "habitual": "(habitual offender)", "repeat offender": "(repeat offender)"}
 
 
+# Dec 9, render 695: FWPD's most-wanted charge "Sexual Abuse of a Child, Under 14" was drafted "wanted for sexual abuse of a
+# child and under 14", on the card and in the caption: the victim's age after the comma qualifies the charge before it, it is
+# never a second charge ("Under 14", "Child Under 17", "Victim Younger Than 14", "Under the Age of 14")
+_AGE_QUALIFIER_RE = re.compile(r"^(?:(?:an?\s+)?(child|children|victim|minor|juvenile)\s+)?(?:under|younger than|less than)\s+"
+                               r"(?:the\s+)?(?:age\s+(?:of\s+)?)?(\d{1,2})(?:\s+years?(?:\s+of\s+age|\s+old)?)?$")
+
+
 def charge_phrase(charge: str) -> str:
     """'Aggravated Robbery' -> 'for aggravated robbery'; 'Failure to Comply, Sex Offender' (the registration offence, as the
     agencies abbreviate it) -> 'on a sex offender failure-to-comply charge'; a comma list of charges -> 'for aggravated assault and parole violation'."""
@@ -424,6 +431,12 @@ def charge_phrase(charge: str) -> str:
     parts = [x.strip() for x in c.split(",") if x.strip()]
     merged: list[str] = []
     for part in parts:                                        # "Aggravated Assault, Deadly Weapon" is one charge with its qualifier
+        age = _AGE_QUALIFIER_RE.match(part)
+        if age and merged:                                    # "Sexual Abuse of a Child, Under 14": the child's age, not a charge
+            who = {"children": "child", None: "child"}.get(age.group(1), age.group(1))
+            named = re.search(r"\b(?:child|children|minor|minors|juvenile|victim)\b", merged[-1])
+            merged[-1] = f"{merged[-1]} under {age.group(2)}" if named else f"{merged[-1]} of a {who} under {age.group(2)}"
+            continue
         q = _CHARGE_QUALIFIERS.get(re.sub(r"^(?:w/|with|w)\s*", "", part).strip())
         if q and merged:
             merged[-1] = f"{merged[-1]} {q}"

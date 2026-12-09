@@ -6592,3 +6592,52 @@ def test_render_692_rules(settings):
     assert roundup_column("Things to do in Fort Worth: Dec. 12 - 14")
     assert not roundup_column("Arlington cancels holiday events after storm damage")
     assert not roundup_column("Fort Worth announces events for MLK Day: Jan. 19")
+
+
+def test_render_695_rules(settings, monkeypatch):
+    """Dec 9, render 695: FWPD's most-wanted charge "Sexual Abuse of a Child, Under 14" was drafted "wanted for sexual abuse of
+    a child and under 14" on the card and in the caption; FOX 4's "White Castle sells 210,000 sliders in first week in Texas"
+    drew "2025-07-11 White Castle top West window.jpg", the ruined White Castle in Monmouthshire, Wales."""
+    from datetime import datetime, timezone
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import RESTAURANT_WORDS, plan_subject, provider_queries
+    from ftworthtv.models import Story
+    from ftworthtv.writer import charge_phrase, write_copy
+    # an age after the comma qualifies the charge before it: it is never a second charge
+    assert charge_phrase("Sexual Abuse of a Child, Under 14") == "for sexual abuse of a child under 14"
+    assert charge_phrase("Aggravated Sexual Assault, Under 14") == "for aggravated sexual assault of a child under 14"
+    assert charge_phrase("Indecency With a Child, Child Under 17") == "for indecency with a child under 17"
+    assert charge_phrase("Agg Sexual Assault, Victim Younger Than 14") == "for agg sexual assault of a victim under 14"
+    # two charges, and a charge with its weapon, read as before
+    assert charge_phrase("Aggravated Assault, Parole Violation") == "for aggravated assault and parole violation"
+    assert charge_phrase("Aggravated Assault, Deadly Weapon") == "for aggravated assault with a deadly weapon"
+    now = datetime(2026, 12, 9, 20, 12, tzinfo=timezone.utc)
+    extra = {"name": "Efren Hernandez-Montantes", "charge": "Sexual Abuse of a Child, Under 14",
+             "agency": "Fort Worth Police Department", "reward": "$2,000", "tip_phone": "817-469-TIPS (8477)",
+             "tip_url": "https://pdapps.fortworthtexas.gov/most-wanted?p=3d9d0872", "city": "Fort Worth", "scope": "local"}
+    story = Story(id="fd6e323935258aec", source="Fort Worth Police Department", source_kind="wanted",
+                  title="WANTED: Efren Hernandez-Montantes",
+                  summary=("Efren Hernandez-Montantes is wanted by the Fort Worth Police Department for Sexual Abuse of a Child, "
+                           "Under 14. Crime Stoppers will pay up to $2,000 for information leading to an arrest."),
+                  url="https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted", published=now, category_hint="crime",
+                  official=True, extra=extra)
+    settings.offline = True
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    for text in (copy.headline, copy.caption):
+        assert "wanted for sexual abuse of a child under 14" in text and "and under 14" not in text
+    # a restaurant chain's picture is the restaurant: its file must say so, or the castle in Wales passes for the burger chain
+    t = "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
+    lead = "White Castle sold an estimated 210,000 sliders during its opening week at Grandscape in The Colony."
+    plan = plan_subject(t, lead, "business")
+    pairs = [q for q, lab in provider_queries(plan, t, "business", people_allowed=True) if lab == "entity:white castle"]
+    assert pairs and all(RESTAURANT_WORDS in q[2] for q in pairs)
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://upload.wikimedia.org/x/{name}",
+                                        credit="Photo: A via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc",
+                                        provider="wikimedia", source_url=f"https://commons.wikimedia.org/wiki/File:{name}",
+                                        title=name.rsplit(".", 1)[0].replace("_", " "))
+    castle, burger = cand(1, "2025-07-11_White_Castle_top_West_window.jpg"), cand(2, "White_Castle_restaurant_2019.jpg")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[castle, burger]]))
+    found = providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}")
+    assert found is not None and found.id == "commons-2"
