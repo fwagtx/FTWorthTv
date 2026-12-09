@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 11
+    "2026-12-09": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -227,7 +227,7 @@
       "community": 2,
       "crime": 3,
       "other": 1,
-      "politics": 2,
+      "politics": 3,
       "weather": 1
     }
   },
@@ -340,7 +340,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -450,7 +450,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 8,
+      "local": 9,
       "texas": 1
     }
   },
@@ -529,11 +529,6 @@
       "at": "2026-12-08T04:13:05.246300+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison"
-    },
-    "283a0972bef1ecf2": {
-      "at": "2026-12-07T18:25:05.822434+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Uncle Nearest whiskey founders arrested in DFW and Georgia in alleged $250 million fraud scheme"
     },
     "336a19c1e3842010": {
       "at": "2026-12-09T04:14:56.247959+00:00",
@@ -847,7 +842,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T11:55:00-06:00",
+  "last_post_at": "2026-12-09T12:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2037,6 +2032,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Edgar CASTELLANOS",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "4c1530b7d0efa658": {
+      "at": "2026-12-09T12:55:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461317302",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6878177528292555630",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says",
+      "url": "https://www.wfaa.com/article/news/politics/tarrant-county-judge-alisa-simmons-budget-deficit/287-419e470c-6418-4a81-a919-ba34d4e46bdd"
     },
     "4c17b5362f6110f7": {
       "at": "2026-11-25T18:22:00-06:00",
@@ -7092,6 +7100,11 @@
       "at": "2026-11-20T16:18:32.671884+00:00",
       "reason": "same reopening as WFAA's video already scheduled (Musume)"
     },
+    "d514bd97aa0aa9b8": {
+      "at": "2026-12-09T18:54:19.187413+00:00",
+      "reason": "a weekly events list (Free & Fun Events in Arlington: December 10 - 16, 2026) whose caption named no event and read like the city's ad (\"Enj",
+      "title": "Free & Fun Events in Arlington: December 10 - 16, 2026"
+    },
     "d5a5d997113c92de": {
       "at": "2026-11-29T00:44:31.891653+00:00",
       "reason": "ESPN's women's Feast Week tournament guide, a roundup repeating TCU's 10-0 start posted at 3:49 pm (now a digest_title rule)",
@@ -7384,7 +7397,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 365,
+  "total_posts": 366,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7425,6 +7438,11 @@
       "at": "2026-12-08T22:43:08.369243+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
+    },
+    "27c796c9a098fa81": {
+      "at": "2026-12-09T18:54:19.189078+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "What happened to Richard W. Powell? Fort Worth teen missing since 1984"
     },
     "2a429316d41c8fac": {
       "at": "2026-12-09T16:18:33.261454+00:00",
@@ -7476,13 +7494,8 @@
       "reason": "retry: photo: jail cells in San Diego for a lawmaker's bill; a jail term is a penalty, not a jail (rule fixed: the bill takes the Capitol)",
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
-    "52eb6240de6436f0": {
-      "at": "2026-12-08T18:51:08.570187+00:00",
-      "reason": "retry: photo from another country: Commons' 'Waymo muc 20261030 152229.jpg' (H-stt, CC BY-SA 4.0) is 'Waymo test and surveying car in Munich",
-      "title": "Waymo expands service area in Dallas"
-    },
     "5a9b9a8299916225": {
-      "at": "2026-12-09T16:18:33.261446+00:00",
+      "at": "2026-12-09T18:54:19.189071+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
@@ -7535,6 +7548,11 @@
       "at": "2026-12-09T02:44:24.499062+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
+    },
+    "a79fa4b8da25395d": {
+      "at": "2026-12-09T18:54:19.187359+00:00",
+      "reason": "retry: the photo was a district school bus for a voucher story (vouchers pay for private school or homeschooling), and the caption read \"On,",
+      "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
     "adc83c9a94e5c791": {
       "at": "2026-12-09T03:20:42.614976+00:00",
@@ -7690,7 +7708,8 @@
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "commons-199090254",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
   ],
   "version": 1
 }

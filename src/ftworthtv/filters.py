@@ -715,6 +715,12 @@ _COLUMN_ROUNDUP_RE = re.compile(
                          r"\bwhat each (?:nfl |nba |college )?team is wearing\b|"
                          # Nov 26, render 264: the Arlington Report's weekly "Out and About in Arlington: ..." events column
                          r"^out and about\b|^weekend worthy\b|"
+                         # Dec 9, render 692: the City of Arlington's weekly "Free & Fun Events in Arlington: December 10 - 16,
+                         # 2026" (its newsletter's list, captioned "Enjoy these free and fun events scheduled across The
+                         # American Dream City ...") named no event: a week's list of events is a listings page, as "Out and
+                         # About" is
+                         r"\b(?:events|things to do)\b[^:]{0,40}:\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+"
+                         r"\d{1,2}\s*(?:-|–|—|to|through)\s*(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?\d{1,2}\b|"
                          # Nov 26, render 268: ESPN's "With World Cup qualification at stake, the USWNT has no excuses"
                          r"\b(?:has|have) no excuses?\b|\bno more excuses\b|"
                          # Nov 25, render 257: CBS Sports' "NFL on Thanksgiving halftime shows: Ranking the 10 most memorable

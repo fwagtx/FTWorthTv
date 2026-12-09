@@ -2093,6 +2093,52 @@ def introduce_listeners(caption: str, text: str) -> str:
     return out
 
 
+# Dec 9, render 692: FOX 4's "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment" ended
+# "Huffines said the early response shows strong demand from parents across the state.": the feed's text never gave his first
+# name or his office, so introduce_speakers had nothing to restore, and a reader met a surname nobody introduced. A sentence
+# credited to a surname that the caption, the headline and the source never give in full is left out. Words for groups of
+# people ("Officials said", "Crews said") are no surnames, nor is a word the source also writes in lower case
+_GROUP_SPEAKERS = frozenset("""officials authorities police investigators detectives deputies officers troopers firefighters
+    organizers organisers residents witnesses neighbors neighbours parents students teachers doctors researchers experts analysts
+    leaders lawmakers legislators prosecutors attorneys lawyers relatives friends crews staff employees workers volunteers members
+    voters fans players coaches scientists forecasters meteorologists others some many both several few most all they we he she
+    it this that these those family families spokespeople critics supporters opponents advocates economists historians
+    administrators trustees commissioners councilmembers managers owners customers shoppers drivers riders passengers paramedics
+    medics nurses physicians survivors victims donors sponsors""".split())
+
+
+def drop_unintroduced_speakers(caption: str, text: str, title: str = "") -> str:
+    """The caption without a sentence credited to a bare surname that nothing introduces ('Huffines said ...')."""
+    out = caption or ""
+    dropped = False
+    for m in reversed(list(_BARE_SAID_RE.finditer(out))):
+        surname = m.group(1)
+        if surname in _NOT_FIRST_NAMES or surname.lower() in _GROUP_SPEAKERS:
+            continue
+        if re.search(rf"\b{re.escape(surname.lower())}\b", f"{text or ''} {title or ''} {out}"):
+            continue                                            # a common word ("Crews said"), not a surname
+        full = re.compile(r"\b([A-Z][a-z]+)(?: [A-Z]\.)? " + re.escape(surname) + r"\b")
+        if any(f.group(1) not in _NOT_FIRST_NAMES for src in (out[:m.start(1)], title or "", text or "")
+               for f in full.finditer(src)):
+            continue                                            # the caption, the headline or the source names them in full
+        ends = [0] + [e.end() for e in _SENT_END_RE.finditer(out)] + [len(out)]
+        start = max(e for e in ends if e <= m.start(1))
+        stop = min(e for e in ends if e > m.start(1))
+        seg = out[start:m.start(1)]
+        if seg.count("”") > seg.count("“") or seg.count('"') % 2:
+            q = max(out.rfind("“", 0, start), out.rfind('"', 0, start))
+            if q >= 0:                                          # the quote it closes began a sentence or more back
+                start = max(e for e in ends if e <= q)
+        while stop > start and out[stop - 1] == "\n":
+            stop -= 1                                           # keep the paragraph break after it
+        out = out[:start] + out[stop:]
+        dropped = True
+    if not dropped:
+        return caption or ""
+    out = re.sub(r"[ \t]+\n", "\n", out)
+    return re.sub(r"\n{3,}", "\n\n", out).strip()
+
+
 # an announcement that only tells the reader to do something, with no time and no place, is the organizer's ad copy: Nov 24,
 # the City of Arlington's "Discover Unique Stories at the 'People Library' on Dec. 5" captioned only "“Borrow” time with
 # community members ... Ask questions, share conversations and discover new perspectives."
@@ -2121,8 +2167,12 @@ _UNTIL_RE = re.compile(r"\b(?:until|till|through)\s+(\d{1,2})(?::(\d{2}))?\s*(a\
 # after, kept nine days later, where "Saturday" reads as two days ago. A weekday that falls on a date the caption gives six or
 # more days back is dropped: it may mean that date or the latest such day (a follow-up's "arrested Saturday"), and on the page
 # it reads as the latest. A weekday in a sentence about plans ("will", "scheduled") is left alone.
+# Dec 9, render 692: FOX 4's voucher story said "The applications will remain open until March 4." and "On Wednesday, 36,750
+# people submitted ...", posted that Wednesday; March 4 of this year was a Wednesday too, so the caption went out "On, 36,750
+# people submitted": a date in a sentence about plans is ahead, and a date more than two months back (as a date without a year
+# ahead of us reads) is history the story mentions, not the day it is about. A sentence-opening "On Wednesday," goes whole.
 _CAPTION_DATE_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b(?!:)")
-_BARE_WEEKDAY_RE = re.compile(r"\b(?:(?:on|early|late|last)\s+)?(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+_BARE_WEEKDAY_RE = re.compile(r"\b(?:(?:[Oo]n|[Ee]arly|[Ll]ate|[Ll]ast)\s+)?(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
                               r"(?:\s+(?:morning|afternoon|evening|night))?\b(?![’']s)"
                               r"(?!,?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d)")
 _PLAN_SENT_RE = re.compile(r"\b(?:will|planned|plans?|scheduled|set to|upcoming|next|coming|expected to)\b", re.I)
@@ -2136,19 +2186,22 @@ def drop_stale_weekdays(caption: str, now_local: datetime) -> str:
     from datetime import date
     text = caption or ""
     stale = set()
+    ends = [0] + [m.end() for m in _SENT_END_RE.finditer(text)] + [len(text)]
     for m in _CAPTION_DATE_RE.finditer(text):
+        sent = text[max(e for e in ends if e <= m.start()):min(e for e in ends if e > m.start())]
+        if _PLAN_SENT_RE.search(sent):
+            continue                                # "will remain open until March 4": a date ahead
         for year in (now_local.year, now_local.year - 1):
             try:
                 when = date(year, _MONTH_NUM[m.group(1).lower()[:3]], int(m.group(2)))
             except ValueError:
                 break
             if when <= now_local.date():
-                if (now_local.date() - when).days >= 6:
+                if 6 <= (now_local.date() - when).days <= 62:
                     stale.add(_DAY_NAMES[when.weekday()])
                 break
     if not stale:
         return text
-    ends = [0] + [m.end() for m in _SENT_END_RE.finditer(text)] + [len(text)]
     out, last = [], 0
     for m in _BARE_WEEKDAY_RE.finditer(text):
         if m.group(1).lower() not in stale:
@@ -2360,6 +2413,12 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
     out.caption = introduce_speakers(out.caption, story.summary or "")
     out.caption = introduce_listeners(out.caption, story.summary or "")
+    kept = drop_unintroduced_speakers(out.caption, story.summary or "", story.title or "")
+    if kept != (out.caption or ""):
+        if not kept:
+            return out.model_copy(update={"skip": True, "skip_reason": "its only sentence quotes a surname the source never "
+                                                                         "introduces"}), writer
+        out.caption = kept
     out.caption = police_agreement(out.caption)
     if story.source_kind == "rss" and promo_blurb(out.caption):
         return out.model_copy(update={"skip": True, "skip_reason": "a promotional blurb: it only tells the reader to do something, "

@@ -6539,3 +6539,56 @@ def test_render_691_a_city_is_not_what_an_explainer_is_about():
     # the person or the thing the explainer names is still the story posted
     assert explainer_of_posted(khou, "", "Fort Worth police reopen Richard W. Powell disappearance case")
     assert explainer_of_posted("What is Weatherford Aerospace?", "", "Crews battle fire at Weatherford Aerospace on West 3rd Street")
+
+
+def test_render_692_rules(settings):
+    """Dec 9, render 692: FOX 4's "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment" was
+    drafted "On, 36,750 people submitted ..." ("until March 4" read as March 4 of this year, a Wednesday), ending on "Huffines
+    said ..." (a surname nobody introduced), with children boarding a school bus for its picture; the City of Arlington's weekly
+    "Free & Fun Events in Arlington: December 10 - 16, 2026" passed as news."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import roundup_column
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import Story
+    from ftworthtv.writer import drop_stale_weekdays, drop_unintroduced_speakers, write_copy
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 9, 12, 42, tzinfo=tz)
+    title = "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
+    summary = ("More than 36,000 people applied for or renewed their applications for Texas Education Freedom Accounts on the "
+               "first day of open enrollment. DALLAS - More than 36,000 people applied for or renewed their applications for "
+               "Texas Education Freedom Accounts on the first day of open enrollment. The applications will remain open until "
+               "March 4. On Wednesday, 36,750 people submitted new applications or renewed existing ones for the TEFA program. "
+               "Huffines said the early response shows strong demand from parents across the state.")
+    story = Story(id="a79fa4b8da25395d", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=summary,
+                  url="https://www.fox4news.com/news/texas-school-vouchers-first-day", published=now - timedelta(minutes=40))
+    settings.offline = True
+    copy, _ = write_copy(story, settings, now.astimezone(timezone.utc), force_template=True)
+    assert "On Wednesday, 36,750 people submitted" in copy.caption and "On," not in copy.caption
+    assert "Huffines" not in copy.caption and copy.caption.endswith("for the TEFA program.")
+    # the pipeline's stale-weekday pass leaves it as it is: March 4 is the deadline ahead, not a Wednesday 280 days back
+    assert drop_stale_weekdays(copy.caption, now) == copy.caption
+    # a date in a sentence about plans is ahead, and so is a date without a year that would be more than two months back
+    assert drop_stale_weekdays("The market opens Dec. 15. On Monday, the council approved it.", now) == \
+        "The market opens Dec. 15. On Monday, the council approved it."
+    # a weekday that a date nine days back may mean still goes, with its "On"
+    assert drop_stale_weekdays("It began after a Nov. 21 chase and shootout. On Saturday morning, police found the car.",
+                               datetime(2026, 11, 30, 9, 0, tzinfo=tz)) == \
+        "It began after a Nov. 21 chase and shootout. Police found the car."
+    # a quote credited to a surname nothing introduces goes whole; groups of people and introduced names stay
+    assert drop_unintroduced_speakers("The county approved the plan. “We are proud. This is huge,” Huffines said.", "", "") == \
+        "The county approved the plan."
+    assert drop_unintroduced_speakers("The road is closed. Officials said it will reopen Friday.", "", "") == \
+        "The road is closed. Officials said it will reopen Friday."
+    assert drop_unintroduced_speakers("The road is closed. Crews said it will reopen Friday.", "crews worked overnight", "") == \
+        "The road is closed. Crews said it will reopen Friday."
+    assert drop_unintroduced_speakers("The plan passed. Parker said it was overdue.", "",
+                                      "Mayor Mattie Parker praises the plan") == "The plan passed. Parker said it was overdue."
+    # a voucher is not a district's bus or a public school building; a headline about a district keeps them
+    assert not set(topics_for(f"{title} {summary}", "community", "texas", title)) & {"school-bus", "schools"}
+    isd = "Fort Worth ISD says enrollment fell as families used vouchers"
+    assert set(topics_for(f"{isd}. The district lost 2,000 students.", "community", "local", isd)) & {"school-bus", "schools"}
+    # a week's list of events is a listings page
+    assert roundup_column("Free & Fun Events in Arlington: December 10 - 16, 2026")
+    assert roundup_column("Things to do in Fort Worth: Dec. 12 - 14")
+    assert not roundup_column("Arlington cancels holiday events after storm damage")
+    assert not roundup_column("Fort Worth announces events for MLK Day: Jan. 19")

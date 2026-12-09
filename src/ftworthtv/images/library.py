@@ -408,6 +408,19 @@ _SCHOOL_TITLE_RE = re.compile(r"\b(?:schools?|isds?|school districts?|students?|
 _GATHERING_RE = re.compile(r"\b(?<!news )(?<!press )(?:conferences?|summits?|conventions?(?!\s+cent(?:er|re))|symposi(?:um|ums|a)|"
                            r"workshops?|expos?)\b", re.I)
 SCHOOL_TOPICS = ("school-bus", "schools", "keller-isd", "northwest-isd")
+# Dec 9, render 692: FOX 4's "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment" (Texas
+# Education Freedom Accounts) drew a U.S. Army photo of children boarding a school bus: a voucher pays for private school or
+# homeschooling, and a district's bus or a public school building is no picture of it. A headline about a district (an ISD
+# losing students to vouchers) or its buses keeps them
+_VOUCHER_RE = re.compile(r"\b(?:(?:school )?vouchers?|education savings accounts?|education freedom accounts?|tefa|(?-i:ESAs?)|"
+                         r"school choice|home-?school\w*|private schools?)\b", re.I)
+_DISTRICT_TITLE_RE = re.compile(r"\b(?:isds?|school districts?|public schools?|bus|buses|busing|bussing)\b", re.I)
+
+
+def voucher_story(title: str | None, lead: str = "") -> bool:
+    """A headline (or the lead's first sentence) about vouchers or education accounts, not about a district or its buses."""
+    first = re.split(r"(?<=[.!?])\s+", (lead or "").strip(), maxsplit=1)[0]
+    return bool(_VOUCHER_RE.search(title or "") or _VOUCHER_RE.search(first)) and not _DISTRICT_TITLE_RE.search(title or "")
 
 
 def gathering_title(title: str | None) -> bool:
@@ -559,6 +572,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t not in ("school-bus", "schools")]
     if gathering_title(title):
         out = [t for t in out if t not in SCHOOL_TOPICS]     # Dec 8, render 652: a conference of educators is not a school bus
+    if title is not None and voucher_story(title, text):
+        out = [t for t in out if t not in SCHOOL_TOPICS]     # Dec 9, render 692: a voucher is not a district's bus or building
     if category == "sports":
         # Nov 24: WFAA's "Texas high school football: Playoff matchups, schedule" drew a Dell City ISD school bus
         out = [t for t in out if t not in ("school-bus", "schools", "courthouse", "courtroom", "jail", "police")]   # Nov 24: a
