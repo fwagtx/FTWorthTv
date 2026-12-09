@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-09T21:03:10.408959+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-141310/03-buc-ee-s-and-georgia-s-teddy-s-market-reach-tent/post.jpg",
+    "credit": "Photo: Alex Lozupone via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BucceeDSC05393_05.jpg",
+    "photo_id": "lib-bucceedsc05393-05-jpg",
+    "subject": "topic:bucees"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-141310/03-buc-ee-s-and-georgia-s-teddy-s-market-reach-tent/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Buc-ee's and Georgia's Teddy's Market reach tentative deal in fight over mascot logos",
+    "caption": "Buc-ee's and Georgia convenience store chain Teddy's Market say they have reached a preliminary agreement to end their legal fight over branding. According to a joint federal court filing, the companies asked a judge Monday to pause all deadlines for 30 days, through Jan. 13, 2027, while they finish and sign a written settlement.\n\nThe filing says the parties \"have reached an agreement in principle to resolve this case in its entirety.\" It does not disclose settlement terms.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/buc-ees-and-georgias-teddys-market-reach-preliminary-settlement-in-branding-dispute/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "28cc73b0d7c857c6",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Buc-ee's and Georgia's Teddy's Market reach tentative deal in fight over mascot logos",
+    "summary": "Buc-ee's and Georgia convenience store chain Teddy's Market say they have reached a preliminary agreement to end their legal fight over branding. Buc-ee's and Georgia convenience store chain Teddy's Market say they have reached a preliminary agreement to end their legal fight over branding. According to a joint federal court filing, the companies asked a judge Monday to pause all deadlines for 30 days, through Jan. 13, 2027, while they finish and sign a written settlement. The filing says the parties \"have reached an agreement in principle to resolve this case in its entirety.\" It does not disclose settlement terms. The request would pause deadlines for exchanging written evidence and for the defendants to respond to pending Buc-ee's motions. Those responses are currently due on Dec. 14, according to the filing. Buc-ee's sued Teddy's Market in May , accusing the Georgia chain of…",
+    "url": "https://www.cbsnews.com/texas/news/buc-ees-and-georgias-teddys-market-reach-preliminary-settlement-in-branding-dispute/",
+    "published": "2026-12-09T19:48:59+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/05/06/970ecd53-4668-4ec1-85c9-34f8745f1ba0/thumbnail/1024x576/293d83c544d573098606fe847e9bd607/untitled-design-69.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "texas"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.4677
+  }
+}
