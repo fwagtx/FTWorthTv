@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 5
+    "2026-12-09": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -223,7 +223,7 @@
     },
     "2026-12-09": {
       "community": 1,
-      "crime": 2,
+      "crime": 3,
       "politics": 1,
       "weather": 1
     }
@@ -337,7 +337,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 3,
+      "rss": 4,
       "video": 2
     }
   },
@@ -447,7 +447,7 @@
     },
     "2026-12-09": {
       "dfw": 2,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -731,6 +731,11 @@
       "reason": "daily cap for community reached",
       "title": "Keller ISD considers smaller bond, greater transparency after voters reject $828M package"
     },
+    "c9b7710609cda0e0": {
+      "at": "2026-12-09T13:50:06.004047+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "1 transported to hospital after shooting involving Texas DPS trooper at McKinney gas station, authorities say"
+    },
     "cce1ac1c12025c81": {
       "at": "2026-12-08T18:51:08.571265+00:00",
       "reason": "daily cap for crime reached",
@@ -843,7 +848,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T08:15:00-06:00",
+  "last_post_at": "2026-12-09T08:40:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4965,6 +4970,19 @@
       "title": "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken",
       "url": "https://www.wfaa.com/article/sports/nhl/stars/wyatt-johnston-has-a-hat-trick-to-lead-the-stars-to-a-4-2-win-over-the-kraken/616-f0a67308-899a-4f2f-9972-5a37a5109461"
     },
+    "ec52678047a00419": {
+      "at": "2026-12-09T08:40:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "460875028",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7224350426158444965",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Texas man gets 20 years for 2025 Fort Worth crash that killed two 19-year-olds",
+      "url": "https://www.fox4news.com/news/texas-man-gets-20-years-2025-fort-worth-crash-killed-two-19-year-olds"
+    },
     "ec89fa8f7a7b73d1": {
       "at": "2026-11-24T08:02:00-06:00",
       "category": "crime",
@@ -7047,6 +7065,11 @@
       "at": "2026-11-21T13:20:14.600227+00:00",
       "reason": "a column (Bob on Business) in the writer's voice, with the developer's rendering credited as the outlet's own photo"
     },
+    "dee97de2c25f9a04": {
+      "at": "2026-12-09T13:50:06.003203+00:00",
+      "reason": "repeat: the Dec 4 post 'Applications for Texas' school voucher program open Dec. 8' already told this window; CBS's opening-day 'opens appli",
+      "title": "Texas school choice program opens applications with new priorities for families seeking funding"
+    },
     "dfdb9bca48bb6d01": {
       "at": "2026-11-27T21:16:35.575795+00:00",
       "reason": "a New Mexico prison escape (CBS Texas), not Texas or Fort Worth news, with a Whataburger restaurant standing in for the escape",
@@ -7272,7 +7295,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 359,
+  "total_posts": 360,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-08T18:51:08.572201+00:00",
@@ -7289,13 +7312,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
+    "10b656c4d825894e": {
+      "at": "2026-12-09T13:50:06.004786+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "4 injured after mini holiday train overturns, North Texas officials say"
+    },
     "1bdd23ad6f6045dc": {
       "at": "2026-12-09T12:50:07.778160+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "MAP: Flu cases are surging, especially in Texas, these other states"
     },
     "1dcafe357fbedc15": {
-      "at": "2026-12-09T00:13:03.070536+00:00",
+      "at": "2026-12-09T13:50:06.004799+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas asks judge to make TikTok have a warning label and have higher age rating"
     },
@@ -7308,6 +7336,11 @@
       "at": "2026-12-08T22:43:08.369243+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas biotech company announces more dire wolf pups, says species is revived"
+    },
+    "2a429316d41c8fac": {
+      "at": "2026-12-09T13:50:06.004795+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Gov.-elect Hinojosa talks disaster preparedness, criticizes ICE's tactics as 'reckless' and 'dangerous' during San Antonio visit"
     },
     "2b19808a4fb66611": {
       "at": "2026-12-09T12:17:17.942472+00:00",
@@ -7343,6 +7376,11 @@
       "at": "2026-12-08T18:51:08.570187+00:00",
       "reason": "retry: photo from another country: Commons' 'Waymo muc 20261030 152229.jpg' (H-stt, CC BY-SA 4.0) is 'Waymo test and surveying car in Munich",
       "title": "Waymo expands service area in Dallas"
+    },
+    "5ac2786e0d532c3f": {
+      "at": "2026-12-09T13:50:06.003178+00:00",
+      "reason": "retry: held for the crime cap: FOX 4's crash sentencing (8:40 am) is the day's second local crime post once a prison term counts as crime (r",
+      "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown"
     },
     "5d51a74b7b65dd6a": {
       "at": "2026-12-09T04:43:05.719090+00:00",
@@ -7393,6 +7431,11 @@
       "at": "2026-12-09T03:20:42.614976+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Gary Patterson Inducted to College Football Hall of Fame Class of 2026"
+    },
+    "b2475ab7019bc1d3": {
+      "at": "2026-12-09T13:50:06.004797+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas approved tax breaks for 75 data centers this year despite growing political and public opposition"
     },
     "bb5d85c3f6fee1fd": {
       "at": "2026-12-08T21:45:32.628361+00:00",
