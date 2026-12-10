@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-174237/01-ut-arlington-may-regain-much-debated-polling-sit/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Arlington_March_2021_034_(Bookstore).jpg",
+    "photo_id": "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp",
+    "subject": "topic:uta"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-174237/01-ut-arlington-may-regain-much-debated-polling-sit/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "UT Arlington may regain much-debated polling site after Democrats take over county government",
+    "caption": "A polling site may return to the university within the next election cycle as new leadership takes over at the county level. “I want to get UTA back on the list,” Arlington City Council member Jason Shelton said during a discussion Tuesday of recently released site data from the November midterms.\n\nShelton, who teaches sociology at the university, said “an overwhelming majority” of his students voted in the midterms.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/10/ut-arlington-may-regain-much-debated-polling-site-after-democrats-take-over-county-government/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "e990b14aca6b8ec7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "UT Arlington may regain much-debated polling site after Democrats take over county government",
+    "summary": "A polling site may return to the university within the next election cycle as new leadership takes over at the county level. A polling site may return to the University of Texas at Arlington within the next election cycle as new leadership takes over at the county level, city leaders said. “I want to get UTA back on the list,” Arlington City Council member Jason Shelton said during a discussion Tuesday of recently released site data from the November midterms. Shelton, who teaches sociology at the university, said “an overwhelming majority” of his students voted in the midterms. “I’m imagining that, had they had the opportunity to vote on campus, that makes things easier,” Shelton said. The university has not been used as a polling site since the November 2024 presidential election. During that cycle, the location ranked 40th of 51 county polling places, according to a staff report…",
+    "url": "https://fortworthreport.org/2026/12/10/ut-arlington-may-regain-much-debated-polling-site-after-democrats-take-over-county-government/",
+    "published": "2026-12-10T22:53:48+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/110524-uta-voting-kera-2048x1365-1-300x200.jpg",
+    "image_credit": "Photo: James Hartley | KERA News / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "#ArlingtonReport",
+        "KERA"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "cap_fill": true,
+      "page_caption": "Voters line up at the University of Texas at Arlington's polling site on November 5, 2024. (James Hartley | KERA News)",
+      "page_credit": "James Hartley | KERA News"
+    },
+    "category": "politics",
+    "relevance": 4,
+    "score": 1.6221
+  }
+}

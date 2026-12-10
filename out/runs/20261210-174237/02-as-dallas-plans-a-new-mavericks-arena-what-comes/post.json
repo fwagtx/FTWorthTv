@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T00:07:37.310538+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-174237/02-as-dallas-plans-a-new-mavericks-arena-what-comes/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-174237/02-as-dallas-plans-a-new-mavericks-arena-what-comes/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts and Letters?",
+    "caption": "Founder Curtis King is optimistic that downtown Dallas’ transformation will include a permanent home for the cultural institution. For four decades, The Black Academy of Arts and Letters called the area near Dallas' Memorial Auditorium home.\n\nThat area is now part of plans for a new Mavericks arena behind Dallas City Hall, with completion targeted for 2032.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/as-dallas-plans-a-new-mavericks-arena-what-comes-next-for-the-black-academy-of-arts-and-letters/4117242/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c2a75ca5f658968b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts and Letters?",
+    "summary": "Founder Curtis King is optimistic that downtown Dallas’ transformation will include a permanent home for the cultural institution. As downtown Dallas prepares for a transformation that could bring a new convention center and Mavericks arena, the founder of one of the city's longtime cultural institutions is looking toward a future where sports and the arts can thrive side by side. For four decades, The Black Academy of Arts and Letters called the area near Dallas' Memorial Auditorium home. That area is now part of plans for a new Mavericks arena behind Dallas City Hall, with completion targeted for 2032. Curtis King, who founded the academy, sees opportunity in the changes taking shape downtown. “I see possibility. I see growth,” King said. The Black Academy of Arts and Letters relocated to the former Women's Museum building at Fair Park in 2025 as part of the convention center…",
+    "url": "https://www.nbcdfw.com/news/local/as-dallas-plans-a-new-mavericks-arena-what-comes-next-for-the-black-academy-of-arts-and-letters/4117242/",
+    "published": "2026-12-10T23:02:37+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-67.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0062
+  }
+}
