@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-074241/01-the-rustic-opening-second-north-texas-location-a/post.jpg",
+    "credit": "Photo: Siyaulhaque via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Early_stage_of_rustic_pupa.jpg",
+    "photo_id": "commons-157647907",
+    "subject": "entity:rustic"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-074241/01-the-rustic-opening-second-north-texas-location-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "The Rustic opening second North Texas location at Grandscape in The Colony",
+    "caption": "The 13,000-square-foot restaurant and live music venue will feature a wood-fired grill, rooftop bar, outdoor concert stage and three days of grand opening fun.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/life/food/the-rustic-the-colony-texas-location-grand-opening/287-423ac3b7-5e34-494f-85b8-377e36ce4a38\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "137873194a2b7eb1",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "The Rustic opening second North Texas location at Grandscape in The Colony",
+    "summary": "The 13,000-square-foot restaurant and live music venue will feature a wood-fired grill, rooftop bar, outdoor concert stage and three days of grand opening fun.",
+    "url": "https://www.wfaa.com/article/life/food/the-rustic-the-colony-texas-location-grand-opening/287-423ac3b7-5e34-494f-85b8-377e36ce4a38",
+    "published": "2026-12-10T13:36:36+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/a828ec7a-e1f9-4478-bb9e-8be3b0feb386/20261210T132331/a828ec7a-e1f9-4478-bb9e-8be3b0feb386_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "food",
+        "life",
+        "texas",
+        "news",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.0144
+  }
+}
