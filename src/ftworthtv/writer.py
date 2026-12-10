@@ -523,6 +523,36 @@ _ABBREVIATIONS = {"rep", "sen", "gov", "lt", "jr", "sr", "mr", "mrs", "ms", "dr"
                   "ste", "fwy", "pkwy", "ln", "dr"}   # Nov 24: "Tanger Outlets Fort Worth, 15853 N Fwy., Ste. 1140" split at "Ste."
 
 
+# Dec 10, render 715: FOX 4's "Two men died after a shooting inside a Dallas sports bar at 1:38 a.m. The suspect has not been
+# caught. DALLAS - ... Dallas police responded to La Onda Sports Bar at 4200 Harry Hines Blvd. at 1:38 a.m. Dallas Fire-Rescue
+# arrived and found one man dead at the scene." never split after "a.m.": the sentence that found the first man went out glued
+# to the dek's repeat, and the caption's "Crews took a second man to the hospital" had no first man. A clock time ends its
+# sentence when a new one starts after it: a capitalized word that is not the time's own day, date, zone or holiday ("7 p.m.
+# Friday", "1 p.m. CT", "10 a.m. Christmas Eve"), after a clause that stands on its own ("Around 1:30 a.m. Fort Worth police
+# responded" and "Tuesday at 2 a.m. Arlington police ..." open on the time and are one sentence)
+_CLOCK_END_RE = re.compile(r"\b\d{1,2}(?::\d{2})?\s*[ap]\.m$", re.I)
+_CLOCK_CONTINUES = frozenset("""monday tuesday wednesday thursday friday saturday sunday mon tue tues wed thu thur thurs fri sat
+    sun january february march april may june july august september october november december jan feb mar apr jun jul aug sep
+    sept oct nov dec ct cst cdt et est edt pt pst pdt mt mst mdt utc gmt central eastern pacific mountain local standard
+    daylight thanksgiving christmas new easter halloween memorial labor independence veterans juneteenth election black cyber
+    mother's father's valentine's""".split())
+_CLOCK_OPENERS = frozenset("""at around about approximately shortly just early late on by before after until till since between
+    from starting beginning near nearly roughly overnight sometime then monday tuesday wednesday thursday friday saturday sunday
+    today tonight yesterday""".split())
+
+
+def _clock_ends_sentence(before: str, after: str) -> bool:
+    """'... at 1:38 a.m.' + ' The suspect has not been caught.' is two sentences; '... at 7 p.m.' + ' Friday at Dickies Arena.'
+    and 'Around 1:30 a.m.' + ' Fort Worth police responded ...' are one."""
+    if not _CLOCK_END_RE.search(before):
+        return False
+    nxt = re.match(r"\s+[\"“(]?([A-Z][\w'’]*)", after)
+    if not nxt or nxt.group(1).lower() in _CLOCK_CONTINUES:
+        return False
+    words = before.split()
+    return len(words) >= 4 and words[0].lower().strip("\"“(,") not in _CLOCK_OPENERS
+
+
 def _split_sentences(text: str) -> list[str]:
     """Sentence split that survives 'Rep. Eddie Morales Jr.', 'Lt. Gov.-elect', 'U.S.' and quotes after the period."""
     out, start = [], 0
@@ -537,7 +567,8 @@ def _split_sentences(text: str) -> list[str]:
         # will start off chilly ..." read "s." as an initial, and the forecast's teaser about Tuesday opened the caption
         numeric = bool(word) and any(c.isdigit() for c in word[0]) and "." not in word[0].strip(".")
         if not numeric and ((len(tok) == 1 and tok.isalpha()) or tok in _ABBREVIATIONS or "." in tok):   # "I.M." Pei, "U.S.", "a.m."
-            continue
+            if not _clock_ends_sentence(before, text[m.end():]):
+                continue
         out.append(text[start:m.end()].strip())
         start = m.end()
     tail = text[start:].strip()

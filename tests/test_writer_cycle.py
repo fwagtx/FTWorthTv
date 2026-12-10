@@ -6964,3 +6964,44 @@ def test_render_713_rules():
     # "The" is still dropped before a name that is no place, and a column's name before the colon is still no subject
     assert "The Dish" not in entities("The Dish: Acquolina brings Italian to Fort Worth")
     assert "Dish" not in entities("The Dish: Acquolina brings Italian to Fort Worth")
+
+
+def test_render_715_rules(settings, now):
+    """Dec 10, render 715: FOX 4's "Two men killed in shooting at Dallas sports bar" never split after "a.m.": "... at 1:38 a.m.
+    Dallas Fire-Rescue arrived and found one man dead at the scene." went out glued to the dek's repeat, and the caption read
+    "... The suspect has not been caught. Crews took a second man to the hospital, ..." with no first man. A clock time ends
+    its sentence when a new one starts after it."""
+    from ftworthtv.writer import _split_sentences, write_copy
+    summary = ("Two men died after a shooting inside a Dallas sports bar at 1:38 a.m. The suspect has not been caught. DALLAS - Two "
+               "men died after a shooting inside a Dallas sports bar at 1:38 a.m. Dallas police responded to La Onda Sports Bar at "
+               "4200 Harry Hines Blvd. at 1:38 a.m. Dallas Fire-Rescue arrived and found one man dead at the scene. Crews took a "
+               "second man to the hospital, where he died shortly after arriving. Police say an argument happened inside the bar "
+               "before a man pulled a gun and started shooting. The suspect left before officers got there. Police have not "
+               "released the names of the two victims or a description of the shooter. Officers have not shared what caused the "
+               "argument inside the bar, and they have not arrested a suspect. The Source: The information in this article comes "
+               "from the Dallas Police Department.")
+    parts = _split_sentences(summary)
+    assert parts[:2] == ["Two men died after a shooting inside a Dallas sports bar at 1:38 a.m.", "The suspect has not been caught."]
+    assert "Dallas Fire-Rescue arrived and found one man dead at the scene." in parts, parts
+    story = Story(id="4f67c5413da71dff", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Two men killed in shooting at Dallas sports bar", summary=summary,
+                  url="https://www.fox4news.com/news/two-men-killed-shooting-dallas-sports-bar",
+                  published=now - timedelta(hours=1), extra={"scope": "dfw"})
+    caption = write_copy(story, settings, now)[0].caption
+    assert caption.startswith("Two men died after a shooting inside a Dallas sports bar at 1:38 a.m. The suspect has not been "
+                              "caught."), caption
+    assert "Dallas Fire-Rescue arrived and found one man dead at the scene." in caption, caption
+    if "a second man" in caption:                     # never a second man before the first
+        assert caption.index("one man dead at the scene") < caption.index("a second man"), caption
+    # a new sentence after the time splits; the time's own day, date, zone or holiday continues it, and so does a sentence
+    # that opens on the time
+    assert _split_sentences("Doors open at 6 p.m. Tickets are $20 at the door.") == \
+        ["Doors open at 6 p.m.", "Tickets are $20 at the door."]
+    assert _split_sentences("Police were called to the home at 2 a.m. Officers found a man shot.") == \
+        ["Police were called to the home at 2 a.m.", "Officers found a man shot."]
+    for one in ("The game starts at 7 p.m. Friday at Dickies Arena.", "Kickoff is set for 1 p.m. CT on Saturday.",
+                "The parade steps off at 10 a.m. Christmas Eve downtown.", "Around 1:30 a.m. Fort Worth police responded to a call.",
+                "Tuesday at 2 a.m. Arlington police found the car.", "The closure runs until 5 a.m. Dec. 12 on I-30.",
+                "Doors open at 6 p.m. Central and the show starts at 8.", "Shoppers lined up at 5 a.m. Black Friday morning.",
+                "Just before 1:30 a.m. Sunday, Fort Worth police were called to the block."):
+        assert _split_sentences(one) == [one], one
