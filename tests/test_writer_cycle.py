@@ -7308,3 +7308,51 @@ def test_render_722_a_reaction_shares_the_news_not_the_county(settings):
     assert not report.drafts
     assert any(s.id == "b" and r.startswith("same news already posted: Arlington man receives 150 days") for s, r in report.skipped), \
         report.skipped
+
+
+def test_render_723_a_release_dated_by_the_calendar_is_the_incident_we_posted(settings):
+    """Dec 10, render 723: the Fort Worth Police Department's "Homicide Investigation on 3900 Block of E. Belknap St." (lead: "On
+    December 9, 2026, at approximately 2:10 a.m. ...") was drafted the day after FOX 4's "1 dead, 2 injured after stabbing inside
+    Fort Worth bar restroom" (40's & Shorty's, 3918 E. Belknap St., 2:08 a.m.) went out: the release named no weekday, so its
+    incident had no date and the check for releases about incidents we posted never ran."""
+    from ftworthtv.filters import calendar_day
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    central = timezone(timedelta(hours=-6))
+    published = datetime(2026, 12, 9, 12, 0, tzinfo=central)
+    lead = ("FORT WORTH, TX - On December 9, 2026, at approximately 2:10 a.m., Central Division officers were dispatched to 3900 "
+            "block of E. Belknap St. in reference to a reported stabbing.")
+    assert calendar_day(lead, published).isoformat() == "2026-12-09"
+    assert calendar_day("On Dec. 8 at about 11 p.m. officers responded", published).isoformat() == "2026-12-08"
+    assert calendar_day("On Nov. 28th officers responded", published).isoformat() == "2026-11-28"
+    assert calendar_day("A vigil is planned for Dec. 19 at the park", published) is None          # ahead of the release
+    assert calendar_day("On Sept. 30, 2026, the city", published) is None                         # long before it
+    assert calendar_day("In March 2025, the man was arrested", published) is None
+    assert calendar_day("On December 31, officers responded", published) is None                  # last year's, long past
+    assert calendar_day("On December 31, officers responded",
+                        datetime(2027, 1, 2, 9, 0, tzinfo=central)).isoformat() == "2026-12-31"
+
+    now = datetime(2026, 12, 10, 17, 12, tzinfo=timezone.utc)                    # Thursday, 11:12 am Central
+    title = "Homicide Investigation on 3900 Block of E. Belknap St."
+    posted = "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["fox4"] = {"at": "2026-12-09T06:27:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                    "source": "FOX 4 Dallas-Fort Worth", "title": posted,
+                                    "url": "https://www.fox4news.com/news/1-dead-2-injured-after-stabbing-inside-fort-worth-bar-restroom"}
+    state.save()
+    settings.max_posts = 1
+
+    def release(story_id: str, text: str, when: datetime = published) -> Story:
+        return Story(id=story_id, source="Fort Worth Police Department", source_kind="rss", title=title, summary=text,
+                     official=True, always_relevant=True, category_hint="crime", published=when, extra={"scope": "local"},
+                     url=f"https://police.fortworthtexas.gov/news-articles/2026/Homicide_3900_block_E_Belknap_St_{story_id}")
+    report = run(settings, now=now, stories=[release("fwpd", lead)], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "fwpd" and r.startswith("same news already posted: 1 dead, 2 injured after stabbing")
+               for s, r in report.skipped), report.skipped
+    # a stabbing the release dates after the day our post went out is another one
+    later = lead.replace("On December 9, 2026, at approximately 2:10 a.m.", "On December 10, 2026, at approximately 1:30 a.m.")
+    assert calendar_day(later, now - timedelta(hours=2)).isoformat() == "2026-12-10"
+    report = run(settings, now=now, stories=[release("fwpd2", later, now - timedelta(hours=2))], publisher_name="dryrun")
+    assert not any(s.id == "fwpd2" and r.startswith("same news already posted") for s, r in report.skipped), report.skipped

@@ -470,8 +470,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # Dec 7, render 618: the City of Arlington's "Homicide Investigation - Report #2026-03400289" was drafted the morning
             # after NBC 5's "Man found shot, killed near Stovall Park in Arlington" went out: an official release about an
             # incident we posted, dated in its lead on or before our post's day, with nothing newer, is the news we posted
-            from .filters import incident_date as _rel_day, same_released_incident
-            rel_day = _rel_day(story.summary or "", (story.published or now).astimezone(settings.tz))
+            from .filters import calendar_day, incident_date as _rel_day, same_released_incident
+            rel_local = (story.published or now).astimezone(settings.tz)
+            # Dec 10, render 723: a police release dates its incident by the calendar ("On December 9, 2026, at approximately
+            # 2:10 a.m.") as often as by the weekday
+            rel_day = _rel_day(story.summary or "", rel_local) or calendar_day(story.summary or "", rel_local)
             twin = None
             for info in ((state.data.get("posted", {}) or {}).values() if rel_day else ()):
                 if not isinstance(info, dict):

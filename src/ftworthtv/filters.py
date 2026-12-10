@@ -4856,6 +4856,36 @@ def incident_date(text: str, published_local):
     return d
 
 
+# Dec 10, render 723: the Fort Worth Police Department's "Homicide Investigation on 3900 Block of E. Belknap St." (lead: "On
+# December 9, 2026, at approximately 2:10 a.m., Central Division officers were dispatched to 3900 block of E. Belknap St. in
+# reference to a reported stabbing") was drafted the day after FOX 4's "1 dead, 2 injured after stabbing inside Fort Worth bar
+# restroom" (the 2:08 a.m. stabbing at 40's & Shorty's, 3918 E. Belknap St.) went out: the release named no weekday, so its
+# incident had no date and the check for releases about incidents we posted never ran. A release's calendar date dates it too
+_CALENDAR_DAY_RE = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|"
+                              r"ober|ember)?\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4})\b)?", re.I)
+
+
+def calendar_day(text: str, published_local, days: int = 14):
+    """The first calendar date a lead gives ("On December 9, 2026, at approximately 2:10 a.m.") that falls on or before its
+    publication and no more than `days` before it: a date ahead ("the vigil on Dec. 19") or long past dates no incident.
+    A date without its year takes publication's year, or the year before when that puts it ahead of publication."""
+    from datetime import date, timedelta
+    if published_local is None:
+        return None
+    months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    pub = published_local.date()
+    for m in _CALENDAR_DAY_RE.finditer((text or "")[:600]):
+        month, day = months.index(m.group(1).lower()) + 1, int(m.group(2))
+        year = int(m.group(3)) if m.group(3) else pub.year - (1 if (month, day) > (pub.month, pub.day) else 0)
+        try:
+            when = date(year, month, day)
+        except ValueError:
+            continue
+        if pub - timedelta(days=days) <= when <= pub:
+            return when
+    return None
+
+
 def lead_day(text: str, published_local):
     """The date of the first weekday a lead names that dates something done ("said on Wednesday morning"), counted back from
     publication; a weekday the lead looks ahead to ("will coach Sunday") dates nothing. None when it names none."""
