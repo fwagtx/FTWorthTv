@@ -21,7 +21,8 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 20
+    "2026-12-09": 20,
+    "2026-12-10": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -232,6 +233,10 @@
       "sports": 1,
       "traffic": 1,
       "weather": 1
+    },
+    "2026-12-10": {
+      "politics": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -346,6 +351,10 @@
       "rss": 16,
       "video": 2,
       "wanted": 2
+    },
+    "2026-12-10": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -456,6 +465,10 @@
       "dfw": 3,
       "local": 14,
       "texas": 3
+    },
+    "2026-12-10": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -618,11 +631,6 @@
       "at": "2026-12-09T02:13:28.333423+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas Christian University ends women and gender studies major. Faculty question process"
-    },
-    "5a1cacf59cc25729": {
-      "at": "2026-12-08T04:48:29.674239+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Seahawks dominate Cowboys 36-10"
     },
     "5a9b9a8299916225": {
       "at": "2026-12-10T02:17:36.696622+00:00",
@@ -839,11 +847,6 @@
       "reason": "daily cap for crime reached",
       "title": "Two North Texas men arrested in undercover Little Elm online child solicitation stings"
     },
-    "ef03a70d0bce5ef7": {
-      "at": "2026-12-08T04:48:29.674381+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Plano woman warns of QR code parking fee scam in Downtown Fort Worth"
-    },
     "f14b1185702b7fb5": {
       "at": "2026-12-08T23:12:54.535708+00:00",
       "reason": "daily cap for community reached",
@@ -853,11 +856,6 @@
       "at": "2026-12-08T19:20:30.115457+00:00",
       "reason": "daily cap for crime reached",
       "title": "Lawyers demand release of 8-year-old girl held 400 miles from North Texas family after ICE arrest"
-    },
-    "f52751f2bf7e07b1": {
-      "at": "2026-12-08T04:48:29.674386+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
     },
     "f7c715026326d00b": {
       "at": "2026-12-10T03:13:03.501691+00:00",
@@ -881,7 +879,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T21:20:00-06:00",
+  "last_post_at": "2026-12-10T06:52:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2482,6 +2480,19 @@
       "title": "HILLWOOD EXPANDS ALLIANCETEXAS INDUSTRIAL PIPELINE WITH TWO NEW SPECULATIVE BUILDINGS",
       "url": "https://fortworthbusiness.com/construction/hillwood-expands-alliancetexas-industrial-pipeline-with-two-new-speculative-buildings/"
     },
+    "60c11e89a01bf42b": {
+      "at": "2026-12-10T06:27:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "462311366",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-475151422172216930",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech",
+      "url": "https://www.youtube.com/watch?v=NyoQZMLOigY"
+    },
     "60d8f2a67fd2d531": {
       "at": "2026-12-03T11:46:00-06:00",
       "category": "sports",
@@ -2762,6 +2773,19 @@
       "source": "NBC 5 DFW",
       "title": "NFL Thanksgiving schedule: Chiefs-Bills, Eagles-Cowboys, Bears-Lions on the menu",
       "url": "https://www.nbcdfw.com/news/sports/nfl/nfl-thanksgiving-schedule-2026-chiefs-bills-eagles-cowboys-bears-lions/4023914/"
+    },
+    "719ed98b54c33733": {
+      "at": "2026-12-10T06:52:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462311396",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4193467258112655413",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Jake Oettinger has NHL-best 6th shutout in Stars' win over Maple Leafs",
+      "url": "https://www.nbcdfw.com/news/sports/stars-central/jake-oettinger-has-nhl-best-6th-shutout-in-stars-win-over-maple-leafs/4116828/"
     },
     "727a28e05fabf606": {
       "at": "2026-11-19T19:15:00+00:00",
@@ -7221,6 +7245,11 @@
       "reason": "the officer's arrest already went out Nov 29 at 12:24 pm (now a same_charged_person rule); photo: the downtown skyline for a crime story (no",
       "title": "Fort Worth narcotics officer facing drug charges in Parker County, department reports"
     },
+    "ce4b9d79667af2b7": {
+      "at": "2026-12-10T12:16:25.893925+00:00",
+      "reason": "photo does not fit: a Mercury Colony Park station wagon (Commons), found by searching the bare word 'Colony' from The Colony, Texas; it show",
+      "title": "White Castle in The Colony, Texas, breaks all-time sales record, even with a 60-Slider limit"
+    },
     "ceb2b33902ce1afb": {
       "at": "2026-12-05T13:18:40.878501+00:00",
       "reason": "photo does not fit: a man freed from jail is something that happened, and empty jail cells at a former San Diego police headquarters stand i",
@@ -7560,7 +7589,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 374,
+  "total_posts": 376,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7646,6 +7675,11 @@
       "at": "2026-12-09T17:51:17.640348+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa visits alma mater, accepts key to the city in Brownsville"
+    },
+    "39fe8e4aa20af35e": {
+      "at": "2026-12-10T12:16:25.895611+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas opens Education Freedom Accounts applications"
     },
     "3e25ce0ec61b26a4": {
       "at": "2026-12-10T01:45:28.575985+00:00",

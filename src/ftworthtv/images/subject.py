@@ -43,7 +43,7 @@ ATTRIBUTION = ("says", "said", "tells", "told", "warns", "warned", "announces", 
 PLACES = ("fort worth", "tarrant county", "tarrant", "texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "arlington",
           "keller", "southlake", "mansfield", "grand prairie", "burleson", "haslet", "north richland hills", "hurst", "euless",
           "bedford", "grapevine", "weatherford", "benbrook", "white settlement", "saginaw", "crowley", "azle", "colleyville",
-          "watauga", "forest hill", "river oaks", "lake worth", "aledo", "roanoke", "trophy club", "westlake", "denton county",
+          "watauga", "forest hill", "river oaks", "lake worth", "aledo", "roanoke", "trophy club", "westlake", "the colony", "denton county",
           "parker county", "johnson county", "dallas county", "u.s.", "america", "united states",
           "south central texas", "central texas", "north central texas", "hill country", "coastal bend", "rio grande valley", "east texas",
           "west texas", "south texas", "southeast texas", "panhandle", "texas panhandle", "gulf coast", "big bend", "permian basin",
@@ -88,6 +88,10 @@ ACRONYM_STOP = {"og", "ipo", "ceo", "cfo", "gop", "tv", "us", "usa", "am", "pm",
                 "nhl", "mls", "ncaa", "pd", "id", "dna", "gta", "ps5", "hq", "atm", "gps", "tx", "i-30", "i-20", "i-35w", "i-820"}
 
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9.&'’-]*")
+# Dec 10, render 713: "... even with a 60-Slider limit" kept "Slider" as a name to search (after "Colony"), and a bare
+# "Slider" finds red-eared slider turtles and camera rails. A word glued to a number ("60-Slider", "3-Pointer", "5-Star")
+# counts things; it never names a subject
+_COUNT_NOUN_RE = re.compile(r"(\b\d+[-–])([A-Z][a-z]+)\b")
 
 
 @dataclass
@@ -411,6 +415,7 @@ def entities(title: str, body: str = "") -> list[str]:
     quoted = [(a or b).strip() for a, b in _QUOTED_RE.findall(title or "") if len((a or b).strip().split()) >= 2]
     if quoted:                       # "'Hunger Games: Sunrise on the Reaping' Slays $120M": the work's title is one subject,
         title = _QUOTED_RE.sub(" | ", title or "")     # never its words (Nov 22: "Sunrise" found a sunrise over a mosque)
+    title = _COUNT_NOUN_RE.sub(lambda m: m.group(1) + m.group(2).lower(), title or "")   # "60-Slider limit" names nothing
     # Dec 6, render 588: the Fort Worth Report's "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends
     # don't know" searched "Even" and found Even Sapir, a village outside Jerusalem. A question or exclamation ends a sentence:
     # the word after it is capitalised for the new sentence, and a name never runs on across it ("Skubal to Mets? MLB ...").
@@ -473,7 +478,10 @@ def entities(title: str, body: str = "") -> list[str]:
         if owner:
             words[0] = run[0].strip(".,:;!?\"“”()")
         elif (words and words[0].lower() in STOP and len(words) > 1 and not " ".join(words).lower().startswith(NUMBER_NAMES)
-                and (seg_start or words[0].lower() not in NAME_LEADERS)):
+                and (seg_start or words[0].lower() not in NAME_LEADERS) and " ".join(words).lower() not in PLACES):
+            # Dec 10, render 713: KVUE's "White Castle in The Colony, Texas, breaks all-time sales record" dropped the "The" of
+            # The Colony, searched the bare "Colony" and drew a Mercury Colony Park station wagon. A place whose name starts
+            # with "The" (The Colony, The Woodlands) keeps it, and stays a place: never a word to search on its own
             words = words[1:]                              # "Big crash on I-35W" -> no "Big"; "at Big Bear's Smokehouse" keeps it
             dropped_first = True
         words = [w for w in words if not _ORDINAL_RE.match(w)]    # "Macy's 100th Thanksgiving Day Parade" -> the parade, not "Macy"

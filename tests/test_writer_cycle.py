@@ -6935,3 +6935,32 @@ def test_render_708_rules(settings, now):
     assert "Hamad's original charge of racing on a highway causing death was dropped." in copy.caption
     assert "seven years of probation" not in copy.caption                 # the repeat
     assert "beginning today" not in copy.caption                          # "150 days in jail" a second time
+
+
+def test_render_713_rules():
+    """Dec 10, render 713: KVUE's "White Castle in The Colony, Texas, breaks all-time sales record, even with a 60-Slider limit"
+    dropped the "The" of The Colony, searched the bare "Colony" and drew a Mercury Colony Park station wagon. A place whose
+    name starts with "The" keeps it and stays a place, and a word glued to a number ("60-Slider") is a count, not a name."""
+    from ftworthtv.images.subject import entities, plan_subject, provider_queries
+
+    title = "White Castle in The Colony, Texas, breaks all-time sales record, even with a 60-Slider limit"
+    body = ("'Everything really is bigger in Texas,' White Castle's first Texas location feeds the craving with a massive "
+            "amount of sliders.")
+    names = entities(title, body)
+    assert "The Colony" in names and "Colony" not in names
+    assert "Slider" not in names
+    plan = plan_subject(title, body, "other")
+    assert plan.search_names == ["White Castle"]
+    labels = {label for _, label in provider_queries(plan, title, "other", people_allowed=True)}
+    assert labels == {"entity:white castle"}                            # never "entity:colony" or "entity:slider"
+
+    # The Woodlands was already a place, but only with its "The": the bare "Woodlands" was a word to search
+    assert plan_subject("Shooting at mall in The Woodlands leaves 2 hurt", "", "breaking").search_names == []
+    assert plan_subject("Nebraska Furniture Mart in The Colony to host job fair", "", "business").search_names == \
+        ["Nebraska Furniture Mart"]
+    # a count glued to a number names nothing; a score or a record is untouched
+    assert "Star" not in entities("Fort Worth hotel earns 5-Star rating")
+    assert entities("Mavericks beat Clippers 120-110") == ["Mavericks", "Clippers"]
+    # "The" is still dropped before a name that is no place, and a column's name before the colon is still no subject
+    assert "The Dish" not in entities("The Dish: Acquolina brings Italian to Fort Worth")
+    assert "Dish" not in entities("The Dish: Acquolina brings Italian to Fort Worth")
