@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T15:37:51.299244+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-091251/02-aqua-avengers-bring-water-conservation-message-t/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Aqua-Avengers-Bring-Water-Conservation-Message-to-Arlington-Schools",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-091251/02-aqua-avengers-bring-water-conservation-message-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Aqua Avengers Bring Water Conservation Message to Arlington Schools",
+    "caption": "A water conservation-themed performance called “The Aqua League of Tarrant County” reached 2,742 students at nine elementary schools in Arlington this fall. The educational initiative is a collaboration between The National Theatre for Children (NTC) and Tarrant Regional Water District.\n\nThe shows are provided free of charge to schools in the Arlington Water Utilities service area as part of a partnership between the City and Tarrant Regional Water District.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Aqua-Avengers-Bring-Water-Conservation-Message-to-Arlington-Schools\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "ae4f7d22f459ccdd",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Aqua Avengers Bring Water Conservation Message to Arlington Schools",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. A water conservation-themed performance called “The Aqua League of Tarrant County” reached 2,742 students at nine elementary schools in Arlington this fall. The educational initiative is a collaboration between The National Theatre for Children (NTC) and Tarrant Regional Water District. The shows are provided free of charge to schools in the Arlington Water Utilities service area as part of a partnership between the City and Tarrant Regional Water District. In this interactive live-theater show, students discovered where our water comes from and how we can conserve and protect it every day - all while watching the \"Aqua Avenger\" take on the water-wasting villain, \"Queen Dripella!\" Students cheered loudly for our water-saving hero during the shows, and teachers gave the programs great reviews too: “The program…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Aqua-Avengers-Bring-Water-Conservation-Message-to-Arlington-Schools",
+    "published": "2026-12-10T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/photo-for-natl-theatre-story-2026.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/photo-for-natl-theatre-story-2026.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 3,
+    "score": 0.891
+  }
+}
