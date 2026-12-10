@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 16
+    "2026-12-09": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -226,6 +226,7 @@
       "business": 2,
       "community": 3,
       "crime": 4,
+      "culture": 1,
       "other": 1,
       "politics": 3,
       "sports": 1,
@@ -341,7 +342,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 13,
+      "rss": 14,
       "video": 2,
       "wanted": 1
     }
@@ -452,7 +453,7 @@
     },
     "2026-12-09": {
       "dfw": 3,
-      "local": 11,
+      "local": 12,
       "texas": 2
     }
   },
@@ -561,6 +562,11 @@
       "at": "2026-12-08T19:20:30.115468+00:00",
       "reason": "daily cap for community reached",
       "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
+    },
+    "37d52cbeb1f1194c": {
+      "at": "2026-12-10T00:14:51.829295+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Cardi B Reveals Daughter Kulture’s Christmas List, Tells Her to Call Offset After Asking for a New Birkin: ‘Your Daddy Got Money Too’"
     },
     "37fde67cee8e5af3": {
       "at": "2026-12-09T19:14:16.923687+00:00",
@@ -672,6 +678,11 @@
       "reason": "daily cap for sports reached",
       "title": "NFL draft prep ahead of the CFP: Nine experts on 30 questions, just under five months out from Round 1"
     },
+    "8d8693f395ea58c0": {
+      "at": "2026-12-10T00:14:51.829273+00:00",
+      "reason": "daily cap for community reached",
+      "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
+    },
     "945c2d5a1b1543a6": {
       "at": "2026-12-09T15:48:46.421011+00:00",
       "reason": "daily cap for crime reached",
@@ -741,6 +752,16 @@
       "at": "2026-12-08T23:12:54.535683+00:00",
       "reason": "daily cap for community reached",
       "title": "Keller ISD considers smaller bond, greater transparency after voters reject $828M package"
+    },
+    "c6088b6658d80470": {
+      "at": "2026-12-10T00:14:51.829275+00:00",
+      "reason": "daily cap for community reached",
+      "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents"
+    },
+    "c70049108efab38a": {
+      "at": "2026-12-10T00:14:51.829276+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Sources: Dallas teen in custody, police investigating possible death of her mother"
     },
     "c9b7710609cda0e0": {
       "at": "2026-12-09T13:50:06.004047+00:00",
@@ -869,7 +890,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T16:56:00-06:00",
+  "last_post_at": "2026-12-09T18:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2660,6 +2681,19 @@
       "source": "The Texas Tribune",
       "title": "Paxton drops suit against Dallas pediatrician over transgender care as he prepares to leave office",
       "url": "https://feeds.texastribune.org/link/16799/17536922/texas-ken-paxton-lawsuit-dropped-brett-cooper-transgender-care-sb-14"
+    },
+    "6b581b08eab4d88f": {
+      "at": "2026-12-09T18:26:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461687919",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2759062756289592957",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Performers worry Fort Worth’s arts incubator won’t be able to properly support theater",
+      "url": "https://fortworthreport.org/2026/12/09/performers-worry-fort-worths-arts-incubator-wont-be-able-to-properly-support-theater/"
     },
     "6be9ea06e492d40e": {
       "at": "2026-11-29T13:44:00-06:00",
@@ -7486,7 +7520,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 370,
+  "total_posts": 371,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7499,7 +7533,7 @@
       "title": "Fort Worth council delays vote on Camp Bowie Boulevard form-based code changes"
     },
     "08877ee620af3f9c": {
-      "at": "2026-12-09T21:47:08.479686+00:00",
+      "at": "2026-12-10T00:14:51.830383+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
     },
@@ -7579,7 +7613,7 @@
       "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
     },
     "3ffb6ab4da5f389f": {
-      "at": "2026-12-09T21:47:08.479679+00:00",
+      "at": "2026-12-10T00:14:51.830373+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "From Burleson, meet a blind, nonverbal poet and the singer who lent him her voice"
     },
@@ -7624,12 +7658,12 @@
       "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
     },
     "6ec54589b1daf563": {
-      "at": "2026-12-09T21:47:08.479681+00:00",
+      "at": "2026-12-10T00:14:51.830379+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "American National Bank of Texas names Zoss chief risk officer"
     },
     "721e20c191340056": {
-      "at": "2026-12-09T21:47:08.479683+00:00",
+      "at": "2026-12-10T00:14:51.830381+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Health adds beds to new McKinney hospital, bumps back opening"
     },
@@ -7679,7 +7713,7 @@
       "title": "Reel Worth: ‘Hook’ Returns"
     },
     "ad8f1f8e417cf94b": {
-      "at": "2026-12-09T21:47:08.479657+00:00",
+      "at": "2026-12-10T00:14:51.830366+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Mr Gatti’s Pizza names new CEO, COO as longtime CEO Phillips retires"
     },
@@ -7699,7 +7733,7 @@
       "title": "Texas approved tax breaks for 75 data centers this year despite growing political and public opposition"
     },
     "c1ba82e58a280d67": {
-      "at": "2026-12-09T21:47:08.479675+00:00",
+      "at": "2026-12-10T00:14:51.830377+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Popular Irving-based Dominican restaurant to close its doors"
     },
