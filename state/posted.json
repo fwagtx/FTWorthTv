@@ -533,11 +533,6 @@
       "reason": "daily cap for culture reached",
       "title": "Avengers: Doomsday Director Kills Cillian Murphy Theories by Confirming Robert Downey Jr. Is the 'Only Victor Von Doom in the Film'"
     },
-    "25e49f53e01c2739": {
-      "at": "2026-12-08T00:50:29.113853+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Dallas Stars bring holiday cheer to North Texas children facing serious illnesses"
-    },
     "26f123300012465f": {
       "at": "2026-12-08T04:13:05.246300+00:00",
       "reason": "daily cap for crime reached",
@@ -668,6 +663,11 @@
       "reason": "daily cap for community reached",
       "title": "Arlington students deliver Christmas cheer to Ronald McDonald House"
     },
+    "8a07c104f2fe0e2d": {
+      "at": "2026-12-10T01:14:04.859444+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police searching for person of interest in homicide"
+    },
     "8d8693f395ea58c0": {
       "at": "2026-12-10T00:14:51.829273+00:00",
       "reason": "daily cap for community reached",
@@ -722,11 +722,6 @@
       "at": "2026-12-08T02:52:42.668663+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man indicted on federal machine gun charge over modified handgun"
-    },
-    "b72df0f0be2c28ec": {
-      "at": "2026-12-08T00:50:29.113856+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "2026 Heisman Trophy finalists: Jeremiah Smith, Darian Mensah among 4 players headed to New York"
     },
     "b83e3601355659b5": {
       "at": "2026-12-08T03:47:44.951943+00:00",
@@ -848,11 +843,6 @@
       "reason": "daily cap for crime reached",
       "title": "Plano woman warns of QR code parking fee scam in Downtown Fort Worth"
     },
-    "f0dc3ec2d36c6490": {
-      "at": "2026-12-08T00:50:29.113841+00:00",
-      "reason": "daily cap for community reached",
-      "title": "‘Fix it together’: Jewish community encapsulates spirit of Hanukkah lights in Southlake"
-    },
     "f14b1185702b7fb5": {
       "at": "2026-12-08T23:12:54.535708+00:00",
       "reason": "daily cap for community reached",
@@ -882,6 +872,11 @@
       "at": "2026-12-09T19:45:14.592496+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth residents can help shape future of new downtown library"
+    },
+    "fcc26f84d0eed2e8": {
+      "at": "2026-12-10T01:14:04.859451+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police seek assistance locating suspect wanted in possible homicide"
     }
   },
   "flags": {},
@@ -6945,6 +6940,11 @@
       "reason": "a city's call to register for kids' winter camps: a notice that reads like an ad, not news",
       "title": "A Season of Fun! Register Now for Arlington Parks' Winter Camps"
     },
+    "afe075dc28203eb7": {
+      "at": "2026-12-10T01:14:04.858070+00:00",
+      "reason": "CBS News Texas's morning forecast came back from its retry still opening 'By this afternoon, highs will warm into the mid-60s' for a 7:26 pm",
+      "title": "North Texas to warm slightly over the next few days as wind picks up"
+    },
     "afedf4c5ad5c0bcb": {
       "at": "2026-12-05T02:49:27.529589+00:00",
       "reason": "the photo is the Pearl Harbor Survivors Association's embroidered patch, not the sailor or his homecoming, and he was killed in the attack, ",
@@ -7555,6 +7555,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
+    "165d0d7ca8815719": {
+      "at": "2026-12-10T01:14:04.860808+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "UT Lab develops performance-enhancing athletic sock"
+    },
     "1ac1488cfb55d69c": {
       "at": "2026-12-09T23:14:23.612899+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7716,7 +7721,7 @@
       "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
     "acb9fd526ca6234a": {
-      "at": "2026-12-09T22:54:36.777699+00:00",
+      "at": "2026-12-10T01:14:04.860793+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Reel Worth: ‘Hook’ Returns"
     },
