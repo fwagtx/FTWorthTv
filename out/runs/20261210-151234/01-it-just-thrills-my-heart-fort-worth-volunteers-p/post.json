@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-151234/01-it-just-thrills-my-heart-fort-worth-volunteers-p/post.jpg",
+    "credit": "Photo: Jacob Sanchez | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/10/it-just-thrills-my-heart-fort-worth-volunteers-pack-winter-break-meals-for-600-kids/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-151234/01-it-just-thrills-my-heart-fort-worth-volunteers-p/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "‘It just thrills my heart’: Fort Worth volunteers pack winter break meals for 600 kids",
+    "caption": "Communities In Schools of Greater Tarrant County will distribute the food bags to 12 area school districts. Fort Worth resident Bessie Reece helped make sure 600 kids won’t go hungry over their upcoming winter break.\n\nThe nonprofit donates the bags to 12 area school districts for students who rely on free and reduced breakfast and lunch. Reece was stationed at a table where volunteers picked up two bags of spaghetti and a can of tuna.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/10/it-just-thrills-my-heart-fort-worth-volunteers-pack-winter-break-meals-for-600-kids/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b59c6c4910f6cbe7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "‘It just thrills my heart’: Fort Worth volunteers pack winter break meals for 600 kids",
+    "summary": "Communities In Schools of Greater Tarrant County will distribute the food bags to 12 area school districts. Fort Worth resident Bessie Reece helped make sure 600 kids won’t go hungry over their upcoming winter break. She was part of about 100 volunteers packing food bags Wednesday at Communities In Schools of Greater Tarrant County. The nonprofit donates the bags to 12 area school districts for students who rely on free and reduced breakfast and lunch. Reece was stationed at a table where volunteers picked up two bags of spaghetti and a can of tuna. “It just thrills my heart to know that these children and their families are going to have food,” Reece said as she grabbed two bags of pasta. A procession of people filled each purple Tarleton State Fort Worth bag. They started with a box of Honey Nut Cheerios and moved down the assembly line picking up items. Two cans of green beans. One…",
+    "url": "https://fortworthreport.org/2026/12/10/it-just-thrills-my-heart-fort-worth-volunteers-pack-winter-break-meals-for-600-kids/",
+    "published": "2026-12-10T21:11:18+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/20261209_FoodPackaging3_Sanchez-300x225.jpeg",
+    "image_credit": "Photo: Jacob Sanchez | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "cap_fill": true,
+      "page_caption": "Volunteer Bessie Reece stacks spaghetti during Communities In Schools of Greater Tarrant County’s annual food packaging event on Dec. 9, 2026, in Westworth Village. (Jacob Sanchez | Fort Worth Report)",
+      "page_credit": "Jacob Sanchez | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 1.5332
+  }
+}
