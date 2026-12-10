@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 5
+    "2026-12-10": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -235,7 +235,8 @@
       "weather": 1
     },
     "2026-12-10": {
-      "community": 1,
+      "community": 2,
+      "crime": 1,
       "politics": 1,
       "sports": 2,
       "weather": 1
@@ -355,8 +356,8 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 4,
-      "video": 1
+      "rss": 5,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -469,8 +470,8 @@
       "texas": 3
     },
     "2026-12-10": {
-      "dfw": 3,
-      "local": 2
+      "dfw": 4,
+      "local": 3
     }
   },
   "deferred": {
@@ -881,7 +882,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T08:07:00-06:00",
+  "last_post_at": "2026-12-10T08:57:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2148,6 +2149,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Daniel Muniz",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "4f67c5413da71dff": {
+      "at": "2026-12-10T08:32:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462396763",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2612581761277342619",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Two men killed in shooting at Dallas sports bar",
+      "url": "https://www.fox4news.com/news/two-men-killed-shooting-dallas-sports-bar"
     },
     "4f6a9082412b190b": {
       "at": "2026-11-27T14:20:00-06:00",
@@ -5473,6 +5487,19 @@
       "title": "Texas’ first review of college DEI ban doesn’t answer key questions about its impact",
       "url": "https://feeds.texastribune.org/link/16799/17539088/texas-college-dei-ban-student-impact-report"
     },
+    "fb15511bd8dc55eb": {
+      "at": "2026-12-10T08:57:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "462396782",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7222872955928558802",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Arlington ISD connects students with their culinary dreams",
+      "url": "https://www.youtube.com/watch?v=dDvFfG7JRD0"
+    },
     "fc62da39f45d0a39": {
       "at": "2026-11-25T09:40:00-06:00",
       "category": "crime",
@@ -7630,7 +7657,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 379,
+  "total_posts": 381,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7752,6 +7779,11 @@
       "reason": "retry: photo: jail cells in San Diego for a lawmaker's bill; a jail term is a penalty, not a jail (rule fixed: the bill takes the Capitol)",
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
+    "57115c791ecc5576": {
+      "at": "2026-12-10T13:18:46.271919+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Sherman Medical Center employees face uncertain future after sudden closure"
+    },
     "5a9b9a8299916225": {
       "at": "2026-12-09T23:56:42.625599+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7797,6 +7829,11 @@
       "reason": "retry: the photo was a district school bus for a voucher story (vouchers pay for private school or homeschooling), and the caption read \"On,",
       "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
+    "aa0b202f2a53608d": {
+      "at": "2026-12-10T13:18:46.271863+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas Longhorns edge rusher Colin Simmons wins 2026 Lombardi Award"
+    },
     "acb9fd526ca6234a": {
       "at": "2026-12-10T01:14:04.860793+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7826,6 +7863,11 @@
       "at": "2026-12-09T14:45:06.462999+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas lost half of its $10 million Bitcoin investment"
+    },
+    "ce76045f788026e8": {
+      "at": "2026-12-10T13:18:46.271914+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
     "d243e0c5ccac7532": {
       "at": "2026-12-09T19:14:16.924475+00:00",
