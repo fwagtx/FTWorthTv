@@ -6870,3 +6870,34 @@ def test_render_702_rules(settings, now, tmp_path, monkeypatch):
                   url="https://www.nbcdfw.com/news/local/crash/1/", published=now)
     assert infer_category(crash) == "traffic"
     assert land_use_traffic(crash.title, crash.summary) == crash.summary          # not a land-use story: left alone
+
+
+def test_render_707_rules():
+    """Dec 9, render 707: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
+    rezoning in southwest Fort Worth) came back with "Walmart distribution center in Tomah", Walmart's center in Wisconsin:
+    a planned facility is one site, like an opening, so a file titled with a place the story never names is another location
+    of the brand. "distribution center" in both the file and the story is the kind of place, never the same place."""
+    from ftworthtv.images.providers import other_event_photo, planned_facility
+
+    story = ("Walmart distribution center proposal raises concerns among Fort Worth neighbors. A plan to rezone 164 acres for a "
+             "Walmart distribution center is moving forward. Residents worry about traffic and whether infrastructure can keep "
+             "up. As industrial development expands across North Texas, some southwest Fort Worth residents are questioning")
+    assert planned_facility(story)
+    tomah = "walmart distribution center in tomah.jpg Walmart distribution center in Tomah"
+    assert other_event_photo(tomah, "Walmart", story)
+    # a file that names no other place is a picture of the kind of building, as a plain storefront is for an opening
+    assert not other_event_photo("walmart distribution center.jpg Walmart distribution center", "Walmart", story)
+    # a file of the site the story names stays
+    assert not other_event_photo("walmart distribution center fort worth.jpg Walmart distribution center Fort Worth", "Walmart",
+                                 story)
+    # a story about the company's workers, not a site, leaves the file to the other checks
+    wages = "Walmart raises pay for distribution center drivers across Texas. Drivers will earn more starting next month."
+    assert not planned_facility(wages)
+    assert not other_event_photo(tomah, "Walmart", wages)
+    # a data center or factory being built somewhere is one site too
+    assert planned_facility("Google plans $1 billion data center in Midlothian. The company filed plans with the city.")
+    assert other_event_photo("google data center in the dalles oregon.jpg Google data center in The Dalles, Oregon", "Google",
+                             "Google plans $1 billion data center in Midlothian. The company filed plans with the city.")
+    # the opening rule is unchanged: another city's store for a Fort Worth opening
+    assert other_event_photo("toys r us department in macy's center city philadelphia.jpg", "Toys R Us",
+                             "Iconic toy retailer Toys 'R' Us opens holiday pop-up store at Tanger Outlets Fort Worth")

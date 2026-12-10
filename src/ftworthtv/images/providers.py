@@ -593,7 +593,11 @@ _PLACE_STOP = {"the", "a", "an", "of", "at", "in", "on", "and", "for", "with", "
                "day", "unveiling", "parade", "festival", "new", "store", "shop", "celebrates", "celebration", "held", "hosts",
                # what a picture of a store shows, not where it is: "Toys R Us storefront" names no other place
                "storefront", "exterior", "interior", "entrance", "front", "facade", "sign", "signage", "building", "inside",
-               "outside", "aisle", "aisles", "display", "displays", "shelves", "department", "location", "outlet"}
+               "outside", "aisle", "aisles", "display", "displays", "shelves", "department", "location", "outlet",
+               # nor what a picture of a facility shows (render 707): "distribution center" in a file is the kind of place,
+               # and the story saying "distribution center" too never made Tomah, Wisconsin part of it
+               "distribution", "fulfillment", "fulfilment", "logistics", "sortation", "center", "centre", "centers", "hub",
+               "warehouse", "warehouses", "facility", "facilities", "data", "plant", "factory", "aerial", "view", "drone"}
 
 
 # a file that opens with a person's name is a portrait of that person: Nov 25, "Annie E. Andrews, Esquire American Lawyer and
@@ -722,6 +726,23 @@ _OPENING_STORY_RE = re.compile(r"\b(?:opens?|opened|opening|debuts?|debuted|reop
                                r"\bnew location\b|\bnow open\b", re.I)
 
 
+# a planned facility is one place too: Dec 9, render 707, NBC 5's "Walmart distribution center proposal raises concerns among
+# Fort Worth neighbors" (a 164-acre rezoning in southwest Fort Worth) drew "Walmart distribution center in Tomah", Walmart's
+# center in Wisconsin, which the card would have shown as the site. A story whose lead proposes, plans or rezones for a
+# distribution center, warehouse, data center or factory is about one site, like an opening.
+_PLANNED_FACILITY_RE = re.compile(r"\b(?:distribution|fulfil?lment|logistics|sortation|shipping) (?:centers?|centres?|hubs?|"
+                                  r"facilit(?:y|ies))\b|\bwarehouses?\b|\bdata cent(?:er|re)s?\b|"
+                                  r"\b(?:manufacturing|assembly|production) (?:plants?|facilit(?:y|ies))\b|\bfactor(?:y|ies)\b", re.I)
+_PLAN_RE = re.compile(r"\b(?:propos(?:al|als|ed|es|ing)|plans?|planned|planning|rezon(?:e|es|ed|ing)|zoning|to build|would build|"
+                      r"wants to build|construction|break(?:s|ing)? ground|coming to|approv(?:e|es|ed|al))\b", re.I)
+
+
+def planned_facility(story_text: str) -> bool:
+    """The story's lead is about a facility being proposed, planned, rezoned for or built somewhere."""
+    head = (story_text or "")[:300]
+    return bool(_PLANNED_FACILITY_RE.search(head) and _PLAN_RE.search(head))
+
+
 # a company's building is not its news: Nov 25, "SpaceX hangar at LC39A, Kennedy Space Center" (Florida) for CBS News Texas's
 # "SpaceX gets FCC approval for 1 million satellites to build data centers in space" (and on Nov 24 for SpaceX debris in Mexico)
 _FACILITY_RE = re.compile(r"\b(?:hangar|hangars|headquarters|hq|office building|offices|facility|facilities|plant|warehouse|factory|"
@@ -750,7 +771,8 @@ def other_event_photo(titled: str, query: str, story_text: str) -> bool:
         low = story_text.lower()
         if not any(team.lower().strip(".") in low for team in (m.group(1), m.group(2))):
             return True
-    if not story_text or not (_EVENT_PHOTO_RE.search(titled) or _OPENING_STORY_RE.search(story_text[:300])):
+    if not story_text or not (_EVENT_PHOTO_RE.search(titled) or _OPENING_STORY_RE.search(story_text[:300])
+                              or planned_facility(story_text)):
         return False
     subject = set(re.findall(r"[a-z0-9]+", (query or "").lower()))
     words = {w for w in re.findall(r"[a-z]{3,}", titled.lower()) if w not in _PLACE_STOP and w not in subject}
