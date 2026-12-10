@@ -7111,3 +7111,22 @@ def test_render_717_rules(settings):
     sp = plan_subject(fox4, "A Dallas business owner is charged with federal bribery for allegedly offering a city official over "
                             "$40,000 to win multi-million-dollar janitorial contracts, including one at Dallas Love Field.", "crime")
     assert "love-field" not in sp.entity_topics
+
+
+def test_render_718_a_calendar_moment_without_its_picture_waits_two_hours(settings, tmp_path):
+    """Dec 10, render 718: the calendar's "The Stockyards in December is a whole vibe" found no picture of the moment in renders
+    716, 717 and 718 and was never remembered as tried, so every half-hourly render searched Commons and Openverse for it again."""
+    import json
+    from ftworthtv.session import record_posted, writer_failed
+    from ftworthtv.state import State
+    run_dir = tmp_path / "run718"
+    run_dir.mkdir()
+    (run_dir / "report.json").write_text(json.dumps({"skipped_by_writer": [
+        {"id": "culture-stockyards-christmas-2026-1", "title": "The Stockyards in December is a whole vibe",
+         "reason": "no picture of the moment that we may use"},
+        {"id": "forecast-2026-12-10", "title": "Fort Worth forecast for Thursday, December 10",
+         "reason": "a station's forecast already went out this morning"}]}), encoding="utf-8")
+    assert [r[0] for r in writer_failed(run_dir)] == ["culture-stockyards-christmas-2026-1"]
+    record_posted(run_dir, settings, {}, {})
+    state = State(settings.state_path)
+    assert state.tried("culture-stockyards-christmas-2026-1") and not state.tried("forecast-2026-12-10")
