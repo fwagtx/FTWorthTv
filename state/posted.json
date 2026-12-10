@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 8
+    "2026-12-10": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -238,6 +238,7 @@
       "breaking": 1,
       "community": 2,
       "crime": 1,
+      "culture": 1,
       "politics": 1,
       "sports": 2,
       "weather": 1
@@ -357,7 +358,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -472,7 +473,7 @@
     },
     "2026-12-10": {
       "dfw": 5,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -670,11 +671,6 @@
       "at": "2026-12-09T01:17:37.188618+00:00",
       "reason": "daily cap for business reached",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
-    },
-    "7e1d660b6d815af5": {
-      "at": "2026-12-08T14:49:16.304112+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police changing how 911 calls are prioritized to speed up response times"
     },
     "82936fec1e5f73e0": {
       "at": "2026-12-08T22:43:08.367957+00:00",
@@ -883,7 +879,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T09:22:00-06:00",
+  "last_post_at": "2026-12-10T10:12:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3960,6 +3956,19 @@
       "title": "Severe afternoon storms in the cards for North Texas",
       "url": "https://www.cbsnews.com/texas/news/north-texas-severe-storms-forecast-12-5-2026/"
     },
+    "ae4f7d22f459ccdd": {
+      "at": "2026-12-10T10:12:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462560404",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3053183526001462306",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Aqua Avengers Bring Water Conservation Message to Arlington Schools",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Aqua-Avengers-Bring-Water-Conservation-Message-to-Arlington-Schools"
+    },
     "aed8d0a4aa2a3f16": {
       "at": "2026-11-24T06:22:00-06:00",
       "category": "crime",
@@ -6005,6 +6014,11 @@
       "reason": "WFAA's Garland shooting from Sunday, drafted on Wednesday: another DFW city's crime days ago, with a one-line caption; rule added",
       "title": "North Texas man dead following shooting Sunday, Garland police say"
     },
+    "1fa90e35823dfebf": {
+      "at": "2026-12-10T15:20:31.828102+00:00",
+      "reason": "a consultant's first-person advice column for a funeral pre-arrangement business (reads like an ad, not news); the photo was a downtown skyl",
+      "title": "Preneed Plan or Body Donation? A Consultant’s Guide to Planning with Certainty"
+    },
     "202bbe7a51bc9bfc": {
       "at": "2026-11-23T15:47:12.031275+00:00",
       "reason": "Billboard's list of CMA new artist winners over 30: a list, not a moment, and 'CMA' found a Volvo XC40 (Volvo's CMA platform); rules added"
@@ -7676,7 +7690,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 382,
+  "total_posts": 383,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7702,6 +7716,11 @@
       "at": "2026-12-10T14:19:50.181450+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Chisholm Trail overpass would ease access to Tarleton State campus in southwest Fort Worth"
+    },
+    "0c84ad4e822b1b0e": {
+      "at": "2026-12-10T15:20:31.830174+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Two Texas defenders win major awards"
     },
     "0ebc3774e0c90157": {
       "at": "2026-12-10T14:19:50.179145+00:00",
@@ -7782,6 +7801,11 @@
       "at": "2026-12-10T14:44:46.145491+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas opens Education Freedom Accounts applications"
+    },
+    "3ad280ea3b621621": {
+      "at": "2026-12-10T15:20:31.830155+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Ex-North Texas teacher who changed name to hide abuse history hit with new federal charges: DOJ"
     },
     "3e25ce0ec61b26a4": {
       "at": "2026-12-10T01:45:28.575985+00:00",
@@ -7888,6 +7912,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas approved tax breaks for 75 data centers this year despite growing political and public opposition"
     },
+    "bcaac40ddb67c526": {
+      "at": "2026-12-10T15:20:31.830178+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Dallas-Fort Worth punches in as No. 3 most overworked major U.S. metro"
+    },
     "c1ba82e58a280d67": {
       "at": "2026-12-10T00:14:51.830377+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7897,11 +7926,6 @@
       "at": "2026-12-10T13:52:12.189400+00:00",
       "reason": "retry: the photo was Fort Worth Mayor Mattie Parker for Cowboys defensive coordinator Christian Parker; a surname alone no longer reaches he",
       "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
-    },
-    "cc62c261f7f80850": {
-      "at": "2026-12-09T14:45:06.462999+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas lost half of its $10 million Bitcoin investment"
     },
     "ce76045f788026e8": {
       "at": "2026-12-10T13:18:46.271914+00:00",
