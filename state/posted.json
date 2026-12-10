@@ -529,11 +529,6 @@
       "reason": "daily cap for crime reached",
       "title": "'In my mind that was the voice of the devil': North Texas man recalls the moments leading up to Hood County blue alert"
     },
-    "26f123300012465f": {
-      "at": "2026-12-08T04:13:05.246300+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison"
-    },
     "27ec5a06a84a3187": {
       "at": "2026-12-09T20:43:24.395843+00:00",
       "reason": "daily cap for politics reached",
@@ -744,11 +739,6 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect arrested in robbery of North Texas smoke shop, authorities say"
     },
-    "bcfc9f5f571561fc": {
-      "at": "2026-12-08T04:13:05.246362+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Mariah Carey Set to Sing National Anthem at 2027 Super Bowl"
-    },
     "c4d29de5269373e6": {
       "at": "2026-12-08T23:12:54.535683+00:00",
       "reason": "daily cap for community reached",
@@ -833,6 +823,16 @@
       "at": "2026-12-09T23:56:42.624494+00:00",
       "reason": "daily cap for politics reached",
       "title": "You could soon get a warning or ticket in Houston if you don't properly tie down your cargo load"
+    },
+    "eb82dd2d5ad97f41": {
+      "at": "2026-12-10T04:43:16.729061+00:00",
+      "reason": "daily cap for community reached",
+      "title": "New York attacks on Asian Americans raise safety concerns in North Texas"
+    },
+    "eb90d024893bcd0c": {
+      "at": "2026-12-10T04:43:16.729092+00:00",
+      "reason": "daily cap for business reached",
+      "title": "Nine Texas Health Hospitals Recognized as 2027 Best Hospitals For Maternity Care"
     },
     "ed3984ae4daa5ef0": {
       "at": "2026-12-08T21:45:32.629531+00:00",
@@ -7687,11 +7687,6 @@
       "reason": "retry: held for the crime cap: FOX 4's crash sentencing (8:40 am) is the day's second local crime post once a prison term counts as crime (r",
       "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown"
     },
-    "5d51a74b7b65dd6a": {
-      "at": "2026-12-09T04:43:05.719090+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Fort Worth demolishes problem home near Texas Wesleyan as part of city NET Force program"
-    },
     "61ce3a763086959f": {
       "at": "2026-12-09T18:17:04.021224+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7752,11 +7747,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Popular Irving-based Dominican restaurant to close its doors"
     },
-    "c5b31dddbc35658b": {
-      "at": "2026-12-09T04:43:05.719100+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth tears down another nuisance property through 'NET Force' program"
-    },
     "cc62c261f7f80850": {
       "at": "2026-12-09T14:45:06.462999+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7816,11 +7806,6 @@
       "at": "2026-12-09T17:13:14.410220+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Fort Worth residents can help shape future of new downtown library"
-    },
-    "fced1be026288544": {
-      "at": "2026-12-09T04:14:56.248924+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Could Texas soon make drinking water out of thin air?"
     },
     "fd6e323935258aec": {
       "at": "2026-12-09T20:22:26.080904+00:00",
