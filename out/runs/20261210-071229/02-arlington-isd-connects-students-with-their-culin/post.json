@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=dDvFfG7JRD0",
+  "scheduled_at": "2026-12-10T13:37:29.410793+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington ISD connects students with their culinary dreams",
+    "caption": "WATCH: Arlington ISD connects students with their culinary dreams\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=dDvFfG7JRD0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "fb15511bd8dc55eb",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Arlington ISD connects students with their culinary dreams",
+    "summary": "Arlington ISD connects students with their culinary dreams, and the Bistro is open to the public.",
+    "url": "https://www.youtube.com/watch?v=dDvFfG7JRD0",
+    "published": "2026-12-10T12:54:57+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/dDvFfG7JRD0/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "dDvFfG7JRD0",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 4,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.7233
+  }
+}
