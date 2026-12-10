@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-081209/01-explosion-at-dallas-apartment-building-under-con/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-081209/01-explosion-at-dallas-apartment-building-under-con/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Explosion at Dallas apartment building under construction sends 3 people to the hospital, officials say",
+    "caption": "Three people were hospitalized after an explosion at a Dallas apartment building where crews were working. Dallas Fire-Rescue crews were called to the 3900 block of Maple Avenue in the Oak Lawn neighborhood just before 5 p.m.\n\nOfficials said there was an explosion while construction crews were welding in an apartment building under construction. Three people have been taken to the hospital.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/3-injured-explosion-dallas-oak-lawn-apartment-building-construction-120926/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "80cdc0ffe7b05957",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Explosion at Dallas apartment building under construction sends 3 people to the hospital, officials say",
+    "summary": "Three people were hospitalized after an explosion at a Dallas apartment building where crews were working. Three people have been hospitalized following an explosion at an apartment building in Dallas on Wednesday evening, officials said. Dallas Fire-Rescue crews were called to the 3900 block of Maple Avenue in the Oak Lawn neighborhood just before 5 p.m. Officials said there was an explosion while construction crews were welding in an apartment building under construction. Three people have been taken to the hospital. Their conditions are unknown at this stage, but officials said all three victims were reported as being awake, alert and able to communicate with the paramedics. DFR said crews did not get natural gas readings while on scene. CBS News Texas has reached out to Atmos Energy for comment. This is a developing story. CBS News Texas will provide updates as they become available.",
+    "url": "https://www.cbsnews.com/texas/news/3-injured-explosion-dallas-oak-lawn-apartment-building-construction-120926/",
+    "published": "2026-12-10T14:00:06+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2023/07/17/1ddabb93-c514-40a9-95ce-b00c83848797/thumbnail/1024x576/58f69627097519354f0685e0b8a4c728/dfr.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.1627
+  }
+}
