@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-104234/01-december-2026-student-athlete-of-the-month-malik/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/December-2026-Student-Athlete-of-the-Month-Malik-Almaguer",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-104234/01-december-2026-student-athlete-of-the-month-malik/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "December 2026 Student-Athlete of the Month: Malik Almaguer",
+    "caption": "Malik Almaguer, a senior on Bowie High School’s golf team, has been selected as the City of Arlington’s Student-Athlete of the Month for December 2026. Almaguer is new to the sport, having picked up golf for the first time this school year.\n\nHe was encouraged to give it a try by Head Golf Coach Dayton Barone, who previously coached him on the school’s junior varsity basketball team. Barone reached out to Almaguer and introduced him to golf as a way to build relationships and make connections that could benefit him in his future career.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/December-2026-Student-Athlete-of-the-Month-Malik-Almaguer\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "90c07ef032eb0a61",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "December 2026 Student-Athlete of the Month: Malik Almaguer",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. Malik Almaguer, a senior on Bowie High School’s golf team, has been selected as the City of Arlington’s Student-Athlete of the Month for December 2026. Almaguer is new to the sport, having picked up golf for the first time this school year. He was encouraged to give it a try by Head Golf Coach Dayton Barone, who previously coached him on the school’s junior varsity basketball team. Barone reached out to Almaguer and introduced him to golf as a way to build relationships and make connections that could benefit him in his future career. “Golf is a challenge, but it’s a new type of challenge. It’s more of a mental game,” Almaguer said. While he continues learning the sport, Almaguer has already made an impression on his teammates through his positive attitude and support for others. “Even though there’s golfers…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/December-2026-Student-Athlete-of-the-Month-Malik-Almaguer",
+    "published": "2026-12-10T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/november/malik-almaguer.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/november/malik-almaguer.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 1,
+    "score": 0.7655
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T17:07:34.923125+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-104234/02-texas-lawmaker-files-bill-to-consider-jail-time/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_11.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-104234/02-texas-lawmaker-files-bill-to-consider-jail-time/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support",
+    "caption": "A proposed Texas bill by Rep. Jolanda Jones seeks to criminalize overdue child support from fathers of children born to mothers unable to access abortions.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/politics/texas-lawmaker-files-bill-jail-time-vasectomies-fathers-owe-child-support/500-36c5dc87-2313-4fcb-bafe-18c14aa6e907\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "529c337403cee178",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support",
+    "summary": "A proposed Texas bill by Rep. Jolanda Jones seeks to criminalize overdue child support from fathers of children born to mothers unable to access abortions.",
+    "url": "https://www.khou.com/article/news/politics/texas-lawmaker-files-bill-jail-time-vasectomies-fathers-owe-child-support/500-36c5dc87-2313-4fcb-bafe-18c14aa6e907",
+    "published": "2026-12-10T16:41:04+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KFSM/images/25d69048-5547-46f0-978b-2193546d3eff/25d69048-5547-46f0-978b-2193546d3eff_750x422.png",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "politics",
+        "news",
+        "texas",
+        "local",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5758
+  }
+}
