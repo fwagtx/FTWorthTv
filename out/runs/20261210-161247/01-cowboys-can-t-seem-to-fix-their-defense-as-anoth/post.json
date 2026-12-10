@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-161247/01-cowboys-can-t-seem-to-fix-their-defense-as-anoth/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-161247/01-cowboys-can-t-seem-to-fix-their-defense-as-anoth/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys can't seem to fix their defense as another season slips away",
+    "caption": "Dallas revamped the defense, changed play-calling and added new starters. The results still are not there as the season slips away.\n\nJerry Jones, who usually errs on the side of optimism with his Dallas Cowboys during training camp, cautioned against expecting too much from the overhaul of one of the NFL's worst defenses. The owner and general manager wasn't anticipating a replay, either, but that's what he got.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/cowboys-cant-seem-to-fix-their-defense-as-another-season-slips-away/4117161/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ea1c8dbc6e2d8c04",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Cowboys can't seem to fix their defense as another season slips away",
+    "summary": "Dallas revamped the defense, changed play-calling and added new starters. The results still are not there as the season slips away. Jerry Jones, who usually errs on the side of optimism with his Dallas Cowboys during training camp, cautioned against expecting too much from the overhaul of one of the NFL's worst defenses. The owner and general manager wasn't anticipating a replay, either, but that's what he got. Now the Cowboys, despite having one of the league's most productive offenses, are well on their way to missing the playoffs for the third year in a row. Dallas has tried just about everything since trading one of the game's best defensive players in edge rusher Micah Parsons a week before the 2025 season opener. Nothing has worked, which probably means more changes are on the way after the season. “I’ve always known that when you make that many changes, change out all of the…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-cant-seem-to-fix-their-defense-as-another-season-slips-away/4117161/",
+    "published": "2026-12-10T21:22:11+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AP26330835112197.jpg?quality=85&strip=all&fit=2551,1435",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9525
+  }
+}
