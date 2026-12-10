@@ -479,11 +479,6 @@
     }
   },
   "deferred": {
-    "005c6402f349dba9": {
-      "at": "2026-12-08T19:20:30.115453+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth wants a 'destination' library downtown, and the city is seeking feedback"
-    },
     "00c61eb8da710799": {
       "at": "2026-12-09T22:15:32.446505+00:00",
       "reason": "daily cap for politics reached",
@@ -563,11 +558,6 @@
       "at": "2026-12-09T04:14:56.247959+00:00",
       "reason": "daily cap for crime reached",
       "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties"
-    },
-    "37b9128728724b03": {
-      "at": "2026-12-08T19:20:30.115468+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks"
     },
     "37d52cbeb1f1194c": {
       "at": "2026-12-10T00:14:51.829295+00:00",
@@ -659,11 +649,6 @@
       "reason": "daily cap for community reached",
       "title": "Rethink waste during the holidays"
     },
-    "61ce3a763086959f": {
-      "at": "2026-12-08T19:20:30.115461+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Kroger debuts new Marketplace store in booming Fort Worth neighborhood"
-    },
     "721e20c191340056": {
       "at": "2026-12-10T03:13:03.501697+00:00",
       "reason": "daily cap for business reached",
@@ -703,11 +688,6 @@
       "at": "2026-12-09T15:48:46.421011+00:00",
       "reason": "daily cap for crime reached",
       "title": "Homicide Investigation on 3900 Block of E. Belknap St."
-    },
-    "992de8f7210c1820": {
-      "at": "2026-12-08T19:20:30.115464+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Practicing safe gun storage? Make sure you can check all the boxes"
     },
     "a0716aab579a2d12": {
       "at": "2026-12-09T04:43:05.718262+00:00",
@@ -843,11 +823,6 @@
       "at": "2026-12-08T23:12:54.535708+00:00",
       "reason": "daily cap for community reached",
       "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
-    },
-    "f1d7d245ad5c265c": {
-      "at": "2026-12-08T19:20:30.115457+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Lawyers demand release of 8-year-old girl held 400 miles from North Texas family after ICE arrest"
     },
     "f7c715026326d00b": {
       "at": "2026-12-10T03:13:03.501691+00:00",
@@ -7395,6 +7370,11 @@
       "at": "2026-11-23T16:51:43.124763+00:00",
       "reason": "Variety's Justin Timberlake documentary trailer with a Fort Worth Stockyards beat photo: the planner read a lowercased text and lost every n"
     },
+    "c9ce5269ce875c5e": {
+      "at": "2026-12-10T19:47:57.312111+00:00",
+      "reason": "ESPN's 'Is Cowboys' defense worse since Pettine replaced Parker as playcaller?': the beat writer's analysis piece (FRISCO dateline, 'Whateve",
+      "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
+    },
     "cae41b02e68d7cf2": {
       "at": "2026-11-26T15:16:12.438979+00:00",
       "reason": "the same acquittal (Christopher Blanton Jr.) went out yesterday at 8:25 from CBS; this copy also put the Tarrant County Courthouse on a verd",
@@ -7785,11 +7765,6 @@
   },
   "total_posts": 390,
   "tried": {
-    "00c61eb8da710799": {
-      "at": "2026-12-09T19:45:14.593304+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth council delays vote on Camp Bowie Boulevard form-based code changes"
-    },
     "08877ee620af3f9c": {
       "at": "2026-12-10T00:14:51.830383+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7896,9 +7871,14 @@
       "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
     },
     "5a9b9a8299916225": {
-      "at": "2026-12-10T17:16:21.702798+00:00",
+      "at": "2026-12-10T19:47:57.313812+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
+    },
+    "64373116774cedd7": {
+      "at": "2026-12-10T19:47:57.313806+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Tune In: Jason Eck Introductory Press Conference"
     },
     "6ec54589b1daf563": {
       "at": "2026-12-10T00:14:51.830379+00:00",
@@ -7946,7 +7926,7 @@
       "title": "Texas Longhorns edge rusher Colin Simmons wins 2026 Lombardi Award"
     },
     "abd73d3408898a7b": {
-      "at": "2026-12-10T17:16:21.702795+00:00",
+      "at": "2026-12-10T19:47:57.313809+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
@@ -7986,7 +7966,7 @@
       "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-10T17:16:21.702784+00:00",
+      "at": "2026-12-10T19:47:57.313798+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
