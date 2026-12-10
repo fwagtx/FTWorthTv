@@ -519,6 +519,11 @@
       "reason": "daily cap for crime reached",
       "title": "2 killed, including teen, in overnight shooting on Harry Hines Blvd: Dallas police"
     },
+    "14443bbccbecb446": {
+      "at": "2026-12-10T23:19:40.451949+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
+    },
     "1928d7f426128107": {
       "at": "2026-12-09T01:17:37.188600+00:00",
       "reason": "daily cap for business reached",
@@ -639,6 +644,11 @@
       "reason": "daily cap for politics reached",
       "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
     },
+    "58b4d0aabaedb3af": {
+      "at": "2026-12-10T23:19:40.451952+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "17-year-old charged with murder after Dallas police find body of missing woman"
+    },
     "58fc6c07dc36d660": {
       "at": "2026-12-09T02:13:28.333423+00:00",
       "reason": "daily cap for community reached",
@@ -673,6 +683,11 @@
       "at": "2026-12-09T01:17:37.188618+00:00",
       "reason": "daily cap for business reached",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
+    },
+    "72f719fe971ae90d": {
+      "at": "2026-12-10T23:19:40.451946+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Nonprofit aims to stuff 1K stockings for homeless people, those in addiction recovery"
     },
     "8513394a7760a0b3": {
       "at": "2026-12-10T00:43:39.053606+00:00",
@@ -744,11 +759,6 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect arrested in robbery of North Texas smoke shop, authorities say"
     },
-    "c4d29de5269373e6": {
-      "at": "2026-12-08T23:12:54.535683+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Keller ISD considers smaller bond, greater transparency after voters reject $828M package"
-    },
     "c6088b6658d80470": {
       "at": "2026-12-10T00:14:51.829275+00:00",
       "reason": "daily cap for community reached",
@@ -819,6 +829,11 @@
       "reason": "daily cap for politics reached",
       "title": "You could soon get a warning or ticket in Houston if you don't properly tie down your cargo load"
     },
+    "e990b14aca6b8ec7": {
+      "at": "2026-12-10T23:19:40.451933+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "UT Arlington may regain much-debated polling site after Democrats take over county government"
+    },
     "eb82dd2d5ad97f41": {
       "at": "2026-12-10T04:43:16.729061+00:00",
       "reason": "daily cap for community reached",
@@ -828,11 +843,6 @@
       "at": "2026-12-10T04:43:16.729092+00:00",
       "reason": "daily cap for business reached",
       "title": "Nine Texas Health Hospitals Recognized as 2027 Best Hospitals For Maternity Care"
-    },
-    "f14b1185702b7fb5": {
-      "at": "2026-12-08T23:12:54.535708+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
     },
     "f2ccaecc6eb475b8": {
       "at": "2026-12-10T20:46:42.891491+00:00",
@@ -7068,6 +7078,11 @@
       "reason": "The Hollywood Reporter's Carly Rae Jepsen 'GTA VI' interview: a music feature, not a national moment, drafted with a PS5 controller; rule ad",
       "title": "‘GTA VI’ Just Might Turn Carly Rae Jepsen Into A “Late in Life Gamer”"
     },
+    "9d06654210f15470": {
+      "at": "2026-12-10T23:19:40.450898+00:00",
+      "reason": "the photo for SMU (entity:smu) was Flickr's \"SMU Kwa Geok Choo law library\", Singapore Management University's law library in Singapore, not",
+      "title": "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course"
+    },
     "9d76cf21df5831a3": {
       "at": "2026-11-28T16:13:55.547888+00:00",
       "reason": "a North Texas family's West Bank home occupied (a happening abroad) with water pipes in a museum display standing in",
@@ -7865,7 +7880,7 @@
       "title": "For one family, a Fort Worth hospital salon offers something hard to find: acceptance"
     },
     "137873194a2b7eb1": {
-      "at": "2026-12-10T16:44:58.824229+00:00",
+      "at": "2026-12-10T23:19:40.452927+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
     },
@@ -7999,15 +8014,15 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Mr Gatti’s Pizza names new CEO, COO as longtime CEO Phillips retires"
     },
-    "afe075dc28203eb7": {
-      "at": "2026-12-09T22:54:36.775418+00:00",
-      "reason": "retry: CBS News Texas's morning forecast opened 'By this afternoon, highs will warm into the mid-60s' and its slot was 5:21 pm, after the af",
-      "title": "North Texas to warm slightly over the next few days as wind picks up"
-    },
     "bcaac40ddb67c526": {
       "at": "2026-12-10T22:43:11.459791+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth punches in as No. 3 most overworked major U.S. metro"
+    },
+    "bcf70fe5f0b30f95": {
+      "at": "2026-12-10T23:19:40.452937+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Frisco gymnast Skye Blakely turns comeback into inspiration for young athletes"
     },
     "c1ba82e58a280d67": {
       "at": "2026-12-10T00:14:51.830377+00:00",
@@ -8043,6 +8058,11 @@
       "at": "2026-12-10T01:45:28.575980+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "College Football Playoff expansion was sold as the ultimate prize, but coaches aren't buying it"
+    },
+    "e5dcaaf426fa705c": {
+      "at": "2026-12-10T23:19:40.452941+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Iconic Los Angeles restaurant The Ivy to open first Texas location in Dallas"
     },
     "f52751f2bf7e07b1": {
       "at": "2026-12-10T01:45:28.575999+00:00",
