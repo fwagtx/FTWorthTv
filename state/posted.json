@@ -514,6 +514,11 @@
       "reason": "daily cap for community reached",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
+    "143edcfab3bacdb3": {
+      "at": "2026-12-10T20:46:42.891486+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 killed, including teen, in overnight shooting on Harry Hines Blvd: Dallas police"
+    },
     "1928d7f426128107": {
       "at": "2026-12-09T01:17:37.188600+00:00",
       "reason": "daily cap for business reached",
@@ -558,6 +563,11 @@
       "at": "2026-12-09T04:14:56.247959+00:00",
       "reason": "daily cap for crime reached",
       "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties"
+    },
+    "33a71a0ba0122673": {
+      "at": "2026-12-10T20:46:42.891488+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 killed, including 17-year-old boy, after shooting in Dallas, police say"
     },
     "37d52cbeb1f1194c": {
       "at": "2026-12-10T00:14:51.829295+00:00",
@@ -649,6 +659,11 @@
       "reason": "daily cap for community reached",
       "title": "Rethink waste during the holidays"
     },
+    "630761e6bfb9ee20": {
+      "at": "2026-12-10T20:46:42.891482+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police seek public's help to find missing 13-year-old boy Jace Crenshaw"
+    },
     "69917ac2507b898d": {
       "at": "2026-12-10T20:18:03.476213+00:00",
       "reason": "daily cap for community reached",
@@ -708,6 +723,11 @@
       "at": "2026-12-09T00:13:03.069241+00:00",
       "reason": "daily cap for crime reached",
       "title": "Deadly Shooting Investigation - Report #2026-03380044"
+    },
+    "a3cd6d219c3439b7": {
+      "at": "2026-12-10T20:46:42.891490+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Pedestrian dies after being hit by train in Denton, police say"
     },
     "a792def5a34facb4": {
       "at": "2026-12-09T02:44:24.497986+00:00",
@@ -829,6 +849,16 @@
       "reason": "daily cap for community reached",
       "title": "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
     },
+    "f2ccaecc6eb475b8": {
+      "at": "2026-12-10T20:46:42.891491+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Pedestrian dies after being struck by train in Denton, police say"
+    },
+    "f7c4278cbe0f2a0f": {
+      "at": "2026-12-10T20:46:42.891484+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "17-year-old arrested, another teen wanted in murder of missing Dallas woman"
+    },
     "f7c715026326d00b": {
       "at": "2026-12-10T03:13:03.501691+00:00",
       "reason": "daily cap for business reached",
@@ -848,6 +878,16 @@
       "at": "2026-12-10T01:14:04.859451+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police seek assistance locating suspect wanted in possible homicide"
+    },
+    "fdc255a652d052d1": {
+      "at": "2026-12-10T20:46:42.891493+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Business owner accused of $40,000 Dallas airport bribe, failing to pay nearly $380,000 in taxes"
+    },
+    "fe5358920e2009cf": {
+      "at": "2026-12-10T20:46:42.891462+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Police search for missing 13-year-old boy"
     }
   },
   "flags": {},
@@ -6499,6 +6539,11 @@
       "reason": "a human-interest road-trip video (three strangers from DFW Airport to Tucson), not Fort Worth news",
       "title": "3 strangers, 1 rental car: An unlikely road trip from DFW to Tucson"
     },
+    "586c0342fd3d0523": {
+      "at": "2026-12-10T20:46:42.890445+00:00",
+      "reason": "MLB.com's 'A history of the Rangers' home ballparks': a history feature (three ballparks in Arlington since 1972), not news, drafted as DFW ",
+      "title": "A history of the Rangers' home ballparks"
+    },
     "5886d315d5468fc3": {
       "at": "2026-12-06T12:48:22.756496+00:00",
       "reason": "a team's season promotions already posted: Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone (Dec 1); the caption also o",
@@ -8014,11 +8059,6 @@
       "at": "2026-12-10T01:45:28.575995+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Commission report weighs $15.4B casino boom against crime concerns"
-    },
-    "fd6e323935258aec": {
-      "at": "2026-12-09T20:22:26.080904+00:00",
-      "reason": "retry: the card and caption read 'wanted for sexual abuse of a child and under 14': FWPD's charge is 'Sexual Abuse of a Child, Under 14' (an",
-      "title": "WANTED: Efren Hernandez-Montantes"
     }
   },
   "used_photos": [
