@@ -948,6 +948,26 @@ def hypothetical_sports(title: str) -> bool:
     return bool(_SCENARIO_RE.search(title or ""))
 
 
+# Dec 10, render 728: ESPN's "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?" (FRISCO dateline, "Whatever
+# Dallas Cowboys coach Brian Schottenheimer thought would change ... it hasn't happened") was drafted as a sports text card: the
+# beat writer's analysis, as "To stay alive in NFC East, Cowboys need first back-to-back wins" was on Nov 24. A sports headline
+# that ends by asking a yes-or-no question ("Is ...?", "... but is the defense ready for the Eagles?", "Hot seat rankings: Is
+# Mike McCarthy's job really safe?") puts the writer's question to the reader: analysis, picks or a column, not news. A
+# question that asks who or what ("Who is Jason Eck?") can explain real news, and news outside sports keeps its question
+# ("Northwest ISD's English learner population grew 154% in 5 years. Can schools keep up?")
+_YES_NO_AUX = (r"(?:is|are|was|were|has|have|had|can|could|should|would|will|do|does|did|isn['’]t|aren['’]t|wasn['’]t|won['’]t|"
+               r"can['’]t|couldn['’]t|shouldn['’]t|wouldn['’]t|didn['’]t|doesn['’]t|don['’]t)")
+_SPORTS_QUESTION_RE = re.compile(r"(?:^|[:;,.!?—–]\s*(?:but\s+|and\s+|or\s+|so\s+)?|\bbut\s+)" + _YES_NO_AUX + r"\s+[^?]{3,140}\?$",
+                                 re.I)
+
+
+def sports_question_column(title: str) -> bool:
+    """A sports headline that ends by asking a yes-or-no question: the writer's analysis, picks or column, not news."""
+    t = re.sub(r"^[^\w'‘“\"]+", "", (title or "").strip())          # a leading emoji ("🤔 What's the matter with Kentucky? ...")
+    t = t.rstrip(" '\"’”")
+    return t.endswith("?") and bool(_SPORTS_QUESTION_RE.search(t))
+
+
 # Dec 6, render 597: the Fort Worth Report's "Five noteworthy events through a Tarrant County lens" (the Report's look back at
 # its 2026: the Buddhist monks' Walk for Peace, the 250th ...) was drafted for 4:50 with a firefighter before a 9/11 victims'
 # quilt and a caption that said "The Fort Worth Report was there to cover them with stories and visuals": an outlet's look back
@@ -4466,6 +4486,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and hypothetical_sports(story.title) and (story.category_hint == "sports" or
                                                                                             infer_category(story) == "sports"):
             dropped.append((story, "a what-if sports piece (scenarios, projections), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and sports_question_column(story.title) and (story.category_hint == "sports" or
+                                                                                               infer_category(story) == "sports"):
+            dropped.append((story, "a sports analysis piece (its headline asks a yes-or-no question), not news"))   # render 728
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))

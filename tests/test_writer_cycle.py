@@ -7356,3 +7356,53 @@ def test_render_723_a_release_dated_by_the_calendar_is_the_incident_we_posted(se
     assert calendar_day(later, now - timedelta(hours=2)).isoformat() == "2026-12-10"
     report = run(settings, now=now, stories=[release("fwpd2", later, now - timedelta(hours=2))], publisher_name="dryrun")
     assert not any(s.id == "fwpd2" and r.startswith("same news already posted") for s, r in report.skipped), report.skipped
+
+
+def test_render_728_a_sports_question_headline_is_the_writers_analysis(settings):
+    """Dec 10, render 728: ESPN's "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?" (FRISCO, Texas --
+    "Whatever Dallas Cowboys coach Brian Schottenheimer thought would change ... it hasn't happened") was drafted as a sports
+    text card: a beat writer's analysis, as ESPN's "To stay alive in NFC East, Cowboys need first back-to-back wins" was on
+    Nov 24. A sports headline that ends by asking a yes-or-no question is analysis, picks or a column; news outside sports keeps
+    its question."""
+    from ftworthtv.filters import sports_question_column
+    from ftworthtv.pipeline import run
+    espn = "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
+    for t in (espn,
+              "Will Joey Porter Jr. have to shadow Jaxon Smith-Njigba to keep Cowboys' playoff hopes alive?",
+              "Cowboys fans celebrate big win, but is the defense ready for the Eagles?",
+              "NFL coaches hot seat rankings: Is Mike McCarthy's job really safe? Are Cowboys looking for new HC?",
+              "Is four-time World Series champ Bochy a HOF slam dunk?",
+              "🤔 What's the matter with Kentucky? Is it a talent problem or a Mark Pope problem?",
+              "Seven things Solak thinks: Do Chargers risk losing Justin Herbert? Should Dak Prescott request a trade?",
+              "Early betting tips for NFL Week 13: Will Cowboys keep it competitive in Seattle?",
+              "Can Matt Rhule end his ranked opponent win drought?"):
+        assert sports_question_column(t), t
+    for t in ("Cowboys' Joey Porter Jr. to shadow Seahawks' Jaxon Smith-Njigba on 'MNF?'",     # a report with a doubt in it
+              "Who is Jason Eck? What to know about TCU's new head football coach",
+              "TCU hires Jason Eck: Who is the Horned Frogs' new coach?",                       # who or what explains news
+              "Is it over? Rangers' season ends with 5-2 loss in Houston",                       # the headline ends in news
+              "Cowboys' defense allows 32.7 points a game since Pettine took over the playcalling",
+              "Jake Oettinger has NHL-best 6th shutout in Stars' win over Maple Leafs"):
+        assert not sports_question_column(t), t
+
+    now = datetime(2026, 12, 10, 19, 42, tzinfo=timezone.utc)                    # Thursday, 1:42 pm Central
+    summary = ("Dallas is still searching for answers on defense despite the playcaller change. FRISCO, Texas -- Whatever Dallas "
+               "Cowboys coach Brian Schottenheimer thought would change when he took the playcalling duties away from defensive "
+               "coordinator Christian Parker and gave them to senior defensive assistant Mike Pettine, it hasn't happened. In "
+               "three games, against the Seattle Seahawks, Philadelphia Eagles and Tennessee Titans, the Cowboys' defense under "
+               "Pettine has given up more points per game (32.7) than it had in the 10 games with Parker (26.6).")
+    school = "Northwest ISD’s English learner population grew 154% in 5 years. Can schools keep up?"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    stories = [Story(id="espn", source="ESPN NFL", source_kind="rss", title=espn, summary=summary, category_hint="sports",
+                     published=now - timedelta(hours=5), extra={"feed_title": "www.espn.com - NFL", "national": True},
+                     url="https://www.espn.com/nfl/story/_/id/50733943/dallas-cowboys-pettine-christian-parker-playcaller"),
+               Story(id="nisd", source="Fort Worth Report", source_kind="rss", title=school, category_hint="education",
+                     summary=("Northwest ISD's population of students learning English grew 154% in five years, and the "
+                              "district is hiring teachers certified in English as a second language to keep up."),
+                     published=now - timedelta(hours=3),
+                     url="https://fortworthreport.org/2026/12/10/northwest-isd-english-learner-population-grew/")]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not any(d.story.id == "espn" for d in report.drafts)
+    assert any(s.id == "espn" and r.startswith("a sports analysis piece") for s, r in report.dropped), report.dropped
+    assert not any(s.id == "nisd" and r.startswith("a sports analysis piece") for s, r in report.dropped + report.skipped)
