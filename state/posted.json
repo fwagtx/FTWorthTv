@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 9
+    "2026-12-10": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -236,10 +236,10 @@
     },
     "2026-12-10": {
       "breaking": 1,
-      "community": 2,
+      "community": 3,
       "crime": 1,
       "culture": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 2,
       "weather": 1
     }
@@ -358,7 +358,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 7,
+      "rss": 9,
       "video": 2
     }
   },
@@ -473,7 +473,8 @@
     },
     "2026-12-10": {
       "dfw": 5,
-      "local": 4
+      "local": 5,
+      "texas": 1
     }
   },
   "deferred": {
@@ -879,7 +880,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T10:12:00-06:00",
+  "last_post_at": "2026-12-10T11:02:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4500,6 +4501,19 @@
       "title": "Smooth start to Thanksgiving travel in DFW as gas prices continue to fall, short airport lines",
       "url": "https://www.fox4news.com/news/smooth-start-thanksgiving-travel-dfw-gas-prices-continue-fall-short-airport-lines"
     },
+    "c6088b6658d80470": {
+      "at": "2026-12-10T11:02:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462614321",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5808404716202378621",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents",
+      "url": "https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/"
+    },
     "c70124efc5ad60ff": {
       "at": "2026-11-29T08:20:00-06:00",
       "category": "other",
@@ -5001,6 +5015,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Police, SWAT units responding after 1 shot by barricaded suspect in Arlington home",
       "url": "https://www.fox4news.com/news/police-swat-units-responding-after-1-shot-by-barricaded-suspect-in-arlington-home"
+    },
+    "e196b7b27ff4da7c": {
+      "at": "2026-12-10T10:37:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462613946",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3177315828417540253",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "As Texas fights to keep illegal border crossing a state crime, some officers see little need for it",
+      "url": "https://feeds.texastribune.org/link/16799/17567092/texas-senate-bill-4-immigration-legal-arrests-sb4"
     },
     "e2216bfbb0df3d8a": {
       "at": "2026-11-23T17:55:00-06:00",
@@ -7690,7 +7717,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 383,
+  "total_posts": 385,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7833,7 +7860,7 @@
       "title": "Texas lawmaker files bill to consider jail time and vasectomies for fathers who owe child support"
     },
     "57115c791ecc5576": {
-      "at": "2026-12-10T13:18:46.271919+00:00",
+      "at": "2026-12-10T15:46:53.732750+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
@@ -7867,6 +7894,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
     },
+    "887eb8e1611fad06": {
+      "at": "2026-12-10T15:46:53.732752+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Tyler becomes first Northeast Texas city named Mother-Friendly Worksite"
+    },
     "8d8693f395ea58c0": {
       "at": "2026-12-10T14:44:46.145499+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7888,7 +7920,7 @@
       "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
     },
     "aa0b202f2a53608d": {
-      "at": "2026-12-10T13:18:46.271863+00:00",
+      "at": "2026-12-10T15:46:53.732723+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Longhorns edge rusher Colin Simmons wins 2026 Lombardi Award"
     },
@@ -7928,7 +7960,7 @@
       "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
     },
     "ce76045f788026e8": {
-      "at": "2026-12-10T13:18:46.271914+00:00",
+      "at": "2026-12-10T15:46:53.732745+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
@@ -7961,11 +7993,6 @@
       "at": "2026-12-10T01:45:28.575980+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "College Football Playoff expansion was sold as the ultimate prize, but coaches aren't buying it"
-    },
-    "ef77ffcd145c5f13": {
-      "at": "2026-12-09T15:24:24.652958+00:00",
-      "reason": "retry: photo does not fit: an American Airlines A320 landing at Reagan National (DCA) for an emergency at DFW; an emergency landing is break",
-      "title": "American Airlines flight lands safely at DFW Airport after midair issue"
     },
     "f14b1185702b7fb5": {
       "at": "2026-12-09T17:13:14.410236+00:00",
