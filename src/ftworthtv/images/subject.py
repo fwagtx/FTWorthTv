@@ -1100,6 +1100,10 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   "rescued", "pulled from", " dies ", " died ", "killed", " dead ", "arrested", "charged with", "indicted", "sentenced",
                   # Nov 30, render 422: WFAA's "Grand jury indicts former TCU player ..." drew a 2009 TCU game photo
                   " indicts ", "indictment",
+                  # Dec 10, render 717: FOX 4's "Dallas janitorial company owner accused of bribing city official for Love
+                  # Field, $35M contracts" drew a Love Field concourse full of travelers (entity:love field): an accusation or
+                  # a charge is a happening like the arrest, and the airport it names is where it happened, never its picture
+                  " accused of ", " accused in ", "charged in ", "faces charges", "facing charges", " bribing ", " bribery",
                   # Nov 26, render 288: FOX 4's "Fort Worth motorcyclist recovering after hit-and-run" drew the downtown skyline
                   "hit-and-run", "hit and run", "struck by", "run over", "rear-ended", "t-boned", "rollover",
                   # Nov 26, render 290: "Eagles DB DeJean (concussion) exits win early at Cowboys" drew the stands at a 2017 bowl game

@@ -1048,12 +1048,24 @@ _FAITH_CLAIM_RE = re.compile(r"\b(?:the Lord|God|Allah|the Almighty|Waheguru|Jes
 _RELEASE_TODAY_RE = re.compile(r"\btoday announced\b|\bannounced today\b(?!['’])")
 
 
+# the day a thing happened, by its weekday or its date ("on Wednesday evening", "Dec. 9"); never "Black Friday" or "Cyber
+# Monday", which are names
+_DAY_NAMED_RE = re.compile(r"(?<!Black )(?<!Cyber )(?<!Good )(?<!Super )\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|"
+                           r"Sunday)\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b")
+
+
 def _fuller_than_dek(out: list[str], part: str, title: str, raw_first: str) -> bool:
     """Is `part`, about to go as a repeat of the caption's only sentence, the lede that names what a vague dek did not? Only
     a dek alone in the caption (the summary's first sentence) that shares no word with the headline gives way, and only to
     a sentence that does (the words `checks.off_subject` reads: never "Fort Worth" or "city" alone)."""
     if not title or len(out) != 1 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first:
         return False
+    # Dec 10, render 717: CBS News Texas's dek "Three people were hospitalized after an explosion at a Dallas apartment
+    # building where crews were working." kept the caption and its lede, "... at an apartment building in Dallas on Wednesday
+    # evening, officials said.", went as its repeat: the post went out the next morning with only "just before 5 p.m." to say
+    # when. The lede that names the day takes the place of a dek that does not
+    if _DAY_NAMED_RE.search(part) and not _DAY_NAMED_RE.search(out[0]):
+        return True
     from .checks import off_subject
     return bool(off_subject(out[0], title)) and not off_subject(part, title)
 
@@ -1242,7 +1254,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         terms = sentence_terms(part)
-        if (any(_similar(part, prev) or shared_run(prev, part) for prev in out)      # og:description often repeats the first paragraph
+        if (any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out)   # og:description often repeats the first paragraph
                 or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)
                 or terms and any(terms & sentence_terms(prev) for prev in out)):    # "seven years of probation" again (render 708)
             # ("$7 million" a second time is the nut graf repeating itself) ... unless what repeats is a dek that never names
@@ -1428,8 +1440,22 @@ def _content_stems(text: str) -> set[str]:
             if len(w) > len(end) + 3 and w.endswith(end):
                 w = w[:-len(end)]
                 break
+        # Dec 10, render 717: CBS News Texas's "Three people were hospitalized after an explosion ..." and, three sentences
+        # on, "Three people have been taken to the hospital." both went into the caption: "hospitalized" is "the hospital"
+        w = re.sub(r"^([a-z]{6,})iz(?:e|ation)?$", r"\1", w)
         out.add(w)
     return out
+
+
+# Dec 10, render 717: CBS News Texas's "Three people have been taken to the hospital." came three sentences after "Three
+# people have been hospitalized following an explosion ...", and both went out: a sentence whose every word but a light verb
+# is already in one the caption carries says nothing new ("Fort Worth police said the man died." adds "died" and stays)
+_LIGHT_VERB_STEMS = {"taken", "take", "sent", "brought", "rush", "transport", "went", "gone", "got", "get", "made", "make"}
+
+
+def _adds_nothing(part: str, prev: str) -> bool:
+    sa, sb = _content_stems(part), _content_stems(prev)
+    return len(sa) >= 3 and len(sa & sb) >= 3 and not (sa - sb - _LIGHT_VERB_STEMS)
 
 
 def _restates_clause(dek: str, s: str, share: float = 0.8) -> bool:

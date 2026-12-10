@@ -7062,3 +7062,52 @@ def test_render_716_rules(settings):
                         "feed_tags": ["Education", "Hays County", "Local", "News", "San Marcos", "Texas", "Top Stories"]})
     kept, dropped = filter_stories([kxan], settings, State(settings.state_path), now)
     assert not kept and dropped and re.match(r"not local enough", dropped[0][1]), dropped
+
+
+def test_render_717_rules(settings):
+    """Dec 10, render 717: CBS News Texas's "Explosion at Dallas apartment building under construction sends 3 people to the
+    hospital, officials say" went to the caption with its dek ("Three people were hospitalized after an explosion ...") in
+    place of the lede that says when ("... in Dallas on Wednesday evening, officials said."), and closed on "Three people have
+    been taken to the hospital." a second time; FOX 4's "Dallas janitorial company owner accused of bribing city official for
+    Love Field, $35M contracts" drew a Love Field concourse full of travelers."""
+    from ftworthtv.images.subject import happened, plan_subject
+    from ftworthtv.writer import _adds_nothing, _similar
+    cbs = ("Three people were hospitalized after an explosion at a Dallas apartment building where crews were working. Three people "
+           "have been hospitalized following an explosion at an apartment building in Dallas on Wednesday evening, officials said. "
+           "Dallas Fire-Rescue crews were called to the 3900 block of Maple Avenue in the Oak Lawn neighborhood just before 5 p.m. "
+           "Officials said there was an explosion while construction crews were welding in an apartment building under "
+           "construction. Three people have been taken to the hospital. Their conditions are unknown at this stage, but officials "
+           "said all three victims were reported as being awake, alert and able to communicate with the paramedics. DFR said crews "
+           "did not get natural gas readings while on scene. CBS News Texas has reached out to Atmos Energy for comment.")
+    title = "Explosion at Dallas apartment building under construction sends 3 people to the hospital, officials say"
+    sents = _sentences(cbs, title=title)
+    assert sents[0].startswith("Three people have been hospitalized following") and "on Wednesday evening" in sents[0], sents
+    assert not any(s.startswith("Three people were hospitalized after") for s in sents), sents
+    assert "Three people have been taken to the hospital." not in sents, sents
+    assert any(s.startswith("Dallas Fire-Rescue crews were called") for s in sents), sents
+    # "hospitalized" is "the hospital"; a light verb ("taken") adds nothing, a new fact ("died") does
+    assert _similar("Three people were hospitalized after an explosion at a Dallas apartment building where crews were working.",
+                    "Three people have been taken to the hospital.")
+    assert _adds_nothing("Three people have been taken to the hospital.",
+                         "Three people have been hospitalized following an explosion at an apartment building in Dallas.")
+    assert not _adds_nothing("Fort Worth police said the man died.", "A man was shot in Fort Worth, police said.")
+    # a dek that already names the day keeps its place; a weekday inside a name is not a day
+    tues = ("A man was shot near a Fort Worth gas station on Tuesday night, police said. A man was shot near a gas station in "
+            "Fort Worth on Tuesday night, according to police. Officers found him in the parking lot of the store on East "
+            "Berry Street. He was taken to a hospital with injuries that are not life-threatening, police said.")
+    assert _sentences(tues, title="Man shot near Fort Worth gas station")[0].startswith("A man was shot near a Fort Worth gas station")
+    friday = ("Shoppers lined up early at Hulen Mall for the holiday sales this weekend. Shoppers lined up early for Black Friday "
+              "deals at Hulen Mall in southwest Fort Worth this weekend, store managers said. The mall opened at 6 a.m. with "
+              "doorbuster deals at several stores across the property.")
+    assert _sentences(friday, title="Shoppers line up early at Hulen Mall")[0].startswith("Shoppers lined up early at Hulen Mall")
+    # an accusation or a charge is a happening: a picture of it or none, never the airport it names
+    fox4 = "Dallas janitorial company owner accused of bribing city official for Love Field, $35M contracts"
+    assert happened(fox4)
+    for t in ("Former Arlington coach charged in bribery scheme", "Fort Worth man facing charges after road rage crash",
+              "Ex-council aide accused in kickback case"):
+        assert happened(t), t
+    for t in ("Dallas Love Field adds new nonstop flights for 2027", "Fort Worth approves janitorial contract for city hall"):
+        assert not happened(t), t
+    sp = plan_subject(fox4, "A Dallas business owner is charged with federal bribery for allegedly offering a city official over "
+                            "$40,000 to win multi-million-dollar janitorial contracts, including one at Dallas Love Field.", "crime")
+    assert "love-field" not in sp.entity_topics
