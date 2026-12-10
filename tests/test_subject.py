@@ -82,11 +82,19 @@ def test_headline_lessons_fixture():
         for name in row.get("not_search", []):
             assert name not in plan.search_names, (row["title"], plan.search_names, row["lesson"])
         for photo_title in row.get("rejected_photos", []):   # a found file the photo filters must refuse for this story
-            from ftworthtv.images.providers import homonym_photo, other_event_photo, politician_photo, unnamed_person_photo
+            import re
+            from ftworthtv.images.providers import (homonym_photo, institution_named_after, other_event_photo, politician_photo,
+                                                    unnamed_person_photo)
+            from ftworthtv.images.subject import provider_queries
             q = (plan.search_names or [""])[0]
             story_text = f"{row['title']} {row.get('body', '')}"
+            plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", photo_title.lower()).strip() + " "
+            # the first search's words must all be in the file ("the rustic", never a rustic moth's pupa: render 716)
+            first = provider_queries(plan, row["title"], row["category"], people_allowed=True)[:1]
+            unnamed = any(not all(any(f" {alt} " in plain for alt in w.split("|")) for w in words) for (_, _, words), _ in first)
             assert other_event_photo(photo_title, q, story_text) or unnamed_person_photo(photo_title, q, story_text) or \
-                politician_photo(photo_title, "", story_text) or homonym_photo(photo_title, q, story_text), \
+                politician_photo(photo_title, "", story_text) or homonym_photo(photo_title, q, story_text) or \
+                institution_named_after(plain, q.lower(), story_text) or unnamed, \
                 (row["title"], photo_title, row["lesson"])
         if "happened" in row:                      # an event: no library stand-in, a picture of it or a text card
             from ftworthtv.images.subject import happened

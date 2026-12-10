@@ -939,10 +939,15 @@ def vantage_only(plain: str, subject: str) -> bool:
 # workers coiling a hose on a pier) for WWII veterans flying to Hawaii for the attack's 85th anniversary, as render 536's search
 # had found the "Pearl Harbor Survivors Association Patch": the subject's name was only the first half of an institution's
 # name. Of all past Commons picks for a named subject, those two are the only files whose name reads so.
+# Dec 10, render 716: KXAN's "Texas State pushes to boost graduation rates, upgrade campuses" (Texas State University) searched
+# "Texas State" and drew "2025 Texas State Capitol 03": the Capitol, a state fair, a railroad or a museum named after the
+# subject is that building, not the subject
 _INSTITUTION_TAIL_RE = re.compile(r"(?:naval (?:shipyard|station|base|air station)|shipyard|navy yard|joint base|air force base|"
                                   r"survivors association|association|foundation|society|high school|middle school|elementary|"
                                   r"independent school district|isd|university|college|hospital|medical center|airport|"
-                                  r"police department|fire department|chamber of commerce|national cemetery|cemetery)(?![a-z0-9])")
+                                  r"police department|fire department|chamber of commerce|national cemetery|cemetery|"
+                                  r"capitol|capital building|fair|fairgrounds|railroad|railway|museum|library|prison|penitentiary)"
+                                  r"(?![a-z0-9])")
 
 
 def institution_named_after(plain: str, subject: str, story_text: str = "") -> bool:

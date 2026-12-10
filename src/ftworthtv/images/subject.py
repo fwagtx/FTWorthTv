@@ -130,13 +130,19 @@ def _elsewhere(entity: str) -> bool:
 
 
 _KNOWN: set[str] = {p for phrases, topic in TOPIC_RULES if topic in ENTITY_TOPICS for p in phrases if p.strip()}
+# Dec 10, render 716: ESPN's "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?" drew Fort Worth Mayor Mattie
+# Parker for the Cowboys' defensive coordinator, Christian Parker: "Parker" sat inside the library's "mattie parker", so it
+# counted as a known subject, never took the full name the story gives (full_name) and reached her topic. A person's library
+# topic is hers only by her whole name; a surname alone is anyone's
+PERSON_TOPICS = {"mattie-parker"}
+_KNOWN_PEOPLE: set[str] = {p.strip() for phrases, topic in TOPIC_RULES if topic in PERSON_TOPICS for p in phrases if p.strip()}
 
 
 def _known_subject(low: str) -> bool:
     """'Cowboys ...' at the start of a headline names the team even when nothing else repeats it."""
     if low in GENERIC_PLACE_WORDS:
         return False                     # "Hall" alone is a surname, not Bass Hall or City Hall (Dec 1, render 444)
-    return any(low == p.strip() or (len(low) > 3 and (low in p or p in low)) for p in _KNOWN)
+    return any(low == p.strip() or (len(low) > 3 and (p in low or (low in p and p.strip() not in _KNOWN_PEOPLE))) for p in _KNOWN)
 
 
 def _capitalised(tok: str) -> bool:
@@ -561,7 +567,9 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
             # and a phrase inside the name counts only as words too: Dec 4, render 509, CBS News Texas's "Texas Education
             # Freedom Account program opens applications ..." drew UNT's Crumley Hall in Denton, because "unt " sits inside
             # "account " (and inside "Hunt County" or "Mount Vernon")
-            if topic not in ENTITY_TOPICS or not any(p.strip() and (phrase_in(p, low) or (not nickname and not generic and whole and whole.search(p)))
+            # a person's topic needs the person's whole name inside the name: "Parker" alone is not Mattie Parker (render 716)
+            if topic not in ENTITY_TOPICS or not any(p.strip() and (phrase_in(p, low) or (not nickname and not generic and topic not in PERSON_TOPICS
+                                                                                      and whole and whole.search(p)))
                                                      for p in phrases):
                 continue
             if _elsewhere(name) and topic in FORT_WORTH_ONLY:        # Dallas City Hall is not Fort Worth City Hall
@@ -1051,6 +1059,8 @@ def looks_like_person(name: str) -> bool:
     """Two or three capitalised words with no organisation or venue word: Ty Myers, Cooper Flagg, Bo French."""
     words = name.split()
     low = name.lower()
+    if words and words[0].lower() == "the":
+        return False                     # "The Rustic", "The Colony": a name with its article is a place or a business (render 716)
     return 2 <= len(words) <= 3 and not any(w in low.split() or low.endswith(" " + w) for w in ORG_WORDS) and not any(ch.isdigit() for ch in name)
 
 
@@ -1302,6 +1312,18 @@ def restaurant_chain(name: str, title: str, category: str) -> bool:
     return category in ("food", "business") and bool(_RESTAURANT_TITLE_RE.search(title or "")) and not is_venue(name)
 
 
+# Dec 10, render 716: WFAA's "The Rustic opening second North Texas location at Grandscape in The Colony" searched "Rustic" and
+# drew Commons' "Early stage of rustic pupa" (a moth's pupa on a leaf): a one-word name that the headline writes only after
+# "The" is the name with its article (The Rustic, a restaurant and music venue), and the bare word is an ordinary adjective.
+# The search and the file keep the article
+def article_name(name: str, title: str) -> bool:
+    """'The Rustic': a one-word name that the headline only ever writes after "The" is searched with its article."""
+    if len(name.split()) != 1 or name.isupper() or _known_subject(name.lower()) or _is_place(name):
+        return False
+    hits = list(re.finditer(r"\b" + re.escape(name) + r"\b", title or ""))
+    return bool(hits) and all(re.search(r"\bthe\s+$", (title or "")[:h.start()], re.I) for h in hits)
+
+
 def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_allowed: bool = False, city: str = "") -> list[tuple[tuple, str]]:
     """(query tuple, subject label) pairs for the search providers, one named subject at a time.
 
@@ -1331,6 +1353,9 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             if m and m.group(1).lower() in BRAND_POSSESSIVE_VERBS:
                 words = (f"{name.lower()}'s|{name.lower()}’s|{name.lower()}s",)   # "Portillo's closes": the chain, never a Coronel Pedro Portillo
                 brand_spelled = True
+        if not brand_spelled and article_name(name, title or ""):
+            name = f"The {name}"                       # "The Rustic", never a rustic moth's pupa (render 716)
+            words = (name.lower(),)
         if city and is_generic_event(name) and city.lower() not in name.lower():
             words = words + (city.lower(),)             # a generic event name needs the city too: Lake Mead has a Parade of Lights
         animal = animal_in(title)

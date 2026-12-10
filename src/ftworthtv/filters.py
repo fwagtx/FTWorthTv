@@ -134,6 +134,27 @@ def without_other_rangers(text: str) -> str:
     return _OTHER_RANGERS_RE.sub(" ", text or "")
 
 
+# Dec 10, render 716: KXAN's "'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses"
+# (filed under Hays County and San Marcos) passed as Texas news on "Texas State" alone and went to a picture of the Capitol:
+# Texas State is the university in San Marcos, and its enrollment and campuses are San Marcos news. The state's own offices
+# keep their names (the Texas State Capitol, Board of Education, Fair, Parks, troopers): only the university is taken out, and
+# only when the story says it is the university
+_TEXAS_STATE_UNIVERSITY_RE = re.compile(r"\btexas state university\b|\bbobcats\b|\bsan marcos\b", re.I)
+_TEXAS_STATE_NAME_RE = re.compile(
+    r"\bTexas State(?:\s+University(?:\s+System)?)?\b(?!\s+(?:capitol|capital|fair|parks?|board|troopers?|guard|library|cemetery|"
+    r"senat\w*|house|representatives?|rep\b|comptroller|railroad|aquarium|highway|police|health|agenc\w*|department|bar|"
+    r"teachers?|employees?|prisons?|penitentiary|historical|legislat\w*|lottery|technical|government|officials?|lawmakers|"
+    r"budget|demographer|climatologist|auditor|treasurer|securities|insurance|water|energy|office|archives|museum|veterans?))",
+    re.I)
+
+
+def without_texas_state_university(text: str, context: str = "") -> str:
+    """The text with Texas State (the university in San Marcos) taken out, when the story says it means the university."""
+    if not _TEXAS_STATE_UNIVERSITY_RE.search(f"{text or ''} {context or ''}"):
+        return text or ""
+    return _TEXAS_STATE_NAME_RE.sub(" ", text or "")
+
+
 # Dec 9, render 687: NBC 5's "Jalen Brunson named TIME's 2026 Athlete of the Year" (a New York Knicks story, an NBC network
 # exclusive) passed as Texas sports news on its summary's "The Knicks beat the San Antonio Spurs to win their first title":
 # "san antonio" and "spurs" were the two Texas hits, and both were the other team. A Texas team the summary names only as
@@ -4516,8 +4537,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # like "lawmakers" or "governor" that any state's story carries
             place_in_title = any(w in _plain(without_other_rangers(unquote_titles(story.title))) for w in PLACE_WORDS)
             import dataclasses as _dc
-            scored = _dc.replace(story, title=without_other_rangers(unquote_titles(story.title)),   # a song called "Choosin' Texas"
-                                 summary=without_other_rangers(story.summary or ""))                # is not Texas, nor Power Rangers
+            both = f"{story.title} {story.summary or ''}"              # Texas State, the San Marcos university, is not Texas
+            scored = _dc.replace(story, title=without_texas_state_university(without_other_rangers(unquote_titles(story.title)), both),
+                                 summary=without_texas_state_university(without_other_rangers(story.summary or ""), both))
+            # (a song called "Choosin' Texas" is not Texas, nor Power Rangers)
             wire_national = not story.extra.get("national") and national_section_url(story.url)
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):
                 tier_keys = rel.get(f"{name}_keywords", []) or []

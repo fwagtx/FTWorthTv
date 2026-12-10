@@ -7005,3 +7005,60 @@ def test_render_715_rules(settings, now):
                 "Doors open at 6 p.m. Central and the show starts at 8.", "Shoppers lined up at 5 a.m. Black Friday morning.",
                 "Just before 1:30 a.m. Sunday, Fort Worth police were called to the block."):
         assert _split_sentences(one) == [one], one
+
+
+def test_render_716_rules(settings):
+    """Dec 10, render 716: all three drafts had the wrong picture. ESPN's "Is Cowboys' defense worse since Pettine replaced Parker
+    as playcaller?" drew Fort Worth Mayor Mattie Parker for the defensive coordinator Christian Parker; WFAA's "The Rustic opening
+    second North Texas location at Grandscape in The Colony" drew a moth's pupa ("Early stage of rustic pupa"); KXAN's "Texas
+    State pushes to boost graduation rates, upgrade campuses" drew the Texas State Capitol, and passed as Texas news on the
+    university's name alone."""
+    import re
+    from ftworthtv.filters import filter_stories, without_texas_state_university
+    from ftworthtv.images.providers import institution_named_after
+    from ftworthtv.images.subject import article_name, looks_like_person, plan_subject, provider_queries
+    from ftworthtv.state import State
+    # a surname alone never reaches a person's library topic; her whole name, her title or the story's full name still do
+    espn = ("Dallas is still searching for answers on defense despite the playcaller change. FRISCO, Texas -- Whatever Dallas Cowboys "
+            "coach Brian Schottenheimer thought would change when he took the playcalling duties away from defensive coordinator "
+            "Christian Parker and gave them to senior defensive assistant Mike Pettine, it hasn't happened.")
+    plan = plan_subject("Is Cowboys' defense worse since Pettine replaced Parker as playcaller?", espn, "sports")
+    assert "mattie-parker" not in plan.entity_topics, plan
+    for title, body in (("Fort Worth Mayor Mattie Parker won't run for reelection", "Mattie Parker said Tuesday."),
+                        ("Parker to deliver her last State of the City address", "Fort Worth Mayor Mattie Parker will deliver it."),
+                        ("Mayor Parker announces new housing plan", "Fort Worth Mayor Mattie Parker announced a plan.")):
+        assert "mattie-parker" in plan_subject(title, body, "politics").entity_topics, title
+    # "The Rustic" keeps its article in the search and in the file; a name with "The" is never a person
+    title = "The Rustic opening second North Texas location at Grandscape in The Colony"
+    rustic = plan_subject(title, "The 13,000-square-foot restaurant and live music venue will feature a wood-fired grill.", "food")
+    pairs = [(q, label) for q, label in provider_queries(rustic, title, "food") if "rustic" in label]
+    assert pairs and all(q[2][0] == "the rustic" and label == "entity:the rustic" for q, label in pairs), pairs
+    plain = " early stage of rustic pupa jpg "
+    assert not all(any(f" {alt} " in plain for alt in w.split("|")) for w in pairs[0][0][2])
+    assert all(f" {w} " in " the rustic dallas jpg " for w in pairs[0][0][2])
+    assert not looks_like_person("The Rustic") and looks_like_person("Christian Parker")
+    assert article_name("Rustic", title) and not article_name("Rustic", "Rustic charm draws crowds to The Rustic")
+    assert not article_name("Cowboys", "The Cowboys host the Eagles")             # a known subject keeps its own search
+    # a building named after the subject is that building, unless the story is about it
+    story = "Texas State pushes to boost graduation rates. For Texas State University, enrollment set a record."
+    assert institution_named_after(" 2025 texas state capitol 03 jpg ", "texas state", story)
+    assert not institution_named_after(" texas state university old main jpg ", "texas state", story)
+    assert not institution_named_after(" texas state capitol jpg ", "texas state", "Lawmakers gather at the Texas State Capitol")
+    # Texas State, the San Marcos university, is not Texas news on its name; the state's own offices keep theirs
+    assert "Texas" not in without_texas_state_university("Texas State pushes to boost graduation rates", story)
+    for kept in ("Texas State Capitol reopens after renovation", "Texas State Board of Education adopts new rules",
+                 "Texas State Fair attendance tops 2 million"):
+        assert without_texas_state_university(kept, kept) == kept
+        assert without_texas_state_university(kept, f"{kept} near Texas State University") == kept
+    now = datetime(2026, 12, 10, 13, 42, tzinfo=timezone.utc)
+    kxan = Story(id="txstate", source="KXAN Austin", source_kind="rss",
+                 title="'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses",
+                 summary=("For Texas State University, record-setting annual enrollment numbers are only part of the story. The "
+                          "primary focus remains on boosting graduation rates and elevating the institution's prestige among the "
+                          "nation's largest universities."),
+                 url="https://www.kxan.com/news/education/we-almost-cant-help-but-grow-texas-state-pushes-to-boost-graduation-rates-upgrade-campuses/",
+                 published=now - timedelta(minutes=30),
+                 extra={"feed_title": "KXAN Austin", "national": False, "scope": "texas",
+                        "feed_tags": ["Education", "Hays County", "Local", "News", "San Marcos", "Texas", "Top Stories"]})
+    kept, dropped = filter_stories([kxan], settings, State(settings.state_path), now)
+    assert not kept and dropped and re.match(r"not local enough", dropped[0][1]), dropped

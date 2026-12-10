@@ -740,5 +740,35 @@
    "Flower Mound"
   ],
   "lesson": "Dec 8 (render 652): the Fort Worth Business Press's reprint of a brokerage's release searched \"Flower Mound\" as its subject and found \"Nicole's Fairy Tree Chalkbox in Flower Mound TX\": a Denton County town is where a story happens, like Plano or Denton, never what its photo shows"
+ },
+ {
+  "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?",
+  "body": "Dallas is still searching for answers on defense despite the playcaller change. FRISCO, Texas -- Whatever Dallas Cowboys coach Brian Schottenheimer thought would change when he took the playcalling duties away from defensive coordinator Christian Parker and gave them to senior defensive assistant Mike Pettine, it hasn't happened.",
+  "category": "sports",
+  "mode": "search",
+  "not_topics": [
+   "mattie-parker"
+  ],
+  "lesson": "Dec 10 (render 716): ESPN's story on the Cowboys' defense since Mike Pettine took the playcalling from defensive coordinator Christian Parker drew Fort Worth Mayor Mattie Parker at a groundbreaking: \"Parker\" sat inside the library's \"mattie parker\", so a surname alone reached her topic. A person's library topic is hers only by her whole name"
+ },
+ {
+  "title": "The Rustic opening second North Texas location at Grandscape in The Colony",
+  "body": "The 13,000-square-foot restaurant and live music venue will feature a wood-fired grill, rooftop bar, outdoor concert stage and three days of grand opening fun.",
+  "category": "food",
+  "mode": "search",
+  "rejected_photos": [
+   "Early_stage_of_rustic_pupa.jpg"
+  ],
+  "lesson": "Dec 10 (render 716): WFAA's story on The Rustic's new restaurant at Grandscape searched the bare word \"Rustic\" and drew a moth's pupa on a leaf: a one-word name the headline writes only after \"The\" is searched, and must be named, with its article"
+ },
+ {
+  "title": "'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses",
+  "body": "For Texas State University, record-setting annual enrollment numbers are only part of the story. The primary focus remains on boosting graduation rates and elevating the institution's prestige among the nation's largest universities.",
+  "category": "community",
+  "mode": "search",
+  "rejected_photos": [
+   "2025_Texas_State_Capitol_03.jpg"
+  ],
+  "lesson": "Dec 10 (render 716): KXAN's story on Texas State University's growth searched \"Texas State\" and drew the Texas State Capitol: the Capitol, a state fair, a railroad or a museum named after the subject is that building, never the subject"
  }
 ]
