@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-181255/01-performers-worry-fort-worth-s-arts-incubator-won/post.jpg",
+    "credit": "Photo: David Moreno | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/09/performers-worry-fort-worths-arts-incubator-wont-be-able-to-properly-support-theater/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-181255/01-performers-worry-fort-worth-s-arts-incubator-won/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Performers worry Fort Worth’s arts incubator won’t be able to properly support theater",
+    "caption": "The downtown hub’s second floor lacks room for large performances and entry points for set pieces, local leaders say. Hannah Bell remembers the logistical challenges her theater group faced when staging productions on the second floor of their former home — the Old Bedford School in northeast Tarrant County.\n\nThe historic city-owned building didn’t have a load-in dock for her organization, Onstage in Bedford. The company instead had to build and later tear down set pieces inside the property for each show, she explained.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/09/performers-worry-fort-worths-arts-incubator-wont-be-able-to-properly-support-theater/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown",
+    "location": "Bedford, TX"
+  },
+  "story": {
+    "id": "6b581b08eab4d88f",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Performers worry Fort Worth’s arts incubator won’t be able to properly support theater",
+    "summary": "The downtown hub’s second floor lacks room for large performances and entry points for set pieces, local leaders say. Hannah Bell remembers the logistical challenges her theater group faced when staging productions on the second floor of their former home — the Old Bedford School in northeast Tarrant County. The historic city-owned building didn’t have a load-in dock for her organization, Onstage in Bedford. The company instead had to build and later tear down set pieces inside the property for each show, she explained. Bell is now worried the city of Fort Worth might present a similar challenge for theater troupes looking to stage productions inside the planned downtown community arts incubator . In early November, Fort Worth unveiled preliminary designs for its new creative hub inside a five-story historic property at 512 W. 4th St. Concept plans include a 3,350-square-foot ballroom…",
+    "url": "https://fortworthreport.org/2026/12/09/performers-worry-fort-worths-arts-incubator-wont-be-able-to-properly-support-theater/",
+    "published": "2026-12-09T23:50:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/DSC06236-5-300x200.jpg",
+    "image_credit": "Photo: David Moreno | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Local Government",
+        "#Lead"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The city of Fort Worth originally purchased the property at 512 W. 4th St., pictured Dec. 7, 2026, to house the central library. Plans later shifted for the building to serve community art. (David Moreno | Fort Worth Report)",
+      "page_credit": "David Moreno | Fort Worth Report"
+    },
+    "category": "culture",
+    "relevance": 4,
+    "score": 1.5501
+  }
+}
