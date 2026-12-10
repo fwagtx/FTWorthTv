@@ -7525,3 +7525,55 @@ def test_render_731_a_headline_that_keeps_back_which_stadium(settings):
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "wfaa" and r.startswith("a teaser headline that keeps back which stadium") for s, r in report.skipped), \
         (report.skipped, report.dropped)
+
+
+def test_render_733_a_season_diagnosis_and_an_ap_celebrity_interview_are_not_news(settings):
+    """Dec 10, render 733: NBC 5's (the AP's) "Cowboys can't seem to fix their defense as another season slips away" and the AP's
+    interview "Grapevine's Mckenna Grace outgrows playing the younger version of other actors" were both drafted as sports text
+    cards; the second for "stars" ("played the kid versions of other stars") alone."""
+    from ftworthtv.filters import entertainment_interview, infer_category, sports_diagnosis_column
+    from ftworthtv.pipeline import run
+    cowboys = "Cowboys can't seem to fix their defense as another season slips away"
+    for t in (cowboys, "Mavericks can't seem to find a closer", "Rangers' bullpen falters again as another season slips away"):
+        assert sports_diagnosis_column(t), t
+    for t in ("Rangers' playoff hopes slip away with 5-3 loss to Astros", "Cowboys fix their defense, beat Eagles 24-17",
+              "TCU names Jason Eck head coach", "Seems like yesterday: Fort Worth marks 50 years of the Stockyards"):
+        assert not sports_diagnosis_column(t), t
+
+    grace_title = "Grapevine's Mckenna Grace outgrows playing the younger version of other actors"
+    grace_summary = ("McKenna Grace once played the kid versions of other stars; now, she tells the AP what it took to step into "
+                     "her own stardom. Mckenna Grace says she developed “a little bit of a complex” after spending chunks of her "
+                     "early career in childhood flashback roles.")
+    grace_url = ("https://www.nbcdfw.com/entertainment/entertainment-news/mckenna-grace-outgrows-playing-the-younger-version-of-"
+                 "other-actors/4117001/")
+    assert entertainment_interview(grace_title, grace_summary, grace_url)
+    assert not entertainment_interview("Fort Worth police to add 50 officers next year",
+                                       "Chief Eddie Garcia told The Associated Press the department's role will grow.",
+                                       "https://www.nbcdfw.com/news/local/fort-worth-police-officers/4117002/")
+    assert not entertainment_interview("Leon Bridges plays Dickies Arena Friday", "The Fort Worth singer's tour stops at home.",
+                                       "https://www.nbcdfw.com/entertainment/the-scene/leon-bridges/4117003/")
+    assert infer_category(Story(id="g", source="NBC 5 DFW", source_kind="rss", title=grace_title, summary=grace_summary,
+                                url=grace_url)) != "sports"
+    for t in ("Stars beat Blues 3-2 in overtime", "Robertson scores twice as the Stars top the Predators"):
+        assert infer_category(Story(id="s", source="NBC 5 DFW", source_kind="rss", title=t, summary="",
+                                    url="https://example.com/x")) == "sports", t
+
+    now = datetime(2026, 12, 10, 22, 13, tzinfo=timezone.utc)                    # Thursday, 4:13 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    stories = [
+        Story(id="ap-cowboys", source="NBC 5 DFW", source_kind="rss", title=cowboys,
+              summary=("Dallas revamped the defense, changed play-calling and added new starters. The results still are not "
+                       "there as the season slips away. Jerry Jones, who usually errs on the side of optimism with his Dallas "
+                       "Cowboys during training camp, cautioned against expecting too much from the overhaul of one of the "
+                       "NFL's worst defenses."),
+              published=now - timedelta(minutes=51), extra={"feed_title": "NBC 5 Dallas-Fort Worth"},
+              url="https://www.nbcdfw.com/news/sports/blue-star/cowboys-cant-seem-to-fix-their-defense/4117161/"),
+        Story(id="ap-grace", source="NBC 5 DFW", source_kind="rss", title=grace_title, summary=grace_summary,
+              published=now - timedelta(hours=4, minutes=59), extra={"feed_title": "NBC 5 Dallas-Fort Worth"}, url=grace_url),
+    ]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "ap-cowboys" and r.startswith("a sports analysis piece (the writer's diagnosis") for s, r in report.dropped), \
+        report.dropped
+    assert any(s.id == "ap-grace" and r.startswith("a celebrity's interview with the AP") for s, r in report.dropped), report.dropped

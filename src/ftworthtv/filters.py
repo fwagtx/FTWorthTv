@@ -1038,6 +1038,40 @@ def sports_question_column(title: str) -> bool:
     return t.endswith("?") and bool(_SPORTS_QUESTION_RE.search(t))
 
 
+# Dec 10, render 733: NBC 5's (the AP's) "Cowboys can't seem to fix their defense as another season slips away" ("Dallas
+# revamped the defense, changed play-calling and added new starters. The results still are not there ...") was drafted as a
+# sports text card: the writer's diagnosis of a season, as ESPN's question about the same defense was that afternoon (render
+# 728). A sports headline that says a team "can't seem to" do something, or watches the season slip away, is analysis; the
+# game, the firing or the injury it reflects on is the post. "Rangers' playoff hopes slip away with 5-3 loss to Astros" is the
+# game and stays
+_SPORTS_DIAGNOSIS_RE = re.compile(r"\b(?:can['’]t|cannot|can not|couldn['’]t) seem to\b|"
+                                  r"\bas (?:another|the|their|its|a|this) (?:[\w'’-]+ )?season (?:slips|is slipping|slipped) away\b",
+                                  re.I)
+
+
+def sports_diagnosis_column(title: str) -> bool:
+    """'Cowboys can't seem to fix their defense as another season slips away': the writer's diagnosis of a season."""
+    return bool(_SPORTS_DIAGNOSIS_RE.search(title or ""))
+
+
+# Dec 10, render 733: NBC 5's "Grapevine's Mckenna Grace outgrows playing the younger version of other actors" was the AP's
+# interview with the actress ("now, she tells the AP what it took to step into her own stardom"), localized by her hometown in
+# the headline, and was drafted as a sports text card. A celebrity's interview about a career is an entertainment feature,
+# not Fort Worth news. News that quotes what someone told the AP ("the police chief told The Associated Press") is not on an
+# entertainment page and stays
+_AP_INTERVIEW_RE = re.compile(r"\b(?:tells?|told|telling|says to|said to)\s+(?:the AP|The Associated Press)\b|"
+                              r"\bin an? (?:recent |exclusive )?interview with (?:the AP|The Associated Press)\b", re.I)
+_ENTERTAINMENT_RE = re.compile(r"/(?:entertainment|movies?|music|tv|television|celebrit(?:y|ies))(?:-news)?/|"
+                               r"\b(?:actor|actress|acting career|stardom|starring|film|movie|album|singer|songwriter|rapper|"
+                               r"Hollywood|Broadway|sitcom)\b", re.I)
+
+
+def entertainment_interview(title: str, summary: str = "", url: str = "") -> bool:
+    """An entertainer's interview with the AP about a career: an entertainment feature, not news."""
+    lead = (summary or "")[:400]
+    return bool(_AP_INTERVIEW_RE.search(lead)) and bool(_ENTERTAINMENT_RE.search(f"{url or ''} {title or ''} {lead}"))
+
+
 # Dec 6, render 597: the Fort Worth Report's "Five noteworthy events through a Tarrant County lens" (the Report's look back at
 # its 2026: the Buddhist monks' Walk for Peace, the 250th ...) was drafted for 4:50 with a firefighter before a 9/11 victims'
 # quilt and a caption that said "The Fort Worth Report was there to cover them with stories and visuals": an outlet's look back
@@ -4340,6 +4374,11 @@ def infer_category(story: Story) -> str:
     text, title = _NOT_SPORTS_RE.sub(" ", text), _NOT_SPORTS_RE.sub(" ", title)
     text, title = _NOT_BUSINESS_RE.sub(" in ", text), _NOT_BUSINESS_RE.sub(" in ", title)
     text = land_use_traffic(story.title, text)                 # neighbors' worry about a project's traffic (render 702)
+    # Dec 10, render 733: NBC 5's (the AP's) "Grapevine's Mckenna Grace outgrows playing the younger version of other actors"
+    # ("played the kid versions of other stars") was filed as sports for "stars" alone and became a sports text card. The Stars
+    # are always written with a capital: a text that never capitalizes the word means celebrities or the sky
+    if not re.search(r"\bStars\b", f"{story.title or ''} {story.summary or ''}"):
+        text, title = re.sub(r"\bstars\b", " ", text, flags=re.I), re.sub(r"\bstars\b", " ", title, flags=re.I)
     # another region's story is breaking news only when its headline says so: Nov 23, KVUE's "Mexico demands SpaceX clean up
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))
@@ -4574,6 +4613,14 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and sports_question_column(story.title) and (story.category_hint == "sports" or
                                                                                                infer_category(story) == "sports"):
             dropped.append((story, "a sports analysis piece (its headline asks a yes-or-no question), not news"))   # render 728
+            continue
+        if story.source_kind in ("rss", "video") and sports_diagnosis_column(story.title) \
+                and not _GAME_RESULT_RE.search(story.title or "") \
+                and (story.category_hint == "sports" or infer_category(story) == "sports"):
+            dropped.append((story, "a sports analysis piece (the writer's diagnosis of a season), not news"))   # render 733
+            continue
+        if story.source_kind == "rss" and entertainment_interview(story.title, story.summary or "", story.url or ""):
+            dropped.append((story, "a celebrity's interview with the AP (an entertainment feature), not news"))   # render 733
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))
