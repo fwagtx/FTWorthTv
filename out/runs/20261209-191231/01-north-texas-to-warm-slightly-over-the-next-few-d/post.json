@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-191231/01-north-texas-to-warm-slightly-over-the-next-few-d/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "sunshine-lib-downtown-fort-worth-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261209-191231/01-north-texas-to-warm-slightly-over-the-next-few-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas to warm slightly over the next few days as wind picks up",
+    "caption": "By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. A dry cold front moves through North Texas overnight.\n\nSkies stay clear as winds turn from west to northwest and pick up toward daybreak. Lows fall into the lower 40s around Dallas–Fort Worth, with upper 30s in some outlying areas.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-dfw-weather-forecast-12-9-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "afe075dc28203eb7",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas to warm slightly over the next few days as wind picks up",
+    "summary": "By this afternoon, highs will warm into the mid-60s, and we'll stay in the 60s for a few days. A dry cold front moves through North Texas overnight. Skies stay clear as winds turn from west to northwest and pick up toward daybreak. Lows fall into the lower 40s around Dallas–Fort Worth, with upper 30s in some outlying areas. Thursday will be sunny and dry, with highs in the low to mid-60s. The most noticeable change behind the front will be the drier air and a northwest breeze, with gusts near 20 mph. South winds return on Friday and turn gusty, helping temperatures climb into the upper 60s to around 70°. Clouds increase Friday night, with a few showers possible mainly east of the Metroplex into Saturday morning. Saturday will be warm and breezy, with highs in the 70s. Clouds clear from west to east, and the best chance for showers or an isolated storm stays well east of Dallas–Fort…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-dfw-weather-forecast-12-9-2026/",
+    "published": "2026-12-09T23:12:20+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2022/05/16/e38b1f11-ba48-4c99-905a-ec60ac5c593d/thumbnail/1024x576/8c9e6df7e6d053e3559bdade29cbd980/10p-Pkg-Sunscreen-Time_WCCO1EO1.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Weather"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.509
+  }
+}
