@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 17
+    "2026-12-10": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -239,7 +239,7 @@
       "community": 4,
       "crime": 3,
       "culture": 1,
-      "politics": 3,
+      "politics": 4,
       "sports": 4,
       "weather": 1
     }
@@ -358,7 +358,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 14,
+      "rss": 15,
       "video": 2,
       "wanted": 1
     }
@@ -474,7 +474,7 @@
     },
     "2026-12-10": {
       "dfw": 6,
-      "local": 9,
+      "local": 10,
       "texas": 2
     }
   },
@@ -659,11 +659,6 @@
       "reason": "daily cap for business reached",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
-    "5ac2786e0d532c3f": {
-      "at": "2026-12-08T23:44:47.434598+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown"
-    },
     "630761e6bfb9ee20": {
       "at": "2026-12-10T20:46:42.891482+00:00",
       "reason": "daily cap for crime reached",
@@ -804,11 +799,6 @@
       "reason": "daily cap for business reached",
       "title": "GOODWILL NORTH CENTRAL TEXAS CELEBRATES FOURTH QUARTER GRADUATES"
     },
-    "d8547c25aa0d059c": {
-      "at": "2026-12-08T23:44:47.434592+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington police arrest 19-year-old suspect in fatal parking lot shooting"
-    },
     "dee97de2c25f9a04": {
       "at": "2026-12-09T04:43:05.718238+00:00",
       "reason": "daily cap for community reached",
@@ -844,6 +834,11 @@
       "reason": "daily cap for business reached",
       "title": "Nine Texas Health Hospitals Recognized as 2027 Best Hospitals For Maternity Care"
     },
+    "f26d9477837e755f": {
+      "at": "2026-12-10T23:47:09.838302+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Conservator blocks FWISD superintendent evaluation as managers adopt new goals"
+    },
     "f2ccaecc6eb475b8": {
       "at": "2026-12-10T20:46:42.891491+00:00",
       "reason": "daily cap for crime reached",
@@ -863,6 +858,11 @@
       "at": "2026-12-10T00:43:39.053562+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth ISD’s projected shortfall grows to $63.7M, more spending cuts anticipated"
+    },
+    "fa9b7b9380f64f39": {
+      "at": "2026-12-10T23:47:09.838265+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas teen accused of killing her mother, police searching for second suspect"
     },
     "fc482edf87bc91b3": {
       "at": "2026-12-09T19:45:14.592496+00:00",
@@ -886,7 +886,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T15:28:00-06:00",
+  "last_post_at": "2026-12-10T17:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5270,6 +5270,20 @@
       "title": "Texas football, Arch Manning return home for opening round of College Football Playoff",
       "url": "https://www.wfaa.com/article/sports/ncaa/texas-football-arch-manning-return-home-for-opening-round-of-college-football-playoff/287-0e5f9f85-f8f9-46b8-a056-fda15c900024"
     },
+    "e990b14aca6b8ec7": {
+      "at": "2026-12-10T17:56:00-06:00",
+      "category": "politics",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463211603",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8260435790174862442",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "UT Arlington may regain much-debated polling site after Democrats take over county government",
+      "url": "https://fortworthreport.org/2026/12/10/ut-arlington-may-regain-much-debated-polling-site-after-democrats-take-over-county-government/"
+    },
     "eb72e1365c1ecbe6": {
       "at": "2026-11-26T12:45:00-06:00",
       "category": "community",
@@ -7406,6 +7420,11 @@
       "reason": "CBS Sports' Texas-Georgia position-by-position breakdown: an analyst's matchup forecast whose caption was the column's rhetoric ('tale of th",
       "title": "Who has the edge in Texas vs. Georgia? Position-by-position breakdown for SEC Championship Game"
     },
+    "c2a75ca5f658968b": {
+      "at": "2026-12-10T23:47:09.837418+00:00",
+      "reason": "another city's arts institution (a Dallas cultural institution's future home amid Dallas's arena plans), not Fort Worth news, and filed as s",
+      "title": "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts and Letters?"
+    },
     "c2b9b0904f1923d0": {
       "at": "2026-12-02T12:47:24.274136+00:00",
       "reason": "Texas Monthly's annual 'Best Things in Texas' package is a magazine list, not news; its picture was a framed poster reading 'The best things",
@@ -7847,7 +7866,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 391,
+  "total_posts": 392,
   "tried": {
     "08877ee620af3f9c": {
       "at": "2026-12-10T00:14:51.830383+00:00",
@@ -7969,6 +7988,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas Health adds beds to new McKinney hospital, bumps back opening"
     },
+    "7be46aa96041e503": {
+      "at": "2026-12-10T23:47:09.839030+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Milton Pace, longtime Fort Worth pastor and gospel music pioneer, dies at 74"
+    },
     "887eb8e1611fad06": {
       "at": "2026-12-10T15:46:53.732752+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7980,7 +8004,7 @@
       "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
     },
     "9fc9629263c45643": {
-      "at": "2026-12-10T21:22:25.773982+00:00",
+      "at": "2026-12-10T23:47:09.839037+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Acclaimed Fort Worth bakery The Sour Boule closes both locations"
     },
@@ -8153,7 +8177,8 @@
     "lib-bucceedsc05393-05-jpg",
     "commons-183476420",
     "lib-dell-city-isd-school-bus-jpg",
-    "lib-2026-05-26-texas-state-capitol-11-jpg"
+    "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp"
   ],
   "version": 1
 }
