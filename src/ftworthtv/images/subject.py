@@ -1294,6 +1294,19 @@ def _context_words(title: str, name: str) -> list[str]:
     return out
 
 
+# Dec 10, render 735: WFAA's "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course" searched "SMU" and drew
+# Flickr's "SMU Kwa Geok Choo law library", the glass dome of Singapore Management University's law library: a school's
+# initials are other schools' initials too (Singapore Management University and Saint Mary's University are SMU, Tokyo City
+# University is TCU, the Utah Transit Authority is UTA). A known acronym skips the headline-context check above, so the file
+# must say which school it is another way: by its full name, its teams, its city or its stadium
+SCHOOL_ACRONYM_WORDS = {
+    "smu": "southern methodist|mustang|mustangs|peruna|dallas|university park|ford stadium|moody coliseum",
+    "tcu": "texas christian|horned frog|horned frogs|frogs|fort worth|amon carter|amon g carter|schollmaier",
+    "unt": "north texas|mean green|denton",
+    "uta": "ut arlington|texas arlington|texas at arlington|arlington|mavericks|mavs",
+}
+
+
 AIRLINE_NAMES = {"american airlines", "southwest airlines", "southwest", "delta air lines", "delta", "united airlines", "spirit airlines",
                  "frontier airlines", "alaska airlines", "jetblue", "envoy air", "american eagle"}
 AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|embraer|737|757|767|777|787|a319|a320|a321|a330|livery|terminal"
@@ -1382,6 +1395,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             if not context:
                 continue                               # a bare acronym with nothing to check it against
             words = words + ("|".join(context),)       # Nov 23: "CMA" (the awards) found a Volvo XC40 built on Volvo's CMA platform
+        elif len(name.split()) == 1 and name.lower() in SCHOOL_ACRONYM_WORDS:
+            words = words + (SCHOOL_ACRONYM_WORDS[name.lower()],)   # Southern Methodist, never Singapore Management (render 735)
         if len(name.split()) == 1 and re.search(r"[‘'\"“]" + re.escape(name) + r"[’'\"”]", title or ""):
             # a one-word title in quotes is a work (a film, a show, an album): Nov 24, Texas Monthly's "Road to 'Heartland'"
             # searched "Heartland" and found a Flanders art-history chart. The file must also name the medium.

@@ -794,5 +794,18 @@
    "Nativity"
   ],
   "lesson": "Dec 10 (render 721): the Business Press's show at McDavid Studio, 'just down the street from Bass Performance Hall', was drafted with Bass Hall's facade: 'FW' (Fort Worth) had matched inside 'D/FW airport', and the quoted title ended at 'Magi's', leaving 'Gold' to search. A quoted show takes its own picture, its stage, or none"
+ },
+ {
+  "title": "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course",
+  "body": "The five-year partnership renewal includes a unique class debuting in spring 2027 that will feature guest lectures from Nike executives.",
+  "category": "other",
+  "mode": "search",
+  "search": [
+   "SMU"
+  ],
+  "rejected_photos": [
+   "SMU Kwa Geok Choo law library"
+  ],
+  "lesson": "Dec 10 (render 735): WFAA's story on SMU's Nike deal searched \"SMU\" and drew Flickr's \"SMU Kwa Geok Choo law library\", Singapore Management University's law library in Singapore: a school's initials are other schools' too, so the file must also name the school, its teams, its city or its stadium"
  }
 ]

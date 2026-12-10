@@ -7577,3 +7577,48 @@ def test_render_733_a_season_diagnosis_and_an_ap_celebrity_interview_are_not_new
     assert any(s.id == "ap-cowboys" and r.startswith("a sports analysis piece (the writer's diagnosis") for s, r in report.dropped), \
         report.dropped
     assert any(s.id == "ap-grace" and r.startswith("a celebrity's interview with the AP") for s, r in report.dropped), report.dropped
+
+
+def test_render_735_a_school_acronym_photo_must_name_the_school(settings, monkeypatch):
+    """Dec 10, render 735: WFAA's "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course" searched "SMU" and drew
+    Flickr's "SMU Kwa Geok Choo law library" (Singapore Management University's law library, in Singapore): SMU is a known
+    subject, so it skipped the bare-acronym context check, and the file only had to say "SMU"."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import SCHOOL_ACRONYM_WORDS, plan_subject, provider_queries
+    t = "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course"
+    lead = ("The five-year partnership renewal includes a unique class debuting in spring 2027 that will feature guest lectures "
+            "from Nike executives.")
+    for category in ("other", "business", "sports"):
+        pairs = [q for q, lab in provider_queries(plan_subject(t, lead, category), t, category) if lab == "entity:smu"]
+        assert pairs and all(SCHOOL_ACRONYM_WORDS["smu"] in q[2] for q in pairs), (category, pairs)
+    # the other schools with the page's universities' initials: TCU, UNT, UTA
+    for title, label, school in (("TCU announces new dean for its business school", "entity:tcu", "tcu"),
+                                 ("UNT opens new engineering research building", "entity:unt", "unt"),
+                                 ("UTA breaks ground on new residence hall", "entity:uta", "uta")):
+        pairs = [q for q, lab in provider_queries(plan_subject(title, "", "community"), title, "community") if lab == label]
+        assert pairs and all(SCHOOL_ACRONYM_WORDS[school] in q[2] for q in pairs), (title, pairs)
+    # an acronym the library does not know keeps the headline-context check
+    cma = "CMA Awards 2026: Lainey Wilson takes entertainer of the year"
+    pairs = [q for q, lab in provider_queries(plan_subject(cma, "", "culture"), cma, "culture", people_allowed=True)
+             if lab == "entity:cma"]
+    assert all(not any(SCHOOL_ACRONYM_WORDS["smu"] == w for w in q[2]) for q in pairs)
+
+    def cand(i, title, url):
+        return providers.PhotoCandidate(id=f"openverse-{i}", url=f"https://live.staticflickr.com/x/{i}.jpg",
+                                        credit="Photo: A (Public Domain) via Flickr", license="openverse-cc",
+                                        provider="openverse", source_url=url, title=title, alt=title, width=1024, height=505)
+    singapore = cand(1, "SMU Kwa Geok Choo law library", "https://www.flickr.com/photos/171425013@N02/49053391232")
+    halifax = cand(2, "SMU campus", "https://www.flickr.com/photos/1/2")
+    dallas = cand(3, "SMU Dallas Hall in the fall", "https://www.flickr.com/photos/1/3")
+    pairs = [q for q, lab in provider_queries(plan_subject(t, lead, "other"), t, "other") if lab == "entity:smu"]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[singapore, halifax]]))
+    assert providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}", headline=t) is None
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[singapore, halifax, dallas]]))
+    found = providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}", headline=t)
+    assert found is not None and found.id == "openverse-3"
+    # the school's full name, its team or its stadium say which school it is too
+    for title in ("Southern Methodist University (SMU) 2019", "SMU Mustangs football", "SMU Gerald J. Ford Stadium"):
+        good = cand(4, title, "https://www.flickr.com/photos/1/4")
+        monkeypatch.setattr(providers, "_search_each", lambda q, s, good=good: iter([[singapore, good]]))
+        found = providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}", headline=t)
+        assert found is not None and found.id == "openverse-4", title
