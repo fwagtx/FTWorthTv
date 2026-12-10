@@ -7406,3 +7406,45 @@ def test_render_728_a_sports_question_headline_is_the_writers_analysis(settings)
     assert not any(d.story.id == "espn" for d in report.drafts)
     assert any(s.id == "espn" and r.startswith("a sports analysis piece") for s, r in report.dropped), report.dropped
     assert not any(s.id == "nisd" and r.startswith("a sports analysis piece") for s, r in report.dropped + report.skipped)
+
+
+def test_render_729_a_live_stream_page_is_not_a_story(settings):
+    """Dec 10, render 729: NBC 5's "Coming Up: TCU to officially introduce Jason Eck as new head football coach" (lead: "The
+    live press conference will appear in the player above when it begins.") was drafted for 2:26 pm, an hour after TCU's own
+    "Tune In" post and NBC's stream of the introduction went out: a page that holds the outlet's player for a broadcast is not
+    a story, and its "is set to" is stale by the time the post goes out."""
+    from ftworthtv.filters import stream_page
+    from ftworthtv.pipeline import run
+    title = "Coming Up: TCU to officially introduce Jason Eck as new head football coach"
+    lead = ("The live press conference will appear in the player above when it begins. TCU is set to officially introduce "
+            "Jason Eck as its new head football coach on Thursday, Dec. 10. Eck joins the Horned Frogs after serving as head "
+            "coach at the University of New Mexico, where he led the Lobos to a 10-2 record.")
+    assert stream_page(title, lead)
+    assert stream_page("TCU to officially introduce Jason Eck as new head football coach", lead)       # the lead alone
+    assert stream_page(title)                                                                           # the label alone
+    for t in ("Live: TCU holds presser after Sonny Dykes coach firing", "Tune In: Jason Eck Introductory Press Conference",
+              "LIVE: Abbott to deliver remarks on border response amid wait for federal reimbursement",
+              "Live now: Houston Mayor John Whitmire delivers 2026 State of the City address",
+              "STREAMING NOW | Watch the 2026 Lombardi Award ceremony live from Houston"):
+        assert stream_page(t), t
+    assert stream_page("Fort Worth police update on officer shooting",
+                       "The news conference is scheduled for 3 p.m. and will stream live in the player above.")
+    for t, s in (("TCU introduces Jason Eck as its new head football coach",
+                  "Watch the full press conference in the player above. Jason Eck said Thursday he wants ..."),   # news + clip
+                 ("WATCH: Fan shoves Luka Doncic after wristband thrown following Spurs-Lakers game", ""),
+                 ("LIVE COVERAGE | 4 deputies among 8 patients, suspect dead in Montgomery County shooting", ""),
+                 ("Live-Action How to Train Your Dragon 2 Movie Gets First Trailer", ""),
+                 ("Coming up roses: Fort Worth Botanic Garden's rose garden reopens", ""),
+                 ("Upcoming: Fort Worth's Parade of Lights returns downtown Sunday", ""),
+                 ("The trial will be closely watched when it begins in March", "")):
+        assert not stream_page(t, s), t
+
+    now = datetime(2026, 12, 10, 20, 12, tzinfo=timezone.utc)                    # Thursday, 2:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 1
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead, category_hint="sports",
+                  published=now - timedelta(hours=1, minutes=46), extra={"feed_title": "NBC 5 Dallas-Fort Worth"},
+                  url="https://www.nbcdfw.com/news/sports/tcu-jason-eck-new-head-football-coach/4117047/")
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "nbc" and r.startswith("a live-stream page") for s, r in report.dropped), report.dropped

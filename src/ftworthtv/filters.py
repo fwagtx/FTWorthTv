@@ -686,6 +686,28 @@ def stream_guide(title: str) -> bool:
     return bool(_STREAM_GUIDE_RE.search(t) and _WATCH_OFFER_RE.search(t))
 
 
+# Dec 10, render 729: NBC 5's "Coming Up: TCU to officially introduce Jason Eck as new head football coach" (lead: "The live
+# press conference will appear in the player above when it begins. TCU is set to officially introduce ...") was drafted for
+# 2:26 pm as a sports text card, an hour after TCU's own "Tune In" post (1:17 pm) and NBC's stream of the introduction (1:42
+# pm) had gone out: a page that holds the outlet's player for a broadcast about to begin points to a stream a card cannot show,
+# and its "is set to" is stale by the time the post goes out. The event's own story follows it, as it does the "Watch live:"
+# pages the blocklist keeps out. A story whose video sits in the player ("Watch the full press conference in the player
+# above") is news with a clip and stays
+_STREAM_LABEL_RE = re.compile(r"^(?:coming up|up next|live|live now|streaming now|tune in|watch live|watch now)\s*[:|—–-]\s", re.I)
+_STREAM_LEAD_RE = re.compile(
+    r"\bwill (?:appear|stream|play|be (?:streamed|shown|carried|available))(?: live)?(?: here)? (?:in|on) the (?:video |live )?"
+    r"player\b|"
+    r"\b(?:watch|stream)(?: it)? live (?:in|on) the (?:video |live )?player\b|"
+    r"\bplayer (?:above|below) (?:when|once|as soon as) (?:it|the [\w ]{1,30}) (?:begins|starts|gets underway)\b", re.I)
+
+
+def stream_page(title: str, summary: str = "") -> bool:
+    """'Coming Up: TCU to officially introduce Jason Eck ...' ("The live press conference will appear in the player above when
+    it begins"), 'Live: TCU holds presser ...', 'Tune In: Jason Eck Introductory Press Conference': a page that holds the
+    outlet's player for a broadcast, not a story (Dec 10, render 729)."""
+    return bool(_STREAM_LABEL_RE.search((title or "").strip()) or _STREAM_LEAD_RE.search((summary or "")[:400]))
+
+
 _GRADES_RE = re.compile(r"\bgrades\s*:|\breport cards?\b", re.I)          # CBS's grades column, but only for a game: a school's
                                                                           # A-F grades or report card are education news
 
@@ -4520,6 +4542,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and remarks_not_yet_given(story.title, story.summary or ""):
             dropped.append((story, "a speech filed before it was given: the news is what is said"))
+            continue
+        if story.source_kind == "rss" and stream_page(story.title, story.summary or ""):
+            dropped.append((story, "a live-stream page for a broadcast: the event's own story follows"))   # render 729
             continue
         if story.source_kind == "rss" and archive_replay(story.title):
             dropped.append((story, "an archive broadcast to watch on the station's site, not news"))
