@@ -708,6 +708,54 @@ def stream_page(title: str, summary: str = "") -> bool:
     return bool(_STREAM_LABEL_RE.search((title or "").strip()) or _STREAM_LEAD_RE.search((summary or "")[:400]))
 
 
+# Dec 10, render 731: WFAA's "This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup" came with only its
+# feed's dek ("The Gold Cup will serve as a qualifying entry into the 2028 Copa America tournament, which is set to be hosted in
+# the U.S. again.") and WFAA's page does not open to us: drafted as a DFW sports text card, the post would never have said which
+# stadium. A headline that keeps back which place it means ("This North Texas stadium", "This Fort Worth restaurant", "These
+# Tarrant County schools") makes a post only when the story's text names it: a name in front of the noun ("the Mansfield
+# stadium"), a place's proper name ("Texas Health Mansfield Stadium", "Dickies Arena", "Fort Worth ISD") or a business's ("Joe
+# T. Garcia's"). A person ("This Arlington teen ...", "These Fort Worth volunteers ...") is the story whatever their name, and
+# "This is ..." or "This weekend ..." keeps nothing back
+_WHICH_PLACE_NOUNS = (r"light show|stadium|arena|ballpark|venue|restaurant|bar|cafe|café|bakery|brewery|eatery|diner|food truck|"
+                      r"store|shop|mall|business|company|school|campus|park|airport|hospital|church|museum|zoo|show|festival")
+_WHICH_PLACE_MODIFIERS = (r"new|old|local|popular|beloved|historic|iconic|little|small|tiny|famous|hidden|longtime|family-owned|"
+                          r"area|downtown|suburban|rural|holiday|drive-thru|drive-through|outdoor|indoor|public|private|charter|"
+                          r"high|elementary|middle|award-winning")
+_WHICH_PLACE_RE = re.compile(r"^\W*(?:[Tt]his|[Tt]hese|THIS|THESE)\s+(?!(?i:is|are|was|were|has|have|week|weekend|year|season|"
+                             r"morning|afternoon|evening|time)\b)(?:(?:[A-Z][\w'’&.-]*|" + _WHICH_PLACE_MODIFIERS + r")\s+){0,4}?"
+                             r"(?i:(" + _WHICH_PLACE_NOUNS + r"))(?:e?s)?\b")
+_PLACE_NAME_RE = re.compile(r"\b(?:[A-Z][\w'’&.-]*\s+){1,5}(?:Stadium|Field|Park|Arena|Center|Centre|Coliseum|Bowl|Dome|Pavilion|"
+                            r"Hall|Theater|Theatre|Gardens?|Ranch|Club|Market|Lake|Airport|Hospital|School|ISD|College|University|"
+                            r"Church|Museum|Zoo|Lights|Show|Festival|Fest|Mall|Plaza|Square|Brewing|Brewery|Bakery|Cafe|Café|"
+                            r"Kitchen|Grill|BBQ|Barbecue|Tavern|Saloon)\b")
+_NAME_POSSESSIVE_RE = re.compile(r"\b([A-Z][\w.&-]*)['’]s\b")
+_NOT_A_NAME = {"the", "a", "an", "this", "that", "these", "those", "its", "their", "our", "his", "her", "new", "each", "every",
+               "another", "one", "which", "what", "texas", "north", "dfw", "u.s"}
+
+
+def unnamed_place(title: str, summary: str = "") -> str:
+    """'This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup' with a text that never says which
+    stadium -> 'stadium'; '' when the headline keeps nothing back or the text names the place (Dec 10, render 731)."""
+    m = _WHICH_PLACE_RE.match(title or "")
+    if not m:
+        return ""
+    long_words = [w for w in re.findall(r"[A-Za-z][\w'’-]*", title) if len(w) > 3]
+    if m.group(1)[0].isupper() and sum(w[0].isupper() for w in long_words) <= 0.7 * len(long_words):
+        return ""          # "This Southwest Christian School senior explores Fort Worth ...": the headline names the place
+    text = summary or ""
+    shown = {w.lower() for w in re.findall(r"[\w&]+", title)} | _NOT_A_NAME
+    noun = m.group(1).lower()
+    for n in re.finditer(r"\b([A-Z][\w'’&.-]*)\s+(?i:" + re.escape(noun) + r")", text):
+        if n.group(1).strip("'’.").lower() not in shown:
+            return ""                                          # "the Mansfield stadium"
+    for p in _PLACE_NAME_RE.finditer(text):
+        if not {w.lower() for w in re.findall(r"[\w&]+", p.group(0))} <= shown:
+            return ""                                          # "Texas Health Mansfield Stadium", "Dickies Arena"
+    if any(p.group(1).strip(".").lower() not in shown for p in _NAME_POSSESSIVE_RE.finditer(text)):
+        return ""                                              # "Joe T. Garcia's"
+    return noun
+
+
 _GRADES_RE = re.compile(r"\bgrades\s*:|\breport cards?\b", re.I)          # CBS's grades column, but only for a game: a school's
                                                                           # A-F grades or report card are education news
 

@@ -7479,3 +7479,49 @@ def test_render_730_a_history_of_the_ballparks_is_a_feature(settings):
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "mlb" and r.startswith("an evergreen explainer") for s, r in report.dropped), report.dropped
+
+
+def test_render_731_a_headline_that_keeps_back_which_stadium(settings):
+    """Dec 10, render 731: WFAA's "This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup" came with
+    only its dek ("The Gold Cup will serve as a qualifying entry into the 2028 Copa America tournament ...") and was drafted
+    as a DFW sports text card that never said which stadium."""
+    from ftworthtv.filters import unnamed_place
+    from ftworthtv.pipeline import run
+    title = "This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup"
+    dek = ("The Gold Cup will serve as a qualifying entry into the 2028 Copa America tournament, which is set to be hosted in "
+           "the U.S. again.")
+    assert unnamed_place(title, dek) == "stadium"
+    assert unnamed_place("This holiday light show raises money for a children's hospital in North Texas",
+                         "The drive-thru display has more than a million lights, and the proceeds go to Cook Children's.") \
+        == "light show"
+    assert unnamed_place("This Fort Worth restaurant just made a national best-of list",
+                         "The family-owned spot has served the same recipes since 1972.") == "restaurant"
+    assert unnamed_place("These Tarrant County schools earned perfect scores", "The state released its ratings Thursday.") \
+        == "school"
+    assert unnamed_place("This North Texas Stadium Was Named A Host Venue For The 2027 Concacaf Gold Cup", dek) == "stadium"
+    for t, s in ((title, "Texas Health Mansfield Stadium will host group-stage matches next summer."),
+                 ("This Southwest Christian School senior explores Fort Worth through community service",
+                  "She has volunteered at a dozen places across the city this year."),
+                 (title, "The Mansfield stadium opened in 2025 and seats 6,000."),
+                 ("This Fort Worth restaurant just made a national best-of list", "Joe T. Garcia's was the only one in town."),
+                 ("This Fort Worth park is getting a $10 million makeover", "Gateway Park will get new trails and a dog park."),
+                 ("These Tarrant County schools earned perfect scores", "Keller ISD had three of them."),
+                 ("This Arlington teen started a new homecoming tradition for classmates without mums", ""),
+                 ("These Fort Worth volunteers deliver food to students they'll never meet", ""),
+                 ("This teen built a park for his neighborhood", ""),
+                 ("This is the most-liked TikTok video of 2026 in the U.S.", ""),
+                 ("'This is an emergency.' Cities brace for Medicaid cuts with disaster plans", ""),
+                 ("This weekend's best events in Fort Worth", ""),
+                 ("This Christmas, Fort Worth's oldest church opens its doors to everyone", "")):
+        assert unnamed_place(t, s) == "", t
+
+    now = datetime(2026, 12, 10, 21, 13, tzinfo=timezone.utc)                    # Thursday, 3:13 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 1
+    story = Story(id="wfaa", source="WFAA Sports", source_kind="rss", title=title, category_hint="sports", summary=dek,
+                  published=now - timedelta(hours=3, minutes=43), extra={"feed_title": "WFAA RSS Feed: sports"},
+                  url="https://www.wfaa.com/article/sports/soccer/2027-concacaf-gold-cup/287-24b569dd")
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "wfaa" and r.startswith("a teaser headline that keeps back which stadium") for s, r in report.skipped), \
+        (report.skipped, report.dropped)

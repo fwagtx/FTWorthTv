@@ -315,6 +315,15 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         and not statewide(story):
                     report.skipped.append((story, f"other-metro {cat}, not statewide"))
                     continue
+        from .filters import unnamed_place
+        which = unnamed_place(story.title, story.summary or "") if story.source_kind in ("rss", "video") else ""
+        if which:
+            # Dec 10, render 731: WFAA's "This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup" had
+            # only its dek to go on (WFAA's page does not open to us), and the post would never have said which stadium.
+            # Checked after the article lead was read, which may name it
+            report.skipped.append((story, f"a teaser headline that keeps back which {which} it means, and nothing we can post "
+                                          "names it"))
+            continue
         if story.source_kind in ("rss", "video") and not story.official:
             from .filters import (explainer_of_posted, same_count_incident, same_fire, same_hit_and_run, same_incident,
                                   same_personnel_news, same_seat_news, same_verdict, same_vote_of_confidence, same_hire,
