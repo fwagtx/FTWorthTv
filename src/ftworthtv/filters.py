@@ -3055,16 +3055,56 @@ _REACTION_STOP = {"with", "after", "over", "about", "from", "into", "their", "th
                   "residents", "critics", "officials", "parents", "community", "group", "groups"}
 
 
+# Dec 10, render 722: CBS News Texas's "Family questions plea deal in fatal Arlington crash involving incoming Tarrant County DA"
+# was skipped as a reaction to WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says": the three
+# words the headlines shared were the county's name and "incoming". Where the news happened, a title's "incoming" or "former",
+# and words such as "the", "for" or "year-old" say nothing of what the news is: two of the shared words must be the news's own,
+# and two headlines naming different cities tell different news. (The family was reacting to the sentence FOX 4's "Arlington
+# man receives 150 days in prison, 7 years' probation for causing fatal street racing crash" told: Arlington, fatal, crash.)
+_REACTION_GENERIC = {"the", "and", "for", "its", "his", "her", "who", "what", "when", "where", "why", "how", "which", "was",
+                     "were", "are", "has", "have", "had", "not", "but", "out", "off", "all", "can", "will", "now", "new", "next",
+                     "one", "two", "three", "first", "last", "more", "most", "amid", "than", "they", "them", "you", "your", "our",
+                     "just", "also", "still", "way", "year", "years", "old", "day", "days", "week", "weeks", "here", "there",
+                     "some", "many", "could", "would", "should", "may", "might", "future", "incoming", "outgoing", "former",
+                     "interim", "elect", "acting", "longtime", "nbc", "fox", "cbs", "wfaa", "kera", "news",
+                     # who found whom: "Man found shot, killed near Stovall Park in Arlington" is not the woman found shot outside
+                     # an Arlington home, nor is "Dallas man arrested ... after Prosper police" the Oak Cliff Kroger shooting
+                     "police", "man", "men", "woman", "women", "found"}
+_REACTION_OTHER_CITIES = ("houston", "austin", "san antonio", "el paso", "lubbock", "waco", "amarillo", "corpus christi",
+                          "oklahoma city", "tulsa")
+_REACTION_PLACES: tuple[frozenset[str], re.Pattern[str]] | None = None
+
+
+def _reaction_places() -> tuple[frozenset[str], re.Pattern[str]]:
+    """The words that only say where (cities, the county, the state, 'downtown') and a pattern for the cities a headline names."""
+    global _REACTION_PLACES
+    if _REACTION_PLACES is None:
+        cities = sorted({c for c in _TARRANT_PLACES + _INCIDENT_CITIES + _REACTION_OTHER_CITIES if c != "tarrant"},
+                        key=len, reverse=True)
+        words = {w for c in cities for w in c.split()} | {"tarrant", "county", "counties", "city", "texas", "north", "south",
+                                                          "east", "west", "northwest", "northeast", "southwest", "southeast",
+                                                          "downtown", "dfw", "metroplex", "area", "fort", "worth"}
+        _REACTION_PLACES = (frozenset(words),
+                            re.compile(r"(?<![a-z])(?:" + "|".join(re.escape(c) for c in cities) + r")(?![a-z])"))
+    return _REACTION_PLACES
+
+
 def same_reaction(title: str, summary: str, posted_title: str) -> bool:
-    """A reaction story ("advocates criticize ...") to news a post already told: three content words of the posted headline
-    are in the new one."""
+    """A reaction story ("advocates criticize ...") to news a post already told: three words of the posted headline are in
+    the new one, two of them the news's own rather than where it happened, and the two do not name different cities."""
     if not _REACTION_RE.search(title or "") or _REACTION_RE.search(posted_title or ""):
         return False
+    places, cities = _reaction_places()
 
     def words(text: str) -> set[str]:
         ws = re.findall(r"[a-z][a-z'’]{2,}", (text or "").lower())
-        return {re.sub(r"['’]s$", "", w) for w in ws if w not in _REACTION_STOP and not _REACTION_RE.fullmatch(w)}
-    return len(words(title) & words(posted_title)) >= 3
+        return {re.sub(r"['’]s?$", "", w) for w in ws                 # "Stars'" is the Stars
+                if w not in _REACTION_STOP and not _REACTION_RE.fullmatch(w)} - _REACTION_GENERIC
+    shared = words(title) & words(posted_title)
+    if len(shared) < 3 or len(shared - places) < 2:
+        return False
+    here, there = set(cities.findall((title or "").lower())), set(cities.findall((posted_title or "").lower()))
+    return not (here and there and not here & there)
 
 
 def same_signing(title: str, summary: str, posted_title: str) -> bool:

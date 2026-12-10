@@ -7246,3 +7246,65 @@ def test_render_721_a_show_down_the_street_from_bass_hall_gets_its_own_picture_o
     assert not report.drafts, [(d.story.title, d.image.subject if d.image else None) for d in report.drafts]
     assert any(s.id == "nativity" and r == "no picture of the subject that we may use" for s, r in report.skipped), \
         (report.skipped, report.dropped)
+
+
+def test_render_722_a_reaction_shares_the_news_not_the_county(settings):
+    """Dec 10, render 722: CBS News Texas's "Family questions plea deal in fatal Arlington crash involving incoming Tarrant County
+    DA" was skipped as a reaction to WFAA's "Tarrant County faces 'structural budget deficit' incoming County Judge says": the
+    words the headlines shared were "incoming", "Tarrant" and "County". The family was reacting to the sentence FOX 4's post told
+    the evening before; a reaction is matched on the news's own words, and two headlines naming different cities tell different
+    news."""
+    from ftworthtv.filters import same_reaction
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    title = "Family questions plea deal in fatal Arlington crash involving incoming Tarrant County DA"
+    budget = "Tarrant County faces 'structural budget deficit' incoming County Judge says"
+    sentence = "Arlington man receives 150 days in prison, 7 years' probation for causing fatal street racing crash"
+    assert not same_reaction(title, "", budget)                          # the county and "incoming" are not the news
+    assert same_reaction(title, "", sentence)                            # Arlington, fatal, crash
+    # the reactions the rule was made for still match (render 469), and a plural possessive is its word ("Stars'")
+    ice = "Dallas County Sheriff signs controversial agreement with ICE"
+    assert same_reaction("Immigration advocates criticize Dallas County sheriff's agreement with ICE", "", ice)
+    assert same_reaction("Immigration advocates raise concerns over Dallas County's ICE agreement", "", ice)
+    assert same_reaction("Crews respond to fire at Weatherford Aerospace", "",
+                         "Shelter in place order lifted after Weatherford Aerospace fire threatens chemical tanks")
+    assert same_reaction("Mavs staying downtown raises questions about Dallas Stars' future", "",
+                         "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas")
+    # a city's name, "the", "amid" or "police" make no news in common, and another city's story is another story
+    assert not same_reaction("2 pets die, 1 rescued as Fort Worth firefighters respond to multiple fires amid cold weather", "",
+                             "Fort Worth ISD reports projected academic gains across grade levels amid state takeover")
+    assert not same_reaction("Police, SWAT respond after woman found shot outside Arlington home; 1 in custody", "",
+                             "Man found shot, killed near Stovall Park in Arlington")
+    assert not same_reaction("APD SWAT responds to person barricaded inside southwest Austin home", "",
+                             "Police, SWAT units responding after 1 shot by barricaded suspect in Arlington home")
+    assert not same_reaction("Dallas ISD trustee criticizes district decision to close six schools amid $128M deficit", "",
+                             "Which Arlington ISD schools could close? Committee discuss closures as enrollment declines")
+
+    now = datetime(2026, 12, 10, 16, 42, tzinfo=timezone.utc)                    # Thursday, 10:42 am Central
+    lead = ("A North Texas family is questioning whether justice was served after the driver accused of killing their mother in a "
+            "high-speed crash accepted a plea deal Wednesday. Hamad was sentenced to 150 days in jail and seven years of probation "
+            "for manslaughter.")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["wfaa"] = {"at": "2026-12-09T12:55:00-06:00", "category": "politics", "scope": "local", "kind": "rss",
+                                    "source": "WFAA", "title": budget,
+                                    "url": "https://www.wfaa.com/article/news/politics/tarrant-county-judge-alisa-simmons-budget-deficit/"}
+    state.save()
+    settings.max_posts = 1
+
+    def cbs(story_id: str) -> Story:
+        return Story(id=story_id, source="CBS News Texas", source_kind="rss", title=title, summary=lead, category_hint="crime",
+                     published=now - timedelta(hours=2), extra={"scope": "local"},
+                     url=f"https://www.cbsnews.com/texas/news/arlington-deadly-crash-plea-deal-family-questions-{story_id}/")
+    report = run(settings, now=now, stories=[cbs("a")], publisher_name="dryrun")
+    assert not any(r.startswith("same news already posted") for _, r in report.skipped), report.skipped
+    state = State(settings.state_path)
+    state.data["posted"].pop("a", None)
+    state.data["posted"]["fox4"] = {"at": "2026-12-09T20:55:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                    "source": "FOX 4 Dallas-Fort Worth", "title": sentence,
+                                    "url": "https://www.fox4news.com/news/arlington-man-receives-150-days-prison"}
+    state.save()
+    report = run(settings, now=now, stories=[cbs("b")], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "b" and r.startswith("same news already posted: Arlington man receives 150 days") for s, r in report.skipped), \
+        report.skipped
