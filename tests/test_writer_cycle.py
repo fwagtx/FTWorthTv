@@ -7130,3 +7130,46 @@ def test_render_718_a_calendar_moment_without_its_picture_waits_two_hours(settin
     record_posted(run_dir, settings, {}, {})
     state = State(settings.state_path)
     assert state.tried("culture-stockyards-christmas-2026-1") and not state.tried("forecast-2026-12-10")
+
+
+def test_render_719_rules(settings, now):
+    """Dec 10, render 719: the Fort Worth Business Press's "Preneed Plan or Body Donation? A Consultant's Guide to Planning with
+    Certainty", a consultant writing to "you" about "my clients" under a funeral pre-arrangement firm's tag, was drafted as
+    business news over the downtown skyline, and its caption opened on the feed excerpt's cut-off "Both choices come from a
+    good." (the article says "... from a good place.")."""
+    from ftworthtv.filters import advice_column
+    from ftworthtv.pipeline import run
+    from ftworthtv.writer import _cut_short
+    title = "Preneed Plan or Body Donation? A Consultant’s Guide to Planning with Certainty"
+    summary = ("Purpose of this briefing You are weighing two paths: donating your body to science or putting a preneed funeral plan "
+               "in place. Both choices come from a good. You are weighing two paths: donating your body to science or putting a "
+               "preneed funeral plan in place. Both choices come from a good place. My job is to make sure the path you choose still "
+               "protects your family if things do not go as planned. With body donation, the biggest risk is that the program may "
+               "not accept your body when the time comes. When clients tell me they plan to donate, I ask one question: what "
+               "happens if the program says no? Signing up as a donor shows what you intend. It does not guarantee anything.")
+    assert advice_column(title, summary)
+    assert advice_column("A Realtor's Guide to Buying in Fort Worth This Spring")
+    assert advice_column("Planning for the unexpected", "When clients ask me about long-term care, I tell them the same thing: "
+                                                        "your plan should start before you need it.")
+    for t, s in (("Fort Worth lawyer sues city over towing fees", 'Attorney Jane Doe said "my clients were charged twice for the '
+                  'same tow" and that you could see it on the receipts. You can read the filing on the court website.'),
+                 ("A beginner's guide to the Fort Worth Stock Show and Rodeo", "The rodeo returns to Dickies Arena in January."),
+                 ("Tarrant County approves consultant's contract for jail review", "Commissioners voted 4-1 on Tuesday."),
+                 ("Fort Worth ISD adds counselors", "My job is to keep students safe, the superintendent told the board.")):
+        assert not advice_column(t, s), t
+    # the cut-off sentence goes; the sentence that finishes it is the one the article wrote
+    sents = _sentences(summary, title=title)
+    assert "Both choices come from a good." not in sents, sents
+    assert _cut_short("Both choices come from a good.", ["Both choices come from a good.", "Both choices come from a good place."])
+    assert not _cut_short("Police said.", ["Police said.", "Police said the man was taken to a hospital."])
+    assert not _cut_short("A Tarrant County jury found the man not guilty of murder.",
+                          ["A Tarrant County jury found the man not guilty of murder and not guilty of two counts of assault."])
+    assert not _cut_short("Both choices are good ones for families.", ["Both choices come from a good place."])
+    story = Story(id="preneed", source="Fort Worth Business Press", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthbusiness.com/featured/preneed-plan-or-body-donation-a-consultants-guide-to-planning-with-certainty/",
+                  published=now - timedelta(hours=1), category_hint="business", extra={"scope": "local"})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "preneed" and r.startswith("a professional's advice column") for s, r in report.dropped + report.skipped), \
+        report.dropped

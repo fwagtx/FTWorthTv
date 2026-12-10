@@ -1151,6 +1151,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = _split_sentences(text)
     if cut_short and parts:
         parts = parts[:-1]                    # the lead limit cut the last sentence: drop it whole, never at "Judge Mark T." (Nov 22)
+    parts = [p for p in parts if not _cut_short(p, whole)]   # "Both choices come from a good." (render 719)
     merged: list[str] = []
     # "the Tennessee Titans , stripping" closes up; "a .723 OPS" keeps its space (Nov 29, render 370: "a.723 OPS")
     parts = [re.sub(r"\s+([,.;:!?])(?!\d)", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p))) for p in parts]
@@ -1456,6 +1457,24 @@ _LIGHT_VERB_STEMS = {"taken", "take", "sent", "brought", "rush", "transport", "w
 def _adds_nothing(part: str, prev: str) -> bool:
     sa, sb = _content_stems(part), _content_stems(prev)
     return len(sa) >= 3 and len(sa & sb) >= 3 and not (sa - sb - _LIGHT_VERB_STEMS)
+
+
+# Dec 10, render 719: the Fort Worth Business Press's feed excerpt ended "Both choices come from a good." ahead of the article,
+# which says "Both choices come from a good place.", and the caption opened on the cut-off one: a sentence whose words, all of
+# them, open a longer sentence of the same text, which goes on mid-phrase ("place."), is that sentence cut short by the
+# excerpt, never one of ours. One the longer sentence goes on from with a new phrase is whole: CBS News Texas's teaser "...
+# found Christopher Jerome Blanton Jr., 30, ... not guilty of murder." ahead of "... not guilty of murder and not guilty of two
+# counts of aggravated assault ..." (Nov 25) is the editor's short form, and stays
+_PHRASE_OPENER_RE = re.compile(r"(?:and|but|or|nor|so|yet|in|on|at|after|before|for|with|without|to|from|of|by|during|near|since|"
+                               r"until|over|under|as|amid|against|about|following|including|into|onto|through|across|who|whom|"
+                               r"whose|which|that|where|when|while|because|although|though|if|unless|whether|than|according|"
+                               r"[a-z]+ing|[a-z]+ed)\b", re.I)
+
+
+def _cut_short(part: str, sentences: list[str]) -> bool:
+    stem = re.sub(r"[\s.]+$", "", part)
+    return len(stem.split()) >= 5 and any(len(s) > len(part) and s.startswith(stem + " ")
+                                          and not _PHRASE_OPENER_RE.match(s[len(stem) + 1:]) for s in sentences)
 
 
 def _restates_clause(dek: str, s: str, share: float = 0.8) -> bool:

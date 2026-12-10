@@ -1614,6 +1614,25 @@ def adviser_qa(title: str, summary: str = "") -> bool:
     return bool(_ADVISER_QA_RE.search(f"{title or ''} {(summary or '')[:400]}"))
 
 
+# Dec 10, render 719: the Fort Worth Business Press's "Preneed Plan or Body Donation? A Consultant's Guide to Planning with
+# Certainty" (filed under a funeral pre-arrangement firm's tag) was drafted as business news over a downtown skyline: a consultant
+# writing to "you" about "my clients" ("My job is to make sure the path you choose ...", "When clients tell me they plan to
+# donate, I ask ..."). A professional's guide or advice column on what the firm sells is its ad, whoever runs it; a news story
+# quotes such a person, so a quote's "my clients" is not the article's own voice
+_ADVICE_GUIDE_TITLE_RE = re.compile(r"\b(?:consultant|advis[eo]r|planner|attorney|lawyer|realtor|broker|agent|accountant|CPA|banker|"
+                                    r"lender|insurer|expert|pro)['’]s (?:guide|tips|advice|checklist|playbook|primer)\b", re.I)
+_ADVICE_VOICE_RE = re.compile(r"\bmy (?:job|role|clients?|practice|firm)\b|\bclients (?:tell|ask|come to) me\b|"
+                              r"\bI (?:tell|advise|ask|remind|counsel|help|walk) (?:my |our |the )?clients\b", re.I)
+_QUOTED_RE = re.compile(r"\"[^\"]{0,400}\"|“[^”]{0,400}”")
+
+
+def advice_column(title: str, summary: str = "") -> bool:
+    if _ADVICE_GUIDE_TITLE_RE.search(title or ""):
+        return True
+    text = _QUOTED_RE.sub(" ", (summary or "")[:900])
+    return bool(_ADVICE_VOICE_RE.search(text)) and len(re.findall(r"\byou(?:r|rs|rself)?\b", text, re.I)) >= 2
+
+
 # Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident class that
 # meets March to May) was drafted captioned with its class hours: a call to apply for a program is a notice, not news
 # Dec 5, render 545: the City of Arlington's "A Season of Fun! Register Now for Arlington Parks' Winter Camps" (sign-ups for
@@ -4293,6 +4312,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if adviser_qa(story.title, story.summary or ""):
             dropped.append((story, "an adviser's Q&A on what the firm sells: an ad, not news"))
+            continue
+        if advice_column(story.title, story.summary or ""):
+            dropped.append((story, "a professional's advice column to the reader: an ad, not news"))   # render 719
             continue
         if story.source_kind == "rss" and not story.official and own_event_promotion(story.summary or "", story.url or ""):
             dropped.append((story, "an outlet selling tickets to its own event: its promotion, not news"))   # render 679
