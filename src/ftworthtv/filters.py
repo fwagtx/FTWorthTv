@@ -4293,7 +4293,12 @@ _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            r"|\b(?:flu|booster|covid(?:-19)?|vaccine|measles|rsv|allergy|tetanus|shingles) shots?\b|\bshot in the arm\b"
                            r"|\bshot clock\b|\b(?:jump|slap|wrist|tee|(?:three|3)-point|game-(?:winning|tying)|buzzer-beating) shots?\b"
                            r"|\b(?:blocked shots?|shots? on (?:goal|target)|shooting (?:guard|percentage|slump))\b"
-                           r"|\b(?:a long shot|big shots|call(?:s|ed|ing)? the shots|parting shot)\b", re.I)
+                           r"|\b(?:a long shot|big shots|call(?:s|ed|ing)? the shots|parting shot)\b"
+                           # Dec 10, render 735: NBC 5's "From shelter dogs to police K9s: North Texas nonprofit gives overlooked
+                           # pups a second chance" was filed as crime for "police" alone (a tie with "nonprofit", which crime wins)
+                           # and held back by the crime cap: a police dog or horse is an animal and its handlers' story (its
+                           # training, adoption or retirement), crime only when a crime word says so
+                           r"|\bpolice (?:k-?9s?|dogs?|horses?|canines?)\b", re.I)
 # ("Texas Bar Foundation" is lawyers, not a bar: Nov 22 a young lawyers' grant was filed as food; "Grand Theft Auto VI" is a
 # game, and its "theft" filed The Verge's GTA headlines as crime, which no national moment may be; "there's a new sheriff in
 # town" is an idiom: Dec 1, render 454, MLB.com's Rangers introduction of Shota Imanaga)

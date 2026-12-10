@@ -7622,3 +7622,23 @@ def test_render_735_a_school_acronym_photo_must_name_the_school(settings, monkey
         monkeypatch.setattr(providers, "_search_each", lambda q, s, good=good: iter([[singapore, good]]))
         found = providers.find_photo(pairs, settings, fallback=False, story_text=f"{t} {lead}", headline=t)
         assert found is not None and found.id == "openverse-4", title
+
+
+def test_render_735_a_police_dog_nonprofit_is_not_crime():
+    """Dec 10, render 735: NBC 5's "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
+    was filed as crime for "police" alone and held back by the crime cap; a crime word still makes a police dog's story crime."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="k9", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                                    url="https://www.nbcdfw.com/news/local/k9/1/", published=datetime(2026, 12, 10, 23, 5, tzinfo=timezone.utc)))
+    assert cat("From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance",
+               "A North Texas nonprofit is rescuing shelter dogs and training them to become police K9s.") == "community"
+    assert cat("Fort Worth police K-9 retires after eight years on the force") != "crime"
+    assert cat("Arlington nonprofit donates bulletproof vests to police dogs") != "crime"
+    # a crime word in the headline or the story still files it as crime
+    assert cat("Police K9 helps arrest burglary suspect in north Fort Worth") == "crime"
+    assert cat("Police dog shot during standoff in Arlington") == "crime"
+    assert cat("Fort Worth police arrest man after chase") == "crime"
