@@ -7197,3 +7197,52 @@ def test_render_720_a_dash_aside_that_points_at_this_goes():
                  "Prison Fellowship works with 600 churches, including this south Fort Worth parish.",
                  "The district named three finalists — including Arlington ISD's Jane Doe."):
         assert _POINTED_ASIDE_RE.sub("", keep) == keep, keep
+
+
+def test_render_721_a_show_down_the_street_from_bass_hall_gets_its_own_picture_or_none(settings, now):
+    """Dec 10, render 721: the Fort Worth Business Press's "Experience the Nativity like never before 'Mystery of Magi's Gold' in
+    FW this weekend" (a show at McDavid Studio, "located just down the street from Bass Performance Hall") was drafted for
+    12:17 pm with the library's Bass Hall facade (topic:bass-hall). A place the story names only as a landmark near where it
+    happens is not where it happens; "FW" (Fort Worth) had matched inside "D/FW airport"; the quote ended at "Magi's"; and
+    with Bass Hall gone the culture story would have fallen back on the downtown skyline. A quoted show takes its own
+    picture, its stage, or none."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, landmark_only, quoted_work, topics_for
+    from ftworthtv.images.subject import _QUOTED_RE, entity_topics_for, plan_subject
+    from ftworthtv.pipeline import run
+    title = "Experience the Nativity like never before ‘Mystery of Magi’s Gold’ in FW this weekend"
+    summary = ("Experience the Nativity like never before, from the same creative minds that brought North Texas multiple "
+               "engagements of “Late Nite Catechism” and “‘Til Death Do Us Part.” “Sister’s Christmas Catechism: The Mystery of the "
+               "Magi’s Gold,” powered by Broadway Direct, is at McDavid Studio in Fort Worth Dec. 10-13. The theater is located just "
+               "down the street from Bass Performance Hall. The production is part of the 2026-2027 Irwin Steel Popular "
+               "Entertainment Series lineup.")
+    topics = topics_for(f"{title} {summary}".lower(), "culture", "local", title=title)
+    assert "bass-hall" not in topics and not set(topics) & GENERIC_CITY_TOPICS, topics
+    # the hall where the show is stays the hall; a hall named only as the way to find another place does not
+    concert = "Fort Worth Symphony holiday concert at Bass Performance Hall"
+    assert "bass-hall" in topics_for(f"{concert} the symphony plays friday at bass performance hall.".lower(), "culture", "local",
+                                     title=concert)
+    assert landmark_only(["bass performance hall"], " the theater is located just down the street from bass performance hall. ")
+    assert landmark_only(["bass performance hall"], " a crash near bass performance hall closed commerce street. ")
+    assert not landmark_only(["bass performance hall"], " the show is at bass performance hall, across from the garage. ")
+    assert not landmark_only(["bass performance hall"], " a studio down the street from bass performance hall, and bass "
+                                                        "performance hall itself hosts the opening night. ")
+    # the quoted title runs to its closing quote, past the apostrophe in "Magi's"
+    assert _QUOTED_RE.findall(title) == [("Mystery of Magi’s Gold", "")]
+    assert quoted_work(title) and not quoted_work("Holiday happenings ‘yule’ look forward to across Fort Worth")
+    # "FW" is Fort Worth, never a subject, and never the "FW" inside "D/FW"
+    assert "dfw-airport" not in entity_topics_for(["FW"], "culture", title=title)
+    assert "dfw-airport" in entity_topics_for(["DFW Airport"], "business", title="DFW Airport adds a new route to Tokyo")
+    plan = plan_subject(title, summary, "culture")
+    assert not {"FW", "Gold"} & set(plan.search_names) and "dfw-airport" not in plan.entity_topics, plan
+    # a culture story with no quoted work still gets the city
+    plain = "Holiday events fill downtown Fort Worth this weekend"
+    assert set(topics_for(f"{plain} parades and markets downtown.".lower(), "culture", "local", title=plain)) & GENERIC_CITY_TOPICS
+    story = Story(id="nativity", source="Fort Worth Business Press", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthbusiness.com/entertainment/experience-the-nativity-like-never-before-mystery-of-magis-gold-in-fw-this-weekend/",
+                  published=now - timedelta(hours=1), category_hint="culture",
+                  extra={"scope": "local", "feed_tags": ["Entertainment & Sports", "Featured", "bass hall"]})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.image.subject if d.image else None) for d in report.drafts]
+    assert any(s.id == "nativity" and r == "no picture of the subject that we may use" for s, r in report.skipped), \
+        (report.skipped, report.dropped)

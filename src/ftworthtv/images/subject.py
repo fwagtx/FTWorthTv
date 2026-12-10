@@ -40,7 +40,8 @@ INSTITUTION_FALLBACK = {
     "netflix": ["streaming"], "hbo": ["streaming"], "disney+": ["streaming"], "hulu": ["streaming"],
 }
 ATTRIBUTION = ("says", "said", "tells", "told", "warns", "warned", "announces", "announced", "reports", "reported", "confirms")
-PLACES = ("fort worth", "tarrant county", "tarrant", "texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "arlington",
+# "FW" and "FTW" are Fort Worth in a headline ("... in FW this weekend", render 721), never a subject to search for
+PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "arlington",
           "keller", "southlake", "mansfield", "grand prairie", "burleson", "haslet", "north richland hills", "hurst", "euless",
           "bedford", "grapevine", "weatherford", "benbrook", "white settlement", "saginaw", "crowley", "azle", "colleyville",
           "watauga", "forest hill", "river oaks", "lake worth", "aledo", "roanoke", "trophy club", "westlake", "the colony", "denton county",
@@ -75,7 +76,8 @@ STOP = {"out and about",   # Nov 26: the Arlington Report's "Out and About in Ar
         "cold", "warming", "heavy", "rain", "snow", "ice", "largest", "biggest", "first", "last", "local", "national", "week",
         "weekend", "today", "tonight", "tomorrow", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
         "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
-        "thanksgiving", "christmas", "halloween", "good", "morning", "happy", "big", "major", "massive", "more", "most", "less",
+        "thanksgiving", "christmas", "nativity", "halloween", "good",   # Dec 10, render 721: "Experience the Nativity" names no file to find
+        "morning", "happy", "big", "major", "massive", "more", "most", "less",
         "another", "some", "many", "our", "your", "their", "his", "her", "we", "you", "they", "is", "are", "was", "were", "will",
         "can", "could", "should", "would", "has", "have", "had", "not", "downtown", "weather", "traffic", "crime", "sports", "business", "news", "things", "best", "worst", "free", "crash",
         "fire", "shooting", "storm", "storms", "tornado", "hail", "flood", "freeze", "heat", "power", "outage", "gas", "home",
@@ -249,7 +251,9 @@ ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nomine
 HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll")
 _DEATH_RE = re.compile(r"\b(dies|died|dead at|passes away|passed away|obituary|remembered|mourns?|funeral|memorial service)\b", re.I)
 
-_QUOTED_RE = re.compile(r"[‘“\"]([^’”\"]{3,80})[’”\"]|(?<![\w])'([^']{3,80})'(?![\w])")
+# Dec 10, render 721: "'Mystery of Magi's Gold'" ended at "Magi's" (a curly apostrophe is the curly closing quote), and "Gold"
+# was left to search: a ’ with a letter right after it is an apostrophe inside the title, never its end
+_QUOTED_RE = re.compile(r"[‘“\"]((?:[^’”\"]|’(?=[^\W\d_])){3,80})[’”\"]|(?<![\w])'([^']{3,80})'(?![\w])")
 
 
 # names that begin with a number word, which the run builder would otherwise strip as "Two Fort Worth men" (Nov 22:
@@ -560,7 +564,9 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
     for name in names:
         low = " " + name.lower() + " "
         nickname = low.strip() in TEAM_FULL_NAMES      # "Mavericks" alone is not "uta mavericks": only a phrase inside the name counts
-        whole = re.compile(r"(?<![\w&])" + re.escape(low.strip()) + r"(?![\w&])") if low.strip() else None
+        # Dec 10, render 721: "FW" (Fort Worth, in "'Mystery of Magi's Gold' in FW this weekend") sat inside "d/fw airport":
+        # a slash joins letters into one word, so "D/FW" is no place for "FW"
+        whole = re.compile(r"(?<![\w&/])" + re.escape(low.strip()) + r"(?![\w&/])") if low.strip() else None
         generic = low.strip() in GENERIC_PLACE_WORDS     # Dec 1, render 444: "Hall" (a TCU freshman) drew Bass Performance Hall
         for phrases, topic in TOPIC_RULES:
             # a name inside a longer phrase counts only as whole words: "D" (a letter grade) sits inside "dickies arena"

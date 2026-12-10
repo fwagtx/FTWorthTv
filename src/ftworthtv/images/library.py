@@ -478,6 +478,33 @@ def topic_excluded(topic: str, text: str) -> bool:
     return any(p in low for p in TOPIC_EXCLUDE.get(topic, ()))
 
 
+# Dec 10, render 721: the Fort Worth Business Press's "Experience the Nativity like never before 'Mystery of Magi's Gold' in FW
+# this weekend" (a show at McDavid Studio, "located just down the street from Bass Performance Hall") was drafted with Bass
+# Hall's facade as its stage: a place the story names only as a landmark near where it happens is not where it happens
+_LANDMARK_BEFORE_RE = re.compile(r"(?:(?:down|up|across) the (?:street|road|block) from|across from|around the corner from|"
+                                 r"next door to|next to|near|nearby|close to|adjacent to|steps (?:away )?from|"
+                                 r"(?:a|one|two|three|four|five|\d+) blocks? (?:away )?from|a short walk from|walking distance (?:of|from)|"
+                                 r"minutes (?:away )?from|a stone['’]s throw from|in the shadow of|"
+                                 r"(?:just )?(?:south|north|east|west|southeast|southwest|northeast|northwest) of)\s+(?:the\s+)?$")
+
+
+def landmark_only(phrases, hay: str) -> bool:
+    """Every mention of the topic's place names it as a landmark near the story's place ("down the street from Bass
+    Performance Hall"), never as the place itself."""
+    spots = []
+    for p in phrases:
+        core = p.strip()
+        if core:
+            spots += [m.start() for m in re.finditer(r"(?<![a-z0-9])" + re.escape(core), hay)]
+    return bool(spots) and all(_LANDMARK_BEFORE_RE.search(hay[max(0, s - 60):s]) for s in spots)
+
+
+def quoted_work(title: str | None) -> bool:
+    """The headline quotes a title of two words or more: a show, a film, an album, an exhibit ("'Mystery of Magi's Gold'")."""
+    from .subject import _QUOTED_RE
+    return any(len((a or b).split()) >= 2 for a, b in _QUOTED_RE.findall(title or ""))
+
+
 def headline_elsewhere(title: str | None) -> bool:
     """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629)."""
     head = (title or "").lower()
@@ -503,7 +530,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     for phrases, topic in TOPIC_RULES:
         hay = head if topic in TITLE_ONLY else low
         if (any(phrase_in(p, hay) for p in phrases) and topic not in out and not (elsewhere and topic in FORT_WORTH_ONLY) and venue_fits(topic, whole, title)
-                and not topic_excluded(topic, whole)):
+                and not topic_excluded(topic, whole) and not landmark_only(phrases, hay)):
             out.append(topic)
             if len(out) >= 2:
                 break
@@ -528,6 +555,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 28, renders 331 and 332: NBC 5's "Holiday stress adding up? North Texas experts share tips ..." and "The hidden
         # costs North Texas homeowners are weighing before deciding to move" drew the downtown Fort Worth skyline: our skyline
         # stands in only for a story about our city, never for a feature about people anywhere in the region
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if category in ("culture", "events") and quoted_work(title):
+        # Dec 10, render 721: the Business Press's "Experience the Nativity like never before 'Mystery of Magi's Gold' in FW this
+        # weekend" (a show at McDavid Studio) was drafted with Bass Hall, and without it would have had the downtown skyline: a
+        # headline that quotes a work's title is about the work, which takes its own picture, its stage, or none
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _PERSON_PROFILE_RE.search(title):
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
