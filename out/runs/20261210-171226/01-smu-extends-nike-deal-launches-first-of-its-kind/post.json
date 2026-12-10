@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-171226/01-smu-extends-nike-deal-launches-first-of-its-kind/post.jpg",
+    "credit": "Photo: GeorgeTan#2...INACTIVE NOW (Public Domain) via Flickr",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://www.flickr.com/photos/171425013@N02/49053391232",
+    "photo_id": "openverse-3c162669-9d87-4e98-af44-e55e368856b7",
+    "subject": "entity:smu"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-171226/01-smu-extends-nike-deal-launches-first-of-its-kind/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course",
+    "caption": "The five-year partnership renewal includes a unique class debuting in spring 2027 that will feature guest lectures from Nike executives.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/smu-extends-nike-deal-launches-first-of-its-kind-nike-101-course/287-08797cf6-4213-4180-8d89-13ff4c418f2d\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9d06654210f15470",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "SMU extends Nike deal, launches first-of-its-kind 'Nike 101' course",
+    "summary": "The five-year partnership renewal includes a unique class debuting in spring 2027 that will feature guest lectures from Nike executives.",
+    "url": "https://www.wfaa.com/article/news/local/smu-extends-nike-deal-launches-first-of-its-kind-nike-101-course/287-08797cf6-4213-4180-8d89-13ff4c418f2d",
+    "published": "2026-12-10T16:46:51+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/f260f938-9b53-4287-8ebb-1e5ae13a1c73/20260221T020523/f260f938-9b53-4287-8ebb-1e5ae13a1c73_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news",
+        "education",
+        "business",
+        "money"
+      ],
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3034
+  }
+}
