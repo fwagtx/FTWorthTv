@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 17
+    "2026-12-09": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -225,7 +225,7 @@
       "breaking": 1,
       "business": 2,
       "community": 3,
-      "crime": 4,
+      "crime": 5,
       "culture": 1,
       "other": 1,
       "politics": 3,
@@ -344,7 +344,7 @@
     "2026-12-09": {
       "rss": 14,
       "video": 2,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -453,7 +453,7 @@
     },
     "2026-12-09": {
       "dfw": 3,
-      "local": 12,
+      "local": 13,
       "texas": 2
     }
   },
@@ -603,11 +603,6 @@
       "reason": "daily cap for politics reached",
       "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
     },
-    "5160dab12d61b570": {
-      "at": "2026-12-08T00:17:42.527396+00:00",
-      "reason": "daily cap for community reached",
-      "title": "It takes a village: James L. West announces 110-acre campus, new HQ in west Fort Worth"
-    },
     "529c337403cee178": {
       "at": "2026-12-09T19:14:16.923683+00:00",
       "reason": "daily cap for politics reached",
@@ -617,11 +612,6 @@
       "at": "2026-12-09T23:56:42.624482+00:00",
       "reason": "daily cap for community reached",
       "title": "‘Beacon of shining light’: DFW Airport chaplains honored for service to travelers, staff"
-    },
-    "54da40ca98982b6c": {
-      "at": "2026-12-08T00:17:42.527410+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Sources: Missouri QB Simmons, Dart's backup at Ole Miss, declares for NFL draft"
     },
     "58fc6c07dc36d660": {
       "at": "2026-12-09T02:13:28.333423+00:00",
@@ -673,10 +663,10 @@
       "reason": "daily cap for crime reached",
       "title": "Leader of $62 million global fraud scheme involving disguises and North Texas victims pleads guilty"
     },
-    "8c34116528ac95fc": {
-      "at": "2026-12-08T00:17:42.527415+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "NFL draft prep ahead of the CFP: Nine experts on 30 questions, just under five months out from Round 1"
+    "8513394a7760a0b3": {
+      "at": "2026-12-10T00:43:39.053606+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Arlington students deliver Christmas cheer to Ronald McDonald House"
     },
     "8d8693f395ea58c0": {
       "at": "2026-12-10T00:14:51.829273+00:00",
@@ -723,10 +713,10 @@
       "reason": "daily cap for community reached",
       "title": "Start Your Christmas Shopping Early and Save Big During the Sonos Recertified Sale"
     },
-    "b3ba0359e45b769f": {
-      "at": "2026-12-08T00:17:42.527425+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Here are the first photos from NASA’s new Roman Space Telescope"
+    "abd73d3408898a7b": {
+      "at": "2026-12-10T00:43:39.053603+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
     "b5e05fe983adb1de": {
       "at": "2026-12-08T02:52:42.668663+00:00",
@@ -883,6 +873,11 @@
       "reason": "daily cap for culture reached",
       "title": "Marvel Releases Full Clip Showing Steve Rogers and Thor Reuniting in Avengers: Doomsday"
     },
+    "f9dc919d2e4d0199": {
+      "at": "2026-12-10T00:43:39.053562+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth ISD’s projected shortfall grows to $63.7M, more spending cuts anticipated"
+    },
     "fc482edf87bc91b3": {
       "at": "2026-12-09T19:45:14.592496+00:00",
       "reason": "daily cap for community reached",
@@ -890,7 +885,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T18:26:00-06:00",
+  "last_post_at": "2026-12-09T18:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5429,6 +5424,19 @@
       "title": "Study finds North Texas could see billions in flood damages. Here’s what can help mitigate",
       "url": "https://fortworthreport.org/2026/11/20/study-finds-north-texas-could-see-billions-in-flood-damages-heres-what-can-help-mitigate/"
     },
+    "fd6e323935258aec": {
+      "at": "2026-12-09T18:56:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "461710524",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2545521858377920912",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Police Department",
+      "title": "WANTED: Efren Hernandez-Montantes",
+      "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
     "fd892b6f65802353": {
       "at": "2026-11-23T12:40:00-06:00",
       "category": "community",
@@ -7520,7 +7528,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 371,
+  "total_posts": 372,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7538,7 +7546,7 @@
       "title": "Casino resorts could bring 17,500 DFW jobs and raise property crime, North Texas Commission report finds"
     },
     "0b2095fbc3e24bf0": {
-      "at": "2026-12-09T22:15:32.447276+00:00",
+      "at": "2026-12-10T00:43:39.054924+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
@@ -7558,7 +7566,7 @@
       "title": "MAP: Flu cases are surging, especially in Texas, these other states"
     },
     "1dcafe357fbedc15": {
-      "at": "2026-12-09T22:15:32.447278+00:00",
+      "at": "2026-12-10T00:43:39.054927+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas asks judge to make TikTok have a warning label and have higher age rating"
     },
@@ -7618,7 +7626,7 @@
       "title": "From Burleson, meet a blind, nonverbal poet and the singer who lent him her voice"
     },
     "427d197eddb14e3c": {
-      "at": "2026-12-09T22:15:32.447274+00:00",
+      "at": "2026-12-10T00:43:39.054920+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Does your pet need insurance? What to know before buying a policy in Texas"
     },
@@ -7796,6 +7804,11 @@
       "at": "2026-12-09T03:45:32.202498+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
+    },
+    "f7aabcae9a69a026": {
+      "at": "2026-12-10T00:43:39.054909+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Unable to access your Texas unemployment benefits online? Here's what you can do"
     },
     "f7c715026326d00b": {
       "at": "2026-12-09T23:14:23.612925+00:00",
