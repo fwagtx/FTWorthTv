@@ -7173,3 +7173,27 @@ def test_render_719_rules(settings, now):
     assert not report.drafts
     assert any(s.id == "preneed" and r.startswith("a professional's advice column") for s, r in report.dropped + report.skipped), \
         report.dropped
+
+
+def test_render_720_a_dash_aside_that_points_at_this_goes():
+    """Dec 10, render 720: the Fort Worth Report's "The gift of giving: Nonprofit provides Christmas cheer for children of
+    incarcerated parents" opened its caption "Prison Fellowship sees 600 North Texas churches participate in its Christmas Angel
+    Tree program — including this south Fort Worth parish.": the post never says which parish "this" one is."""
+    from ftworthtv.writer import _POINTED_ASIDE_RE
+    title = "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents"
+    summary = ("Prison Fellowship sees 600 North Texas churches participate in its Christmas Angel Tree program — including this "
+               "south Fort Worth parish. During the holidays, many children revel in gifts from loved ones. But for kids with "
+               "incarcerated parents or caregivers, this time of year is often a reminder of the gaping hole in their lives. So when "
+               "Lorena Costillo’s husband, who is serving time, got on the Prison Fellowship Angel Tree list two years ago, he was "
+               "ecstatic. The national program allows for people in prison to give their children gifts despite their incarceration.")
+    sents = _sentences(summary, title=title)
+    assert sents[0] == "Prison Fellowship sees 600 North Texas churches participate in its Christmas Angel Tree program.", sents
+    assert not any("this south Fort Worth parish" in s for s in sents), sents
+    assert any("this time of year" in s for s in sents), sents          # "this time of year" is not a pointer
+    assert (_POINTED_ASIDE_RE.sub("", "The program served 600 churches — including this south Fort Worth parish — and their "
+                                      "families this month.") == "The program served 600 churches and their families this month.")
+    for keep in ("The rodeo drew record crowds — including this year's biggest Saturday ever.",
+                 "Stores opened early across Tarrant County — including this weekend, when malls open at 6 a.m.",
+                 "Prison Fellowship works with 600 churches, including this south Fort Worth parish.",
+                 "The district named three finalists — including Arlington ISD's Jane Doe."):
+        assert _POINTED_ASIDE_RE.sub("", keep) == keep, keep

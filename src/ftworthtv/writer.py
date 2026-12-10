@@ -1158,6 +1158,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # Dec 7, render 640: KVUE's dek ended "... a nontolled highway. . AUSTIN, Texas — ...", and the caption carried "highway.."
     # (an ellipsis keeps its three dots)
     parts = [re.sub(r"(?<![.\s])\.\.(?!\.)", ".", p) for p in parts]
+    parts = [_POINTED_ASIDE_RE.sub("", p) for p in parts]    # "— including this south Fort Worth parish" (render 720)
     # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens
     # with the same sentence: FOX 4's "The driver responsible for a fatal crash in Arlington ... this week. ARLINGTON, Texas -
     # The driver responsible for a fatal crash ..." (Dec 5, render 541) is the lede, said twice
@@ -1465,6 +1466,13 @@ def _adds_nothing(part: str, prev: str) -> bool:
 # excerpt, never one of ours. One the longer sentence goes on from with a new phrase is whole: CBS News Texas's teaser "...
 # found Christopher Jerome Blanton Jr., 30, ... not guilty of murder." ahead of "... not guilty of murder and not guilty of two
 # counts of aggravated assault ..." (Nov 25) is the editor's short form, and stays
+# Dec 10, render 720: the Fort Worth Report's dek "Prison Fellowship sees 600 North Texas churches participate in its Christmas
+# Angel Tree program — including this south Fort Worth parish." opened the caption: "this parish" is the article's, which our
+# post never names. A dash aside that points at "this" or "these" (never "this year" or "this season") goes, and the sentence
+# ends where the aside began
+_POINTED_ASIDE_RE = re.compile(r"\s+[—–]\s+(?:including|like|such as|among them|along with)\s+(?:this|these)\b"
+                               r"(?!\s+(?:year|years|week|weekend|month|season|morning|afternoon|evening|night|fall|spring|summer|"
+                               r"winter|time|past|coming|holiday)\b)(?!['’]s)[^.!?—–]*?(?:\s+[—–](?=\s)|(?=[.!?][\"”’)]*$))")
 _PHRASE_OPENER_RE = re.compile(r"(?:and|but|or|nor|so|yet|in|on|at|after|before|for|with|without|to|from|of|by|during|near|since|"
                                r"until|over|under|as|amid|against|about|following|including|into|onto|through|across|who|whom|"
                                r"whose|which|that|where|when|while|because|although|though|if|unless|whether|than|according|"
