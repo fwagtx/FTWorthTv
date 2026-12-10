@@ -7448,3 +7448,34 @@ def test_render_729_a_live_stream_page_is_not_a_story(settings):
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "nbc" and r.startswith("a live-stream page") for s, r in report.dropped), report.dropped
+
+
+def test_render_730_a_history_of_the_ballparks_is_a_feature(settings):
+    """Dec 10, render 730: MLB.com's "A history of the Rangers' home ballparks" ("Since the Senators became the Rangers and
+    moved down to North Texas in 1972, the organization has cycled through three ballparks in Arlington") was drafted as DFW
+    sports with the library's Globe Life Field photo: "The history of ..." already read as a feature, "A history of ..." did
+    not."""
+    from ftworthtv.filters import evergreen_explainer
+    from ftworthtv.pipeline import run
+    title = "A history of the Rangers' home ballparks"
+    for t in (title, "A brief history of MLB strikes and lockouts amid the 10th work stoppage in modern league history",
+              "An oral history of the Rangers' 2011 World Series", "A short history of Fort Worth's Christmas lights",
+              "The history of Heisman hype, from billboards and bandages to popcorn and pancakes"):
+        assert evergreen_explainer(t), t
+    for t in ("A history of flooding has residents worried about new Fort Worth development",
+              "A history of violence: Suspect in Fort Worth shooting had prior arrests",
+              "'History Of Violence': First Look At German Adaptation Of Hit French Novel",
+              "Rangers make history with new ballpark deal", "TCU's history-making season ends in Big 12 title game"):
+        assert not evergreen_explainer(t), t
+
+    now = datetime(2026, 12, 10, 20, 43, tzinfo=timezone.utc)                    # Thursday, 2:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 1
+    story = Story(id="mlb", source="Texas Rangers (MLB.com)", source_kind="rss", title=title, category_hint="sports",
+                  summary=("Since the Senators became the Rangers and moved down to North Texas in 1972, the organization "
+                           "has cycled through three ballparks in Arlington."),
+                  published=now - timedelta(hours=1, minutes=50), extra={"feed_title": "Rangers News"},
+                  url="https://www.mlb.com/rangers/news/rangers-ballpark-history")
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "mlb" and r.startswith("an evergreen explainer") for s, r in report.dropped), report.dropped

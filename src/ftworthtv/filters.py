@@ -1090,8 +1090,22 @@ _EVERGREEN_RE = re.compile(r"[?:.]\s*(?:the|its|a brief|a short) history\b|^(?:t
                            r"\btips (?:to|for) (?:protect|manage|cope|beat|handle|avoid|stay|keep|save|survive)\b", re.I)
 
 
+# Dec 10, render 730: MLB.com's "A history of the Rangers' home ballparks" ("Since the Senators became the Rangers and moved down
+# to North Texas in 1972, the organization has cycled through three ballparks in Arlington") was drafted as DFW sports for 2:56
+# with the library's Globe Life Field photo: "The history of ..." already read as a feature, "A history of ..." did not. A
+# headline built on "a history of" that goes on to say something happened ("A history of flooding has residents worried") is
+# news and stays
+_HISTORY_OF_RE = re.compile(r"^\W*an?\s+(?:(?:brief|short|quick|complete|full|visual|oral|illustrated|little|long)\s+)?history of\b",
+                            re.I)
+_HISTORY_NEWS_VERB_RE = re.compile(r"\b(?:has|have|had|is|are|was|were|leads?|led|prompts?|prompted|haunts?|haunted|raises?|"
+                                   r"raised|sparks?|sparked|fuels?|fueled|puts?|drives?|drove|follows?|followed)\b", re.I)
+
+
 def evergreen_explainer(title: str) -> bool:
-    return bool(_EVERGREEN_RE.search(title or ""))
+    t = title or ""
+    if _HISTORY_OF_RE.search(t) and not _HISTORY_NEWS_VERB_RE.search(t):
+        return True
+    return bool(_EVERGREEN_RE.search(t))
 
 
 # Dec 9, render 683: WFAA's "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video" went to a
