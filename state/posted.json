@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 2
+    "2026-12-10": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -235,8 +235,10 @@
       "weather": 1
     },
     "2026-12-10": {
+      "community": 1,
       "politics": 1,
-      "sports": 1
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -353,7 +355,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 1,
+      "rss": 4,
       "video": 1
     }
   },
@@ -467,8 +469,8 @@
       "texas": 3
     },
     "2026-12-10": {
-      "dfw": 1,
-      "local": 1
+      "dfw": 3,
+      "local": 2
     }
   },
   "deferred": {
@@ -879,7 +881,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T06:52:00-06:00",
+  "last_post_at": "2026-12-10T08:07:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2595,6 +2597,19 @@
       "source": "NBC 5 DFW",
       "title": "H-E-B confirms expansion plans include North Arlington",
       "url": "https://www.nbcdfw.com/news/business/h-e-b-confirms-expansion-plans-include-north-arlington/4113893/"
+    },
+    "642d931ea201a213": {
+      "at": "2026-12-10T07:17:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462350811",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3995412970808914661",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: NTX warms near 70 before Sunday front brings rain and temperature drop",
+      "url": "https://www.fox4news.com/weather/dallas-weather-ntx-warms-near-70-before-sunday-front-brings-rain-temperature-drop"
     },
     "64970f8a8e5702c3": {
       "at": "2026-11-26T16:25:00-06:00",
@@ -4963,6 +4978,19 @@
       "title": "Cowboys, Salvation Army to illuminate AT&T Stadium red in celebration of 30-year partnership",
       "url": "https://www.cbsnews.com/texas/news/cowboys-salvation-army-to-illuminate-at-t-stadium-red-in-celebration-of-30-year-partnership/"
     },
+    "e230377403e188de": {
+      "at": "2026-12-10T07:42:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462350855",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1284716920945357628",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "After renowned career, Stars Hall of Fame inductee Marty Turco focused on charity",
+      "url": "https://www.nbcdfw.com/news/local/after-a-renowned-hockey-career-stars-hall-of-fame-inductee-marty-turco-honed-in-on-charity/4116885/"
+    },
     "e26709c10d75c3f1": {
       "at": "2026-11-30T21:20:00-06:00",
       "category": "community",
@@ -5405,6 +5433,19 @@
       "source": "WFAA",
       "title": "6 arrested after shooting, chase ends in Dallas, Mesquite police say",
       "url": "https://www.wfaa.com/article/news/crime/6-arrested-after-shooting-chase-ends-in-dallas-mesquite-police-say/287-ae2d481c-28fe-4c9c-9b6d-16423cac338a"
+    },
+    "f9dc919d2e4d0199": {
+      "at": "2026-12-10T08:07:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462350898",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7213447162564424596",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth ISD’s projected shortfall grows to $63.7M, more spending cuts anticipated",
+      "url": "https://fortworthreport.org/2026/12/09/fort-worth-isds-projected-shortfall-grows-to-63-7m-more-spending-cuts-anticipated/"
     },
     "faa0fc0c17804213": {
       "at": "2026-11-23T19:25:00-06:00",
@@ -7589,7 +7630,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 376,
+  "total_posts": 379,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7918,7 +7959,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-bucceedsc05393-05-jpg",
-    "commons-183476420"
+    "commons-183476420",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
