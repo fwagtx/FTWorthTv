@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-144254/01-a-history-of-the-rangers-home-ballparks/post.jpg",
+    "credit": "Photo: slgckgc via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:GlobeLifeField2021.jpg",
+    "photo_id": "lib-globelifefield2021-jpg",
+    "subject": "topic:globe-life-field"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-144254/01-a-history-of-the-rangers-home-ballparks/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "A history of the Rangers' home ballparks",
+    "caption": "Since the Senators became the Rangers and moved down to North Texas in 1972, the organization has cycled through three ballparks in Arlington.",
+    "first_comment": "Source: Texas Rangers (MLB.com) https://www.mlb.com/rangers/news/rangers-ballpark-history\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "586c0342fd3d0523",
+    "source": "Texas Rangers (MLB.com)",
+    "source_kind": "rss",
+    "title": "A history of the Rangers' home ballparks",
+    "summary": "Since the Senators became the Rangers and moved down to North Texas in 1972, the organization has cycled through three ballparks in Arlington.",
+    "url": "https://www.mlb.com/rangers/news/rangers-ballpark-history",
+    "published": "2026-12-10T18:53:19+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: Texas Rangers (MLB.com)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "Rangers News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7652
+  }
+}
