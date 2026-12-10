@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T12:38:32.760026+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-061332/02-jake-oettinger-has-nhl-best-6th-shutout-in-stars/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-061332/02-jake-oettinger-has-nhl-best-6th-shutout-in-stars/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jake Oettinger has NHL-best 6th shutout in Stars' win over Maple Leafs",
+    "caption": "Jake Oettinger stopped 30 shots for his NHL-leading sixth shutout as the Stars beat the Maple Leafs. Tyler Seguin, Nils Lundqvist and Jason Robertson scored.\n\nThe Stars have won four of their last five games – and have won four straight against Toronto. Troy Stecher’s shot off the crossbar late in the second period was among Toronto’s best scoring threats against Oettinger, whose shutouts are twice the total of any other league goaltender.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/stars-central/jake-oettinger-has-nhl-best-6th-shutout-in-stars-win-over-maple-leafs/4116828/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "719ed98b54c33733",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Jake Oettinger has NHL-best 6th shutout in Stars' win over Maple Leafs",
+    "summary": "Jake Oettinger stopped 30 shots for his NHL-leading sixth shutout as the Stars beat the Maple Leafs. Jake Oettinger stopped 30 shots for his NHL-leading sixth shutout of the season, his career high, and the Dallas Stars beat the Toronto Maple Leafs 3-0 on Wednesday night. Tyler Seguin, Nils Lundqvist and Jason Robertson scored. The Stars have won four of their last five games – and have won four straight against Toronto. Troy Stecher’s shot off the crossbar late in the second period was among Toronto’s best scoring threats against Oettinger, whose shutouts are twice the total of any other league goaltender. His 17 wins are second to 18 by Minnesota’s Jesper Wallstedt. Sergei Bobrovsky made 18 saves for the Leafs, who are winless in their last three games (0-2-1). Bobrovsky, the 38-year-old two-time Vezina Trophy winner in his first season with Toronto, lost his ninth straight start…",
+    "url": "https://www.nbcdfw.com/news/sports/stars-central/jake-oettinger-has-nhl-best-6th-shutout-in-stars-win-over-maple-leafs/4116828/",
+    "published": "2026-12-10T03:42:51+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AP26344089364258.jpg?quality=85&strip=all&fit=4770,3180",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4596
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=NyoQZMLOigY",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech",
+    "caption": "WATCH: Fort Worth Mayor Mattie Parker will deliver her last state of the city speech\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=NyoQZMLOigY\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "60c11e89a01bf42b",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech",
+    "summary": "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech today, before leaving office.",
+    "url": "https://www.youtube.com/watch?v=NyoQZMLOigY",
+    "published": "2026-12-10T11:56:56+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/NyoQZMLOigY/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "NyoQZMLOigY",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 8,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.8856
+  }
+}
