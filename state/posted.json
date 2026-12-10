@@ -7398,6 +7398,11 @@
       "reason": "the photo was a supercell (the library read 'Others hail the mockingbird' as hail); with that fixed the beat falls back to the Capitol, and ",
       "title": "Two state legislators want to change the state bird. Tarrant County birders weigh in"
     },
+    "d9995e93dc8d4fbc": {
+      "at": "2026-12-10T13:52:12.189404+00:00",
+      "reason": "not Fort Worth or regional news: Texas State University's graduation and campus plans are San Marcos news (KXAN Austin), and the photo was t",
+      "title": "'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses"
+    },
     "db303b815ccca598": {
       "at": "2026-11-29T15:15:57.169500+00:00",
       "reason": "a betting-odds piece (conference championship lines), not news (now a _BETTING_RE rule)",
@@ -7689,6 +7694,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "4 injured after mini holiday train overturns, North Texas officials say"
     },
+    "137873194a2b7eb1": {
+      "at": "2026-12-10T13:52:12.189383+00:00",
+      "reason": "retry: the photo was a moth's pupa on a leaf (Commons \"Early stage of rustic pupa\"), found by searching the bare word \"Rustic\" for The Rusti",
+      "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
+    },
     "165d0d7ca8815719": {
       "at": "2026-12-10T01:14:04.860808+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7789,11 +7799,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
-    "5ac2786e0d532c3f": {
-      "at": "2026-12-09T13:50:06.003178+00:00",
-      "reason": "retry: held for the crime cap: FOX 4's crash sentencing (8:40 am) is the day's second local crime post once a prison term counts as crime (r",
-      "title": "Fort Worth targets crime-ridden properties in ongoing demolition crackdown"
-    },
     "61ce3a763086959f": {
       "at": "2026-12-09T18:17:04.021224+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7858,6 +7863,11 @@
       "at": "2026-12-10T00:14:51.830377+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Popular Irving-based Dominican restaurant to close its doors"
+    },
+    "c9ce5269ce875c5e": {
+      "at": "2026-12-10T13:52:12.189400+00:00",
+      "reason": "retry: the photo was Fort Worth Mayor Mattie Parker for Cowboys defensive coordinator Christian Parker; a surname alone no longer reaches he",
+      "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
     },
     "cc62c261f7f80850": {
       "at": "2026-12-09T14:45:06.462999+00:00",
