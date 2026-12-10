@@ -504,11 +504,6 @@
       "reason": "daily cap for business reached",
       "title": "Push to restore the Texas Dream Act gains momentum after midterms’ political shift"
     },
-    "19db44ca11cee321": {
-      "at": "2026-12-08T03:47:44.951895+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Mariah Carey to Sing National Anthem at Super Bowl; John Legend and Lainey Wilson Also Set to Perform"
-    },
     "1dcafe357fbedc15": {
       "at": "2026-12-09T01:17:37.188606+00:00",
       "reason": "daily cap for business reached",
@@ -584,15 +579,15 @@
       "reason": "daily cap for business reached",
       "title": "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
     },
-    "4408ea97e2bddec3": {
-      "at": "2026-12-08T03:47:44.951932+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Marvel Boss Kevin Feige Says AI Wasn't Used in Avengers: Doomsday, but It Could Be Used in the Future"
-    },
     "471649c5e6a38e6c": {
       "at": "2026-12-09T04:43:05.718247+00:00",
       "reason": "daily cap for politics reached",
       "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
+    },
+    "4b52d0a8fc40b48a": {
+      "at": "2026-12-10T04:12:54.802908+00:00",
+      "reason": "daily cap for community reached",
+      "title": "ERCOT prepares to release major data center studies, but some answers may be withheld"
     },
     "4c1530b7d0efa658": {
       "at": "2026-12-09T18:17:04.020528+00:00",
@@ -613,6 +608,11 @@
       "at": "2026-12-09T23:56:42.624482+00:00",
       "reason": "daily cap for community reached",
       "title": "‘Beacon of shining light’: DFW Airport chaplains honored for service to travelers, staff"
+    },
+    "57115c791ecc5576": {
+      "at": "2026-12-10T04:12:54.802907+00:00",
+      "reason": "daily cap for business reached",
+      "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
     "58671c025106b89f": {
       "at": "2026-12-10T02:17:36.696552+00:00",
@@ -663,11 +663,6 @@
       "at": "2026-12-09T01:17:37.188618+00:00",
       "reason": "daily cap for business reached",
       "title": "6100 Legacy tower changes hands in major Plano office deal"
-    },
-    "796cc4847e43e54b": {
-      "at": "2026-12-08T03:47:44.951873+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Alleged gang member indicted on federal 'machinegun' charge in Dallas"
     },
     "7e1d660b6d815af5": {
       "at": "2026-12-08T14:49:16.304112+00:00",
@@ -744,11 +739,6 @@
       "reason": "daily cap for crime reached",
       "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
-    "b83e3601355659b5": {
-      "at": "2026-12-08T03:47:44.951943+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Super Bowl LXI: Mariah Carey To Perform National Anthem With Lainey Wilson & John Legend Also Joining Performance Lineup"
-    },
     "b9f0072b476f2ffd": {
       "at": "2026-12-10T02:45:53.239801+00:00",
       "reason": "daily cap for crime reached",
@@ -824,11 +814,6 @@
       "reason": "daily cap for crime reached",
       "title": "Arlington police arrest 19-year-old suspect in fatal parking lot shooting"
     },
-    "da8bbbce645d8750": {
-      "at": "2026-12-08T03:47:44.951891+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Mariah Carey, John Legend, Lainey Wilson to Perform During 2027 Super Bowl LXI Pregame Ceremony"
-    },
     "dee97de2c25f9a04": {
       "at": "2026-12-09T04:43:05.718238+00:00",
       "reason": "daily cap for community reached",
@@ -848,11 +833,6 @@
       "at": "2026-12-09T23:56:42.624494+00:00",
       "reason": "daily cap for politics reached",
       "title": "You could soon get a warning or ticket in Houston if you don't properly tie down your cargo load"
-    },
-    "e992dc8c8cfa0056": {
-      "at": "2026-12-08T03:47:44.951921+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Marvel Shares Touching Tribute to Sir Patrick Stewart at London Fan Event Ahead of Avengers: Doomsday Release"
     },
     "ed3984ae4daa5ef0": {
       "at": "2026-12-08T21:45:32.629531+00:00",
@@ -878,11 +858,6 @@
       "at": "2026-12-08T04:48:29.674386+00:00",
       "reason": "daily cap for politics reached",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
-    },
-    "f718fef653613d38": {
-      "at": "2026-12-08T03:47:44.951925+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Marvel Releases Full Clip Showing Steve Rogers and Thor Reuniting in Avengers: Doomsday"
     },
     "f7c715026326d00b": {
       "at": "2026-12-10T03:13:03.501691+00:00",
@@ -7677,11 +7652,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
     },
-    "3e457d87559f283d": {
-      "at": "2026-12-09T03:45:32.202506+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lynyrd Skynyrd and Foreigner double up on '27 tour coming to Fort Worth"
-    },
     "3ffb6ab4da5f389f": {
       "at": "2026-12-10T00:14:51.830373+00:00",
       "reason": "no picture of the subject that we may use",
@@ -7831,11 +7801,6 @@
       "at": "2026-12-10T01:45:28.575999+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Ending Texas tolls could mean higher taxes elsewhere, expert warns"
-    },
-    "f5a768c8a127dde8": {
-      "at": "2026-12-09T03:45:32.202498+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Dairy Queen locations to offer free mini Blizzards for ugly sweater day"
     },
     "f7aabcae9a69a026": {
       "at": "2026-12-10T00:43:39.054909+00:00",
