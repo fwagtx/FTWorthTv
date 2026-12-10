@@ -6901,3 +6901,37 @@ def test_render_707_rules():
     # the opening rule is unchanged: another city's store for a Fort Worth opening
     assert other_event_photo("toys r us department in macy's center city philadelphia.jpg", "Toys R Us",
                              "Iconic toy retailer Toys 'R' Us opens holiday pop-up store at Tanger Outlets Fort Worth")
+
+
+def test_render_708_rules(settings, now):
+    """Dec 9, render 708: FOX 4's "Arlington man receives 150 days in prison, 7 years' probation for causing fatal street racing
+    crash" opened its caption on "... was given 150 days in jail and seven years probation after pleading guilty ..." and
+    closed on "As part of his plea deal, Hamad was given seven years of probation.": a sentence term said a second time, in
+    other words, is the article repeating itself, as a dollar amount is."""
+    from ftworthtv.writer import sentence_terms, write_copy
+
+    assert sentence_terms("An Arlington man was given 150 days in jail and seven years probation after pleading guilty.") == \
+        {"150 day custody", "7 year probation"}
+    assert sentence_terms("As part of his plea deal, Hamad was given seven years of probation.") == {"7 year probation"}
+    assert sentence_terms("He got 7 years' probation.") == {"7 year probation"}
+    assert sentence_terms("She faces a seven-year prison sentence.") == {"7 year custody"}
+    assert sentence_terms("He must spend 150 days in county jail.") == {"150 day custody"}
+    assert sentence_terms("The trial lasted seven days.") == set()          # a length of time that is no sentence
+    assert sentence_terms("He was given 10 years in prison and two years of community supervision.") == \
+        {"10 year custody", "2 year probation"}
+
+    summary = ("An Arlington man was given 150 days in jail and seven years probation after pleading guilty to causing a fatal "
+               "accident in March involving street racing. ARLINGTON, Texas - An Arlington man was given 150 days in jail and "
+               "seven years probation after pleading guilty to causing a fatal accident in March involving street racing. This "
+               "week, 18-year-old Adam Hamad pleaded guilty to manslaughter for a March 2026 fatal crash in Arlington. Hamad's "
+               "original charge of racing on a highway causing death was dropped. As part of his plea deal, Hamad was given seven "
+               "years of probation. As part of his probation, he is required to spend 150 days in jail beginning today, "
+               "December 9.")
+    story = Story(id="fea6f03188d04472", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Arlington man receives 150 days in prison, 7 years' probation for causing fatal street racing crash",
+                  summary=summary, url="https://www.fox4news.com/news/arlington-man-receives-150-days-prison", published=now)
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert "seven years probation" in copy.caption
+    assert "Hamad's original charge of racing on a highway causing death was dropped." in copy.caption
+    assert "seven years of probation" not in copy.caption                 # the repeat
+    assert "beginning today" not in copy.caption                          # "150 days in jail" a second time

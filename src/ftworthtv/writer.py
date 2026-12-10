@@ -677,6 +677,27 @@ _BACKREF_OPENER_RE = re.compile(r"^(?:At|During|In|After|Before) (?:the|that|thi
 _ITEMS_OPENER_RE = re.compile(r"^The (?:\w+ )?(?:programs?|plans?|projects?|proposals?|changes?|measures?|initiatives?|strategies|options|items) "
                               r"(?:highlighted|mentioned|discussed|described|outlined|presented|listed)\b")   # "The city programs highlighted use..."
 _MONEY_RE = re.compile(r"\$\s?\d[\d,.]*(?:\s?(?:million|billion|thousand))?", re.I)
+# Dec 9, render 708: FOX 4's caption opened "An Arlington man was given 150 days in jail and seven years probation after
+# pleading guilty ..." and closed on "As part of his plea deal, Hamad was given seven years of probation.": a sentence term
+# (so many years, months, weeks or days of probation, jail or prison) said a second time is the article repeating itself,
+# as a dollar amount is
+_TERM_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                 "eleven": 11, "twelve": 12, "fifteen": 15, "eighteen": 18, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+                 "sixty": 60, "ninety": 90}
+_TERM_RE = re.compile(r"\b(\d+|" + "|".join(_TERM_NUMBERS) + r")[- ](year|month|week|day)s?['’]?(?: of)? (?:deferred adjudication )?"
+                      r"(probation|community supervision|(?:in )?(?:state |county |federal )?(?:prison|jail)|behind bars)\b", re.I)
+
+
+def sentence_terms(text: str) -> set[str]:
+    """The sentence terms a sentence states, as "7 year probation" or "150 day custody" (jail, prison and behind bars are one
+    kind, as probation and community supervision are)."""
+    out: set[str] = set()
+    for num, unit, kind in _TERM_RE.findall(text or ""):
+        n = int(num) if num.isdigit() else _TERM_NUMBERS[num.lower()]
+        out.add(f"{n} {unit.lower()} {'probation' if re.search(r'probation|supervision', kind, re.I) else 'custody'}")
+    return out
+
+
 # a sentence about "the funds" or "the plan" that never says which (Dec 5, render 558), and one that leans on the sentence
 # before it: a pronoun for someone named earlier, or a conjunction carrying on from it
 _VAGUE_THING_OPENER_RE = re.compile(r"^(?:The|These|Those|This|That) (?:[a-z]+ )?(?:funds?|money|funding|dollars|grants?|plans?|"
@@ -1189,8 +1210,10 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
+        terms = sentence_terms(part)
         if (any(_similar(part, prev) or shared_run(prev, part) for prev in out)      # og:description often repeats the first paragraph
-                or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)):
+                or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)
+                or terms and any(terms & sentence_terms(prev) for prev in out)):    # "seven years of probation" again (render 708)
             # ("$7 million" a second time is the nut graf repeating itself) ... unless what repeats is a dek that never names
             # what the headline is about: Dec 5, render 557, the Fort Worth Report's dek "... the plan is currently valued at
             # $80 million, according to the city." kept the caption and its lede, "An $80 million flood mitigation and

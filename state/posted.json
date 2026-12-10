@@ -21,7 +21,7 @@
     "2026-12-06": 17,
     "2026-12-07": 19,
     "2026-12-08": 19,
-    "2026-12-09": 18
+    "2026-12-09": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -223,13 +223,14 @@
     },
     "2026-12-09": {
       "breaking": 1,
-      "business": 2,
+      "business": 3,
       "community": 3,
       "crime": 5,
       "culture": 1,
       "other": 1,
       "politics": 3,
       "sports": 1,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -342,7 +343,7 @@
       "video": 2
     },
     "2026-12-09": {
-      "rss": 14,
+      "rss": 16,
       "video": 2,
       "wanted": 2
     }
@@ -453,8 +454,8 @@
     },
     "2026-12-09": {
       "dfw": 3,
-      "local": 13,
-      "texas": 2
+      "local": 14,
+      "texas": 3
     }
   },
   "deferred": {
@@ -472,11 +473,6 @@
       "at": "2026-12-09T21:47:08.478648+00:00",
       "reason": "daily cap for politics reached",
       "title": "New legislator Montserrat Garibay sets sights on Texas education"
-    },
-    "06c8b758398176b9": {
-      "at": "2026-12-08T02:26:55.083733+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas man freed after 30+ years in prison for wrongful murder conviction"
     },
     "08877ee620af3f9c": {
       "at": "2026-12-09T01:17:37.188596+00:00",
@@ -738,6 +734,11 @@
       "reason": "daily cap for sports reached",
       "title": "Super Bowl LXI: Mariah Carey To Perform National Anthem With Lainey Wilson & John Legend Also Joining Performance Lineup"
     },
+    "b9f0072b476f2ffd": {
+      "at": "2026-12-10T02:45:53.239801+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspect arrested in robbery of North Texas smoke shop, authorities say"
+    },
     "bcfc9f5f571561fc": {
       "at": "2026-12-08T04:13:05.246362+00:00",
       "reason": "daily cap for sports reached",
@@ -890,7 +891,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-09T18:56:00-06:00",
+  "last_post_at": "2026-12-09T21:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4030,6 +4031,19 @@
       "title": "AMBER Alert issued for missing 14-year-old Plano girl with autoimmune condition",
       "url": "https://www.nbcdfw.com/news/local/amber-alert-missing-14-year-old-plano-girl/4112684/"
     },
+    "b51c5d328a479b4e": {
+      "at": "2026-12-09T21:20:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461798040",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6885997583326099094",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA",
+      "title": "Texas lost half of its $10 million Bitcoin investment",
+      "url": "https://www.wfaa.com/article/news/local/texas-tribune/texas-lost-half-of-its-10-million-bitcoin-investment/287-819a811e-1990-4bf2-85f3-463751f53c87"
+    },
     "b58dd258af1fa0c2": {
       "at": "2026-11-29T12:49:00-06:00",
       "category": "community",
@@ -5454,6 +5468,19 @@
       "source": "City of Fort Worth",
       "title": "‘Cease the Grease’ this holiday season",
       "url": "https://www.fortworthtexas.gov/news/2026/11/Cease-the-Grease-this-holiday-season"
+    },
+    "fea6f03188d04472": {
+      "at": "2026-12-09T20:55:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "461797925",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4807450979300653805",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Arlington man receives 150 days in prison, 7 years' probation for causing fatal street racing crash",
+      "url": "https://www.fox4news.com/news/arlington-man-receives-150-days-prison-7-years-probation-causing-fatal-street-racing-crash"
     },
     "fec67b42ed1a3951": {
       "at": "2026-11-23T11:25:00-06:00",
@@ -7543,7 +7570,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 372,
+  "total_posts": 374,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7710,11 +7737,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Jerry Jones insists that Brian Schottenheimer will finish the season for the fading Cowboys"
     },
-    "9758f9608c6f1bea": {
-      "at": "2026-12-09T02:44:24.499080+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas may not get full $7.5 billion in border security reimbursement it was promised"
-    },
     "9fe5722029ef2225": {
       "at": "2026-12-10T01:45:28.575993+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -7724,11 +7746,6 @@
       "at": "2026-12-09T23:56:42.622976+00:00",
       "reason": "retry: photo: 'Walmart Spill Station' (a cleanup cart in a store aisle) for a 164-acre Walmart distribution center rezoning in southwest For",
       "title": "Walmart distribution center proposal raises concerns among Fort Worth neighbors"
-    },
-    "a0716aab579a2d12": {
-      "at": "2026-12-09T02:44:24.499062+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
     },
     "a79fa4b8da25395d": {
       "at": "2026-12-09T18:54:19.187359+00:00",
@@ -7916,7 +7933,8 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
-    "lib-bucceedsc05393-05-jpg"
+    "lib-bucceedsc05393-05-jpg",
+    "commons-183476420"
   ],
   "version": 1
 }
