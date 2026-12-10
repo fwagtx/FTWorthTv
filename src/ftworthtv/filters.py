@@ -72,7 +72,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 # Dec 9, render 698: the Fort Worth Report's "Fort Worth Symphony Orchestra surpasses $4 million artistic
                 # excellence campaign goal" (the feed files it under Arts & Culture) was filed as politics for its fundraising
                 # "campaign" and held back by the politics cap: an orchestra, an opera or a ballet company is the arts
-                "symphony", "orchestra", "philharmonic", "opera", "ballet"],
+                "symphony", "orchestra", "philharmonic", "opera", "ballet",
+                # Dec 10, render 736: NBC 5's "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts
+                # and Letters?" (the founder of "the cultural institution" on its future home) was filed as sports for "Mavericks"
+                # alone and drafted as a sports text card: an arts institution is the arts, whatever arena is planned near it
+                "arts and letters", "cultural institution", "cultural institutions", "performing arts", "arts center",
+                "arts organization", "arts organizations"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition",
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
@@ -4881,8 +4886,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if tier[0] == "dfw" and another_dfw_citys_government(story.title):
                 dropped.append((story, "another city's government"))             # a Dallas spokesperson's leave is Dallas's news
                 continue
-            if tier[0] == "dfw" and cat in ("community", "other") and another_citys_community_feature(story.title):
-                dropped.append((story, "another city's community feature"))   # a Dallas ministry's Thanksgiving dinner is Dallas's
+            if tier[0] == "dfw" and cat in ("community", "other", "culture") and another_citys_community_feature(story.title):
+                # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736)
+                dropped.append((story, "another city's arts or culture feature" if cat == "culture" else "another city's community feature"))
                 continue
             if tier[0] == "dfw" and another_citys_house_fire(story.title):
                 dropped.append((story, "another city's house fire"))         # a Dallas family's house fire, everyone out, is Dallas news

@@ -7642,3 +7642,41 @@ def test_render_735_a_police_dog_nonprofit_is_not_crime():
     assert cat("Police K9 helps arrest burglary suspect in north Fort Worth") == "crime"
     assert cat("Police dog shot during standoff in Arlington") == "crime"
     assert cat("Fort Worth police arrest man after chase") == "crime"
+
+
+def test_render_736_another_citys_arts_institution_is_not_a_sports_card(settings):
+    """Dec 10, render 736: NBC 5's "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts and
+    Letters?" (the founder of a Dallas cultural institution on its future home) was filed as sports for "Mavericks" alone and
+    drafted as a sports text card: it is the arts, and another city's arts institution is that city's story."""
+    from ftworthtv.filters import another_citys_community_feature, infer_category
+    from ftworthtv.pipeline import run
+    title = "As Dallas plans a new Mavericks arena, what comes next for The Black Academy of Arts and Letters?"
+    summary = ("Founder Curtis King is optimistic that downtown Dallas’ transformation will include a permanent home for the cultural "
+               "institution. As downtown Dallas prepares for a transformation that could bring a new convention center and Mavericks "
+               "arena, the founder of one of the city's longtime cultural institutions is looking toward a future where sports and "
+               "the arts can thrive side by side. For four decades, The Black Academy of Arts and Letters called the area near "
+               "Dallas' Memorial Auditorium home. The Black Academy of Arts and Letters relocated to the former Women's Museum "
+               "building at Fair Park in 2025.")
+    url = ("https://www.nbcdfw.com/news/local/as-dallas-plans-a-new-mavericks-arena-what-comes-next-for-the-black-academy-of-arts-"
+           "and-letters/4117242/")
+    assert infer_category(Story(id="b", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url=url)) == "culture"
+    # a game is still sports, and the arena deal itself is not an arts story
+    for t in ("Mavericks beat Nuggets 120-110 behind Flagg's 31", "Dallas advances $3.2 billion Mavericks arena deal downtown"):
+        assert infer_category(Story(id="s", source="NBC 5 DFW", source_kind="rss", title=t, summary="",
+                                    url="https://example.com/x")) == "sports", t
+    assert infer_category(Story(id="p", source="Fort Worth Report", source_kind="rss",
+                                title="Fort Worth's performing arts center plans a new season",
+                                summary="The cultural institution announced its lineup.", url="https://example.com/y")) == "culture"
+    # ours stays: a Fort Worth arts institution, or one the headline ties to the region
+    assert another_citys_community_feature(title)
+    assert not another_citys_community_feature("Fort Worth's Black Academy of Arts and Letters exhibit opens at the Modern")
+    assert not another_citys_community_feature("North Texas arts groups brace for cuts")
+
+    now = datetime(2026, 12, 10, 23, 42, tzinfo=timezone.utc)                    # Thursday, 5:42 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    stories = [Story(id="nbc-academy", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=40), extra={"feed_title": "NBC 5 Dallas-Fort Worth"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "nbc-academy" and r == "another city's arts or culture feature" for s, r in report.dropped), report.dropped
