@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 7
+    "2026-12-10": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -235,6 +235,7 @@
       "weather": 1
     },
     "2026-12-10": {
+      "breaking": 1,
       "community": 2,
       "crime": 1,
       "politics": 1,
@@ -356,7 +357,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 5,
+      "rss": 6,
       "video": 2
     }
   },
@@ -470,7 +471,7 @@
       "texas": 3
     },
     "2026-12-10": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 3
     }
   },
@@ -882,7 +883,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T08:57:00-06:00",
+  "last_post_at": "2026-12-10T09:22:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3088,6 +3089,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Early-morning AutoZone fire in Irving leaves partial fire and smoke damage",
       "url": "https://www.fox4news.com/news/early-morning-autozone-fire-irving-leaves-partial-fire-smoke-damage"
+    },
+    "80cdc0ffe7b05957": {
+      "at": "2026-12-10T09:22:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462484833",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-914118049678931141",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Explosion at Dallas apartment building under construction sends 3 people to the hospital, officials say",
+      "url": "https://www.cbsnews.com/texas/news/3-injured-explosion-dallas-oak-lawn-apartment-building-construction-120926/"
     },
     "82127a0d0bf57d4c": {
       "at": "2026-11-25T14:50:00-06:00",
@@ -7662,7 +7676,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 381,
+  "total_posts": 382,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7684,8 +7698,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Meet the $500K self-driving street sweeper in Dallas"
     },
+    "0c1e763284202a16": {
+      "at": "2026-12-10T14:19:50.181450+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Chisholm Trail overpass would ease access to Tarleton State campus in southwest Fort Worth"
+    },
+    "0ebc3774e0c90157": {
+      "at": "2026-12-10T14:19:50.179145+00:00",
+      "reason": "retry: the photo was a Love Field concourse full of travelers for a bribery charge; an accusation is a happening, so it takes a picture of i",
+      "title": "Dallas janitorial company owner accused of bribing city official for Love Field, $35M contracts"
+    },
     "0fff543d5ca18954": {
-      "at": "2026-12-10T01:45:28.575972+00:00",
+      "at": "2026-12-10T14:19:50.181470+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "For one family, a Fort Worth hospital salon offers something hard to find: acceptance"
     },
@@ -7774,11 +7798,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Does your pet need insurance? What to know before buying a policy in Texas"
     },
-    "471649c5e6a38e6c": {
-      "at": "2026-12-09T14:16:49.523456+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
-    },
     "4c1530b7d0efa658": {
       "at": "2026-12-09T15:48:46.420249+00:00",
       "reason": "retry: photo does not fit: the downtown Fort Worth skyline from the Trinity for Tarrant County's budget deficit; county government takes the",
@@ -7794,8 +7813,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
+    "58671c025106b89f": {
+      "at": "2026-12-10T14:19:50.181472+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
+    },
     "5a9b9a8299916225": {
-      "at": "2026-12-09T23:56:42.625599+00:00",
+      "at": "2026-12-10T14:19:50.181466+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
