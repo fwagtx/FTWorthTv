@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-101223/01-cowboys-name-tyler-smith-2026-walter-payton-nfl/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-101223/01-cowboys-name-tyler-smith-2026-walter-payton-nfl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys name Tyler Smith 2026 Walter Payton NFL Man of the Year club nominee",
+    "caption": "Dallas Cowboys' Tyler Smith is named the 2026 Walter Payton NFL Man of the Year club winner for his excellence on the field and community impact.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nfl/cowboys/tyler-smith-dallas-cowboys-walter-payton-man-of-year-nominee/287-f5e81b6e-2b6d-476b-bf6a-69551941aafe\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f70e5630a5aa4612",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Cowboys name Tyler Smith 2026 Walter Payton NFL Man of the Year club nominee",
+    "summary": "Dallas Cowboys' Tyler Smith is named the 2026 Walter Payton NFL Man of the Year club winner for his excellence on the field and community impact.",
+    "url": "https://www.wfaa.com/article/sports/nfl/cowboys/tyler-smith-dallas-cowboys-walter-payton-man-of-year-nominee/287-f5e81b6e-2b6d-476b-bf6a-69551941aafe",
+    "published": "2026-12-10T15:49:34+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/cf36e487-db7a-41fd-ba23-b7ded40892cb/cf36e487-db7a-41fd-ba23-b7ded40892cb_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "cowboys",
+        "sports",
+        "nfl"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0048
+  }
+}

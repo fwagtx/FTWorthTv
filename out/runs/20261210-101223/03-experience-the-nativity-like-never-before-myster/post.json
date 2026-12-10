@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T17:02:23.897120+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-101223/03-experience-the-nativity-like-never-before-myster/post.jpg",
+    "credit": "Photo: Phlyr at English Wikipedia via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Basshall.JPG",
+    "photo_id": "lib-basshall-jpg",
+    "subject": "topic:bass-hall"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-101223/03-experience-the-nativity-like-never-before-myster/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Experience the Nativity like never before ‘Mystery of Magi’s Gold’ in FW this weekend",
+    "caption": "“Sister’s Christmas Catechism: The Mystery of the Magi’s Gold,” powered by Broadway Direct, is at McDavid Studio in Fort Worth Dec. 10-13. The theater is located just down the street from Bass Performance Hall.\n\nThe production is part of the 2026-2027 Irwin Steel Popular Entertainment Series lineup. It’s “CSI: Bethlehem” in this holiday mystery extravaganza, the latest from the team of Vicki Quade and Maripat Donovan.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/entertainment/experience-the-nativity-like-never-before-mystery-of-magis-gold-in-fw-this-weekend/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9dd43da438032e52",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "Experience the Nativity like never before ‘Mystery of Magi’s Gold’ in FW this weekend",
+    "summary": "Experience the Nativity like never before, from the same creative minds that brought North Texas multiple engagements of “Late Nite Catechism” and “‘Til Death Do Us Part.” “Sister’s Christmas Catechism: The Mystery of the Magi’s Gold,” powered by Broadway Direct, is at McDavid Studio in Fort Worth Dec. 10-13. The theater is located just down the street from Bass Performance Hall. The production is part of the 2026-2027 Irwin Steel Popular Entertainment Series lineup. It’s “CSI: Bethlehem” in this holiday mystery extravaganza, the latest from the team of Vicki Quade and Maripat Donovan. Sister, the main character, takes on the mystery that has intrigued historians throughout the ages – whatever happened to the Magi’s gold? (“We know that Mary used the frankincense and myrrh as a sort of potpourri – they were in a barn after all”). Retelling the story of the nativity, as only Sister can…",
+    "url": "https://fortworthbusiness.com/entertainment/experience-the-nativity-like-never-before-mystery-of-magis-gold-in-fw-this-weekend/",
+    "published": "2026-12-10T15:10:05+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "feed_tags": [
+        "Entertainment & Sports",
+        "Featured",
+        "bass hall"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 1,
+    "score": 0.5737
+  }
+}
