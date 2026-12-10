@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 11
+    "2026-12-10": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -237,10 +237,10 @@
     "2026-12-10": {
       "breaking": 1,
       "community": 3,
-      "crime": 1,
+      "crime": 2,
       "culture": 1,
       "politics": 2,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -358,8 +358,9 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 9,
-      "video": 2
+      "rss": 10,
+      "video": 2,
+      "wanted": 1
     }
   },
   "daily_by_scope": {
@@ -473,7 +474,7 @@
     },
     "2026-12-10": {
       "dfw": 5,
-      "local": 5,
+      "local": 7,
       "texas": 1
     }
   },
@@ -582,6 +583,11 @@
       "at": "2026-12-09T23:14:23.612077+00:00",
       "reason": "daily cap for community reached",
       "title": "With weeks left in office, Comptroller Don Huffines hires former Abbott adviser Nate Schatzline"
+    },
+    "39fe8e4aa20af35e": {
+      "at": "2026-12-10T16:24:54.048045+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas opens Education Freedom Accounts applications"
     },
     "3ad280ea3b621621": {
       "at": "2026-12-10T03:44:24.870951+00:00",
@@ -880,7 +886,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T11:02:00-06:00",
+  "last_post_at": "2026-12-10T11:52:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4320,6 +4326,19 @@
       "title": "Tarrant County to mark 25 years of celebrating National Adoption Day",
       "url": "https://fortworthreport.org/2026/11/18/tarrant-county-to-mark-25-years-of-celebrating-national-adoption-day/"
     },
+    "be9e3b1de9a11f86": {
+      "at": "2026-12-10T11:52:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "462674681",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8410550322530466586",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Randell Calloway",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
     "becea7012abdebf0": {
       "at": "2026-12-01T15:44:00-06:00",
       "category": "business",
@@ -5406,6 +5425,19 @@
       "source": "Fort Worth Report",
       "title": "‘This will affect me greatly’: Transit users question rideshare cuts across Fort Worth",
       "url": "https://fortworthreport.org/2026/11/18/this-will-affect-me-greatly-transit-users-question-rideshare-cuts-across-fort-worth/"
+    },
+    "f70e5630a5aa4612": {
+      "at": "2026-12-10T11:27:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "462674372",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8989920166403588579",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Cowboys name Tyler Smith 2026 Walter Payton NFL Man of the Year club nominee",
+      "url": "https://www.wfaa.com/article/sports/nfl/cowboys/tyler-smith-dallas-cowboys-walter-payton-man-of-year-nominee/287-f5e81b6e-2b6d-476b-bf6a-69551941aafe"
     },
     "f74674fca617e1e0": {
       "at": "2026-11-30T09:40:00-06:00",
@@ -6973,6 +7005,11 @@
       "reason": "a North Texas family's West Bank home occupied (a happening abroad) with water pipes in a museum display standing in",
       "title": "North Texas family says Israeli soldiers occupied their West Bank home"
     },
+    "9dd43da438032e52": {
+      "at": "2026-12-10T16:24:54.046954+00:00",
+      "reason": "photo: Bass Performance Hall's facade, but the show is at McDavid Studio down the street (the wrong building, and not the show); the copy al",
+      "title": "Experience the Nativity like never before ‘Mystery of Magi’s Gold’ in FW this weekend"
+    },
     "9ebb038b9933b565": {
       "at": "2026-11-27T12:15:05.081072+00:00",
       "reason": "the same run of Fort Worth fires (the family that lost two pets) as the Nov 26 1:10 p.m. post, told again as a count",
@@ -7717,7 +7754,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 385,
+  "total_posts": 387,
   "tried": {
     "005c6402f349dba9": {
       "at": "2026-12-09T17:51:17.640352+00:00",
@@ -7804,11 +7841,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Homeland Security Secretary says Texas' $7.5B border security reimbursement 'isn’t guaranteed'"
     },
-    "2a429316d41c8fac": {
-      "at": "2026-12-09T16:18:33.261454+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Gov.-elect Hinojosa talks disaster preparedness, criticizes ICE's tactics as 'reckless' and 'dangerous' during San Antonio visit"
-    },
     "2b19808a4fb66611": {
       "at": "2026-12-09T22:15:32.447271+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -7848,11 +7880,6 @@
       "at": "2026-12-10T00:43:39.054920+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Does your pet need insurance? What to know before buying a policy in Texas"
-    },
-    "4c1530b7d0efa658": {
-      "at": "2026-12-09T15:48:46.420249+00:00",
-      "reason": "retry: photo does not fit: the downtown Fort Worth skyline from the Trinity for Tarrant County's budget deficit; county government takes the",
-      "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
     },
     "529c337403cee178": {
       "at": "2026-12-09T18:17:04.019662+00:00",
@@ -7903,6 +7930,11 @@
       "at": "2026-12-10T14:44:46.145499+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
+    },
+    "9fc9629263c45643": {
+      "at": "2026-12-10T16:24:54.049150+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Acclaimed Fort Worth bakery The Sour Boule closes both locations"
     },
     "9fe5722029ef2225": {
       "at": "2026-12-10T01:45:28.575993+00:00",
