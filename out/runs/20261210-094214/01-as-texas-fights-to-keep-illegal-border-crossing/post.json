@@ -1,0 +1,72 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-094214/01-as-texas-fights-to-keep-illegal-border-crossing/post.jpg",
+    "credit": "Photo: Phoebe Terry for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17567092/texas-senate-bill-4-immigration-legal-arrests-sb4",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-094214/01-as-texas-fights-to-keep-illegal-border-crossing/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "As Texas fights to keep illegal border crossing a state crime, some officers see little need for it",
+    "caption": "Senate Bill 4 is playing out in a drastically different immigration landscape than the one Texas lawmakers faced in 2023 when they passed the bill. In late August, Hartley County Sheriff Chanze Fowler and his deputies arrested six people under Senate Bill 4, which makes illegally crossing the Texas-Mexico border a state crime.\n\nThen he gave his seven-person office a new directive: no more arrests under the 2023 law that GOP state leaders championed.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17567092/texas-senate-bill-4-immigration-legal-arrests-sb4\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e196b7b27ff4da7c",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "As Texas fights to keep illegal border crossing a state crime, some officers see little need for it",
+    "summary": "Senate Bill 4 is playing out in a drastically different immigration landscape than the one Texas lawmakers faced in 2023 when they passed the bill. In late August, Hartley County Sheriff Chanze Fowler and his deputies arrested six people under Senate Bill 4 , which makes illegally crossing the Texas-Mexico border a state crime. Then he gave his seven-person office a new directive: no more arrests under the 2023 law that GOP state leaders championed . Fowler is no liberal. But the Republican sheriff learned that it would be difficult to make the illegal entry charge stick for these cases because his deputies would have to witness people illegally crossing the border in order to detain them without a warrant — an impossible bar to meet in the rural county northwest of Amarillo. Plus, Fowler said his team already has a better tool for the same job: a task force agreement with U.S.…",
+    "url": "https://feeds.texastribune.org/link/16799/17567092/texas-senate-bill-4-immigration-legal-arrests-sb4",
+    "published": "2026-12-10T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261207-Chanze-Fowler-SB4-PT-09.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Phoebe Terry for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Across Texas",
+        "Courts",
+        "Criminal Justice",
+        "Immigration",
+        "Politics",
+        "elections",
+        "Gina Hinojosa",
+        "Greg Abbott",
+        "Illegal immigration in Texas",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "Nathan Johnson",
+        "Texas Legislature"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Hartley County Sheriff Chanze Fowler outside his Dalhart office on Dec. 7, 2026. Phoebe Terry for The Texas Tribune",
+      "page_credit": "Phoebe Terry for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.483
+  }
+}

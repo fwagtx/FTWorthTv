@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-10T16:07:14.649339+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-094214/02-the-gift-of-giving-nonprofit-provides-christmas/post.jpg",
+    "credit": "Photo: Ismael Belkoura / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-094214/02-the-gift-of-giving-nonprofit-provides-christmas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents",
+    "caption": "Prison Fellowship sees 600 North Texas churches participate in its Christmas Angel Tree program — including this south Fort Worth parish. During the holidays, many children revel in gifts from loved ones.\n\nBut for kids with incarcerated parents or caregivers, this time of year is often a reminder of the gaping hole in their lives. So when Lorena Costillo’s husband, who is serving time, got on the Prison Fellowship Angel Tree list two years ago, he was ecstatic.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c6088b6658d80470",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents",
+    "summary": "Prison Fellowship sees 600 North Texas churches participate in its Christmas Angel Tree program — including this south Fort Worth parish. During the holidays, many children revel in gifts from loved ones. But for kids with incarcerated parents or caregivers, this time of year is often a reminder of the gaping hole in their lives. So when Lorena Costillo’s husband, who is serving time, got on the Prison Fellowship Angel Tree list two years ago, he was ecstatic. The national program allows for people in prison to give their children gifts despite their incarceration. Now, Costillo’s husband is able to give Christmas presents to his three grandchildren. “It really moves his heart,” said Costillo, who works in property tax in south Fort Worth. “Yes, I appreciate it, but it really gives the incarcerated people a sense of provision.” Costillo and her grandchildren were among 200 participants…",
+    "url": "https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/",
+    "published": "2026-12-10T00:02:47+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_0334-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Religion"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "Gifts fill a hallway in Great Commission Baptist Church. Presents were distributed after breakfast and prayer on Dec. 5, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura",
+      "page_credit": "Ismael Belkoura"
+    },
+    "category": "community",
+    "relevance": 1,
+    "score": 0.1792
+  }
+}
