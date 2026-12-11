@@ -955,9 +955,28 @@ def _topic_phrases(text: str) -> set[str]:
             if a not in _GENERIC_PHRASE_WORDS and b not in _GENERIC_PHRASE_WORDS}
 
 
+# Dec 11, render 762: the City of Fort Worth's YouTube Short "The Future of Fort Worth is Bright! | 2026 State of the City
+# Address", a highlight reel of the mayor's Dec 10 speech, was drafted as a link post the day after "Fort Worth Mayor Mattie Parker
+# will deliver her last state of the city speech" went out: "of the" is too short to be a topic word and "city" is a generic one,
+# so the address's own name never made a topic phrase. A place's annual address is one event: the same address of the same place
+# within two days is that story again, however the title words it
+_ANNUAL_ADDRESS_RE = re.compile(r"\bstate of (?:the |our )?(city|county|district|schools?|town|region)\b", re.I)
+
+
+def same_annual_address(text: str, posted_title: str) -> bool:
+    """Both titles name the same kind of annual address ("State of the City") and a place in common ("Fort Worth")."""
+    a, b = _ANNUAL_ADDRESS_RE.search(text or ""), _ANNUAL_ADDRESS_RE.search(posted_title or "")
+    if not a or not b or a.group(1).lower().rstrip("s") != b.group(1).lower().rstrip("s"):
+        return False
+    low_a, low_b = (text or "").lower(), (posted_title or "").lower()
+    return any(re.search(rf"\b{re.escape(p)}\b", low_a) and re.search(rf"\b{re.escape(p)}\b", low_b)
+               for p in _TARRANT_PLACES + _NON_TARRANT_PLACES)
+
+
 def same_topic_phrase(text: str, posted_title: str) -> bool:
-    """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days."""
-    return bool(_topic_phrases(text) & _topic_phrases(posted_title))
+    """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days, or
+    names the same place's annual address ("State of the City") as that story (render 762)."""
+    return bool(_topic_phrases(text) & _topic_phrases(posted_title)) or same_annual_address(text, posted_title)
 
 
 def highlight_reel(title: str) -> bool:

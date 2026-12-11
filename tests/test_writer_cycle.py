@@ -8429,3 +8429,38 @@ def test_render_761_a_price_cut_is_a_deal_post_and_stealing_the_spotlight_is_no_
                     ("Thieves steal catalytic converters from church vans", "Arlington police are looking for two people.")):
         assert infer_category(Story(id="t", source="FOX 4", source_kind="rss", title=t, summary=lead, published=now,
                                     url="https://example.com/t")) == "crime", t
+
+
+def test_render_762_a_reel_of_an_address_already_posted_is_that_story_again(settings):
+    """Dec 11, render 762: the City of Fort Worth's YouTube Short "The Future of Fort Worth is Bright! | 2026 State of the City
+    Address", a highlight reel of the Dec 10 speech, was drafted as a link post the day after "Fort Worth Mayor Mattie Parker will
+    deliver her last state of the city speech" went out: the address's own name never made a topic phrase."""
+    from ftworthtv.filters import filter_stories
+    from ftworthtv.state import State
+    posted = "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech"
+    reel = "The Future of Fort Worth is Bright! | 2026 State of the City Address"
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 11, 13, 43, tzinfo=tz)                               # Friday, 1:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"60c11e89a01bf42b": {"at": "2026-12-10T06:27:00-06:00", "title": posted, "category": "politics",
+                                                  "scope": "local", "kind": "video", "source": "WFAA"}}}
+    state.save()
+    s = Story(id="48a8f27c8a27047a", source="City of Fort Worth", source_kind="video", title=reel, summary="",
+              url="https://www.youtube.com/watch?v=RvKVdIemZoo", published=datetime(2026, 12, 11, 19, 29, 59, tzinfo=timezone.utc),
+              category_hint="community", image_policy="none", official=True, always_relevant=True, weight=0.9,
+              extra={"video_id": "RvKVdIemZoo", "channel": "City of Fort Worth", "handle": "@CityofFortWorth", "views": 1,
+                     "feed_title": "City of Fort Worth", "scope": "local"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r.startswith("a video of a story already posted") for x, r in dropped), dropped
+
+    from ftworthtv.filters import same_annual_address, same_topic_phrase
+    assert same_annual_address(reel, posted) and same_topic_phrase(reel, posted)
+    assert same_annual_address("Tarrant County Judge gives State of the County address",
+                               "Tarrant County judge to deliver State of the County speech Friday")
+    # another place's address, another kind of address, or the same city's other news is not that story
+    assert not same_annual_address("Arlington Mayor Jim Ross delivers State of the City address", posted)
+    assert not same_annual_address("Live now: Houston Mayor John Whitmire delivers 2026 State of the City address", posted)
+    assert not same_annual_address("Fort Worth ISD superintendent gives State of the District address", posted)
+    assert not same_topic_phrase("Fort Worth City Council approves 2027 budget", posted)
+    assert not same_topic_phrase(reel, "Fort Worth City Council approves new budget for parks")
