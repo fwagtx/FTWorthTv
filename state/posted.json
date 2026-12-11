@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 3
+    "2026-12-11": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -246,7 +246,8 @@
     },
     "2026-12-11": {
       "business": 1,
-      "sports": 1,
+      "crime": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -369,7 +370,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 3
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -487,8 +488,8 @@
       "texas": 2
     },
     "2026-12-11": {
-      "dfw": 2,
-      "local": 1
+      "dfw": 3,
+      "local": 2
     }
   },
   "deferred": {
@@ -839,7 +840,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T07:44:00-06:00",
+  "last_post_at": "2026-12-11T08:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2786,6 +2787,19 @@
       "title": "NFL Thanksgiving schedule: Chiefs-Bills, Eagles-Cowboys, Bears-Lions on the menu",
       "url": "https://www.nbcdfw.com/news/sports/nfl/nfl-thanksgiving-schedule-2026-chiefs-bills-eagles-cowboys-bears-lions/4023914/"
     },
+    "7186e1833598748e": {
+      "at": "2026-12-11T08:09:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463921742",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6836330296500925502",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Denton Guyer high school football team to face North Crowley in semifinal of UIL playoffs",
+      "url": "https://www.cbsnews.com/texas/news/denton-guyer-wildcats-high-school-football-team-north-crowley-panthers-semifinal-uil-playoffs/"
+    },
     "719ed98b54c33733": {
       "at": "2026-12-10T06:52:00-06:00",
       "category": "sports",
@@ -4590,6 +4604,19 @@
       "source": "Fort Worth Report",
       "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents",
       "url": "https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/"
+    },
+    "c70049108efab38a": {
+      "at": "2026-12-11T08:34:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463921955",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2451589710462038569",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit says",
+      "url": "https://www.wfaa.com/article/news/crime/sources-dallas-teen-in-custody-police-investigating-possible-death-of-her-mother/287-a1bc5295-0655-45b3-a8af-0597cf416065"
     },
     "c70124efc5ad60ff": {
       "at": "2026-11-29T08:20:00-06:00",
@@ -6767,6 +6794,11 @@
       "at": "2026-11-20T15:19:26.662256+00:00",
       "reason": "another city's government (Austin mayor pro tem)"
     },
+    "6fb07164e68d0100": {
+      "at": "2026-12-11T13:29:01.415658+00:00",
+      "reason": "FOX 4's Irving City Council story (it kept a gambling ban off next year's ballot): another city's government, scored as Texas news on the Le",
+      "title": "Irving leaders tables idea of letting residents decide on city-wide gambling ban"
+    },
     "705c2471ea5d271a": {
       "at": "2026-12-04T19:55:23.268130+00:00",
       "reason": "Variety: a UK/US film-producer network's alliance with a Manchester collective, not Fort Worth or regional news; it passed as local for the ",
@@ -7904,7 +7936,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 397,
+  "total_posts": 399,
   "tried": {
     "0c1e763284202a16": {
       "at": "2026-12-10T14:19:50.181450+00:00",
