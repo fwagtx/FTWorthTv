@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=pAUq4onh-Tg",
+  "scheduled_at": "2026-12-11T23:37:23.685546+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Historic Fort Worth Public Market reopens after 30 years",
+    "caption": "WATCH: Historic Fort Worth Public Market reopens after 30 years\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=pAUq4onh-Tg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e17ff20e9cd2da90",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Historic Fort Worth Public Market reopens after 30 years",
+    "summary": "For the first time in 30 years, the doors of Fort Worth's historic Public Market building are open to the public again.",
+    "url": "https://www.youtube.com/watch?v=pAUq4onh-Tg",
+    "published": "2026-12-11T22:47:03+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/pAUq4onh-Tg/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "pAUq4onh-Tg",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 4,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.9104
+  }
+}
