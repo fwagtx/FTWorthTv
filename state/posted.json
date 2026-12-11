@@ -517,6 +517,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police search for suspect after crash near school"
     },
+    "12d7d8075163ae16": {
+      "at": "2026-12-11T17:55:05.833432+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth Officer Involved Shooting"
+    },
     "143edcfab3bacdb3": {
       "at": "2026-12-10T20:46:42.891486+00:00",
       "reason": "daily cap for crime reached",
@@ -541,6 +546,11 @@
       "at": "2026-12-09T20:43:24.395843+00:00",
       "reason": "daily cap for politics reached",
       "title": "Fort Worth Symphony Orchestra surpasses $4 million artistic excellence campaign goal"
+    },
+    "28d71c5da65e8811": {
+      "at": "2026-12-11T17:55:05.833421+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth police fatally shot a knife-wielding man Friday morning at MHMR of Tarrant County."
     },
     "2a429316d41c8fac": {
       "at": "2026-12-09T19:14:16.923689+00:00",
@@ -7703,6 +7713,11 @@
       "reason": "a second weather story within four hours of FOX 4's forecast, with the downtown skyline standing in for an overflow shelter",
       "title": "Fort Worth prepared to provide emergency overflow shelter as cold settles in"
     },
+    "cd2c01f893a7fe08": {
+      "at": "2026-12-11T17:55:05.832597+00:00",
+      "reason": "photo is Tucson's Hotel Congress (a web search for 'Congress' from 'members of Congress'), not the story: four Tarrant County men charged ov",
+      "title": "4 North Texas men charged over alleged \"kill list\" targeting federal judges, members of Congress"
+    },
     "cd6cb80aa48297c5": {
       "at": "2026-12-04T13:46:32.463445+00:00",
       "reason": "Billboard's Taylor Swift at a Chiefs away game (the Rams in Los Angeles) with MGK and Dakota Johnson: national celebrity news, not Fort Wort",
@@ -8095,12 +8110,12 @@
       "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
     },
     "14443bbccbecb446": {
-      "at": "2026-12-11T15:14:38.717874+00:00",
+      "at": "2026-12-11T17:55:05.834145+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
     },
     "3d2897bdfe0f60c2": {
-      "at": "2026-12-11T15:14:38.717867+00:00",
+      "at": "2026-12-11T17:55:05.834136+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Munck Wilson Mandala Expands Fort Worth Presence, Adding Six Attorneys from Moses, Palmer & Howell"
     },
@@ -8155,7 +8170,7 @@
       "title": "Frisco gymnast Skye Blakely turns comeback into inspiration for young athletes"
     },
     "c3c2e3227b93df37": {
-      "at": "2026-12-11T15:14:38.717857+00:00",
+      "at": "2026-12-11T17:55:05.834142+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
     },
