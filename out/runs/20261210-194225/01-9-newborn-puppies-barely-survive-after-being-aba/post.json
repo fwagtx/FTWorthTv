@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-194225/01-9-newborn-puppies-barely-survive-after-being-aba/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-194225/01-9-newborn-puppies-barely-survive-after-being-aba/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "9 newborn puppies barely survive after being abandoned in cooler outside North Texas shelter",
+    "caption": "The puppies, believed to be just hours old, spent nine hours inside a closed cooler in 29-degree weather before being rescued. In a Facebook post Wednesday, the group said someone left the puppies outside the shelter around 1 a.m. as temperatures dropped to 29 degrees.\n\nAll nine puppies survived and are now doing well in the care of Dallas DogRRR, an animal rescue organization.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-freezing-temperatures-the-colony-texas/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d0f6e9cf74049c55",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "9 newborn puppies barely survive after being abandoned in cooler outside North Texas shelter",
+    "summary": "The puppies, believed to be just hours old, spent nine hours inside a closed cooler in 29-degree weather before being rescued. Nine newborn puppies believed to be just hours old narrowly survived after someone abandoned them inside a closed cooler outside a North Texas animal shelter, leaving them in freezing temperatures for nine hours, according to Friends of The Colony Animal Services. In a Facebook post Wednesday , the group said someone left the puppies outside the shelter around 1 a.m. as temperatures dropped to 29 degrees. All nine puppies survived and are now doing well in the care of Dallas DogRRR , an animal rescue organization. The puppies still had their umbilical cords attached when they were discovered, indicating they were likely only hours old. At that age, puppies are unable to regulate their own body temperature. Photos shared on social media show the newborns huddled…",
+    "url": "https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-freezing-temperatures-the-colony-texas/",
+    "published": "2026-12-10T23:48:32+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/10/864de5ac-9e8e-4462-87cf-665e85bccdd2/thumbnail/1024x576/c9372dc8c9c21a9fafe2f1f42382c4e6/cbstexas-puppies-colony-main-1.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8243
+  }
+}
