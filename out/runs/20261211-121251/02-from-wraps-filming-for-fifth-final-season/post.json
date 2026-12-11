@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T18:37:51.693764+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-121251/02-from-wraps-filming-for-fifth-final-season/post.jpg",
+    "credit": "Photo: Wolfmann via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:4DX_seats_in_cinema_(motion_and_environmental_effects_synced_with_the_on-screen_action)_bench_rows_in_a_movie_theater_hall_Kinostoler_kinosal_Kilden_kino_T%C3%B8nsberg,_Norway_2023_IMG_7854.jpg",
+    "photo_id": "lib-4dx-seats-in-cinema-motion-and-environmental-effects-synced-",
+    "subject": "beat:movies"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-121251/02-from-wraps-filming-for-fifth-final-season/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "‘From’ Wraps Filming For Fifth & Final Season",
+    "caption": "The cast of From has wrapped filming for their fifth and final season. The science fiction horror series, created by John Griffin, is set in a nightmareish U.S. town that traps everyone who enters.\n\nFrom is filmed in Halifax, Nova Scotia, and is expected to premiere in 2027.",
+    "first_comment": "Source: Deadline https://deadline.com/2026/12/from-season-5-filming-ends-1237248366/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4b3b71d28f047ca1",
+    "source": "Deadline",
+    "source_kind": "rss",
+    "title": "‘From’ Wraps Filming For Fifth & Final Season",
+    "summary": "The cast of From has wrapped filming for their fifth and final season. The cast of From has wrapped filming for their fifth and final season. After five seasons, the MGM + production is ending, and the cast celebrated their final day of filming in a social media video. The science fiction horror series, created by John Griffin, is set in a nightmareish U.S. town that traps everyone who enters. From is filmed in Halifax, Nova Scotia, and is expected to premiere in 2027.",
+    "url": "https://deadline.com/2026/12/from-season-5-filming-ends-1237248366/",
+    "published": "2026-12-11T18:06:30+00:00",
+    "category_hint": null,
+    "image_url": "https://deadline.com/wp-content/uploads/2026/12/FROM_S4_UT_410_251029_REACHR_06340_R_3000.jpg",
+    "image_credit": "Photo: Deadline",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Deadline",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "From",
+        "MGM",
+        "MGM Plus"
+      ],
+      "scope": "national",
+      "national_term": "final season"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2778
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-121251/01-eck-starts-at-tcu-from-much-different-point-afte/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-121251/01-eck-starts-at-tcu-from-much-different-point-afte/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Eck starts at TCU from much different point after major turnarounds at lower levels",
+    "caption": "TCU officially introduced Eck as its new head coach to revive the football team after struggling in recent seasons under Sonny Dykes. Jason Eck is starting from a much different point in his new job at TCU, a Big 12 school with plenty of resources and recent sustained success, after overseeing quick turnarounds at New Mexico and Idaho.\n\n“I think it’s exciting because I had higher standards than probably the fan base did, and I feel like now I have a fan base who’s going to have expectations that match mine,” Eck said Thursday. “And I’m going to have the resources to do that.”",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/jason-eck-starts-at-tcu-from-a-much-different-point-after-impressive-turnarounds-at-lower-divisions/4117512/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c5c74397df463b89",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Eck starts at TCU from much different point after major turnarounds at lower levels",
+    "summary": "TCU officially introduced Eck as its new head coach to revive the football team after struggling in recent seasons under Sonny Dykes. Jason Eck is starting from a much different point in his new job at TCU, a Big 12 school with plenty of resources and recent sustained success, after overseeing quick turnarounds at New Mexico and Idaho. “I think it’s exciting because I had higher standards than probably the fan base did, and I feel like now I have a fan base who’s going to have expectations that match mine,” Eck said Thursday. “And I’m going to have the resources to do that.” Eck was introduced as TCU’s coach nine days after being named as Sonny Dykes’ replacement, and since winning the Mountain West Conference championship game to give New Mexico a school-record 11 victories this season. The 49-year-old Eck, who got a five-year contract, had already been working on campus since…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/jason-eck-starts-at-tcu-from-a-much-different-point-after-impressive-turnarounds-at-lower-divisions/4117512/",
+    "published": "2026-12-11T17:20:16+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/jason-eck.png?fit=1280,720&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9489
+  }
+}
