@@ -175,6 +175,21 @@ _MEETING_RECORDING_RE = re.compile(
 _EPISODE_RE = re.compile(r"\b(?:episode|ep\.?)\s*#?\d+\b", re.I)
 
 
+# Dec 11, render 766: the City of Arlington's "MyArlingtonTV News | December 13, 2026" (its weekly city news show, dated for the
+# Sunday it airs; the thumbnail was the show's segment on its Arlington Archives Ep. 12 podcast) was drafted as a link post that
+# said only "WATCH: MyArlingtonTV News": a show's name and a date, and nothing else, is that program's episode, not a story, as a
+# body's name and a date is its meeting's recording (render 627). A story's own title names what happened
+_PROGRAM_EPISODE_RE = re.compile(
+    r"^[\w.'’&\s-]{0,40}?\b(?:news|newscast|update|weekly|report|today|tonight|this week|minute|digest|round-?up|briefing|"
+    r"bulletin|show|podcast|headlines)\s*(?:[:|–—]|\s-|//)+\s*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?"
+    r"(?:" + _MONTH + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\.?\s*$", re.I)
+
+
+def program_episode(title: str) -> bool:
+    """'MyArlingtonTV News | December 13, 2026': a show's name and a date is that program's episode (Dec 11, render 766)."""
+    return bool(_PROGRAM_EPISODE_RE.match(collapse_ws(title or "")))
+
+
 # Dec 11, render 750: WFAA's "Olympic skaters will put on a show in Grapevine this weekend" ("Here's how you can watch.") was
 # drafted as a link post: a show still to come, with how to watch it or get tickets, is a preview that sells the show, not news,
 # and a video goes out only when it is clearly news. The show's own news, once it happens, still gets in
@@ -249,6 +264,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a body's name and a date is its meeting's recording (render 627)
     if _EPISODE_RE.search(title):
         return False                    # a series' numbered episode is a program, not news (render 747)
+    if program_episode(title):
+        return False                    # a show's name and a date is its episode, not a story (render 766)
     if show_promo(title, desc):
         return False                    # a show still to come and how to see it is a preview that sells it (render 750)
     if seasonal_outing(title, desc):

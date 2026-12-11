@@ -257,3 +257,40 @@ def test_render_747_a_numbered_episode_of_a_channels_series_is_a_program_not_new
     assert wanted_title(arlington, "Arlington opens new east library branch")
     assert wanted_title({"title_must_name_place": True}, "Fort Worth police investigate road rage episode on I-30")
     assert wanted_title({"title_must_name_place": True}, "Arlington crews repair water main break on Cooper Street")
+
+
+def test_render_766_a_shows_name_and_a_date_is_its_episode_not_news():
+    """Dec 11, render 766: the City of Arlington's "MyArlingtonTV News | December 13, 2026" (its weekly city news show, dated
+    for the Sunday it airs; the thumbnail was the show's segment on its Arlington Archives Ep. 12 podcast) was drafted as a
+    link post that said only "WATCH: MyArlingtonTV News". A show's name and a date is that program's episode, not a story."""
+    from pathlib import Path
+
+    import yaml
+    from ftworthtv.sources.youtube import program_episode, wanted_title
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("name") == "City of Arlington" and x.get("id"):
+                found.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(cfg)
+    arlington = found[0]
+    assert not wanted_title(arlington, "MyArlingtonTV News | December 13, 2026")
+    assert not wanted_title(arlington, "MyArlingtonTV News | December 6, 2026")     # last week's, held only by the video budget
+    for t in ("NBC 5 News Today - Dec. 11, 2026", "Fort Worth Weekly: 12/4/2026", "The Tarrant Report | Friday, December 11",
+              "City Hall Update // December 9th"):
+        assert program_episode(t), t
+    # a story names what happened: a council meeting set for a date, a parade's return, a team's highlights, a report still
+    # to come and the city's own news all stay
+    for t in ("Arlington City Council Meets Tuesday, December 8, 2026", "Arlington Holiday Lights Parade Returns on Dec. 12, 2026",
+              "FC Dallas at Portland Timbers Highlights | November 28, 2026", "Fort Worth police chief to deliver report Dec. 10",
+              "Arlington opens new east library branch"):
+        assert not program_episode(t), t
+    assert wanted_title(arlington, "Arlington opens new east library branch")
+    assert wanted_title(arlington, "Arlington Holiday Lights Parade Returns on Dec. 12, 2026")
