@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import logging
-import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -111,29 +110,22 @@ def _ceil_minute(t: datetime) -> datetime:
 # Dec 11, render 754: NBC 5's "Police responding to officer-involved shooting in Fort Worth" (published 9:09 am: "It is unclear
 # if anyone was injured ... Fort Worth police are expected to hold a press conference ... later this morning") was queued for
 # 11:54, behind three posts already scheduled, though 9:49 to 10:39 had room for one; the session moved it to 10:14 by hand.
-# An incident in our area that is still unfolding takes the first free slot, spaced from the posts on both sides of it
-_DEVELOPING_RE = re.compile(r"\b(?:(?:are|is) (?:responding|on (?:the )?scene|at the scene)\b|"
-                            r"(?:it is|it's|it was|it remains) (?:unclear|not (?:yet )?(?:known|clear))\b|"
-                            r"(?:have|has) not (?:yet )?been (?:released|identified|confirmed)\b|no word yet\b|"
-                            r"check back\b|refresh this page\b|developing (?:story|situation)\b|"
-                            r"(?:press|news) (?:conference|briefing)\b[^.]{0,80}?\blater (?:this|today)\b|"
-                            r"expected to (?:hold|give|provide) (?:a |an )?(?:press|news|media) (?:conference|briefing|update)\b)",
-                            re.I)
-DEVELOPING_CATEGORIES = ("crime", "breaking", "traffic")
-DEVELOPING_HOURS = 3
+# Dec 11, render 756: FOX 4's "Fort Worth police fatally shoot suspect armed with knife" (published 10:07 am: the same shooting,
+# the man now dead and the chief's account given) was queued for 1:09 pm behind a city call for artists, though 11:54 was free,
+# because its lead no longer read as unfolding; the session moved it to 11:54 by hand. Hard news from our area just reported,
+# unfolding or not, takes the first free slot, spaced from the posts on both sides of it; the rest queues behind the latest post
+HARD_NEWS_CATEGORIES = ("crime", "breaking", "traffic")
+HARD_NEWS_HOURS = 3
 
 
-def developing_incident(draft: PostDraft, now: datetime) -> bool:
-    """A Fort Worth-area crime, breaking or traffic story out within the last three hours whose lead says it is still
-    unfolding: police on the scene, injuries unknown, details not released yet, a briefing still to come."""
+def fresh_hard_news(draft: PostDraft, now: datetime) -> bool:
+    """A Fort Worth-area crime, breaking or traffic story out within the last three hours."""
     story = draft.story
     if story.extra.get("scope", "local") != "local" or story.source_kind in ("video", "submission", "wanted"):
         return False
-    if (draft.copy.category or story.category or "") not in DEVELOPING_CATEGORIES and not story.is_urgent:
+    if (draft.copy.category or story.category or "") not in HARD_NEWS_CATEGORIES and not story.is_urgent:
         return False
-    if story.published is None or not 0 <= (now - story.published).total_seconds() <= DEVELOPING_HOURS * 3600:
-        return False
-    return bool(_DEVELOPING_RE.search(f"{story.summary or ''} {draft.copy.caption or ''}"))
+    return story.published is not None and 0 <= (now - story.published).total_seconds() <= HARD_NEWS_HOURS * 3600
 
 
 def scheduled_times(state: State) -> list[datetime]:
@@ -188,7 +180,7 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             continue
         if not draft.story.is_urgent:
             when = in_posting_window(when, posting)
-        slot = free_slot(taken, soonest, when, spacing, posting) if developing_incident(draft, ref) else None
+        slot = free_slot(taken, soonest, when, spacing, posting) if fresh_hard_news(draft, ref) else None
         at = (slot or when).astimezone(tz)
         card = next((folder / n for n in ("post.jpg", "card.jpg", "photo.jpg", "quote.jpg") if (folder / n).exists()), None)
         story_img = folder / "story.jpg" if (folder / "story.jpg").exists() else None

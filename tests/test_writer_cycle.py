@@ -8123,7 +8123,7 @@ def test_render_754_one_camp_bowie_shooting_twice_a_spent_today_and_a_developing
     from ftworthtv import pipeline
     from ftworthtv.filters import incident_blocks, same_block_incident
     from ftworthtv.queue import load_draft
-    from ftworthtv.session import build_manifest, developing_incident, free_slot
+    from ftworthtv.session import build_manifest, free_slot, fresh_hard_news
     from ftworthtv.state import State
     from ftworthtv.writer import drop_spent_today, is_boilerplate
 
@@ -8190,7 +8190,61 @@ def test_render_754_one_camp_bowie_shooting_twice_a_spent_today_and_a_developing
     assert rows["69917ac2507b898d"]["caption"] == fresh
     # four hours on, or with no room left between the posts, the shooting waits its turn
     draft = load_draft(run_dir / "01-police-responding")
-    assert developing_incident(draft, start) and not developing_incident(draft, start + timedelta(hours=4))
-    assert not developing_incident(load_draft(run_dir / "02-arlington-isd"), start)
+    assert fresh_hard_news(draft, start) and not fresh_hard_news(draft, start + timedelta(hours=4))
+    assert not fresh_hard_news(load_draft(run_dir / "02-arlington-isd"), start)
     taken = [datetime.fromisoformat(r["at"]) for r in state.data["posted"].values()] + [datetime(2026, 12, 11, 10, 14, tzinfo=tz)]
     assert free_slot(taken, start.astimezone(tz), datetime(2026, 12, 11, 11, 54, tzinfo=tz), 25, {}) is None
+
+
+def test_render_756_a_studio_plug_for_a_show_and_fresh_hard_news_in_the_first_free_slot(settings, tmp_path):
+    """Dec 11, render 756: FOX 4's YouTube "'Celtic Christmas' brings holiday spirit to North Texas" (two dancers in the studio
+    ahead of Saturday's show) was drafted as a link post; FOX 4's "Fort Worth police fatally shoot suspect armed with knife"
+    (out at 10:07 am: the Camp Bowie shooting, the man now dead) was queued for 1:09 pm behind a city call for artists, though
+    11:54 was free, because its lead no longer read as still unfolding."""
+    from ftworthtv.queue import load_draft
+    from ftworthtv.session import build_manifest, fresh_hard_news
+    from ftworthtv.sources.youtube import studio_promo, wanted_title
+    from ftworthtv.state import State
+
+    title = "'Celtic Christmas' brings holiday spirit to North Texas"
+    desc = ("Irish lead dancers Ella Giammichele and Gavin Shelvin are in the studio to perform an Irish dance ahead of this "
+            "Saturday's Celtic Christmas holiday show.")
+    station = {"title_must_name_place": True}
+    assert studio_promo(title, desc) and not wanted_title(station, title, {}, desc)
+    assert studio_promo("Fort Worth Symphony gets ready for the holidays",
+                        "Musicians stop by the studio to play a piece they will perform next weekend at Bass Hall.")
+    # a studio interview with no show to come, a show's own news, and a fire at a studio still get in
+    assert not studio_promo("Fort Worth mayor talks budget", "Mayor Mattie Parker joins us in the studio to talk about the budget.")
+    assert not studio_promo("Celtic Christmas show draws a crowd in Fort Worth", "Hundreds turned out for the show on Saturday.")
+    assert not studio_promo("Fire damages recording studio in Fort Worth", "Crews were called to a recording studio ahead of a concert.")
+    assert wanted_title(station, "Fort Worth police investigate deadly shooting on Camp Bowie", {}, "Officers were called to the area.")
+
+    # posts are scheduled at 10:14, 10:39, 11:04, 11:29 and 12:19; at 10:45 the shooting report, out 38 minutes, takes 11:54
+    # between 11:29 and 12:19, and the call for artists queues behind 12:19
+    tz = settings.tz
+    state = State(settings.state_path)
+    for i, (h, m) in enumerate(((10, 14), (10, 39), (11, 4), (11, 29), (12, 19))):
+        state.data.setdefault("posted", {})[f"p{i}"] = {"at": datetime(2026, 12, 11, h, m, tzinfo=tz).isoformat(), "title": f"Post {i}"}
+    state.save()
+    run_dir = tmp_path / "out" / "runs" / "20261211-104223"
+    art = "Fort Worth Convention Center seeks artists for Public Art Program"
+    art_lead = ("The Fort Worth Convention Center is calling for artists and artist teams to submit their qualifications for the "
+                "Public Art Program that is part of its $701 million expansion and modernization project.")
+    _session_draft(run_dir, "01-fort-worth-convention-center", {"id": "39cb46e37b78ba8f", "source": "City of Fort Worth",
+                   "title": art, "summary": art_lead, "category": "culture", "published": "2026-12-11T18:00:00+00:00",
+                   "url": "https://www.fortworthtexas.gov/news/2026/12/Fort-Worth-Convention-Center-seeks-artists-for-Public-Art-Program"},
+                   {"category": "culture", "headline": art, "caption": art_lead})
+    shot = "Fort Worth police fatally shoot suspect armed with knife"
+    shot_lead = ("Fort Worth police are investigating a Friday morning officer-involved shooting that killed a man who was armed "
+                 "with a knife outside a substance abuse and mental health facility.")
+    _session_draft(run_dir, "02-fort-worth-police-fatally-shoot", {"id": "ed400a365e2a1b5e", "source": "FOX 4 Dallas-Fort Worth",
+                   "title": shot, "summary": shot_lead, "category": "crime", "published": "2026-12-11T16:07:29+00:00",
+                   "url": "https://www.fox4news.com/news/fort-worth-police-fatally-shoot-suspect-armed-knife"},
+                   {"category": "crime", "headline": shot, "caption": shot_lead})
+    start = datetime(2026, 12, 11, 16, 45, tzinfo=timezone.utc)
+    rows = {r["story_id"]: r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=start)}
+    assert rows["ed400a365e2a1b5e"]["at"] == "2026-12-11T11:54:00-06:00"
+    assert rows["39cb46e37b78ba8f"]["at"] == "2026-12-11T12:44:00-06:00"
+    shooting = load_draft(run_dir / "02-fort-worth-police-fatally-shoot")
+    assert fresh_hard_news(shooting, start) and not fresh_hard_news(shooting, start + timedelta(hours=3))
+    assert not fresh_hard_news(load_draft(run_dir / "01-fort-worth-convention-center"), start)

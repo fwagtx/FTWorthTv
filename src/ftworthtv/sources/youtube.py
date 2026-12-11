@@ -193,6 +193,24 @@ def seasonal_outing(title: str, desc: str = "") -> bool:
     return bool(_SEASON_CELEBRATES_RE.search(title or "") and _ON_OFFER_RE.search(f"{title or ''} {desc or ''}"))
 
 
+# Dec 11, render 756: FOX 4's "'Celtic Christmas' brings holiday spirit to North Texas" ("Irish lead dancers Ella Giammichele and
+# Gavin Shelvin are in the studio to perform an Irish dance ahead of this Saturday's Celtic Christmas holiday show.") was drafted
+# as a link post: guests in a station's studio performing or talking up a show or event still to come is its promotion, not
+# news, and a video goes out only when it is clearly news
+_IN_STUDIO_RE = re.compile(r"\b(?:in|into|to|at|by|visits?|visited|visiting) (?:the |our )?studios?\b|\bin[- ]studio\b", re.I)
+_EVENT_AHEAD_RE = re.compile(r"\bahead of\b[^.]{0,60}?\b(?:shows?|concerts?|performances?|productions?|recitals?|musicals?|"
+                             r"festivals?|galas?|premieres?|tours?|exhibits?|exhibitions?|parades?|events?)\b|"
+                             r"\b(?:to|will) (?:perform|sing|dance|play)\b[^.]{0,60}?\b(?:this|next) (?:weekend|week|month|"
+                             r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.I)
+
+
+def studio_promo(title: str, desc: str = "") -> bool:
+    """'Celtic Christmas' + "... are in the studio to perform an Irish dance ahead of this Saturday's Celtic Christmas holiday
+    show": guests in the studio ahead of a show or event still to come are its promotion (Dec 11, render 756)."""
+    text = f"{title or ''} {desc or ''}"
+    return bool(_IN_STUDIO_RE.search(text) and _EVENT_AHEAD_RE.search(text))
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -218,6 +236,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a show still to come and how to see it is a preview that sells it (render 750)
     if seasonal_outing(title, desc):
         return False                    # the season's fun on offer this weekend is a things-to-do feature (render 751)
+    if studio_promo(title, desc):
+        return False                    # guests in the studio ahead of a show still to come promote it (render 756)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
