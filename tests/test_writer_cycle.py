@@ -7850,3 +7850,44 @@ def test_render_747_a_two_sentence_teaser_the_article_repeats_goes_whole():
     excerpt = ("The Cubs signed Shota Imanaga to a deal. The team has not confirmed it. The Cubs signed Shota Imanaga to a deal. "
                "The team has not confirmed it. He made the All-Star team in 2024.")
     assert _story_start(excerpt).startswith("The Cubs signed Shota Imanaga to a deal. The team has not confirmed it. He made")
+
+
+def test_render_748_a_police_scene_that_began_hours_ago_has_ended(settings):
+    """Dec 11, render 748: WFAA's "SWAT responds to Dallas apartments after assault suspect barricades himself, police say" (its
+    lead "... responded to the scene of a White Rock apartment at 3:50 p.m.", the feed dated 3:04 a.m. by an update) waited
+    overnight behind the crime cap and was drafted for 7:19 the next morning, reporting a standoff from the afternoon before."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, stale_scene
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "SWAT responds to Dallas apartments after assault suspect barricades himself, police say"
+    lead = "Dallas Police Department officers responded to the scene of a White Rock apartment at 3:50 p.m."
+    told = datetime(2026, 12, 11, 9, 4, 46, tzinfo=timezone.utc)        # 3:04 a.m. Friday: the 3:50 p.m. was Thursday's
+    morning = datetime(2026, 12, 11, 12, 43, tzinfo=timezone.utc)      # the 6:43 a.m. render
+    s = Story(id="c15d6b0d378a7d5e", source="WFAA", source_kind="rss", title=title, summary=lead, published=told,
+              url="https://www.wfaa.com/article/news/crime/swat-responds/287-dac8d303", extra={"scope": "dfw"})
+    assert stale_scene(s, morning, settings.tz) == "3:50 p.m. Thursday"
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), morning)
+    assert not kept and any(sid is s and reason.startswith("a police scene under way since 3:50 p.m. Thursday")
+                            for sid, reason in dropped)
+    # the same lead an hour after the scene began is the news
+    afternoon = datetime(2026, 12, 10, 22, 50, tzinfo=timezone.utc)    # 4:50 p.m. Thursday
+    fresh = Story(id="swat2", source="WFAA", source_kind="rss", title=title, summary=lead, published=afternoon - timedelta(minutes=30),
+                  url="https://www.wfaa.com/article/news/crime/swat-2/287-x", extra={"scope": "dfw"})
+    assert stale_scene(fresh, afternoon, settings.tz) == ""
+    # a scene the headline says is over is not under way; a lead without a clock time goes by the story's own time
+    over = Story(id="o", source="WFAA", source_kind="rss", title="SWAT standoff ends with suspect in custody in east Fort Worth",
+                 summary=lead, published=told, url="https://e.com/o")
+    assert stale_scene(over, morning, settings.tz) == ""
+    clockless = Story(id="n", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                      title="Police, SWAT units responding after 1 shot by barricaded suspect in Arlington home",
+                      summary="Arlington police and SWAT units are responding to a home where a barricaded suspect shot one person.",
+                      published=morning - timedelta(hours=2), url="https://e.com/n")
+    assert stale_scene(clockless, morning, settings.tz) == ""
+    clockless.published = morning - timedelta(hours=8)
+    assert stale_scene(clockless, morning, settings.tz) == "10:43 p.m. Thursday"
+    # a clock time in the future tense is when something will happen, not when the scene began
+    lifted = Story(id="l", source="NBC 5 DFW", source_kind="rss", title="Shelter in place ordered near Hulen as SWAT searches for suspect",
+                   summary="Police said the shelter-in-place order will be lifted at 3 p.m. Officers are searching the area.",
+                   published=morning - timedelta(hours=1), url="https://e.com/l")
+    assert stale_scene(lifted, morning, settings.tz) == ""

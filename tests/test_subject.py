@@ -576,3 +576,30 @@ def test_a_person_arriving_as_a_role_is_a_job_changing_hands_and_who_qualifies_i
     aledo = Story(id="b", source="WFAA", source_kind="rss", title="Aledo qualifies for state with win over Argyle",
                   summary="Aledo qualifies for state.", url="https://x/1")
     assert infer_category(aledo) == "sports"
+
+
+def test_render_748_a_street_name_needs_the_city_in_the_photo_name():
+    """Dec 11, render 748: the Fort Worth Business Press's "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to
+    North Main" searched "North Main" and drew "100 North Main Street, Winston-Salem" (a North Carolina office tower)."""
+    from ftworthtv.images.subject import is_street, plan_subject, provider_queries
+    assert is_street("North Main") and is_street("Main Street") and is_street("University Drive") and is_street("W. Magnolia Ave.")
+    assert is_street("Camp Bowie Boulevard") and is_street("N. Main")
+    assert not is_street("Howdy Honey") and not is_street("Dickies Arena") and not is_street("Main Event") and not is_street("Mainstay")
+    title = "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main"
+    summary = ("Fort Worth, TEXAS – LanCarte Commercial’s Laurie Carter and Brittany Doyle, CCIM, have facilitated a 1,143-square-foot "
+               "seven-year lease for Howdy Honey at 1500 N. Main St., Suite 115, in Fort Worth, bringing the coffee shop and "
+               "micro-bakery to a new market. First established in downtown Grapevine, Howdy Honey is known for its handcrafted "
+               "coffee, house-made syrups and fresh sourdough baked daily. The concept pairs a neighborhood coffee shop atmosphere "
+               "with an in-house bakery focused on fresh, thoughtfully made offerings. “Howdy Honey is a great addition to the North "
+               "Main Street corridor. It’s exciting to help a locally established DFW business expand into a new community, and we’re "
+               "looking forward to seeing them become part of the Fort Worth market,” said Brittany Doyle, CCIM, of LanCarte "
+               "Commercial. “I grew up in Grapevine and now call Fort Worth home, so bringing our second Howdy…")
+    plan = plan_subject(title, summary, "food")
+    assert "North Main" in plan.search_names
+    assert is_street("Main")                                                # "1500 N. Main St." alone gives the plan "Main"
+    local = [q for q, label in provider_queries(plan, title, "food", people_allowed=True, city="Fort Worth") if label == "entity:north main"]
+    assert local and all("fort worth" in q[2] for q in local)              # Fort Worth's North Main, never Winston-Salem's
+    elsewhere = [q for q, label in provider_queries(plan, title, "food", people_allowed=True, city="") if label == "entity:north main"]
+    assert elsewhere == []                                                  # no city to check a street against: no search
+    honey = [q for q, label in provider_queries(plan, title, "food", people_allowed=True, city="Fort Worth") if label == "entity:howdy honey"]
+    assert honey and all("fort worth" not in q[2] for q in honey)           # the shop itself is still searched by its name

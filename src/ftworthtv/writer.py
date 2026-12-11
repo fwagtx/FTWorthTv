@@ -688,7 +688,7 @@ _DATELINE_STATES = (r"Texas|TX|Ala\.|Ariz\.|Ark\.|Calif\.|Colo\.|Conn\.|Del\.|Fl
                     r"Ore\.|Pa\.|R\.I\.|S\.C\.|S\.D\.|Tenn\.|Vt\.|Va\.|Wash\.|W\.Va\.|Wis\.|Wyo\.|Alaska|Hawaii|Idaho|Iowa|"
                     r"Maine|Ohio|Utah|Oklahoma|Louisiana|New Mexico|Arkansas|California|Florida|Georgia|Indiana|[A-Z]{2}")
 _DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:" + _DATELINE_STATES + r")|[A-Z][A-Z .'’-]{2,40}"
-                          r"|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, (?:Texas|TX)) ?(?:\((?:AP|Reuters|[A-Z][A-Za-z.&'’ -]{1,30})\) ?)?"
+                          r"|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, (?:Texas|TEXAS|TX)) ?(?:\((?:AP|Reuters|[A-Z][A-Za-z.&'’ -]{1,30})\) ?)?"
                           r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "; a release's "Arlington, Texas — " (Dec 3); KXAN (Dec 8, render 656): "HALLETTSVILLE, Texas (Nexstar) -- "
 _CAPTION_RE = re.compile(r"\b(?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\.$")
 _PHOTO_CAPTION_RE = re.compile(

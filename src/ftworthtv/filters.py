@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import re
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 
 from .config import Settings
@@ -1323,9 +1323,23 @@ _BROKER_CREDIT_RE = re.compile(r"\b(?:represented|advised) the (?:seller|buyer|l
                                r"lender)s?\b|\b(?:brokered|arranged|negotiated) the (?:sale|lease|transaction|deal|financing|loan)\b", re.I)
 
 
+# Dec 11, render 748: the Fort Worth Business Press's "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to
+# North Main" opened "Fort Worth, TEXAS – LanCarte Commercial's Laurie Carter and Brittany Doyle, CCIM, have facilitated a
+# 1,143-square-foot seven-year lease for Howdy Honey at 1500 N. Main St." and quoted a broker: a release that leads with the
+# brokers who arranged the deal is theirs, whatever its headline says about the tenant. A city or a company that "has
+# negotiated a sale" is its own news: the brokers' mark (a CCIM or SIOR credential, a realty firm's possessive) tells them apart
+_BROKER_LEAD_RE = re.compile(r"\b(?:have|has|had)\s+(?:facilitated|brokered|negotiated|arranged)\s+(?:a|an|the)\b[^.]{0,80}?"
+                             r"\b(?:leases?|sales?|transactions?)\b", re.I)
+_BROKER_MARK_RE = re.compile(r"\b(?:CCIM|SIOR)\b|\b(?:Commercial|Realty|Real Estate|Properties|Advisors)['’]s\s")
+
+
 def brokerage_release(title: str, summary: str = "") -> bool:
     """'Vision Commercial Completes Significant Office Sale in Flower Mound', whose text says Vision Commercial's people
-    'represented the seller' or closes with 'About Vision Commercial': a broker's release about its own deal."""
+    'represented the seller' or closes with 'About Vision Commercial': a broker's release about its own deal. A release
+    whose lead credits the brokers with the lease ('... CCIM, have facilitated a ... lease for Howdy Honey') is one too."""
+    lead = re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", (summary or "").strip(), maxsplit=1)[0]
+    if _BROKER_LEAD_RE.search(lead) and _BROKER_MARK_RE.search(summary or ""):
+        return True
     m = _DEAL_TITLE_RE.match((title or "").strip())
     if not m:
         return False
@@ -4330,6 +4344,45 @@ def active_scene(title: str) -> bool:
     return bool(_ACTIVE_SCENE_RE.search(title or "")) and not _SCENE_OVER_RE.search(title or "")
 
 
+# Dec 11, render 748: WFAA's "SWAT responds to Dallas apartments after assault suspect barricades himself, police say" (its lead
+# "Dallas Police Department officers responded to the scene of a White Rock apartment at 3:50 p.m.", the feed dated 3:04 a.m.
+# by an update) waited overnight behind the crime cap and was drafted for 7:19 the next morning: a scene still under way in
+# the headline is news while it lasts. One that began hours ago, by the clock time its lead gives or by the story's own time,
+# has ended by the post's slot, and the post would report it as going on.
+SCENE_MAX_AGE_HOURS = 6.0
+_SCENE_CLOCK_RE = re.compile(r"\b(?:at|around|about|near|shortly (?:before|after)|just (?:before|after))\s+(\d{1,2})(?::(\d{2}))?"
+                             r"\s*([ap])\.?\s?m\b", re.I)
+
+
+def stale_scene(story: Story, now: datetime, tz) -> str:
+    """When a police scene the headline reports as under way began ('3:50 p.m. Thursday'), if that is over SCENE_MAX_AGE_HOURS
+    before `now`; '' otherwise. The lead's clock time is read as the latest such time at or before the story's own time."""
+    if not active_scene(story.title):
+        return ""
+    now_local = now.astimezone(tz)
+    told = story.published.astimezone(tz) if story.published else now_local
+    began = None
+    for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", (story.summary or "").strip())[:2]:
+        if _FUTURE_RE.search(sentence):
+            continue                       # "the order will be lifted at 3 p.m." is not when the scene began
+        m = _SCENE_CLOCK_RE.search(sentence)
+        if m:
+            hour = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "p" else 0)
+            if hour < 24 and int(m.group(2) or 0) < 60:
+                began = told.replace(hour=hour, minute=int(m.group(2) or 0), second=0, microsecond=0)
+                if began > told:
+                    began -= timedelta(days=1)       # 3:50 p.m. in a story told at 3:04 a.m. was the afternoon before
+            break
+    if began is None:
+        if story.published is None:
+            return ""
+        began = told
+    if (now_local - began).total_seconds() / 3600 <= SCENE_MAX_AGE_HOURS:
+        return ""
+    clock = began.strftime("%I:%M").lstrip("0") + (" a.m." if began.hour < 12 else " p.m.")
+    return f"{clock} {began.strftime('%A')}"
+
+
 _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply|gift) drives?|"
                                r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution))\b", re.I)
 
@@ -4957,6 +5010,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             gone = stale_happening(story.title, story.summary or "", now.astimezone(settings.tz))
             if gone:
                 dropped.append((story, f"a {story.category} story from {gone}, days ago"))   # a Wednesday fire read on Friday
+                continue
+        if story.category in ("breaking", "crime") and story.source_kind in ("rss", "video"):
+            began = stale_scene(story, now, settings.tz)
+            if began:
+                dropped.append((story, f"a police scene under way since {began}, over {SCENE_MAX_AGE_HOURS:.0f} hours ago: "
+                                       f"it has ended, and the post would report it as going on"))   # render 748
                 continue
         if story.category in excluded:
             dropped.append((story, f"excluded category: {story.category}"))

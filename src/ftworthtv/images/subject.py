@@ -1238,6 +1238,20 @@ def is_generic_event(name: str) -> bool:
     return any(w in name.lower().split() for w in GENERIC_EVENT_WORDS)
 
 
+# Dec 11, render 748: the Fort Worth Business Press's "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to
+# North Main" searched "North Main" and drew "100 North Main Street, Winston-Salem" (a North Carolina office tower): a street's
+# name is every town's street, so its file must name the story's city too, as a generic event's must, and with no city to
+# check it against (a story set elsewhere) a street is no picture
+_STREET_SUFFIX_RE = re.compile(r"\s(?:street|st|avenue|ave|boulevard|blvd|road|rd|drive|lane|parkway|pkwy|freeway|fwy)\.?$", re.I)
+_MAIN_STREET_RE = re.compile(r"^(?:(?:north|south|east|west|n|s|e|w)\.?\s+)?main$", re.I)
+
+
+def is_street(name: str) -> bool:
+    """'North Main', 'Main Street', 'University Drive', 'W. Magnolia Ave.': a street's name, which many towns share."""
+    low = " ".join((name or "").split())
+    return bool(_MAIN_STREET_RE.match(low) or _STREET_SUFFIX_RE.search(low))
+
+
 ANIMAL_WORDS = {"hippo": "hippo|hippopotamus|hippos", "giraffe": "giraffe|giraffes", "elephant": "elephant|elephants", "gorilla": "gorilla|gorillas",
                 "tiger": "tiger|tigers", "lion": "lion|lions", "panda": "panda|pandas", "rhino": "rhino|rhinoceros|rhinos", "otter": "otter|otters",
                 "penguin": "penguin|penguins", "zebra": "zebra|zebras", "flamingo": "flamingo|flamingos", "koala": "koala|koalas",
@@ -1386,6 +1400,11 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             words = (name.lower(),)
         if city and is_generic_event(name) and city.lower() not in name.lower():
             words = words + (city.lower(),)             # a generic event name needs the city too: Lake Mead has a Parade of Lights
+        if is_street(name):
+            if not city:
+                continue                               # a street with no city to check it against is any town's street
+            if city.lower() not in name.lower():
+                words = words + (city.lower(),)         # North Main is Winston-Salem's too (render 748)
         animal = animal_in(title)
         if animal:
             words = words + (animal,)                   # a zoo story's picture shows the animal, not an inspection of another one

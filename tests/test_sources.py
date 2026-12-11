@@ -1923,3 +1923,38 @@ def test_render_675_a_photo_caption_is_not_the_story_summary():
     assert caption in drop_photo_captions(bare)
     assert drop_photo_captions(bare.encode("utf-8")) == bare.encode("utf-8")
     assert parse_feed is rss.parse_feed
+
+
+def test_render_748_a_release_that_leads_with_its_brokers_is_theirs(settings, now):
+    """Dec 11, render 748: the Fort Worth Business Press's "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to
+    North Main" opened "Fort Worth, TEXAS – LanCarte Commercial's Laurie Carter and Brittany Doyle, CCIM, have facilitated a
+    1,143-square-foot seven-year lease for Howdy Honey ..." and quoted a broker: the brokerage's release, drafted as food news
+    with its dateline and its brokers' credentials for a caption."""
+    from datetime import timedelta
+    from ftworthtv.filters import brokerage_release, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import _sentences
+    title = "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main"
+    body = ("Fort Worth, TEXAS – LanCarte Commercial’s Laurie Carter and Brittany Doyle, CCIM, have facilitated a 1,143-square-foot "
+            "seven-year lease for Howdy Honey at 1500 N. Main St., Suite 115, in Fort Worth, bringing the coffee shop and "
+            "micro-bakery to a new market. First established in downtown Grapevine, Howdy Honey is known for its handcrafted "
+            "coffee, house-made syrups and fresh sourdough baked daily. “Howdy Honey is a great addition to the North Main Street "
+            "corridor,” said Brittany Doyle, CCIM, of LanCarte Commercial.")
+    assert brokerage_release(title, body)
+    # the tenant's own news that names its broker later, and a city's or a company's own deal, stay
+    assert not brokerage_release("Howdy Honey to open second coffee shop on North Main in Fort Worth",
+                                 "Howdy Honey will open its second shop at 1500 N. Main St. LanCarte Commercial represented the tenant.")
+    assert not brokerage_release("Fort Worth sells old City Hall annex to developer",
+                                 "The city has negotiated a sale of the old City Hall annex to a developer for $15 million.")
+    assert not brokerage_release("Alcon signs lease for new Fort Worth headquarters",
+                                 "Alcon has negotiated a lease for 200,000 square feet at Clearfork, the company said.")
+    # the release's "Fort Worth, TEXAS –" dateline is no part of a sentence
+    assert _sentences(body)[0].startswith("LanCarte Commercial’s Laurie Carter")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="a8730cc267aba8c6", source="Fort Worth Business Press", source_kind="rss", title=title, summary=body,
+                  url="https://fortworthbusiness.com/business/howdy-fort-worth-howdy-honey-brings-its-coffee-and-bakery-concept-to-north-main/",
+                  published=now - timedelta(hours=1), category_hint="business", always_relevant=True, weight=0.5,
+                  image_policy="none", extra={"scope": "local", "feed_title": "The Business Press"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a broker's release about a deal it brokered (reads like an ad)"
