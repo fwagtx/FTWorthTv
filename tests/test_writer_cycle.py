@@ -7891,3 +7891,86 @@ def test_render_748_a_police_scene_that_began_hours_ago_has_ended(settings):
                    summary="Police said the shelter-in-place order will be lifted at 3 p.m. Officers are searching the area.",
                    published=morning - timedelta(hours=1), url="https://e.com/l")
     assert stale_scene(lifted, morning, settings.tz) == ""
+
+
+def test_render_749_a_suburbs_council_a_mood_line_and_one_murder_told_four_ways(settings):
+    """Dec 11, render 749: FOX 4's "Irving leaders tables idea of letting residents decide on city-wide gambling ban" was drafted
+    as Texas politics with the Texas Capitol for its picture; CBS's Denton Guyer semifinal preview was captioned with the
+    feature's "It's an exciting time for the program and the community."; and WFAA's "Two teenage girls beat Dallas mother to
+    death ..." went out while three other outlets' versions of the same killing waited behind the crime cap, joined to it by
+    no repeat check."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories, same_killing
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import _sentences
+    now = datetime(2026, 12, 11, 13, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    # another DFW city's leaders, council or voters are its government, whichever tier the Legislature in its lead scores
+    irving = "Irving leaders tables idea of letting residents decide on city-wide gambling ban"
+    lead = ("Irving City Council chose not to put a potential gambling ban in the city onto a ballot next year as the possibility "
+            "of legal gambling in Texas looms in the next state legislature.")
+    assert another_dfw_citys_government(irving) and another_dfw_citys_government(irving, metroplex_only=True)
+    assert another_dfw_citys_government("Could Irving voters decide the future of casinos in the city?", metroplex_only=True)
+    assert another_dfw_citys_government("Plano City Council approves new budget", metroplex_only=True)
+    assert not another_dfw_citys_government("Austin City Council approves new budget", metroplex_only=True)   # their own check
+    assert not another_dfw_citys_government("Early-morning AutoZone fire in Irving leaves partial fire and smoke damage")
+    assert not another_dfw_citys_government("Kyrie Irving scores 25, Cooper Flagg 22 as the Mavericks top the Clippers 110-100")
+    assert not another_dfw_citys_government("Fort Worth leaders table gambling ban vote")
+    s = Story(id="6fb07164e68d0100", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=irving, summary=lead,
+              published=datetime(2026, 12, 11, 3, 54, 23, tzinfo=timezone.utc),
+              url="https://www.fox4news.com/news/irving-leaders-pass-letting-residents-vote-city-wide-gambling-ban")
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r == "another city's government" for x, r in dropped), dropped
+    # ... and the Capitol is not the picture of a city council's decision; a headline about the lawmakers' work keeps it
+    assert "capitol" not in topics_for(f"{irving} {lead}", "politics", "texas", title=irving)
+    bill = "Texas lawmakers file bill to let cities ban casinos"
+    assert "capitol" in topics_for(f"{bill} The bill would let a city council call an election on a ban.", "politics", "texas",
+                                   title=bill)
+    # a reporter's word for how a moment feels is a mood, not a fact; the facts around it stay
+    guyer = ("Denton Guyer navigated through a rough playoff path to reach this semifinal moment. For the first time since 2022, the "
+             "Denton Guyer Wildcats are back in the semifinals of the UIL football playoffs. It's an exciting time for the program "
+             "and the community. \"Whether it's 7 a.m. in the weight room or 3 o'clock in the afternoon, you have to come in with "
+             "energy,\" Guyer defensive lineman Khyren Haywood said.")
+    picked = _sentences(guyer, title="Denton Guyer high school football team to face North Crowley in semifinal of UIL playoffs")
+    assert not any("exciting time" in p for p in picked), picked
+    assert picked[:2] == ["Denton Guyer navigated through a rough playoff path to reach this semifinal moment.",
+                          "For the first time since 2022, the Denton Guyer Wildcats are back in the semifinals of the UIL football "
+                          "playoffs."], picked
+    # one killing told by four outlets is one story; another killing, a crash death or another city's is not
+    wfaa = "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit says"
+    nbc = "Dallas teen accused of killing her mother, police searching for second suspect"
+    for t in (nbc, "17-year-old arrested, another teen wanted in murder of missing Dallas woman",
+              "17-year-old charged with murder after Dallas police find body of missing woman",
+              "Sources: Dallas teen in custody, police investigating possible death of her mother"):
+        assert same_killing(t, "", wfaa), t
+    assert not same_killing("2 killed, including 17-year-old boy, after shooting in Dallas, police say", "", wfaa)
+    assert not same_killing("Dallas woman killed in crash with teen driver, police say", "", wfaa)
+    assert not same_killing("Dallas teen accused of killing his father", "", wfaa)
+    assert not same_killing("Fort Worth teen accused of killing her mother", "", wfaa)
+    state = State(settings.state_path)
+    state.data["posted"]["c70049108efab38a"] = {"at": "2026-12-11T08:34:00-06:00", "category": "crime", "scope": "dfw",
+                                                "kind": "rss", "source": "WFAA", "title": wfaa}
+    state.save()
+    waiting = Story(id="fa9b7b9380f64f39", source="NBC 5 DFW", source_kind="rss", title=nbc,
+                    summary="A Dallas teenager is accused of killing her mother, and police are searching for a second suspect.",
+                    published=datetime(2026, 12, 11, 15, 58, tzinfo=timezone.utc),
+                    url="https://www.nbcdfw.com/news/local/dallas-teen-accused-of-killing-her-mother/4116000/", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([waiting], settings, State(settings.state_path), datetime(2026, 12, 11, 16, 11, tzinfo=timezone.utc))
+    assert not kept and any(x is waiting and r.startswith("already posted from another outlet: Two teenage girls")
+                            for x, r in dropped), dropped
+    # two outlets' versions in one run are one draft
+    from ftworthtv.pipeline import run
+    state = State(settings.state_path)
+    state.data["posted"] = {}
+    state.save()
+    settings.max_posts = 3
+    fox = Story(id="f7c4278cbe0f2a0f", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                title="17-year-old arrested, another teen wanted in murder of missing Dallas woman",
+                summary="Dallas police arrested a 17-year-old and are looking for another teen in the death of a missing woman.",
+                published=datetime(2026, 12, 11, 15, 50, tzinfo=timezone.utc),
+                url="https://www.fox4news.com/news/17-year-old-arrested-teen-wanted-murder-missing-dallas-woman", extra={"scope": "dfw"})
+    report = run(settings, now=datetime(2026, 12, 11, 16, 11, tzinfo=timezone.utc), stories=[waiting, fox], publisher_name="dryrun")
+    assert len(report.drafts) == 1, [d.story.title for d in report.drafts]
+    assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped

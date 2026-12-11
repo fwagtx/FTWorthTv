@@ -1638,11 +1638,23 @@ _DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?
                            r"public (?:subsid(?:y|ies)|financing|funding|money|dollars))\b", re.I)
 
 
-def another_dfw_citys_government(title: str) -> bool:
+# Dec 11, render 749: FOX 4's "Irving leaders tables idea of letting residents decide on city-wide gambling ban" (lead: "Irving City
+# Council chose not to put a potential gambling ban in the city onto a ballot next year as the possibility of legal gambling in
+# Texas looms in the next state legislature") was drafted as Texas politics with the Capitol: "Texas" and "legislature" in the
+# lead made it statewide, and a city's leaders, council or voters as the headline's subject named no office the civic words
+# knew. Another DFW city's leaders deciding its ballot are that city's government, whichever tier its backdrop scores
+_CITY_BODY_SUBJECT_FMT = r"\b(?:{places})(?:'s|’s)?\s+(?:city\s+|town\s+)?(?:leaders|council|councilmembers|voters)\b"
+
+
+def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bool:
+    """A headline about another DFW city's officials, votes or ballot. `metroplex_only` limits it to the Metroplex cities, for
+    a story scored as Texas news: the other metros' governments have their own check there, which spares statewide news."""
     low = (title or "").lower()
     if any(w in low for w in ("fort worth", "tarrant", "dfw", "north texas", "arlington", "keller", "southlake", "mansfield")):
         return False
-    places = set(OTHER_METROS) | set(_NON_TARRANT_PLACES)
+    places = set(_NON_TARRANT_PLACES) if metroplex_only else set(OTHER_METROS) | set(_NON_TARRANT_PLACES)
+    if re.search(_CITY_BODY_SUBJECT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
+        return True
     return bool(_DFW_CIVIC_RE.search(low)) and any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in places)
 
 
@@ -3556,6 +3568,36 @@ def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> boo
     return not _NEWER_FACT_RE.search(title or "")
 
 
+# Dec 11, render 749: WFAA's "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit
+# says" went out at 8:34 am while NBC 5's "Dallas teen accused of killing her mother, police searching for second suspect", FOX 4's
+# "17-year-old arrested, another teen wanted in murder of missing Dallas woman" and CBS's "17-year-old charged with murder after
+# Dallas police find body of missing woman" waited out the crime cap for another day: one killing told four ways, and no repeat
+# check joined them (a beating is none of the incident kinds, "mother" is not "woman", and their arrests are older than the post).
+# One city, a murder in both headlines, teenagers accused in both and a victim of the same sex is one story while the page
+# remembers it; a crash death is not a murder
+_MURDER_RE = re.compile(r"\b(?:murder(?:ed|s)?|killing|beat(?:en|s)?\b[^.,;:]{0,40}?\bto death|homicide|slay(?:ing|s)?|slain|"
+                        r"(?:death|body) of)\b", re.I)
+_TEEN_ACCUSED_RE = re.compile(r"\b(?:teen(?:s|age|aged|ager|agers)?|juveniles?|1[3-9]-year-olds?)\b", re.I)
+_CRASH_DEATH_RE = re.compile(r"\b(?:crash(?:es|ed)?|wreck|collision|hit-and-run|driver|dwi|dui|intoxication manslaughter)\b", re.I)
+_VICTIM_SEXES = (re.compile(r"\b(?:mother|mom|woman|wife|girlfriend|grandmother|daughter|sister)\b", re.I),
+                 re.compile(r"\b(?:father|dad|man|husband|boyfriend|grandfather|son|brother)\b", re.I))
+
+
+def same_killing(title: str, summary: str, posted_title: str) -> bool:
+    """One murder in one city, told by another outlet: a murder in both headlines, teenagers accused in both, and a victim of
+    the same sex. The facts each outlet leads with differ (an arrest, an affidavit, a second suspect), and the newer headline's
+    arrest is often older news than the post."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    a, b = title or "", posted_title or ""
+    if _CRASH_DEATH_RE.search(a) or _CRASH_DEATH_RE.search(b):
+        return False
+    if not (_MURDER_RE.search(a) and _MURDER_RE.search(b) and _TEEN_ACCUSED_RE.search(a) and _TEEN_ACCUSED_RE.search(b)):
+        return False
+    return any(rx.search(a) and rx.search(b) for rx in _VICTIM_SEXES)
+
+
 # Dec 8, render 647: WFAA's YouTube "Several train cars derailed in Saginaw along Business 287. Crews are working to upright the
 # cars…" was drafted for 8:57 am, two hours after the station's "Train derails in Saginaw overnight" went out at 6:52: the
 # headlines share a city and a derailment and nothing else. A derailment, a sinkhole, a gas explosion, a chemical leak or a
@@ -4770,7 +4812,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if state.has(story.id):
             dropped.append((story, "already posted"))
             continue
-        twin = next((t for t in recent_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)), None)
+        twin = next((t for t in recent_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)
+                     or same_killing(story.title, story.summary or "", t)), None)       # one Dallas murder, four outlets (render 749)
         if twin:
             dropped.append((story, f"already posted from another outlet: {twin[:60]}"))
             continue
@@ -4957,8 +5000,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if tier[0] == "texas" and other_metro_local(story.title) and not statewide(story):
                 dropped.append((story, "another city's government"))             # Austin's mayor pro tem is Austin's news
                 continue
-            if tier[0] == "dfw" and another_dfw_citys_government(story.title):
-                dropped.append((story, "another city's government"))             # a Dallas spokesperson's leave is Dallas's news
+            if (tier[0] == "dfw" and another_dfw_citys_government(story.title)) or \
+                    (tier[0] == "texas" and another_dfw_citys_government(story.title, metroplex_only=True)):
+                # a Dallas spokesperson's leave is Dallas's news; so is Irving's council keeping a gambling ban off its
+                # ballot, scored as Texas news for the Legislature in its lead (render 749)
+                dropped.append((story, "another city's government"))
                 continue
             if tier[0] == "dfw" and cat in ("community", "other", "culture") and another_citys_community_feature(story.title):
                 # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736)

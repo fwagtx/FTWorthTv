@@ -1025,10 +1025,15 @@ _CERTAINTY_RE = re.compile(r"(?:it is|it's|it’s) (?:undeniable|unquestionable|
 # Dec 1, render 431: the Fort Worth Report's "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
 # was captioned with the profile's own prose ("finding extra hours in the day is something of an art form", "the effort is
 # worth it, especially when it means making a difference in someone else's life") and never said what the nonprofit does
+# Dec 11, render 749: CBS News Texas's "Denton Guyer high school football team to face North Crowley in semifinal of UIL playoffs"
+# was captioned with the feature's "It's an exciting time for the program and the community.": a reporter's word for how a
+# moment feels, told in our voice, is a mood, not a fact; the facts around it (the semifinal, the first since 2022) stay
 _FEATURE_PROSE_RE = re.compile(r"\bsomething of an art form\b|\b(?:the|all the|that) (?:effort|work|hard work|sacrifice) (?:is|was) "
                                r"(?:well )?worth it\b|\bmak(?:e|es|ing) a difference in (?:someone|somebody|others|other people)(?:'s|’s)? "
                                r"(?:else(?:'s|’s) )?li(?:fe|ves)\b|\bhas a full (?:schedule|plate)\b|\bwears many hats\b|"
-                               r"\bno stranger to\b|\bnever (?:one|the type) to\b", re.I)
+                               r"\bno stranger to\b|\bnever (?:one|the type) to\b|"
+                               r"^(?:it(?:'s|’s| is| was)|this is|what) an? (?:(?:very|truly|really|incredibly) )?(?:exciting|special|thrilling|"
+                               r"great|wonderful|emotional|surreal) (?:time|moment|day|week|season|night|stretch)\b", re.I)
 
 
 # Dec 1, render 447: NBC 5's AMBER Alert for a missing Plano girl lost "If you see her or have info, call 911 and reference

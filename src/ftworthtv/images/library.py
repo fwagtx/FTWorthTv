@@ -512,6 +512,19 @@ def headline_elsewhere(title: str | None) -> bool:
             and any(phrase_in(c, head) for c in OTHER_CITIES))
 
 
+# Dec 11, render 749: FOX 4's "Irving leaders tables idea of letting residents decide on city-wide gambling ban" drew the Texas
+# Capitol for "legislature" in its lead ("Irving City Council chose not to put a potential gambling ban ... onto a ballot next year
+# as the possibility of legal gambling in Texas looms in the next state legislature"): a city council decides at its city hall, and
+# the Legislature named as the backdrop does not make the Capitol the picture. A story whose government is a city's takes the
+# Capitol only when its headline names a lawmaker's work (a bill, a session, the Legislature)
+_CITY_BODY_RE = re.compile(r"\b(?:city|town) (?:council|leaders|officials|manager|hall)\b|\bcouncil ?members?\b", re.I)
+
+
+def capitol_for_city_body(title: str | None, text: str) -> bool:
+    """True when the Capitol would stand in for a city's government (render 749)."""
+    return title is not None and bool(_CITY_BODY_RE.search(text or "")) and not _LEGISLATURE_RE.search(title)
+
+
 def topics_for(text: str, category: str, scope: str, title: str | None = None) -> list[str]:
     """Ordered library topics worth trying for a story: specific subject first, then category and scope defaults.
     A story set in another city never gets a Fort Worth landmark (its own city's skyline, a generic subject, or nothing)."""
@@ -530,7 +543,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     for phrases, topic in TOPIC_RULES:
         hay = head if topic in TITLE_ONLY else low
         if (any(phrase_in(p, hay) for p in phrases) and topic not in out and not (elsewhere and topic in FORT_WORTH_ONLY) and venue_fits(topic, whole, title)
-                and not topic_excluded(topic, whole) and not landmark_only(phrases, hay)):
+                and not topic_excluded(topic, whole) and not landmark_only(phrases, hay)
+                and not (topic == "capitol" and capitol_for_city_body(title, whole))):
             out.append(topic)
             if len(out) >= 2:
                 break

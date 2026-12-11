@@ -223,8 +223,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if _recent_weather_story(state, now, hours=since_midnight):
                 report.skipped.append((story, "a station's forecast already went out this morning"))
                 continue
-        from .filters import same_story
-        if any(same_story(story.title, d.story.title) for d in drafts):
+        from .filters import same_killing, same_story
+        if any(same_story(story.title, d.story.title) or same_killing(story.title, story.summary or "", d.story.title) for d in drafts):
             report.skipped.append((story, "same story as one already chosen this run"))
             continue
         if story.source_kind == "video":
