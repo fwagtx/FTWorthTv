@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-114227/01-4-north-texas-men-charged-over-alleged-kill-list/post.jpg",
+    "credit": "Photo: Jengod via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hotel_Congress_2026.jpg",
+    "photo_id": "commons-184014725",
+    "subject": "entity:congress"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-114227/01-4-north-texas-men-charged-over-alleged-kill-list/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "4 North Texas men charged over alleged \"kill list\" targeting federal judges, members of Congress",
+    "caption": "Four Tarrant County men are facing federal charges in connection with an alleged \"kill list\" targeting federal judges, law enforcement officials and members of Congress, according to an arrest affidavit. Glenn Winningham Fearn, Darren Bradley Swain, Nelson Alexander Dice and Kenneth Joseph Ouimet are charged with conspiracy to commit offenses against the United States.\n\nFearn is also charged with threatening to assault and murder federal officials. According to the affidavit, Fearn, Swain and Dice are affiliated with the Republic of Texas, an anti-government organization associated with the sovereign citizen movement.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-men-federal-charges-kill-list-judges-congress/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Bedford, TX"
+  },
+  "story": {
+    "id": "cd2c01f893a7fe08",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "4 North Texas men charged over alleged \"kill list\" targeting federal judges, members of Congress",
+    "summary": "Four Tarrant County men are facing federal charges in connection with an alleged \"kill list\" targeting federal judges, law enforcement officials and members of Congress, according to an arrest affidavit. Glenn Winningham Fearn, Darren Bradley Swain, Nelson Alexander Dice and Kenneth Joseph Ouimet are charged with conspiracy to commit offenses against the United States. Fearn is also charged with threatening to assault and murder federal officials. According to the affidavit, Fearn, Swain and Dice are affiliated with the Republic of Texas, an anti-government organization associated with the sovereign citizen movement. According to the affidavit, the FBI's National Threat Operations Center received a tip on Oct. 10 about an \"imminent threat of life\" involving a group of Bedford residents. The tipster reported that the men, who lived together, had written manifestos targeting judges and…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-men-federal-charges-kill-list-judges-congress/",
+    "published": "2026-12-11T17:26:05+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2025/02/21/64a34ea2-ef4b-4aab-8583-0352616e4fc2/thumbnail/1024x576/e8a318ba3324150c67ff0060212edf5d/gettyimages-156001749.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7927
+  }
+}
