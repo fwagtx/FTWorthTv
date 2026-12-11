@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=QNL8UE7pEW0",
+  "scheduled_at": "2026-12-11T13:06:11.596927+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's Sister City”",
+    "caption": "WATCH: Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's Sister City”\n\nVideo: City of Arlington on YouTube",
+    "first_comment": "Source: City of Arlington on YouTube https://www.youtube.com/watch?v=QNL8UE7pEW0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "46ae4e71e5cbdc37",
+    "source": "City of Arlington",
+    "source_kind": "video",
+    "title": "Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's Sister City”",
+    "summary": "The episode, titled “Across the Atlantic: The Story of Arlington's Sister City,” is hosted by OK Carter and features Sister Cities of Arlington Board Chair Valerie Landry, who shares the history of the partnership and the impact it has had on residents in both communities over the years.",
+    "url": "https://www.youtube.com/watch?v=QNL8UE7pEW0",
+    "published": "2026-12-11T12:00:29+00:00",
+    "category_hint": "community",
+    "image_url": "https://i2.ytimg.com/vi/QNL8UE7pEW0/hqdefault.jpg",
+    "image_credit": "Video: City of Arlington",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "QNL8UE7pEW0",
+      "channel": "City of Arlington",
+      "handle": "@CityofArlington",
+      "views": 0,
+      "feed_title": "City of Arlington",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.7258
+  }
+}
