@@ -8589,3 +8589,51 @@ def test_render_768_an_election_never_takes_another_citys_skyline(settings, tmp_
     assert "skyline" in (copy.image_query or "").lower(), copy.image_query
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert calls == [] and asset.provider in ("card", "placeholder"), (calls, asset)
+
+
+def test_render_769_a_story_told_from_a_day_decades_ago_is_a_history_feature(settings):
+    """Dec 11, render 769: MLB.com's "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot" (the
+    team site's Rangers News feed; lead: "On July 30, 1973 -- in the midst of the Rangers' second season -- Bibby tossed the
+    first no-hitter in franchise history ...") was drafted as a DFW sports text card for 5:26 pm. Its headline opens on no look
+    back, but the story is told from a dated day 53 years ago with nothing of today in its own words: a history feature."""
+    from ftworthtv.filters import filter_stories, history_feature
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 11, 23, 12, tzinfo=timezone.utc)                     # Friday, 5:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot"
+    summary = ("When Rangers owner Bob Short handed rookie pitcher Jim Bibby a $5,000 raise deep in the bowels of the Oakland "
+               "Coliseum on a hot summer night, Bibby felt it. On July 30, 1973 -- in the midst of the Rangers’ second season -- "
+               "Bibby tossed the first no-hitter in franchise history against the defending and eventual World Series champion "
+               "Athletics. Bibby, whose salary was initially $15,000 that year, earned a $5,000 raise from Short after the game. "
+               "“This is my biggest thrill in sports,” Short said that night. “I guess I’ll just have to pitch a no-hitter next "
+               "time and keep getting richer,” Bibby said. But there was something else also on Bibby’s mind: “I bet I lost 10 "
+               "pounds by the time it was over. But I’m gonna get it all back in the clubhouse with some of that good cold beer "
+               "and I’m ready for it right now.” Deemed a \"failure\" earlier in the 1973 season with the Cardinals, Bibby was…")
+    s = Story(id="394dcba5aa96cd00", source="Texas Rangers (MLB.com)", source_kind="rss", title=title, summary=summary,
+              published=datetime(2026, 12, 11, 23, 6, 35, tzinfo=timezone.utc),
+              url="https://www.mlb.com/rangers/news/jim-bibby-first-rangers-no-hitter",
+              extra={"feed_title": "Rangers News", "national": False, "feed_tags": [], "scope": "dfw"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r == "a history feature (a story told from a day decades ago), not news"
+                            for x, r in dropped), (kept, dropped)
+    assert history_feature(title, summary, now)
+    assert history_feature("The night Nolan Ryan threw his seventh no-hitter",
+                           "In 1991, Nolan Ryan, 44, struck out 16 Blue Jays at Arlington Stadium.", now)
+    assert history_feature("How the Stockyards became Cowtown", "On Oct. 5, 1887, the first cattle pens opened north of the Trinity.",
+                           now)
+    # a quote is the past speaking ("right now" in 1973); the story's own "now", a recent year or day, a death, an arrest, a
+    # number retired, a reunion, a homecoming "85 years after", a postgame streak since 1991 or a reopening keep their news
+    for t, lead in (
+            ("Postgame Notes - vs. Utah", "TCU has now scored in 432 consecutive games. The Frogs were last shutout on Nov. 16, 1991."),
+            ("Former Rangers pitcher Jim Bibby dies at 65", "Bibby, who threw the first no-hitter on July 30, 1973, died at home."),
+            ("Police arrest suspect in 1999 killing of Fort Worth teen", "On July 4, 1999, 12-year-old Jane Doe vanished from her home."),
+            ("Rangers to retire Jim Bibby's number", "On July 30, 1973, Bibby threw the first no-hitter in franchise history."),
+            ("TCU's 2010 Rose Bowl team reunites in Fort Worth", "On Jan. 1, 2011, TCU beat Wisconsin 21-19 in the Rose Bowl."),
+            ("North Texas sailor returns home nearly 85 years after attack on Pearl Harbor",
+             "Kenneth Lee Lynch was killed Dec. 7, 1941, in the attack on Pearl Harbor."),
+            ("Cowboys clinch playoff spot", "The Cowboys beat the Giants 31-10 on Sunday, their first win in New York since Nov. 4, 2012."),
+            ("Historic Fort Worth Public Market reopens after 30 years",
+             "For the first time in 30 years, the doors of Fort Worth's historic Public Market building are open to the public again."),
+            ("Rangers recall the 2011 World Series in new documentary", "On Oct. 27, 2011, the Rangers were one strike away. It airs in 2026."),
+            ("Fort Worth's oldest bar marks its 100th year", "In 1926, the saloon opened on Exchange Avenue; the party is this weekend.")):
+        assert not history_feature(t, lead, now), t

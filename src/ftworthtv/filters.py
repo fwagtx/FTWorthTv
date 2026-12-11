@@ -1169,6 +1169,43 @@ def look_back_feature(title: str) -> bool:
     return bool(_LOOK_BACK_RE.search(t)) and not _RECENT_DAY_RE.search(t)
 
 
+# Dec 11, render 769: MLB.com's "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot" (the team
+# site's Rangers News feed: "On July 30, 1973 -- in the midst of the Rangers' second season -- Bibby tossed the first no-hitter in
+# franchise history ...") was drafted as a DFW sports text card for 5:26 pm. Its headline opens on no look back, but its story
+# is told from a dated day 53 years ago with nothing of today in it: a history feature, not news
+_MONTH_DAY = (r"(?:jan(?:uary|\.)?|feb(?:ruary|\.)?|mar(?:ch|\.)?|apr(?:il|\.)?|may|june?|july?|aug(?:ust|\.)?|"
+              r"sept?(?:ember|\.)?|oct(?:ober|\.)?|nov(?:ember|\.)?|dec(?:ember|\.)?)\s+\d{1,2}(?:st|nd|rd|th)?")
+_OLD_DAY_RE = re.compile(r"\b" + _MONTH_DAY + r",?\s+((?:1[89]|20)\d\d)\b|(?:^|[.!?]\s+)in\s+(?:the\s+(?:spring|summer|fall|"
+                         r"autumn|winter)\s+of\s+)?((?:1[89]|20)\d\d),", re.I)
+_YEAR_RE = re.compile(r"\b((?:1[89]|20)\d\d)\b")
+_QUOTED_RE = re.compile(r"“[^”]{0,600}”|\"[^\"]{0,600}\"")
+_TODAY_HOOK_RE = re.compile(
+    r"\b(?:today|tonight|yesterday|tomorrow|this (?:week|weekend|morning|afternoon|evening|month|season|year|spring|summer|"
+    r"fall|winter)|last (?:week|night|weekend|month)|next (?:week|month|season|year)|(?:mon|tues|wednes|thurs|fri|satur|sun)"
+    r"day(?:['’]s)?|now|will|again|recently|currently|anniversary|(?:years?|decades?) (?:ago|later|after|since)|"
+    r"post-?game|pre-?game|died|dies|passed away|death|funeral|obituary|memorial|laid to rest|buried|burial|identified|"
+    r"returns? home|reunit(?:e|es|ed|ing)|reunion|honou?r(?:s|ed|ing)?|induct(?:s|ed|ion|ee)|statue|unveil(?:s|ed)?|"
+    r"retir(?:e|es|ed|ing)\b[^.]{0,40}?\b(?:number|jersey)|arrest(?:s|ed)?|charged|cold case|police|sheriff)\b", re.I)
+
+
+def history_feature(title: str, summary: str = "", now: datetime | None = None) -> bool:
+    """'Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot' (lead: 'On July 30, 1973 -- ... --
+    Bibby tossed the first no-hitter in franchise history'): a story told from a dated day ten or more years ago ('On July 30,
+    1973', 'In 1973, ...') with nothing of today in its own words (quotes are the past speaking: no recent year, no day of
+    the week, no 'now', 'this season', 'will' or 'again', no postgame, anniversary, death, honor or arrest) is a history
+    feature, not news (render 769). A building that reopens, a cold case solved, a streak a team 'has now' kept since 1991,
+    a death or a number retired keep their news."""
+    t, s = title or "", summary or ""
+    year_now = (now or datetime.now()).year
+    old = [int(a or b) for a, b in _OLD_DAY_RE.findall(f"{t}. {s[:400]}")]
+    if not old or min(old) > year_now - 10:
+        return False
+    text = f"{t} {s}"
+    if any(int(y) >= year_now - 1 for y in _YEAR_RE.findall(text)):
+        return False
+    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", text))
+
+
 def roundup_column(title: str) -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports)."""
@@ -4970,6 +5007,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and look_back_feature(story.title):
             dropped.append((story, "a look back (a history feature), not news"))   # render 629
+            continue
+        if story.source_kind in ("rss", "video") and history_feature(story.title, story.summary or "", now):
+            dropped.append((story, "a history feature (a story told from a day decades ago), not news"))   # render 769
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
