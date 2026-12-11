@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 5
+    "2026-12-11": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -247,7 +247,8 @@
     "2026-12-11": {
       "business": 1,
       "crime": 1,
-      "sports": 2,
+      "other": 1,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -370,7 +371,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 5
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -489,7 +490,8 @@
     },
     "2026-12-11": {
       "dfw": 3,
-      "local": 2
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -738,11 +740,6 @@
       "reason": "daily cap for crime reached",
       "title": "Sources: Dallas teen in custody, police investigating possible death of her mother"
     },
-    "c9b7710609cda0e0": {
-      "at": "2026-12-09T13:50:06.004047+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "1 transported to hospital after shooting involving Texas DPS trooper at McKinney gas station, authorities say"
-    },
     "c9c3461d657cd1f2": {
       "at": "2026-12-11T00:13:04.239821+00:00",
       "reason": "daily cap for politics reached",
@@ -840,7 +837,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T08:34:00-06:00",
+  "last_post_at": "2026-12-11T09:49:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1372,6 +1369,19 @@
       "source": "WFAA",
       "title": "Fire burns at mansion linked to NBA star Chris Bosh, officials say",
       "url": "https://www.wfaa.com/article/news/local/prosper-celina-bosh-mansion-fire-texas/287-315de512-e052-4171-83e5-3e7f27f13c1c"
+    },
+    "22aa92a7c1650589": {
+      "at": "2026-12-11T08:59:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463989759",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5540842930751977861",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "ESPN College Football",
+      "title": "Baylor QB Lagway to enter transfer portal; OC Spavital to Arkansas, sources say",
+      "url": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game"
     },
     "240e4247317b6fae": {
       "at": "2026-11-26T13:10:00-06:00",
@@ -4811,6 +4821,19 @@
       "title": "TCU Finishes Third at Players Era after 88-69 Win over Baylor",
       "url": "https://gofrogs.com/news/2026/11/27/mens-basketball-tcu-finishes-in-third-at-players-era-after-88-69-win-over-baylor"
     },
+    "ceb67359fce4e9d1": {
+      "at": "2026-12-11T09:49:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463989785",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1440125998211316492",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Sister Cities celebrates 75 years of international connection",
+      "url": "https://fortworthreport.org/2026/12/10/sister-cities-celebrates-75-years-of-international-connection/"
+    },
     "culture-parade-of-lights-2026-0": {
       "at": "2026-11-20T07:44:00-06:00",
       "category": "events",
@@ -7495,6 +7518,11 @@
       "reason": "the same weekend forecast (warmer, then windy) WFAA's video gave at 6:22; NBC 5's video was made at 7:29 and would be a second weather link ",
       "title": "Forecast video shows warmer temps and strong winds in North Texas | NBCDFW"
     },
+    "c21391d5fdbf0340": {
+      "at": "2026-12-11T14:18:35.586573+00:00",
+      "reason": "WFAA's YouTube 'Grapevine celebrates the holiday season with ice skating this weekend' (and all December long) is a things-to-do feature sel",
+      "title": "Grapevine celebrates the holiday season with ice skating this weekend"
+    },
     "c223ea614c58ebce": {
       "at": "2026-12-03T17:49:45.396903+00:00",
       "reason": "CBS Sports' Texas-Georgia position-by-position breakdown: an analyst's matchup forecast whose caption was the column's rhetoric ('tale of th",
@@ -7951,7 +7979,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 399,
+  "total_posts": 401,
   "tried": {
     "0c1e763284202a16": {
       "at": "2026-12-10T14:19:50.181450+00:00",
@@ -7992,6 +8020,11 @@
       "at": "2026-12-11T00:13:04.240803+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Munck Wilson Mandala Expands Fort Worth Presence, Adding Six Attorneys from Moses, Palmer & Howell"
+    },
+    "5501950edc6d1de1": {
+      "at": "2026-12-11T14:18:35.588456+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth hospice team helps mother celebrate daughter's wedding"
     },
     "57115c791ecc5576": {
       "at": "2026-12-10T15:46:53.732750+00:00",
@@ -8052,11 +8085,6 @@
       "at": "2026-12-10T23:19:40.452937+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Frisco gymnast Skye Blakely turns comeback into inspiration for young athletes"
-    },
-    "c9ce5269ce875c5e": {
-      "at": "2026-12-10T13:52:12.189400+00:00",
-      "reason": "retry: the photo was Fort Worth Mayor Mattie Parker for Cowboys defensive coordinator Christian Parker; a surname alone no longer reaches he",
-      "title": "Is Cowboys' defense worse since Pettine replaced Parker as playcaller?"
     },
     "ce76045f788026e8": {
       "at": "2026-12-10T15:46:53.732745+00:00",
