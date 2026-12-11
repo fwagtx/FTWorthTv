@@ -697,11 +697,6 @@
       "reason": "daily cap for crime reached",
       "title": "Pedestrian dies after being hit by train in Denton, police say"
     },
-    "a79fa4b8da25395d": {
-      "at": "2026-12-09T19:45:14.592501+00:00",
-      "reason": "daily cap for community reached",
-      "title": "More than 36,000 apply or renew for Texas school vouchers on first day of enrollment"
-    },
     "ab75d25fb59261f0": {
       "at": "2026-12-09T21:13:10.543890+00:00",
       "reason": "daily cap for community reached",
@@ -751,11 +746,6 @@
       "at": "2026-12-09T20:22:26.082096+00:00",
       "reason": "daily cap for community reached",
       "title": "UT chose an architect of Texas’ college DEI ban as a lobbyist. One state senator said he’s not welcome"
-    },
-    "d243e0c5ccac7532": {
-      "at": "2026-12-09T19:45:14.592506+00:00",
-      "reason": "daily cap for community reached",
-      "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
     "d6860054bae34fe2": {
       "at": "2026-12-09T21:13:10.543881+00:00",
@@ -811,11 +801,6 @@
       "at": "2026-12-10T23:47:09.838265+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas teen accused of killing her mother, police searching for second suspect"
-    },
-    "fc482edf87bc91b3": {
-      "at": "2026-12-09T19:45:14.592496+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth residents can help shape future of new downtown library"
     },
     "fcc26f84d0eed2e8": {
       "at": "2026-12-10T01:14:04.859451+00:00",
@@ -6669,6 +6654,11 @@
       "reason": "a predictions show (the Cowboys' remaining schedule), not news, and a link post",
       "title": "Predicting the Cowboys' Tough Final Stretch | Special Edition"
     },
+    "48a8f27c8a27047a": {
+      "at": "2026-12-11T19:50:28.360833+00:00",
+      "reason": "a video of a story already posted: the City's highlight Short of the Dec 10 State of the City speech, a day after 'Fort Worth Mayor Mattie P",
+      "title": "The Future of Fort Worth is Bright! | 2026 State of the City Address"
+    },
     "4b3b71d28f047ca1": {
       "at": "2026-12-11T18:23:51.442868+00:00",
       "reason": "not Fort Worth or regional news: an MGM+ series shot in Nova Scotia wrapping filming (trade production news); the photo was a stand-in (4DX ",
@@ -8135,7 +8125,7 @@
       "title": "Interlochen Holiday Lights return to Arlington for 2026 holiday season"
     },
     "5501950edc6d1de1": {
-      "at": "2026-12-11T17:13:08.358044+00:00",
+      "at": "2026-12-11T19:50:28.362634+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth hospice team helps mother celebrate daughter's wedding"
     },
@@ -8143,11 +8133,6 @@
       "at": "2026-12-11T16:13:16.934949+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
-    },
-    "64373116774cedd7": {
-      "at": "2026-12-10T19:47:57.313806+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Tune In: Jason Eck Introductory Press Conference"
     },
     "7be46aa96041e503": {
       "at": "2026-12-10T23:47:09.839030+00:00",
@@ -8190,7 +8175,7 @@
       "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T17:13:08.358022+00:00",
+      "at": "2026-12-11T19:50:28.362620+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
