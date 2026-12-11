@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=N1-OeLttSyo",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "MyArlingtonTV News",
+    "caption": "WATCH: MyArlingtonTV News\n\nVideo: City of Arlington on YouTube",
+    "first_comment": "Source: City of Arlington on YouTube https://www.youtube.com/watch?v=N1-OeLttSyo\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "38649d1c9a14364d",
+    "source": "City of Arlington",
+    "source_kind": "video",
+    "title": "MyArlingtonTV News | December 13, 2026",
+    "summary": "",
+    "url": "https://www.youtube.com/watch?v=N1-OeLttSyo",
+    "published": "2026-12-11T21:10:07+00:00",
+    "category_hint": "community",
+    "image_url": "https://i3.ytimg.com/vi/N1-OeLttSyo/hqdefault.jpg",
+    "image_credit": "Video: City of Arlington",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "N1-OeLttSyo",
+      "channel": "City of Arlington",
+      "handle": "@CityofArlington",
+      "views": 0,
+      "feed_title": "City of Arlington",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.6468
+  }
+}
