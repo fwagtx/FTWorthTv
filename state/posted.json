@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 2
+    "2026-12-11": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -245,6 +245,7 @@
       "weather": 2
     },
     "2026-12-11": {
+      "business": 1,
       "sports": 1,
       "weather": 1
     }
@@ -368,7 +369,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 2
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -486,7 +487,8 @@
       "texas": 2
     },
     "2026-12-11": {
-      "dfw": 2
+      "dfw": 2,
+      "local": 1
     }
   },
   "deferred": {
@@ -837,7 +839,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T06:54:00-06:00",
+  "last_post_at": "2026-12-11T07:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3747,6 +3749,19 @@
       "source": "ESPN Top Headlines",
       "title": "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'",
       "url": "https://www.espn.com/nfl/story/_/id/50608969/cowboys-jerry-jones-backs-coach-damning-setbacks"
+    },
+    "a10bc7713cf7f4ce": {
+      "at": "2026-12-11T07:44:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463877936",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-847477316866325665",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Physical therapy clinic wins as year’s most notable emerging small business",
+      "url": "https://fortworthreport.org/2026/12/10/physical-therapy-clinic-wins-as-years-most-notable-emerging-small-business/"
     },
     "a1160e2cb66f5e79": {
       "at": "2026-12-08T11:27:00-06:00",
@@ -7203,6 +7218,11 @@
       "reason": "KXAN's Austin golf course deal (Lions Municipal and the Brackenridge Field Lab): Austin's local news, filed as Texas sports and set as a tex",
       "title": "Save Muny deal sparks concerns about future of Austin research lab"
     },
+    "a8730cc267aba8c6": {
+      "at": "2026-12-11T12:55:28.912167+00:00",
+      "reason": "photo is Winston-Salem, N.C.'s 100 North Main tower (Commons, matched on the street name), not Fort Worth's North Main or Howdy Honey; the t",
+      "title": "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main"
+    },
     "a9cb74c033a1a073": {
       "at": "2026-11-24T13:21:02.022970+00:00",
       "reason": "ESPN's 'To stay alive in NFC East, Cowboys need first back-to-back wins': an analysis piece drafted as a sports text card, with a FRISCO dat"
@@ -7412,6 +7432,11 @@
       "at": "2026-12-09T16:18:33.259669+00:00",
       "reason": "not Fort Worth or regional news: a New York Knicks player's national award (TIME Athlete of the Year, an NBC network exclusive); its only Te",
       "title": "Jalen Brunson named TIME's 2026 Athlete of the Year"
+    },
+    "c15d6b0d378a7d5e": {
+      "at": "2026-12-11T12:55:28.912146+00:00",
+      "reason": "a police scene under way since 3:50 p.m. Thursday (WFAA's one-sentence lead gives only its start; the feed's 3:04 a.m. date is an update): a",
+      "title": "SWAT responds to Dallas apartments after assault suspect barricades himself, police say"
     },
     "c1b8b90f8f7ed988": {
       "at": "2026-11-26T15:44:10.661610+00:00",
@@ -7879,7 +7904,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 396,
+  "total_posts": 397,
   "tried": {
     "0c1e763284202a16": {
       "at": "2026-12-10T14:19:50.181450+00:00",
