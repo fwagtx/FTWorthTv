@@ -8637,3 +8637,83 @@ def test_render_769_a_story_told_from_a_day_decades_ago_is_a_history_feature(set
             ("Rangers recall the 2011 World Series in new documentary", "On Oct. 27, 2011, the Rangers were one strike away. It airs in 2026."),
             ("Fort Worth's oldest bar marks its 100th year", "In 1926, the saloon opened on Exchange Avenue; the party is this weekend.")):
         assert not history_feature(t, lead, now), t
+
+
+_NWS_DEC_11 = [("This Afternoon", "2026-12-11T17:00:00-06:00", True, 72, "Sunny"),
+               ("Tonight", "2026-12-11T18:00:00-06:00", False, 54, "Partly Cloudy"),
+               ("Saturday", "2026-12-12T06:00:00-06:00", True, 74, "Sunny"),
+               ("Saturday Night", "2026-12-12T18:00:00-06:00", False, 42, "Clear"),
+               ("Sunday", "2026-12-13T06:00:00-06:00", True, 55, "Mostly Sunny then Chance Rain Showers"),
+               ("Sunday Night", "2026-12-13T18:00:00-06:00", False, 33, "Chance Rain Showers then Chance Rain And Snow Showers"),
+               ("Monday", "2026-12-14T06:00:00-06:00", True, 52, "Sunny"),
+               ("Monday Night", "2026-12-14T18:00:00-06:00", False, 32, "Mostly Clear")]
+
+
+def test_render_770_a_forecast_headline_the_weather_service_contradicts_is_dropped(settings, monkeypatch):
+    """Dec 11, render 770: WFAA's YouTube "DFW Weather: Chilly and breezy start to the weekend is ahead" was drafted as a
+    link post for 6:41 pm while its own 7-day graphic (Saturday 73 and sunny) and the National Weather Service (tonight 54,
+    Saturday 74 and sunny, the front Saturday night) said otherwise. A forecast headline that promises cold for days the
+    forecast puts warm (or warmth for cold ones) is held to the weather service's periods and dropped."""
+    from zoneinfo import ZoneInfo
+    import ftworthtv.sources.nws as nws
+    from ftworthtv.filters import forecast_claim, forecast_contradiction
+    from ftworthtv.pipeline import drop_contradicted_forecasts, run
+    periods = [{"name": n, "startTime": s, "isDaytime": d, "temperature": t, "shortForecast": f} for n, s, d, t, f in _NWS_DEC_11]
+    now = datetime(2026, 12, 11, 23, 42, tzinfo=timezone.utc)                     # Friday, 5:42 pm Central
+    local = now.astimezone(ZoneInfo("America/Chicago"))
+    title = "DFW Weather: Chilly and breezy start to the weekend is ahead"
+    why = forecast_contradiction(title, periods, local)
+    assert "Tonight at 54°F" in why and "Saturday at 74°F" in why, why
+    # cold for a warm night or day is wrong; a claim the forecast bears out, two claims, two days or no day are not judged
+    assert forecast_contradiction("Freezing temps tonight", periods, local)
+    assert forecast_contradiction("Chilly tomorrow", periods, local)
+    for t in ("Dallas Weather: DFW swings from near 70 to windy chill, rain chances and freezing mornings",
+              "Coldest air of season? North Texas to stay warm ahead of rain, cold front",
+              "DFW Weather: Heading into a warm-up before another major cool-down", "Cold front arrives Saturday night",
+              "Chilly Sunday ahead", "Cold weekend ahead", "Warm weekend ahead", "Warm and sunny Saturday", "Mild tonight",
+              "Sunday night: rain and snow showers, freezing", "Bitter cold Monday", "Chilly Saturday, cold Sunday",
+              # each would read as cold for a warm tomorrow or Saturday or tonight without the word that keeps it out:
+              # a front's hour, part of a day, a second clause, another weekend, a negation, a comparison, a freeze by
+              # day, another place
+              "Cold front arrives Saturday", "Chilly Saturday morning", "Chilly tomorrow, but sunny",
+              "Chilly next weekend", "Not as cold Saturday", "Colder Saturday", "Freezing temps possible Saturday",
+              "Clear and cold tonight in the Hill Country", "Cold weather west of DFW tomorrow"):
+        assert not forecast_contradiction(t, periods, local), t
+    assert not forecast_contradiction(title, [], local)
+    # warmth for cold days is wrong the same way; a warm-up, a comparison and a 'before' are not judged
+    cold = [dict(p, temperature=p["temperature"] - 30) for p in periods]          # Saturday 44, Sunday night 3
+    assert "Saturday at 44°F" in forecast_contradiction("Warm and sunny Saturday", cold, local)
+    for t in ("Temperatures warm up Saturday", "Warmer Saturday", "Not as warm Saturday",
+              "Sunny, mild weather before Monday storm chances"):
+        assert not forecast_contradiction(t, cold, local), t
+    # the station headlines of the last three weeks that are held to the forecast, and some that are not
+    for t in ("Windy and chilly Sunday for North Texas", "Freeze warning in North Texas Tuesday night",
+              "Warm temperatures, rain chances this weekend", "LIVE RADAR: Sunny and Cool afternoon, clear and cold tonight"):
+        assert forecast_claim(t), t
+    for t in ("Chilly Monday morning for North Texas", "Weekend cold front brings wind, spotty rain, colder temps",
+              "Sunny, mild weather before Thursday storm chances", "Cooler temperatures tonight, warming by mid-week",
+              "Forecast: Warming trend continues; quick shower chance on Thursday",
+              "DFW Weather: Freeze warning issued for Wednesday in 7 day forecast",
+              "Forecast: Light freeze over parts of the Hill Country tonight",
+              "DFW Weather: Cold temperatures remain tonight but sun comes out for Thanksgiving",
+              "Austin cold weather shelters opening Wednesday evening"):
+        assert not forecast_claim(t), t
+    # the pipeline asks the weather service only for a weather headline with a claim, and drops the one it contradicts
+    calls = []
+    monkeypatch.setattr(nws, "fetch_periods", lambda s: calls.append(1) or periods)
+    story = Story(id="47840fa67cc9155c", source="WFAA", source_kind="video", title=title,
+                  summary="Plus, some rain chances in the forecast.", url="https://www.youtube.com/watch?v=qWYYnzQ4u6c",
+                  published=datetime(2026, 12, 11, 22, 35, 9, tzinfo=timezone.utc), weight=0.595,
+                  image_url="https://i2.ytimg.com/vi/qWYYnzQ4u6c/hqdefault.jpg",
+                  extra={"video_id": "qWYYnzQ4u6c", "channel": "WFAA", "handle": "@WFAA8", "views": 158, "feed_title": "WFAA",
+                         "scope": "dfw"})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts and calls == [1]
+    assert [r for s, r in report.dropped if s is story] == [
+        "a forecast the weather service contradicts: the headline says cold for the start of the weekend, but the National "
+        "Weather Service has Tonight at 54°F (Partly Cloudy) and Saturday at 74°F (Sunny)"], report.dropped
+    # a weather headline that makes no claim to hold is kept without asking the weather service
+    front = Story(id="front-saturday", source="WFAA", source_kind="video", title="DFW Weather: Cold front arrives Saturday",
+                  summary="", url="https://www.youtube.com/watch?v=front", published=now, category="weather")
+    assert drop_contradicted_forecasts([front], settings, now) == ([front], []) and calls == [1]

@@ -1206,6 +1206,104 @@ def history_feature(title: str, summary: str = "", now: datetime | None = None) 
     return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", text))
 
 
+# Dec 11, render 770: WFAA's YouTube "DFW Weather: Chilly and breezy start to the weekend is ahead" was drafted as a link post
+# for 6:41 pm while its own 7-day graphic and the National Weather Service had Friday night at 54 and Saturday at 73-74 and
+# sunny (the front comes Saturday night): a forecast headline that promises cold for days forecast warm, or warmth for days
+# forecast cold, tells the reader the wrong weather
+# Only a plain word for the weather is a claim: 'colder', 'warmer', 'milder', 'coldest morning of the season' and 'warming up'
+# compare two days, and a freeze or frost is the night's low, not the day's high.
+_COLD_CLAIM_RE = re.compile(r"\b(?:chilly|cold|freez(?:e|es|ing)|frigid|frost(?:y)?|wintry|arctic)\b", re.I)
+_WARM_CLAIM_RE = re.compile(r"\b(?:warm(?![\s-]*up\b)|warmth|mild|balmy|spring-?like|summer-?like|toasty)\b", re.I)
+_FREEZE_CLAIM_RE = re.compile(r"\b(?:freez(?:e|es|ing)|frost(?:y)?)\b", re.I)
+# What keeps a headline from being held to one forecast period: a front (the change, whose hour the periods do not give), part
+# of a day (morning, evening), a second clause in time ('before Thursday's storms', 'then cold', '; showers Thursday'), another
+# span (the week, next weekend, a holiday, the 7-day), a negation ('not as cold'), a question, and another place ('west of
+# DFW', 'the Hill Country').
+_FORECAST_HEDGE_RE = re.compile(
+    r"\?|;|\bfronts?\b|\b(?:mornings?|evenings?|sunrise|sunset|dawn|daybreak|midday|noon|a\.m\.|p\.m\.)|"
+    r"\b(?:but|then|before|after|until|till|behind|later|followed by|ahead of|gives? way|turns?|turning)\b|"
+    r"\b(?:next|last|weeks?|weekdays?|mid-?week|holidays?|thanksgiving|christmas|new year'?s?|easter|halloween|"
+    r"(?:7|seven|10|ten)[- ]day|extended)\b|"
+    r"\b(?:not|no|less|least|without|won'?t|isn'?t|aren'?t|ends?|ending|break|relief|escape|goodbye|bye|farewell)\b|"
+    r"\b(?:parts? of|areas? of|outside|(?:north|south)?(?:east|west)?(?:ern)? of|hill country|panhandle|"
+    r"(?:central|east|west|south) texas|gulf coast|austin|houston|san antonio)\b", re.I)
+_WEEKEND_START_RE = re.compile(r"\b(?:start (?:to|of) the weekend|to start (?:off )?the weekend|weekend start)\b", re.I)
+_WEEKEND_RE = re.compile(r"\bweekend\b", re.I)
+_TONIGHT_RE = re.compile(r"\b(?:tonight|overnight)\b", re.I)
+_TOMORROW_RE = re.compile(r"\btomorrow\b", re.I)
+_TODAY_RE = re.compile(r"\b(?:today|this afternoon)\b", re.I)
+_WEEKDAY_NIGHT_RE = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)(\s+night)?\b", re.I)
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def forecast_claim(title: str) -> bool:
+    """Whether a weather headline makes one plain claim of cold or warmth for one time that a forecast can settle: 'Chilly
+    and breezy start to the weekend is ahead', 'Windy and chilly Sunday for North Texas', 'Freeze warning in North Texas
+    Tuesday night'; not 'Chilly Monday morning', 'Weekend cold front brings colder temps', 'Sunny, mild weather before
+    Thursday storm chances' or 'Not as cold Saturday' (render 770)."""
+    t = title or ""
+    if bool(_COLD_CLAIM_RE.search(t)) == bool(_WARM_CLAIM_RE.search(t)) or _FORECAST_HEDGE_RE.search(t):
+        return False
+    weekdays = _WEEKDAY_NIGHT_RE.findall(t)
+    return sum(bool(x) for x in (_WEEKEND_RE.search(t), _TONIGHT_RE.search(t), _TOMORROW_RE.search(t), _TODAY_RE.search(t),
+                                 weekdays)) == 1 and len(weekdays) <= 1
+
+
+def forecast_contradiction(title: str, periods: list[dict], now_local: datetime) -> str:
+    """Why a forecast headline is wrong by the National Weather Service's periods ('' when it is not, or cannot be told).
+    'Chilly and breezy start to the weekend' with Friday night at 54 and Saturday at 74: a cold claim is wrong for a day at
+    68 or warmer or a night at 50 or warmer; a warm claim for a day at 50 or colder or a night at 30 or colder. Only a
+    headline with one kind of claim and one time ('the start of the weekend', 'the weekend' (both days), 'tonight',
+    'tomorrow', 'today', a weekday or its night) is held to the forecast; 'warm today, colder tomorrow', 'cold front
+    Saturday', 'chilly Monday morning' and 'mild before Thursday's storms' are not, and a freeze only for a night (render 770)."""
+    t = title or ""
+    if not forecast_claim(t) or not periods:
+        return ""
+    cold = bool(_COLD_CLAIM_RE.search(t))
+    weekdays = _WEEKDAY_NIGHT_RE.findall(t)
+    rows = []
+    for p in periods:
+        try:
+            rows.append((datetime.fromisoformat(str(p.get("startTime"))).astimezone(now_local.tzinfo), bool(p.get("isDaytime")),
+                         int(p.get("temperature")), p))
+        except (TypeError, ValueError):
+            continue
+    today = now_local.date()
+
+    def day(d):
+        return next((r for r in rows if r[1] and r[0].date() == d), None)
+
+    def night(d):
+        return next((r for r in rows if not r[1] and r[0].date() == d), None)
+
+    def coming(weekday: int):
+        return today + timedelta(days=(weekday - today.weekday()) % 7)
+
+    if _WEEKEND_START_RE.search(t):
+        saturday = coming(5)
+        targets, label = [night(saturday - timedelta(days=1)), day(saturday)], "the start of the weekend"
+    elif _WEEKEND_RE.search(t):
+        saturday = coming(5)
+        targets, label = [day(saturday), day(saturday + timedelta(days=1))], "the weekend"
+    elif _TONIGHT_RE.search(t):
+        targets, label = [night(today)], "tonight"
+    elif _TOMORROW_RE.search(t):
+        targets, label = [day(today + timedelta(days=1))], "tomorrow"
+    elif _TODAY_RE.search(t):
+        targets, label = [day(today)], "today"
+    else:
+        name, at_night = weekdays[0]
+        d = coming(_WEEKDAYS.index(name.lower()))
+        targets, label = [night(d) if at_night else day(d)], f"{name.title()}{' night' if at_night else ''}"
+    if not targets or any(r is None for r in targets) or (_FREEZE_CLAIM_RE.search(t) and any(r[1] for r in targets)):
+        return ""
+    wrong = (lambda r: r[2] >= (68 if r[1] else 50)) if cold else (lambda r: r[2] <= (50 if r[1] else 30))
+    if not all(wrong(r) for r in targets):
+        return ""
+    shown = " and ".join(f"{r[3].get('name')} at {r[2]}°F ({r[3].get('shortForecast')})" for r in targets)
+    return f"the headline says {'cold' if cold else 'warm'} for {label}, but the National Weather Service has {shown}"
+
+
 def roundup_column(title: str) -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
     games the page has already reported, not news (Nov 22, CBS Sports)."""

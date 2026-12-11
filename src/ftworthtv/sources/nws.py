@@ -143,6 +143,25 @@ def fetch_forecast(settings: Settings, now: datetime) -> list[Story]:
     return [story] if story else []
 
 
+def fetch_periods(settings: Settings) -> list[dict]:
+    """The forecast periods for Fort Worth (this afternoon, tonight, then each day and night for a week), to hold forecast
+    headlines to (render 770); [] offline, when the source is off, or when the API fails."""
+    cfg = settings.sources.get("nws", {}) or {}
+    if settings.offline or not cfg.get("enabled", True):
+        return []
+    try:
+        points = http.get_json(f"{API}/points/{cfg.get('latitude', 32.7555)},{cfg.get('longitude', -97.3308)}",
+                               headers=_headers(settings))
+        forecast_url = (points.get("properties", {}) or {}).get("forecast")
+        if not forecast_url:
+            return []
+        payload = http.get_json(forecast_url, headers=_headers(settings))
+        return list((payload.get("properties", {}) or {}).get("periods", []) or [])
+    except Exception as exc:
+        log.warning("nws forecast periods failed: %s", exc)
+        return []
+
+
 def fetch(settings: Settings, now: datetime) -> list[Story]:
     cfg = settings.sources.get("nws", {}) or {}
     if settings.offline or not cfg.get("enabled", True):

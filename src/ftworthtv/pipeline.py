@@ -52,6 +52,28 @@ class RunReport:
 UNDATED_TOO_OLD = "older than the window by the article page's own date (the feed's dates are its build time)"
 
 
+def drop_contradicted_forecasts(kept: list[Story], settings: Settings, now: datetime) -> tuple[list[Story], list[tuple[Story, str]]]:
+    """A station's forecast whose headline the National Weather Service's forecast contradicts ('Chilly and breezy start to
+    the weekend' with Friday night at 54 and Saturday at 74) is dropped (render 770). The forecast is fetched only when a
+    weather headline makes a claim to hold to it; offline or on failure nothing is dropped."""
+    from .filters import forecast_claim, forecast_contradiction
+    from .sources import nws
+    claims = [s for s in kept if s.source_kind in ("video", "rss") and s.category == "weather" and forecast_claim(s.title or "")]
+    if not claims:
+        return kept, []
+    periods = nws.fetch_periods(settings)
+    if not periods:
+        return kept, []
+    local = now.astimezone(settings.tz)
+    dropped: list[tuple[Story, str]] = []
+    for s in claims:
+        why = forecast_contradiction(s.title or "", periods, local)
+        if why:
+            dropped.append((s, f"a forecast the weather service contradicts: {why}"))
+    gone = {id(s) for s, _ in dropped}
+    return [s for s in kept if id(s) not in gone], dropped
+
+
 def in_quiet_hours(local: datetime, window) -> bool:
     if not window or len(window) != 2:
         return False
@@ -87,6 +109,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         stories = [s for s in stories if s.source_kind in only_kinds]
     report.candidates = len(stories)
     kept, report.dropped = filter_stories(stories, settings, state, now)
+    kept, wrong_weather = drop_contradicted_forecasts(kept, settings, now)
+    report.dropped.extend(wrong_weather)
     ranked = rank(kept, now)
     report.ranked = list(ranked)
     log.info("%d candidates -> %d kept after filters", len(stories), len(kept))
