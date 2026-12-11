@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-201321/01-coldest-air-of-season-north-texas-to-stay-warm-a/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-201321/01-coldest-air-of-season-north-texas-to-stay-warm-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in",
+    "caption": "On Thursday, North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the mid-60s.\n\nSkies stay clear, with lows in the upper 30s and lower 40s Thursday night. Northwest winds ease before turning southerly, with some gusts of 20 to 25 mph overnight.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-weather-bmw-marathon-weekend-forecast-fort-worth-clima-tempeartures-dec-10/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "77f3f3e8b345cb07",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after BMW Dallas Marathon",
+    "summary": "On Thursday, North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the mid-60s. Skies stay clear, with lows in the upper 30s and lower 40s Thursday night. Northwest winds ease before turning southerly, with some gusts of 20 to 25 mph overnight. Patchy fog may briefly form in a few low-lying river valleys and should clear quickly after sunrise. Sunshine and a gusty south wind help temperatures climb into the upper 60s to 70 on Friday. Gusts of 20 to 25 mph combined with low humidity will make it easier for grass fires to spread. Clouds increase Friday evening, and a few isolated showers are possible into the overnight hours. Saturday will be breezy and warm with highs in the low to mid-70s. Most of Dallas–Fort Worth stays dry during the day. The cold front should reach the metroplex around 9 p.m., turning winds sharply to the north.…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-weather-bmw-marathon-weekend-forecast-fort-worth-clima-tempeartures-dec-10/",
+    "published": "2026-12-11T01:44:21+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/10/f8cb9e90-3e1d-48d1-9103-76d322a8fe8e/thumbnail/1024x576/70080cbce601d03af3c3a9b046ed0bfa/weather-1.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Weather"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.844
+  }
+}

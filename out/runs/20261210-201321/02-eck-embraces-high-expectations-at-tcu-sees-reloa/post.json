@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T02:38:21.923503+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-201321/02-eck-embraces-high-expectations-at-tcu-sees-reloa/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261210-201321/02-eck-embraces-high-expectations-at-tcu-sees-reloa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild",
+    "caption": "After overseeing quick turnarounds at New Mexico and Idaho, Jason Eck expressed excitement over the high expectations that come with being the head coach at TCU.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50746602/jason-eck-sees-reload-not-rebuild-takes-tcu\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9bc437cf743b7aea",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild",
+    "summary": "After overseeing quick turnarounds at New Mexico and Idaho, Jason Eck expressed excitement over the high expectations that come with being the head coach at TCU.",
+    "url": "https://www.espn.com/college-football/story/_/id/50746602/jason-eck-sees-reload-not-rebuild-takes-tcu",
+    "published": "2026-12-11T01:07:23+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8091
+  }
+}
