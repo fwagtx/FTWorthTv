@@ -22,7 +22,7 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 18
+    "2026-12-10": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -240,8 +240,8 @@
       "crime": 3,
       "culture": 1,
       "politics": 4,
-      "sports": 4,
-      "weather": 1
+      "sports": 5,
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -358,7 +358,7 @@
       "wanted": 2
     },
     "2026-12-10": {
-      "rss": 15,
+      "rss": 17,
       "video": 2,
       "wanted": 1
     }
@@ -473,8 +473,8 @@
       "texas": 3
     },
     "2026-12-10": {
-      "dfw": 6,
-      "local": 10,
+      "dfw": 7,
+      "local": 11,
       "texas": 2
     }
   },
@@ -628,11 +628,6 @@
       "at": "2026-12-10T23:19:40.451952+00:00",
       "reason": "daily cap for crime reached",
       "title": "17-year-old charged with murder after Dallas police find body of missing woman"
-    },
-    "58fc6c07dc36d660": {
-      "at": "2026-12-09T02:13:28.333423+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Texas Christian University ends women and gender studies major. Faculty question process"
     },
     "5a9b9a8299916225": {
       "at": "2026-12-10T02:17:36.696622+00:00",
@@ -861,7 +856,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T17:56:00-06:00",
+  "last_post_at": "2026-12-10T20:51:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2951,6 +2946,19 @@
       "title": "Fort Worth recording artist acquitted of murder in 2025 shooting death of man, court records show",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-country-hip-hop-artist-cing-jerome-blanton-trial-not-guilty-verdict-cody-scott-murder/"
     },
+    "77f3f3e8b345cb07": {
+      "at": "2026-12-10T20:51:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463325785",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6896425287416397722",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after BMW Dallas Marathon",
+      "url": "https://www.cbsnews.com/texas/news/dallas-weather-bmw-marathon-weekend-forecast-fort-worth-clima-tempeartures-dec-10/"
+    },
     "7829beec819920fa": {
       "at": "2026-11-23T09:55:00-06:00",
       "category": "crime",
@@ -3682,6 +3690,19 @@
       "source": "NBC 5 DFW",
       "title": "Fmr. TCU player indicted for allegedly hitting teammate in head after practice: docs",
       "url": "https://www.nbcdfw.com/news/sports/ncaaf/fmr-tcu-player-indicted-for-allegedly-punching-and-kicking-teammate-in-the-head-after-practice-court-docs/4111972/"
+    },
+    "9bc437cf743b7aea": {
+      "at": "2026-12-10T20:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463324187",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6698544206885896942",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN College Football",
+      "title": "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild",
+      "url": "https://www.espn.com/college-football/story/_/id/50746602/jason-eck-sees-reload-not-rebuild-takes-tcu"
     },
     "9e162c1750326578": {
       "at": "2026-11-21T08:00:00-06:00",
@@ -7846,7 +7867,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 392,
+  "total_posts": 394,
   "tried": {
     "0c1e763284202a16": {
       "at": "2026-12-10T14:19:50.181450+00:00",
@@ -7872,16 +7893,6 @@
       "at": "2026-12-10T23:19:40.452927+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
-    },
-    "27c796c9a098fa81": {
-      "at": "2026-12-10T02:17:36.699354+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "What happened to Richard W. Powell? Fort Worth teen missing since 1984"
-    },
-    "28053041d956dcd7": {
-      "at": "2026-12-10T02:17:36.699327+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Homeland Security Secretary says Texas' $7.5B border security reimbursement 'isn’t guaranteed'"
     },
     "39fe8e4aa20af35e": {
       "at": "2026-12-10T14:44:46.145491+00:00",
