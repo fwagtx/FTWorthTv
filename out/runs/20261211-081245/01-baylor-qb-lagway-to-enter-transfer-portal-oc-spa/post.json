@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-081245/01-baylor-qb-lagway-to-enter-transfer-portal-oc-spa/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-081245/01-baylor-qb-lagway-to-enter-transfer-portal-oc-spa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Baylor QB Lagway to enter transfer portal; OC Spavital to Arkansas, sources say",
+    "caption": "Baylor quarterback DJ Lagway said he plans to enter the transfer portal and will not play in the Bears' bowl game after conversations with the team's new coaching staff, sources told ESPN on Thursday. In addition, Baylor offensive coordinator Jake Spavital has agreed to a three-year deal to serve in the same role at Arkansas, sources confirmed to ESPN on Thursday.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "22aa92a7c1650589",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Baylor QB Lagway to enter transfer portal; OC Spavital to Arkansas, sources say",
+    "summary": "Baylor QB DJ Lagway said he plans to enter the transfer portal and will not play in the Texas Bowl after talks with the new coaching staff, sources told ESPN. Baylor quarterback DJ Lagway said he plans to enter the transfer portal and will not play in the Bears' bowl game after conversations with the team's new coaching staff, sources told ESPN on Thursday. In addition, Baylor offensive coordinator Jake Spavital has agreed to a three-year deal to serve in the same role at Arkansas , sources confirmed to ESPN on Thursday. \"I will forever be grateful for my time in Waco,\" Lagway posted to Instagram . \"After much prayer and consideration, I have decided to enter the transfer portal. I'm excited for what God has in store for my next chapter.\" The former five-star recruit played one season with Baylor after two years at Florida . He will have two more years of eligibility at his next…",
+    "url": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game",
+    "published": "2026-12-11T13:37:18+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8882
+  }
+}

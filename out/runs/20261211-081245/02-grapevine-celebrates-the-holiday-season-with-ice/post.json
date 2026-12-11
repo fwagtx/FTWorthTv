@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=4AaJhf5ATSs",
+  "scheduled_at": "2026-12-11T14:37:45.055692+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Grapevine celebrates the holiday season with ice skating this weekend",
+    "caption": "WATCH: Grapevine celebrates the holiday season with ice skating this weekend\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=4AaJhf5ATSs\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Grapevine, TX"
+  },
+  "story": {
+    "id": "c21391d5fdbf0340",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Grapevine celebrates the holiday season with ice skating this weekend",
+    "summary": "Grapevine celebrates the holiday season with ice skating this weekend, and all December long.",
+    "url": "https://www.youtube.com/watch?v=4AaJhf5ATSs",
+    "published": "2026-12-11T13:55:55+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/4AaJhf5ATSs/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "4AaJhf5ATSs",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 4,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.8329
+  }
+}
