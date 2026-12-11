@@ -89,6 +89,22 @@ _REGIONAL_PLACE_RE = re.compile(
     r"intersections?|pools?|lakes?|zoos?|clinics?|gyms?)\b", re.I)
 
 
+# Dec 11, render 761: WFAA's "World Robotics Championship comes to North Texas" ("..., inspiring kids to learn in new ways.";
+# a 13-second clip of an arena floor) was drafted as a link post. A championship, festival or show that comes to North Texas is
+# held at one venue somewhere in a 13-county region; like a North Texas store, it is ours only when the title or description puts
+# it on our side. What comes to all of the region (a cold front, flu season) stays the region's.
+_EVENT_NOUN = (r"(?:championships?|tournaments?|competitions?|contests?|festivals?|fests?|shows?|concerts?|tours?|expos?|"
+               r"conventions?|conferences?|summits?|fairs?|games|races?|marathons?|rodeos?|circus(?:es)?|exhibits?|exhibitions?|"
+               r"musicals?|markets?|galas?|cup|finals|bowl|classic|invitational|olympiad)")
+_REGION = r"(?:north texas|dfw|the metroplex|metroplex|dallas-fort worth|dallas/fort worth)"
+_REGIONAL_EVENT_RE = re.compile(
+    r"\b" + _EVENT_NOUN + r"\b[^.:;!?|]{0,30}?\b(?:comes?|coming|came|returns?|returning|returned|heads?|heading|headed|"
+    r"arrives?|arriving|arrived|lands?|landing|landed|descends?|descending|is back|are back|kicks? off|kicking off|"
+    r"(?:gets? )?under ?way|begins?|beginning|starts?|starting|opens?|opening|rolls?|rolling)\b[^.:;!?|]{0,12}?"
+    r"\b(?:to|in|into|on)\s+" + _REGION + r"\b|"
+    r"\bbring(?:s|ing)?\b[^.:;!?|]{0,50}?\b" + _EVENT_NOUN + r"\b[^.:;!?|]{0,20}?\bto\s+" + _REGION + r"\b", re.I)
+
+
 # Nov 28, render 328: WFAA's "3 strangers, 1 rental car: An unlikely road trip from DFW to Tucson" passed on "DFW": a trip that
 # leaves DFW for somewhere else is about where it goes; the airport as a starting line is not our place
 _TRIP_FROM_RE = re.compile(r"\b(?:from|out of|leaving|left)\s+(?:dfw|dallas-fort worth|north texas)(?:\s+airport)?\s+(?:to|for|bound for)\b",
@@ -107,7 +123,8 @@ def names_our_place(title: str, desc: str = "") -> bool:
     if _TRIP_FROM_RE.search(text):
         return False
     low_desc = (desc or "").lower()
-    if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text):
+    if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text) or \
+            _REGIONAL_EVENT_RE.search(text):
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
     # Dec 6, render 580: FOX 4's "Severe storms cause damage in North Texas, but some events go on" ("... some events being
     # postponed. But a holiday tradition in Denton went on."): a regional title whose description sets the story in other

@@ -8363,3 +8363,23 @@ def test_render_759_one_coach_introduced_twice_and_a_series_wrapping_its_filming
                                   title="Wicked: For Good film tops box office")
     assert phrase_in("shot ", " two shots fired ") and phrase_in("mayor ", " mayors meet ")
     assert phrase_in("snow", " snowing again ")                # a phrase without its space keeps its -ed and -ing endings
+
+
+def test_render_761_an_event_that_comes_to_north_texas_needs_our_side_named():
+    """Dec 11, render 761: WFAA's YouTube "World Robotics Championship comes to North Texas" ("..., inspiring kids to learn in
+    new ways."; a 13-second clip of an arena floor, no city named) was drafted as a link post."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True, "id": "UCBu0KdNokE4MqdkacvH37_A", "handle": "@WFAA8"}
+    title = "World Robotics Championship comes to North Texas"
+    desc = "World Robotics Championship comes to North Texas, inspiring kids to learn in new ways."
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(wfaa, title, {}, desc)
+    # a championship, festival or show is held at one venue in a 13-county region: ours only when our side is named
+    assert not names_our_place("holiday light shows return to north texas", "Displays opened this weekend.")
+    assert not names_our_place("nonprofit brings national spelling bee finals to dfw", "")
+    assert names_our_place(title.lower(), desc + " Teams compete through Sunday at Will Rogers Memorial Center in Fort Worth.")
+    assert wanted_title(wfaa, "Robotics championship comes to Fort Worth", {}, "")
+    # what comes to all of the region stays the region's
+    assert names_our_place("arctic blast comes to north texas", "Temperatures drop into the 20s tonight.")
+    assert names_our_place("flu season arrives in north texas", "Doctors say cases are rising.")
+    assert names_our_place("north texas storms knock out power overnight | nbc dfw")
