@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 7
+    "2026-12-11": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -246,6 +246,7 @@
     },
     "2026-12-11": {
       "business": 1,
+      "community": 1,
       "crime": 1,
       "other": 1,
       "sports": 3,
@@ -371,7 +372,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -491,7 +492,7 @@
     "2026-12-11": {
       "dfw": 3,
       "local": 3,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -837,7 +838,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T09:49:00-06:00",
+  "last_post_at": "2026-12-11T10:39:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4184,6 +4185,19 @@
       "source": "WFAA",
       "title": "Texas lost half of its $10 million Bitcoin investment",
       "url": "https://www.wfaa.com/article/news/local/texas-tribune/texas-lost-half-of-its-10-million-bitcoin-investment/287-819a811e-1990-4bf2-85f3-463751f53c87"
+    },
+    "b53aaeebc27714db": {
+      "at": "2026-12-11T10:39:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464027696",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2466620549224746519",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Millions of dollars meant for teaching at-risk Texas youth how to drive are going unused despite demand",
+      "url": "https://feeds.texastribune.org/link/16799/17567994/texas-foster-care-homeless-youth-driver-education"
     },
     "b58dd258af1fa0c2": {
       "at": "2026-11-29T12:49:00-06:00",
@@ -7705,6 +7719,11 @@
       "reason": "Fort Worth Business Press's Syndicate Smokedown 2027 announcement with the Midwest Country Music Theater in Sandstone, Minnesota as its phot",
       "title": "SYNDICATE SMOKEDOWN & MUSIC FESTIVAL ANNOUNCES 2027 RETURN TO FORT WORTH STOCKYARDS HEADLINED BY COUNTRY MUSIC STAR GAVIN ADCOCK"
     },
+    "d75422076810ab6e": {
+      "at": "2026-12-11T14:46:59.229455+00:00",
+      "reason": "FOX 4's YouTube 'North Texas sex trafficker sentenced for 2018 woman's death' is a Collin County case, not clearly Fort Worth news; a North ",
+      "title": "North Texas sex trafficker sentenced for 2018 woman's death"
+    },
     "d85129b66c999686": {
       "at": "2026-11-26T13:17:57.558730+00:00",
       "reason": "the photo was a supercell (the library read 'Others hail the mockingbird' as hail); with that fixed the beat falls back to the Capitol, and ",
@@ -7714,6 +7733,11 @@
       "at": "2026-12-10T13:52:12.189404+00:00",
       "reason": "not Fort Worth or regional news: Texas State University's graduation and campus plans are San Marcos news (KXAN Austin), and the photo was t",
       "title": "'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses"
+    },
+    "dac17c4e783d1aee": {
+      "at": "2026-12-11T14:46:59.229436+00:00",
+      "reason": "WFAA's '100 days until 2027 Java House Grand Prix of Arlington: Officials debut Driven to Give initiative' is the race's countdown milestone",
+      "title": "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give' initiative"
     },
     "db303b815ccca598": {
       "at": "2026-11-29T15:15:57.169500+00:00",
@@ -7979,37 +8003,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 401,
+  "total_posts": 402,
   "tried": {
-    "0c1e763284202a16": {
-      "at": "2026-12-10T14:19:50.181450+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Chisholm Trail overpass would ease access to Tarleton State campus in southwest Fort Worth"
-    },
     "0c84ad4e822b1b0e": {
       "at": "2026-12-10T15:20:31.830174+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Two Texas defenders win major awards"
     },
-    "0ebc3774e0c90157": {
-      "at": "2026-12-10T14:19:50.179145+00:00",
-      "reason": "retry: the photo was a Love Field concourse full of travelers for a bribery charge; an accusation is a happening, so it takes a picture of i",
-      "title": "Dallas janitorial company owner accused of bribing city official for Love Field, $35M contracts"
-    },
-    "0fff543d5ca18954": {
-      "at": "2026-12-10T14:19:50.181470+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "For one family, a Fort Worth hospital salon offers something hard to find: acceptance"
-    },
     "137873194a2b7eb1": {
       "at": "2026-12-10T23:19:40.452927+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
-    },
-    "39fe8e4aa20af35e": {
-      "at": "2026-12-10T14:44:46.145491+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas opens Education Freedom Accounts applications"
     },
     "3ad280ea3b621621": {
       "at": "2026-12-10T15:20:31.830155+00:00",
@@ -8031,11 +8035,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
-    "58671c025106b89f": {
-      "at": "2026-12-10T14:19:50.181472+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide"
-    },
     "5a9b9a8299916225": {
       "at": "2026-12-11T00:47:46.554422+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8055,11 +8054,6 @@
       "at": "2026-12-10T15:46:53.732752+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tyler becomes first Northeast Texas city named Mother-Friendly Worksite"
-    },
-    "8d8693f395ea58c0": {
-      "at": "2026-12-10T14:44:46.145499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
     },
     "9fc9629263c45643": {
       "at": "2026-12-10T23:47:09.839037+00:00",
@@ -8092,7 +8086,7 @@
       "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T12:22:01.386969+00:00",
+      "at": "2026-12-11T14:46:59.230913+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
