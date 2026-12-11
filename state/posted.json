@@ -22,7 +22,8 @@
     "2026-12-07": 19,
     "2026-12-08": 19,
     "2026-12-09": 20,
-    "2026-12-10": 20
+    "2026-12-10": 20,
+    "2026-12-11": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -242,6 +243,10 @@
       "politics": 4,
       "sports": 5,
       "weather": 2
+    },
+    "2026-12-11": {
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -361,6 +366,9 @@
       "rss": 17,
       "video": 2,
       "wanted": 1
+    },
+    "2026-12-11": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -476,6 +484,9 @@
       "dfw": 7,
       "local": 11,
       "texas": 2
+    },
+    "2026-12-11": {
+      "dfw": 2
     }
   },
   "deferred": {
@@ -513,11 +524,6 @@
       "at": "2026-12-10T03:13:03.501646+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas school voucher applications are open. Here’s what parents should know"
-    },
-    "1e89364a19e9c26d": {
-      "at": "2026-12-09T04:43:05.718251+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Incoming Texas Democratic leaders turn to experienced Republicans as they build their teams"
     },
     "232f584bfe786caf": {
       "at": "2026-12-10T03:44:24.870939+00:00",
@@ -573,11 +579,6 @@
       "at": "2026-12-10T03:13:03.501684+00:00",
       "reason": "daily cap for business reached",
       "title": "White Castle sells 210,000 sliders in first week in Texas, setting all-time company sales record"
-    },
-    "471649c5e6a38e6c": {
-      "at": "2026-12-09T04:43:05.718247+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas Comptroller Huffines denies authorizing $3 million for office renovation that’s now canceled"
     },
     "4b52d0a8fc40b48a": {
       "at": "2026-12-10T04:12:54.802908+00:00",
@@ -679,11 +680,6 @@
       "reason": "daily cap for crime reached",
       "title": "Homicide Investigation on 3900 Block of E. Belknap St."
     },
-    "a0716aab579a2d12": {
-      "at": "2026-12-09T04:43:05.718262+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Making history, Justice Chari Kelly takes oath of office at Texas Supreme Court"
-    },
     "a2105c7c1197a2b7": {
       "at": "2026-12-09T23:14:23.612069+00:00",
       "reason": "daily cap for politics reached",
@@ -759,25 +755,10 @@
       "reason": "daily cap for community reached",
       "title": "8-year-old Venezuelan girl taken by ICE on way to school in Texas still in custody a month later"
     },
-    "d42728ef512c74ca": {
-      "at": "2026-12-09T04:43:05.718252+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "TribCast: How will Democrats reshape Texas education?"
-    },
-    "d5583b044e088ddc": {
-      "at": "2026-12-09T04:43:05.718249+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids"
-    },
     "d6860054bae34fe2": {
       "at": "2026-12-09T21:13:10.543881+00:00",
       "reason": "daily cap for politics reached",
       "title": "'Satirical' bill filed to ban Hitler, Stalin, some Texas Democrats from gun shops"
-    },
-    "dee97de2c25f9a04": {
-      "at": "2026-12-09T04:43:05.718238+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Texas school choice program opens applications with new priorities for families seeking funding"
     },
     "e261fd397292fdcb": {
       "at": "2026-12-09T18:17:04.020513+00:00",
@@ -856,7 +837,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-10T20:51:00-06:00",
+  "last_post_at": "2026-12-11T06:54:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3063,6 +3044,19 @@
       "title": "WANTED: Daryine JONES",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
+    "7efd96df60758948": {
+      "at": "2026-12-11T06:54:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463841591",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3684847081137027675",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Cooper Flagg, Daniel Gafford lead Dallas Mavericks to 129-95 win over Portland Trail Blazers",
+      "url": "https://www.cbsnews.com/texas/news/cooper-flagg-daniel-gafford-dallas-mavericks-win-portland-trail-blazers-game-score/"
+    },
     "7f74b6e8b27a39fa": {
       "at": "2026-11-23T11:50:00-06:00",
       "category": "culture",
@@ -4670,6 +4664,19 @@
       "source": "WFAA",
       "title": "DFW Weather: Heading into a warm-up before another major cool-down",
       "url": "https://www.youtube.com/watch?v=YQIFM1BGUkc"
+    },
+    "c8db73e033b3983d": {
+      "at": "2026-12-11T06:29:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "463839317",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=767138391343910908",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: DFW swings from near 70 to windy chill, rain chances and freezing mornings",
+      "url": "https://www.fox4news.com/weather/dallas-weather-dfw-swings-from-near-70-windy-chill-rain-chances-freezing-mornings"
     },
     "c952e4116f881c69": {
       "at": "2026-11-29T06:19:00-06:00",
@@ -6479,6 +6486,11 @@
       "at": "2026-11-22T00:47:03.700665+00:00",
       "reason": "a recap of the Nov. 4 Colleyville council meeting published Nov. 21: more than two weeks old"
     },
+    "46ae4e71e5cbdc37": {
+      "at": "2026-12-11T12:22:01.384793+00:00",
+      "reason": "City of Arlington's 'Arlington Archives Episode 12: Across the Atlantic': a numbered episode of the city's local-history series, a program a",
+      "title": "Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's Sister City”"
+    },
     "46e5f2b51257e53a": {
       "at": "2026-12-01T17:44:42.287855+00:00",
       "reason": "a promo for the zoo's ticketed fundraiser (Beastro), not news",
@@ -7867,7 +7879,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 394,
+  "total_posts": 396,
   "tried": {
     "0c1e763284202a16": {
       "at": "2026-12-10T14:19:50.181450+00:00",
@@ -7980,7 +7992,7 @@
       "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T00:47:46.554410+00:00",
+      "at": "2026-12-11T12:22:01.386969+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
