@@ -497,16 +497,6 @@
     }
   },
   "deferred": {
-    "00c61eb8da710799": {
-      "at": "2026-12-09T22:15:32.446505+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Fort Worth council delays vote on Camp Bowie Boulevard form-based code changes"
-    },
-    "02949ca2e551c0f3": {
-      "at": "2026-12-09T21:47:08.478648+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "New legislator Montserrat Garibay sets sights on Texas education"
-    },
     "057dae267250897c": {
       "at": "2026-12-11T19:17:48.909103+00:00",
       "reason": "daily cap for crime reached",
@@ -6245,6 +6235,11 @@
       "reason": "an automated stats preview (AP BOTTOM LINE) with the Lakers' NBA Cup court in Los Angeles for a game in Phoenix",
       "title": "Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage"
     },
+    "1acedac3de4baca6": {
+      "at": "2026-12-11T22:17:46.891107+00:00",
+      "reason": "another city's government: Dallas City Manager Kimberly Bizor Tolbert's new executive team to lead a downtown Dallas sports-entertainment di",
+      "title": "Dallas launches executive team to spearhead downtown sports district with Mavericks"
+    },
     "1c4a52cd06b83191": {
       "at": "2026-11-28T22:44:29.603373+00:00",
       "reason": "a student's community-service profile drawn with a Dell City ISD school bus: the picture is not the person, and a profile has no text card (",
@@ -8133,7 +8128,7 @@
       "title": "Court orders temporary injunction over TikTok's age rating in Texas"
     },
     "5501950edc6d1de1": {
-      "at": "2026-12-11T19:50:28.362634+00:00",
+      "at": "2026-12-11T22:17:46.892832+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth hospice team helps mother celebrate daughter's wedding"
     },
@@ -8193,7 +8188,7 @@
       "title": "Lockdown at Chisholm Trail HS lifted following gun scare"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T19:50:28.362620+00:00",
+      "at": "2026-12-11T22:17:46.892823+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
