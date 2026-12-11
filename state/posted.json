@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 14
+    "2026-12-11": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -249,7 +249,7 @@
       "community": 2,
       "crime": 4,
       "culture": 1,
-      "other": 1,
+      "other": 2,
       "sports": 4,
       "weather": 1
     }
@@ -373,7 +373,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 14
+      "rss": 15
     }
   },
   "daily_by_scope": {
@@ -493,7 +493,7 @@
     "2026-12-11": {
       "dfw": 4,
       "local": 8,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -551,11 +551,6 @@
       "at": "2026-12-10T03:44:24.870939+00:00",
       "reason": "daily cap for crime reached",
       "title": "'In my mind that was the voice of the devil': North Texas man recalls the moments leading up to Hood County blue alert"
-    },
-    "27ec5a06a84a3187": {
-      "at": "2026-12-09T20:43:24.395843+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Fort Worth Symphony Orchestra surpasses $4 million artistic excellence campaign goal"
     },
     "28d71c5da65e8811": {
       "at": "2026-12-11T17:55:05.833421+00:00",
@@ -692,11 +687,6 @@
       "reason": "daily cap for crime reached",
       "title": "Pedestrian dies after being hit by train in Denton, police say"
     },
-    "ab75d25fb59261f0": {
-      "at": "2026-12-09T21:13:10.543890+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Start Your Christmas Shopping Early and Save Big During the Sonos Recertified Sale"
-    },
     "abd73d3408898a7b": {
       "at": "2026-12-10T00:43:39.053603+00:00",
       "reason": "daily cap for crime reached",
@@ -736,11 +726,6 @@
       "at": "2026-12-11T00:13:04.239821+00:00",
       "reason": "daily cap for politics reached",
       "title": "Mattie Parker talks Fort Worth milestones, consensus building at annual mayoral address"
-    },
-    "d6860054bae34fe2": {
-      "at": "2026-12-09T21:13:10.543881+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "'Satirical' bill filed to ban Hitler, Stalin, some Texas Democrats from gun shops"
     },
     "e8c984fa52bd9d41": {
       "at": "2026-12-09T23:56:42.624494+00:00",
@@ -809,7 +794,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T12:44:00-06:00",
+  "last_post_at": "2026-12-11T15:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5141,6 +5126,19 @@
       "title": "City Improves Pedestrian Safety, Access in Entertainment District",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/City-Improves-Pedestrian-Safety-Access-in-Entertainment-District"
     },
+    "dd5ca51e53368188": {
+      "at": "2026-12-11T15:50:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464528485",
+      "post_url": "https://www.kvue.com/article/news/community/data-centers/ercot-to-release-results-audit-hundreds-data-center-projects-texas/269-8a332d76-3df1-471d-91ee-b14fdb04451a",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KVUE Austin",
+      "title": "ERCOT releases audit results of hundreds of data center projects",
+      "url": "https://www.kvue.com/article/news/community/data-centers/ercot-to-release-results-audit-hundreds-data-center-projects-texas/269-8a332d76-3df1-471d-91ee-b14fdb04451a"
+    },
     "deced30e7f1a95c9": {
       "at": "2026-12-03T08:26:00-06:00",
       "category": "politics",
@@ -6791,6 +6789,11 @@
       "reason": "the City of Arlington's profile of a businessman: the city's promotion, not news, captioned with its promotional line",
       "title": "The American Dream Story of Sam Mahrouq"
     },
+    "60ea3cb29d75449b": {
+      "at": "2026-12-11T21:22:50.591352+00:00",
+      "reason": "photo does not fit: a generic rural school bus (library topic school-bus) stood in for a lockdown at Chisholm Trail High School; a happening",
+      "title": "Chisholm Trail High School returns to class after Friday lockdown"
+    },
     "610f84058f8bd367": {
       "at": "2026-11-22T15:49:39.045409+00:00",
       "reason": "the same game as 'Arch Manning steps up as Longhorns blow out Arkansas', posted Nov 21 at 7:35 pm (rule added)"
@@ -8087,7 +8090,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 408,
+  "total_posts": 409,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8118,6 +8121,11 @@
       "at": "2026-12-11T18:43:21.537605+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Interlochen Holiday Lights return to Arlington for 2026 holiday season"
+    },
+    "4a69c245df7bbf2f": {
+      "at": "2026-12-11T21:22:50.592944+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Court orders temporary injunction over TikTok's age rating in Texas"
     },
     "5501950edc6d1de1": {
       "at": "2026-12-11T19:50:28.362634+00:00",
@@ -8261,7 +8269,8 @@
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp",
     "lib-dell-city-isd-school-bus-jpg",
-    "lib-fort-worth-convention-center-24823160844-jpg"
+    "lib-fort-worth-convention-center-24823160844-jpg",
+    "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg"
   ],
   "version": 1
 }
