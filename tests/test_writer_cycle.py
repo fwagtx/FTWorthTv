@@ -7718,3 +7718,45 @@ def test_render_738_a_generic_actor_and_verb_are_not_a_shared_topic(settings):
     reasons = {s.id: r for s, r in dropped}
     assert not reasons.get("vets", "").startswith("a video of a story already posted"), reasons
     assert reasons.get("repeat", "").startswith("a video of a story already posted"), reasons
+
+
+def test_render_740_animals_in_the_cold_are_not_a_weather_story(settings):
+    """Dec 10, render 740: CBS Texas's "9 newborn puppies barely survive after being abandoned in cooler outside North Texas
+    shelter" (The Colony) was filed as weather for its lead's "29-degree weather" and "freezing temperatures" and drafted with
+    the downtown Fort Worth skyline, the weather beat's picture. The cold is what the puppies went through: the story is the
+    animals', and their abandonment and rescue is a happening, which takes a picture of it or none."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.subject import happened
+    from ftworthtv.pipeline import run
+    title = "9 newborn puppies barely survive after being abandoned in cooler outside North Texas shelter"
+    summary = ("The puppies, believed to be just hours old, spent nine hours inside a closed cooler in 29-degree weather before being "
+               "rescued. Nine newborn puppies believed to be just hours old narrowly survived after someone abandoned them inside a "
+               "closed cooler outside a North Texas animal shelter, leaving them in freezing temperatures for nine hours, according "
+               "to Friends of The Colony Animal Services. In a Facebook post Wednesday , the group said someone left the puppies "
+               "outside the shelter around 1 a.m. as temperatures dropped to 29 degrees. All nine puppies survived and are now doing "
+               "well in the care of Dallas DogRRR , an animal rescue organization.")
+    url = "https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-freezing-temperatures-the-colony-texas/"
+    assert infer_category(Story(id="p", source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                                extra={"scope": "dfw"})) == "community"
+    assert happened(title)
+    # the weather stays weather: a headline that names it, or a people's shelter in the cold
+    for t, s in (("Fort Worth prepared to provide emergency overflow shelter as cold settles in",
+                  "Temperatures will drop below freezing tonight, and the city will open its overflow shelter."),
+                 ("Warmer than average in North Texas to start meteorological winter",
+                  "Temperatures will run above normal this week, with highs in the 70s and no rain in the forecast."),
+                 ("Keep pets inside as freezing temperatures arrive tonight", "Temperatures will fall to 25 degrees by morning.")):
+        assert infer_category(Story(id="w", source="NBC 5 DFW", source_kind="rss", title=t, summary=s,
+                                    url="https://example.com/w")) == "weather", t
+    # an adoption drive or an old rail line is no happening
+    assert not happened("Fort Worth Animal Care and Control waives adoption fees this weekend")
+    assert not happened("Abandoned rail line becomes a hike-and-bike trail in Haltom City")
+
+    now = datetime(2026, 12, 11, 1, 43, tzinfo=timezone.utc)                     # Thursday, 7:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    stories = [Story(id="cbs-puppies", source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=55), extra={"feed_title": "Home - CBS Texas", "scope": "dfw"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
+    assert ("cbs-puppies", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
+        (report.skipped, report.dropped)

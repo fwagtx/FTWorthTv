@@ -1104,6 +1104,11 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   "place at the table", " gather in ", " gather for ", " gathered ", "served thanksgiving", "served hundreds",
                   "served thousands", "fed hundreds", "fed thousands", "welcomed hundreds", "welcomed thousands",
                   "rescued", "pulled from", " dies ", " died ", "killed", " dead ", "arrested", "charged with", "indicted", "sentenced",
+                  # Dec 10, render 740: CBS Texas's "9 newborn puppies barely survive after being abandoned in cooler outside
+                  # North Texas shelter" would have searched "dogs at animal shelter": animals left somewhere and found alive
+                  # are a happening, and grown dogs in a kennel are a stand-in for nine newborns in a cooler
+                  "abandoned in", "abandoned outside", "abandoned at", "abandoned near", "abandoned on", " dumped ",
+                  "barely survive", "barely survived", "survive after", "survived after",
                   # Nov 30, render 422: WFAA's "Grand jury indicts former TCU player ..." drew a 2009 TCU game photo
                   " indicts ", "indictment",
                   # Dec 10, render 717: FOX 4's "Dallas janitorial company owner accused of bribing city official for Love

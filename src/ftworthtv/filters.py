@@ -4352,6 +4352,12 @@ _WORK_ABOUT_RE = re.compile(r"\b(?:film|movie|documentary|docuseries|biopic|mini
 # first. Past box-office reports landed in community (a Thanksgiving weekend), business, events or other: they are about films
 _BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 
+# a headline about animals (a shelter's puppies, a rescued horse): a lead's cold or heat is what the animals went through,
+# never a weather story unless the headline itself names the weather (render 740). A shelter alone may be a people's shelter
+# ("emergency overflow shelter as cold settles in" stays weather)
+_ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|animals?|horses?|ponies|cattle|calves|livestock|"
+                              r"wildlife|animal (?:shelters?|services|control|rescues?))\b", re.I)
+
 
 def infer_category(story: Story) -> str:
     if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
@@ -4410,6 +4416,12 @@ def infer_category(story: Story) -> str:
         hits += sum(1 for w in words if _has_word(w, title))
         if hits > best_hits:
             best, best_hits = cat, hits
+    if best == "weather" and _ANIMAL_TITLE_RE.search(story.title or "") and \
+            not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["weather"]):
+        # Dec 10, render 740: CBS Texas's "9 newborn puppies barely survive after being abandoned in cooler outside North
+        # Texas shelter" was filed as weather for its lead's "29-degree weather" and "freezing temperatures" and went out
+        # with the downtown skyline: the cold is what the animals went through, and the story is theirs
+        best = "community"
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
