@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T13:08:38.293852+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-064338/02-physical-therapy-clinic-wins-as-year-s-most-nota/post.jpg",
+    "credit": "Photo: Elvis Martinez-Cartagena / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/10/physical-therapy-clinic-wins-as-years-most-notable-emerging-small-business/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-064338/02-physical-therapy-clinic-wins-as-year-s-most-nota/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Physical therapy clinic wins as year’s most notable emerging small business",
+    "caption": "The Fort Worth Chamber of Commerce announced four winners Thursday at Ariat Arena for the 2026 Small Business of the Year awards, a year judges will remember. “I was impressed with the diversity of finalists this year,” said Dustin Logan, one of the judges on the panel for the Emerging Business category.\n\nAfter a tiebreaker round that didn’t yield a winner, panelists finally chose North Texas-based iFlex Stretch Studios at Heritage Trace for this year’s Emerging Business Award.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/10/physical-therapy-clinic-wins-as-years-most-notable-emerging-small-business/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a10bc7713cf7f4ce",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Physical therapy clinic wins as year’s most notable emerging small business",
+    "summary": "The Fort Worth Chamber announced the 2026 Small Business Award winners, with North Texas’ iFlex among top honorees. The Fort Worth Chamber of Commerce announced four winners Thursday at Ariat Arena for the 2026 Small Business of the Year awards, a year judges will remember. “I was impressed with the diversity of finalists this year,” said Dustin Logan, one of the judges on the panel for the Emerging Business category. After a tiebreaker round that didn’t yield a winner, panelists finally chose North Texas-based iFlex Stretch Studios at Heritage Trace for this year’s Emerging Business Award. Additional judges were added after the tiebreaker to determine the winner. The panel also awarded Ofi Chito LLC, a project management consulting firm; Sparks Financial, a wealth management firm; and Los Vaqueros Stockyards, a family-owned restaurant, as winners for companies with one to 20…",
+    "url": "https://fortworthreport.org/2026/12/10/physical-therapy-clinic-wins-as-years-most-notable-emerging-small-business/",
+    "published": "2026-12-11T05:11:09+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/3R6A1954-300x197.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "News"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "The 2026 Emerging Business Award is handed to the recipient, iFlex Stretch Studios at Heritage Trace, by Cody Kiser, corporate banking manager for the Fort Worth market at Bank of Texas, left, during the 2026 State of the City: Fort Worth W",
+      "page_credit": "Elvis Martinez-Cartagena"
+    },
+    "category": "business",
+    "relevance": 1,
+    "score": 0.5287
+  }
+}

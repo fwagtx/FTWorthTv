@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T13:33:38.293852+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-064338/03-howdy-fort-worth-howdy-honey-brings-its-coffee-a/post.jpg",
+    "credit": "Photo: Cbaile19 via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:100_North_Main_Street,_Winston-Salem,_2025-02-28.jpg",
+    "photo_id": "commons-161135717",
+    "subject": "entity:north main"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-064338/03-howdy-fort-worth-howdy-honey-brings-its-coffee-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main",
+    "caption": "Fort Worth, TEXAS – LanCarte Commercial’s Laurie Carter and Brittany Doyle, CCIM, have facilitated a 1,143-square-foot seven-year lease for Howdy Honey at 1500 N. Main St., Suite 115, in Fort Worth. First established in downtown Grapevine, Howdy Honey is known for its handcrafted coffee, house-made syrups and fresh sourdough baked daily.\n\nThe concept pairs a neighborhood coffee shop atmosphere with an in-house bakery focused on fresh, thoughtfully made offerings.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/business/howdy-fort-worth-howdy-honey-brings-its-coffee-and-bakery-concept-to-north-main/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown",
+    "location": "Grapevine, TX"
+  },
+  "story": {
+    "id": "a8730cc267aba8c6",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main",
+    "summary": "Fort Worth, TEXAS – LanCarte Commercial’s Laurie Carter and Brittany Doyle, CCIM, have facilitated a 1,143-square-foot seven-year lease for Howdy Honey at 1500 N. Main St., Suite 115, in Fort Worth, bringing the coffee shop and micro-bakery to a new market. First established in downtown Grapevine, Howdy Honey is known for its handcrafted coffee, house-made syrups and fresh sourdough baked daily. The concept pairs a neighborhood coffee shop atmosphere with an in-house bakery focused on fresh, thoughtfully made offerings. “Howdy Honey is a great addition to the North Main Street corridor. It’s exciting to help a locally established DFW business expand into a new community, and we’re looking forward to seeing them become part of the Fort Worth market,” said Brittany Doyle, CCIM, of LanCarte Commercial. “I grew up in Grapevine and now call Fort Worth home, so bringing our second Howdy…",
+    "url": "https://fortworthbusiness.com/business/howdy-fort-worth-howdy-honey-brings-its-coffee-and-bakery-concept-to-north-main/",
+    "published": "2026-12-11T06:54:05+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Featured",
+        "Howdy Honey",
+        "LanCarte Commercial"
+      ],
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 3,
+    "score": 0.3683
+  }
+}
