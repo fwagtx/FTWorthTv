@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-084224/01-100-days-until-2027-java-house-grand-prix-of-arl/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-084224/01-100-days-until-2027-java-house-grand-prix-of-arl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give' initiative",
+    "caption": "Ahead of the March 2027 street race, fans can help prep Mission Arlington’s Christmas Store for more than 30,000 children.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/news/local/java-house-grand-prix-arlington-100-day-countdown-mission-arlington/287-4b0a7606-c04c-4a20-a708-a6f8b1105365\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "dac17c4e783d1aee",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give' initiative",
+    "summary": "Ahead of the March 2027 street race, fans can help prep Mission Arlington’s Christmas Store for more than 30,000 children.",
+    "url": "https://www.wfaa.com/article/news/local/java-house-grand-prix-arlington-100-day-countdown-mission-arlington/287-4b0a7606-c04c-4a20-a708-a6f8b1105365",
+    "published": "2026-12-11T14:28:48+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/27a183ea-27cb-4d98-ab59-0281893eac4d/20260313T033609/27a183ea-27cb-4d98-ab59-0281893eac4d_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news",
+        "motor",
+        "sports",
+        "community"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0228
+  }
+}
