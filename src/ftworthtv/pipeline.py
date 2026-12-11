@@ -415,6 +415,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     if said_day and said_day <= posted_day and age <= 48 * 3600 and same_people(story.title, story.summary or "", posted_title):
                         twin = posted_title
                         break
+                    # Dec 11, render 759: the AP's story of Jason Eck's introduction at TCU ("Eck said Thursday") the morning after
+                    # ESPN's story of it went out on Thursday night: a coach introduced is news once, from whichever outlet
+                    from .filters import same_introduction
+                    if said_day and said_day <= posted_day and age <= 48 * 3600 and \
+                            same_introduction(story.title, story.summary or "", posted_title):
+                        twin = posted_title
+                        break
             if not twin:
                 # Dec 3, render 478: WFAA's article on the youth mentorship program drafted while WFAA's video of the same
                 # interview waited for its 10:06 slot: one outlet's article and video of a story are one post

@@ -318,6 +318,11 @@ def phrase_in(phrase: str, hay: str) -> bool:
         core = phrase.strip()
         if not core or not core[0].isalnum() or not core[-1].isalnum():
             pat = re.compile(re.escape(phrase))                    # a phrase with its own punctuation or spaces matches as given
+        elif phrase != phrase.rstrip():
+            # Dec 11, render 759: Deadline's "'From' Wraps Filming For Fifth & Final Season" (a TV series) drew the movie beat's
+            # 4DX theater seats for "film ", written with its space to mean the noun: a phrase that ends in a space is the word
+            # or its plural ("film", "films"), never the word with -ed or -ing ("filmed", "filming")
+            pat = re.compile(r"(?<![a-z0-9])" + re.escape(core) + r"s?(?![a-z0-9])")
         else:
             pat = re.compile(r"(?<![a-z0-9])" + re.escape(core) + r"(?:s|es|ed|ing)?(?![a-z0-9])")
         _PHRASE_CACHE[phrase] = pat

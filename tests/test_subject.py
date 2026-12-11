@@ -96,6 +96,10 @@ def test_headline_lessons_fixture():
                 politician_photo(photo_title, "", story_text) or homonym_photo(photo_title, q, story_text) or \
                 institution_named_after(plain, q.lower(), story_text) or unnamed, \
                 (row["title"], photo_title, row["lesson"])
+        for topic in row.get("not_beat_topics", []):   # a library beat that must never stand in for this story (render 759)
+            from ftworthtv.images.library import topics_for
+            got = topics_for(f"{row['title']} {row.get('body', '')}", row["category"], row.get("scope", "local"), title=row["title"])
+            assert topic not in got, (row["title"], got, row["lesson"])
         if "happened" in row:                      # an event: no library stand-in, a picture of it or a text card
             from ftworthtv.images.subject import happened
             assert happened(row["title"]) == row["happened"], (row["title"], row["lesson"])

@@ -398,6 +398,18 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 # conference) passed as a moment on "netflix" and was drafted with a TV remote: how long a film plays
                                 # in theaters before streaming is the trades' business beat
                                 r"\b(?:\d{2}|forty-five|thirty|ninety|seventeen)-day (?:theatrical |exclusive |release )?windows?\b|"
+                                # Dec 11, render 759: Deadline's "'From' Wraps Filming For Fifth & Final Season" (an MGM+ series shot
+                                # in Halifax, Nova Scotia) passed as a moment on "final season" (Variety's "... Wraps Production on
+                                # Fifth and Final Season" made two outlets) and was drafted with 4DX theater seats: filming or
+                                # production starting, wrapping, halting or under way is the trades' production beat; the season,
+                                # when it airs, is the moment
+                                r"\b(?:wrap(?:s|ped|ping)?|begins?|began|beginning|starts?|started|starting|kicks? off|resumes?|"
+                                r"resumed|halts?|halted|completes?|completed)\s+(?:filming|principal photography)\b|"
+                                r"\b(?:filming|principal photography)\s+(?:has\s+|is\s+|officially\s+)?(?:wraps?|wrapped|ends?|ended|"
+                                r"begins?|began|starts?|started|underway|under way|kicks? off|resumes?|resumed|halts?|halted|"
+                                r"complete[sd]?)\b|"
+                                r"\bwrap(?:s|ped|ping)?\s+(?:production|shooting)\b|\b(?:production|shooting)\s+(?:has\s+)?wrap(?:s|ped)?\b|"
+                                r"\bcameras (?:roll|rolling|start rolling|began rolling|begin rolling)\b|"
                                 r"\btheatrical (?:release )?windows?\b|\bexclusive theatrical (?:run|window)s?\b",
                                 re.I)
 # Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in
@@ -3178,6 +3190,47 @@ def same_introduced_hire(title: str, summary: str, posted_title: str) -> bool:
     if not _HIRING_RE.search(posted_title or ""):
         return False
     return len(_hire_orgs(title) & _hire_orgs(posted_title)) >= 2
+
+
+# Dec 11, render 759: NBC 5's "Eck starts at TCU from much different point after major turnarounds at lower levels" (the AP's
+# story of his introduction: "TCU officially introduced Eck as its new head coach ...", "... Eck said Thursday") was drafted at
+# noon on Friday, the morning after ESPN's "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild" (the same
+# introduction) went out at 8:26 pm Thursday. A home team's new coach is news of his own when he is introduced, once, not once
+# per outlet: a story whose headline or lead says someone was introduced as coach (or speaks of the introductory news
+# conference), dated by its lead on or before the day of our post (pipeline), is that post again when both headlines name the
+# same two things (the coach and the team). A post that reported the hire, and not the introduction, is other news
+_INTRODUCED_AS_RE = re.compile(r"\bintroduc(?:ed|es|ing)\b[^.;:!?]{0,60}?\bas\b[^.;:!?]{0,40}?\b(?:coach|manager|coordinator|"
+                               r"director|president|chancellor|chief|superintendent|ceo)\b|"
+                               r"\bintroductory (?:news |press |media )?(?:conference|presser|availability)\b", re.I)
+_INTRO_NAME_STOP = frozenset("""after before over from into with about amid says said sees ready vows wants introduce introduces
+    introduced introducing introductory officially formally press conference news era job""".split())
+
+
+def _headline_names(title: str) -> set[str]:
+    """The capitalized words of a headline that can name someone or something ("Eck", "TCU"; never "The", "New" or a weekday)."""
+    out = set()
+    for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", (title or "").replace("’", "'")):
+        w = re.sub(r"'s?$", "", w)
+        low = w.lower()
+        if len(w) < 2 or not w[0].isupper() or low in _NOT_GIVEN_NAME or low in _INTRO_NAME_STOP or low in _STOP:
+            continue
+        out.add(low)
+    return out
+
+
+def same_introduction(title: str, summary: str, posted_title: str) -> bool:
+    """A coach's introduction told again: the new story's headline or lead says he was introduced, and both headlines name the
+    same two things (the coach and the team). The caller dates it (on or before the day of our post). A posted headline that
+    reports the hire and not the introduction is not the introduction."""
+    if not _INTRODUCED_AS_RE.search(f"{title or ''} {(summary or '')[:600]}"):
+        return False
+    if _HIRING_RE.search(posted_title or "") and not _INTRODUCED_COACH_RE.search(posted_title or ""):
+        return False
+    # the coach is one of the two: "TCU" and "Tech" are two teams, and an interim coach's introduction before the Texas Tech
+    # game is not "TCU Defeated by No. 11 Texas Tech"
+    shared = _headline_names(title) & _headline_names(posted_title)
+    people = named_people(f"{title or ''} {(summary or '')[:600]}") | named_people(posted_title)
+    return len(shared) >= 2 and bool(shared & people)
 
 
 # Dec 8, render 653: NBC 5's "Texas school voucher applications open Tuesday as lawmakers prepare to debate program's future" was

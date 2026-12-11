@@ -8291,3 +8291,75 @@ def test_render_758_men_charged_over_a_kill_list_are_a_crime_and_congress_is_nev
     assert "Library of Congress" in plan_subject("Library of Congress adds Texas song to National Recording Registry", "",
                                                  "culture").search_names
     assert "Austin Congress Avenue" in plan_subject("Austin's Congress Avenue to close for parade", "", "events").search_names
+
+
+def test_render_759_one_coach_introduced_twice_and_a_series_wrapping_its_filming(settings, now):
+    """Dec 11, render 759: NBC 5's "Eck starts at TCU from much different point after major turnarounds at lower levels" (the AP's
+    story of Jason Eck's introduction, "Eck said Thursday") was drafted the morning after ESPN's "Eck embraces high expectations at
+    TCU, sees 'reload' rather than rebuild" (the same introduction) went out on Thursday night; and Deadline's "'From' Wraps
+    Filming For Fifth & Final Season" (an MGM+ series shot in Nova Scotia) passed as a national moment on "final season" and was
+    drafted with the movie beat's 4DX theater seats, "film " having matched "Filming". `now` is a Thursday, 5:30 pm Central."""
+    from ftworthtv.filters import filter_stories, industry_trade, same_introduction
+    from ftworthtv.images.library import phrase_in, topics_for
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    nbc = "Eck starts at TCU from much different point after major turnarounds at lower levels"
+    lead = ("TCU officially introduced Eck as its new head coach to revive the football team after struggling in recent seasons "
+            "under Sonny Dykes. Jason Eck is starting from a much different point in his new job at TCU, a Big 12 school with plenty "
+            "of resources and recent sustained success, after overseeing quick turnarounds at New Mexico and Idaho. \"I think it's "
+            "exciting because I had higher standards than probably the fan base did,\" Eck said Thursday.")
+    espn = "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild"
+    assert same_introduction(nbc, lead, espn)
+    # the hire itself, reported before he was introduced, is other news; his introduction is news once
+    assert not same_introduction(nbc, lead, "TCU targets Jason Eck as next coach: New Mexico boss emerges as leading candidate")
+    assert same_introduction("TCU officially introduces Jason Eck as new head football coach", "", espn)
+    # the coach is one of the two names: two teams are not his introduction
+    assert not same_introduction("TCU video Andy Avalos introduced as interim coach before Tech | NBC DFW", "",
+                                 "TCU Defeated by No. 11 Texas Tech")
+    assert same_introduction("TCU video Andy Avalos introduced as interim coach before Tech | NBC DFW", "",
+                             "TCU interim HC Andy Avalos introduced ahead of regular-season finale against TTU")
+    # a story that introduces nobody is weighed by the other rules
+    assert not same_introduction("Eck hires Hoover as TCU defensive coordinator", "Jason Eck hired Hoover on Friday.", espn)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["espn"] = {"at": (now - timedelta(hours=3)).isoformat(), "category": "sports", "scope": "local",
+                                    "kind": "rss", "source": "ESPN College Football", "title": espn}
+    state.save()
+    story = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=nbc, summary=lead,
+                  url="https://www.nbcdfw.com/news/sports/ncaaf/jason-eck-starts-at-tcu/4117512/", published=now - timedelta(hours=1),
+                  category_hint="sports", always_relevant=True)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts
+    assert why["nbc"].startswith("same news already posted: Eck embraces high expectations"), why
+    # a production starting, wrapping or under way is the trades' production beat
+    for t in ("‘From’ Wraps Filming For Fifth & Final Season", "‘From’ Wraps Production on Fifth and Final Season",
+              "Jack Champion Cast In ‘Letting Go’, Filming Underway", "Rosalind Chao & Manny Jacinto Wrap Filming On ‘Certain, Vermont’",
+              "‘Birdwatchers’: Production Wraps On CBC’s Canadian Dramedy", "Cameras roll on ‘Landman’ season 3"):
+        assert industry_trade(t), t
+    for t in ("‘From’ final season premieres in April", "Stranger Things series finale breaks Netflix record",
+              "Tesla begins production of Cybercab at Giga Texas", "Gunman begins shooting at mall, police say",
+              "Taylor Sheridan's 'Landman' films in Fort Worth this week"):
+        assert not industry_trade(t), t
+    deadline = Story(id="deadline", source="Deadline", source_kind="rss", title="‘From’ Wraps Filming For Fifth & Final Season",
+                     summary="The cast of From has wrapped filming for their fifth and final season. From is filmed in Halifax, "
+                             "Nova Scotia, and is expected to premiere in 2027.",
+                     url="https://deadline.com/2026/12/from-season-5-filming-ends-1237248366/", published=now - timedelta(minutes=40),
+                     extra={"national": True})
+    variety = Story(id="variety", source="Variety", source_kind="rss", title="‘From’ Wraps Production on Fifth and Final Season",
+                    summary="The MGM+ series From has wrapped production on its fifth and final season.",
+                    url="https://variety.com/2026/tv/news/from-final-season-5-production-wrap-1236972577/",
+                    published=now - timedelta(hours=1), extra={"national": True})
+    kept, dropped = filter_stories([deadline, variety], settings, State(settings.state_path), now)
+    assert not kept
+    assert {s.id: r for s, r in dropped} == {"deadline": "industry trade news about final season, not the moment itself",
+                                             "variety": "industry trade news about final season, not the moment itself"}
+    # "film " with its space is the noun: the theater seats stand for going to the movies, never for filming something
+    title = "‘From’ Wraps Filming For Fifth & Final Season"
+    assert "movies" not in topics_for(f"{title} {deadline.summary}", "other", "national", title=title)
+    assert not phrase_in("film ", " the batman 2 was filmed in chronological order ")
+    assert phrase_in("film ", " a new film opens friday ") and phrase_in("film ", " three films top the box office ")
+    assert "movies" in topics_for("Wicked: For Good film tops box office", "culture", "national",
+                                  title="Wicked: For Good film tops box office")
+    assert phrase_in("shot ", " two shots fired ") and phrase_in("mayor ", " mayors meet ")
+    assert phrase_in("snow", " snowing again ")                # a phrase without its space keeps its -ed and -ing endings
