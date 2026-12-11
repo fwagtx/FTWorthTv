@@ -507,6 +507,11 @@
       "reason": "daily cap for politics reached",
       "title": "New legislator Montserrat Garibay sets sights on Texas education"
     },
+    "084e09f8ae76204d": {
+      "at": "2026-12-11T18:23:51.443797+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas top headlines: Police shooting in Fort Worth, weather, hemp"
+    },
     "0c1e763284202a16": {
       "at": "2026-12-09T23:14:23.612044+00:00",
       "reason": "daily cap for community reached",
@@ -601,11 +606,6 @@
       "at": "2026-12-10T04:12:54.802908+00:00",
       "reason": "daily cap for community reached",
       "title": "ERCOT prepares to release major data center studies, but some answers may be withheld"
-    },
-    "4c1530b7d0efa658": {
-      "at": "2026-12-09T18:17:04.020528+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Tarrant County faces 'structural budget deficit' incoming County Judge says"
     },
     "4ea81d89c5f9ad85": {
       "at": "2026-12-11T04:42:46.288832+00:00",
@@ -766,11 +766,6 @@
       "at": "2026-12-09T21:13:10.543881+00:00",
       "reason": "daily cap for politics reached",
       "title": "'Satirical' bill filed to ban Hitler, Stalin, some Texas Democrats from gun shops"
-    },
-    "e261fd397292fdcb": {
-      "at": "2026-12-09T18:17:04.020513+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man sentenced to over 21 years in federal prison for trafficking meth in Dallas area"
     },
     "e8c984fa52bd9d41": {
       "at": "2026-12-09T23:56:42.624494+00:00",
@@ -6679,6 +6674,11 @@
       "reason": "a predictions show (the Cowboys' remaining schedule), not news, and a link post",
       "title": "Predicting the Cowboys' Tough Final Stretch | Special Edition"
     },
+    "4b3b71d28f047ca1": {
+      "at": "2026-12-11T18:23:51.442868+00:00",
+      "reason": "not Fort Worth or regional news: an MGM+ series shot in Nova Scotia wrapping filming (trade production news); the photo was a stand-in (4DX ",
+      "title": "‘From’ Wraps Filming For Fifth & Final Season"
+    },
     "4bb4b2a69a5ed038": {
       "at": "2026-12-04T14:56:17.572537+00:00",
       "reason": "Fort Worth Report's holiday roundup: no holiday file was found for 'holiday parade downtown night', and the skyline fallback put a June-gree",
@@ -7671,6 +7671,11 @@
       "reason": "Variety column (/film/columns/) on Harrison Ford joking about Avengers: Doomsday: national entertainment, not Fort Worth or regional news, a",
       "title": "Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’: ‘Better Red Than Dead’"
     },
+    "c5c74397df463b89": {
+      "at": "2026-12-11T18:23:51.442846+00:00",
+      "reason": "a repeat: the AP's story (via NBC 5) of Jason Eck's introduction at TCU, the same introduction ESPN's 'Eck embraces high expectations at TCU",
+      "title": "Eck starts at TCU from much different point after major turnarounds at lower levels"
+    },
     "c708ff501d104fa7": {
       "at": "2026-12-03T14:46:33.534873+00:00",
       "reason": "Netflix House Las Vegas again (Las Vegas is in the summary and the URL): not Fort Worth news, and the photo is a stock TV remote",
@@ -8104,6 +8109,11 @@
   },
   "total_posts": 408,
   "tried": {
+    "07ad9aab25c175c1": {
+      "at": "2026-12-11T18:23:51.444585+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "What's next for local immigration enforcement in Texas in 2027?"
+    },
     "137873194a2b7eb1": {
       "at": "2026-12-10T23:19:40.452927+00:00",
       "reason": "no picture of the subject that we may use",
