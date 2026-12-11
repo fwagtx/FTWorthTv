@@ -227,3 +227,33 @@ def test_a_business_profile_video_is_a_feature_not_news():
     assert not wanted_title(cfg, "Fort Worth's hidden gem: a taqueria on the Northside")
     assert wanted_title(cfg, "Fort Worth's Optimist Club offers real Christmas trees for the season")
     assert wanted_title(cfg, "Fire destroys Arlington restaurant overnight")
+
+
+def test_render_747_a_numbered_episode_of_a_channels_series_is_a_program_not_news():
+    """Dec 11, render 747: the City of Arlington's "Arlington Archives Episode 12: “Across the Atlantic: The Story of
+    Arlington's Sister City”" (its local-history series) was drafted as a link post."""
+    from pathlib import Path
+
+    import yaml
+    from ftworthtv.sources.youtube import wanted_title
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("name") == "City of Arlington" and x.get("id"):
+                found.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(cfg)
+    arlington = found[0]
+    assert not wanted_title(arlington, "Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's Sister City”")
+    assert not wanted_title(arlington, "Inside Arlington, Ep. 4: Meet the Parks Department")
+    assert not wanted_title({"title_must_name_place": True}, "Fort Worth Report Podcast Episode #31: Council recap")
+    # the city's news still gets in, and so does a title where "episode" is no series' number
+    assert wanted_title(arlington, "Arlington opens new east library branch")
+    assert wanted_title({"title_must_name_place": True}, "Fort Worth police investigate road rage episode on I-30")
+    assert wanted_title({"title_must_name_place": True}, "Arlington crews repair water main break on Cooper Street")

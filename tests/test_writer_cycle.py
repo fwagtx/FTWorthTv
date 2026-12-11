@@ -7820,3 +7820,33 @@ def test_render_741_a_forecast_whose_day_is_spent_leaves_the_evening_caption(set
     assert spent_day_sentence(rendered, at(10, 16, 43)) == ""
     assert spent_day_sentence(copy.caption, at(10, 20, 51)) == ""
     assert "spent_day_sentence(draft.copy.caption" in inspect.getsource(session.build_manifest)
+
+
+def test_render_747_a_two_sentence_teaser_the_article_repeats_goes_whole():
+    """Dec 11, render 747: CBS News Texas's summary of the Mavericks' win opened on a two-sentence teaser ("Flagg had his
+    seventh double-double of the season. He secured it by halftime, ...") that the article said again, in a row, after its
+    lede; only the first sentence went, and the caption opened "He secured it by halftime" with no one named."""
+    from ftworthtv.writer import _story_start
+    title = "Cooper Flagg, Daniel Gafford lead Dallas Mavericks to 129-95 win over Portland Trail Blazers"
+    summary = ("Flagg had his seventh double-double of the season. He secured it by halftime, the first time in his two-year NBA "
+               "career he has done that. Cooper Flagg had 25 points, 10 assists and eight rebounds, and Daniel Gafford had 22 "
+               "points, nine rebounds and a season-high four blocks as the Dallas Mavericks beat the Portland Trail Blazers "
+               "129-95 on Thursday night. Kyrie Irving added 18 points for the Mavericks, who snapped a three-game skid that "
+               "matched their season worst. Flagg had his seventh double-double of the season. He secured it by halftime, the "
+               "first time in his two-year NBA career he has done that. Gafford shot 8 for 8 in the first half with two "
+               "3-pointers for an unlikely 7 for 7 from downtown this season. In his eighth NBA season, the 6-foot-10 center "
+               "had never hit a 3 until Dallas' fifth game this season, with one previous \"attempt\" — a midcourt heave "
+               "during the 2021-22 season while…")
+    picked = _sentences(summary, title=title)
+    assert picked[0].startswith("Cooper Flagg had 25 points"), picked
+    assert not any(p.startswith("He ") and (k == 0 or not picked[k - 1].startswith("Flagg had his")) for k, p in enumerate(picked)), picked
+    assert picked[2:4] == ["Flagg had his seventh double-double of the season.",
+                           "He secured it by halftime, the first time in his two-year NBA career he has done that."], picked
+    assert _story_start(summary).startswith("Cooper Flagg had 25 points")
+    # a lone teaser still goes alone, and an excerpt followed by the whole text still starts at the whole text
+    lone = ("Detectives learned the victim and suspect argued. Fort Worth police are investigating a homicide on the east side. "
+            "Officers found a man shot in a parking lot. Detectives learned the victim and suspect argued. The suspect fled.")
+    assert _story_start(lone).startswith("Fort Worth police are investigating")
+    excerpt = ("The Cubs signed Shota Imanaga to a deal. The team has not confirmed it. The Cubs signed Shota Imanaga to a deal. "
+               "The team has not confirmed it. He made the All-Star team in 2024.")
+    assert _story_start(excerpt).startswith("The Cubs signed Shota Imanaga to a deal. The team has not confirmed it. He made")

@@ -148,6 +148,12 @@ _MEETING_RECORDING_RE = re.compile(
     r"(?:" + _MONTH + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4})\.?\s*$", re.I)
 
 
+# Dec 11, render 747: the City of Arlington's "Arlington Archives Episode 12: “Across the Atlantic: The Story of Arlington's
+# Sister City”" (its local-history series) was drafted as a link post: a numbered episode of a channel's series is a program,
+# not news, and a video goes out only when it is clearly news
+_EPISODE_RE = re.compile(r"\b(?:episode|ep\.?)\s*#?\d+\b", re.I)
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -167,6 +173,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a check presentation is a ceremony for the cameras, not news
     if meeting_recording(title):
         return False                    # a body's name and a date is its meeting's recording (render 627)
+    if _EPISODE_RE.search(title):
+        return False                    # a series' numbered episode is a program, not news (render 747)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):

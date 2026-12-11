@@ -812,7 +812,14 @@ def _story_start(text: str, limit: int = 220) -> str:
     # text of the Imanaga signing; the caption opened on its second sentence, "The team has not confirmed the deal, ...")
     if all(k + j < len(parts) and (norm[k + j] == norm[k] or norm[k + j].startswith(norm[k] + " ")) for k in range(1, j)):
         return " ".join(parts[j:])
-    return " ".join(parts[1:])
+    # Dec 11, render 747: CBS News Texas's teaser ran two sentences, "Flagg had his seventh double-double of the season. He
+    # secured it by halftime, ...", and the article said both again, in a row, after its lede; only the first went, and the
+    # caption opened "He secured it by halftime" with no one named. A teaser goes whole: every sentence of it that the
+    # article repeats in the same order after the first one's copy
+    m = 0
+    while m + 1 < j and j + m + 1 < len(parts) and (norm[j + m + 1] == norm[m + 1] or norm[j + m + 1].startswith(norm[m + 1] + " ")):
+        m += 1
+    return " ".join(parts[m + 1:])
 
 
 # a long sentence's trailing participle phrase is detail: ", kicking off Thanksgiving week and celebrating the annual ..."
