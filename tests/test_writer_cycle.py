@@ -7974,3 +7974,62 @@ def test_render_749_a_suburbs_council_a_mood_line_and_one_murder_told_four_ways(
     report = run(settings, now=datetime(2026, 12, 11, 16, 11, tzinfo=timezone.utc), stories=[waiting, fox], publisher_name="dryrun")
     assert len(report.drafts) == 1, [d.story.title for d in report.drafts]
     assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped
+
+
+def test_render_750_a_citys_ordinance_a_dallas_mans_houston_shooting_and_a_show_still_to_come(settings):
+    """Dec 11, render 750: CBS News Texas's "Dallas Christmas display sparks First Amendment debate over new city permit
+    ordinance" was drafted as DFW politics with a museum plate printed with the First Amendment; FOX 4's "Dallas man charged in
+    Uptown Houston incident tied to police-involved shooting" as a DFW crime card; and WFAA's YouTube "Olympic skaters will put
+    on a show in Grapevine this weekend" ("Here's how you can watch.") as a link post."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories, incident_in_far_metro
+    from ftworthtv.images.subject import plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.sources.youtube import show_promo, wanted_title
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 11, 13, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    # another city's ordinance and permits are its government's business; ours, and a display's own news, stay
+    cbs = "Dallas Christmas display sparks First Amendment debate over new city permit ordinance"
+    body = ("The debate centers on an elaborate Christmas display at a home on DeLoache Avenue that has become a holiday "
+            "destination. A Dallas homeowner is pushing back against the city after the city council approved a new ordinance "
+            "requiring permits for certain outdoor displays that draw large crowds or cause traffic problems.")
+    assert another_dfw_citys_government(cbs)
+    assert not another_dfw_citys_government("Fort Worth council approves noise ordinance")
+    assert not another_dfw_citys_government("Dallas Christmas display draws crowds")
+    s = Story(id="cbs-deloache", source="CBS News Texas", source_kind="rss", title=cbs, summary=body,
+              published=datetime(2026, 12, 11, 4, 13, 25, tzinfo=timezone.utc),
+              url="https://www.cbsnews.com/texas/news/dallas-christmas-display-first-amendment-new-city-permit-ordinance/")
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r == "another city's government" for x, r in dropped), dropped
+    # a right is what the dispute is about, and a city with a holiday describes the display: neither is searched
+    plan = plan_subject(cbs, body, "politics")
+    assert "First Amendment" not in plan.search_names and "Dallas Christmas" not in plan.search_names, plan.search_names
+    for title in ("Fort Worth Christmas parade draws thousands downtown", "Arlington Thanksgiving food drive feeds 500 families",
+                  "Second Amendment group sues over new Texas law", "Lawsuit says Texas Constitution bars the new fee"):
+        names = plan_subject(title, "", "community").search_names
+        assert not any(n in ("Fort Worth Christmas", "Arlington Thanksgiving", "Second Amendment", "Texas Constitution")
+                       for n in names), (title, names)
+    # an incident in another metro is that metro's news, whatever the hometown of the man in it; ours and our teams' stay
+    fox = "Dallas man charged in Uptown Houston incident tied to police-involved shooting"
+    lead = ("A Dallas man is now charged following an incident in Houston that included him being shot by police. HOUSTON - A "
+            "Dallas man is facing charges following a shooting incident in Uptown Houston on Thursday morning.")
+    assert incident_in_far_metro(fox, lead) and incident_in_far_metro(fox)
+    assert incident_in_far_metro("Dallas man charged after police shooting", "Police said. HOUSTON - A Dallas man is charged.")
+    assert not incident_in_far_metro("Fort Worth man charged in Houston shooting")
+    assert not incident_in_far_metro("Cowboys linebacker arrested in Houston on DWI charge")
+    assert not incident_in_far_metro("Two men killed in shooting at Dallas sports bar", "Dallas police responded to the bar.")
+    assert not incident_in_far_metro("Dallas teen accused of killing her mother", "DALLAS - A Dallas teenager is accused.")
+    s = Story(id="fox-uptown-houston", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=lead,
+              published=datetime(2026, 12, 11, 2, 54, 17, tzinfo=timezone.utc),
+              url="https://www.fox4news.com/news/houston-richmond-avenue")
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r.startswith("another metro's incident") for x, r in dropped), dropped
+    # a show still to come and how to see it is a preview that sells it; the show's news and a civic preview stay
+    skate = "Olympic skaters will put on a show in Grapevine this weekend"
+    desc = "Olympic skaters will put on a show in Grapevine this weekend. Here's how you can watch."
+    assert show_promo(skate, desc) and not wanted_title({"name": "WFAA"}, skate, {}, desc)
+    assert wanted_title({"name": "WFAA"}, skate, {}, "")                    # no offer to watch: the gate's other checks decide
+    assert not show_promo("Olympic skaters dazzle crowd in Grapevine", "The skaters performed Saturday night.")
+    assert not show_promo("Fort Worth Mayor Mattie Parker will deliver her last state of the city speech",
+                          "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech today, before leaving office.")

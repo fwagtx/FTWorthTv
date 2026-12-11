@@ -186,6 +186,20 @@ AGENCY_FIELD_WORDS = {"juvenile", "justice", "criminal", "public", "safety", "he
                       "student", "special", "early", "childhood", "foster", "elder", "victim", "victims", "civil", "rights"}
 
 
+# Dec 11, render 750: CBS News Texas's "Dallas Christmas display sparks First Amendment debate over new city permit ordinance"
+# searched "First Amendment" and drew a museum's blue-and-white plate printed with the amendment's text (Commons, public domain)
+# for a homeowner's Christmas lights: a right, a clause or the Constitution is what a dispute is about, never its picture. Its
+# other name, "Dallas Christmas", was a city and a holiday describing the display, and would have found any Dallas tree
+_LEGAL_CONCEPT_RE = re.compile(r"^(?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|"
+                               r"thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|"
+                               r"twenty-?\w+|\d+(?:st|nd|rd|th))\s+amendment(?:\s+rights?)?|(?:u\.?s\.?\s+|texas\s+|state\s+)?constitution|"
+                               r"bill of rights|due process|free speech|freedom of (?:speech|religion|the press|assembly)|"
+                               r"equal protection|establishment clause|free exercise clause|miranda rights?|"
+                               r"(?:civil|voting) rights act)$")
+HOLIDAY_NAMES = {"christmas", "xmas", "thanksgiving", "halloween", "easter", "hanukkah", "chanukah", "kwanzaa", "holiday",
+                 "holidays", "new year's", "new year’s"}
+
+
 def agency_field(name: str) -> bool:
     """'Juvenile Justice', 'Public Safety', 'Health and Human Services': a department's field, never a picture subject."""
     words = re.findall(r"[a-z]+", (name or "").lower())
@@ -508,6 +522,12 @@ def entities(title: str, body: str = "") -> list[str]:
         if re.match(r"^(prop|proposition|measure|amendment|item|district|precinct|zone|lot|phase|section)\b\.? ?[a-z0-9]{0,4}$", low):
             i = max(j, i + 1)                              # "Prop J", "District 61", "Phase 2": a label, never a picture subject
             continue
+        if _LEGAL_CONCEPT_RE.match(low):
+            i = max(j, i + 1)                              # "First Amendment debate": what the dispute is about (render 750)
+            continue
+        if len(words) > 1 and words[-1].lower() in HOLIDAY_NAMES and _is_place(" ".join(words[:-1])) and not _known_subject(low):
+            i = max(j, i + 1)                              # "Dallas Christmas display": a place and a holiday describe the
+            continue                                       # display; neither is its picture (render 750)
         if len(low.replace(" ", "")) < 2:
             i = max(j, i + 1)                              # "Indiana gets 'D'": a letter grade is never a subject
             continue

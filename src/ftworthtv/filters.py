@@ -1635,7 +1635,11 @@ _DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?
                            r"police chiefs?|fire chiefs?|spokes(?:persons?|people|man|men|woman|women)|public integrity|reinstated|"
                            r"placed on (?:administrative )?leave|isd board|school board|trustees|county judges?|commissioners court|"
                            r"city hall|zoning|city budget|tax rate|bond election|taxpayers?|taxpayer[- ](?:funded|money|dollars)|"
-                           r"public (?:subsid(?:y|ies)|financing|funding|money|dollars))\b", re.I)
+                           r"public (?:subsid(?:y|ies)|financing|funding|money|dollars)|"
+                           # Dec 11, render 750: CBS News Texas's "Dallas Christmas display sparks First Amendment debate over
+                           # new city permit ordinance" (the Dallas City Council's 9-5 vote on permits for displays that draw
+                           # crowds) was drafted as DFW politics: a city's ordinances and permits are its government's business
+                           r"ordinances?|city permits?)\b", re.I)
 
 
 # Dec 11, render 749: FOX 4's "Irving leaders tables idea of letting residents decide on city-wide gambling ban" (lead: "Irving City
@@ -1698,6 +1702,30 @@ def another_citys_downtown_business(title: str, summary: str = "") -> bool:
     if m and m.group(1).strip() in elsewhere:
         return True
     return bool(re.search(r"\bdowntown (?:" + "|".join(re.escape(w) for w in elsewhere) + r")\b", lead))
+
+
+# Dec 11, render 750: FOX 4's "Dallas man charged in Uptown Houston incident tied to police-involved shooting" (lead: "HOUSTON -
+# A Dallas man is facing charges following a shooting incident in Uptown Houston") was drafted as DFW crime on a text card: the
+# man's hometown scored it as our region's, and the call, the shooting, the police and the charges are all Houston's. Where an
+# incident happens decides whose news it is: a Dallas-area resident's crime, crash or fire in another metro is that metro's
+# story, told by the headline ("in Uptown Houston") or by the lead's dateline. Ours stay ours ("Fort Worth man charged in
+# Houston shooting"), and so do our teams' people
+_FAR_METROS = tuple(m for m in OTHER_METROS if m not in _NON_TARRANT_PLACES and m not in _TARRANT_PLACES)
+_IN_FAR_METRO_RE = re.compile(r"\bin (?:the )?(?:(?:downtown|uptown|midtown|north|south|east|west|northwest|northeast|southwest|"
+                              r"southeast|central|greater) )?(?:" + "|".join(re.escape(m) for m in _FAR_METROS) + r")\b")
+_DASH_DATELINE_RE = re.compile(r"(?:^|[.!?]\s+)([a-z][a-z '-]{2,30}?)(?:,\s*(?:texas|tx))?\s+(?:—|–|--|-)\s")   # one sentence's start
+
+
+def incident_in_far_metro(title: str, summary: str = "") -> bool:
+    """'Dallas man charged in Uptown Houston incident tied to police-involved shooting': an incident the headline or the lead's
+    dateline sets in a metro outside DFW, with none of our places or teams in the headline (Dec 11, render 750)."""
+    t = _plain(title)
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in _OUR_TITLE_PLACES + _TARRANT_PLACES) or _LOCAL_TEAMS_RE.search(t):
+        return False
+    if _IN_FAR_METRO_RE.search(t):
+        return True
+    m = _DASH_DATELINE_RE.search(_plain((summary or "")[:400]))
+    return bool(m and m.group(1).strip() in _FAR_METROS)
 
 
 def other_metro_local(title: str) -> bool:
@@ -5024,6 +5052,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     continue
             if tier[0] == "dfw" and cat == "traffic" and another_citys_traffic(story.title):
                 dropped.append((story, "another city's traffic"))            # a Dallas North Tollway closure is Dallas's traffic
+                continue
+            if tier[0] == "dfw" and cat in ("crime", "breaking", "traffic") and incident_in_far_metro(story.title, story.summary or "") \
+                    and not statewide(story):
+                # a Dallas man shot by Houston police and charged in Houston is Houston's news (render 750)
+                dropped.append((story, "another metro's incident: a Dallas-area resident in it does not make it ours"))
                 continue
             if tier[0] in ("texas", "dfw") and other_metro_event(story.title):
                 dropped.append((story, "another metro's rodeo, festival or lineup"))

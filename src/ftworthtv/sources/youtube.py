@@ -154,6 +154,22 @@ _MEETING_RECORDING_RE = re.compile(
 _EPISODE_RE = re.compile(r"\b(?:episode|ep\.?)\s*#?\d+\b", re.I)
 
 
+# Dec 11, render 750: WFAA's "Olympic skaters will put on a show in Grapevine this weekend" ("Here's how you can watch.") was
+# drafted as a link post: a show still to come, with how to watch it or get tickets, is a preview that sells the show, not news,
+# and a video goes out only when it is clearly news. The show's own news, once it happens, still gets in
+_SHOW_AHEAD_RE = re.compile(r"\b(?:will|to|set to|getting ready to)\s+(?:put on|perform|take the (?:ice|stage)|headline|play)\b|"
+                            r"\b(?:show|concert|performance|performances|exhibition|tour stop)s?\b[^.]{0,40}\b(?:this|next)\s+"
+                            r"(?:weekend|week|friday|saturday|sunday)\b|\bthis weekend\b", re.I)
+_HOW_TO_SEE_RE = re.compile(r"\bhow (?:you can|to) (?:watch|stream|see (?:it|them|the show)|get tickets|buy tickets|attend)\b|"
+                            r"\btickets? (?:are )?(?:on sale|still available)\b|\bwhere to (?:get|buy) tickets\b", re.I)
+
+
+def show_promo(title: str, desc: str = "") -> bool:
+    """'Olympic skaters will put on a show in Grapevine this weekend' + "Here's how you can watch.": a coming show and how to
+    see it is a preview that sells it (Dec 11, render 750)."""
+    return bool(_SHOW_AHEAD_RE.search(title or "") and _HOW_TO_SEE_RE.search(f"{title or ''} {desc or ''}"))
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -175,6 +191,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a body's name and a date is its meeting's recording (render 627)
     if _EPISODE_RE.search(title):
         return False                    # a series' numbered episode is a program, not news (render 747)
+    if show_promo(title, desc):
+        return False                    # a show still to come and how to see it is a preview that sells it (render 750)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
