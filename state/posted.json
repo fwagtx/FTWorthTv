@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 16
+    "2026-12-11": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -250,7 +250,7 @@
       "crime": 4,
       "culture": 2,
       "other": 2,
-      "sports": 4,
+      "sports": 5,
       "weather": 1
     }
   },
@@ -373,7 +373,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 15,
+      "rss": 16,
       "video": 1
     }
   },
@@ -493,7 +493,7 @@
     },
     "2026-12-11": {
       "dfw": 4,
-      "local": 9,
+      "local": 10,
       "texas": 3
     }
   },
@@ -502,6 +502,11 @@
       "at": "2026-12-11T19:17:48.909103+00:00",
       "reason": "daily cap for crime reached",
       "title": "Marvel’s Wolverine for PS5 is half off for the next several hours"
+    },
+    "07ad9aab25c175c1": {
+      "at": "2026-12-11T23:54:45.264235+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "What's next for local immigration enforcement in Texas in 2027?"
     },
     "084e09f8ae76204d": {
       "at": "2026-12-11T18:23:51.443797+00:00",
@@ -527,6 +532,11 @@
       "at": "2026-12-10T03:13:03.501646+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas school voucher applications are open. Here’s what parents should know"
+    },
+    "20f0f00e6e3f1b36": {
+      "at": "2026-12-11T23:54:45.264229+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth PD shoots knife-wielding man who charged officers"
     },
     "232f584bfe786caf": {
       "at": "2026-12-10T03:44:24.870939+00:00",
@@ -698,6 +708,21 @@
       "reason": "daily cap for politics reached",
       "title": "Mattie Parker talks Fort Worth milestones, consensus building at annual mayoral address"
     },
+    "cd169bf8046eef20": {
+      "at": "2026-12-11T23:54:45.264221+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Student arrested for bringing gun to Chisholm Trail High School"
+    },
+    "culture-stockyards-christmas-2026-1": {
+      "at": "2026-12-11T23:54:45.264208+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "The Stockyards in December is a whole vibe"
+    },
+    "d18bd60cd7d341e7": {
+      "at": "2026-12-11T23:54:45.264225+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man fatally shot by Fort Worth police inside mental health facility | NBCDFW"
+    },
     "dd359d2c1164039a": {
       "at": "2026-12-11T23:19:47.248078+00:00",
       "reason": "daily cap for crime reached",
@@ -770,7 +795,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T17:51:00-06:00",
+  "last_post_at": "2026-12-11T18:16:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3002,6 +3027,19 @@
       "source": "NBC 5 DFW",
       "title": "Cowboys strip play-calling duties from defensive coordinator Christian Parker",
       "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-strip-play-calling-duties-from-defensive-coordinator-christian-parker/4107747/"
+    },
+    "7c5ef2155c13093c": {
+      "at": "2026-12-11T18:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464665314",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1148887768642570673",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Eck-citement builds in Fort Worth as TCU plans cheaper football tickets, $200M endowment",
+      "url": "https://fortworthreport.org/2026/12/11/eck-citement-builds-in-fort-worth-as-tcu-plans-cheaper-football-tickets-200m-endowment/"
     },
     "7cb36b95e7142cef": {
       "at": "2026-11-27T06:22:00-06:00",
@@ -6641,6 +6679,11 @@
       "reason": "a promo for the zoo's ticketed fundraiser (Beastro), not news",
       "title": "Fort Worth Zoo's Beastro 2026 🎺"
     },
+    "47840fa67cc9155c": {
+      "at": "2026-12-11T23:54:45.263287+00:00",
+      "reason": "WFAA forecast headline \"Chilly and breezy start to the weekend\" is contradicted by its own 7-day graphic and the National Weather Service (t",
+      "title": "DFW Weather: Chilly and breezy start to the weekend is ahead"
+    },
     "47ba9c450bf36544": {
       "at": "2026-11-25T19:14:49.572846+00:00",
       "reason": "CultureMap's holiday pop-up bars guide: a list that reads like promotion ('Even the grouchiest grinch will find Christmas cheer'), drafted w",
@@ -8099,7 +8142,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 410,
+  "total_posts": 411,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8146,20 +8189,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
     },
-    "7be46aa96041e503": {
-      "at": "2026-12-10T23:47:09.839030+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Milton Pace, longtime Fort Worth pastor and gospel music pioneer, dies at 74"
-    },
     "8e47095b424023fc": {
       "at": "2026-12-11T15:14:38.717871+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Monica Tellez-Fowler joins DART as Deputy CEO, bringing local expertise to North Texas transit"
-    },
-    "9fc9629263c45643": {
-      "at": "2026-12-10T23:47:09.839037+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Acclaimed Fort Worth bakery The Sour Boule closes both locations"
     },
     "abd73d3408898a7b": {
       "at": "2026-12-11T00:47:46.554418+00:00",
