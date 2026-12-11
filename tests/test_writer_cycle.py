@@ -8097,3 +8097,100 @@ def test_render_752_a_races_countdown_and_a_north_texas_offender_from_collin_cou
     assert names_our_place(fox.lower(), "A convicted sex offender from Fort Worth will spend the rest of his life in prison.")
     assert names_our_place("north texas suspect arrested in arlington shooting")      # the title names our side itself
     assert not names_our_place("north texas woman will return to the macy's thanksgiving day parade")
+
+
+def _session_draft(run_dir, name: str, story: dict, copy: dict) -> None:
+    """A rendered draft folder as the renders branch holds it: post.json beside its card."""
+    import json as _json
+    folder = run_dir / name
+    folder.mkdir(parents=True)
+    (folder / "post.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+    meta = {"mode": "photo", "writer": "template", "link": None, "scheduled_at": None, "video": None, "story_image": None,
+            "image": {"path": "post.jpg", "credit": "Card: FWD", "license": "", "provider": "card", "source_url": None,
+                      "photo_id": None, "subject": None},
+            "copy": {"skip": False, "skip_reason": "", "first_comment": "Source: " + story["source"], "hashtags": [], **copy},
+            "story": {"source_kind": "rss", "extra": {"scope": "local"}, **story}}
+    (folder / "post.json").write_text(_json.dumps(meta), encoding="utf-8")
+
+
+def test_render_754_one_camp_bowie_shooting_twice_a_spent_today_and_a_developing_incident_first(settings, tmp_path):
+    """Dec 11, render 754: NBC 5's and CBS News Texas's reports of one officer-involved shooting on the 6700 block of Camp Bowie
+    Boulevard were drafted in one run; the NBC 5 post, still unfolding (injuries unknown, a briefing "later this morning"), was
+    queued for 11:54 behind three posts though 10:14 was free; NBC 5's Arlington ISD story opened "Trustees are expected to vote
+    today" a day after the vote; and CBS's lead ended with its update promise and copyright line."""
+    import inspect
+
+    from ftworthtv import pipeline
+    from ftworthtv.filters import incident_blocks, same_block_incident
+    from ftworthtv.queue import load_draft
+    from ftworthtv.session import build_manifest, developing_incident, free_slot
+    from ftworthtv.state import State
+    from ftworthtv.writer import drop_spent_today, is_boilerplate
+
+    nbc_t = "Police responding to officer-involved shooting in Fort Worth"
+    nbc_s = ("Fort Worth police are responding to a shooting involving an officer near the 6700 block of Camp Bowie Boulevard "
+             "shortly after 9 a.m. on Friday. It is unclear if anyone was injured during the incident. The circumstances surrounding "
+             "the shooting have not been released at this time. Fort Worth police are expected to hold a press conference with "
+             "additional details about the shooting later this morning. Check back and refresh this page for the latest updates.")
+    cbs_t = "Law enforcement investigates shooting involving officers in Fort Worth, officials say"
+    cbs_s = ("The shooting happened near the 6700 block of Camp Bowie Boulevard. The Fort Worth Police Department says an "
+             "investigation is underway after a shooting involving its officers on Friday morning. There's no word yet on any "
+             "injuries or what led up to the shooting. We'll update as more information becomes available. "
+             "© 2026 CBS Broadcasting Inc. All Rights Reserved.")
+    # one shooting on one block, told by two outlets in one run, is one story
+    assert incident_blocks(nbc_s) == {("6700", "camp bowie")}
+    assert incident_blocks("a crash near the 1200 block of E. Lancaster Ave. on Tuesday") == {("1200", "lancaster")}
+    assert same_block_incident(cbs_t, cbs_s, nbc_t, nbc_s) and same_block_incident(nbc_t, nbc_s, cbs_t, cbs_s)
+    assert not same_block_incident(cbs_t, cbs_s.replace("6700", "3500"), nbc_t, nbc_s)                 # another block
+    assert not same_block_incident(cbs_t.replace("Fort Worth", "Dallas"), cbs_s, nbc_t, nbc_s)           # another city
+    assert not same_block_incident("Crash closes lanes on Camp Bowie in Fort Worth", cbs_s, nbc_t, nbc_s)   # another kind
+    assert "same_block_incident(story.title" in inspect.getsource(pipeline)        # the run's own duplicate check uses it
+    # the outlet's promise and its copyright are not the story
+    for line in ("We'll update as more information becomes available.", "© 2026 CBS Broadcasting Inc.", "All Rights Reserved."):
+        assert is_boilerplate(line), line
+    assert not is_boilerplate("There's no word yet on any injuries or what led up to the shooting.")
+
+    # a sentence that looks ahead to the day the story was written is spent on a later day's post
+    tz = settings.tz
+    written = datetime(2026, 12, 10, 19, 17, 52, tzinfo=timezone.utc).astimezone(tz)
+    friday = datetime(2026, 12, 11, 12, 19, tzinfo=tz)
+    isd = ("Trustees are expected to vote today after 550 people weighed in. The revised plan drops class size and planning time "
+           "proposals.\n\nThe Arlington ISD Board of Trustees passed a revised innovation plan after a committee addressed concerns "
+           "raised by hundreds of people during public comment.")
+    fresh = ("The revised plan drops class size and planning time proposals.\n\nThe Arlington ISD Board of Trustees passed a revised "
+             "innovation plan after a committee addressed concerns raised by hundreds of people during public comment.")
+    assert drop_spent_today(isd, written, friday) == fresh
+    assert drop_spent_today(isd, written, datetime(2026, 12, 10, 18, 0, tzinfo=tz)) == isd             # the day it was written
+    assert drop_spent_today("Police said today the road will reopen Monday.", written, friday) == \
+        "Police said today the road will reopen Monday."                                                 # a report of that day
+    assert drop_spent_today("The council will vote tonight.", written, friday) == ""
+
+    # the queue: posts are scheduled at 9:49, 10:39, 11:04 and 11:29; at 9:59 the shooting, still unfolding, takes 10:14
+    # between them, and the Arlington ISD story queues behind 11:29 without its spent sentence
+    state = State(settings.state_path)
+    for i, (h, m) in enumerate(((9, 49), (10, 39), (11, 4), (11, 29))):
+        state.data.setdefault("posted", {})[f"p{i}"] = {"at": datetime(2026, 12, 11, h, m, tzinfo=tz).isoformat(), "title": f"Post {i}"}
+    state.save()
+    run_dir = tmp_path / "out" / "runs" / "20261211-094241"
+    nbc_caption = nbc_s.rsplit(" Check back", 1)[0]
+    _session_draft(run_dir, "01-police-responding", {"id": "2fdd4ddc4cee7058", "source": "NBC 5 DFW", "title": nbc_t, "summary": nbc_s,
+                   "url": "https://www.nbcdfw.com/news/local/police-responding-to-officer-involved-shooting-in-fort-worth/4117475/",
+                   "published": "2026-12-11T15:09:52+00:00", "category": "crime"},
+                   {"category": "crime", "headline": nbc_t, "caption": nbc_caption})
+    _session_draft(run_dir, "02-arlington-isd", {"id": "69917ac2507b898d", "source": "NBC 5 DFW",
+                   "title": "Arlington ISD revised innovation plan passed after public feedback", "summary": isd.replace("\n\n", " "),
+                   "url": "https://www.nbcdfw.com/news/local/arlington-isd-to-vote-on-revised-innovation-plan-after-public-feedback/4117075/",
+                   "published": "2026-12-10T19:17:52+00:00", "category": "community"},
+                   {"category": "community", "headline": "Arlington ISD revised innovation plan passed after public feedback",
+                    "caption": isd})
+    start = datetime(2026, 12, 11, 15, 59, tzinfo=timezone.utc)
+    rows = {r["story_id"]: r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=start)}
+    assert rows["2fdd4ddc4cee7058"]["at"] == "2026-12-11T10:14:00-06:00"
+    assert rows["69917ac2507b898d"]["at"] == "2026-12-11T11:54:00-06:00"
+    assert rows["69917ac2507b898d"]["caption"] == fresh
+    # four hours on, or with no room left between the posts, the shooting waits its turn
+    draft = load_draft(run_dir / "01-police-responding")
+    assert developing_incident(draft, start) and not developing_incident(draft, start + timedelta(hours=4))
+    assert not developing_incident(load_draft(run_dir / "02-arlington-isd"), start)
+    taken = [datetime.fromisoformat(r["at"]) for r in state.data["posted"].values()] + [datetime(2026, 12, 11, 10, 14, tzinfo=tz)]
+    assert free_slot(taken, start.astimezone(tz), datetime(2026, 12, 11, 11, 54, tzinfo=tz), 25, {}) is None

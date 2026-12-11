@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -107,6 +108,60 @@ def _ceil_minute(t: datetime) -> datetime:
     return t if (t.second, t.microsecond) == (0, 0) else (t + timedelta(minutes=1)).replace(second=0, microsecond=0)
 
 
+# Dec 11, render 754: NBC 5's "Police responding to officer-involved shooting in Fort Worth" (published 9:09 am: "It is unclear
+# if anyone was injured ... Fort Worth police are expected to hold a press conference ... later this morning") was queued for
+# 11:54, behind three posts already scheduled, though 9:49 to 10:39 had room for one; the session moved it to 10:14 by hand.
+# An incident in our area that is still unfolding takes the first free slot, spaced from the posts on both sides of it
+_DEVELOPING_RE = re.compile(r"\b(?:(?:are|is) (?:responding|on (?:the )?scene|at the scene)\b|"
+                            r"(?:it is|it's|it was|it remains) (?:unclear|not (?:yet )?(?:known|clear))\b|"
+                            r"(?:have|has) not (?:yet )?been (?:released|identified|confirmed)\b|no word yet\b|"
+                            r"check back\b|refresh this page\b|developing (?:story|situation)\b|"
+                            r"(?:press|news) (?:conference|briefing)\b[^.]{0,80}?\blater (?:this|today)\b|"
+                            r"expected to (?:hold|give|provide) (?:a |an )?(?:press|news|media) (?:conference|briefing|update)\b)",
+                            re.I)
+DEVELOPING_CATEGORIES = ("crime", "breaking", "traffic")
+DEVELOPING_HOURS = 3
+
+
+def developing_incident(draft: PostDraft, now: datetime) -> bool:
+    """A Fort Worth-area crime, breaking or traffic story out within the last three hours whose lead says it is still
+    unfolding: police on the scene, injuries unknown, details not released yet, a briefing still to come."""
+    story = draft.story
+    if story.extra.get("scope", "local") != "local" or story.source_kind in ("video", "submission", "wanted"):
+        return False
+    if (draft.copy.category or story.category or "") not in DEVELOPING_CATEGORIES and not story.is_urgent:
+        return False
+    if story.published is None or not 0 <= (now - story.published).total_seconds() <= DEVELOPING_HOURS * 3600:
+        return False
+    return bool(_DEVELOPING_RE.search(f"{story.summary or ''} {draft.copy.caption or ''}"))
+
+
+def scheduled_times(state: State) -> list[datetime]:
+    """Every publication time recorded in state that carries its time zone."""
+    out = []
+    for info in state.data.get("posted", {}).values():
+        try:
+            at = datetime.fromisoformat(info["at"])
+        except Exception:
+            continue
+        if at.tzinfo is not None:
+            out.append(at)
+    return out
+
+
+def free_slot(taken: list[datetime], soonest: datetime, before: datetime, spacing: int, posting: dict) -> datetime | None:
+    """The first whole minute from `soonest` and before `before` that is inside the posting window and at least `spacing`
+    minutes from every time in `taken`, or None."""
+    gap = timedelta(minutes=spacing)
+    near = [x for x in taken if abs(x - soonest) <= timedelta(days=1)]
+    t = _ceil_minute(soonest)
+    while t < before:
+        if in_posting_window(t, posting) == t and all(abs(t - x) >= gap for x in near):
+            return t
+        t += timedelta(minutes=1)
+    return None
+
+
 def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str, start: datetime | None = None,
                    spacing_minutes: int | None = None) -> list[dict]:
     """One entry per draft folder: what to look at, what to check, what to send. Posts already in the memory are skipped
@@ -116,7 +171,10 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
     spacing = int(spacing_minutes or posting.get("min_minutes_between_posts", 25))
     networks = [str(n) for n in (posting.get("networks") or ["facebook", "instagram"])]   # the brand's networks, not an env var
     tz = settings.tz
+    ref = start or datetime.now(timezone.utc)
     when = _ceil_minute((start or datetime.now(timezone.utc) + timedelta(minutes=SESSION_LEAD_MINUTES)).astimezone(tz))
+    soonest = when                                       # the first time a post could go out, gaps included
+    taken = scheduled_times(state)
     latest = latest_scheduled(state)
     if latest is not None and latest + timedelta(minutes=spacing) > when:   # posts already scheduled ahead: queue behind them
         when = (latest + timedelta(minutes=spacing)).astimezone(tz)
@@ -130,34 +188,46 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             continue
         if not draft.story.is_urgent:
             when = in_posting_window(when, posting)
+        slot = free_slot(taken, soonest, when, spacing, posting) if developing_incident(draft, ref) else None
+        at = (slot or when).astimezone(tz)
         card = next((folder / n for n in ("post.jpg", "card.jpg", "photo.jpg", "quote.jpg") if (folder / n).exists()), None)
         story_img = folder / "story.jpg" if (folder / "story.jpg").exists() else None
         image_url = raw_url(repo, branch, run_dir, card, settings.root) if draft.mode != "link" else None
         story_url = raw_url(repo, branch, run_dir, story_img, settings.root)
         problems = preflight(draft, network=False)
+        # Dec 11, render 754: "Trustees are expected to vote today ..." written Thursday, going out Friday: a later day's
+        # post drops what looked ahead to the day it was written (before the same-day checks below read it)
+        from .writer import drop_spent_today
+        published_local = draft.story.published.astimezone(tz) if draft.story.published else None
+        unspent = drop_spent_today(draft.copy.caption or "", published_local, at)
+        if unspent != (draft.copy.caption or ""):
+            if unspent.strip():
+                draft.copy = draft.copy.model_copy(update={"caption": unspent})
+            else:
+                problems.append(f"it only looks ahead to {published_local:%A}, the day it was written, and goes out {at:%A}")
         # Dec 3, render 476: CBS's "... will become widespread during the morning commute." was rendered at 7:43 and queued
         # for 9:41, behind the posts already scheduled: the caption is read at the time the post goes out
         from .writer import drop_passed_commute, passed_daypart, passed_window
-        fresh = drop_passed_commute(draft.copy.caption or "", when)
+        fresh = drop_passed_commute(draft.copy.caption or "", at)
         if fresh != (draft.copy.caption or ""):
             if fresh.strip():
                 draft.copy = draft.copy.model_copy(update={"caption": fresh})
             else:
-                problems.append(f"its only sentence looks ahead to a commute that is over by {when:%H:%M}")
+                problems.append(f"its only sentence looks ahead to a commute that is over by {at:%H:%M}")
         # Dec 9, render 700: a morning forecast's "By this afternoon, highs will warm ..." queued for 5:21 pm
-        stale = passed_daypart(draft.copy.caption or "", when)
+        stale = passed_daypart(draft.copy.caption or "", at)
         if stale:
-            problems.append(f"it looks ahead to a time of day that is over by {when:%H:%M}: {stale[:90]}")
+            problems.append(f"it looks ahead to a time of day that is over by {at:%H:%M}: {stale[:90]}")
         if (draft.copy.category or "") == "weather":
             # Dec 10, render 741: "On Thursday, North Texans can expect it to be sunny ..." going out that Thursday evening
             from .writer import spent_day_sentence
-            spent = spent_day_sentence(draft.copy.caption or "", when)
+            spent = spent_day_sentence(draft.copy.caption or "", at)
             if spent:
-                problems.append(f"it forecasts a day that is spent by {when:%H:%M}: {spent[:90]}")
-        window = passed_window(draft.copy.caption or "", when,
-                               draft.story.published.astimezone(when.tzinfo) if draft.story.published else None)
+                problems.append(f"it forecasts a day that is spent by {at:%H:%M}: {spent[:90]}")
+        window = passed_window(draft.copy.caption or "", at,
+                               draft.story.published.astimezone(at.tzinfo) if draft.story.published else None)
         if window:
-            problems.append(f"its time window has passed by {when:%H:%M}: {window}")
+            problems.append(f"its time window has passed by {at:%H:%M}: {window}")
         im = draft.image
         rows.append({
             "folder": str(folder), "story_id": draft.story.id, "headline": draft.copy.headline, "title": draft.story.title,
@@ -166,10 +236,12 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             "card": str(card) if card else None, "image_url": image_url, "story_url": story_url,
             "photo": {"subject": im.subject, "credit": im.credit, "provider": im.provider, "source_url": im.source_url} if im else None,
             "caption": draft.caption_text(), "first_comment": draft.first_comment_text(),
-            "problems": problems, "at": when.isoformat(),
-            "metricool": payloads(draft, image_url, story_url, when, tz, networks, settings.brand.get("stories", {}) or {}),
+            "problems": problems, "at": at.isoformat(),
+            "metricool": payloads(draft, image_url, story_url, at, tz, networks, settings.brand.get("stories", {}) or {}),
         })
-        when += timedelta(minutes=spacing)
+        taken.append(at)
+        if slot is None:
+            when += timedelta(minutes=spacing)
     return rows
 
 

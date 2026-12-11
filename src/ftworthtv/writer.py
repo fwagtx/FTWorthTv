@@ -467,7 +467,10 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "nonprofit local news organization", "news organization supported by", "is a nonprofit newsroom",
                # Dec 7, render 618: WFAA's copy of a Dallas Business Journal story kept "Read the original article and more business
                # content here." in its caption (the line before it, "This article was originally published in ...", was dropped)
-               "read the original article", "originally published in", "originally appeared in", "more business content")
+               "read the original article", "originally published in", "originally appeared in", "more business content",
+               # Dec 11, render 754: CBS News Texas's lead ended "We'll update as more information becomes available. © 2026 CBS
+               # Broadcasting Inc. All Rights Reserved." and both went into the caption: the outlet's promise and its copyright
+               "we'll update", "we will update", "all rights reserved", "broadcasting inc", "©")
 
 
 def is_boilerplate(text: str) -> bool:
@@ -2438,6 +2441,35 @@ def passed_daypart(caption: str, at_local: datetime) -> str:
         if m.start() > 0 and _AHEAD_RE.search(s[max(0, m.start() - 80):m.start()]):
             return s                                  # "Crews expect to reopen the road by this afternoon."
     return ""
+
+
+# Dec 11, render 754: NBC 5's "Arlington ISD revised innovation plan passed after public feedback" (published Thursday at 1:17 pm,
+# the vote that evening) opened "Trustees are expected to vote today after 550 people weighed in." and was queued for Friday at
+# 12:44 pm, where "today" is Friday and the vote it looks ahead to is over. A sentence that looks ahead to the day its story was
+# written on ("today", "tonight", "this afternoon", "this evening") is spent once the post goes out on a later day
+_TODAY_RE = re.compile(r"\b(?:today|tonight|this (?:morning|afternoon|evening))\b", re.I)
+
+
+def drop_spent_today(caption: str, published_local: datetime | None, at_local: datetime) -> str:
+    """The caption without the sentences that look ahead to the day its story was published, when the post goes out on a
+    later day. "Police said today the road will reopen" reports that day and stays. Returns "" when nothing would be left."""
+    text = caption or ""
+    if published_local is None or at_local.date() <= published_local.astimezone(at_local.tzinfo).date():
+        return text
+    paras, changed = [], False
+    for para in text.split("\n\n"):
+        keep, dropped = [], False
+        for s in _split_sentences(para):
+            m = _TODAY_RE.search(s)
+            if m and not _REPORTED_RE.search(s[:m.start()]) and \
+                    (_AHEAD_RE.search(s[max(0, m.start() - 80):m.start()]) or _AHEAD_RE.search(s[m.end():m.end() + 60])):
+                dropped = True
+                continue
+            keep.append(s)
+        changed = changed or dropped
+        if keep:
+            paras.append(" ".join(x.strip() for x in keep) if dropped else para)
+    return "\n\n".join(paras) if changed else text
 
 
 # Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front ..." opened "On Thursday,

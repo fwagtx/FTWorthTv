@@ -3698,6 +3698,55 @@ def same_dated_incident(title: str, summary: str, posted_title: str) -> bool:
     return any(rx.search(a) and rx.search(b) for _, rx in _WHO_GROUPS)
 
 
+# Dec 11, render 754: NBC 5's "Police responding to officer-involved shooting in Fort Worth" and CBS News Texas's "Law enforcement
+# investigates shooting involving officers in Fort Worth, officials say" were drafted in one run for 11:54 and 12:19: one shooting,
+# both leads putting it "near the 6700 block of Camp Bowie Boulevard", and the headlines share only the city and the shooting
+# (the same-story match needs more words, and the dated-incident match is kept for posts). Two stories whose leads put an
+# incident of the same kind on the same block of the same street are one story
+_HUNDRED_BLOCK_RE = re.compile(r"\b(\d{2,6})\s+block\s+of\s+([A-Za-z0-9][A-Za-z0-9.'’ -]{1,60})", re.I)
+_STREET_TYPES = {"street", "st", "road", "rd", "boulevard", "blvd", "avenue", "ave", "drive", "dr", "lane", "ln", "parkway", "pkwy",
+                 "highway", "hwy", "freeway", "fwy", "court", "ct", "circle", "cir", "trail", "trl", "way", "place", "pl", "loop",
+                 "expressway", "expy", "terrace", "ter"}
+_DIRECTIONS = {"n", "s", "e", "w", "ne", "nw", "se", "sw", "north", "south", "east", "west", "northeast", "northwest", "southeast",
+               "southwest"}
+_AFTER_STREET = {"in", "near", "on", "at", "around", "and", "of", "the", "a", "an", "shortly", "just", "early", "late", "about",
+                 "after", "before", "where", "when", "while", "between", "by", "for", "from", "to", "with", "was", "were", "is",
+                 "are", "has", "had", "said", "says", "according", "police", "officers", "officials", "around", "this", "that",
+                 "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "morning", "afternoon", "evening",
+                 "night", "tonight", "today", "overnight", "am", "pm"}
+
+
+def incident_blocks(text: str) -> set[tuple[str, str]]:
+    """(hundred block, street) pairs a lead places something on: "near the 6700 block of Camp Bowie Boulevard" is
+    ("6700", "camp bowie"); a direction before the street and its type after it are left out."""
+    out = set()
+    for m in _HUNDRED_BLOCK_RE.finditer(text or ""):
+        name: list[str] = []
+        for w in re.findall(r"[a-z0-9]+", m.group(2).lower()):
+            if not name and w in _DIRECTIONS:
+                continue
+            if w in _STREET_TYPES or w in _AFTER_STREET:
+                break
+            name.append(w)
+            if len(name) == 3:
+                break
+        if name:
+            out.add((m.group(1), " ".join(name)))
+    return out
+
+
+def same_block_incident(title: str, summary: str, other_title: str, other_summary: str) -> bool:
+    """One incident told by two outlets: both leads put it on the same block of the same street, both headlines name the same
+    kind of incident, and they name no two different cities."""
+    a, b = _incident_city(title), _incident_city(other_title)
+    if a and b and a != b:
+        return False
+    if not any(rx.search(title or "") and rx.search(other_title or "") for _, rx in _DATED_KINDS):
+        return False
+    lead = lambda t, s: f"{t or ''} {(s or '')[:400]}"
+    return bool(incident_blocks(lead(title, summary)) & incident_blocks(lead(other_title, other_summary)))
+
+
 # Dec 7, render 618: the City of Arlington's police release "Homicide Investigation - Report #2026-03400289" (lead: "The Arlington
 # Police Department is investigating a shooting that resulted in the death of a 30-year-old man. On Sunday, December 6, 2026, at
 # 2:30 p.m., officers responded to the 2800 block of Redstone Drive, which backs up to Stovall Park ...") was drafted the morning
