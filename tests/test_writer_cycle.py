@@ -8383,3 +8383,49 @@ def test_render_761_an_event_that_comes_to_north_texas_needs_our_side_named():
     assert names_our_place("arctic blast comes to north texas", "Temperatures drop into the 20s tonight.")
     assert names_our_place("flu season arrives in north texas", "Doctors say cases are rising.")
     assert names_our_place("north texas storms knock out power overnight | nbc dfw")
+
+
+def test_render_761_a_price_cut_is_a_deal_post_and_stealing_the_spotlight_is_no_theft(settings):
+    """Dec 11, render 761: The Verge's "Marvel’s Wolverine for PS5 is half off for the next several hours" (an Amazon deal for
+    Prime members) passed the filter as news, was filed as crime for its page's "didn't exactly steal the spotlight", and was
+    saved for the next day's render because only the day's crime cap held it back."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import filter_stories, infer_category, shopping_guide
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 11, 19, 15, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Marvel’s Wolverine for PS5 is half off for the next several hours"
+    url = "https://www.theverge.com/gadgets/1054737/marvel-wolverine-playstation-5-deal-sale"
+    feed = ("Amazon is offering a limited time deal for Prime members looking to score the best price yet on Marvel’s Wolverine, "
+            "the third-person slash-em-up by Insomniac Games. Originally $69.99, but recently knocked down to $49.99 during Black "
+            "Friday, another $15 off that sale price is a nice holiday deal. The price will go back up at […]")
+    s = Story(id="verge-wolverine", source="The Verge", source_kind="rss", title=title, summary=feed,
+              published=datetime(2026, 12, 11, 15, 3, 52, tzinfo=timezone.utc), url=url, extra={"national": True})
+    # IGN's deals roundup named the same game, which made it a two-outlet moment, so the national tier let the deal through
+    ign = Story(id="ign-deals", source="IGN", source_kind="rss",
+                title="Today’s Best Deals: GTA 6 for Xbox, Nex Playground, and Marvel’s Wolverine", summary="",
+                published=datetime(2026, 12, 11, 14, 0, tzinfo=timezone.utc), url="https://www.ign.com/articles/deals-today",
+                extra={"national": True})
+    kept, dropped = filter_stories([s, ign], settings, State(settings.state_path), now)
+    assert s not in kept and any(x is s and r == "shopping guide, not news" for x, r in dropped), dropped
+    # a headline announcing a price cut on a product is a deal post
+    for t in ("This big and bold Bose Bluetooth speaker is $120 off right now",
+              "The Cosmere RPG Core Rulebook for The Stormlight Archive Is 50% Off Today",
+              "Harman Kardon’s classic, see-through SoundSticks 4 are half off"):
+        assert shopping_guide(t), t
+    for t in ("Tesla stock is 30% off its record high after earnings",
+              "Fort Worth water rates go up 5% in January",
+              "Fort Worth Stock Show tickets go on sale Friday",
+              "Half of Tarrant County voters skipped the runoff"):
+        assert not shopping_guide(t), t
+    # stealing the spotlight or the show is no theft; a stolen truck still is
+    page = ("$34.99 is the best deal we’ve seen yet. It beats the previous lowest price by $15. Amazon is offering a limited time "
+            "deal for Prime members. The price will go back up at 8:00PM ET / 5:00PM PT. Wolverine kicked off a busy season of game "
+            "releases in September, and it didn’t exactly steal the spotlight for all that long.")
+    s.summary = page
+    assert infer_category(s) != "crime"
+    for t, lead in (("Man stole a truck from a Fort Worth dealership, police say", "Police said the man drove off with it."),
+                    ("Thieves steal catalytic converters from church vans", "Arlington police are looking for two people.")):
+        assert infer_category(Story(id="t", source="FOX 4", source_kind="rss", title=t, summary=lead, published=now,
+                                    url="https://example.com/t")) == "crime", t

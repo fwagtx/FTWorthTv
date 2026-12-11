@@ -241,6 +241,12 @@ def personnel_move(title: str) -> bool:
 
 _SALES_RE = re.compile(r"\b(black friday|cyber monday|prime day)\b", re.I)
 _DEALS_RE = re.compile(r"\bdeals\b.*\b(guide|best|shop|save|prices?|plans?)\b|\b(guide|best)\b.*\bdeals\b", re.I)   # "A Guide to the Best ... Deals"
+# Dec 11, render 761: The Verge's "Marvel’s Wolverine for PS5 is half off for the next several hours" (an Amazon deal for Prime
+# members; its page: "If you buy something from a link, The Verge may earn a commission") passed as news: a headline announcing
+# a price cut on a product is a deal post, which sells the product and reads like an ad. A stock "30% off its high" is a market
+_PRICE_CUT_RE = re.compile(r"\b(?:is|are|now|just|gets?|drops?|dropped|falls?|fell|goes|go|went)\s+(?:down\s+)?(?:\$\d[\d,.]*|"
+                           r"\d{1,2}(?:\.\d+)?%|half)[- ]off\b(?!\s+(?:its|their|the|a|an)\s+(?:[\w-]+\s+)?(?:highs?|peaks?|"
+                           r"records?|lows?|pace|mark|target|value)\b)", re.I)
 
 
 # Nov 26, render 277: Billboard's "Goo Goo Dolls' Halftime Show at the Chiefs vs. Bills Thanksgiving Game: Watch Online for Free"
@@ -254,8 +260,8 @@ def shopping_guide(title: str, url: str = "") -> bool:
     """'The Top Texas Gifts of 2026', 'A Guide to the Best Black Friday Streaming Deals', '... Watch Online for Free':
     a shopping guide or an affiliate pitch, not news."""
     t = title or ""
-    if _SHOPPING_RE.search(t) or _SALES_RE.search(t) or _DEALS_RE.search(t) or _AFFILIATE_RE.search(t):
-        return True
+    if _SHOPPING_RE.search(t) or _SALES_RE.search(t) or _DEALS_RE.search(t) or _AFFILIATE_RE.search(t) or _PRICE_CUT_RE.search(t):
+        return True                     # ... or "X is half off for the next several hours": a deal post (render 761)
     return any(seg in (url or "").lower() for seg in _AFFILIATE_PATHS)
 
 
@@ -4524,6 +4530,10 @@ _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            r"|\bshot clock\b|\b(?:jump|slap|wrist|tee|(?:three|3)-point|game-(?:winning|tying)|buzzer-beating) shots?\b"
                            r"|\b(?:blocked shots?|shots? on (?:goal|target)|shooting (?:guard|percentage|slump))\b"
                            r"|\b(?:a long shot|big shots|call(?:s|ed|ing)? the shots|parting shot)\b"
+                           # Dec 11, render 761: The Verge's "Marvel’s Wolverine for PS5 is half off for the next several hours" was
+                           # held back as crime for its page's "didn't exactly steal the spotlight": stealing the show is no theft
+                           r"|\b(?:steal(?:s|ing)?|stole|stolen)\s+(?:the |a |their |his |her |its )?(?:show|spotlight|limelight|"
+                           r"scene|headlines?|thunder|hearts?)\b"
                            # Dec 10, render 735: NBC 5's "From shelter dogs to police K9s: North Texas nonprofit gives overlooked
                            # pups a second chance" was filed as crime for "police" alone (a tie with "nonprofit", which crime wins)
                            # and held back by the crime cap: a police dog or horse is an animal and its handlers' story (its
