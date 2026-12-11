@@ -8464,3 +8464,48 @@ def test_render_762_a_reel_of_an_address_already_posted_is_that_story_again(sett
     assert not same_annual_address("Fort Worth ISD superintendent gives State of the District address", posted)
     assert not same_topic_phrase("Fort Worth City Council approves 2027 budget", posted)
     assert not same_topic_phrase(reel, "Fort Worth City Council approves new budget for parks")
+
+
+def test_render_765_a_school_lockdown_is_a_happening_never_another_districts_bus(settings):
+    """Dec 11, render 765: WFAA's "Chisholm Trail High School returns to class after Friday lockdown" (a report of a student
+    with a gun had locked down the Eagle Mountain-Saginaw ISD campus in north Fort Worth) was drafted with the library's "Dell
+    City ISD school bus", a West Texas district's bus more than 400 miles away, through the school's fallback topic school-bus.
+    A lockdown, a shelter-in-place order, a bomb threat or an evacuation order is something that happened at that place: it
+    takes a picture of it or none, and no bus, campus or skyline stands in for it."""
+    from ftworthtv.images.subject import happened
+    from ftworthtv.pipeline import run
+    title = "Chisholm Trail High School returns to class after Friday lockdown"
+    assert happened(title)
+    # the same kind of order (all from saved drafts and reviews but the last, the story's own first headline)
+    for t in ("Lockdown lifted at Liberty Hill High School; person of interest detained by police",
+              "Conroe ISD lifts lockdowns after threatening call is determined to be a hoax",
+              "Lockdown lifted at Houston-area hospital",
+              "Classes continued at Anderson High School amid reported bomb threat",
+              "Fire at Weatherford Aerospace prompts shelter-in-place order",
+              "Shelter-in-place issued as Hood County Sheriff's Office searches for \"dangerous\" suspect amid Blue Alert",
+              "Evacuation order lifted after gas leak stopped in northwest Dallas, officials say",
+              "Student with a gun report leads to lockdown at Chisholm Trail High School"):
+        assert happened(t), t
+    # a pandemic's lockdowns, a cornerback, a defense that locks a team down and a labor lockout happen nowhere we can show
+    for t in ("U.K. charity honoring WWII veteran who raised millions walking laps during COVID-19 lockdowns to be disbanded",
+              "Cowboys sign lockdown corner to one-year deal",
+              "St. John's locks down No. 6 Arizona for elusive nonconference win",
+              "Everything you need to know about the MLB lockout",
+              "Keller ISD approves new school calendar"):
+        assert not happened(t), t
+
+    now = datetime(2026, 12, 11, 21, 12, tzinfo=timezone.utc)                     # Friday, 3:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    story = Story(id="60ea3cb29d75449b", source="WFAA", source_kind="rss", title=title,
+                  summary="The school has since returned to 'normal operating status' and will finish out the day, according to "
+                          "school officials.",
+                  url="https://www.wfaa.com/article/news/local/student-with-a-gun-report-leads-to-lockdown-chisholm-trail-high-school/"
+                      "287-810f7320-4e15-409c-86b0-f037ef0ee182",
+                  published=datetime(2026, 12, 11, 20, 48, 53, tzinfo=timezone.utc), weight=0.8,
+                  extra={"feed_title": "WFAA RSS Feed: local", "national": False, "feed_tags": ["local", "news", "education", "home"],
+                         "scope": "local"})
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.image and d.image.photo_id) for d in report.drafts]
+    assert ("60ea3cb29d75449b", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
+        (report.skipped, report.dropped)

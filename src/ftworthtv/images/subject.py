@@ -1169,6 +1169,18 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   " win at ", " win against ", "with win", "with a win", " loss at ", " loss against ", " road win", " home win",
                   " introduced", " introduces", "named interim", "names interim", " hires ", " hired ", "promoted to", "takes over as")
 
+# Dec 11, render 765: WFAA's "Chisholm Trail High School returns to class after Friday lockdown" (a report of a student with a
+# gun had locked down the Eagle Mountain-Saginaw ISD campus in north Fort Worth) was drafted with the library's "Dell City ISD
+# school bus", a West Texas district's bus more than 400 miles away (fallback topic school-bus). A lockdown, a shelter-in-place
+# order, a bomb threat or an evacuation order is something that happened at that place: it takes a picture of it or none, and
+# a bus, the campus or the skyline never stands in for it. A pandemic's lockdowns and a "lockdown corner" are neither
+_SAFETY_ORDER_RE = re.compile(r"\b(?:lockdowns?|lock-downs?|shelter(?:s|ed|ing)?[- ]in[- ]place|bomb threats?|evacuation orders?|"
+                              r"(?:guns?|weapons?) (?:on|at) (?:campus|school)|"
+                              r"(?:student|teen|man|woman|person|suspect|someone|boy|girl)s? with (?:a )?(?:gun|rifle|weapon)s?)\b",
+                              re.I)
+_NOT_SAFETY_ORDER_RE = re.compile(r"\b(?:covid(?:-19)?|pandemic|coronavirus)\b|"
+                                  r"\block-?down (?:corner(?:back)?s?|cbs?|dbs?|defen[cs]e|defenders?)\b", re.I)
+
 
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
@@ -1182,6 +1194,8 @@ def happened(title: str, kind: str = "rss") -> bool:
         return True                       # Nov 27, render 301: a "Thanksgiving Day fire" drew the courthouse: a fire is a happening
     if charged(title):
         return True                       # Dec 11, render 758: men "charged over" a kill list drew Tucson's Hotel Congress
+    if _SAFETY_ORDER_RE.search(title or "") and not _NOT_SAFETY_ORDER_RE.search(title or ""):
+        return True                       # Dec 11, render 765: a school's lockdown drew another district's bus
     low = f" {(title or '').lower()} "
     hits = [w for w in HAPPENED_WORDS if w in low]
     if not hits:
