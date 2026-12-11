@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 10
+    "2026-12-11": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -246,8 +246,8 @@
     },
     "2026-12-11": {
       "business": 1,
-      "community": 1,
-      "crime": 2,
+      "community": 2,
+      "crime": 3,
       "other": 1,
       "sports": 4,
       "weather": 1
@@ -372,7 +372,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 10
+      "rss": 12
     }
   },
   "daily_by_scope": {
@@ -491,7 +491,7 @@
     },
     "2026-12-11": {
       "dfw": 4,
-      "local": 4,
+      "local": 6,
       "texas": 2
     }
   },
@@ -681,11 +681,6 @@
       "reason": "daily cap for community reached",
       "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
     },
-    "945c2d5a1b1543a6": {
-      "at": "2026-12-09T15:48:46.421011+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Homicide Investigation on 3900 Block of E. Belknap St."
-    },
     "a2105c7c1197a2b7": {
       "at": "2026-12-09T23:14:23.612069+00:00",
       "reason": "daily cap for politics reached",
@@ -838,7 +833,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T11:29:00-06:00",
+  "last_post_at": "2026-12-11T12:19:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1605,6 +1600,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth could land headquarters for relocating energy company",
       "url": "https://fortworthreport.org/2026/12/01/fort-worth-could-land-headquarters-for-relocating-energy-company/"
+    },
+    "2fdd4ddc4cee7058": {
+      "at": "2026-12-11T10:14:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464110298",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4971319425564428659",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Police responding to officer-involved shooting in Fort Worth",
+      "url": "https://www.nbcdfw.com/news/local/police-responding-to-officer-involved-shooting-in-fort-worth/4117475/"
     },
     "30b9d774bbfb0064": {
       "at": "2026-12-04T06:45:27-06:00",
@@ -2682,6 +2690,19 @@
       "source": "CBS Texas",
       "title": "What to know about the Fort Worth YMCA Turkey Trot this year",
       "url": "https://www.youtube.com/watch?v=3FQ7W_7bIOk"
+    },
+    "69917ac2507b898d": {
+      "at": "2026-12-11T12:19:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464116800",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1824740925490904543",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Arlington ISD revised innovation plan passed after public feedback",
+      "url": "https://www.nbcdfw.com/news/local/arlington-isd-to-vote-on-revised-innovation-plan-after-public-feedback/4117075/"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T06:33:00-06:00",
@@ -6515,6 +6536,11 @@
       "reason": "KVUE's ALERRT Center $10M training grant (Texas State, San Marcos): filed as breaking news for 'active shooter' and drafted as a text card; ",
       "title": "Texas State's ALERRT Center receives $10M to expand active shooter response training"
     },
+    "3fbf50a421526784": {
+      "at": "2026-12-11T15:52:10.190729+00:00",
+      "reason": "the same Camp Bowie Boulevard officer-involved shooting as NBC 5's post at 10:14 (both leads: the 6700 block of Camp Bowie Boulevard); its c",
+      "title": "Law enforcement investigates shooting involving officers in Fort Worth, officials say"
+    },
     "404eb7dd9708b41e": {
       "at": "2026-11-25T22:45:44.870336+00:00",
       "reason": "Fort Worth Weekly's 'Hexed: 'Cause It's Witchcraft': a Disney film review (Film Reviews section) with a column's rhetoric, drafted with the ",
@@ -8029,13 +8055,8 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 404,
+  "total_posts": 406,
   "tried": {
-    "0c84ad4e822b1b0e": {
-      "at": "2026-12-10T15:20:31.830174+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Two Texas defenders win major awards"
-    },
     "137873194a2b7eb1": {
       "at": "2026-12-10T23:19:40.452927+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8046,11 +8067,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
     },
-    "3ad280ea3b621621": {
-      "at": "2026-12-10T15:20:31.830155+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Ex-North Texas teacher who changed name to hide abuse history hit with new federal charges: DOJ"
-    },
     "3d2897bdfe0f60c2": {
       "at": "2026-12-11T15:14:38.717867+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8060,11 +8076,6 @@
       "at": "2026-12-11T14:18:35.588456+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth hospice team helps mother celebrate daughter's wedding"
-    },
-    "57115c791ecc5576": {
-      "at": "2026-12-10T15:46:53.732750+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
     "5a9b9a8299916225": {
       "at": "2026-12-11T00:47:46.554422+00:00",
@@ -8081,11 +8092,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Milton Pace, longtime Fort Worth pastor and gospel music pioneer, dies at 74"
     },
-    "887eb8e1611fad06": {
-      "at": "2026-12-10T15:46:53.732752+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Tyler becomes first Northeast Texas city named Mother-Friendly Worksite"
-    },
     "8e47095b424023fc": {
       "at": "2026-12-11T15:14:38.717871+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8095,11 +8101,6 @@
       "at": "2026-12-10T23:47:09.839037+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Acclaimed Fort Worth bakery The Sour Boule closes both locations"
-    },
-    "aa0b202f2a53608d": {
-      "at": "2026-12-10T15:46:53.732723+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas Longhorns edge rusher Colin Simmons wins 2026 Lombardi Award"
     },
     "abd73d3408898a7b": {
       "at": "2026-12-11T00:47:46.554418+00:00",
@@ -8125,11 +8126,6 @@
       "at": "2026-12-11T15:14:38.717857+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
-    },
-    "ce76045f788026e8": {
-      "at": "2026-12-10T15:46:53.732745+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Caterpillar Powers Arlington’s Historic Double Milestone: “25th Annual Arlington Holiday Lights Parade” and City’s Sesquicentennial"
     },
     "culture-stockyards-christmas-2026-1": {
       "at": "2026-12-11T14:46:59.230913+00:00",
@@ -8216,7 +8212,8 @@
     "commons-183476420",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
-    "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp"
+    "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
