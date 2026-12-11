@@ -223,6 +223,10 @@ def third_party_photo(story: Story) -> bool:
     return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story) or newsroom_credit(story))
 
 
+# a beat search for a view of a city ("Fort Worth skyline", "Fort Worth downtown street") rather than for anything in the story
+_CITY_VIEW_QUERY_RE = re.compile(r"\b(?:skyline|downtown)\b", re.I)
+
+
 def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path, exclude_photos: set[str] | None = None) -> ImageAsset | None:
     """A real licensed/public photo when possible. In `plain` style a story without a photo returns None (-> link post);
     in `headline` style the branded placeholder card is used instead."""
@@ -425,6 +429,14 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                         copy.image_query == DEFAULT_IMAGE_QUERIES.get(copy.category):
                     # Nov 25: the culture default ("Fort Worth Stockyards") went on a Disney film review and a weekly film
                     # listings page; a story with no subject of its own gets no landmark standing in for it
+                    queries, labels = [], []
+                from .library import city_view_misfit
+                if copy.category == "politics" and _CITY_VIEW_QUERY_RE.search(copy.image_query or "") and \
+                        city_view_misfit(story.title or "", copy.category, ("skyline", "downtown")):
+                    # Dec 11, render 768: NBC 5's runoff story ("North Texas voters head back to the polls Saturday ...") had no
+                    # library picture once the Dallas skyline was out, and the beat search came next with the writer's default
+                    # for politics, "Fort Worth skyline": a government or an election searches for no city view unless its
+                    # headline names one (library.city_view_misfit)
                     queries, labels = [], []
                 if home_lit:
                     # a house in lights, found by what the file shows (a holiday word and a house word), never downtown

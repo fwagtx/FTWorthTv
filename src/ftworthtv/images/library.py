@@ -382,7 +382,7 @@ _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-dr
                                r"sidewalks?|crosswalks?|curb ramps?|bike lanes?|accessib(?:le|ility))\b", re.I)
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
-                    "skyline-night": ("skyline",)}
+                    "skyline-night": ("skyline",), "dallas-skyline": ("skyline",)}
 
 
 def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()) -> bool:
@@ -601,7 +601,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # an institution like a district or a department, and a city view stands in for it, as it does for the robots and the
         # sidewalks the story is about. City Hall, the courthouse, the Capitol or the thing itself, or no picture; a headline
         # that names downtown, Sundance Square or the skyline keeps that view
-        out = [t for t in out if t not in GENERIC_CITY_TOPICS or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
+        # Dec 11, render 768: NBC 5's "North Texas voters head back to the polls Saturday for five midterm runoff races" (three
+        # council seats and two appraisal district board seats in Tarrant and Denton counties) drew the Dallas skyline at dusk:
+        # the library has no voting photo, City Hall's one photo is a June view kept out of December, and the DFW scope's
+        # default came next. Another city's skyline stands in for a government or an election no less than ours does
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):
         # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown

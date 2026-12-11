@@ -759,7 +759,8 @@ def test_another_citys_skyline_is_not_a_features_picture():
     from ftworthtv.images.library import topics_for
     title = "Private social clubs: Dallas' new ‘third place for the wealthy'"
     assert "dallas-skyline" not in topics_for(f"{title} Members-only spaces in Highland Park Village.", "community", "dfw", title=title)
-    assert "dallas-skyline" in topics_for("Dallas City Council approves new budget", "politics", "dfw", title="Dallas City Council approves new budget")
+    # nor, since render 768 (Dec 11), of another city's council: a city view stands in for a government (render 545)
+    assert "dallas-skyline" not in topics_for("Dallas City Council approves new budget", "politics", "dfw", title="Dallas City Council approves new budget")
 
 
 def test_a_writers_own_voice_is_a_column():

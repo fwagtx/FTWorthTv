@@ -8541,3 +8541,51 @@ def test_render_767_another_city_setting_up_a_team_of_its_own_is_its_government(
               "Dallas forms superteam with trade for star guard", "Fort Worth launches executive team for convention center plan",
               "Dallas Cowboys name new defensive coordinator"):
         assert not another_dfw_citys_government(t), t
+
+
+def test_render_768_an_election_never_takes_another_citys_skyline(settings, tmp_path, monkeypatch):
+    """Dec 11, render 768: NBC 5's "North Texas voters head back to the polls Saturday for five midterm runoff races" (three
+    council seats and two appraisal district board seats in Tarrant and Denton counties) was drafted for 4:56 pm with the
+    library's "Dallas Skyline at Dusk": the library has no voting photo, City Hall's one photo is a June view kept out of
+    December, and the DFW scope's default came next. A government or an election takes the voting beat, City Hall, the
+    courthouse or the Capitol, or no picture: never a city view, ours or another city's, and the web is not searched for one."""
+    import ftworthtv.images as images
+    from ftworthtv.images import library
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.models import PostDraft
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    season = library.in_season
+    monkeypatch.setattr(library, "in_season", lambda entry, month: season(entry, 12))   # the library as it stands in December
+    title = "North Texas voters head back to the polls Saturday for five midterm runoff races"
+    summary = ("Voters in Denton and Tarrant counties head back to the polls Saturday, Dec. 12. See the five runoff races and where "
+               "to vote. Voters in Denton and Tarrant counties will return to the polls Saturday, Dec. 12, to decide five nonpartisan "
+               "races left undecided in the November midterm election. Voters will make their final decisions for three city "
+               "council seats and two appraisal district board seats.")
+    chain = topics_for(f"{title} {summary}".lower(), "politics", "dfw", title=title)
+    assert chain[:1] == ["voting"] and not {"dallas-skyline", "skyline", "downtown"} & set(chain), chain
+    named = "Dallas skyline to glow blue for election night"                        # a headline that names the view keeps it
+    assert "dallas-skyline" in topics_for(named.lower(), "politics", "dfw", title=named)
+    now = datetime(2026, 12, 11, 22, 43, tzinfo=timezone.utc)                     # Friday, 4:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    story = Story(id="1e8f33888890adf3", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/politics/lone-star-politics/north-texas-voters-head-back-to-the-polls-saturday-"
+                      "for-five-midterm-runoff-races/4117692/",
+                  published=datetime(2026, 12, 11, 21, 59, 40, tzinfo=timezone.utc),
+                  extra={"feed_title": "NBC 5 Dallas-Fort Worth", "national": False, "feed_tags": ["post"], "scope": "dfw"})
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.image and d.image.photo_id) for d in report.drafts]
+    assert ("1e8f33888890adf3", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
+        (report.skipped, report.dropped)
+    # online, the beat search would come next with the writer's default for politics ("Fort Worth skyline"): it is not made
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append(a) or None)
+    settings.offline = False
+    story.category = "politics"
+    copy, writer = write_copy(story, settings, now)
+    copy = copy.model_copy(update={"category": "politics"})
+    assert "skyline" in (copy.image_query or "").lower(), copy.image_query
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls == [] and asset.provider in ("card", "placeholder"), (calls, asset)

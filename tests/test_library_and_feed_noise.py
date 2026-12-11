@@ -25,9 +25,10 @@ def test_library_topics_put_the_subject_first():
     # news here either), so a Houston council story gets no Houston skyline
     assert "houston-skyline" not in topics_for("Houston council votes on new budget", "politics", "texas")
     assert topics_for("Something happened", "other", "local")[0] == "skyline"
-    # a Dallas City Hall story must not get Fort Worth City Hall or the Fort Worth skyline
+    # a Dallas City Hall story must not get Fort Worth City Hall or the Fort Worth skyline; since render 768 (Dec 11) not the
+    # Dallas skyline either: a city view, Dallas's included, never stands in for a government or an election
     t = topics_for("Voters will decide Dallas City Hall's future in May", "politics", "dfw")
-    assert "city-hall" not in t and "skyline" not in t and "dallas-skyline" in t[:2]
+    assert "city-hall" not in t and "skyline" not in t and "dallas-skyline" not in t
 
 
 def test_other_city_words_are_avoided():

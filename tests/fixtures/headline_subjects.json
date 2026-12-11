@@ -856,5 +856,18 @@
   "mode": "institution",
   "happened": true,
   "lesson": "Dec 11 (render 765): WFAA's story on Chisholm Trail High School (Eagle Mountain-Saginaw ISD, north Fort Worth) returning to class after a lockdown over a report of a student with a gun drew the library's \"Dell City ISD school bus\", a West Texas district's bus more than 400 miles away, through the school's fallback topic school-bus: a lockdown, a shelter-in-place order, a bomb threat or an evacuation order is a happening at that place, which takes a picture of it or none, never a bus, the campus or the skyline"
+ },
+ {
+  "title": "North Texas voters head back to the polls Saturday for five midterm runoff races",
+  "body": "Voters in Denton and Tarrant counties head back to the polls Saturday, Dec. 12. See the five runoff races and where to vote. Voters in Denton and Tarrant counties will return to the polls Saturday, Dec. 12, to decide five nonpartisan races left undecided in the November midterm election. Voters will make their final decisions for three city council seats and two appraisal district board seats.",
+  "category": "politics",
+  "mode": "beat",
+  "scope": "dfw",
+  "not_beat_topics": [
+   "dallas-skyline",
+   "skyline",
+   "downtown"
+  ],
+  "lesson": "Dec 11 (render 768): NBC 5's story on five runoff races in Tarrant and Denton counties (three council seats and two appraisal district board seats) drew the library's \"Dallas Skyline at Dusk\": the library has no voting photo, City Hall's one photo is a June view kept out of December, and the DFW scope's default came next. A government or an election takes the voting beat, City Hall, the courthouse or the Capitol, or no picture; never a city view, ours or another city's"
  }
 ]
