@@ -8248,3 +8248,46 @@ def test_render_756_a_studio_plug_for_a_show_and_fresh_hard_news_in_the_first_fr
     shooting = load_draft(run_dir / "02-fort-worth-police-fatally-shoot")
     assert fresh_hard_news(shooting, start) and not fresh_hard_news(shooting, start + timedelta(hours=3))
     assert not fresh_hard_news(load_draft(run_dir / "01-fort-worth-convention-center"), start)
+
+
+def test_render_758_men_charged_over_a_kill_list_are_a_crime_and_congress_is_never_searched():
+    """Dec 11, render 758: CBS News Texas's "4 North Texas men charged over alleged "kill list" targeting federal judges,
+    members of Congress" (four Tarrant County men charged with conspiracy) was filed as politics for "Congress", went past the
+    day's spent crime posts, and searched the web for "Congress": the picture was Tucson's Hotel Congress ("Hotel Congress
+    2026" on Commons). A charge "over", "after" or "following" something is a crime story and a happening (a picture of it or
+    none), and the bare word Congress is never searched."""
+    from ftworthtv.filters import charged, infer_category
+    from ftworthtv.images.library import topic_excluded
+    from ftworthtv.images.subject import happened, plan_subject, provider_queries
+    title = '4 North Texas men charged over alleged "kill list" targeting federal judges, members of Congress'
+    body = ("Four Tarrant County men are facing federal charges in connection with an alleged \"kill list\" targeting federal "
+            "judges, law enforcement officials and members of Congress, according to an arrest affidavit.")
+    story = Story(id="cd2c01f893a7fe08", source="CBS News Texas", source_kind="rss", title=title, summary=body,
+                  url="https://www.cbsnews.com/texas/news/kill-list/")
+    assert infer_category(story) == "crime"                # the crime cap holds it, as it held FOX 4's police-shooting videos
+    assert happened(title)                                 # a picture of the case itself, or none: never a file photo
+    plan = plan_subject(title, body, "politics")
+    assert plan.mode == "institution" and "Congress" not in plan.search_names and not plan.fallback_topics
+    assert provider_queries(plan, title, "politics", people_allowed=True) == []
+    assert topic_excluded("capitol", f"{title} {body}")    # and the Texas Capitol never stands in for Congress
+    # the same charge in other words (all from saved drafts but the last two)
+    for t in ("Driver charged after pedestrian killed in South Austin crash",
+              "North Texas teen faces federal charges after police find weapon with 'machine-gun conversion device'",
+              "Fort Worth narcotics officer facing drug charges, officials say", "Teen charged following school threat",
+              "Man faces new murder charges"):
+        assert charged(t) and happened(t), t
+        assert infer_category(Story(id=t, source="t", source_kind="rss", title=t, summary="", url="https://x/" + t)) == "crime", t
+    # a bill is not a charge
+    for t in ("Fort Worth residents charged over $500 in water fees", "Drivers face new charges for toll roads",
+              "Fort Worth faces higher water charges", "Customers overcharged for parking"):
+        assert not charged(t), t
+    # whoever else the headline names is searched as before; Congress itself never is
+    faa = plan_subject("FAA head to testify before Congress for first time since nationwide ground stop", "", "politics")
+    assert "FAA" in faa.search_names and "Congress" not in faa.search_names
+    for t in ("Americans need help affording homes. Can Congress deliver?", "U.S. Congress approves defense bill"):
+        p = plan_subject(t, "", "politics")
+        assert p.mode == "institution" and not p.search_names, (t, p)
+    # other things named Congress keep their own full names
+    assert "Library of Congress" in plan_subject("Library of Congress adds Texas song to National Recording Registry", "",
+                                                 "culture").search_names
+    assert "Austin Congress Avenue" in plan_subject("Austin's Congress Avenue to close for parade", "", "events").search_names

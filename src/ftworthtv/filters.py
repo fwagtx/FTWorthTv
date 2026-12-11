@@ -4300,6 +4300,23 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              # card after the day's crime posts were used up: someone shooting someone dead is crime, wherever it was
                              r"(?:shoots?|shot)(?:,|\s+and)\s+kill(?:s|ed)?|fatally (?:shoots?|shot|stabs?|stabbed)|"
                              r"shot (?:dead|to death))\b", re.I)
+# Dec 11, render 758: CBS News Texas's "4 North Texas men charged over alleged "kill list" targeting federal judges, members of
+# Congress" (four Tarrant County men facing federal conspiracy charges) was filed as politics for "Congress", went past the day's
+# spent crime posts, and drew Tucson's Hotel Congress from a web search for "Congress". Men charged "over", "after" or "following"
+# something, or facing federal or murder charges, are charged with a crime as surely as "charged with": a crime story, and a
+# happening that takes a picture of itself or none. A bill is not a charge: "charged over $500 in fees", "faces higher charges"
+_CHARGED_OVER_RE = re.compile(r"\bcharged (?:over|after|following)\b(?!\s*\$)|"
+                              r"\b(?:face|faces|faced|facing) (?:charges\b|(?:(?:new|additional|more|multiple|several|two|three|four|five) )?"
+                              r"(?:(?:federal|state|criminal|felony|misdemeanor|capital|murder|assault|drug|weapons?|terrorism|conspiracy|"
+                              r"fraud|theft|dwi|manslaughter|sex|abuse|kidnapping|robbery|burglary|arson) ){1,2}charges?\b)", re.I)
+
+
+def charged(title: str | None) -> bool:
+    """'4 North Texas men charged over alleged "kill list"', 'Driver charged after deadly crash', 'Officer faces assault charges':
+    someone charged with a crime, however the headline puts it (render 758)."""
+    return bool(_CHARGED_OVER_RE.search(title or ""))
+
+
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime
@@ -4545,8 +4562,9 @@ _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|an
 
 
 def infer_category(story: Story) -> str:
-    if _TITLE_CRIME_RE.search(story.title or "") and story.category_hint != "sports":
+    if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title)) and story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
+                                            # ("4 North Texas men charged over alleged 'kill list'" too, Congress or not: render 758)
     if state_legislation(story.title):
         return "politics"                   # Dec 7, render 639: "Could Texas ban new toll roads? New bill aims ..." was traffic
     if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):

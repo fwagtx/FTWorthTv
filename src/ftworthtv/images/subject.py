@@ -1177,9 +1177,11 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import fire_incident
+    from ..filters import charged, fire_incident
     if fire_incident(title):
         return True                       # Nov 27, render 301: a "Thanksgiving Day fire" drew the courthouse: a fire is a happening
+    if charged(title):
+        return True                       # Dec 11, render 758: men "charged over" a kill list drew Tucson's Hotel Congress
     low = f" {(title or '').lower()} "
     hits = [w for w in HAPPENED_WORDS if w in low]
     if not hits:
@@ -1529,6 +1531,11 @@ _OPPONENT_RE = re.compile(r"\b(?:ahead of|before|against|vs\.?|versus|facing|to 
                           r"([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})")
 
 
+# the U.S. Congress itself ("Congress", "the U.S. Congress"): the Library of Congress, Congress Avenue and Hotel Congress are
+# other things, each searched under its own full name (render 758)
+_CONGRESS_RE = re.compile(r"^(?:(?:the|u\.?\s?s\.?|united states)\s+)?congress$", re.I)
+
+
 def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan":
     """The subject plan, without a team's stadium for a story that is not a game (a blood drive, a toy drive, a job fair held
     there): Nov 23, the Cowboys and Carter BloodCare blood drive went out with an empty June 2020 AT&T Stadium."""
@@ -1545,6 +1552,16 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
             plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "beat"
+    congress = [e for e in plan.entities if _CONGRESS_RE.match(e.strip())]
+    if congress:
+        # Dec 11, render 758: CBS News Texas's "4 North Texas men charged over alleged "kill list" targeting federal judges,
+        # members of Congress" searched the web for "Congress" and drew Tucson's Hotel Congress; the word alone also finds
+        # Austin's Congress Avenue and India's National Congress party. Congress itself is never searched: whoever else the
+        # headline names (the FAA head, Jensen Huang, Pelosi) is, and a story about Congress alone is an institution with no
+        # picture of its own (the library's capitol is the Texas Capitol), so it takes a picture of its happening or none
+        plan.entities = [e for e in plan.entities if e not in congress]
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
     from .library import drop_stadiums_off_the_field, off_the_field_title, venue_or_team
     text = f"{title} {body}"
     plan.entity_topics = drop_stadiums_off_the_field(list(plan.entity_topics), text)

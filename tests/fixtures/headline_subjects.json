@@ -826,5 +826,16 @@
    "Dallas Christmas"
   ],
   "lesson": "Dec 11 (render 750): CBS News Texas's story on a Dallas permit ordinance for a home's Christmas display searched \"First Amendment\" and drew a museum plate printed with the amendment's text; \"Dallas Christmas\" (a city and a holiday) was its other search. A right or the Constitution is what a dispute is about, and a city with a holiday describes what follows: neither is searched"
+ },
+ {
+  "title": "4 North Texas men charged over alleged \"kill list\" targeting federal judges, members of Congress",
+  "body": "Four Tarrant County men are facing federal charges in connection with an alleged \"kill list\" targeting federal judges, law enforcement officials and members of Congress, according to an arrest affidavit.",
+  "category": "politics",
+  "mode": "institution",
+  "not_search": [
+   "Congress"
+  ],
+  "happened": true,
+  "lesson": "Dec 11 (render 758): CBS News Texas's story on four Tarrant County men charged with conspiracy over a \"kill list\" was filed as politics for \"Congress\" and searched the web for \"Congress\", which drew Tucson's Hotel Congress (\"Hotel Congress 2026\"): men charged over, after or following something are a crime and a happening, which takes a picture of it or none, and the bare word Congress is never searched (it also finds Austin's Congress Avenue and India's National Congress party)"
  }
 ]
