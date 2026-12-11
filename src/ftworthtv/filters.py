@@ -918,7 +918,16 @@ def same_subjects(text: str, posted_title: str) -> bool:
 _GENERIC_PHRASE_WORDS = {"fort", "worth", "north", "texas", "county", "tarrant", "dallas", "city", "police", "department", "chief",
                          "council", "school", "news", "live", "video", "full", "interview", "update", "today", "tonight",
                          "weekend", "week", "says", "said", "after", "before", "with", "from", "this", "that", "their", "about",
-                         "over", "into", "what", "when", "where", "will", "would", "could", "people", "officials", "residents"}
+                         "over", "into", "what", "when", "where", "will", "would", "could", "people", "officials", "residents",
+                         # Dec 10, render 738: WFAA's "Fort Worth nonprofit provides free veterinary care to pets of unhoused
+                         # people" was dropped as a video of the morning's "The gift of giving: Nonprofit provides Christmas
+                         # cheer for children of incarcerated parents": a generic actor and a generic verb are no topic
+                         "nonprofit", "nonprofits", "organization", "organizations", "group", "groups", "local", "area",
+                         "community", "provides", "provide", "providing", "provided", "offers", "offer", "offering", "offered",
+                         "gives", "give", "giving", "helps", "helping", "helped", "brings", "bring", "bringing", "hosts",
+                         "hosting", "hosted", "holds", "hold", "holding", "gets", "getting", "makes", "making", "takes", "taking",
+                         "shares", "sharing", "talks", "announces", "announced", "launches", "launched", "receives", "received",
+                         "plans", "planned"}
 
 
 def _topic_phrases(text: str) -> set[str]:

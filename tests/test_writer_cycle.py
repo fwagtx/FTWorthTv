@@ -7680,3 +7680,41 @@ def test_render_736_another_citys_arts_institution_is_not_a_sports_card(settings
     report = run(settings, now=now, stories=stories, publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "nbc-academy" and r == "another city's arts or culture feature" for s, r in report.dropped), report.dropped
+
+
+def test_render_738_a_generic_actor_and_verb_are_not_a_shared_topic(settings):
+    """Dec 10, render 738: WFAA's YouTube "Fort Worth nonprofit provides free veterinary care to pets of unhoused people" was
+    dropped as "a video of a story already posted" for the morning's Fort Worth Report post "The gift of giving: Nonprofit
+    provides Christmas cheer for children of incarcerated parents": the two shared only "nonprofit provides", a generic actor
+    and a generic verb, and are two different stories."""
+    from ftworthtv.filters import filter_stories, same_topic_phrase
+    from ftworthtv.state import State
+    posted = "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents"
+    vets = "Fort Worth nonprofit provides free veterinary care to pets of unhoused people"
+    repeat = "Fort Worth nonprofit brings Christmas cheer to children of incarcerated parents"
+    assert not same_topic_phrase(vets, posted)
+    assert not same_topic_phrase("Arlington group hosts holiday toy drive", "Fort Worth group hosts job fair for veterans")
+    # a video of the same story still shares its topic phrase, and the repeats of Dec 1-10 still match
+    assert same_topic_phrase(repeat, posted)
+    assert same_topic_phrase("Panther Island groundbreaking ceremony", "Fort Worth's Panther Island hosting groundbreaking today")
+    assert same_topic_phrase("Fort Worth Mayor Mattie Parker gives State of the City address | NBCDFW",
+                             "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech")
+    assert same_topic_phrase("Full interview: Fort Worth Police Chief Eddie Garcia discusses changes to FWPD's pursuit policy",
+                             "Fort Worth police tighten pursuit policy to reduce risk without compromising crimefighting ability")
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 10, 18, 43, tzinfo=tz)                               # Thursday, 6:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"c6088b6658d80470": {"at": "2026-12-10T11:02:00-06:00", "title": posted, "category": "community",
+                                                  "scope": "local", "kind": "rss", "source": "Fort Worth Report"}}}
+    state.save()
+
+    def video(sid, title):
+        return Story(id=sid, source="WFAA", source_kind="video", title=title, summary="", url=f"https://www.youtube.com/watch?v={sid}",
+                     published=now - timedelta(hours=1), image_policy="none", weight=0.7,
+                     extra={"video_id": sid, "channel": "WFAA", "handle": "@WFAA8", "feed_title": "WFAA"})
+    kept, dropped = filter_stories([video("vets", vets), video("repeat", repeat)], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not reasons.get("vets", "").startswith("a video of a story already posted"), reasons
+    assert reasons.get("repeat", "").startswith("a video of a story already posted"), reasons
