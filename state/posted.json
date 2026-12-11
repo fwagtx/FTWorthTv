@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 15
+    "2026-12-11": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -248,7 +248,7 @@
       "business": 1,
       "community": 2,
       "crime": 4,
-      "culture": 1,
+      "culture": 2,
       "other": 2,
       "sports": 4,
       "weather": 1
@@ -373,7 +373,8 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 15
+      "rss": 15,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -492,7 +493,7 @@
     },
     "2026-12-11": {
       "dfw": 4,
-      "local": 8,
+      "local": 9,
       "texas": 3
     }
   },
@@ -506,16 +507,6 @@
       "at": "2026-12-11T18:23:51.443797+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas top headlines: Police shooting in Fort Worth, weather, hemp"
-    },
-    "0c1e763284202a16": {
-      "at": "2026-12-09T23:14:23.612044+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Chisholm Trail overpass would ease access to Tarleton State campus in southwest Fort Worth"
-    },
-    "0dd0639289606c87": {
-      "at": "2026-12-09T22:54:36.776890+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police search for suspect after crash near school"
     },
     "12d7d8075163ae16": {
       "at": "2026-12-11T17:55:05.833432+00:00",
@@ -561,11 +552,6 @@
       "at": "2026-12-11T01:47:34.509061+00:00",
       "reason": "daily cap for politics reached",
       "title": "Fort Worth council approves incentives to land headquarters for growing energy firm"
-    },
-    "39385e294734bd2a": {
-      "at": "2026-12-09T23:14:23.612077+00:00",
-      "reason": "daily cap for community reached",
-      "title": "With weeks left in office, Comptroller Don Huffines hires former Abbott adviser Nate Schatzline"
     },
     "39fe8e4aa20af35e": {
       "at": "2026-12-10T16:24:54.048045+00:00",
@@ -667,11 +653,6 @@
       "reason": "daily cap for community reached",
       "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
     },
-    "a2105c7c1197a2b7": {
-      "at": "2026-12-09T23:14:23.612069+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "‘A structural budget deficit’: Tarrant County Judge-elect Simmons raises concerns over revenue"
-    },
     "a3cd6d219c3439b7": {
       "at": "2026-12-10T20:46:42.891490+00:00",
       "reason": "daily cap for crime reached",
@@ -716,6 +697,11 @@
       "at": "2026-12-11T00:13:04.239821+00:00",
       "reason": "daily cap for politics reached",
       "title": "Mattie Parker talks Fort Worth milestones, consensus building at annual mayoral address"
+    },
+    "dd359d2c1164039a": {
+      "at": "2026-12-11T23:19:47.248078+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Chisholm Trail High School student arrested, weapon found after initial search comes up empty, police say"
     },
     "e8c984fa52bd9d41": {
       "at": "2026-12-09T23:56:42.624494+00:00",
@@ -784,7 +770,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T15:50:00-06:00",
+  "last_post_at": "2026-12-11T17:51:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5194,6 +5180,19 @@
       "title": "Police, SWAT units responding after 1 shot by barricaded suspect in Arlington home",
       "url": "https://www.fox4news.com/news/police-swat-units-responding-after-1-shot-by-barricaded-suspect-in-arlington-home"
     },
+    "e17ff20e9cd2da90": {
+      "at": "2026-12-11T17:51:00-06:00",
+      "category": "culture",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "464643828",
+      "post_url": "https://www.youtube.com/watch?v=pAUq4onh-Tg",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Historic Fort Worth Public Market reopens after 30 years",
+      "url": "https://www.youtube.com/watch?v=pAUq4onh-Tg"
+    },
     "e196b7b27ff4da7c": {
       "at": "2026-12-10T10:37:00-06:00",
       "category": "politics",
@@ -6488,6 +6487,11 @@
       "at": "2026-11-27T19:15:53.406090+00:00",
       "reason": "the wire's automated betting preview (LINE / BOTTOM LINE) under NBC 5's headline, with FC Dallas's Toyota Stadium in Frisco for a game in Po",
       "title": "Portland Timbers host FC Dallas in Western Conference semifinals"
+    },
+    "394dcba5aa96cd00": {
+      "at": "2026-12-11T23:19:47.247090+00:00",
+      "reason": "a history feature, not news: MLB.com's Rangers piece on Jim Bibby's July 30, 1973 no-hitter (owner Bob Short's $5,000 raise), told from 1973",
+      "title": "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot"
     },
     "39eb16f305f86458": {
       "at": "2026-11-20T21:18:54.918609+00:00",
@@ -8095,17 +8099,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 409,
+  "total_posts": 410,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "What's next for local immigration enforcement in Texas in 2027?"
-    },
-    "137873194a2b7eb1": {
-      "at": "2026-12-10T23:19:40.452927+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
     },
     "14443bbccbecb446": {
       "at": "2026-12-11T20:13:32.409390+00:00",
@@ -8142,6 +8141,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
+    "6fcdb2279731cf04": {
+      "at": "2026-12-11T23:19:47.248894+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
+    },
     "7be46aa96041e503": {
       "at": "2026-12-10T23:47:09.839030+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8172,11 +8176,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth punches in as No. 3 most overworked major U.S. metro"
     },
-    "bcf70fe5f0b30f95": {
-      "at": "2026-12-10T23:19:40.452937+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Frisco gymnast Skye Blakely turns comeback into inspiration for young athletes"
-    },
     "c3c2e3227b93df37": {
       "at": "2026-12-11T20:13:32.409387+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -8196,11 +8195,6 @@
       "at": "2026-12-11T22:17:46.892823+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "e5dcaaf426fa705c": {
-      "at": "2026-12-10T23:19:40.452941+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Iconic Los Angeles restaurant The Ivy to open first Texas location in Dallas"
     }
   },
   "used_photos": [
