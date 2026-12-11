@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=RvKVdIemZoo",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "The Future of Fort Worth is Bright! | 2026 State of the City Address",
+    "caption": "WATCH: The Future of Fort Worth is Bright! | 2026 State of the City Address\n\nVideo: City of Fort Worth on YouTube",
+    "first_comment": "Source: City of Fort Worth on YouTube https://www.youtube.com/watch?v=RvKVdIemZoo\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "48a8f27c8a27047a",
+    "source": "City of Fort Worth",
+    "source_kind": "video",
+    "title": "The Future of Fort Worth is Bright! | 2026 State of the City Address",
+    "summary": "",
+    "url": "https://www.youtube.com/watch?v=RvKVdIemZoo",
+    "published": "2026-12-11T19:29:59+00:00",
+    "category_hint": "community",
+    "image_url": "https://i3.ytimg.com/vi/RvKVdIemZoo/hqdefault.jpg",
+    "image_credit": "Video: City of Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.9,
+    "extra": {
+      "video_id": "RvKVdIemZoo",
+      "channel": "City of Fort Worth",
+      "handle": "@CityofFortWorth",
+      "views": 1,
+      "feed_title": "City of Fort Worth",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.9382
+  }
+}
