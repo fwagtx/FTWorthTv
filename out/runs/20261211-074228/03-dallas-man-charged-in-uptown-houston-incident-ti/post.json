@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T14:32:28.753371+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-074228/03-dallas-man-charged-in-uptown-houston-incident-ti/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-074228/03-dallas-man-charged-in-uptown-houston-incident-ti/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas man charged in Uptown Houston incident tied to police-involved shooting",
+    "caption": "A Dallas man is facing charges following a shooting incident in Uptown Houston on Thursday morning. A Dallas man is now charged following an incident in Houston that included him being shot by police.\n\nAccording to court records, Adrian Dove, 22, is charged with aggravated assault against a public servant and evading arrest/detention with a vehicle. Houston police said it all began when authorities received a call for service in the 5400 block of Richmond Avenue, near the intersection of Yorktown Street.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/houston-richmond-avenue\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "36c0f809324ca25f",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas man charged in Uptown Houston incident tied to police-involved shooting",
+    "summary": "A Dallas man is now charged following an incident in Houston that included him being shot by police. HOUSTON - A Dallas man is facing charges following a shooting incident in Uptown Houston on Thursday morning. According to court records, Adrian Dove, 22, is charged with aggravated assault against a public servant and evading arrest/detention with a vehicle. Houston police said it all began when authorities received a call for service in the 5400 block of Richmond Avenue, near the intersection of Yorktown Street. Officials said when they arrived on the scene, they found a vehicle matching the suspect's vehicle and the suspect inside the vehicle. When officers approached the vehicle, authorities said they gave verbal commands, but Dove refused to comply, and one officer fired his duty weapon. At that point, Dove fled the location in his vehicle, authorities said. Police said officers…",
+    "url": "https://www.fox4news.com/news/houston-richmond-avenue",
+    "published": "2026-12-11T02:54:17+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox26houston.com/www.fox26houston.com/content/uploads/2026/12/screenshot-2026-12-09-062828.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.244
+  }
+}
