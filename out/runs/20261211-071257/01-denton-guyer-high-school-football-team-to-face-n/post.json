@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-071257/01-denton-guyer-high-school-football-team-to-face-n/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-071257/01-denton-guyer-high-school-football-team-to-face-n/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Denton Guyer high school football team to face North Crowley in semifinal of UIL playoffs",
+    "caption": "Denton Guyer navigated through a rough playoff path to reach this semifinal moment. For the first time since 2022, the Denton Guyer Wildcats are back in the semifinals of the UIL football playoffs.\n\nIt's an exciting time for the program and the community.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/denton-guyer-wildcats-high-school-football-team-north-crowley-panthers-semifinal-uil-playoffs/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Crowley, TX"
+  },
+  "story": {
+    "id": "7186e1833598748e",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Denton Guyer high school football team to face North Crowley in semifinal of UIL playoffs",
+    "summary": "Denton Guyer navigated through a rough playoff path to reach this semifinal moment. For the first time since 2022, the Denton Guyer Wildcats are back in the semifinals of the UIL football playoffs. It's an exciting time for the program and the community. \"Whether it's 7 a.m. in the weight room or 3 o'clock in the afternoon, you have to come in with energy,\" Guyer defensive lineman Khyren Haywood said. \"If you don't, we will restart until we do. That's just our standard whether you're sad or happy. Out of my four years, I would truly say this is a team where it's truly a brotherhood. No matter if offensively or defensively, we love each other.\" \"We've been talking about these moments since spring ball,\" Guyer quarterback Carter Morgan said. \"Even offseason... all the toning in and all going together... coming together as a team.\" Denton Guyer navigated through a rough playoff path to…",
+    "url": "https://www.cbsnews.com/texas/news/denton-guyer-wildcats-high-school-football-team-north-crowley-panthers-semifinal-uil-playoffs/",
+    "published": "2026-12-11T12:58:20+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/11/8147320a-41ec-44d9-9f1f-40b8645fdbae/thumbnail/1024x576/6bc5dc8d41449c8b8a7cf114571f6ce9/7810e3c797cada0c67b29d39925011c7.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Sports",
+        "High School"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0272
+  }
+}
