@@ -170,6 +170,25 @@ def show_promo(title: str, desc: str = "") -> bool:
     return bool(_SHOW_AHEAD_RE.search(title or "") and _HOW_TO_SEE_RE.search(f"{title or ''} {desc or ''}"))
 
 
+# Dec 11, render 751: WFAA's "Grapevine celebrates the holiday season with ice skating this weekend" ("..., and all December
+# long.") was drafted as a link post, a day after its "Olympic skaters will put on a show in Grapevine this weekend" was skipped:
+# a town celebrating the season with something to do this weekend or all month long is a things-to-do feature that sells the
+# outing, not news, and a video goes out only when it is clearly news. A celebration that happened (a parade, a tree lighting)
+# names no such window and still gets in
+_SEASON_CELEBRATES_RE = re.compile(r"\b(?:celebrat(?:es?|ing)|rings? in|ringing in|kicks? off|kicking off|welcom(?:es?|ing)|"
+                                   r"gets? into|getting into)\s+(?:the\s+)?(?:holiday|christmas|festive|winter|yuletide)\s+"
+                                   r"(?:season|spirit)\b|\bcelebrat(?:es?|ing) the holidays\b", re.I)
+_ON_OFFER_RE = re.compile(r"\bthis (?:weekend|holiday season|season)\b|\ball (?:december|month|season|winter) long\b|"
+                          r"\bthrough(?:out)? (?:december|the (?:holiday )?season|the holidays|new year(?:'|’)?s(?: day| eve)?|"
+                          r"january)\b|\bruns? through\b|\b(?:now|still) open\b", re.I)
+
+
+def seasonal_outing(title: str, desc: str = "") -> bool:
+    """'Grapevine celebrates the holiday season with ice skating this weekend' (+ 'and all December long'): a town's holiday
+    fun on offer now is a things-to-do feature, not news (Dec 11, render 751)."""
+    return bool(_SEASON_CELEBRATES_RE.search(title or "") and _ON_OFFER_RE.search(f"{title or ''} {desc or ''}"))
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -193,6 +212,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a series' numbered episode is a program, not news (render 747)
     if show_promo(title, desc):
         return False                    # a show still to come and how to see it is a preview that sells it (render 750)
+    if seasonal_outing(title, desc):
+        return False                    # the season's fun on offer this weekend is a things-to-do feature (render 751)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):

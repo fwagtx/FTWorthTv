@@ -8033,3 +8033,27 @@ def test_render_750_a_citys_ordinance_a_dallas_mans_houston_shooting_and_a_show_
     assert not show_promo("Olympic skaters dazzle crowd in Grapevine", "The skaters performed Saturday night.")
     assert not show_promo("Fort Worth Mayor Mattie Parker will deliver her last state of the city speech",
                           "Fort Worth Mayor Mattie Parker will deliver her last state of the city speech today, before leaving office.")
+
+
+def test_render_751_a_towns_holiday_fun_this_weekend_is_not_a_video_post():
+    """Dec 11, render 751: WFAA's YouTube "Grapevine celebrates the holiday season with ice skating this weekend" ("..., and all
+    December long.") was drafted as a link post, a day after its "Olympic skaters will put on a show in Grapevine this weekend"
+    was skipped: a town's holiday fun on offer this weekend or all month long is a things-to-do feature that sells the outing,
+    and a video goes out only when it is clearly news. A celebration that happened names no such window and still gets in."""
+    from ftworthtv.sources.youtube import seasonal_outing, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True}
+    title = "Grapevine celebrates the holiday season with ice skating this weekend"
+    desc = "Grapevine celebrates the holiday season with ice skating this weekend, and all December long."
+    assert seasonal_outing(title, desc) and not wanted_title(wfaa, title, {}, desc)
+    assert not wanted_title(wfaa, title, {}, "")                            # the window is in the title itself
+    assert seasonal_outing("Arlington rings in the holiday season with Christkindl Market",
+                           "The German-style market runs through Dec. 24 at Texas Live!")
+    assert seasonal_outing("Fort Worth Stockyards kicks off the Christmas season", "Events are planned all December long.")
+    # celebrations that happened (titles the page has seen) name no window and still get in; so do the weather and crime
+    for t, d in (("Klyde Warren park tree lighting kicks off holiday season in DFW", ""),
+                 ("Fort Worth Stockyards kicks off Christmas season with cattle drive, Santa Claus", ""),
+                 ("Fort Worth Parade of Lights returns for 44th year to kick off holiday season", ""),
+                 ("Storms this weekend could dampen holiday plans in Fort Worth", "Rain arrives Saturday."),
+                 ("Grapevine police arrest man after holiday season break-ins", "Police made the arrests this weekend.")):
+        assert not seasonal_outing(t, d), t
+    assert wanted_title(wfaa, "Fort Worth Stockyards kicks off Christmas season with cattle drive, Santa Claus", {}, "")
