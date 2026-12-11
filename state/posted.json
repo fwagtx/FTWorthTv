@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 8
+    "2026-12-11": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -247,9 +247,9 @@
     "2026-12-11": {
       "business": 1,
       "community": 1,
-      "crime": 1,
+      "crime": 2,
       "other": 1,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -372,7 +372,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 8
+      "rss": 10
     }
   },
   "daily_by_scope": {
@@ -490,8 +490,8 @@
       "texas": 2
     },
     "2026-12-11": {
-      "dfw": 3,
-      "local": 3,
+      "dfw": 4,
+      "local": 4,
       "texas": 2
     }
   },
@@ -838,7 +838,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T10:39:00-06:00",
+  "last_post_at": "2026-12-11T11:29:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1126,6 +1126,19 @@
       "source": "CBS News Texas",
       "title": "Fort Worth ISD reports projected academic gains across grade levels amid state takeover",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-isd-academic-growth-12-9-2026/"
+    },
+    "14e2ea2675c0d62e": {
+      "at": "2026-12-11T11:29:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464066274",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7619385012624641105",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (women's basketball)",
+      "title": "Somfai Scores Career-High 23 Points as No. 12 TCU Defeats UTSA",
+      "url": "https://gofrogs.com/news/2026/12/10/womens-basketball-somfai-scores-career-high-23-points-as-no-12-tcu-defeats-utsa"
     },
     "152bead8e85213b0": {
       "at": "2026-12-08T13:21:00-06:00",
@@ -4549,6 +4562,19 @@
       "source": "NBC 5 DFW",
       "title": "Applications for Texas' school voucher program open Dec. 8 for 2027 school year",
       "url": "https://www.nbcdfw.com/news/local/applications-for-texas-school-voucher-program-open-dec-8-for-2027-school-year/4114175/"
+    },
+    "c37ac081b1fed2d1": {
+      "at": "2026-12-11T11:04:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464066202",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1575262964407683534",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas rapper among those arrested in federal initiative targeting drug, firearm offenses",
+      "url": "https://www.fox4news.com/news/dallas-rapper-arrested-among-those-arrested-federal-initiative-targeting-drug-firearm-offenses"
     },
     "c4880c60c03da0b2": {
       "at": "2026-12-04T20:27:00-06:00",
@@ -8003,7 +8029,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 402,
+  "total_posts": 404,
   "tried": {
     "0c84ad4e822b1b0e": {
       "at": "2026-12-10T15:20:31.830174+00:00",
@@ -8015,13 +8041,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "The Rustic opening second North Texas location at Grandscape in The Colony"
     },
+    "14443bbccbecb446": {
+      "at": "2026-12-11T15:14:38.717874+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
+    },
     "3ad280ea3b621621": {
       "at": "2026-12-10T15:20:31.830155+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Ex-North Texas teacher who changed name to hide abuse history hit with new federal charges: DOJ"
     },
     "3d2897bdfe0f60c2": {
-      "at": "2026-12-11T00:13:04.240803+00:00",
+      "at": "2026-12-11T15:14:38.717867+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Munck Wilson Mandala Expands Fort Worth Presence, Adding Six Attorneys from Moses, Palmer & Howell"
     },
@@ -8055,6 +8086,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Tyler becomes first Northeast Texas city named Mother-Friendly Worksite"
     },
+    "8e47095b424023fc": {
+      "at": "2026-12-11T15:14:38.717871+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Monica Tellez-Fowler joins DART as Deputy CEO, bringing local expertise to North Texas transit"
+    },
     "9fc9629263c45643": {
       "at": "2026-12-10T23:47:09.839037+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8070,6 +8106,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
+    "bb0ba97743397d51": {
+      "at": "2026-12-11T15:14:38.717872+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Data centers look to boost Texas energy consumption by 28% in 2027 and triple it by 2032"
+    },
     "bcaac40ddb67c526": {
       "at": "2026-12-11T01:13:21.073458+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8079,6 +8120,11 @@
       "at": "2026-12-10T23:19:40.452937+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Frisco gymnast Skye Blakely turns comeback into inspiration for young athletes"
+    },
+    "c3c2e3227b93df37": {
+      "at": "2026-12-11T15:14:38.717857+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
     },
     "ce76045f788026e8": {
       "at": "2026-12-10T15:46:53.732745+00:00",
