@@ -61,7 +61,11 @@ _REGIONAL_PERSON_RE = re.compile(
     # Nov 27, render 294: WFAA's "Macy's parade delay leaves North Texas performers scrambling to stay" (dance teams stuck
     # in New York, no town named) was drafted as a link post
     r"performers?|dance teams?|teams?|fans?|travel(?:l)?ers?|shoppers?|workers?|employees?|drivers?|riders?|customers?|"
-    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?)\b", re.I)
+    r"commuters?|homeowners?|renters?|voters?|taxpayers?|parents?|workers?|"
+    # Dec 11, render 752: FOX 4's "North Texas sex trafficker sentenced for 2018 woman's death" ("A convicted sex offender from
+    # Collin County ...") was drafted as a link post: a North Texas offender, suspect or victim is from anywhere in the region
+    r"traffickers?|offenders?|suspects?|killers?|murderers?|gunm[ae]n|shooters?|robbers?|burglars?|thie(?:f|ves)|inmates?|"
+    r"convicts?|fugitives?|predators?|abusers?|scammers?|fraudsters?|attackers?|victims?|defendants?|felons?)\b", re.I)
 
 # Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
 # what comes after the midterms; no town in its title or description) was drafted as a link post. The region's leaders and

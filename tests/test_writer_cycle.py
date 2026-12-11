@@ -8057,3 +8057,43 @@ def test_render_751_a_towns_holiday_fun_this_weekend_is_not_a_video_post():
                  ("Grapevine police arrest man after holiday season break-ins", "Police made the arrests this weekend.")):
         assert not seasonal_outing(t, d), t
     assert wanted_title(wfaa, "Fort Worth Stockyards kicks off Christmas season with cattle drive, Santa Claus", {}, "")
+
+
+def test_render_752_a_races_countdown_and_a_north_texas_offender_from_collin_county(settings):
+    """Dec 11, render 752: WFAA's "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give'
+    initiative" was drafted as a sports text card with the race's title sponsor heading our card, and FOX 4's YouTube "North
+    Texas sex trafficker sentenced for 2018 woman's death" ("A convicted sex offender from Collin County ...") as a link post."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import event_countdown, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 11, 14, 45, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    # a countdown to an event is the milestone its organizers stage to sell it; the event's news and a deadline's clock stay
+    gp = "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give' initiative"
+    assert event_countdown(gp)
+    assert event_countdown("Countdown to Super Bowl LXI: Top-10 lists, projections, rankings, more coverage")
+    assert event_countdown("Fort Worth Stock Show: 30 days to go until the rodeo returns")
+    for t in ("Countdown to 11:59 p.m. ET: Everything you need to know about MLB's looming lockout",
+              "Palou wins the Grand Prix of Arlington before 60,000 fans",
+              "Fort Worth water rates will rise in 30 days, council decides",
+              "Arlington police: 2 dead after shooting near entertainment district"):
+        assert not event_countdown(t), t
+    s = Story(id="wfaa-gp-100-days", source="WFAA Sports", source_kind="rss", title=gp,
+              summary="Ahead of the March 2027 street race, fans can help prep Mission Arlington’s Christmas Store for more than "
+                      "30,000 children.",
+              published=datetime(2026, 12, 11, 14, 28, 48, tzinfo=timezone.utc),
+              url="https://www.wfaa.com/article/news/local/java-house-grand-prix-arlington-100-day-countdown-mission-arlington/"
+                  "287-4b0a7606-c04c-4a20-a708-a6f8b1105365")
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r.startswith("an event's countdown") for x, r in dropped), dropped
+    # a North Texas offender, suspect or victim is from anywhere in the region: the description has to put them on our side
+    fox = "North Texas sex trafficker sentenced for 2018 woman's death"
+    desc = ("A convicted sex offender from Collin County will likely spend the rest of his life in jail for the 2018 death of an "
+            "18-year-old girl. FOX 4's Peyton Yager has more.")
+    assert not names_our_place(fox.lower(), desc)
+    assert not wanted_title({"name": "FOX 4 Dallas-Fort Worth", "title_must_name_place": True}, fox, {}, desc)
+    assert names_our_place(fox.lower(), "A convicted sex offender from Fort Worth will spend the rest of his life in prison.")
+    assert names_our_place("north texas suspect arrested in arlington shooting")      # the title names our side itself
+    assert not names_our_place("north texas woman will return to the macy's thanksgiving day parade")

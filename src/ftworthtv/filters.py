@@ -1303,6 +1303,19 @@ def meal_offer(title: str) -> bool:
     return bool(_MEAL_OFFER_RE.search(t)) and not _MEAL_CHARITY_RE.search(t)
 
 
+# Dec 11, render 752: WFAA's "100 days until 2027 Java House Grand Prix of Arlington: Officials debut 'Driven to Give' initiative"
+# ("Ahead of the March 2027 street race, fans can help prep Mission Arlington's Christmas Store ...") was drafted as a sports text
+# card with the race's title sponsor heading our card: a countdown to an event is the milestone its organizers stage to sell it,
+# not news. The event's news, once it happens, still gets in. A countdown to a clock time is a deadline and is left alone.
+_COUNTDOWN_RE = re.compile(r"(?:^|:\s*)\d+\s+(?:more\s+)?days?\s+(?:until|till|’til|'til|to go(?: until)?|out from|away from)\b|"
+                           r"\bcountdown (?:to (?!\d)|begins\b|is on\b)|\b\d+[- ]days?[- ](?:out|countdown)\b", re.I)
+
+
+def event_countdown(title: str) -> bool:
+    """'100 days until 2027 Java House Grand Prix of Arlington: ...': an event's countdown milestone is its marketing (render 752)."""
+    return bool(_COUNTDOWN_RE.search(title or ""))
+
+
 def press_release(title: str, summary: str = "") -> bool:
     """'The Tarrant County Young Lawyers Association (TCYLA) is pleased to announce that it has been awarded a grant ...':
     an organization's own announcement, reprinted by a business paper, speaks in its voice ('our community') and reads
@@ -4664,6 +4677,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if meal_offer(story.title):
             dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
+            continue
+        if event_countdown(story.title):
+            dropped.append((story, "an event's countdown milestone: its marketing, not news"))   # render 752
             continue
         if story.source_kind == "rss" and partner_newsroom_city_story(story.title, story.summary or ""):
             dropped.append((story, "a Texas Tribune partner newsroom's local story for another city"))
