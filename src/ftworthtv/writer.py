@@ -1657,6 +1657,13 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     #  their faces." / "Supporters say agents should be identifiable. ICE says masks protect agents from being targeted."
     first = _tidy(story.title, story.summary or "")
     sents = _sentences(story.summary, title=story.title) if story.summary else []
+    if sents and category == "weather":   # Dec 10, render 741: an evening post of a forecast whose day is spent
+        local = now.astimezone(settings.tz) if now.tzinfo else now
+        if len(drop_spent_day(sents, local)) < len(sents):
+            # out of the text before the sentences are picked: Friday's "temperatures climb into the upper 60s to 70" is no
+            # repeat of a Thursday "temperatures climb into the mid-60s" that is no longer there
+            rest = " ".join(drop_spent_day(_split_sentences(collapse_ws(story.summary or "")), local))
+            sents = _sentences(rest, title=story.title) if rest.strip() else []
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:
@@ -2421,7 +2428,49 @@ def passed_daypart(caption: str, at_local: datetime) -> str:
     return ""
 
 
-_WEATHER_PRODUCT_RE = re.compile(r"\b(?:watch|warning|advisory|alert|weather day)\b", re.I)
+# Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front ..." opened "On Thursday,
+# North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the mid-60s." and was
+# rendered at 8:13 pm that Thursday for 8:26: from 5 pm on, the day a forecast opens on is spent. Its sentences about today's
+# daytime go, with the ones that carry on that day ("By the afternoon, ..."), and tonight's ("lows ... Thursday night") and the
+# days ahead take their place
+_DAY_LEAD_RE = re.compile(r"^(?:on\s+|for\s+)?(today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b"
+                          r"(?!\s+(?:night|evening|overnight))", re.I)
+_DAYTIME_ON_RE = re.compile(r"^(?:(?:by|in|during|through|into|later in)\s+(?:the\s+)?(?:morning|afternoon|midday|day|lunchtime)\b|"
+                            r"(?:by\s+)?this\s+(?:morning|afternoon)\b|(?:afternoon\s+|daytime\s+)?highs\b)", re.I)
+_OTHER_TIME_RE = re.compile(r"\b(?:tonight|overnight|night|evening|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|"
+                            r"sunday|weekend)\b", re.I)
+_REPORTED_DAY_RE = re.compile(r"\b(?:was|were|had|reached|hit|topped|peaked|recorded|set)\b", re.I)
+
+
+def drop_spent_day(sentences: list[str], at_local: datetime) -> list[str]:
+    """A forecast's sentences without the ones about today's daytime when the post goes out at 5 pm or later: "On Thursday,
+    North Texans can expect it to be sunny" and the "By the afternoon, temperatures climb ..." that carries on that day.
+    "Thursday night", "tonight" and a report of how the day went ("Thursday's high reached 66") stay."""
+    if at_local.hour < 17:
+        return list(sentences)
+    today = at_local.strftime("%A").lower()
+    out, spent = [], False
+    for s in sentences:
+        text = s.strip()
+        lead = _DAY_LEAD_RE.match(text)
+        if lead and lead.group(1).lower() in ("today", today) and not _REPORTED_DAY_RE.search(text):
+            spent = True
+            continue
+        if spent and _DAYTIME_ON_RE.match(text) and not _OTHER_TIME_RE.search(text):
+            continue
+        spent = False
+        out.append(s)
+    return out
+
+
+def spent_day_sentence(caption: str, at_local: datetime) -> str:
+    """The first sentence of a forecast caption that is about today's daytime when it goes out at `at_local`, or ""."""
+    sents = _split_sentences(collapse_ws(caption or ""))
+    kept = drop_spent_day(sents, at_local)
+    return next((s for s in sents if s not in kept), "")
+
+
+_WEATHER_PRODUCT_RE =re.compile(r"\b(?:watch|warning|advisory|alert|weather day)\b", re.I)
 
 
 def passed_window(caption: str, now_local: datetime, published_local: datetime | None = None) -> str:

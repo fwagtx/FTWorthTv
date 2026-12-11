@@ -148,6 +148,12 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
         stale = passed_daypart(draft.copy.caption or "", when)
         if stale:
             problems.append(f"it looks ahead to a time of day that is over by {when:%H:%M}: {stale[:90]}")
+        if (draft.copy.category or "") == "weather":
+            # Dec 10, render 741: "On Thursday, North Texans can expect it to be sunny ..." going out that Thursday evening
+            from .writer import spent_day_sentence
+            spent = spent_day_sentence(draft.copy.caption or "", when)
+            if spent:
+                problems.append(f"it forecasts a day that is spent by {when:%H:%M}: {spent[:90]}")
         window = passed_window(draft.copy.caption or "", when,
                                draft.story.published.astimezone(when.tzinfo) if draft.story.published else None)
         if window:

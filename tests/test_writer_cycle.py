@@ -7760,3 +7760,63 @@ def test_render_740_animals_in_the_cold_are_not_a_weather_story(settings):
     assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
     assert ("cbs-puppies", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
         (report.skipped, report.dropped)
+
+
+def test_render_741_a_forecast_whose_day_is_spent_leaves_the_evening_caption(settings):
+    """Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after
+    BMW Dallas Marathon" was rendered at 8:13 pm that Thursday with a caption that opened "On Thursday, North Texans can expect it
+    to be sunny, breezy and nice. By the afternoon, temperatures climb into the mid-60s." and queued for 8:26. From 5 pm on, the
+    forecast's day is spent: its sentences about today's daytime go, and tonight's and the next day's take their place."""
+    import inspect
+    from zoneinfo import ZoneInfo
+    from ftworthtv import session
+    from ftworthtv.filters import infer_category
+    from ftworthtv.writer import dallas_caption, drop_spent_day, spent_day_sentence, write_copy
+    title = ("Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after BMW Dallas Marathon")
+    summary = ("On Thursday, North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the "
+               "mid-60s. Skies stay clear, with lows in the upper 30s and lower 40s Thursday night. Northwest winds ease before "
+               "turning southerly, with some gusts of 20 to 25 mph overnight. Patchy fog may briefly form in a few low-lying river "
+               "valleys and should clear quickly after sunrise. Sunshine and a gusty south wind help temperatures climb into the "
+               "upper 60s to 70 on Friday. Gusts of 20 to 25 mph combined with low humidity will make it easier for grass fires to "
+               "spread. Clouds increase Friday evening, and a few isolated showers are possible into the overnight hours. Saturday "
+               "will be breezy and warm with highs in the low to mid-70s. Most of Dallas–Fort Worth stays dry during the day. The "
+               "cold front should reach the metroplex around 9 p.m., turning winds sharply to the north.…")
+    url = "https://www.cbsnews.com/texas/news/dallas-weather-bmw-marathon-weekend-forecast-fort-worth-clima-tempeartures-dec-10/"
+    story = Story(id="cbs-forecast", source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                  extra={"feed_title": "Home - CBS Texas", "scope": "dfw"})
+    story.category = infer_category(story)                                       # as the pipeline files it before writing
+    assert story.category == "weather"
+    evening = datetime(2026, 12, 11, 2, 13, tzinfo=timezone.utc)                 # Thursday, 8:13 pm Central
+    copy, _ = write_copy(story, settings, evening, force_template=True)
+    assert copy.category == "weather"
+    assert copy.caption.startswith("Skies stay clear, with lows in the upper 30s and lower 40s Thursday night."), copy.caption
+    assert "On Thursday" not in copy.caption and "By the afternoon" not in copy.caption, copy.caption
+    # the next day's highs are no repeat of a spent day's "temperatures climb into the mid-60s"
+    assert "Sunshine and a gusty south wind help temperatures climb into the upper 60s to 70 on Friday." in copy.caption, copy.caption
+    # at 4:43 pm the day is not spent yet; a Wednesday evening's "On Thursday" is tomorrow; a story that is not a forecast is untouched
+    afternoon, _ = write_copy(story, settings, datetime(2026, 12, 10, 22, 43, tzinfo=timezone.utc), force_template=True)
+    assert afternoon.caption.startswith("On Thursday, North Texans can expect it to be sunny, breezy and nice."), afternoon.caption
+    wednesday, _ = write_copy(story, settings, datetime(2026, 12, 10, 2, 13, tzinfo=timezone.utc), force_template=True)
+    assert wednesday.caption.startswith("On Thursday, North Texans can expect it to be sunny, breezy and nice."), wednesday.caption
+    assert dallas_caption(story, settings, evening, "community")[0].startswith("On Thursday, North Texans can expect")
+
+    tz = ZoneInfo("America/Chicago")
+    at = lambda d, h, m=0: datetime(2026, 12, d, h, m, tzinfo=tz)               # Dec 10 is a Thursday
+    split = lambda text: [s for s in text.split("|")]
+    assert drop_spent_day(split("Today will be sunny with highs near 70.|Tonight, lows fall to 40."), at(10, 18)) == \
+        ["Tonight, lows fall to 40."]
+    assert drop_spent_day(split("Today will be sunny with highs near 70.|Tonight, lows fall to 40."), at(10, 12)) == \
+        ["Today will be sunny with highs near 70.", "Tonight, lows fall to 40."]
+    assert drop_spent_day(split("Thursday will be sunny.|Highs reach the mid-60s.|Thursday night stays clear."), at(10, 19)) == \
+        ["Thursday night stays clear."]
+    assert drop_spent_day(split("On Thursday, expect sunshine.|By the afternoon on Friday, highs reach 70."), at(10, 19)) == \
+        ["By the afternoon on Friday, highs reach 70."]
+    assert drop_spent_day(split("Thursday's high reached 66 degrees at DFW Airport.|High pressure keeps skies clear."), at(10, 21)) == \
+        ["Thursday's high reached 66 degrees at DFW Airport.", "High pressure keeps skies clear."]
+    rendered = ("On Thursday, North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the "
+                "mid-60s.\n\nSkies stay clear, with lows in the upper 30s and lower 40s Thursday night. Northwest winds ease before "
+                "turning southerly, with some gusts of 20 to 25 mph overnight.")
+    assert spent_day_sentence(rendered, at(10, 20, 26)) == "On Thursday, North Texans can expect it to be sunny, breezy and nice."
+    assert spent_day_sentence(rendered, at(10, 16, 43)) == ""
+    assert spent_day_sentence(copy.caption, at(10, 20, 51)) == ""
+    assert "spent_day_sentence(draft.copy.caption" in inspect.getsource(session.build_manifest)
