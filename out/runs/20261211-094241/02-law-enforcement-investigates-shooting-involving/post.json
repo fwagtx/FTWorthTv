@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T16:07:41.573943+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-094241/02-law-enforcement-investigates-shooting-involving/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-094241/02-law-enforcement-investigates-shooting-involving/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Law enforcement investigates shooting involving officers in Fort Worth, officials say",
+    "caption": "The Fort Worth Police Department says an investigation is underway after a shooting involving its officers on Friday morning. The shooting happened near the 6700 block of Camp Bowie Boulevard.\n\nThere's no word yet on any injuries or what led up to the shooting. We'll update as more information becomes available. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-police-shooting-camp-bowie-dec-11-investigation/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3fbf50a421526784",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Law enforcement investigates shooting involving officers in Fort Worth, officials say",
+    "summary": "The shooting happened near the 6700 block of Camp Bowie Boulevard. The Fort Worth Police Department says an investigation is underway after a shooting involving its officers on Friday morning. The shooting happened near the 6700 block of Camp Bowie Boulevard. There's no word yet on any injuries or what led up to the shooting. We'll update as more information becomes available. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-police-shooting-camp-bowie-dec-11-investigation/",
+    "published": "2026-12-11T15:23:52+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/11/39b14241-65a4-4a32-af34-3072aac4b44d/thumbnail/1024x576/40fa55c2abac93b27bb365aa2c78e58e/toc-12112026-fort-worth-ois.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 3,
+    "score": 0.9282
+  }
+}
