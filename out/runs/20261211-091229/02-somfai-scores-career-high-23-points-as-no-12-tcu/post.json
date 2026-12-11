@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T15:37:29.440033+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-091229/02-somfai-scores-career-high-23-points-as-no-12-tcu/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-091229/02-somfai-scores-career-high-23-points-as-no-12-tcu/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Somfai Scores Career-High 23 Points as No. 12 TCU Defeats UTSA",
+    "caption": "No. 12 TCU women's basketball rode another sticky defensive effort and a career-high 23 points from Lara Somfai to a 52nd straight victory at Schollmaier Arena, defeating UTSA 65-48 on Thursday.",
+    "first_comment": "Source: TCU Athletics (women's basketball) https://gofrogs.com/news/2026/12/10/womens-basketball-somfai-scores-career-high-23-points-as-no-12-tcu-defeats-utsa\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "14e2ea2675c0d62e",
+    "source": "TCU Athletics (women's basketball)",
+    "source_kind": "rss",
+    "title": "Somfai Scores Career-High 23 Points as No. 12 TCU Defeats UTSA",
+    "summary": "FORT WORTH – No. 12 TCU rode another sticky defensive effort and a career-high 23 points from Lara Somfai to a 52nd straight victory at Schollmaier Arena, defeating UTSA 65-48 on Thursday.",
+    "url": "https://gofrogs.com/news/2026/12/10/womens-basketball-somfai-scores-career-high-23-points-as-no-12-tcu-defeats-utsa",
+    "published": "2026-12-11T05:05:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/10/Lara.png",
+    "image_credit": "Photo: TCU Athletics (women's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Women's Basketball"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 0.2577
+  }
+}
