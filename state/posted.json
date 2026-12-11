@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 12
+    "2026-12-11": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -247,7 +247,8 @@
     "2026-12-11": {
       "business": 1,
       "community": 2,
-      "crime": 3,
+      "crime": 4,
+      "culture": 1,
       "other": 1,
       "sports": 4,
       "weather": 1
@@ -372,7 +373,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 12
+      "rss": 14
     }
   },
   "daily_by_scope": {
@@ -491,7 +492,7 @@
     },
     "2026-12-11": {
       "dfw": 4,
-      "local": 6,
+      "local": 8,
       "texas": 2
     }
   },
@@ -833,7 +834,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T12:19:00-06:00",
+  "last_post_at": "2026-12-11T12:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1858,6 +1859,19 @@
       "source": "WFAA Sports",
       "title": "Joaquín Valiente scores 2 goals, Dallas beats Timbers 3-0 in Game 1 of best-of-3 series",
       "url": "https://www.wfaa.com/article/syndication/associatedpress/joaqun-valiente-scores-2-goals-dallas-beats-timbers-3-0-in-game-1-of-best-of-3-series/616-31a19ba9-89b8-4fb0-bee2-2e15e2b2942d"
+    },
+    "39cb46e37b78ba8f": {
+      "at": "2026-12-11T12:44:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464195387",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3514429930243443079",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Fort Worth Convention Center seeks artists for Public Art Program",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/Fort-Worth-Convention-Center-seeks-artists-for-Public-Art-Program"
     },
     "3a6af786d82c0422": {
       "at": "2026-11-27T11:52:00-06:00",
@@ -5529,6 +5543,19 @@
       "title": "Fort Worth reveals date for Convention Center arena implosion",
       "url": "https://fortworth.culturemap.com/news/city-life/convention-center-implosion-january-17/"
     },
+    "ed400a365e2a1b5e": {
+      "at": "2026-12-11T11:54:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464195331",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1136134660360353900",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth police fatally shoot suspect armed with knife",
+      "url": "https://www.fox4news.com/news/fort-worth-police-fatally-shoot-suspect-armed-knife"
+    },
     "ee49efdab74e6ea5": {
       "at": "2026-12-02T06:19:00-06:00",
       "category": "weather",
@@ -7336,6 +7363,11 @@
       "reason": "KHOU Houston's reaction piece to a U.S. Supreme Court case over Illinois and Connecticut AR-15 bans: not Fort Worth or regional news; the ph",
       "title": "Supreme Court weighs AR-15 bans. Here’s how a Texas group is responding"
     },
+    "a4d390c882357b23": {
+      "at": "2026-12-11T16:46:53.223500+00:00",
+      "reason": "a studio segment ahead of a holiday show (dancers performing in FOX 4's studio before Saturday's Celtic Christmas): the show's promotion, no",
+      "title": "'Celtic Christmas' brings holiday spirit to North Texas"
+    },
     "a6adeefe796bc032": {
       "at": "2026-11-22T15:20:35.831784+00:00",
       "reason": "a national grades column, not news; the photo was AT&T Stadium for a Longhorns win in Austin (rule added)"
@@ -8055,7 +8087,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 406,
+  "total_posts": 408,
   "tried": {
     "137873194a2b7eb1": {
       "at": "2026-12-10T23:19:40.452927+00:00",
@@ -8213,7 +8245,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "lib-fort-worth-convention-center-24823160844-jpg"
   ],
   "version": 1
 }
