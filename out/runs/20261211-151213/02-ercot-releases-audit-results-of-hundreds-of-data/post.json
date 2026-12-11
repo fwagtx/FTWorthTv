@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-11T21:37:13.846317+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-151213/02-ercot-releases-audit-results-of-hundreds-of-data/post.jpg",
+    "credit": "Photo: Mxmls via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cattle_Grazing_Beneath_Transmission_Lines,_East_Texas.jpg",
+    "photo_id": "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
+    "subject": "topic:power"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-151213/02-ercot-releases-audit-results-of-hundreds-of-data/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "ERCOT releases audit results of hundreds of data center projects",
+    "caption": "State leaders have had a hard time assessing data center load forecasts on the grid given the number of speculative projects.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/community/data-centers/ercot-to-release-results-audit-hundreds-data-center-projects-texas/269-8a332d76-3df1-471d-91ee-b14fdb04451a\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dd5ca51e53368188",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "ERCOT releases audit results of hundreds of data center projects",
+    "summary": "State leaders have had a hard time assessing data center load forecasts on the grid given the number of speculative projects.",
+    "url": "https://www.kvue.com/article/news/community/data-centers/ercot-to-release-results-audit-hundreds-data-center-projects-texas/269-8a332d76-3df1-471d-91ee-b14fdb04451a",
+    "published": "2026-12-11T20:48:50+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KVUE/images/0275c731-e23d-4c55-a071-534e9073f758/20261210T231835/0275c731-e23d-4c55-a071-534e9073f758_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "data-centers",
+        "news",
+        "politics",
+        "community",
+        "state",
+        "local",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3764
+  }
+}
