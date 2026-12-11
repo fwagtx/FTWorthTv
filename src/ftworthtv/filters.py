@@ -1699,6 +1699,22 @@ _DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?
 # knew. Another DFW city's leaders deciding its ballot are that city's government, whichever tier its backdrop scores
 _CITY_BODY_SUBJECT_FMT = r"\b(?:{places})(?:'s|’s)?\s+(?:city\s+|town\s+)?(?:leaders|council|councilmembers|voters)\b"
 
+# Dec 11, render 767: WFAA's "Dallas launches executive team to spearhead downtown sports district with Mavericks" (lead: "City
+# Manager Tolbert announced the creation of Dallas' NEXT Executive Delivery Team, who'll lead development of the downtown sports and
+# entertainment district"), from the station's sports feed, was drafted as a DFW sports text card: the team's name made it sports,
+# and the headline's subject is the City of Dallas setting up a team of its own staff. Another DFW city launching, forming or
+# naming a team, task force, office or committee of its own is that city's government, whatever the unit is for. The arena deal
+# itself ("Dallas advances $3.2 billion Mavericks arena deal downtown") sets up nothing and stays; so does a team's "special teams"
+# coach or "front office"
+_CITY_UNIT_KIND = (r"(?:executive|delivery|leadership|management|response|project|transition|steering|oversight|advisory|planning|"
+                   r"review|citizens?(?:'|’)?|blue[- ]ribbon)\s+")
+_CITY_UNIT = (r"(?:" + _CITY_UNIT_KIND + r")+(?:teams?|panels?|boards?|councils?)|"
+              r"(?:" + _CITY_UNIT_KIND + r")*(?:task ?forces?|offices?|departments?|divisions?|committees?|commissions?|"
+              r"working groups?|cabinets?)")
+_CITY_SETS_UP_FMT = (r"\b(?:{places})\s+(?:launch(?:es|ed)?|creat(?:es|ed)|forms?|formed|establish(?:es|ed)|sets? up|unveils?|"
+                     r"unveiled|names?|named|appoints?|appointed|assembles?|assembled|stands? up)\s+"
+                     r"(?:(?:an?|the|its|new|own|city|\d+-member)\s+)*(?:" + _CITY_UNIT + r")\b")
+
 
 def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bool:
     """A headline about another DFW city's officials, votes or ballot. `metroplex_only` limits it to the Metroplex cities, for
@@ -1709,6 +1725,8 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
     places = set(_NON_TARRANT_PLACES) if metroplex_only else set(OTHER_METROS) | set(_NON_TARRANT_PLACES)
     if re.search(_CITY_BODY_SUBJECT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True
+    if re.search(_CITY_SETS_UP_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
+        return True                       # "Dallas launches executive team ..." is City Hall staffing (render 767)
     return bool(_DFW_CIVIC_RE.search(low)) and any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in places)
 
 

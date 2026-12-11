@@ -8509,3 +8509,35 @@ def test_render_765_a_school_lockdown_is_a_happening_never_another_districts_bus
     assert not report.drafts, [(d.story.title, d.image and d.image.photo_id) for d in report.drafts]
     assert ("60ea3cb29d75449b", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
         (report.skipped, report.dropped)
+
+
+def test_render_767_another_city_setting_up_a_team_of_its_own_is_its_government(settings):
+    """Dec 11, render 767: WFAA's "Dallas launches executive team to spearhead downtown sports district with Mavericks" (lead:
+    "City Manager Tolbert announced the creation of Dallas' NEXT Executive Delivery Team, ..."), from the station's sports feed,
+    was drafted as a DFW sports text card. Another DFW city launching, forming or naming a team, task force, office or committee
+    of its own staff is that city's government, whatever the unit is for."""
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 11, 22, 12, tzinfo=timezone.utc)                     # Friday, 4:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Dallas launches executive team to spearhead downtown sports district with Mavericks"
+    lead = ("City Manager Tolbert announced the creation of Dallas' NEXT Executive Delivery Team, who'll lead development of the "
+            "downtown sports and entertainment district.")
+    s = Story(id="1acedac3de4baca6", source="WFAA Sports", source_kind="rss", title=title, summary=lead,
+              published=datetime(2026, 12, 11, 21, 58, 27, tzinfo=timezone.utc),
+              url="https://www.wfaa.com/article/money/business/dallas-launches-executive-team-spearhead-downtown-sports-district-"
+                  "with-mavericks/287-04e9ed99-e6b6-4d6f-a1b5-771a0d64c67e",
+              extra={"feed_title": "WFAA RSS Feed: sports", "national": False,
+                     "feed_tags": ["business", "money", "local", "news", "mavericks", "sports", "nba", "home"], "scope": "dfw"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r == "another city's government" for x, r in dropped), (kept, dropped)
+    assert another_dfw_citys_government(title, metroplex_only=True)
+    for t in ("Plano forms task force on homelessness", "Frisco creates new Office of Economic Development",
+              "Irving names 9-member advisory board for its entertainment district", "Dallas sets up steering committee for fair park"):
+        assert another_dfw_citys_government(t), t
+    # the arena deal itself sets up nothing; a team's special-teams coach, front office or superteam is sports; ours is ours
+    for t in ("Dallas advances $3.2 billion Mavericks arena deal downtown",
+              "Dallas names new special teams coordinator after loss to Eagles", "Dallas names new front office chief",
+              "Dallas forms superteam with trade for star guard", "Fort Worth launches executive team for convention center plan",
+              "Dallas Cowboys name new defensive coordinator"):
+        assert not another_dfw_citys_government(t), t
