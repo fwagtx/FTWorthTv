@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-171214/01-dallas-marathon-runners-enjoy-warm-weather-satur/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-171214/01-dallas-marathon-runners-enjoy-warm-weather-satur/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Dallas Marathon runners enjoy warm weather Saturday before cold front",
+    "caption": "Thousands of runners are preparing to hit the streets of Dallas on Sunday for Texas' oldest running marathon. But when it comes to the weather, Saturday's runners may have already won the race.\n\nWith a cold front expected to bring a sharp drop in temperatures Sunday, participants in Saturday's BMW Dallas Marathon Festival events enjoyed a sunny start to the weekend. For some, though, the best part of race day wasn't the weather or crossing the finish line.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "68976dfaa971e3db",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Dallas Marathon runners enjoy warm weather Saturday before cold front",
+    "summary": "Saturday runners got sunshine during the BMW Dallas Marathon Festival, but a cold front could make Sunday’s marathon start much colder. Thousands of runners are preparing to hit the streets of Dallas on Sunday for Texas' oldest running marathon. But when it comes to the weather, Saturday's runners may have already won the race. With a cold front expected to bring a sharp drop in temperatures Sunday, participants in Saturday's BMW Dallas Marathon Festival events enjoyed a sunny start to the weekend. For some, though, the best part of race day wasn't the weather or crossing the finish line. It was the people cheering them on. \"I'm so surprised with this weather today,\" said runner Ester Martins. \"It's a blessing to have the sun coming to us.\" Martins and her friend Luciana De Almeida, both originally from Brazil, had already completed their own 5K and 10K races Saturday. But instead of…",
+    "url": "https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/",
+    "published": "2026-12-12T22:24:23+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/0_00-DFW-BMW-DALLAS-MARATHON-WEATHER-IMPACTS.mp4.png?fit=1920,1080&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9302
+  }
+}
