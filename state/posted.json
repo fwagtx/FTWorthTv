@@ -536,11 +536,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Officer Involved Shooting"
     },
-    "143edcfab3bacdb3": {
-      "at": "2026-12-10T20:46:42.891486+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "2 killed, including teen, in overnight shooting on Harry Hines Blvd: Dallas police"
-    },
     "14443bbccbecb446": {
       "at": "2026-12-10T23:19:40.451949+00:00",
       "reason": "daily cap for crime reached",
@@ -565,11 +560,6 @@
       "at": "2026-12-12T03:46:56.234928+00:00",
       "reason": "daily cap for crime reached",
       "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
-    },
-    "33a71a0ba0122673": {
-      "at": "2026-12-10T20:46:42.891488+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "2 killed, including 17-year-old boy, after shooting in Dallas, police say"
     },
     "392e69d638ec9068": {
       "at": "2026-12-11T01:47:34.509061+00:00",
@@ -601,11 +591,6 @@
       "reason": "daily cap for culture reached",
       "title": "The Music Awards Ballot for 2026 is Now Live!"
     },
-    "630761e6bfb9ee20": {
-      "at": "2026-12-10T20:46:42.891482+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police seek public's help to find missing 13-year-old boy Jace Crenshaw"
-    },
     "72f719fe971ae90d": {
       "at": "2026-12-10T23:19:40.451946+00:00",
       "reason": "daily cap for community reached",
@@ -620,11 +605,6 @@
       "at": "2026-12-12T04:44:23.702781+00:00",
       "reason": "daily cap for crime reached",
       "title": "Two people shot Friday in White Settlement, officials say"
-    },
-    "a3cd6d219c3439b7": {
-      "at": "2026-12-10T20:46:42.891490+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Pedestrian dies after being hit by train in Denton, police say"
     },
     "a4fd2c3f16ab96f1": {
       "at": "2026-12-12T15:12:48.084633+00:00",
@@ -711,30 +691,15 @@
       "reason": "daily cap for community reached",
       "title": "Conservator blocks FWISD superintendent evaluation as managers adopt new goals"
     },
-    "f2ccaecc6eb475b8": {
-      "at": "2026-12-10T20:46:42.891491+00:00",
+    "f77eaf0274e96c99": {
+      "at": "2026-12-12T21:26:28.679833+00:00",
       "reason": "daily cap for crime reached",
-      "title": "Pedestrian dies after being struck by train in Denton, police say"
-    },
-    "f7c4278cbe0f2a0f": {
-      "at": "2026-12-10T20:46:42.891484+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "17-year-old arrested, another teen wanted in murder of missing Dallas woman"
+      "title": "Dallas police investigating shooting involving Dallas ISD officer"
     },
     "fa9b7b9380f64f39": {
       "at": "2026-12-10T23:47:09.838265+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas teen accused of killing her mother, police searching for second suspect"
-    },
-    "fdc255a652d052d1": {
-      "at": "2026-12-10T20:46:42.891493+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Business owner accused of $40,000 Dallas airport bribe, failing to pay nearly $380,000 in taxes"
-    },
-    "fe5358920e2009cf": {
-      "at": "2026-12-10T20:46:42.891462+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police search for missing 13-year-old boy"
     }
   },
   "flags": {},
@@ -7342,6 +7307,11 @@
       "reason": "a YouTube link that is not clearly Fort Worth news: CBS Texas's politics-show segment of North Texas elected leaders on what comes after the",
       "title": "North Texas elected leaders moving on and looking ahead"
     },
+    "92f8b68b7faababe": {
+      "at": "2026-12-12T21:26:28.679100+00:00",
+      "reason": "same forecast as the 9:06 NWS Fort Worth forecast: WFAA's video was made at 12:59, within six hours of it (rule added)",
+      "title": "Cooler temperatures and rain expected for DFW this weekend"
+    },
     "93024a505f0c48f5": {
       "at": "2026-12-05T00:46:52.657709+00:00",
       "reason": "the Fort Worth Business Press printed Ty Stimpson's own first-person campaign statement verbatim: a candidate's rhetoric, not our news (a re"
@@ -8282,6 +8252,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "What's next for local immigration enforcement in Texas in 2027?"
     },
+    "18b81cfc760f13cc": {
+      "at": "2026-12-12T21:26:28.679080+00:00",
+      "reason": "retry: the photo is a Catholic church in Pilot Point, not the missing teen; a missing person's alert takes the police photo or a text card (",
+      "title": "Amber Alert issued for missing teen from Pilot Point"
+    },
     "289b040469aaa796": {
       "at": "2026-12-12T20:44:35.890407+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8297,15 +8272,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "USWNT gets Women's World Cup 'Group of Destiny,' but it can't take it lightly"
     },
+    "46bb587fd7beab56": {
+      "at": "2026-12-12T21:26:28.680381+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Mayor’s Committee on Persons with Disabilities receives update on homeless strategies"
+    },
     "4a36e3b281777d03": {
       "at": "2026-12-12T18:43:39.641753+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Interlochen Holiday Lights return to Arlington for 2026 holiday season"
-    },
-    "4a69c245df7bbf2f": {
-      "at": "2026-12-11T21:22:50.592944+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Court orders temporary injunction over TikTok's age rating in Texas"
     },
     "5501950edc6d1de1": {
       "at": "2026-12-11T22:17:46.892832+00:00",
@@ -8351,6 +8326,11 @@
       "at": "2026-12-12T19:43:44.008814+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "e03c7b27d7d94ac6": {
+      "at": "2026-12-12T21:26:28.679105+00:00",
+      "reason": "retry: the photo is the downtown skyline over a parking lot, not EV chargers; an EV charging story takes a charger photo or none (rule added",
+      "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fda6a684f6a2f68f": {
       "at": "2026-12-12T17:46:33.789839+00:00",
