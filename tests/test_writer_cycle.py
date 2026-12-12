@@ -8717,3 +8717,39 @@ def test_render_770_a_forecast_headline_the_weather_service_contradicts_is_dropp
     front = Story(id="front-saturday", source="WFAA", source_kind="video", title="DFW Weather: Cold front arrives Saturday",
                   summary="", url="https://www.youtube.com/watch?v=front", published=now, category="weather")
     assert drop_contradicted_forecasts([front], settings, now) == ([front], []) and calls == [1]
+
+
+def test_render_771_an_attribution_that_closes_a_sentence_takes_no_and(settings):
+    """Dec 11, render 771: WFAA's YouTube description "The list, found in a Bedford home, included both Republican and
+    Democratic parties, and the Department of Justice said in a press release." went into the link post's caption as it was.
+    An attribution that closes a sentence never takes "and", in a video's caption or an article's; one that goes on to say
+    something ("said in a statement that ...", "said she was pleased") keeps it."""
+    from ftworthtv.writer import _mend_attribution, write_copy
+    now = datetime(2026, 12, 12, 0, 12, tzinfo=timezone.utc)
+    st = Story(id="60172dbf5a0bf6e9", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=N-wPbUpNYT0",
+               published=datetime(2026, 12, 11, 23, 55, 44, tzinfo=timezone.utc),
+               title="4 North Texas men authored 'KILL' list filled with federal officials, DOJ says",
+               summary="The list, found in a Bedford home, included both Republican and Democratic parties, and the Department of "
+                       "Justice said in a press release.",
+               extra={"video_id": "N-wPbUpNYT0", "channel": "WFAA", "handle": "@WFAA8", "feed_title": "WFAA", "scope": "dfw"})
+    st.category = "politics"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith(
+        "WATCH: 4 North Texas men authored 'KILL' list filled with federal officials, DOJ says\n\nThe list, found in a Bedford "
+        "home, included both Republican and Democratic parties, the Department of Justice said in a press release.\n"), copy.caption
+    rss = Story(id="r771", source="FOX 4 Dallas-Fort Worth", source_kind="rss", url="https://www.fox4news.com/news/x",
+                published=datetime(2026, 12, 11, 23, 30, tzinfo=timezone.utc), title="Man found dead inside burning Fort Worth home",
+                summary="Firefighters found a man dead inside a burning home in east Fort Worth on Thursday night, and Fort Worth "
+                        "Fire said in a statement. The cause of the fire is under investigation.")
+    rss.category = "breaking"
+    copy, _ = write_copy(rss, settings, now, force_template=True)
+    assert "in east Fort Worth on Thursday night, Fort Worth Fire said in a statement." in copy.caption, copy.caption
+    for s, want in (("The man was taken to a hospital, and police said.", "The man was taken to a hospital, police said."),
+                    ("Two people were hurt, and Fort Worth police said Thursday.", "Two people were hurt, Fort Worth police said Thursday."),
+                    ("The road reopened, and TxDOT said on X.", "The road reopened, TxDOT said on X.")):
+        assert _mend_attribution(s) == want, s
+    for s in ("Police arrested the man, and the department said in a statement that more arrests could follow.",
+              "The council approved the plan, and Mayor Mattie Parker said she was pleased.",
+              "The store closed, police said.", "He pleaded guilty, and his lawyer said nothing.",
+              "The Rangers won, and Bruce Bochy said after the game that the team is ready."):
+        assert _mend_attribution(s) == s, s

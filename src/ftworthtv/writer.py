@@ -508,11 +508,29 @@ _FRAGMENT_START_RE = re.compile(r"^(?:[,;:.)\]…–—-]|[a-z])")
 # a lowercase opening word that is not a brand written that way ("iPhone", "eBay")
 _MID_SENTENCE_RE = re.compile(r"^[a-z](?![a-z]*[A-Z])")
 
+# Dec 11, render 771: WFAA's YouTube description "The list, found in a Bedford home, included both Republican and Democratic
+# parties, and the Department of Justice said in a press release." went into the caption as it was: the attribution that
+# closes a sentence never takes "and" ("..., the Department of Justice said in a press release.")
+_SAYER = (r"(?:(?:the\s+)?[A-Z][\w.'’&-]*(?:\s+(?:(?:of|the|and|&|for)\s+)?[A-Z][\w.'’&-]*){0,6}"
+          r"(?:\s+(?:police|officials|authorities|investigators|prosecutors|deputies|officers|firefighters|troopers|spokesperson))?|"
+          r"police|officials|authorities|investigators|prosecutors|deputies|firefighters|troopers)")
+_SAID_WHEN = (r"(?:\s+(?:in\s+an?\s+(?:(?:press|news)\s+release|(?:written\s+)?statement)|on\s+[A-Z][\w-]*(?:\s+[A-Z][\w-]*)?|"
+              r"(?i:monday|tuesday|wednesday|thursday|friday|saturday|sunday|today|tonight|yesterday)))*")
+_DANGLING_SAID_RE = re.compile(rf",\s+and\s+(?:{_SAYER})\s+(?:said|says|reported|announced|confirmed){_SAID_WHEN}\s*[.!]?\s*$")
+
+
+def _mend_attribution(sentence: str) -> str:
+    """'..., and the Department of Justice said in a press release.' -> '..., the Department of Justice said in a press
+    release.'; 'Police said in a statement that more arrests could follow' and '..., and Mayor Parker said she was pleased'
+    say something after 'said' and stay (render 771)."""
+    m = _DANGLING_SAID_RE.search(sentence or "")
+    return sentence[:m.start()] + re.sub(r"^,\s+and\s+", ", ", m.group(0)) if m else sentence
+
 
 def _first_sentence(text: str, limit: int = 170) -> str:
     text = collapse_ws(text)
     parts = _split_sentences(text)                                # abbreviation-aware: "Primrose School of N.E. Fort Worth" is one sentence
-    first = (parts[0] if parts else text).strip()
+    first = _mend_attribution((parts[0] if parts else text).strip())
     if is_boilerplate(first) or len(first) < 25 or looks_like_photo_caption(first):
         return ""
     if _FRAGMENT_START_RE.match(first) and not re.match(r"^i[A-Z]", first):     # "iPhone" opens a real sentence
@@ -1169,7 +1187,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = [p for p in parts if not _cut_short(p, whole)]   # "Both choices come from a good." (render 719)
     merged: list[str] = []
     # "the Tennessee Titans , stripping" closes up; "a .723 OPS" keeps its space (Nov 29, render 370: "a.723 OPS")
-    parts = [re.sub(r"\s+([,.;:!?])(?!\d)", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p))) for p in parts]
+    parts = [_mend_attribution(re.sub(r"\s+([,.;:!?])(?!\d)", r"\1", _CONFIRMED_RE.sub("", _PAGE_LABEL_RE.sub("", p)))) for p in parts]
     # Dec 7, render 640: KVUE's dek ended "... a nontolled highway. . AUSTIN, Texas — ...", and the caption carried "highway.."
     # (an ellipsis keeps its three dots)
     parts = [re.sub(r"(?<![.\s])\.\.(?!\.)", ".", p) for p in parts]
