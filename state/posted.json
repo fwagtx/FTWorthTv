@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 13
+    "2026-12-12": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -256,6 +256,7 @@
       "weather": 1
     },
     "2026-12-12": {
+      "breaking": 1,
       "business": 1,
       "community": 1,
       "crime": 3,
@@ -389,7 +390,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 1
     }
   },
@@ -515,7 +516,7 @@
     "2026-12-12": {
       "dfw": 3,
       "local": 7,
-      "texas": 3
+      "texas": 4
     }
   },
   "deferred": {
@@ -674,24 +675,14 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas ISD officer uninjured after shooting, police investigating, officials say"
     },
-    "f26d9477837e755f": {
-      "at": "2026-12-10T23:47:09.838302+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Conservator blocks FWISD superintendent evaluation as managers adopt new goals"
-    },
     "f77eaf0274e96c99": {
       "at": "2026-12-12T21:26:28.679833+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigating shooting involving Dallas ISD officer"
-    },
-    "fa9b7b9380f64f39": {
-      "at": "2026-12-10T23:47:09.838265+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas teen accused of killing her mother, police searching for second suspect"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T18:00:00-06:00",
+  "last_post_at": "2026-12-12T18:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1080,6 +1071,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "DFW Airport prepares for 3.1 million travelers during Thanksgiving rush",
       "url": "https://www.fox4news.com/news/dfw-airport-prepares-3-1-million-travelers-during-thanksgiving-rush"
+    },
+    "18b81cfc760f13cc": {
+      "at": "2026-12-12T18:25:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465727109",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5600963084805127258",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "NBC 5 DFW",
+      "title": "Amber Alert issued for missing teen from Pilot Point",
+      "url": "https://www.nbcdfw.com/news/local/amber-alert-issued-for-a-teen-from-pilot-point/4117909/"
     },
     "193aefe01d5c03f4": {
       "at": "2026-11-25T10:05:00-06:00",
@@ -8303,7 +8307,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 427,
+  "total_posts": 428,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8316,7 +8320,7 @@
       "title": "Amber Alert issued for missing teen from Pilot Point"
     },
     "289b040469aaa796": {
-      "at": "2026-12-12T20:44:35.890407+00:00",
+      "at": "2026-12-12T23:49:12.816628+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Need holiday date night plans? Arts groups have you covered"
     },
@@ -8331,7 +8335,7 @@
       "title": "USWNT gets Women's World Cup 'Group of Destiny,' but it can't take it lightly"
     },
     "46bb587fd7beab56": {
-      "at": "2026-12-12T21:26:28.680381+00:00",
+      "at": "2026-12-12T23:49:12.816617+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mayor’s Committee on Persons with Disabilities receives update on homeless strategies"
     },
@@ -8376,8 +8380,8 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "e03c7b27d7d94ac6": {
-      "at": "2026-12-12T21:26:28.679105+00:00",
-      "reason": "retry: the photo is the downtown skyline over a parking lot, not EV chargers; an EV charging story takes a charger photo or none (rule added",
+      "at": "2026-12-12T23:49:12.816624+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fda6a684f6a2f68f": {
