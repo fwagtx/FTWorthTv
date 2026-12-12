@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 18
+    "2026-12-11": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -249,7 +249,7 @@
       "community": 2,
       "crime": 4,
       "culture": 2,
-      "other": 2,
+      "other": 3,
       "politics": 1,
       "sports": 5,
       "weather": 1
@@ -374,7 +374,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -494,7 +494,7 @@
     },
     "2026-12-11": {
       "dfw": 5,
-      "local": 10,
+      "local": 11,
       "texas": 3
     }
   },
@@ -756,7 +756,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T18:41:00-06:00",
+  "last_post_at": "2026-12-11T19:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3605,6 +3605,19 @@
       "source": "Fort Worth Report",
       "title": "Your mileage may vary: Latest housing stats highlight market differences",
       "url": "https://fortworthreport.org/2026/11/29/your-mileage-may-vary-latest-housing-stats-highlight-market-differences/"
+    },
+    "959b4355f2a9fb78": {
+      "at": "2026-12-11T19:56:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464747918",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1216772988496070252",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Federal air quality standards could loosen for North Texas despite no improvement",
+      "url": "https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/"
     },
     "96b2c45c3640f0dd": {
       "at": "2026-12-09T10:20:00-06:00",
@@ -8121,7 +8134,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 412,
+  "total_posts": 413,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8164,7 +8177,7 @@
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
     "6fcdb2279731cf04": {
-      "at": "2026-12-11T23:19:47.248894+00:00",
+      "at": "2026-12-12T01:52:27.047028+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
     },
