@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 11
+    "2026-12-12": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -257,11 +257,12 @@
     },
     "2026-12-12": {
       "business": 1,
+      "community": 1,
       "crime": 3,
       "culture": 1,
       "other": 1,
       "sports": 4,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -388,7 +389,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 11,
       "video": 1
     }
   },
@@ -512,9 +513,9 @@
       "texas": 3
     },
     "2026-12-12": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 7,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -537,11 +538,6 @@
       "at": "2026-12-11T17:55:05.833432+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Officer Involved Shooting"
-    },
-    "14443bbccbecb446": {
-      "at": "2026-12-10T23:19:40.451949+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
     },
     "19b98eb2fd2c30d6": {
       "at": "2026-12-12T03:46:56.234940+00:00",
@@ -583,11 +579,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police officers shot and killed a man in a county mental health facility after he…"
     },
-    "58b4d0aabaedb3af": {
-      "at": "2026-12-10T23:19:40.451952+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "17-year-old charged with murder after Dallas police find body of missing woman"
-    },
     "58cf1ab3dce09a53": {
       "at": "2026-12-12T00:48:58.000570+00:00",
       "reason": "daily cap for culture reached",
@@ -597,11 +588,6 @@
       "at": "2026-12-12T22:44:57.054059+00:00",
       "reason": "daily cap for crime reached",
       "title": "17-year-old girl killed, boy injured in overnight Fort Worth shooting"
-    },
-    "72f719fe971ae90d": {
-      "at": "2026-12-10T23:19:40.451946+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Nonprofit aims to stuff 1K stockings for homeless people, those in addiction recovery"
     },
     "7e7d7599e1dc0030": {
       "at": "2026-12-12T17:13:55.272566+00:00",
@@ -678,11 +664,6 @@
       "reason": "daily cap for crime reached",
       "title": "2 hospitalized in serious but stable condition after White Settlement shooting, authorities say"
     },
-    "e990b14aca6b8ec7": {
-      "at": "2026-12-10T23:19:40.451933+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "UT Arlington may regain much-debated polling site after Democrats take over county government"
-    },
     "eacf702f4253d0c3": {
       "at": "2026-12-12T00:16:59.894044+00:00",
       "reason": "daily cap for crime reached",
@@ -710,7 +691,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T17:10:00-06:00",
+  "last_post_at": "2026-12-12T18:00:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2351,6 +2332,19 @@
       "title": "Rethink waste during the holidays",
       "url": "https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays"
     },
+    "5cb4a2f6f91bce4b": {
+      "at": "2026-12-12T18:00:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465706071",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1997330940158328686",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KVUE Austin",
+      "title": "Texas could make it much harder for teachers who abuse students to avoid prison time",
+      "url": "https://www.kvue.com/article/news/politics/texas-bill-teachers-abuse-students-avoid-prison-time/500-34d887b2-9450-432b-add0-1bfaa1f05970"
+    },
     "5d3e30a308b09013": {
       "at": "2026-12-07T11:28:00-06:00",
       "category": "community",
@@ -2619,6 +2613,19 @@
       "source": "CBS Texas",
       "title": "What to know about the Fort Worth YMCA Turkey Trot this year",
       "url": "https://www.youtube.com/watch?v=3FQ7W_7bIOk"
+    },
+    "68976dfaa971e3db": {
+      "at": "2026-12-12T17:35:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465706052",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2382026680585373915",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Dallas Marathon runners enjoy warm weather Saturday before cold front",
+      "url": "https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/"
     },
     "69917ac2507b898d": {
       "at": "2026-12-11T12:19:00-06:00",
@@ -8296,7 +8303,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 425,
+  "total_posts": 427,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8458,7 +8465,8 @@
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "lib-fort-worth-convention-center-24823160844-jpg"
+    "lib-fort-worth-convention-center-24823160844-jpg",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
