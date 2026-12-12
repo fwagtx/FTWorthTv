@@ -1267,6 +1267,18 @@ def unglue_dek(text: str, title: str) -> str:
     return text
 
 
+# Dec 12, render 803: NBC 5's "Dallas Marathon runners enjoy warm weather Saturday before cold front" closed its caption on
+# "For some, though, the best part of race day wasn't the weather or crossing the finish line.": the four-sentence cap left
+# out the answer the article gives next ("It was the people cheering them on."), and the post ended on a tease. A sentence
+# that says what the best part, the real story or the biggest surprise was not sets up the sentence after it
+_SETUP_RE = re.compile(r"\bthe\s+(?:[\w’'-]+\s+){0,2}?(?:best|biggest|greatest|real|true|highlight|favou?rite|hardest|toughest|"
+                       r"secret|surprise)\b[^.!?]*?\b(?:was|is|were|are)(?:n[’']t|\s+not)\b"
+                       r"|^what\b[^.!?]*?\b(?:was|is)(?:n[’']t|\s+not)\b", re.I)
+# ... and the answer opens on "It was", "It's" or "They were" ("It is unclear ..." answers nothing)
+_PAYOFF_RE = re.compile(r"(?:(?:instead|rather)\s*,?\s+)?(?:it|they)\s*(?:was|is|were|are|[’']s|[’']re)\b"
+                        r"(?!\s+(?:not|unclear|unknown|still|also|too)\b)", re.I)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1336,6 +1348,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             merged.append(part)
     pending_q = None                                          # a lede's question, kept only when the next sentence refers back to it
     last_kept = -2
+    origin: dict[str, int] = {}                               # each kept sentence's place in the text, for the one after it
     for k, part in enumerate(merged):
         prev_q, pending_q = pending_q, None
         if part.count('"') % 2 == 1 or part.count("“") != part.count("”"):
@@ -1428,6 +1441,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 continue                                      # "that question" with no question before it reads as a cut
             out.append(prev_q)
         out.append(part)
+        origin[part] = k
         last_kept = k
         if len(out) >= want:
             break
@@ -1503,6 +1517,23 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         opener = _bare_surname_opener(out[0], title, out)
         if opener:
             out[0] = opener[1] + out[0][len(opener[0]):]
+    # Dec 12, render 803: a setup ("the best part of race day wasn't the weather or crossing the finish line.") and the answer
+    # the text gives right after it ("It was the people cheering them on.") go together as one item, so no cap splits them; a
+    # setup whose answer cannot come along (too long, cut off) goes, and the caption never ends on a tease
+    i = 0
+    while i < len(out):
+        k = origin.get(out[i])
+        if k is not None and k + 1 < len(merged) and _SETUP_RE.search(out[i]) and _PAYOFF_RE.match(merged[k + 1]):
+            answer = re.sub(r"(?<=\w)\s+([,;])", r"\1", merged[k + 1]).strip()
+            if i + 1 < len(out) and out[i + 1] == answer:
+                out[i] = f"{out[i]} {out.pop(i + 1)}"
+            elif (len(answer) <= limit and answer.endswith((".", "!", '"', "”", "’")) and not is_boilerplate(answer)
+                  and answer.count('"') % 2 == 0 and answer.count("“") == answer.count("”")):
+                out[i] = f"{out[i]} {answer}"
+            else:
+                out.pop(i)
+                continue
+        i += 1
     for i in range(1, len(out)):
         out[i] = _drop_repeated_time_opener(out[i - 1], out[i])
     return out

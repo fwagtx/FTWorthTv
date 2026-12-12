@@ -9336,3 +9336,50 @@ def test_render_799_rules(settings, tmp_path, monkeypatch):
                   title="Rain moves in tonight for DFW", summary="Showers arrive after dark with temperatures in the 50s.",
                   published=datetime(2026, 12, 12, 22, 30, tzinfo=timezone.utc), extra={"scope": "dfw"})
     assert pipeline._nws_forecast_near(state, later, datetime(2026, 12, 12, 23, 12, tzinfo=timezone.utc)) == ""   # 4:30 pm: new
+
+
+def test_render_803_a_setup_never_ends_the_caption_without_its_answer(settings):
+    """Dec 12, render 803: NBC 5's "Dallas Marathon runners enjoy warm weather Saturday before cold front" closed its caption
+    on "For some, though, the best part of race day wasn't the weather or crossing the finish line.": the four-sentence cap
+    left out the answer the article gives next ("It was the people cheering them on."), and the post ended on a tease. A
+    setup and its answer go together as one item; a setup whose answer cannot come along goes; a plain negation stays."""
+    from ftworthtv.writer import _PAYOFF_RE, _SETUP_RE, write_copy
+    now = datetime(2026, 12, 12, 23, 12, tzinfo=timezone.utc)
+    summary = ("Saturday runners got sunshine during the BMW Dallas Marathon Festival, but a cold front could make Sunday’s "
+               "marathon start much colder. Thousands of runners are preparing to hit the streets of Dallas on Sunday for Texas' "
+               "oldest running marathon. But when it comes to the weather, Saturday's runners may have already won the race. With "
+               "a cold front expected to bring a sharp drop in temperatures Sunday, participants in Saturday's BMW Dallas Marathon "
+               "Festival events enjoyed a sunny start to the weekend. For some, though, the best part of race day wasn't the "
+               "weather or crossing the finish line. It was the people cheering them on. \"I'm so surprised with this weather "
+               "today,\" said runner Ester Martins. \"It's a blessing to have the sun coming to us.\" Martins and her friend "
+               "Luciana De Almeida, both originally from Brazil, had already completed their own 5K and 10K races Saturday. But "
+               "instead of…")
+    st = Story(id="68976dfaa971e3db", source="NBC 5 DFW", source_kind="rss",
+               url="https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/",
+               published=datetime(2026, 12, 12, 22, 24, 23, tzinfo=timezone.utc),
+               title="Dallas Marathon runners enjoy warm weather Saturday before cold front", summary=summary, extra={"scope": "dfw"})
+    st.category = "weather"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.endswith("For some, though, the best part of race day wasn't the weather or crossing the finish line. "
+                                 "It was the people cheering them on."), copy.caption
+    assert copy.caption.split("\n\n")[1].startswith("With a cold front expected"), copy.caption    # the answer stays with its setup
+    # the setup is the last sentence the cap keeps: its answer comes along as part of it
+    text = ("Hundreds of families lined Main Street in downtown Fort Worth for the holiday parade on Saturday morning. The biggest "
+            "surprise of the morning wasn't the floats or the marching bands. It was the snow that started falling halfway through "
+            "the route. Organizers said the parade will return next December with more floats.")
+    out = _sentences(text, max_n=2)
+    assert out[-1] == ("The biggest surprise of the morning wasn't the floats or the marching bands. It was the snow that started "
+                       "falling halfway through the route."), out
+    # an answer too long to come along takes its setup with it: the caption never ends on the tease
+    long_answer = text.replace("halfway through the route.", "halfway through the route, " + "and " * 60 + "more.")
+    assert not any("biggest surprise" in s for s in _sentences(long_answer, max_n=2)), _sentences(long_answer, max_n=2)
+    # a negation that sets nothing up stays as it was, and "It is unclear ..." answers nothing
+    plain = ("Police said a driver crashed into a utility pole on East Lancaster Avenue in Fort Worth early Saturday. The driver "
+             "was not injured in the crash, police said. It is unclear what caused the crash on the wet road.")
+    assert _sentences(plain, max_n=2) == ["Police said a driver crashed into a utility pole on East Lancaster Avenue in Fort Worth "
+                                          "early Saturday.", "The driver was not injured in the crash, police said."]
+    assert _SETUP_RE.search("For some, though, the best part of race day wasn't the weather or crossing the finish line.")
+    assert _SETUP_RE.search("What made the night special wasn't the music.")
+    assert not _SETUP_RE.search("The driver was not injured in the crash, police said.")
+    assert _PAYOFF_RE.match("It was the people cheering them on.") and _PAYOFF_RE.match("It’s the fans who stayed.")
+    assert not _PAYOFF_RE.match("It is unclear what caused the crash.") and not _PAYOFF_RE.match("It was not immediately known.")
