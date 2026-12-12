@@ -1,0 +1,70 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-12T14:02:59.645584+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-071259/03-fewer-than-1-in-6-data-center-operators-say-they/post.jpg",
+    "credit": "Photo: Leila Saidane for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-071259/03-fewer-than-1-in-6-data-center-operators-say-they/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+    "caption": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. The massive value of the incentives equates to about two-thirds of the state’s most recent biennial budget — if lawmakers don’t decide to cut data centers out of these deals next year.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b45176511d979bb4",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+    "summary": "About 16% of surveyed data centers cite tax incentives as a reason for coming to Texas. So, why could Texas give $212 billion away in tax breaks to them? Texas could give away $212 billion to data centers in financial assistance over the life of their projects even though fewer than 1 in 6 developers say these incentives are the reason they want to come to the state, according to a study published by the state’s grid operator. The massive value of the incentives equates to about two-thirds of the state’s most recent biennial budget — if lawmakers don’t decide to cut data centers out of these deals next year. The vast majority of these incentives — $168 billion — come from the state’s sales and use tax exemption for data centers , which a bipartisan coalition of lawmakers have already expressed support for repealing. The remaining $44 billion is made up by incentives from cities and…",
+    "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements",
+    "published": "2026-12-11T23:29:14+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/07/20260504-Data-Centers-Schroeder-LS-07.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Leila Saidane for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Economy",
+        "Politics",
+        "State Government",
+        "Uncategorized",
+        "Democrats",
+        "Electric Reliability Council of Texas",
+        "Gina Hinojosa",
+        "Joan Huffman",
+        "Republicans",
+        "Vikki Goodwin",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Construction at a data center site in Milam County on May 4, 2026. Leila Saidane for The Texas Tribune",
+      "page_credit": "Leila Saidane for The Texas Tribune"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1161
+  }
+}

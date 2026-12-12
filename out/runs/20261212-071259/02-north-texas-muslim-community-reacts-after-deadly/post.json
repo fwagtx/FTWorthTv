@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=-Mf0u6R98kQ",
+  "scheduled_at": "2026-12-12T13:37:59.645584+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas Muslim community reacts after deadly Milwaukee mosque attack",
+    "caption": "WATCH: North Texas Muslim community reacts after deadly Milwaukee mosque attack\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=-Mf0u6R98kQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2852cde3ad3607cd",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "North Texas Muslim community reacts after deadly Milwaukee mosque attack",
+    "summary": "A deadly attack on a mosque in Milwaukee is drawing a response from Muslim community leaders in North Texas. One person was killed and another injured in the targeted attack. The 19-year-old gunman was also shot and killed by an armed individual. NBC 5’s Candace Sweat reports on the response from North Texas Muslim leaders following the violence in Wisconsin.",
+    "url": "https://www.youtube.com/watch?v=-Mf0u6R98kQ",
+    "published": "2026-12-12T04:29:36+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/-Mf0u6R98kQ/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "-Mf0u6R98kQ",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 634,
+      "feed_title": "NBC 5 DFW",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2321
+  }
+}
