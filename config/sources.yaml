@@ -485,6 +485,20 @@ relevance:
     - white settlement
     - azle
     - weatherford
+    # the small cities around Fort Worth (Dec 12, render 790: "Forest Hill Police arrest fugitive..." was dropped as not local);
+    # filters._PLACE_NAMESAKES keeps Lake Worth Beach, Watauga County N.C. and North Richland Hills from counting for them
+    - forest hill
+    - everman
+    - kennedale
+    - lake worth
+    - watauga
+    - richland hills
+    - haslet
+    - pantego
+    - dalworthington gardens
+    - westworth village
+    - sansom park
+    - blue mound
     - cowboys
     - texas rangers
     - texas live

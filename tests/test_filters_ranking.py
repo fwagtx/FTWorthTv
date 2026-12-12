@@ -1107,3 +1107,31 @@ def test_render_784_a_games_highlights_are_sports_whatever_sport_the_words_leave
     assert infer_category(_story("Holiday light show highlights at the Fort Worth Botanic Garden")) != "sports"
     # a wrestling show's matchup is still a show, as render 480 decided
     assert infer_category(_story("SmackDown highlights: Cody Rhodes vs. Drew McIntyre at Dickies Arena")) == "events"
+
+
+def test_render_790_tarrant_countys_small_cities_are_local_news_and_their_namesakes_elsewhere_are_not(settings, now, tmp_path):
+    """Dec 12, render 790: WFAA's "Forest Hill Police arrest fugitive wanted for attempted murder in California" was dropped as
+    "not local enough (relevance 0 < 2)", and FOX 4's "No injuries after house fire spreads to two sheds in Forest Hill" before
+    it: the keywords named Tarrant County's bigger cities and left out the small ones around Fort Worth."""
+    keywords = settings.relevance["keywords"]
+    for title in ("Forest Hill Police arrest fugitive wanted for attempted murder in California",
+                  "No injuries after house fire spreads to two sheds in Forest Hill",
+                  "Everman ISD names new superintendent", "Kennedale council approves new police station",
+                  "Lake Worth ISD superintendent plans to stay amid uncertainty over state takeover",
+                  "Watauga police investigate overnight shooting", "Richland Hills opens new library",
+                  "Haslet family loses home in fire", "Pantego police chief retires",
+                  "Sansom Park man charged after chase", "Blue Mound water main break leaves homes dry"):
+        assert relevance_score(_story(title), keywords) >= 2, title
+    # a namesake in another state is not the Tarrant County city, and the Westlake in the news is Austin's
+    for title in ("Lake Worth Beach commissioners approve new pier", "Manatees crowd the Lake Worth Lagoon",
+                  "Flooding closes roads in Watauga County, N.C.", "Fire destroys home in Forest Hill, Md.",
+                  "Westlake's season ends in state semifinals after second-half collapse against C.E. King"):
+        assert relevance_score(_story(title), keywords) < 2, title
+    # North Richland Hills is one place, not two
+    assert relevance_score(_story("North Richland Hills opens new library"), keywords) == 2
+    # the WFAA story itself is local news again
+    wfaa = Story(id="fh", source="WFAA", source_kind="rss", title="Forest Hill Police arrest fugitive wanted for attempted murder in California",
+                 summary="", url="https://www.wfaa.com/article/news/local/forest-hill-police-arrest-fugitive/287-x", published=now)
+    kept, dropped = filter_stories([wfaa], settings, State(tmp_path / "s.json"), now)
+    assert [s.title for s in kept] == [wfaa.title], dropped
+    assert kept[0].extra.get("scope") == "local"

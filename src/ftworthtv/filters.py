@@ -4458,7 +4458,24 @@ _ALLIANCE_PLACE_RE = re.compile(r"\balliancetexas\b|\balliance(?:-area|\s+(?:air
                                 r"\b(?:in|at|near|around|across|to|from|outside)\s+(?:the\s+)?alliance\b(?!\s+with\b)")
 
 
+# Dec 12, render 790: WFAA's "Forest Hill Police arrest fugitive wanted for attempted murder in California" (and FOX 4's "No
+# injuries after house fire spreads to two sheds in Forest Hill") were dropped as "not local enough": the keywords named Tarrant
+# County's bigger cities and left out the small ones around Fort Worth (Forest Hill, Everman, Kennedale, Lake Worth, Watauga,
+# Richland Hills, Haslet, Pantego, ...). They are keywords now (config/sources.yaml). The ones that share a name with a place in
+# another state count only where the headline does not name that other place (Lake Worth Beach in Florida, Watauga County in
+# North Carolina, Forest Hill in Maryland), and Richland Hills does not count a second time inside North Richland Hills.
+# (Westlake stays out: the Westlake that makes the news is the Austin school, KXAN's "Westlake's season ends in state semifinals")
+_PLACE_NAMESAKES = {
+    "lake worth": re.compile(r"\blake worth(?:\s+(?:beach|lagoon|inlet)\b|,?\s+(?:fla\b\.?|florida\b|fl\b))", re.I),
+    "watauga": re.compile(r"\bwatauga(?:\s+(?:county|river|lake|medical)\b|,?\s+(?:n\.\s?c\.|nc\b|north carolina\b|tenn\b\.?|tennessee\b))", re.I),
+    "forest hill": re.compile(r"\bforest hill,?\s+(?:md\b\.?|maryland\b|la\.|louisiana\b|ontario\b|toronto\b|london\b)", re.I),
+    "richland hills": re.compile(r"\bnorth richland hills\b", re.I),
+}
+
+
 def _place_hit(kw: str, text: str) -> bool:
+    if kw in _PLACE_NAMESAKES:
+        text = _PLACE_NAMESAKES[kw].sub(" ", text)
     if kw == "alliance":
         return bool(_ALLIANCE_PLACE_RE.search(text))
     if kw not in AMBIGUOUS_PLACES:
