@@ -23,7 +23,8 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 20
+    "2026-12-11": 20,
+    "2026-12-12": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -253,6 +254,10 @@
       "politics": 1,
       "sports": 5,
       "weather": 1
+    },
+    "2026-12-12": {
+      "crime": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -376,6 +381,9 @@
     "2026-12-11": {
       "rss": 18,
       "video": 2
+    },
+    "2026-12-12": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -496,6 +504,10 @@
       "dfw": 5,
       "local": 12,
       "texas": 3
+    },
+    "2026-12-12": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -706,7 +718,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T22:26:00-06:00",
+  "last_post_at": "2026-12-12T07:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5052,6 +5064,19 @@
       "title": "Arlington residents complain about the maintenance of a canal running through a neighborhood",
       "url": "https://www.youtube.com/watch?v=xZ3FSU0qiNw"
     },
+    "dbaa02186957f8a6": {
+      "at": "2026-12-12T07:26:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465128909",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3859388640939128241",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Police officer arrested again by Arlington Police Department",
+      "url": "https://www.wfaa.com/article/news/crime/police-officer-arrested-again-arlington-police-department/287-9f6b43df-0297-4adb-9c45-8b9700c03fc4"
+    },
     "dc38e26db37471b8": {
       "at": "2026-12-04T15:18:35-06:00",
       "category": "events",
@@ -5806,6 +5831,19 @@
       "source": "City of Fort Worth",
       "title": "‘Cease the Grease’ this holiday season",
       "url": "https://www.fortworthtexas.gov/news/2026/11/Cease-the-Grease-this-holiday-season"
+    },
+    "fe872d3eeacc1a6a": {
+      "at": "2026-12-12T07:01:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465128871",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=9126891049700639026",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "'He will forever be a Cowboy!': OSU announces sudden death of Plano high school golf commit",
+      "url": "https://www.wfaa.com/article/sports/golf/he-will-forever-be-a-cowboy-osu-announces-sudden-death-plano-high-school-golf-commit/287-62f9f030-11f8-4c2a-884e-c90e1f679d44"
     },
     "fea6f03188d04472": {
       "at": "2026-12-09T20:55:00-06:00",
@@ -6659,6 +6697,11 @@
       "at": "2026-12-04T14:56:17.572537+00:00",
       "reason": "Fort Worth Report's holiday roundup: no holiday file was found for 'holiday parade downtown night', and the skyline fallback put a June-gree",
       "title": "Holiday happenings ‘yule’ look forward to across Fort Worth"
+    },
+    "4c93734ae43a5b64": {
+      "at": "2026-12-12T12:25:17.977639+00:00",
+      "reason": "not clearly Fort Worth news: WFAA's YouTube video \"Doña Maria's final chapter in North Texas\" (a Dominican restaurant's closing) names no pl",
+      "title": "Doña Maria's final chapter in North Texas"
     },
     "4e86eb6e02556dab": {
       "at": "2026-11-26T19:13:49.684641+00:00",
@@ -8103,7 +8146,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 414,
+  "total_posts": 416,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8146,9 +8189,14 @@
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
     "6fcdb2279731cf04": {
-      "at": "2026-12-12T04:14:15.413865+00:00",
+      "at": "2026-12-12T12:25:17.979965+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
+    },
+    "82b2db337068b918": {
+      "at": "2026-12-12T12:25:17.979958+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Two people shot Friday in White Settlement, officials say"
     },
     "8e47095b424023fc": {
       "at": "2026-12-11T15:14:38.717871+00:00",
@@ -8181,7 +8229,7 @@
       "title": "Lockdown at Chisholm Trail HS lifted following gun scare"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-12T03:46:56.235834+00:00",
+      "at": "2026-12-12T12:25:17.979929+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     }
