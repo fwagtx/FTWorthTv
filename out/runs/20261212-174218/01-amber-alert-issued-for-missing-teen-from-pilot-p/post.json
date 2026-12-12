@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-174218/01-amber-alert-issued-for-missing-teen-from-pilot-p/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-174218/01-amber-alert-issued-for-missing-teen-from-pilot-p/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Amber Alert issued for missing teen from Pilot Point",
+    "caption": "The Texas Department of Public Safety has issued an Amber Alert for a North Texas teen last seen on Wednesday. Police said 16-year-old Chloe Aviles was last seen wearing a light gray zip-up sweatshirt and gray pants.\n\nAuthorities said the teen, who has dark brown eyes and hair, is 5’0′ and 90 lbs and has a shaved slit in her left eyebrow. According to the alert, Aviles was last seen in the 300 block of West Main St. in Pilot Point on Dec. 9 around 8:40 p.m.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/amber-alert-issued-for-a-teen-from-pilot-point/4117909/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "18b81cfc760f13cc",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Amber Alert issued for missing teen from Pilot Point",
+    "summary": "The Texas Department of Public Safety has issued an Amber Alert for a North Texas teen last seen on Wednesday. Police said 16-year-old Chloe Aviles was last seen wearing a light gray zip-up sweatshirt and gray pants. Authorities said the teen, who has dark brown eyes and hair, is 5’0′ and 90 lbs and has a shaved slit in her left eyebrow. According to the alert, Aviles was last seen in the 300 block of West Main St. in Pilot Point on Dec. 9 around 8:40 p.m. People are urged to call 911 if they see the teen or know of her whereabouts.",
+    "url": "https://www.nbcdfw.com/news/local/amber-alert-issued-for-a-teen-from-pilot-point/4117909/",
+    "published": "2026-12-12T20:51:29+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/Untitled-Design-22.png?fit=1200,675&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 0.8061
+  }
+}
