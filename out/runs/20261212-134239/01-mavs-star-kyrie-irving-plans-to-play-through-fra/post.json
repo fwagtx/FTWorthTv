@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-134239/01-mavs-star-kyrie-irving-plans-to-play-through-fra/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-134239/01-mavs-star-kyrie-irving-plans-to-play-through-fra/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach says",
+    "caption": "Dallas Mavericks coach Dusty May says Kyrie Irving has a fractured thumb on his non-shooting hand, but the star guard plans to play through the injury.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/mavs-star-kyrie-irving-plans-to-play-through-fractured-thumb-on-his-non-shooting-hand-coach-says/616-f97558e7-b0ea-4d5b-8732-79dc131206f6\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c0b74c244fd05144",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach says",
+    "summary": "Dallas Mavericks coach Dusty May says Kyrie Irving has a fractured thumb on his non-shooting hand, but the star guard plans to play through the injury. May says...",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/mavs-star-kyrie-irving-plans-to-play-through-fractured-thumb-on-his-non-shooting-hand-coach-says/616-f97558e7-b0ea-4d5b-8732-79dc131206f6",
+    "published": "2026-12-12T19:16:59+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/41fb5f27-6534-45eb-9f68-d469c1530907/20261212T191010/41fb5f27-6534-45eb-9f68-d469c1530907_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "associatedpress",
+        "syndication",
+        "mavericks",
+        "sports",
+        "nba",
+        "basketball"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8994
+  }
+}
