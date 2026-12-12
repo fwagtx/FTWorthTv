@@ -606,11 +606,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police seek public's help to find missing 13-year-old boy Jace Crenshaw"
     },
-    "69917ac2507b898d": {
-      "at": "2026-12-10T20:18:03.476213+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Arlington ISD to vote on revised innovation plan after public feedback"
-    },
     "72f719fe971ae90d": {
       "at": "2026-12-10T23:19:40.451946+00:00",
       "reason": "daily cap for community reached",
@@ -705,6 +700,11 @@
       "at": "2026-12-12T00:16:59.894044+00:00",
       "reason": "daily cap for crime reached",
       "title": "Police shoot, kill armed man at mental health facility in Fort Worth"
+    },
+    "f13ee30a03cf1c0f": {
+      "at": "2026-12-12T20:44:35.889703+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas ISD officer uninjured after shooting, police investigating, officials say"
     },
     "f26d9477837e755f": {
       "at": "2026-12-10T23:47:09.838302+00:00",
@@ -8283,7 +8283,7 @@
       "title": "What's next for local immigration enforcement in Texas in 2027?"
     },
     "289b040469aaa796": {
-      "at": "2026-12-12T18:18:22.028883+00:00",
+      "at": "2026-12-12T20:44:35.890407+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Need holiday date night plans? Arts groups have you covered"
     },
