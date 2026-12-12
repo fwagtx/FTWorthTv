@@ -1959,3 +1959,31 @@ def test_render_748_a_release_that_leads_with_its_brokers_is_theirs(settings, no
                   image_policy="none", extra={"scope": "local", "feed_title": "The Business Press"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "a broker's release about a deal it brokered (reads like an ad)"
+
+
+def test_render_781_one_business_opening_or_closing_in_another_city_is_that_citys_news(settings, now):
+    """Dec 12, render 781: WFAA's "Popular Irving-based Dominican restaurant to close its doors" (food, dfw) waited in the queue the
+    morning its video, "Doña Maria's final chapter in North Texas", was skipped as not Fort Worth news. One business opening,
+    closing or moving in another city is that city's news; a chain's news across the region and a business on our side stay."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, other_city_business
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Popular Irving-based Dominican restaurant to close its doors"
+    assert other_city_business(title)
+    for t in ("Houston Vietnamese restaurant thanks community as it prepares to shut down after 37 years",
+              "‘Our story does not end here’ | Houston Filipino café closes after costly building upgrade requirement",
+              "Dallas bakery opens second location in Bishop Arts", "Plano's oldest bookstore says goodbye after 50 years"):
+        assert other_city_business(t), t
+    for t in ("Hot dog chain Portillo's closes 2 DFW restaurants", "Dallas restaurant opens Fort Worth location on Magnolia",
+              "Historic Fort Worth Public Market reopens after 30 years", "Irving police investigate shooting outside restaurant",
+              "Dallas Cowboys open practice to fans", "H-E-B to open its first store in Arlington",
+              "Fire destroys Dallas restaurant overnight"):
+        assert not other_city_business(t), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="c1ba82e58a280d67", source="WFAA", source_kind="rss", title=title, summary="",
+                  url="https://www.wfaa.com/article/news/local/irving-dominican-restaurant-closing/287-0000",
+                  published=now - timedelta(hours=1), weight=0.6, image_policy="none",
+                  extra={"scope": "dfw", "feed_title": "WFAA"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "one business opening or closing in another city, not Fort Worth or regional news"

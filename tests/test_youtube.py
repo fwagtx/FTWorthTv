@@ -294,3 +294,35 @@ def test_render_766_a_shows_name_and_a_date_is_its_episode_not_news():
         assert not program_episode(t), t
     assert wanted_title(arlington, "Arlington opens new east library branch")
     assert wanted_title(arlington, "Arlington Holiday Lights Parade Returns on Dec. 12, 2026")
+
+
+def test_render_781_one_business_somewhere_in_north_texas_is_ours_only_when_the_description_says_so():
+    """Dec 12, render 781: WFAA's "Doña Maria's final chapter in North Texas" ("A mother & daughter opened a restaurant with a
+    simple goal, to share a tasted of their Dominican culture. But now, they tell WFAA why it's time for a new chapter.") was
+    drafted as a link post; the restaurant was in Irving (WFAA's article that night: "Popular Irving-based Dominican restaurant
+    to close its doors"). One business somewhere in a 13-county region is ours only when the description puts it on our side."""
+    from ftworthtv.sources.youtube import names_one_business, names_our_place, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True}
+    title = "Doña Maria's final chapter in North Texas"
+    desc = ("A mother & daughter opened a restaurant with a simple goal, to share a tasted of their Dominican culture. But now, "
+            "they tell WFAA why it's time for a new chapter.")
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(wfaa, title, {}, desc)
+    assert names_our_place(title.lower(), desc.replace("opened a restaurant", "opened a restaurant in Fort Worth"))
+    assert wanted_title(wfaa, title, {}, desc.replace("opened a restaurant", "opened a restaurant on Magnolia Avenue in Fort Worth"))
+    for d in ("The bakery is closing its doors after 40 years.", "They own a food truck that serves birria.",
+              "The family is closing their restaurant after 20 years.", "The couple started their own business in 2019.",
+              "The cafe will close for good on Sunday.", "He opened up a barbershop on the east side."):
+        assert names_one_business(d.lower()), d
+        assert not names_our_place("a family's farewell in north texas", d), d
+    # many businesses, a store in the weather's story, a shopper's errand and a business owner's view are not one business's
+    # story, and the region's weather stays the region's
+    for d in ("Small businesses are closing their doors.", "Shoppers ran to the store before the freeze.",
+              "The store is closing early because of ice.", "Workers are closing the store early as ice moves in.",
+              "Small business owners say prices keep rising.", "A gunman opened fire at a store.", "Kroger is closing 3 stores.",
+              "The store reopened after power came back.", "Officials opened for business at 9."):
+        assert not names_one_business(d.lower()), d
+    assert names_our_place("north texas weather: ice possible friday", "Shoppers ran to the store before the freeze.")
+    assert wanted_title(wfaa, "DFW Weather: Heading into a warm-up before another major cool-down", {}, "")
+    assert wanted_title(wfaa, "Historic Fort Worth Public Market reopens after 30 years", {},
+                        "The building's owners opened the market's doors to shoppers Friday.")

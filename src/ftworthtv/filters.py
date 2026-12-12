@@ -908,7 +908,28 @@ def other_city_civic(title: str) -> bool:
         and not any(p in low for p in _TARRANT_PLACES)
 
 
-_NAME_RUN_RE = re.compile(r"\b([A-Z][\w&.'’-]+(?:\s+(?:of\s+)?[A-Z][\w&.'’-]+)+)\b")
+# Dec 12, render 781: WFAA's "Popular Irving-based Dominican restaurant to close its doors" (food, dfw) waited in the queue the
+# morning its video, "Doña Maria's final chapter in North Texas", was skipped: one restaurant, shop or business opening, closing
+# or moving in another city is that city's news, not Fort Worth or regional news. A chain's news across the region ("... closes
+# 10 DFW stores") names no one other city, and a business that comes to our side names our side.
+_OTHER_CITY_BUSINESS_RE = re.compile(
+    r"\b(?:dallas|plano|frisco|garland|irving|mckinney|denton|richardson|mesquite|carrollton|lewisville|allen|rowlett|desoto|"
+    r"duncanville|cedar hill|lancaster|addison|las colinas|deep ellum|bishop arts|lower greenville|oak cliff|houston|austin|"
+    r"san antonio|el paso|waco)(?:-based|-area|'s|’s)?\s+(?:[\w'’&-]+\s+){0,3}?"
+    r"(?:restaurant|caf[eé]|bakery|food truck|diner|taqueria|eatery|bistro|brewery|winery|distillery|coffee shop|donut shop|"
+    r"barbershop|salon|boutique|bookstore|bar|store|shop|business|steakhouse|pizzeria|cantina|grocery|grocer)\b[^.:|]{0,40}?"
+    r"\b(?:to close|clos(?:es|ed|ing)|shut(?:s|ting)? down|shutters?|shuttered|to shut|reopen(?:s|ed|ing)?|opens?|opening|to open|"
+    r"moves?|moving|relocat(?:es|ed|ing)|says goodbye|bids farewell|last day)\b", re.I)
+
+
+def other_city_business(title: str) -> bool:
+    """'Popular Irving-based Dominican restaurant to close its doors': one business opening, closing or moving in another
+    city is that city's news (Dec 12, render 781)."""
+    low = (title or "").lower()
+    return bool(_OTHER_CITY_BUSINESS_RE.search(title or "")) and not any(p in low for p in _TARRANT_PLACES)
+
+
+_NAME_RUN_RE =re.compile(r"\b([A-Z][\w&.'’-]+(?:\s+(?:of\s+)?[A-Z][\w&.'’-]+)+)\b")
 
 
 def _subject_names(text: str) -> set[str]:
@@ -5074,6 +5095,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and other_city_civic(story.title):
             dropped.append((story, "another city's street or park dedication"))
+            continue
+        if story.source_kind in ("rss", "video") and other_city_business(story.title):
+            dropped.append((story, "one business opening or closing in another city, not Fort Worth or regional news"))
             continue
         if story.source_kind == "video":
             vtwin = state.recent_title_like(story.title, now, hours=48,

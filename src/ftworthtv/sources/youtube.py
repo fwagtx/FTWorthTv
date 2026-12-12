@@ -111,6 +111,37 @@ _TRIP_FROM_RE = re.compile(r"\b(?:from|out of|leaving|left)\s+(?:dfw|dallas-fort
                            re.I)
 
 
+# Dec 12, render 781: WFAA's "Doña Maria's final chapter in North Texas" ("A mother & daughter opened a restaurant with a simple
+# goal, to share a tasted of their Dominican culture. But now, they tell WFAA why it's time for a new chapter.") was drafted as a
+# link post; the restaurant was in Irving (WFAA's article that night: "Popular Irving-based Dominican restaurant to close its
+# doors"). A title that names only the region over a description about one restaurant, shop or business someone opened, runs or
+# is closing is that one place's story, somewhere in a 13-county region; like a "North Texas" store in the title (render 432),
+# it is ours only when the description puts it on our side. Shoppers who "ran to the store" before a freeze run no business.
+# One business, never many: "small businesses are closing their doors" across the region is the region's trend, and a store
+# that closes early for the ice is the weather's story.
+_BUSINESS_NOUN = (r"(?:restaurant|caf[eé]|bakery|food truck|diner|taqueria|eatery|bistro|brewery|winery|distillery|(?:coffee|tea|"
+                  r"donut|doughnut|pastry|barber|flower|thrift|record|antique|vintage|gift|bike|pawn|repair|tattoo) ?shop|barbershop|"
+                  r"salon|boutique|bookstore|store|shop|food hall|(?:small |family |family-owned |black-owned |minority-owned |"
+                  r"women-owned )?business)\b(?!\s+(?:owners?|community|district|association|leaders?|chambers?|groups?|days?|"
+                  r"hours|news|travel(?:ers)?|trips?|class(?:es)?|school|card|cards|plan|model)\b)")
+_NOT_BETWEEN = r"(?!(?:to|at|in|on|by|for|from|into|near|outside|inside|behind|past|of|with|and|or)\b)"
+_RUNS_A_BUSINESS_RE = re.compile(
+    r"\b(?:open(?:s|ed|ing)?|reopen(?:s|ed|ing)?|own(?:s|ed|ing)?|run(?:s|ning)?|ran|start(?:s|ed|ing)?|launch(?:es|ed|ing)?|"
+    r"found(?:s|ed|ing)?|sell(?:s|ing)?|sold|took over|tak(?:es|ing) over|inherit(?:s|ed|ing)?)\s+(?:up\s+)?"
+    r"(?:(?:a|an|the|their|his|her|its|our|this|that)\s+)?(?:" + _NOT_BETWEEN + r"[\w'’&-]+\s+){0,3}?" + _BUSINESS_NOUN + "|"
+    # closing it: "closing their restaurant" is the owners'; "closing the store early" for the ice is not one business's story
+    r"\b(?:clos(?:e|es|ed|ing)|shut(?:s|ting)? down)\s+(?:their|his|her|its|our)\s+(?:" + _NOT_BETWEEN + r"[\w'’&-]+\s+){0,3}?" +
+    _BUSINESS_NOUN + "|"
+    r"\b" + _BUSINESS_NOUN + r"[^.]{0,30}?\b(?:(?:is|are|was|will be|will) )?(?:(?:clos(?:e|es|ed|ing)|to close|shut(?:s|ting)? down|"
+    r"to shut down)\s+(?:(?:its|their) doors|for good|permanently|after \d+ years)|permanently clos(?:es|ed|ing))\b", re.I)
+
+
+def names_one_business(text: str) -> bool:
+    """'A mother & daughter opened a restaurant ...', '... the bakery is closing its doors': the story is one business
+    someone opened, runs or is closing (Dec 12, render 781)."""
+    return bool(_RUNS_A_BUSINESS_RE.search(text or ""))
+
+
 def names_our_place(title: str, desc: str = "") -> bool:
     """A Tarrant-side place, or the region as a whole; but a title whose subject is Dallas ("The Dallas Foundation awards
     ... to North Texas nonprofits") does not become ours because it also says North Texas, and "a North Texas woman" is
@@ -124,7 +155,7 @@ def names_our_place(title: str, desc: str = "") -> bool:
         return False
     low_desc = (desc or "").lower()
     if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text) or \
-            _REGIONAL_EVENT_RE.search(text):
+            _REGIONAL_EVENT_RE.search(text) or names_one_business(text) or names_one_business(low_desc):
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
     # Dec 6, render 580: FOX 4's "Severe storms cause damage in North Texas, but some events go on" ("... some events being
     # postponed. But a holiday tradition in Denton went on."): a regional title whose description sets the story in other
