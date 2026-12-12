@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 6
+    "2026-12-12": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -256,7 +256,7 @@
       "weather": 1
     },
     "2026-12-12": {
-      "crime": 2,
+      "crime": 3,
       "other": 1,
       "sports": 2,
       "weather": 1
@@ -386,7 +386,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 4,
+      "rss": 5,
       "video": 1
     }
   },
@@ -511,7 +511,7 @@
     },
     "2026-12-12": {
       "dfw": 1,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -615,6 +615,11 @@
       "at": "2026-12-10T23:19:40.451946+00:00",
       "reason": "daily cap for community reached",
       "title": "Nonprofit aims to stuff 1K stockings for homeless people, those in addiction recovery"
+    },
+    "7e7d7599e1dc0030": {
+      "at": "2026-12-12T17:13:55.272566+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Forest Hill Police arrest fugitive wanted for attempted murder in California"
     },
     "82b2db337068b918": {
       "at": "2026-12-12T04:44:23.702781+00:00",
@@ -728,7 +733,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T10:21:00-06:00",
+  "last_post_at": "2026-12-12T11:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3923,6 +3928,20 @@
       "source": "Fort Worth Report",
       "title": "How a Fort Worth teen turned a chicken coop into a mission to help others",
       "url": "https://fortworthreport.org/2026/12/08/how-a-fort-worth-teen-turned-a-chicken-coop-into-a-mission-to-help-others/"
+    },
+    "a4fd2c3f16ab96f1": {
+      "at": "2026-12-12T11:25:00-06:00",
+      "category": "crime",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465396134",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2848662770168253003",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect",
+      "url": "https://www.wfaa.com/article/news/crime/17-year-old-killed-fort-worth-shooting-fatal/287-4429aca4-ea51-401e-8d3d-6d28cf7e4d0e"
     },
     "a65a506b6fda9217": {
       "at": "2026-12-06T19:55:00-06:00",
@@ -8223,7 +8242,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 420,
+  "total_posts": 421,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8311,7 +8330,7 @@
       "title": "North Texas Muslims call for unity after attacks on Muslim communities nationwide"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-12T14:42:51.450205+00:00",
+      "at": "2026-12-12T17:13:55.273182+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
