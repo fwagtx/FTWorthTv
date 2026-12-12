@@ -1,0 +1,66 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-12T13:07:31.038075+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-064231/02-the-music-awards-ballot-for-2026-is-now-live/post.jpg",
+    "credit": "Photo: Nil NZ via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2024_Aotearoa_Music_Awards.jpg",
+    "photo_id": "commons-170432022",
+    "subject": "entity:music awards"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-064231/02-the-music-awards-ballot-for-2026-is-now-live/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "The Music Awards Ballot for 2026 is Now Live!",
+    "caption": "Complete your online ballot by New Year’s Eve. Along with your top choices, we added a few of our critics’ picks, and now it’s time to make your final selections by Thu, Dec 31 at midnight.\n\nWithout further ado, here are the nominees: The nominees for Best Album are Damn Feelings by Runaway Sky, High Horse by Cut Throat Finches, Mandyland by Mandy Hand, Matador by Royal Sons.",
+    "first_comment": "Source: Fort Worth Weekly https://www.fwweekly.com/2026/12/11/the-music-awards-ballot-for-2026-is-now-live/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "58cf1ab3dce09a53",
+    "source": "Fort Worth Weekly",
+    "source_kind": "rss",
+    "title": "The Music Awards Ballot for 2026 is Now Live!",
+    "summary": "Complete your online ballot by New Year’s Eve. Here at the Weekly, winter means Music Awards season! During the November voting phase, we asked you to nominate your favorites in various categories, and you did not disappoint. Along with your top choices, we added a few of our critics’ picks, and now it’s time to make your final selections by Thu, Dec 31 at midnight. Without further ado, here are the #FWWMA26 nominees: The nominees for Best Album are Damn Feelings by Runaway Sky, High Horse by Cut Throat Finches, Mandyland by Mandy Hand, Matador by Royal Sons. Michael Lee & The Wartime Limousine (self-titled), Mistakes Were Made — Live! by Darth Vato, and Weaponeyes by Heavy Petal. The nominees for Best Americana/Roots Band are Cut Throat Finches, Denver Williams & The Gas Money, Ghost Roper, Left Arm Tan, Runaway Sky, Tommy Luke. and Two Guys Walk Into a Bar. The nominees for Best…",
+    "url": "https://www.fwweekly.com/2026/12/11/the-music-awards-ballot-for-2026-is-now-live/",
+    "published": "2026-12-12T00:40:42+00:00",
+    "category_hint": "culture",
+    "image_url": "https://www.fwweekly.com/wp-content/uploads/2026/12/MA26-1080x1080.jpg",
+    "image_credit": "Photo: Fort Worth Weekly",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Fort Worth Weekly",
+      "national": false,
+      "feed_tags": [
+        "Crosstown Sounds",
+        "Music Awards",
+        "817",
+        "arlington",
+        "band",
+        "bands",
+        "fort worth",
+        "FWWMAF26",
+        "local",
+        "music",
+        "music awards"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 0,
+    "score": 0.1744
+  }
+}

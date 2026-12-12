@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=mOWEdEZ4b8Y",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students",
+    "caption": "WATCH: NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students\n\nIt’s a holiday performance Arlington ISD students won’t soon forget.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=mOWEdEZ4b8Y\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "0e882fcfd722f246",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students",
+    "summary": "It’s a holiday performance Arlington ISD students won’t soon forget. Multiple Grammy Award-winning gospel artist Kirk Franklin will share the stage with Arlington high school students this weekend for a special holiday concert. NBC 5’s Jala Washington went inside a high school choir rehearsal as students prepared for their big moment and sat down exclusively with Franklin to discuss what the performance means to him and what audiences can expect.",
+    "url": "https://www.youtube.com/watch?v=mOWEdEZ4b8Y",
+    "published": "2026-12-12T04:29:56+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/mOWEdEZ4b8Y/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "mOWEdEZ4b8Y",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 669,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2898
+  }
+}
