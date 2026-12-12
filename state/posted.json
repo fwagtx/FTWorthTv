@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 7
+    "2026-12-12": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -258,7 +258,7 @@
     "2026-12-12": {
       "crime": 3,
       "other": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -386,7 +386,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -510,7 +510,7 @@
       "texas": 3
     },
     "2026-12-12": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 5,
       "texas": 1
     }
@@ -738,7 +738,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T11:25:00-06:00",
+  "last_post_at": "2026-12-12T13:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5867,6 +5867,19 @@
       "title": "North Texas mother charged with leaving four young children alone by roadway, sheriff's office says",
       "url": "https://www.wfaa.com/article/news/crime/north-texas-mother-charged-leaving-four-young-children-alone-by-roadway-sheriffs-office/287-9046c5f2-e964-48c1-a1e4-322d5e01073c"
     },
+    "fc7cca6df714f132": {
+      "at": "2026-12-12T13:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465511831",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6689345003087021475",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "ESPN Top Headlines",
+      "title": "Mavericks' Irving has thumb fracture, but considered day-to-day",
+      "url": "https://www.espn.com/nba/story/_/id/50761975/mavs-kyrie-irving-thumb-fracture-need-surgery"
+    },
     "fce28073d4f440ec": {
       "at": "2026-11-21T08:50:00-06:00",
       "category": "weather",
@@ -7089,6 +7102,11 @@
       "reason": "a brokerage's press release (ad-like caption) about a Flower Mound office sale, not Fort Worth news; photo was a fairy-tree chalk house",
       "title": "Vision Commercial Completes Significant Office Sale in Flower Mound"
     },
+    "725227be6d389b87": {
+      "at": "2026-12-12T19:17:11.074857+00:00",
+      "reason": "not Fort Worth news: a WFAA YouTube link about the Federal Reserve's rate decision, told through a Dallas realtor; a national economy story ",
+      "title": "Federal Reserve raises interest rate’s impact on North Texas housing market"
+    },
     "729eadc821d9c30e": {
       "at": "2026-12-05T19:49:12.369912+00:00",
       "reason": "Variety's 'Boost Oscar's Original Song Category': an awards-season forecast, national entertainment and not Fort Worth news; it passed as a ",
@@ -8247,7 +8265,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 421,
+  "total_posts": 422,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
