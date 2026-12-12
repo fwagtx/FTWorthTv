@@ -8838,3 +8838,23 @@ def test_render_774_a_sentence_on_the_request_keeps_the_sentence_that_made_it(se
                                 ("The vote is set for Jan. 13.", ["Council members voted to delay it."], ["Council members will vote again."]),
                                 ("The request comes after a dry summer.", [], [])):
         assert not _names_dropped_act(part, dropped, kept), part
+
+
+def test_render_778_an_innovation_plan_is_the_district_of_innovation_plan():
+    """Dec 11, render 778: the Fort Worth Report's "Arlington ISD renewed a district of innovation plan. What does that mean for
+    schools?" was drafted for 9:56 pm, nine and a half hours after NBC 5's "Arlington ISD revised innovation plan passed after
+    public feedback" went out: one board vote on one plan, and the posted headline's "innovation plan" never made the District of
+    Innovation topic. A district's "innovation plan" is its District of Innovation plan."""
+    from ftworthtv.filters import same_district_plan
+    posted = "Arlington ISD revised innovation plan passed after public feedback"
+    title = "Arlington ISD renewed a district of innovation plan. What does that mean for schools?"
+    lead = ("Proposals on class size and planning periods led to scrutiny of the plan. Trustees and AISD officials said their "
+            "purposes were misinterpreted.")
+    assert same_district_plan(title, lead, posted)
+    assert same_district_plan("Arlington ISD trustees approve District of Innovation plan without class size waiver", "", posted)
+    assert same_district_plan("Arlington ISD board weighs changes to its innovation plan", "",
+                              "Arlington ISD to review District of Innovation Plan ahead of board vote")
+    # another district's plan, or the same district's other news, is not that story
+    assert not same_district_plan("Fort Worth ISD renews its district of innovation plan", "", posted)
+    assert not same_district_plan("Arlington ISD trustees approve bond election for May", "", posted)
+    assert not same_district_plan("Arlington ISD seeks input on proposed bell schedule changes", "", posted)

@@ -4160,7 +4160,11 @@ _DISTRICT_NAME_RE = re.compile(r"\b([A-Z][\w'’.]*(?:[ -][A-Z][\w'’.]*){0,3})
 _PENDING_PLAN_RE = re.compile(r"\b(?:plans?|proposals?|propos(?:e|es|ed|ing)|(?:changes?|overhaul|revisions?) (?:to|in|for)|"
                               r"consider(?:s|ing)?|review(?:s|ing)?|weigh(?:s|ing)?|feedback|input|surveys?|public hearings?|"
                               r"town halls?|ahead of (?:a |the |its )?(?:board )?vote|(?:to|will) vote|votes? on)\b", re.I)
-_PLAN_TOPICS = (("district of innovation", r"district of innovation"), ("class size", r"class[- ]sizes?|class[- ]size ratios?"),
+# Dec 11, render 778: the Fort Worth Report's "Arlington ISD renewed a district of innovation plan. What does that mean for
+# schools?" was drafted for 9:56 pm, nine and a half hours after NBC 5's "Arlington ISD revised innovation plan passed after
+# public feedback" went out: one vote on one plan. A district's "innovation plan" is its District of Innovation plan
+_PLAN_TOPICS = (("district of innovation", r"district of innovation|innovation plans?"),
+                ("class size", r"class[- ]sizes?|class[- ]size ratios?"),
                 ("calendar", r"(?:school )?calendars?|(?:first|start) (?:day|date)s? of school|school start dates?"),
                 ("certification", r"teacher certification|certif\w+ requirements?|uncertified teachers?"),
                 ("hiring", r"hiring|probationary contracts?"), ("attendance", r"attendance (?:rules?|requirements?|for credit)"),
