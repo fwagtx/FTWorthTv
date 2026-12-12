@@ -196,12 +196,38 @@ def newsroom_credit(story: Story) -> str:
     return m.group(0) if m else ""
 
 
+# Dec 11, render 773: the Report's "Arlington ISD renewed a district of innovation plan. What does that mean for schools?" led
+# with its own photo of the district's boardroom, the caption closing "(Maria Crane | Fort Worth Report/CatchLight Local/Report
+# for America)" and the page giving no credit line. With no line to read, the photo was taken for an uncredited one, and the
+# card fell back to a library school bus at an Army post's school. A caption's closing credit that names the outlet itself is
+# the photo's credit line; the fellowships that place a newsroom's photographers (CatchLight Local, Report for America) are
+# programs, not names.
+_FELLOWSHIP_RE = re.compile(r"\b(?:CatchLight(?:\s+Local)?|Report\s+for\s+America)\b", re.I)
+
+
+def caption_credit(story: Story) -> str:
+    """The credit a page closes its caption with ("(Maria Crane | Fort Worth Report/CatchLight Local/Report for America)", or
+    a closing "Credit: ..." line), when it names the outlet itself; else ""."""
+    caption = (story.extra.get("page_caption") or "").strip()
+    closing = _CLOSING_CREDIT_RE.search(caption) or re.search(r"\(([^()]{3,80})\)\s*$", caption)
+    credit = closing.group(1).strip() if closing else ""
+    own = _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",))
+    return credit if credit and any(o and o.lower() in credit.lower() for o in own) else ""
+
+
+def photo_credit_line(story: Story) -> str:
+    """The page's credit line, or else the caption's closing credit when it names the outlet (render 773)."""
+    return (story.extra.get("page_credit") or "").strip() or caption_credit(story)
+
+
 def named_credit(story: Story) -> bool:
     """A newsroom's photo credit names the photographer ("Maria Crane | Fort Worth Report", "Michael Cavazos for The Texas
     Tribune"). Nov 25: a former agency head's official headshot in a Texas Tribune graphic came with no credit line at all,
     and the Tribune's terms cover only its own staff's photos."""
-    credit = (story.extra.get("page_credit") or "").strip()
-    rest = re.sub(re.escape(story.source), " ", credit, flags=re.I)
+    rest = re.sub(re.escape(story.source), " ", photo_credit_line(story), flags=re.I)
+    for own in _OWN_NEWSROOMS.get((story.source or "").lower(), ()):
+        rest = re.sub(re.escape(own), " ", rest, flags=re.I)
+    rest = _FELLOWSHIP_RE.sub(" ", rest)
     rest = re.sub(r"\b(?:photo|photos|by|for|the|staff|credit|via)\b|[|/,:()\-–—]", " ", rest, flags=re.I)
     return bool(re.search(r"\b[A-Z][a-z]+\b", rest))
 
@@ -282,7 +308,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             background = _download(story.image_url, workdir / "source")
         if background:
             credit, license_, provider, source_url = story.image_credit or f"Photo: {story.source}", story.image_license or "official", "source", story.url
-            page_credit = (story.extra.get("page_credit") or "").strip()
+            page_credit = photo_credit_line(story)
             if page_credit and not story.official and page_credit.lower() not in credit.lower() and not _THIRD_PARTY_RE.search(page_credit) \
                     and not _WIRE_TAG_RE.search(page_credit):
                 credit = f"Photo: {page_credit}" if story.source.lower() in page_credit.lower() else f"Photo: {page_credit} / {story.source}"

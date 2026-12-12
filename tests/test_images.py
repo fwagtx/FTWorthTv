@@ -806,3 +806,60 @@ def test_render_680_a_family_name_in_quotes_is_a_private_person_never_a_beat(set
     # a chain's name is possessive: "Papa John's" and "Uncle Julio's" are businesses, searched as before
     assert not kin_name("Papa John's") and not kin_name("Uncle Julio's")
     assert not plan_subject("Papa John's opens its first Fort Worth store in a decade", "", "business").private
+
+
+def test_render_773_a_captions_closing_credit_names_the_reports_photographer(settings, now, tmp_path, monkeypatch):
+    """Dec 11, render 773: the Fort Worth Report's "Arlington ISD renewed a district of innovation plan. What does that mean for
+    schools?" led with its own photo of the district's boardroom sign, the caption closing "(Maria Crane | Fort Worth
+    Report/CatchLight Local/Report for America)" and the page giving no credit line. The photo was taken for an uncredited one
+    and the card fell back to a library school bus at an Army post's school. Held back by hand for a re-render."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images import caption_credit, named_credit, photo_credit_line
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    caption = ("Arlington ISD trustees voted to approve a slew of state law exemptions on Dec. 10, 2026. (Maria Crane | Fort Worth "
+               "Report/CatchLight Local/Report for America)")
+    story = Story(id="bbdfe9a1bcf0a0be", source="Fort Worth Report", source_kind="rss",
+                  title="Arlington ISD renewed a district of innovation plan. What does that mean for schools?",
+                  summary="Proposals on class size and planning periods led to scrutiny of the plan. Trustees and AISD officials said "
+                          "their purposes were misinterpreted.",
+                  url="https://fortworthreport.org/2026/12/11/arlington-isd-renewed-a-district-of-innovation-plan-what-does-that-"
+                      "mean-for-schools/",
+                  published=now, image_url="https://fortworthreport.org/wp-content/uploads/2026/12/0120-AISDMeetingFile-MC-02-2-"
+                                           "scaled-1-300x200.jpg",
+                  image_credit="Photo: Fort Worth Report", image_license="cc-by-nd", image_policy="source_image",
+                  extra={"feed_title": "Fort Worth Report", "scope": "local", "social_tag": "@FortWorthReport",
+                         "page_caption": caption, "page_credit": ""})
+    assert named_credit(story)
+    assert photo_credit_line(story) == "Maria Crane | Fort Worth Report/CatchLight Local/Report for America"
+    photo = tmp_path / "aisd.jpg"
+    Image.new("RGB", (900, 600), (200, 200, 200)).save(photo)
+    downloads, searches = [], []
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: downloads.append(url) or photo)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: searches.append(a) or None)
+    settings.offline = False
+    copy, writer = write_copy(story, settings, now)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset.provider == "source" and downloads and not searches
+    assert asset.credit == "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)"
+
+    def closing(caption, source="Fort Worth Report", line=""):
+        s = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="", published=now)
+        s.extra["page_caption"], s.extra["page_credit"] = caption, line
+        return s
+    for ours in ("Council members listen. (Cristian ArguetaSoto | Fort Worth Report)",
+                 "The Ryanwood home. (David Moreno | Fort Worth Report)",
+                 "Lights at the parade. Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+                 "The trustees at the dais. Credit: Mica Magday | Arlington Report"):
+        assert named_credit(closing(ours)), ours
+    assert named_credit(closing("Graduates cheer. (Jason Garza for The Texas Tribune)", source="The Texas Tribune"))
+    # no name, or not the outlet's: no proof the photo is the outlet's own
+    for theirs in ("The dais. (Fort Worth Report/CatchLight Local/Report for America)", "The new campus. (Courtesy of Arlington ISD)",
+                   "The board room. (File)", "The commissioners at the dais. (Keren Carrión | KERA)",
+                   "Maria Crane of the Fort Worth Report took this picture at the dais.", ""):
+        assert not named_credit(closing(theirs)), theirs
+        assert not caption_credit(closing(theirs)) or "Fort Worth Report/CatchLight" in theirs, theirs
+    # a credit line on the page still comes first
+    assert photo_credit_line(closing("The dais. (Maria Crane | Fort Worth Report)", line="Nicole Lopez")) == "Nicole Lopez"
