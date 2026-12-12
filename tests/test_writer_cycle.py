@@ -8753,3 +8753,35 @@ def test_render_771_an_attribution_that_closes_a_sentence_takes_no_and(settings)
               "The store closed, police said.", "He pleaded guilty, and his lawyer said nothing.",
               "The Rangers won, and Bruce Bochy said after the game that the team is ready."):
         assert _mend_attribution(s) == s, s
+
+
+def test_render_772_a_reopening_years_after_an_explosion_is_not_breaking_news(settings):
+    """Dec 11, render 772: WFAA's "Fort Worth hotel reopens nearly three years after massive explosion" (the Sandman Hotel,
+    January 2024) was filed as breaking news for "explosion" and drafted as a text card for 7:06 pm. An incident a year or
+    years back is the story's history: a reopening, a rebuild or an anniversary after it is not breaking news, and with no
+    picture of the hotel there is no post. A new incident in the headline's own clause still is breaking news."""
+    from ftworthtv.filters import aftermath_story, infer_category
+    from ftworthtv.pipeline import run
+    now = datetime(2026, 12, 12, 0, 42, tzinfo=timezone.utc)
+    story = Story(id="73a995216a627ca0", source="WFAA", source_kind="rss",
+                  title="Fort Worth hotel reopens nearly three years after massive explosion",
+                  summary="The blast at the Sandman Hotel in Fort Worth injured nearly two dozen people in January 2024.",
+                  url="https://www.wfaa.com/article/money/business/fort-worth-hotel-reopens-nearly-three-years-after-massive-"
+                      "explosion/287-3626684c-53ee-43c5-9016-92152029c7f7",
+                  published=datetime(2026, 12, 12, 0, 29, 40, tzinfo=timezone.utc),
+                  extra={"feed_title": "WFAA RSS Feed: local", "national": False,
+                         "feed_tags": ["business", "money", "tarrant-county", "news", "local"], "scope": "local"})
+    assert infer_category(story) != "breaking"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
+    for t in ("Family rebuilds a year after tornado destroyed their Haltom City home",
+              "Musume restaurant reopens 3 years after hotel blast in downtown Fort Worth",
+              "Two years after the explosion, Sandman Signature Hotel reopens"):
+        assert aftermath_story(t), t
+    for t in ("Fire breaks out at hotel that reopened after 2024 explosion", "Explosion at Fort Worth plant injures 3 workers",
+              "Woman recovering after explosion at Fort Worth plant", "House fire displaces family two days after Christmas"):
+        assert not aftermath_story(t), t
+    fire = Story(id="f772", source="WFAA", source_kind="rss", title="Fire breaks out at hotel that reopened after 2024 explosion",
+                 summary="", url="https://www.wfaa.com/x", published=now)
+    assert infer_category(fire) == "breaking"

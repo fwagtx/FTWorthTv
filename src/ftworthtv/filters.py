@@ -4670,6 +4670,28 @@ _FIRE_NOT_INCIDENT_RE = re.compile(r"\b(?:training|drills?|exercises?|prevention
 def fire_incident(title: str | None) -> bool:
     t = title or ""
     return bool(_FIRE_TITLE_RE.search(t)) and not _FIRE_NOT_INCIDENT_RE.search(t)
+
+
+# Dec 11, render 772: WFAA's "Fort Worth hotel reopens nearly three years after massive explosion" (the Sandman Hotel, January
+# 2024) was filed as breaking news for "explosion" and drafted as a text card: an incident a year or years back is the story's
+# history, and a reopening, a rebuild or an anniversary "after" it is today's news, never breaking news (or a text
+# card). A new incident in the headline's own clause ("Fire breaks out at hotel that reopened after 2024 explosion") still is
+_AFTER_CLAUSE_RE = re.compile(
+    r"\b(?:(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|many|a few|"
+    r"(?:nearly|almost|more than|over|about|roughly) \w+)\s+(?:years?|months?)|(?:a|one)\s+(?:year|month))\s+(?:after|since)\b|"
+    r"\b(?:reopen(?:s|ed|ing)?|re-open(?:s|ed|ing)?|rebuil(?:d|ds|ding|t)|anniversary)\b[^.]{0,40}?"
+    r"\b(?:after|since)\b", re.I)
+
+
+def aftermath_story(title: str | None) -> bool:
+    """'Fort Worth hotel reopens nearly three years after massive explosion', 'Family rebuilds a year after tornado': the
+    incident is the history of a story about today. Not when the clause before 'after' has an incident of its own (render 772)."""
+    t = title or ""
+    m = _AFTER_CLAUSE_RE.search(t)
+    if not m:
+        return False
+    head = t[:m.start()]
+    return not (fire_incident(head) or any(_has_word(w, head.lower()) for w in CATEGORY_KEYWORDS["breaking"]))
 # "a windy weekend in store", "what's in store for ...": the idiom is not a shop (Nov 28, render 337)
 _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purchases?|sales?|credit|deals?|prices?))", re.I)
 # Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
@@ -4807,7 +4829,8 @@ def infer_category(story: Story) -> str:
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
                                             # sports: a menu takes a picture of the food, never a text card
-    if fire_incident(story.title) and story.category_hint != "sports":
+    aftermath = aftermath_story(story.title)    # "reopens nearly three years after massive explosion" (render 772)
+    if fire_incident(story.title) and story.category_hint != "sports" and not aftermath:
         return "breaking"                   # "Home workshop sparks early morning fire on Thanksgiving in Fort Worth"
     from .images.subject import light_show
     if light_show(story.title):
@@ -4847,7 +4870,7 @@ def infer_category(story: Story) -> str:
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))
     best, best_hits = None, 0
     for cat, words in CATEGORY_KEYWORDS.items():
-        if cat == "breaking" and title_only_breaking and not any(_has_word(w, title) for w in words):
+        if cat == "breaking" and (aftermath or (title_only_breaking and not any(_has_word(w, title) for w in words))):
             continue
         hits = sum(1 for w in words if _has_word(w, text))
         # title hits count double
