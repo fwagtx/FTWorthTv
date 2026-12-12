@@ -609,6 +609,11 @@
       "reason": "daily cap for crime reached",
       "title": "17-year-old charged with murder after Dallas police find body of missing woman"
     },
+    "58cf1ab3dce09a53": {
+      "at": "2026-12-12T00:48:58.000570+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "The Music Awards Ballot for 2026 is Now Live!"
+    },
     "5a9b9a8299916225": {
       "at": "2026-12-10T02:17:36.696622+00:00",
       "reason": "daily cap for business reached",
@@ -634,11 +639,6 @@
       "reason": "daily cap for community reached",
       "title": "Nonprofit aims to stuff 1K stockings for homeless people, those in addiction recovery"
     },
-    "8513394a7760a0b3": {
-      "at": "2026-12-10T00:43:39.053606+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Arlington students deliver Christmas cheer to Ronald McDonald House"
-    },
     "8a07c104f2fe0e2d": {
       "at": "2026-12-10T01:14:04.859444+00:00",
       "reason": "daily cap for crime reached",
@@ -653,11 +653,6 @@
       "at": "2026-12-10T20:46:42.891490+00:00",
       "reason": "daily cap for crime reached",
       "title": "Pedestrian dies after being hit by train in Denton, police say"
-    },
-    "abd73d3408898a7b": {
-      "at": "2026-12-10T00:43:39.053603+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
     "b9f0072b476f2ffd": {
       "at": "2026-12-10T02:45:53.239801+00:00",
@@ -698,6 +693,11 @@
       "at": "2026-12-11T23:54:45.264225+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot by Fort Worth police inside mental health facility | NBCDFW"
+    },
+    "dbaa02186957f8a6": {
+      "at": "2026-12-12T00:48:58.000562+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Police officer arrested again by Arlington Police Department"
     },
     "dd359d2c1164039a": {
       "at": "2026-12-11T23:19:47.248078+00:00",
@@ -743,11 +743,6 @@
       "at": "2026-12-10T03:13:03.501691+00:00",
       "reason": "daily cap for business reached",
       "title": "North Texas Commission report weighs $15.4B casino boom against crime concerns"
-    },
-    "f9dc919d2e4d0199": {
-      "at": "2026-12-10T00:43:39.053562+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth ISD’s projected shortfall grows to $63.7M, more spending cuts anticipated"
     },
     "fa9b7b9380f64f39": {
       "at": "2026-12-10T23:47:09.838265+00:00",
@@ -6988,6 +6983,11 @@
       "reason": "Variety's 'Boost Oscar's Original Song Category': an awards-season forecast, national entertainment and not Fort Worth news; it passed as a ",
       "title": "Taylor Swift, Lady Gaga, Phoebe Bridgers Boost Oscar’s Original Song Category"
     },
+    "73a995216a627ca0": {
+      "at": "2026-12-12T00:48:57.999569+00:00",
+      "reason": "text card for a hotel reopening (business news, not breaking): filed as breaking only for the January 2024 explosion in its headline; no pic",
+      "title": "Fort Worth hotel reopens nearly three years after massive explosion"
+    },
     "73b1f2af964ed164": {
       "at": "2026-12-02T12:47:24.274117+00:00",
       "reason": "same news already posted: Von Miller waived by the Cowboys went out Dec 1 at 4:34 pm (NBC 5); a release reported again is now a same-news ru",
@@ -8182,11 +8182,6 @@
       "at": "2026-12-11T15:14:38.717871+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Monica Tellez-Fowler joins DART as Deputy CEO, bringing local expertise to North Texas transit"
-    },
-    "abd73d3408898a7b": {
-      "at": "2026-12-11T00:47:46.554418+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'Lady Scrooge': Fort Worth businesses warn of holiday thefts as police investigate suspected repeat offender"
     },
     "bb0ba97743397d51": {
       "at": "2026-12-11T15:14:38.717872+00:00",
