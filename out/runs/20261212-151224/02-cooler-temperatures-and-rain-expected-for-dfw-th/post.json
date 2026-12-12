@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=3e6H0U_d-sg",
+  "scheduled_at": "2026-12-12T21:37:24.305369+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Cooler temperatures and rain expected for DFW this weekend",
+    "caption": "WATCH: Cooler temperatures and rain expected for DFW this weekend\n\nDFW will experience a warm day with mid-70s highs before a front arrives by afternoon.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=3e6H0U_d-sg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "92f8b68b7faababe",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Cooler temperatures and rain expected for DFW this weekend",
+    "summary": "DFW will experience a warm day with mid-70s highs before a front arrives by afternoon. Temperatures drop into the 50s tonight, with cooler weather and possible light",
+    "url": "https://www.youtube.com/watch?v=3e6H0U_d-sg",
+    "published": "2026-12-12T18:59:16+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/3e6H0U_d-sg/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "3e6H0U_d-sg",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 356,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.7546
+  }
+}
