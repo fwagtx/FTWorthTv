@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 8
+    "2026-12-12": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -256,7 +256,9 @@
       "weather": 1
     },
     "2026-12-12": {
+      "business": 1,
       "crime": 3,
+      "culture": 1,
       "other": 1,
       "sports": 3,
       "weather": 1
@@ -386,7 +388,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 8,
       "video": 1
     }
   },
@@ -511,7 +513,7 @@
     },
     "2026-12-12": {
       "dfw": 2,
-      "local": 5,
+      "local": 7,
       "texas": 1
     }
   },
@@ -703,7 +705,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T13:26:00-06:00",
+  "last_post_at": "2026-12-12T16:45:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1782,6 +1784,19 @@
       "title": "With 4-1 Democratic majority, what comes next for Tarrant County Commissioners Court?",
       "url": "https://fortworthreport.org/2026/11/30/with-4-1-democratic-majority-what-comes-next-for-tarrant-county-commissioners-court/"
     },
+    "3b944a5d5f283a2f": {
+      "at": "2026-12-12T15:55:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465633118",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5746056100578413691",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Popular downtown Fort Worth panther artwork hits compliance snafu",
+      "url": "https://fortworthreport.org/2026/12/12/popular-downtown-fort-worth-panther-artwork-hits-compliance-snafu/"
+    },
     "3bb3a503549cd7e4": {
       "at": "2026-11-21T12:31:00-06:00",
       "category": "politics",
@@ -2445,6 +2460,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Kenneth Gaines",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "613ca4b6ef858864": {
+      "at": "2026-12-12T16:45:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465633157",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7011971191786588191",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Public art project application for Fort Worth Convention Center now open",
+      "url": "https://fortworthreport.org/2026/12/12/public-art-project-application-for-fort-worth-convention-center-now-open/"
     },
     "62dabee598922429": {
       "at": "2026-12-04T11:20:27-06:00",
@@ -8157,6 +8185,11 @@
       "reason": "a city's call to apply for a resident class (spring 2027), not news; the caption gave class hours, not what it is",
       "title": "Apply Now for Spring 2027 Arlington Water Utilities University"
     },
+    "f24eff1e1f44fe5d": {
+      "at": "2026-12-12T21:46:22.951310+00:00",
+      "reason": "a results page that asks who won: the caption named no winner (WFAA's feed said only that other races had gotten the weekend going), so the ",
+      "title": "Dallas Marathon results: Who won the 10K, 5K?"
+    },
     "f2d9b153c4b9558a": {
       "at": "2026-12-03T16:45:03.363017+00:00",
       "reason": "The Hollywood Reporter's 'Dune' cast on the Avengers weekend (a national movie story) read as Dallas Stars sports, with an Arizona State pra",
@@ -8245,7 +8278,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 422,
+  "total_posts": 424,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8278,7 +8311,7 @@
       "title": "Mayor’s Committee on Persons with Disabilities receives update on homeless strategies"
     },
     "4a36e3b281777d03": {
-      "at": "2026-12-12T18:43:39.641753+00:00",
+      "at": "2026-12-12T21:46:22.952605+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Interlochen Holiday Lights return to Arlington for 2026 holiday season"
     },
@@ -8311,11 +8344,6 @@
       "at": "2026-12-12T01:18:42.073289+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Taqueria and Mexican bar with top-notch ingredients opens in Arlington"
-    },
-    "cd169bf8046eef20": {
-      "at": "2026-12-11T21:45:54.898149+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lockdown at Chisholm Trail HS lifted following gun scare"
     },
     "cf207d23b8f0192a": {
       "at": "2026-12-12T17:46:33.789893+00:00",
@@ -8416,7 +8444,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-fort-worth-convention-center-24823160844-jpg"
   ],
   "version": 1
 }
