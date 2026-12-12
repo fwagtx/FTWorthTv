@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-141206/01-smu-extends-nike-partnership-bringing-the-busine/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Southern_Methodist_University_July_2016_024_(La_Madeleine_and_SMU_Bookstore).jpg",
+    "photo_id": "commons-50213132",
+    "subject": "entity:smu"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-141206/01-smu-extends-nike-partnership-bringing-the-busine/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "SMU extends Nike partnership, bringing the business of sports into the classroom",
+    "caption": "The partnership runs through 2031 and introduces Nike 101, an undergraduate course giving students an inside look at the global sportswear company. Nike's longtime partnership with Southern Methodist University is expanding beyond the playing field and into the classroom.\n\nSMU Athletics announced Wednesday that it has extended its partnership with Nike through 2031. The company, which has outfitted the Mustangs for more than 20 years, will continue serving as the official apparel provider for all SMU athletic programs.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/smu-extends-nike-partnership-bringing-the-business-of-sports-into-the-classroom/4117780/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "78e452b0e0309341",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "SMU extends Nike partnership, bringing the business of sports into the classroom",
+    "summary": "The partnership runs through 2031 and introduces Nike 101, an undergraduate course giving students an inside look at the global sportswear company. Nike's longtime partnership with Southern Methodist University is expanding beyond the playing field and into the classroom, giving students an inside look at the business behind one of the world's biggest sportswear brands. SMU Athletics announced Wednesday that it has extended its partnership with Nike through 2031. The company, which has outfitted the Mustangs for more than 20 years, will continue serving as the official apparel provider for all SMU athletic programs. As part of the five-year extension, SMU and Nike are launching Nike 101, an undergraduate course that will debut in spring 2027. “We are proud to be a Nike school,” SMU Director of Athletics Damon Evans said in a statement. “Aligning the Mustangs with the preeminent brand…",
+    "url": "https://www.nbcdfw.com/news/sports/smu-extends-nike-partnership-bringing-the-business-of-sports-into-the-classroom/4117780/",
+    "published": "2026-12-12T20:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-71.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.7474
+  }
+}
