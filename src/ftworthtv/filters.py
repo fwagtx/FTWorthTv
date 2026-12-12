@@ -3735,7 +3735,7 @@ def same_incident(title: str, summary: str, posted_title: str) -> bool:
 # WFAA's "Arlington police investigating fatal apartment complex shooting, officials say" went out: one city, one kind of
 # incident, a death in both, and the newer headline reports no arrest, no charge and no name
 _DEATH_RE = re.compile(r"\b(?:dead|killed|kills|fatal|fatally|deadly|dies|died|death|homicide|murder(?:ed)?|slain)\b", re.I)
-_NEWER_FACT_RE = re.compile(r"\b(?:arrest(?:ed|s)?|charged|charges|identified|names?d?|in custody|surrender(?:s|ed)?|indicted|"
+_NEWER_FACT_RE = re.compile(r"\b(?:arrest(?:ed|s)?|charged|charges|identif(?:y|ies|ied)|names?d?|in custody|surrender(?:s|ed)?|indicted|"
                             r"suspect (?:sought|wanted)|second|another|2nd|again)\b", re.I)
 # Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" (7:26 am) waited behind the
 # crime cap after WFAA's "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect" went
@@ -3955,6 +3955,39 @@ def same_rare_incident(title: str, summary: str, posted_title: str) -> bool:
     new_facts = ({w.lower() for w in _FOLLOW_UP_RE.findall(title or "")}
                  - {w.lower() for w in _FOLLOW_UP_RE.findall(posted_title or "")})
     return not new_facts and not _NEWER_FACT_RE.search(title or "")
+
+
+# Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap, the
+# repeat check never looking at it, after CBS's "Adult, teen hospitalized after White Settlement shooting, authorities say" went
+# out at 10:26 pm Friday: one Joy Drive shooting, two outlets, and no match joined them (nobody died, "Adult, teen" is no count,
+# and the headlines share no name). A shooting or a stabbing is rare enough in a small Tarrant County city that two inside the
+# 48-hour window are one, unless the newer headline reports an arrest, a charge, a name or another one, or a death the first
+# did not (or no death where the first had one: two incidents)
+_SMALL_INCIDENT_CITIES = ("white settlement", "forest hill", "everman", "kennedale", "richland hills", "watauga", "saginaw",
+                          "lake worth", "benbrook", "crowley", "azle", "sansom park", "river oaks", "blue mound", "haslet",
+                          "pantego", "westworth village", "dalworthington gardens", "edgecliff village", "southlake", "colleyville",
+                          "trophy club", "roanoke", "aledo", "willow park", "springtown")
+_SMALL_INCIDENT_KINDS = tuple((k, rx) for k, rx in _INCIDENT_KINDS if k in ("shooting", "stabbing"))
+
+
+def _small_city(title: str) -> str | None:
+    low = _plain(title or "")
+    low = re.sub(r"\bnorth richland hills\b", " ", low)          # NRH is a city of 70,000, not Richland Hills
+    return next((c for c in sorted(_SMALL_INCIDENT_CITIES, key=len, reverse=True)
+                 if re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", low)), None)
+
+
+def same_small_city_incident(title: str, summary: str, posted_title: str) -> bool:
+    """One shooting or stabbing in a small Tarrant County city told twice: both headlines name the same small city and the
+    same kind of incident, both or neither report a death, and the newer one reports no arrest, charge, name or second incident."""
+    city = _small_city(title)
+    if not city or city != _small_city(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _SMALL_INCIDENT_KINDS):
+        return False
+    if bool(_DEATH_RE.search(title or "")) != bool(_DEATH_RE.search(posted_title or "")):
+        return False
+    return not _newer_fact(title)
 
 
 # Dec 6, render 579: WFAA's "Teens charged in Arlington parking lot robbery, police say" (lead: "... shots were reportedly fired

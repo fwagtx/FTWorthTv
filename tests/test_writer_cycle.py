@@ -9038,3 +9038,46 @@ def test_render_792_an_arrest_the_headline_puts_after_the_scene_ended_it(setting
     s = Story(id="sw792", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=lead,
               published=datetime(2026, 12, 12, 13, 5, tzinfo=timezone.utc), url="https://www.fox4news.com/news/dallas-swat-standoff")
     assert stale_scene(s, datetime(2026, 12, 12, 17, 42, tzinfo=timezone.utc), settings.tz) == ""
+
+
+def test_render_793_one_shooting_in_a_small_tarrant_city_told_by_two_outlets(settings):
+    """Dec 12, render 793: WFAA's "Two people shot Friday in White Settlement, officials say" waited behind the crime cap with no
+    repeat check joining it to CBS's "Adult, teen hospitalized after White Settlement shooting, authorities say", posted at
+    10:26 pm Friday: nobody died, "Adult, teen" is no count and the headlines share no name. A quiet afternoon's cap fill would
+    have let it go out as a second post of the Joy Drive shooting."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import same_small_city_incident
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    posted = "Adult, teen hospitalized after White Settlement shooting, authorities say"
+    wfaa = "Two people shot Friday in White Settlement, officials say"
+    assert same_small_city_incident(wfaa, "Police said that there is currently no suspect in custody.", posted)
+    assert same_small_city_incident("2 hospitalized in serious but stable condition after White Settlement shooting, authorities say",
+                                    "", posted)
+    assert same_small_city_incident("Man stabbed outside Benbrook gas station", "", "Benbrook police investigate stabbing at gas station")
+    # an arrest, a name, another shooting or a death the first did not report is news; so is another city, or a big one
+    for later in ("Suspect arrested in White Settlement shooting that hurt 2", "Police identify man shot in White Settlement",
+                  "Another shooting in White Settlement leaves man hurt", "Teen dies days after White Settlement shooting",
+                  "Two people shot Friday in Benbrook, officials say"):
+        assert not same_small_city_incident(later, "", posted), later
+    assert not same_small_city_incident("Two people shot Friday in Fort Worth, officials say", "",
+                                        "Adult, teen hospitalized after Fort Worth shooting, authorities say")
+    assert not same_small_city_incident("Two people shot in North Richland Hills", "", "Man shot in Richland Hills, police say")
+    assert not same_small_city_incident("1 killed in White Settlement shooting", "", posted)         # a death and none: two incidents
+    assert not same_small_city_incident("Crash in White Settlement sends 2 to hospital", "", posted)
+    # end to end: the WFAA story the afternoon after CBS's went out is the same news
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["e2ea0c9fd267fad1"] = {"at": "2026-12-11T22:26:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                                "source": "CBS News Texas", "title": posted,
+                                                "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/"}
+    state.save()
+    story = Story(id="82b2db337068b918", source="WFAA", source_kind="rss", title=wfaa,
+                  summary="Police said that there is currently no suspect in custody.",
+                  url="https://www.wfaa.com/article/news/local/tarrant-county/two-people-shot-friday-white-settlement/287-0a4399a8",
+                  published=datetime(2026, 12, 12, 4, 24, 25, tzinfo=timezone.utc))
+    report = run(settings, now=datetime(2026, 12, 12, 19, 43, tzinfo=timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "82b2db337068b918" and r.startswith("same news already posted: Adult, teen hospitalized after White Settlement")
+               for s, r in report.skipped), report.skipped
