@@ -883,5 +883,19 @@
    "2024_Aotearoa_Music_Awards.jpg"
   ],
   "lesson": "Dec 12 (render 782): Fort Worth Weekly's call to vote in its own Fort Worth Weekly Music Awards searched \"Music Awards\" and drew Commons' \"2024 Aotearoa Music Awards\", New Zealand's awards show with its AMA letters on the stage: every town and country has its music awards, so in a local story an awards name, like a parade's or a festival's, must come with the city in the file, or another awards show stands in for ours"
+ },
+ {
+  "title": "Fort Worth City Council approves 2027 budget",
+  "body": "The council voted Tuesday at City Hall, 100 Fort Worth Trail, to approve the budget.",
+  "category": "politics",
+  "mode": "entity",
+  "library_topics": [
+   "city-hall"
+  ],
+  "month": 5,
+  "not_photos": [
+   "assets/photos/city-hall/fort-worth-june-2016-16-city-hall-jpg.jpg"
+  ],
+  "lesson": "Dec 12 check-in: the library's only city-hall photo is the former City Hall at 1000 Throckmorton (June 2016); City Hall moved to 100 Fort Worth Trail in 2025. In season (April to October) a council story would have drawn it with CITY HALL across the old building: it stands only for stories about the old building (only_when)."
  }
 ]

@@ -324,3 +324,24 @@ def test_a_nonprofit_and_its_students_never_take_a_city_view():
     assert not set(topics_for(f"{t} {b}".lower(), "community", "local", title=t)) & GENERIC_CITY_TOPICS
     assert "skyline" in topics_for("fort worth unveils new downtown holiday lights", "community", "local",
                                    title="Fort Worth unveils new downtown holiday lights")
+
+
+def test_the_old_city_hall_photo_stands_only_for_the_old_building():
+    """Dec 12 morning check-in: the library's only city-hall photo is Michael Barera's June 2016 "City Hall" at 1000
+    Throckmorton, the building Fort Worth left in 2025 (meetings are now "at City Hall, 100 Fort Worth Trail"). Out of
+    season it had never been drawn, but from April a council story would have shown the former building with "CITY HALL"
+    across it: the file stands only for stories about the old building."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick
+    root = Path(__file__).resolve().parents[1]
+    old = "assets/photos/city-hall/fort-worth-june-2016-16-city-hall-jpg.jpg"
+    for text in ("fort worth city council approves 2027 budget", "city hall closes for the holidays",
+                 "city manager names new police chief at city hall"):
+        for seed in range(10):
+            got = pick(root, ["city-hall"], text=text, month=5, rng=random.Random(seed))
+            assert got is None or str(got.path.relative_to(root)) != old, text
+    for text in ("developer buys the old city hall downtown", "what happens to the former city hall",
+                 "council weighs offers for 1000 throckmorton"):
+        got = pick(root, ["city-hall"], text=text, month=5, rng=random.Random(0))
+        assert got is not None and str(got.path.relative_to(root)) == old, text

@@ -432,7 +432,12 @@
   "licence_name": "CC BY-SA 4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_16_(City_Hall).jpg",
   "width": 1400,
-  "height": 997
+  "height": 997,
+  "only_when": [
+   "old city hall",
+   "former city hall",
+   "1000 throckmorton"
+  ]
  },
  {
   "id": "clouds-lib-fort-worth-courthouse-jpg",
