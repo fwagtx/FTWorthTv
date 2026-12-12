@@ -358,3 +358,29 @@ def test_render_782_a_concert_still_to_come_and_what_to_expect_is_its_preview():
         assert not performance_preview(t, d), t
     assert wanted_title(nbc, "Kirk Franklin surprises Arlington students at holiday concert", {},
                         "Franklin sang with the choir Saturday night.")
+
+
+def test_render_783_a_north_texas_community_reacting_to_news_from_elsewhere_is_not_ours():
+    """Dec 12, render 783: NBC 5's "North Texas Muslim community reacts after deadly Milwaukee mosque attack" ("... drawing a
+    response from Muslim community leaders in North Texas ... following the violence in Wisconsin"; no town named) was drafted
+    as a link post: a North Texas community, congregation or faith group is people anywhere in a 13-county region, and a video
+    goes out only when it is clearly Fort Worth news."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    nbc = {"name": "NBC 5 DFW", "title_must_name_place": True}
+    title = "North Texas Muslim community reacts after deadly Milwaukee mosque attack"
+    desc = ("A deadly attack on a mosque in Milwaukee is drawing a response from Muslim community leaders in North Texas. One "
+            "person was killed and another injured in the targeted attack. The 19-year-old gunman was also shot and killed by an "
+            "armed individual. NBC 5’s Candace Sweat reports on the response from North Texas Muslim leaders following the "
+            "violence in Wisconsin.")
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(nbc, title, {}, desc)
+    for t in ("Small North Texas community recovers after tornado", "North Texas Jewish congregation holds vigil for victims",
+              "DFW worshippers gather after church shooting", "North Texas faith communities respond to the attack"):
+        assert not names_our_place(t.lower(), "Residents are picking up the pieces."), t
+    # our side named, in the title or the description: ours
+    assert names_our_place(title.lower(), desc + " Leaders at the Islamic Association of Tarrant County added security.")
+    assert names_our_place("fort worth muslim community gathers after milwaukee mosque attack", "")
+    # the region's communities as a whole stay the region's
+    assert names_our_place("north texas communities brace for ice storm", "Crews are treating roads across the region.")
+    assert names_our_place("north texas community foundation announces grants", "")    # the Fort Worth grant-maker's name
+    assert names_our_place("north texas weather: storms move in tonight", "")

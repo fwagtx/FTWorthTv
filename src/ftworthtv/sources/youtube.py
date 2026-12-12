@@ -65,7 +65,13 @@ _REGIONAL_PERSON_RE = re.compile(
     # Dec 11, render 752: FOX 4's "North Texas sex trafficker sentenced for 2018 woman's death" ("A convicted sex offender from
     # Collin County ...") was drafted as a link post: a North Texas offender, suspect or victim is from anywhere in the region
     r"traffickers?|offenders?|suspects?|killers?|murderers?|gunm[ae]n|shooters?|robbers?|burglars?|thie(?:f|ves)|inmates?|"
-    r"convicts?|fugitives?|predators?|abusers?|scammers?|fraudsters?|attackers?|victims?|defendants?|felons?)\b", re.I)
+    r"convicts?|fugitives?|predators?|abusers?|scammers?|fraudsters?|attackers?|victims?|defendants?|felons?|"
+    # Dec 12, render 783: NBC 5's "North Texas Muslim community reacts after deadly Milwaukee mosque attack" ("... drawing a
+    # response from Muslim community leaders in North Texas ... the violence in Wisconsin"; no town named) was drafted as a link
+    # post. A North Texas community, congregation or faith group is people anywhere in a 13-county region, and their reaction to
+    # news from elsewhere is ours only when the description puts them on our side. "Communities" across the region (bracing for
+    # a storm) stay the region's, and the North Texas Community Foundation is a Fort Worth grant-maker, not a group of people.
+    r"community(?!\s+foundation)|congregations?|worshipp?ers?|parishioners?|faith communities)\b", re.I)
 
 # Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
 # what comes after the midterms; no town in its title or description) was drafted as a link post. The region's leaders and
