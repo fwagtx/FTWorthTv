@@ -9081,3 +9081,60 @@ def test_render_793_one_shooting_in_a_small_tarrant_city_told_by_two_outlets(set
     assert not report.drafts
     assert any(s.id == "82b2db337068b918" and r.startswith("same news already posted: Adult, teen hospitalized after White Settlement")
                for s, r in report.skipped), report.skipped
+
+
+def test_render_795_a_dek_the_next_two_sentences_say_in_other_word_forms_goes(settings):
+    """Dec 12, render 795: ESPN's dek "Kyrie Irving is considered day-to-day with a fracture in his left thumb, Mavericks coach
+    Dusty May announced." opened the caption of "Mavericks' Irving has thumb fracture, but considered day-to-day", ahead of the
+    lede "... Kyrie Irving has a fractured left thumb but will be day-to-day with a plan to play with a splint." and "Mavericks
+    coach Dusty May announced the news Saturday, ...": the caption said the fracture and the announcement twice. The dek's
+    first clause, by stem, is in the two sentences after it, so the dek goes; one with a fact of its own ("after an MRI on
+    Friday night") that no sentence says again keeps its place."""
+    from ftworthtv.writer import _restates_clause_by_stem, _sentences, write_copy
+    now = datetime(2026, 12, 12, 19, 13, tzinfo=timezone.utc)
+    summary = ("Kyrie Irving is considered day-to-day with a fracture in his left thumb, Mavericks coach Dusty May announced. "
+               "Dallas Mavericks point guard Kyrie Irving has a fractured left thumb but will be day-to-day with a plan to play "
+               "with a splint. Mavericks coach Dusty May announced the news Saturday, noting that the injury occurred in "
+               "Thursday's game against the Portland Trail Blazers and that Irving won't need surgery. Irving has played in 19 "
+               "of Dallas' 23 games this season. He is averaging 20.2 points, 5.0 assists and 3.7 rebounds. The Mavericks' next "
+               "game is Monday night at home against the Milwaukee Bucks , though it's unclear if Irving will play.")
+    st = Story(id="fc7cca6df714f132", source="ESPN Top Headlines", source_kind="rss",
+               url="https://www.espn.com/nba/story/_/id/50761975/mavs-kyrie-irving-thumb-fracture-need-surgery",
+               published=datetime(2026, 12, 12, 18, 40, tzinfo=timezone.utc),
+               title="Mavericks' Irving has thumb fracture, but considered day-to-day", summary=summary)
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith("Dallas Mavericks point guard Kyrie Irving has a fractured left thumb but will be day-to-day "
+                                   "with a plan to play with a splint. Mavericks coach Dusty May announced the news Saturday,"), copy.caption
+    assert copy.caption.count("Dusty May announced") == 1 and "considered day-to-day" not in copy.caption, copy.caption
+    # a dek with a fact of its own that nothing after it says again keeps its place
+    own = summary.replace(", Mavericks coach Dusty May announced.", " after an MRI on Friday night.")
+    assert _sentences(own, title=st.title)[0] == ("Kyrie Irving is considered day-to-day with a fracture in his left thumb after "
+                                                  "an MRI on Friday night."), _sentences(own, title=st.title)
+    # by stem: "fracture" is "fractured"; a clause with two of its words missing, or too short to judge, is not said again
+    dek = "Kyrie Irving is considered day-to-day with a fracture in his left thumb, Mavericks coach Dusty May announced."
+    assert _restates_clause_by_stem(dek, "Kyrie Irving has a fractured left thumb but will be day-to-day.")
+    assert not _restates_clause_by_stem(dek, "Kyrie Irving has a sprained left wrist but will be day-to-day.")
+    assert not _restates_clause_by_stem("Irving is out, May said.", "Irving is out for the season, May said.")
+
+
+def test_render_795_the_feds_rate_decision_told_through_a_dallas_realtor_is_not_a_fort_worth_video():
+    """Dec 12, render 795: WFAA's YouTube "Federal Reserve raises interest rate’s impact on North Texas housing market" ("The
+    Federal Reserve's rate hike affects homebuyers, but Dallas realtor Kevin McDonald advises ...") was drafted as a link post on
+    "North Texas": a video goes out only when it is clearly Fort Worth news, and the Fed's decision is the nation's. A title whose
+    subject, ahead of the region's name, is the national economy is that national story, unless our side is named."""
+    from ftworthtv.sources.youtube import national_economy_angle, wanted_title
+    title = "Federal Reserve raises interest rate’s impact on North Texas housing market"
+    desc = "The Federal Reserve's rate hike affects homebuyers, but Dallas realtor Kevin McDonald advises focusing on deals over timing."
+    station = {"title_must_name_place": True}
+    assert national_economy_angle(title, desc) and not wanted_title(station, title, {}, desc)
+    assert national_economy_angle("What the Fed's rate cut means for North Texas homebuyers")
+    assert national_economy_angle("Mortgage rates drop: what it means for DFW buyers")
+    # our side named in the title or the description, the economy as a regional story's backdrop, "the feds", and the region's
+    # own news still get in
+    assert not national_economy_angle("Federal Reserve rate cut: what it means for Fort Worth homebuyers")
+    assert not national_economy_angle("Fed's rate cut and North Texas housing", "A Fort Worth realtor says buyers are back.")
+    assert not national_economy_angle("North Texas food banks see more need amid inflation")
+    assert not national_economy_angle("Feds charge North Texas man in fraud scheme")
+    assert not national_economy_angle("Severe storms cause damage in North Texas")
+    assert wanted_title(station, "North Texas food banks see more need amid inflation", {}, "Volunteers in Fort Worth packed boxes.")

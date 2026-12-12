@@ -1443,7 +1443,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # Arrington, ...": no one sentence holds the dek's first clause, the two after it do between them
     if (len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
             and (any(shared_run(out[0], s, n=5) and _restates_clause(out[0], s) for s in out[1:])
-                 or (any(shared_run(out[0], s, n=5) for s in out[1:3]) and _restates_clause(out[0], " ".join(out[1:3]))))):
+                 or (any(shared_run(out[0], s, n=5) for s in out[1:3])
+                     and (_restates_clause(out[0], " ".join(out[1:3]))
+                          or _restates_clause_by_stem(out[0], " ".join(out[1:3])))))):    # "fractured", "will be" (render 795)
         out.pop(0)
     # Nov 29, render 373: the Fort Worth Report's dek "College-readiness results fell below spring benchmarks, with 5.3% meeting
     # math standards ..." opened the caption of "Lake Worth ISD superintendent plans to stay amid uncertainty over state
@@ -1644,6 +1646,25 @@ def _restates_clause(dek: str, s: str, share: float = 0.8) -> bool:
     wa = re.findall(r"[a-z0-9']+", clause.lower())
     wb = set(re.findall(r"[a-z0-9']+", (s or "").lower()))
     return len(wa) >= 4 and sum(1 for w in wa if w in wb) >= share * len(wa)
+
+
+# Dec 12, render 795: ESPN's dek "Kyrie Irving is considered day-to-day with a fracture in his left thumb, Mavericks coach Dusty
+# May announced." opened the caption of "Mavericks' Irving has thumb fracture, but considered day-to-day", ahead of the lede
+# "Dallas Mavericks point guard Kyrie Irving has a fractured left thumb but will be day-to-day with a plan to play with a
+# splint." and "Mavericks coach Dusty May announced the news Saturday, ...": the caption said the fracture twice and the
+# coach's announcement twice. The two sentences after the dek said all of it, in other forms of its words ("fractured", "will
+# be"), and the word-for-word test missed them: the dek's first clause is said again when its content words, by stem, are
+# (nearly) all in what follows
+def _restates_clause_by_stem(dek: str, s: str, share: float = 0.8) -> bool:
+    """Does s carry (nearly) every content word of the dek's first clause, by stem? "Kyrie Irving is considered day-to-day
+    with a fracture in his left thumb" is in "... Kyrie Irving has a fractured left thumb but will be day-to-day ..." but for
+    "considered"."""
+    clause = re.split(r"[,;:—–]|\s-\s", dek or "", maxsplit=1)[0]
+
+    def trim(stems: set[str]) -> set[str]:
+        return {re.sub(r"(?<=[^aeiou])e$", "", w) for w in stems}       # "fracture" and "fractured" are both "fractur"
+    wa, wb = trim(_content_stems(clause)), trim(_content_stems(s))
+    return len(wa) >= 5 and len(wa & wb) >= share * len(wa)
 
 
 def shared_run(a: str, b: str, n: int = 7) -> bool:

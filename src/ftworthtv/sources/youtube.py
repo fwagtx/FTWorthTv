@@ -311,6 +311,30 @@ def performance_preview(title: str, desc: str = "") -> bool:
     return bool(_PERFORMANCE_AHEAD_RE.search(text) and _WHAT_TO_EXPECT_RE.search(text) and not _SHOW_NEWS_RE.search(text))
 
 
+# Dec 12, render 795: WFAA's "Federal Reserve raises interest rate’s impact on North Texas housing market" ("The Federal
+# Reserve's rate hike affects homebuyers, but Dallas realtor Kevin McDonald advises ...") was drafted as a link post on "North
+# Texas": the Fed's decision is the nation's news, and a Dallas realtor's advice does not make it Fort Worth's. A title whose
+# subject, ahead of the region's name, is the national economy (the Fed, interest or mortgage rates, inflation, the jobs report,
+# the stock market, tariffs) is that national story, unless the title or the description names our side
+_NATIONAL_ECONOMY_RE = re.compile(
+    r"\b(?:federal reserve|the fed\b|fed(?:['’]s)? (?:rate|rates|chair|decision|meeting|cut|cuts|hike|hikes|pause)\b|"
+    r"fed (?:cuts?|raises?|hikes?|holds?|keeps?|lowers?|pauses?)\b|(?:interest|mortgage) rates?|rate (?:cut|hike|increase|"
+    r"decrease)s?\b|inflation|consumer price index|jobs report|unemployment rate|stock market|wall street|tariffs?\b|"
+    r"recession\b)", re.I)
+
+
+def national_economy_angle(title: str, desc: str = "") -> bool:
+    """'Federal Reserve raises interest rate’s impact on North Texas housing market': the national economy's news, with the
+    region's name as its only place (a Dallas realtor in the description is not our side)."""
+    text = place_text(title).lower()
+    region = min((text.find(w) for w in REGIONAL_WORDS if w in text), default=-1)
+    m = _NATIONAL_ECONOMY_RE.search(text)
+    if region < 0 or not m or m.start() > region:
+        return False                    # "North Texas food banks see more need amid inflation" is the food banks' story
+    low_desc = (desc or "").lower()
+    return not names_tarrant(text) and not any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -342,6 +366,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # guests in the studio ahead of a show still to come promote it (render 756)
     if performance_preview(title, desc):
         return False                    # a show still to come and what to expect of it is its preview (render 782)
+    if national_economy_angle(title, desc):
+        return False                    # the Fed's rate decision told through a Dallas realtor is the nation's news (render 795)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
