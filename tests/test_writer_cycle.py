@@ -9138,3 +9138,62 @@ def test_render_795_the_feds_rate_decision_told_through_a_dallas_realtor_is_not_
     assert not national_economy_angle("Feds charge North Texas man in fraud scheme")
     assert not national_economy_angle("Severe storms cause damage in North Texas")
     assert wanted_title(station, "North Texas food banks see more need amid inflation", {}, "Volunteers in Fort Worth packed boxes.")
+
+
+def test_render_796_one_players_one_injury_told_twice_is_the_same_news(settings):
+    """Dec 12, render 796: WFAA's (AP) "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand,
+    coach says" was drafted half an hour after ESPN's "Mavericks' Irving has thumb fracture, but considered day-to-day" went out
+    at 1:26 pm: one player's one injury, from one coach's update, told twice. The same injury to the same part of the body (a
+    thumb is part of the hand), the same team and the player's name make it the same news, unless the later headline brings a
+    development the first did not: surgery, ruled out, a timeline, a return, an exit, an MRI, a diagnosis, another injury."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import same_injury
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    posted = "Mavericks' Irving has thumb fracture, but considered day-to-day"
+    wfaa = "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach says"
+    assert same_injury(wfaa, "", posted) and same_injury(posted, "", wfaa)
+    assert same_injury("Curry back at Warriors practice; nears return from oblique injury", "",
+                       "Curry back at Warriors practice, nears return from oblique injury")
+    assert same_injury("Seahawks put QB Lock on IR due to lingering elbow injury", "",
+                       "Drew Lock placed on IR with elbow injury after pushing Sam Darnold for Seahawks QB1 job")
+    assert same_injury("Michael Penix Jr. to miss Week 14 with shoulder injury as Falcons' quarterback woes intensify", "",
+                       "Falcons rule out Penix for Week 14 due to shoulder injury")        # "Week 14" is a game, not a timeline
+    # a development the first headline did not report is news
+    for later in ("Mavericks' Irving to have surgery on fractured thumb", "Mavericks rule Irving out vs. Lakers with fractured thumb",
+                  "Kyrie Irving ruled out for Mavericks' game with thumb fracture", "Mavericks' Irving out 4-6 weeks with thumb fracture",
+                  "Mavericks' Irving returns from thumb fracture", "Mavericks' Irving leaves game with thumb injury",
+                  "Mavericks' Irving to undergo MRI on fractured thumb", "Mavericks' Irving placed on injured list with thumb fracture"):
+        assert not same_injury(later, "", posted), later
+    assert not same_injury("Mavericks' Irving has thumb fracture", "", "Mavericks' Irving leaves game with thumb injury")   # a diagnosis
+    assert not same_injury("Mavericks' Irving returns vs. Lakers despite thumb fracture", "",
+                           "Mavericks' Irving leaves game with thumb fracture, did not return")
+    assert not same_injury("Falcons rule out Penix for Week 14 due to shoulder injury", "",
+                           "Penix in line for MRI after exiting Falcons' loss with shoulder injury")
+    assert not same_injury("Chargers to start Uiagalelei at QB with Herbert in concussion protocol", "",
+                           "Chargers QB Herbert lands in concussion protocol")
+    # another player, another team, another injury, or no injury at all is not the same news
+    assert not same_injury("Mavericks' Davis has thumb fracture, considered day-to-day", "", posted)
+    assert not same_injury("Celtics' Irving has thumb fracture, considered day-to-day", "", posted)
+    assert not same_injury("Mavericks' Irving has knee sprain, considered day-to-day", "", posted)
+    assert not same_injury("Lions All-Pro OT Sewell suffers MCL sprain, but RB Gibbs (ankle) might be OK", "",
+                           "Lions RB Jahmyr Gibbs leaves game with ankle injury")
+    assert not same_injury("Kyrie Irving dazzles in Mavericks win", "", posted)
+    # end to end: the WFAA story half an hour after ESPN's went out is the same news
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["fc7cca6df714f132"] = {"at": "2026-12-12T13:26:00-06:00", "category": "sports", "scope": "dfw", "kind": "rss",
+                                                "source": "ESPN Top Headlines", "title": posted,
+                                                "url": "https://www.espn.com/nba/story/_/id/50761975/mavs-kyrie-irving-thumb-fracture-need-surgery"}
+    state.save()
+    story = Story(id="c0b74c244fd05144", source="WFAA Sports", source_kind="rss", title=wfaa,
+                  summary="Dallas Mavericks coach Dusty May says Kyrie Irving has a fractured thumb on his non-shooting hand, but the "
+                          "star guard plans to play through the injury. May says...",
+                  url="https://www.wfaa.com/article/syndication/associatedpress/mavs-star-kyrie-irving-plans-to-play-through-fractured-"
+                      "thumb-on-his-non-shooting-hand-coach-says/616-f97558e7-b0ea-4d5b-8732-79dc131206f6",
+                  published=datetime(2026, 12, 12, 19, 16, 59, tzinfo=timezone.utc))
+    report = run(settings, now=datetime(2026, 12, 12, 19, 43, tzinfo=timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "c0b74c244fd05144" and r.startswith("same news already posted: Mavericks' Irving has thumb fracture")
+               for s, r in report.skipped), report.skipped

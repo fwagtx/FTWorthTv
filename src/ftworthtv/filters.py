@@ -3644,6 +3644,80 @@ def same_release(title: str, summary: str, posted_title: str) -> bool:
     return bool(names(title) & names(posted_title))
 
 
+# Dec 12, render 796: WFAA's (AP) "Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach
+# says" was drafted half an hour after ESPN's "Mavericks' Irving has thumb fracture, but considered day-to-day" went out (1:26
+# pm): one player's one injury, reported twice. Both headlines name the injury and the same part of the body (a thumb is part of
+# the hand), the same team, and share the player's name. A headline that brings a development the first did not is news: surgery,
+# the season over, a timeline, ruled out, the injured list, concussion protocol, a return, an exit, an MRI, a diagnosis where the
+# first said only "injury", or another injury ("Sewell suffers MCL sprain, but RB Gibbs (ankle) might be OK" after a Gibbs story).
+_INJURY_RE = re.compile(r"\b(?:fractur\w*|broken|breaks?|broke|torn|tears?|sprain\w*|strain\w*|injur\w*|bruis\w*|"
+                        r"dislocat\w*|concussion|hurt)\b", re.I)
+_BODY_PART_RE = re.compile(r"\b(thumbs?|fingers?|pinky|hands?|wrists?|forearms?|elbows?|shoulders?|necks?|ribs?|obliques?|"
+                           r"hips?|groins?|hamstrings?|quads?|quadriceps|knees?|acl|mcl|meniscus|calf|calves|achilles|ankles?|feet|"
+                           r"foot|toes?|concussion|back(?= (?:spasms?|injury|tightness|soreness|strain|surgery)))\b", re.I)
+_BODY_REGION = {"thumb": "hand", "finger": "hand", "pinky": "hand", "toe": "foot", "feet": "foot", "acl": "knee", "mcl": "knee",
+                "meniscu": "knee", "calve": "calf", "quadricep": "quad", "achille": "achilles"}
+_DAYS = r"(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday|tonight|today|tomorrow)"
+_INJURY_NEWS_RE = {kind: re.compile(r"\b(?:" + rx + r")\b", re.I) for kind, rx in {
+    "surgery": r"surger(?:y|ies)|surgical|procedure|operation",
+    "season": r"season-ending|(?:out|done) for (?:the )?(?:season|year)|(?:rest|remainder) of (?:the )?season",
+    "timeline": r"out (?:\d+|one|two|three|four|five|six|eight|several|multiple|a few) (?:to \w+ )?(?:weeks?|months?|games?)|"
+                r"\d+(?:-|–| to )\d+ (?:weeks?|months?)|indefinitely|week-to-week|month-to-month|"
+                r"(?:extended|long-term|significant) (?:time|period|absence)|miss (?:\w+ ){0,2}(?:weeks?|months?|time)(?! \d)",
+    "out": r"rul(?:e|es|ed|ing)\s+(?:[\w'.-]+\s+){0,3}?out|will miss|to miss|misses|missing|won't play|will not play|"
+           r"not playing|inactive|scratched|sidelined|sits?(?: out)?|to sit|will sit|out (?:for|vs\.?|against|week \d+|game \d+|"
+           + _DAYS + r")",
+    "list": r"injured (?:reserve|list)|ir|il",
+    "protocol": r"protocol",
+    "lineup": r"(?:to|will) start \w+(?:[ -]\w+)? (?:at (?:qb|quarterback)|in place of|over)|(?:in|takes?) (?:his |the )?place",
+    "return": r"(?<!not )(?<!n't )(?:returns?|returned|returning)|back from|cleared|activated|back at practice|"
+              r"back in (?:the )?lineup|full practice|practic(?:es|ed) (?:fully|in full)",
+    "exit": r"(?:leaves?|left|exits?|exited|leaving|exiting) (?:the |\w+'s |\w+s' )?(?:game|practice|win|loss|contest|matchup|victory|"
+            r"defeat)|carted off|helped off|(?:did not|didn't|won't|will not) return",
+    "exam": r"mri|x-rays?|ct scan|evaluat(?:ed|ion)|second opinion|specialist|more tests|further tests",
+    "status": r"day-to-day|questionable|probable|doubtful|game-time decision|play(?:s|ing)? through|will play|"
+              r"(?:plans?|aims?|hopes?|intends?|wants?|on track|set|in line|likely|expected) to play|no (?:\w+ )?damage|"
+              r"expect(?:s|ed)? (?:\w+ ){0,3}to play|not expected to miss|avoid(?:s|ed)? (?:a |an )?(?:serious|major|"
+              r"significant|structural|long-term)",
+    "diagnosis": r"fractur\w*|broken|breaks?|broke|torn|tears?|sprain\w*|strain\w*|bruis\w*|dislocat\w*|contusion|concussion",
+}.items()}
+
+
+def _injury_news(text: str) -> set[str]:
+    """The kinds of development an injury headline reports ("ruled out", "surgery", "day-to-day", "fracture")."""
+    return {kind for kind, rx in _INJURY_NEWS_RE.items() if rx.search(text or "")}
+
+
+def _body_regions(text: str) -> set[str]:
+    regions = set()
+    for m in _BODY_PART_RE.findall(text or ""):
+        w = re.sub(r"s$", "", m.lower())
+        regions.add(_BODY_REGION.get(w, w))
+    return regions
+
+
+def same_injury(title: str, summary: str, posted_title: str) -> bool:
+    """One player's one injury, reported twice: both headlines name an injury to the same part of the body, the same team, and
+    share the player's name, and the new one brings no development the first did not (surgery, ruled out, a return)."""
+    if not (_INJURY_RE.search(title or "") and _INJURY_RE.search(posted_title or "")):
+        return False
+    regions = _body_regions(title)
+    if not regions or not regions <= _body_regions(posted_title):
+        return False                         # another injury ("Sewell suffers MCL sprain, but RB Gibbs (ankle) might be OK")
+    if not _named_teams(title) & _named_teams(posted_title):
+        return False
+    if _injury_news(title) - _injury_news(posted_title):
+        return False                         # "Irving to have surgery on fractured thumb" after "Irving has thumb fracture"
+
+    def names(text: str) -> set[str]:
+        t = _INJURY_RE.sub(" ", (text or "").replace("’", "'"))
+        for team in _ALL_TEAM_NAMES:
+            t = _blank(t, team)
+        words = {re.sub(r"'s?$", "", w.lower()) for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}
+        return words - _SIGNING_STOP - _NOT_SURNAMES - _HEADLINE_WORDS - _TEAM_STOP - _NOT_NAMES
+    return bool(names(title) & names(posted_title))
+
+
 # Dec 8, render 672: MLB.com's "Bochy's return to manage Rangers helped him earn unanimous HOF election" was drafted 33 hours
 # after "Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame" went out (Dec 7, 10:12 am): one person
 # voted into a hall of fame, told again as a feature, is the same news ("HOF" is the hall, "election" the vote). A finalist who
