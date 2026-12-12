@@ -864,10 +864,17 @@ _WEATHER_HAZARD_RE = re.compile(r"\b(?:warnings?|advisor(?:y|ies)|severe|storms?
 
 def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
     """The NWS forecast post for Fort Worth within `hours` of now (gone out or scheduled ahead), when the station story is an
-    everyday forecast: no hazard in its title or lead. Returns the posted forecast's local time ('07:48'), or ''."""
+    everyday forecast: no hazard in its title or lead. Returns the posted forecast's local time ('07:48'), or ''.
+    Dec 12, render 799: WFAA's YouTube "Cooler temperatures and rain expected for DFW this weekend", made at 12:59, was held at
+    14:42 and drafted at 15:12, six hours and six minutes after the 09:06 NWS forecast went out. As for two stations' forecasts
+    (render 306), what counts is when the forecast was made, not only when the feed brought it: a station forecast published
+    within `hours` of the NWS post is the same forecast however late a render reaches it."""
     from datetime import datetime as _dt, timezone as _tz
     if _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}"):
         return ""
+    pub = story.published
+    if pub is not None and pub.tzinfo is None:
+        pub = pub.replace(tzinfo=_tz.utc)
     for info in (state.data.get("posted", {}) or {}).values():
         if not isinstance(info, dict) or info.get("kind") != "nws_forecast":
             continue
@@ -879,6 +886,8 @@ def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
             at = at.replace(tzinfo=_tz.utc)
         if abs((now - at).total_seconds()) <= hours * 3600:
             return at.strftime("%H:%M")
+        if pub is not None and abs((pub - at).total_seconds()) <= hours * 3600:
+            return at.strftime("%H:%M")          # made the same morning, reaching a render after the hold (render 799)
     return ""
 
 

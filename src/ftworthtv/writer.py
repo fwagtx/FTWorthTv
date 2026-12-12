@@ -1850,6 +1850,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     return [p for p in (p1, p2) if p]
 
 
+EV_CHARGING_QUERY = "electric vehicle charging station"
 TOPIC_IMAGE_QUERIES = [  # first match wins; specific landmarks before generic beats
     ("parade of lights", "Fort Worth Parade of Lights"), ("parade", "holiday parade downtown night"), ("stockyards", "Fort Worth Stockyards"),
     ("dickies arena", "category:Dickies Arena"), ("at&t stadium", "category:AT&T Stadium"), ("cowboys", "category:AT&T Stadium"),
@@ -1866,6 +1867,11 @@ TOPIC_IMAGE_QUERIES = [  # first match wins; specific landmarks before generic b
     ("pizza", "pizza"), ("hamburger", "hamburger"), ("burger", "hamburger"), ("whataburger", "hamburger"), ("donut", "donuts"),
     ("doughnut", "donuts"),
     ("barbecue", "Texas barbecue brisket"), ("bbq", "Texas barbecue brisket"), ("taco", "street tacos"), ("brewery", "craft beer taproom"),
+    # Dec 12, render 799: an electric-vehicle charging story searches for a charger, never the skyline (images.EV_CHARGER_FILE_WORDS)
+    # (a phone's "charging station" is not one)
+    ("electric vehicle charging", EV_CHARGING_QUERY), ("electric vehicle charger", EV_CHARGING_QUERY),
+    ("ev charging", EV_CHARGING_QUERY), ("ev charger", EV_CHARGING_QUERY), ("ev fast-charging", EV_CHARGING_QUERY),
+    ("tesla supercharger", EV_CHARGING_QUERY),
     ("gas prices", "gasoline pump nozzle fueling car"), ("gasoline", "gasoline pump nozzle fueling car"), ("price of gas", "gasoline pump nozzle fueling car"),
     ("pump prices", "gasoline pump nozzle fueling car"),
     ("thanksgiving", "roast turkey Thanksgiving food"), ("christmas", "Christmas lights downtown"), ("halloween", "Halloween decorations"),

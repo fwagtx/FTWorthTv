@@ -378,8 +378,15 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   r"(?:food )?pantr(?:y|ies)|food banks?)\b", re.I)
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
+# Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
+# (federal money for 97 fast-charging sites) was drafted with the library's "Downtown Fort Worth in 2015", a parking lot under
+# the skyline: an electric vehicle, its chargers or a charging network is a thing like a robot or a scooter, and a city view
+# stands in for it
 _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-driving|autonomous|scooters?|e-?bikes?|sensors?|"
-                               r"sidewalks?|crosswalks?|curb ramps?|bike lanes?|accessib(?:le|ility))\b", re.I)
+                               r"sidewalks?|crosswalks?|curb ramps?|bike lanes?|accessib(?:le|ility)|"
+                               r"electric (?:vehicles?|cars?|trucks?|buses|school buses)|evs?|ev chargers?|superchargers?|"
+                               r"(?:fast[- ])?charging (?:stations?|sites?|ports?|network|infrastructure|hubs?|plazas?)|"
+                               r"fast[- ]charg(?:ers?|ing))\b", re.I)
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
                     "skyline-night": ("skyline",), "dallas-skyline": ("skyline",)}

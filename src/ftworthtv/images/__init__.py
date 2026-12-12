@@ -103,6 +103,10 @@ def place_words(label: str, stamp, avoid: tuple[str, ...]) -> tuple[str, ...]:
     return () if photo_age_bar(label, stamp) else avoid
 
 
+# the words a charger's file names (render 799): "Electrify America charging station", "Tesla Supercharger in Waco"
+EV_CHARGER_FILE_WORDS = "charging|charger|chargers|supercharger|superchargers|chargepoint|charge point"
+
+
 def requiring(query, words: str):
     """A provider query (a string, or (query, avoid[, require])) that also requires one of `words` in the file's title."""
     if isinstance(query, tuple):
@@ -469,6 +473,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     from .subject import HOME_LIGHT_AVOID, HOME_LIGHT_FILE_WORDS
                     queries = [("commons:christmas lights house", HOME_LIGHT_AVOID, (HOME_LIGHT_FILE_WORDS,))]
                     labels = ["beat:christmas lights house"]
+                from ..writer import EV_CHARGING_QUERY
+                if copy.image_query == EV_CHARGING_QUERY:
+                    # Dec 12, render 799: a story about electric-vehicle chargers takes a charger, found by what the file
+                    # says it shows, or no picture (the skyline was the library's stand-in)
+                    queries = [requiring(q, EV_CHARGER_FILE_WORDS) for q in queries]
                 if story.source_kind in ("nws_forecast", "nws_alert") or copy.category == "weather":
                     # Nov 25: the NWS "sunny, high near 54" went out with a summer skyline; a weather picture comes from the
                     # library's weather topics, checked for the season, or the post is a text card (never a web search)
@@ -508,14 +517,23 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             # list found no AT&T Stadium file and fell back to a 2007 downtown Fort Worth skyline (an Arlington story would too)
             home_words = (str(settings.brand.get("city", "Fort Worth")).lower(), "tarrant")
             skyline_ok = sp.mode == "beat" and any(w in f"{story.title} {story.summary or ''}".lower() for w in home_words)
-            from .library import _FACILITY_SUBJECT_RE
+            from .library import _FACILITY_SUBJECT_RE, _THING_SUBJECT_RE
             if _FACILITY_SUBJECT_RE.search(story.title or ""):
                 skyline_ok = False                    # Nov 30: a pets roundup or a library award is never the skyline
+            if _THING_SUBJECT_RE.search(story.title or ""):
+                skyline_ok = False                    # Dec 12, render 799: nor are electric-vehicle chargers (or robots)
             stamp_all = story.published or _dt2.now(_tz2.utc)
             if immigration_enforcement(f"{story.title} {(story.summary or '')[:300]}"):
                 # Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo
                 # of deputies at a traffic stop beside a man and a towed car: next to "ICE", a picture of people or a stop says
                 # something about those people. An immigration story takes a library building or goes out as a text card.
+                queries, labels, recent_flags = [], [], []
+            from .subject import missing_person
+            if missing_person(story.title or ""):
+                # Dec 12, render 799: NBC 5's "Amber Alert issued for missing teen from Pilot Point" searched the town the teen
+                # was last seen in and drew a Catholic church there. A missing person's picture is the one the police send
+                # with the alert (an official source brings it); a search finds the town, a building, or a stranger with
+                # the same name, so there is none, not even a fresh one, and the post goes out as a text card
                 queries, labels, recent_flags = [], [], []
             if moment_words:
                 queries = [requiring(q, moment_words) for q in queries]

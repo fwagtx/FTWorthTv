@@ -1181,6 +1181,29 @@ _SAFETY_ORDER_RE = re.compile(r"\b(?:lockdowns?|lock-downs?|shelter(?:s|ed|ing)?
 _NOT_SAFETY_ORDER_RE = re.compile(r"\b(?:covid(?:-19)?|pandemic|coronavirus)\b|"
                                   r"\block-?down (?:corner(?:back)?s?|cbs?|dbs?|defen[cs]e|defenders?)\b", re.I)
 
+# Dec 12, render 799: NBC 5's "Amber Alert issued for missing teen from Pilot Point" (a 16-year-old last seen on West Main Street
+# three days before) was drafted with Commons' "St. Thomas Aquinas Catholic Church, Pilot Point, Texas" (entity:pilot point):
+# the town a missing person was last seen in is where, never the picture, and a church there reads as part of the story. An
+# Amber, Silver, Blue, CLEAR or Camo Alert, or a missing person, takes the person's own picture as the police release it (an
+# official source brings it) or a text card: never the town, the street, a building there, or a stranger with the same name
+_PERSON_NOUNS = (r"teens?|teenagers?|girls?|boys?|child(?:ren)?|kids?|toddlers?|bab(?:y|ies)|infants?|newborns?|m[ae]n|wom[ae]n|"
+                 r"persons?|people|mothers?|fathers?|moms?|dads?|students?|seniors?|veterans?|hikers?|swimmers?|boaters?|"
+                 r"kayakers?|fisherm[ae]n|siblings?|brothers?|sisters?|sons?|daughters?|grand(?:mother|father|ma|pa)s?|"
+                 r"husbands?|wi(?:fe|ves)|couples?|famil(?:y|ies)|residents?|soldiers?|sailors?|airm[ae]n|nurses?|youths?|"
+                 r"juveniles?|minors?")
+_MISSING_PERSON_RE = re.compile(
+    r"\b(?:amber|silver|blue|clear|camo|ashanti|endangered missing(?: persons?)?)\s+alerts?\b|"
+    r"\bmissing\s+(?:(?:\d{1,3}|[a-z]+)-year-old\s+)?(?:[\w.'’-]+\s+){0,3}?(?:" + _PERSON_NOUNS + r")\b|"
+    r"\b(?:reported|gone|went|goes) missing\b|"
+    r"\b(?:\d{1,3}-year-old|" + _PERSON_NOUNS + r")\s+last seen\b|"          # "66-year-old woman last seen in Converse", never
+                                                                               # "Rangers last seen in the playoffs"
+    r"\b(?:found|located) (?:safe(?:ly)?|alive)\b|\bsafely located\b", re.I)
+
+
+def missing_person(title: str) -> bool:
+    """A missing person, or the alert sent for one (render 799): the picture is the person's own, from the police, or none."""
+    return bool(_MISSING_PERSON_RE.search(title or ""))
+
 
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
@@ -1196,6 +1219,8 @@ def happened(title: str, kind: str = "rss") -> bool:
         return True                       # Dec 11, render 758: men "charged over" a kill list drew Tucson's Hotel Congress
     if _SAFETY_ORDER_RE.search(title or "") and not _NOT_SAFETY_ORDER_RE.search(title or ""):
         return True                       # Dec 11, render 765: a school's lockdown drew another district's bus
+    if missing_person(title):
+        return True                       # Dec 12, render 799: an Amber Alert drew a church in the town the teen was last seen in
     low = f" {(title or '').lower()} "
     hits = [w for w in HAPPENED_WORDS if w in low]
     if not hits:

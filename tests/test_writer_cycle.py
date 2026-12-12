@@ -4480,7 +4480,11 @@ def test_render_580_rules(settings, now):
                   extra={"scope": "dfw"})
     assert not pipeline._nws_forecast_near(state, storm, now)                                  # a storm threat is news of its own
     assert pipeline._nws_forecast_near(state, cbs, now)
-    assert not pipeline._nws_forecast_near(state, cbs, now + timedelta(hours=7))               # an evening forecast is a new one
+    evening = Story(id="cbs-pm", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/dfw-forecast-2/",
+                    title="North Texas gets a cold, clear night", category="weather", published=now + timedelta(hours=7),
+                    summary="Skies clear tonight with lows in the 30s.", extra={"scope": "dfw"})
+    assert not pipeline._nws_forecast_near(state, evening, now + timedelta(hours=7))           # an evening forecast is a new one
+    assert pipeline._nws_forecast_near(state, cbs, now + timedelta(hours=7))                   # the morning's, read late, is not (render 799)
     nbc = Story(id="nbc", source="NBC 5 DFW", source_kind="video", url="https://www.youtube.com/watch?v=x", category="weather",
                 title="NBC 5 Storm Team forecast: sunny and mild", summary="Sunny and mild with highs in the 60s.", published=now)
     assert pipeline._nws_forecast_near(state, nbc, now)                                        # a station's brand is not a storm
@@ -9250,3 +9254,85 @@ def test_render_797_a_schools_picture_is_never_the_shop_on_its_grounds(settings,
     shop_picks = {pick(settings.root, ["uta"], used=set(), text="UT Arlington bookstore moves to the University Center",
                        rng=random.Random(seed)).id for seed in range(40)}
     assert any("bookstore" in p for p in shop_picks), shop_picks
+
+
+def test_render_799_rules(settings, tmp_path, monkeypatch):
+    """Dec 12, render 799: NBC 5's "Amber Alert issued for missing teen from Pilot Point" was drafted with Commons' "St. Thomas
+    Aquinas Catholic Church, Pilot Point, Texas"; the Fort Worth Report's "North Texas leads state in awarded funds, sites for
+    electric vehicle charging" with the library's "Downtown Fort Worth in 2015"; and WFAA's YouTube "Cooler temperatures and rain
+    expected for DFW this weekend" (made at 12:59, held at 14:42) was drafted at 15:12, six hours and six minutes after the 09:06
+    NWS forecast went out."""
+    import ftworthtv.images as images
+    from ftworthtv import pipeline
+    from ftworthtv.images import EV_CHARGER_FILE_WORDS
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import happened, missing_person
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import EV_CHARGING_QUERY, write_copy
+    # a missing person, or the alert sent for one, is a happening: the person's own picture from the police, or a text card
+    for t in ("Amber Alert issued for missing teen from Pilot Point",
+              "AMBER Alert issued for missing 14-year-old Plano girl with autoimmune condition",
+              "Silver Alert issued for 81-year-old man last seen in Pflugerville",
+              "BCSO looking for 66-year-old woman last seen in Converse",
+              "Dallas Police say missing teen found safe",
+              "Search ongoing for reported missing teen in Denton County",
+              "Blue Alert issued in Granbury for man wanted for reportedly injuring North Texas deputy",
+              "Dallas police seek public's help to find missing 13-year-old boy Jace Crenshaw"):
+        assert missing_person(t) and happened(t), t
+    for t in ("Cowboys missing two starters vs. Lions", "Stars' Robertson missing third straight game",
+              "Rangers last seen in the playoffs in 2023", "Fort Worth ISD students missing school on Fridays",
+              "TCU missing its top two receivers for bowl game", "Pilot Point celebrates its new town square"):
+        assert not missing_person(t), t
+    assert not happened("Amber Alert issued for missing teen from Pilot Point", "police")   # an official source brings its own
+    now = datetime(2026, 12, 12, 21, 12, tzinfo=timezone.utc)                     # Saturday, 3:12 pm Central
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append((a, k)) or None)
+    settings.offline = False
+    amber = Story(id="18b81cfc760f13cc", source="NBC 5 DFW", source_kind="rss",
+                  title="Amber Alert issued for missing teen from Pilot Point",
+                  summary=("The Texas Department of Public Safety has issued an Amber Alert for a North Texas teen last seen on "
+                           "Wednesday. Police said 16-year-old Chloe Aviles was last seen wearing a light gray zip-up sweatshirt "
+                           "and gray pants."),
+                  url="https://www.nbcdfw.com/news/local/amber-alert-issued-for-a-teen-from-pilot-point/4117909/",
+                  published=datetime(2026, 12, 12, 20, 51, 29, tzinfo=timezone.utc), extra={"scope": "texas"})
+    amber.category = "breaking"
+    copy, writer = write_copy(amber, settings, now)
+    asset = images.plan_image(PostDraft(story=amber, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert calls == [] and asset.provider in ("card", "placeholder"), (calls, asset)
+    # an electric-vehicle charging story is a thing: never a city view, and its search asks for a charger by name
+    title = "North Texas leads state in awarded funds, sites for electric vehicle charging"
+    summary = ("Regional officials said $63 million and 97 sites were awarded to North Texas locations through federal funding. "
+               "As part of the state's electric vehicle infrastructure plan, North Texas was awarded the most electric vehicle "
+               "fast-charging sites. The Fort Worth Report Documenters program empowers people like you to help fill the gaps "
+               "in reporting on Tarrant County.")
+    chain = topics_for(f"{title} {summary}".lower(), "other", "local", title=title)
+    assert not {"skyline", "skyline-night", "downtown", "sundance-square"} & set(chain), chain
+    ev = Story(id="e03c7b27d7d94ac6", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+               url="https://fortworthreport.org/2026/12/12/north-texas-leads-state-in-awarded-funds-sites-for-electric-vehicle-charging-sites/",
+               published=datetime(2026, 12, 12, 20, 50, tzinfo=timezone.utc), extra={"scope": "local"})
+    ev.category = "other"
+    copy, writer = write_copy(ev, settings, now)
+    assert copy.image_query == EV_CHARGING_QUERY, copy.image_query
+    calls.clear()
+    asset = images.plan_image(PostDraft(story=ev, copy=copy, writer=writer), settings, State(tmp_path / "s2.json"), tmp_path / "w2")
+    assert calls and all(k.get("fallback") is False for _, k in calls), calls          # no skyline after the charger search
+    query = calls[0][0][0][0]
+    assert isinstance(query, tuple) and EV_CHARGER_FILE_WORDS in query[2], query
+    assert asset.provider in ("card", "placeholder"), asset                              # no charger found here: no picture
+    # a station's everyday forecast made within six hours of the NWS forecast is that forecast, however late a render reads it
+    state = State(settings.state_path)
+    state.data = {"posted": {"forecast-2026-12-12": {"at": "2026-12-12T09:06:00-06:00", "category": "weather", "kind": "nws_forecast",
+                                                     "title": "Fort Worth forecast for Saturday, December 12", "scope": "local",
+                                                     "source": "National Weather Service Fort Worth"}}}
+    wfaa = Story(id="92f8b68b7faababe", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=3e6H0U_d-sg",
+                 title="Cooler temperatures and rain expected for DFW this weekend", category="weather",
+                 summary=("DFW will experience a warm day with mid-70s highs before a front arrives by afternoon. Temperatures drop "
+                          "into the 50s tonight, with cooler weather and possible light rain."),
+                 published=datetime(2026, 12, 12, 18, 59, 16, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    assert pipeline._nws_forecast_near(state, wfaa, datetime(2026, 12, 12, 20, 42, tzinfo=timezone.utc)) == "09:06"   # 14:42
+    assert pipeline._nws_forecast_near(state, wfaa, now) == "09:06"                                                 # 15:12
+    later = Story(id="late", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=y", category="weather",
+                  title="Rain moves in tonight for DFW", summary="Showers arrive after dark with temperatures in the 50s.",
+                  published=datetime(2026, 12, 12, 22, 30, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    assert pipeline._nws_forecast_near(state, later, datetime(2026, 12, 12, 23, 12, tzinfo=timezone.utc)) == ""   # 4:30 pm: new

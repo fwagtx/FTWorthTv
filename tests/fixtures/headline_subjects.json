@@ -897,5 +897,27 @@
    "assets/photos/city-hall/fort-worth-june-2016-16-city-hall-jpg.jpg"
   ],
   "lesson": "Dec 12 check-in: the library's only city-hall photo is the former City Hall at 1000 Throckmorton (June 2016); City Hall moved to 100 Fort Worth Trail in 2025. In season (April to October) a council story would have drawn it with CITY HALL across the old building: it stands only for stories about the old building (only_when)."
+ },
+ {
+  "title": "Amber Alert issued for missing teen from Pilot Point",
+  "body": "The Texas Department of Public Safety has issued an Amber Alert for a North Texas teen last seen on Wednesday. Police said 16-year-old Chloe Aviles was last seen wearing a light gray zip-up sweatshirt and gray pants.",
+  "category": "breaking",
+  "mode": "search",
+  "happened": true,
+  "lesson": "Dec 12 (render 799): NBC 5's Amber Alert for a 16-year-old from Pilot Point searched the town and drew Commons' \"St. Thomas Aquinas Catholic Church, Pilot Point, Texas\": a missing person, or the alert sent for one, is a happening, so the picture is the person's own photo from the police or a text card, never a building in the town they were last seen in"
+ },
+ {
+  "title": "North Texas leads state in awarded funds, sites for electric vehicle charging",
+  "body": "Regional officials said $63 million and 97 sites were awarded to North Texas locations through federal funding. As part of the state's electric vehicle infrastructure plan, North Texas was awarded the most electric vehicle fast-charging sites.",
+  "category": "other",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square"
+  ],
+  "lesson": "Dec 12 (render 799): the Fort Worth Report's story on North Texas' federal awards for electric-vehicle fast-charging sites named no place, so the category default stood in with the library's \"Downtown Fort Worth in 2015\" (a parking lot and an overpass below the skyline): chargers are the thing the story is about, so the search asks Commons for a charger by name and a city view never stands in"
  }
 ]
