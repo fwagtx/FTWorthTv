@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 17
+    "2026-12-11": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -250,6 +250,7 @@
       "crime": 4,
       "culture": 2,
       "other": 2,
+      "politics": 1,
       "sports": 5,
       "weather": 1
     }
@@ -374,7 +375,7 @@
     },
     "2026-12-11": {
       "rss": 16,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -492,7 +493,7 @@
       "texas": 2
     },
     "2026-12-11": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 10,
       "texas": 3
     }
@@ -553,11 +554,6 @@
       "reason": "daily cap for crime reached",
       "title": "2 killed, including 17-year-old boy, after shooting in Dallas, police say"
     },
-    "37d52cbeb1f1194c": {
-      "at": "2026-12-10T00:14:51.829295+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Cardi B Reveals Daughter Kulture’s Christmas List, Tells Her to Call Offset After Asking for a New Birkin: ‘Your Daddy Got Money Too’"
-    },
     "392e69d638ec9068": {
       "at": "2026-12-11T01:47:34.509061+00:00",
       "reason": "daily cap for politics reached",
@@ -587,11 +583,6 @@
       "at": "2026-12-11T04:42:46.288832+00:00",
       "reason": "daily cap for politics reached",
       "title": "Dallas Christmas display sparks First Amendment debate over new city permit ordinance"
-    },
-    "52c5cf1ed943d9ea": {
-      "at": "2026-12-09T23:56:42.624482+00:00",
-      "reason": "daily cap for community reached",
-      "title": "‘Beacon of shining light’: DFW Airport chaplains honored for service to travelers, staff"
     },
     "533fcd2acf4fe1a5": {
       "at": "2026-12-11T04:42:46.288829+00:00",
@@ -658,11 +649,6 @@
       "reason": "daily cap for crime reached",
       "title": "One person critical after shooting in West Dallas"
     },
-    "8d8693f395ea58c0": {
-      "at": "2026-12-10T00:14:51.829273+00:00",
-      "reason": "daily cap for community reached",
-      "title": "‘Dumpster in my backyard’: Outcry from Arlington residents prompts veto of zoning change"
-    },
     "a3cd6d219c3439b7": {
       "at": "2026-12-10T20:46:42.891490+00:00",
       "reason": "daily cap for crime reached",
@@ -693,16 +679,6 @@
       "reason": "daily cap for community reached",
       "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
     },
-    "c6088b6658d80470": {
-      "at": "2026-12-10T00:14:51.829275+00:00",
-      "reason": "daily cap for community reached",
-      "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents"
-    },
-    "c70049108efab38a": {
-      "at": "2026-12-10T00:14:51.829276+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Sources: Dallas teen in custody, police investigating possible death of her mother"
-    },
     "c9c3461d657cd1f2": {
       "at": "2026-12-11T00:13:04.239821+00:00",
       "reason": "daily cap for politics reached",
@@ -728,15 +704,15 @@
       "reason": "daily cap for crime reached",
       "title": "Chisholm Trail High School student arrested, weapon found after initial search comes up empty, police say"
     },
-    "e8c984fa52bd9d41": {
-      "at": "2026-12-09T23:56:42.624494+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "You could soon get a warning or ticket in Houston if you don't properly tie down your cargo load"
-    },
     "e990b14aca6b8ec7": {
       "at": "2026-12-10T23:19:40.451933+00:00",
       "reason": "daily cap for politics reached",
       "title": "UT Arlington may regain much-debated polling site after Democrats take over county government"
+    },
+    "eacf702f4253d0c3": {
+      "at": "2026-12-12T00:16:59.894044+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Police shoot, kill armed man at mental health facility in Fort Worth"
     },
     "eb82dd2d5ad97f41": {
       "at": "2026-12-10T04:43:16.729061+00:00",
@@ -795,7 +771,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T18:16:00-06:00",
+  "last_post_at": "2026-12-11T18:41:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2486,6 +2462,19 @@
       "source": "Fort Worth Business Press",
       "title": "HILLWOOD EXPANDS ALLIANCETEXAS INDUSTRIAL PIPELINE WITH TWO NEW SPECULATIVE BUILDINGS",
       "url": "https://fortworthbusiness.com/construction/hillwood-expands-alliancetexas-industrial-pipeline-with-two-new-speculative-buildings/"
+    },
+    "60172dbf5a0bf6e9": {
+      "at": "2026-12-11T18:41:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "464687239",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4334568484017227087",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "4 North Texas men authored 'KILL' list filled with federal officials, DOJ says",
+      "url": "https://www.youtube.com/watch?v=N-wPbUpNYT0"
     },
     "60c11e89a01bf42b": {
       "at": "2026-12-10T06:27:00-06:00",
@@ -8142,7 +8131,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 411,
+  "total_posts": 412,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
