@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=VTu_6jjg5ck",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Doña Maria's final chapter in North Texas",
+    "caption": "WATCH: Doña Maria's final chapter in North Texas\n\nA mother & daughter opened a restaurant with a simple goal, to share a tasted of their Dominican culture.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=VTu_6jjg5ck\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4c93734ae43a5b64",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Doña Maria's final chapter in North Texas",
+    "summary": "A mother & daughter opened a restaurant with a simple goal, to share a tasted of their Dominican culture. But now, they tell WFAA why it's time for a new chapter.",
+    "url": "https://www.youtube.com/watch?v=VTu_6jjg5ck",
+    "published": "2026-12-12T04:36:45+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/VTu_6jjg5ck/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "VTu_6jjg5ck",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 2306,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 0.3077
+  }
+}

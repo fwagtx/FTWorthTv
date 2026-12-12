@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-12T13:03:48.175542+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-061348/03-police-officer-arrested-again-by-arlington-polic/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-061348/03-police-officer-arrested-again-by-arlington-polic/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Police officer arrested again by Arlington Police Department",
+    "caption": "The DeSoto Police officer was arrested Friday for violating a protection order twice within 12 months.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/police-officer-arrested-again-arlington-police-department/287-9f6b43df-0297-4adb-9c45-8b9700c03fc4\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "dbaa02186957f8a6",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Police officer arrested again by Arlington Police Department",
+    "summary": "The DeSoto Police officer was arrested Friday for violating a protection order twice within 12 months.",
+    "url": "https://www.wfaa.com/article/news/crime/police-officer-arrested-again-arlington-police-department/287-9f6b43df-0297-4adb-9c45-8b9700c03fc4",
+    "published": "2026-12-12T00:36:47+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/dcd2c9b5-d0dd-4585-9484-e63d37865701/20250525T194224/dcd2c9b5-d0dd-4585-9484-e63d37865701_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "crime",
+        "news",
+        "tarrant-county",
+        "local",
+        "home"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2613
+  }
+}

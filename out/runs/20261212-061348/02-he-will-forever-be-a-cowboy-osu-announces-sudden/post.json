@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-12T12:38:48.175542+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-061348/02-he-will-forever-be-a-cowboy-osu-announces-sudden/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-061348/02-he-will-forever-be-a-cowboy-osu-announces-sudden/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "'He will forever be a Cowboy!': OSU announces sudden death of Plano high school golf commit",
+    "caption": "The 17-year-old, Ryan Lee, was ranked near the top 100 in every national junior ranking, Golf Channel said.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/golf/he-will-forever-be-a-cowboy-osu-announces-sudden-death-plano-high-school-golf-commit/287-62f9f030-11f8-4c2a-884e-c90e1f679d44\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fe872d3eeacc1a6a",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "'He will forever be a Cowboy!': OSU announces sudden death of Plano high school golf commit",
+    "summary": "The 17-year-old, Ryan Lee, was ranked near the top 100 in every national junior ranking, Golf Channel said.",
+    "url": "https://www.wfaa.com/article/sports/golf/he-will-forever-be-a-cowboy-osu-announces-sudden-death-plano-high-school-golf-commit/287-62f9f030-11f8-4c2a-884e-c90e1f679d44",
+    "published": "2026-12-12T00:38:06+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/ad3823fb-1e53-4490-ab38-fa8cd0b836d0/20261212T002909/ad3823fb-1e53-4490-ab38-fa8cd0b836d0_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "golf",
+        "sports",
+        "local",
+        "news",
+        "home"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.2847
+  }
+}
