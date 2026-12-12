@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-194225/01-federal-air-quality-standards-could-loosen-for-n/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-194225/01-federal-air-quality-standards-could-loosen-for-n/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Federal air quality standards could loosen for North Texas despite no improvement",
+    "caption": "The EPA is set to review proposals on regional ozone rankings, stating federal requirements are harmful to state and local economies. The request comes after regional planners saw no year-to-year improvement in North Texas’ smog levels.\n\nUnder the 2008 and 2015 standards, North Texas is classified as a region in severe nonattainment and serious nonattainment, respectively.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "959b4355f2a9fb78",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Federal air quality standards could loosen for North Texas despite no improvement",
+    "summary": "The EPA is set to review proposals on regional ozone rankings, stating federal requirements are harmful to state and local economies. State regulators requesting the Environmental Protection Agency to reconsider the region’s air quality classifications could potentially relieve the state and North Texas of federal regulatory requirements on ozone levels. The request comes after regional planners saw no year-to-year improvement in North Texas’ smog levels. Under the 2008 and 2015 standards, North Texas is classified as a region in severe nonattainment and serious nonattainment, respectively. Per the EPA’s 2008 standards, major polluters or sources of volatile organic compounds and nitrogen oxides could face $45 million in annual fines if the region does not bring levels down to 75 parts per billion or under by next year, according to the North Central Texas Council of Governments. Ozone…",
+    "url": "https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/",
+    "published": "2026-12-12T01:15:56+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2025/12/1213-AirQuality-03--300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Environment",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Smog over downtown Fort Worth is pictured on Dec. 13, 2025. The air quality index that day was 58, which is considered moderate on the scale. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "other",
+    "relevance": 0,
+    "score": 0.7697
+  }
+}
