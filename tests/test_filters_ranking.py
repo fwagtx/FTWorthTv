@@ -1081,3 +1081,29 @@ def test_render_682_a_prison_term_for_a_crash_is_a_court_story_not_traffic():
     assert infer_category(_story("TCU coach gets 5 more years in contract extension", "The Horned Frogs extended the coach.")) != "crime"
     assert infer_category(_story("How To Get Cheap Game Pass Ultimate This Black Friday – I Got 26 Months for Under £200",
                                  "A neat trick for the subscription.")) != "crime"
+
+
+def test_render_784_a_games_highlights_are_sports_whatever_sport_the_words_leave_out():
+    """Dec 12, render 784: NBC 5's "Big Game Friday: Mansfield Timberview vs. Argyle highlights" ("Check out our Big Game Friday
+    highlights from Mansfield Timberview vs. Argyle") was filed as "other": neither line names a sport, so a playoff game would
+    not have counted toward the day's sports posts. A game's highlights between two named sides is a game."""
+    from ftworthtv.filters import game_highlights
+
+    nbc = Story(id="v", source="NBC 5 DFW", source_kind="video", title="Big Game Friday: Mansfield Timberview vs. Argyle highlights",
+                summary="Check out our Big Game Friday highlights from Mansfield Timberview vs. Argyle", url="https://y/v",
+                extra={"scope": "local", "channel": "NBC 5 DFW"})
+    assert infer_category(nbc) == "sports"
+    assert infer_category(_story("Aledo vs. Denton Ryan highlights | Big Game Friday")) == "sports"
+    assert infer_category(_story("Highlights: Cowboys vs. Lions")) == "sports"
+    assert infer_category(_story("Big Game Friday: the night's best plays")) == "sports"
+    assert infer_category(_story("Southlake Carroll versus Duncanville: full highlights")) == "sports"
+    # a debate's, a hearing's or a trial's highlights between two sides stay what they are
+    assert not game_highlights("Debate highlights: Cornyn vs. Paxton in the Senate runoff")
+    assert not game_highlights("Trial highlights: State vs. Rodriguez, day 3")
+    assert not game_highlights("Highlights from the Fort Worth council budget hearing")
+    assert infer_category(_story("Debate highlights: Cornyn vs. Paxton in the Senate runoff")) != "sports"
+    # highlights with no game in them are not a game
+    assert not game_highlights("Holiday light show highlights at the Fort Worth Botanic Garden")
+    assert infer_category(_story("Holiday light show highlights at the Fort Worth Botanic Garden")) != "sports"
+    # a wrestling show's matchup is still a show, as render 480 decided
+    assert infer_category(_story("SmackDown highlights: Cody Rhodes vs. Drew McIntyre at Dickies Arena")) == "events"

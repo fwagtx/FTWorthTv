@@ -4608,6 +4608,24 @@ _GAME_RESULT_RE = re.compile(r"\b\d{1,3}-\d{1,3} (?:win|wins|loss|losses|victory
                              r".{0,30}?\b\d{1,3}-\d{1,3}\b(?!\s*%)|"
                              r"\bscores? (?:his|her|their|a|the) (?:first |second |third |\d+(?:st|nd|rd|th) |game-winning |go-ahead |overtime )?"
                              r"(?:goal|touchdown|hat trick|run)\b|\bhat trick\b", re.I)
+# Dec 12, render 784: NBC 5's "Big Game Friday: Mansfield Timberview vs. Argyle highlights" ("Check out our Big Game Friday
+# highlights from Mansfield Timberview vs. Argyle") was filed as "other": neither line names a sport, so the day's sports count
+# would have missed a playoff game. A game's highlights between two named sides, or NBC 5's high school football show, is a game;
+# a debate, a forum, a hearing or a trial between two sides has highlights too, and stays what it is
+_GAME_HIGHLIGHTS_RE = re.compile(r"\bbig game friday\b|\b(?:vs\.?|versus)\s[^.]{1,60}?\bhighlights?\b|"
+                                 r"\bhighlights?\b[^.]{0,40}?\b(?:vs\.?|versus)\s", re.I)
+_NOT_GAME_HIGHLIGHTS_RE = re.compile(r"\b(?:debates?|forums?|hearings?|trials?|court|lawsuits?|elections?|runoffs?|races? for)\b", re.I)
+
+
+def game_highlights(title: str) -> bool:
+    """'Big Game Friday: Mansfield Timberview vs. Argyle highlights', 'Highlights: Cowboys vs. Lions': a game, whatever sport
+    the words leave out (render 784). A debate's or a trial's highlights between two sides are not."""
+    return bool(_GAME_HIGHLIGHTS_RE.search(title or "")) and not _NOT_GAME_HIGHLIGHTS_RE.search(title or "")
+
+
+def _game(title: str) -> bool:
+    """A final score, a scoring play or a game's highlights: the story is a game."""
+    return bool(_GAME_RESULT_RE.search(title or "")) or game_highlights(title)
 
 
 _NOT_BREAKING_RE = re.compile(r"\b(?:active shooter|evacuation|lockdown|shelter in place|hazmat|explosion)\b(?=[^.]{0,40}\b(?:training|"
@@ -4895,8 +4913,9 @@ def infer_category(story: Story) -> str:
     if _SHOW_RE.search(story.title or "") and not _GAME_RESULT_RE.search(story.title or ""):
         return "events"                     # Dec 3, render 480: "TJPW is bringing Japanese women's pro wrestling action back to
                                             # North Texas" went to a sports text card: a wrestling show is a show, with a picture
-    if _GAME_RESULT_RE.search(story.title or ""):
-        return "sports"                     # a final score is a game, whichever sport the keywords miss
+    if _game(story.title):
+        return "sports"                     # a final score is a game, whichever sport the keywords miss (and so are a game's
+                                            # highlights, render 784; a wrestling show's "X vs. Y highlights" stayed a show above)
     if meeting_notice(story.title) and story.category_hint != "sports":
         return "politics"                   # "Work session, special called meeting scheduled Dec. 1" is the council's business
     if chief_personnel(story.title) and story.category_hint != "sports":
