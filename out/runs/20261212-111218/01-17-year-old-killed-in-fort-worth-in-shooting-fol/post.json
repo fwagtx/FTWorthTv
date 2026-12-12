@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-111218/01-17-year-old-killed-in-fort-worth-in-shooting-fol/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-111218/01-17-year-old-killed-in-fort-worth-in-shooting-fol/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect",
+    "caption": "Fort Worth Police Department officials say officers were dispatched to a fatal shooting call in the 3700 block of Hardy Street around 12:01 a.m.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/17-year-old-killed-fort-worth-shooting-fatal/287-4429aca4-ea51-401e-8d3d-6d28cf7e4d0e\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a4fd2c3f16ab96f1",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect",
+    "summary": "Fort Worth Police Department officials say officers were dispatched to a fatal shooting call in the 3700 block of Hardy Street around 12:01 a.m.",
+    "url": "https://www.wfaa.com/article/news/crime/17-year-old-killed-fort-worth-shooting-fatal/287-4429aca4-ea51-401e-8d3d-6d28cf7e4d0e",
+    "published": "2026-12-12T14:58:25+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/ed0b5db7-9934-40ef-bc6d-30a849997054/20250525T194224/ed0b5db7-9934-40ef-bc6d-30a849997054_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "crime",
+        "news",
+        "tarrant-county",
+        "local"
+      ],
+      "scope": "local",
+      "cap_fill": "pace"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8887
+  }
+}
