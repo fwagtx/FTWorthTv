@@ -9383,3 +9383,49 @@ def test_render_803_a_setup_never_ends_the_caption_without_its_answer(settings):
     assert not _SETUP_RE.search("The driver was not injured in the crash, police said.")
     assert _PAYOFF_RE.match("It was the people cheering them on.") and _PAYOFF_RE.match("It’s the fans who stayed.")
     assert not _PAYOFF_RE.match("It is unclear what caused the crash.") and not _PAYOFF_RE.match("It was not immediately known.")
+
+
+def test_render_804_a_missing_persons_caption_keeps_the_alerts_tip_line(settings):
+    """Dec 12, render 804: NBC 5's "Amber Alert issued for missing teen from Pilot Point" ended its caption on where Chloe
+    Aviles was last seen: the four-sentence cap left out the alert's own ask ("People are urged to call 911 if they see the
+    teen or know of her whereabouts."), and her height went out as "5’0′". A missing person's tip line comes along past the
+    cap, never once the person is found and never for another story's "anyone with information"; a height goes in primes."""
+    from ftworthtv.writer import feet_inches, tip_line, write_copy
+    now = datetime(2026, 12, 12, 23, 42, tzinfo=timezone.utc)
+    summary = ("The Texas Department of Public Safety has issued an Amber Alert for a North Texas teen last seen on Wednesday. "
+               "Police said 16-year-old Chloe Aviles was last seen wearing a light gray zip-up sweatshirt and gray pants. "
+               "Authorities said the teen, who has dark brown eyes and hair, is 5’0′ and 90 lbs and has a shaved slit in her left "
+               "eyebrow. According to the alert, Aviles was last seen in the 300 block of West Main St. in Pilot Point on Dec. 9 "
+               "around 8:40 p.m. People are urged to call 911 if they see the teen or know of her whereabouts.")
+
+    def story(title: str, text: str, category: str = "breaking") -> Story:
+        st = Story(id="18b81cfc760f13cc", source="NBC 5 DFW", source_kind="rss",
+                   url="https://www.nbcdfw.com/news/local/amber-alert-issued-for-a-teen-from-pilot-point/4117909/",
+                   published=datetime(2026, 12, 12, 20, 51, 29, tzinfo=timezone.utc), title=title, summary=text,
+                   extra={"scope": "texas"})
+        st.category = category
+        return st
+
+    copy, _ = write_copy(story("Amber Alert issued for missing teen from Pilot Point", summary), settings, now, force_template=True)
+    assert copy.caption.endswith("in Pilot Point on Dec. 9 around 8:40 p.m. People are urged to call 911 if they see the teen or "
+                                 "know of her whereabouts."), copy.caption
+    assert "is 5′0″ and 90 lbs" in copy.caption and "’0′" not in copy.caption, copy.caption
+    assert copy.caption.count("\n\n") == 1, copy.caption        # still two paragraphs: the tip line closes the second
+    # found safe: a leftover "call 911 if you see her" would be wrong, so the cap stands
+    found = summary.replace("People are urged", "Police said Saturday night that she had been found safe. People were urged")
+    copy, _ = write_copy(story("Missing Pilot Point teen found safe after Amber Alert", found), settings, now, force_template=True)
+    assert "call 911" not in copy.caption, copy.caption
+    # a shooting's "anyone with information" past the cap stays out: the rule is for a missing person
+    shooting = ("Fort Worth police are investigating a shooting that left one man injured on the city's east side Saturday. "
+                "Officers were called to the 5000 block of East Lancaster Avenue around 2 p.m. The man was taken to a hospital "
+                "with injuries that were not life-threatening, police said. Police said the man was shot during an argument "
+                "outside a convenience store. Anyone with information is asked to call Fort Worth police at 817-392-4222.")
+    assert tip_line(_sentences(shooting, max_n=8)[-1])
+    copy, _ = write_copy(story("Man injured in east Fort Worth shooting", shooting, "crime"), settings, now, force_template=True)
+    assert "817-392-4222" not in copy.caption, copy.caption
+    # a height in any mix of quotes and primes goes in primes; the '90s, a 6' fence and Rock 'n' roll stay
+    assert feet_inches("He is 6'2\" and 180 pounds.") == "He is 6′2″ and 180 pounds."
+    assert feet_inches("standing 5’ 10” tall") == "standing 5′10″ tall"
+    assert feet_inches("5’11’’ tall") == "5′11″ tall"
+    for same in ("the ’90s", "Rock ’n’ roll", "the class of ’26", "a 6' fence", "‘Top 5’ list", "the 2025’26 season", "1.5’ deep"):
+        assert feet_inches(same) == same, same

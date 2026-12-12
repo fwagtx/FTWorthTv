@@ -1145,6 +1145,28 @@ def tip_line(sentence: str) -> bool:
     return bool(_TIP_LINE_RE.search(sentence or "") and _TIP_ASK_RE.search(sentence or ""))
 
 
+# Dec 12, render 804: NBC 5's "Amber Alert issued for missing teen from Pilot Point" ended its caption on where Chloe Aviles
+# was last seen: the four-sentence cap left out the alert's own ask, "People are urged to call 911 if they see the teen or
+# know of her whereabouts.", the line a missing-person post exists for. A missing person's tip line comes along past the
+# cap; never once the person is found or the alert is called off, when a leftover "call 911 if you see her" is wrong
+_ALERT_OVER_RE = re.compile(r"\b(?:found|located)\b(?:\s+[\w'’-]+){0,3}?\s+(?:safe(?:ly)?|alive|dead|deceased|unharmed)\b|"
+                            r"\b(?:safely|been) (?:found|located)\b|\bfound (?:her|him|them|the (?:teen|girl|boy|child|man|woman))\b|"
+                            r"\b(?:alert|search)\s+(?:has been|had been|was|is)\s+(?:canceled|cancelled|discontinued|called off|"
+                            r"lifted|deactivated|suspended)\b|"
+                            r"\b(?:canceled|cancelled|discontinued|deactivated|called off)\s+the\s+(?:\w+\s+)?alert\b|"
+                            r"\b(?:remains|body) (?:were|was) (?:found|recovered|identified)\b", re.I)
+
+
+def _missing_person_tip(story: Story, pool: list[str]) -> str:
+    """The tip line of a missing person's story that the caption's cap left out ('People are urged to call 911 if they see
+    the teen ...'), or '' (render 804)."""
+    from .images.subject import missing_person
+    if (any(tip_line(s) for s in pool) or not missing_person(story.title or "")
+            or _ALERT_OVER_RE.search(f"{story.title or ''} {story.summary or ''}")):
+        return ""
+    return next((s for s in _sentences(story.summary or "", max_n=8, title=story.title or "") if tip_line(s) and s not in pool), "")
+
+
 # Nov 30, render 417: the Fort Worth Report's Sikh parade story came with lines read at the temple, unquoted in the page text:
 # "The Lord listened to the cries of humanity and sent Guru Nanak to this world. With his teachings, Guru Nanak established
 # righteousness upon four pillars ...": in our caption a faith's words read as the page's own claims
@@ -1873,7 +1895,10 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     else:
         pool = [first]                    # nothing but a title: one plain line, no trailing period ("Kid Cudi joins Kanye at AT&T")
     pool = pool[:4]
-    p1, p2 = " ".join(pool[:2]), " ".join(pool[2:4])
+    tip = _missing_person_tip(story, pool) if sents else ""
+    if tip:
+        pool.append(tip)
+    p1, p2 = " ".join(pool[:2]), " ".join(pool[2:])
     listed, cut = promised_list(story.title, story.summary or "")
     if listed:                            # the headline promised the dates: the caption carries them
         more = [f"The full list is in the {story.source} story linked in the comments."] if cut else []
@@ -2791,9 +2816,21 @@ def strip_page_header(text: str, title: str) -> str:
     return rest if len(rest) > 40 else text
 
 
+# Dec 12, render 804: NBC 5's AMBER Alert for Chloe Aviles gave her height as "5’0′" (a closing quote for the feet, a
+# prime for the inches), and the caption said she "is 5’0′ and 90 lbs". A height written with any mix of quotes and primes
+# goes as feet and inches in primes ("5′0″"), which no quote count takes for an open quote; a lone "6'" fence or the '90s stay
+_FEET_INCHES_RE = re.compile(r"(?<![\w.,’'′])(\d{1,2})\s?[’'′]\s?(\d|1[01])\s?(?:[’'′]{2}|[”\"″]|[′’'])(?![\w’'′”\"″])")
+
+
+def feet_inches(text: str) -> str:
+    """'is 5’0′ and 90 lbs' -> 'is 5′0″ and 90 lbs': a height in feet and inches, written in primes (render 804)."""
+    return _FEET_INCHES_RE.sub(lambda m: f"{m.group(1)}′{m.group(2)}″", text or "")
+
+
 def write_copy(story: Story, settings: Settings, now: datetime, *, force_template: bool = False) -> tuple[PostCopy, str]:
     story.summary = strip_page_header(story.summary or "", story.title or "")
     story.summary = headline_spelling(story.summary or "", story.title or "")
+    story.summary = feet_inches(story.summary or "")
     if (story.source_kind == "rss" and not story.official and (story.category or "") == "sports"
             and _sentences(story.summary or "") and cut_off(story.summary or "")):
         whole = collapse_ws(story.summary or "")
