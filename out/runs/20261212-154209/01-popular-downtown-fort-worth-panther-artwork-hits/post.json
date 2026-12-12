@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-154209/01-popular-downtown-fort-worth-panther-artwork-hits/post.jpg",
+    "credit": "Photo: Ismael Belkoura / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/12/popular-downtown-fort-worth-panther-artwork-hits-compliance-snafu/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-154209/01-popular-downtown-fort-worth-panther-artwork-hits/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Popular downtown Fort Worth panther artwork hits compliance snafu",
+    "caption": "Lettering in local muralist’s commissioned artwork must be removed following a local review board decision. One of the city’s newest and most well-known pieces of public art is having to be revised.\n\nThe Panther City Law Group mural, which was painted earlier this year by muralist Juan Velazquez and earned local accolades for its artistry, was determined to be signage by the Downtown Design Review Board in November.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/12/popular-downtown-fort-worth-panther-artwork-hits-compliance-snafu/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3b944a5d5f283a2f",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Popular downtown Fort Worth panther artwork hits compliance snafu",
+    "summary": "Lettering in local muralist’s commissioned artwork must be removed following a local review board decision. One of the city’s newest and most well-known pieces of public art is having to be revised. The Panther City Law Group mural, which was painted earlier this year by muralist Juan Velazquez and earned local accolades for its artistry, was determined to be signage by the Downtown Design Review Board in November. The Fort Worth Report Documenters program empowers people like you to help fill the gaps in reporting on Tarrant County public meetings. Find out how you can join here . Alongside that decision came several waivers to allow the artwork portion of the signage to remain. However, the review board decided that the “Panther City Law Group” lettering at the top of the piece needed to be removed. Although it wasn’t clear why the removal of text was recommended by city officials…",
+    "url": "https://fortworthreport.org/2026/12/12/popular-downtown-fort-worth-panther-artwork-hits-compliance-snafu/",
+    "published": "2026-12-12T21:35:08+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_8840-300x200.jpg",
+    "image_credit": "Photo: Ismael Belkoura / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Local Government",
+        "#Documenters"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The Panther City Law Group mural is located at their offices at 1413 W. Rio Grande Ave. in downtown Fort Worth. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura",
+      "page_credit": "Ismael Belkoura"
+    },
+    "category": "culture",
+    "relevance": 3,
+    "score": 1.465
+  }
+}

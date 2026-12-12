@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-12T22:32:09.856674+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-154209/03-public-art-project-application-for-fort-worth-co/post.jpg",
+    "credit": "Photo: Nicolas Henderson from Coppell, Texas via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Convention_Center_(24823160844).jpg",
+    "photo_id": "lib-fort-worth-convention-center-24823160844-jpg",
+    "subject": "topic:convention-center"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-154209/03-public-art-project-application-for-fort-worth-co/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Public art project application for Fort Worth Convention Center now open",
+    "caption": "Artists will be able to submit their proposals until Jan. 29, according to information provided at the Fort Worth Art Commission. As the Fort Worth Convention Center goes through an expansion, artists will be able to offer their work to visually capture Cowtown’s motion.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/12/public-art-project-application-for-fort-worth-convention-center-now-open/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "613ca4b6ef858864",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Public art project application for Fort Worth Convention Center now open",
+    "summary": "Artists will be able to submit their proposals until Jan. 29, according to information provided at the Fort Worth Art Commission. As the Fort Worth Convention Center goes through an expansion, artists will be able to offer their work to visually capture Cowtown’s motion. The theme for a public art program at the Fort Worth Convention Center expansion — Fort Worth in Motion — was presented at the city art commission meeting last month by David Crabtree from Broaddus & Associates and Katie Luka from Kevin Barry Art Advisory. The Fort Worth Report Documenters program empowers people like you to help fill the gaps in reporting on Tarrant County public meetings. Find out how you can join here . The theme explores the city’s natural landscapes, transportation networks, industries and cultural identity through artwork centered on movement and connection. The plan includes several art…",
+    "url": "https://fortworthreport.org/2026/12/12/public-art-project-application-for-fort-worth-convention-center-now-open/",
+    "published": "2026-12-12T21:25:37+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/image005-300x180.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Local Government",
+        "#Documenters"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A 2026 rendering of the Fort Worth Convention Center is shown. (Courtesy | City of Fort Worth)",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.9807
+  }
+}
