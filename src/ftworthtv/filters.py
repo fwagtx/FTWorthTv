@@ -2008,6 +2008,11 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         # Nov 28, render 335: NBC 5's "Texas High School Football Playoffs: Regional round scores" was a living
                         # schedule-and-scores page ("Scores will be updated throughout the playoffs"), not a story
                         r":\s*[\w -]{0,30}?\b(?:scores|schedules?|results|brackets?|scoreboard)\s*$|\bscores will be updated\b|"
+                        # Dec 12, render 800: WFAA's "Dallas Marathon results: Who won the 10K, 5K?" ("With the marathon, half
+                        # marathon and ultra marathon still to come, already a number of other races have gotten the weekend
+                        # going") was drafted as a text card whose caption named no winner: a results page that asks who won is
+                        # a list filled in as the races finish, and our post would ask the question without the answer
+                        r"\bresults?\s*:\s*(?:see |find out |here[’']?s |here is )?(?:who|which [\w-]+) (?:won|wins|took|finished|placed)\b|"
                         # Nov 28, render 336: CBS Sports' "WWE Survivor Series 2026 card: Complete list of matches and participants
                         # for WarGames in Houston": a card listing, not a story
                         r"\bcomplete list of\b|\bfull (?:match )?card\b|\bmatch card\b|"

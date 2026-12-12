@@ -1156,3 +1156,27 @@ def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fac
     raced = "Spectator killed in Fort Worth street racing crash"
     assert same_rare_fatal_incident("1 killed, another injured in Fort Worth street racing crash", "", raced)
     assert not same_rare_fatal_incident("Another street racing crash kills driver in Fort Worth", "", raced)
+
+
+def test_render_800_a_results_page_that_asks_who_won_is_not_a_story(settings, tmp_path):
+    """Dec 12, render 800: WFAA's "Dallas Marathon results: Who won the 10K, 5K?" ("With the marathon, half marathon and
+    ultra marathon still to come, already a number of other races have gotten the weekend going") was drafted for 4:20 pm as
+    a sports text card whose caption named no winner."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import digest_title, filter_stories
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    assert digest_title("Dallas Marathon results: Who won the 10K, 5K?")
+    assert digest_title("Cowtown Marathon results: See who won the half marathon")
+    assert digest_title("Fort Worth Stock Show rodeo results: Which cowboys took home the top prizes")
+    assert not digest_title("Kenyan runner wins Dallas Marathon for third straight year")            # the winner is the story
+    assert not digest_title("Who won the Cowtown Marathon? Fort Worth runner takes the half")
+    assert not digest_title("Tarrant County election results show who won the runoff")             # a story about the results
+    now = datetime(2026, 12, 12, 21, 42, tzinfo=timezone.utc)
+    story = Story(id="f24eff1e1f44fe5d", source="WFAA Sports", source_kind="rss", title="Dallas Marathon results: Who won the 10K, 5K?",
+                  summary=("With the marathon, half marathon and ultra marathon still to come, already a number of other races "
+                           "have gotten the weekend going."),
+                  url="https://www.wfaa.com/article/news/local/dallas-county/dallas-marathon-results-who-won-races/287-3be72086",
+                  published=datetime(2026, 12, 12, 21, 19, 37, tzinfo=timezone.utc), category_hint="sports")
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), now)
+    assert not kept and dict((s.title, r) for s, r in dropped).get(story.title) == "a digest, not a story", dropped
