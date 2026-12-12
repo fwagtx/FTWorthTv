@@ -639,11 +639,6 @@
       "reason": "daily cap for community reached",
       "title": "Nonprofit aims to stuff 1K stockings for homeless people, those in addiction recovery"
     },
-    "8a07c104f2fe0e2d": {
-      "at": "2026-12-10T01:14:04.859444+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police searching for person of interest in homicide"
-    },
     "8c83d7b3c1ca4013": {
       "at": "2026-12-10T03:13:03.501617+00:00",
       "reason": "daily cap for crime reached",
@@ -748,11 +743,6 @@
       "at": "2026-12-10T23:47:09.838265+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas teen accused of killing her mother, police searching for second suspect"
-    },
-    "fcc26f84d0eed2e8": {
-      "at": "2026-12-10T01:14:04.859451+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police seek assistance locating suspect wanted in possible homicide"
     },
     "fdc255a652d052d1": {
       "at": "2026-12-10T20:46:42.891493+00:00",
@@ -8188,10 +8178,10 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Data centers look to boost Texas energy consumption by 28% in 2027 and triple it by 2032"
     },
-    "bcaac40ddb67c526": {
-      "at": "2026-12-11T01:13:21.073458+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Dallas-Fort Worth punches in as No. 3 most overworked major U.S. metro"
+    "bbdfe9a1bcf0a0be": {
+      "at": "2026-12-12T01:18:42.071285+00:00",
+      "reason": "retry: the card used a library school bus at an Army post's school instead of the Report's own photo of the Arlington ISD boardroom sign (Ma",
+      "title": "Arlington ISD renewed a district of innovation plan. What does that mean for schools?"
     },
     "c3c2e3227b93df37": {
       "at": "2026-12-11T20:13:32.409387+00:00",
@@ -8199,7 +8189,7 @@
       "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
     },
     "cc16f9616d041e08": {
-      "at": "2026-12-11T22:52:09.405387+00:00",
+      "at": "2026-12-12T01:18:42.073289+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Taqueria and Mexican bar with top-notch ingredients opens in Arlington"
     },
