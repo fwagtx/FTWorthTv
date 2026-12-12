@@ -529,20 +529,25 @@
       "reason": "daily cap for crime reached",
       "title": "From shelter dogs to police K9s: North Texas nonprofit gives overlooked pups a second chance"
     },
+    "19b98eb2fd2c30d6": {
+      "at": "2026-12-12T03:46:56.234940+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas SWAT standoff suspect fired 40 shots at officers before arrest"
+    },
     "20f0f00e6e3f1b36": {
       "at": "2026-12-11T23:54:45.264229+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth PD shoots knife-wielding man who charged officers"
     },
-    "232f584bfe786caf": {
-      "at": "2026-12-10T03:44:24.870939+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "'In my mind that was the voice of the devil': North Texas man recalls the moments leading up to Hood County blue alert"
-    },
     "28d71c5da65e8811": {
       "at": "2026-12-11T17:55:05.833421+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police fatally shot a knife-wielding man Friday morning at MHMR of Tarrant County."
+    },
+    "334d63584cef95db": {
+      "at": "2026-12-12T03:46:56.234928+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
     },
     "33a71a0ba0122673": {
       "at": "2026-12-10T20:46:42.891488+00:00",
@@ -558,11 +563,6 @@
       "at": "2026-12-10T16:24:54.048045+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas opens Education Freedom Accounts applications"
-    },
-    "3ad280ea3b621621": {
-      "at": "2026-12-10T03:44:24.870951+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Ex-North Texas teacher who changed name to hide abuse history hit with new federal charges: DOJ"
     },
     "4b52d0a8fc40b48a": {
       "at": "2026-12-10T04:12:54.802908+00:00",
@@ -7549,6 +7549,11 @@
       "reason": "a YouTube link that is not clearly Fort Worth news: the 7-Eleven attack was in Dallas ('North Texas 7-Eleven', no town in the description)",
       "title": "Sikh community calls for hate crime investigation into attack at North Texas 7-Eleven"
     },
+    "bbdfe9a1bcf0a0be": {
+      "at": "2026-12-12T03:46:56.233811+00:00",
+      "reason": "repeat: NBC 5's \"Arlington ISD revised innovation plan passed after public feedback\" went out at 12:19 pm (the same Dec. 10 vote on the Dist",
+      "title": "Arlington ISD renewed a district of innovation plan. What does that mean for schools?"
+    },
     "bc6e7f526c311e43": {
       "at": "2026-11-25T18:45:33.177143+00:00",
       "reason": "NBC 5's Cowboys Thanksgiving game menu: a concessionaire's menu preview with no picture of the food, drafted as a sports text card; rule add",
@@ -8177,7 +8182,7 @@
       "title": "Lockdown at Chisholm Trail HS lifted following gun scare"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T22:17:46.892823+00:00",
+      "at": "2026-12-12T03:46:56.235834+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     }
