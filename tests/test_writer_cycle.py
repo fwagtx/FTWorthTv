@@ -8785,3 +8785,56 @@ def test_render_772_a_reopening_years_after_an_explosion_is_not_breaking_news(se
     fire = Story(id="f772", source="WFAA", source_kind="rss", title="Fire breaks out at hotel that reopened after 2024 explosion",
                  summary="", url="https://www.wfaa.com/x", published=now)
     assert infer_category(fire) == "breaking"
+
+
+def test_render_774_a_sentence_on_the_request_keeps_the_sentence_that_made_it(settings):
+    """Dec 11, render 774: the Fort Worth Report's "Federal air quality standards could loosen for North Texas despite no
+    improvement" lost its lede, "State regulators requesting the Environmental Protection Agency to reconsider ...", for its
+    length (222 characters), and the caption kept "The request comes after regional planners saw no year-to-year improvement
+    ...": what the request was went with the sentence that made it. The sentence the next one points back at ("The request",
+    "The vote", "The changes") may run 40 characters long; one longer still takes the sentence that points back at it along.
+    A request the headline or a kept sentence names stays, and so do "The state" and "The city", which point at no act."""
+    from ftworthtv.writer import _names_dropped_act, write_copy
+    now = datetime(2026, 12, 12, 1, 43, tzinfo=timezone.utc)
+    first = ("The EPA is set to review proposals on regional ozone rankings, stating federal requirements are harmful to state "
+             "and local economies.")
+    lede = ("State regulators requesting the Environmental Protection Agency to reconsider the region’s air quality "
+            "classifications could potentially relieve the state and North Texas of federal regulatory requirements on ozone levels.")
+    back = "The request comes after regional planners saw no year-to-year improvement in North Texas’ smog levels."
+    st = Story(id="959b4355f2a9fb78", source="Fort Worth Report", source_kind="rss",
+               url="https://fortworthreport.org/2026/12/11/federal-air-quality-standards-could-loosen-for-north-texas-despite-no-improvement/",
+               published=datetime(2026, 12, 12, 1, 15, 56, tzinfo=timezone.utc),
+               title="Federal air quality standards could loosen for North Texas despite no improvement",
+               summary=f"{first} {lede} {back} Under the 2008 and 2015 standards, North Texas is classified as a region in severe "
+                       "nonattainment and serious nonattainment, respectively. Per the EPA’s 2008 standards, major polluters or "
+                       "sources of volatile organic compounds and nitrogen oxides could face $45 million in annual fines if the region "
+                       "does not bring levels down to 75 parts per billion or under by next year, according to the North Central "
+                       "Texas Council of Governments. Ozone…")
+    st.category = "other"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert len(lede) == 222
+    assert lede in copy.caption and back in copy.caption and copy.caption.index(lede) < copy.caption.index(back), copy.caption
+    # a long sentence nothing points back at still goes
+    plain = "Regional planners saw no year-to-year improvement in North Texas’ smog levels, the council of governments said."
+    assert lede not in _sentences(" ".join([first, lede, plain]), title=st.title)
+    # too long even so: the sentence that points back at it goes with it
+    lead = "Fort Worth ISD will keep its five turnaround campuses open through the spring semester, the district said Thursday."
+    long = ("Fort Worth Independent School District trustees requested that the Texas Education Agency extend the deadline for "
+            "the district's campus turnaround plans at Forest Oak Middle School, Leadership Academy at Mitchell Boulevard and "
+            "three other long-struggling campuses on the east and south sides.")
+    after = "The request comes after the state rated all five campuses failing for a fifth straight year in August."
+    last = "Trustees will vote on the final plans at their Jan. 13 meeting at the district's central office."
+    got = _sentences(" ".join([lead, long, after, last]), title="Fort Worth ISD keeps five struggling campuses open through spring")
+    assert after not in got and lead in got and last in got, got
+    # the headline, or a sentence we keep, names the request: the reader knows what it was
+    assert after in _sentences(" ".join([lead, long, after, last]), title="Fort Worth ISD requests more time for struggling campuses")
+    named = "Fort Worth ISD filed a request with the state on Thursday to keep its five turnaround campuses open through spring."
+    assert after in _sentences(" ".join([named, long, after, last]), title="Fort Worth ISD keeps five struggling campuses open")
+    assert _names_dropped_act("The vote followed hours of public comment.", ["Council members voted 7-2 to approve the plan."], [])
+    assert _names_dropped_act("The changes take effect Jan. 1.", ["The city changed its trash pickup days for 40,000 homes."], [])
+    for part, dropped, kept in (("The state rated the campuses failing.", ["Trustees stated that they asked for more time."], []),
+                                ("The city will pay for the repairs.", ["Citywide, crews have repaired 40 streets this year."], []),
+                                ("The plant will open in 2028.", ["The company planned to build it in Alliance."], []),
+                                ("The vote is set for Jan. 13.", ["Council members voted to delay it."], ["Council members will vote again."]),
+                                ("The request comes after a dry summer.", [], [])):
+        assert not _names_dropped_act(part, dropped, kept), part

@@ -606,6 +606,57 @@ _CLIP_LEAD_RE = re.compile(r"\s*(?:watch|check out|see|listen to|take a look at)
 # (Nov 22, Fort Worth Report's water story): a demonstrative opener needs the sentence right before it
 _DEMONSTRATIVE_RE = re.compile(r"^(?:That|This|These|Those|Such)\s+(?:is|are|was|were|involves?|included?|includes|means?|meant|"
                                r"comes?|came|would|will|could|can|has|have|had|led|leads?|follows?|marks?|marked|makes?|made)\b")
+# Dec 11, render 774: the Fort Worth Report's "Federal air quality standards could loosen for North Texas despite no
+# improvement" lost "State regulators requesting the Environmental Protection Agency to reconsider the region's air quality
+# classifications could potentially relieve ..." for its length (222 characters) and kept the next sentence, "The request
+# comes after regional planners saw no year-to-year improvement in North Texas' smog levels.": what "the request" was went
+# with the sentence that made it. A sentence that opens on "The <act>" (a request, a vote, a proposal: never "The state" or
+# "The city", which need no one) points back at the sentence that named the act ("requesting", "voted", "a proposal"). The
+# sentence that names it may run 40 characters long to stay; when it went all the same and nothing we keep, nor the
+# headline, names the act, the sentence that points back at it goes too
+_ACT_FORMS = {
+    "request": r"request(?:s|ed|ing)?", "proposal": r"propos(?:al|als|e|ed|es|ing)", "plan": r"plan(?:s|ned|ning)?",
+    "decision": r"deci(?:sion|sions|de|ded|des|ding)", "vote": r"vot(?:e|es|ed|ing)", "move": r"mov(?:e|es|ed|ing)",
+    "approval": r"approv(?:al|als|e|ed|es|ing)", "announcement": r"announc(?:ement|ements|e|ed|es|ing)",
+    "ruling": r"rul(?:ing|ings|ed)", "agreement": r"agree(?:ment|ments|d|s|ing)?", "change": r"chang(?:e|es|ed|ing)",
+    "closure": r"clos(?:ure|ures|e|ed|es|ing)", "expansion": r"expan(?:sion|sions|d|ded|ds|ding)",
+    "purchase": r"purchas(?:e|es|ed|ing)", "investment": r"invest(?:ment|ments|s|ed|ing)?",
+    "settlement": r"settl(?:ement|ements|e|ed|es|ing)", "recommendation": r"recommend(?:ation|ations|s|ed|ing)?",
+    "appointment": r"appoint(?:ment|ments|s|ed|ing)?", "resignation": r"resign(?:ation|ations|s|ed|ing)?",
+    "nomination": r"nominat(?:ion|ions|e|ed|es|ing)", "petition": r"petition(?:s|ed|ing)?",
+    "application": r"appl(?:ication|ications|y|ied|ies|ying)", "donation": r"donat(?:ion|ions|e|ed|es|ing)",
+    "delay": r"delay(?:s|ed|ing)?", "cancellation": r"cancel(?:lation|lations|s|ed|led|ing|ling)?",
+    "increase": r"increas(?:e|es|ed|ing)", "extension": r"exten(?:sion|sions|d|ds|ded|ding)",
+    "ban": r"ban(?:s|ned|ning)?", "lawsuit": r"(?:lawsuits?|sue|sues|sued|suing)", "arrest": r"arrest(?:s|ed|ing)?",
+    "investigation": r"investigat(?:ion|ions|e|es|ed|ing)", "offer": r"offer(?:s|ed|ing)?", "award": r"award(?:s|ed|ing)?",
+}
+_ACT_OPENER_RE = re.compile(r"^The ([a-z]+)\b")
+
+
+def _act_forms(part: str) -> re.Pattern | None:
+    """The forms of the act a sentence opens on ("The request comes after ..." -> request, requested, requesting), or None."""
+    m = _ACT_OPENER_RE.match(part or "")
+    if not m:
+        return None
+    noun = m.group(1)
+    key = noun if noun in _ACT_FORMS else noun[:-1] if noun.endswith("s") and noun[:-1] in _ACT_FORMS else None
+    return re.compile(rf"\b{_ACT_FORMS[key]}\b", re.I) if key else None
+
+
+def _names_dropped_act(part: str, dropped: list[str], kept: list[str], title: str = "") -> bool:
+    """"The request comes after ..." right after a dropped "State regulators requesting the EPA to reconsider ...": the act
+    was named only in the sentences that went, and no kept sentence or the headline says it."""
+    forms = _act_forms(part)
+    if not forms or not dropped or forms.search(" ".join(kept)) or forms.search(title or ""):
+        return False
+    return bool(forms.search(" ".join(dropped)))
+
+
+def _named_by_next(part: str, following: str, kept: list[str], title: str = "") -> bool:
+    """The sentence the next one points back at ("State regulators requesting ..." before "The request comes after ...")."""
+    return _names_dropped_act(following, [part], kept, title)
+
+
 # Dec 6, render 609: CBS News Texas's "Pedestrian killed in street racing incident, Fort Worth police say" kept "He is not
 # yet in custody." after "Officials said the suspect driver, 19-year-old Riley Balli, left the scene." went as a repeat of the
 # dek, and the caption read "... a vehicle involved in a street race hit a male pedestrian. He is not yet in custody.": a
@@ -1279,6 +1330,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             elif (len(part) <= limit + 40 and not trimmed and (tail := _ATTRIBUTION_TAIL_RE.search(part))
                   and tail.start() <= limit and not _RUN_ON_SEAM_RE.search(part[:tail.start()])):
                 cap = limit + 40      # Dec 4, render 513: "..., federal prosecutors announced." over by its attribution alone
+            elif (len(part) <= limit + 40 and not trimmed and k + 1 < len(merged)
+                  and _named_by_next(part, merged[k + 1], out, title)):
+                cap = limit + 40      # Dec 11, render 774: "State regulators requesting ..." before "The request comes after ..."
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if len(part) < 25 or len(part) > cap or not part.endswith((".", "!", "?", '"', "”", "’", ")")) or len(part.split()) < 6:
@@ -1302,6 +1356,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
+        if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], out, title):
+            continue                                          # "The request comes after ...": the request went with its sentence
         if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], out):
             continue                                          # "He is not yet in custody." with the suspect's sentence gone (render 609)
         if _QUESTION_REF_RE.search(part):
