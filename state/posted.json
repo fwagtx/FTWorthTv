@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 5
+    "2026-12-12": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -258,7 +258,7 @@
     "2026-12-12": {
       "crime": 2,
       "other": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -386,7 +386,8 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 4
+      "rss": 4,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -510,7 +511,7 @@
     },
     "2026-12-12": {
       "dfw": 1,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -665,6 +666,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot by Fort Worth police inside mental health facility | NBCDFW"
     },
+    "d9b755cae0f567b3": {
+      "at": "2026-12-12T13:45:29.245590+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Teen killed, another wounded after shooting in Fort Worth, police say"
+    },
     "dbaa02186957f8a6": {
       "at": "2026-12-12T00:48:58.000562+00:00",
       "reason": "daily cap for crime reached",
@@ -722,7 +728,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T09:56:00-06:00",
+  "last_post_at": "2026-12-12T10:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3558,6 +3564,19 @@
       "source": "CBS Sports",
       "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
       "url": "https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/"
+    },
+    "944d9c310075ec0b": {
+      "at": "2026-12-12T10:21:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "465202167",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6730379349695116649",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Big Game Friday: Mansfield Timberview vs. Argyle highlights",
+      "url": "https://www.youtube.com/watch?v=oeYIFn60FAM"
     },
     "9454c19c8e17e11f": {
       "at": "2026-11-29T18:49:00-06:00",
@@ -8204,7 +8223,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 419,
+  "total_posts": 420,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8220,6 +8239,11 @@
       "at": "2026-12-11T20:13:32.409379+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Here's what we know about Texas' audit of proposed data center projects... so far"
+    },
+    "375266ea4a32fbb8": {
+      "at": "2026-12-12T13:45:29.246665+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas 988 crisis line sees rising demand as Austin's Integral Care faces staffing burnout"
     },
     "3d2897bdfe0f60c2": {
       "at": "2026-12-11T20:13:32.409383+00:00",
