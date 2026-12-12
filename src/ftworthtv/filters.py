@@ -4841,7 +4841,12 @@ _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
 _ACTIVE_SCENE_RE = re.compile(r"\b(?:swat|standoff|barricaded|barricade situation|active shooter|shelter[- ]in[- ]place|lockdown|"
                               r"hostage|manhunt)\b", re.I)
 _SCENE_OVER_RE = re.compile(r"\b(?:ends?|ended|over|arrested|in custody|surrender(?:s|ed)?|apprehended|captured|charged|identified|"
-                            r"lifted|resolved|peacefully)\b", re.I)
+                            r"lifted|resolved|peacefully)\b|"
+                            # Dec 12, render 792: FOX 4's "Dallas SWAT standoff suspect fired 40 shots at officers before arrest"
+                            # was dropped as a scene still under way: an arrest the headline puts after the scene ended it
+                            # ("resists arrest", "an arrest warrant" and "after an arrest attempt" do not)
+                            r"\b(?:before|after|following|leads?\s+to|led\s+to)\s+(?:an?\s+|his\s+|her\s+|their\s+|the\s+)?"
+                            r"arrests?\b(?!\s+(?:warrants?|attempts?))|\barrests?\s+made\b", re.I)
 
 
 def active_scene(title: str) -> bool:

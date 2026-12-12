@@ -9016,3 +9016,25 @@ def test_render_782_the_lede_that_names_more_of_the_headline_takes_the_deks_plac
     out = _sentences(heb, title="H-E-B warns of online scam promising shopping spree")
     assert out[0].startswith("Texas grocery store chain H-E-B warned customers"), out
     assert not any("USA —" in s for s in out), out
+
+
+def test_render_792_an_arrest_the_headline_puts_after_the_scene_ended_it(settings):
+    """Dec 12, render 792: FOX 4's "Dallas SWAT standoff suspect fired 40 shots at officers before arrest" was dropped as "a
+    police scene under way since 5:59 p.m. Friday ... the post would report it as going on": the headline reports the
+    standoff over, ended by the arrest."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import active_scene, stale_scene
+    from ftworthtv.models import Story
+    title = "Dallas SWAT standoff suspect fired 40 shots at officers before arrest"
+    assert not active_scene(title)
+    for over in ("Man arrested after SWAT standoff in east Fort Worth", "SWAT standoff ends with suspect in custody in east Fort Worth",
+                 "Arlington SWAT standoff leads to arrest of wanted man", "Hostage situation in Haltom City: arrest made, police say",
+                 "Suspect shot at officers during SWAT standoff following his arrest, police say"):
+        assert not active_scene(over), over
+    for going in ("SWAT standoff in Fort Worth after man resists arrest", "SWAT team serving an arrest warrant in a standoff in Arlington",
+                  "Standoff in Fort Worth after an arrest attempt goes wrong", "Police, SWAT units responding after 1 shot by barricaded suspect in Arlington home"):
+        assert active_scene(going), going
+    lead = "Dallas police said the standoff began at 5:59 p.m. Friday after the suspect fired at officers."
+    s = Story(id="sw792", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=lead,
+              published=datetime(2026, 12, 12, 13, 5, tzinfo=timezone.utc), url="https://www.fox4news.com/news/dallas-swat-standoff")
+    assert stale_scene(s, datetime(2026, 12, 12, 17, 42, tzinfo=timezone.utc), settings.tz) == ""
