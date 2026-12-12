@@ -90,7 +90,8 @@ def test_headline_lessons_fixture():
             story_text = f"{row['title']} {row.get('body', '')}"
             plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", photo_title.lower()).strip() + " "
             # the first search's words must all be in the file ("the rustic", never a rustic moth's pupa: render 716)
-            first = provider_queries(plan, row["title"], row["category"], people_allowed=True)[:1]
+            city = "Fort Worth" if row.get("scope", "local") == "local" else ""     # as the render passes a local story's city
+            first = provider_queries(plan, row["title"], row["category"], people_allowed=True, city=city)[:1]
             unnamed = any(not all(any(f" {alt} " in plain for alt in w.split("|")) for w in words) for (_, _, words), _ in first)
             assert other_event_photo(photo_title, q, story_text) or unnamed_person_photo(photo_title, q, story_text) or \
                 politician_photo(photo_title, "", story_text) or homonym_photo(photo_title, q, story_text) or \

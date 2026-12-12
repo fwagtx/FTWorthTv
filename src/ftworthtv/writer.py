@@ -778,10 +778,11 @@ _UPDATED_RE = re.compile(r"(?:(?:(?:Updated|Published) on:\s*)?(?:January|Februa
 
 # Dec 6, render 580: TCU's "Sykes Three Lifts TCU over Notre Dame, 76-73" opened its caption "SOUTH BEND, Ind. – A 3-pointer
 # by Gavin Sykes ...": a road game's dateline names another state, so any state's AP abbreviation, name or postal code counts
+# (and TEGNA's statewide "TEXAS, USA — ", Dec 1, render 447's H-E-B scam warning on WFAA)
 _DATELINE_STATES = (r"Texas|TX|Ala\.|Ariz\.|Ark\.|Calif\.|Colo\.|Conn\.|Del\.|Fla\.|Ga\.|Ill\.|Ind\.|Kan\.|Ky\.|La\.|Md\.|"
                     r"Mass\.|Mich\.|Minn\.|Miss\.|Mo\.|Mont\.|Neb\.|Nev\.|N\.H\.|N\.J\.|N\.M\.|N\.Y\.|N\.C\.|N\.D\.|Okla\.|"
                     r"Ore\.|Pa\.|R\.I\.|S\.C\.|S\.D\.|Tenn\.|Vt\.|Va\.|Wash\.|W\.Va\.|Wis\.|Wyo\.|Alaska|Hawaii|Idaho|Iowa|"
-                    r"Maine|Ohio|Utah|Oklahoma|Louisiana|New Mexico|Arkansas|California|Florida|Georgia|Indiana|[A-Z]{2}")
+                    r"Maine|Ohio|Utah|Oklahoma|Louisiana|New Mexico|Arkansas|California|Florida|Georgia|Indiana|USA|[A-Z]{2}")
 _DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:" + _DATELINE_STATES + r")|[A-Z][A-Z .'’-]{2,40}"
                           r"|[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}, (?:Texas|TEXAS|TX)) ?(?:\((?:AP|Reuters|[A-Z][A-Za-z.&'’ -]{1,30})\) ?)?"
                           r"(?:--|[-–—]) ")   # ESPN: "FRISCO, Texas -- "; AP on WFAA (Dec 2): "SEATTLE(AP) — ", "ARLINGTON, Texas(AP) — "; a release's "Arlington, Texas — " (Dec 3); KXAN (Dec 8, render 656): "HALLETTSVILLE, Texas (Nexstar) -- "
@@ -1193,6 +1194,26 @@ def _says_dek_fuller(out: list[str], part: str, raw_first: str) -> bool:
     return not any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out[1:])
 
 
+# Dec 12, render 782: FOX 4's dek "Police were called to Chisholm Trail High School in Fort Worth on Friday afternoon because of a
+# report about a gun on campus." opened the caption of "Student arrested for bringing gun to Chisholm Trail High School", and the
+# lede, "A student was arrested after police found a gun on the Chisholm Trail High School campus in Fort Worth on Friday
+# afternoon.", went as its repeat: the caption never said anyone was arrested. Of two sentences that say the same thing, the one
+# that names every word of the headline the dek names, and more of them, says what happened: it takes the dek's place
+def _names_more_of_headline(out: list[str], part: str, title: str, raw_first: str) -> bool:
+    """`part`, about to go as a repeat of the caption's only sentence (the feed's dek), names the headline's words the dek
+    names and more of them (the words `checks.off_subject` reads, by stem: "arrested" is the headline's "arrested")."""
+    if not title or len(out) != 1 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first or "…" in part or "..." in part:
+        return False
+    if _DAY_NAMED_RE.search(out[0]) and not _DAY_NAMED_RE.search(part):
+        return False             # the dek's "Nov. 23" or "Wednesday" is the story's when, and the lede leaves it out
+    if raw_first in re.sub(r"\W+", " ", part).strip().lower():
+        return False             # "Gaming News Tech ... says <the dek>": the page's chrome glued to the dek, not a lede
+    from .checks import _stem, _words
+    head = {_stem(w) for w in _words(title)}
+    dek, lede = head & {_stem(w) for w in _words(out[0])}, head & {_stem(w) for w in _words(part)}
+    return bool(dek) and dek < lede
+
+
 # Dec 6, render 576: NBC 5's "2 teens arrested, victims injured after Arlington attempted robbery and shooting" opened "Two
 # 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one
 # person injured." and then sent Arlington officers to a parking lot on S. Cooper Street: a sentence that puts the headline's
@@ -1390,7 +1411,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             # $80 million, according to the city." kept the caption and its lede, "An $80 million flood mitigation and
             # improvement project is currently being outlined for the McCart Avenue-Berry Street area.", went as its repeat;
             # the caption never said what the plan was. The sentence that names it takes the dek's place
-            if not (_fuller_than_dek(out, part, title, raw_first) or _says_dek_fuller(out, part, raw_first)):
+            if not (_fuller_than_dek(out, part, title, raw_first) or _says_dek_fuller(out, part, raw_first)
+                    or _names_more_of_headline(out, part, title, raw_first)):
                 continue
             out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:

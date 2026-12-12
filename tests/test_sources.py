@@ -1987,3 +1987,42 @@ def test_render_781_one_business_opening_or_closing_in_another_city_is_that_city
                   extra={"scope": "dfw", "feed_title": "WFAA"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "one business opening or closing in another city, not Fort Worth or regional news"
+
+
+def test_render_782_an_outlets_call_to_vote_in_its_own_awards_is_its_promotion(settings, now):
+    """Dec 12, render 782: Fort Worth Weekly's "The Music Awards Ballot for 2026 is Now Live!" ("Complete your online ballot by
+    New Year's Eve. Here at the Weekly, winter means Music Awards season! ...") was drafted as culture news with another awards
+    show's stage: an outlet's call to vote in its own awards or readers' poll is its promotion, not news. The winners are news,
+    and an election's ballot names no awards or favorites."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, own_awards_ballot
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "The Music Awards Ballot for 2026 is Now Live!"
+    summary = ("Complete your online ballot by New Year’s Eve. Here at the Weekly, winter means Music Awards season! During the "
+               "November voting phase, we asked you to nominate your favorites in various categories, and you did not disappoint. "
+               "Along with your top choices, we added a few of our critics’ picks, and now it’s time to make your final selections "
+               "by Thu, Dec 31 at midnight.")
+    assert own_awards_ballot(title, summary) and own_awards_ballot(title)
+    for t, s in (("Voting is open for Best of Fort Worth 2026", "Cast your votes in 90 categories."),
+                 ("Readers' Choice 2026: vote for your favorite barbecue joint", ""),
+                 ("Pick the People's Choice winner of the Fort Worth Food + Wine Festival", "Vote now through Sunday.")):
+        assert own_awards_ballot(t, s), t
+    # the winners, an election's ballot and a poll of voters are news
+    for t, s in (("Here are the winners of the 2026 Fort Worth Weekly Music Awards", "Voting closes Dec. 31; the ballot was live "
+                                                                                     "for a month."),
+                 ("Early voting is now open in Tarrant County's runoff", "Voters can cast your ballot at any of 40 sites; the two "
+                                                                         "party nominees meet Saturday."),
+                 ("North Texas voters head back to the polls Saturday", "Polls are open from 7 a.m. to 7 p.m."),
+                 ("Poll: Fort Worth residents split on the bond", "Voting ends Tuesday for the bond election."),
+                 ("Leon Bridges up for Grammy Awards", "The Fort Worth singer earned two nominations.")):
+        assert not own_awards_ballot(t, s), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="58cf1ab3dce09a53", source="Fort Worth Weekly", source_kind="rss", title=title, summary=summary,
+                  url="https://www.fwweekly.com/2026/12/11/the-music-awards-ballot-for-2026-is-now-live/",
+                  published=now - timedelta(hours=1), weight=0.7, image_policy="search", always_relevant=True,
+                  extra={"scope": "local", "feed_title": "Fort Worth Weekly", "national": False,
+                         "feed_tags": ["Crosstown Sounds", "Music Awards", "817", "arlington", "band", "bands", "fort worth",
+                                       "FWWMAF26", "local", "music", "music awards"]})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"

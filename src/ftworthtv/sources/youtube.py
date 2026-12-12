@@ -274,6 +274,37 @@ def studio_promo(title: str, desc: str = "") -> bool:
     return bool(_IN_STUDIO_RE.search(text) and _EVENT_AHEAD_RE.search(text))
 
 
+# Dec 12, render 782: NBC 5's "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students" ("... will share the
+# stage with Arlington high school students this weekend for a special holiday concert. NBC 5's Jala Washington went inside a
+# high school choir rehearsal ... to discuss what the performance means to him and what audiences can expect.") was drafted as
+# a link post: a show still to come and what its audience can expect is a preview that sells it, as how to watch it or get
+# tickets is (render 750), and a video goes out only when it is clearly news. News about the show (it is called off, moved, or
+# someone is hurt) names that and still gets in
+_PERFORMANCE = r"(?:shows?|concerts?|performances?|recitals?|productions?|musicals?|plays|gigs?|tours?|tour stops?)"
+_PERFORMANCE_AHEAD_RE = re.compile(
+    r"\b(?:will|to|set to|getting ready to|preparing to|prepares to|gearing up to)\s+(?:share the stage|perform|sing|take the stage|"
+    r"headline|put on)\b|"
+    r"\b(?:upcoming|coming|this weekend(?:'|’)s|next week(?:'|’)s|(?:friday|saturday|sunday)(?:'|’)s)\s+(?:\w+\s+){0,2}?" +
+    _PERFORMANCE + r"\b|"
+    r"\b" + _PERFORMANCE + r"\b[^.]{0,40}?\b(?:this|next)\s+(?:weekend|week|friday|saturday|sunday)\b|"
+    r"\b(?:this|next)\s+(?:weekend|week|friday|saturday|sunday)\b[^.]{0,40}?\b" + _PERFORMANCE + r"\b", re.I)
+_WHAT_TO_EXPECT_RE = re.compile(
+    r"\bwhat (?:the )?(?:audiences?|fans|viewers|guests|visitors|concertgoers|attendees|crowds?|you|people|families) (?:can|should|"
+    r"will|could|might) expect\b|\bwhat to expect\b|\bsneak peek\b|\btalks?\s+(?:about\s+)?(?:(?:the|his|her|their|an?|upcoming|"
+    r"holiday|christmas|big|new)\s+){0,2}" + _PERFORMANCE + r"\b|\b(?:went inside|goes inside|go inside|inside)\s+(?:\w+\s+){0,4}?"
+    r"rehearsals?\b|\brehears(?:es|ed|ing|al|als) (?:for|ahead of)\b", re.I)
+_SHOW_NEWS_RE = re.compile(r"\b(?:cancel(?:s|ed|led|ing|lation)?|postpon(?:es?|ed|ing|ement)|called off|moved indoors|"
+                           r"rescheduled|evacuat\w*|shooting|stabbing|crash|fire|injur\w*|hurt|killed|dies|died|arrest\w*|lawsuit|"
+                           r"sued|refund\w*)\b", re.I)
+
+
+def performance_preview(title: str, desc: str = "") -> bool:
+    """'Kirk Franklin talks holiday concert with Arlington students' + "... will share the stage ... this weekend ... what
+    audiences can expect": a show still to come and what to expect of it is a preview that sells it (Dec 12, render 782)."""
+    text = f"{title or ''} {desc or ''}"
+    return bool(_PERFORMANCE_AHEAD_RE.search(text) and _WHAT_TO_EXPECT_RE.search(text) and not _SHOW_NEWS_RE.search(text))
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -303,6 +334,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # the season's fun on offer this weekend is a things-to-do feature (render 751)
     if studio_promo(title, desc):
         return False                    # guests in the studio ahead of a show still to come promote it (render 756)
+    if performance_preview(title, desc):
+        return False                    # a show still to come and what to expect of it is its preview (render 782)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):

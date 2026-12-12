@@ -1264,13 +1264,16 @@ _SPORTS_CUE_RE = re.compile(r"\b(?:tcu|smu|unt|uta|baylor|texas tech|texas a&m|b
                             r"no\. \d+|\d{1,3}-\d{1,3}|vs\.?|football|basketball|baseball|soccer|hockey|volleyball|softball)\b")
 
 
+# Dec 12, render 782: Fort Worth Weekly's "The Music Awards Ballot for 2026 is Now Live!" searched "Music Awards" and drew
+# Commons' "2024 Aotearoa Music Awards" (New Zealand's awards show, its "AMA" letters on the stage) for the Weekly's own Fort
+# Worth Weekly Music Awards: every town and every country has its music awards, so an awards name is a generic event's too
 GENERIC_EVENT_WORDS = ("parade", "festival", "market", "fair", "show", "lights", "run", "race", "marathon", "gala", "expo", "fest",
-                       "jubilee", "carnival", "rodeo", "powwow", "pow-wow", "tour", "walk", "ride")
+                       "jubilee", "carnival", "rodeo", "powwow", "pow-wow", "tour", "walk", "ride", "awards", "award")
 
 
 def is_generic_event(name: str) -> bool:
-    """'Parade of Lights', 'Christmas Market', 'Turkey Trot': names that many towns use, so a file carrying the name alone may
-    show another town's event (Lake Mead has a Parade of Lights too)."""
+    """'Parade of Lights', 'Christmas Market', 'Turkey Trot', 'Music Awards': names that many towns use, so a file carrying the
+    name alone may show another town's event (Lake Mead has a Parade of Lights too; New Zealand has its Music Awards)."""
     return any(w in name.lower().split() for w in GENERIC_EVENT_WORDS)
 
 

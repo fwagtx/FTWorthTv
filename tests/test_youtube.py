@@ -326,3 +326,35 @@ def test_render_781_one_business_somewhere_in_north_texas_is_ours_only_when_the_
     assert wanted_title(wfaa, "DFW Weather: Heading into a warm-up before another major cool-down", {}, "")
     assert wanted_title(wfaa, "Historic Fort Worth Public Market reopens after 30 years", {},
                         "The building's owners opened the market's doors to shoppers Friday.")
+
+
+def test_render_782_a_concert_still_to_come_and_what_to_expect_is_its_preview():
+    """Dec 12, render 782: NBC 5's "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students" ("... will share
+    the stage with Arlington high school students this weekend for a special holiday concert. ... sat down exclusively with
+    Franklin to discuss what the performance means to him and what audiences can expect.") was drafted as a link post: a show
+    still to come and what its audience can expect is a preview that sells it, and a video goes out only when it is clearly news."""
+    from ftworthtv.sources.youtube import performance_preview, wanted_title
+    nbc = {"name": "NBC 5 DFW", "title_must_name_place": True}
+    title = "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students"
+    desc = ("It’s a holiday performance Arlington ISD students won’t soon forget. Multiple Grammy Award-winning gospel artist Kirk "
+            "Franklin will share the stage with Arlington high school students this weekend for a special holiday concert. NBC "
+            "5’s Jala Washington went inside a high school choir rehearsal as students prepared for their big moment and sat down "
+            "exclusively with Franklin to discuss what the performance means to him and what audiences can expect.")
+    assert performance_preview(title, desc)
+    assert not wanted_title(nbc, title, {}, desc)
+    for t, d in (("Fort Worth Symphony gets ready for Saturday's holiday concert", "Here is what to expect at Bass Hall."),
+                 ("Arlington choir to perform at the Kennedy Center next week", "We went inside a rehearsal at Martin High."),
+                 ("Fort Worth band talks upcoming tour", "The band will take the stage at Billy Bob's this weekend.")):
+        assert performance_preview(t, d), t
+    # the show that happened, the show's own news, and the weekend's weather are news
+    for t, d in (("Kirk Franklin surprises Arlington students at holiday concert", "Franklin sang with the choir Saturday night."),
+                 ("Arlington holiday concert canceled this weekend", "Organizers said the concert will not go on; here is what to "
+                                                                    "expect for refunds."),
+                 ("Fire at Bass Hall forces evacuation ahead of this weekend's concert", "Crews went inside the hall; here is "
+                                                                                     "what to expect."),
+                 ("North Texas weather: what to expect this weekend", "Rain moves in Saturday."),
+                 ("What to expect at Fort Worth City Council this week", "The council will vote on the budget."),
+                 ("Fort Worth students rehearse for the STAAR test next week", "Teachers say they are ready.")):
+        assert not performance_preview(t, d), t
+    assert wanted_title(nbc, "Kirk Franklin surprises Arlington students at holiday concert", {},
+                        "Franklin sang with the choir Saturday night.")

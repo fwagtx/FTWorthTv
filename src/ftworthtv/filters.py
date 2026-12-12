@@ -1369,6 +1369,32 @@ def own_event_promotion(summary: str, url: str) -> bool:
     return bool(_JOIN_US_RE.search(text) and _TICKET_SALE_RE.search(text))
 
 
+# Dec 12, render 782: Fort Worth Weekly's "The Music Awards Ballot for 2026 is Now Live!" ("Complete your online ballot by New
+# Year's Eve. Here at the Weekly, winter means Music Awards season! ... now it's time to make your final selections by Thu, Dec
+# 31 at midnight. Without further ado, here are the #FWWMA26 nominees: ...") was drafted as culture news: an outlet's call to
+# vote in its own awards or readers' poll is its promotion, as its ticket sales are (render 679). The winners, once named, are
+# news; an election's ballot names no awards or favorites and stays news
+_AWARDS_POLL_RE = re.compile(r"\b(?:music awards|readers['’]? (?:choice|poll|picks)|best of (?:fort worth|tarrant|dfw|the fort|"
+                             r"arlington|the metroplex|north texas)|people['’]?s choice|fan favorites?|favorite (?:band|bar|"
+                             r"restaurant|brunch|burger|taco|barbecue|bbq|patio|coffee shop|brewery)s?)\b", re.I)   # never "nominees": a party has them
+_CALL_TO_VOTE_RE = re.compile(r"\b(?:ballot|voting|polls?)\b[^.!?]{0,30}\b(?:is|are) (?:now )?(?:live|open)\b|"
+                              r"\b(?:complete|fill out|cast|submit) your (?:online |final )?(?:ballots?|votes?|picks|selections)\b|"
+                              r"\bvote (?:for|on) your (?:favorites?|picks?)\b|\bnominate your favorites?\b|"
+                              r"\bmake your (?:final )?(?:selections|picks)\b|\bvote now\b|\bvoting (?:ends|closes)\b", re.I)
+_AWARDS_RESULT_RE = re.compile(r"\b(?:here are (?:the|this year's|this year’s) winners|winners? (?:are|is|announced|named|revealed|"
+                               r"crowned)|(?:announces?|announced|names?|named|reveals?|revealed|crowns?|crowned) (?:the |its |"
+                               r"their )?(?:\d{4} )?winners?|won|wins|named best|results?)\b", re.I)   # never "pick the winner"
+
+
+def own_awards_ballot(title: str, summary: str = "") -> bool:
+    """'The Music Awards Ballot for 2026 is Now Live!' + "Complete your online ballot ...": an outlet's call to vote in its own
+    awards or readers' poll is its promotion, not news (Dec 12, render 782). The winners' story is news."""
+    text = f"{title or ''} {summary or ''}"
+    if _AWARDS_RESULT_RE.search(title or ""):
+        return False
+    return bool(_AWARDS_POLL_RE.search(text) and _CALL_TO_VOTE_RE.search(text))
+
+
 # Nov 26, render 263: CBS News Texas's "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history"
 # (CBS Detroit's 1934 Portsmouth Spartans story) as a sports text card: the history of a tradition is a feature, not news
 _EVERGREEN_RE = re.compile(r"[?:.]\s*(?:the|its|a brief|a short) history\b|^(?:the )?history of\b|"
@@ -5018,6 +5044,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and own_event_promotion(story.summary or "", story.url or ""):
             dropped.append((story, "an outlet selling tickets to its own event: its promotion, not news"))   # render 679
+            continue
+        if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
+            dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782
             continue
         if call_to_apply(story.title):
             dropped.append((story, "a call to apply for a program: a notice, not news"))

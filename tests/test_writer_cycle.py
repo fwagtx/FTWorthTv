@@ -8950,3 +8950,69 @@ def test_render_779_the_dek_in_fuller_words_takes_its_place(settings):
     # only the dek gives way, and never to a sentence that repeats the lede too
     assert not _says_dek_fuller([lede, dek], dek[:-1] + ", a source said.", first(lede))
     assert not _says_dek_fuller([dek, lede], dek[:-1] + ", " + lede[0].lower() + lede[1:], first(dek))
+
+
+def test_render_782_the_lede_that_names_more_of_the_headline_takes_the_deks_place(settings):
+    """Dec 12, render 782: FOX 4's dek "Police were called to Chisholm Trail High School in Fort Worth on Friday afternoon because
+    of a report about a gun on campus." opened the caption of "Student arrested for bringing gun to Chisholm Trail High School",
+    and the lede, "A student was arrested after police found a gun on the Chisholm Trail High School campus ...", went as its
+    repeat: the caption never said anyone was arrested. Of two sentences that say the same thing, the one that names every word
+    of the headline the dek names, and more of them, takes the dek's place; never one that drops the dek's day, and never the
+    page's chrome glued to the dek."""
+    import re
+    from ftworthtv.writer import _names_more_of_headline, _sentences, write_copy
+    now = datetime(2026, 12, 12, 12, 43, tzinfo=timezone.utc)
+    st = Story(id="cd169bf8046eef20", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+               url="https://www.fox4news.com/news/lockdown-chisholm-trail-hs-lifted-following-gun-scare",
+               published=datetime(2026, 12, 11, 23, 3, 58, tzinfo=timezone.utc),
+               title="Student arrested for bringing gun to Chisholm Trail High School",
+               summary="Police were called to Chisholm Trail High School in Fort Worth on Friday afternoon because of a report about "
+                       "a gun on campus. FORT WORTH, Texas - A student was arrested after police found a gun on the Chisholm Trail "
+                       "High School campus in Fort Worth on Friday afternoon. Eagle Mountain-Saginaw ISD officials initially said no "
+                       "weapon was found. The firearm was later located behind a cabinet in a room. According to the school "
+                       "district, someone reported to a campus administrator that a student was at school with a gun. The school "
+                       "was placed on lockdown because that student was not in class as expected.")
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == ("A student was arrested after police found a gun on the Chisholm Trail High School campus in Fort Worth "
+                            "on Friday afternoon. Eagle Mountain-Saginaw ISD officials initially said no weapon was found.\n\nThe "
+                            "firearm was later located behind a cabinet in a room. According to the school district, someone "
+                            "reported to a campus administrator that a student was at school with a gun."), copy.caption
+
+    def first(s):
+        return re.sub(r"\W+", " ", s).strip().lower()
+    dek = "Police were called to Chisholm Trail High School in Fort Worth on Friday afternoon because of a report about a gun on campus."
+    lede = "A student was arrested after police found a gun on the Chisholm Trail High School campus in Fort Worth on Friday afternoon."
+    assert _names_more_of_headline([dek], lede, st.title, first(dek))
+    # the same headline words, or fewer, keep the dek; so does a caption that already holds more than the dek
+    assert not _names_more_of_headline([dek], "Officers searched Chisholm Trail High School in Fort Worth on Friday afternoon.",
+                                       st.title, first(dek))
+    assert not _names_more_of_headline([dek, "Eagle Mountain-Saginaw ISD officials initially said no weapon was found."], lede,
+                                       st.title, first(dek))
+    assert not _names_more_of_headline([lede], dek, st.title, first(lede))
+    # a dek that names no word of the headline is the older rule's (render 557), and a cut lede never takes the dek's place
+    assert not _names_more_of_headline(["The plan is valued at $80 million, according to the city."],
+                                       "An $80 million flood project is being outlined for the McCart Avenue area.",
+                                       "Flood project outlined for McCart Avenue", first("The plan is valued at $80 million, according "
+                                                                                         "to the city."))
+    assert not _names_more_of_headline([dek], "A student was arrested after police found a gun on the Chisholm Trail… campus.",
+                                       st.title, first(dek))
+    # Nov 22, render 121: the dek's "Nov. 23" is the story's when, and the lede that leaves it out keeps its place
+    nbc = ("AT&T Stadium will glow red Nov. 23 as the Dallas Cowboys celebrate 30 years with The Salvation Army Red Kettle "
+           "campaign. The Dallas Cowboys will bathe AT&T Stadium in Arlington in red light to celebrate the 30th anniversary of the "
+           "team's partnership with The Salvation Army's Red Kettle campaign. The team announced plans for a first-of-its-kind "
+           "lighting ceremony on Monday, Nov. 23, just three days before the Cowboys' annual Thanksgiving Day game.")
+    title = "Dallas Cowboys to light AT&T Stadium red for Salvation Army Red Kettle milestone"
+    assert _sentences(nbc, title=title)[0].startswith("AT&T Stadium will glow red Nov. 23")
+    # Nov 27, render 316: the page's chrome glued to the dek is no lede
+    verge = "Yooka-Laylee’s Definitive Edition won’t come to Xbox because of ‘technological challenges and costs.’"
+    assert not _names_more_of_headline([verge], "Gaming News Tech Yooka-Laylee’s free upgrade is skipping Xbox Playtronic Games "
+                                                "says " + verge, "Yooka-Laylee’s free upgrade is skipping Xbox", first(verge))
+    # Dec 1, render 447: TEGNA's statewide dateline ("TEXAS, USA — ") goes like any other
+    heb = ("The grocery giant warned of the online scam in a social media post on Tuesday. TEXAS, USA — Texas grocery store chain "
+           "H-E-B warned customers of a current scam promising customers a shopping spree or large gift card that has spread online "
+           "in a social media post on Tuesday, Dec. 1. The scam promises rewards for those who click a link or share it on various "
+           "social media platforms such as Facebook, Instagram and TikTok.")
+    out = _sentences(heb, title="H-E-B warns of online scam promising shopping spree")
+    assert out[0].startswith("Texas grocery store chain H-E-B warned customers"), out
+    assert not any("USA —" in s for s in out), out
