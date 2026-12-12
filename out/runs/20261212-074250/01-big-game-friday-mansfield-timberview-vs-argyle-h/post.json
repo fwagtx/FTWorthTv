@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=oeYIFn60FAM",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Big Game Friday: Mansfield Timberview vs. Argyle highlights",
+    "caption": "WATCH: Big Game Friday: Mansfield Timberview vs. Argyle highlights\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=oeYIFn60FAM\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "944d9c310075ec0b",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Big Game Friday: Mansfield Timberview vs. Argyle highlights",
+    "summary": "Check out our Big Game Friday highlights from Mansfield Timberview vs. Argyle",
+    "url": "https://www.youtube.com/watch?v=oeYIFn60FAM",
+    "published": "2026-12-12T04:36:18+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/oeYIFn60FAM/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "oeYIFn60FAM",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 184,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2177
+  }
+}
