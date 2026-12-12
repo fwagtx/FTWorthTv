@@ -23,7 +23,7 @@
     "2026-12-08": 19,
     "2026-12-09": 20,
     "2026-12-10": 20,
-    "2026-12-11": 19
+    "2026-12-11": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -247,7 +247,7 @@
     "2026-12-11": {
       "business": 1,
       "community": 2,
-      "crime": 4,
+      "crime": 5,
       "culture": 2,
       "other": 3,
       "politics": 1,
@@ -374,7 +374,7 @@
       "wanted": 1
     },
     "2026-12-11": {
-      "rss": 17,
+      "rss": 18,
       "video": 2
     }
   },
@@ -494,7 +494,7 @@
     },
     "2026-12-11": {
       "dfw": 5,
-      "local": 11,
+      "local": 12,
       "texas": 3
     }
   },
@@ -564,11 +564,6 @@
       "reason": "daily cap for community reached",
       "title": "Texas opens Education Freedom Accounts applications"
     },
-    "4b52d0a8fc40b48a": {
-      "at": "2026-12-10T04:12:54.802908+00:00",
-      "reason": "daily cap for community reached",
-      "title": "ERCOT prepares to release major data center studies, but some answers may be withheld"
-    },
     "4ea81d89c5f9ad85": {
       "at": "2026-12-11T04:42:46.288832+00:00",
       "reason": "daily cap for politics reached",
@@ -578,11 +573,6 @@
       "at": "2026-12-11T04:42:46.288829+00:00",
       "reason": "daily cap for community reached",
       "title": "‘Jesus is working’: Texas Wesleyan offers students real-world examples of faith"
-    },
-    "57115c791ecc5576": {
-      "at": "2026-12-10T04:12:54.802907+00:00",
-      "reason": "daily cap for business reached",
-      "title": "Sherman Medical Center employees face uncertain future after sudden closure"
     },
     "589e1cd4ed156e25": {
       "at": "2026-12-11T19:17:48.909092+00:00",
@@ -721,7 +711,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-11T19:56:00-06:00",
+  "last_post_at": "2026-12-11T22:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5275,6 +5265,20 @@
       "title": "WANTED: Quimari WILLIAMS",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
+    "e2ea0c9fd267fad1": {
+      "at": "2026-12-11T22:26:00-06:00",
+      "category": "crime",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "464825763",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9177705588305344506",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Adult, teen hospitalized after White Settlement shooting, authorities say",
+      "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/"
+    },
     "e4aff03671357cfc": {
       "at": "2026-11-21T18:20:00-06:00",
       "category": "politics",
@@ -8104,7 +8108,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 413,
+  "total_posts": 414,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8147,7 +8151,7 @@
       "title": "Environmental Works (EWI) Expands with New Fort Worth Office"
     },
     "6fcdb2279731cf04": {
-      "at": "2026-12-12T01:52:27.047028+00:00",
+      "at": "2026-12-12T04:14:15.413865+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
     },
