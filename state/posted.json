@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 10
+    "2026-12-12": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -260,7 +260,7 @@
       "crime": 3,
       "culture": 1,
       "other": 1,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -388,7 +388,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -514,7 +514,7 @@
     "2026-12-12": {
       "dfw": 2,
       "local": 7,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -705,7 +705,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T16:45:00-06:00",
+  "last_post_at": "2026-12-12T17:10:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3273,6 +3273,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Steven Brock",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "8a9d11a45d607341": {
+      "at": "2026-12-12T17:10:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465658423",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5712634866528567991",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "Texas safety Jelani McDonald wins 2026 Jim Thorpe Award",
+      "url": "https://www.kxan.com/sports-general/horns-report/texas-safety-jelani-mcdonald-wins-2026-jim-thorpe-award/"
     },
     "8a9e87d51a07658d": {
       "at": "2026-11-29T11:09:00-06:00",
@@ -8278,7 +8291,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 424,
+  "total_posts": 425,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8351,7 +8364,7 @@
       "title": "North Texas Muslims call for unity after attacks on Muslim communities nationwide"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-12T19:43:44.008814+00:00",
+      "at": "2026-12-12T22:14:03.178956+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
