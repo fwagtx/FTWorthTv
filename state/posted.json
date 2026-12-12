@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 2
+    "2026-12-12": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -256,7 +256,7 @@
       "weather": 1
     },
     "2026-12-12": {
-      "crime": 1,
+      "crime": 2,
       "sports": 1
     }
   },
@@ -383,7 +383,7 @@
       "video": 2
     },
     "2026-12-12": {
-      "rss": 2
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -507,7 +507,7 @@
     },
     "2026-12-12": {
       "dfw": 1,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -718,7 +718,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T07:26:00-06:00",
+  "last_post_at": "2026-12-12T08:41:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4793,6 +4793,19 @@
       "title": "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
       "url": "https://www.cbsnews.com/texas/news/texas-lawmakers-propose-banning-or-restricting-flock-cameras/"
     },
+    "cd169bf8046eef20": {
+      "at": "2026-12-12T08:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465145635",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=979454116153213037",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Student arrested for bringing gun to Chisholm Trail High School",
+      "url": "https://www.fox4news.com/news/lockdown-chisholm-trail-hs-lifted-following-gun-scare"
+    },
     "cd3351c6d606c85c": {
       "at": "2026-12-09T16:56:00-06:00",
       "category": "sports",
@@ -6179,6 +6192,11 @@
       "reason": "the photo is a yacht at the start of the Golden Globe Race (sailing), not the Golden Globe Awards or Taylor Swift",
       "title": "Taylor Swift Nominated for a Golden Globe: Will the 5th Time Be the Charm?"
     },
+    "0e882fcfd722f246": {
+      "at": "2026-12-12T12:46:24.184888+00:00",
+      "reason": "a concert still to come and what its audience can expect: the show's preview, not clearly Fort Worth news (an official channel's video goes ",
+      "title": "NBC 5 Exclusive: Kirk Franklin talks holiday concert with Arlington students"
+    },
     "0e9f09cd424fe7e9": {
       "at": "2026-11-22T13:45:41.339341+00:00",
       "reason": "TCU's postgame notes sheet for the game the 7:45 recap already covered; a stats page, not a story (rule added)"
@@ -6786,6 +6804,11 @@
       "at": "2026-12-06T12:48:22.756496+00:00",
       "reason": "a team's season promotions already posted: Texas Rangers' 2027 bobbleheads include Willie Nelson and Post Malone (Dec 1); the caption also o",
       "title": "Texas Rangers announce 2027 promotional schedule, including 4 all-fan giveaways"
+    },
+    "58cf1ab3dce09a53": {
+      "at": "2026-12-12T12:46:24.184915+00:00",
+      "reason": "the Weekly's call to vote in its own Music Awards: its promotion, not news; and the photo does not fit: another awards show's stage (the AMA",
+      "title": "The Music Awards Ballot for 2026 is Now Live!"
     },
     "592cd66e8c067eff": {
       "at": "2026-11-24T19:47:10.058403+00:00",
@@ -8146,7 +8169,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 416,
+  "total_posts": 417,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-11T20:43:13.999722+00:00",
@@ -8203,6 +8226,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Monica Tellez-Fowler joins DART as Deputy CEO, bringing local expertise to North Texas transit"
     },
+    "9925f3352b8bab0c": {
+      "at": "2026-12-12T12:46:24.186413+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "2027 FIFA Women's World Cup schedule: Dates, kickoff times for every match in Brazil"
+    },
     "bb0ba97743397d51": {
       "at": "2026-12-11T15:14:38.717872+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -8228,10 +8256,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Lockdown at Chisholm Trail HS lifted following gun scare"
     },
+    "cf207d23b8f0192a": {
+      "at": "2026-12-12T12:46:24.186416+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas Muslims call for unity after attacks on Muslim communities nationwide"
+    },
     "culture-stockyards-christmas-2026-1": {
       "at": "2026-12-12T12:25:17.979929+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "fda6a684f6a2f68f": {
+      "at": "2026-12-12T12:46:24.186398+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas judge blocks TikTok from labeling app as teen-friendly amid lawsuit"
     }
   },
   "used_photos": [
