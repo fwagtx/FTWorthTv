@@ -1135,3 +1135,24 @@ def test_render_790_tarrant_countys_small_cities_are_local_news_and_their_namesa
     kept, dropped = filter_stories([wfaa], settings, State(tmp_path / "s.json"), now)
     assert [s.title for s in kept] == [wfaa.title], dropped
     assert kept[0].extra.get("scope") == "local"
+
+
+def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
+    """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
+    cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the
+    page would have told the shooting twice."""
+    from ftworthtv.filters import same_fatal_incident, same_rare_fatal_incident
+
+    posted = "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
+    assert same_fatal_incident("Teen killed, another wounded after shooting in Fort Worth, police say", "", posted)
+    assert same_fatal_incident("1 dead, another hospitalized after Fort Worth shooting", "", posted)
+    assert same_fatal_incident("Teen killed, second teen injured in Fort Worth shooting", "", posted)
+    # a second death, another shooting, an arrest or a name is still news
+    assert not same_fatal_incident("Second victim dies after Fort Worth shooting that killed teen", "", posted)
+    assert not same_fatal_incident("Another deadly shooting in Fort Worth overnight", "", posted)
+    assert not same_fatal_incident("Teen killed, another wounded in Fort Worth shooting; suspect arrested", "", posted)
+    assert not same_fatal_incident("Fort Worth police name teen killed in shooting, another wounded", "", posted)
+    # a street race: one killed and another hurt is the race itself
+    raced = "Spectator killed in Fort Worth street racing crash"
+    assert same_rare_fatal_incident("1 killed, another injured in Fort Worth street racing crash", "", raced)
+    assert not same_rare_fatal_incident("Another street racing crash kills driver in Fort Worth", "", raced)

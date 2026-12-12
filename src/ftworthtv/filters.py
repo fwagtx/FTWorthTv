@@ -3737,6 +3737,18 @@ def same_incident(title: str, summary: str, posted_title: str) -> bool:
 _DEATH_RE = re.compile(r"\b(?:dead|killed|kills|fatal|fatally|deadly|dies|died|death|homicide|murder(?:ed)?|slain)\b", re.I)
 _NEWER_FACT_RE = re.compile(r"\b(?:arrest(?:ed|s)?|charged|charges|identified|names?d?|in custody|surrender(?:s|ed)?|indicted|"
                             r"suspect (?:sought|wanted)|second|another|2nd|again)\b", re.I)
+# Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" (7:26 am) waited behind the
+# crime cap after WFAA's "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect" went
+# out at 11:25: both are the Hardy Street shooting, but "another" read as a newer fact. A second victim hurt in the same shooting
+# ("one killed, another wounded") is the incident itself; another death, another shooting or another arrest is still news
+_CO_VICTIM_RE = re.compile(r"\b(?:another|(?:a\s+)?second|2nd)\s+(?:(?:person|man|woman|teen|teenager|boy|girl|child|juvenile|minor|"
+                           r"victim|driver|passenger|officer|student)\s+)?(?:was\s+|is\s+)?(?:wounded|injured|hurt|hospitalized|shot)\b",
+                           re.I)
+
+
+def _newer_fact(title: str) -> bool:
+    """An arrest, a charge, a name, a second incident: the headline tells something a first report did not."""
+    return bool(_NEWER_FACT_RE.search(_CO_VICTIM_RE.sub(" ", title or "")))
 _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "burleson", "keller", "hurst", "euless", "bedford",
                     "haltom city", "north richland hills", "richland hills", "watauga", "saginaw", "lake worth", "white settlement",
                     "benbrook", "crowley", "kennedale", "forest hill", "everman", "azle", "southlake", "grapevine", "colleyville",
@@ -3859,7 +3871,7 @@ def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
         return False
     if not (_DEATH_RE.search(title or "") and _DEATH_RE.search(posted_title or "")):
         return False
-    return not _NEWER_FACT_RE.search(title or "")
+    return not _newer_fact(title)        # (a second victim hurt in the same shooting is not newer: render 791)
 
 
 # Dec 7, render 636: NBC 5's "Teen killed in suspected Fort Worth street racing crash days before 20th birthday" was drafted for
@@ -3884,7 +3896,7 @@ def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> boo
         return False
     if not (_DEATH_RE.search(title or "") and _DEATH_RE.search(posted_title or "")):
         return False
-    return not _NEWER_FACT_RE.search(title or "")
+    return not _newer_fact(title)
 
 
 # Dec 11, render 749: WFAA's "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit
