@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 3
+    "2026-12-12": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -257,7 +257,9 @@
     },
     "2026-12-12": {
       "crime": 2,
-      "sports": 1
+      "other": 1,
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -383,7 +385,8 @@
       "video": 2
     },
     "2026-12-12": {
-      "rss": 3
+      "nws_forecast": 1,
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -507,7 +510,8 @@
     },
     "2026-12-12": {
       "dfw": 1,
-      "local": 2
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -718,7 +722,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T08:41:00-06:00",
+  "last_post_at": "2026-12-12T09:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4118,6 +4122,19 @@
       "title": "One last love letter: San Antonio Zoo mourns Fiona, Timothy the hippo’s longtime sweetheart",
       "url": "https://www.kens5.com/article/news/local/one-last-love-letter-san-antonio-zoo-mourns-fiona-timothy-hippo-longtime-sweetheart-cincinnati-remembrance-hippos-birthday-mariachi-conservation/273-fe8f5028-bb95-4bab-a53d-670aeb3d8740"
     },
+    "b45176511d979bb4": {
+      "at": "2026-12-12T09:56:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465173961",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8822637180182117540",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Fewer than 1 in 6 data center operators say they want to come to Texas for its tax incentives",
+      "url": "https://feeds.texastribune.org/link/16799/17568801/texas-data-centers-tax-breaks-incentives-abatements"
+    },
     "b47db0ed7ae4bc84": {
       "at": "2026-12-03T10:31:00-06:00",
       "category": "sports",
@@ -6063,6 +6080,19 @@
       "title": "Fort Worth forecast for Sunday, December 6",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-12": {
+      "at": "2026-12-12T09:06:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "465173928",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7889771032125591409",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Saturday, December 12",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -6391,6 +6421,11 @@
       "at": "2026-11-28T12:16:29.762210+00:00",
       "reason": "WFAA's full interview video on the FWPD pursuit-policy changes: the same news as last night's 6:49 pm pursuit-policy post",
       "title": "Full interview: Fort Worth Police Chief Eddie Garcia discusses changes to FWPD's pursuit policy"
+    },
+    "2852cde3ad3607cd": {
+      "at": "2026-12-12T13:16:19.206635+00:00",
+      "reason": "NBC 5's video of North Texas Muslim leaders reacting to the deadly Milwaukee mosque attack: a regional reaction to news from Wisconsin, no T",
+      "title": "North Texas Muslim community reacts after deadly Milwaukee mosque attack"
     },
     "287adca9a7544cec": {
       "at": "2026-12-04T14:56:17.572523+00:00",
@@ -8169,10 +8204,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 417,
+  "total_posts": 419,
   "tried": {
     "07ad9aab25c175c1": {
-      "at": "2026-12-11T20:43:13.999722+00:00",
+      "at": "2026-12-12T13:16:19.207856+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "What's next for local immigration enforcement in Texas in 2027?"
     },
@@ -8349,7 +8384,8 @@
     "lib-university-of-texas-at-arlington-march-2021-034-bookstore-jp",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
-    "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg"
+    "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
