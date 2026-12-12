@@ -652,6 +652,29 @@ def _names_dropped_act(part: str, dropped: list[str], kept: list[str], title: st
     return bool(forms.search(" ".join(dropped)))
 
 
+# Dec 11, render 778: the Fort Worth Report's "Arlington ISD renewed a district of innovation plan" lost its lede ("... but
+# without an exemption to a state law requiring it to file a waiver to increase some class sizes ...") for its length and kept
+# "That item, and another dealing with teacher planning periods, were dropped from AISD's plan ...": which item went with the
+# sentence before it. "That <thing>" right after a sentence that went points into it, unless a kept sentence or the headline
+# names the thing; "This year", "That night", "Those who" point at no sentence
+_DEMONSTRATIVE_THING_RE = re.compile(r"^(?:That|This|These|Those) ([a-z]+)\b")
+_NOT_A_THING = {"year", "years", "week", "weeks", "weekend", "weekends", "month", "months", "day", "days", "night", "nights",
+                "morning", "mornings", "afternoon", "evening", "evenings", "summer", "fall", "autumn", "winter", "spring",
+                "season", "seasons", "semester", "time", "times", "past", "same", "who", "whom", "holiday", "holidays",
+                "quarter", "decade", "century", "term", "session", "afternoons", "one", "ones"}
+
+
+def _points_into_dropped(part: str, kept: list[str], title: str = "") -> bool:
+    """"That item, and another ..., were dropped" right after a sentence that went: the item was named there and nowhere we keep."""
+    m = _DEMONSTRATIVE_THING_RE.match(part or "")
+    if not m or m.group(1) in _NOT_A_THING or _DEMONSTRATIVE_RE.match(part):
+        return False
+    noun = m.group(1)
+    stem = noun[:-1] if noun.endswith("s") and len(noun) > 4 else noun
+    named = re.compile(rf"\b{re.escape(stem)}", re.I)
+    return not (named.search(" ".join(kept)) or named.search(title or ""))
+
+
 def _named_by_next(part: str, following: str, kept: list[str], title: str = "") -> bool:
     """The sentence the next one points back at ("State regulators requesting ..." before "The request comes after ...")."""
     return _names_dropped_act(following, [part], kept, title)
@@ -1356,6 +1379,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
+        if k and last_kept != k - 1 and _points_into_dropped(part, out, title):
+            continue                                          # "That item, and another ...": the item went with its sentence (render 778)
         if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], out, title):
             continue                                          # "The request comes after ...": the request went with its sentence
         if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], out):

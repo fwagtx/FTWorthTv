@@ -8858,3 +8858,44 @@ def test_render_778_an_innovation_plan_is_the_district_of_innovation_plan():
     assert not same_district_plan("Fort Worth ISD renews its district of innovation plan", "", posted)
     assert not same_district_plan("Arlington ISD trustees approve bond election for May", "", posted)
     assert not same_district_plan("Arlington ISD seeks input on proposed bell schedule changes", "", posted)
+
+
+def test_render_778_that_item_goes_with_the_sentence_that_named_it(settings):
+    """Dec 11, render 778: the Fort Worth Report's "Arlington ISD renewed a district of innovation plan" lost its lede
+    ("... but without an exemption to a state law requiring it to file a waiver to increase some class sizes ...") for its
+    length and kept "That item, and another dealing with teacher planning periods, were dropped ...": which item went with the
+    sentence before it. "That <thing>" right after a sentence that went goes too, unless the headline or a kept sentence names
+    the thing; right after a sentence we keep it stays, and "That night", "This year", "Those who" point at no sentence."""
+    from ftworthtv.writer import _points_into_dropped, write_copy
+    now = datetime(2026, 12, 12, 3, 42, tzinfo=timezone.utc)
+    dangling = ("That item, and another dealing with teacher planning periods, were dropped from AISD’s plan for exemptions after "
+                "they sparked a community backlash ahead of the Dec. 10 meeting.")
+    st = Story(id="bbdfe9a1bcf0a0be", source="Fort Worth Report", source_kind="rss",
+               url="https://fortworthreport.org/2026/12/11/arlington-isd-renewed-a-district-of-innovation-plan-what-does-that-mean-for-schools/",
+               published=datetime(2026, 12, 12, 3, 30, tzinfo=timezone.utc),
+               title="Arlington ISD renewed a district of innovation plan. What does that mean for schools?",
+               summary="Proposals on class size and planning periods led to scrutiny of the plan. Trustees and AISD officials said "
+                       "their purposes were misinterpreted. Arlington school trustees have approved a new version of the districtwide "
+                       "plan that gives AISD exemptions from some statewide rules — but without an exemption to a state law requiring "
+                       "it to file a waiver to increase some class sizes above the Texas standard district officials proposed. "
+                       f"{dangling} AISD earned the right to give itself flexibility from some state rules by meeting criteria on "
+                       "things like academic performance through a district of innovation designation. School boards in those "
+                       "“districts of innovation” approve the list of proposed exemptions. The AISD board updated its…")
+    st.category = "community"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert "That item" not in copy.caption, copy.caption
+    assert "Trustees and AISD officials said their purposes were misinterpreted." in copy.caption, copy.caption
+    # right after a sentence we keep, "that vote" is the vote that sentence told of
+    kept = ("Trustees approved the plan on Thursday night after a long debate. That vote came after weeks of public comment from "
+            "parents and teachers.")
+    assert "That vote came after weeks of public comment from parents and teachers." in _sentences(kept, title="Arlington ISD renews plan")
+    assert _points_into_dropped(dangling, ["Trustees and AISD officials said their purposes were misinterpreted."], st.title)
+    # the headline, or a sentence we keep, names the thing: the reader knows which it was
+    assert not _points_into_dropped(dangling, ["The class size item drew the most objections."], st.title)
+    assert not _points_into_dropped(dangling, [], "Arlington ISD drops class size item from its innovation plan")
+    assert not _points_into_dropped("These exemptions take effect next fall for every campus.", [], "District weighs new exemptions")
+    # a time, or "those who", points at no sentence; "That is" is the older demonstrative rule's
+    for part in ("That night, police found a second victim in the parking lot.", "This year, the district added two campuses.",
+                 "Those who attended the meeting were split on the plan.", "That same day, the council approved the budget.",
+                 "That is the third such vote this year for the board."):
+        assert not _points_into_dropped(part, [], "Arlington ISD renews plan"), part
