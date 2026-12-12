@@ -9197,3 +9197,56 @@ def test_render_796_one_players_one_injury_told_twice_is_the_same_news(settings)
     assert not report.drafts
     assert any(s.id == "c0b74c244fd05144" and r.startswith("same news already posted: Mavericks' Irving has thumb fracture")
                for s, r in report.skipped), report.skipped
+
+
+def test_render_797_a_schools_picture_is_never_the_shop_on_its_grounds(settings, monkeypatch):
+    """Dec 12, render 797: NBC 5's "SMU extends Nike partnership, bringing the business of sports into the classroom" searched
+    "SMU" and drew Commons' "Southern Methodist University July 2016 024 (La Madeleine and SMU Bookstore)": a café's sign, the
+    campus bookstore and a parking lot. The file names the school, so the render 735 check let it through. A school's, a
+    team's or a public body's picture is never a shop, a restaurant or a parking garage on its grounds unless the story is
+    about one; the library's UTA "(Bookstore)" file waits for such a story too."""
+    import random
+    from ftworthtv.images import providers
+    from ftworthtv.images.library import pick
+    from ftworthtv.images.subject import plan_subject, provider_queries
+    t = "SMU extends Nike partnership, bringing the business of sports into the classroom"
+    lead = ("The partnership runs through 2031 and introduces Nike 101, an undergraduate course giving students an inside look at "
+            "the global sportswear company.")
+    text = f"{t} {lead}"
+    shop = "file:southern methodist university july 2016 024 (la madeleine and smu bookstore).jpg"
+    assert providers.shop_for_institution(shop, "SMU", text) and providers.shop_for_institution(shop, "fresh:SMU", text)
+    assert providers.shop_for_institution("Dallas Cowboys Pro Shop at The Star in Frisco", "Dallas Cowboys",
+                                          "Cowboys sign veteran kicker after Aubrey injury")
+    assert providers.shop_for_institution("Fort Worth Zoo gift shop entrance", "Fort Worth Zoo",
+                                          "Fort Worth Zoo welcomes a baby elephant")
+    assert providers.shop_for_institution("Texas Christian University campus store", "Texas Christian University",
+                                          "TCU names a new provost")
+    # the school's own buildings, a story about the shop, or a company whose picture is its store
+    assert not providers.shop_for_institution("SMU Dallas Hall in the fall", "SMU", text)
+    assert not providers.shop_for_institution(shop, "SMU", "SMU's bookstore moves into the new Hughes-Trigg student center")
+    assert not providers.shop_for_institution(shop, "SMU", "SMU adds parking garage on Mockingbird Lane")
+    assert not providers.shop_for_institution("Walmart store in Fort Worth, Texas", "Walmart", "Walmart raises pay for store managers")
+    assert not providers.shop_for_institution("Walmart Supercenter in Arlington", "Walmart", "Walmart to close two pharmacies")
+
+    def cand(i, title):
+        url = "https://commons.wikimedia.org/wiki/File:" + title.replace(" ", "_") + ".jpg"
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://upload.wikimedia.org/x/{i}.jpg",
+                                        credit="Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc",
+                                        provider="wikimedia", source_url=url, title=f"File:{title}.jpg", alt=title,
+                                        width=1280, height=853)
+    bookstore = cand(1, "Southern Methodist University July 2016 024 (La Madeleine and SMU Bookstore)")
+    dallas_hall = cand(2, "SMU Dallas Hall, Southern Methodist University, in the fall")
+    pairs = [q for q, lab in provider_queries(plan_subject(t, lead, "community"), t, "community") if lab == "entity:smu"]
+    assert pairs
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[bookstore]]))
+    assert providers.find_photo(pairs, settings, fallback=False, story_text=text, headline=t) is None
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[bookstore, dallas_hall]]))
+    found = providers.find_photo(pairs, settings, fallback=False, story_text=text, headline=t)
+    assert found is not None and found.id == "commons-2"
+    # the library's UTA topic: its bookstore file only for a story about shops, food or parking
+    uta = "UT Arlington may regain much-debated polling site after Democrats take over county government"
+    picks = {pick(settings.root, ["uta"], used=set(), text=uta, rng=random.Random(seed)).id for seed in range(40)}
+    assert picks and not any("bookstore" in p for p in picks), picks
+    shop_picks = {pick(settings.root, ["uta"], used=set(), text="UT Arlington bookstore moves to the University Center",
+                       rng=random.Random(seed)).id for seed in range(40)}
+    assert any("bookstore" in p for p in shop_picks), shop_picks

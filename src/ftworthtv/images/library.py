@@ -737,6 +737,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
                 and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
+                and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one
@@ -745,6 +746,31 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
             return LibraryPhoto(id=e["id"], path=root / e["file"], topic=topic, credit=clean_credit(e.get("credit", "Photo: Wikimedia Commons")),
                                 license=e.get("license", "wikimedia-cc"), source_url=e.get("source_url"))
     return None
+
+
+# Dec 12, render 797: NBC 5's "SMU extends Nike partnership, bringing the business of sports into the classroom" searched "SMU"
+# and drew "Southern Methodist University July 2016 024 (La Madeleine and SMU Bookstore)": a café's sign, the campus bookstore
+# and a parking lot. A school's picture is its campus, its people or its game, never a shop, a restaurant or a parking garage
+# on its grounds, unless the story is about shops, food or parking: the search skips such a file for a school, a team or a
+# public body (providers.shop_for_institution), and a campus topic's file (UTA's "(Bookstore)") waits for such a story
+_SHOP_FILE_RE = re.compile(r"\b(?:book ?stores?|stores?|storefronts?|shops?|restaurants?|cafes?|caf[ée]s?|coffee (?:shops?|houses?)|"
+                           r"starbucks|la madeleine|food courts?|food halls?|diners?|eatery|eateries|bar and grill|"
+                           r"parking (?:garages?|lots?|decks?|structures?|centers?|areas?)|gas stations?|strip malls?|"
+                           r"shopping (?:centers?|centres?|malls?|plazas?)|retail)\b", re.I)
+_SHOP_STORY_RE = re.compile(r"\b(?:book ?stores?|stores?|shops?|shopping|restaurants?|cafes?|caf[ée]s?|coffee|dining|food|lunch|"
+                            r"meals?|eatery|menu|retail|retailers?|merchandise|merch|concessions?|parking|garages?|malls?|"
+                            r"tenants?|vendors?)\b", re.I)
+CAMPUS_TOPICS = set(SPORTS_VARIANTS) | set(SPORTS_VARIANTS.values())
+
+
+def shop_file(title: str) -> bool:
+    """A file whose name or title shows a shop, a restaurant or a parking garage ("... (Bookstore)", "La Madeleine")."""
+    return bool(_SHOP_FILE_RE.search(re.sub(r"[_]+", " ", title or "")))
+
+
+def shop_story(text: str) -> bool:
+    """A story about shops, food or parking, whose picture may be one."""
+    return bool(_SHOP_STORY_RE.search(text or ""))
 
 
 # Dec 3, render 483: Variety's "Xbox Acquires Methodical Games to Develop New 'Halo' Game" drew a PlayStation DualSense from the

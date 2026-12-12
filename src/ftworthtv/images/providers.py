@@ -758,6 +758,28 @@ def facility_for_other_news(title: str, story_text: str) -> bool:
                                                            r"moves?|relocat\w+|closes?|closing)\b", head, re.I)
 
 
+# Dec 12, render 797 (see library.shop_file): "SMU" drew "Southern Methodist University July 2016 024 (La Madeleine and SMU
+# Bookstore)" for SMU's Nike deal. A school's, a team's or a public body's picture is never a shop, a restaurant or a parking
+# garage on its grounds, unless the story is about shops, food or parking
+_INSTITUTION_QUERY_RE = re.compile(r"\b(?:university|college|isd|school district|schools?|academy|seminary|hospital|"
+                                   r"medical center|church|cathedral|museum|zoo|city of|county|police|sheriff|fire department)\b", re.I)
+
+
+def shop_for_institution(file_title: str, query: str, story_text: str) -> bool:
+    """The file shows a shop, a restaurant or a parking garage; the subject searched for is a school, a team or a public body;
+    and the story is not about shops, food or parking."""
+    from .library import shop_file, shop_story
+    if not shop_file(file_title):
+        return False
+    from .subject import SCHOOL_ACRONYM_WORDS, TEAM_FULL_NAMES
+    subject = re.sub(r"^(?:fresh|category):", "", (query or "").strip(), flags=re.I).strip()
+    low = subject.lower()
+    if not (low in SCHOOL_ACRONYM_WORDS or low in TEAM_FULL_NAMES or low in {t.lower() for t in TEAM_FULL_NAMES.values()}
+            or _INSTITUTION_QUERY_RE.search(subject)):
+        return False
+    return not shop_story((story_text or "")[:300])
+
+
 # a file titled "X v. Y" shows that match: Nov 26, render 268, "Levi's Stadium 2026 FIFA World Cup Australia v. Paraguay" for
 # ESPN's USWNT qualifier story (the USWNT plays El Salvador in Mansfield)
 _MATCH_TITLE_RE = re.compile(r"\b([A-Za-z][\w.'’-]+) (?:v|vs)\.? ([A-Z][\w.'’-]+)")
@@ -1081,6 +1103,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Harrison Ford's jet is not Harrison Ford
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
+            if shop_for_institution(name + " " + (cand.title or ""), q, story_text):
+                continue                  # the campus bookstore and a café's sign are not SMU's Nike deal (render 797)
             if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # Wiki Advocates Philippines are not Fort Worth's healthcare honorees
             if street_art_photo(cand, story_text):
