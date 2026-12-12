@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-221227/01-adult-teen-hospitalized-after-white-settlement-s/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261211-221227/01-adult-teen-hospitalized-after-white-settlement-s/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Adult, teen hospitalized after White Settlement shooting, authorities say",
+    "caption": "The shooting was reported in the 500 block of Joy Drive. An adult and a teenager were hospitalized in serious but stable condition after a shooting Friday evening in White Settlement, officials said.\n\nThe Fort Worth Fire Department said crews transported both victims to local trauma centers. Authorities said both are expected to survive.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "White Settlement, TX"
+  },
+  "story": {
+    "id": "e2ea0c9fd267fad1",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Adult, teen hospitalized after White Settlement shooting, authorities say",
+    "summary": "The shooting was reported in the 500 block of Joy Drive. An adult and a teenager were hospitalized in serious but stable condition after a shooting Friday evening in White Settlement , officials said. The shooting was reported around 7:15 p.m. in the 500 block of Joy Drive. The Fort Worth Fire Department said crews transported both victims to local trauma centers. Authorities said both are expected to survive. CBS News Texas will provide updates as more information becomes available.",
+    "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/",
+    "published": "2026-12-12T03:29:12+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/25/bcb09435-f21a-459f-97a3-d78e38c3d3df/thumbnail/1024x576/ca2cc1e3c51c97570205bc4bfeee9d7e/gettyimages-1446176761.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8051
+  }
+}
