@@ -4934,6 +4934,15 @@ def test_render_609_rules(settings, now):
     title = "Pedestrian killed in street racing incident, Fort Worth police say"
     picked = _sentences(summary, title=title)
     assert "He is not yet in custody." not in picked, picked
+    # Dec 11, render 779: "Officials said the suspect driver, 19-year-old Riley Balli, left the scene." is the dek ("Officials
+    # said the driver left the scene.") in fuller words, so it now takes the dek's place and the caption keeps that the driver
+    # left. The pronoun rule is seen with a suspect's sentence that goes for its length
+    assert "Officials said the suspect driver, 19-year-old Riley Balli, left the scene." in picked, picked
+    long_suspect = ("Officials said the suspect driver, a 19-year-old man who police say had been racing another car at more than "
+                    "100 miles per hour on Liberty Way, left the scene on foot before officers arrived and has not been seen since then.")
+    picked = _sentences(summary.replace("Officials said the suspect driver, 19-year-old Riley Balli, left the scene.", long_suspect),
+                        title=title)
+    assert "He is not yet in custody." not in picked, picked
     assert "The pedestrian was pronounced dead at the scene." in picked, picked
     # a pronoun whose person stays in the sentence before it is kept
     kept = _sentences("Fort Worth Mayor Mattie Parker said Thursday she will not seek reelection next year. She plans to stay "
@@ -8899,3 +8908,45 @@ def test_render_778_that_item_goes_with_the_sentence_that_named_it(settings):
                  "Those who attended the meeting were split on the plan.", "That same day, the council approved the budget.",
                  "That is the third such vote this year for the board."):
         assert not _points_into_dropped(part, [], "Arlington ISD renews plan"), part
+
+
+def test_render_779_the_dek_in_fuller_words_takes_its_place(settings):
+    """Dec 11, render 779: CBS News Texas's dek "The shooting was reported in the 500 block of Joy Drive." opened the caption
+    of "Adult, teen hospitalized after White Settlement shooting, authorities say" ahead of the lede, and the article's own
+    "The shooting was reported around 7:15 p.m. in the 500 block of Joy Drive." went as its repeat: the caption said "the
+    shooting" before it said what happened, and lost the time. A sentence that says every word of the dek, in order, and more
+    takes the dek's place after the lede; a cut page glued to the dek ("The Astros announced last A longtime fixture ...")
+    does not."""
+    import re
+    from ftworthtv.writer import _says_dek_fuller, write_copy
+    now = datetime(2026, 12, 12, 4, 12, tzinfo=timezone.utc)
+    st = Story(id="e2ea0c9fd267fad1", source="CBS News Texas", source_kind="rss",
+               url="https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/",
+               published=datetime(2026, 12, 12, 3, 29, 12, tzinfo=timezone.utc),
+               title="Adult, teen hospitalized after White Settlement shooting, authorities say",
+               summary="The shooting was reported in the 500 block of Joy Drive. An adult and a teenager were hospitalized in serious "
+                       "but stable condition after a shooting Friday evening in White Settlement , officials said. The shooting was "
+                       "reported around 7:15 p.m. in the 500 block of Joy Drive. The Fort Worth Fire Department said crews "
+                       "transported both victims to local trauma centers. Authorities said both are expected to survive. CBS News "
+                       "Texas will provide updates as more information becomes available.")
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == ("An adult and a teenager were hospitalized in serious but stable condition after a shooting Friday "
+                            "evening in White Settlement, officials said. The shooting was reported around 7:15 p.m. in the 500 "
+                            "block of Joy Drive.\n\nThe Fort Worth Fire Department said crews transported both victims to local "
+                            "trauma centers. Authorities said both are expected to survive."), copy.caption
+
+    def first(s):
+        return re.sub(r"\W+", " ", s).strip().lower()
+    dek = "A longtime fixture on the Astros’ coaching staff will not be back next season under new manager Brad Ausmus."
+    lede = "A source told MLB.com’s Brian McTaggart on Monday that Josh Miller will not return as Houston’s pitching coach next season."
+    assert _says_dek_fuller([dek, lede], "A longtime fixture on the Astros’ coaching staff will not be back next season under new "
+                                         "manager Brad Ausmus, a source said Monday.", first(dek))
+    # a cut page glued to the dek, or a sentence cut short, is not the dek in fuller words
+    assert not _says_dek_fuller([dek, lede], "The Astros announced last A longtime fixture on the Astros’ coaching staff will not be "
+                                             "back next season under new manager Brad Ausmus.", first(dek))
+    assert not _says_dek_fuller([dek, lede], "A longtime fixture… on the Astros’ coaching staff will not be back next season under "
+                                             "new manager Brad Ausmus.", first(dek))
+    # only the dek gives way, and never to a sentence that repeats the lede too
+    assert not _says_dek_fuller([lede, dek], dek[:-1] + ", a source said.", first(lede))
+    assert not _says_dek_fuller([dek, lede], dek[:-1] + ", " + lede[0].lower() + lede[1:], first(dek))

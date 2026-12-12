@@ -1177,6 +1177,22 @@ def _fuller_than_dek(out: list[str], part: str, title: str, raw_first: str) -> b
     return bool(off_subject(out[0], title)) and not off_subject(part, title)
 
 
+# Dec 11, render 779: CBS News Texas's dek "The shooting was reported in the 500 block of Joy Drive." opened the caption of
+# "Adult, teen hospitalized after White Settlement shooting, authorities say", ahead of the lede ("An adult and a teenager were
+# hospitalized ..."), and the article's own "The shooting was reported around 7:15 p.m. in the 500 block of Joy Drive." went as
+# its repeat: the caption said "the shooting" before it said what happened, and lost the time. The sentence that says every
+# word of the dek, in order, and more is the dek in fuller words: it takes the dek's place, after the lede
+def _says_dek_fuller(out: list[str], part: str, raw_first: str) -> bool:
+    """`part` holds every word of the caption's dek, in order, and more, and repeats nothing else we keep."""
+    if not out or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first:
+        return False
+    dek, words = re.findall(r"\w+", out[0].lower()), re.findall(r"\w+", part.lower())
+    rest = iter(words)
+    if len(words) <= len(dek) or words[:2] != dek[:2] or "…" in part or "..." in part or not all(w in rest for w in dek):
+        return False                     # "The Astros announced last A longtime fixture ..." is a cut page glued to the dek
+    return not any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out[1:])
+
+
 # Dec 6, render 576: NBC 5's "2 teens arrested, victims injured after Arlington attempted robbery and shooting" opened "Two
 # 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one
 # person injured." and then sent Arlington officers to a parking lot on S. Cooper Street: a sentence that puts the headline's
@@ -1374,7 +1390,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             # $80 million, according to the city." kept the caption and its lede, "An $80 million flood mitigation and
             # improvement project is currently being outlined for the McCart Avenue-Berry Street area.", went as its repeat;
             # the caption never said what the plan was. The sentence that names it takes the dek's place
-            if not _fuller_than_dek(out, part, title, raw_first):
+            if not (_fuller_than_dek(out, part, title, raw_first) or _says_dek_fuller(out, part, raw_first)):
                 continue
             out.pop(0)
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
