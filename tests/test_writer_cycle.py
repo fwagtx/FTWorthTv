@@ -9429,3 +9429,42 @@ def test_render_804_a_missing_persons_caption_keeps_the_alerts_tip_line(settings
     assert feet_inches("5’11’’ tall") == "5′11″ tall"
     for same in ("the ’90s", "Rock ’n’ roll", "the class of ’26", "a 6' fence", "‘Top 5’ list", "the 2025’26 season", "1.5’ deep"):
         assert feet_inches(same) == same, same
+
+
+def test_render_808_a_quote_mark_left_alone_between_sentences_goes(settings):
+    """Dec 12, render 808: CBS Sports's Heisman story had a quote mark left alone between two sentences ("... for the honor. '
+    The Heisman win was one-sided ..."). The splitter never split there, the two sentences went out as one too long to keep,
+    and the caption's "Lopez and Mensah finished third and fourth, respectively." named two men it never introduced. A quote
+    mark standing alone between sentences goes; one that closes a quote left open joins the sentence it closes."""
+    from ftworthtv.writer import stray_quotes, write_copy
+    now = datetime(2026, 12, 13, 1, 42, 19, tzinfo=timezone.utc)
+    summary = ("Smith becomes the fourth full-time wide receiver to ever win the Heisman. Ohio State wide receiver Jeremiah Smith "
+               "won the 2026 Heisman Trophy as the most outstanding player in college football. He beat out Utah quarterback "
+               "Devon Dampier, Wake Forest quarterback Gio Lopez and Miami quarterback Darian Mensah for the honor. ' The Heisman "
+               "win was one-sided as Smith collected 618 first-place votes, compared to the runner-up, Dampier, who had 253. "
+               "Lopez and Mensah finished third and fourth, respectively. Smith was identified as a generational wide receiver "
+               "prospect early, receiving national attention after his sophomore season at Chaminade-Madonna in South Florida. "
+               "He was the No. 1 player in the country by his senior season and the No. 1 receiver recruit of the modern era, "
+               "per 247Sports. After arriving at Ohio State, Smith defined himself as the LeBron James of football, defying every…")
+    st = Story(id="affde6ed3e580996", source="CBS Sports", source_kind="rss",
+               url="https://www.cbssports.com/college-football/news/jeremiah-smith-heisman-trophy-2026-winner/",
+               published=datetime(2026, 12, 13, 1, 16, 7, tzinfo=timezone.utc),
+               title="Jeremiah Smith wins 2026 Heisman Trophy: Ohio State star claims award after historic season for Buckeyes",
+               summary=summary, extra={"scope": "national", "national": True, "national_term": "heisman trophy"})
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == (
+        "Ohio State wide receiver Jeremiah Smith won the 2026 Heisman Trophy as the most outstanding player in college football. "
+        "Smith becomes the fourth full-time wide receiver to ever win the Heisman.\n\nHe beat out Utah quarterback Devon Dampier, "
+        "Wake Forest quarterback Gio Lopez and Miami quarterback Darian Mensah for the honor. The Heisman win was one-sided as "
+        "Smith collected 618 first-place votes, compared to the runner-up, Dampier, who had 253."), copy.caption
+    assert stray_quotes("for the honor. ' The Heisman win") == "for the honor. The Heisman win"
+    assert stray_quotes("for the honor. ” Smith won.") == "for the honor. Smith won."
+    assert stray_quotes('He went 9-3. " "We are proud," he said.') == 'He went 9-3. "We are proud," he said.'
+    # a mark that closes an open quote joins its sentence instead of leaving the quote open
+    assert stray_quotes("He said, “We won the honor. ” The team left.") == "He said, “We won the honor.” The team left."
+    assert stray_quotes('He said, "We won. " Then he left.') == 'He said, "We won." Then he left.'
+    assert stray_quotes("He called it ‘a big win. ’ The team left.") == "He called it ‘a big win.’ The team left."
+    for same in ("He said, “We won.” The team left.", "The ’90s were good. 'Tis the season.", "Rock ’n’ roll. The end.",
+                 "He is 6′2″ tall. The team left.", "Texas’ best. ‘Top 5’ list."):
+        assert stray_quotes(same) == same, same

@@ -2827,10 +2827,33 @@ def feet_inches(text: str) -> str:
     return _FEET_INCHES_RE.sub(lambda m: f"{m.group(1)}′{m.group(2)}″", text or "")
 
 
+# Dec 12, render 808: CBS Sports's "Jeremiah Smith wins 2026 Heisman Trophy" read "... Miami quarterback Darian Mensah for the
+# honor. ' The Heisman win was one-sided as Smith collected 618 first-place votes ...": a quote mark left alone between two
+# sentences kept the splitter from splitting there, the two went out as one sentence too long to keep, and the caption's
+# "Lopez and Mensah finished third and fourth, respectively." named two men it never introduced. A quote mark that stands
+# alone between two sentences, a space on each side, is litter and goes; when it closes a quote left open before it, it
+# joins the sentence it closes instead
+_STRAY_QUOTE_RE = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"”’)]))\s+(['\"‘’“”])\s+(?=[A-Z0-9\"“‘(])")
+
+
+def _quote_open(before: str, mark: str) -> bool:
+    if mark in "\"“”":
+        return before.count('"') % 2 == 1 or before.count("“") > before.count("”")
+    opened = max([before.rfind("‘")] + [m.start() for m in re.finditer(r"(?:^|(?<=\s))'(?=\w)", before)])
+    return opened >= 0 and not re.search(r"[\w.,!?][’'](?!\w)", before[opened + 1:])
+
+
+def stray_quotes(text: str) -> str:
+    """'for the honor. ' The Heisman win was one-sided' -> 'for the honor. The Heisman win was one-sided' (render 808)."""
+    text = text or ""
+    return _STRAY_QUOTE_RE.sub(lambda m: f"{m.group(1)} " if _quote_open(text[:m.start()], m.group(1)) else " ", text)
+
+
 def write_copy(story: Story, settings: Settings, now: datetime, *, force_template: bool = False) -> tuple[PostCopy, str]:
     story.summary = strip_page_header(story.summary or "", story.title or "")
     story.summary = headline_spelling(story.summary or "", story.title or "")
     story.summary = feet_inches(story.summary or "")
+    story.summary = stray_quotes(story.summary or "")
     if (story.source_kind == "rss" and not story.official and (story.category or "") == "sports"
             and _sentences(story.summary or "") and cut_off(story.summary or "")):
         whole = collapse_ws(story.summary or "")
