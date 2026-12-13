@@ -5096,6 +5096,43 @@ _BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|animals?|horses?|ponies|cattle|calves|livestock|"
                               r"wildlife|animal (?:shelters?|services|control|rescues?))\b", re.I)
 
+# Dec 13, render 837: KENS 5's "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company
+# under FBI investigation" (Blue Mint Thai's lawsuit: only $175,000 of a promised $540,000 was paid to fund its deal with the
+# Rangers) was filed as sports for "Rangers", tied with "restaurant" and "company", and drafted as a sports text card. The
+# outlet filed it under money and business (its link's /article/money/business/, its feed's tags) and never under sports. A
+# team's, league's or school's name alone makes no sports story when the outlet's own sections say business and never sports:
+# the team is a party to a deal, a lawsuit or a sale. A story with a sports word (a game, a coach, football) stays sports, and
+# so does one the outlet also filed under sports (WFAA's "Dallas launches executive team to spearhead downtown sports district
+# with Mavericks", from its sports feed)
+_BUSINESS_SECTIONS = {"business", "money", "economy"}
+_SPORTS_NAMES = {"tcu", "horned frogs", "frogs", "cowboys", "rangers", "mavericks", "stars", "fc dallas", "texas motor speedway",
+                 "longhorns", "aggies", "razorbacks", "sooners", "panther city", "astros", "mlb", "nfl", "nba", "nhl", "mls",
+                 "nwsl", "fifa", "concacaf", "lakers", "spurs", "celtics", "knicks", "clippers", "nuggets", "grizzlies",
+                 "timberwolves", "pelicans", "suns", "trail blazers", "raptors", "cavaliers", "76ers"}
+
+
+def outlet_sections(story: Story) -> set[str]:
+    """The sections an outlet filed a story under: its feed's tags, the folders of its link and its feed's own name."""
+    extra = story.extra or {}
+    found = {str(t).strip().lower() for t in extra.get("feed_tags") or [] if str(t).strip()}
+    try:
+        path = urlsplit(story.url or "").path
+    except ValueError:
+        path = ""
+    found |= {seg.lower() for seg in path.strip("/").split("/")[:-1] if seg}
+    if re.search(r"\bsports?\b", str(extra.get("feed_title") or ""), re.I):
+        found.add("sports")
+    return found
+
+
+def team_named_in_business(story: Story, text: str) -> bool:
+    """A story the outlet filed under business, never sports, whose only sports words are names (render 837)."""
+    sections = outlet_sections(story)
+    if not sections & _BUSINESS_SECTIONS or any("sport" in s for s in sections):
+        return False
+    hits = [w for w in CATEGORY_KEYWORDS["sports"] if _has_word(w, text)]
+    return bool(hits) and all(w in _SPORTS_NAMES for w in hits)
+
 
 def infer_category(story: Story) -> str:
     if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title)) and story.category_hint != "sports":
@@ -5165,6 +5202,8 @@ def infer_category(story: Story) -> str:
         # Texas shelter" was filed as weather for its lead's "29-degree weather" and "freezing temperatures" and went out
         # with the downtown skyline: the cold is what the animals went through, and the story is theirs
         best = "community"
+    if best == "sports" and team_named_in_business(story, text):
+        best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):

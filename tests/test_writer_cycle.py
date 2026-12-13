@@ -9687,3 +9687,47 @@ def test_render_834_a_scenes_dialogue_never_closes_a_caption(settings):
         "“The budget can’t carry that,” Mayor Mattie Parker said. The vote is now set for Jan. 13.",
         title="Fort Worth council delays police budget vote")
     assert "“We need more officers on the street,” council member Chris Nettles said during the meeting Tuesday." in debate, debate
+
+
+def test_render_837_a_teams_deal_in_court_filed_under_business_is_business(settings):
+    """Dec 13, render 837: KENS 5's "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil
+    company under FBI investigation" (Blue Mint Thai's lawsuit over a deal with the Rangers) was filed as sports for "Rangers",
+    tied with "restaurant" and "company", and drafted as a sports text card for 5:51 pm. The outlet filed it under money and
+    business and never under sports: a team named only as a party to a deal or a lawsuit is business news, which takes a
+    picture or no post. A story with a sports word, or one the outlet also filed under sports, stays sports."""
+    from ftworthtv.filters import infer_category, outlet_sections
+    from ftworthtv.pipeline import run
+    now = datetime(2026, 12, 13, 23, 12, tzinfo=timezone.utc)
+    story = Story(id="05d6f167ead8bbc3", source="KENS 5 San Antonio", source_kind="rss",
+                  title="North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI "
+                        "investigation",
+                  summary="A lawsuit alleges that only $175,000 of the $540,000 promised was paid to fund a deal between the Texas "
+                          "Rangers and Blue Mint Thai.",
+                  url="https://www.kens5.com/article/money/business/blue-mint-thai-oil-company-failed-texas-rangers-west-texas-"
+                      "crude-energy/287-af6991e2-19ba-4b6a-ac0f-24d5bfcd42a4",
+                  published=datetime(2026, 12, 13, 22, 43, 31, tzinfo=timezone.utc),
+                  extra={"feed_title": "KENS RSS Feed: local", "national": False,
+                         "feed_tags": ["business", "money", "texas", "news", "local"], "scope": "local"})
+    assert {"money", "business"} <= outlet_sections(story)
+    assert infer_category(story) == "business"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
+    # the outlet's sports feed filed this one under sports too: the Mavericks' district stays sports
+    district = Story(id="d837", source="WFAA Sports", source_kind="rss",
+                     title="Dallas launches executive team to spearhead downtown sports district with Mavericks", summary="",
+                     url="https://www.wfaa.com/article/money/business/dallas-launches-executive-team-spearhead-downtown-sports-"
+                         "district-with-mavericks/287-04e9ed99-e6b6-4d6f-a1b5-771a0d64c67e", published=now,
+                     extra={"feed_title": "WFAA RSS Feed: sports", "feed_tags": ["business", "money", "local", "news",
+                                                                                 "mavericks", "sports", "nba", "home"]})
+    assert infer_category(district) == "sports"
+    # a sports word is a sports story, whatever the section
+    signing = Story(id="s837", source="KENS 5 San Antonio", source_kind="rss",
+                    title="Texas Rangers sign left-hander to $60 million deal", summary="",
+                    url="https://www.kens5.com/article/money/business/rangers-sign/287-1", published=now,
+                    extra={"feed_tags": ["business", "money"]})
+    assert infer_category(signing) == "sports"
+    # without the outlet's business section, the team's name still reads as sports
+    bare = Story(id="b837", source="KENS 5 San Antonio", source_kind="rss", title=story.title, summary=story.summary,
+                 url="https://www.kens5.com/article/news/local/blue-mint-thai/287-2", published=now, extra={})
+    assert infer_category(bare) == "sports"
