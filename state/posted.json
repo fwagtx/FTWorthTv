@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 8
+    "2026-12-13": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -268,7 +268,7 @@
     },
     "2026-12-13": {
       "crime": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "weather": 2
     }
@@ -402,7 +402,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -532,7 +532,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 4,
+      "local": 5,
       "texas": 2
     }
   },
@@ -654,7 +654,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T13:26:00-06:00",
+  "last_post_at": "2026-12-13T14:30:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4679,6 +4679,19 @@
       "title": "Dallas rapper among those arrested in federal initiative targeting drug, firearm offenses",
       "url": "https://www.fox4news.com/news/dallas-rapper-arrested-among-those-arrested-federal-initiative-targeting-drug-firearm-offenses"
     },
+    "c3fd871d6fe8464a": {
+      "at": "2026-12-13T14:30:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466674850",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5812538372791027790",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Tarrant County College trustees redo $30M contract vote to fix error",
+      "url": "https://fortworthreport.org/2026/12/13/tarrant-county-college-trustees-redo-30m-contract-vote-to-fix-error/"
+    },
     "c4880c60c03da0b2": {
       "at": "2026-12-04T20:27:00-06:00",
       "category": "politics",
@@ -8420,10 +8433,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 438,
+  "total_posts": 439,
   "tried": {
     "134baac012415441": {
-      "at": "2026-12-13T17:43:07.191897+00:00",
+      "at": "2026-12-13T20:26:25.287372+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
     },
