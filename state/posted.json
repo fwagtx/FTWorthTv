@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 14
+    "2026-12-12": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -262,7 +262,7 @@
       "crime": 3,
       "culture": 1,
       "other": 1,
-      "sports": 4,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -390,7 +390,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 1
     }
   },
@@ -516,6 +516,7 @@
     "2026-12-12": {
       "dfw": 3,
       "local": 7,
+      "national": 1,
       "texas": 4
     }
   },
@@ -559,11 +560,6 @@
       "at": "2026-12-12T03:46:56.234928+00:00",
       "reason": "daily cap for crime reached",
       "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
-    },
-    "392e69d638ec9068": {
-      "at": "2026-12-11T01:47:34.509061+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Fort Worth council approves incentives to land headquarters for growing energy firm"
     },
     "4ea81d89c5f9ad85": {
       "at": "2026-12-11T04:42:46.288832+00:00",
@@ -610,20 +606,15 @@
       "reason": "daily cap for crime reached",
       "title": "SWAT responds to Dallas apartments after assault suspect barricades himself, police say"
     },
-    "c37ac081b1fed2d1": {
-      "at": "2026-12-11T01:47:34.509081+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas rapper among those arrested in federal initiative targeting drug, firearm offenses"
-    },
-    "c3c2e3227b93df37": {
-      "at": "2026-12-11T01:47:34.509079+00:00",
-      "reason": "daily cap for community reached",
-      "title": "'No judgment, just help': Volunteer vets bring free care to pets of people experiencing homelessness in DFW"
-    },
     "ca7e869afb98bde0": {
       "at": "2026-12-12T18:43:39.640999+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigating after security guard shot Saturday morning"
+    },
+    "caa96982d3cd3629": {
+      "at": "2026-12-13T01:48:01.542499+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
     },
     "cd169bf8046eef20": {
       "at": "2026-12-11T23:54:45.264221+00:00",
@@ -677,7 +668,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T18:25:00-06:00",
+  "last_post_at": "2026-12-12T19:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4105,6 +4096,19 @@
       "source": "WFAA Sports",
       "title": "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities",
       "url": "https://www.wfaa.com/article/news/community/at-att-stadium-a-cowboys-game-day-job-can-open-doors-for-people-with-disabilities/287-575c6735-9bec-45f3-bf40-6d495db0469c"
+    },
+    "affde6ed3e580996": {
+      "at": "2026-12-12T19:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465796139",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8555383103831819921",
+      "publisher": "metricool-session",
+      "scope": "national",
+      "source": "CBS Sports",
+      "title": "Jeremiah Smith wins 2026 Heisman Trophy: Ohio State star claims award after historic season for Buckeyes",
+      "url": "https://www.cbssports.com/college-football/news/jeremiah-smith-heisman-trophy-2026-winner/"
     },
     "b09b669ce6385658": {
       "at": "2026-12-01T13:19:00-06:00",
@@ -8302,7 +8306,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 428,
+  "total_posts": 429,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8358,16 +8362,6 @@
       "at": "2026-12-12T12:46:24.186413+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "2027 FIFA Women's World Cup schedule: Dates, kickoff times for every match in Brazil"
-    },
-    "bbdfe9a1bcf0a0be": {
-      "at": "2026-12-12T01:18:42.071285+00:00",
-      "reason": "retry: the card used a library school bus at an Army post's school instead of the Report's own photo of the Arlington ISD boardroom sign (Ma",
-      "title": "Arlington ISD renewed a district of innovation plan. What does that mean for schools?"
-    },
-    "cc16f9616d041e08": {
-      "at": "2026-12-12T01:18:42.073289+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Taqueria and Mexican bar with top-notch ingredients opens in Arlington"
     },
     "cf207d23b8f0192a": {
       "at": "2026-12-12T17:46:33.789893+00:00",
