@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 6
+    "2026-12-13": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -270,7 +270,7 @@
       "crime": 2,
       "politics": 1,
       "sports": 2,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -402,7 +402,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -531,7 +531,7 @@
       "texas": 4
     },
     "2026-12-13": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 3,
       "texas": 2
     }
@@ -546,11 +546,6 @@
       "at": "2026-12-11T23:54:45.264235+00:00",
       "reason": "daily cap for culture reached",
       "title": "What's next for local immigration enforcement in Texas in 2027?"
-    },
-    "084e09f8ae76204d": {
-      "at": "2026-12-11T18:23:51.443797+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas top headlines: Police shooting in Fort Worth, weather, hemp"
     },
     "19b98eb2fd2c30d6": {
       "at": "2026-12-12T03:46:56.234940+00:00",
@@ -669,7 +664,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T09:56:00-06:00",
+  "last_post_at": "2026-12-13T12:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2157,6 +2152,19 @@
       "source": "WFAA",
       "title": "Waymo expands service area in Dallas",
       "url": "https://www.wfaa.com/article/news/community/transportation/waymo-dallas-texas-expanding/287-e58d677a-b61e-4543-b891-914155bb56b6"
+    },
+    "5308c7338823947b": {
+      "at": "2026-12-13T12:55:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466561978",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3506777382628932888",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas weather: Rain, thunderstorms Sunday ahead of freezing temperatures in North Texas",
+      "url": "https://www.fox4news.com/weather/dallas-weather-rain-thunderstorms-sunday-ahead-freezing-temperatures-north-texas"
     },
     "53f327809e6ab025": {
       "at": "2026-11-21T19:35:00-06:00",
@@ -8409,7 +8417,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 436,
+  "total_posts": 437,
   "tried": {
     "134baac012415441": {
       "at": "2026-12-13T17:43:07.191897+00:00",
@@ -8452,8 +8460,8 @@
       "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "892623c238483f94": {
-      "at": "2026-12-13T16:19:45.853532+00:00",
-      "reason": "retry: the photo was a Universal Store clothing shop in Perth, Australia (Commons, Bahnfrend), not the Universal film studio; studio names i",
+      "at": "2026-12-13T18:43:45.174720+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026"
     },
     "a68b6c36acc98638": {
@@ -8472,7 +8480,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "da40190632802df7": {
-      "at": "2026-12-13T16:19:45.855171+00:00",
+      "at": "2026-12-13T18:43:45.174704+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
     },
@@ -8493,7 +8501,6 @@
     }
   },
   "used_photos": [
-    "lib-downtown-fort-worth-night-jpg",
     "lib-texrail-dfw-airport-terminal-b-nov-2019-4-jpg",
     "lib-nrg-stadium-houston-texas-united-states-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
@@ -8572,7 +8579,8 @@
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "commons-192324066",
-    "lib-rain-on-a-blue-umbrella-jpg"
+    "lib-rain-on-a-blue-umbrella-jpg",
+    "lib-clear-umbrella-rain-liverpool-unsplash-jpg"
   ],
   "version": 1
 }
