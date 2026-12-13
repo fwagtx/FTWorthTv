@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 11
+    "2026-12-13": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -271,7 +271,7 @@
       "culture": 1,
       "food": 1,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "weather": 2
     }
   },
@@ -404,7 +404,8 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 10
+      "rss": 10,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -534,7 +535,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 7,
+      "local": 8,
       "texas": 2
     }
   },
@@ -594,6 +595,11 @@
       "reason": "daily cap for crime reached",
       "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
     },
+    "c28d9f9572be045c": {
+      "at": "2026-12-13T23:23:41.704299+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas police investigating fatal accident in Ellis County, authorities say"
+    },
     "ca7e869afb98bde0": {
       "at": "2026-12-12T18:43:39.640999+00:00",
       "reason": "daily cap for crime reached",
@@ -629,11 +635,6 @@
       "reason": "daily cap for crime reached",
       "title": "Police officer arrested again by Arlington Police Department"
     },
-    "dd359d2c1164039a": {
-      "at": "2026-12-11T23:19:47.248078+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Chisholm Trail High School student arrested, weapon found after initial search comes up empty, police say"
-    },
     "e2ea0c9fd267fad1": {
       "at": "2026-12-12T02:44:47.460900+00:00",
       "reason": "daily cap for crime reached",
@@ -656,7 +657,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T15:56:00-06:00",
+  "last_post_at": "2026-12-13T17:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -6123,6 +6124,19 @@
       "title": "McGuire touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'",
       "url": "https://www.espn.com/college-football/story/_/id/50690422/texas-tech-confident-top-8-cfp-seed-awaits-loss-utah"
     },
+    "ff315a2b2da45b59": {
+      "at": "2026-12-13T17:26:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "466844232",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=21637671248023061",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "A new era for TCU football: Jason Eck sits down with NBC 5",
+      "url": "https://www.youtube.com/watch?v=_6ssc3dV0ws"
+    },
     "ff58f9465c716a6a": {
       "at": "2026-11-24T13:21:00-06:00",
       "category": "sports",
@@ -8461,8 +8475,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 441,
+  "total_posts": 442,
   "tried": {
+    "05d6f167ead8bbc3": {
+      "at": "2026-12-13T23:23:41.703410+00:00",
+      "reason": "retry: a lawsuit over a restaurant chain's deal with the Texas Rangers, which the outlet filed under money and business, was read as sports ",
+      "title": "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI investigation"
+    },
     "134baac012415441": {
       "at": "2026-12-13T22:42:53.873062+00:00",
       "reason": "no summary to post: the feed gave only a headline",
