@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 4
+    "2026-12-13": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -269,7 +269,7 @@
     "2026-12-13": {
       "crime": 2,
       "politics": 1,
-      "sports": 1
+      "sports": 2
     }
   },
   "daily_by_kind": {
@@ -400,7 +400,7 @@
       "video": 1
     },
     "2026-12-13": {
-      "rss": 4
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -529,6 +529,7 @@
       "texas": 4
     },
     "2026-12-13": {
+      "dfw": 1,
       "local": 2,
       "texas": 2
     }
@@ -676,7 +677,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T08:35:00-06:00",
+  "last_post_at": "2026-12-13T09:00:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5219,6 +5220,19 @@
       "title": "No. 15 TCU Handles Mississippi State, Off to 10-0 Start",
       "url": "https://gofrogs.com/news/2026/11/28/womens-basketball-no-15-tcu-handles-mississippi-state-off-to-10-0-start"
     },
+    "da5c1b7fc6b258ac": {
+      "at": "2026-12-13T09:00:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466304320",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-217194963429340266",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Esa Lindell and Tyler Myers get 1st goals as Stars score season high in 8-4 win over Blues",
+      "url": "https://www.wfaa.com/article/syndication/associatedpress/esa-lindell-and-tyler-myers-get-1st-goals-as-stars-score-season-high-in-8-4-win-over-blues/616-8f19b9bd-ae94-4263-bec8-1acaf2ec7757"
+    },
     "daac81ea454fb0a3": {
       "at": "2026-12-02T07:59:00-06:00",
       "category": "community",
@@ -8390,7 +8404,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 434,
+  "total_posts": 435,
   "tried": {
     "18b81cfc760f13cc": {
       "at": "2026-12-12T21:26:28.679080+00:00",
@@ -8433,7 +8447,7 @@
       "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "a68b6c36acc98638": {
-      "at": "2026-12-13T12:35:05.059225+00:00",
+      "at": "2026-12-13T14:44:20.083271+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Federal government to decertify nonprofit facilitating organ transplants in Fort Worth"
     },
@@ -8443,7 +8457,7 @@
       "title": "North Texas Muslims call for unity after attacks on Muslim communities nationwide"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-13T12:35:05.059182+00:00",
+      "at": "2026-12-13T14:44:20.083261+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
