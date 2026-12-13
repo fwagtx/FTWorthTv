@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 5
+    "2026-12-13": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -269,7 +269,8 @@
     "2026-12-13": {
       "crime": 2,
       "politics": 1,
-      "sports": 2
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -400,6 +401,7 @@
       "video": 1
     },
     "2026-12-13": {
+      "nws_forecast": 1,
       "rss": 5
     }
   },
@@ -530,7 +532,7 @@
     },
     "2026-12-13": {
       "dfw": 1,
-      "local": 2,
+      "local": 3,
       "texas": 2
     }
   },
@@ -677,7 +679,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T09:00:00-06:00",
+  "last_post_at": "2026-12-13T09:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -6258,6 +6260,19 @@
       "title": "Fort Worth forecast for Saturday, December 12",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-13": {
+      "at": "2026-12-13T09:56:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "mode": "photo",
+      "post_id": "466365614",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8089573989029857885",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Sunday, December 13",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -8404,7 +8419,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 435,
+  "total_posts": 436,
   "tried": {
     "18b81cfc760f13cc": {
       "at": "2026-12-12T21:26:28.679080+00:00",
@@ -8420,11 +8435,6 @@
       "at": "2026-12-13T12:35:05.059221+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Republicans choose their speaker candidate for upcoming legislative session"
-    },
-    "45bd5e6fedc0a559": {
-      "at": "2026-12-12T15:43:22.250953+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "USWNT gets Women's World Cup 'Group of Destiny,' but it can't take it lightly"
     },
     "46bb587fd7beab56": {
       "at": "2026-12-13T04:45:16.034423+00:00",
@@ -8478,7 +8488,6 @@
     }
   },
   "used_photos": [
-    "lib-dallas-skyline-at-night-over-the-trinity-river-in-2015-png",
     "lib-downtown-fort-worth-night-jpg",
     "lib-texrail-dfw-airport-terminal-b-nov-2019-4-jpg",
     "lib-nrg-stadium-houston-texas-united-states-jpg",
@@ -8557,7 +8566,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-dell-city-isd-school-bus-jpg",
-    "commons-192324066"
+    "commons-192324066",
+    "lib-rain-on-a-blue-umbrella-jpg"
   ],
   "version": 1
 }
