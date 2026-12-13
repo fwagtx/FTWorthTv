@@ -24,7 +24,7 @@
     "2026-12-09": 20,
     "2026-12-10": 20,
     "2026-12-11": 20,
-    "2026-12-12": 15
+    "2026-12-12": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -262,7 +262,7 @@
       "crime": 3,
       "culture": 1,
       "other": 1,
-      "sports": 5,
+      "sports": 6,
       "weather": 2
     }
   },
@@ -390,7 +390,7 @@
     },
     "2026-12-12": {
       "nws_forecast": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 1
     }
   },
@@ -515,7 +515,7 @@
     },
     "2026-12-12": {
       "dfw": 3,
-      "local": 7,
+      "local": 8,
       "national": 1,
       "texas": 4
     }
@@ -596,6 +596,11 @@
       "reason": "daily cap for crime reached",
       "title": "Two people shot Friday in White Settlement, officials say"
     },
+    "93b3b8fc18e3fc1f": {
+      "at": "2026-12-13T02:13:40.895920+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man arrested for assault in connection to White Settlement double shooting"
+    },
     "a4fd2c3f16ab96f1": {
       "at": "2026-12-12T15:12:48.084633+00:00",
       "reason": "daily cap for crime reached",
@@ -668,7 +673,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-12T19:55:00-06:00",
+  "last_post_at": "2026-12-12T20:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -956,6 +961,19 @@
       "source": "CBS News Texas",
       "title": "Fort Worth ISD reports projected academic gains across grade levels amid state takeover",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-isd-academic-growth-12-9-2026/"
+    },
+    "13475aa9ff94fd3d": {
+      "at": "2026-12-12T20:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "465811626",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2819227493559090177",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "Big Second Half Leads to 69-53 Win over Tigers",
+      "url": "https://gofrogs.com/news/2026/12/12/mens-basketball-big-second-half-leads-to-69-53-win-over-tigers"
     },
     "14e2ea2675c0d62e": {
       "at": "2026-12-11T11:29:00-06:00",
@@ -8306,7 +8324,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 429,
+  "total_posts": 430,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8334,7 +8352,7 @@
       "title": "USWNT gets Women's World Cup 'Group of Destiny,' but it can't take it lightly"
     },
     "46bb587fd7beab56": {
-      "at": "2026-12-12T23:49:12.816617+00:00",
+      "at": "2026-12-13T02:13:40.896570+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mayor’s Committee on Persons with Disabilities receives update on homeless strategies"
     },
@@ -8374,7 +8392,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "e03c7b27d7d94ac6": {
-      "at": "2026-12-12T23:49:12.816624+00:00",
+      "at": "2026-12-13T02:13:40.896581+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
