@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 3
+    "2026-12-13": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -267,7 +267,7 @@
       "weather": 2
     },
     "2026-12-13": {
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
       "sports": 1
     }
@@ -400,7 +400,7 @@
       "video": 1
     },
     "2026-12-13": {
-      "rss": 3
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -529,7 +529,7 @@
       "texas": 4
     },
     "2026-12-13": {
-      "local": 1,
+      "local": 2,
       "texas": 2
     }
   },
@@ -676,7 +676,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T07:45:00-06:00",
+  "last_post_at": "2026-12-13T08:35:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3577,6 +3577,19 @@
       "source": "WFAA",
       "title": "One person life flighted after house fire in Crowley",
       "url": "https://www.youtube.com/watch?v=T25hPYrmuuQ"
+    },
+    "93b3b8fc18e3fc1f": {
+      "at": "2026-12-13T08:35:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466194342",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7837220961056935820",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Man arrested for assault in connection to White Settlement double shooting",
+      "url": "https://www.nbcdfw.com/news/local/man-arrested-assault-white-settlement-double-shooting/4117953/"
     },
     "93d8d4bdeacc6197": {
       "at": "2026-12-07T20:55:00-06:00",
@@ -6491,6 +6504,11 @@
       "reason": "a consultant's first-person advice column for a funeral pre-arrangement business (reads like an ad, not news); the photo was a downtown skyl",
       "title": "Preneed Plan or Body Donation? A Consultant’s Guide to Planning with Certainty"
     },
+    "202821ee8e3da3f5": {
+      "at": "2026-12-13T12:45:54.342207+00:00",
+      "reason": "an Allen mosque's interfaith gathering after the Milwaukee mosque shooting: another city's community event with no tie to our side (as rende",
+      "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
+    },
     "202bbe7a51bc9bfc": {
       "at": "2026-11-23T15:47:12.031275+00:00",
       "reason": "Billboard's list of CMA new artist winners over 30: a list, not a moment, and 'CMA' found a Volvo XC40 (Volvo's CMA platform); rules added"
@@ -8372,7 +8390,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 433,
+  "total_posts": 434,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8415,7 +8433,7 @@
       "title": "Interlochen Holiday Lights return to Arlington for 2026 holiday season"
     },
     "51548cf1d4f2c5fd": {
-      "at": "2026-12-13T00:42:47.820505+00:00",
+      "at": "2026-12-13T12:45:54.344012+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Karmelo Anthony case: Petition asking Texas Gov.-elect Hinojosa for pardon nears 10,000 signatures"
     },
