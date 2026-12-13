@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 10
+    "2026-12-13": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -269,6 +269,7 @@
     "2026-12-13": {
       "crime": 2,
       "culture": 1,
+      "food": 1,
       "politics": 2,
       "sports": 3,
       "weather": 2
@@ -403,7 +404,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 9
+      "rss": 10
     }
   },
   "daily_by_scope": {
@@ -533,7 +534,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 6,
+      "local": 7,
       "texas": 2
     }
   },
@@ -655,7 +656,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T15:26:00-06:00",
+  "last_post_at": "2026-12-13T15:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -930,6 +931,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "AFFIDAVIT: Fort Worth narcotics officer charged with fentanyl possession after overdose",
       "url": "https://www.fox4news.com/news/affidavit-fort-worth-narcotics-officer-charged-fentanyl-possession-after-apparent-overdose"
+    },
+    "115a90ad0de69620": {
+      "at": "2026-12-13T15:56:00-06:00",
+      "category": "food",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466760974",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-607811577977485961",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "West siders anticipate restaurant’s opening",
+      "url": "https://fortworthreport.org/2026/12/13/west-siders-anticipate-restaurants-opening/"
     },
     "11fe08ed9fb16d47": {
       "at": "2026-12-07T08:32:00-06:00",
@@ -8447,17 +8461,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 440,
+  "total_posts": 441,
   "tried": {
     "134baac012415441": {
       "at": "2026-12-13T20:26:25.287372+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
-    },
-    "18b81cfc760f13cc": {
-      "at": "2026-12-12T21:26:28.679080+00:00",
-      "reason": "retry: the photo is a Catholic church in Pilot Point, not the missing teen; a missing person's alert takes the police photo or a text card (",
-      "title": "Amber Alert issued for missing teen from Pilot Point"
     },
     "289b040469aaa796": {
       "at": "2026-12-12T23:49:12.816628+00:00",
@@ -8525,7 +8534,7 @@
       "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fdce7319e23b1d22": {
-      "at": "2026-12-13T19:20:05.921172+00:00",
+      "at": "2026-12-13T21:49:01.068518+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     },
