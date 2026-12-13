@@ -39,7 +39,13 @@ _CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)\b[^>]*class=\"[^\"]*(?:caption|cr
 _BYLINE_TAIL_RE = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")   # "Michael Cavazos for The Texas Tribune", "(Cristian ArguetaSoto | Fort Worth Report)"
 _BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")
 # a byline in parentheses is the whole name: "(Mary Abby Goss | Fort Worth Report)" lost "Mary" to the two-word rule (Nov 23)
-_BYLINE_PAREN_RE = re.compile(r"\(\s*[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3} (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,40}?\s*\)\s*\.?$")
+# Dec 13, render 838: the Report's "'We gotta come take care of Momma': Fort Worth Catholics honor Our Lady of Guadalupe" led
+# with a clip credited "(Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report)"; the parenthesis rule took one name
+# only, the two-word rule then took the last name alone, and the post credited "Marissa Greene" only. Every name in a
+# parenthesized credit list is the credit ("A, B | Outlet", "A and B for Outlet", "A & B / Outlet").
+_BYLINE_NAME = r"[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}"
+_BYLINE_PAREN_RE = re.compile(r"\(\s*" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and| &) " + _BYLINE_NAME + r")*"
+                              r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,40}?\s*\)\s*\.?$")
 _CREDIT_RE = re.compile(r"(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|courtesy(?: of)?|credit:)\s*([^()|<\n/]{3,60})", re.I)
 
 

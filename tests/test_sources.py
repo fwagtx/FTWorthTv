@@ -219,6 +219,33 @@ def test_a_photographer_named_twice_by_the_page_is_credited_once():
     assert photo_credit('<figcaption>Photo by Jane Doe / Fort Worth Report</figcaption>', {}) == "Jane Doe"
 
 
+def test_render_838_every_name_in_a_parenthesized_credit_list_is_the_credit():
+    """Dec 13, render 838: the Report's "'We gotta come take care of Momma': Fort Worth Catholics honor Our Lady of Guadalupe"
+    led with a clip credited "(Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report)"; the post credited Marissa Greene
+    alone. Every name in a parenthesized credit list is the credit."""
+    from ftworthtv.sources.article import parse_article, photo_credit
+    cap = ("Holy Name of Jesus Catholic Church during the Feast of Our Lady of Guadalupe on Dec. 11, 2026, in Fort Worth. "
+           "(Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report)")
+    html = (f'<html><head><meta property="og:image" content="https://fortworthreport.org/wp-content/uploads/2026/12/clip.gif"></head>'
+            f'<body><article><figure><img src="/wp-content/uploads/2026/12/clip.gif"><figcaption>{cap}</figcaption></figure>'
+            f'<p>Hundreds of Fort Worth Catholics filled Holy Name of Jesus on Friday for the Feast of Our Lady of Guadalupe.</p>'
+            f'</article></body></html>')
+    info = parse_article(html, "https://fortworthreport.org/2026/12/13/we-gotta-come-take-care-of-momma/")
+    assert info["credit"] == "Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report"
+
+    def credit(text):
+        return photo_credit(f"<figure><figcaption>{text}</figcaption></figure>", {})
+    assert credit("A crowd gathers. (Jane Doe and John Smith for The Texas Tribune)") == "Jane Doe and John Smith for The Texas Tribune"
+    assert credit("A crowd gathers. (Jane Doe, John Smith, and Ann Lee | Fort Worth Report)") == "Jane Doe, John Smith, and Ann Lee | Fort Worth Report"
+    assert credit("A crowd gathers. (Jane Doe & John Smith / KERA News)") == "Jane Doe & John Smith / KERA News"
+    # one photographer keeps the whole name, and a byline outside parentheses keeps the two-word rule
+    assert credit("A crowd gathers. (Mary Abby Goss | Fort Worth Report)") == "Mary Abby Goss | Fort Worth Report"
+    assert credit("A crowd gathers. (Cristian ArguetaSoto | Fort Worth Report)") == "Cristian ArguetaSoto | Fort Worth Report"
+    assert credit("Students walk in Lago Vista Sergio Flores for The Texas Tribune") == "Sergio Flores for The Texas Tribune"
+    assert credit("Gov. Greg Abbott speaks in Austin. Michael Cavazos for The Texas Tribune") == "Michael Cavazos for The Texas Tribune"
+    assert credit("Fans cheer. (Courtesy of Northwest ISD)") == "Northwest ISD"
+
+
 def test_a_bot_challenge_or_an_empty_body_is_a_failure_not_a_quiet_feed():
     from ftworthtv.sources.rss import feed_problem
     waf = b'<!DOCTYPE html><html><head><script>window.awsWafCookieDomainList = [];</script></head></html>'

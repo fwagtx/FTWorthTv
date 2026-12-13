@@ -112,6 +112,22 @@ def test_session_record_counts_the_category_the_post_is(settings, now):
     assert state.posts_on_by_category(day, rendered) == 0
 
 
+def test_session_record_keeps_the_credit_that_went_out(settings, now):
+    """Dec 13, render 838: the session posted the Report's Our Lady of Guadalupe clip credited to both its photographers;
+    the review log keeps the credit that went out, not the one rendered."""
+    import json as _json
+    from ftworthtv.session import build_manifest, record_posted
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=example_stories(settings, now), publisher_name="dryrun")
+    live = [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo", start=now) if not r.get("skip")]
+    sid = live[0]["story_id"]
+    sent = "Photo: Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report (CC BY-ND)"
+    assert record_posted(report.run_dir, settings, {sid: {"post_id": "9", "at": now.isoformat(), "credit": sent}}) == 1
+    day = now.astimezone(settings.tz).date().isoformat()
+    rows = [_json.loads(x) for x in (settings.state_path.parent / "review" / f"{day}.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert rows[-1]["image"]["credit"] == sent and rows[-1]["credit"] == sent
+
+
 def test_session_manifest_uses_the_brand_networks(settings, now):
     from ftworthtv.session import build_manifest
     settings.brand.setdefault("posting", {})["networks"] = ["facebook", "instagram"]

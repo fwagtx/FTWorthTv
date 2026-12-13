@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -315,12 +316,16 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
             # Dec 7, render 621: the City of Arlington's Colonial Estates street project was rendered as sports (the golf
             # tournament's "Colonial"); the day's category counts keep what the post is, so the sports cap is not spent on it
             draft.copy = draft.copy.model_copy(update={"category": str(info["category"])})
+        if info.get("credit") and draft.image:
+            # Dec 13, render 838: the Report's Our Lady of Guadalupe clip was credited to both its photographers; the session
+            # posted the first comment with both names, and the review log keeps the credit that went out
+            draft.image = replace(draft.image, credit=str(info["credit"]))
         when =datetime.fromisoformat(info["at"]) if info.get("at") else datetime.now(timezone.utc)
         result = PublishResult(ok=True, publisher="metricool-session", post_id=str(info.get("post_id") or ""),
                                url=info.get("url"), detail=f"scheduled from a session; story {info.get('story_post_id', '')}")
         day = when.astimezone(settings.tz).date().isoformat()
         state.record(draft, result, when, day)
-        review_log(settings, draft, result, when, extra={k: info[k] for k in ("image_url", "networks", "caption") if info.get(k)})
+        review_log(settings, draft, result, when, extra={k: info[k] for k in ("image_url", "networks", "caption", "credit") if info.get(k)})
         n += 1
     state.prune(datetime.now(timezone.utc))
     state.save()
