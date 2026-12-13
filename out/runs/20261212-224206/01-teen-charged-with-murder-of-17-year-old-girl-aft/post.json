@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-224206/01-teen-charged-with-murder-of-17-year-old-girl-aft/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261212-224206/01-teen-charged-with-murder-of-17-year-old-girl-aft/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say",
+    "caption": "A teen has been arrested in connection with an early-morning shooting in Fort Worth that police said left a 17-year-old girl dead and another teen hospitalized with a facial gunshot wound.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/teen-charged-murder-17-year-old-girl-after-opening-fire-vehicle-fort-worth-police-say\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "caa96982d3cd3629",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say",
+    "summary": "A teen has been arrested in connection with an early-morning shooting in Fort Worth that police said left a 17-year-old girl dead and another teen hospitalized with a facial gunshot wound.",
+    "url": "https://www.fox4news.com/news/teen-charged-murder-17-year-old-girl-after-opening-fire-vehicle-fort-worth-police-say",
+    "published": "2026-12-13T01:08:06+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/06/v-carter-park-homicide-4a_00.00.00.42.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7616
+  }
+}
