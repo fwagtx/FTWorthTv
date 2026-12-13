@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-174406/01-we-gotta-come-take-care-of-momma-fort-worth-cath/post.jpg",
+    "credit": "Photo: Marissa Greene | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/13/we-gotta-come-take-care-of-momma-fort-worth-catholics-honor-our-lady-of-guadalupe/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-174406/01-we-gotta-come-take-care-of-momma-fort-worth-cath/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "‘We gotta come take care of Momma’: Fort Worth Catholics honor Our Lady of Guadalupe",
+    "caption": "The mother of Jesus and patron saint of Mexico is celebrated by Catholics worldwide with a Dec. 12 feast day. Andrea Helguera remembers attentively watching her sisters perform the traditional Indigenous matachín religious dance at Holy Name of Jesus Catholic Church in East Fort Worth.\n\nHer mother was hesitant to have her join her siblings just yet, she said. But at 10 years old, Helguera already knew all the steps.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/13/we-gotta-come-take-care-of-momma-fort-worth-catholics-honor-our-lady-of-guadalupe/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "378ffbc9c4982a6a",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "‘We gotta come take care of Momma’: Fort Worth Catholics honor Our Lady of Guadalupe",
+    "summary": "The mother of Jesus and patron saint of Mexico is celebrated by Catholics worldwide with a Dec. 12 feast day. Andrea Helguera remembers attentively watching her sisters perform the traditional Indigenous matachín religious dance at Holy Name of Jesus Catholic Church in East Fort Worth. Her mother was hesitant to have her join her siblings just yet, she said. But at 10 years old, Helguera already knew all the steps. While watching one of the practices one day, the leader of the dance group turned to Helguera and asked her to join in. Helguera looked to her mother, who granted her permission. Now 40, Helguera has danced with the matachines at Holy Name of Jesus for three decades. From Friday night into the early hours of Saturday morning, her dance group joined Catholics across the county in observance of the Feast of Our Lady of Guadalupe honoring Mexico’s patron saint. Dec. 12 marks a…",
+    "url": "https://fortworthreport.org/2026/12/13/we-gotta-come-take-care-of-momma-fort-worth-catholics-honor-our-lady-of-guadalupe/",
+    "published": "2026-12-13T23:25:33+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/ezgif.com-video-to-gif-converter-300x189.gif",
+    "image_credit": "Photo: Marissa Greene | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Religion"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Holy Name of Jesus Catholic Church during the Feast of Our Lady of Guadalupe on Dec. 11, 2026, in Fort Worth. (Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report)",
+      "page_credit": "Marissa Greene | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 1.1723
+  }
+}
