@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 9
+    "2026-12-13": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -268,6 +268,7 @@
     },
     "2026-12-13": {
       "crime": 2,
+      "culture": 1,
       "politics": 2,
       "sports": 3,
       "weather": 2
@@ -402,7 +403,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 8
+      "rss": 9
     }
   },
   "daily_by_scope": {
@@ -532,7 +533,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 5,
+      "local": 6,
       "texas": 2
     }
   },
@@ -654,7 +655,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T14:30:00-06:00",
+  "last_post_at": "2026-12-13T15:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4939,6 +4940,19 @@
       "title": "JPS opens Health Center for Women, the latest master facility plan completion",
       "url": "https://fortworthreport.org/2026/12/08/jps-opens-health-center-for-women-the-latest-master-facility-plan-completion/"
     },
+    "cb30e536f9b44cf1": {
+      "at": "2026-12-13T15:26:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466726791",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5679897337183094333",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Made in Tarrant: Melanie Summers uses tie-dye and ice-dye to make wearable art with “love and profanity”",
+      "url": "https://fortworthreport.org/2026/12/13/made-in-tarrant-melanie-summers-uses-tie-dye-and-ice-dye-to-make-wearable-art-with-love-and-profanity/"
+    },
     "cc542b057bf9298e": {
       "at": "2026-12-02T10:54:00-06:00",
       "category": "sports",
@@ -8433,7 +8447,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 439,
+  "total_posts": 440,
   "tried": {
     "134baac012415441": {
       "at": "2026-12-13T20:26:25.287372+00:00",
@@ -8476,7 +8490,7 @@
       "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "892623c238483f94": {
-      "at": "2026-12-13T18:43:45.174720+00:00",
+      "at": "2026-12-13T21:15:09.707359+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026"
     },
@@ -8501,7 +8515,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "da40190632802df7": {
-      "at": "2026-12-13T18:43:45.174704+00:00",
+      "at": "2026-12-13T21:15:09.707349+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
     },
