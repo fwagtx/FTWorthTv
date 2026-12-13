@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 12
+    "2026-12-13": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -267,6 +267,7 @@
       "weather": 2
     },
     "2026-12-13": {
+      "community": 1,
       "crime": 2,
       "culture": 1,
       "food": 1,
@@ -404,7 +405,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 1
     }
   },
@@ -535,7 +536,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 8,
+      "local": 9,
       "texas": 2
     }
   },
@@ -657,7 +658,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T17:26:00-06:00",
+  "last_post_at": "2026-12-13T17:57:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1696,6 +1697,19 @@
       "source": "CBS News Texas",
       "title": "Heavy, disruptive rain possible across North Texas as threat of severe storms returns this weekend",
       "url": "https://www.cbsnews.com/texas/news/rain-dallas-texas-weather-fort-worth-forecast-dec-3/"
+    },
+    "378ffbc9c4982a6a": {
+      "at": "2026-12-13T17:57:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466869703",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9034147901640323240",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "‘We gotta come take care of Momma’: Fort Worth Catholics honor Our Lady of Guadalupe",
+      "url": "https://fortworthreport.org/2026/12/13/we-gotta-come-take-care-of-momma-fort-worth-catholics-honor-our-lady-of-guadalupe/"
     },
     "3844f02bf391d604": {
       "at": "2026-11-23T07:37:00-06:00",
@@ -8475,7 +8489,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 442,
+  "total_posts": 443,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-13T23:23:41.703410+00:00",
@@ -8491,11 +8505,6 @@
       "at": "2026-12-13T22:13:31.465074+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth among top 5 most overworked major metros in U.S., survey shows"
-    },
-    "289b040469aaa796": {
-      "at": "2026-12-12T23:49:12.816628+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Need holiday date night plans? Arts groups have you covered"
     },
     "43e39d7d336e2bdb": {
       "at": "2026-12-13T12:35:05.059221+00:00",
@@ -8548,7 +8557,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "da40190632802df7": {
-      "at": "2026-12-13T21:15:09.707349+00:00",
+      "at": "2026-12-13T23:52:08.573582+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
     },
