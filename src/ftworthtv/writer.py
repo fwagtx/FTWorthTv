@@ -1244,6 +1244,61 @@ def _names_more_of_headline(out: list[str], part: str, title: str, raw_first: st
     return bool(dek) and dek < lede
 
 
+# Dec 13, render 831: the Fort Worth Report's dek "The college revisited a software contract after a legal review found the
+# November tally fell short of the required votes." opened the caption of "Tarrant County College trustees redo $30M contract
+# vote to fix error", and the sentence that says what the trustees did, "Trustees took a new vote and approved the contract 6-0
+# on Dec. 10, ... after a legal review found the Nov. 19 tally did not meet approval requirements.", came fifth, the spare a
+# caption of four lets go: the post ended "But they were one vote short." and never said the contract passed. A later sentence
+# that says seven of the dek's own words in a row again ("the Nov. 19 tally" is "the November tally"; a run of names such as
+# "Communities In Schools of Greater Tarrant County" is not the dek's words), gives every name the dek gives and the day,
+# which the dek does not, and can open a caption is the dek in fuller words, wherever it comes: it takes the dek's place.
+# "Tuesday marked the last commissioners court meeting under a Republican majority ..." is not "Alisa Simmons and Roderick
+# Miles Jr. exited the dais before the vote at the last commissioners court meeting under a Republican majority.", and "She
+# was part of about 100 volunteers packing food bags Wednesday at ..." cannot open
+_MONTH_DAY_RE = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
+                           r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\b\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?\b)?")
+_MONTH_NAMES = {m[:3].lower(): m.lower() for m in ("January", "February", "March", "April", "May", "June", "July", "August",
+                                                   "September", "October", "November", "December")}
+
+
+def _month_words(s: str) -> str:
+    """"the Nov. 19 tally" reads "the November tally": a date is its month when two sentences are compared word for word."""
+    return _MONTH_DAY_RE.sub(lambda m: _MONTH_NAMES[m.group(1)[:3].lower()], s or "")
+
+
+def _plain_words(s: str) -> str:
+    """A sentence's own words, lowercased: its names left out ("Veronica Chavez Law"), a date read as its month."""
+    words = re.findall(r"[A-Za-z0-9’'-]+", _month_words(s))
+    return " ".join(w.lower() for i, w in enumerate(words) if not i or not w[:1].isupper())
+
+
+def _word_set(s: str, names_only: bool = False) -> set[str]:
+    """A sentence's words, lowercased and without a possessive's "'s" ("O'Hare's" is "o'hare"); with `names_only`, only
+    its capitalized words past the first, a month not among them."""
+    words = re.findall(r"[A-Za-z0-9’'-]+", _month_words(s))
+    return {re.sub(r"[’']s$", "", w.lower()) for i, w in enumerate(words) if not names_only or (i and w[:1].isupper())}
+
+
+def _dek_with_its_day(out: list[str], part: str, raw_first: str) -> bool:
+    """`part` says seven of the caption's dek's own words in a row again (names left out, a date read as its month), names
+    the day the dek does not and every name it gives, can open a caption, and repeats none of the other sentences kept."""
+    if not out or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first or "…" in part or "..." in part:
+        return False
+    if not _DAY_NAMED_RE.search(part) or _DAY_NAMED_RE.search(out[0]) or not shared_run(_plain_words(out[0]), _plain_words(part)):
+        return False
+    if not _word_set(out[0], names_only=True) <= _word_set(part):
+        return False                     # "Tuesday marked the last commissioners court meeting ..." drops Simmons and Miles
+    if (_LEANING_OPENER_RE.match(part) or _PRONOUN_OPENER_RE.match(part) or _DEFINITE_OPENER_RE.match(part)
+            or _BACKREF_OPENER_RE.match(part) or _ITEMS_OPENER_RE.match(part) or _ADDITIVE_OPENER_RE.match(part)
+            or _DANGLING_RE.search(part)):
+        return False                     # it opens the caption: "She was part of about 100 volunteers ..." cannot
+    money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
+    terms = sentence_terms(part)
+    return not any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev)
+                   or money & {m.lower().replace(" ", "") for m in _MONEY_RE.findall(prev)} or terms & sentence_terms(prev)
+                   for prev in out[1:])
+
+
 # Dec 13, render 815: CBS News Texas's dek "Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in
 # on August 1. He lost to Sarah Eckhardt during the November election." opened the caption of "Eckhardt, Huffines butt heads
 # over rule changes that save Texans money, but cost billions in state revenues", ahead of the lede that says what the headline
@@ -1463,6 +1518,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             # an ad's voice; the news after it (what, when, where) goes first
             continue
         part = re.sub(r"(?<=\w)\s+([,;])", r"\1", part)        # "World Tour 2027 , which": the feed's stray space
+        part = re.sub(r"(?<=\w)\s+(?=[.!?]$)", "", part)       # "... did not meet approval requirements ." (render 831)
         cap = limit
         if len(part) > limit:
             trimmed = trim_trailing_phrase(part, limit)
@@ -1489,7 +1545,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         terms = sentence_terms(part)
-        if (any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out)   # og:description often repeats the first paragraph
+        day_dek = _dek_with_its_day(out, part, raw_first)       # the dek again, with its day: it takes the dek's place (render 831)
+        if not day_dek and (any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out)   # og:description often repeats the first paragraph
                 or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)
                 or terms and any(terms & sentence_terms(prev) for prev in out)):    # "seven years of probation" again (render 708)
             # ("$7 million" a second time is the nut graf repeating itself) ... unless what repeats is a dek that never names
@@ -1500,15 +1557,30 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             if not (_fuller_than_dek(out, part, title, raw_first) or _says_dek_fuller(out, part, raw_first)
                     or _names_more_of_headline(out, part, title, raw_first)):
                 continue
-            out.pop(0)
+            swap = True
+        else:
+            swap = False
+        # the dek goes once the sentence that takes its place is kept, never before: Dec 13, render 831, the Fort Worth
+        # Report's "That was the message city and business leaders emphasized during the Fort Worth Hispanic Chamber of
+        # Commerce’s 2026 year-end luncheon at Cullen Yards on Dec. 2." took the dek's place and then went as a "that" with
+        # nothing before it, and the caption opened "That collaborative business environment led to ..." with no dek at all
+        kept = out[1:] if swap or day_dek else out
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
-        if k and last_kept != k - 1 and _points_into_dropped(part, out, title):
+        if k and last_kept != k - 1 and _points_into_dropped(part, kept, title):
             continue                                          # "That item, and another ...": the item went with its sentence (render 778)
-        if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], out, title):
+        if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], kept, title):
             continue                                          # "The request comes after ...": the request went with its sentence
-        if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], out):
+        if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], kept):
             continue                                          # "He is not yet in custody." with the suspect's sentence gone (render 609)
+        if swap:
+            out.pop(0)
+        if day_dek:
+            out[0] = part                                     # "Trustees took a new vote and approved the contract 6-0 on Dec. 10, ..."
+            origin[part] = k
+            if len(out) == 1:
+                last_kept = k
+            continue
         if _QUESTION_REF_RE.search(part):
             if not prev_q or len(out) + 2 > max_n:
                 continue                                      # "that question" with no question before it reads as a cut

@@ -9569,3 +9569,75 @@ def test_render_829_a_pages_menu_split_by_pipes_is_never_a_caption_sentence(sett
     for keep in ("North Crowley beat Duncanville 35-28 to reach the Class 6A Division II state championship game.",
                  "Students painted the mural over the summer (Cristian ArguetaSoto | Fort Worth Report)."):
         assert not is_boilerplate(keep), keep
+
+
+def test_render_831_the_dek_said_again_with_its_day_takes_the_deks_place(settings):
+    """Dec 13, render 831: the Fort Worth Report's dek "The college revisited a software contract after a legal review found
+    the November tally fell short of the required votes." opened the caption of "Tarrant County College trustees redo $30M
+    contract vote to fix error", and the sentence that says what the trustees did ("Trustees took a new vote and approved the
+    contract 6-0 on Dec. 10, ...") came fifth, the spare a caption of four lets go: the post ended "But they were one vote
+    short." and never said the contract passed. A later sentence that says seven of the dek's own words in a row again ("the
+    Nov. 19 tally" is "the November tally"), gives every name the dek gives and the day, and can open takes the dek's place.
+    A run of names is not the dek's words, a sentence that drops the dek's people is not the dek, "She ..." cannot open, and
+    the dek goes only once the sentence that takes its place is kept."""
+    from ftworthtv.writer import write_copy
+
+    def caption(id_: str, title: str, summary: str, published: datetime, category: str) -> str:
+        st = Story(id=id_, source="Fort Worth Report", source_kind="rss", url=f"https://fortworthreport.org/{id_}/",
+                   published=published, title=title, summary=summary,
+                   extra={"feed_title": "Fort Worth Report", "national": False, "scope": "local"})
+        st.category = category
+        return write_copy(st, settings, published + timedelta(minutes=13), force_template=True)[0].caption
+
+    tcc = caption(
+        "c3fd871d6fe8464a", "Tarrant County College trustees redo $30M contract vote to fix error",
+        "The college revisited a software contract after a legal review found the November tally fell short of the required "
+        "votes. Last month, Tarrant County College trustees spent more than an hour debating a $30 million software contract "
+        "and then took a vote. Three voted yes. One voted no. Two abstained. Trustee Teresa Ayala was absent. Board members "
+        "thought they’d approved it. But they were one vote short. Trustees took a new vote and approved the contract 6-0 on "
+        "Dec. 10, with trustee Veronica Chavez Law abstaining, after a legal review found the Nov. 19 tally did not meet "
+        "approval requirements . The agreement with software company Ellucian would give TCC a new online system, Banner, at "
+        "the center of its technology overhaul. The system would help the college register students, process financial aid, "
+        "pay employees and buy supplies. Texas law and board policy ordinarily requires four yes votes…",
+        datetime(2026, 12, 13, 20, 0, tzinfo=timezone.utc), "politics")
+    assert tcc == (
+        "Trustees took a new vote and approved the contract 6-0 on Dec. 10, with trustee Veronica Chavez Law abstaining, after "
+        "a legal review found the Nov. 19 tally did not meet approval requirements. Last month, Tarrant County College "
+        "trustees spent more than an hour debating a $30 million software contract and then took a vote.\n\nBoard members "
+        "thought they’d approved it. But they were one vote short."), tcc
+    # "Tuesday marked the last commissioners court meeting under a Republican majority ..." drops the two commissioners
+    court = caption(
+        "1c6eb9ae5d070b77", "Tarrant Democratic commissioners break quorum amid vote to honor outgoing Republican leaders",
+        "Alisa Simmons and Roderick Miles Jr. exited the dais before the vote at the last commissioners court meeting under a "
+        "Republican majority. Tarrant County won’t honor the exiting Republican county leaders after the two Democrats on the "
+        "commissioners court broke quorum during Tuesday’s meeting. Tuesday marked the last commissioners court meeting under "
+        "a Republican majority and under County Judge Tim O’Hare’s leadership. Commissioner Matt Krause, the sole Republican "
+        "left on the five-member court after the midterm election, proposed resolutions to honor the Republicans who lost "
+        "their bids in November. That included O’Hare, Commissioner Manny Ramirez, County Clerk Mary Louise Nicholson, District A…",
+        datetime(2026, 12, 8, 22, 8, 34, tzinfo=timezone.utc), "politics")
+    assert court.startswith("Alisa Simmons and Roderick Miles Jr. exited the dais before the vote"), court
+    # "She was part of about 100 volunteers packing food bags Wednesday at ..." shares only a name with the dek, and cannot open
+    meals = caption(
+        "b59c6c4910f6cbe7", "‘It just thrills my heart’: Fort Worth volunteers pack winter break meals for 600 kids",
+        "Communities In Schools of Greater Tarrant County will distribute the food bags to 12 area school districts. Fort Worth "
+        "resident Bessie Reece helped make sure 600 kids won’t go hungry over their upcoming winter break. She was part of "
+        "about 100 volunteers packing food bags Wednesday at Communities In Schools of Greater Tarrant County. The nonprofit "
+        "donates the bags to 12 area school districts for students who rely on free and reduced breakfast and lunch. Reece was "
+        "stationed at a table where volunteers picked up two bags of spaghetti and a can of tuna. “It just thrills my heart to "
+        "know that these children and their families are going to have food,” Reece said as she grabbed two bags of pasta. A…",
+        datetime(2026, 12, 10, 21, 11, 18, tzinfo=timezone.utc), "community")
+    assert not meals.startswith("She "), meals
+    # "That was the message ... on Dec. 2." would take the dek's place but goes as a "that" with nothing before it: the dek stays
+    chamber = caption(
+        "c1388db7d6fa5239", "Collaborative business environment fueled Hispanic chamber’s growth",
+        "The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million in contracts in 2026. The theme "
+        "for the day was clear: “You will never build alone.” That was the message city and business leaders emphasized during "
+        "the Fort Worth Hispanic Chamber of Commerce’s 2026 year-end luncheon at Cullen Yards on Dec. 2. That collaborative "
+        "business environment led to chamber members receiving $7.2 million in small business contracts in 2026 — up from $1.9 "
+        "million last year. In addition, about $70,000 grants were awarded to small businesses to aid in their growth. “Nothing "
+        "in Fort Worth occurs in a silo,” Fort Worth Mayor Pro Tem Carlos Flores said. “We are a collaborative city. That’s how "
+        "we roll. And that’s how we should (be) in business and relationships. It only makes us stronger when we do so.” The "
+        "Hispanic chamber had robust growth in 2026 with its 865 active members and…",
+        datetime(2026, 12, 7, 23, 21, 21, tzinfo=timezone.utc), "politics")
+    assert chamber.startswith("The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million"), chamber
+    assert "That collaborative" not in chamber, chamber
