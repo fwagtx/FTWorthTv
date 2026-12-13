@@ -9468,3 +9468,66 @@ def test_render_808_a_quote_mark_left_alone_between_sentences_goes(settings):
     for same in ("He said, “We won.” The team left.", "The ’90s were good. 'Tis the season.", "Rock ’n’ roll. The end.",
                  "He is 6′2″ tall. The team left.", "Texas’ best. ‘Top 5’ list."):
         assert stray_quotes(same) == same, same
+
+
+def test_render_815_background_ahead_of_the_news_goes_after_it(settings):
+    """Dec 13, render 815: CBS News Texas's dek ("Don Huffines was appointed by Governor Greg Abbott over the summer and was
+    sworn in on August 1. He lost to Sarah Eckhardt during the November election.") opened the caption of "Eckhardt, Huffines
+    butt heads over rule changes ...", ahead of the lede that says what the headline says: the post opened on months-old
+    background. Background that shares only the headline's names goes after the news; a dek that says part of the headline,
+    and a quote told over two sentences, keep their places."""
+    from ftworthtv.writer import write_copy
+    now = datetime(2026, 12, 13, 12, 14, 27, tzinfo=timezone.utc)
+    summary = ("Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in on August 1. He lost to Sarah "
+               "Eckhardt during the November election. Comptroller-elect Sarah Eckhardt , D-Texas, has criticized the outgoing "
+               "Comptroller, Don Huffines , R-Texas, for adopting new rules that revenue estimates show will cost the state billions "
+               "of dollars in general revenues. In an interview with CBS News Texas , Eckhardt said, \"It is unprecedented for an "
+               "appointed and now lame duck Comptroller to issue rule changes with an impact on the state budget in excess of $7 "
+               "billion.\" \"That's seven with a 'B, ' y'all. If a Comptroller can reinterpret rules to reduce tax liability by more "
+               "than $7 billion, that also means that a Comptroller can issue rules at the 11th hour to increase tax liability by $7 "
+               "billion. I don't think that's what the Texas Constitution ever envisioned for a Texas…")
+    st = Story(id="400f3cd639599cbd", source="CBS News Texas", source_kind="rss",
+               url=("https://www.cbsnews.com/texas/news/eckhardt-huffines-butt-heads-rule-changes-save-texans-money-cost-billions-"
+                    "state-revenues/"),
+               published=datetime(2026, 12, 13, 12, 0, 10, tzinfo=timezone.utc),
+               title="Eckhardt, Huffines butt heads over rule changes that save Texans money, but cost billions in state revenues",
+               summary=summary, extra={"feed_title": "Home - CBS Texas", "national": False, "scope": "texas",
+                                       "feed_tags": ["Local", "Eye on Politics", "Politics", "Local News"]})
+    st.category = "politics"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == (
+        "Comptroller-elect Sarah Eckhardt, D-Texas, has criticized the outgoing Comptroller, Don Huffines, R-Texas, for adopting "
+        "new rules that revenue estimates show will cost the state billions of dollars in general revenues. In an interview with "
+        "CBS News Texas, Eckhardt said, \"It is unprecedented for an appointed and now lame duck Comptroller to issue rule changes "
+        "with an impact on the state budget in excess of $7 billion.\"\n\nDon Huffines was appointed by Governor Greg Abbott over "
+        "the summer and was sworn in on August 1. He lost to Sarah Eckhardt during the November election."), copy.caption
+    # a dek that says part of the headline ("have been dropped" under "drops") is the news: it stays first
+    paxton = Story(id="p208", source="KERA News", source_kind="rss", url="https://www.keranews.org/politics/paxton-drops-lawsuits",
+                   published=datetime(2026, 11, 24, 14, 0, tzinfo=timezone.utc),
+                   title="Paxton drops series of high-profile Texas lawsuits after election loss",
+                   summary=("Cases involving gender-transition care, CAIR, ActBlue and other contentious issues have been dropped as "
+                            "a new Texas AG prepares to take office. After losing the election and preparing to hand the Texas "
+                            "Attorney General’s Office to an incoming Democrat, Attorney General Ken Paxton and his office have "
+                            "dropped a series of high-profile lawsuits. The cases span some of the most politically charged issues "
+                            "Paxton’s office has pursued, including gender-transition care, transgender athletes, political "
+                            "fundraising, immigration advocacy and the Council on American-Islamic Relations. Among them is a "
+                            "February lawsuit asking a Collin County judge to declare CAIR a foreign terrorist organization."),
+                   extra={"scope": "texas", "national": False})
+    paxton.category = "politics"
+    copy, _ = write_copy(paxton, settings, now, force_template=True)
+    assert copy.caption.startswith("Cases involving gender-transition care, CAIR, ActBlue"), copy.caption
+    # the news followed by a quote told over two sentences: moving it would cut the quote in two, so the order stands
+    eck = Story(id="e759", source="AP", source_kind="rss", url="https://apnews.com/article/tcu-eck",
+                published=datetime(2026, 12, 11, 12, 0, tzinfo=timezone.utc),
+                title="Eck starts at TCU from much different point after major turnarounds at lower levels",
+                summary=("TCU officially introduced Eck as its new head coach to revive the football team after struggling in recent "
+                         "seasons under Sonny Dykes. Jason Eck is starting from a much different point in his new job at TCU, a Big "
+                         "12 school with plenty of resources and recent sustained success, after overseeing quick turnarounds at New "
+                         "Mexico and Idaho. “I think it’s exciting because I had higher standards than probably the fan base did, "
+                         "and I feel like now I have a fan base who’s going to have expectations that match mine,” Eck said "
+                         "Thursday. “And I’m going to have the resources to do that.” Eck was introduced as TCU’s coach nine days "
+                         "after being named as Sonny Dykes’ replacement."),
+                extra={"scope": "local", "national": False})
+    eck.category = "sports"
+    copy, _ = write_copy(eck, settings, now, force_template=True)
+    assert copy.caption.startswith("TCU officially introduced Eck as its new head coach"), copy.caption

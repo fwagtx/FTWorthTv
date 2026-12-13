@@ -1180,3 +1180,29 @@ def test_render_800_a_results_page_that_asks_who_won_is_not_a_story(settings, tm
                   published=datetime(2026, 12, 12, 21, 19, 37, tzinfo=timezone.utc), category_hint="sports")
     kept, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), now)
     assert not kept and dict((s.title, r) for s, r in dropped).get(story.title) == "a digest, not a story", dropped
+
+
+def test_render_815_the_arrest_the_post_reported_is_no_newer_fact():
+    """Dec 13, render 815: WFAA's YouTube "Juvenile arrested in connection to deadly shooting in Fort Worth" was drafted for
+    6:55 am, twenty-five minutes after FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in
+    Fort Worth, police say" went out on the same Hardy Street shooting: opening fire was a fire to the incident kinds and no
+    shooting, and the arrest read as a newer fact."""
+    from ftworthtv.filters import _INCIDENT_KINDS, same_fatal_incident
+
+    kinds = dict(_INCIDENT_KINDS)
+    for shots in ("after opening fire on vehicle", "Officers returned fire", "A gunman opened fire at a party"):
+        assert kinds["shooting"].search(shots) and not kinds["fire"].search(shots), shots
+    for fire in ("1 dead in Fort Worth house fire", "Crews battle blaze at Fort Worth apartments", "Fire crews open hydrants"):
+        assert kinds["fire"].search(fire) and not kinds["shooting"].search(fire), fire
+    posted = "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
+    assert same_fatal_incident("Juvenile arrested in connection to deadly shooting in Fort Worth", "", posted)
+    assert same_fatal_incident("Police arrest teen in deadly Fort Worth shooting", "", posted)
+    # an arrest the post did not report, a second arrest, someone else arrested, a name or another city is still news
+    first = "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
+    assert not same_fatal_incident("Juvenile arrested in connection to deadly shooting in Fort Worth", "", first)
+    assert not same_fatal_incident("Second teen arrested in deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Man arrested in deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Teen's mother charged after deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Fort Worth police name teen arrested in deadly shooting", "", posted)
+    assert not same_fatal_incident("Teen arrested in deadly Arlington shooting", "", posted)
+    assert not same_fatal_incident("Juvenile arrested after deadly Fort Worth house fire", "", posted)

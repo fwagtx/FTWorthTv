@@ -3838,14 +3838,17 @@ _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "bu
                     "little elm", "the colony", "sachse", "farmers branch", "balch springs", "duncanville", "desoto", "cedar hill",
                     "midlothian", "waxahachie", "red oak", "glenn heights", "roanoke", "trophy club", "haslet", "aledo",
                     "willow park", "granbury", "springtown", "decatur", "celina", "forney", "university park", "highland park")
-_INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman)\b", re.I)),
+# Dec 13, render 815: FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth" was a
+# fire to the incident kinds and no shooting: opening or returning fire is a shooting, and a fire only when nobody did
+_INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(?:open|return)(?:s|ed|ing)? fire)\b", re.I)),
                    # Dec 9, render 680: CBS Texas's YouTube "Deadly fight with "cutting instrument" reported at Fort Worth bar"
                    # was drafted for 7:17 am after FOX 4's "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"
                    # went out at 6:27: police words for a blade are a stabbing too
                    ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stab wounds?|cutting instrument|sharp(?:-edged)? weapon|"
                                            r"knife attack)\b", re.I)),
                    ("crash", re.compile(r"\b(?:crash|wreck|collision|hit-and-run)\b", re.I)),
-                   ("fire", re.compile(r"\b(?:fire|blaze)\b", re.I)))
+                   ("fire", re.compile(r"\b(?<!open )(?<!opens )(?<!opened )(?<!opening )(?<!return )(?<!returns )(?<!returned )"
+                                       r"(?<!returning )(?:fire|blaze)\b", re.I)))
 
 
 def _incident_city(title: str) -> str | None:
@@ -3950,7 +3953,45 @@ def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
         return False
     if not (_DEATH_RE.search(title or "") and _DEATH_RE.search(posted_title or "")):
         return False
-    return not _newer_fact(title)        # (a second victim hurt in the same shooting is not newer: render 791)
+    # (a second victim hurt in the same shooting is not newer: render 791; nor the arrest the post already reported: render 815)
+    return not _newer_fact(title) or _same_arrest(title, posted_title)
+
+
+# Dec 13, render 815: WFAA's YouTube "Juvenile arrested in connection to deadly shooting in Fort Worth" was drafted for 6:55 am,
+# twenty-five minutes after FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth,
+# police say" went out on the same Hardy Street shooting: the arrest read as a newer fact. An arrest or a charge is news only
+# when the post did not report one; the same kind of person arrested or charged in both headlines, and nothing else new, is
+# the arrest we posted
+_ACCUSED_WHO = (("man", re.compile(r"\bm[ae]n\b", re.I)), ("woman", re.compile(r"\bwom[ae]n\b", re.I)))
+_ACCUSED_SKIP = {"is", "was", "are", "were", "been", "be", "being", "has", "have", "had", "now", "later", "also", "formally",
+                 "officially", "then"}
+_ARRESTING_RE = re.compile(r"^(?:police|officers?|deputies|authorities|officials|investigators|detectives|troopers|marshals|"
+                           r"sheriff|pd|fwpd|feds|fbi|agents)$", re.I)
+
+
+def _accused_groups(title: str) -> set[str]:
+    """The kinds of people a headline says were arrested or charged: the word ahead of the arrest ("Teen charged ...",
+    "Juvenile arrested ..."), or the words after it when the police made it ("Police arrest teen ...")."""
+    m = _CHARGED_RE.search(title or "")
+    if not m:
+        return set()
+    groups = _WHO_GROUPS + _ACCUSED_WHO
+    before = [w for w in re.findall(r"[\w’'-]+", title[:m.start()]) if w.lower() not in _ACCUSED_SKIP]
+    if before and not _ARRESTING_RE.match(before[-1]):
+        # "Teen's mother charged" accuses the mother, never the teen
+        return {g for g, rx in groups if rx.search(before[-1]) and not re.search(r"['’]s$", before[-1])}
+    after = re.findall(r"[\w’'-]+", title[m.end():])[:2]
+    return {g for g, rx in groups if any(rx.search(w) for w in after)}
+
+
+def _same_arrest(title: str, posted_title: str) -> bool:
+    """The newer headline's arrest or charge is the one the posted headline reported: the same kind of person arrested or
+    charged in both, and nothing else new (a second arrest, a name, another incident)."""
+    accused = _accused_groups(title)
+    if not accused or not accused & _accused_groups(posted_title):
+        return False
+    rest = _CHARGED_RE.sub(" ", _CO_VICTIM_RE.sub(" ", title or ""))
+    return not _NEWER_FACT_RE.search(rest)
 
 
 # Dec 7, render 636: NBC 5's "Teen killed in suspected Fort Worth street racing crash days before 20th birthday" was drafted for

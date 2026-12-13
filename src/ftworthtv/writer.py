@@ -1236,6 +1236,49 @@ def _names_more_of_headline(out: list[str], part: str, title: str, raw_first: st
     return bool(dek) and dek < lede
 
 
+# Dec 13, render 815: CBS News Texas's dek "Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in
+# on August 1. He lost to Sarah Eckhardt during the November election." opened the caption of "Eckhardt, Huffines butt heads
+# over rule changes that save Texans money, but cost billions in state revenues", ahead of the lede that says what the headline
+# says ("Comptroller-elect Sarah Eckhardt, D-Texas, has criticized the outgoing Comptroller, Don Huffines, R-Texas, for adopting
+# new rules that ... will cost the state billions of dollars in general revenues."): the post opened on months-old background.
+# Sentences that share nothing with the headline but its names, ahead of one that gives those names as fully as they do and
+# says what the headline says (three of its other words), are background: the news opens, what came after it follows, and the
+# background goes last
+def _news_after_background(out: list[str], title: str) -> int | None:
+    """The place of the first sentence that says what the headline says, when every sentence ahead of it shares only the
+    headline's names with it ("He lost to Sarah Eckhardt ...") and it names each of those people as fully as they do."""
+    if not title or len(out) < 2 or _title_case(title):
+        return None
+    words = re.findall(r"[A-Za-z][\w’'-]*", title)
+
+    def is_name(w: str) -> bool:                  # "Eckhardt", capitalized inside a sentence; never "Shooting" or "Police"
+        return w[:1].isupper() and any(re.search(r"\S\s+" + re.escape(w) + r"\b", s) for s in out)
+    names = {w for w in words if len(w) > 2 and is_name(w)}
+    common = {re.sub(r"([b-df-hj-np-tv-z])\1$", r"\1", w) for w in _content_stems(" ".join(w for w in words if w not in names))}
+    if not names or len(common) < 3:
+        return None
+
+    def shared_words(s: str) -> set[str]:     # "dropped" is the headline's "drops", "revenue" its "revenues"
+        own = {re.sub(r"([b-df-hj-np-tv-z])\1$", r"\1", w) for w in _content_stems(s)}
+        return {h for h in common if any(len(min(h, w, key=len)) >= 4 and (w.startswith(h) or h.startswith(w)) or w == h
+                                         for w in own)}
+    for k, s in enumerate(out):
+        shared = shared_words(s)
+        if not k:
+            if shared or not any(re.search(r"\b" + re.escape(n) + r"\b", s) for n in names):
+                return None                       # the first sentence says part of the headline, or names none of its people
+            continue
+        if len(shared) >= 3:
+            for n in names:                       # "Sarah Eckhardt" ahead goes as "Sarah Eckhardt" in the lede, never "Eckhardt"
+                for m in re.finditer(r"(?:\b([A-Z][a-z]+)\s+)?\b" + re.escape(n) + r"\b", " ".join(out[:k])):
+                    if not re.search(r"\b" + re.escape(f"{m.group(1)} {n}" if m.group(1) else n) + r"\b", s):
+                        return None
+            return k
+        if shared:
+            return None                           # a sentence in between says part of the headline: the order stands
+    return None
+
+
 # Dec 6, render 576: NBC 5's "2 teens arrested, victims injured after Arlington attempted robbery and shooting" opened "Two
 # 17-year-olds in Dallas are facing charges related to an attempted robbery turned shooting in Dallas that left at least one
 # person injured." and then sent Arlington officers to a parking lot on S. Cooper Street: a sentence that puts the headline's
@@ -1532,6 +1575,13 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         k = _full_name_later(out[0], out[1:], title)
         if k is not None and not _backref(out[k + 1]):
             out.insert(0, out.pop(k + 1))
+    # background ahead of the news goes after it: "Don Huffines was appointed ... He lost to Sarah Eckhardt ..." follows
+    # "Comptroller-elect Sarah Eckhardt ... has criticized ... Don Huffines ..." (render 815)
+    if title and len(out) > 1 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first:
+        k = _news_after_background(out, title)
+        if k and not (_backref(out[k]) or _PRONOUN_OPENER_RE.match(out[k]) or _LEANING_OPENER_RE.match(out[k])) \
+                and not any(re.match(r"[\"“‘']", s) for s in out[k:]):    # a quote told over two sentences stays whole
+            out = out[k:] + out[:k]
     # Dec 3, render 476: NBC 5's caption opened "Bibb, the Dallas Wings’ CEO and managing partner, spoke about ..." and no
     # sentence gave the first name the headline gives ("... CEO Greg Bibb"): a caption that opens on a bare surname names
     # the person in full
