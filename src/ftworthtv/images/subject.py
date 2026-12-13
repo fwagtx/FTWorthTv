@@ -1418,6 +1418,27 @@ AIRLINE_NAMES = {"american airlines", "southwest airlines", "southwest", "delta 
                  "frontier airlines", "alaska airlines", "jetblue", "envoy air", "american eagle"}
 AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|embraer|737|757|767|777|787|a319|a320|a321|a330|livery|terminal"
 
+# Dec 13, render 823: Variety's "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach
+# Milestone in 2026" searched "Universal" and drew Commons' "Universal Store Booragoon, 2026 (01).jpg": a shop of the
+# Australian clothing chain Universal Store in a Perth shopping centre, a SALE banner across its window. A film studio's name
+# is a clothing chain's, a record label's, a theme park's or a merchandise store's too, so in a headline about films the file
+# must say it is the studio or its films: its pictures, its studios and backlot, a premiere
+FILM_STUDIO_NAMES = {"universal", "universal pictures", "paramount", "paramount pictures", "warner bros", "warner brothers",
+                     "warner bros pictures", "disney", "walt disney", "walt disney studios", "sony pictures", "lionsgate", "mgm",
+                     "amazon mgm", "amazon mgm studios", "a24", "neon", "focus features", "searchlight", "searchlight pictures",
+                     "columbia pictures", "20th century studios", "pixar", "dreamworks", "dreamworks animation", "illumination",
+                     "legendary", "legendary pictures", "blumhouse", "angel studios"}
+STUDIO_WORDS = "pictures|studio|studios|film|films|movie|movies|backlot|soundstage|sound stage|premiere|water tower"
+_FILM_HEADLINE_RE = re.compile(r"\b(?:box[- ]office|opening weekend|ticket sales|studios?|films?|movies?|motion pictures?|"
+                               r"theatrical(?:ly)?|blockbusters?|sequels?)\b", re.I)
+
+
+def film_studio(name: str, title: str) -> bool:
+    """A film studio named in a headline about films ("Universal Crosses $2 Billion at the Domestic Box Office"): its picture
+    is the studio or its films, never a shop or another company that shares the name."""
+    low = " ".join((name or "").lower().replace(".", " ").split())
+    return low in FILM_STUDIO_NAMES and bool(_FILM_HEADLINE_RE.search(title or ""))
+
 # Dec 9, render 695: FOX 4's "White Castle sells 210,000 sliders in first week in Texas" searched "White Castle" and drew
 # "2025-07-11 White Castle top West window.jpg", the ruined White Castle in Monmouthshire, Wales: a stone window and two
 # jackdaws. A restaurant chain's picture is its restaurant, its sign or its food, and a chain's name is a castle, a hut, a
@@ -1517,6 +1538,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             # Nov 30, render 422: "American Airlines to bring more than 85 World War II veterans to Hawaii" drew a Flickr
             # snapshot of a flight attendant and a passenger in a 1970s cabin: an airline's picture is its aircraft
             words = words + (AIRCRAFT_WORDS,)
+        if film_studio(name, title or ""):
+            words = words + (STUDIO_WORDS,)             # Universal the studio, never the Universal Store clothing chain (render 823)
         if restaurant_chain(name, title or "", category) and not brand_spelled:
             words = words + (RESTAURANT_WORDS,)         # White Castle the burger chain, never the castle in Wales (render 695);
                                                         # "Portillo's" spelled as the brand already is the chain

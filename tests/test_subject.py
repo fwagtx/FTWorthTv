@@ -648,3 +648,37 @@ def test_render_817_a_partly_sunny_day_that_turns_to_likely_rain_is_shown_as_rai
                     caption="Rain showers after noon.", image_query="Fort Worth skyline")
     images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asked and asked[0][0] == "rain", asked
+
+
+def test_render_823_a_film_studio_at_the_box_office_is_the_studio_never_a_shop_with_its_name():
+    """Dec 13, render 823: Variety's Universal box-office milestone drew a Universal Store clothing shop in Perth, Australia."""
+    import re
+    from ftworthtv.images.subject import STUDIO_WORDS, film_studio, provider_queries
+    title = "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026"
+    body = ("Universal has officially surpassed $2 billion at the domestic box office, becoming the first studio to reach the "
+            "milestone in 2026 with less than a month until the new year.")
+    assert film_studio("Universal", title)
+    assert film_studio("Warner Bros.", "Warner Bros. Tops the Box Office Again With 'Minecraft 2'")
+    assert film_studio("Disney", "Disney's 'Zootopia 2' Crosses $1 Billion at the Global Box Office")
+    assert not film_studio("Universal", "Universal Music Group signs Fort Worth rapper")     # a record label's story
+    assert not film_studio("Universal", "Universal Orlando opens new holiday parade")          # a theme park's story
+    assert not film_studio("Sony", "Sony raises PlayStation 5 price again")                   # the electronics maker
+    assert not film_studio("Delta", "Delta adds 12 daily flights from DFW to new film festival")   # not a studio
+    plan = plan_subject(title, body, "culture")
+    queries = provider_queries(plan, title, "culture")
+    assert queries and all(STUDIO_WORDS in words for (_, _, words), _ in queries), queries
+
+    def found(file_title: str) -> bool:                # read as find_photo reads a file title against the words it requires
+        plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", file_title.lower()).strip() + " "
+        (_, _, words), _ = queries[0]
+        return all(any(f" {alt} " in plain for alt in w.split("|")) for w in words)
+
+    assert not found("Universal Store Booragoon, 2026 (01).jpg")
+    assert not found("Universal_Store_Booragoon,_2026_(01).jpg")
+    assert not found("Universal Music Group headquarters, Santa Monica.jpg")
+    assert found("Universal Studios Hollywood globe 2024.jpg")
+    assert found("Universal Pictures water tower, Universal City.jpg")
+    # a record label's story still searches the name alone
+    music = "Universal Music Group signs Fort Worth rapper"
+    for (_, _, words), _ in provider_queries(plan_subject(music, "", "culture"), music, "culture"):
+        assert STUDIO_WORDS not in words

@@ -919,5 +919,20 @@
    "sundance-square"
   ],
   "lesson": "Dec 12 (render 799): the Fort Worth Report's story on North Texas' federal awards for electric-vehicle fast-charging sites named no place, so the category default stood in with the library's \"Downtown Fort Worth in 2015\" (a parking lot and an overpass below the skyline): chargers are the thing the story is about, so the search asks Commons for a charger by name and a city view never stands in"
+ },
+ {
+  "title": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026",
+  "body": "Universal has officially surpassed $2 billion at the domestic box office, becoming the first studio to reach the milestone in 2026 with less than a month until the new year. This is the second time the studio has hit that number; the first came in 2015.",
+  "category": "culture",
+  "scope": "national",
+  "mode": "search",
+  "search": [
+   "Universal"
+  ],
+  "rejected_photos": [
+   "Universal Store Booragoon, 2026 (01).jpg",
+   "Universal_Store_Booragoon,_2026_(01).jpg"
+  ],
+  "lesson": "Dec 13 (render 823): Variety's \"Universal Crosses $2 Billion at the Domestic Box Office\" searched \"Universal\" and drew Commons' \"Universal Store Booragoon, 2026 (01)\", a shop of the Australian clothing chain Universal Store in a Perth shopping centre with a SALE banner across its window: a film studio's name is a clothing chain's, a record label's or a theme park's too, so in a headline about films the file must say it is the studio or its films (pictures, studios, film, the backlot, a premiere)"
  }
 ]
