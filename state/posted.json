@@ -8392,11 +8392,6 @@
   },
   "total_posts": 434,
   "tried": {
-    "07ad9aab25c175c1": {
-      "at": "2026-12-12T13:16:19.207856+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "What's next for local immigration enforcement in Texas in 2027?"
-    },
     "18b81cfc760f13cc": {
       "at": "2026-12-12T21:26:28.679080+00:00",
       "reason": "retry: the photo is a Catholic church in Pilot Point, not the missing teen; a missing person's alert takes the police photo or a text card (",
@@ -8442,11 +8437,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
-    "9925f3352b8bab0c": {
-      "at": "2026-12-12T12:46:24.186413+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "2027 FIFA Women's World Cup schedule: Dates, kickoff times for every match in Brazil"
-    },
     "a68b6c36acc98638": {
       "at": "2026-12-13T12:35:05.059225+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8471,6 +8461,11 @@
       "at": "2026-12-12T17:46:33.789839+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas judge blocks TikTok from labeling app as teen-friendly amid lawsuit"
+    },
+    "forecast-2026-12-13": {
+      "at": "2026-12-13T13:18:47.329520+00:00",
+      "reason": "retry: the NWS forecast 'Partly Sunny then Rain Showers' (rain chance 87%, showers after noon) drew the downtown skyline under a cloudless b",
+      "title": "Fort Worth forecast for Sunday, December 13"
     }
   },
   "used_photos": [
