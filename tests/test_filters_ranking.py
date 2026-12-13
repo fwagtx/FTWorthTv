@@ -1206,3 +1206,45 @@ def test_render_815_the_arrest_the_post_reported_is_no_newer_fact():
     assert not same_fatal_incident("Fort Worth police name teen arrested in deadly shooting", "", posted)
     assert not same_fatal_incident("Teen arrested in deadly Arlington shooting", "", posted)
     assert not same_fatal_incident("Juvenile arrested after deadly Fort Worth house fire", "", posted)
+
+
+def test_render_816_a_north_texas_mosques_gathering_in_allen_is_allens(settings, tmp_path):
+    """Dec 13, render 816: FOX 4's "North Texas mosque hosts interfaith gathering in response to recent attacks" (lead: "ALLEN,
+    Texas - One day after a deadly shooting at a Milwaukee mosque, a North Texas mosque is opening its doors ...") was filed as
+    crime for the Milwaukee shooting in its lead and drafted for 8:10 am as a crime text card: an Allen congregation's gathering
+    with no tie to our side, like render 783's video of North Texas Muslim leaders reacting to the attack."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import faith_gathering, filter_stories, infer_category
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    assert faith_gathering("North Texas mosque hosts interfaith gathering in response to recent attacks")
+    assert faith_gathering("Fort Worth churches hold prayer vigil for flood victims")
+    assert faith_gathering("Arlington synagogue opens its doors to neighbors for Hanukkah")
+    assert not faith_gathering("Man arrested after shooting outside church vigil")     # still crime
+    assert not faith_gathering("Church van stolen from Fort Worth parking lot")
+    assert not faith_gathering("Fort Worth church celebrates 150 years")                 # no gathering in the headline
+    now = datetime(2026, 12, 13, 12, 42, 21, tzinfo=timezone.utc)
+    summary = ("ALLEN, Texas - One day after a deadly shooting at a Milwaukee mosque, a North Texas mosque is opening its doors to "
+               "people of different faiths. You don't have to be Muslim to walk through the doors of the Baitul Ikram Mosque in Allen. "
+               "In fact, the people who worship there said they want to hear from those who don't share their beliefs. \"We want to "
+               "remove those misunderstandings, misconceptions,\" said Irshad Malhi Imam. \"So we are, you know, welcome to all "
+               "people. We welcome all people, whatever they have feeling, let them come, and we can talk.\" It's an invitation that "
+               "carries a different weight after Friday’s targeted attack on the Milwaukee Islamic Dawah Center. One person was "
+               "killed and another was wounded by a shooter outside the mosque. The FBI is also investigating arson after two "
+               "mosques in South Texas caught fire within hours of each other earlier this month. Organizers of…")
+
+    def story(title: str, text: str, sid: str) -> Story:
+        return Story(id=sid, source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=text,
+                     url="https://www.fox4news.com/news/north-texas-mosque-hosts-interfaith-gathering-response-recent-attacks",
+                     published=datetime(2026, 12, 13, 3, 23, 35, tzinfo=timezone.utc),
+                     extra={"feed_title": "Latest News | FOX 4 News", "national": False, "feed_tags": []})
+    allen = story("North Texas mosque hosts interfaith gathering in response to recent attacks", summary, "202821ee8e3da3f5")
+    assert infer_category(allen) == "community"
+    kept, dropped = filter_stories([allen], settings, State(tmp_path / "s.json"), now)
+    assert not kept and dict((s.title, r) for s, r in dropped).get(allen.title) == "another city's community feature", dropped
+    # the same gathering at a mosque on our side stays
+    ours = story("North Texas mosque hosts interfaith gathering in response to recent attacks",
+                 summary.replace("ALLEN, Texas", "FORT WORTH, Texas").replace("Mosque in Allen", "Mosque in Fort Worth"), "ours816")
+    kept, dropped = filter_stories([ours], settings, State(tmp_path / "s2.json"), now)
+    assert [s.title for s in kept] == [ours.title], dropped
+    assert kept[0].category == "community"

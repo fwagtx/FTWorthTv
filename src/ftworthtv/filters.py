@@ -4898,6 +4898,24 @@ def police_community_event(title: str | None) -> bool:
     return bool(_POLICE_COMMUNITY_RE.search(t)) and not _INCIDENT_WORDS_RE.search(t)
 
 
+# Dec 13, render 816: FOX 4's "North Texas mosque hosts interfaith gathering in response to recent attacks" (an Allen mosque
+# opening its doors the day after the Milwaukee mosque shooting) was filed as crime for "shooting" in its lead, a fact from
+# Wisconsin, and drafted as a crime text card. A house of worship or a faith group hosting a gathering, a vigil, a prayer service
+# or an open house is its community's story, with a picture or none; a shooting, an arrest or a theft at one is still crime
+_FAITH_PLACE_RE = re.compile(r"\b(?:mosques?|churche?s?|synagogues?|temples?|congregations?|parish(?:es)?|cathedrals?|gurdwaras?|"
+                             r"chapels?|interfaith|faith (?:leaders?|communit(?:y|ies)|groups?))\b", re.I)
+_FAITH_GATHERING_RE = re.compile(r"\b(?:hosts?|hosted|hosting|holds? (?:an? |its |their )?(?:vigil|prayer|service|gathering|open house)|"
+                                 r"opens? (?:its |their )?doors|gatherings?|vigils?|prayer (?:services?|vigils?|walks?)|open house|"
+                                 r"interfaith)\b", re.I)
+
+
+def faith_gathering(title: str | None) -> bool:
+    """'North Texas mosque hosts interfaith gathering in response to recent attacks': a congregation's gathering, community news
+    (render 816). 'Man arrested after shooting outside church vigil' is still crime."""
+    t = title or ""
+    return bool(_FAITH_PLACE_RE.search(t) and _FAITH_GATHERING_RE.search(t)) and not _INCIDENT_WORDS_RE.search(t)
+
+
 # a headline about a fire that happened is a fire story, whatever day it fell on: Nov 26, render 260, WFAA's "Home workshop
 # sparks early morning fire on Thanksgiving in Fort Worth" was filed as community (its "Thanksgiving" outscored the fire)
 _FIRE_TITLE_RE = re.compile(
@@ -5109,6 +5127,8 @@ def infer_category(story: Story) -> str:
         return "politics"                   # a city's new police chief is its personnel news (render 625)
     if police_community_event(story.title) and story.category_hint != "sports":
         return "community"                  # National Night Out is the neighborhoods' night with their officers (render 628)
+    if faith_gathering(story.title) and story.category_hint != "sports":
+        return "community"                  # a mosque's interfaith gathering is its community's, never a crime card (render 816)
     text = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.text()))   # "Runner in cardiac arrest saved by nurses" is not a crime story
     title = _NOT_WEATHER_RE.sub(" ", _NOT_CRIME_RE.sub(" ", story.title.lower()))
     # training for an emergency is not the emergency: Nov 25, KVUE's "Texas State's ALERRT Center receives $10M to expand active
@@ -5641,8 +5661,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 # ballot, scored as Texas news for the Legislature in its lead (render 749)
                 dropped.append((story, "another city's government"))
                 continue
-            if tier[0] == "dfw" and cat in ("community", "other", "culture") and another_citys_community_feature(story.title):
-                # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736)
+            if tier[0] == "dfw" and cat in ("community", "other", "culture") and \
+                    (another_citys_community_feature(story.title) or event_held_elsewhere(story.title, story.summary or "")):
+                # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736),
+                # and a "North Texas mosque" whose lead puts it in Allen and never on our side is Allen's (render 816)
                 dropped.append((story, "another city's arts or culture feature" if cat == "culture" else "another city's community feature"))
                 continue
             if tier[0] == "dfw" and another_citys_house_fire(story.title):
