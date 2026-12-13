@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 1
+    "2026-12-13": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -267,7 +267,9 @@
       "weather": 2
     },
     "2026-12-13": {
-      "crime": 1
+      "crime": 1,
+      "politics": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -398,7 +400,7 @@
       "video": 1
     },
     "2026-12-13": {
-      "rss": 1
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -527,7 +529,8 @@
       "texas": 4
     },
     "2026-12-13": {
-      "local": 1
+      "local": 1,
+      "texas": 2
     }
   },
   "deferred": {
@@ -673,7 +676,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T06:30:00-06:00",
+  "last_post_at": "2026-12-13T07:45:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1852,6 +1855,19 @@
       "source": "CBS News Texas",
       "title": "Dallas Cowboys mark 30 years of giving back with Salvation Army",
       "url": "https://www.cbsnews.com/texas/video/dallas-cowboys-mark-30-years-of-giving-back-with-salvation-army/"
+    },
+    "400f3cd639599cbd": {
+      "at": "2026-12-13T07:45:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466170929",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3375267466168745416",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Eckhardt, Huffines butt heads over rule changes that save Texans money, but cost billions in state revenues",
+      "url": "https://www.cbsnews.com/texas/news/eckhardt-huffines-butt-heads-rule-changes-save-texans-money-cost-billions-state-revenues/"
     },
     "4087c0ed1b29dd60": {
       "at": "2026-12-01T06:30:00-06:00",
@@ -3973,6 +3989,19 @@
       "source": "WFAA",
       "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect",
       "url": "https://www.wfaa.com/article/news/crime/17-year-old-killed-fort-worth-shooting-fatal/287-4429aca4-ea51-401e-8d3d-6d28cf7e4d0e"
+    },
+    "a60f79b2d2fef8d9": {
+      "at": "2026-12-13T07:20:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466169399",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3591943358244240548",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KENS 5 San Antonio",
+      "title": "Punch, Freeman score 20 points, No. 3 Texas beats No. 16 Miami 85-80 in OT to stay undefeated",
+      "url": "https://www.kens5.com/article/syndication/associatedpress/punch-freeman-score-20-points-no-3-texas-beats-no-16-miami-85-80-in-ot-to-stay-undefeated/616-9da9d231-6479-4d06-a0ed-c730bd53aed5"
     },
     "a65a506b6fda9217": {
       "at": "2026-12-06T19:55:00-06:00",
@@ -7192,6 +7221,11 @@
       "at": "2026-11-22T14:47:12.892536+00:00",
       "reason": "a third weather item today (WFAA outlook 6:55, NWS forecast 8:35); it was filed as business, which the weather cap missed (rule added)"
     },
+    "764909da6ec2fea6": {
+      "at": "2026-12-13T12:35:05.057451+00:00",
+      "reason": "same arrest already posted at 6:30 am (FOX 4: Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth)",
+      "title": "Juvenile arrested in connection to deadly shooting in Fort Worth"
+    },
     "781479b304f46b98": {
       "at": "2026-11-25T16:45:08.067307+00:00",
       "reason": "CBS Sports' 'One bold prediction for each NFL Thanksgiving game': a column of food puns, and its caption reads 'the Philadelphia and the Dal",
@@ -8338,7 +8372,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 431,
+  "total_posts": 433,
   "tried": {
     "07ad9aab25c175c1": {
       "at": "2026-12-12T13:16:19.207856+00:00",
@@ -8360,6 +8394,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas 988 crisis line sees rising demand as Austin's Integral Care faces staffing burnout"
     },
+    "43e39d7d336e2bdb": {
+      "at": "2026-12-13T12:35:05.059221+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Republicans choose their speaker candidate for upcoming legislative session"
+    },
     "45bd5e6fedc0a559": {
       "at": "2026-12-12T15:43:22.250953+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8380,15 +8419,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Karmelo Anthony case: Petition asking Texas Gov.-elect Hinojosa for pardon nears 10,000 signatures"
     },
-    "6fcdb2279731cf04": {
-      "at": "2026-12-12T12:25:17.979965+00:00",
+    "52f1e225c7d93025": {
+      "at": "2026-12-13T12:35:05.059228+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Last chance to vote in Tarrant Appraisal District runoff election is Dec. 12"
-    },
-    "82b2db337068b918": {
-      "at": "2026-12-12T12:25:17.979958+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Two people shot Friday in White Settlement, officials say"
+      "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "9925f3352b8bab0c": {
       "at": "2026-12-12T12:46:24.186413+00:00",
@@ -8396,7 +8430,7 @@
       "title": "2027 FIFA Women's World Cup schedule: Dates, kickoff times for every match in Brazil"
     },
     "a68b6c36acc98638": {
-      "at": "2026-12-13T03:42:48.275901+00:00",
+      "at": "2026-12-13T12:35:05.059225+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Federal government to decertify nonprofit facilitating organ transplants in Fort Worth"
     },
@@ -8406,7 +8440,7 @@
       "title": "North Texas Muslims call for unity after attacks on Muslim communities nationwide"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-13T02:44:52.886464+00:00",
+      "at": "2026-12-13T12:35:05.059182+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -8422,7 +8456,6 @@
     }
   },
   "used_photos": [
-    "commons-168451071",
     "lib-dallas-skyline-at-night-over-the-trinity-river-in-2015-png",
     "lib-downtown-fort-worth-night-jpg",
     "lib-texrail-dfw-airport-terminal-b-nov-2019-4-jpg",
@@ -8501,7 +8534,8 @@
     "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "commons-192324066"
   ],
   "version": 1
 }
