@@ -9641,3 +9641,49 @@ def test_render_831_the_dek_said_again_with_its_day_takes_the_deks_place(setting
         datetime(2026, 12, 7, 23, 21, 21, tzinfo=timezone.utc), "politics")
     assert chamber.startswith("The Fort Worth Hispanic Chamber of Commerce helped small businesses win $7.2 million"), chamber
     assert "That collaborative" not in chamber, chamber
+
+
+def test_render_834_a_scenes_dialogue_never_closes_a_caption(settings):
+    """Dec 13, render 834: the Fort Worth Report's "West siders anticipate restaurant’s opening" (Duong DeVille's soft
+    opening in White Settlement) closed its caption on a scene's back-and-forth, "“Your hair,” Tran’s public relations agent
+    said. “It’s the best I can do,” Tran said.", and the sentence that says why the west side waited for the restaurant
+    never made it in. A quoted line that answers, or is answered by, another speaker's quoted line right beside it is
+    dialogue: both go. One speaker's quotes in a row are not an exchange, and a quote with more after its attribution is not
+    a bare line."""
+    from ftworthtv.writer import write_copy
+
+    summary = (
+        "Hao Tran’s Duong DeVille celebrated its soft opening Thursday. Hao Tran didn’t get much sleep the night before the soft "
+        "opening of her Duong DeVille Vietnamese restaurant in White Settlement. Up at 2 a.m. to cook up a pot of rich wagyu pho, "
+        "she scrambled to her full-time job as a culinary arts teacher at Trimble Tech High School, then back to the restaurant, "
+        "which opened at 5 p.m. Thursday. “Your hair,” Tran’s public relations agent said. “It’s the best I can do,” Tran said. "
+        "“I’m sorry.” The restaurant, on Interstate 820 south of White Settlement Road, has been one of the area’s most awaited "
+        "openings of the year. And even though it’s just a 4,000-square-foot single tenant, Duong DeVille also has been eagerly "
+        "anticipated by leaders in White Settlement. Restaurants around the city, mostly along Jim Wright Freeway and off of "
+        "Interstate 30, lean heavily toward fast food and fast casual.…")
+    published = datetime(2026, 12, 13, 21, 16, 36, tzinfo=timezone.utc)
+    st = Story(id="115a90ad0de69620", source="Fort Worth Report", source_kind="rss",
+               url="https://fortworthreport.org/2026/12/13/west-siders-anticipate-restaurants-opening/", published=published,
+               title="West siders anticipate restaurant’s opening", summary=summary,
+               extra={"feed_title": "Fort Worth Report", "national": False, "scope": "local"})
+    st.category = "food"
+    caption = write_copy(st, settings, published + timedelta(minutes=13), force_template=True)[0].caption
+    assert caption == (
+        "Hao Tran’s Duong DeVille celebrated its soft opening Thursday. Up at 2 a.m. to cook up a pot of rich wagyu pho, she "
+        "scrambled to her full-time job as a culinary arts teacher at Trimble Tech High School, then back to the restaurant, "
+        "which opened at 5 p.m. Thursday.\n\nThe restaurant, on Interstate 820 south of White Settlement Road, has been one of "
+        "the area’s most awaited openings of the year."), caption
+    # one speaker's quotes in a row stay: the mayor's two lines are what she said about the news
+    one_voice = _sentences(
+        "The Fort Worth Stock Show will add a second arena next year, Mayor Mattie Parker announced Tuesday at City Hall. "
+        "“We’re thrilled to see the show keep growing here,” Parker said. “This is a big day for the whole north side,” she said. "
+        "Construction begins in March.", title="Stock Show will add a second arena")
+    assert "“We’re thrilled to see the show keep growing here,” Parker said." in one_voice, one_voice
+    assert "“This is a big day for the whole north side,” she said." in one_voice, one_voice
+    # a quote with more after its attribution is not a bare line of dialogue, even beside another speaker's quote
+    debate = _sentences(
+        "The Fort Worth City Council delayed a vote on the new police budget Tuesday after a long debate over overtime pay. "
+        "“We need more officers on the street,” council member Chris Nettles said during the meeting Tuesday. "
+        "“The budget can’t carry that,” Mayor Mattie Parker said. The vote is now set for Jan. 13.",
+        title="Fort Worth council delays police budget vote")
+    assert "“We need more officers on the street,” council member Chris Nettles said during the meeting Tuesday." in debate, debate

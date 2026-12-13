@@ -1407,6 +1407,39 @@ _PAYOFF_RE = re.compile(r"(?:(?:instead|rather)\s*,?\s+)?(?:it|they)\s*(?:was|is
                         r"(?!\s+(?:not|unclear|unknown|still|also|too)\b)", re.I)
 
 
+# Dec 13, render 834: the Fort Worth Report's "West siders anticipate restaurant’s opening" (Duong DeVille's soft opening in
+# White Settlement) closed its caption on a scene's back-and-forth, "“Your hair,” Tran’s public relations agent said. “It’s
+# the best I can do,” Tran said.", and the sentence that says why the west side waited ("The restaurant, on Interstate 820
+# south of White Settlement Road, has been one of the area’s most awaited openings of the year.") never made it in. A quoted
+# line that answers, or is answered by, another speaker's quoted line right beside it is dialogue from a scene: each line
+# needs the other and the scene to be understood, and neither says the news. Both go. One speaker's quotes in a row ("“We’re
+# thrilled,” Parker said. “This is a big day,” she said.") are not an exchange, and a quote with more after its attribution
+# ("..., Parker said during a news conference Friday.") is not a bare line
+_SAID_VERB = r"(?:said|says|asked|asks|replied|replies|answered|added|shouted|joked|quipped|told reporters)"
+_QUOTED_LINE_RE = re.compile(r"^[“\"][^“”\"]{1,200}[”\"]\s+(?:" + _SAID_VERB + r"\s+(?P<who1>[^.!?“”\"]{2,80})"
+                             r"|(?P<who2>[^.!?“”\"]{2,80}?)\s+" + _SAID_VERB + r")\.$")
+_SPEAKER_PRONOUNS = {"he", "she", "they", "i", "we"}
+
+
+def _quoted_line_speaker(part: str) -> str:
+    """Who speaks a sentence that is one quotation and its bare attribution ("“Your hair,” Tran’s public relations agent
+    said." is "tran’s public relations agent"), lowercased; "" for any other sentence."""
+    m = _QUOTED_LINE_RE.match(part or "")
+    return (m.group("who1") or m.group("who2")).strip().lower() if m else ""
+
+
+def _same_speaker(a: str, b: str) -> bool:
+    """"Tran" is "Hao Tran", and "she" may be either; "Tran’s public relations agent" is someone else."""
+    return a == b or a in _SPEAKER_PRONOUNS or b in _SPEAKER_PRONOUNS or a.split()[-1] == b.split()[-1]
+
+
+def _in_exchange(merged: list[str], k: int) -> bool:
+    """`merged[k]` is a quoted line, and the sentence right before or after it is another speaker's quoted line."""
+    who = _quoted_line_speaker(merged[k])
+    return bool(who) and any(0 <= j < len(merged) and (other := _quoted_line_speaker(merged[j])) and not _same_speaker(who, other)
+                             for j in (k - 1, k + 1))
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1501,6 +1534,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "... turned shooting in Dallas" under an Arlington headline (render 576)
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
+        if _in_exchange(merged, k):
+            continue                                          # "“Your hair,” Tran’s public relations agent said.": a scene's dialogue (render 834)
         if _WRITER_GUESS_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|stated)\b", part):
             continue                                          # "it seems America has outgrown ...": the writer's guess (render 685)
         if _VERDICT_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|tweeted)\b", part):
