@@ -1248,3 +1248,38 @@ def test_render_816_a_north_texas_mosques_gathering_in_allen_is_allens(settings,
     kept, dropped = filter_stories([ours], settings, State(tmp_path / "s2.json"), now)
     assert [s.title for s in kept] == [ours.title], dropped
     assert kept[0].category == "community"
+
+
+def test_render_818_a_teen_suspect_arrested_is_the_teen_the_post_reported_charged(tmp_path):
+    """Dec 13, render 818: NBC 5's "Teen suspect arrested in fatal Fort Worth shooting that killed teen girl" waited on the day's
+    crime cap, one pace fill away from going out after FOX 4's "Teen charged with murder of 17-year-old girl after opening fire
+    on vehicle in Fort Worth, police say" (6:30 am) on the same Hardy Street shooting: the arrest read as a newer fact because
+    the word ahead of "arrested" was "suspect", no kind of person."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import _accused_groups, same_fatal_incident
+    from ftworthtv.state import State
+
+    posted = "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
+    nbc = "Teen suspect arrested in fatal Fort Worth shooting that killed teen girl"
+    lead = ("Police arrested a teenager in connection to a shooting in Fort Worth’s Northwest Division that killed a teenage girl "
+            "and injured a boy early Saturday morning. Fort Worth officers were dispatched to a shooting call at a residential "
+            "roadway in the 3700 block of Hardy Street.")
+    assert _accused_groups(nbc) == {"teen"}
+    assert same_fatal_incident(nbc, lead, posted) and same_fatal_incident(nbc, "", posted)
+    assert same_fatal_incident("Juvenile suspect arrested in deadly Fort Worth shooting", "", posted)
+    # two suspects, a suspect of no stated kind, another kind of person, another city or a name is still news
+    assert not same_fatal_incident("Teen suspects arrested in deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Suspect arrested in deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Man suspect arrested in deadly Fort Worth shooting", "", posted)
+    assert not same_fatal_incident("Teen suspect arrested in deadly Arlington shooting", "", posted)
+    assert not same_fatal_incident("Fort Worth police name teen suspect arrested in deadly shooting", "", posted)
+    # the shooting's first post, before any arrest, leaves the arrest news
+    first = "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
+    assert not same_fatal_incident(nbc, lead, first)
+    # the 6:30 am post holds it back for the rest of the day, as the pipeline looks it up
+    tz = ZoneInfo("America/Chicago")
+    state = State(tmp_path / "posted.json")
+    state.data["posted"]["caa96982d3cd3629"] = {"at": datetime(2026, 12, 13, 6, 30, tzinfo=tz).isoformat(), "title": posted}
+    now = datetime(2026, 12, 13, 7, 43, tzinfo=tz)
+    assert state.recent_title_like(nbc, now, hours=18, match=lambda x, y: same_fatal_incident(x, lead, y)) == posted

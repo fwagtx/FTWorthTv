@@ -3977,6 +3977,11 @@ def _accused_groups(title: str) -> set[str]:
         return set()
     groups = _WHO_GROUPS + _ACCUSED_WHO
     before = [w for w in re.findall(r"[\w’'-]+", title[:m.start()]) if w.lower() not in _ACCUSED_SKIP]
+    # Dec 13, render 818: NBC 5's "Teen suspect arrested in fatal Fort Worth shooting that killed teen girl" waited on the crime
+    # cap, one pace fill away from going out after FOX 4's "Teen charged with murder of 17-year-old girl ..." (6:30 am): the
+    # suspect is the kind of person the word ahead of it says. Two suspects ("Teen suspects arrested") stay news
+    if len(before) > 1 and before[-1].lower() == "suspect":
+        before = before[:-1]
     if before and not _ARRESTING_RE.match(before[-1]):
         # "Teen's mother charged" accuses the mother, never the teen
         return {g for g, rx in groups if rx.search(before[-1]) and not re.search(r"['’]s$", before[-1])}
