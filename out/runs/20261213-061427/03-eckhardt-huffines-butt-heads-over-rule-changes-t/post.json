@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-13T13:04:27.087558+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-061427/03-eckhardt-huffines-butt-heads-over-rule-changes-t/post.jpg",
+    "credit": "Photo: Jeffrey Clemmons via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sarah_Eckhardt.jpg",
+    "photo_id": "commons-192324066",
+    "subject": "entity:sarah eckhardt"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-061427/03-eckhardt-huffines-butt-heads-over-rule-changes-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Eckhardt, Huffines butt heads over rule changes that save Texans money, but cost billions in state revenues",
+    "caption": "Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in on August 1. He lost to Sarah Eckhardt during the November election.\n\nComptroller-elect Sarah Eckhardt, D-Texas, has criticized the outgoing Comptroller, Don Huffines, R-Texas, for adopting new rules that revenue estimates show will cost the state billions of dollars in general revenues. In an interview with CBS News Texas, Eckhardt said, \"It is unprecedented for an appointed and now lame duck Comptroller to issue rule changes with an impact on the state budget in excess of $7 billion.\"",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/eckhardt-huffines-butt-heads-rule-changes-save-texans-money-cost-billions-state-revenues/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "400f3cd639599cbd",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Eckhardt, Huffines butt heads over rule changes that save Texans money, but cost billions in state revenues",
+    "summary": "Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in on August 1. He lost to Sarah Eckhardt during the November election. Comptroller-elect Sarah Eckhardt , D-Texas, has criticized the outgoing Comptroller, Don Huffines , R-Texas, for adopting new rules that revenue estimates show will cost the state billions of dollars in general revenues. In an interview with CBS News Texas , Eckhardt said, \"It is unprecedented for an appointed and now lame duck Comptroller to issue rule changes with an impact on the state budget in excess of $7 billion.\" \"That's seven with a 'B, ' y'all. If a Comptroller can reinterpret rules to reduce tax liability by more than $7 billion, that also means that a Comptroller can issue rules at the 11th hour to increase tax liability by $7 billion. I don't think that's what the Texas Constitution ever envisioned for a Texas…",
+    "url": "https://www.cbsnews.com/texas/news/eckhardt-huffines-butt-heads-rule-changes-save-texans-money-cost-billions-state-revenues/",
+    "published": "2026-12-13T12:00:10+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/12/c16cd0d6-d832-448c-9433-85e3e0364e0d/thumbnail/1024x576/ded8572d8ffebe1984d16408c920cb5b/thumbnail-1.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local",
+        "Eye on Politics",
+        "Politics",
+        "Local News"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6555
+  }
+}
