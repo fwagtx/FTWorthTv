@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-154258/01-west-siders-anticipate-restaurant-s-opening/post.jpg",
+    "credit": "Photo: Scott Nishimura | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/13/west-siders-anticipate-restaurants-opening/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-154258/01-west-siders-anticipate-restaurant-s-opening/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "West siders anticipate restaurant’s opening",
+    "caption": "Hao Tran’s Duong DeVille celebrated its soft opening Thursday. Up at 2 a.m. to cook up a pot of rich wagyu pho, she scrambled to her full-time job as a culinary arts teacher at Trimble Tech High School, then back to the restaurant, which opened at 5 p.m. Thursday.\n\n“Your hair,” Tran’s public relations agent said. “It’s the best I can do,” Tran said.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/13/west-siders-anticipate-restaurants-opening/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "White Settlement, TX"
+  },
+  "story": {
+    "id": "115a90ad0de69620",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "West siders anticipate restaurant’s opening",
+    "summary": "Hao Tran’s Duong DeVille celebrated its soft opening Thursday. Hao Tran didn’t get much sleep the night before the soft opening of her Duong DeVille Vietnamese restaurant in White Settlement. Up at 2 a.m. to cook up a pot of rich wagyu pho, she scrambled to her full-time job as a culinary arts teacher at Trimble Tech High School, then back to the restaurant, which opened at 5 p.m. Thursday. “Your hair,” Tran’s public relations agent said. “It’s the best I can do,” Tran said. “I’m sorry.” The restaurant, on Interstate 820 south of White Settlement Road, has been one of the area’s most awaited openings of the year. And even though it’s just a 4,000-square-foot single tenant, Duong DeVille also has been eagerly anticipated by leaders in White Settlement. Restaurants around the city, mostly along Jim Wright Freeway and off of Interstate 30, lean heavily toward fast food and fast casual.…",
+    "url": "https://fortworthreport.org/2026/12/13/west-siders-anticipate-restaurants-opening/",
+    "published": "2026-12-13T21:16:36+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/HaoTran-DuongDeVille-2-300x214.jpg",
+    "image_credit": "Photo: Scott Nishimura | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Food",
+        "Fort Worth restaurants",
+        "White Settlement"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Hao Tran, sits in the dining room of her Duong DeVille restaurant, 30 minutes before her soft opening Dec. 10. 2026. (Scott Nishimura | Fort Worth Report)",
+      "page_credit": "Scott Nishimura | Fort Worth Report"
+    },
+    "category": "food",
+    "relevance": 1,
+    "score": 1.3945
+  }
+}
