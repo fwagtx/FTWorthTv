@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-094229/01-fort-worth-forecast-for-sunday-december-13/post.jpg",
+    "credit": "Photo: CorraleH via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rain_on_a_blue_umbrella.jpg",
+    "photo_id": "lib-rain-on-a-blue-umbrella-jpg",
+    "subject": "beat:rain"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-094229/01-fort-worth-forecast-for-sunday-december-13/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Fort Worth forecast: partly sunny then rain showers, high near 53",
+    "caption": "Partly sunny then rain showers and a high of 53 in Fort Worth today. Chance rain showers then mostly cloudy, low near 35° tonight.",
+    "first_comment": "Source: National Weather Service https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline sunrise",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "forecast-2026-12-13",
+    "source": "National Weather Service Fort Worth",
+    "source_kind": "nws_forecast",
+    "title": "Fort Worth forecast for Sunday, December 13",
+    "summary": "Today: Partly Sunny then Rain Showers, high near 53°F. Wind 5 to 15 mph N. Rain chance 87%. Tonight: Chance Rain Showers then Mostly Cloudy, low near 35°. Rain showers after noon. Partly sunny. High near 53, with temperatures falling to around 48 in the afternoon. North wind 5 to 15 mph, with gusts as high as 25 mph. Chance of precipitation is 90%. New rainfall amounts between a tenth and quarter of an inch possible.",
+    "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308",
+    "published": "2026-12-13T15:41:57.689173+00:00",
+    "category_hint": "weather",
+    "image_url": null,
+    "image_credit": null,
+    "image_license": "public-domain",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "high": 53,
+      "short": "Partly Sunny then Rain Showers",
+      "icon": "https://api.weather.gov/icons/land/day/bkn/rain_showers,90?size=medium",
+      "low": 35,
+      "pop": 87,
+      "wind": "5 to 15 mph",
+      "scope": "local"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.95
+  }
+}
