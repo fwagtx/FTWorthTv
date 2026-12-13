@@ -478,7 +478,15 @@ def is_boilerplate(text: str) -> bool:
     Report's "Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County." went
     into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
-    return any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
+    return (any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
+            or bool(_MENU_RUN_RE.search(low)))
+
+
+# Dec 13, render 829: NBC 5's "Six DFW teams headed to high school football state championships this week in Arlington" kept
+# the page's playoff menu, "2026 Playoffs Schedules and Results 6A | 5A | 4A | 3A | 2A | 1A.", as the caption's second
+# sentence. Words split by pipes are the page's menu or a list of links, never a sentence of the story. One pipe can be a
+# photo credit's "(Name | Outlet)", which the byline rules handle; two within a few words are a menu
+_MENU_RUN_RE = re.compile(r"\|[^|.!?]{1,40}\|")
 
 
 # Dec 9, render 685: FOX 4's "FOX 4 is working to gather more details." closed the American Airlines caption: the newsroom's

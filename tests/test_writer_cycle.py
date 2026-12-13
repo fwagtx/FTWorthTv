@@ -9531,3 +9531,41 @@ def test_render_815_background_ahead_of_the_news_goes_after_it(settings):
     eck.category = "sports"
     copy, _ = write_copy(eck, settings, now, force_template=True)
     assert copy.caption.startswith("TCU officially introduced Eck as its new head coach"), copy.caption
+
+
+def test_render_829_a_pages_menu_split_by_pipes_is_never_a_caption_sentence(settings):
+    """Dec 13, render 829: NBC 5's "Six DFW teams headed to high school football state championships this week in Arlington"
+    kept the page's playoff menu, "2026 Playoffs Schedules and Results 6A | 5A | 4A | 3A | 2A | 1A.", as the caption's second
+    sentence. Words split by pipes are the page's menu or a list of links, never a sentence of the story: it goes, and the
+    lede that says the headline more fully takes the dek's place, as it would have with no menu between them. One pipe, a
+    photo credit's "(Name | Outlet)", is not a menu."""
+    from ftworthtv.writer import is_boilerplate, write_copy
+    now = datetime(2026, 12, 13, 19, 13, tzinfo=timezone.utc)
+    summary = ("Six DFW teams are playing for Texas high school football titles. See the full Class 1A-6A schedule, matchups, "
+               "times and ticket info. 2026 Playoffs Schedules and Results 6A | 5A | 4A | 3A | 2A | 1A. The stage is set for the "
+               "2026 Texas high school football state championships, with six North Texas teams competing for state titles this "
+               "week. North Crowley, Allen, Frisco Lone Star, Brock and Stephenville are all returning to the state championship "
+               "game, while Mansfield Timberview makes its first appearance. State champions will be crowned in Classes 1A through "
+               "6A, and all games are played at AT&T Stadium in Arlington. North Crowley returns to the championship game after "
+               "winning a state title in 2024. The North Crowley Panthers will face Houston's Sheldon King Panthers in the "
+               "Division II title game on Friday. On Saturday, the Allen Eagles will make their sixth state championship appearance…")
+    st = Story(id="0d9f97b133b4998a", source="NBC 5 DFW", source_kind="rss",
+               url=("https://www.nbcdfw.com/news/sports/hs-sports/six-dfw-teams-headed-to-2026-texas-hs-football-state-"
+                    "championships-this-week-in-arlington/4118025/"),
+               published=datetime(2026, 12, 13, 18, 32, 58, tzinfo=timezone.utc),
+               title="Six DFW teams headed to high school football state championships this week in Arlington",
+               summary=summary, extra={"feed_title": "NBC 5 Dallas-Fort Worth", "national": False, "feed_tags": ["post"],
+                                       "scope": "local"})
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == (
+        "The stage is set for the 2026 Texas high school football state championships, with six North Texas teams competing "
+        "for state titles this week. North Crowley, Allen, Frisco Lone Star, Brock and Stephenville are all returning to the "
+        "state championship game, while Mansfield Timberview makes its first appearance.\n\nState champions will be crowned in "
+        "Classes 1A through 6A, and all games are played at AT&T Stadium in Arlington."), copy.caption
+    for menu in ("2026 Playoffs Schedules and Results 6A | 5A | 4A | 3A | 2A | 1A.", "Home | News | Weather | Sports | Traffic",
+                 "Scores and schedules: Football | Volleyball | Basketball."):
+        assert is_boilerplate(menu), menu
+    for keep in ("North Crowley beat Duncanville 35-28 to reach the Class 6A Division II state championship game.",
+                 "Students painted the mural over the summer (Cristian ArguetaSoto | Fort Worth Report)."):
+        assert not is_boilerplate(keep), keep
