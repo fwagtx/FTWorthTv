@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 7
+    "2026-12-13": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -269,7 +269,7 @@
     "2026-12-13": {
       "crime": 2,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 2
     }
   },
@@ -402,7 +402,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 6
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -532,16 +532,11 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 3,
+      "local": 4,
       "texas": 2
     }
   },
   "deferred": {
-    "057dae267250897c": {
-      "at": "2026-12-11T19:17:48.909103+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Marvel’s Wolverine for PS5 is half off for the next several hours"
-    },
     "07ad9aab25c175c1": {
       "at": "2026-12-11T23:54:45.264235+00:00",
       "reason": "daily cap for culture reached",
@@ -566,11 +561,6 @@
       "at": "2026-12-12T03:46:56.234928+00:00",
       "reason": "daily cap for crime reached",
       "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
-    },
-    "589e1cd4ed156e25": {
-      "at": "2026-12-11T19:17:48.909092+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police officers shot and killed a man in a county mental health facility after he…"
     },
     "58cf1ab3dce09a53": {
       "at": "2026-12-12T00:48:58.000570+00:00",
@@ -664,7 +654,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T12:55:00-06:00",
+  "last_post_at": "2026-12-13T13:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -887,6 +877,19 @@
       "source": "Fort Worth Report",
       "title": "When is winter break for Fort Worth-area students? Here are the dates",
       "url": "https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/"
+    },
+    "0d9f97b133b4998a": {
+      "at": "2026-12-13T13:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466599768",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9213899297651474263",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Six DFW teams headed to high school football state championships this week in Arlington",
+      "url": "https://www.nbcdfw.com/news/sports/hs-sports/six-dfw-teams-headed-to-2026-texas-hs-football-state-championships-this-week-in-arlington/4118025/"
     },
     "0ebc3774e0c90157": {
       "at": "2026-12-10T13:07:00-06:00",
@@ -8417,7 +8420,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 437,
+  "total_posts": 438,
   "tried": {
     "134baac012415441": {
       "at": "2026-12-13T17:43:07.191897+00:00",
@@ -8490,7 +8493,7 @@
       "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fdce7319e23b1d22": {
-      "at": "2026-12-13T16:43:39.975675+00:00",
+      "at": "2026-12-13T19:20:05.921172+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     },
