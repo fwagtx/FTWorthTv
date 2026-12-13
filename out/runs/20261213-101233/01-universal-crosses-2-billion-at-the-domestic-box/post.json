@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-101233/01-universal-crosses-2-billion-at-the-domestic-box/post.jpg",
+    "credit": "Photo: Bahnfrend via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Universal_Store_Booragoon,_2026_(01).jpg",
+    "photo_id": "commons-195969369",
+    "subject": "entity:universal"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-101233/01-universal-crosses-2-billion-at-the-domestic-box/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026",
+    "caption": "Universal has officially surpassed $2 billion at the domestic box office, becoming the first studio to reach the milestone in 2026 with less than a month until the new year.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/box-office/universal-domestic-box-office-odyssey-super-mario-obsession-1236973337/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "892623c238483f94",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026",
+    "summary": "Universal has officially surpassed $2 billion at the domestic box office, becoming the first studio to reach the milestone in 2026. Universal has officially surpassed $2 billion at the domestic box office, becoming the first studio to reach the milestone in 2026 with less than a month until the new year. This is the second time the studio has hit that number; the first came in 2015, thanks to a slate bolstered by titles like “Jurassic World,” “Furious 7,” and “Minions.”",
+    "url": "https://variety.com/2026/film/box-office/universal-domestic-box-office-odyssey-super-mario-obsession-1236973337/",
+    "published": "2026-12-13T16:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/MCDODYS-UV004-MCDSUMA-UV037-MCDOBSE-UC010-MCDODYS-UV018-1000.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "Box Office",
+        "News",
+        "Universal"
+      ],
+      "scope": "national",
+      "national_term": "box office"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.366
+  }
+}
