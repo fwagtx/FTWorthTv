@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-084229/01-esa-lindell-and-tyler-myers-get-1st-goals-as-sta/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-084229/01-esa-lindell-and-tyler-myers-get-1st-goals-as-sta/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Esa Lindell and Tyler Myers get 1st goals as Stars score season high in 8-4 win over Blues",
+    "caption": "Esa Lindell and Tyler Myers each scored his first goal of the season on a long shot that went in without a deflection.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/esa-lindell-and-tyler-myers-get-1st-goals-as-stars-score-season-high-in-8-4-win-over-blues/616-8f19b9bd-ae94-4263-bec8-1acaf2ec7757\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "da5c1b7fc6b258ac",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Esa Lindell and Tyler Myers get 1st goals as Stars score season high in 8-4 win over Blues",
+    "summary": "Esa Lindell and Tyler Myers each scored his first goal of the season on a long shot that went in without a deflection.",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/esa-lindell-and-tyler-myers-get-1st-goals-as-stars-score-season-high-in-8-4-win-over-blues/616-8f19b9bd-ae94-4263-bec8-1acaf2ec7757",
+    "published": "2026-12-13T14:32:16+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/2bdc5f37-8eaa-4444-b997-98cf64791e33/20261213T043507/2bdc5f37-8eaa-4444-b997-98cf64791e33_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "associatedpress",
+        "syndication",
+        "stars",
+        "sports",
+        "nhl",
+        "hockey"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0656
+  }
+}
