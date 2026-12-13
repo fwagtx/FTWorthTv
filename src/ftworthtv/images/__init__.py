@@ -361,8 +361,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             weather_text = " ".join(str(x) for x in (story.extra.get("event") or story.title.split(":", 1)[0],
                                                      story.extra.get("short"))).lower()
         if story.source_kind in ("nws_forecast", "nws_alert") or copy.category == "weather" and sp.mode == "beat":
-            from .subject import weather_topics
-            lib_topics = weather_topics(weather_text)
+            from .subject import period_weather, weather_topics
+            # Dec 13, render 817: "Partly Sunny then Rain Showers" (87%) is a day of rain, never a cloudless blue sky
+            lib_topics = weather_topics(period_weather(weather_text) if story.source_kind == "nws_forecast" else weather_text)
             sp.mode = "beat"
         elif sp.mode == "entity":
             lib_topics = list(sp.entity_topics)

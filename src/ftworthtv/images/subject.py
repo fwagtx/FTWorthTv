@@ -887,7 +887,10 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         low = subject.lower()
         _, _, topic = low.partition(":")
         named = {t for _, topics in WEATHER_TOPICS for t in topics}
-        if low.startswith("beat:") and topic in named and topic not in weather_topics(f"{title} {body}"):
+        text = f"{title} {body}"
+        if kind == "nws_forecast":
+            text = period_weather(text)          # a day that turns to likely rain is shown as one (render 817)
+        if low.startswith("beat:") and topic in named and topic not in weather_topics(text):
             return False, f"a {topic} photo does not show these conditions"   # Nov 23: a freeze drew the 2021 snowstorm
     low = subject.lower()
     kind, _, value = low.partition(":")
@@ -966,6 +969,27 @@ def weather_topics(text: str) -> list[str]:
         if hits and (best_at is None or min(hits) < best_at):
             best, best_at = topics, min(hits)
     return best if best is not None else ["skyline", "downtown"]
+
+
+# Dec 13, render 817: the NWS forecast "Partly Sunny then Rain Showers, high near 57" (rain chance 87%, "rain showers after noon")
+# drew the downtown skyline under a cloudless blue sky: the picture followed the sky the forecast names first. In the NWS's short
+# forecast for one period, "then" joins what the sky does first and what comes later the same day, and rain, showers, storms or
+# snow that come later with no "chance", "slight chance", "isolated" or "scattered" before them are likely or near certain by the
+# NWS's own wording: they are the day's weather, and the picture shows them. A later chance of rain keeps the sky named first;
+# only today's period is read (tonight's rain never changes today's picture), and a station's headline keeps the order it names
+_PERIOD_PRECIP_RE = re.compile(
+    r"\b(?:sunny|clear|cloudy|fog)\s+then\s+"
+    r"(?!(?:a\s+)?(?:slight\s+)?chance\b|isolated\b|scattered\b|patchy\b|areas\b|widely\b)"
+    r"(?P<precip>[a-z ]*?\b(?:rain|showers|drizzle|thunderstorms?|snow|sleet|freezing rain|wintry mix)\b[^.,;]*)", re.I)
+
+
+def period_weather(text: str) -> str:
+    """An NWS forecast's conditions with the period's likely rain named first, for weather_topics: 'Partly Sunny then Rain
+    Showers' is a day of rain; 'Sunny then Slight Chance Rain Showers' is still a sunny one. Only the first sentence (today's
+    period, as the forecast story writes it) is read."""
+    t = text or ""
+    m = _PERIOD_PRECIP_RE.search(t.split(". ", 1)[0])
+    return f"{m.group('precip').strip()} {t}" if m else t
 
 
 VENUE_WORDS = ("arena", "stadium", "field", "center", "centre", "hall", "theater", "theatre", "coliseum", "ballpark", "speedway",

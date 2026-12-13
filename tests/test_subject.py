@@ -608,3 +608,43 @@ def test_render_748_a_street_name_needs_the_city_in_the_photo_name():
     assert elsewhere == []                                                  # no city to check a street against: no search
     honey = [q for q, label in provider_queries(plan, title, "food", people_allowed=True, city="Fort Worth") if label == "entity:howdy honey"]
     assert honey and all("fort worth" not in q[2] for q in honey)           # the shop itself is still searched by its name
+
+
+def test_render_817_a_partly_sunny_day_that_turns_to_likely_rain_is_shown_as_rain(settings, tmp_path, monkeypatch):
+    """Dec 13, render 817: the NWS forecast "Partly Sunny then Rain Showers, high near 57" (rain chance 87%, "rain showers after
+    noon") went on the card with the downtown skyline under a cloudless blue sky: the picture followed the sky named first."""
+    from ftworthtv import images
+    from ftworthtv.images.subject import period_weather, subject_fits, weather_topics
+    from ftworthtv.models import PostCopy, PostDraft, Story
+    from ftworthtv.state import State
+    text = "fort worth forecast for sunday, december 13 partly sunny then rain showers none"
+    assert weather_topics(period_weather(text))[0] == "rain"
+    assert weather_topics(text)[0] == "sunshine"                 # a station's headline still keeps the order it names
+    for later in ("Rain Showers Likely", "Showers And Thunderstorms", "Rain"):
+        assert weather_topics(period_weather(f"Mostly Sunny then {later}"))[0] == "rain", later
+    for chance in ("Slight Chance Rain Showers", "Chance Rain Showers", "Isolated Showers And Thunderstorms", "Scattered Showers"):
+        assert weather_topics(period_weather(f"Partly Sunny then {chance}"))[0] == "sunshine", chance
+    assert weather_topics(period_weather("Rain Showers then Partly Sunny"))[0] == "rain"
+    assert weather_topics(period_weather("Patchy Fog then Sunny"))[0] == "clouds"
+    title = "Fort Worth forecast for Sunday, December 13"
+    body = ("Today: Partly Sunny then Rain Showers, high near 57°F. Wind 5 to 15 mph N. Rain chance 87%. Tonight: Chance Rain "
+            "Showers then Mostly Cloudy, low near 35°. Rain showers after noon. Partly sunny. High near 57, with temperatures "
+            "falling to around 54 in the afternoon. North wind 5 to 15 mph, with gusts as high as 25 mph. Chance of precipitation "
+            "is 90%. New rainfall amounts between a tenth and quarter of an inch possible.")
+    ok, why = subject_fits(title, body, "weather", "beat:sunshine", kind="nws_forecast")
+    assert not ok and "sunshine photo does not show these conditions" in why
+    assert subject_fits(title, body, "weather", "beat:rain", kind="nws_forecast")[0]
+    sunny = "Today: Sunny, high near 60°F. Wind 5 mph S. Tonight: Partly Cloudy then Rain Showers, low near 45°."
+    assert subject_fits(title, sunny, "weather", "beat:sunshine", kind="nws_forecast")[0]   # tonight's rain is tonight's
+    # the card's picture is asked of the rain topic first
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    story = Story(id="forecast-2026-12-13", source="National Weather Service Fort Worth", source_kind="nws_forecast", title=title,
+                  summary=body, url="https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308", category="weather",
+                  official=True, extra={"high": 57, "short": "Partly Sunny then Rain Showers", "low": 35, "pop": 87,
+                                        "icon": "https://api.weather.gov/icons/land/day/bkn/rain_showers,90?size=medium"})
+    copy = PostCopy(category="weather", headline="Fort Worth forecast: partly sunny then rain showers, high near 57",
+                    caption="Rain showers after noon.", image_query="Fort Worth skyline")
+    images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asked and asked[0][0] == "rain", asked
