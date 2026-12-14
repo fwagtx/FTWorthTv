@@ -1554,8 +1554,13 @@ def press_release(title: str, summary: str = "") -> bool:
 _DEAL_TITLE_RE = re.compile(r"^(?P<firm>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,4}?)\s+(?i:completes|closes|brokers|arranges|"
                             r"negotiates|finalizes|facilitates|represents|secures)\b(?i:.{0,60}?\b(?:sales?|leases?|leasing|"
                             r"acquisitions?|purchases?|dispositions?|financing|transactions?|loans?))\b")
-_BROKER_CREDIT_RE = re.compile(r"\b(?:represented|advised) the (?:seller|buyer|landlord|tenant|owner|purchaser|lessor|lessee|borrower|"
-                               r"lender)s?\b|\b(?:brokered|arranged|negotiated) the (?:sale|lease|transaction|deal|financing|loan)\b", re.I)
+# Dec 14, render 849: the Business Press's "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne Amid Growing Industrial
+# Investment" was LanCarte's own release too ("Cleburne, TEXAS –December 2026 – LanCarte Commercial has completed the sale ...
+# Sarah LanCarte, Finn Wilson and Riley Dean, represented both the buyer and seller in the transaction"): a firm that represented
+# both sides of its deal credits itself twice, and the release is no less its own
+_BROKER_CREDIT_RE = re.compile(r"\b(?:represented|advised) (?:both (?:the )?|the )(?:seller|buyer|landlord|tenant|owner|purchaser|lessor|"
+                               r"lessee|borrower|lender)s?\b|\b(?:represented|advised) both (?:parties|sides)\b|"
+                               r"\b(?:brokered|arranged|negotiated) the (?:sale|lease|transaction|deal|financing|loan)\b", re.I)
 
 
 # Dec 11, render 748: the Fort Worth Business Press's "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to

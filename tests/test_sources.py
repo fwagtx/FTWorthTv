@@ -2053,3 +2053,57 @@ def test_render_782_an_outlets_call_to_vote_in_its_own_awards_is_its_promotion(s
                                        "FWWMAF26", "local", "music", "music awards"]})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"
+
+
+def test_render_849_a_broker_that_represented_both_sides_is_an_ad_and_its_town_is_no_subject(settings, now):
+    """Dec 14, render 849: the Fort Worth Business Press's "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne Amid
+    Growing Industrial Investment" was LanCarte's own release ("Sarah LanCarte, Finn Wilson and Riley Dean, represented both
+    the buyer and seller in the transaction"), drafted as business news; and "Cleburne" was searched as its subject and found
+    a felt banner of Cleburne's Business and Professional Women's Club."""
+    from datetime import timedelta
+    from ftworthtv.filters import brokerage_release, filter_stories
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import _is_place, plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne Amid Growing Industrial Investment"
+    body = ("Cleburne, TEXAS –December 2026 – LanCarte Commercial has completed the sale of approximately 105 acres located at "
+            "3856 Windmill Rd just off the Chisholm Trail in Cleburne, Texas. Sarah LanCarte, Finn Wilson and Riley Dean, "
+            "represented both the buyer and seller in the transaction. Plans for the property include approximately 1 million "
+            "square feet of industrial development, representing another significant investment in Cleburne’s expanding "
+            "industrial market.")
+    assert brokerage_release(title, body)
+    assert brokerage_release("LanCarte Commercial closes industrial lease in Burleson",
+                             "LanCarte Commercial's Riley Dean represented both parties.")
+    assert brokerage_release("LanCarte Commercial closes industrial lease in Burleson",
+                             "LanCarte Commercial represented both buyer and seller.")
+    # a deal story that credits no broker, or another firm's brokers, stays news
+    assert not brokerage_release(title, "Plans for the property include approximately 1 million square feet of development.")
+    assert not brokerage_release("Hillwood Completes Sale of Alliance Warehouse", "CBRE represented both the buyer and seller.")
+    assert not brokerage_release("Burnett Plaza sells to Dallas investor", "CBRE represented both the buyer and the seller.")
+    assert not brokerage_release("LanCarte Commercial completes land sale in Cleburne", "The deal represented both a gain and a loss.")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="e531b6ecc849af6c", source="Fort Worth Business Press", source_kind="rss", title=title, summary=body,
+                  url="https://fortworthbusiness.com/featured/lancarte-commercial-completes-105-acre-land-sale-in-cleburne-amid-"
+                      "growing-industrial-investment/",
+                  published=now - timedelta(hours=1), category_hint="business", always_relevant=True, weight=0.5,
+                  image_policy="none", extra={"scope": "local", "feed_title": "The Business Press"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a broker's release about a deal it brokered (reads like an ad)"
+
+    # the town is where the story happens, never its photo's subject, and Fort Worth's police cars, fire trucks and city
+    # hall never stand in for its own
+    assert "Cleburne" not in plan_subject(title, body, "business").search_names
+    for town in ("Cleburne", "Granbury", "Mineral Wells", "Decatur", "Waxahachie", "Midlothian", "Stephenville", "Glen Rose",
+                 "Springtown", "Willow Park", "Haltom City", "Richland Hills", "Kennedale", "Everman", "Pantego"):
+        assert _is_place(town), town
+    assert not _is_place("LanCarte Commercial")
+    head = "Cleburne police arrest man after chase on Main Street"
+    assert "police" not in topics_for(head, "crime", "local", title=head)
+    head = "Granbury firefighters battle house fire overnight"
+    assert "fire" not in topics_for(head, "breaking", "local", title=head)
+    head = "Cleburne city council approves new budget"
+    assert "city-hall" not in topics_for(head, "politics", "local", title=head)
+    head = "Fort Worth police arrest man after chase on Main Street"            # Fort Worth's own keep their pictures
+    assert "police" in topics_for(head, "crime", "local", title=head)

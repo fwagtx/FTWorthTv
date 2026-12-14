@@ -45,6 +45,9 @@ PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "nort
           "keller", "southlake", "mansfield", "grand prairie", "burleson", "haslet", "north richland hills", "hurst", "euless",
           "bedford", "grapevine", "weatherford", "benbrook", "white settlement", "saginaw", "crowley", "azle", "colleyville",
           "watauga", "forest hill", "river oaks", "lake worth", "aledo", "roanoke", "trophy club", "westlake", "the colony", "denton county",
+          # Dec 14, render 849 ("Cleburne" searched as a land sale's subject): Tarrant County's other towns are places too
+          "haltom city", "richland hills", "kennedale", "everman", "pantego", "dalworthington gardens", "blue mound", "sansom park",
+          "westworth village", "edgecliff village",
           "parker county", "johnson county", "dallas county", "u.s.", "america", "united states",
           "south central texas", "central texas", "north central texas", "hill country", "coastal bend", "rio grande valley", "east texas",
           "west texas", "south texas", "southeast texas", "panhandle", "texas panhandle", "gulf coast", "big bend", "permian basin",

@@ -170,7 +170,14 @@ OTHER_CITIES = ("dallas", "houston", "austin", "san antonio", "arlington", "dent
                 # Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in
                 # Flower Mound" searched "Flower Mound" as its subject and found "Nicole's Fairy Tree Chalkbox in Flower Mound
                 # TX": a Denton County town is where a story happens, like the cities above, never what its photo shows
-                "flower mound", "lewisville", "highland village", "little elm", "coppell")
+                "flower mound", "lewisville", "highland village", "little elm", "coppell",
+                # Dec 14, render 849: the Business Press's "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne ..."
+                # searched "Cleburne" as its subject and found a felt banner of Cleburne's Business and Professional Women's
+                # Club: the towns of the counties around Tarrant (Johnson, Hood, Parker, Wise, Ellis, Palo Pinto, Erath,
+                # Somervell) are where a story happens, like Flower Mound, never what its photo shows; and Fort Worth's police
+                # cars, fire trucks and city hall never stand in for theirs
+                "cleburne", "granbury", "mineral wells", "decatur", "waxahachie", "midlothian", "stephenville", "glen rose",
+                "springtown", "willow park")
 
 
 VENUE_NAMES = {"att-stadium": ("at&t stadium",), "globe-life-field": ("globe life",), "aac": ("american airlines center",),

@@ -972,5 +972,15 @@
   "mode": "beat",
   "happened": true,
   "lesson": "Dec 13 (render 846): NBC 5's story on a break-in at Ten Bells, a bar in Dallas' Bishop Arts District, was filed as food for \"bar\" and drew the library's barbecue plate (beat:Texas barbecue plate): a break-in, or a business burglarized, is a happening at that place, seen on its own surveillance video, so the picture is of it or a text card, never a plate of food from the bar's beat; it is crime, wherever it was"
+ },
+ {
+  "title": "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne Amid Growing Industrial Investment",
+  "body": "Cleburne, TEXAS –December 2026 – LanCarte Commercial has completed the sale of approximately 105 acres located at 3856 Windmill Rd just off the Chisholm Trail in Cleburne, Texas.",
+  "category": "business",
+  "mode": "search",
+  "not_search": [
+   "Cleburne"
+  ],
+  "lesson": "Dec 14 (render 849): the Fort Worth Business Press's reprint of LanCarte Commercial's release searched \"Cleburne\" as its subject and found a felt banner of Cleburne's Business and Professional Women's Club: a Johnson County town is where a story happens, like Flower Mound, never what its photo shows"
  }
 ]
