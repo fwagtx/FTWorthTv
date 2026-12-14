@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 14
+    "2026-12-13": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -272,7 +272,7 @@
       "culture": 2,
       "food": 1,
       "politics": 2,
-      "sports": 4,
+      "sports": 5,
       "weather": 2
     }
   },
@@ -405,7 +405,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 1
     }
   },
@@ -536,7 +536,7 @@
     },
     "2026-12-13": {
       "dfw": 2,
-      "local": 10,
+      "local": 11,
       "texas": 2
     }
   },
@@ -555,11 +555,6 @@
       "at": "2026-12-12T03:46:56.234928+00:00",
       "reason": "daily cap for crime reached",
       "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
-    },
-    "58cf1ab3dce09a53": {
-      "at": "2026-12-12T00:48:58.000570+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "The Music Awards Ballot for 2026 is Now Live!"
     },
     "6f8b1851071ac3b0": {
       "at": "2026-12-12T22:44:57.054059+00:00",
@@ -611,10 +606,10 @@
       "reason": "daily cap for crime reached",
       "title": "Teen killed, another wounded after shooting in Fort Worth, police say"
     },
-    "dbaa02186957f8a6": {
-      "at": "2026-12-12T00:48:58.000562+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Police officer arrested again by Arlington Police Department"
+    "da40190632802df7": {
+      "at": "2026-12-14T01:16:04.983451+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
     },
     "e2ea0c9fd267fad1": {
       "at": "2026-12-12T02:44:47.460900+00:00",
@@ -630,10 +625,15 @@
       "at": "2026-12-12T21:26:28.679833+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigating shooting involving Dallas ISD officer"
+    },
+    "fdce7319e23b1d22": {
+      "at": "2026-12-14T01:16:04.983453+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T18:56:00-06:00",
+  "last_post_at": "2026-12-13T19:28:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3868,6 +3868,19 @@
       "source": "Fort Worth Report",
       "title": "Physical therapy clinic wins as year’s most notable emerging small business",
       "url": "https://fortworthreport.org/2026/12/10/physical-therapy-clinic-wins-as-years-most-notable-emerging-small-business/"
+    },
+    "a1102defbf33383d": {
+      "at": "2026-12-13T19:28:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466939280",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6227837574895519589",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (women's basketball)",
+      "title": "Campbell Notches 100th Career TCU Head Coaching Win",
+      "url": "https://gofrogs.com/news/2026/12/13/womens-basketball-campbell-notches-100th-career-tcu-head-coaching-win"
     },
     "a1160e2cb66f5e79": {
       "at": "2026-12-08T11:27:00-06:00",
@@ -8487,7 +8500,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 444,
+  "total_posts": 445,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-13T23:23:41.703410+00:00",
@@ -8495,7 +8508,7 @@
       "title": "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI investigation"
     },
     "134baac012415441": {
-      "at": "2026-12-13T22:42:53.873062+00:00",
+      "at": "2026-12-14T01:16:04.984337+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
     },
