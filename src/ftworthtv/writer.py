@@ -470,7 +470,14 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "read the original article", "originally published in", "originally appeared in", "more business content",
                # Dec 11, render 754: CBS News Texas's lead ended "We'll update as more information becomes available. © 2026 CBS
                # Broadcasting Inc. All Rights Reserved." and both went into the caption: the outlet's promise and its copyright
-               "we'll update", "we will update", "all rights reserved", "broadcasting inc", "©")
+               "we'll update", "we will update", "all rights reserved", "broadcasting inc", "©",
+               # Dec 14, render 872: the Fort Worth Report's "Why Tarrant County could have clout in the new Democrat-led Texas
+               # House" drafted with "News decisions are made independently of our board members and financial supporters." as its
+               # caption's second sentence: the outlet's sponsorship disclosure (after "Editor's note: ... is sponsored by Kelly
+               # Hart."), which on our page reads as our own board and supporters
+               "news decisions are made independently", "independently of our board", "our editorial independence",
+               "editorial independence policy", "financial supporter of the fort worth report",
+               "financial supporters of the fort worth report")
 
 
 def is_boilerplate(text: str) -> bool:

@@ -7893,6 +7893,45 @@ def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_n
         ["Today will be cloudy.", "However, winds gust to 20 mph."]
 
 
+def test_render_872_a_newsroom_s_sponsorship_disclaimer_is_not_a_caption_sentence(settings):
+    """Dec 14, render 872. The Fort Worth Report's "Why Tarrant County could have clout in the new Democrat-led Texas House"
+    drafted with "News decisions are made independently of our board members and financial supporters." as its caption's second
+    sentence: the outlet's disclosure under "Editor's note: The Fort Worth Report's legislative coverage is sponsored by Kelly
+    Hart." Posted by us, "our board members" reads as Fort Worth Daily's own board. A newsroom's independence and sponsor
+    disclosures are boilerplate, like the sponsor line before them."""
+    from ftworthtv.writer import is_boilerplate, write_copy
+    for line in ("News decisions are made independently of our board members and financial supporters.",
+                 "Read about our editorial independence policy here.",
+                 "Our editorial independence policy is available here.",
+                 "Disclosure: Texas Christian University is a financial supporter of the Fort Worth Report.",
+                 "Editor’s note: The Fort Worth Report’s legislative coverage is sponsored by Kelly Hart ."):
+        assert is_boilerplate(line), line
+    for line in ("The board members voted 5-2 to approve the budget.",
+                 "The district's financial supporters pledged $2 million to the new stadium.",
+                 "Council members said the auditor works independently of the city manager.",
+                 "Anchored by Fort Worth, now the nation’s 10th largest city, Tarrant County has traditionally been a force in the "
+                 "Legislature."):
+        assert not is_boilerplate(line), line
+    dek = "Democrats will outnumber Republicans in Tarrant County’s Texas House delegation for the first time since 1985."
+    summary = (dek + " Editor’s note: The Fort Worth Report’s legislative coverage is sponsored by Kelly Hart . News decisions are "
+               "made independently of our board members and financial supporters. Read more about our editorial independence policy "
+               "here . AUSTIN — For the first time in more than four decades, Democrats will outnumber Republicans in Tarrant "
+               "County’s delegation to the incoming Texas House, reflecting the election-year upheaval that is launching Democrats "
+               "into power from the governor’s office on down. Anchored by Fort Worth, now the nation’s 10th largest city, Tarrant "
+               "County has traditionally been a force in the Legislature. The county’s incoming delegation is poised to extend and "
+               "perhaps expand that trend with a cast of well-positioned senior members from both parties and a flock of…")
+    story = Story(id="f4d58265dc9192ae", source="Fort Worth Report", source_kind="rss", title="Why Tarrant County could have "
+                  "clout in the new Democrat-led Texas House", summary=summary, url="https://fortworthreport.org/2026/12/14/why-"
+                  "tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/",
+                  published=datetime(2026, 12, 14, 23, 23, 2, tzinfo=timezone.utc), category="politics",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport",
+                         "feed_tags": ["Local Government", "#Lead", "Texas Legislature"]})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 14, 23, 42, 33, tzinfo=timezone.utc), force_template=True)
+    for words in ("independently", "board members", "financial supporters", "sponsored", "Kelly Hart", "editorial independence"):
+        assert words not in copy.caption, (words, copy.caption)
+    assert copy.caption.startswith(dek), copy.caption
+
+
 def test_render_870_the_first_keeps_what_it_counts_and_a_shelter_takes_no_skyline(settings, tmp_path, monkeypatch):
     """Dec 14, render 870. The Fort Worth Report's H-E-B plat story lost "The tract, owned by San Antonio-based H-E-B Grocery Co.
     LP, is divided into two lots." as a repeat of the dek's "San Antonio-based H-E-B Grocery Co. LP", and the caption kept "The
