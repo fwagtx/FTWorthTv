@@ -682,3 +682,36 @@ def test_render_823_a_film_studio_at_the_box_office_is_the_studio_never_a_shop_w
     music = "Universal Music Group signs Fort Worth rapper"
     for (_, _, words), _ in provider_queries(plan_subject(music, "", "culture"), music, "culture"):
         assert STUDIO_WORDS not in words
+
+
+def test_render_861_a_name_that_runs_on_across_for_is_searched_whole():
+    # Dec 14, render 861: CBS News Texas's "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie"
+    # searched "LifeLine" alone and drew "Lifeline of human", a gnarled roadside tree in India
+    from ftworthtv.images.subject import provider_queries
+    title = "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie"
+    body = ("CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 local non-profits making a major "
+            "difference in communities across North Texas. LifeLine for Families is one of them. Vivian Morris is the "
+            "executive director for LifeLine for Families.")
+    found = entities(title, body)
+    assert "LifeLine for Families" in found and "LifeLine" not in found
+    plan = plan_subject(title, body, "community")
+    words = {q[2] for q, label in provider_queries(plan, title, "community", people_allowed=True, city="Grand Prairie")
+             if label == "entity:lifeline for families"}
+    assert words and all(w[0] == "lifeline for families" for w in words), words
+    assert not any(label == "entity:lifeline" for _, label in provider_queries(plan, title, "community", people_allowed=True))
+    # names the story writes whole, capitals and all
+    assert "Habitat for Humanity" in entities("Fort Worth family gets the keys to their new Habitat for Humanity home",
+                                              "Habitat for Humanity of Fort Worth handed over the keys on Saturday.")
+    assert "Toys for Tots" in entities("Mansfield ISD presents check donations to Toys for Tots",
+                                       "Mansfield ISD students raised money for Toys for Tots this month.")
+    # the text must write the name: a lowercase phrase, or no text at all, joins nothing
+    assert "LifeLine for Families" not in entities(title, "The group is a lifeline for families in Grand Prairie.")
+    assert "LifeLine for Families" not in entities(title)
+    # a place before "for" is where something goes, a holiday or a day after it is when, and a generic word left alone once
+    # the capitalised common word goes is any town's center
+    assert not any("for" in e.split() for e in entities("Frogs Head to Lubbock for Thanksgiving Showdown",
+                                                        "TCU heads to Lubbock for Thanksgiving to face Texas Tech."))
+    assert "Center for Women" not in entities("JPS opens Health Center for Women, the latest master facility plan completion",
+                                              "JPS Health Network opened the JPS Health Center for Women on Monday.")
+    assert "Fort Worth for Friday" not in entities("Storms expected in Fort Worth for Friday night",
+                                                   "Storms are expected in Fort Worth for Friday night games.")

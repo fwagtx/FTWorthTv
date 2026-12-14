@@ -430,6 +430,30 @@ def series_label(title: str, body: str) -> str | None:
     return label if said else None
 
 
+# Dec 14, render 861: CBS News Texas's "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie" cut
+# the nonprofit's name at "for", searched "LifeLine" alone and drew "Lifeline of human", a gnarled roadside tree in India. A
+# name that runs on across "for" ("LifeLine for Families", "Habitat for Humanity", "Center for Transforming Lives") is one
+# name when the story writes it the same way, capitals and all, and the photo search needs all of it
+_DATE_WORDS = frozenset("""monday tuesday wednesday thursday friday saturday sunday today tonight tomorrow weekend january february
+    march april may june july august september october november december""".split())
+
+
+def _for_name(run: list[str], tokens: list[str], j: int, body: str) -> bool:
+    """True when tokens[j] is the "for" inside a name the story's text writes whole: "LifeLine for Families". A place before it
+    ("Lubbock for Thanksgiving") is where something goes, a holiday or a day after it is when, a generic word left alone once
+    the headline's capitalised common words go ("Health Center for Women": "Center for Women") is any town's center, and the
+    word an award uses for its people ("Advocates for Healthcare") stays who they are (render 679)."""
+    if not body or tokens[j].lower() != "for" or j + 1 >= len(tokens) or not _capitalised(tokens[j + 1]):
+        return False
+    after = _clean(tokens[j + 1]).lower()
+    core = [_clean(w).lower() for w in run if _clean(w).lower() not in STOP]
+    if (after in HOLIDAY_NAMES or after in _DATE_WORDS or _is_place(" ".join(_clean(w) for w in run))
+            or not core or len(core) == 1 and core[0] in GENERIC_PLACE_WORDS or core[-1] in ROLE_NOUNS):
+        return False
+    phrase = " ".join([_clean(w) for w in run] + ["for", _clean(tokens[j + 1])])
+    return bool(re.search(r"(?<![\w'’])" + re.escape(phrase) + r"(?![\w'’])", body))
+
+
 def entities(title: str, body: str = "") -> list[str]:
     """Named subjects in a headline: runs of capitalised words, kept when they are more than one word, possessive, an
     acronym, or appear capitalised again mid-sentence in the body (so 'Largest enrollment drop' names nothing, while
@@ -479,10 +503,11 @@ def entities(title: str, body: str = "") -> list[str]:
         j = i + 1
         while j < len(tokens) and tokens[j] != "|" and j not in sentence_starts and (
                 _capitalised(tokens[j]) or (tokens[j].lower() in ("of", "&", "and") or _ORDINAL_RE.match(tokens[j]))
-                and j + 1 < len(tokens) and _capitalised(tokens[j + 1])):
+                and j + 1 < len(tokens) and _capitalised(tokens[j + 1])
+                or _for_name(run, tokens, j, body)):
             run.append(tokens[j])
             j += 1
-        while run and run[-1].lower() in ("of", "&", "and"):
+        while run and run[-1].lower() in ("of", "&", "and", "for"):
             run.pop()
         if j < len(tokens) and j not in sentence_starts and tokens[j].lower() in INSTITUTION_FALLBACK:    # "Fort Worth police", "Tarrant County jail"
             run.append(tokens[j])

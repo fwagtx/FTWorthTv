@@ -1427,3 +1427,43 @@ def test_render_860_a_headline_that_leads_with_the_least_you_can_pay_is_a_deal_p
     kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
     why = {s.id: r for s, r in dropped}
     assert why.get("ign-switch-deal") == "shopping guide, not news", why
+
+
+def test_render_861_an_outlets_own_giving_campaign_with_a_sponsor_is_its_promotion(tmp_path):
+    # Dec 14, render 861: CBS News Texas's "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie"
+    # was drafted with the station's campaign pitch for a caption and a tree in India for a picture
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.config import Settings
+    from ftworthtv.filters import own_campaign_promotion
+    from pathlib import Path
+    title = "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie"
+    summary = ("CBS News Texas has partnered with Tom Thumb Albertsons to provide a $1,000 donation to a non-profit that helps "
+               "vulnerable families. CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 local non-profits "
+               "making a major difference in communities across North Texas. LifeLine for Families is one of them.")
+    assert own_campaign_promotion("CBS News Texas", summary)
+    # the station's YouTube channel goes by a shorter name; another station's own drive is the same promotion
+    assert own_campaign_promotion("CBS Texas", "CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 "
+                                               "local non-profits making a difference in North Texas.")
+    assert own_campaign_promotion("FOX 4 Dallas-Fort Worth", "FOX 4 has teamed up with the North Texas Food Bank for its "
+                                                             "annual Share Your Holidays food drive.")
+    # a newsroom partnership to report is news; a sponsor partnering with someone else, or a story that never names the
+    # outlet as the partner, is not the outlet's campaign
+    assert not own_campaign_promotion("WFAA", "WFAA partnered with the Texas Tribune to review state inspection records "
+                                              "for every nursing home in Tarrant County.")
+    assert not own_campaign_promotion("CBS News Texas", "Tom Thumb Albertsons has partnered with the Tarrant Area Food Bank to "
+                                                        "provide holiday donations to families.")
+    assert not own_campaign_promotion("Fort Worth Report", "The nonprofit has partnered with Fort Worth ISD to donate 5,000 "
+                                                           "coats to students this winter.")
+    assert not own_campaign_promotion("", summary)
+    # in a run, the campaign story is dropped before any gate weighs it
+    root = Path(__file__).resolve().parents[1]
+    settings = Settings.load(root=root, env={"FTWTV_PUBLISHER": "dryrun", "FTWTV_OUT_DIR": str(tmp_path / "out"),
+                                             "FTWTV_STATE_PATH": str(tmp_path / "state" / "posted.json")})
+    settings.offline = True
+    now = datetime(2026, 12, 14, 18, 15, tzinfo=timezone.utc)
+    stories = [Story(id="cbs-lifeline", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                     url="https://www.cbsnews.com/texas/news/lifeline-for-families-11-days-of-giving-north-texas-12-14-2026/",
+                     published=now - timedelta(minutes=30))]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("cbs-lifeline") == "an outlet's own giving campaign with a sponsor: its promotion, not news", why

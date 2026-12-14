@@ -1409,6 +1409,35 @@ def own_event_promotion(summary: str, url: str) -> bool:
     return bool(_JOIN_US_RE.search(text) and _TICKET_SALE_RE.search(text))
 
 
+# Dec 14, render 861: CBS News Texas's "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie" was
+# drafted with the station's campaign pitch for a caption ("CBS News Texas has partnered with Tom Thumb Albertsons to provide a
+# $1,000 donation to a non-profit ... CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 local
+# non-profits"): an outlet's own giving campaign with a sponsor is its promotion, as its ticketed events are (render 679). An
+# outlet that partners with another newsroom to investigate something is reporting, and stays news
+_PARTNERS_WITH = (r"(?:(?:has|have|had|is|are|was|were)\s+)?(?:partner(?:s|ed|ing)?|join(?:s|ed|ing)?\s+forces|"
+                  r"team(?:s|ed|ing)?\s+up)\s+with\b")
+_GIVING_RE = re.compile(r"\b(?:donat\w*|giving|give\s*aways?|non-?profits?|charit(?:y|ies|able)|fundrais\w*|"
+                        r"(?:toy|food|coat|blood|clothing|book|supply) drives?|rais(?:e|es|ed|ing) (?:money|funds)|"
+                        r"spotlight\w*|surpris(?:e|es|ed|ing) (?:a |local |deserving )?(?:non-?profits?|families|teachers?|"
+                        r"students?|neighbors?))\b", re.I)
+_OUTLET_PLACE_RE = re.compile(r"\s+(?:dallas[-\s]fort worth|dfw|north texas|texas|fort worth|austin|san antonio|houston)$", re.I)
+
+
+def own_campaign_promotion(source: str, summary: str) -> bool:
+    """'CBS News Texas has partnered with Tom Thumb Albertsons to provide a $1,000 donation to a non-profit': the outlet
+    names itself as a sponsor's partner in giving. 'WFAA partnered with the Texas Tribune to review the records' is news."""
+    name = (source or "").strip()
+    names = {name, _OUTLET_PLACE_RE.sub("", name)}
+    names = sorted((n for n in names if len(n) >= 3), key=len, reverse=True)
+    if not names:
+        return False
+    outlet = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")\b(?:\s+[A-Z][\w.'’-]*){0,2}\s+" + _PARTNERS_WITH)
+    for sentence in re.split(r"(?<=[.!?])\s+", summary or ""):
+        if outlet.search(sentence) and _GIVING_RE.search(sentence):
+            return True
+    return False
+
+
 # Dec 12, render 782: Fort Worth Weekly's "The Music Awards Ballot for 2026 is Now Live!" ("Complete your online ballot by New
 # Year's Eve. Here at the Weekly, winter means Music Awards season! ... now it's time to make your final selections by Thu, Dec
 # 31 at midnight. Without further ado, here are the #FWWMA26 nominees: ...") was drafted as culture news: an outlet's call to
@@ -5485,6 +5514,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and own_event_promotion(story.summary or "", story.url or ""):
             dropped.append((story, "an outlet selling tickets to its own event: its promotion, not news"))   # render 679
+            continue
+        if not story.official and own_campaign_promotion(story.source, story.summary or ""):
+            dropped.append((story, "an outlet's own giving campaign with a sponsor: its promotion, not news"))   # render 861
             continue
         if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
             dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782
