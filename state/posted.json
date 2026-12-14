@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 18
+    "2026-12-14": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -282,6 +282,7 @@
       "crime": 3,
       "events": 1,
       "other": 2,
+      "politics": 1,
       "sports": 5,
       "traffic": 2,
       "weather": 1
@@ -420,7 +421,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -556,7 +557,7 @@
     },
     "2026-12-14": {
       "dfw": 5,
-      "local": 10,
+      "local": 11,
       "texas": 3
     }
   },
@@ -570,6 +571,11 @@
       "at": "2026-12-14T19:17:43.617448+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
+    },
+    "137302fd764e635f": {
+      "at": "2026-12-14T23:47:29.100953+00:00",
+      "reason": "daily cap for community reached",
+      "title": "City of Fort Worth says city growth isn't producing higher property tax revenue"
     },
     "202821ee8e3da3f5": {
       "at": "2026-12-13T04:13:07.341061+00:00",
@@ -600,6 +606,11 @@
       "at": "2026-12-14T04:49:50.521012+00:00",
       "reason": "daily cap for sports reached",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
+    },
+    "7216f92135cb55dc": {
+      "at": "2026-12-14T23:47:29.100933+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Arlington junior high school evacuated after electronic device malfunctioned, produced smoke"
     },
     "73717666a3f23276": {
       "at": "2026-12-14T04:49:50.520990+00:00",
@@ -718,7 +729,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T17:47:00-06:00",
+  "last_post_at": "2026-12-14T18:12:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -6172,6 +6183,19 @@
       "title": "'She was loved': Family searching for answers after Fort Worth woman killed in Arkansas",
       "url": "https://www.fox4news.com/news/fort-worth-woman-killed-in-arkansas-update"
     },
+    "f4d58265dc9192ae": {
+      "at": "2026-12-14T18:12:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468636908",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=249390503673677209",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Why Tarrant County could have clout in the new Democrat-led Texas House",
+      "url": "https://fortworthreport.org/2026/12/14/why-tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/"
+    },
     "f5811767b01325e7": {
       "at": "2026-11-29T11:34:00-06:00",
       "category": "culture",
@@ -8910,7 +8934,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 465,
+  "total_posts": 466,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8973,7 +8997,7 @@
       "title": "New honorary naming protocols to be established after Arlington council meeting grows tense"
     },
     "6e5476aeb3f730b7": {
-      "at": "2026-12-14T21:16:04.909199+00:00",
+      "at": "2026-12-14T23:47:29.101666+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
     },
