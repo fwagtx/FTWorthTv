@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-091234/01-kevin-feige-says-miles-morales-isn-t-in-avengers/post.jpg",
+    "credit": "Photo: Gage Skidmore via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kevin_Feige_by_Gage_Skidmore.jpg",
+    "photo_id": "commons-151242383",
+    "subject": "entity:kevin feige"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-091234/01-kevin-feige-says-miles-morales-isn-t-in-avengers/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars",
+    "caption": "Marvel Studios boss Kevin Feige has explained why Miles Morales isn’t in Avengers: Secret Wars, but left the door open to Tom Holland’s Spider-Man making an appearance.",
+    "first_comment": "Source: IGN https://www.ign.com/articles/kevin-feige-says-miles-morales-isnt-in-avengers-secret-wars-but-plays-coy-on-tom-hollands-spider-man-turning-up\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "43bd02a7d6234132",
+    "source": "IGN",
+    "source_kind": "rss",
+    "title": "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's Spider-Man Turning Up",
+    "summary": "Marvel Studios boss Kevin Feige has explained why Miles Morales isn’t in Avengers: Secret Wars, but left the door open to Tom Holland’s Spider-Man making an appearance.",
+    "url": "https://www.ign.com/articles/kevin-feige-says-miles-morales-isnt-in-avengers-secret-wars-but-plays-coy-on-tom-hollands-spider-man-turning-up",
+    "published": "2026-12-14T10:11:10+00:00",
+    "category_hint": null,
+    "image_url": "https://assets-prd.ignimgs.com/2024/02/13/live-action-miles-morales-movie-update-1707829705636.jpg",
+    "image_credit": "Photo: IGN",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "IGN All",
+      "national": true,
+      "feed_tags": [],
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2099
+  }
+}
