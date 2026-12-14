@@ -217,6 +217,11 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             spent = spent_day_sentence(draft.copy.caption or "", at)
             if spent:
                 problems.append(f"it forecasts a day that is spent by {at:%H:%M}: {spent[:90]}")
+            # Dec 14, render 866: a morning forecast ("Monday in North Texas is off to a chilly, windy start") queued for 2:57 pm
+            from .writer import spent_morning_start
+            morning = spent_morning_start(draft.copy.caption or "", at)
+            if morning:
+                problems.append(f"it opens on how this morning started and goes out at {at:%H:%M}: {morning[:90]}")
         window = passed_window(draft.copy.caption or "", at,
                                draft.story.published.astimezone(at.tzinfo) if draft.story.published else None)
         if window:

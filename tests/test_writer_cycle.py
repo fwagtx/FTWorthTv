@@ -7824,6 +7824,75 @@ def test_render_865_the_cold_animals_were_left_in_is_their_circumstance(settings
         (report.skipped, report.dropped)
 
 
+def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_noon(settings):
+    """Dec 14, render 866: CBS's "Cool, breezy, cloudy Monday in store for North Texas" was republished at 2:23 pm with its
+    morning text ("Monday in North Texas is off to a chilly, windy start, with lows dipping into the 30s. ... Monday,
+    temperatures will climb into the mid-40s by lunchtime ...") and drafted for 2:57 pm. A forecast that opens on how today is
+    starting was written for the morning: from noon the pipeline skips it and the queue flags it. From 5 pm, when the writer
+    rebuilds the caption from tonight and the days ahead, the "However, winds ..." and "... throughout the day" that carried on
+    the spent morning go with it."""
+    import inspect
+    from zoneinfo import ZoneInfo
+    from ftworthtv import pipeline, session
+    from ftworthtv.filters import infer_category
+    from ftworthtv.pipeline import run
+    from ftworthtv.writer import drop_spent_day, spent_morning_start, write_copy
+    title = "Cool, breezy, cloudy Monday in store for North Texas"
+    summary = ("Monday in North Texas is off to a chilly , windy start, with lows dipping into the 30s. However, winds from the "
+               "northwest gusting up to 20 mph make it feel more like the 20s. Monday, temperatures will climb into the mid-40s by "
+               "lunchtime and reach 50 degrees in the afternoon. Expect decreasing winds and cloud cover throughout the day. Tuesday "
+               "morning will be freezing, quite literally. Be sure to protect your pets, pipes, plants and friends. There will be "
+               "abundant sunshine, allowing temperatures to climb to average in the afternoon. Winds will be from the northwest "
+               "around 5 to 10 mph. Wednesday will be warmer than average and windy due to compressional heating and a tight "
+               "pressure gradient ahead of an approaching cold front. The cold front will bring dry weather, but it will be very "
+               "windy. Winds could gust up to 40 mph at times. The next cold front is expected to arrive Friday into…")
+    url = "https://www.cbsnews.com/texas/news/north-texas-dfw-forecast-weather-12-14-2026/"
+    tz = ZoneInfo("America/Chicago")
+    at = lambda h, m=0: datetime(2026, 12, 14, h, m, tzinfo=tz)                  # Dec 14 is a Monday
+
+    def story(published):
+        s = Story(id="cbs-monday-forecast", source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                  published=published, extra={"feed_title": "Home - CBS Texas", "scope": "dfw"})
+        s.category = infer_category(s)
+        return s
+    assert story(at(14, 23)).category == "weather"
+    copy, _ = write_copy(story(at(14, 23)), settings, at(14, 43), force_template=True)
+    assert copy.caption.startswith("Monday in North Texas is off to a chilly, windy start"), copy.caption
+    assert spent_morning_start(copy.caption, at(14, 57)).startswith("Monday in North Texas is off to a chilly, windy start")
+    assert spent_morning_start(copy.caption, at(11, 50)) == ""                 # still the morning it was written for
+    assert spent_morning_start("North Texas is off to a cool and breezy start to Monday, but temperatures will climb.", at(13))
+    assert spent_morning_start("We're off to a frosty start this morning with temperatures in the 20s.", at(12, 5))
+    # another day's start, a coming start, a longer stretch's start, tonight in the same sentence: not this morning's
+    for text in ("Tuesday is off to a frigid start, with lows in the teens.", "Tuesday will be off to a frigid start.",
+                 "North Texas is off to a dry start to the year.", "Expect a wet start to Thursday.",
+                 "It's off to a chilly start, and tonight will be colder.", "The Mavericks are off to a 10-3 start this season."):
+        assert spent_morning_start(text, at(15)) == "", text
+    assert "spent_morning_start(copy.caption" in inspect.getsource(pipeline)
+    assert "spent_morning_start(draft.copy.caption" in inspect.getsource(session.build_manifest)
+
+    # rendered at 2:43 pm it is skipped; at 11:43 am the same forecast is still the day's
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    report = run(settings, now=at(14, 43).astimezone(timezone.utc), stories=[story(at(14, 23))], publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.caption) for d in report.drafts]
+    assert any(s.id == "cbs-monday-forecast" and r.startswith("a forecast written for this morning, going out after noon")
+               for s, r in report.skipped), (report.skipped, report.dropped)
+    morning = run(settings, now=at(11, 43).astimezone(timezone.utc), stories=[story(at(5, 30))], publisher_name="dryrun")
+    assert [d.story.id for d in morning.drafts] == ["cbs-monday-forecast"], (morning.skipped, morning.dropped)
+
+    # from 5 pm the evening caption opens on tomorrow, without the sentences that carried on the spent morning
+    evening, _ = write_copy(story(at(14, 23)), settings, at(17, 30), force_template=True)
+    assert evening.caption.startswith("Tuesday morning will be freezing, quite literally."), evening.caption
+    assert "However" not in evening.caption and "throughout the day" not in evening.caption, evening.caption
+    assert drop_spent_day(["Today will be cloudy.", "However, winds gust to 20 mph.", "Tonight, lows fall to 25."], at(18)) == \
+        ["Tonight, lows fall to 25."]
+    assert drop_spent_day(["Today will be cloudy.", "But tonight will be colder."], at(18)) == ["But tonight will be colder."]
+    assert drop_spent_day(["Today will be cloudy.", "Expect decreasing winds throughout the day.",
+                           "Rain returns through the day Wednesday."], at(18)) == ["Rain returns through the day Wednesday."]
+    assert drop_spent_day(["Today will be cloudy.", "However, winds gust to 20 mph."], at(16)) == \
+        ["Today will be cloudy.", "However, winds gust to 20 mph."]
+
+
 def test_render_741_a_forecast_whose_day_is_spent_leaves_the_evening_caption(settings):
     """Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after
     BMW Dallas Marathon" was rendered at 8:13 pm that Thursday with a caption that opened "On Thursday, North Texans can expect it

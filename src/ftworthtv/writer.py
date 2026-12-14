@@ -2839,6 +2839,36 @@ def passed_daypart(caption: str, at_local: datetime) -> str:
     return ""
 
 
+# Dec 14, render 866: CBS's "Cool, breezy, cloudy Monday in store for North Texas" was republished at 2:23 pm with its morning
+# text ("Monday in North Texas is off to a chilly, windy start, with lows dipping into the 30s. ... Monday, temperatures will
+# climb into the mid-40s by lunchtime ...") and drafted for 2:57 pm: a forecast that opens on how today is starting was written
+# for the morning, and from noon the day it forecasts is mostly over
+_TODAY_START_RE = re.compile(r"\b(?:is|are|'s|’s|'re|’re)\s+off\s+to\s+an?\s+(?:[\w,’'-]+\s+){0,5}?start\b"
+                             r"(?:\s+(?:(?:to|on|for)\s+(?:the\s+|your\s+|our\s+|this\s+)?|this\s+)([\w-]+))?", re.I)
+_DAY_WORD_RE = re.compile(r"\b(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.I)
+
+
+def spent_morning_start(caption: str, at_local: datetime) -> str:
+    """The sentence a forecast opens today on ("Monday in North Texas is off to a chilly, windy start") when the post goes out
+    at noon or later, or "". The start of another day ("Tuesday is off to a frigid start" read on a Monday, or a past day's,
+    which past_forecast_day handles), a coming start ("will be off to a wet start") and the start of a longer stretch ("off to a
+    dry start to the year") are not this morning's."""
+    if at_local.hour < 12:
+        return ""
+    today = at_local.strftime("%A").lower()
+    for s in _split_sentences(collapse_ws(caption or "")):
+        m = _TODAY_START_RE.search(s)
+        if not m:
+            continue
+        to = (m.group(1) or "").lower()
+        if to and to not in (today, "today", "day", "morning"):
+            continue                                  # "a dry start to the year", "a wet start to Thursday"
+        if {w.lower() for w in _DAY_WORD_RE.findall(s)} - {today, "today"}:
+            continue                                  # another day or tonight in the same sentence
+        return s
+    return ""
+
+
 # Dec 11, render 754: NBC 5's "Arlington ISD revised innovation plan passed after public feedback" (published Thursday at 1:17 pm,
 # the vote that evening) opened "Trustees are expected to vote today after 550 people weighed in." and was queued for Friday at
 # 12:44 pm, where "today" is Friday and the vote it looks ahead to is over. A sentence that looks ahead to the day its story was
@@ -2880,12 +2910,18 @@ _DAYTIME_ON_RE = re.compile(r"^(?:(?:by|in|during|through|into|later in)\s+(?:th
 _OTHER_TIME_RE = re.compile(r"\b(?:tonight|overnight|night|evening|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|"
                             r"sunday|weekend)\b", re.I)
 _REPORTED_DAY_RE = re.compile(r"\b(?:was|were|had|reached|hit|topped|peaked|recorded|set)\b", re.I)
+# Dec 14, render 866: after "Monday in North Texas is off to a chilly, windy start ..." went, "However, winds from the northwest
+# gusting up to 20 mph make it feel more like the 20s." would have opened the evening caption, and "Expect decreasing winds and
+# cloud cover throughout the day." stayed in it: a sentence that carries on a spent one, or covers the rest of the day, goes too
+_CARRY_ON_RE = re.compile(r"^(?:however|but|still|plus|also)\b", re.I)
+_DAYLONG_RE = re.compile(r"\b(?:throughout|through|during|for|into) the (?:rest of the )?day\b|\ball day\b", re.I)
 
 
 def drop_spent_day(sentences: list[str], at_local: datetime) -> list[str]:
     """A forecast's sentences without the ones about today's daytime when the post goes out at 5 pm or later: "On Thursday,
-    North Texans can expect it to be sunny" and the "By the afternoon, temperatures climb ..." that carries on that day.
-    "Thursday night", "tonight" and a report of how the day went ("Thursday's high reached 66") stay."""
+    North Texans can expect it to be sunny" and the "By the afternoon, temperatures climb ...", "However, winds ..." or
+    "... throughout the day" that carries on that day. "Thursday night", "tonight" and a report of how the day went
+    ("Thursday's high reached 66") stay."""
     if at_local.hour < 17:
         return list(sentences)
     today = at_local.strftime("%A").lower()
@@ -2896,7 +2932,8 @@ def drop_spent_day(sentences: list[str], at_local: datetime) -> list[str]:
         if lead and lead.group(1).lower() in ("today", today) and not _REPORTED_DAY_RE.search(text):
             spent = True
             continue
-        if spent and _DAYTIME_ON_RE.match(text) and not _OTHER_TIME_RE.search(text):
+        if spent and (_DAYTIME_ON_RE.match(text) or _CARRY_ON_RE.match(text) or _DAYLONG_RE.search(text)) \
+                and not _OTHER_TIME_RE.search(text):
             continue
         spent = False
         out.append(s)

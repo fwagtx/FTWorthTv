@@ -578,6 +578,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if gone:                   # Dec 3, render 474: "off to a cool and breezy start to Wednesday", posted Thursday
                 report.skipped.append((story, f"a forecast written for {gone}, a day that has passed"))
                 continue
+            from .writer import spent_morning_start
+            morning = spent_morning_start(copy.caption or "", now.astimezone(settings.tz))
+            if morning:                # Dec 14, render 866: "Monday in North Texas is off to a chilly, windy start" at 2:43 pm
+                report.skipped.append((story, f"a forecast written for this morning, going out after noon: {morning[:80]}"))
+                continue
         from .writer import drop_stale_weekdays, passed_window, shift_stale_month
         undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
         undated = shift_stale_month(undated, now.astimezone(settings.tz),
