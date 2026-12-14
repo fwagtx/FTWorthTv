@@ -541,11 +541,6 @@
     }
   },
   "deferred": {
-    "07ad9aab25c175c1": {
-      "at": "2026-12-11T23:54:45.264235+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "What's next for local immigration enforcement in Texas in 2027?"
-    },
     "19b98eb2fd2c30d6": {
       "at": "2026-12-12T03:46:56.234940+00:00",
       "reason": "daily cap for crime reached",
@@ -555,11 +550,6 @@
       "at": "2026-12-13T04:13:07.341061+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
-    },
-    "20f0f00e6e3f1b36": {
-      "at": "2026-12-11T23:54:45.264229+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth PD shoots knife-wielding man who charged officers"
     },
     "334d63584cef95db": {
       "at": "2026-12-12T03:46:56.234928+00:00",
@@ -586,6 +576,11 @@
       "reason": "daily cap for crime reached",
       "title": "Two people shot Friday in White Settlement, officials say"
     },
+    "8c44beab5749a5e4": {
+      "at": "2026-12-14T00:25:13.280955+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Teen arrested in fatal Fort Worth shooting"
+    },
     "93b3b8fc18e3fc1f": {
       "at": "2026-12-13T02:13:40.895920+00:00",
       "reason": "daily cap for crime reached",
@@ -611,21 +606,6 @@
       "reason": "daily cap for crime reached",
       "title": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
     },
-    "cd169bf8046eef20": {
-      "at": "2026-12-11T23:54:45.264221+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Student arrested for bringing gun to Chisholm Trail High School"
-    },
-    "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-11T23:54:45.264208+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "The Stockyards in December is a whole vibe"
-    },
-    "d18bd60cd7d341e7": {
-      "at": "2026-12-11T23:54:45.264225+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man fatally shot by Fort Worth police inside mental health facility | NBCDFW"
-    },
     "d9b755cae0f567b3": {
       "at": "2026-12-12T13:45:29.245590+00:00",
       "reason": "daily cap for crime reached",
@@ -640,11 +620,6 @@
       "at": "2026-12-12T02:44:47.460900+00:00",
       "reason": "daily cap for crime reached",
       "title": "2 hospitalized in serious but stable condition after White Settlement shooting, authorities say"
-    },
-    "eacf702f4253d0c3": {
-      "at": "2026-12-12T00:16:59.894044+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Police shoot, kill armed man at mental health facility in Fort Worth"
     },
     "f13ee30a03cf1c0f": {
       "at": "2026-12-12T20:44:35.889703+00:00",
@@ -6904,6 +6879,11 @@
       "at": "2026-11-23T20:28:52.392211+00:00",
       "reason": "NBC 5's Texas Tech win at Baylor: Saturday's result drafted on Monday, with Jones AT&T Stadium (2013) standing in for a game played at Baylo"
     },
+    "410e74175018dcc6": {
+      "at": "2026-12-14T00:25:13.279438+00:00",
+      "reason": "photo: the library's downtown Fort Worth skyline stood in for a 9-acre apartment site in far north Fort Worth (the Alliance area, near Bonds",
+      "title": "9-acre far north Fort Worth site to be developed into multifamily housing"
+    },
     "418fe49ecd00e397": {
       "at": "2026-11-24T15:45:40.458442+00:00",
       "reason": "Deadline's U2 2027 stadium tour: no Texas stop (Miami, LA), and a North American T-6 Texan airplane for 'North American'; rules added",
@@ -7342,6 +7322,11 @@
       "at": "2026-12-13T12:35:05.057451+00:00",
       "reason": "same arrest already posted at 6:30 am (FOX 4: Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth)",
       "title": "Juvenile arrested in connection to deadly shooting in Fort Worth"
+    },
+    "7705ccca3daf9b20": {
+      "at": "2026-12-14T00:25:13.279460+00:00",
+      "reason": "photo: the library's \"Downtown Fort Worth in 2015\" stood in for Otto Aerospace's unmanned Invictus aircraft; the page's only picture is the ",
+      "title": "Fort Worth defense contractor developing unmanned aircraft for military"
     },
     "781479b304f46b98": {
       "at": "2026-11-25T16:45:08.067307+00:00",
@@ -8567,7 +8552,7 @@
       "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fdce7319e23b1d22": {
-      "at": "2026-12-13T21:49:01.068518+00:00",
+      "at": "2026-12-14T00:25:13.281906+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     },
