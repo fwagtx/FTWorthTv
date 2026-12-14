@@ -9953,3 +9953,33 @@ def test_render_846_a_break_in_at_a_bar_is_crime_and_takes_its_own_picture_or_no
         assert not break_in(casting), casting
         assert filed(casting) != "crime", casting
         assert not happened(casting), casting
+
+
+def test_render_847_police_investigating_a_crash_the_outlet_filed_under_traffic_is_traffic(settings):
+    """Dec 13, render 847: WFAA's "North Texas police investigating fatal accident in Ellis County, authorities say" (a
+    67-year-old woman from Temple killed in a Saturday evening crash) was filed as crime for "police", twice in its headline,
+    against the one "crash" of its lead, and waited all evening behind the day's spent crime posts while no traffic post was
+    made. WFAA filed it under traffic and incidents: the police named only as the ones investigating a crash make a traffic
+    story. A crime word beyond the police themselves keeps it crime, and so does an outlet that also filed it under crime."""
+    from ftworthtv.filters import infer_category, police_named_in_traffic
+    now = datetime(2026, 12, 14, 4, 30, tzinfo=timezone.utc)
+    url = ("https://www.wfaa.com/article/traffic/incidents/north-texas-police-investigating-fatal-accident-in-ellis-county-"
+           "authorities-say/287-427efae2-c59f-4f7f-9c49-8ce8ad2cb1bf")
+    tags = ["incidents", "traffic", "local", "news"]
+
+    def story_of(title: str, summary: str = "", link: str = url, feed_tags: list[str] = tags) -> Story:
+        return Story(id="c28d9f9572be045c", source="WFAA", source_kind="rss", title=title, summary=summary, url=link,
+                     published=now, extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": feed_tags})
+    story = story_of("North Texas police investigating fatal accident in Ellis County, authorities say",
+                     "A 67-year-old woman from Temple died in the Saturday evening crash, according to police.")
+    assert police_named_in_traffic(story, story.text())
+    assert infer_category(story) == "traffic"
+    assert infer_category(story_of(story.title)) == "traffic"           # the headline alone, as a feed may give it
+    # a crime word beyond the police keeps a traffic desk's story crime
+    assert infer_category(story_of("Police investigating road rage shooting on I-35W in Fort Worth", "A driver was shot.")) == "crime"
+    assert infer_category(story_of("Driver arrested after crash that killed pedestrian", "Police said.")) == "crime"
+    # without the outlet's traffic section, or with its crime section too, the police still make it crime
+    assert infer_category(story_of(story.title, story.summary, "https://www.wfaa.com/article/news/local/ellis-crash/287-1",
+                                   ["local", "news"])) == "crime"
+    assert infer_category(story_of(story.title, story.summary, "https://www.wfaa.com/article/news/crime/ellis-crash/287-2",
+                                   ["crime", "traffic", "news"])) == "crime"

@@ -5169,6 +5169,25 @@ def team_named_in_transit(story: Story, text: str) -> bool:
     return _team_named_on_desk(story, text, _TRANSIT_SECTIONS)
 
 
+# Dec 13, render 847: WFAA's "North Texas police investigating fatal accident in Ellis County, authorities say" (a 67-year-old
+# woman from Temple killed in a Saturday evening crash) was filed as crime for "police", twice in the headline, against the one
+# "crash" of its lead, and waited all evening behind the day's spent crime posts with no traffic post made. WFAA filed it under
+# traffic and incidents: police named only as the ones investigating a crash make a traffic story, which may take a traffic
+# text card. A crime word beyond the police themselves (a shooting, an arrest, a chase's suspect) keeps it crime
+_TRAFFIC_SECTIONS = {"traffic"}
+_CRIME_SECTIONS = {"crime", "crimes", "courts", "police", "public-safety"}
+_POLICE_NAMES = {"police", "fwpd", "deputies", "sheriff"}
+
+
+def police_named_in_traffic(story: Story, text: str) -> bool:
+    """A story the outlet filed under traffic and never under crime, whose only crime words name the police (render 847)."""
+    sections = outlet_sections(story)
+    if not sections & _TRAFFIC_SECTIONS or sections & _CRIME_SECTIONS:
+        return False
+    hits = [w for w in CATEGORY_KEYWORDS["crime"] if _has_word(w, text)]
+    return bool(hits) and all(w in _POLICE_NAMES for w in hits)
+
+
 def infer_category(story: Story) -> str:
     if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title) or break_in(story.title)) and \
             story.category_hint != "sports":
@@ -5248,6 +5267,8 @@ def infer_category(story: Story) -> str:
         # name, or "other"
         rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
+    elif best == "crime" and police_named_in_traffic(story, text):
+        best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
