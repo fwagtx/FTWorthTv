@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 9
+    "2026-12-14": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -281,7 +281,7 @@
       "crime": 1,
       "other": 1,
       "sports": 3,
-      "traffic": 1,
+      "traffic": 2,
       "weather": 1
     }
   },
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -554,7 +554,7 @@
     },
     "2026-12-14": {
       "dfw": 4,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -676,7 +676,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T10:40:00-06:00",
+  "last_post_at": "2026-12-14T11:05:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1118,6 +1118,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth trans community space looks to build financial support",
       "url": "https://fortworthreport.org/2026/11/22/fort-worth-trans-community-space-looks-to-build-financial-support/"
+    },
+    "17b37d92e2254515": {
+      "at": "2026-12-14T11:05:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467988323",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2292177260036142224",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Woman hit, killed after incident on I-35W in Fort Worth, police say",
+      "url": "https://www.cbsnews.com/texas/news/deadly-crash-fort-worth-i-35-w-12-14-2026/"
     },
     "17e3c2cb0873a471": {
       "at": "2026-11-20T08:09:00-06:00",
@@ -8716,7 +8729,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 456,
+  "total_posts": 457,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8754,7 +8767,7 @@
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
     "6e5476aeb3f730b7": {
-      "at": "2026-12-14T13:16:24.097204+00:00",
+      "at": "2026-12-14T16:16:05.960300+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
     },
@@ -8769,7 +8782,7 @@
       "title": "Texas could allow millions of gallons of treated oilfield wastewater into Pecos River watershed"
     },
     "a52368ac795d75ae": {
-      "at": "2026-12-14T13:45:56.040260+00:00",
+      "at": "2026-12-14T16:16:05.960294+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Muslim council urges DFW mosques to hire armed guards amid threats"
     },
@@ -8782,6 +8795,11 @@
       "at": "2026-12-14T13:16:24.097200+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘DunesDay’ Box Office: ‘Avengers: Doomsday’ and ‘Dune 3’ Surpass $100 Million in Advance Ticket Sales at AMC Theatres"
+    },
+    "a93594770e8afb72": {
+      "at": "2026-12-14T16:16:05.960273+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'Anything could have happened': UT students raise campus homelessness concerns"
     },
     "b39d6feae1c82919": {
       "at": "2026-12-14T14:13:25.555368+00:00",
@@ -8809,7 +8827,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "d90739c122d7eb78": {
-      "at": "2026-12-14T13:16:24.097173+00:00",
+      "at": "2026-12-14T16:16:05.960298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
