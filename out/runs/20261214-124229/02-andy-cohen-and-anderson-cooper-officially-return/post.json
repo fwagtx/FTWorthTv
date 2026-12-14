@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T19:07:29.831430+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-124229/02-andy-cohen-and-anderson-cooper-officially-return/post.jpg",
+    "credit": "Photo: Derk29 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:New_year_eve_and_foods_for_celebrations.jpg",
+    "photo_id": "commons-143240004",
+    "subject": "entity:new year eve"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-124229/02-andy-cohen-and-anderson-cooper-officially-return/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special Together",
+    "caption": "Andy Cohen and Anderson Cooper are officially returning to CNN to ring in 2027 as hosts of their 10th annual live New Year's Eve special. Over the past decade, the reality TV mogul and news anchor have become fixtures of the holiday, beloved for sharing their unexpected friendship and unscripted (read: intoxicated) moments.",
+    "first_comment": "Source: Variety https://variety.com/2026/tv/news/andy-cohen-anderson-cooper-new-years-eve-cnn-special-1236974103/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3404816755c6410f",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special Together",
+    "summary": "Andy Cohen and Anderson Cooper are officially returning to CNN to ring in 2027 as hosts of their 10th annual live New Year's Eve special. Andy Cohen and Anderson Cooper are returning to CNN to ring in 2027, marking the duo’s 10th annual live New Year’s Eve special on the cable network. Over the past decade, the reality TV mogul and news anchor have become fixtures of the holiday, beloved for sharing their unexpected friendship and unscripted (read: intoxicated) moments.",
+    "url": "https://variety.com/2026/tv/news/andy-cohen-anderson-cooper-new-years-eve-cnn-special-1236974103/",
+    "published": "2026-12-14T18:25:15+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/1453557774-e1797272252282.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Anderson Cooper"
+      ],
+      "scope": "national",
+      "national_term": "new year's eve"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3129
+  }
+}
