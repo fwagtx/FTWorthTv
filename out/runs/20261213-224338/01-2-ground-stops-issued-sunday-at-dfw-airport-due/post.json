@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=kzOG6NZ4_dQ",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues",
+    "caption": "WATCH: 2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues\n\nAt one points, arriving flights were delayed by up to 45 minutes.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=kzOG6NZ4_dQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a4f5f4658c8b6764",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues",
+    "summary": "At one points, arriving flights were delayed by up to 45 minutes.",
+    "url": "https://www.youtube.com/watch?v=kzOG6NZ4_dQ",
+    "published": "2026-12-14T04:13:56+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/kzOG6NZ4_dQ/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "kzOG6NZ4_dQ",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 35,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9028
+  }
+}
