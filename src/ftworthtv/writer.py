@@ -614,6 +614,18 @@ _CLIP_LEAD_RE = re.compile(r"\s*(?:watch|check out|see|listen to|take a look at)
 # (Nov 22, Fort Worth Report's water story): a demonstrative opener needs the sentence right before it
 _DEMONSTRATIVE_RE = re.compile(r"^(?:That|This|These|Those|Such)\s+(?:is|are|was|were|involves?|included?|includes|means?|meant|"
                                r"comes?|came|would|will|could|can|has|have|had|led|leads?|follows?|marks?|marked|makes?|made)\b")
+# Dec 14, render 870: the Fort Worth Report's "Plans advance for large store on H-E-B-owned land in far north Fort Worth" lost
+# "The tract, owned by San Antonio-based H-E-B Grocery Co. LP, is divided into two lots." as a repeat of the dek's "San
+# Antonio-based H-E-B Grocery Co. LP", and the caption kept the next sentence, "The first is about 21.2 acres with 926,327
+# square feet, ...": the first of what went with the sentence that named the two lots. A sentence that opens on an ordinal
+# standing for something named before it ("The first is", "The second adjacent lot", "The other will", "The latter, ...")
+# needs the sentence right before it, like a demonstrative. "The first" and "the last" stand alone only before a verb, a
+# comma or "one" ("The first phase opens in 2027" names its own), and "the former" only so ("the former mayor" is no
+# back-reference); "The third-largest district" is a rank, not a back-reference.
+_ORDINAL_REF_RE = re.compile(
+    r"^The\s+(?:(?:first|last|former)(?=\s*(?:,|(?:ones?|is|was|are|were|has|had|have|will|would|can|could|includes?|"
+    r"included|measures?|measured|spans?|spanned|covers?|covered|sits?|sat|holds?|held|went|goes|became|becomes)\b))|"
+    r"(?:second|third|fourth|fifth|other|latter|remaining)\b(?!-))", re.I)
 # Dec 11, render 774: the Fort Worth Report's "Federal air quality standards could loosen for North Texas despite no
 # improvement" lost "State regulators requesting the Environmental Protection Agency to reconsider the region's air quality
 # classifications could potentially relieve ..." for its length (222 characters) and kept the next sentence, "The request
@@ -1613,6 +1625,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         kept = out[1:] if swap or day_dek else out
         if _DEMONSTRATIVE_RE.match(part) and last_kept != k - 1:
             continue                                          # "That involves the West Fork ...": what "that" was got dropped
+        if _ORDINAL_REF_RE.match(part) and last_kept != k - 1:
+            continue                                          # "The first is about 21.2 acres ...": the two lots went (render 870)
         if k and last_kept != k - 1 and _points_into_dropped(part, kept, title):
             continue                                          # "That item, and another ...": the item went with its sentence (render 778)
         if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], kept, title):

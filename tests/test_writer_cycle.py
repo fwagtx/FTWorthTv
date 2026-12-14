@@ -7893,6 +7893,65 @@ def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_n
         ["Today will be cloudy.", "However, winds gust to 20 mph."]
 
 
+def test_render_870_the_first_keeps_what_it_counts_and_a_shelter_takes_no_skyline(settings, tmp_path, monkeypatch):
+    """Dec 14, render 870. The Fort Worth Report's H-E-B plat story lost "The tract, owned by San Antonio-based H-E-B Grocery Co.
+    LP, is divided into two lots." as a repeat of the dek's "San Antonio-based H-E-B Grocery Co. LP", and the caption kept "The
+    first is about 21.2 acres ...": the first of nothing. And the City of Fort Worth's "City prepared to provide emergency overflow
+    shelter in cold weather", let through by the render 869 rule, drew the downtown skyline in 2015 spring light: its headline
+    names no conditions, so the weather picture fell back to the city. A shelter opening takes a text card."""
+    from ftworthtv import images
+    from ftworthtv.images.subject import subject_fits, weather_response
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.pipeline import weather_response as pipeline_weather_response
+    from ftworthtv.state import State
+    from ftworthtv.writer import _ORDINAL_REF_RE, write_copy
+    for opener in ("The first is about 21.2 acres.", "The second adjacent lot is 1.3 acres.", "The other will be a park.",
+                   "The latter, a 1.3-acre lot, sits next door.", "The former was approved in May.", "The last one closed in 2019.",
+                   "The remaining 40 acres will hold homes.", "The third includes a pool."):
+        assert _ORDINAL_REF_RE.match(opener), opener
+    for fresh in ("The former mayor said the plan was sound.", "The first phase opens in 2027.", "The first H-E-B in Fort Worth "
+                  "opened in 2023.", "The third-largest district in Texas voted.", "The second-quarter numbers were strong.",
+                  "The last day to vote is Tuesday.", "The otherwise quiet street was busy.", "Their first is due in May."):
+        assert not _ORDINAL_REF_RE.match(fresh), fresh
+    summary = ("San Antonio-based H-E-B Grocery Co. LP submitted a final plat for a retail site off Bonds Ranch Road. H-E-B is moving "
+               "forward on developing a large retail store on land the company owns in far north Fort Worth. The project is planned "
+               "at the corner of Bonds Ranch Road and U.S. Highway 287, according to a final plat filed with the city of Fort Worth on "
+               "Dec. 7. The tract, owned by San Antonio-based H-E-B Grocery Co. LP, is divided into two lots. The first is about 21.2 "
+               "acres with 926,327 square feet, a lot large enough to accommodate a retail store. The second adjacent lot is 1.3 "
+               "acres with about 57,413 square feet, according to the final plat. An H-E-B spokesperson did not immediately respond "
+               "to a request for comment.")
+    story = Story(id="fe23a4a1703ae354", source="Fort Worth Report", source_kind="rss", title="Plans advance for large store on "
+                  "H-E-B-owned land in far north Fort Worth", summary=summary, url="https://fortworthreport.org/2026/12/14/plans-"
+                  "advance-for-large-store-on-h-e-b-owned-land-in-far-north-fort-worth/",
+                  published=datetime(2026, 12, 14, 22, 18, 52, tzinfo=timezone.utc), category="business",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport"})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 14, 22, 43, tzinfo=timezone.utc), force_template=True)
+    assert "The first is" not in copy.caption and "The second adjacent" not in copy.caption, copy.caption
+    assert copy.caption.rstrip().endswith("filed with the city of Fort Worth on Dec. 7."), copy.caption
+    lots = ["The tract is divided into two lots.", "The first is about 21.2 acres with 926,327 square feet, a lot large enough "
+            "to accommodate a retail store.", "The second adjacent lot is 1.3 acres with about 57,413 square feet."]
+    assert _sentences(" ".join(lots), max_n=4) == lots              # with the sentence that names what it counts, it stays
+
+    city = "City prepared to provide emergency overflow shelter in cold weather"
+    assert weather_response(city) and pipeline_weather_response is weather_response
+    body = ("The response program activates when temperatures reach certain thresholds and regular emergency shelters are at "
+            "capacity.")
+    ok, why = subject_fits(city, body, "weather", "beat:skyline")
+    assert not ok and "cannot stand in for a shelter" in why
+    assert subject_fits("Fort Worth forecast: sunny, high near 65", "Sunny, high near 65.", "weather", "beat:skyline",
+                        kind="nws_forecast")[0]                     # an everyday sunny forecast keeps its skyline
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    shelter = Story(id="99fb86aa5f89717c", source="City of Fort Worth", source_kind="opencities", title=city, summary=body,
+                    url="https://www.fortworthtexas.gov/news/2026/12/cold-weather-shelter", category="weather", official=True,
+                    extra={"scope": "local"})
+    scopy = PostCopy(category="weather", headline=city, caption=body, image_query="Fort Worth skyline")
+    asset = images.plan_image(PostDraft(story=shelter, copy=scopy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
+
+
 def test_render_869_a_shelter_opening_is_no_second_forecast(settings):
     """Dec 14, render 869: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather", listed
     for noon ahead of the season's hardest freeze that night, was held all afternoon as "a forecast made within six hours of the

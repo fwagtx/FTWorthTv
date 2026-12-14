@@ -972,6 +972,8 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         text = f"{title} {body}"
         if kind == "nws_forecast":
             text = period_weather(text)          # a day that turns to likely rain is shown as one (render 817)
+        if low.startswith("beat:") and topic in named and weather_response(title):
+            return False, f"a {topic} photo cannot stand in for a shelter, a closure or a cancellation"   # render 870
         if low.startswith("beat:") and topic in named and topic not in weather_topics(text):
             return False, f"a {topic} photo does not show these conditions"   # Nov 23: a freeze drew the 2021 snowstorm
     low = subject.lower()
@@ -1037,6 +1039,29 @@ def radar_fits(event: str) -> bool:
     for Tarrant and 20 other counties drafted with an empty radar map under a tornado and thunderstorm legend."""
     low = (event or "").lower()
     return any(w in low for w in RADAR_EVENTS)
+
+
+# Dec 14, render 869: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather" (listed for
+# noon, ahead of the season's hardest freeze that night) was held all afternoon as "a forecast made within six hours" of FOX 4's
+# 6:55 am freeze forecast: a headline that names no kind of weather read as an everyday forecast. A shelter opening, a closure,
+# a delayed start, a cancellation, a postponement or an outage is what the weather made people do, not a forecast of it, so the
+# checks that keep one forecast from going out twice let it by. The six hours between weather posts still hold it (Nov 26:
+# NBC 5's overflow-shelter story, four hours after FOX 4's forecast). An animal shelter is no response to the weather.
+# Dec 14, render 870: the same city notice, let through, drew "Downtown_Fort_Worth_in_2015.jpg" (a spring skyline under a
+# blue sky) because its headline names no conditions and weather_topics falls back to the skyline. A shelter opening, a
+# closure or a cancellation is about the people the weather moved, and a picture of the city or the sky stands in for
+# neither the shelter nor them (Nov 26 flagged NBC 5's overflow shelter for the same skyline): the picture planner gives a
+# weather response no weather topics and subject_fits holds a sky or city picture on one, so it goes out as a text card.
+_WEATHER_RESPONSE_RE = re.compile(
+    r"\b(?:(?:emergency|overflow|warming|cold[- ]weather|inclement[- ]weather|winter|homeless|severe[- ]weather|storm)\s+shelters?|"
+    r"warming (?:cent(?:er|re)s?|stations?)|cooling (?:cent(?:er|re)s?|stations?)|overflow|closures?|closings?|closed|"
+    r"delayed (?:start|opening)s?|(?:school|flight|travel) delays?|cancel(?:s|ed|led|lations?)|postpone[sd]?|outages?)\b", re.I)
+
+
+def weather_response(title: str) -> bool:
+    """Whether a weather headline tells what the weather made people do (a shelter or warming center opening, a closure, a
+    delayed start, a cancellation, a postponement, an outage) rather than what the weather will do."""
+    return bool(_WEATHER_RESPONSE_RE.search(title or ""))
 
 
 def weather_topics(text: str) -> list[str]:

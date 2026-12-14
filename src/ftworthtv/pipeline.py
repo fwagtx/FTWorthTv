@@ -14,6 +14,7 @@ from pathlib import Path
 from .config import Settings
 from .filters import filter_stories
 from .images import plan_image
+from .images.subject import weather_response
 from .images.video import gif_to_mp4
 from .models import PostDraft, PublishResult, Story
 from .publishers import get_publisher
@@ -891,22 +892,8 @@ def hazard_kinds(text: str) -> set[str]:
     return {kind for kind, rx in _HAZARD_KINDS.items() if rx.search(text or "")}
 
 
-# Dec 14, render 869: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather" (listed for
-# noon, ahead of the season's hardest freeze that night) was held all afternoon as "a forecast made within six hours" of FOX 4's
-# 6:55 am freeze forecast: a headline that names no kind of weather read as an everyday forecast. A shelter opening, a closure,
-# a delayed start, a cancellation, a postponement or an outage is what the weather made people do, not a forecast of it, so the
-# checks that keep one forecast from going out twice let it by. The six hours between weather posts still hold it (Nov 26:
-# NBC 5's overflow-shelter story, four hours after FOX 4's forecast). An animal shelter is no response to the weather.
-_WEATHER_RESPONSE_RE = re.compile(
-    r"\b(?:(?:emergency|overflow|warming|cold[- ]weather|inclement[- ]weather|winter|homeless|severe[- ]weather|storm)\s+shelters?|"
-    r"warming (?:cent(?:er|re)s?|stations?)|cooling (?:cent(?:er|re)s?|stations?)|overflow|closures?|closings?|closed|"
-    r"delayed (?:start|opening)s?|(?:school|flight|travel) delays?|cancel(?:s|ed|led|lations?)|postpone[sd]?|outages?)\b", re.I)
-
-
-def weather_response(title: str) -> bool:
-    """Whether a weather headline tells what the weather made people do (a shelter or warming center opening, a closure, a
-    delayed start, a cancellation, a postponement, an outage) rather than what the weather will do."""
-    return bool(_WEATHER_RESPONSE_RE.search(title or ""))
+# Dec 14, render 869: a shelter opening, a closure, a delayed start, a cancellation, a postponement or an outage is what
+# the weather made people do, not a forecast of it (images/subject.py: weather_response, which the picture follows too)
 
 
 def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
