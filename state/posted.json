@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 15
+    "2026-12-14": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -280,7 +280,7 @@
       "community": 3,
       "crime": 3,
       "other": 2,
-      "sports": 4,
+      "sports": 5,
       "traffic": 2,
       "weather": 1
     }
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -553,7 +553,7 @@
       "texas": 2
     },
     "2026-12-14": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 8,
       "texas": 3
     }
@@ -573,6 +573,11 @@
       "at": "2026-12-13T04:13:07.341061+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
+    },
+    "23f159b72f2c68b0": {
+      "at": "2026-12-14T21:44:52.095238+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Boyfriend arrested after 1-year-old’s body found in backpack at Dallas park"
     },
     "28099fd5f5d75057": {
       "at": "2026-12-14T17:46:09.658520+00:00",
@@ -709,11 +714,6 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Light sleet, snow possible for parts of North Texas overnight Sunday, Monday morning"
     },
-    "f77eaf0274e96c99": {
-      "at": "2026-12-12T21:26:28.679833+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police investigating shooting involving Dallas ISD officer"
-    },
     "fdce7319e23b1d22": {
       "at": "2026-12-14T01:16:04.983453+00:00",
       "reason": "daily cap for culture reached",
@@ -721,7 +721,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T15:22:00-06:00",
+  "last_post_at": "2026-12-14T15:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1061,6 +1061,19 @@
       "source": "CBS News Texas",
       "title": "Fort Worth ISD reports projected academic gains across grade levels amid state takeover",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-isd-academic-growth-12-9-2026/"
+    },
+    "1328fa64ec8e875c": {
+      "at": "2026-12-14T15:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468489967",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3002747689841412173",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Dallas Wings schedule released for the 2027 WNBA season",
+      "url": "https://www.wfaa.com/article/sports/wnba/dallas-wings/dallas-wings-schedule-released-for-2027-wnba-season/287-949ac835-6c56-46ed-90a3-e0e6d6af1d05"
     },
     "13475aa9ff94fd3d": {
       "at": "2026-12-12T20:26:00-06:00",
@@ -8874,7 +8887,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 462,
+  "total_posts": 463,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
