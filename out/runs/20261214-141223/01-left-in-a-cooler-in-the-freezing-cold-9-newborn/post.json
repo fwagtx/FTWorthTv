@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-141223/01-left-in-a-cooler-in-the-freezing-cold-9-newborn/post.jpg",
+    "credit": "Photo: Bärbel Miemietz via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2021-12-22_Annateich_01.JPG",
+    "photo_id": "lib-2021-12-22-annateich-01-jpg",
+    "subject": "beat:frost"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-141223/01-left-in-a-cooler-in-the-freezing-cold-9-newborn/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting a second chance",
+    "caption": "All nine newborn puppies that barely survived nine hours in freezing temperatures last week are now receiving round-the-clock care in foster homes. The puppies, five boys and four girls, have been placed with four experienced bottle-feeding foster homes through Dallas DogRRR.\n\nThe rescue organization has named the group the \"Scandinavian Litter.\"",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-the-colony-texas-foster-care-update/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "13857bb398f2f2e3",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting a second chance",
+    "summary": "All nine newborn puppies that barely survived nine hours in freezing temperatures last week are now receiving round-the-clock care in foster homes. All nine newborn puppies that narrowly survived after being abandoned inside a cooler in freezing temperatures outside a North Texas animal shelter last week are now being bottle-fed and cared for in foster homes, a rescue organization told CBS News Texas on Monday. The puppies, five boys and four girls, have been placed with four experienced bottle-feeding foster homes through Dallas DogRRR . The rescue organization has named the group the \"Scandinavian Litter.\" \"They're now with four experienced bottle-feeder foster homes, taking their bottles and staying warm,\" Patti Dawson, president and co-founder of Dallas Dog, told CBS News Texas. \"The next stretch is still critical, but they're fighters.\" New videos and images shared with CBS News…",
+    "url": "https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-the-colony-texas-foster-care-update/",
+    "published": "2026-12-14T19:58:57+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/14/9f6a71b2-ff70-40d0-a7f1-7012a25de3f8/thumbnail/1024x576/989245e92df50d1d8b7a561c5ffda80d/cbstexas-puppies-cooler-rescued-12.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.1306
+  }
+}
