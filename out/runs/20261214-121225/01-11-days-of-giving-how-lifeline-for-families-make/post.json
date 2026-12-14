@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-121225/01-11-days-of-giving-how-lifeline-for-families-make/post.jpg",
+    "credit": "Photo: Rashid Jorvee via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lifeline_of_human.jpg",
+    "photo_id": "commons-194201063",
+    "subject": "entity:lifeline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-121225/01-11-days-of-giving-how-lifeline-for-families-make/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie",
+    "caption": "CBS News Texas has partnered with Tom Thumb Albertsons to provide a $1,000 donation to a non-profit that helps vulnerable families. CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 local non-profits making a major difference in communities across North Texas.\n\nLifeLine for Families is one of them. Vivian Morris is the executive director for LifeLine for Families.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/lifeline-for-families-11-days-of-giving-north-texas-12-14-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7dd78e250153ac87",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie",
+    "summary": "CBS News Texas has partnered with Tom Thumb Albertsons to provide a $1,000 donation to a non-profit that helps vulnerable families. CBS News Texas is joining forces with Tom Thumb Albertsons to spotlight 11 local non-profits making a major difference in communities across North Texas. LifeLine for Families is one of them. Vivian Morris is the executive director for LifeLine for Families. Her office is filled with toys and books, reflecting her focus on serving vulnerable families in Grand Prairie . \"We help families who are experiencing homelessness, so it looks like a lot of different things,\" she said. \"We help with food insecurity. We help with toiletries. We help with kids. We help with informal counseling.\" The non-profit also helps with temporary shelter and getting families into permanent housing. And in 2026, that gets expensive quickly. \"Rent is high. I think about what rent…",
+    "url": "https://www.cbsnews.com/texas/news/lifeline-for-families-11-days-of-giving-north-texas-12-14-2026/",
+    "published": "2026-12-14T17:43:33+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/14/7ac30d1d-e234-4001-8d5f-7b0ff072d4cb/thumbnail/1024x576/fdfafe40a6d2aaf2603c3d778787938f/b86552b4af53523e4664f24bc9913e06.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News"
+      ],
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6332
+  }
+}
