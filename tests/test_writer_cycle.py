@@ -9806,3 +9806,50 @@ def test_render_839_a_part_of_town_or_an_aircraft_is_never_a_downtown_view(setti
                                   tmp_path / f"w{i}")
         assert all(k.get("fallback") is False for _, k in calls), (story.title, calls)    # no skyline after any search
         assert asset.provider in ("card", "placeholder"), (story.title, asset)            # no picture of the place: none
+
+
+def test_render_842_a_forecast_that_now_names_snow_is_the_next_forecast(settings):
+    """Dec 13, render 842: FOX 4's "Rain, thunderstorms Sunday ahead of freezing temperatures in North Texas" went out at 12:55
+    ("... before even colder temperatures settle into the region to start the workweek"), and the evening's snow and sleet
+    forecasts from WFAA and CBS, made between 5 and 6:20 pm, were held as the same forecast."""
+    from ftworthtv.pipeline import _same_forecast_cycle, hazard_kinds
+    from ftworthtv.state import State
+    central = timezone(timedelta(hours=-6))
+    fox = "Dallas weather: Rain, thunderstorms Sunday ahead of freezing temperatures in North Texas"
+    state = State(settings.state_path)
+    state.data.setdefault("posted", {})["5308c7338823947b"] = {
+        "category": "weather", "kind": "rss", "at": datetime(2026, 12, 13, 12, 55, tzinfo=central).isoformat(), "title": fox}
+    assert hazard_kinds(fox) == {"storm", "freeze"}
+
+    def story(title, kind, h, m):
+        return Story(id=f"s{h}{m}", source="WFAA", source_kind=kind, title=title, summary="", url=f"https://x/{h}{m}",
+                     published=datetime(2026, 12, 13, h, m, tzinfo=central))
+
+    for title, kind, h, m in (
+            ("DFW Weather: Who could see wintry precipitation Monday morning? Plus, the forecast for the week ahead", "rss", 17, 3),
+            ("Snow flurries in North Texas?", "video", 17, 59),
+            ("Snow flurries possible for North Texas overnight as temperatures drop into the 30s", "rss", 18, 17),
+            ("DFW Weather: Light sleet, snow possible for parts of North Texas overnight Sunday, Monday morning", "video", 18, 20),
+            ("Freeze warning issued for Tarrant County overnight", "rss", 16, 30)):          # a warning is news too
+        assert hazard_kinds(title) - hazard_kinds(fox), title
+        assert not _same_forecast_cycle(state, story(title, kind, h, m)), title
+    # the same weather told again within six hours is still the same forecast
+    for title, kind, h, m in (
+            ("LIVE RADAR: Tracking weather across North Texas", "video", 15, 43),
+            ("Storms move out tonight as freezing temperatures arrive Monday", "rss", 16, 0),
+            ("WATCH: Thunderstorms roll through Fort Worth", "video", 15, 10)):              # "watch" the verb is no alert
+        assert _same_forecast_cycle(state, story(title, kind, h, m)) == fox, title
+    # once the snow forecast has gone out, another snow forecast made within six hours is that forecast
+    snow = "Snow flurries possible for North Texas overnight as temperatures drop into the 30s"
+    state.data["posted"]["c62fa054902415d9"] = {
+        "category": "weather", "kind": "rss", "at": datetime(2026, 12, 13, 20, 26, tzinfo=central).isoformat(), "title": snow}
+    later = story("DFW Weather: Light sleet, snow possible for parts of North Texas overnight Sunday, Monday morning", "video", 18, 20)
+    assert _same_forecast_cycle(state, later) == snow
+    # the kinds, one by one
+    assert hazard_kinds("Winter storm watch issued for North Texas") == {"winter", "alert"}      # a winter storm is no thunderstorm
+    assert hazard_kinds("Freezing rain possible Monday morning") == {"freeze", "winter"}
+    assert hazard_kinds("Fire weather watch for western North Texas") == {"fire", "alert"}
+    assert hazard_kinds("First Alert Weather Day: strong storms Thursday") == {"alert", "storm"}
+    assert hazard_kinds("Record highs possible before a cold front") == {"record"}
+    assert not hazard_kinds("DFW Weather: Sunny and warmer to start the weekend, but a cold front brings cooler, windy Sunday")
+    assert not hazard_kinds("Forecast video shows warmer temps and strong winds in North Texas")

@@ -861,6 +861,30 @@ _WEATHER_HAZARD_RE = re.compile(r"\b(?:warnings?|advisor(?:y|ies)|severe|storms?
                                 r"red flag|blizzard|damaging|weather (?:alert |impact |aware )?days?|(?:tornado|flood|winter storm|"
                                 r"fire weather|freeze|frost) watch(?:es)?)\b", re.I)
 
+# Dec 13, render 842: FOX 4's "Rain, thunderstorms Sunday ahead of freezing temperatures in North Texas" went out at 12:55
+# ("... before even colder temperatures settle into the region"), and by evening WFAA's "Light sleet, snow possible for parts of
+# North Texas overnight Sunday, Monday morning" and CBS's "Snow flurries possible for North Texas overnight" were held as the
+# same forecast. The same words as above, by the kind of weather they name: a forecast naming a kind the posted one did not
+# (snow after thunderstorms, a warning after a forecast) is the next forecast.
+_HAZARD_KINDS = {
+    "storm": re.compile(r"\b(?:severe|(?<!winter )storms?(?! team)|thunder\w*|tornado(?:es)?|hail|damaging)\b", re.I),
+    "flood": re.compile(r"\bflood\w*", re.I),
+    "freeze": re.compile(r"\b(?:freez\w*|frost\w*)", re.I),
+    "winter": re.compile(r"\b(?:ice|icy|sleet|snow\w*|flurr(?:y|ies)|wintry|winter (?:weather|storms?)|blizzards?|"
+                         r"freezing (?:rain|drizzle))\b", re.I),
+    "heat": re.compile(r"\bheat\b", re.I),
+    "record": re.compile(r"\brecords?\b", re.I),
+    "fire": re.compile(r"\b(?:fire weather|red flag)\b", re.I),
+    "alert": re.compile(r"\b(?:warnings?|advisor(?:y|ies)|(?:tornado|flood|winter storm|fire weather|freeze|frost) watch(?:es)?|"
+                        r"weather (?:alert |impact |aware )?days?)\b", re.I),
+}
+
+
+def hazard_kinds(text: str) -> set[str]:
+    """The kinds of weather a forecast headline names: {'storm', 'freeze'} for "Rain, thunderstorms Sunday ahead of freezing
+    temperatures", {'winter'} for "Snow flurries possible overnight", none for an everyday forecast."""
+    return {kind for kind, rx in _HAZARD_KINDS.items() if rx.search(text or "")}
+
 
 def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
     """The NWS forecast post for Fort Worth within `hours` of now (gone out or scheduled ahead), when the station story is an
@@ -896,11 +920,14 @@ def _same_forecast_cycle(state, story, hours: float = 6) -> str:
     out at 6:22, and NBC 5's YouTube "Forecast video shows warmer temps and strong winds in North Texas", published at 7:29,
     was drafted for 12:49 once the six-hour hold had passed. A forecast made within six hours of the one posted is the same
     forecast however late it reaches us: what counts is when the forecast was made, not when the feed brought it. Returns the
-    posted forecast's title."""
+    posted forecast's title.
+    Dec 13, render 842: unless its headline names a kind of weather the posted headline did not. Snow and sleet overnight,
+    reported at 5 and 6 pm, are not the 12:55 forecast of rain and thunderstorms ahead of colder temperatures."""
     from datetime import datetime as _dt, timezone as _tz
     if not story.published:
         return ""
     pub = story.published if story.published.tzinfo else story.published.replace(tzinfo=_tz.utc)
+    kinds = hazard_kinds(story.title or "")
     for info in (state.data.get("posted", {}) or {}).values():
         if info.get("category") != "weather" or info.get("kind") not in ("rss", "video"):
             continue
@@ -911,6 +938,8 @@ def _same_forecast_cycle(state, story, hours: float = 6) -> str:
         if at.tzinfo is None:
             at = at.replace(tzinfo=_tz.utc)
         if abs((pub - at).total_seconds()) <= hours * 3600:
+            if kinds - hazard_kinds(str(info.get("title") or "")):
+                continue                     # it names weather the posted forecast did not: the next forecast (render 842)
             return str(info.get("title") or "a forecast")
     return ""
 
