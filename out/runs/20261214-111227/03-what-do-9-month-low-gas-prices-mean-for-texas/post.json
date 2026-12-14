@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T18:02:27.525486+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-111227/03-what-do-9-month-low-gas-prices-mean-for-texas/post.jpg",
+    "credit": "Photo: Tony Webster via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Diesel_Gas_Pump_(54474872295).jpg",
+    "photo_id": "lib-diesel-gas-pump-54474872295-jpg",
+    "subject": "beat:gas"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-111227/03-what-do-9-month-low-gas-prices-mean-for-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "What do 9-month-low gas prices mean for Texas?",
+    "caption": "Gas prices reached a nine-month low, dropping to a national average of $3.42 per gallon due to seasonal trends, geopolitical shifts, and less demand from China.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/what-do-9-month-low-gas-prices-mean-for-texas/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "gasoline pump nozzle fueling car",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "63506c3e91b6bfe2",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "What do 9-month-low gas prices mean for Texas?",
+    "summary": "Gas prices reached a nine-month low, dropping to a national average of $3.42 per gallon due to seasonal trends, geopolitical shifts, and less demand from China.",
+    "url": "https://www.kxan.com/news/texas/what-do-9-month-low-gas-prices-mean-for-texas/",
+    "published": "2026-12-14T16:55:18+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2025/05/AP23093480271963-e1745250924179.jpg?w=800",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "National News",
+        "News",
+        "Top Stories",
+        "Transportation"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.381
+  }
+}

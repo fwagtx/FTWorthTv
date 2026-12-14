@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-111227/01-third-dwi-related-arrest-leads-to-murder-charge/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-111227/01-third-dwi-related-arrest-leads-to-murder-charge/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash",
+    "caption": "As of publication, the driver has not been identified. A man is facing a murder charge after a deadly head-on crash in Fort Worth Sunday morning.\n\nFort Worth Police said the crash occurred in the 4900 block of Blue Mound Road around 6:30 a.m. Officers said a Land Rover driven by a man veered into the opposite lane, slamming into a Nissan.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-dwi-murder-arrest-12-14-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "eb75477643eed2c8",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash",
+    "summary": "As of publication, the driver has not been identified. A man is facing a murder charge after a deadly head-on crash in Fort Worth Sunday morning. Fort Worth Police said the crash occurred in the 4900 block of Blue Mound Road around 6:30 a.m. Officers said a Land Rover driven by a man veered into the opposite lane, slamming into a Nissan. The driver of the Nissan, who has not yet been identified, was declared dead at the scene. The Land Rover driver has also not yet been identified. Officers said he was taken to a hospital for treatment of an injured leg. Fort Worth Police said the Land Rover driver was initially charged with intoxication manslaughter. However, the department told CBS News Texas this was his third arrest for a DWI-related charge, leading to it being changed to murder. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-dwi-murder-arrest-12-14-2026/",
+    "published": "2026-12-14T16:46:00+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2025/08/27/f0a3ac7b-7c84-4cd5-8f78-a98cf1ff8a80/thumbnail/1024x576/0fcf2a91014cf21004a1996067351f46/gettyimages-2213986074.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8315
+  }
+}
