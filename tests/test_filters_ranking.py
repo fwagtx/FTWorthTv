@@ -1393,3 +1393,37 @@ def test_render_859_a_citys_heritage_feature_on_a_place_that_keeps_its_history_i
     why = {s.id: r for s, r in dropped}
     assert why.get("arl-handley") == "a city's heritage feature on a place that keeps its history: not news", why
     assert "arl-leaves" not in why or "heritage" not in why["arl-leaves"], why
+
+
+def test_render_860_a_headline_that_leads_with_the_least_you_can_pay_is_a_deal_post(tmp_path):
+    # Dec 14, render 860: IGN's "How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400" passed
+    # the shopping check and reached the writer, held only for want of a picture; IGN's earlier deal posts were caught only
+    # because they named Black Friday
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.config import Settings
+    from ftworthtv.filters import shopping_guide
+    from pathlib import Path
+    title = "How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400"
+    assert shopping_guide(title)
+    assert shopping_guide("You can lock in Hulu and Disney Plus for as low as $5 per month for a year")
+    assert shopping_guide("Grab Star Wars: Zero Company for As Little as £32 in Amazon’s Sale — Record-Low Price")
+    # a price for a home or a rent is a market story; a share of a price, a margin or a time is no deal
+    for other in ("Fort Worth homes are selling for as little as $180,000 in these ZIP codes",
+                  "Apartments in Arlington rent for as low as $900 a month as new units open",
+                  "Gas prices fell as little as 2 cents in Fort Worth this week",
+                  "Rangers win for as little as they hit: a 1-0 game", "The Cowboys lost by as little as a field goal",
+                  "What do 9-month-low gas prices mean for Texas?"):
+        assert not shopping_guide(other), other
+    # in a run, the deal post is dropped as a shopping post before any gate weighs it
+    root = Path(__file__).resolve().parents[1]
+    settings = Settings.load(root=root, env={"FTWTV_PUBLISHER": "dryrun", "FTWTV_OUT_DIR": str(tmp_path / "out"),
+                                             "FTWTV_STATE_PATH": str(tmp_path / "state" / "posted.json")})
+    settings.offline = True
+    now = datetime(2026, 12, 14, 17, 43, tzinfo=timezone.utc)
+    stories = [Story(id="ign-switch-deal", source="IGN", source_kind="rss", title=title,
+                     summary="Nintendo's Switch 2 bundle with Switch Sports Resort is down to $400 at several retailers.",
+                     url="https://www.ign.com/articles/switch-2-console-nintendo-switch-sports-resort-bundle-on-sale-december-2026",
+                     published=now - timedelta(hours=2))]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("ign-switch-deal") == "shopping guide, not news", why

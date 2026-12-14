@@ -250,6 +250,13 @@ _DEALS_RE = re.compile(r"\bdeals\b.*\b(guide|best|shop|save|prices?|plans?)\b|\b
 _PRICE_CUT_RE = re.compile(r"\b(?:is|are|now|just|gets?|drops?|dropped|falls?|fell|goes|go|went)\s+(?:down\s+)?(?:\$\d[\d,.]*|"
                            r"\d{1,2}(?:\.\d+)?%|half)[- ]off\b(?!\s+(?:its|their|the|a|an)\s+(?:[\w-]+\s+)?(?:highs?|peaks?|"
                            r"records?|lows?|pace|mark|target|value)\b)", re.I)
+# Dec 14, render 860: IGN's "How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400" (a deals
+# post) passed the shopping check and reached the writer, which held it only for want of a picture; IGN's earlier "... for as Low
+# as $4.99" and "... for As Little as £32" were caught only because they named Black Friday. A headline that leads with the least
+# a reader can pay for something is a deal post: it sells the product. A price for a home or a rent is a market story and stays
+_PRICE_LED_RE = re.compile(r"\bfor as (?:little|low) as [$£€]\s?\d", re.I)
+_HOUSING_PRICE_RE = re.compile(r"\b(?:homes?|houses?|housing|rents?|rental|apartments?|condos?|acres?|real estate|"
+                               r"propert(?:y|ies))\b", re.I)
 
 
 # Nov 26, render 277: Billboard's "Goo Goo Dolls' Halftime Show at the Chiefs vs. Bills Thanksgiving Game: Watch Online for Free"
@@ -265,6 +272,8 @@ def shopping_guide(title: str, url: str = "") -> bool:
     t = title or ""
     if _SHOPPING_RE.search(t) or _SALES_RE.search(t) or _DEALS_RE.search(t) or _AFFILIATE_RE.search(t) or _PRICE_CUT_RE.search(t):
         return True                     # ... or "X is half off for the next several hours": a deal post (render 761)
+    if _PRICE_LED_RE.search(t) and not _HOUSING_PRICE_RE.search(t):
+        return True                     # "... Bundle for as Little as $400": a deal post (render 860)
     return any(seg in (url or "").lower() for seg in _AFFILIATE_PATHS)
 
 
