@@ -891,6 +891,24 @@ def hazard_kinds(text: str) -> set[str]:
     return {kind for kind, rx in _HAZARD_KINDS.items() if rx.search(text or "")}
 
 
+# Dec 14, render 869: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather" (listed for
+# noon, ahead of the season's hardest freeze that night) was held all afternoon as "a forecast made within six hours" of FOX 4's
+# 6:55 am freeze forecast: a headline that names no kind of weather read as an everyday forecast. A shelter opening, a closure,
+# a delayed start, a cancellation, a postponement or an outage is what the weather made people do, not a forecast of it, so the
+# checks that keep one forecast from going out twice let it by. The six hours between weather posts still hold it (Nov 26:
+# NBC 5's overflow-shelter story, four hours after FOX 4's forecast). An animal shelter is no response to the weather.
+_WEATHER_RESPONSE_RE = re.compile(
+    r"\b(?:(?:emergency|overflow|warming|cold[- ]weather|inclement[- ]weather|winter|homeless|severe[- ]weather|storm)\s+shelters?|"
+    r"warming (?:cent(?:er|re)s?|stations?)|cooling (?:cent(?:er|re)s?|stations?)|overflow|closures?|closings?|closed|"
+    r"delayed (?:start|opening)s?|(?:school|flight|travel) delays?|cancel(?:s|ed|led|lations?)|postpone[sd]?|outages?)\b", re.I)
+
+
+def weather_response(title: str) -> bool:
+    """Whether a weather headline tells what the weather made people do (a shelter or warming center opening, a closure, a
+    delayed start, a cancellation, a postponement, an outage) rather than what the weather will do."""
+    return bool(_WEATHER_RESPONSE_RE.search(title or ""))
+
+
 def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
     """The NWS forecast post for Fort Worth within `hours` of now (gone out or scheduled ahead), when the station story is an
     everyday forecast: no hazard in its title or lead. Returns the posted forecast's local time ('07:48'), or ''.
@@ -899,8 +917,8 @@ def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
     (render 306), what counts is when the forecast was made, not only when the feed brought it: a station forecast published
     within `hours` of the NWS post is the same forecast however late a render reaches it."""
     from datetime import datetime as _dt, timezone as _tz
-    if _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}"):
-        return ""
+    if _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}") or weather_response(story.title):
+        return ""                            # a shelter or a closure is no forecast (render 869)
     pub = story.published
     if pub is not None and pub.tzinfo is None:
         pub = pub.replace(tzinfo=_tz.utc)
@@ -929,8 +947,8 @@ def _same_forecast_cycle(state, story, hours: float = 6) -> str:
     Dec 13, render 842: unless its headline names a kind of weather the posted headline did not. Snow and sleet overnight,
     reported at 5 and 6 pm, are not the 12:55 forecast of rain and thunderstorms ahead of colder temperatures."""
     from datetime import datetime as _dt, timezone as _tz
-    if not story.published:
-        return ""
+    if not story.published or weather_response(story.title):
+        return ""                            # a shelter or a closure is no forecast (render 869)
     pub = story.published if story.published.tzinfo else story.published.replace(tzinfo=_tz.utc)
     kinds = hazard_kinds(story.title or "")
     for info in (state.data.get("posted", {}) or {}).values():
@@ -953,6 +971,8 @@ def _same_outlet_forecast(state, story, now) -> bool:
     """Nov 23: WFAA's 'Possible Frost and Freeze for North Texas This Week' went out at 6:47 and WFAA's 'Chilly temperatures
     to start the week, here's your Thanksgiving forecast' was drafted for 7:12: one outlet's forecast is one post a morning."""
     from datetime import datetime as _dt, timezone as _tz
+    if weather_response(story.title):
+        return False                         # the outlet's shelter or closure story is no second forecast (render 869)
     for info in (state.data.get("posted", {}) or {}).values():
         if info.get("category") != "weather" or info.get("source") != story.source:
             continue

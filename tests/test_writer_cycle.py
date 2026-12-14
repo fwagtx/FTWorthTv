@@ -7893,6 +7893,82 @@ def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_n
         ["Today will be cloudy.", "However, winds gust to 20 mph."]
 
 
+def test_render_869_a_shelter_opening_is_no_second_forecast(settings):
+    """Dec 14, render 869: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather", listed
+    for noon ahead of the season's hardest freeze that night, was held all afternoon as "a forecast made within six hours of the
+    one posted": FOX 4's 6:55 am "Widespread freeze expected across North Texas tonight ...". A shelter opening, a closure, a
+    cancellation, a postponement or an outage is what the weather made people do, not a forecast of it: the checks that keep one
+    forecast from going out twice let it by, and the six hours between weather posts still hold it (Nov 26, NBC 5's
+    overflow-shelter story four hours after FOX 4's forecast)."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.pipeline import (_nws_forecast_near, _same_forecast_cycle, _same_outlet_forecast, hazard_kinds, run,
+                                    weather_response)
+    from ftworthtv.state import State
+    tz = ZoneInfo("America/Chicago")
+    at = lambda h, m=0: datetime(2026, 12, 14, h, m, tzinfo=tz)
+    city_title = "City prepared to provide emergency overflow shelter in cold weather"
+    fox = "Dallas Weather: Widespread freeze expected across North Texas tonight after snow flurries near Red River"
+    for title in (city_title, "Fort Worth prepared to provide emergency overflow shelter as cold settles in",     # NBC 5, Nov 26
+                  "Holiday events postponed due to Saturday’s severe storms",
+                  "North Texas Christmas events face cancellations, delays over weather concerns",
+                  "Fort Worth opens warming centers as temperatures drop",
+                  "Fort Worth ISD schools closed Tuesday due to icy roads",
+                  "Thousands without power as outages climb across Tarrant County"):
+        assert weather_response(title), title
+    for title in (fox, "Freezing cold to start Tuesday morning in North Texas", "Arctic front closes in on North Texas",
+                  "Cold front delayed until Friday, North Texas stays mild",
+                  "Puppies rescued from the cold find warm beds at Fort Worth animal shelter",     # no response to the weather
+                  "Cool, breezy, cloudy Monday in store for North Texas", ""):
+        assert not weather_response(title), title
+
+    state = State(settings.state_path)
+    state.data.setdefault("posted", {})["6e14771674956e82"] = {
+        "category": "weather", "kind": "rss", "source": "FOX 4 Dallas-Fort Worth", "scope": "dfw", "title": fox,
+        "at": at(6, 55).isoformat()}
+
+    def story(title, source="City of Fort Worth", published=None, summary=""):
+        return Story(id="cof-overflow" if source == "City of Fort Worth" else f"x-{len(title)}", source=source,
+                     source_kind="rss", title=title, url=f"https://example.org/{len(title)}", category="weather",
+                     published=published or at(12), official=source == "City of Fort Worth", extra={"scope": "local"},
+                     always_relevant=source == "City of Fort Worth", category_hint="community" if source == "City of Fort Worth"
+                     else None, weight=0.8, image_policy="source_image", summary=summary or "The City of Fort Worth is working with shelter partners to provide emergency overflow "
+                                        "shelter as temperatures drop tonight.")
+    city = story(city_title)
+    assert hazard_kinds(city_title) == set() and "freeze" in hazard_kinds(fox)      # names no weather: it read as an everyday forecast
+    assert _same_forecast_cycle(state, city) == ""
+    # a forecast made within six hours of FOX 4's is still FOX 4's forecast
+    cbs = story("Freezing temperatures tonight across North Texas", source="CBS News Texas", published=at(11, 38))
+    assert hazard_kinds(cbs.title) <= hazard_kinds(fox)
+    assert _same_forecast_cycle(state, cbs) == fox
+    # FOX 4's own school-delay story is no second FOX 4 forecast; FOX 4's next forecast is
+    assert not _same_outlet_forecast(state, story("Several North Texas districts announce delayed start Tuesday",
+                                                  source="FOX 4 Dallas-Fort Worth"), at(16, 12))
+    assert _same_outlet_forecast(state, story("Dallas weather: Bitter cold Tuesday morning, sunshine and warmer Wednesday",
+                                              source="FOX 4 Dallas-Fort Worth"), at(16, 12))
+    # the NWS forecast near: a warming center is no station forecast; an everyday forecast still is
+    nws = State(settings.state_path.parent / "nws.json")
+    nws.data.setdefault("posted", {})["nws-fc"] = {"category": "weather", "kind": "nws_forecast", "at": at(15, 30).isoformat(),
+                                                   "title": "Fort Worth forecast for Monday, December 14",
+                                                   "source": "National Weather Service Fort Worth"}
+    assert _nws_forecast_near(nws, story("Fort Worth opens warming centers as temperatures drop"), at(16, 12)) == ""
+    assert _nws_forecast_near(nws, story("Cold and clear tonight across North Texas", source="CBS News Texas",
+                                         summary="Skies clear tonight with lows in the 30s."), at(16, 12)) == "15:30"
+
+    # rendered at 12:30 it waits for the six hours between weather posts; at 4:12 pm it is drafted
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state.save()
+    noon = run(settings, now=at(12, 30).astimezone(timezone.utc), stories=[story(city_title)], publisher_name="dryrun")
+    assert not noon.drafts, [(d.story.title, d.copy.caption) for d in noon.drafts]
+    assert ("cof-overflow", "a weather story already went out in the last six hours") in [(s.id, r) for s, r in noon.skipped], \
+        (noon.skipped, noon.dropped)
+    state.save()
+    afternoon = run(settings, now=at(16, 12).astimezone(timezone.utc), stories=[story(city_title)], publisher_name="dryrun")
+    held = {s.id: r for s, r in afternoon.skipped}
+    assert not held.get("cof-overflow", "").startswith(("a forecast made within six hours", "this outlet's forecast",
+                                                         "the NWS forecast")), held
+    assert [d.story.id for d in afternoon.drafts] == ["cof-overflow"], (afternoon.skipped, afternoon.dropped)
+
+
 def test_render_741_a_forecast_whose_day_is_spent_leaves_the_evening_caption(settings):
     """Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after
     BMW Dallas Marathon" was rendered at 8:13 pm that Thursday with a caption that opened "On Thursday, North Texans can expect it
