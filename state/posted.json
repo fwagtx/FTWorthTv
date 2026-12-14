@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 10
+    "2026-12-14": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -278,8 +278,8 @@
     },
     "2026-12-14": {
       "community": 2,
-      "crime": 1,
-      "other": 1,
+      "crime": 2,
+      "other": 2,
       "sports": 3,
       "traffic": 2,
       "weather": 1
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 8,
+      "rss": 10,
       "video": 2
     }
   },
@@ -554,8 +554,8 @@
     },
     "2026-12-14": {
       "dfw": 4,
-      "local": 5,
-      "texas": 1
+      "local": 6,
+      "texas": 2
     }
   },
   "deferred": {
@@ -583,11 +583,6 @@
       "at": "2026-12-14T04:49:50.520990+00:00",
       "reason": "daily cap for crime reached",
       "title": "Search for suspect underway after Dallas shooting injures 1"
-    },
-    "7e7d7599e1dc0030": {
-      "at": "2026-12-12T17:13:55.272566+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Forest Hill Police arrest fugitive wanted for attempted murder in California"
     },
     "8c44beab5749a5e4": {
       "at": "2026-12-14T00:25:13.280955+00:00",
@@ -676,7 +671,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T11:05:00-06:00",
+  "last_post_at": "2026-12-14T12:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2665,6 +2660,19 @@
       "source": "TCU Athletics (men's basketball)",
       "title": "Preview: at Notre Dame",
       "url": "https://gofrogs.com/news/2026/12/3/mens-basketball-preview-at-notre-dame"
+    },
+    "63506c3e91b6bfe2": {
+      "at": "2026-12-14T12:20:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468097338",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7482034163370144987",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "What do 9-month-low gas prices mean for Texas?",
+      "url": "https://www.kxan.com/news/texas/what-do-9-month-low-gas-prices-mean-for-texas/"
     },
     "636954169488f5bf": {
       "at": "2026-12-07T07:17:00-06:00",
@@ -5857,6 +5865,19 @@
       "title": "Turkey? No thanks. HEB ISD students dish out Thanksgiving favorites, family traditions",
       "url": "https://fortworthreport.org/2026/11/25/turkey-no-thanks-heb-isd-students-dish-out-thanksgiving-favorites-family-traditions/"
     },
+    "eb75477643eed2c8": {
+      "at": "2026-12-14T11:30:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468091404",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2831347601995510155",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-dwi-murder-arrest-12-14-2026/"
+    },
     "eb7d9121d20c9020": {
       "at": "2026-11-20T15:56:00-06:00",
       "category": "politics",
@@ -7756,6 +7777,11 @@
       "reason": "a Dallas crime follow-up (a Deep Ellum Halloween-night shooting victim's family, nearly a month later): another city's story",
       "title": "‘Fighting for her remains': Family seeks to bring Dallas shooting victim home"
     },
+    "90e095f394515c5c": {
+      "at": "2026-12-14T17:23:31.474206+00:00",
+      "reason": "City of Arlington press-room heritage feature ('Handley Hill Cemetery Preserves Generations of Arlington History'): a history piece, not new",
+      "title": "Handley Hill Cemetery Preserves Generations of Arlington History"
+    },
     "915c86ebcf796323": {
       "at": "2026-11-25T12:46:20.997530+00:00",
       "reason": "CBS Texas's YouTube 'Freezing temps hit parts of North Texas' with no description, an hour after CBS News Texas's freeze warning went out; r",
@@ -8729,7 +8755,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 457,
+  "total_posts": 459,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8786,11 +8812,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Muslim council urges DFW mosques to hire armed guards amid threats"
     },
-    "a68b6c36acc98638": {
-      "at": "2026-12-13T17:13:20.339559+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Federal government to decertify nonprofit facilitating organ transplants in Fort Worth"
-    },
     "a8c75710d163e213": {
       "at": "2026-12-14T13:16:24.097200+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8822,7 +8843,7 @@
       "title": "Gov.-elect Gina Hinojosa announces plans for ‘The Inauguration As Big As Texas'"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-14T14:43:21.891322+00:00",
+      "at": "2026-12-14T17:23:31.475444+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -8853,7 +8874,6 @@
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "commons-199552537",
@@ -8932,7 +8952,8 @@
     "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg",
-    "lib-downtown-fort-worth-jpg"
+    "lib-downtown-fort-worth-jpg",
+    "lib-diesel-gas-pump-54474872295-jpg"
   ],
   "version": 1
 }
