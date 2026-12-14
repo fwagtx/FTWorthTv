@@ -601,6 +601,11 @@
       "reason": "daily cap for crime reached",
       "title": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
     },
+    "d2295ac3b1cc0834": {
+      "at": "2026-12-14T04:14:00.521527+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "13-year-old arrested for murder after shooting in Fort Worth"
+    },
     "d57bc2df5ab11c06": {
       "at": "2026-12-14T02:45:40.407858+00:00",
       "reason": "daily cap for weather reached",
@@ -8544,7 +8549,7 @@
   "total_posts": 447,
   "tried": {
     "05d6f167ead8bbc3": {
-      "at": "2026-12-14T01:49:44.696954+00:00",
+      "at": "2026-12-14T04:14:00.522278+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI investigation"
     },
@@ -8579,7 +8584,7 @@
       "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "6e5476aeb3f730b7": {
-      "at": "2026-12-14T01:49:44.696940+00:00",
+      "at": "2026-12-14T04:14:00.522270+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
     },
