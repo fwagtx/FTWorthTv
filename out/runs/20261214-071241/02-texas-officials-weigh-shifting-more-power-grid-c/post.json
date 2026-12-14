@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T13:37:41.356568+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-071241/02-texas-officials-weigh-shifting-more-power-grid-c/post.jpg",
+    "credit": "Photo: Matthew T Rader via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Transmission_towers_and_lines_at_sunset_in_East_Texas.jpg",
+    "photo_id": "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg",
+    "subject": "beat:power"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-071241/02-texas-officials-weigh-shifting-more-power-grid-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+    "caption": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs. Residential electricity customers would likely pay a smaller portion of the costs to build and maintain transmission lines under a new proposal being considered by Texas electricity regulators this week.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1ef67f8ac8c557aa",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+    "summary": "As data centers drive demand for electricity in Texas, regulators are rethinking how households and large companies share power grid costs. Residential electricity customers would likely pay a smaller portion of the costs to build and maintain transmission lines under a new proposal being considered by Texas electricity regulators this week. The proposal before the Public Utility Commission of Texas on Thursday would rebalance the formula that’s used to divvy up transmission costs in order to better favor individuals over large industrial users, who all share some portion of the bill, electricity experts said.",
+    "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills",
+    "published": "2026-12-14T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260911-Data-Center-Tax-JL-32.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Energy",
+        "State Government",
+        "data centers",
+        "energy",
+        "Texas Public Utility Commission",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "An electrical substation sits next to a neighborhood near Meta’s Data Center in Roanoke on Sept. 11, 2026. Jacob Lujan/The Texas Tribune",
+      "page_credit": ""
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.4392
+  }
+}
