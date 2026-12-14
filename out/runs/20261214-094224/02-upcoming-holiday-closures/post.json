@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T16:07:24.350528+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/02-upcoming-holiday-closures/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/02-upcoming-holiday-closures/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Upcoming holiday closures",
+    "caption": "Most City offices, including City Hall, will be closed Friday, Dec. 25, for the Christmas holiday. Emergency services will be available as usual.\n\nResidential collections (garbage, recycling, yard waste or bulk) will shift. There will be no collections on Dec. 25.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/Upcoming-holiday-closures\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3e2907686fbef171",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "Upcoming holiday closures",
+    "summary": "Most City offices, including City Hall, will be closed Friday, Dec. 25, for the Christmas holiday. Emergency services will be available as usual. Solid waste services. Residential collections (garbage, recycling, yard waste or bulk) will shift. There will be no collections on Dec. 25. If your normal collection day is on Fridays, your pickup will be shifted to Dec. 26. All residential collections will resume normal schedules on Monday, Jan. 4. All residents are allowed two extra bags of garbage next to the cart on their first pickup day following Christmas and two extra bags following New Year’s Day. The City’s four Drop-Off Stations will be closed Dec. 25. Drop-Off Stations will be open Dec. 26 with extended hours of 8 a.m.-4 p.m. The Environmental Collection Center will be closed Dec. 25. It will be open Dec. 26 from 9 a.m.-3 p.m. Animal services: North Animal Campus and Chuck &…",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/Upcoming-holiday-closures",
+    "published": "2026-12-14T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/city-news-holidayclosures2026.jpg",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.72
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/01-arlington-city-council-meets-tuesday-december-15/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-City-Council-Meets-Tuesday-December-15-2026",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/01-arlington-city-council-meets-tuesday-december-15/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Arlington City Council Meets Tuesday, December 15, 2026",
+    "caption": "The 3 p.m. afternoon work session will be held in the City Council Briefing Room on the 3rd Floor of Arlington City Hall, 101 W. Abram St. The 6:30 p.m. evening meeting will be held in the Council Chamber.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-City-Council-Meets-Tuesday-December-15-2026\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "7cd5a762852a09c1",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Arlington City Council Meets Tuesday, December 15, 2026",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. The Arlington City Council will hold its afternoon and evening meetings on Tuesday, December 15, 2026. The 3 p.m. afternoon work session will be held in the City Council Briefing Room on the 3rd Floor of Arlington City Hall, 101 W. Abram St. The 6:30 p.m. evening meeting will be held in the Council Chamber, which is located between City Hall and the George W. Hawkes Downtown Library. For those who do not attend in person, the meetings can be viewed live on the City's website at https://www.arlingtontx.gov/city_hall/departments/broadcast or through your local cable provider municipal channel. They will also be recorded live and replayed on the government cable channel throughout the week. To watch these meetings, please tune in to: Click here to view the Arlington City Council meeting schedules, agendas and…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-City-Council-Meets-Tuesday-December-15-2026",
+    "published": "2026-12-14T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/3/news/articles-council-update.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/3/news/articles-council-update.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.891
+  }
+}

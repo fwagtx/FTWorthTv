@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T16:32:24.350528+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/03-supreme-court-turns-away-cases-over-texas-louisi/post.jpg",
+    "credit": "Photo: Dig deeper (CC BY 4.0) via Wikimedia",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=61252053",
+    "photo_id": "openverse-88be6b71-94ef-4b1a-8aa7-8f10a85cf70f",
+    "subject": "entity:supreme court"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-094224/03-supreme-court-turns-away-cases-over-texas-louisi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in public schools",
+    "caption": "Washington — The Supreme Court on Monday turned away a pair of cases challenging laws from Texas and Louisiana that require the Ten Commandments to be displayed in every public school classroom. In declining to review the constitutionality of the laws, the Supreme Court leaves intact lower court decisions that kept the two measures in place.\n\nLouisiana enacted its law requiring that the Ten Commandments be hung up in public school classrooms in 2024.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/supreme-court-texas-louisiana-ten-commandments-public-schools/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "49664b1fbc7a5ba0",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in public schools",
+    "summary": "The Supreme Court turned away a pair of cases over state laws that require the Ten Commandments to be displayed in every public school classroom. Washington — The Supreme Court on Monday turned away a pair of cases challenging laws from Texas and Louisiana that require the Ten Commandments to be displayed in every public school classroom. In declining to review the constitutionality of the laws, the Supreme Court leaves intact lower court decisions that kept the two measures in place. Louisiana enacted its law requiring that the Ten Commandments be hung up in public school classrooms in 2024. Texas soon followed suit, with its legislature approving a similar measure in 2025. The laws require public schools to display a poster or framed copy of the Ten Commandments in each classroom. They must be printed in a large, easily readable font. Several other states have enacted similar…",
+    "url": "https://www.cbsnews.com/texas/news/supreme-court-texas-louisiana-ten-commandments-public-schools/",
+    "published": "2026-12-14T15:35:23+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/08/07/6d7078ba-7e5c-4c71-aeb6-7f673835e9aa/thumbnail/1024x576/ecd6824860ac98bfac06424fad8b30fe/gettyimages-2272798126.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Politics",
+        "U.S."
+      ],
+      "scope": "texas"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5438
+  }
+}
