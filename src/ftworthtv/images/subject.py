@@ -1236,11 +1236,14 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import charged, fire_incident
+    from ..filters import break_in, charged, fire_incident
     if fire_incident(title):
         return True                       # Nov 27, render 301: a "Thanksgiving Day fire" drew the courthouse: a fire is a happening
     if charged(title):
         return True                       # Dec 11, render 758: men "charged over" a kill list drew Tucson's Hotel Congress
+    if break_in(title):
+        return True                       # Dec 13, render 846: a Dallas bar's break-in, on its own surveillance video, drew the
+                                          # library's barbecue plate: a picture of the break-in or none, never the bar's food
     if _SAFETY_ORDER_RE.search(title or "") and not _NOT_SAFETY_ORDER_RE.search(title or ""):
         return True                       # Dec 11, render 765: a school's lockdown drew another district's bus
     if missing_person(title):

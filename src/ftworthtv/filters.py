@@ -33,6 +33,9 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
               # food for "bar": a deadly fight and the weapon police name are the story, the bar is where
               "stabbed", "cutting instrument", "sharp weapon", "deadly fight", "fatal fight",
               "stolen", "theft", "thieves", "bandit", "burglar", "carjack", "wanted", "sentenced", "indicted",
+              # Dec 13, render 846: a place burglarized is crime like a burglary ("break-in" is decided on the headline by
+              # break_in(), since a series called 'The Break-In' is television)
+              "burglarized",
               "fwpd", "deputies", "sheriff", "charged with", "manhunt", "burglary", "carjack",
               # Nov 27, render 311: CBS Texas's "Pregnant prisoner escapes in corrections vehicle ..." was filed as "other"
               "inmate", "inmates", "prisoner", "escaped prisoner", "escapee", "jailbreak", "on the run"],
@@ -4786,6 +4789,20 @@ def charged(title: str | None) -> bool:
     return bool(_CHARGED_OVER_RE.search(title or ""))
 
 
+# Dec 13, render 846: NBC 5's "Dallas bar owner speaks out after break-in, says other businesses were targeted" (a man on video
+# taking bottles from a Bishop Arts bar) was filed as food for "bar", a title word that counts double, and drew the library's
+# barbecue plate: a break-in, or a place burglarized, is a crime wherever it happened, and a happening that takes a picture of
+# itself or none. Only the hyphenated noun is one ("a break in the rain" is weather, "TCU breaks into the Top 25" sports), and
+# never a work's title in quotes (Peacock's series 'The Break-In' is television)
+_BREAK_IN_RE = re.compile(r"\bbreak-ins?\b(?![\"”]|['’](?!s\b))|\bburglarized\b", re.I)
+
+
+def break_in(title: str | None) -> bool:
+    """'Dallas bar owner speaks out after break-in', 'String of break-ins hits Near Southside', 'Fort Worth church
+    burglarized twice': a break-in, never a series called 'The Break-In' (render 846)."""
+    return bool(_BREAK_IN_RE.search(title or ""))
+
+
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
 # Nov 24: "Georgia prison inmates charged in $1 million jury duty scam targeting North Texans" was filed as "other"
 # Nov 26, render 278: "Man attempts to set fire to Dallas Family Dollar, DFR says" was filed as "other": someone setting a fire is crime
@@ -5153,9 +5170,11 @@ def team_named_in_transit(story: Story, text: str) -> bool:
 
 
 def infer_category(story: Story) -> str:
-    if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title)) and story.category_hint != "sports":
+    if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title) or break_in(story.title)) and \
+            story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
                                             # ("4 North Texas men charged over alleged 'kill list'" too, Congress or not: render 758)
+                                            # (and a bar's break-in, never food for "bar": render 846)
     if state_legislation(story.title):
         return "politics"                   # Dec 7, render 639: "Could Texas ban new toll roads? New bill aims ..." was traffic
     if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):

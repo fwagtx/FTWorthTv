@@ -9907,3 +9907,49 @@ def test_render_844_a_rail_plan_filed_under_transportation_is_not_sports(setting
                  extra={"feed_tags": ["business", "money", "transportation"]})
     assert team_named_in_business(deal, deal.text())
     assert infer_category(deal) == "business"
+
+
+def test_render_846_a_break_in_at_a_bar_is_crime_and_takes_its_own_picture_or_none(settings):
+    """Dec 13, render 846: NBC 5's "Dallas bar owner speaks out after break-in, says other businesses were targeted" (a man on
+    Ten Bells' surveillance video taking bottles of alcohol in Bishop Arts) was filed as food for "bar", a title word that counts
+    double against the one crime word "suspect", and drew the library's barbecue plate (beat:Texas barbecue plate). A break-in
+    is a crime wherever it happened, and a happening: the picture is of it or there is none. Only the hyphenated noun is a
+    break-in ("a break in the rain" is weather, "TCU breaks into the AP Top 25" is sports), a bar's opening stays food, and a
+    series called 'The Break-In' is television."""
+    from ftworthtv.filters import break_in, infer_category
+    from ftworthtv.images.subject import happened
+    now = datetime(2026, 12, 14, 3, 42, tzinfo=timezone.utc)
+    summary = ("A break-in at Ten Bells led the owner to ask for help identifying the suspect seen taking bottles of alcohol on "
+               "surveillance video. The owner of a bar in Dallas’ Bishop Arts District is asking for help identifying a man caught "
+               "on surveillance video stealing bottles of alcohol during a break-in Friday morning.")
+    story = Story(id="66df001a146a1edc", source="NBC 5 DFW", source_kind="rss",
+                  title="Dallas bar owner speaks out after break-in, says other businesses were targeted", summary=summary,
+                  url="https://www.nbcdfw.com/news/local/dallas-bar-owner-speaks-break-in-other-businesses-targeted/4118094/",
+                  published=datetime(2026, 12, 14, 2, 35, 18, tzinfo=timezone.utc),
+                  extra={"feed_title": "NBC 5 Dallas-Fort Worth", "feed_tags": ["post"], "scope": "dfw"})
+    assert infer_category(story) == "crime"
+    assert happened(story.title, story.source_kind)
+
+    def filed(title: str, text: str = "") -> str:
+        return infer_category(Story(id="t846", source="NBC 5 DFW", source_kind="rss", title=title, summary=text,
+                                    url="https://www.nbcdfw.com/news/local/t846/1/", published=now, extra={"feed_tags": ["post"]}))
+    assert break_in(story.title) and break_in("Police say the break-in’s suspect left a trail of glass")
+    assert filed("String of break-ins hits Near Southside restaurants") == "crime"
+    assert happened("String of break-ins hits Near Southside restaurants")
+    assert filed("Fort Worth church burglarized twice in one week") == "crime"
+    assert happened("Fort Worth church burglarized twice in one week")
+    # no break-in: a pause in the rain, a team breaking into a ranking, a bar's opening or its permit
+    assert filed("A break in the rain before more storms move into North Texas Sunday") == "weather"
+    assert not happened("A break in the rain before more storms move into North Texas Sunday")
+    assert filed("TCU breaks into AP Top 25 after win over Baylor") == "sports"
+    assert not happened("TCU breaks into AP Top 25")
+    assert filed("New cocktail bar opens on Magnolia Avenue in Fort Worth") == "food"
+    assert not happened("New cocktail bar opens on Magnolia Avenue in Fort Worth")
+    assert filed("Fort Worth bar owner speaks out after city denies late-night permit") == "food"
+    # a work's title in quotes is no break-in: Peacock's series 'The Break-In' is a casting story, never crime or a happening
+    for casting in ("Elisabeth Moss Set for Lead Role in Peacock Limited Series ‘The Break-In’",
+                    "Elisabeth Moss Set For Peacock Home Invasion Drama Series 'The Break-In'",
+                    'Elisabeth Moss to Lead "The Break-In" Limited Series at Peacock'):
+        assert not break_in(casting), casting
+        assert filed(casting) != "crime", casting
+        assert not happened(casting), casting
