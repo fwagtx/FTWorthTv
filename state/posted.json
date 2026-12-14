@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 14
+    "2026-12-14": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -278,7 +278,7 @@
     },
     "2026-12-14": {
       "community": 3,
-      "crime": 2,
+      "crime": 3,
       "other": 2,
       "sports": 4,
       "traffic": 2,
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -554,11 +554,16 @@
     },
     "2026-12-14": {
       "dfw": 4,
-      "local": 7,
+      "local": 8,
       "texas": 3
     }
   },
   "deferred": {
+    "0e155d5a52c2d45f": {
+      "at": "2026-12-14T20:49:55.133606+00:00",
+      "reason": "daily cap for community reached",
+      "title": "11 Days of Giving: How Fort Worth Five Loaves & Two Fish feeds neighbors in need"
+    },
     "135d11b643cb4f09": {
       "at": "2026-12-14T19:17:43.617448+00:00",
       "reason": "daily cap for community reached",
@@ -599,6 +604,11 @@
       "reason": "daily cap for crime reached",
       "title": "Search for suspect underway after Dallas shooting injures 1"
     },
+    "746bc12a331b1ed8": {
+      "at": "2026-12-14T20:49:55.133592+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Wham!’s ‘Last Christmas’ Leads All-Holiday Top 10 on Billboard Global 200"
+    },
     "8c44beab5749a5e4": {
       "at": "2026-12-14T00:25:13.280955+00:00",
       "reason": "daily cap for crime reached",
@@ -613,6 +623,11 @@
       "at": "2026-12-14T19:17:43.617468+00:00",
       "reason": "daily cap for community reached",
       "title": "'Anything could have happened': UT students raise campus homelessness concerns"
+    },
+    "ab75d25fb59261f0": {
+      "at": "2026-12-14T20:49:55.133599+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Save Big During the Sonos Holiday Recertified Sale and Get Your Gifts Delivered Before Christmas"
     },
     "b329b4bdd4bf844e": {
       "at": "2026-12-14T02:15:06.240174+00:00",
@@ -679,11 +694,6 @@
       "reason": "daily cap for weather reached",
       "title": "LIVE RADAR: Tracking weather across North Texas"
     },
-    "f13ee30a03cf1c0f": {
-      "at": "2026-12-12T20:44:35.889703+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas ISD officer uninjured after shooting, police investigating, officials say"
-    },
     "f3af91efe1fe4963": {
       "at": "2026-12-14T04:49:50.520996+00:00",
       "reason": "daily cap for weather reached",
@@ -706,7 +716,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T13:56:00-06:00",
+  "last_post_at": "2026-12-14T15:22:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3611,6 +3621,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: First freeze warning of the season takes effect tonight across parts of North Texas",
       "url": "https://www.fox4news.com/weather/dallas-weather-first-freeze-warning-season-takes-effect-tonight-across-parts-north-texas"
+    },
+    "8cbc0e5d93b42c22": {
+      "at": "2026-12-14T15:22:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468415909",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2671914345683044182",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "This New Year’s Eve, celebrate responsibly",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/This-New-Years-Eve-celebrate-responsibly"
     },
     "8d0602df4a20f81c": {
       "at": "2026-11-22T07:45:00-06:00",
@@ -7556,6 +7579,11 @@
       "at": "2026-11-22T18:14:13.279753+00:00",
       "reason": "a Houston college result with the Houston skyline as a stand-in (rule added)"
     },
+    "6ccf0a023e59a7bc": {
+      "at": "2026-12-14T20:49:55.132332+00:00",
+      "reason": "a morning forecast going out at 2:57 pm: CBS republished it at 2:23 pm still opening 'Monday in North Texas is off to a chilly, windy start'",
+      "title": "Cool, breezy, cloudy Monday in store for North Texas"
+    },
     "6cfbd5151cc96e88": {
       "at": "2026-11-24T15:17:59.895558+00:00",
       "reason": "CBS Sports' 'Why the Cowboys and Lions always play on Thanksgiving Day' explainer with the Tarrant County Courthouse; rules added"
@@ -8836,7 +8864,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 461,
+  "total_posts": 462,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
