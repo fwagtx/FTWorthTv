@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 12
+    "2026-12-14": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,7 +277,7 @@
       "weather": 3
     },
     "2026-12-14": {
-      "community": 2,
+      "community": 3,
       "crime": 2,
       "other": 2,
       "sports": 3,
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -554,7 +554,7 @@
     },
     "2026-12-14": {
       "dfw": 4,
-      "local": 6,
+      "local": 7,
       "texas": 2
     }
   },
@@ -614,11 +614,6 @@
       "reason": "daily cap for weather reached",
       "title": "Snow flurries possible for North Texas overnight as temperatures drop into the 30s"
     },
-    "ca7e869afb98bde0": {
-      "at": "2026-12-12T18:43:39.640999+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police investigating after security guard shot Saturday morning"
-    },
     "caa96982d3cd3629": {
       "at": "2026-12-13T01:48:01.542499+00:00",
       "reason": "daily cap for crime reached",
@@ -638,6 +633,11 @@
       "at": "2026-12-14T02:45:40.407858+00:00",
       "reason": "daily cap for weather reached",
       "title": "North Texas stays in the 50s for Sunday"
+    },
+    "d90739c122d7eb78": {
+      "at": "2026-12-14T18:45:50.767144+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
     "da40190632802df7": {
       "at": "2026-12-14T01:16:04.983451+00:00",
@@ -681,7 +681,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T12:20:00-06:00",
+  "last_post_at": "2026-12-14T12:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5341,6 +5341,19 @@
       "title": "Fiery crash in Arlington after driver allegedly flees from police, officials say",
       "url": "https://www.cbsnews.com/texas/news/fiery-crash-in-arlington-after-driver-allegedly-flees-from-police-officials-say/"
     },
+    "d272c0da5d5627ea": {
+      "at": "2026-12-14T12:56:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468230734",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4802202643303187158",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Arlington ISD committee to decide on final recommendations for closing campuses",
+      "url": "https://www.cbsnews.com/texas/news/arlington-isd-committe-closing-campuses/"
+    },
     "d3263a6fbcfdf6b3": {
       "at": "2026-12-07T10:12:00-06:00",
       "category": "sports",
@@ -6984,6 +6997,11 @@
       "at": "2026-12-09T01:47:44.703740+00:00",
       "reason": "same news already posted Dec 7, 10:12 am (Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame); MLB.com's fea",
       "title": "Bochy's return to manage Rangers helped him earn unanimous HOF election"
+    },
+    "3404816755c6410f": {
+      "at": "2026-12-14T18:45:50.765861+00:00",
+      "reason": "photo does not fit (and a problem line): the search took the holiday as the subject (\"New Year Eve\") and drew Commons \"New year eve and food",
+      "title": "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special Together"
     },
     "342aceb326e31859": {
       "at": "2026-11-27T03:44:49.299857+00:00",
@@ -8770,7 +8788,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 459,
+  "total_posts": 460,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8797,6 +8815,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth among top 5 most overworked major metros in U.S., survey shows"
     },
+    "1b8fa8a1b2658141": {
+      "at": "2026-12-14T18:45:50.768255+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "CNN Going Big For New Year’s Eve as Anderson Cooper and Andy Cohen Celebrate 10 Years Hosting"
+    },
     "232e7e894a096158": {
       "at": "2026-12-14T15:20:52.247139+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -8818,7 +8841,7 @@
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
     "6e5476aeb3f730b7": {
-      "at": "2026-12-14T16:16:05.960300+00:00",
+      "at": "2026-12-14T18:45:50.768270+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
     },
@@ -8909,7 +8932,6 @@
     }
   },
   "used_photos": [
-    "lib-downtown-fort-worth-jpg",
     "lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "commons-199552537",
     "commons-196088447",
@@ -8988,7 +9010,8 @@
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg",
     "lib-downtown-fort-worth-jpg",
-    "lib-diesel-gas-pump-54474872295-jpg"
+    "lib-diesel-gas-pump-54474872295-jpg",
+    "lib-dell-city-isd-school-bus-jpg"
   ],
   "version": 1
 }
