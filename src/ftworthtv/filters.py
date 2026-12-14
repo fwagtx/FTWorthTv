@@ -5264,6 +5264,17 @@ _BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 # ("emergency overflow shelter as cold settles in" stays weather)
 _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|animals?|horses?|ponies|cattle|calves|livestock|"
                               r"wildlife|animal (?:shelters?|services|control|rescues?))\b", re.I)
+# Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
+# a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
+# (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive
+# freezing temperatures", "amid cold weather") is their circumstance, not the headline naming the weather. Advice is the
+# weather's ("Keep pets inside as freezing temperatures arrive tonight", "Protect Your Pets, Plants and Pipes During Freezing
+# Temperatures")
+_WEATHER_CIRCUMSTANCE_RE = re.compile(r"\b(?:in|from|amid|during|despite|through|brav(?:e|ed|es|ing)|surviv(?:e|ed|es|ing)|"
+                                      r"endur(?:e|ed|es|ing))\s+(?:the\s+|a\s+)?(?:[\w-]+\s+){0,2}?"
+                                      r"(?:cold|heat|temperatures|temps|weather|freeze|chill)(?:\s+(?:weather|temperatures|temps|snap|spell))?\b",
+                                      re.I)
+_WEATHER_ADVICE_RE = re.compile(r"^\W*(?:help\s+)?(?:protect|keep|bring|prepare|prep|winterize|check on)\b|\bhow to\b|\btips\b", re.I)
 
 # Dec 13, render 837: KENS 5's "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company
 # under FBI investigation" (Blue Mint Thai's lawsuit: only $175,000 of a promised $540,000 was paid to fund its deal with the
@@ -5406,8 +5417,9 @@ def infer_category(story: Story) -> str:
         scores[cat] = hits
         if hits > best_hits:
             best, best_hits = cat, hits
+    named = title if _WEATHER_ADVICE_RE.search(story.title or "") else _WEATHER_CIRCUMSTANCE_RE.sub(" ", title)
     if best == "weather" and _ANIMAL_TITLE_RE.search(story.title or "") and \
-            not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["weather"]):
+            not any(_has_word(w, named) for w in CATEGORY_KEYWORDS["weather"]):
         # Dec 10, render 740: CBS Texas's "9 newborn puppies barely survive after being abandoned in cooler outside North
         # Texas shelter" was filed as weather for its lead's "29-degree weather" and "freezing temperatures" and went out
         # with the downtown skyline: the cold is what the animals went through, and the story is theirs

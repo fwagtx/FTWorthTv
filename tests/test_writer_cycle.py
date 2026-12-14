@@ -7779,6 +7779,51 @@ def test_render_740_animals_in_the_cold_are_not_a_weather_story(settings):
         (report.skipped, report.dropped)
 
 
+def test_render_865_the_cold_animals_were_left_in_is_their_circumstance(settings):
+    """Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now
+    getting a second chance" named the cold in its headline, so the render 740 rule let it stay weather, and it was drafted for
+    2:25 pm with the frost beat's picture (frosted trees over a pond in Hannover). What the animals were left in or lived through
+    is their circumstance; advice for the cold, and the cold that is coming, stay the weather's."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.pipeline import run
+
+    def category(title, summary):
+        return infer_category(Story(id="c", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                                    url="https://example.com/c", extra={"scope": "dfw"}))
+    title = "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting a second chance"
+    summary = ("All nine newborn puppies that barely survived nine hours in freezing temperatures last week are now receiving "
+               "round-the-clock care in foster homes. All nine newborn puppies that narrowly survived after being abandoned inside a "
+               "cooler in freezing temperatures outside a North Texas animal shelter last week are now being bottle-fed and cared "
+               "for in foster homes, a rescue organization told CBS News Texas on Monday. The puppies, five boys and four girls, "
+               "have been placed with four experienced bottle-feeding foster homes through Dallas DogRRR.")
+    url = "https://www.cbsnews.com/texas/news/newborn-puppies-abandoned-cooler-the-colony-texas-foster-care-update/"
+    assert category(title, summary) == "community"
+    # the same litter in the other outlets' words
+    for t in ("9 puppies survive freezing temperatures in The Colony",
+              "Nine newborn puppies rescued after being abandoned outside North Texas animal shelter in freezing temperatures"):
+        assert category(t, "Someone left nine newborn puppies in a cooler outside the shelter as temperatures dropped to 29 "
+                           "degrees.") == "community", t
+    # advice for the cold, the cold that is coming and a storm that hurt animals stay the weather's; a fire in the cold, the fire's
+    for t, s in (("Protect Your Pets, Plants and Pipes During Freezing Temperatures",
+                  "Temperatures will drop below freezing tonight; bring pets inside and cover plants."),
+                 ("Keep pets inside as freezing temperatures arrive tonight", "Temperatures will fall to 25 degrees by morning."),
+                 ("Tornado destroys East Texas home, injures horses",
+                  "A tornado tore through the county overnight, the weather service confirmed.")):
+        assert category(t, s) == "weather", t
+    assert category("2 pets die, 1 rescued as Fort Worth firefighters respond to multiple fires amid cold weather",
+                    "Firefighters battled several house fires overnight as temperatures dropped below freezing.") == "breaking"
+
+    now = datetime(2026, 12, 14, 20, 12, tzinfo=timezone.utc)                    # Monday, 2:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.max_posts = 2
+    stories = [Story(id="cbs-puppies-foster", source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=13), extra={"feed_title": "Home - CBS Texas", "scope": "dfw"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
+    assert ("cbs-puppies-foster", "no picture of the subject that we may use") in [(s.id, r) for s, r in report.skipped], \
+        (report.skipped, report.dropped)
+
+
 def test_render_741_a_forecast_whose_day_is_spent_leaves_the_evening_caption(settings):
     """Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front that moves in after
     BMW Dallas Marathon" was rendered at 8:13 pm that Thursday with a caption that opened "On Thursday, North Texans can expect it
