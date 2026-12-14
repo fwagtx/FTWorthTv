@@ -651,6 +651,23 @@ def casting_talk(title: str, term: str) -> bool:
     return bool(re.search(pat, watch_title(title)))
 
 
+# Dec 14, render 863: Variety's "‘Avengers: Doomsday’ Cast React to Kai Cenat’s Livestream: Sebastian Stan Says It Felt Like a
+# ‘Party or a Funeral’ as Anthony Mackie Admits He ‘Didn’t Know What the Hell Was Going On’" took the national slot on
+# "avengers" and was drafted for 1:28 pm with a 2023 podcast portrait of Kai Cenat. The session skipped it, as it had The
+# Hollywood Reporter's "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’" (Dec 3): someone reacting to a thing,
+# weighing in on it or opening up about it is the press tour's chatter, never the moment (the national outlets' others:
+# "Taylor Swift Reacts to Golden Globes Nod", "Celebs React to 5.0-Magnitude Earthquake in L.A."). Only the national gate asks
+# it, so "TCU fans react to firing of Sonny Dykes" and "Texas Supreme Court weighs in on Tarrant County election dispute" stay
+# local news
+_PRESS_REACTION_RE = re.compile(r"\breact(?:s|ed|ing)?\s+to\b|\bweigh(?:s|ed|ing)?\s+in\s+on\b|\bopen(?:s|ed|ing)?\s+up\s+about\b",
+                                re.I)
+
+
+def reaction_talk(title: str) -> bool:
+    """'Avengers: Doomsday Cast React to Kai Cenat's Livestream', 'Dune Stars Weigh in on ...': a reaction, not the moment."""
+    return bool(_PRESS_REACTION_RE.search(title or ""))
+
+
 # teams that share our teams' nicknames: Nov 25, CBS Sports' "Oklahoma State rewards Eric Morris with contract extension after
 # Cowboys' dramatic turnaround" counted as local news (and drew a Dallas Cowboys photo)
 _OTHER_NICKNAME_TEAMS = {"cowboys": ("oklahoma state", "okla. state", "stillwater", "pokes", "wyoming cowboys", "mcneese"),
@@ -5837,6 +5854,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if seen and casting_talk(story.title, seen):
                     # Dec 14, render 855: Kevin Feige on who isn't in Avengers: Secret Wars
                     dropped.append((story, f"casting talk from an interview about {seen}, not the moment itself"))
+                    continue
+                if seen and reaction_talk(story.title):
+                    # Dec 14, render 863: the Avengers: Doomsday cast on Kai Cenat's livestream
+                    dropped.append((story, f"a reaction about {seen} (press-tour chatter), not the moment itself"))
                     continue
                 if seen and celebrity_outing(story.title):
                     dropped.append((story, f"{seen} in the stands at someone else's game, not a moment of theirs"))

@@ -520,3 +520,38 @@ def test_render_855_casting_talk_and_playing_coy_are_an_interview(settings, now)
     assert why["n1"] == "a national outlet's magazine feature or explainer, not news", why
     assert why["n2"] == "casting talk from an interview about avengers, not the moment itself", why
     assert {"n3", "n4"} <= {s.id for s in kept}, (kept, dropped)
+
+
+_CENAT_VARIETY = ("‘Avengers: Doomsday’ Cast React to Kai Cenat’s Livestream: Sebastian Stan Says It Felt Like a ‘Party or a "
+                  "Funeral’ as Anthony Mackie Admits He ‘Didn’t Know What the Hell Was Going On’")
+
+
+def test_render_863_a_reaction_is_press_tour_chatter_not_the_moment(settings, now):
+    """Dec 14, render 863: Variety's "‘Avengers: Doomsday’ Cast React to Kai Cenat’s Livestream ..." took the national slot on
+    "avengers" and was drafted for 1:28 pm with a 2023 podcast portrait of Kai Cenat. The session skipped it, as it had The
+    Hollywood Reporter's "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’" on Dec 3: a reaction is chatter."""
+    from ftworthtv.filters import national_feature, reaction_talk
+    for title in (_CENAT_VARIETY,
+                  "‘Dune’ Stars Weigh in on Going Up Against ‘Avengers: Doomsday’ for “Dunesday” Weekend",
+                  "Taylor Swift Reacts to Golden Globes Nod for ‘Toy Story 5’ Song: ‘Blown Away by This Honor’",
+                  "Celebs React to 5.0-Magnitude Earthquake in L.A.: “Frightening and Horrible”",
+                  "Harrison Ford Opens Up About How ‘Shrinking’ and Going Back to TV Has Changed His Career",
+                  "Rosalía Reacted to a Rauw Alejandro TikTok Video, and The Internet Lost It"):
+        assert reaction_talk(title), title
+    for title in ("Disney moves Avengers: Secret Wars to May 2028", "Avengers: Doomsday breaks the opening weekend record",
+                  "Nuclear reactor to open near Glen Rose", "Marvel opens Avengers Campus in Paris", ""):
+        assert not reaction_talk(title), title
+    # it is no magazine feature: only the national gate asks it, so a station's local reaction story is never touched
+    assert not national_feature(_CENAT_VARIETY)
+    assert not national_feature("TCU fans react to firing of Sonny Dykes")
+    # in one run: the reaction piece two outlets carry goes (that is what made "avengers" a moment); the release delay two
+    # outlets carry is still the moment
+    stories = [_s(1, "Variety", _CENAT_VARIETY, now=now),
+               _s(2, "Deadline", "‘Avengers: Doomsday’ Cast Reacts to Kai Cenat Livestream Appearance", now=now),
+               _s(3, "Variety", "Disney moves Avengers: Secret Wars to May 2028", now=now),
+               _s(4, "The Hollywood Reporter", "Avengers: Secret Wars delayed to May 2028 as Disney reshuffles", now=now)]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why["n1"] == "a reaction about avengers (press-tour chatter), not the moment itself", why
+    assert why["n2"] == "a reaction about avengers (press-tour chatter), not the moment itself", why
+    assert {"n3", "n4"} <= {s.id for s in kept}, (kept, dropped)
