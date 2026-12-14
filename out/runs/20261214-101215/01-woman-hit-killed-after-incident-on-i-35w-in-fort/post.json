@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-101215/01-woman-hit-killed-after-incident-on-i-35w-in-fort/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-101215/01-woman-hit-killed-after-incident-on-i-35w-in-fort/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Woman hit, killed after incident on I-35W in Fort Worth, police say",
+    "caption": "A crash that unfolded along I-35W in Fort Worth early Monday morning took a deadly turn after police said a car hit and killed a woman. Fort Worth Police said it happened around 5:30 a.m. along the northbound lanes of the highway near Luella Street.\n\nOfficers said the woman was involved in a traffic accident that had already happened when she was hit. She was declared dead at the scene.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/deadly-crash-fort-worth-i-35-w-12-14-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth highway I-35W",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "17b37d92e2254515",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Woman hit, killed after incident on I-35W in Fort Worth, police say",
+    "summary": "She has not been identified as of publication. A crash that unfolded along I-35W in Fort Worth early Monday morning took a deadly turn after police said a car hit and killed a woman. Fort Worth Police said it happened around 5:30 a.m. along the northbound lanes of the highway near Luella Street. Officers said the woman was involved in a traffic accident that had already happened when she was hit. She was declared dead at the scene. She has not been identified as of publication. The incident remains under investigation. Traffic was impacted by road closures for several hours. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/deadly-crash-fort-worth-i-35-w-12-14-2026/",
+    "published": "2026-12-14T15:59:00+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/14/2d3217f3-c1f7-4ec5-ba0e-91653bf37db7/thumbnail/1024x576/fa529d38ca6499a60e9faf6eb7742754/tcdot-35w-luella.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Traffic"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 6,
+    "score": 1.3733
+  }
+}
