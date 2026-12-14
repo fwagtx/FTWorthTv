@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 15
+    "2026-12-13": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -273,7 +273,7 @@
       "food": 1,
       "politics": 2,
       "sports": 5,
-      "weather": 2
+      "weather": 3
     }
   },
   "daily_by_kind": {
@@ -405,7 +405,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 1
     }
   },
@@ -535,7 +535,7 @@
       "texas": 4
     },
     "2026-12-13": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 11,
       "texas": 2
     }
@@ -586,10 +586,20 @@
       "reason": "daily cap for crime reached",
       "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
     },
+    "b329b4bdd4bf844e": {
+      "at": "2026-12-14T02:15:06.240174+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Snow flurries in North Texas?"
+    },
     "c28d9f9572be045c": {
       "at": "2026-12-13T23:23:41.704299+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas police investigating fatal accident in Ellis County, authorities say"
+    },
+    "c62fa054902415d9": {
+      "at": "2026-12-14T02:15:06.240170+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Snow flurries possible for North Texas overnight as temperatures drop into the 30s"
     },
     "ca7e869afb98bde0": {
       "at": "2026-12-12T18:43:39.640999+00:00",
@@ -621,6 +631,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas ISD officer uninjured after shooting, police investigating, officials say"
     },
+    "f4d437834deaaa3f": {
+      "at": "2026-12-14T02:15:06.240172+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "DFW Weather: Light sleet, snow possible for parts of North Texas overnight Sunday, Monday morning"
+    },
     "f77eaf0274e96c99": {
       "at": "2026-12-12T21:26:28.679833+00:00",
       "reason": "daily cap for crime reached",
@@ -633,7 +648,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T19:28:00-06:00",
+  "last_post_at": "2026-12-13T20:25:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4917,6 +4932,19 @@
       "title": "Dallas Weather: DFW swings from near 70 to windy chill, rain chances and freezing mornings",
       "url": "https://www.fox4news.com/weather/dallas-weather-dfw-swings-from-near-70-windy-chill-rain-chances-freezing-mornings"
     },
+    "c90d11fbbc176c92": {
+      "at": "2026-12-13T20:25:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "466983350",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3377361885754904113",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Who could see wintry precipitation Monday morning? Plus, the forecast for the week ahead",
+      "url": "https://www.wfaa.com/article/weather/forecast/dfw-weather-who-could-see-wintry-precipitation-monday-morning-plus-the-forecast-for-the-week-ahead/287-19736ac2-2925-4215-a262-7b525e34344e"
+    },
     "c952e4116f881c69": {
       "at": "2026-11-29T06:19:00-06:00",
       "category": "crime",
@@ -8500,7 +8528,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 445,
+  "total_posts": 446,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T01:49:44.696954+00:00",
