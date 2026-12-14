@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 8
+    "2026-12-14": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,7 +277,7 @@
       "weather": 3
     },
     "2026-12-14": {
-      "community": 1,
+      "community": 2,
       "crime": 1,
       "other": 1,
       "sports": 3,
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -554,7 +554,7 @@
     },
     "2026-12-14": {
       "dfw": 4,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -676,7 +676,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T09:50:00-06:00",
+  "last_post_at": "2026-12-14T10:40:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1921,6 +1921,19 @@
       "source": "CBS News Texas",
       "title": "Cowboys dominate Titans 51-30 as Dak Prescott accounts for 5 TDs",
       "url": "https://www.cbsnews.com/texas/news/cowboys-dominate-titans-51-30-112226/"
+    },
+    "3e2907686fbef171": {
+      "at": "2026-12-14T10:40:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467935257",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1827752017206921295",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Upcoming holiday closures",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/Upcoming-holiday-closures"
     },
     "3fe28025ba6d841d": {
       "at": "2026-11-22T09:25:00-06:00",
@@ -7180,6 +7193,11 @@
       "reason": "a video of a story already posted: the City's highlight Short of the Dec 10 State of the City speech, a day after 'Fort Worth Mayor Mattie P",
       "title": "The Future of Fort Worth is Bright! | 2026 State of the City Address"
     },
+    "49664b1fbc7a5ba0": {
+      "at": "2026-12-14T15:53:05.153848+00:00",
+      "reason": "photo problem: Commons' 'Supreme court of Canada in summer' (the Supreme Court of Canada in Ottawa) stood in for the U.S. Supreme Court",
+      "title": "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in public schools"
+    },
     "4b3b71d28f047ca1": {
       "at": "2026-12-11T18:23:51.442868+00:00",
       "reason": "not Fort Worth or regional news: an MGM+ series shot in Nova Scotia wrapping filming (trade production news); the photo was a stand-in (4DX ",
@@ -7600,6 +7618,11 @@
       "at": "2026-11-27T12:45:00.556145+00:00",
       "reason": "a link post about unnamed North Texas dance teams stuck in New York: not clearly Fort Worth news, which the video exception requires",
       "title": "Macy's parade delay leaves North Texas performers scrambling to stay"
+    },
+    "7cd5a762852a09c1": {
+      "at": "2026-12-14T15:53:05.153825+00:00",
+      "reason": "Arlington City Council's routine meeting notice (times and rooms only, nothing it will take up): another city's council calendar, not news f",
+      "title": "Arlington City Council Meets Tuesday, December 15, 2026"
     },
     "7cde9022743df70d": {
       "at": "2026-11-26T15:16:12.439004+00:00",
@@ -8693,7 +8716,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 455,
+  "total_posts": 456,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8719,6 +8742,11 @@
       "at": "2026-12-14T14:13:25.555345+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "UIL State Championships: North Texas teams playing in every title game except 1"
+    },
+    "2acdaad2ea945047": {
+      "at": "2026-12-14T15:53:05.155320+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas museum dusts off Blockbuster and Beanie Babies in rad '90s exhibit"
     },
     "4c2fef2bb38c0c43": {
       "at": "2026-12-14T15:20:52.247156+00:00",
@@ -8807,7 +8835,6 @@
     }
   },
   "used_photos": [
-    "lib-nrg-stadium-houston-texas-united-states-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
@@ -8886,7 +8913,8 @@
     "commons-192324066",
     "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
-    "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg"
+    "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg",
+    "lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
