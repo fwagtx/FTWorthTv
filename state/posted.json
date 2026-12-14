@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 6
+    "2026-12-14": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -280,7 +280,7 @@
       "community": 1,
       "crime": 1,
       "other": 1,
-      "sports": 1,
+      "sports": 3,
       "traffic": 1,
       "weather": 1
     }
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 4,
+      "rss": 6,
       "video": 2
     }
   },
@@ -553,8 +553,8 @@
       "texas": 2
     },
     "2026-12-14": {
-      "dfw": 3,
-      "local": 2,
+      "dfw": 4,
+      "local": 3,
       "texas": 1
     }
   },
@@ -644,11 +644,6 @@
       "reason": "daily cap for weather reached",
       "title": "North Texas stays in the 50s for Sunday"
     },
-    "d9b755cae0f567b3": {
-      "at": "2026-12-12T13:45:29.245590+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Teen killed, another wounded after shooting in Fort Worth, police say"
-    },
     "da40190632802df7": {
       "at": "2026-12-14T01:16:04.983451+00:00",
       "reason": "daily cap for culture reached",
@@ -686,7 +681,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T09:00:00-06:00",
+  "last_post_at": "2026-12-14T09:50:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3437,6 +3432,19 @@
       "title": "Sykes Three Lifts TCU over Notre Dame, 76-73",
       "url": "https://gofrogs.com/news/2026/12/5/mens-basketball-sykes-three-lifts-tcu-over-notre-dame-76-73"
     },
+    "8a66609298b79378": {
+      "at": "2026-12-14T09:50:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467722817",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7780558381904774192",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Cooper Flagg, Daniel Gafford lead Mavericks to 129-95 rout of Trail Blazers",
+      "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-daniel-gafford-lead-mavericks-to-129-95-rout-of-trail-blazers/616-08a72ed0-f96d-41eb-a725-0c14f48ee2d0"
+    },
     "8a6ec26f9fe8a685": {
       "at": "2026-11-23T06:47:00-06:00",
       "category": "weather",
@@ -4348,6 +4356,19 @@
       "source": "CBS Sports",
       "title": "Jeremiah Smith wins 2026 Heisman Trophy: Ohio State star claims award after historic season for Buckeyes",
       "url": "https://www.cbssports.com/college-football/news/jeremiah-smith-heisman-trophy-2026-winner/"
+    },
+    "b0105b9d0be6dae6": {
+      "at": "2026-12-14T09:25:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467722778",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1102233093880302894",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Zach Charbonnet leads dominant Seahawks running game in 36-10 rout of Cowboys",
+      "url": "https://www.wfaa.com/article/sports/nfl/cowboys/zach-charbonnet-leads-dominant-seahawks-running-game-in-36-10-rout-of-cowboys/616-c1fef31b-838d-45e6-b32f-7e89790e3ab3"
     },
     "b09b669ce6385658": {
       "at": "2026-12-01T13:19:00-06:00",
@@ -8672,7 +8693,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 453,
+  "total_posts": 455,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8710,7 +8731,7 @@
       "title": "Texas could allow millions of gallons of treated oilfield wastewater into Pecos River watershed"
     },
     "a52368ac795d75ae": {
-      "at": "2026-12-14T02:45:40.408807+00:00",
+      "at": "2026-12-14T13:45:56.040260+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Muslim council urges DFW mosques to hire armed guards amid threats"
     },
@@ -8758,11 +8779,6 @@
       "at": "2026-12-14T12:45:50.375026+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "ARIAT ARENA CONTINUES STRONG SHOWING IN BILLBOARD AND POLLSTAR MAGAZINE’S 2026 YEAR-END RANKINGS"
-    },
-    "forecast-2026-12-13": {
-      "at": "2026-12-13T13:18:47.329520+00:00",
-      "reason": "retry: the NWS forecast 'Partly Sunny then Rain Showers' (rain chance 87%, showers after noon) drew the downtown skyline under a cloudless b",
-      "title": "Fort Worth forecast for Sunday, December 13"
     }
   },
   "used_photos": [
