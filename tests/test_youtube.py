@@ -384,3 +384,26 @@ def test_render_783_a_north_texas_community_reacting_to_news_from_elsewhere_is_n
     assert names_our_place("north texas communities brace for ice storm", "Crews are treating roads across the region.")
     assert names_our_place("north texas community foundation announces grants", "")    # the Fort Worth grant-maker's name
     assert names_our_place("north texas weather: storms move in tonight", "")
+
+
+def test_render_850_a_north_texas_golfer_with_no_town_is_not_ours():
+    """Dec 14, render 850: WFAA's "Loved ones gather to honor North Texas golfer who died unexpectedly" ("Loved ones gather to
+    honor a North Texas golfer who died unexpectedly. He is remembered for much more than his golf game."; no name, no town)
+    was drafted as a link post: an athlete named by their sport is someone from anywhere in a 13-county region, and a video
+    goes out only when it is clearly Fort Worth news."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True}
+    title = "Loved ones gather to honor North Texas golfer who died unexpectedly"
+    desc = "Loved ones gather to honor a North Texas golfer who died unexpectedly. He is remembered for much more than his golf game."
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(wfaa, title, {}, desc)
+    for t in ("North Texas high school runner sets state record", "DFW-area swimmer qualifies for the Olympic trials",
+              "North Texas bull rider wins world title", "North Texas quarterback commits to Baylor"):
+        assert not names_our_place(t.lower(), "The family is proud."), t
+    # our side named, in the title or the description: ours
+    assert names_our_place(title.lower(), desc + " He grew up playing at Rockwood Park in Fort Worth.")
+    assert names_our_place("fort worth golfer honored after his death", "")
+    assert wanted_title(wfaa, "Arlington golfer wins state title", {}, "")
+    # the region's weather and roads stay the region's
+    assert names_our_place("north texas weather: freeze tonight", "")
+    assert names_our_place("widespread freeze expected across north texas tonight", "")

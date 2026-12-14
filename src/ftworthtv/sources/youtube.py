@@ -71,7 +71,12 @@ _REGIONAL_PERSON_RE = re.compile(
     # post. A North Texas community, congregation or faith group is people anywhere in a 13-county region, and their reaction to
     # news from elsewhere is ours only when the description puts them on our side. "Communities" across the region (bracing for
     # a storm) stay the region's, and the North Texas Community Foundation is a Fort Worth grant-maker, not a group of people.
-    r"community(?!\s+foundation)|congregations?|worshipp?ers?|parishioners?|faith communities)\b", re.I)
+    r"community(?!\s+foundation)|congregations?|worshipp?ers?|parishioners?|faith communities|"
+    # Dec 14, render 850: WFAA's "Loved ones gather to honor North Texas golfer who died unexpectedly" ("He is remembered for
+    # much more than his golf game"; no name, no town) was drafted as a link post: an athlete named by the sport they play is
+    # someone from anywhere in the region, like a North Texas player or coach
+    r"golfers?|runners?|swimmers?|wrestlers?|boxers?|cyclists?|gymnasts?|skaters?|bowlers?|jockeys?|rodeo riders?|"
+    r"bull riders?|racers?|ballplayers?|cheerleaders?|softball players?|pitchers?|quarterbacks?|linemen|lineman)\b", re.I)
 
 # Dec 6, render 579: CBS Texas's "North Texas elected leaders moving on and looking ahead" (a politics show's interviews on
 # what comes after the midterms; no town in its title or description) was drafted as a link post. The region's leaders and
