@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T23:33:12.089406+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-164312/03-plans-advance-for-large-store-on-h-e-b-owned-lan/post.jpg",
+    "credit": "Photo: Camilo Diaz | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/14/plans-advance-for-large-store-on-h-e-b-owned-land-in-far-north-fort-worth/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-164312/03-plans-advance-for-large-store-on-h-e-b-owned-lan/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Plans advance for large store on H-E-B-owned land in far north Fort Worth",
+    "caption": "San Antonio-based H-E-B Grocery Co. LP submitted a final plat for a retail site off Bonds Ranch Road. H-E-B is moving forward on developing a large retail store on land the company owns in far north Fort Worth.\n\nThe project is planned at the corner of Bonds Ranch Road and U.S. Highway 287, according to a final plat filed with the city of Fort Worth on Dec. 7. The first is about 21.2 acres with 926,327 square feet, a lot large enough to accommodate a retail store.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/14/plans-advance-for-large-store-on-h-e-b-owned-land-in-far-north-fort-worth/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fe23a4a1703ae354",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Plans advance for large store on H-E-B-owned land in far north Fort Worth",
+    "summary": "San Antonio-based H-E-B Grocery Co. LP submitted a final plat for a retail site off Bonds Ranch Road. H-E-B is moving forward on developing a large retail store on land the company owns in far north Fort Worth. The project is planned at the corner of Bonds Ranch Road and U.S. Highway 287, according to a final plat filed with the city of Fort Worth on Dec. 7. The tract, owned by San Antonio-based H-E-B Grocery Co. LP, is divided into two lots. The first is about 21.2 acres with 926,327 square feet, a lot large enough to accommodate a retail store. The second adjacent lot is 1.3 acres with about 57,413 square feet, according to the final plat. An H-E-B spokesperson did not immediately respond to a request for comment. Dallas-based Direct Retail Partners is developing the area as a $250 million, 40-acre mixed-use project called Cooper Ranch , which includes new housing, restaurants and…",
+    "url": "https://fortworthreport.org/2026/12/14/plans-advance-for-large-store-on-h-e-b-owned-land-in-far-north-fort-worth/",
+    "published": "2026-12-14T22:18:52+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2024/06/HEB_June26_CamiloDiaz-11-300x200.jpg",
+    "image_credit": "Photo: Camilo Diaz | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Fort Worth",
+        "Growth",
+        "H-E-B"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Arlington resident Michelle Nevels browses through the chopped fruit section of H-E-B in Mansfield June 26, 2024. Nevels was the first person to enter the new H-E-B location during its grand opening. (Camilo Diaz | Fort Worth Report)",
+      "page_credit": "Camilo Diaz | Fort Worth Report"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.0306
+  }
+}

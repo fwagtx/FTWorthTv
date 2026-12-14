@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T23:08:12.089406+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-164312/02-arlington-hosts-annual-lights-parade-in-downtown/post.jpg",
+    "credit": "Photo: Haley Walton | Arlington Report / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/14/arlington-hosts-annual-lights-parade-in-downtown/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-164312/02-arlington-hosts-annual-lights-parade-in-downtown/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Arlington hosts annual lights parade in downtown",
+    "caption": "This year was the first that the Downtown Arlington Management Corp. organized the parade. As the sun set over Arlington, lines of lawn chairs filled sidewalks while families huddled close to endure the December cold.\n\nParents and children watched as lines of cars hauling trailers of waving people drove through downtown Arlington, taking in the holiday festivities. Crowds took over downtown Arlington Saturday night for the annual Arlington Holiday Lights Parade.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/14/arlington-hosts-annual-lights-parade-in-downtown/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "holiday parade downtown night",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "b6ba629f237eee80",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Arlington hosts annual lights parade in downtown",
+    "summary": "This year was the first that the Downtown Arlington Management Corp. organized the parade. As the sun set over Arlington, lines of lawn chairs filled sidewalks while families huddled close to endure the December cold. Parents and children watched as lines of cars hauling trailers of waving people drove through downtown Arlington, taking in the holiday festivities. Crowds took over downtown Arlington Saturday night for the annual Arlington Holiday Lights Parade. Among the crowd were Jessica Casillas, Marco Ortega and kids, near the corner of West Abram and South Oak streets. The couple sat right next to the road, the perfect viewing spot for their children. The parade was the first for both their 2-year-old and the 5-month-old baby. Casillas said she was happy to share that experience with them. “We’re passing all of the traditions to them,” Casillas said. This year’s iteration of the…",
+    "url": "https://fortworthreport.org/2026/12/14/arlington-hosts-annual-lights-parade-in-downtown/",
+    "published": "2026-12-14T22:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/DSC07238-copy-300x200.jpg",
+    "image_credit": "Photo: Haley Walton | Arlington Report / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "#ARLead",
+        "#ArlingtonReport",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Parade participants look upon attendees during the Arlington Holiday Lights Parade on Dec. 12, 2026. (Haley Walton | Fort Worth Report) Credit: (Haley Walton | Arlington Report)",
+      "page_credit": "Haley Walton | Arlington Report"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 1.4477
+  }
+}
