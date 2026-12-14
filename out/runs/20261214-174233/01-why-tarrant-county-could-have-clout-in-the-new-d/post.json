@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-174233/01-why-tarrant-county-could-have-clout-in-the-new-d/post.jpg",
+    "credit": "Photo: Drew Shaw | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/14/why-tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-174233/01-why-tarrant-county-could-have-clout-in-the-new-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Why Tarrant County could have clout in the new Democrat-led Texas House",
+    "caption": "Democrats will outnumber Republicans in Tarrant County’s Texas House delegation for the first time since 1985. News decisions are made independently of our board members and financial supporters.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/14/why-tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f4d58265dc9192ae",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Why Tarrant County could have clout in the new Democrat-led Texas House",
+    "summary": "Democrats will outnumber Republicans in Tarrant County’s Texas House delegation for the first time since 1985. Editor’s note: The Fort Worth Report’s legislative coverage is sponsored by Kelly Hart . News decisions are made independently of our board members and financial supporters. Read more about our editorial independence policy here . AUSTIN — For the first time in more than four decades, Democrats will outnumber Republicans in Tarrant County’s delegation to the incoming Texas House, reflecting the election-year upheaval that is launching Democrats into power from the governor’s office on down. Anchored by Fort Worth, now the nation’s 10th largest city, Tarrant County has traditionally been a force in the Legislature. The county’s incoming delegation is poised to extend and perhaps expand that trend with a cast of well-positioned senior members from both parties and a flock of…",
+    "url": "https://fortworthreport.org/2026/12/14/why-tarrant-county-could-have-clout-in-the-new-democrat-led-texas-house/",
+    "published": "2026-12-14T23:23:02+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2024/09/Austin-Capital-300x200.jpg",
+    "image_credit": "Photo: Drew Shaw | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "#Lead",
+        "Texas Legislature"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The Texas Capitol is pictured Sept. 5, 2024, in Austin. (Drew Shaw | Fort Worth Report)",
+      "page_credit": "Drew Shaw | Fort Worth Report"
+    },
+    "category": "politics",
+    "relevance": 3,
+    "score": 1.8092
+  }
+}
