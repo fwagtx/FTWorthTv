@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 13
+    "2026-12-14": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -280,7 +280,7 @@
       "community": 3,
       "crime": 2,
       "other": 2,
-      "sports": 3,
+      "sports": 4,
       "traffic": 2,
       "weather": 1
     }
@@ -418,7 +418,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -555,7 +555,7 @@
     "2026-12-14": {
       "dfw": 4,
       "local": 7,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -701,7 +701,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T12:56:00-06:00",
+  "last_post_at": "2026-12-14T13:56:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5881,6 +5881,19 @@
       "title": "Texas football, Arch Manning return home for opening round of College Football Playoff",
       "url": "https://www.wfaa.com/article/sports/ncaa/texas-football-arch-manning-return-home-for-opening-round-of-college-football-playoff/287-0e5f9f85-f8f9-46b8-a056-fda15c900024"
     },
+    "e954eac6ffd95ebf": {
+      "at": "2026-12-14T13:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468320828",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5076461335284334571",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA Sports",
+      "title": "Texas Tech's Joey McGuire discusses playoff rematch, quarterback change and college football's calendar",
+      "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/texas-tech-joey-mcguire-cfp-wfaa-interview/287-50af6d2c-11ad-4c16-8055-63d013172498"
+    },
     "e990b14aca6b8ec7": {
       "at": "2026-12-10T17:56:00-06:00",
       "category": "politics",
@@ -8813,7 +8826,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 460,
+  "total_posts": 461,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8921,7 +8934,7 @@
       "title": "Kirk Franklin joins choir to celebrate Arlington's 150th anniversary"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-14T17:23:31.475444+00:00",
+      "at": "2026-12-14T19:44:26.007126+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
