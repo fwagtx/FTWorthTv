@@ -478,3 +478,45 @@ def test_render_688_a_trade_papers_business_desk_is_not_a_moment(settings, now):
         kept, dropped = filter_stories([thr, deadline], settings, State(settings.state_path), now)
         reason = next((r for s, r in dropped if s.id == "thr"), "")
         assert reason.startswith("industry trade news about disney+") is dropped_as_trade, (desk, kept, dropped)
+
+
+_FEIGE_IGN = "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's Spider-Man Turning Up"
+
+
+def test_render_855_casting_talk_and_playing_coy_are_an_interview(settings, now):
+    """Dec 14, render 855: IGN's "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's
+    Spider-Man Turning Up" took the national slot on "avengers" and was drafted for 10:15 with Gage Skidmore's Comic-Con portrait
+    of Feige. The session skipped it, as it had IGN's Villeneuve and Starfighter pieces: casting talk from an interview."""
+    from ftworthtv.filters import casting_talk, national_feature
+    # playing coy is an interview's dodge, whatever the URL (render 519's Harrison Ford piece was caught only by /columns/)
+    assert national_feature(_FEIGE_IGN)
+    assert national_feature("Harrison Ford Plays Coy About Appearing in ‘Avengers: Doomsday’")
+    assert national_feature("Taylor Swift played coy when asked about a new album")
+    # someone's word on who is or isn't in the watched film
+    for title, term in (("Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars", "avengers"),
+                        ("Kevin Feige Says Miles Morales Won’t Appear in Avengers: Secret Wars", "avengers"),
+                        ("Russo Brothers Say Tom Holland Will Return for Avengers: Secret Wars", "avengers"),
+                        ("Kevin Feige says Wolverine won't appear in the next Avengers film", "avengers"),
+                        ("Rockstar boss says Tommy Vercetti isn't in Grand Theft Auto VI", "gta vi")):
+        assert casting_talk(title, term), title
+    # the announcement itself, a release date, and a "says ... in" about something else are not casting talk
+    for title, term in (("Marvel confirms Robert Downey Jr. is in Avengers: Doomsday", "avengers"),
+                        ("Avengers: Secret Wars release date moved to 2028", "avengers"),
+                        ("Disney moves Avengers: Secret Wars to May 2028", "avengers"),
+                        ("Elon Musk says Starship will be in orbit by March", "starship"),
+                        ("Taylor Swift says she is in the studio with Travis Kelce", "taylor swift"),
+                        ("Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars", "")):
+        assert not casting_talk(title, term), title
+    # a Texas-tier story is never asked: "says ... is in" alone is no feature
+    assert not national_feature("Jerry Jones says Dak Prescott is in the Cowboys' long-term plans")
+    assert not national_feature("Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars")
+    # in one run: IGN's piece and another outlet's casting talk go; the release delay two outlets carry is still the moment
+    stories = [_s(1, "IGN", _FEIGE_IGN, now=now),
+               _s(2, "Deadline", "Kevin Feige Says Miles Morales Won’t Appear in Avengers: Secret Wars", now=now),
+               _s(3, "Variety", "Disney moves Avengers: Secret Wars to May 2028", now=now),
+               _s(4, "The Hollywood Reporter", "Avengers: Secret Wars delayed to May 2028 as Disney reshuffles", now=now)]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why["n1"] == "a national outlet's magazine feature or explainer, not news", why
+    assert why["n2"] == "casting talk from an interview about avengers, not the moment itself", why
+    assert {"n3", "n4"} <= {s.id for s in kept}, (kept, dropped)

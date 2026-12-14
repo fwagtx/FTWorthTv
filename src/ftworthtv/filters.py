@@ -338,6 +338,11 @@ _FEATURE_TITLE_RE = re.compile(r"(?:^|[:—–]\s*|,\s+)(?:how(?! to\b)|why|insi
                                # Nov 24: Variety's "'To Me, My X-Men': James Marsden Says It Was 'Important' for Cyclops ...": a
                                # quote, a colon and someone saying something is an interview
                                r"^[‘'\"“][^’'\"”]{3,80}[’'\"”]\s*:\s.*\bsays\b|"
+                               # Dec 14, render 855: IGN's "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays
+                               # Coy on Tom Holland's Spider-Man Turning Up" (and Dec 4, render 519: Variety's "Harrison Ford Plays Coy
+                               # About Appearing in 'Avengers: Doomsday'", caught then only by its /columns/ URL): playing coy is an
+                               # interview's dodge, never the moment
+                               r"\b(?:plays?|played|playing)\s+coy\b|"
                                # Nov 23: IGN's "GTA 6 Players Are Upset Its New Train Can Actually Be Stopped": a fan reaction
                                r"\b(?:players|fans|gamers|viewers|users|subscribers|swifties)\s+(?:are|were|seem|get|got)?\s*"
                                r"(?:upset|angry|furious|livid|mad|divided|split|losing it|freaking out|obsessed|baffled|confused|"
@@ -612,6 +617,29 @@ _HOPE_QUOTE_RE = re.compile(r"^(?:[‘'\"“][^‘’'\"“”]{1,40}[’'\"”]
 def national_feature(title: str, url: str = "") -> bool:
     t = title or ""
     return bool(_FEATURE_TITLE_RE.search(t) or _INTERVIEW_TITLE_RE.search(t) or _HOPE_QUOTE_RE.search(t) or _FEATURE_URL_RE.search(url or ""))
+
+
+# Dec 14, render 855: IGN's "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's
+# Spider-Man Turning Up" took the national slot on "avengers" (other outlets carried Avengers stories that run) and was drafted
+# for 10:15 with Gage Skidmore's Comic-Con portrait of Feige. The session skipped it, as it had IGN's Villeneuve and Starfighter
+# pieces: someone's word on who is or isn't in the watched film is casting talk from an interview, not the moment. The watched
+# subject must follow the "in" or "for" ("... Says Miles Morales Isn't in Avengers"), so "Musk says Starship will be in orbit"
+# and a star saying where she is stay out, and a studio's own announcement ("Marvel confirms ...") is no one's say-so. Only the
+# national gate asks it: "Jerry Jones says Dak Prescott is in the Cowboys' plans" is Cowboys news and never reaches it
+_CASTING_SAY = r"(?:says?|said|claims?|hints?|suggests?|teases?|insists?|admits?)"
+_CASTING_BE = (r"(?:is|isn't|is not|was|wasn't|was not|will be|won't be|will not be|would be|wouldn't be|could be|might be|may be|"
+               r"is going to be|isn't going to be|will appear|won't appear|will not appear|appears|will return|won't return|"
+               r"will not return|returns|is returning|isn't returning)")
+
+
+def casting_talk(title: str, term: str) -> bool:
+    """'Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars': someone's word on who is or isn't in the watched film
+    (the term, folded like the watchlist: 'GTA VI' reads as 'GTA 6')."""
+    if not term:
+        return False
+    pat = (r"\b" + _CASTING_SAY + r"(?:\s+that)?(?:\s+[\w.'-]+){1,5}?\s+" + _CASTING_BE + r"\s+(?:in|for)\s+(?:the\s+)?"
+           r"(?:new\s+|next\s+|upcoming\s+)?[\"']?" + re.escape(watch_term(term)) + r"(?![a-z0-9])")
+    return bool(re.search(pat, watch_title(title)))
 
 
 # teams that share our teams' nicknames: Nov 25, CBS Sports' "Oklahoma State rewards Eric Morris with contract extension after
@@ -5700,6 +5728,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 seen = hit or lone
                 if seen and national_feature(story.title, story.url):
                     dropped.append((story, f"a magazine feature about {seen}, not the moment itself"))
+                    continue
+                if seen and casting_talk(story.title, seen):
+                    # Dec 14, render 855: Kevin Feige on who isn't in Avengers: Secret Wars
+                    dropped.append((story, f"casting talk from an interview about {seen}, not the moment itself"))
                     continue
                 if seen and celebrity_outing(story.title):
                     dropped.append((story, f"{seen} in the stands at someone else's game, not a moment of theirs"))

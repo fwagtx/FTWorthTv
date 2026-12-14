@@ -3139,7 +3139,11 @@ def test_render_519_rules(settings, now, monkeypatch):
 
     # 1. a column is a feature, never a moment
     assert national_feature(title, url)
-    assert not national_feature(title, "https://variety.com/2026/film/news/harrison-ford-avengers-doomsday-1236965489/")
+    news_url = "https://variety.com/2026/film/news/harrison-ford-avengers-doomsday-1236965489/"
+    plain = "Harrison Ford Joins ‘Avengers: Doomsday’ as Thunderbolt Ross"
+    assert national_feature(plain, url) and not national_feature(plain, news_url)   # the /columns/ URL alone decides
+    # Dec 14, render 855: "plays coy" is an interview's dodge in its own right now, whatever the URL
+    assert national_feature(title, news_url)
     stories = [Story(id="ford", source="Variety", source_kind="rss", title=title, url=url, published=now - timedelta(hours=1),
                      summary="Harrison Ford remains tightlipped -- but jokey -- when asked if he makes an appearance in “Avengers: Doomsday.”",
                      extra={"national": True}),
