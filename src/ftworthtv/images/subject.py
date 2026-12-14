@@ -438,6 +438,59 @@ _DATE_WORDS = frozenset("""monday tuesday wednesday thursday friday saturday sun
     march april may june july august september october november december""".split())
 
 
+# Dec 14, render 862: Variety's "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special
+# Together" searched "New Year Eve" (the holiday, its "’s" dropped) and drew "New year eve and foods for celebrations", a 2024
+# home party table, held only because the cut name no longer matched the headline. A holiday's day ("New Year's Eve",
+# "Christmas Eve", "Thanksgiving Day") says when something happens, never what to picture, and the pieces it leaves once its
+# first word goes ("Year Eve", "Eve", "Day") are no names at all. Inside a longer name ("Macy's Thanksgiving Day Parade") it
+# stays part of that name
+_HOLIDAY_DAYS = sorted((tuple(p.split()) for p in (
+    "new year's eve", "new year's day", "new years eve", "new years day", "new year's", "christmas eve", "christmas day",
+    "xmas eve", "thanksgiving day", "thanksgiving eve", "valentine's day", "mother's day", "father's day", "memorial day",
+    "labor day", "veterans day", "veterans' day", "independence day", "fourth of july", "black friday", "cyber monday",
+    "giving tuesday", "small business saturday", "easter sunday", "good friday", "palm sunday", "st patrick's day",
+    "saint patrick's day", "presidents day", "presidents' day", "president's day", "lunar new year", "chinese new year",
+    "day of the dead", "election day")), key=len, reverse=True)
+
+
+def _holiday_token(tok: str) -> str:
+    return tok.lower().replace("’", "'").strip(".,:;!?\"“”()")
+
+
+def _owned_day(tokens: list[str], i: int) -> bool:
+    """True when the holiday's day at tokens[i] follows a possessive name, with or without an ordinal between ("Macy’s
+    100th Thanksgiving Day parade"): that name's own event, searched whole as it was before (Nov 25). A place's day
+    ("Fort Worth’s Fourth of July") is still only when."""
+    j = i - 1
+    if j >= 0 and _ORDINAL_RE.match(tokens[j]):
+        j -= 1
+    if j < 0 or tokens[j] == "|" or not _capitalised(tokens[j]) or not tokens[j].endswith(("'s", "’s")):
+        return False
+    k = j
+    while k > 0 and tokens[k - 1] != "|" and _capitalised(tokens[k - 1]):
+        k -= 1
+    return not _is_place(" ".join(_clean(w) for w in tokens[k:j + 1]))
+
+
+def _mask_holiday_days(tokens: list[str]) -> list[str]:
+    """The headline's tokens with each holiday's day ("New Year's Eve", "Christmas Eve") made a break, unless a capitalised
+    word runs on after it ("Veterans Day Parade": the parade's own name) or a possessive name owns it."""
+    low = [_holiday_token(t) for t in tokens]
+    out = list(tokens)
+    i = 0
+    while i < len(tokens):
+        for days in _HOLIDAY_DAYS:
+            n = len(days)
+            if tuple(low[i:i + n]) == days and (i + n >= len(tokens) or tokens[i + n] == "|" or not _capitalised(tokens[i + n])) \
+                    and not _owned_day(tokens, i):
+                out[i:i + n] = ["|"] * n
+                i += n
+                break
+        else:
+            i += 1
+    return out
+
+
 def _for_name(run: list[str], tokens: list[str], j: int, body: str) -> bool:
     """True when tokens[j] is the "for" inside a name the story's text writes whole: "LifeLine for Families". A place before it
     ("Lubbock for Thanksgiving") is where something goes, a holiday or a day after it is when, a generic word left alone once
@@ -492,6 +545,7 @@ def entities(title: str, body: str = "") -> list[str]:
     if _title_case(tokens):
         tokens, proper = _sentence_case(tokens, headline, body)
         body_mid |= proper                    # "Netflix Raises Prices": a name the text writes as one may open the headline
+    tokens = _mask_holiday_days(tokens)       # "New Year's Eve" is when, never a picture (render 862)
     out: list[str] = []
     i = 0
     while i < len(tokens):

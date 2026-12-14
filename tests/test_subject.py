@@ -715,3 +715,39 @@ def test_render_861_a_name_that_runs_on_across_for_is_searched_whole():
                                               "JPS Health Network opened the JPS Health Center for Women on Monday.")
     assert "Fort Worth for Friday" not in entities("Storms expected in Fort Worth for Friday night",
                                                    "Storms are expected in Fort Worth for Friday night games.")
+
+
+def test_render_862_a_holidays_day_is_never_a_photo_subject():
+    # Dec 14, render 862: Variety's "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special
+    # Together" searched "New Year Eve" and drew "New year eve and foods for celebrations", a 2024 home party table
+    from ftworthtv.images.subject import provider_queries
+    title = "Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year’s Eve Special Together"
+    body = "Andy Cohen and Anderson Cooper will host CNN's New Year's Eve Live for a 10th year together, the network said."
+    found = entities(title, body)
+    assert "CNN" in found and not any("Eve" in e or "Year" in e for e in found), found
+    plan = plan_subject(title, body, "entertainment")
+    labels = [label for _, label in provider_queries(plan, title, "entertainment", people_allowed=True)]
+    assert not any("eve" in label.split(":")[-1].split() for label in labels), labels
+    # what a holiday's day leaves once its first word goes is no name: "Year Eve", a lone "Eve" or "Day"
+    found = entities("New Year's Eve fireworks return to Sundance Square",
+                     "Sundance Square will host fireworks at midnight on New Year's Eve, the downtown district said.")
+    assert found == ["Sundance Square"], found
+    assert entities("Christmas Eve church services across Tarrant County",
+                    "Churches across Tarrant County will hold Christmas Eve services.") == ["Tarrant County"]
+    assert entities("Thanksgiving Day parade returns downtown", "The Thanksgiving Day parade returns downtown on Thursday.") == []
+    assert entities("Dallas family escapes devastating Thanksgiving Day fire",
+                    "A Dallas family escaped a fire on Thanksgiving Day.") == ["Dallas"]
+    assert "Small Business Saturday" not in entities(
+        "North Texas shops hope personal touch wins over shoppers on Small Business Saturday",
+        "North Texas shop owners hope a personal touch wins over shoppers on Small Business Saturday.")
+    # inside a longer name the day stays part of that name
+    assert "Veterans Day Parade" in entities("Veterans Day Parade in Fort Worth canceled",
+                                             "The Veterans Day Parade in Fort Worth was canceled because of rain.")
+    assert any("Thanksgiving Day Parade" in e for e in entities(
+        "Macy's Thanksgiving Day Parade draws record crowd", "The Macy's Thanksgiving Day Parade drew a record crowd."))
+    # a possessive name owns its day (Macy's parade, Nov 25); a place's day is still only when
+    names = plan_subject("Hold Your Turkeys! Macy’s 100th Thanksgiving Day Parade Has Been Postponed: Here’s the New Date",
+                         "Macy’s 100th Thanksgiving Day parade will be postponed to Saturday.", "events").search_names
+    assert any(n.startswith("Macy") and "Thanksgiving" in n for n in names), names
+    assert entities("Fort Worth’s Fourth of July fireworks return to Panther Island",
+                    "Fort Worth’s Fourth of July fireworks return to Panther Island Pavilion.") == ["Fort Worth", "Panther Island"]

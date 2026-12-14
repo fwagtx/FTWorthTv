@@ -514,9 +514,16 @@
   "title": "Dallas family escapes devastating Thanksgiving Day fire",
   "body": "",
   "category": "breaking",
-  "mode": "entity",
+  "mode": "beat",
   "happened": true,
-  "lesson": "Nov 27 (render 301): a Thanksgiving Day house fire drew the courthouse; any fire is a happening: a picture of it or none"
+  "not_search": [
+   "Day",
+   "Day fire"
+  ],
+  "not_topics": [
+   "courthouse"
+  ],
+  "lesson": "Nov 27 (render 301): a Thanksgiving Day house fire drew the courthouse; any fire is a happening: a picture of it or none. Dec 14 (render 862): 'Thanksgiving Day' says when, and the 'Day' it left was searched as a name, so the headline names nothing"
  },
  {
   "title": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients",
