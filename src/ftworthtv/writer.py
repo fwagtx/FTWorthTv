@@ -3026,12 +3026,31 @@ def at_one_point(text: str) -> str:
     return _AT_ONE_POINTS_RE.sub(r"\1 one point", text or "")
 
 
+# Dec 14 morning check-in: NBC 5's "Search for suspect underway after Dallas shooting injures 1" (render 850) said a shooting
+# "injured a person early Sunday morning" and, a sentence on, that officers answered the call "at approximately 10:10 a.m.";
+# the 8:10 am caption carried both and was mended by hand before it went out. A morning the source itself puts at 9 to 11
+# a.m. is no early one: the "early" goes and the stated time stays. "Sunday morning" is true either way, so the mend never
+# makes a sentence false; an "early" with no such time beside it stays
+_EARLY_DAY_MORNING_RE = re.compile(r"\b([Ee])arly ((?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|this) morning)\b")
+_LATE_MORNING_TIME_RE = re.compile(r"\b(?:9|10|11)(?::[0-5]\d)? ?[Aa]\.? ?[Mm]\b\.?")
+
+
+def late_morning_not_early(text: str) -> str:
+    """'a shooting injured a person early Sunday morning. Officers responded ... at approximately 10:10 a.m.' -> 'a shooting
+    injured a person Sunday morning. ...' (Dec 14 morning check-in, render 850)."""
+    text = text or ""
+    if not _LATE_MORNING_TIME_RE.search(text):
+        return text
+    return _EARLY_DAY_MORNING_RE.sub(lambda m: m.group(2)[:1].upper() + m.group(2)[1:] if m.group(1) == "E" else m.group(2), text)
+
+
 def write_copy(story: Story, settings: Settings, now: datetime, *, force_template: bool = False) -> tuple[PostCopy, str]:
     story.summary = strip_page_header(story.summary or "", story.title or "")
     story.summary = headline_spelling(story.summary or "", story.title or "")
     story.summary = feet_inches(story.summary or "")
     story.summary = stray_quotes(story.summary or "")
     story.summary = at_one_point(story.summary or "")
+    story.summary = late_morning_not_early(story.summary or "")
     if (story.source_kind == "rss" and not story.official and (story.category or "") == "sports"
             and _sentences(story.summary or "") and cut_off(story.summary or "")):
         whole = collapse_ws(story.summary or "")

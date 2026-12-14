@@ -10006,3 +10006,39 @@ def test_render_848_at_one_points_in_a_video_description_is_mended(settings):
                  "Each of them scored at least one point.", "Only one point separated them at one time.",
                  "Fifty-one points. Six different players scored.", "The Frogs sat at fifty-one points all season."):
         assert at_one_point(same) == same, same
+
+
+def test_check_in_1214_an_early_morning_the_source_puts_at_10_10_am_is_no_early_one(settings):
+    """Dec 14 morning check-in: NBC 5's "Search for suspect underway after Dallas shooting injures 1" (render 850) said a
+    shooting "injured a person early Sunday morning" and, a sentence on, that officers answered the call "at approximately
+    10:10 a.m."; the 8:10 am caption carried both and was mended by hand before it went out. A morning the source itself
+    puts at 9 to 11 a.m. is no early one: the "early" goes, the stated time stays, and "Sunday morning" is true either way."""
+    from ftworthtv.writer import late_morning_not_early, write_copy
+    now = datetime(2026, 12, 14, 12, 42, 25, tzinfo=timezone.utc)
+    st = Story(id="73717666a3f23276", source="NBC 5 DFW", source_kind="rss",
+               url="https://www.nbcdfw.com/news/local/search-for-suspect-underway-after-dallas-shooting-injures-1/4118099/",
+               published=datetime(2026, 12, 14, 4, 4, 44, tzinfo=timezone.utc),
+               title="Search for suspect underway after Dallas shooting injures 1",
+               summary="Dallas police are searching for an outstanding suspect after a shooting injured a person early Sunday "
+                       "morning. Officers responded to a shooting call in the 500 block of Staretta Lane at approximately "
+                       "10:10 a.m. A person was found to have been shot by an unknown suspect there. That person was taken to "
+                       "a local hospital in stable condition.")
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert "early Sunday morning" not in copy.caption, copy.caption
+    assert "injured a person Sunday morning." in copy.caption and "at approximately 10:10 a.m." in copy.caption, copy.caption
+    # a sentence that opens on it keeps its capital, and "early this morning" goes the same way
+    assert late_morning_not_early("Early Saturday morning, deputies were called to the 1200 block. The call came in at 9:45 a.m.") \
+        == "Saturday morning, deputies were called to the 1200 block. The call came in at 9:45 a.m."
+    assert late_morning_not_early("Early this morning, crews closed the ramp. It reopened about 11 AM.") == \
+        "This morning, crews closed the ramp. It reopened about 11 AM."
+    assert late_morning_not_early("A crash early this morning shut I-35W until 10am.") == "A crash this morning shut I-35W until 10am."
+    # with no late-morning time beside it, or with only an early hour, the source's "early" stays
+    for same in ("A shooting early Sunday morning left one man dead.",
+                 "Police said the shooting happened early Sunday morning, at about 2:15 a.m.",
+                 "The crash happened early Monday morning around 5 a.m. near Hulen Street.",
+                 "Early voting starts Monday at 9 a.m. at 50 sites across Tarrant County.",
+                 "The fire broke out early Tuesday evening; crews left at 10 p.m.",
+                 "Early Sunday morning storms knocked out power; the 10 amp breaker tripped.",
+                 "The early morning crash closed lanes for hours."):
+        assert late_morning_not_early(same) == same, same
