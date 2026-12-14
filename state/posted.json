@@ -25,7 +25,8 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 17
+    "2026-12-13": 17,
+    "2026-12-14": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -274,6 +275,9 @@
       "politics": 2,
       "sports": 6,
       "weather": 3
+    },
+    "2026-12-14": {
+      "traffic": 1
     }
   },
   "daily_by_kind": {
@@ -407,6 +411,9 @@
       "nws_forecast": 1,
       "rss": 15,
       "video": 1
+    },
+    "2026-12-14": {
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -538,6 +545,9 @@
       "dfw": 4,
       "local": 11,
       "texas": 2
+    },
+    "2026-12-14": {
+      "local": 1
     }
   },
   "deferred": {
@@ -546,20 +556,30 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
     },
+    "2a19aadd6c5f6057": {
+      "at": "2026-12-14T04:49:50.520999+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Blast of cold air moves into North Texas overnight"
+    },
+    "6e5476aeb3f730b7": {
+      "at": "2026-12-14T04:49:50.521012+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
+    },
     "6f8b1851071ac3b0": {
       "at": "2026-12-12T22:44:57.054059+00:00",
       "reason": "daily cap for crime reached",
       "title": "17-year-old girl killed, boy injured in overnight Fort Worth shooting"
     },
+    "73717666a3f23276": {
+      "at": "2026-12-14T04:49:50.520990+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Search for suspect underway after Dallas shooting injures 1"
+    },
     "7e7d7599e1dc0030": {
       "at": "2026-12-12T17:13:55.272566+00:00",
       "reason": "daily cap for crime reached",
       "title": "Forest Hill Police arrest fugitive wanted for attempted murder in California"
-    },
-    "82b2db337068b918": {
-      "at": "2026-12-12T04:44:23.702781+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Two people shot Friday in White Settlement, officials say"
     },
     "8c44beab5749a5e4": {
       "at": "2026-12-14T00:25:13.280955+00:00",
@@ -601,6 +621,11 @@
       "reason": "daily cap for crime reached",
       "title": "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth, police say"
     },
+    "culture-stockyards-christmas-2026-1": {
+      "at": "2026-12-14T04:49:50.520962+00:00",
+      "reason": "daily cap for culture reached",
+      "title": "The Stockyards in December is a whole vibe"
+    },
     "d2295ac3b1cc0834": {
       "at": "2026-12-14T04:14:00.521527+00:00",
       "reason": "daily cap for crime reached",
@@ -631,6 +656,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas ISD officer uninjured after shooting, police investigating, officials say"
     },
+    "f3af91efe1fe4963": {
+      "at": "2026-12-14T04:49:50.520996+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "DFW Weather: More rain showers bringing light slow, sleet to parts of North Texas in 7 day forecast"
+    },
     "f4d437834deaaa3f": {
       "at": "2026-12-14T02:15:06.240172+00:00",
       "reason": "daily cap for weather reached",
@@ -648,7 +678,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T21:26:00-06:00",
+  "last_post_at": "2026-12-14T06:30:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4051,6 +4081,19 @@
       "source": "Fort Worth Report",
       "title": "How a Fort Worth teen turned a chicken coop into a mission to help others",
       "url": "https://fortworthreport.org/2026/12/08/how-a-fort-worth-teen-turned-a-chicken-coop-into-a-mission-to-help-others/"
+    },
+    "a4f5f4658c8b6764": {
+      "at": "2026-12-14T06:30:00-06:00",
+      "category": "traffic",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "467094523",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6882827743609438659",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues",
+      "url": "https://www.youtube.com/watch?v=kzOG6NZ4_dQ"
     },
     "a4fd2c3f16ab96f1": {
       "at": "2026-12-12T11:25:00-06:00",
@@ -8546,7 +8589,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 447,
+  "total_posts": 448,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8567,11 +8610,6 @@
       "at": "2026-12-13T12:35:05.059221+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Republicans choose their speaker candidate for upcoming legislative session"
-    },
-    "46bb587fd7beab56": {
-      "at": "2026-12-13T04:45:16.034423+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Mayor’s Committee on Persons with Disabilities receives update on homeless strategies"
     },
     "51548cf1d4f2c5fd": {
       "at": "2026-12-13T12:45:54.344012+00:00",
@@ -8622,11 +8660,6 @@
       "at": "2026-12-13T23:52:08.573582+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
-    },
-    "e03c7b27d7d94ac6": {
-      "at": "2026-12-13T04:45:16.034430+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas leads state in awarded funds, sites for electric vehicle charging"
     },
     "fdce7319e23b1d22": {
       "at": "2026-12-14T00:25:13.281906+00:00",
