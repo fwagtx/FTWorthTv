@@ -599,11 +599,6 @@
       "reason": "daily cap for crime reached",
       "title": "Man arrested for assault in connection to White Settlement double shooting"
     },
-    "a4fd2c3f16ab96f1": {
-      "at": "2026-12-12T15:12:48.084633+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect"
-    },
     "b329b4bdd4bf844e": {
       "at": "2026-12-14T02:15:06.240174+00:00",
       "reason": "daily cap for weather reached",
@@ -7113,6 +7108,11 @@
       "reason": "ESPN's Cardinals DC firing: Arizona NFL news counted as Texas for a coach named Austin, with a Fort Worth Fire truck for 'fire'; rules added",
       "title": "Cardinals fire DC Rallis; Austin takes over on interim basis"
     },
+    "43bd02a7d6234132": {
+      "at": "2026-12-14T15:20:52.245357+00:00",
+      "reason": "IGN's Kevin Feige interview remark on who isn't in Avengers: Secret Wars (plays coy on Spider-Man): casting talk, not a national moment or F",
+      "title": "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's Spider-Man Turning Up"
+    },
     "44251b1138f605ea": {
       "at": "2026-11-27T23:43:52.964570+00:00",
       "reason": "a niche game's port skipping Xbox (The Verge), not a national moment or Fort Worth news, with a stock gaming photo",
@@ -8710,13 +8710,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth among top 5 most overworked major metros in U.S., survey shows"
     },
+    "232e7e894a096158": {
+      "at": "2026-12-14T15:20:52.247139+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "‘Avengers: Doomsday’ Criticisms Won’t Change ‘Secret Wars’ Story, Say Directors: ‘We Know Where the Controversy Will Lie. Those Are Premedit"
+    },
     "26b59e4b67d334fe": {
       "at": "2026-12-14T14:13:25.555345+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "UIL State Championships: North Texas teams playing in every title game except 1"
     },
     "4c2fef2bb38c0c43": {
-      "at": "2026-12-14T12:45:50.375005+00:00",
+      "at": "2026-12-14T15:20:52.247156+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
@@ -8796,7 +8801,7 @@
       "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     },
     "fffff7cb96945bea": {
-      "at": "2026-12-14T12:45:50.375026+00:00",
+      "at": "2026-12-14T15:20:52.247162+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "ARIAT ARENA CONTINUES STRONG SHOWING IN BILLBOARD AND POLLSTAR MAGAZINE’S 2026 YEAR-END RANKINGS"
     }
