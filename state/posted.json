@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 1
+    "2026-12-14": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,7 +277,9 @@
       "weather": 3
     },
     "2026-12-14": {
-      "traffic": 1
+      "sports": 1,
+      "traffic": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -413,6 +415,7 @@
       "video": 1
     },
     "2026-12-14": {
+      "rss": 2,
       "video": 1
     }
   },
@@ -547,6 +550,7 @@
       "texas": 2
     },
     "2026-12-14": {
+      "dfw": 2,
       "local": 1
     }
   },
@@ -678,7 +682,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T06:30:00-06:00",
+  "last_post_at": "2026-12-14T07:20:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -875,6 +879,19 @@
       "source": "WFAA Sports",
       "title": "Stanford rallies past SMU 35-34 on Davis Warren’s late TD pass",
       "url": "https://www.wfaa.com/article/syndication/associatedpress/stanford-rallies-past-smu-35-34-on-davis-warrens-late-td-pass/616-9a829136-ebe1-499a-a2cd-1ae0c5a40c65"
+    },
+    "09c44c3d3b108d3b": {
+      "at": "2026-12-14T07:20:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467580212",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5562436015536556204",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Dallas Pulse sweep Puerto Rico's Santurce to win inaugural Champions Series",
+      "url": "https://www.wfaa.com/article/sports/volleyball/dallas-pulse/dallas-pulse-sweep-puerto-ricos-santurce-to-win-inaugural-champions-series/287-83d065f3-ba35-4685-9ace-31c648536005"
     },
     "0bd65867a7b07758": {
       "at": "2026-12-07T12:53:00-06:00",
@@ -2832,6 +2849,19 @@
       "source": "ESPN NFL",
       "title": "Braswell, in debut for Texans, carted off with knee injury on opening kickoff",
       "url": "https://www.espn.com/nfl/story/_/id/50536083/texans-lose-chris-braswell-serious-looking-knee-injury"
+    },
+    "6e14771674956e82": {
+      "at": "2026-12-14T06:55:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467580135",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6085508852012698312",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: Widespread freeze expected across North Texas tonight after snow flurries near Red River",
+      "url": "https://www.fox4news.com/weather/dallas-weather-widespread-freeze-expected-across-north-texas-tonight-after-snow-flurries-near-red-river"
     },
     "6e1afb153cba1c3b": {
       "at": "2026-11-30T10:05:00-06:00",
@@ -8396,6 +8426,11 @@
       "at": "2026-11-22T16:27:33.855979+00:00",
       "reason": "an ESPN feature on the Angels that only names the World Series; not Fort Worth news or a national moment (rule added)"
     },
+    "e531b6ecc849af6c": {
+      "at": "2026-12-14T12:17:25.316305+00:00",
+      "reason": "photo does not fit: a felt banner of Cleburne's Business and Professional Women's Club (entity:cleburne, Wikimedia Commons) stood in for a 1",
+      "title": "LanCarte Commercial Completes 105-Acre Land Sale in Cleburne Amid Growing Industrial Investment"
+    },
     "e5f510e29ecd5d87": {
       "at": "2026-12-03T18:19:34.302588+00:00",
       "reason": "the Fort Worth Report's 'Be the Host with the Most this Holiday Season': a sponsored article by Central Market/H-E-B (an ad), drafted with a",
@@ -8589,7 +8624,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 448,
+  "total_posts": 450,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8652,7 +8687,7 @@
       "title": "Jesse Eisenberg’s ‘The Debut’ Bows To Best Limited Opening Of 2026 — Specialty Box Office"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-14T03:14:14.782459+00:00",
+      "at": "2026-12-14T12:17:25.317747+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
