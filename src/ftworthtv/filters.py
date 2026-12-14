@@ -5091,7 +5091,13 @@ def stale_scene(story: Story, now: datetime, tz) -> str:
 
 
 _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giveaway)|(?:toy|coat|blood|canned food|school supply|gift) drives?|"
-                               r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution))\b", re.I)
+                               r"(?:turkey|meal|backpack|toy) (?:giveaway|distribution)|"
+                               # Dec 14, render 851: WFAA's "Fort Worth bar owner gives away hundreds of presents to families" tied
+                               # "bar" with "families" and was filed as food & drink: presents, coats or turkeys handed out are
+                               # the community's, whoever hands them out
+                               r"(?:present|gift|bike|bicycle|coat|jacket|blanket|grocery) giveaways?|"
+                               r"(?:gives?|giving|gave|hands?|handing|handed) (?:out|away) (?:\w+ ){0,3}?(?:presents|gifts|toys|coats|"
+                               r"jackets|blankets|bikes|bicycles|backpacks|turkeys|groceries|school supplies|shoes))\b", re.I)
 
 
 _SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:show|event|card)s?|lucha libre|wrestlemania|"

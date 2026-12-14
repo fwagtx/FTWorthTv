@@ -1283,3 +1283,17 @@ def test_render_818_a_teen_suspect_arrested_is_the_teen_the_post_reported_charge
     state.data["posted"]["caa96982d3cd3629"] = {"at": datetime(2026, 12, 13, 6, 30, tzinfo=tz).isoformat(), "title": posted}
     now = datetime(2026, 12, 13, 7, 43, tzinfo=tz)
     assert state.recent_title_like(nbc, now, hours=18, match=lambda x, y: same_fatal_incident(x, lead, y)) == posted
+
+
+def test_render_851_a_bar_owner_giving_away_presents_to_families_is_community():
+    # Dec 14, render 851: WFAA's "Fort Worth bar owner gives away hundreds of presents to families" tied "bar" with
+    # "families" and was filed as food & drink: presents handed out to families are the community's, whoever hands them out
+    desc = "Fort Worth bar owner gives away hundreds of presents to families who have fallen on hard times this season."
+    assert infer_category(_story("Fort Worth bar owner gives away hundreds of presents to families", desc)) == "community"
+    assert infer_category(_story("Arlington restaurant owner hands out 500 coats to kids in need")) == "community"
+    assert infer_category(_story("Taco shop gave away free turkeys to families before Thanksgiving")) == "community"
+    assert infer_category(_story("Fort Worth brewery hosts bike giveaway for kids")) == "community"
+    # a bar's or a restaurant's own news stays food, and a team that gives away a lead stays sports
+    assert infer_category(_story("New barbecue restaurant opens on Magnolia")) == "food"
+    assert infer_category(_story("Fort Worth bar owner opens second location on Magnolia")) == "food"
+    assert infer_category(_story("Cowboys give away late lead, fall to Eagles 24-21")) == "sports"
