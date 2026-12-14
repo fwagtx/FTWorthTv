@@ -4783,6 +4783,21 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
     return score
 
 
+# Dec 14, render 867: Deadline's "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster
+# Producing" reached the session as local sports news: the "cowboys" that scored it local was the book's title in quotes, so
+# the national gate never saw a Hulu development deal. A national outlet's headline is local for what it says, not for the
+# names of the books, shows and songs it quotes (the Texas tier already reads it that way). A station's or a city's headline
+# keeps its quotes: there they are mostly people's words ("Win or lose, we’re Cowboys") and its own city's things.
+def local_relevance(story: Story, keywords: list[str]) -> int:
+    """The local keyword score, with a national outlet's headline read without the titles it quotes."""
+    if story.extra.get("national"):
+        title = unquote_titles(story.title)
+        if title != story.title:
+            import dataclasses as _dc
+            return relevance_score(_dc.replace(story, title=title), keywords)
+    return relevance_score(story, keywords)
+
+
 # Dec 7, render 632: NBC 5's "Dallas County reports second pediatric flu death of 2026-2027 season" was dropped as an obituary:
 # any two years with a dash anywhere between them read as life dates, and so did a season ("shrink playoff field in 2027-2028
 # season"), a show's run ("P!nk Live at Sphere 2027-2028") and a hyphenated word between two years ("2028 NBA All-Star Weekend,
@@ -5806,7 +5821,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and other_metro_forecast(story.source, story.title, story.url):
             dropped.append((story, "another metro's forecast"))
             continue
-        story.relevance = relevance_score(story, keywords)
+        story.relevance = local_relevance(story, keywords)
         story.extra.setdefault("scope", "local")
         if not story.always_relevant and story.relevance < min_rel:
             preview = previewed_local_game(state, story, now)

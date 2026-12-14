@@ -555,3 +555,42 @@ def test_render_863_a_reaction_is_press_tour_chatter_not_the_moment(settings, no
     assert why["n1"] == "a reaction about avengers (press-tour chatter), not the moment itself", why
     assert why["n2"] == "a reaction about avengers (press-tour chatter), not the moment itself", why
     assert {"n3", "n4"} <= {s.id for s in kept}, (kept, dropped)
+
+
+_KISSING_COWBOYS = "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster Producing"
+_KISSING_COWBOYS_SUMMARY = ("Erin and Sara Foster have acquired the book 'Kissing Cowboys,' by The Princess Diaries author Meg Cabot, "
+                            "for TV series development at Hulu. EXCLUSIVE : Nobody Wants This creator/executive producer Erin Foster "
+                            "and executive producer Sara Foster are expanding their romantic comedy brand into the YA arena with "
+                            "Kissing Cowboys . The duo have acquired the book by The Princess Diaries author Meg Cabot for a TV series "
+                            "adaptation, which has been set up for development at Hulu .")
+
+
+def test_render_867_a_quoted_title_does_not_make_a_national_story_local(settings, now):
+    """Dec 14, render 867: Deadline's Hulu development deal for Meg Cabot's book "Kissing Cowboys" reached the session as local
+    sports news, because the "cowboys" that scored it local was the book's title in quotes, and the national gate never saw it.
+    The session skipped it. A national outlet's headline is local for what it says, not for the names of the works it quotes;
+    a station's headline keeps its quotes, which there are mostly people's words."""
+    from ftworthtv.filters import local_relevance, relevance_score
+    keywords = settings.sources["relevance"]["keywords"]
+
+    def mk(i, source, title, summary="", national=True):
+        return Story(id=f"q{i}", source=source, source_kind="rss", title=title, summary=summary,
+                     url=f"https://example.com/q{i}", published=now - timedelta(minutes=12), extra={"national": national})
+
+    deadline = mk(1, "Deadline", _KISSING_COWBOYS, _KISSING_COWBOYS_SUMMARY)
+    assert relevance_score(deadline, keywords) == 2                  # "cowboys" in the headline: the bar of 2, met
+    assert local_relevance(deadline, keywords) == 1                  # the summary's "Kissing Cowboys" alone: below it
+    # a national outlet's own words about the team still count, quoted words around them or not
+    for title in ("Cowboys clinch NFC East with win over Eagles",
+                  "Jerry Jones Says Cowboys Will Be ‘Just Fine’ After Loss to Eagles",
+                  "‘America’s Team’ no more? Cowboys miss the playoffs again"):
+        assert local_relevance(mk(2, "CBS Sports", title), keywords) >= 2, title
+    # a station keeps the quotes in its headline: there they are a fan's words, and the fan is at AT&T Stadium
+    fans = mk(3, "CBS News Texas", "Fans keep Thanksgiving tradition alive: “Win or lose, we’re Cowboys”", national=False)
+    assert local_relevance(fans, keywords) == relevance_score(fans, keywords) == 2
+    # and the national gate now sees the Hulu deal for what it is
+    kept, dropped = filter_stories([deadline, mk(4, "CBS Sports", "Cowboys clinch NFC East with win over Eagles")],
+                                   settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("q1") == "national outlet, no watchlist or shared big-moment term", (kept, dropped)
+    assert [s.extra.get("scope") for s in kept if s.id == "q4"] == ["local"], (kept, dropped)
