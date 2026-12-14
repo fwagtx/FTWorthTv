@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 3
+    "2026-12-14": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,6 +277,7 @@
       "weather": 3
     },
     "2026-12-14": {
+      "crime": 1,
       "sports": 1,
       "traffic": 1,
       "weather": 1
@@ -415,7 +416,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 2,
+      "rss": 3,
       "video": 1
     }
   },
@@ -550,7 +551,7 @@
       "texas": 2
     },
     "2026-12-14": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 1
     }
   },
@@ -682,7 +683,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T07:20:00-06:00",
+  "last_post_at": "2026-12-14T08:10:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2966,6 +2967,19 @@
       "source": "CBS News Texas",
       "title": "Recount begins in Collin County race separated by just 7 votes",
       "url": "https://www.cbsnews.com/texas/news/colling-county-texas-house-race-recount-12-1-2026/"
+    },
+    "73717666a3f23276": {
+      "at": "2026-12-14T08:10:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467626252",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4256837525352956504",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Search for suspect underway after Dallas shooting injures 1",
+      "url": "https://www.nbcdfw.com/news/local/search-for-suspect-underway-after-dallas-shooting-injures-1/4118099/"
     },
     "73d15fcbb18c90ad": {
       "at": "2026-12-07T07:42:00-06:00",
@@ -7746,6 +7760,11 @@
       "reason": "a living tracker page ('This page will be updated throughout the offseason', newest entry Sept. 27), not a story; caption was the page's ent",
       "title": "Latest Rangers injuries & transactions"
     },
+    "98774f969e1521e2": {
+      "at": "2026-12-14T12:45:50.372790+00:00",
+      "reason": "not clearly Fort Worth news: WFAA's YouTube video 'Loved ones gather to honor North Texas golfer who died unexpectedly' names no golfer and ",
+      "title": "Loved ones gather to honor North Texas golfer who died unexpectedly"
+    },
     "98a170db0b288a49": {
       "at": "2026-11-22T14:23:34.180849+00:00",
       "reason": "an ethicist's commentary on a Dallas hospital lawsuit, not news; the photo was Baylor's McLane Stadium in Waco (rule added)"
@@ -8624,7 +8643,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 450,
+  "total_posts": 451,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8641,20 +8660,15 @@
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth among top 5 most overworked major metros in U.S., survey shows"
     },
-    "43e39d7d336e2bdb": {
-      "at": "2026-12-13T12:35:05.059221+00:00",
+    "4c2fef2bb38c0c43": {
+      "at": "2026-12-14T12:45:50.375005+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Texas Republicans choose their speaker candidate for upcoming legislative session"
+      "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
     "51548cf1d4f2c5fd": {
       "at": "2026-12-13T12:45:54.344012+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Karmelo Anthony case: Petition asking Texas Gov.-elect Hinojosa for pardon nears 10,000 signatures"
-    },
-    "52f1e225c7d93025": {
-      "at": "2026-12-13T12:35:05.059228+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "State of Texas: State faces uncertainty over $7.5 billion in federal border reimbursements"
     },
     "6e5476aeb3f730b7": {
       "at": "2026-12-14T04:14:00.522270+00:00",
@@ -8700,6 +8714,11 @@
       "at": "2026-12-14T00:25:13.281906+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
+    },
+    "fffff7cb96945bea": {
+      "at": "2026-12-14T12:45:50.375026+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "ARIAT ARENA CONTINUES STRONG SHOWING IN BILLBOARD AND POLLSTAR MAGAZINE’S 2026 YEAR-END RANKINGS"
     },
     "forecast-2026-12-13": {
       "at": "2026-12-13T13:18:47.329520+00:00",
