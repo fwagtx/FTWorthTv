@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-181247/01-9-acre-far-north-fort-worth-site-to-be-developed/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-181247/01-9-acre-far-north-fort-worth-site-to-be-developed/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "9-acre far north Fort Worth site to be developed into multifamily housing",
+    "caption": "A 302-unit apartment complex near Bonds Ranch Road is expected to be complete by the end of 2028. A new 9-acre multifamily housing complex is coming to a booming part of far north Fort Worth.\n\nAlexan Copper Ranch, an Alliance-area luxury apartment property, will be developed by Waterton, a national real estate investor and operator, and Trammell Crow Residential, a Dallas-based Crow Holdings company. The 302-unit complex will be part of Cooper Ranch, a $250 million, 40-acre mixed-use project developed by Direct Retail Partners.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/13/9-acre-far-north-fort-worth-site-to-be-developed-into-multifamily-housing/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "410e74175018dcc6",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "9-acre far north Fort Worth site to be developed into multifamily housing",
+    "summary": "A 302-unit apartment complex near Bonds Ranch Road is expected to be complete by the end of 2028. A new 9-acre multifamily housing complex is coming to a booming part of far north Fort Worth. Alexan Copper Ranch, an Alliance-area luxury apartment property, will be developed by Waterton, a national real estate investor and operator, and Trammell Crow Residential, a Dallas-based Crow Holdings company. The 302-unit complex will be part of Cooper Ranch, a $250 million, 40-acre mixed-use project developed by Direct Retail Partners. Construction on the complex is scheduled to begin immediately, the companies announced Dec. 10. That project will be located on Hillshire Drive near the northeast corner of Bonds Ranch Road and U.S. Highway 281, according to a preliminary construction filing with the Texas Department of Licensing and Regulation. The apartment complex is expected to be completed…",
+    "url": "https://fortworthreport.org/2026/12/13/9-acre-far-north-fort-worth-site-to-be-developed-into-multifamily-housing/",
+    "published": "2026-12-14T00:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Alexan-Copper-Ranch-300x157.jpeg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Fort Worth",
+        "Growth",
+        "multifamily housing"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Alexan Cooper Ranch, to be built in the Alliance area of far north Fort Worth, will offer 302 apartments near major retail centers off Bonds Ranch Road. (Courtesy | Waterton)",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 3,
+    "score": 1.1591
+  }
+}
