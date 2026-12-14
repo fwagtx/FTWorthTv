@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-191427/01-campbell-notches-100th-career-tcu-head-coaching/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261213-191427/01-campbell-notches-100th-career-tcu-head-coaching/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Campbell Notches 100th Career TCU Head Coaching Win",
+    "caption": "Mark Campbell earned his 100th career victory as head coach of TCU women's basketball and the 12th-ranked Horned Frogs coasted to a 66-43 victory over Penn State on Sunday at Schollmaier Arena.",
+    "first_comment": "Source: TCU Athletics (women's basketball) https://gofrogs.com/news/2026/12/13/womens-basketball-campbell-notches-100th-career-tcu-head-coaching-win\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a1102defbf33383d",
+    "source": "TCU Athletics (women's basketball)",
+    "source_kind": "rss",
+    "title": "Campbell Notches 100th Career TCU Head Coaching Win",
+    "summary": "FORT WORTH – Mark Campbell earned his 100th career victory as head coach of TCU women's basketball and the 12th-ranked Horned Frogs coasted to a 66-43 victory over Penn State on Sunday at Schollmaier Arena.",
+    "url": "https://gofrogs.com/news/2026/12/13/womens-basketball-campbell-notches-100th-career-tcu-head-coaching-win",
+    "published": "2026-12-14T01:00:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/13/Campbell.png",
+    "image_credit": "Photo: TCU Athletics (women's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Women's Basketball"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.8808
+  }
+}
