@@ -541,20 +541,10 @@
     }
   },
   "deferred": {
-    "19b98eb2fd2c30d6": {
-      "at": "2026-12-12T03:46:56.234940+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas SWAT standoff suspect fired 40 shots at officers before arrest"
-    },
     "202821ee8e3da3f5": {
       "at": "2026-12-13T04:13:07.341061+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
-    },
-    "334d63584cef95db": {
-      "at": "2026-12-12T03:46:56.234928+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "'Come forward': Family seeks answers after Dallas event hall shooting leaves 18-year-old dead"
     },
     "6f8b1851071ac3b0": {
       "at": "2026-12-12T22:44:57.054059+00:00",
@@ -7248,6 +7238,11 @@
       "reason": "a national ranking listicle (a column, not news), drafted with a 2007 downtown Fort Worth skyline that the photo search fell back to when no",
       "title": "NFL on Thanksgiving halftime shows: Ranking the 10 most memorable performances"
     },
+    "66df001a146a1edc": {
+      "at": "2026-12-14T03:52:58.426815+00:00",
+      "reason": "photo does not fit: the library's barbecue plate stood in for a Dallas bar's break-in (a break-in is a crime and a happening: its own pictur",
+      "title": "Dallas bar owner speaks out after break-in, says other businesses were targeted"
+    },
     "6746cd7ea579feb4": {
       "at": "2026-11-30T19:15:23.852900+00:00",
       "reason": "CBS Sports' TCU coaching 'hot board' (a list of possible hires), a third coaching-search story after the 9:40 and 12:50 posts, its caption r",
@@ -8554,7 +8549,7 @@
       "title": "North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI investigation"
     },
     "134baac012415441": {
-      "at": "2026-12-14T01:16:04.984337+00:00",
+      "at": "2026-12-14T03:52:58.428516+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
     },
