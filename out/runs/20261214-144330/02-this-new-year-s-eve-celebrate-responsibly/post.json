@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T21:08:30.734544+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-144330/02-this-new-year-s-eve-celebrate-responsibly/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-144330/02-this-new-year-s-eve-celebrate-responsibly/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "This New Year’s Eve, celebrate responsibly",
+    "caption": "As we head into 2027, help the Fort Worth Police Department stop illegal gunfire and illegal fireworks activity that is often seen in Fort Worth neighborhoods around New Year’s Eve. FWPD is taking action to put a stop to stray bullet incidents and will not tolerate illegal gun violence during the New Year's holiday.\n\nTo report illegal gunfire, find a safe spot and call 911. And remember: Fireworks are illegal in Fort Worth and can result in a fine up to $2,000.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/This-New-Years-Eve-celebrate-responsibly\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8cbc0e5d93b42c22",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "This New Year’s Eve, celebrate responsibly",
+    "summary": "As we head into 2027, help the Fort Worth Police Department stop illegal gunfire and illegal fireworks activity that is often seen in Fort Worth neighborhoods around New Year’s Eve. FWPD is taking action to put a stop to stray bullet incidents and will not tolerate illegal gun violence during the New Year's holiday. To report illegal gunfire , find a safe spot and call 911. And remember: Fireworks are illegal in Fort Worth and can result in a fine up to $2,000. Around the New Year's holiday, FWPD will have resources prioritizing calls for response. To report fireworks , do not call 911. You can:",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/This-New-Years-Eve-celebrate-responsibly",
+    "published": "2026-12-14T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/city-news-new-years-eve-gunfire-social-graphics_one-shot-2.jpg",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8394
+  }
+}
