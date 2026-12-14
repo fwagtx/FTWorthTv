@@ -559,6 +559,11 @@
     }
   },
   "deferred": {
+    "135d11b643cb4f09": {
+      "at": "2026-12-14T19:17:43.617448+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
+    },
     "202821ee8e3da3f5": {
       "at": "2026-12-13T04:13:07.341061+00:00",
       "reason": "daily cap for crime reached",
@@ -573,6 +578,11 @@
       "at": "2026-12-14T04:49:50.520999+00:00",
       "reason": "daily cap for weather reached",
       "title": "Blast of cold air moves into North Texas overnight"
+    },
+    "4c2fef2bb38c0c43": {
+      "at": "2026-12-14T19:17:43.617471+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
     "6e5476aeb3f730b7": {
       "at": "2026-12-14T04:49:50.521012+00:00",
@@ -599,6 +609,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man arrested for assault in connection to White Settlement double shooting"
     },
+    "a93594770e8afb72": {
+      "at": "2026-12-14T19:17:43.617468+00:00",
+      "reason": "daily cap for community reached",
+      "title": "'Anything could have happened': UT students raise campus homelessness concerns"
+    },
     "b329b4bdd4bf844e": {
       "at": "2026-12-14T02:15:06.240174+00:00",
       "reason": "daily cap for weather reached",
@@ -608,6 +623,11 @@
       "at": "2026-12-13T23:23:41.704299+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas police investigating fatal accident in Ellis County, authorities say"
+    },
+    "c39195d51418c311": {
+      "at": "2026-12-14T19:17:43.617460+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Kirk Franklin joins choir to celebrate Arlington's 150th anniversary"
     },
     "c62fa054902415d9": {
       "at": "2026-12-14T02:15:06.240170+00:00",
@@ -8039,6 +8059,11 @@
       "reason": "a studio segment ahead of a holiday show (dancers performing in FOX 4's studio before Saturday's Celtic Christmas): the show's promotion, no",
       "title": "'Celtic Christmas' brings holiday spirit to North Texas"
     },
+    "a64924de314c3378": {
+      "at": "2026-12-14T19:17:43.616689+00:00",
+      "reason": "Variety's 'Avengers: Doomsday Cast React to Kai Cenat’s Livestream': press-tour chatter (the cast's comments to Pop Base about a promotional",
+      "title": "‘Avengers: Doomsday’ Cast React to Kai Cenat’s Livestream: Sebastian Stan Says It Felt Like a ‘Party or a Funeral’ as Anthony Mackie Admits He ‘Didn’t Know What the Hell Was Going On’"
+    },
     "a6adeefe796bc032": {
       "at": "2026-11-22T15:20:35.831784+00:00",
       "reason": "a national grades column, not news; the photo was AT&T Stadium for a Longhorns win in Austin (rule added)"
@@ -8826,7 +8851,7 @@
       "title": "‘Avengers: Doomsday’ Criticisms Won’t Change ‘Secret Wars’ Story, Say Directors: ‘We Know Where the Controversy Will Lie. Those Are Premedit"
     },
     "26b59e4b67d334fe": {
-      "at": "2026-12-14T16:43:58.084321+00:00",
+      "at": "2026-12-14T19:17:43.618214+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "UIL State Championships: North Texas teams playing in every title game except 1"
     },
@@ -8876,17 +8901,17 @@
       "title": "'Anything could have happened': UT students raise campus homelessness concerns"
     },
     "b39d6feae1c82919": {
-      "at": "2026-12-14T16:43:58.084348+00:00",
+      "at": "2026-12-14T19:17:43.618228+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "With more power next year, Texas Democrats eye intercity rail, public transit"
     },
     "bad6493a7b02ab6e": {
-      "at": "2026-12-14T16:43:58.084351+00:00",
+      "at": "2026-12-14T19:17:43.618230+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas hemp and THC advocates lose hope of easing restrictions on industry with federal ban"
     },
     "bde7f7046fba97ef": {
-      "at": "2026-12-14T16:43:58.084344+00:00",
+      "at": "2026-12-14T19:17:43.618225+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa announces plans for ‘The Inauguration As Big As Texas'"
     },
