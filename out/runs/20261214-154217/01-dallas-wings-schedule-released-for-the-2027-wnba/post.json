@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-154217/01-dallas-wings-schedule-released-for-the-2027-wnba/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-154217/01-dallas-wings-schedule-released-for-the-2027-wnba/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Dallas Wings schedule released for the 2027 WNBA season",
+    "caption": "There will be 50 regular season games this season, with 25 set to be played at American Airlines Center.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/wnba/dallas-wings/dallas-wings-schedule-released-for-2027-wnba-season/287-949ac835-6c56-46ed-90a3-e0e6d6af1d05\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1328fa64ec8e875c",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Dallas Wings schedule released for the 2027 WNBA season",
+    "summary": "There will be 50 regular season games this season, with 25 set to be played at American Airlines Center.",
+    "url": "https://www.wfaa.com/article/sports/wnba/dallas-wings/dallas-wings-schedule-released-for-2027-wnba-season/287-949ac835-6c56-46ed-90a3-e0e6d6af1d05",
+    "published": "2026-12-14T21:36:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/2c0bfc31-2ce4-4617-8395-9306d7f23299/20260819T222719/2c0bfc31-2ce4-4617-8395-9306d7f23299_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "dallas-wings",
+        "news",
+        "local",
+        "sports",
+        "wnba",
+        "home"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0737
+  }
+}
