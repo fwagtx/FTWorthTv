@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 4
+    "2026-12-14": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,7 +277,9 @@
       "weather": 3
     },
     "2026-12-14": {
+      "community": 1,
       "crime": 1,
+      "other": 1,
       "sports": 1,
       "traffic": 1,
       "weather": 1
@@ -416,8 +418,8 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 3,
-      "video": 1
+      "rss": 4,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -552,7 +554,8 @@
     },
     "2026-12-14": {
       "dfw": 3,
-      "local": 1
+      "local": 2,
+      "texas": 1
     }
   },
   "deferred": {
@@ -683,7 +686,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T08:10:00-06:00",
+  "last_post_at": "2026-12-14T09:00:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -828,6 +831,19 @@
       "source": "NBC 5 DFW",
       "title": "Flagg has 24 points, 12 assists as Mavericks beat Nuggets in NBA Cup contest",
       "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-has-24-points-and-12-assists-as-mavericks-beat-nuggets-in-nba-cup-contest/4110620/"
+    },
+    "06806ce58453729e": {
+      "at": "2026-12-14T08:35:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "467675074",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4132299047768538999",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth bar owner gives away hundreds of presents to families",
+      "url": "https://www.youtube.com/watch?v=JX5ZD_o3MUY"
     },
     "072491db8a48d6bb": {
       "at": "2026-11-24T16:44:00-06:00",
@@ -1227,6 +1243,19 @@
       "source": "Fort Worth Report",
       "title": "Tarrant County College removes 4 courses from core offerings starting fall 2028",
       "url": "https://fortworthreport.org/2026/11/22/tarrant-county-college-removes-4-courses-from-core-offerings-starting-fall-2028/"
+    },
+    "1ef67f8ac8c557aa": {
+      "at": "2026-12-14T09:00:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467675881",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6805943621177656088",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Texas officials weigh shifting more power grid costs to data centers, large electrical users",
+      "url": "https://feeds.texastribune.org/link/16799/17569748/data-centers-transmission-fees-electricity-residential-bills"
     },
     "1f26b6a72f5b3f47": {
       "at": "2026-11-27T07:12:00-06:00",
@@ -8643,7 +8672,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 451,
+  "total_posts": 453,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8665,13 +8694,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
-    "51548cf1d4f2c5fd": {
-      "at": "2026-12-13T12:45:54.344012+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Karmelo Anthony case: Petition asking Texas Gov.-elect Hinojosa for pardon nears 10,000 signatures"
-    },
     "6e5476aeb3f730b7": {
-      "at": "2026-12-14T04:14:00.522270+00:00",
+      "at": "2026-12-14T13:16:24.097204+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
     },
@@ -8695,6 +8719,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Federal government to decertify nonprofit facilitating organ transplants in Fort Worth"
     },
+    "a8c75710d163e213": {
+      "at": "2026-12-14T13:16:24.097200+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘DunesDay’ Box Office: ‘Avengers: Doomsday’ and ‘Dune 3’ Surpass $100 Million in Advance Ticket Sales at AMC Theatres"
+    },
     "b4417af21da99580": {
       "at": "2026-12-13T17:43:07.191919+00:00",
       "reason": "no picture of the subject that we may use",
@@ -8705,10 +8734,20 @@
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
+    "d90739c122d7eb78": {
+      "at": "2026-12-14T13:16:24.097173+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
+    },
     "da40190632802df7": {
       "at": "2026-12-13T23:52:08.573582+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
+    },
+    "de5e398579f7f84e": {
+      "at": "2026-12-14T13:16:24.097208+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "With more power next year, Texas Democrats eye intercity rail, public transit"
     },
     "fdce7319e23b1d22": {
       "at": "2026-12-14T00:25:13.281906+00:00",
@@ -8727,7 +8766,6 @@
     }
   },
   "used_photos": [
-    "lib-texrail-dfw-airport-terminal-b-nov-2019-4-jpg",
     "lib-nrg-stadium-houston-texas-united-states-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-downtown-fort-worth-jpg",
@@ -8806,7 +8844,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "commons-192324066",
     "lib-rain-on-a-blue-umbrella-jpg",
-    "lib-clear-umbrella-rain-liverpool-unsplash-jpg"
+    "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
+    "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg"
   ],
   "version": 1
 }
