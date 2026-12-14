@@ -25,7 +25,7 @@
     "2026-12-10": 20,
     "2026-12-11": 20,
     "2026-12-12": 16,
-    "2026-12-13": 16
+    "2026-12-13": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -272,7 +272,7 @@
       "culture": 2,
       "food": 1,
       "politics": 2,
-      "sports": 5,
+      "sports": 6,
       "weather": 3
     }
   },
@@ -405,7 +405,7 @@
     },
     "2026-12-13": {
       "nws_forecast": 1,
-      "rss": 14,
+      "rss": 15,
       "video": 1
     }
   },
@@ -535,7 +535,7 @@
       "texas": 4
     },
     "2026-12-13": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 11,
       "texas": 2
     }
@@ -653,7 +653,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-13T20:25:00-06:00",
+  "last_post_at": "2026-12-13T21:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2038,6 +2038,19 @@
       "source": "The Texas Tribune",
       "title": "Railroad Commission investigating Dallas gas utility over alleged safety violations",
       "url": "https://feeds.texastribune.org/link/16799/17540997/texas-railroad-commission-investigates-atmos-energy"
+    },
+    "4cc75a74e65545c1": {
+      "at": "2026-12-13T21:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "467027334",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2588747462920223330",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "KENS 5 San Antonio",
+      "title": "Joe Klanderman expected to leave Baylor for SMU",
+      "url": "https://www.kens5.com/article/sports/joe-klanderman-expected-join-smu-defensive-coordinator/500-e73c0bcd-5253-42ec-bc1c-4d023ff6c068"
     },
     "4ce395fbd7e97561": {
       "at": "2026-12-05T09:46:00-06:00",
@@ -8533,7 +8546,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 446,
+  "total_posts": 447,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T01:49:44.696954+00:00",
@@ -8546,7 +8559,7 @@
       "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
     },
     "1775de9dc0a714fa": {
-      "at": "2026-12-14T00:44:13.797098+00:00",
+      "at": "2026-12-14T03:14:14.782469+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas-Fort Worth among top 5 most overworked major metros in U.S., survey shows"
     },
@@ -8581,7 +8594,7 @@
       "title": "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach Milestone in 2026"
     },
     "9482af26f6d6b3c9": {
-      "at": "2026-12-14T00:44:13.797102+00:00",
+      "at": "2026-12-14T03:14:14.782473+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas could allow millions of gallons of treated oilfield wastewater into Pecos River watershed"
     },
@@ -8601,7 +8614,7 @@
       "title": "Jesse Eisenberg’s ‘The Debut’ Bows To Best Limited Opening Of 2026 — Specialty Box Office"
     },
     "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-14T00:44:13.797083+00:00",
+      "at": "2026-12-14T03:14:14.782459+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
