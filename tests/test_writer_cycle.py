@@ -9853,3 +9853,57 @@ def test_render_842_a_forecast_that_now_names_snow_is_the_next_forecast(settings
     assert hazard_kinds("Record highs possible before a cold front") == {"record"}
     assert not hazard_kinds("DFW Weather: Sunny and warmer to start the weekend, but a cold front brings cooler, windy Sunday")
     assert not hazard_kinds("Forecast video shows warmer temps and strong winds in North Texas")
+
+
+def test_render_844_a_rail_plan_filed_under_transportation_is_not_sports(settings):
+    """Dec 13, render 844: WFAA's "DART underground rail gains fresh traction because of downtown Mavericks arena plan" (a
+    proposed subway through Dallas's urban core) was filed as sports for "Mavericks" alone: a sports story may take a team's
+    picture or a sports text card. The outlet filed it under transportation (its link's /news/community/transportation/, its
+    feed's tags) and never under sports: a team named only as the reason for a rail plan makes it transportation news, which
+    takes its next desk ("other" here) and a picture of the trains or no post. The old sports-section test, "sport" anywhere
+    in a section, read "transportation" itself as sports."""
+    from ftworthtv.filters import infer_category, outlet_sections, team_named_in_business, team_named_in_transit
+    now = datetime(2026, 12, 14, 2, 42, tzinfo=timezone.utc)
+    tags = ["transportation", "news", "community", "local"]
+    story = Story(id="134baac012415441", source="WFAA", source_kind="rss",
+                  title="DART underground rail gains fresh traction because of downtown Mavericks arena plan",
+                  summary="Proposed subway linking key parts of urban core has been discussed for decades.",
+                  url="https://www.wfaa.com/article/news/community/transportation/dart-underground-rail-gains-fresh-traction-"
+                      "because-of-downtown-mavericks-arena-plan/287-8ae984f5-ae0a-4e27-8dd1-041d71273686",
+                  published=datetime(2026, 12, 13, 17, 19, 44, tzinfo=timezone.utc),
+                  extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": tags})
+    assert "transportation" in outlet_sections(story)
+    assert team_named_in_transit(story, story.text())
+    assert infer_category(story) == "other"
+    # the same plan without the team's name was "other" already: the name alone made it sports
+    plain = Story(id="p844", source="WFAA", source_kind="rss", title=story.title.replace("Mavericks ", ""),
+                  summary=story.summary, url=story.url, published=now, extra={"feed_tags": tags})
+    assert infer_category(plain) == "other"
+    # a transit story with a word of another desk takes that desk: "investment" tied "Mavericks", and sports came first
+    money = Story(id="m844", source="WFAA", source_kind="rss",
+                  title="DART weighs $1 billion investment in subway for Mavericks arena", summary="",
+                  url="https://www.wfaa.com/article/news/community/transportation/dart-subway-investment/287-1", published=now,
+                  extra={"feed_tags": tags})
+    assert infer_category(money) == "business"
+    # a sports word is a sports story, whatever the section, and so is one the outlet also filed under sports
+    game = Story(id="g844", source="WFAA", source_kind="rss", title="DART adds trains for Mavericks playoff game", summary="",
+                 url="https://www.wfaa.com/article/news/community/transportation/dart-trains/287-2", published=now,
+                 extra={"feed_tags": tags})
+    assert infer_category(game) == "sports"
+    filed = Story(id="f844", source="WFAA Sports", source_kind="rss", title=story.title, summary=story.summary, url=story.url,
+                  published=now, extra={"feed_title": "WFAA RSS Feed: sports", "feed_tags": tags + ["sports", "nba"]})
+    assert infer_category(filed) == "sports"
+    # without the outlet's transportation section, the team's name still reads as sports
+    bare = Story(id="b844", source="WFAA", source_kind="rss", title=story.title, summary=story.summary,
+                 url="https://www.wfaa.com/article/news/local/dart-underground-rail/287-3", published=now, extra={})
+    assert infer_category(bare) == "sports"
+    # "transportation" (or a passport) is no sports section: a team's deal filed under business and transportation is business
+    deal = Story(id="d844", source="KENS 5 San Antonio", source_kind="rss",
+                 title="North Texas restaurant chain’s Texas Rangers deal tangled in court with owners of oil company under FBI "
+                       "investigation",
+                 summary="A lawsuit alleges that only $175,000 of the $540,000 promised was paid to fund a deal between the Texas "
+                         "Rangers and Blue Mint Thai.",
+                 url="https://www.kens5.com/article/money/business/transportation/blue-mint-thai/287-4", published=now,
+                 extra={"feed_tags": ["business", "money", "transportation"]})
+    assert team_named_in_business(deal, deal.text())
+    assert infer_category(deal) == "business"

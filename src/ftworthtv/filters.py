@@ -5105,6 +5105,14 @@ _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|an
 # so does one the outlet also filed under sports (WFAA's "Dallas launches executive team to spearhead downtown sports district
 # with Mavericks", from its sports feed)
 _BUSINESS_SECTIONS = {"business", "money", "economy"}
+# Dec 13, render 844: WFAA's "DART underground rail gains fresh traction because of downtown Mavericks arena plan" (its link's
+# /article/news/community/transportation/, its feed's tags: transportation, news, community, local) was filed as sports for
+# "Mavericks" alone, and a sports story may take a team's picture or a sports text card. A subway plan is the region's
+# transportation news, whatever arena it would serve: the outlet filed it under transportation and never under sports. The
+# test for a sports section was "sport" anywhere in it, which read "transportation" (and "passport") as sports: a section is
+# sports when a word in it starts with "sport" ("sports", "high-school-sports", "sportsday")
+_TRANSIT_SECTIONS = {"transportation", "transit"}
+_SPORTS_SECTION_RE = re.compile(r"(?<![a-z])sport")
 _SPORTS_NAMES = {"tcu", "horned frogs", "frogs", "cowboys", "rangers", "mavericks", "stars", "fc dallas", "texas motor speedway",
                  "longhorns", "aggies", "razorbacks", "sooners", "panther city", "astros", "mlb", "nfl", "nba", "nhl", "mls",
                  "nwsl", "fifa", "concacaf", "lakers", "spurs", "celtics", "knicks", "clippers", "nuggets", "grizzlies",
@@ -5125,13 +5133,23 @@ def outlet_sections(story: Story) -> set[str]:
     return found
 
 
-def team_named_in_business(story: Story, text: str) -> bool:
-    """A story the outlet filed under business, never sports, whose only sports words are names (render 837)."""
+def _team_named_on_desk(story: Story, text: str, desks: set[str]) -> bool:
+    """A story the outlet filed under one of these desks and never under sports, whose only sports words are names."""
     sections = outlet_sections(story)
-    if not sections & _BUSINESS_SECTIONS or any("sport" in s for s in sections):
+    if not sections & desks or any(_SPORTS_SECTION_RE.search(s) for s in sections):
         return False
     hits = [w for w in CATEGORY_KEYWORDS["sports"] if _has_word(w, text)]
     return bool(hits) and all(w in _SPORTS_NAMES for w in hits)
+
+
+def team_named_in_business(story: Story, text: str) -> bool:
+    """A story the outlet filed under business, never sports, whose only sports words are names (render 837)."""
+    return _team_named_on_desk(story, text, _BUSINESS_SECTIONS)
+
+
+def team_named_in_transit(story: Story, text: str) -> bool:
+    """A story the outlet filed under transportation, never sports, whose only sports words are names (render 844)."""
+    return _team_named_on_desk(story, text, _TRANSIT_SECTIONS)
 
 
 def infer_category(story: Story) -> str:
@@ -5188,12 +5206,14 @@ def infer_category(story: Story) -> str:
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))
     best, best_hits = None, 0
+    scores: dict[str, int] = {}
     for cat, words in CATEGORY_KEYWORDS.items():
         if cat == "breaking" and (aftermath or (title_only_breaking and not any(_has_word(w, title) for w in words))):
             continue
         hits = sum(1 for w in words if _has_word(w, text))
         # title hits count double
         hits += sum(1 for w in words if _has_word(w, title))
+        scores[cat] = hits
         if hits > best_hits:
             best, best_hits = cat, hits
     if best == "weather" and _ANIMAL_TITLE_RE.search(story.title or "") and \
@@ -5204,6 +5224,11 @@ def infer_category(story: Story) -> str:
         best = "community"
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
+    elif best == "sports" and team_named_in_transit(story, text):
+        # a rail plan that names the arena it would serve is transportation news (render 844): the next desk its words
+        # name, or "other"
+        rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
