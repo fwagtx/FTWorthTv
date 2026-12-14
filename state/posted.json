@@ -26,7 +26,7 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 16
+    "2026-12-14": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -277,8 +277,10 @@
       "weather": 3
     },
     "2026-12-14": {
+      "business": 1,
       "community": 3,
       "crime": 3,
+      "events": 1,
       "other": 2,
       "sports": 5,
       "traffic": 2,
@@ -418,7 +420,7 @@
       "video": 1
     },
     "2026-12-14": {
-      "rss": 14,
+      "rss": 16,
       "video": 2
     }
   },
@@ -554,7 +556,7 @@
     },
     "2026-12-14": {
       "dfw": 5,
-      "local": 8,
+      "local": 10,
       "texas": 3
     }
   },
@@ -598,11 +600,6 @@
       "at": "2026-12-14T04:49:50.521012+00:00",
       "reason": "daily cap for sports reached",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
-    },
-    "6f8b1851071ac3b0": {
-      "at": "2026-12-12T22:44:57.054059+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "17-year-old girl killed, boy injured in overnight Fort Worth shooting"
     },
     "73717666a3f23276": {
       "at": "2026-12-14T04:49:50.520990+00:00",
@@ -721,7 +718,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T15:56:00-06:00",
+  "last_post_at": "2026-12-14T17:47:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4643,6 +4640,19 @@
       "title": "‘It just thrills my heart’: Fort Worth volunteers pack winter break meals for 600 kids",
       "url": "https://fortworthreport.org/2026/12/10/it-just-thrills-my-heart-fort-worth-volunteers-pack-winter-break-meals-for-600-kids/"
     },
+    "b6ba629f237eee80": {
+      "at": "2026-12-14T17:22:00-06:00",
+      "category": "events",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468571552",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6617020226989504018",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Arlington hosts annual lights parade in downtown",
+      "url": "https://fortworthreport.org/2026/12/14/arlington-hosts-annual-lights-parade-in-downtown/"
+    },
     "b70251a31f42895e": {
       "at": "2026-11-26T08:48:00-06:00",
       "category": "crime",
@@ -6408,6 +6418,19 @@
       "source": "City of Fort Worth",
       "title": "‘Cease the Grease’ this holiday season",
       "url": "https://www.fortworthtexas.gov/news/2026/11/Cease-the-Grease-this-holiday-season"
+    },
+    "fe23a4a1703ae354": {
+      "at": "2026-12-14T17:47:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "468574618",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4759045244724361260",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Plans advance for large store on H-E-B-owned land in far north Fort Worth",
+      "url": "https://fortworthreport.org/2026/12/14/plans-advance-for-large-store-on-h-e-b-owned-land-in-far-north-fort-worth/"
     },
     "fe872d3eeacc1a6a": {
       "at": "2026-12-12T07:01:00-06:00",
@@ -8887,7 +8910,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 463,
+  "total_posts": 465,
   "tried": {
     "05d6f167ead8bbc3": {
       "at": "2026-12-14T04:14:00.522278+00:00",
@@ -8944,6 +8967,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
+    "6975797aa4a92cfe": {
+      "at": "2026-12-14T22:52:56.865814+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "New honorary naming protocols to be established after Arlington council meeting grows tense"
+    },
     "6e5476aeb3f730b7": {
       "at": "2026-12-14T21:16:04.909199+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -8958,6 +8986,11 @@
       "at": "2026-12-14T03:14:14.782473+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas could allow millions of gallons of treated oilfield wastewater into Pecos River watershed"
+    },
+    "99fb86aa5f89717c": {
+      "at": "2026-12-14T22:52:56.863098+00:00",
+      "reason": "retry: the downtown skyline (2015) stood in for an overflow shelter; a weather response takes a text card (rule fixed this cycle)",
+      "title": "City prepared to provide emergency overflow shelter in cold weather"
     },
     "a52368ac795d75ae": {
       "at": "2026-12-14T16:16:05.960294+00:00",
@@ -8998,6 +9031,11 @@
       "at": "2026-12-14T22:21:14.319134+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "d4cd48c066f357ce": {
+      "at": "2026-12-14T22:52:56.865826+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth chef brings new American bistro to Ridglea neighborhood"
     },
     "d90739c122d7eb78": {
       "at": "2026-12-14T16:16:05.960298+00:00",
