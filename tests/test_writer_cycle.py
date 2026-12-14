@@ -9983,3 +9983,26 @@ def test_render_847_police_investigating_a_crash_the_outlet_filed_under_traffic_
                                    ["local", "news"])) == "crime"
     assert infer_category(story_of(story.title, story.summary, "https://www.wfaa.com/article/news/crime/ellis-crash/287-2",
                                    ["crime", "traffic", "news"])) == "crime"
+
+
+def test_render_848_at_one_points_in_a_video_description_is_mended(settings):
+    """Dec 13, render 848: WFAA's YouTube video on two ground stops at DFW Airport came with the description "At one points,
+    arriving flights were delayed by up to 45 minutes.", and the caption was drafted with the slip word for word. "At one
+    point" is an idiom whose noun is never plural; "this one points to" (a pronoun and a verb) stays."""
+    from ftworthtv.writer import at_one_point, write_copy
+    now = datetime(2026, 12, 14, 4, 43, 38, tzinfo=timezone.utc)
+    st = Story(id="a4f5f4658c8b6764", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=kzOG6NZ4_dQ",
+               published=datetime(2026, 12, 14, 4, 13, 56, tzinfo=timezone.utc),
+               title="2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues",
+               summary="At one points, arriving flights were delayed by up to 45 minutes.")
+    st.category = "traffic"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == ("WATCH: 2 ground stops issued Sunday at DFW Airport due to air traffic control staffing issues\n\n"
+                            "At one point, arriving flights were delayed by up to 45 minutes.\n\nVideo: WFAA on YouTube"), copy.caption
+    assert at_one_point("Traffic backed up for miles, and at one points the highway was closed.") == \
+        "Traffic backed up for miles, and at one point the highway was closed."
+    for same in ("At one point, arriving flights were delayed.", "This one points to a bigger problem at the airport.",
+                 "The district moved to a points-based system; at one points-based school, grades rose.",
+                 "Each of them scored at least one point.", "Only one point separated them at one time.",
+                 "Fifty-one points. Six different players scored.", "The Frogs sat at fifty-one points all season."):
+        assert at_one_point(same) == same, same

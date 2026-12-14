@@ -3014,11 +3014,24 @@ def stray_quotes(text: str) -> str:
     return _STRAY_QUOTE_RE.sub(lambda m: f"{m.group(1)} " if _quote_open(text[:m.start()], m.group(1)) else " ", text)
 
 
+# Dec 13, render 848: WFAA's YouTube video "2 ground stops issued Sunday at DFW Airport due to air traffic control staffing
+# issues" came with the description "At one points, arriving flights were delayed by up to 45 minutes.", and the caption
+# carried the slip word for word. "At one point" is an idiom whose noun is never plural: the source's slip is mended. "This
+# one points to ..." (the pronoun and a verb) has no "at" before it and stays, and so does a "points-based" compound
+_AT_ONE_POINTS_RE = re.compile(r"\b([Aa]t) one points\b(?![-\w’'])")
+
+
+def at_one_point(text: str) -> str:
+    """'At one points, arriving flights were delayed' -> 'At one point, arriving flights were delayed' (render 848)."""
+    return _AT_ONE_POINTS_RE.sub(r"\1 one point", text or "")
+
+
 def write_copy(story: Story, settings: Settings, now: datetime, *, force_template: bool = False) -> tuple[PostCopy, str]:
     story.summary = strip_page_header(story.summary or "", story.title or "")
     story.summary = headline_spelling(story.summary or "", story.title or "")
     story.summary = feet_inches(story.summary or "")
     story.summary = stray_quotes(story.summary or "")
+    story.summary = at_one_point(story.summary or "")
     if (story.source_kind == "rss" and not story.official and (story.category or "") == "sports"
             and _sentences(story.summary or "") and cut_off(story.summary or "")):
         whole = collapse_ws(story.summary or "")
