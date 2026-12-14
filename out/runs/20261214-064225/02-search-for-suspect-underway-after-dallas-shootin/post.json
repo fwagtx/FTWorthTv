@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-14T13:07:25.290580+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-064225/02-search-for-suspect-underway-after-dallas-shootin/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-064225/02-search-for-suspect-underway-after-dallas-shootin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Search for suspect underway after Dallas shooting injures 1",
+    "caption": "Dallas police are searching for an outstanding suspect after a shooting injured a person early Sunday morning. Officers responded to a shooting call in the 500 block of Staretta Lane at approximately 10:10 a.m.\n\nA person was found to have been shot by an unknown suspect there. That person was taken to a local hospital in stable condition.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/search-for-suspect-underway-after-dallas-shooting-injures-1/4118099/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "73717666a3f23276",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Search for suspect underway after Dallas shooting injures 1",
+    "summary": "Dallas police are searching for an outstanding suspect after a shooting injured a person early Sunday morning. Officers responded to a shooting call in the 500 block of Staretta Lane at approximately 10:10 a.m. A person was found to have been shot by an unknown suspect there. That person was taken to a local hospital in stable condition. Police said the shooting suspect is outstanding and the investigation is ongoing.",
+    "url": "https://www.nbcdfw.com/news/local/search-for-suspect-underway-after-dallas-shooting-injures-1/4118099/",
+    "published": "2026-12-14T04:04:44+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2020/11/Dallas-Police.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.3608
+  }
+}
