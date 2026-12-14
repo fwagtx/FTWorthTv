@@ -1297,3 +1297,50 @@ def test_render_851_a_bar_owner_giving_away_presents_to_families_is_community():
     assert infer_category(_story("New barbecue restaurant opens on Magnolia")) == "food"
     assert infer_category(_story("Fort Worth bar owner opens second location on Magnolia")) == "food"
     assert infer_category(_story("Cowboys give away late lead, fall to Eagles 24-21")) == "sports"
+
+
+def test_render_856_another_citys_council_meeting_notice_that_names_no_business_is_dropped(tmp_path):
+    # Dec 14, render 856: the City of Arlington's "Arlington City Council Meets Tuesday, December 15, 2026" (the hours and the
+    # rooms, the city's "COUNCIL UPDATE" graphic) was drafted for 10:15: another city's council meeting, when and where only
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.config import Settings
+    from ftworthtv.filters import other_city_council_notice
+    from pathlib import Path
+    arl = ("Stay informed with this twice-weekly e-newsletter sent right to your inbox. The Arlington City Council will hold its "
+           "afternoon and evening meetings on Tuesday, December 15, 2026. The 3 p.m. afternoon work session will be held in the "
+           "City Council Briefing Room on the 3rd Floor of Arlington City Hall, 101 W. Abram St. The 6:30 p.m. evening meeting "
+           "will be held in the Council Chamber. Click here to view the Arlington City Council meeting schedules, agendas and…")
+    title = "Arlington City Council Meets Tuesday, December 15, 2026"
+    assert other_city_council_notice(title, arl, "City of Arlington")
+    assert other_city_council_notice("City Council Meets Tuesday, December 15, 2026", arl, "City of Arlington")   # the city's own feed
+    assert other_city_council_notice("Grapevine City Council to meet Tuesday", "The council meets at 6 p.m. at City Hall.", "")
+    # Fort Worth's own notices stay, as render 526's and render 252's went out
+    fw = "Fort Worth City Council will conduct a meeting at 6 p.m. Tuesday, Dec. 8, at City Hall, 100 Fort Worth Trail."
+    assert not other_city_council_notice("City Council sets final 2026 meeting for Tuesday", fw, "City of Fort Worth")
+    assert not other_city_council_notice("Fort Worth City Council meets Tuesday, Dec. 15", fw, "Fort Worth Report")
+    assert not other_city_council_notice("Work session, special called meeting scheduled Dec. 1", fw, "City of Fort Worth")
+    assert not other_city_council_notice("Tarrant County Commissioners Court meets Tuesday", "The court meets at 10 a.m.", "")   # ours
+    assert other_city_council_notice("Dallas County Commissioners Court meets Tuesday", "The court meets at 9 a.m.", "")
+    # a notice that names what the council will take up, and a headline that is the decision itself, are left to the review
+    assert not other_city_council_notice(title, arl + " The council will consider a $50 million contract for the entertainment "
+                                         "district.", "City of Arlington")
+    assert not other_city_council_notice("Arlington City Council approves entertainment district plan", arl, "City of Arlington")
+    assert not other_city_council_notice("City Council Meets Tuesday, December 15, 2026", arl, "NBC 5 Dallas-Fort Worth")   # whose?
+    # in a run, the City of Arlington's notice is dropped and its next news item is not
+    root = Path(__file__).resolve().parents[1]
+    settings = Settings.load(root=root, env={"FTWTV_PUBLISHER": "dryrun", "FTWTV_OUT_DIR": str(tmp_path / "out"),
+                                             "FTWTV_STATE_PATH": str(tmp_path / "state" / "posted.json")})
+    settings.offline = True
+    now = datetime(2026, 12, 14, 15, 45, tzinfo=timezone.utc)
+    stories = [Story(id="arl-council", source="City of Arlington", source_kind="rss", official=True, title=title, summary=arl,
+                     url="https://www.arlingtontx.gov/News-Articles/2026/December/Arlington-City-Council-Meets-Tuesday-December-15-2026",
+                     published=now - timedelta(hours=2), category_hint="community"),
+               Story(id="arl-leaves", source="City of Arlington", source_kind="rss", official=True,
+                     title="Curbside Collection of Bagged Leaves Begins in December",
+                     summary="Arlington residents can set out up to 10 bags of leaves on their regular collection day in December.",
+                     url="https://www.arlingtontx.gov/News-Articles/2026/December/leaves", published=now - timedelta(hours=2),
+                     category_hint="community")]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("arl-council") == "another city's council meeting notice: when and where, nothing it will take up", why
+    assert "arl-leaves" not in why or "council" not in why["arl-leaves"], why

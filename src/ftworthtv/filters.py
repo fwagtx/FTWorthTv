@@ -4920,6 +4920,38 @@ def meeting_notice(title: str | None) -> bool:
     return bool(_MEETING_TITLE_RE.search(title or ""))
 
 
+# Dec 14, render 856: the City of Arlington's "Arlington City Council Meets Tuesday, December 15, 2026" was drafted for 10:15
+# with the city's "COUNCIL UPDATE" title graphic and captioned with the hours and the rooms ("The 3 p.m. afternoon work session
+# will be held in the City Council Briefing Room ..."): another city's council meeting, when and where and nothing it will take
+# up, is that city's government and no news here. Fort Worth's own notices stay (render 526's "City Council sets final 2026
+# meeting for Tuesday" went out), and so does another city's notice that names what its council will decide.
+_COUNCIL_NOTICE_TITLE_RE = re.compile(
+    r"^(?:the\s+)?(?:(?P<city>[a-z][a-z .'’-]{1,40}?)\s+)?(?:city\s+council|council|commissioners(?:'|’)?\s+court)"
+    r"(?:\s+(?:work\s+session|meeting|meetings))?\s+"
+    r"(?:meets|meeting|meetings|to\s+meet|will\s+meet|set\s+to\s+meet|"
+    r"sets\s+(?:its\s+)?(?:next\s+|final\s+)?(?:\d{4}\s+)?meetings?|schedules?\s+(?:its\s+)?(?:next\s+)?meetings?)\b", re.I)
+_COUNCIL_BUSINESS_RE = re.compile(r"\b(?:consider(?:s|ing)?|vot(?:e|es|ing)|discuss(?:es|ing)?|approv(?:e|es|al)|public hearings?|"
+                                  r"hears?|presentations?|briefings?(?! room)|ordinances?|resolutions?|contracts?|budgets?|"
+                                  r"(?:re)?zoning|grants?|proposals?|appoint\w*|agenda (?:includes|items?)|items? (?:include|on the agenda))\b",
+                                  re.I)
+
+
+def other_city_council_notice(title: str, summary: str = "", source: str = "") -> bool:
+    """'Arlington City Council Meets Tuesday, December 15, 2026', captioned with the hours and the rooms: another city's
+    council meeting notice that names nothing the council will take up (render 856). The city is the headline's, or, when
+    the headline says only "City Council", the publishing city's ("City of Arlington")."""
+    m = _COUNCIL_NOTICE_TITLE_RE.search((title or "").strip())
+    if not m:
+        return False
+    city = (m.group("city") or "").strip().lower()
+    if city in ("", "city", "the city"):
+        src = re.match(r"\s*city of\s+(.+)", source or "", re.I)
+        city = src.group(1).strip().lower() if src else ""
+    if not city or "fort worth" in city or "tarrant" in city:   # our own city's notices, and our own county's court, stay
+        return False
+    return not _COUNCIL_BUSINESS_RE.search(summary or "")
+
+
 # Dec 7, render 625: WFAA's "City of Justin appoints veteran law enforcement leader Mark Hamilton as new police chief" waited
 # behind the crime cap, and with room under it would have gone out as a crime text card: a department's chief being named,
 # hired, sworn in or retiring is the city's personnel news, never a crime story. "Former Uvalde School Police Chief's lawyers
@@ -5498,6 +5530,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and other_city_civic(story.title):
             dropped.append((story, "another city's street or park dedication"))
+            continue
+        if story.source_kind in ("rss", "video") and other_city_council_notice(story.title, story.summary or "", story.source):
+            dropped.append((story, "another city's council meeting notice: when and where, nothing it will take up"))   # render 856
             continue
         if story.source_kind in ("rss", "video") and other_city_business(story.title):
             dropped.append((story, "one business opening or closing in another city, not Fort Worth or regional news"))

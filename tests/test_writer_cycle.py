@@ -10046,3 +10046,36 @@ def test_check_in_1214_an_early_morning_the_source_puts_at_10_10_am_is_no_early_
                  "Early Sunday morning storms knocked out power; the 10 amp breaker tripped.",
                  "The early morning crash closed lanes for hours."):
         assert late_morning_not_early(same) == same, same
+
+
+def test_render_856_another_countrys_supreme_court_is_not_the_us_supreme_court(settings, monkeypatch):
+    """Dec 14, render 856: CBS Texas's "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in
+    public schools" was drafted with Openverse's "Supreme court of Canada in summer" (the Supreme Court of Canada, Ottawa):
+    Canada was never on the list of countries a file's title can set it in."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import foreign_place_photo, set_abroad
+    title = "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in public schools"
+    text = (f"{title} Washington — The Supreme Court on Monday turned away a pair of cases challenging laws from Texas and "
+            "Louisiana that require the Ten Commandments to be displayed in every public school classroom.")
+    ottawa = providers.PhotoCandidate(id="openverse-ottawa", url="https://upload.wikimedia.org/ottawa.jpg",
+                                      credit="Photo: Dig deeper (CC BY 4.0) via Wikimedia", license="wikimedia-cc",
+                                      provider="openverse", source_url="https://commons.wikimedia.org/w/index.php?curid=61252053",
+                                      title="Supreme court of Canada in summer")
+    scotus = providers.PhotoCandidate(id="commons-scotus", url="https://upload.wikimedia.org/scotus.jpg",
+                                      credit="Photo: Joe Ravi (CC BY-SA 3.0) via Wikimedia Commons", license="wikimedia-cc",
+                                      provider="wikimedia",
+                                      source_url="https://commons.wikimedia.org/wiki/File:Supreme_Court_of_the_United_States.jpg",
+                                      title="File:Supreme Court of the United States.jpg")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[ottawa, scotus]]))
+    assert providers.find_photo(["Supreme Court"], settings, story_text=text, headline=title, fallback=False).id == "commons-scotus"
+    assert foreign_place_photo("Supreme court of Canada in summer", text)
+    assert foreign_place_photo("Parliament Hill, Ottawa, Canada.jpg", "Texas lawmakers return to Austin")
+    assert not foreign_place_photo("Supreme court of Canada in summer", "Canada's top court strikes down a gun law")   # it is there
+    assert not foreign_place_photo("Supreme Court of the United States.jpg", text)
+    # a species named for a country lives here too
+    geese = "Fort Worth Nature Center counts its geese and ducks on Lake Worth"
+    assert not foreign_place_photo("Canada geese on Lake Worth, Texas.jpg", geese)
+    assert not foreign_place_photo("Canada goose (Branta canadensis) in flight.jpg", geese)
+    bird = providers.PhotoCandidate(id="c", url="u", credit="c", license="wikimedia-cc", provider="wikimedia", source_url="s",
+                                    alt="A Canada goose on a pond", places="Branta canadensis in Texas")
+    assert not set_abroad(bird, geese)

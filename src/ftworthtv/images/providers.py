@@ -882,7 +882,9 @@ def other_team_photo(titled: str, story_text: str) -> bool:
 # English words or names (Turkey, Chad, Jordan, China, Guinea, Georgia) stay out.
 _COUNTRIES = ("afghanistan", "albania", "algeria", "angola", "argentina", "armenia", "australia", "austria", "azerbaijan",
               "bahamas", "bahrain", "bangladesh", "barbados", "belarus", "belgium", "belize", "bolivia", "bosnia", "botswana",
-              "brazil", "bulgaria", "burkina faso", "burundi", "cambodia", "cameroon", "chile", "colombia", "costa rica",
+              # Dec 14, render 856: Openverse's "Supreme court of Canada in summer" (the Supreme Court of Canada in Ottawa)
+              # stood in for the U.S. Supreme Court on CBS Texas's Ten Commandments story: Canada was never on this list
+              "brazil", "bulgaria", "burkina faso", "burundi", "cambodia", "cameroon", "canada", "chile", "colombia", "costa rica",
               "croatia", "cyprus", "czech republic", "czechia", "denmark", "dominican republic", "ecuador", "egypt",
               "el salvador", "england", "eritrea", "estonia", "ethiopia", "fiji", "finland", "france", "gabon", "gambia",
               "germany", "ghana", "greece", "guatemala", "haiti", "honduras", "hungary", "iceland", "india", "indonesia",
@@ -926,9 +928,13 @@ _COUNTRY_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(
                                                                                  reverse=True)) + r")(?![a-z])")
 
 
+# a species named for a country lives here too: the Canada geese on Lake Worth are no picture of Canada
+_SPECIES_NAMED_FOR_A_COUNTRY_RE = re.compile(r"(?<![a-z])canada (?:goose|geese)(?![a-z])")
+
+
 def foreign_place_photo(titled: str, story_text: str) -> bool:
     """A web file whose name or title sets it in a country, or another US state, the story never names."""
-    low = re.sub(r"[_\s]+", " ", (titled or "").lower())
+    low = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", (titled or "").lower()))
     story = (story_text or "").lower()
     return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))
 
@@ -1019,7 +1025,7 @@ HOME_SCOPES = ("local", "dfw", "texas")
 def set_abroad(cand: "PhotoCandidate", story_text: str) -> bool:
     """The file's own record (its description or its Commons categories) sets it in another country, or a world city, that the
     story never names: "Waymo test and surveying car in Munich, Germany" for Waymo's Dallas service area."""
-    blob = re.sub(r"[_\s]+", " ", f"{cand.alt or ''} {cand.places or ''}".lower())
+    blob = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", f"{cand.alt or ''} {cand.places or ''}".lower()))
     story = (story_text or "").lower()
     return any(m.group(1) not in story for m in _ABROAD_RE.finditer(blob))
 
