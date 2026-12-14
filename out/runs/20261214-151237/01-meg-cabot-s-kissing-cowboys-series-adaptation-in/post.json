@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-151237/01-meg-cabot-s-kissing-cowboys-series-adaptation-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-151237/01-meg-cabot-s-kissing-cowboys-series-adaptation-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster Producing",
+    "caption": "Erin and Sara Foster have acquired the book 'Kissing Cowboys,' by The Princess Diaries author Meg Cabot, for TV series development at Hulu. EXCLUSIVE: Nobody Wants This creator/executive producer Erin Foster and executive producer Sara Foster are expanding their romantic comedy brand into the YA arena with Kissing Cowboys.\n\nSearch is underway for a writer to pen the comedy, which comes from 20th Television where the Foster sisters’ banner Fatigue Sisters is based under an overall deal.",
+    "first_comment": "Source: Deadline https://deadline.com/2026/12/kissing-cowboys-ya-series-adaptation-hulu-erin-sara-foster-1237249673/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "74942305ec4961ff",
+    "source": "Deadline",
+    "source_kind": "rss",
+    "title": "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster Producing",
+    "summary": "Erin and Sara Foster have acquired the book 'Kissing Cowboys,' by The Princess Diaries author Meg Cabot, for TV series development at Hulu. EXCLUSIVE : Nobody Wants This creator/executive producer Erin Foster and executive producer Sara Foster are expanding their romantic comedy brand into the YA arena with Kissing Cowboys . The duo have acquired the book by The Princess Diaries author Meg Cabot for a TV series adaptation, which has been set up for development at Hulu . Search is underway for a writer to pen the comedy, which comes from 20th Television where the Foster sisters’ banner Fatigue Sisters is based under an overall deal.",
+    "url": "https://deadline.com/2026/12/kissing-cowboys-ya-series-adaptation-hulu-erin-sara-foster-1237249673/",
+    "published": "2026-12-14T21:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://deadline.com/wp-content/uploads/2026/12/Kissing-Cowboys-k.jpg",
+    "image_credit": "Photo: Deadline",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "Deadline",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Erin Foster",
+        "Hulu",
+        "Kissing Cowboys",
+        "Meg Cabot",
+        "Sara Foster"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6405
+  }
+}
