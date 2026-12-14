@@ -518,11 +518,13 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             # list found no AT&T Stadium file and fell back to a 2007 downtown Fort Worth skyline (an Arlington story would too)
             home_words = (str(settings.brand.get("city", "Fort Worth")).lower(), "tarrant")
             skyline_ok = sp.mode == "beat" and any(w in f"{story.title} {story.summary or ''}".lower() for w in home_words)
-            from .library import _FACILITY_SUBJECT_RE, _THING_SUBJECT_RE
+            from .library import _FACILITY_SUBJECT_RE, _THING_SUBJECT_RE, part_of_town
             if _FACILITY_SUBJECT_RE.search(story.title or ""):
                 skyline_ok = False                    # Nov 30: a pets roundup or a library award is never the skyline
             if _THING_SUBJECT_RE.search(story.title or ""):
                 skyline_ok = False                    # Dec 12, render 799: nor are electric-vehicle chargers (or robots)
+            if part_of_town(story.title):
+                skyline_ok = False                    # Dec 13, render 839: nor a 9-acre site in far north Fort Worth
             stamp_all = story.published or _dt2.now(_tz2.utc)
             if immigration_enforcement(f"{story.title} {(story.summary or '')[:300]}"):
                 # Dec 1, render 431: KVUE's "Dallas County Sheriff signs controversial agreement with ICE" drew a Flickr photo

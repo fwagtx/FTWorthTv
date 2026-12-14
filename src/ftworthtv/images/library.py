@@ -84,7 +84,7 @@ TOPIC_RULES: list[tuple[tuple[str, ...], str]] = [
     (("taco", "tacos", "taqueria"), "tacos"),
     # "development" alone is any development (Nov 25: a novel "in development as new stage musical" drew the apartments topic)
     (("apartments", "apartment complex", "mixed-use", "housing development", "residential development", "apartment development",
-      "real estate development", "construction", "developer", "rezoning"), "apartments"),
+      "real estate development", "construction", "developer", "rezoning", "multifamily", "multi-family"), "apartments"),
     (("home prices", "housing", "homebuyers", "mortgage", "homeowners", "neighborhood"), "housing"),
     # a person named in the headline is searched for, never stood in for by the Capitol: Nov 24, "Paxton drops series of
     # high-profile Texas lawsuits after election loss" drew the Capitol building
@@ -269,6 +269,8 @@ HOME_TEAMS = {"tcu-football": ("tcu", "horned frogs"), "texas-am": ("texas a&m",
 
 TITLE_ONLY = {"heb", "stock-market", "gaming", "lottery", "parade", "shopping", "thanksgiving", "christmas", "fireworks", "smartphone", "nfl", "space", "eclipse",
               "concert", "music", "movies", "streaming", "att-stadium", "globe-life", "aac", "dickies-arena", "texas-motor-speedway", "amon-carter", "tcu-football", "dallas-skyline"}   # a venue mentioned in passing in the body is never the picture   # a passing mention in the body must not turn a local story into a turkey photo
+# a road is the subject of a crash, a crime, breaking news or the weather from the body too; any other story's from its headline
+ROAD_BODY_CATEGORIES = ("traffic", "breaking", "crime", "weather")
 
 
 # a phrase that names something else carrying the same word: Baylor University Medical Center and Baylor Scott & White are
@@ -382,14 +384,37 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
 # (federal money for 97 fast-charging sites) was drafted with the library's "Downtown Fort Worth in 2015", a parking lot under
 # the skyline: an electric vehicle, its chargers or a charging network is a thing like a robot or a scooter, and a city view
 # stands in for it
+# Dec 13, render 839: the Fort Worth Report's "Fort Worth defense contractor developing unmanned aircraft for military" (Otto
+# Aerospace's Invictus prototype, built with the Air Force) was drafted with the library's "Downtown Fort Worth in 2015": an
+# aircraft, a plane, a jet or a helicopter is a thing like a drone, and a city view stands in for it. The aircraft or none
 _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-driving|autonomous|scooters?|e-?bikes?|sensors?|"
                                r"sidewalks?|crosswalks?|curb ramps?|bike lanes?|accessib(?:le|ility)|"
                                r"electric (?:vehicles?|cars?|trucks?|buses|school buses)|evs?|ev chargers?|superchargers?|"
                                r"(?:fast[- ])?charging (?:stations?|sites?|ports?|network|infrastructure|hubs?|plazas?)|"
-                               r"fast[- ]charg(?:ers?|ing))\b", re.I)
+                               r"fast[- ]charg(?:ers?|ing)|"
+                               r"unmanned (?:aircraft|aerial (?:vehicles?|systems?))|uavs?|(?-i:UAS)|aircraft|(?:air|war)?planes?|"
+                               r"(?:fighter|business|private|passenger|cargo|military|stealth) jets?|jetliners?|helicopters?|"
+                               r"air taxis?|evtols?|flying cars?|airships?)\b", re.I)
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
                     "skyline-night": ("skyline",), "dallas-skyline": ("skyline",)}
+# Dec 13, render 839: the Fort Worth Report's "9-acre far north Fort Worth site to be developed into multifamily housing" (302
+# apartments near Bonds Ranch Road and U.S. Highway 281, in the Alliance area) was drafted with the library's downtown
+# skyline: a headline that sets its story in a part of the city other than downtown (far north Fort Worth, east Fort Worth,
+# the Near Southside, the Northside, Stop Six, Alliance) or on a piece of land (a 9-acre site) is about that place, and a view
+# of downtown, miles away, stands in for it. That place or none; a headline that names downtown or the skyline keeps the view
+_PART_OF_TOWN_RE = re.compile(r"\b(?:far |near |deep )?(?:north|south|east|west|northeast|northwest|southeast|southwest|"
+                              r"north[- ]central|south[- ]central)(?:ern)? (?:fort worth|tarrant(?: county)?)\b|"
+                              r"\b(?:fort worth|tarrant county)['’]s (?:far )?(?:north|south|east|west|northeast|northwest|"
+                              r"southeast|southwest)(?:ern)? (?:side|edge|end|suburbs?|neighborhoods?)\b|"
+                              r"\b(?:north|south|east|west) ?sid(?:e|ers?)\b|\bstop six\b|\bpolytechnic\b|"
+                              r"\balliance(?:texas| airport| area| corridor| town center)\b|\b\d[\d,.]*[- ]acres?\b", re.I)
+
+
+def part_of_town(title: str | None) -> bool:
+    """'9-acre far north Fort Worth site ...', 'Mexican-Korean fusion bakery opens in Near Southside': the headline sets its
+    story in a part of town (or on a piece of land) that a downtown view does not show."""
+    return bool(_PART_OF_TOWN_RE.search(title or ""))
 
 
 def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()) -> bool:
@@ -404,7 +429,7 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
-    if cat == "politics" or _THING_SUBJECT_RE.search(t):
+    if cat == "politics" or _THING_SUBJECT_RE.search(t) or part_of_town(t):
         return not any(w in t.lower() for w in view_words)
     return False
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
@@ -553,7 +578,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     whole = f"{title or ''} {text or ''}"                      # original case: another venue's name is read from capitals
     out: list[str] = []
     for phrases, topic in TOPIC_RULES:
-        hay = head if topic in TITLE_ONLY else low
+        # Dec 13, render 839: "near the northeast corner of Bonds Ranch Road and U.S. Highway 281" is the address of a housing
+        # site, not what the story is about: outside a crash, a crime, breaking news or the weather, a road is the subject
+        # only when the headline names it
+        hay = head if topic in TITLE_ONLY or (topic == "highway" and category not in ROAD_BODY_CATEGORIES) else low
         if (any(phrase_in(p, hay) for p in phrases) and topic not in out and not (elsewhere and topic in FORT_WORTH_ONLY) and venue_fits(topic, whole, title)
                 and not topic_excluded(topic, whole) and not landmark_only(phrases, hay)
                 and not (topic == "capitol" and capitol_for_city_body(title, whole))):
@@ -612,6 +640,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # council seats and two appraisal district board seats in Tarrant and Denton counties) drew the Dallas skyline at dusk:
         # the library has no voting photo, City Hall's one photo is a June view kept out of December, and the DFW scope's
         # default came next. Another city's skyline stands in for a government or an election no less than ours does
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
+    if part_of_town(title):
+        # Dec 13, render 839: "9-acre far north Fort Worth site to be developed into multifamily housing" drew the downtown
+        # skyline: a part of town, or a piece of land, takes a picture of that place or none
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):

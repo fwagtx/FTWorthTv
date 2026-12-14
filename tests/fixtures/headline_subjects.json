@@ -934,5 +934,34 @@
    "Universal_Store_Booragoon,_2026_(01).jpg"
   ],
   "lesson": "Dec 13 (render 823): Variety's \"Universal Crosses $2 Billion at the Domestic Box Office\" searched \"Universal\" and drew Commons' \"Universal Store Booragoon, 2026 (01)\", a shop of the Australian clothing chain Universal Store in a Perth shopping centre with a SALE banner across its window: a film studio's name is a clothing chain's, a record label's or a theme park's too, so in a headline about films the file must say it is the studio or its films (pictures, studios, film, the backlot, a premiere)"
+ },
+ {
+  "title": "9-acre far north Fort Worth site to be developed into multifamily housing",
+  "body": "A 302-unit apartment complex near Bonds Ranch Road is expected to be complete by the end of 2028. A new 9-acre multifamily housing complex is coming to a booming part of far north Fort Worth. That project will be located on Hillshire Drive near the northeast corner of Bonds Ranch Road and U.S. Highway 281, according to a preliminary construction filing.",
+  "category": "business",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square",
+   "highway"
+  ],
+  "lesson": "Dec 13 (render 839): the Fort Worth Report's story on Alexan Copper Ranch, 302 apartments on a 9-acre site in the Alliance area, named no company in its headline, so the business default stood in with the library's \"Downtown Fort Worth\" skyline, miles from the site: a headline that sets its story in a part of town other than downtown, or on a piece of land, takes a picture of that place or none, and the highway its address names is where, not what"
+ },
+ {
+  "title": "Fort Worth defense contractor developing unmanned aircraft for military",
+  "body": "Otto Aerospace is developing its defense-capable Invictus prototype for mass production. Swarms of affordable, long-range unmanned aircraft could someday be used in battle to overwhelm opponents. That's the goal of Otto Aerospace, a Fort Worth-based defense contractor developing the Otto Invictus plane prototype with the U.S. Air Force and the Pentagon.",
+  "category": "other",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square"
+  ],
+  "lesson": "Dec 13 (render 839): the Fort Worth Report's story on Otto Aerospace's Invictus prototype named no company in its headline, so the category default stood in with the library's \"Downtown Fort Worth in 2015\": an aircraft, a plane or a helicopter is a thing like a drone or a robot, so its picture is the aircraft or none, never a city view"
  }
 ]

@@ -9731,3 +9731,78 @@ def test_render_837_a_teams_deal_in_court_filed_under_business_is_business(setti
     bare = Story(id="b837", source="KENS 5 San Antonio", source_kind="rss", title=story.title, summary=story.summary,
                  url="https://www.kens5.com/article/news/local/blue-mint-thai/287-2", published=now, extra={})
     assert infer_category(bare) == "sports"
+
+
+def test_render_839_a_part_of_town_or_an_aircraft_is_never_a_downtown_view(settings, tmp_path, monkeypatch):
+    """Dec 13, render 839: the Fort Worth Report's "9-acre far north Fort Worth site to be developed into multifamily housing"
+    (an Alliance-area apartment complex near Bonds Ranch Road and U.S. Highway 281) was drafted with the library's "Downtown
+    Fort Worth" skyline, and its "Fort Worth defense contractor developing unmanned aircraft for military" (Otto Aerospace's
+    Invictus prototype) with "Downtown Fort Worth in 2015". A part of town, a piece of land or an aircraft takes its own
+    picture or none; a highway named as an address is where, not what."""
+    import ftworthtv.images as images
+    from ftworthtv.images.library import _THING_SUBJECT_RE, city_view_misfit, part_of_town, topics_for
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    views = {"skyline", "skyline-night", "downtown", "sundance-square"}
+    for t in ("9-acre far north Fort Worth site to be developed into multifamily housing",
+              "Mexican-Korean fusion bakery opens in Near Southside",
+              "Three churches, one roof: congregations share home in east Fort Worth",
+              "Made in Tarrant: Vietnamese coffee brings neighbors to a north Fort Worth front porch",
+              "How private investors are transforming Fort Worth’s Historic Southside",
+              "HILLWOOD EXPANDS ALLIANCETEXAS INDUSTRIAL PIPELINE WITH TWO NEW SPECULATIVE BUILDINGS",
+              "West siders anticipate restaurant’s opening", "Stop Six residents push for a grocery store",
+              "Developer plans 1,200-acre community in northwest Tarrant County", "Fort Worth's far north side keeps growing"):
+        assert part_of_town(t), t
+    for t in ("Downtown Fort Worth's newest tower tops out", "Fort Worth named one of the fastest-growing cities in the U.S.",
+              "Ex-Sony Exec's Producers365 Forges U.K. Alliance With Manchester's Home", "North Texas leads state in awarded funds",
+              "Southwest Airlines adds flights at Love Field", "East Texas town opens a new library", "Northwestern beats TCU"):
+        assert not part_of_town(t), t
+    for t in ("Fort Worth defense contractor developing unmanned aircraft for military",
+              "Bell unveils a new helicopter at its Fort Worth plant",
+              "Dallas-bound American Airlines flight clips wings with another plane at Reagan National",
+              "Lockheed Martin to deliver more fighter jets from Fort Worth", "FAA clears UAS testing at Alliance",
+              "Air taxis could carry riders from DFW by 2028"):
+        assert _THING_SUBJECT_RE.search(t), t
+    for t in ("Jets beat Cowboys in overtime", "Plano council approves budget", "Fort Worth plans new park in Stop Six",
+              "Planet Fitness opens a third Fort Worth gym", "Air quality alert issued for Tarrant County"):
+        assert not _THING_SUBJECT_RE.search(t), t
+    # the downtown view is kept when the headline names it
+    assert "downtown" in topics_for("downtown fort worth's 9-acre site sells", "business", "local",
+                                    title="Downtown Fort Worth's 9-acre site sells")
+    housing = Story(id="410e74175018dcc6", source="Fort Worth Report", source_kind="rss",
+                    title="9-acre far north Fort Worth site to be developed into multifamily housing",
+                    summary=("A 302-unit apartment complex near Bonds Ranch Road is expected to be complete by the end of 2028. A "
+                             "new 9-acre multifamily housing complex is coming to a booming part of far north Fort Worth. Alexan "
+                             "Copper Ranch, an Alliance-area luxury apartment property, will be developed by Waterton. That project "
+                             "will be located on Hillshire Drive near the northeast corner of Bonds Ranch Road and U.S. Highway "
+                             "281, according to a preliminary construction filing."),
+                    url="https://fortworthreport.org/2026/12/13/9-acre-far-north-fort-worth-site-to-be-developed-into-multifamily-housing/",
+                    published=datetime(2026, 12, 13, 23, 0, tzinfo=timezone.utc), extra={"scope": "local"})
+    housing.category = "business"
+    aircraft = Story(id="7705ccca3daf9b20", source="Fort Worth Report", source_kind="rss",
+                     title="Fort Worth defense contractor developing unmanned aircraft for military",
+                     summary=("Otto Aerospace is developing its defense-capable Invictus prototype for mass production. Swarms of "
+                              "affordable, long-range unmanned aircraft could someday be used in battle to overwhelm opponents. "
+                              "That's the goal of Otto Aerospace, a Fort Worth-based defense contractor developing the Otto "
+                              "Invictus plane prototype with the U.S. Air Force and the Pentagon."),
+                     url="https://fortworthreport.org/2026/12/13/fort-worth-defense-contractor-developing-unmanned-aircraft-for-military/",
+                     published=datetime(2026, 12, 13, 23, 0, tzinfo=timezone.utc), extra={"scope": "local"})
+    aircraft.category = "other"
+    for story in (housing, aircraft):
+        chain = topics_for(f"{story.title} {story.summary}".lower(), story.category, "local", title=story.title)
+        assert not (views | {"highway"}) & set(chain), (story.title, chain)
+        assert city_view_misfit(story.title, story.category, ("skyline", "downtown")), story.title
+    assert "highway" in topics_for(f"crash closes lanes in far north fort worth. {housing.summary}".lower(), "traffic", "local",
+                                   title="Crash closes lanes in far north Fort Worth")       # a crash keeps the road from its body
+    now = datetime(2026, 12, 14, 0, 12, tzinfo=timezone.utc)                       # Sunday's 6:12 pm Central render
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: calls.append((a, k)) or None)
+    settings.offline = False
+    for i, story in enumerate((housing, aircraft)):
+        copy, writer = write_copy(story, settings, now)
+        calls.clear()
+        asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / f"s{i}.json"),
+                                  tmp_path / f"w{i}")
+        assert all(k.get("fallback") is False for _, k in calls), (story.title, calls)    # no skyline after any search
+        assert asset.provider in ("card", "placeholder"), (story.title, asset)            # no picture of the place: none
