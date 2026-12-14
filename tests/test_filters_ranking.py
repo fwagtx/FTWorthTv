@@ -1344,3 +1344,52 @@ def test_render_856_another_citys_council_meeting_notice_that_names_no_business_
     why = {s.id: r for s, r in dropped}
     assert why.get("arl-council") == "another city's council meeting notice: when and where, nothing it will take up", why
     assert "arl-leaves" not in why or "council" not in why["arl-leaves"], why
+
+
+def test_render_859_a_citys_heritage_feature_on_a_place_that_keeps_its_history_is_dropped(tmp_path):
+    # Dec 14, render 859: the City of Arlington's "Handley Hill Cemetery Preserves Generations of Arlington History" (its press
+    # room's feature, one sentence of summary) was drafted as community news for 11:55 with the city's photo of a flag at an old
+    # grave: a heritage piece, not news
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.config import Settings
+    from ftworthtv.filters import city_heritage_feature
+    from pathlib import Path
+    title = "Handley Hill Cemetery Preserves Generations of Arlington History"
+    summary = ("Today, the cemetery contains nearly 260 gravesites, a small pavilion and a wrought-iron fence surrounding the "
+               "grounds.")
+    assert city_heritage_feature(title, summary, True)
+    assert city_heritage_feature("Fort Worth Library Archive Keeps 150 Years of City History", "", True)
+    assert city_heritage_feature("Historic Fielder House Tells the Story of Arlington's Past", "", True)
+    assert city_heritage_feature("Rosedale Park Pavilion Keeping Neighborhood Memories Alive", "", True)
+    # an outlet's feature is left to the other rules
+    assert not city_heritage_feature(title, summary, False)
+    # something happening keeps its news, in the title or in the lead
+    for news in ("Handley Hill Cemetery restoration preserves generations of Arlington history",
+                 "City will dedicate marker that preserves decades of Arlington history",
+                 "Vandals damage cemetery that preserves generations of Arlington history",
+                 "New exhibit tells the history of the Fort Worth Stockyards",
+                 "Council approves plan that keeps Arlington's history at the old courthouse"):
+        assert not city_heritage_feature(news, "", True), news
+    assert not city_heritage_feature(title, "The city will dedicate a historical marker at the cemetery on Saturday.", True)
+    # and headlines that only share a word stay
+    for other in ("Police say the man holds a record of prior arrests", "Mayor tells residents to prepare for the freeze",
+                  "Arlington keeps its triple-A bond rating", "City Council Meets Tuesday, December 15, 2026"):
+        assert not city_heritage_feature(other, "", True), other
+    # in a run, the City of Arlington's heritage feature is dropped and its next news item is not
+    root = Path(__file__).resolve().parents[1]
+    settings = Settings.load(root=root, env={"FTWTV_PUBLISHER": "dryrun", "FTWTV_OUT_DIR": str(tmp_path / "out"),
+                                             "FTWTV_STATE_PATH": str(tmp_path / "state" / "posted.json")})
+    settings.offline = True
+    now = datetime(2026, 12, 14, 17, 12, tzinfo=timezone.utc)
+    stories = [Story(id="arl-handley", source="City of Arlington", source_kind="rss", official=True, title=title, summary=summary,
+                     url="https://www.arlingtontx.gov/News-Articles/2026/December/Handley-Hill-Cemetery-Preserves-Generations-of-"
+                         "Arlington-History", published=now - timedelta(hours=1), category_hint="community"),
+               Story(id="arl-leaves", source="City of Arlington", source_kind="rss", official=True,
+                     title="Curbside Collection of Bagged Leaves Begins in December",
+                     summary="Arlington residents can set out up to 10 bags of leaves on their regular collection day in December.",
+                     url="https://www.arlingtontx.gov/News-Articles/2026/December/leaves", published=now - timedelta(hours=1),
+                     category_hint="community")]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("arl-handley") == "a city's heritage feature on a place that keeps its history: not news", why
+    assert "arl-leaves" not in why or "heritage" not in why["arl-leaves"], why

@@ -10079,3 +10079,39 @@ def test_render_856_another_countrys_supreme_court_is_not_the_us_supreme_court(s
     bird = providers.PhotoCandidate(id="c", url="u", credit="c", license="wikimedia-cc", provider="wikimedia", source_url="s",
                                     alt="A Canada goose on a pond", places="Branta canadensis in Texas")
     assert not set_abroad(bird, geese)
+
+
+def test_render_859_a_note_that_someone_is_not_identified_never_leads_a_caption(settings):
+    """Dec 14, render 859: CBS News Texas's "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on
+    crash" came with its page's closing line first ("As of publication, the driver has not been identified. A man is facing a
+    murder charge ..."), and the caption opened on it: which driver? The 11:30 caption was mended by hand. A note that someone
+    has not been identified, named or released goes when it would lead; later in a caption it stays."""
+    from ftworthtv.writer import write_copy
+    now = datetime(2026, 12, 14, 17, 12, 27, tzinfo=timezone.utc)
+    st = Story(id="eb75477643eed2c8", source="CBS News Texas", source_kind="rss",
+               url="https://www.cbsnews.com/texas/news/fort-worth-dwi-murder-arrest-12-14-2026/",
+               published=datetime(2026, 12, 14, 16, 46, tzinfo=timezone.utc),
+               title="Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash",
+               summary="As of publication, the driver has not been identified. A man is facing a murder charge after a deadly "
+                       "head-on crash in Fort Worth Sunday morning. Fort Worth Police said the crash occurred in the 4900 block "
+                       "of Blue Mound Road around 6:30 a.m. Officers said a Land Rover driven by a man veered into the opposite "
+                       "lane, slamming into a Nissan. The driver of the Nissan, who has not yet been identified, was declared "
+                       "dead at the scene. The Land Rover driver has also not yet been identified. Officers said he was taken to "
+                       "a hospital for treatment of an injured leg.")
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == (
+        "A man is facing a murder charge after a deadly head-on crash in Fort Worth Sunday morning. Fort Worth Police said the "
+        "crash occurred in the 4900 block of Blue Mound Road around 6:30 a.m.\n\nOfficers said a Land Rover driven by a man "
+        "veered into the opposite lane, slamming into a Nissan. The driver of the Nissan, who has not yet been identified, was "
+        "declared dead at the scene."), copy.caption
+    # other leads of the kind go the same way
+    assert _sentences("The victim's name has not been released. Police said the shooting happened near Hemphill Street.") == \
+        ["Police said the shooting happened near Hemphill Street."]
+    assert _sentences("As of press time, the victims have not been named. Two people were hurt in a shooting in east Fort Worth.") \
+        == ["Two people were hurt in a shooting in east Fort Worth."]
+    # after the news, the note stays; and a lead that tells something else stays
+    assert _sentences("A woman died in a crash on I-30 on Sunday, police said. She has not been identified as of publication.") \
+        == ["A woman died in a crash on I-30 on Sunday, police said.", "She has not been identified as of publication."]
+    assert _sentences("The suspect has not been arrested. Police are looking for a gray sedan seen leaving the scene.") == \
+        ["The suspect has not been arrested.", "Police are looking for a gray sedan seen leaving the scene."]

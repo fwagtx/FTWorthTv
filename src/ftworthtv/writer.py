@@ -1440,6 +1440,15 @@ def _in_exchange(merged: list[str], k: int) -> bool:
                              for j in (k - 1, k + 1))
 
 
+# Dec 14, render 859: CBS News Texas's "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash"
+# came with its page's closing line as the dek ("As of publication, the driver has not been identified. A man is facing a murder
+# charge ..."), and the caption opened on it: which driver? A note that someone has not been identified, named or released (as of
+# publication) closes a story; it never leads one. Later in a caption it stays
+_UNIDENTIFIED_NOTE_RE = re.compile(
+    r"^(?:As of (?:publication|press time|this (?:writing|report)),?\s+)?(?:[\w'’-]+\s+){1,4}?(?:has|have|had) (?:still )?not "
+    r"(?:yet )?been (?:publicly )?(?:identified|named|released)(?:\s+as of (?:publication|press time|this (?:writing|report)))?\.$")
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1530,6 +1539,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             part = head.group(1)
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
+        if not out and _UNIDENTIFIED_NOTE_RE.match(part):
+            continue                                          # "As of publication, the driver has not been identified." (render 859)
         if title and misplaced_incident(part, title):
             continue                                          # "... turned shooting in Dallas" under an Arlington headline (render 576)
         if _FIRST_PERSON_RE.match(part):

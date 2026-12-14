@@ -2154,6 +2154,32 @@ def city_profile_feature(title: str, official: bool) -> bool:
     return bool(official and _STORY_OF_PERSON_RE.search(title or ""))
 
 
+# Dec 14, render 859: the City of Arlington's "Handley Hill Cemetery Preserves Generations of Arlington History" (its press
+# room's feature; the feed's whole summary was "Today, the cemetery contains nearly 260 gravesites, a small pavilion and a
+# wrought-iron fence surrounding the grounds.") was drafted as community news for 11:55 with the city's photo of a flag set at
+# an 1884-1932 grave: a city's piece on a place that keeps its history is its heritage promotion, not news. A dedication, a
+# restoration, a grant, a vote, a new exhibit, an anniversary ceremony or a vandalized grave is news and stays
+_HERITAGE_FEATURE_RE = re.compile(
+    r"\b(?:preserv(?:es|ing)|keeps?|keeping|safeguards?|safeguarding|chronicl(?:es|ing)|tells?|telling|holds?|holding|"
+    r"carr(?:ies|ying) on)\s+(?:(?:the|its|their|a)\s+)?(?:(?:generations|decades|centur(?:y|ies)|(?:\d+|hundreds of)\s+years)\s+"
+    r"of\s+)?(?:[\w'’.-]+\s+){0,3}?(?:history|heritage|past|legacy|memories)\b", re.I)
+_HERITAGE_NEWS_RE = re.compile(
+    r"\b(?:new|opens?|opening|reopen\w*|unveil\w*|dedicat\w*|restor\w*|renovat\w*|grants?|fund\w*|awards?|awarded|votes?|voted|"
+    r"approv\w*|plans?|planned|will|vandal\w*|damag\w*|threat\w*|demoli\w*|sale|sells?|sold|clos(?:e|es|ed|ing|ure)|"
+    r"mov(?:e|es|ed|ing)|relocat\w*|lawsuit|sues?|sued|fire|theft|stolen|arrest\w*|donat\w*|anniversary|ceremony|celebrat\w*|"
+    r"exhibit\w*|festival|tours?|event|honou?r\w*|memorial|dies|died)\b", re.I)
+
+
+def city_heritage_feature(title: str, summary: str, official: bool) -> bool:
+    """'Handley Hill Cemetery Preserves Generations of Arlington History', 'Library Archive Keeps 150 Years of City History':
+    an official source's piece on a place that preserves, keeps or tells its history, with nothing happening in its title or
+    lead, is not news (render 859). 'Cemetery restoration preserves ...', 'City will dedicate a marker that keeps ...', a new
+    exhibit and a vandalized grave keep their news; an outlet's feature is judged by the other rules."""
+    t = title or ""
+    return bool(official and _HERITAGE_FEATURE_RE.search(t)
+                and not _HERITAGE_NEWS_RE.search(f"{t} {(summary or '')[:300]}"))
+
+
 _TIE_IN_RE = re.compile(r"\blimited[- ]edition\b|\btie-?in (?:menu|product|collection|merch\w*)\b|\bcollab(?:oration)? (?:drop|collection)\b|"
                         r"\bmerch(?:andise)? (?:drop|collection|line)\b|\bcelebrates? ['‘\"“][^'’\"”]{3,60}['’\"”] with\b", re.I)
 
@@ -5459,6 +5485,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if city_profile_feature(story.title, story.official):
             dropped.append((story, "a city's profile of a resident or business owner: its promotion, not news"))
+            continue
+        if city_heritage_feature(story.title, story.summary or "", story.official):
+            dropped.append((story, "a city's heritage feature on a place that keeps its history: not news"))   # render 859
             continue
         if meal_offer(story.title):
             dropped.append((story, "a venue's holiday meal offer (reads like an ad)"))
