@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-15T14:37:19.664429+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-081219/02-1-year-old-boy-found-dead-in-backpack-at-dallas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-081219/02-1-year-old-boy-found-dead-in-backpack-at-dallas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "1-year-old boy found dead in backpack at Dallas park; 20-year-old man charged with abuse",
+    "caption": "An arrest warrant details allegations of repeated abuse before the child's body was discovered at Crawford Park in Dallas. A 20-year-old man is in custody after a woman's 1-year-old son was found dead inside a backpack at a Dallas park, police said.\n\nThe investigation began Saturday morning when Midlothian police arrested Nathaniel Fields and Isabel Cruz following an alleged domestic disturbance. After their arrests, members of Cruz's family contacted Midlothian police to ask about the whereabouts of her 1-year-old son.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-crawford-park-child-found-dead-backpack-nathaniel-fields/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c77dacd0bdf94eb9",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "1-year-old boy found dead in backpack at Dallas park; 20-year-old man charged with abuse",
+    "summary": "An arrest warrant details allegations of repeated abuse before the child's body was discovered at Crawford Park in Dallas. A 20-year-old man is in custody after a woman's 1-year-old son was found dead inside a backpack at a Dallas park, police said. The investigation began Saturday morning when Midlothian police arrested Nathaniel Fields and Isabel Cruz following an alleged domestic disturbance. After their arrests, members of Cruz's family contacted Midlothian police to ask about the whereabouts of her 1-year-old son. Fields initially refused to speak with officers but later spoke with a Midlothian jailer who was moving him to another area of the jail. According to an arrest warrant, Fields told the jailer that the child had died several days earlier while at his brother's home. He also said he had placed the child's body inside a backpack and left it at a Dallas park. Midlothian…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-crawford-park-child-found-dead-backpack-nathaniel-fields/",
+    "published": "2026-12-15T03:28:42+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/14/9eda8ede-5a5a-4697-92c8-3d6b3dfe3010/thumbnail/1024x576/1537af3a1a7351023c5c88781f1190d3/screenshot-2026-12-14-161211.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2154
+  }
+}
