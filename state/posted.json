@@ -26,7 +26,8 @@
     "2026-12-11": 20,
     "2026-12-12": 16,
     "2026-12-13": 17,
-    "2026-12-14": 20
+    "2026-12-14": 20,
+    "2026-12-15": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -286,6 +287,11 @@
       "sports": 5,
       "traffic": 2,
       "weather": 1
+    },
+    "2026-12-15": {
+      "breaking": 1,
+      "politics": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -423,6 +429,10 @@
     "2026-12-14": {
       "rss": 18,
       "video": 2
+    },
+    "2026-12-15": {
+      "culture": 1,
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -559,6 +569,10 @@
       "dfw": 5,
       "local": 12,
       "texas": 3
+    },
+    "2026-12-15": {
+      "local": 2,
+      "texas": 1
     }
   },
   "deferred": {
@@ -739,7 +753,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-14T18:58:00-06:00",
+  "last_post_at": "2026-12-15T07:18:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2509,6 +2523,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "1 dead, 2 injured after stabbing inside Fort Worth bar restroom",
       "url": "https://www.fox4news.com/news/1-dead-2-injured-after-stabbing-inside-fort-worth-bar-restroom"
+    },
+    "582bb6d6570768c2": {
+      "at": "2026-12-15T06:53:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469357455",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3649070338262872660",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Fort Worth firefighters battle two-alarm fire at abandoned country club",
+      "url": "https://www.nbcdfw.com/news/local/fort-worth-firefighters-two-alarm-fire-abandoned-country-club/4118427/"
     },
     "58fc6c07dc36d660": {
       "at": "2026-12-08T21:57:00-06:00",
@@ -5375,6 +5402,19 @@
       "title": "Sister Cities celebrates 75 years of international connection",
       "url": "https://fortworthreport.org/2026/12/10/sister-cities-celebrates-75-years-of-international-connection/"
     },
+    "culture-freeze-2026-0": {
+      "at": "2026-12-15T06:28:00-06:00",
+      "category": "weather",
+      "kind": "culture",
+      "mode": "photo",
+      "post_id": "469352613",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6225962719173365316",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Texas TV",
+      "title": "Fort Worth when it drops below 40 🥶",
+      "url": ""
+    },
     "culture-parade-of-lights-2026-0": {
       "at": "2026-11-20T07:44:00-06:00",
       "category": "events",
@@ -5735,6 +5775,19 @@
       "source": "WFAA Sports",
       "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play",
       "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-leads-mavericks-rally-to-beat-suns-finish-4-0-in-nba-cup-group-play/616-d4bcb61f-da11-4740-a64a-7bfaece1b1a6"
+    },
+    "e0d7c51d9269ff33": {
+      "at": "2026-12-15T07:18:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469365694",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8429352432648208442",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Detainees report hunger strikes at four Texas ICE facilities over living conditions",
+      "url": "https://feeds.texastribune.org/link/16799/17570264/hunger-strikes-texas-ice-facilities-immigrants-detainee"
     },
     "e10f1c3863a282c4": {
       "at": "2026-11-23T19:00:00-06:00",
@@ -8962,7 +9015,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 467,
+  "total_posts": 470,
   "tried": {
     "0c08bcf3359391c8": {
       "at": "2026-12-14T22:21:14.319143+00:00",
@@ -9069,6 +9122,11 @@
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
+    "culture-stockyards-christmas-2026-2": {
+      "at": "2026-12-15T12:29:14.327639+00:00",
+      "reason": "no picture of the moment that we may use",
+      "title": "The Stockyards in December is a whole vibe"
+    },
     "d4cd48c066f357ce": {
       "at": "2026-12-14T22:52:56.865826+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9096,7 +9154,6 @@
     }
   },
   "used_photos": [
-    "lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "commons-199552537",
     "commons-196088447",
     "clouds-lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
@@ -9175,7 +9232,8 @@
     "lib-transmission-towers-and-lines-at-sunset-in-east-texas-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-diesel-gas-pump-54474872295-jpg",
-    "lib-dell-city-isd-school-bus-jpg"
+    "lib-dell-city-isd-school-bus-jpg",
+    "lib-downtown-fort-worth-in-2015-jpg"
   ],
   "version": 1
 }
