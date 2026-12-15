@@ -1688,6 +1688,31 @@ def brokerage_release(title: str, summary: str = "") -> bool:
                for s in re.split(r"(?<=[.!?])\s+", text))
 
 
+# Dec 15, render 893: the City of Arlington's "Local Business Leverages Arlington EDC Programs for Continued Growth" was drafted
+# for 1:08 with the owners' photo and the company's catalog for a caption ("Beyond providing quality products and services ...
+# providing a wide range of rental products for industrial and construction use. Their offerings include dumpsters, portable
+# restrooms, temporary and sound fencing, jobsite trailers ..."), its client list next ("serves a range of clientele, including
+# the Texas Rangers, City of Arlington, DFW Airport"): a profile made of what a company sells and whom it sells to is the
+# company's advertisement, whoever publishes it, a city's economic-development office included. News about a company (a plant
+# that opens, a contract it won, a layoff) describes its line of work once at most, so it takes two of these marks
+_PITCH_MARKS = (
+    re.compile(r"\b(?:their|its|our)\s+(?:offerings|products|product line|services)\s+(?:include|includes|range from)\b", re.I),
+    re.compile(r"\b(?:offer(?:s|ing)?|provid(?:es?|ing)|sell(?:s|ing)?|carr(?:y|ies|ying))\s+an?\s+(?:wide|full|broad|complete|"
+               r"diverse|vast|extensive)\s+(?:range|variety|array|selection|line|assortment)\s+of\b", re.I),
+    re.compile(r"\b(?:clientele|clients|customers)\s*,?\s+(?:include|includes|including|such as)\b|"
+               r"\b(?:range|roster|list|variety) of (?:clientele|clients|customers)\b", re.I),
+    re.compile(r"\b(?:quality|high-quality|top-quality|premium|top-notch)\s+(?:products and services|products|services)\b", re.I),
+)
+
+
+def company_pitch(title: str, summary: str = "") -> bool:
+    """'... providing a wide range of rental products ... Their offerings include dumpsters, portable restrooms ... serves a
+    range of clientele, including the Texas Rangers': a company profile made of its catalog and its clients reads like an ad
+    (render 893). It takes two of the marks: one is a news story's passing description of a company's line of work."""
+    text = f"{title or ''} {(summary or '')[:1500]}"
+    return sum(1 for mark in _PITCH_MARKS if mark.search(text)) >= 2
+
+
 _IN_GAME_RE = re.compile(r"\b(?:at halftime|at the half|at the break|halftime (?:lead|score|deficit|update)|lead[s]? .{0,40} at halftime|"
                          r"after (?:the )?(?:first|second|third|1st|2nd|3rd) (?:quarter|period|half|inning)|through \d+ innings|"
                          r"live updates?|live score|live blog|live coverage|in progress)\b", re.I)
@@ -5214,6 +5239,11 @@ _NOT_SPORTS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state pa
                             r"chancellor|professors?|faculty|researchers?|scientists?|trustees|regents|library)\b|"
                             r"\b(?:deans?|provost|chancellor|professors?|faculty|researchers?|scientists?) (?:at|of|for|from) "
                             r"(?:tcu|texas christian university)\b|"
+                            # Dec 15, render 893: the City of Arlington's "Local Business Leverages Arlington EDC Programs for
+                            # Continued Growth" was filed as sports for the team on the company's client list ("serves a range of
+                            # clientele, including the Texas Rangers, City of Arlington, DFW Airport"): a team that buys from a
+                            # company is the company's customer, never the story
+                            r"\b(?:clientele|clients|customers)\s*,?\s+(?:include|includes|included|including|such as)\b[^.;]{0,160}|"
                             r"[’'”\"]\s*stars?\b|\b(?:movie|film|tv|television|hollywood|reality|pop|country(?: music)?|music|broadway|"
                             r"a-list|netflix|cast|rock|rap|k-pop|youtube|tiktok|soap|child|guest|co-|celebrity) ?stars?\b|"
                             r"\bstar-studded\b|\bstars? (?:in|of) (?:the )?(?:new |upcoming |hit )?(?:film|movie|series|show|sequel|musical)\b|"
@@ -5876,6 +5906,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and brokerage_release(story.title, story.summary or ""):
             dropped.append((story, "a broker's release about a deal it brokered (reads like an ad)"))   # Dec 8, render 652
+            continue
+        if story.source_kind == "rss" and company_pitch(story.title, story.summary or ""):
+            dropped.append((story, "a company profile that lists what it sells and to whom (reads like an ad)"))   # render 893
             continue
         if story.source_kind == "rss" and other_city_civic(story.title):
             dropped.append((story, "another city's street or park dedication"))

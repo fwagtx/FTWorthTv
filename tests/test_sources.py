@@ -2176,3 +2176,57 @@ def test_check_in_1215_the_weekly_feed_check_fails_only_on_an_enabled_feed(setti
     assert cli.cmd_sources(argparse.Namespace()) == 1
     out = capsys.readouterr().out
     assert "FAIL Fort Worth Report" in out and "Fix or delete failing entries" in out
+
+
+def test_render_893_a_company_profile_of_its_catalog_and_clients_is_an_ad_and_a_client_team_is_no_sports(settings, now):
+    """Dec 15, render 893: the City of Arlington's "Local Business Leverages Arlington EDC Programs for Continued Growth" was
+    drafted for 1:08 with the company's catalog for a caption ("providing a wide range of rental products ... Their offerings
+    include dumpsters, portable restrooms, temporary and sound fencing ...") and filed as sports for the Texas Rangers on its
+    client list."""
+    from datetime import timedelta
+    from ftworthtv.filters import company_pitch, filter_stories, infer_category
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    title = "Local Business Leverages Arlington EDC Programs for Continued Growth"
+    body = ("Stay informed with this twice-weekly e-newsletter sent right to your inbox. For Leonard and Barbara Oldums, owners "
+            "of Arlington-based Industrial Solutions Company, business success comes in many forms. Beyond providing quality "
+            "products and services, they value building relationships and investing in their community. For 15 years, the "
+            "Oldums have served Tarrant and Dallas counties and surrounding areas, providing a wide range of rental products for "
+            "industrial and construction use. Their offerings include dumpsters, portable restrooms, temporary and sound "
+            "fencing, jobsite trailers, generators, barricades, and handwashing stations. The company also distributes wholesale "
+            "safety and janitorial supplies and manufactures converted disposable wipes. Industrial Solutions Company serves a "
+            "range of clientele, including the Texas Rangers, City of Arlington, DFW Airport, Live! by Loews and Texas…")
+    assert company_pitch(title, body)
+    assert company_pitch("Meet the family behind Cowtown Rentals",
+                         "The shop offers a full range of party rentals. Its clients include the Fort Worth Zoo and TCU.")
+    assert company_pitch("Small business spotlight: Panther City Supply",
+                         "Its products include safety vests and gloves, and its customers include Bell Textron.")
+    # one passing description of a company's line of work is a news story's, and it stays
+    assert not company_pitch(title, body.split(" Their offerings")[0].replace("quality products and services", "work"))
+    assert not company_pitch("Lockheed Martin to add 1,000 jobs at Fort Worth plant",
+                             "The plant builds the F-35, and its customers include the U.S. Air Force and 19 other nations.")
+    assert not company_pitch("New taqueria opens on Magnolia Avenue",
+                             "The restaurant offers a wide variety of tacos, from barbacoa to al pastor, and opens at 7 a.m.")
+    assert not company_pitch("Fort Worth hardware store closes after 70 years",
+                             "Customers lined up Saturday to say goodbye to the store's longtime owners.")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="779773a20d8cb4c4", source="City of Arlington", source_kind="rss", title=title, summary=body,
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/Local-Business-Leverages-Arlington-EDC-Programs-for-"
+                      "Continued-Growth",
+                  published=now - timedelta(hours=1), category_hint="community", official=True, always_relevant=True,
+                  weight=1.0, image_policy="source_image",
+                  image_url="https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-oldums-2026-12-15.jpg",
+                  image_credit="Photo: City of Arlington", extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "a company profile that lists what it sells and to whom (reads like an ad)"
+
+    # a team on a company's client list is its customer: the story is the company's, never sports
+    assert infer_category(story) != "sports"
+    news = Story(id="x", source="Fort Worth Report", source_kind="rss", title="Arlington uniform maker expands into a new plant",
+                 summary="The company's clients include the Texas Rangers and the Dallas Cowboys. It will hire 80 workers.",
+                 url="https://fortworthreport.org/x", published=now, category_hint="business")
+    assert infer_category(news) == "business"
+    game = Story(id="y", source="Fort Worth Report", source_kind="rss", title="Texas Rangers beat Astros in Arlington",
+                 summary="The Texas Rangers won 5-3 on Tuesday night.", url="https://fortworthreport.org/y", published=now)
+    assert infer_category(game) == "sports"
