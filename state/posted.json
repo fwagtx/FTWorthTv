@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 12
+    "2026-12-15": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -290,7 +290,7 @@
     },
     "2026-12-15": {
       "breaking": 1,
-      "community": 2,
+      "community": 3,
       "crime": 3,
       "politics": 2,
       "sports": 1,
@@ -436,7 +436,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -577,7 +577,7 @@
     },
     "2026-12-15": {
       "dfw": 3,
-      "local": 7,
+      "local": 8,
       "texas": 2
     }
   },
@@ -737,6 +737,11 @@
       "reason": "daily cap for weather reached",
       "title": "LIVE RADAR: Tracking weather across North Texas"
     },
+    "eab37049c6e98f17": {
+      "at": "2026-12-15T16:20:54.495572+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Amazon employee killed in shooting outside warehouse near DFW Airport"
+    },
     "f3af91efe1fe4963": {
       "at": "2026-12-14T04:49:50.520996+00:00",
       "reason": "daily cap for weather reached",
@@ -759,7 +764,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T12:18:00-06:00",
+  "last_post_at": "2026-12-15T12:43:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5691,6 +5696,19 @@
       "title": "Arlington pastor found guilty in real estate fraud case",
       "url": "https://www.nbcdfw.com/news/local/north-texas-pastor-found-guilty-in-real-estate-fraud-case/4109007/"
     },
+    "d81a6ef7a93a246f": {
+      "at": "2026-12-15T12:43:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469734453",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3062423952945467248",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/City-to-Dedicate-Touched-by-Time-Sculpture-Downtown-on-Dec.-18-2026"
+    },
     "d8547c25aa0d059c": {
       "at": "2026-12-08T19:21:00-06:00",
       "category": "crime",
@@ -9173,12 +9191,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 479,
+  "total_posts": 480,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T14:55:22.274771+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Bradford’s recent Fort Worth signings"
+    },
+    "0878b56f58c89d1d": {
+      "at": "2026-12-15T16:20:54.497143+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Al Pacino, Samuel L. Jackson and Kathryn Hahn Among Presenters for Golden Globes Special Honoring Melissa McCarthy and Sylvester Stallone"
     },
     "0c08bcf3359391c8": {
       "at": "2026-12-14T22:21:14.319143+00:00",
@@ -9191,7 +9214,7 @@
       "title": "11 Days of Giving: How Fort Worth Five Loaves & Two Fish feeds neighbors in need"
     },
     "135d11b643cb4f09": {
-      "at": "2026-12-14T18:19:47.218631+00:00",
+      "at": "2026-12-15T16:20:54.497151+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
     },
@@ -9216,7 +9239,7 @@
       "title": "Texas museum dusts off Blockbuster and Beanie Babies in rad '90s exhibit"
     },
     "59acda5dfe1be908": {
-      "at": "2026-12-15T13:17:41.805679+00:00",
+      "at": "2026-12-15T16:20:54.497077+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
     },
@@ -9229,6 +9252,16 @@
       "at": "2026-12-14T23:47:29.101666+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
+    },
+    "7216f92135cb55dc": {
+      "at": "2026-12-15T16:20:54.497149+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Arlington junior high school evacuated after electronic device malfunctioned, produced smoke"
+    },
+    "7f5ea0a2f2e335b6": {
+      "at": "2026-12-15T16:20:54.497138+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Al Pacino, Carol Burnett & Samuel L. Jackson Among Presenters And Guests For Golden Globes Special Honoring Melissa McCarthy & Sylvester Sta"
     },
     "82b4ba3b8189df26": {
       "at": "2026-12-15T14:20:42.218128+00:00",
@@ -9251,19 +9284,14 @@
       "title": "City prepared to provide emergency overflow shelter in cold weather"
     },
     "9f2cb96d6637343b": {
-      "at": "2026-12-15T13:17:41.805710+00:00",
+      "at": "2026-12-15T16:20:54.497106+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Sandman Signature Fort Worth Downtown Welcomes Guests Back to Historic Waggoner Building"
     },
-    "a52368ac795d75ae": {
-      "at": "2026-12-14T16:16:05.960294+00:00",
+    "a56f6df8e7b9432b": {
+      "at": "2026-12-15T16:20:54.497102+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Muslim council urges DFW mosques to hire armed guards amid threats"
-    },
-    "a93594770e8afb72": {
-      "at": "2026-12-14T16:16:05.960273+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'Anything could have happened': UT students raise campus homelessness concerns"
+      "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
     "b39d6feae1c82919": {
       "at": "2026-12-14T19:17:43.618228+00:00",
@@ -9301,7 +9329,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "d377782fdc56455e": {
-      "at": "2026-12-15T13:17:41.805706+00:00",
+      "at": "2026-12-15T16:20:54.497145+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
     },
@@ -9309,11 +9337,6 @@
       "at": "2026-12-14T22:52:56.865826+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth chef brings new American bistro to Ridglea neighborhood"
-    },
-    "d90739c122d7eb78": {
-      "at": "2026-12-14T16:16:05.960298+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
     "e8c0d434822c2fe4": {
       "at": "2026-12-14T17:46:09.659539+00:00",
