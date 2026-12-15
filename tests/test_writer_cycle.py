@@ -10505,3 +10505,54 @@ def test_render_859_a_note_that_someone_is_not_identified_never_leads_a_caption(
         == ["A woman died in a crash on I-30 on Sunday, police said.", "She has not been identified as of publication."]
     assert _sentences("The suspect has not been arrested. Police are looking for a gray sedan seen leaving the scene.") == \
         ["The suspect has not been arrested.", "Police are looking for a gray sedan seen leaving the scene."]
+
+
+ICE_HUNGER_STRIKES = (
+    "Immigrants at Texas detention centers have reported hunger strikes over poor medical care, unsanitary conditions and "
+    "food. ICE denies the protests. Immigrants in detention centers across Texas are on a hunger strike, protesting what they "
+    "say are inhumane conditions that include poor medical care , unsanitary dorms, rotting food and dirty water, according "
+    "to advocates and letters written by the detainees. People at the South Texas ICE Processing Center in Pearsall wrote "
+    "letters to news outlets and Democratic elected officials describing worms in the food and mold in the showers. Advocates "
+    "say other detainees at the El Paso Processing Center , the Montgomery Processing Center in Conroe and the T. Don Hutto "
+    "Detention Center in Taylor have also participated in hunger strikes.")
+
+
+def test_render_883_a_shower_stall_is_not_weather_and_a_short_denial_stays_with_its_claim(settings):
+    """Dec 15, render 883: the Texas Tribune's "Detainees report hunger strikes at four Texas ICE facilities over living
+    conditions" was filed as weather for "mold in the showers", its only keyword, and its caption dropped the dek's second
+    sentence, "ICE denies the protests.", under the six-word floor: it told the detainees' side alone. The 7:18 post went out
+    as politics with the denial, mended by hand."""
+    from ftworthtv.filters import _NOT_WEATHER_RE, infer_category
+    from ftworthtv.writer import write_copy
+    now = datetime(2026, 12, 15, 12, 15, tzinfo=timezone.utc)
+    st = Story(id="e0d7c51d9269ff33", source="The Texas Tribune", source_kind="rss",
+               url="https://feeds.texastribune.org/link/16799/17570264/hunger-strikes-texas-ice-facilities-immigrants-detainee",
+               published=datetime(2026, 12, 15, 11, 0, tzinfo=timezone.utc),
+               title="Detainees report hunger strikes at four Texas ICE facilities over living conditions",
+               summary=ICE_HUNGER_STRIKES, extra={"scope": "texas"})
+    assert infer_category(st) == "politics"
+    st.category = "politics"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption == (
+        "Immigrants at Texas detention centers have reported hunger strikes over poor medical care, unsanitary conditions and "
+        "food. ICE denies the protests.\n\nPeople at the South Texas ICE Processing Center in Pearsall wrote letters to news "
+        "outlets and Democratic elected officials describing worms in the food and mold in the showers."), copy.caption
+    # a bathroom's shower is not a rain shower; a forecast's showers still are
+    for text in ("mold in the showers", "inmates were locked inside the shower", "a broken shower stall",
+                 "a baby shower at the library"):
+        assert _NOT_WEATHER_RE.search(text), text
+    for text in ("scattered showers and storms Tuesday", "a break in the showers by noon", "showers head east this afternoon",
+                 "a lull in the showers"):
+        assert not _NOT_WEATHER_RE.search(text), text
+    rain = Story(id="w1", source="NBC 5 Dallas-Fort Worth", source_kind="rss", url="https://example.com/w", published=now,
+                 title="Scattered showers and storms move through North Texas Tuesday",
+                 summary="Showers and a few storms are expected in Fort Worth through the afternoon.")
+    assert infer_category(rain) == "weather"
+    # the denial goes with the claim it answers; a short line that denies nothing still goes
+    assert _sentences("Parents say the district ignored repeated complaints about the bus route. The district denies the claims.") \
+        == ["Parents say the district ignored repeated complaints about the bus route.", "The district denies the claims."]
+    assert _sentences("Parents say the district ignored repeated complaints about the bus route. It was raining.") \
+        == ["Parents say the district ignored repeated complaints about the bus route."]
+    # a denial with nothing kept before it never opens a caption
+    assert _sentences("The district denies the claims. Buses will run on the usual routes after the winter break.") \
+        == ["Buses will run on the usual routes after the winter break."]

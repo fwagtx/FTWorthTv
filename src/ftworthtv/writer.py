@@ -1495,6 +1495,12 @@ def _in_exchange(merged: list[str], k: int) -> bool:
 _UNIDENTIFIED_NOTE_RE = re.compile(
     r"^(?:As of (?:publication|press time|this (?:writing|report)),?\s+)?(?:[\w'’-]+\s+){1,4}?(?:has|have|had) (?:still )?not "
     r"(?:yet )?been (?:publicly )?(?:identified|named|released)(?:\s+as of (?:publication|press time|this (?:writing|report)))?\.$")
+# the other side's short denial ("ICE denies the protests.", "The district disputes those claims."): under the six-word floor,
+# but it answers the claim just before it and goes with it (render 883)
+_SHORT_DENIAL_RE = re.compile(
+    r"^[A-Z][\w.&'’-]*(?:\s+[\w.&'’-]+){0,4}?\s+(?:denies|deny|denied|disputes|dispute|disputed|rejects|reject|rejected)\s+"
+    r"(?:the\s+|those\s+|these\s+|any\s+|all\s+|such\s+)?(?:claims?|allegations?|accusations?|protests?|reports?|charges?|"
+    r"wrongdoing|it|them)\.$")
 
 
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
@@ -1567,6 +1573,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     pending_q = None                                          # a lede's question, kept only when the next sentence refers back to it
     last_kept = -2
     origin: dict[str, int] = {}                               # each kept sentence's place in the text, for the one after it
+    denied: dict[str, str] = {}                               # a kept short denial -> the claim it answers (render 883)
     for k, part in enumerate(merged):
         prev_q, pending_q = pending_q, None
         if part.count('"') % 2 == 1 or part.count("“") != part.count("”"):
@@ -1631,6 +1638,18 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 cap = limit + 40      # Dec 11, render 774: "State regulators requesting ..." before "The request comes after ..."
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
+        if out and last_kept == k - 1 and _SHORT_DENIAL_RE.match(part):
+            # Dec 15, render 883: the Texas Tribune's dek "Immigrants at Texas detention centers have reported hunger strikes
+            # over poor medical care, unsanitary conditions and food. ICE denies the protests." lost its second sentence to
+            # the six-word floor, and the caption told the detainees' side alone: a short denial right after the claim it
+            # answers stays with it
+            denied[part] = out[-1]
+            out.append(part)
+            origin[part] = k
+            last_kept = k
+            if len(out) >= want:
+                break
+            continue
         if len(part) < 25 or len(part) > cap or not part.endswith((".", "!", "?", '"', "”", "’", ")")) or len(part.split()) < 6:
             continue
         if _PROMO_SENTENCE_RE.search(part):
@@ -1672,9 +1691,11 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], kept):
             continue                                          # "He is not yet in custody." with the suspect's sentence gone (render 609)
         if swap:
-            out.pop(0)
+            gone = out.pop(0)
+            denied.update({d: part for d, c in denied.items() if c == gone})    # it answers what takes the dek's place
         if day_dek:
-            out[0] = part                                     # "Trustees took a new vote and approved the contract 6-0 on Dec. 10, ..."
+            denied.update({d: part for d, c in denied.items() if c == out[0]})
+            out[0] = part                                    # "Trustees took a new vote and approved the contract 6-0 on Dec. 10, ..."
             origin[part] = k
             if len(out) == 1:
                 last_kept = k
@@ -1784,6 +1805,14 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 out.pop(i)
                 continue
         i += 1
+    # a short denial follows the claim it answers wherever the moves above put that claim, and goes when the claim went:
+    # "ICE denies the protests." never opens a caption or answers another sentence (render 883)
+    for d in [s for s in out if s in denied]:
+        out.remove(d)
+        claim = denied[d]
+        j = next((i for i, s in enumerate(out) if s == claim or claim[-40:] in s), None)
+        if j is not None:
+            out.insert(j + 1, d)
     for i in range(1, len(out)):
         out[i] = _drop_repeated_time_opener(out[i - 1], out[i])
     return out

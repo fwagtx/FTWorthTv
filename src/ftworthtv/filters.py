@@ -102,7 +102,13 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # the "cultural district" in its lead: a council's vote, taken or put off, and a city's zoning code are city hall
                  "council delays", "council delayed", "council votes", "council voted", "council approves", "council approved",
                  "council rejects", "council rejected", "council postpones", "council postponed", "council tables",
-                 "council tabled", "delays vote", "delayed a vote", "delayed the vote", "form-based code", "form-based codes"],
+                 "council tabled", "delays vote", "delayed a vote", "delayed the vote", "form-based code", "form-based codes",
+                 # Dec 15, render 883: the Texas Tribune's "Detainees report hunger strikes at four Texas ICE facilities over
+                 # living conditions" named no politics word and fell to weather: immigration enforcement and the detention
+                 # centers it runs are government policy (never "ice" alone, which is weather: only the phrases)
+                 "immigration and customs enforcement", "ice detention", "ice facility", "ice facilities", "ice agents",
+                 "ice raids", "immigration raids", "immigration enforcement", "immigration detention", "detention center",
+                 "detention centers", "detainees", "deportation", "deportations"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
@@ -5006,7 +5012,13 @@ _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|co
                              r"risk reduction|infrastructure|bonds?|stud(?:y|ies)|maps?|projects?|channels?)\b"
                              # Nov 26, render 261: the Fort Worth Report's state-bird story ("Others hail the mockingbird") was
                              # drafted with a supercell: to hail someone, or to hail from somewhere, is not weather
-                             r"|\ball hail\b|\bhail(?:s|ed|ing)? (?:the|as|from|a|an|it|its|their|his|her|our|this|that|him|them)\b", re.I)
+                             r"|\ball hail\b|\bhail(?:s|ed|ing)? (?:the|as|from|a|an|it|its|their|his|her|our|this|that|him|them)\b"
+                             # Dec 15, render 883: the Texas Tribune's "Detainees report hunger strikes at four Texas ICE facilities
+                             # over living conditions" was filed as weather for "mold in the showers" in its lead, its only keyword: a
+                             # shower stall, a shower room or a baby shower is not a rain shower ("a break in the showers" still is)
+                             r"|(?<!\bbreak )(?<!\blull )(?<!\bpause )(?<!\bletup )\b(?:in|inside) the showers?\b"
+                             r"|\bshowers? (?:stalls?|rooms?|curtains?|floors?|drains?|facilities)\b|\b(?:bridal|baby|wedding) showers?\b",
+                             re.I)
 # a council's meeting notice is local government, whatever its agenda lists (cold-weather preparations, a flood grant, a museum)
 _MEETING_TITLE_RE = re.compile(r"\b(?:work sessions?|council meetings?|special[- ]called meetings?|city council|commissioners(?:'|’)? court)\b",
                                re.I)
