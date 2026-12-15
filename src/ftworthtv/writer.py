@@ -702,9 +702,38 @@ def _points_into_dropped(part: str, kept: list[str], title: str = "") -> bool:
     return not (named.search(" ".join(kept)) or named.search(title or ""))
 
 
+# Dec 14, render 874: the Fort Worth Report's "Unplanned air pollution events in the state decreased by half. How did North
+# Texas fare?" lost "A report from the Environment Texas Research & Policy Center shared Dec. 8 showed ..." for its length (232
+# characters) and kept "Advocates with the group attribute the decline to increased state enforcement for air quality
+# violators.": which group went with the sentence before it. "The group" (the organization, the nonprofit, the coalition)
+# points back at the sentence that named it, as "The request" does: that sentence may run 40 characters long to stay, and
+# when it went all the same and nothing we keep, nor the headline, names a group, the sentence that points back goes too
+_GROUP_REF_RE = re.compile(r"\b(?:the|that) (?:(?:advocacy|nonprofit|environmental|research|watchdog|activist|civic|community|"
+                           r"policy) )?(group|organization|nonprofit|coalition|association|foundation|institute|"
+                           r"think tank|watchdog)s?\b", re.I)
+_ORG_NAME_RE = re.compile(r"(?:\b[A-Z][\w&'’.-]*\s+(?:&\s+)?){1,6}(?:Center|Centre|Institute|Foundation|Association|Coalition|"
+                          r"Council|Society|Alliance|Fund|Project|Network|Group|League|Federation|Partnership|Collaborative|"
+                          r"Initiative|Committee|Commission|Organization|Union|Club)\b")
+
+
+def _names_dropped_group(part: str, dropped: list[str], kept: list[str], title: str = "") -> bool:
+    """"Advocates with the group attribute ..." right after a dropped "A report from the Environment Texas Research & Policy
+    Center ...": the group was named only in the sentences that went, and no kept sentence or the headline names one."""
+    m = _GROUP_REF_RE.search(part or "")
+    if not m or not dropped or _ORG_NAME_RE.search(part):
+        return False
+    noun = re.compile(rf"\b{re.escape(m.group(1))}s?\b", re.I)
+    have = f"{' '.join(kept)} {title or ''}"
+    if _ORG_NAME_RE.search(have) or noun.search(have):
+        return False
+    gone = " ".join(dropped)
+    return bool(_ORG_NAME_RE.search(gone) or noun.search(gone))
+
+
 def _named_by_next(part: str, following: str, kept: list[str], title: str = "") -> bool:
-    """The sentence the next one points back at ("State regulators requesting ..." before "The request comes after ...")."""
-    return _names_dropped_act(following, [part], kept, title)
+    """The sentence the next one points back at ("State regulators requesting ..." before "The request comes after ...", "A
+    report from the Environment Texas Research & Policy Center ..." before "Advocates with the group ...")."""
+    return _names_dropped_act(following, [part], kept, title) or _names_dropped_group(following, [part], kept, title)
 
 
 # Dec 6, render 609: CBS News Texas's "Pedestrian killed in street racing incident, Fort Worth police say" kept "He is not
@@ -1638,6 +1667,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "That item, and another ...": the item went with its sentence (render 778)
         if last_kept != k - 1 and _names_dropped_act(part, merged[max(last_kept + 1, 0):k], kept, title):
             continue                                          # "The request comes after ...": the request went with its sentence
+        if last_kept != k - 1 and _names_dropped_group(part, merged[max(last_kept + 1, 0):k], kept, title):
+            continue                                          # "Advocates with the group ...": the group went with its sentence (render 874)
         if _PRONOUN_OPENER_RE.match(part) and last_kept != k - 1 and _brings_in_someone(merged[max(last_kept + 1, 0):k], kept):
             continue                                          # "He is not yet in custody." with the suspect's sentence gone (render 609)
         if swap:

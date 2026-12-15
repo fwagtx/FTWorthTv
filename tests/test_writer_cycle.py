@@ -7893,6 +7893,62 @@ def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_n
         ["Today will be cloudy.", "However, winds gust to 20 mph."]
 
 
+def test_render_874_the_group_keeps_the_sentence_that_names_it(settings):
+    """Dec 14, render 874. The Fort Worth Report's "Unplanned air pollution events in the state decreased by half. How did North
+    Texas fare?" dropped "A report from the Environment Texas Research & Policy Center shared Dec. 8 showed ..." for its length
+    (232 characters) and kept "Advocates with the group attribute the decline to increased state enforcement for air quality
+    violators.": on our page, which group was never said. "The group" points back at the sentence that named it, as "The
+    request" does: that sentence may run 40 characters long to stay, and when it goes all the same, so does the sentence that
+    points back at it."""
+    from ftworthtv.writer import _GROUP_REF_RE, _ORG_NAME_RE, _names_dropped_group, write_copy
+    title = "Unplanned air pollution events in the state decreased by half. How did North Texas fare?"
+    dek = ("The decline in Texas’ unauthorized emissions occurred between 2015 and 2025. DFW sites contributed small portion of "
+           "unplanned pollution last year.")
+    north = ("North Texas accounted for a small portion — .2% — of the state’s unplanned emissions between 2024 and 2025, "
+             "according to newly released data.")
+    report = ("A report from the Environment Texas Research & Policy Center shared Dec. 8 showed the state’s industrial facilities "
+              "released fewer unintentional emissions events between 2024 and 2025 — half the number of events — than a decade "
+              "ago.")
+    advocates = "Advocates with the group attribute the decline to increased state enforcement for air quality violators."
+    assert len(report) > 220
+    summary = " ".join([dek, north, report, advocates, "Industrial facilities across the state, including power plants, released "
+                        "43 million pounds of air pollution between September 2024 and August 2025 during 1,759 emission events, "
+                        "the report by Environment Texas showed. State law describes emission events as moments when…"])
+    story = Story(id="e74d25a32fa210d2", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/14/unplanned-air-pollution-events-in-the-state-decrease-by-half-how-"
+                  "did-north-texas-fare/", published=datetime(2026, 12, 15, 0, 3, 47, tzinfo=timezone.utc), category="other",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport", "feed_tags": ["Environment"]})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 15, 0, 44, 53, tzinfo=timezone.utc), force_template=True)
+    assert "the group" not in copy.caption, copy.caption
+    assert "Environment Texas Research & Policy Center" in copy.caption, copy.caption
+    assert copy.caption.startswith("The decline in Texas’ unauthorized emissions"), copy.caption
+
+    for t in (advocates, "The nonprofit said it will appeal.", "That coalition plans to sue the state.",
+              "The advocacy group's director spoke at the hearing.", "The groups filed comments in March."):
+        assert _GROUP_REF_RE.search(t), t
+    for t in ("A group of residents spoke at the meeting.", "The grouping of the two bills drew objections."):
+        assert not _GROUP_REF_RE.search(t), t
+    for t in (report, "The Texas Public Policy Foundation released the study.", "Texas Civil Rights Project lawyers filed suit."):
+        assert _ORG_NAME_RE.search(t), t
+    for t in (advocates, "Fort Worth police said the driver fled.", "State law describes emission events as moments when…"):
+        assert not _ORG_NAME_RE.search(t), t
+
+    assert _names_dropped_group(advocates, [report], [dek, north], title)
+    # nothing went, or what went named no group: nothing to point back at
+    assert not _names_dropped_group(advocates, [], [dek, north], title)
+    assert not _names_dropped_group(advocates, ["Industrial facilities released 43 million pounds of air pollution."], [north], title)
+    # a kept sentence, or the headline, names the group or says "group": the reader knows which one
+    assert not _names_dropped_group(advocates, [report], ["The Environment Texas Research & Policy Center counted 1,759 events."],
+                                    title)
+    assert not _names_dropped_group("The group plans to return next month.",
+                                    ["Members of the Westside Neighborhood Association spoke Tuesday."],
+                                    ["A group of residents asked the council to slow traffic on Vickery Boulevard."])
+    assert not _names_dropped_group(advocates, [report], [north], "Advocacy group says unplanned pollution events fell by half")
+    # the sentence names the group itself
+    assert not _names_dropped_group("The group, the Environment Texas Research & Policy Center, credits state enforcement.",
+                                    [report], [north], title)
+
+
 def test_render_873_a_store_takes_its_own_picture_or_none(settings, tmp_path, monkeypatch):
     """Dec 14, render 873. The Fort Worth Report's "Fort Worth's new customer service store expected to draw 63K toll customers
     annually" (the North Texas Tollway Authority's new TollTag store at 4987 S. Hulen St.; the page's pictures were a screenshot
