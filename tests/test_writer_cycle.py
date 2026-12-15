@@ -10768,3 +10768,106 @@ def test_render_891_a_picture_the_source_names_a_rendering_is_credited_as_one(se
     story.image_url = base + "articles-touched-by-time-rendering.jpg"
     assert rendering_credit(story, "Radar: NWS Fort Worth (public domain)") == "Radar: NWS Fort Worth (public domain)"
     assert quote_footer(story, "Photo: Jane Doe via Pexels") == "Photo: Jane Doe via Pexels"
+
+
+def _render_895_files():
+    from ftworthtv.images.providers import PhotoCandidate
+
+    def cand(i, name, alt="", places="", where=None, taken=""):
+        return PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc", provider="wikimedia",
+                              title=name.replace("_", " ").rsplit(".", 1)[0], source_url=f"https://commons.wikimedia.org/wiki/File:{name}",
+                              alt=alt, places=places, where=where, taken=taken)
+    # the two files' own Commons records, as the search read them
+    waterton = cand(175205897, "Lockheed_Martin_Waterton_Campus.jpg",
+                    alt="Lockheed Martin Waterton Campus outside of Denver, Colorado, U.S.",
+                    places="Buildings in Jefferson County, Colorado|Self-published work|Files with coordinates missing SDC location of "
+                           "creation|Images taken by Sdkb|September 2025 in Colorado|Lockheed Martin - Waterton Canyon Campus",
+                    where=(39.486458, -105.090236), taken="2025-09-15")
+    calavera = cand(154191096, "Calavera_of_Frida_Kahlo.jpg", alt="Calavera of Frida Kahlo, Day of the Dead in Mexico",
+                    places="Day of the Dead|Alfeñiques|Self-published work|Information field template with formatting",
+                    taken="2024-10-22")
+    return waterton, calavera, cand
+
+
+def test_render_895_a_companys_campus_in_another_state_is_not_its_building_here(settings, monkeypatch):
+    """Dec 15, render 895: NBC 5's "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ" (a
+    730,000-square-foot building at 4333 Amon Carter Blvd. in Fort Worth) was drafted with Commons' "Lockheed Martin Waterton
+    Campus", the company's campus outside Denver, Colorado. It was skipped by hand."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import abroad_matters, facility_elsewhere, find_photo
+    waterton, _, cand = _render_895_files()
+    title = "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
+    story = (f"{title} Lockheed Martin signed a more-than-eight-year lease for a 730,000-square-foot building at the former "
+             "American Airlines headquarters at 4333 Amon Carter Blvd. in Fort Worth. The building will serve as additional office "
+             "space as part of Lockheed's efforts to expand munition production in Grand Prairie.")
+    assert facility_elsewhere(waterton, story)
+    # the company's buildings here, its planes anywhere, a chain's store elsewhere and a plant elsewhere in Texas keep their pictures
+    plant = cand(1, "Lockheed_Martin_Aeronautics_plant_Fort_Worth.jpg", alt="Air Force Plant 4, Fort Worth, Texas, U.S.",
+                 places="Air Force Plant 4|Buildings in Fort Worth, Texas|Lockheed Martin")
+    jet = cand(2, "F-35A_Lightning_II_Lockheed_Martin_at_Luke_AFB.jpg", alt="An F-35A over Luke Air Force Base, Arizona",
+               places="Lockheed Martin F-35A Lightning II|Luke Air Force Base|Aircraft in Arizona")
+    store = cand(3, "Trader_Joe's_store_Hollywood_Boulevard.jpg", alt="Trader Joe's in Los Angeles, California",
+                 places="Trader Joe's stores in California")
+    austin = cand(4, "Samsung_Austin_Semiconductor_plant.jpg", alt="Samsung's chip plant in Austin, Texas",
+                  places="Buildings in Austin, Texas")
+    for keep in (plant, jet, store, austin):
+        assert not facility_elsewhere(keep, story), keep.title
+    # a story that names the other state keeps that state's campus
+    assert not facility_elsewhere(waterton, "Lockheed Martin moves 300 jobs from its Colorado campus to Fort Worth")
+    # "Lockheed Martin" reads like a person's name, so the scene-abroad check never ran: the building check holds for any search
+    query = [("Lockheed Martin", (), ("lockheed martin",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[waterton, plant]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title,
+                      at_home=abroad_matters("entity:lockheed martin", "local"), home_story=True) is plant
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[waterton]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=True) is None
+    # a national story is not set here
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[waterton]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title) is waterton
+
+
+def test_render_895_a_calavera_dressed_as_frida_kahlo_is_not_kahlo(settings, monkeypatch):
+    """Dec 15, render 895: CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" was drafted with
+    Commons' "Calavera of Frida Kahlo", a Day of the Dead skeleton figure dressed as her, filed among the "Alfeñiques" (sugar
+    figures). It was skipped by hand."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import find_photo, likeness_photo
+    _, calavera, cand = _render_895_files()
+    title = "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
+    story = (f"{title} Iconic Mexican artist Frida Kahlo has been the subject of movies, opera, and now, a full-scale ballet. "
+             "Texas Ballet Theater will present the Texas premiere of Frida in spring 2028.")
+    assert likeness_photo(calavera, "Frida Kahlo", story) and likeness_photo(calavera, "fresh:Frida Kahlo", story)
+    # a likeness that only its description or its categories name counts too
+    sugar = cand(5, "Frida_Kahlo_Toluca_2019.jpg", alt="Frida Kahlo de azúcar en la Feria del Alfeñique, Toluca",
+                 places="Feria del Alfeñique|Sugar skulls")
+    wax = cand(6, "Frida_Kahlo_at_Madame_Tussauds.jpg", alt="Wax figure of Frida Kahlo", places="Wax figures in Madame Tussauds")
+    look = cand(7, "Elvis_on_Main_Street.jpg", alt="An Elvis impersonator on Main Street", places="Elvis impersonators")
+    for other, who in ((sugar, "Frida Kahlo"), (wax, "Frida Kahlo"), (look, "Elvis Presley")):
+        assert likeness_photo(other, who, f"{who} documentary premieres in Fort Worth"), other.title
+    # her photographs keep their place, and so does a story about a likeness
+    portrait = cand(8, "Frida_Kahlo,_by_Guillermo_Kahlo.jpg", alt="Frida Kahlo, photographed by her father",
+                    places="Frida Kahlo|Photographs by Guillermo Kahlo")
+    assert not likeness_photo(portrait, "Frida Kahlo", story)
+    assert not likeness_photo(calavera, "Frida Kahlo", "Fort Worth bakery's sugar skulls of Frida Kahlo sell out for Día de Muertos")
+    # a search for a thing is not asked (a parade's catrinas are the parade), and a doll store's story keeps its dolls
+    parade = cand(9, "Catrinas_at_the_Dia_de_los_Muertos_parade.jpg", alt="Catrinas at the Día de los Muertos parade",
+                  places="Day of the Dead in Texas")
+    assert not likeness_photo(parade, "Día de los Muertos parade", "Día de los Muertos parade returns to Fort Worth")
+    assert not likeness_photo(cand(10, "American_Girl_dolls.jpg"), "American Girl", "American Girl's doll store opens at NorthPark")
+    # an award's statuette is the award (a statuette of a person is the entity search's "statue" avoid word, render 614)
+    trophy = cand(12, "Golden_Globe_Awards_statuette.jpg", alt="Golden Globe statuette")
+    assert not likeness_photo(trophy, "Golden Globe", "Taylor Swift Nominated for a Golden Globe")
+    query = [("Frida Kahlo", (), ("frida kahlo",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[calavera, portrait]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title) is portrait
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[calavera]]))
+    assert find_photo(query, settings, fallback=False, story_text=story, headline=title) is None
+    # a beat search stands in for the story, and a Día de Muertos altar's calaveras are that beat
+    altar = cand(11, "Calaveras_on_a_Dia_de_Muertos_altar.jpg", alt="Sugar calaveras on an altar", places="Day of the Dead altars")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[altar]]))
+    assert find_photo(["Dia de Muertos"], settings, fallback=False, story_text="Dia de Muertos festival returns to Fort Worth",
+                      headline="Dia de Muertos festival returns to Fort Worth", stand_in=True) is altar
+    # and the holiday's own name, which reads like a person's, is not a person
+    assert not likeness_photo(altar, "Dia de Muertos", "Dia de Muertos festival returns to Fort Worth")
+    assert find_photo(["Dia de Muertos"], settings, fallback=False, story_text="Dia de Muertos festival returns to Fort Worth",
+                      headline="Dia de Muertos festival returns to Fort Worth") is altar

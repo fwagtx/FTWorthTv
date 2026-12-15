@@ -642,6 +642,32 @@ def person_aircraft_photo(title: str, query: str, story_text: str) -> bool:
     return bool(looks_like_person(name) and _AIRCRAFT_FILE_RE.search(title or "") and not _AIRCRAFT_STORY_RE.search(story_text or ""))
 
 
+# Dec 15, render 895: CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" searched "Frida Kahlo"
+# and drew Commons' "Calavera of Frida Kahlo" (its description "Calavera of Frida Kahlo, Day of the Dead in Mexico", filed among
+# the "Alfeñiques"): a Day of the Dead skeleton figure dressed as her, on a shelf of other calaveras. A likeness made of something
+# (a calavera, a sugar figure, a doll, a puppet, a wax figure, a bobblehead, a piñata) or played by someone (an impersonator, a
+# lookalike) is not the person, unless the story is about one. The file name may only say "calavera"; its categories say what it
+# is made of. (Statues, busts and paintings are the entity search's ART_WORDS; figurines and cosplay are never photographs.)
+_LIKENESS_RE = re.compile(r"\b(?:calaveras?|catrinas?|alfe[ñn]iques?|sugar skulls?|dolls?|puppets?|marionettes?|"
+                          r"wax (?:figures?|statues?|models?|works?)|waxworks?|bobble-?heads?|pi[ñn]atas?|effig(?:y|ies)|"
+                          r"mannequins?|impersonators?|look-?alikes?|doppelg[äa]ngers?|tribute (?:acts?|artists?|bands?|shows?)|"
+                          r"cardboard cut-?outs?)(?![a-z])", re.I)
+
+
+def likeness_photo(cand: "PhotoCandidate", query: str, story_text: str) -> bool:
+    """The search is for a person and the file (its name, title, description or Commons categories) is a likeness of them made
+    of something or played by someone, for a story about no likeness: "Calavera of Frida Kahlo", among the "Alfeñiques", for a
+    ballet about her."""
+    from .subject import looks_like_person
+    name = re.sub(r"^(?:fresh|category):", "", (query or "").strip(), flags=re.I).strip()
+    if not looks_like_person(name) or _LIKENESS_RE.search(story_text or ""):
+        return False
+    if re.search(r"\b(?:muertos|halloween)\b", name, re.I):
+        return False                  # "Dia de Muertos" reads as a name, but its calaveras are its picture
+    blob = unquote(" ".join([cand.source_url.rsplit("/", 1)[-1], cand.title or "", cand.alt or "", cand.places or ""]))
+    return bool(_LIKENESS_RE.search(blob.replace("_", " ")))
+
+
 def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     """The file is a portrait of a person whom neither the story nor the search names."""
     m = _PERSON_START_RE.match(unquote(title or "").strip())
@@ -1059,7 +1085,7 @@ def placed_elsewhere(cand: "PhotoCandidate", story_text: str, home: tuple[float,
     category naming a country, another US state or a world city the story never names, or (for a local story, `home` given)
     a camera more than `radius_km` from home. Only stand-ins are asked: a named subject (a person, a team, a building, a
     plant) is the same wherever its picture was taken, and Commons files nature and objects by country. (A company's picture
-    taken abroad, for a story set here, is `set_abroad`'s.)"""
+    taken abroad, for a story set here, is `set_abroad`'s; one of its buildings in another state, `facility_elsewhere`'s.)"""
     if cand.places and story_text and foreign_place_photo(cand.places, story_text):
         return True
     return bool(home and cand.where and km_between(home, cand.where) > radius_km)
@@ -1068,7 +1094,8 @@ def placed_elsewhere(cand: "PhotoCandidate", story_text: str, home: tuple[float,
 # Dec 8, render 658: WFAA's "Waymo expands service area in Dallas" drew "Waymo muc 20261030 152229.jpg", "Waymo test and
 # surveying car in Munich, Germany" ("2026 in Munich" among its categories), German plates and German lettering on the tailgate.
 # A company's car, store or plane is the company wherever it was photographed, but a story set here shown with a scene abroad
-# reads as another country's news. People stay out: a person is the same person on a visit to Munich.
+# reads as another country's news. People stay out: a person is the same person on a visit to Munich. (A company's campus, plant
+# or offices in another state are one place too: `facility_elsewhere`.)
 _ABROAD_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(c) for c in sorted(_COUNTRIES + _WORLD_CITIES, key=len, reverse=True))
                         + r")(?![a-z])")
 HOME_SCOPES = ("local", "dfw", "texas")
@@ -1080,6 +1107,24 @@ def set_abroad(cand: "PhotoCandidate", story_text: str) -> bool:
     blob = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", f"{cand.alt or ''} {cand.places or ''}".lower()))
     story = (story_text or "").lower()
     return any(m.group(1) not in story for m in _ABROAD_RE.finditer(blob))
+
+
+# Dec 15, render 895: NBC 5's "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ" (a
+# 730,000-square-foot building at 4333 Amon Carter Blvd. in Fort Worth) drew Commons' "Lockheed Martin Waterton Campus", its
+# description "Lockheed Martin Waterton Campus outside of Denver, Colorado, U.S." and "Buildings in Jefferson County, Colorado"
+# among its categories: the company's campus in the Colorado foothills. A company's car, plane or store is the company wherever it
+# was photographed, but a campus, a plant, offices or a headquarters is one place: for a story set here, a building the file's own
+# record sets in another state, a country or a world city the story never names is that place's building, and reads as its news.
+# The file name seldom says where; its description and categories do. It holds whatever the search was for: "Lockheed Martin"
+# reads like a person's name, so `set_abroad` never asked.
+def facility_elsewhere(cand: "PhotoCandidate", story_text: str) -> bool:
+    """The file is a company's building (its name or title says campus, headquarters, plant, offices, a factory, a warehouse or
+    a hangar) and its description or Commons categories set it in another US state, a country or a world city the story never
+    names: "Lockheed Martin Waterton Campus", "outside of Denver, Colorado", for an office lease in Fort Worth."""
+    name = unquote(cand.source_url.rsplit("/", 1)[-1]).replace("_", " ")
+    if not story_text or not _FACILITY_RE.search(f"{name} {cand.title or ''}"):
+        return False
+    return foreign_place_photo(f"{cand.alt or ''} {cand.places or ''}", story_text)
 
 
 # Dec 8, render 662: "Bahnhof, Lärmschutzwand SO, Star Wars, 2026 Tárnok.jpg" (its description "noise barrier with murals by the
@@ -1106,7 +1151,7 @@ def abroad_matters(label: str, scope: str) -> bool:
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
                story_text: str = "", headline: str = "", stand_in: bool = False,
-               home: tuple[float, float] | None = None, at_home: bool = False) -> PhotoCandidate | None:
+               home: tuple[float, float] | None = None, at_home: bool = False, home_story: bool = False) -> PhotoCandidate | None:
     """Pexels first (best quality, simplest license), Wikimedia Commons as the fallback.
 
     Tries the given query/queries in order, then generic city queries, and skips photos used earlier in this run or recently
@@ -1114,6 +1159,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
     `stand_in` marks a beat search (a picture standing in for the story, not of its subject): its file must not be set
     somewhere the story is not, and for a local story (`home` given) must have been taken near home when it says where.
     `at_home` marks a named subject other than a person in a story set here: its file must not be a scene abroad.
+    `home_story` marks any story set here (local, DFW or Texas): a company's building the file sets in another state is not its
+    picture.
     """
     city = settings.brand.get("city", "Fort Worth")
     base = [query] if isinstance(query, str) else list(query or [])
@@ -1159,6 +1206,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Buffett at lunch with a man the story never names (render 571)
             if person_aircraft_photo(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), q, story_text):
                 continue                  # Harrison Ford's jet is not Harrison Ford
+            if not stand_in and likeness_photo(cand, q, story_text):
+                continue                  # Dec 15, render 895: a Day of the Dead calavera dressed as Frida Kahlo is not Kahlo
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
             if shop_for_institution(name + " " + (cand.title or ""), q, story_text):
@@ -1176,6 +1225,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                     continue
             if at_home and set_abroad(cand, story_text):
                 continue                  # Dec 8, render 658: a Waymo test car in Munich for Waymo's Dallas service area
+            if home_story and facility_elsewhere(cand, story_text):
+                continue                  # Dec 15, render 895: Lockheed Martin's Colorado campus for its Fort Worth office lease
             if stand_in and placed_elsewhere(cand, story_text, home):
                 continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):
