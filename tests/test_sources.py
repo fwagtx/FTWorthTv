@@ -2107,3 +2107,34 @@ def test_render_849_a_broker_that_represented_both_sides_is_an_ad_and_its_town_i
     assert "city-hall" not in topics_for(head, "politics", "local", title=head)
     head = "Fort Worth police arrest man after chase on Main Street"            # Fort Worth's own keep their pictures
     assert "police" in topics_for(head, "crime", "local", title=head)
+
+
+def test_render_884_an_update_still_to_come_is_the_schedule_not_the_news(settings):
+    """Dec 15, render 884: WFAA's YouTube "Today: Fort Worth police to provide an update on police shooting" (up at 6:21 am, five
+    views) was drafted as a link for 8:08, four days after NBC 5's post on the Dec 11 shooting at the Camp Bowie Boulevard
+    clinic: it said only that an update was coming."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, update_not_yet_given
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 15, 12, 42, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Today: Fort Worth police to provide an update on police shooting"
+    lead = "Today: Fort Worth police to provide an update on the police shooting that killed a man in a mental health facility."
+    video = Story(id="d40ed23c479e9cb5", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=IzuOXOUw7_k",
+                  published=now - timedelta(minutes=21), title=title, summary=lead,
+                  extra={"video_id": "IzuOXOUw7_k", "channel": "WFAA", "handle": "@WFAA8", "views": 5, "feed_title": "WFAA",
+                         "scope": "local"})
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an update still to come: the update itself is the news", dropped
+    assert update_not_yet_given(title, lead)
+    assert update_not_yet_given("TCU to hold news conference introducing new coach", "")          # no lead: the headline
+    assert update_not_yet_given("Fort Worth ISD to give update on school closures",
+                                "Fort Worth ISD is expected to give an update on its school closure plan Tuesday.")
+    # the update given, or a lead with news in it, is a story
+    assert not update_not_yet_given("Fort Worth police give update on police shooting at mental health clinic", lead)
+    assert not update_not_yet_given(title, "Police on Monday identified the man killed Friday at a Camp Bowie Boulevard "
+                                           "clinic. Chief Eddie Garcia will provide an update at 2 p.m.")
+    assert not update_not_yet_given("Fort Worth police identify man killed at mental health clinic", lead)
+    assert not update_not_yet_given("Fort Worth police release bodycam video of clinic shooting",
+                                    "Fort Worth police released body camera video Tuesday.")

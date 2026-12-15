@@ -240,6 +240,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if cycle_twin:
                 report.skipped.append((story, f"a forecast made within six hours of the one posted: {cycle_twin[:60]}"))
                 continue
+            run_twin = _run_weather_twin(drafts)
+            if run_twin:                                   # render 884: one weather story a run, its picture chosen
+                report.skipped.append((story, f"a weather story already chosen this run: {run_twin[:60]}"))
+                continue
         if story.source_kind == "nws_forecast" and not story.is_urgent:
             # Nov 26, render 261: FOX 4's "festive chill" forecast (sunny, high of 53) went out at 6:43 and the NWS "Fort Worth
             # forecast: sunny, high near 53" was drafted for 7:58. A station's forecast that morning is the day's forecast.
@@ -570,6 +574,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 if cycle_twin:
                     report.skipped.append((story, f"a forecast made within six hours of the one posted: {cycle_twin[:60]}"))
                     continue
+                run_twin = _run_weather_twin(drafts)
+                if run_twin:
+                    report.skipped.append((story, f"a weather story already chosen this run: {run_twin[:60]}"))
+                    continue
         if story.source_kind == "rss" and _stale_relative_time(state, story, copy.caption or "", now):
             report.skipped.append((story, "its caption says 'overnight' or 'this morning', but the event was first reported over 14 hours ago"))
             continue
@@ -701,6 +709,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             non_local_day_left -= 1
             if story.extra.get("scope") == "national":
                 national_day_left -= 1
+    drafts = _one_weather_story_per_run(drafts, report, now, min_gap, run_dir)
 
     # 4. publish + remember
     publisher = get_publisher(publisher_label, settings, run_dir)
@@ -837,6 +846,49 @@ def _recent_weather_story(state, now, hours: float = 6) -> bool:
         if abs((now - at).total_seconds()) <= hours * 3600:
             return True
     return False
+
+
+# Dec 15, render 884: one run drafted FOX 4's "Dallas Weather: Sunshine returns today, 'Cedar Fever' flares up ahead of another
+# cold front" for 7:43 (a text card) and CBS News Texas's "Cool and sunny Tuesday for North Texas ahead of a gusty Wednesday" for
+# 8:33 (downtown Fort Worth under a clear sky): the weather holds above read only what had gone out before the run, so two
+# stations' forecasts for the same day were drafted side by side, and the session kept CBS's by hand. One station's weather
+# story is the run's weather story, as it is the morning's; the one with a picture of the day goes out over a text card
+def _station_weather(draft) -> bool:
+    """A station's or paper's everyday weather story (by the category it goes out under), not an alert."""
+    return ((draft.copy.category or draft.story.category) == "weather" and draft.story.source_kind in ("rss", "video")
+            and not draft.story.is_urgent)
+
+
+def _pictured(draft) -> bool:
+    return bool(draft.mode == "photo" and draft.image is not None and draft.image.provider not in ("card", "placeholder"))
+
+
+def _run_weather_twin(drafts) -> str:
+    """The title of this run's weather story once it has a picture: no later weather story can do better, so none is drafted."""
+    return next((d.story.title for d in drafts if _station_weather(d) and _pictured(d)), "")
+
+
+def _one_weather_story_per_run(drafts: list, report, now, min_gap, run_dir: Path) -> list:
+    """Keep one of the run's weather stories (the first with a picture, else the first), drop the others with their folders
+    (the session's queue reads every folder) and space what is left again."""
+    weather = [d for d in drafts if _station_weather(d)]
+    if len(weather) < 2:
+        return drafts
+    import shutil
+    keep = next((d for d in weather if _pictured(d)), weather[0])
+    kept = []
+    for d in drafts:
+        if d is keep or not _station_weather(d):
+            kept.append(d)
+            continue
+        report.skipped.append((d.story, f"a weather story already chosen this run: {keep.story.title[:60]}"))
+        folder = d.image.path.parent if d.image else next(
+            (p for p in sorted(Path(run_dir).glob(f"*-{slugify(d.story.title)}")) if p.is_dir()), None)
+        if folder is not None and folder.is_dir() and folder.resolve().parent == Path(run_dir).resolve():
+            shutil.rmtree(folder, ignore_errors=True)
+    for i, d in enumerate(kept):
+        d.scheduled_at = now + min_gap * i if i else None
+    return kept
 
 
 def _tried_recently(state, story, now, tz) -> str | None:

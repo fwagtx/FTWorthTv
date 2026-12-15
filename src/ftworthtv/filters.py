@@ -1733,6 +1733,27 @@ def remarks_not_yet_given(title: str, summary: str = "") -> bool:
     return bool((_REMARKS_GIVEN_RE.search(t) or _HEADLINE_REMARKS_AHEAD_RE.search(t)) and _REMARKS_AHEAD_RE.search(lead))
 
 
+# Dec 15, render 884: WFAA's YouTube "Today: Fort Worth police to provide an update on police shooting" (up at 6:21 am, five
+# views, "Today: Fort Worth police to provide an update on the police shooting that killed a man in a mental health facility.")
+# was drafted as a link for 8:08, four days after NBC 5's post on the Dec 11 shooting at the Camp Bowie Boulevard clinic: a
+# morning-show line that officials will give an update says nothing new, and the update itself is the story when it comes.
+# A headline with an update, briefing or news conference still to come, over a lead that has it still to come too, is the
+# schedule, not the news; a lead with news in it ("Police on Monday identified the man ...") keeps the story
+_UPDATE_AHEAD_RE = re.compile(
+    r"\b(?:to|will|(?:is|are) (?:set|scheduled|expected|slated|planning) to|plans? to) "
+    r"(?:provide|give|share|offer|release|deliver|hold) (?:(?:an?|the|new|more|latest|further) )*"
+    r"(?:updates?|briefings?|press conferences?|news conferences?|media briefings?)\b", re.I)
+
+
+def update_not_yet_given(title: str, summary: str = "") -> bool:
+    """'Today: Fort Worth police to provide an update on police shooting' over 'Today: Fort Worth police to provide an update on
+    the police shooting that killed a man in a mental health facility.' (Dec 15, render 884): the update is still to come, and
+    nothing else is in it. With no lead, the headline is all there is."""
+    text = (summary or "").strip()
+    lead = re.split(r"(?<=[.!?])\s+", text)[0] if text else (title or "")
+    return bool(_UPDATE_AHEAD_RE.search(title or "") and _UPDATE_AHEAD_RE.search(lead))
+
+
 def archive_replay(title: str) -> bool:
     """'Watch the breaking news, coverage of President JFK's assassination in Dallas as it happened in 1963': a station's
     archive broadcast to watch on its site is history, not today's news, and has nothing to post but a link (Nov 22, KVUE)."""
@@ -5741,6 +5762,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and remarks_not_yet_given(story.title, story.summary or ""):
             dropped.append((story, "a speech filed before it was given: the news is what is said"))
+            continue
+        if story.source_kind in ("rss", "video") and update_not_yet_given(story.title, story.summary or ""):
+            dropped.append((story, "an update still to come: the update itself is the news"))   # render 884
             continue
         if story.source_kind == "rss" and stream_page(story.title, story.summary or ""):
             dropped.append((story, "a live-stream page for a broadcast: the event's own story follows"))   # render 729

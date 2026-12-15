@@ -808,3 +808,93 @@ def test_render_675_an_owners_backing_said_again_within_the_week_is_the_same_new
                      ("Jerry Jones insists that Brian Schottenheimer will finish the season",
                       "Texans owner Cal McNair backs DeMeco Ryans for the rest of the season")):
         assert not same_backing(t, other), t
+
+
+def _render_884_weather(now):
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    fox4 = Story(id="9623c2c18a106542", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                 url="https://www.fox4news.com/weather/dallas-weather-sunshine-returns-today-cedar-fever-flares-up-ahead-another-cold-front",
+                 published=now - timedelta(minutes=56),
+                 title="Dallas Weather: Sunshine returns today, 'Cedar Fever' flares up ahead of another cold front",
+                 summary="North Texans are waking up to freezing temperatures across much of the region this morning before "
+                         "sunshine helps afternoon highs climb back to near normal.",
+                 extra={"feed_title": "Latest News | FOX 4 News", "national": False, "feed_tags": [], "scope": "dfw"})
+    cbs = Story(id="d2f8c2655e62b32b", source="CBS News Texas", source_kind="rss",
+                url="https://www.cbsnews.com/texas/news/dfw-north-texas-weather-forecast-12-15-2026/",
+                published=now - timedelta(minutes=2),
+                title="Cool and sunny Tuesday for North Texas ahead of a gusty Wednesday",
+                summary="Tuesday in North Texas is set to feature abundant sunshine, with temperatures climbing to an afternoon "
+                        "average of 57 degrees. Winds will be from the northwest at around 5 to 10 mph. Wednesday will start cool, "
+                        "but afternoon temperatures will be warmer than average, topping out in the mid-60s due to compressional "
+                        "heating ahead of the cold front.",
+                extra={"feed_title": "Home - CBS Texas", "national": False, "feed_tags": ["Local News", "Weather"], "scope": "dfw"})
+    return fox4, cbs
+
+
+def test_render_884_one_weather_story_a_run_and_the_one_with_a_picture_goes(settings, monkeypatch):
+    """Dec 15, render 884: one run drafted FOX 4's "Dallas Weather: Sunshine returns today ..." for 7:43 as a text card and CBS
+    News Texas's "Cool and sunny Tuesday for North Texas ahead of a gusty Wednesday" for 8:33 with downtown Fort Worth under a
+    clear sky; the weather holds read only what had gone out before the run, and the session kept CBS's by hand."""
+    from datetime import datetime, timedelta, timezone
+    from PIL import Image
+    from ftworthtv.models import ImageAsset
+    import ftworthtv.pipeline as pipeline
+    now = datetime(2026, 12, 15, 12, 42, tzinfo=timezone.utc)          # 6:42 am Central, a Tuesday
+    fox4, cbs = _render_884_weather(now)
+
+    def plan(draft, settings, state, workdir, exclude_photos=None):
+        workdir.mkdir(parents=True, exist_ok=True)
+        path = workdir / "post.jpg"
+        Image.new("RGB", (64, 40), "white").save(path)
+        if draft.story.id == fox4.id:                                    # no picture of the day: a text card
+            return ImageAsset(path=path, credit="", license="placeholder", provider="card")
+        return ImageAsset(path=path, credit="Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)", license="wikimedia-cc",
+                          provider="library", photo_id="lib:downtown-fort-worth", subject="beat:sunshine")
+    monkeypatch.setattr(pipeline, "plan_image", plan)
+    monkeypatch.setenv("FTWTV_NON_LOCAL_PER_RUN", "2")
+    settings.max_posts = 3
+    first = []
+    for minutes in (2, 300):                 # CBS's forecast ranked first (skipped at once), then FOX 4's (drafted, then dropped)
+        cbs.published = now - timedelta(minutes=minutes)
+        report = run(settings, now=now, stories=[fox4, cbs], publisher_name="dryrun")
+        why = {s.id: r for s, r in report.skipped}
+        assert [d.story.id for d in report.drafts] == [cbs.id], why
+        assert why[fox4.id] == "a weather story already chosen this run: " + cbs.title[:60]
+        assert report.drafts[0].scheduled_at is None                        # spaced again: it goes first
+        assert not list(report.run_dir.glob("*-dallas-weather-*"))          # the session's queue reads every folder
+        first.append(report.drafts[0].image.path.parent.name)
+    assert first[0].startswith("01-cool-and-sunny") and first[1].startswith("02-cool-and-sunny"), first
+
+
+def test_render_884_the_run_keeps_its_first_weather_story_when_none_has_a_picture(settings, now, tmp_path):
+    from datetime import timedelta
+    from types import SimpleNamespace
+    from ftworthtv.models import ImageAsset, PostCopy, PostDraft, Story
+    from ftworthtv.pipeline import _one_weather_story_per_run
+    fox4, cbs = _render_884_weather(now)
+    run_dir = tmp_path / "run"
+    gap = timedelta(minutes=25)
+
+    def draft(story, n, category="weather", provider="card", mode="photo"):
+        folder = run_dir / f"{n:02d}-{story.id}"
+        folder.mkdir(parents=True)
+        (folder / "post.jpg").write_bytes(b"jpg")
+        image = ImageAsset(path=folder / "post.jpg", credit="", license="placeholder", provider=provider)
+        return PostDraft(story=story, copy=PostCopy(category=category, headline="h", caption="c"), writer="template",
+                         mode=mode, image=image, scheduled_at=now + gap * (n - 1) if n > 1 else None)
+    crash = Story(id="crash1", source="NBC 5", source_kind="rss", url="https://example.com/crash", published=now,
+                  title="Crash closes I-30 in west Fort Worth", summary="A crash closed I-30.", extra={"scope": "local"})
+    drafts = [draft(fox4, 1), draft(crash, 2, category="traffic"), draft(cbs, 3)]
+    report = SimpleNamespace(skipped=[])
+    kept = _one_weather_story_per_run(drafts, report, now, gap, run_dir)
+    assert [d.story.id for d in kept] == [fox4.id, crash.id]                    # no picture either way: the first stays
+    assert report.skipped == [(cbs, "a weather story already chosen this run: " + fox4.title[:60])]
+    assert not (run_dir / f"03-{cbs.id}").exists() and (run_dir / f"01-{fox4.id}").exists()
+    assert kept[1].scheduled_at == now + gap
+    # one weather story, or an urgent one beside a forecast, is left alone
+    urgent = Story(id="warn1", source="NBC 5", source_kind="rss", url="https://example.com/warn", published=now,
+                   title="BREAKING: Tornado warning for Tarrant County", summary="A tornado warning.", extra={"scope": "local"})
+    assert urgent.is_urgent
+    alone = [draft(urgent, 4), draft(cbs, 5, provider="library")]
+    assert _one_weather_story_per_run(alone, SimpleNamespace(skipped=[]), now, gap, run_dir) == alone
