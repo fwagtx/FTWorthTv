@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 16
+    "2026-12-15": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -294,7 +294,7 @@
       "community": 3,
       "crime": 3,
       "politics": 3,
-      "sports": 2,
+      "sports": 3,
       "traffic": 1,
       "weather": 2
     }
@@ -437,7 +437,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -579,7 +579,7 @@
     "2026-12-15": {
       "dfw": 4,
       "local": 9,
-      "texas": 3
+      "texas": 4
     }
   },
   "deferred": {
@@ -592,6 +592,11 @@
       "at": "2026-12-15T20:21:22.237805+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas police officer indicted after video showed him beating man to death"
+    },
+    "07fcb10288e4b628": {
+      "at": "2026-12-15T21:15:46.835047+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Arlington PD Warns Residents About Phone Scams"
     },
     "0e155d5a52c2d45f": {
       "at": "2026-12-14T20:49:55.133606+00:00",
@@ -662,6 +667,11 @@
       "at": "2026-12-15T16:43:58.133553+00:00",
       "reason": "daily cap for community reached",
       "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
+    },
+    "6957d4a8c349a80e": {
+      "at": "2026-12-15T21:15:46.835049+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Put a Freeze on Winter Fire Risks"
     },
     "6e5476aeb3f730b7": {
       "at": "2026-12-14T04:49:50.521012+00:00",
@@ -830,7 +840,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T15:13:00-06:00",
+  "last_post_at": "2026-12-15T15:38:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3888,6 +3898,19 @@
       "source": "WFAA Sports",
       "title": "North Crowley football mom battling breast cancer finds a team behind her",
       "url": "https://www.wfaa.com/article/news/local/north-crowley-football-mom-battling-breast-cancer-finds-team-behind-her/287-d0c28283-7f53-4a06-896c-94b62146eb15"
+    },
+    "8e4105ac05922f83": {
+      "at": "2026-12-15T15:38:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "470181691",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3766880867434019668",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA Sports",
+      "title": "Court ruling could sideline Texas Tech QB Thomas Castellanos for CFP game at Miami",
+      "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/court-ruling-could-sideline-texas-tech-quarterback-thomas-castellanos-for-college-football-playoff-game-at-miami/616-e6ee03ca-d671-4666-a16b-6656e20ff868"
     },
     "8f29a75602d654b4": {
       "at": "2026-11-27T19:49:00-06:00",
@@ -9301,7 +9324,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 483,
+  "total_posts": 484,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9384,8 +9407,8 @@
       "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
     },
     "8a7aa154d8b5b24b": {
-      "at": "2026-12-15T18:34:21.604075+00:00",
-      "reason": "retry: photo does not fit: a Day of the Dead calavera figurine dressed as Frida Kahlo (alfeñique), neither Kahlo nor the ballet",
+      "at": "2026-12-15T21:15:46.835781+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
     },
     "99fb86aa5f89717c": {
@@ -9399,7 +9422,7 @@
       "title": "Sandman Signature Fort Worth Downtown Welcomes Guests Back to Historic Waggoner Building"
     },
     "a56f6df8e7b9432b": {
-      "at": "2026-12-15T18:50:20.158910+00:00",
+      "at": "2026-12-15T21:15:46.835777+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
@@ -9422,6 +9445,11 @@
       "at": "2026-12-15T18:50:20.158919+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
+    },
+    "d3d7f99cd4da69aa": {
+      "at": "2026-12-15T21:15:46.835767+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Dallas’ acclaimed Partenope pizzeria makes long-awaited Fort Worth debut"
     },
     "d4cd48c066f357ce": {
       "at": "2026-12-14T22:52:56.865826+00:00",
