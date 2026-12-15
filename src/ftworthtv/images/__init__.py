@@ -79,10 +79,12 @@ def quote_fields(story, settings) -> tuple[str, str | None, str, str, bool]:
 
 
 def quote_footer(story, credit: str | None) -> str | None:
-    """Only a photo credit, and only when the photo is not the source's own (stock / Creative Commons)."""
-    if not credit or credit.lower().startswith(("photo: " + story.source.lower(), "radar:", "image: ticketmaster")):
+    """Only a photo credit, and only when the photo is not the source's own (stock / Creative Commons). The source's own
+    rendering (render 891) is its own too."""
+    src = story.source.lower()
+    if not credit or credit.lower().startswith(("photo: " + src, "rendering: " + src, "radar:", "image: ticketmaster")):
         return None
-    if story.image_policy == "source_image" and credit == (story.image_credit or ""):
+    if story.image_policy == "source_image" and credit in (story.image_credit or "", rendering_credit(story, story.image_credit or "")):
         return None
     return credit
 
@@ -143,6 +145,23 @@ _THIRD_PARTY_RE = re.compile(r"\b(courtesy|rendering|renderings|getty|ap photo|a
 # Nov 25: the Fort Worth Report's House 93 story carried the candidates' own headshots, credited "Ericka Lomick and Alan Blaylock
 # campaigns": a campaign's, a family's or a company's photo on a newsroom's page is theirs, not the newsroom's to license
 _WIRE_TAG_RE = re.compile(r"\b(?:AP|AFP|UPI|EPA)\b")          # case-sensitive: "(Damian Dovarganes | AP archives)" is a wire photo
+# Dec 15, render 891: the City of Arlington's "City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026" carried
+# the city's April design image, "articles-touched-by-time-rendering.jpg" (the plaza photographed with the glass column drawn
+# in), and the first comment credited it "Photo: City of Arlington". A picture the source's own file names a rendering is
+# credited as one: a design is not a photograph of what was built.
+_RENDERING_NAME_RE = re.compile(r"(?<![a-z])(?:renderings?|renders?|rendered|artists? (?:conception|impression))(?![a-z])")
+
+
+def rendering_credit(story: Story, credit: str) -> str:
+    """'Photo: City of Arlington' -> 'Rendering: City of Arlington' when the source's image file is named a rendering
+    ("articles-touched-by-time-rendering.jpg", "PlazaRendering_2.png"); any other credit is kept as it is."""
+    from urllib.parse import unquote, urlparse
+    if not credit.startswith("Photo: "):
+        return credit
+    name = unquote(urlparse(story.image_url or "").path.rsplit("/", 1)[-1])
+    name = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name)            # camelCase: "TouchedByTimeRendering"
+    name = re.sub(r"[\W_]+", " ", name).lower()
+    return "Rendering: " + credit[len("Photo: "):] if _RENDERING_NAME_RE.search(name) else credit
 # Dec 8, render 649: the Fort Worth Report's "UTA launches innovative AI-driven architecture research lab" carried the university's
 # own photo, credited "UT Arlington - Herschel Heath" with no "courtesy": a credit that names a university, a school district, a
 # city or county office, a hospital, a museum, a team's athletics office or a company, and not the outlet, is that
@@ -316,6 +335,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             if page_credit and not story.official and page_credit.lower() not in credit.lower() and not _THIRD_PARTY_RE.search(page_credit) \
                     and not _WIRE_TAG_RE.search(page_credit):
                 credit = f"Photo: {page_credit}" if story.source.lower() in page_credit.lower() else f"Photo: {page_credit} / {story.source}"
+            credit = rendering_credit(story, credit)       # render 891: the source's design image is a rendering, not a photo
             lic = str(license_).lower()
             if lic.startswith("cc"):
                 tag = lic.upper().replace("CC-", "CC ")

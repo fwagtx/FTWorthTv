@@ -10716,3 +10716,55 @@ def test_render_890_a_file_naming_the_subject_inside_a_place_name_is_the_place(s
     assert providers.find_photo(query, settings, fallback=False, story_text=story, headline=title) is portrait
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[cactus]]))
     assert providers.find_photo(query, settings, fallback=False, story_text=story, headline=title) is None
+
+
+def test_render_891_a_picture_the_source_names_a_rendering_is_credited_as_one(settings, now, tmp_path, monkeypatch):
+    """Dec 15, render 891: the City of Arlington's "City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026"
+    carried the city's April design image, "articles-touched-by-time-rendering.jpg" (the plaza photographed with the glass
+    column drawn in, its sundial lettering garbled), and the first comment credited it "Photo: City of Arlington". It went out
+    credited by hand as "Rendering: City of Arlington"."""
+    from PIL import Image
+    from ftworthtv import images
+    from ftworthtv.images import quote_footer, rendering_credit
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    base = "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/"
+    story = Story(id="d81a6ef7a93a246f", source="City of Arlington", source_kind="rss",
+                  title="City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026",
+                  summary="A community ribbon-cutting ceremony for glass sculpture is set for 10 a.m. on the lawn of Levitt Pavilion "
+                          "Arlington, 100 W. Abram St.",
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/City-to-Dedicate-Touched-by-Time-Sculpture-Downtown-on-"
+                      "Dec.-18-2026",
+                  published=now, image_url=base + "april/articles-touched-by-time-rendering.jpg", image_credit="Photo: City of Arlington",
+                  image_license="official", image_policy="source_image", official=True, always_relevant=True,
+                  category_hint="community", extra={"scope": "local"})
+    picture = tmp_path / "rendering.jpg"
+    Image.new("RGB", (1187, 791), (120, 150, 170)).save(picture)
+    downloads = []
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: downloads.append(url) or picture)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    copy, writer = write_copy(story, settings, now)
+    draft = PostDraft(story=story, copy=copy, writer=writer)
+    draft.image = images.plan_image(draft, settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert draft.image.provider == "source" and downloads == [story.image_url], (draft.image, downloads)
+    assert draft.image.credit == "Rendering: City of Arlington"
+    comment = draft.first_comment_text()
+    assert "\nRendering: City of Arlington" in comment and "Photo:" not in comment, comment
+    assert quote_footer(story, draft.image.credit) is None       # the source's own rendering, like its photos, has no card footer
+    # the file names that say a design ...
+    for name in ("articles-touched-by-time-rendering.jpg", "PlazaRendering_2.png", "new-library-renderings.jpg",
+                 "Artist%20Rendering%20-%20Rec%20Center.jpg", "stadium_render_final.jpg", "ARTISTS-IMPRESSION-bridge.jpg",
+                 "artist-conception-park.png", "hall-rendered-view.jpg"):
+        story.image_url = base + name
+        assert rendering_credit(story, "Photo: City of Arlington") == "Rendering: City of Arlington", name
+    # ... and the ones that are photographs keep their credit
+    for name in ("articles-touched-by-time-dedication.jpg", "surrender-ceremony.jpg", "rendezvous-at-the-plaza.jpg",
+                 "lawn-at-levitt-pavilion.jpg", None):
+        story.image_url = base + name if name else None
+        assert rendering_credit(story, "Photo: City of Arlington") == "Photo: City of Arlington", name
+    # a credit that is no photo's is left alone, and a stock photo still gets its footer
+    story.image_url = base + "articles-touched-by-time-rendering.jpg"
+    assert rendering_credit(story, "Radar: NWS Fort Worth (public domain)") == "Radar: NWS Fort Worth (public domain)"
+    assert quote_footer(story, "Photo: Jane Doe via Pexels") == "Photo: Jane Doe via Pexels"
