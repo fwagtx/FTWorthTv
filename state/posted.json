@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 14
+    "2026-12-15": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -290,6 +290,7 @@
     },
     "2026-12-15": {
       "breaking": 1,
+      "business": 1,
       "community": 3,
       "crime": 3,
       "politics": 3,
@@ -436,7 +437,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -578,7 +579,7 @@
     "2026-12-15": {
       "dfw": 3,
       "local": 9,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -631,6 +632,11 @@
       "at": "2026-12-15T04:13:17.597955+00:00",
       "reason": "daily cap for crime reached",
       "title": "1 killed in northwest Dallas shooting, police say"
+    },
+    "33681f8d45003179": {
+      "at": "2026-12-15T18:34:21.605297+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Silent Night: How to give a shelter pet a holiday getaway"
     },
     "429dbe0c8fa88c8c": {
       "at": "2026-12-15T02:42:55.289006+00:00",
@@ -794,7 +800,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T13:33:00-06:00",
+  "last_post_at": "2026-12-15T14:48:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3739,6 +3745,19 @@
       "source": "NBC 5 DFW",
       "title": "Severe weather threat forces changes to Christmas events across North Texas",
       "url": "https://www.nbcdfw.com/news/local/severe-weather-threat-forces-changes-to-christmas-events-across-north-texas/4114173/"
+    },
+    "8b3079a358909ee3": {
+      "at": "2026-12-15T14:48:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469925284",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1494537277407183781",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Denton's about to get its first H-E-B store. Here's when it will open.",
+      "url": "https://www.cbsnews.com/texas/news/denton-heb-opening-12-15-2026/"
     },
     "8b4fd0691d844aec": {
       "at": "2026-11-20T10:14:00-06:00",
@@ -9239,7 +9258,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 481,
+  "total_posts": 482,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T17:22:14.732707+00:00",
@@ -9255,11 +9274,6 @@
       "at": "2026-12-14T22:21:14.319143+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Cummings Electrical receives 2026 Local Employer of Excellence award from Workforce Solutions of Tarrant County"
-    },
-    "0e155d5a52c2d45f": {
-      "at": "2026-12-14T18:19:47.218639+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "11 Days of Giving: How Fort Worth Five Loaves & Two Fish feeds neighbors in need"
     },
     "135d11b643cb4f09": {
       "at": "2026-12-15T16:20:54.497151+00:00",
@@ -9285,6 +9299,11 @@
       "at": "2026-12-14T21:16:04.909190+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas museum dusts off Blockbuster and Beanie Babies in rad '90s exhibit"
+    },
+    "3d97ab7074c3c154": {
+      "at": "2026-12-15T18:34:21.604054+00:00",
+      "reason": "retry: photo does not fit: Lockheed Martin's Waterton Canyon campus in the Colorado mountains, not the former American Airlines headquarters",
+      "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
     },
     "59acda5dfe1be908": {
       "at": "2026-12-15T16:20:54.497077+00:00",
@@ -9316,14 +9335,9 @@
       "reason": "no picture of the subject that we may use",
       "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
     },
-    "8628659fe91f0d3f": {
-      "at": "2026-12-14T17:46:09.659535+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400"
-    },
     "8a7aa154d8b5b24b": {
-      "at": "2026-12-15T15:54:47.094533+00:00",
-      "reason": "retry: photo does not fit: two cacti dressed in a hat and a flower crown at the Museo Casa Estudio Diego Rivera y Frida Kahlo in Mexico City",
+      "at": "2026-12-15T18:34:21.604075+00:00",
+      "reason": "retry: photo does not fit: a Day of the Dead calavera figurine dressed as Frida Kahlo (alfeñique), neither Kahlo nor the ballet",
       "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
     },
     "99fb86aa5f89717c": {
@@ -9356,11 +9370,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Gov.-elect Gina Hinojosa announces plans for ‘The Inauguration As Big As Texas'"
     },
-    "c39195d51418c311": {
-      "at": "2026-12-14T17:46:09.659523+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Kirk Franklin joins choir to celebrate Arlington's 150th anniversary"
-    },
     "c3c208019a131886": {
       "at": "2026-12-14T23:13:38.936162+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9386,11 +9395,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth chef brings new American bistro to Ridglea neighborhood"
     },
-    "e8c0d434822c2fe4": {
-      "at": "2026-12-14T17:46:09.659539+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Penalty Kick: Mamdani Vs. Netflix Over Streamer’s World Cup 2030 Score"
-    },
     "eab37049c6e98f17": {
       "at": "2026-12-15T14:55:22.274768+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9410,15 +9414,9 @@
       "at": "2026-12-15T17:22:14.732710+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Denton THC drink maker gets second chance after Texas declines to enforce federal hemp ban"
-    },
-    "fffff7cb96945bea": {
-      "at": "2026-12-14T17:46:09.659542+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "ARIAT ARENA CONTINUES STRONG SHOWING IN BILLBOARD AND POLLSTAR MAGAZINE’S 2026 YEAR-END RANKINGS"
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "commons-177882492",
     "lib-arlington-june-2020-2-at-t-stadium-jpg",
     "lib-aachen-forest-frosted-soil-01-jpg",
@@ -9497,7 +9495,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-106345107",
     "lib-fort-worth-convention-center-24823160844-jpg",
-    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
+    "lib-boerne-heb-02-jpg"
   ],
   "version": 1
 }
