@@ -989,5 +989,21 @@
    "Cleburne"
   ],
   "lesson": "Dec 14 (render 849): the Fort Worth Business Press's reprint of LanCarte Commercial's release searched \"Cleburne\" as its subject and found a felt banner of Cleburne's Business and Professional Women's Club: a Johnson County town is where a story happens, like Flower Mound, never what its photo shows"
+ },
+ {
+  "title": "Tarrant County property taxes: what homeowners can expect in 2027",
+  "body": "School districts and cities are warning about budget gaps, and homeowners want to know if their property taxes will be going up.",
+  "category": "politics",
+  "mode": "institution",
+  "fallback": [
+   "courthouse"
+  ],
+  "not_beat_topics": [
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square"
+  ],
+  "lesson": "Dec 15 (render 888): CBS News Texas's explainer on Tarrant County property taxes (the Tarrant Appraisal District board's runoff winners, the 2027 reappraisal) was filed as community for its teaser's \"school districts\" and drew the 2015 downtown skyline as the community beat: a county's taxes and its appraisal district are government, so the story is politics, and Tarrant County's government takes the courthouse, never a city view"
  }
 ]

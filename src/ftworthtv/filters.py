@@ -108,7 +108,13 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # centers it runs are government policy (never "ice" alone, which is weather: only the phrases)
                  "immigration and customs enforcement", "ice detention", "ice facility", "ice facilities", "ice agents",
                  "ice raids", "immigration raids", "immigration enforcement", "immigration detention", "detention center",
-                 "detention centers", "detainees", "deportation", "deportations"],
+                 "detention centers", "detainees", "deportation", "deportations",
+                 # Dec 15, render 888: CBS News Texas's "Tarrant County property taxes: what homeowners can expect in 2027" (the
+                 # Tarrant Appraisal District board's runoff winners and the 2027 reappraisal) was filed as community for its
+                 # teaser's "school districts" and drew the downtown skyline as the community beat: what a county or a city
+                 # taxes and how its appraisal district values homes is government, and a county's taxes take its courthouse
+                 "property tax", "property taxes", "appraisal district", "appraisal districts", "appraisal review board",
+                 "tax rate", "tax rates", "homestead exemption", "homestead exemptions"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
@@ -4386,6 +4392,54 @@ def same_small_city_incident(title: str, summary: str, posted_title: str) -> boo
     if bool(_DEATH_RE.search(title or "")) != bool(_DEATH_RE.search(posted_title or "")):
         return False
     return not _newer_fact(title)
+
+
+# Dec 15, render 888: WFAA's "Suspect arrested after 2 people shot Friday in White Settlement" (Monday's story, held a day by the
+# crime cap) was drafted for 11:53 am Tuesday; NBC 5's "Man arrested for assault in connection to White Settlement double
+# shooting" ("Police arrested a 19-year-old the next morning") went out Sunday at 8:35 am, 48 hours and 7 minutes before the run,
+# just past the same-news window. An arrest is news once: a later headline that reports an arrest for the shooting or stabbing
+# whose arrest we posted, in the same small city, is that arrest told again for a few days, unless it says what came after
+# (a second suspect, a charge for a death, a court date) or counts other victims
+_ARREST_RE = re.compile(r"\b(?:arrest(?:s|ed)?|in custody|taken into custody|booked|jailed|apprehended|charged)\b", re.I)
+_FURTHER_ARREST_RE = re.compile(r"\b(?:second|2nd|third|3rd|another|other|more|additional|new)\s+(?:\w+\s+)?"
+                                r"(?:suspects?|arrests?|m[ae]n|wom[ae]n|teens?|teenagers?|juveniles?|people|persons?)\b", re.I)
+_COURT_STAGE_RE = re.compile(r"\b(?:indict(?:s|ed|ment)?|convict(?:s|ed|ion)?|sentenc(?:e|ed|es|ing)|pleads?|pleaded|guilty|"
+                             r"trial|verdict|jury)\b", re.I)
+_VICTIM_COUNT_RE = re.compile(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons|men|women|teens|"
+                              r"teenagers|victims|adults|children|kids|students|others)\b", re.I)
+_COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+
+
+def _victim_count(title: str) -> int | None:
+    """'2 people shot' and 'double shooting' are two; a headline that gives no count has none."""
+    if re.search(r"\bdouble\b", title or "", re.I):
+        return 2
+    if re.search(r"\btriple\b", title or "", re.I):
+        return 3
+    m = _VICTIM_COUNT_RE.search(title or "")
+    if not m:
+        return None
+    word = m.group(1).lower()
+    return int(word) if word.isdigit() else _COUNT_WORDS.get(word)
+
+
+def same_small_city_arrest(title: str, summary: str, posted_title: str) -> bool:
+    """An arrest for one shooting or stabbing in a small Tarrant County city, posted, then reported again: both headlines name
+    the same small city, the same kind of incident and an arrest, both or neither report a death, and their victim counts,
+    where both give one, agree."""
+    city = _small_city(title)
+    if not city or city != _small_city(posted_title):
+        return False
+    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _SMALL_INCIDENT_KINDS):
+        return False
+    if bool(_DEATH_RE.search(title or "")) != bool(_DEATH_RE.search(posted_title or "")):
+        return False
+    if not (_ARREST_RE.search(title or "") and _ARREST_RE.search(posted_title or "")):
+        return False
+    if _FURTHER_ARREST_RE.search(title or "") or _COURT_STAGE_RE.search(title or ""):
+        return False
+    a, b = _victim_count(title), _victim_count(posted_title)
+    return a is None or b is None or a == b
 
 
 # Dec 6, render 579: WFAA's "Teens charged in Arlington parking lot robbery, police say" (lead: "... shots were reportedly fired

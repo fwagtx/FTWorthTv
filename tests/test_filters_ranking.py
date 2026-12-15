@@ -1631,3 +1631,19 @@ def test_render_887_another_north_texas_city_is_the_city_its_lead_names(settings
                  published=now - timedelta(minutes=20), extra={"scope": "dfw", "feed_tags": ["collin-county", "local", "news"]})
     kept, dropped = filter_stories([hemp], settings, state, now)
     assert not kept and dict((s.id, r) for s, r in dropped)["wfaa-hemp"] == "another city's government", dropped
+
+
+def test_render_888_a_countys_property_taxes_are_politics_and_take_the_courthouse():
+    """Dec 15, render 888: CBS News Texas's "Tarrant County property taxes: what homeowners can expect in 2027" was filed as
+    community for its teaser's "school districts" and drew the downtown skyline as the community beat. What a county taxes
+    and how its appraisal district values homes is government: politics, and a county's government takes its courthouse."""
+    from ftworthtv.images.subject import _plan_subject
+    title = "Tarrant County property taxes: what homeowners can expect in 2027"
+    teaser = ("School districts and cities are warning about budget gaps, and homeowners want to know if their property taxes "
+              "will be going up.")
+    cat = infer_category(_story(title, teaser))
+    assert cat == "politics"
+    plan = _plan_subject(title, teaser, cat)
+    assert plan.mode == "institution" and plan.fallback_topics == ["courthouse"], plan
+    assert infer_category(_story("Early voting begins in Tarrant Appraisal District board runoff")) == "politics"
+    assert infer_category(_story("Fort Worth ISD students collect coats for families in need")) == "community"

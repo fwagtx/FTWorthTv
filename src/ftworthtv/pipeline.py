@@ -90,6 +90,7 @@ WRITER_POOL_MIN = 12      # ranked candidates the writer may look at in one run,
 RETRY_HOURS = 2           # a story the writer could not use is tried again this long after, not every run
 INTRODUCED_HIRE_HOURS = 24 * 14   # another city's new coach introduced after his hire went out: the same hire for two weeks
 WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for a date, then reported on that date (render 653)
+SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
 
 
@@ -418,6 +419,13 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     # "the search goes on" is a follow-up of an incident already posted, however many days back
                     twin = state.recent_title_like(story.title, now, hours=96,
                                                    match=lambda x, y: _sfi_ongoing(x, story.summary or "", y))
+            if not twin:
+                # Dec 15, render 888: WFAA's Monday "Suspect arrested after 2 people shot Friday in White Settlement", held a
+                # day by the crime cap, came 48 hours and 7 minutes after NBC 5's Sunday post of the arrest: one arrest, told
+                # again past the same-news window
+                from .filters import same_small_city_arrest
+                twin = state.recent_title_like(story.title, now, hours=SMALL_CITY_ARREST_HOURS,
+                                               match=lambda x, y: same_small_city_arrest(x, story.summary or "", y))
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
                 from .filters import incident_date, lead_day, same_dated_incident, same_fatal_incident as _sfi, same_people

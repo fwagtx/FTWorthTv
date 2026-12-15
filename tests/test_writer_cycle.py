@@ -10597,3 +10597,45 @@ def test_render_887_a_story_with_no_search_phrase_gets_no_beat_search(settings, 
     searched = [q if isinstance(q, str) else q[0] for qs in calls for q in qs]
     assert not any(str(q).strip().lower() in ("commons:", "fresh:", "category:", "") for q in searched), searched
     assert asset.photo_id != "commons-49859205" and asset.subject != "beat:", asset
+
+
+def test_render_888_a_small_citys_arrest_told_again_two_days_later_is_the_arrest_we_posted(settings):
+    """Dec 15, render 888: WFAA's Monday "Suspect arrested after 2 people shot Friday in White Settlement", held a day by the
+    crime cap, was drafted for 11:53 am Tuesday as a crime text card. NBC 5's "Man arrested for assault in connection to White
+    Settlement double shooting" ("Police arrested a 19-year-old the next morning") went out Sunday at 8:35 am, 48 hours and 7
+    minutes before the run: the same-news window had just closed, and the small-city match reads any arrest as news."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import same_small_city_arrest
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    posted = "Man arrested for assault in connection to White Settlement double shooting"
+    wfaa = "Suspect arrested after 2 people shot Friday in White Settlement"
+    lead = "Police said a third victim was shot at, but did not sustain injuries."
+    assert same_small_city_arrest(wfaa, lead, posted)
+    assert same_small_city_arrest("Teen in custody after Benbrook stabbing, police say", "", "Benbrook police arrest teen in stabbing")
+    # a second suspect, a court date, a death, other victims, another city or no arrest at all is other news
+    for later in ("Second suspect arrested in White Settlement double shooting",
+                  "Man indicted in White Settlement double shooting",
+                  "Man charged with murder after White Settlement shooting victim dies",
+                  "Suspect arrested after 3 people shot in White Settlement",
+                  "Suspect arrested after 2 people shot Friday in Benbrook",
+                  "Two people shot Friday in White Settlement, officials say"):
+        assert not same_small_city_arrest(later, "", posted), later
+    assert not same_small_city_arrest("Suspect arrested after 2 people shot in Fort Worth", "",
+                                      "Man arrested in connection to Fort Worth double shooting")      # a big city: many shootings
+    # end to end: the run 48 hours and 7 minutes after NBC 5's post skips WFAA's story as the arrest already posted
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["93b3b8fc18e3fc1f"] = {"at": "2026-12-13T08:35:00-06:00", "category": "crime", "scope": "local",
+                                                "kind": "rss", "source": "NBC 5 DFW", "title": posted,
+                                                "url": "https://www.nbcdfw.com/news/local/man-arrested-assault-white-settlement-double-shooting/4117953/"}
+    state.save()
+    now = datetime(2026, 12, 15, 14, 42, tzinfo=timezone.utc)
+    story = Story(id="82b2db337068b918", source="WFAA", source_kind="rss", title=wfaa, summary=lead,
+                  url="https://www.wfaa.com/article/news/local/tarrant-county/two-people-shot-friday-white-settlement/287-0a4399a8",
+                  published=datetime(2026, 12, 15, 12, 44, tzinfo=timezone.utc))
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "82b2db337068b918" and r.startswith("same news already posted: Man arrested for assault")
+               for s, r in report.skipped), report.skipped
