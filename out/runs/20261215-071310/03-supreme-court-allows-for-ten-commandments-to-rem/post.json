@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-15T14:03:10.108804+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-071310/03-supreme-court-allows-for-ten-commandments-to-rem/post.jpg",
+    "credit": "Photo: Kurt Kaiser via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Supreme_Court_.jpg",
+    "photo_id": "commons-106345107",
+    "subject": "entity:supreme court"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-071310/03-supreme-court-allows-for-ten-commandments-to-rem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Supreme Court allows for Ten Commandments to remain in Texas classrooms",
+    "caption": "The U.S. Supreme Court declined to review a ruling allowing Texas to require Ten Commandments displays in public school classrooms.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas-politics/supreme-court-allows-for-ten-commandments-to-remain-in-texas-classrooms/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "caa6f08f52e08684",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Supreme Court allows for Ten Commandments to remain in Texas classrooms",
+    "summary": "The U.S. Supreme Court declined to review a ruling allowing Texas to require Ten Commandments displays in public school classrooms.",
+    "url": "https://www.kxan.com/news/texas-politics/supreme-court-allows-for-ten-commandments-to-remain-in-texas-classrooms/",
+    "published": "2026-12-15T01:54:00+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/02/TenCommandments_LonasCochran_AP_EricGay.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas Politics",
+        "Austin",
+        "Local",
+        "News",
+        "Texas",
+        "Top Stories",
+        "US Politics"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.1562
+  }
+}

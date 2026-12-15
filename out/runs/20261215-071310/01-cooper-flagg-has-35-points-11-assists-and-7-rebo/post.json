@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-071310/01-cooper-flagg-has-35-points-11-assists-and-7-rebo/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-071310/01-cooper-flagg-has-35-points-11-assists-and-7-rebo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cooper Flagg has 35 points, 11 assists and 7 rebounds as the Mavericks beat the Bucks 119-104",
+    "caption": "Cooper Flagg had 35 points, 11 assists and seven rebounds, and the Dallas Mavericks beat the Milwaukee Bucks 119-104 on Monday night.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-35-points-11-assists-and-7-rebounds-as-the-mavericks-beat-the-bucks-119-104/616-bed19503-ba76-4970-9cfe-6336d22db279\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "feb55eea94d22736",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Cooper Flagg has 35 points, 11 assists and 7 rebounds as the Mavericks beat the Bucks 119-104",
+    "summary": "Cooper Flagg had 35 points, 11 assists and seven rebounds, and the Dallas Mavericks beat the Milwaukee Bucks 119-104 on Monday night. Flagg scored 17 points in...",
+    "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-35-points-11-assists-and-7-rebounds-as-the-mavericks-beat-the-bucks-119-104/616-bed19503-ba76-4970-9cfe-6336d22db279",
+    "published": "2026-12-15T13:06:12+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/7552e182-3997-4b95-8614-e1c750ceed17/20261215T034019/7552e182-3997-4b95-8614-e1c750ceed17_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "mavericks",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "nba"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0723
+  }
+}
