@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-174224/01-texas-health-expands-capacity-for-burn-care-with/post.jpg",
+    "credit": "Photo: McKinnon Rice / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/15/texas-health-expands-capacity-for-burn-care-with-opening-of-dedicated-unit/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-174224/01-texas-health-expands-capacity-for-burn-care-with/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Texas Health expands capacity for burn care with opening of dedicated unit",
+    "caption": "Texas Health Harris Methodist Hospital Fort Worth will open a burn unit Dec. 16, making the hospital the first in Tarrant County to have a dedicated unit for the specialized care.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/15/texas-health-expands-capacity-for-burn-care-with-opening-of-dedicated-unit/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8323e9fbb9252e26",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Texas Health expands capacity for burn care with opening of dedicated unit",
+    "summary": "The hospital is the first in Tarrant County to have a unit devoted to the specialized care of burns and other serious wounds. Texas Health Harris Methodist Hospital Fort Worth will open a burn unit Dec. 16, making the hospital the first in Tarrant County to have a dedicated unit for the specialized care. Located on the fifth floor of the Jane and John Justin Tower, specially trained staff working on the 17-bed unit will treat victims of burns and other serious wounds such as road rash, frostbite and necrotizing infection . Having a dedicated burn unit made sense for the Level 1 Trauma Center, said Jared Shelton, president of Texas Health Harris Methodist Hospital Fort Worth. “It’s the busiest trauma center here in Fort Worth, and burn care and trauma care really go kind of hand in glove,” he said. “We felt like we were best prepared, best situated in this community, to be able to…",
+    "url": "https://fortworthreport.org/2026/12/15/texas-health-expands-capacity-for-burn-care-with-opening-of-dedicated-unit/",
+    "published": "2026-12-15T23:24:33+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/rice_THRBurnUnit_02-300x200.jpg",
+    "image_credit": "Photo: McKinnon Rice / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Health"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A new burn unit at Texas Health Harris Methodist Hospital Fort Worth will be the first in Tarrant County. (McKinnon Rice | Fort Worth Report) Credit: McKinnon Rice",
+      "page_credit": "McKinnon Rice"
+    },
+    "category": "business",
+    "relevance": 1,
+    "score": 1.08
+  }
+}
