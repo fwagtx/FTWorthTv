@@ -11047,3 +11047,34 @@ def test_render_900_an_office_lease_is_a_building_not_the_companys_jets(settings
     assert find_photo(queries, settings, fallback=False, story_text=story, headline=title, home_story=True) is offices
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[jet_here, plant]]))
     assert find_photo(queries, settings, fallback=False, story_text=story, headline=title, home_story=True) is plant
+
+
+FRIDA = ("Texas Ballet Theater will honor the iconic Mexican artist with performances at Bass Performance Hall and Winspear Opera "
+         "House. Frida Kahlo’s life jumps off the canvases of paintings she created as reflections on her identity. Now, her story "
+         "will leap across the stage in an elaborate ballet coming to North Texas. In spring 2028, Texas Ballet Theater will present "
+         "“ Frida ,” a dance production inspired by the artistic legacy of the internationally acclaimed Mexican painter. "
+         "Choreographed by Colombian dancer Annabelle Lopez Ochoa, the contemporary ballet explores Kahlo’s early years, complex "
+         "relationship with artist Diego Rivera and how emotional and painful physical challenges inspired her 20th-century work. "
+         "Kahlo, who died in 1954 at age 47, is best known for vibrant self-portraits that explored that pain and also themes of "
+         "postcolonalism, gender, class and race in Mexico. She continues…")
+
+
+def test_render_903_a_curly_quote_takes_no_space_inside(settings, now):
+    """Dec 15, render 903: the Fort Worth Report's summary carried the ballet's title as a link, "“ Frida ,”", and the caption
+    was drafted "Texas Ballet Theater will present “ Frida,” a dance production"; the session closed it up by hand."""
+    from ftworthtv.writer import close_quote_spaces, finalize
+    story = Story(id="15e5ee546c9008f2", source="Fort Worth Report", source_kind="rss",
+                  title="Frida Kahlo ballet leaps into North Texas in spring 2028", summary=FRIDA,
+                  url="https://fortworthreport.org/2026/12/15/frida-kahlo-ballet-leaps-into-north-texas-in-spring-2028/",
+                  published=now - timedelta(hours=1), extra={"scope": "local", "social_tag": "@FortWorthReport"})
+    copy = finalize(template_copy(story, settings, now), story, settings)
+    assert "will present “Frida,” a dance production" in copy.caption
+    assert "“ " not in copy.caption and " ”" not in copy.caption
+    # render 863 and render 519: a film's title spaced inside its quotes
+    assert close_quote_spaces("The cast of “ Avengers: Doomsday ” shared") == "The cast of “Avengers: Doomsday” shared"
+    assert close_quote_spaces("may or may not be in “ Avengers: Doomsday.”") == "may or may not be in “Avengers: Doomsday.”"
+    # the single quote is left alone: spaced, the feeds use it for a mangled apostrophe, and rock ’n’ roll keeps its spaces
+    assert close_quote_spaces("Marvel Studios ‘ Avengers: Doomsday is tracking") == "Marvel Studios ‘ Avengers: Doomsday is tracking"
+    assert close_quote_spaces("rock ’n’ roll in the ’90s") == "rock ’n’ roll in the ’90s"
+    # quotes already closed up, and a new line after a closing quote, are untouched
+    assert close_quote_spaces("He said “no.”\n“Yes,” she said.") == "He said “no.”\n“Yes,” she said."

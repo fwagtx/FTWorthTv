@@ -2389,9 +2389,22 @@ def name_the_womens_team(caption: str, headline: str, source: str, url: str) -> 
     return f"{school} {sport}: {caption}" if school else caption
 
 
+# Dec 15, render 903: the Fort Worth Report's summary carried the ballet's title as a link, "will present “ Frida ,” a dance
+# production", and the caption was drafted "present “ Frida,” a dance production"; render 863 had "The cast of “ Avengers:
+# Doomsday ” shared". A curly double quote never takes a space on its inside. The single ‘ is left alone: the feeds also
+# use it, spaced, for a mangled apostrophe ("Marvel Studios ‘ Avengers"), and closing that up would open a quote
+_OPEN_QUOTE_SPACE_RE = re.compile(r"“[ \t]+(?=\S)")
+_CLOSE_QUOTE_SPACE_RE = re.compile(r"(?<=\S)[ \t]+”")
+
+
+def close_quote_spaces(text: str) -> str:
+    """'present “ Frida ,” a' -> 'present “Frida ,” a' (the comma's own space goes elsewhere); '“ Avengers ”' -> '“Avengers”'."""
+    return _CLOSE_QUOTE_SPACE_RE.sub("”", _OPEN_QUOTE_SPACE_RE.sub("“", text))
+
+
 def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     cap_cfg = settings.brand.get("caption", {}) or {}
-    caption = URL_RE.sub("", copy.caption)
+    caption = close_quote_spaces(URL_RE.sub("", copy.caption))
     caption = name_the_womens_team(caption, copy.headline or story.title, story.source, story.url)
     caption = HASHTAG_RE.sub("", caption)
     caption = re.sub(r"[ \t]+\n", "\n", caption)
@@ -2430,7 +2443,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
         first_comment = first_comment.replace(f"Source: {story.source} ", f"Source: {story.source} {tag} ", 1) if f"Source: {story.source} " in first_comment else f"{tag}\n" + first_comment
     if "{photo_credit}" not in first_comment:
         first_comment += "\n{photo_credit}"
-    headline = headline_marks(copy.headline).strip().rstrip(".")
+    headline = close_quote_spaces(headline_marks(copy.headline)).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
     headline = drop_headline_teaser(clean_headline_tags(headline))
