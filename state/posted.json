@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 15
+    "2026-12-15": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -294,7 +294,7 @@
       "community": 3,
       "crime": 3,
       "politics": 3,
-      "sports": 1,
+      "sports": 2,
       "traffic": 1,
       "weather": 2
     }
@@ -437,7 +437,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -577,7 +577,7 @@
       "texas": 3
     },
     "2026-12-15": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 9,
       "texas": 3
     }
@@ -692,6 +692,11 @@
       "at": "2026-12-14T00:25:13.280955+00:00",
       "reason": "daily cap for crime reached",
       "title": "Teen arrested in fatal Fort Worth shooting"
+    },
+    "9a3d8227649eccdf": {
+      "at": "2026-12-15T20:54:47.641448+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth awarded bronze medal for health-related policies"
     },
     "9b0c226612553dc9": {
       "at": "2026-12-15T17:22:14.732035+00:00",
@@ -825,7 +830,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T14:48:00-06:00",
+  "last_post_at": "2026-12-15T15:13:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5112,6 +5117,19 @@
       "title": "How private investors are transforming Fort Worth’s Historic Southside",
       "url": "https://fortworthreport.org/2026/12/07/how-private-investors-are-transforming-fort-worths-historic-southside/"
     },
+    "c20fa67a7a129380": {
+      "at": "2026-12-15T15:13:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "470146341",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6410138744067147680",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "North Texas golf community mourns sudden death of 17-year-old standout with a promising future",
+      "url": "https://www.cbsnews.com/texas/news/plano-mourns-sudden-death-top-teen-golfer-dec-14-2026/"
+    },
     "c2dc10ff632831c2": {
       "at": "2026-11-20T11:04:00-06:00",
       "category": "sports",
@@ -9283,7 +9301,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 482,
+  "total_posts": 483,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9326,14 +9344,19 @@
       "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
     },
     "3d97ab7074c3c154": {
-      "at": "2026-12-15T18:34:21.604054+00:00",
-      "reason": "retry: photo does not fit: Lockheed Martin's Waterton Canyon campus in the Colorado mountains, not the former American Airlines headquarters",
+      "at": "2026-12-15T20:54:47.640616+00:00",
+      "reason": "retry: photo does not fit: three F-35s, specks in the sky over the Vistula at a Kraków air show, neither Lockheed's office lease nor the for",
       "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
     },
     "59acda5dfe1be908": {
       "at": "2026-12-15T16:20:54.497077+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
+    },
+    "6957d4a8c349a80e": {
+      "at": "2026-12-15T20:54:47.640636+00:00",
+      "reason": "retry: wrong category: Arlington's home fire-safety notice was filed as weather for \"Put a Freeze on\"; it is community, today's community ca",
+      "title": "Put a Freeze on Winter Fire Risks"
     },
     "6975797aa4a92cfe": {
       "at": "2026-12-14T22:52:56.865814+00:00",
