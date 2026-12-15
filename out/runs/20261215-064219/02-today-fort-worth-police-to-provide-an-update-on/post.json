@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=IzuOXOUw7_k",
+  "scheduled_at": "2026-12-15T13:07:19.724420+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Today: Fort Worth police to provide an update on police shooting",
+    "caption": "WATCH: Today: Fort Worth police to provide an update on police shooting\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=IzuOXOUw7_k\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d40ed23c479e9cb5",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Today: Fort Worth police to provide an update on police shooting",
+    "summary": "Today: Fort Worth police to provide an update on the police shooting that killed a man in a mental health facility.",
+    "url": "https://www.youtube.com/watch?v=IzuOXOUw7_k",
+    "published": "2026-12-15T12:21:35+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/IzuOXOUw7_k/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "IzuOXOUw7_k",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 5,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7987
+  }
+}
