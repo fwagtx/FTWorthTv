@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-124246/01-southwest-ranks-last-for-on-time-arrivals-americ/post.jpg",
+    "credit": "Photo: DiscoA340 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:American_Airlines_A320_landing_at_DCA.jpg",
+    "photo_id": "commons-124758927",
+    "subject": "entity:american airlines"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-124246/01-southwest-ranks-last-for-on-time-arrivals-americ/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report",
+    "caption": "October's report highlights delays, baggage problems and customer complaints involving two major North Texas carriers and local airports.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/travel/dallas-southwest-ranks-last-for-on-time-arrivals-as-fort-worth-american-airlines-tops-october-complaint-list-in-october-dot-report-airlines-dfw-dal/287-065ad3e6-1c5a-49b2-9e5f-23c87954e24e\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2f81d4fe1e23dc40",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report",
+    "summary": "Planning holiday travel? October's report highlights delays, baggage problems and customer complaints involving two major North Texas carriers and local airports.",
+    "url": "https://www.wfaa.com/article/travel/dallas-southwest-ranks-last-for-on-time-arrivals-as-fort-worth-american-airlines-tops-october-complaint-list-in-october-dot-report-airlines-dfw-dal/287-065ad3e6-1c5a-49b2-9e5f-23c87954e24e",
+    "published": "2026-12-15T18:12:06+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/cebc7dab-1d9b-428f-be47-4dbc496fb92b/20250507T204607/cebc7dab-1d9b-428f-be47-4dbc496fb92b_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "travel",
+        "news",
+        "community",
+        "transportation",
+        "local",
+        "business",
+        "money"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.4949
+  }
+}
