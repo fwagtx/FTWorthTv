@@ -3405,6 +3405,50 @@ def same_new_thing(title: str, posted_title: str) -> bool:
     return bool(places(title) & places(posted_title))        # a Dallas drone and a Fort Worth drone are two stories
 
 
+# Dec 15, render 905: the Fort Worth Report's "Frida Kahlo ballet leaps into North Texas in spring 2028" went out at 4:26 pm, and
+# CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" (the same announcement) came back to the queue
+# an hour later: the headlines share only "Frida", "Kahlo" and "ballet", under every other repeat check. A work named for a
+# person (a ballet, an opera, a musical, an exhibit, a documentary) is one production: two headlines that name the same art form
+# and share two more words written as a name are one story. A word is a name when both headlines capitalize it and one of them,
+# written in sentence case, capitalizes it mid-headline; places, the company or the hall putting it on, and the art form are no
+# name, so two Texas Ballet Theater productions stay two stories
+_PRODUCTION_WORDS = ("ballet", "ballets", "opera", "operas", "musical", "musicals", "exhibit", "exhibits", "exhibition",
+                     "exhibitions", "documentary", "documentaries", "docuseries", "biopic", "biopics")
+_PRODUCTION_HOUSE_WORDS = {"theater", "theatre", "theaters", "theatres", "company", "symphony", "orchestra", "chorus", "choir",
+                           "society", "museum", "hall", "center", "centre", "studio", "studios", "festival", "academy", "school",
+                           "university", "college", "gallery", "foundation", "art", "arts", "performing", "presents"}
+_HEADLINE_SMALL_WORDS = {"about", "amid", "near", "onto", "upon", "than", "when", "while", "before", "during", "through", "against",
+                         "between", "under", "without", "across", "around", "into", "from", "with", "over", "after", "this",
+                         "that", "will", "says", "said", "their", "they", "your", "what", "where", "here", "there"}
+
+
+def same_production(title: str, posted_title: str) -> bool:
+    arts = {_stem(w) for w in _PRODUCTION_WORDS}
+    ka = {_stem(w) for w in title_key(title)}
+    kb = {_stem(w) for w in title_key(posted_title)}
+    if not ka & kb & arts:
+        return False
+
+    def tokens(t: str) -> list[str]:
+        return [re.sub(r"['’]s$", "", w) for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", t or "")]
+
+    def sentence_case(toks: list[str]) -> bool:    # a headline that leaves a content word in lower case capitalizes names only
+        return any(w[0].islower() and len(w) >= 4 and w.lower() not in _STOP | _HEADLINE_SMALL_WORDS for w in toks)
+
+    ta, tb = tokens(title), tokens(posted_title)
+    caps_a = {w.lower() for w in ta if w[0].isupper()}
+    caps_b = {w.lower() for w in tb if w[0].isupper()}
+    mid = set()                                    # capitalized past the first word of a sentence-case headline
+    for toks in (ta, tb):
+        if sentence_case(toks):
+            mid |= {w.lower() for w in toks[1:] if w[0].isupper()}
+    places = {w for p in _TARRANT_PLACES + _NON_TARRANT_PLACES for w in p.split()} | {"texas", "north", "dfw", "metroplex"}
+    names = {w for w in caps_a & caps_b & mid
+             if len(w) > 2 and w not in places and w not in _PRODUCTION_HOUSE_WORDS and w not in _NOT_NAMES
+             and _stem(w) not in arts and w not in _STOP}
+    return len(names) >= 2
+
+
 _NOT_NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february", "march", "april",
               "may", "june", "july", "august", "september", "october", "november", "december", "thanksgiving", "christmas",
               "halloween", "easter", "texas", "north", "the", "a", "an", "new", "breaking", "update", "watch", "video", "photos"}
@@ -6025,7 +6069,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a hire announcement, not news"))
             continue
         twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
-                                       or same_new_thing(x, y)
+                                       or same_new_thing(x, y) or same_production(x, y)
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
                                        or same_store_news(x, story.summary or "", y))

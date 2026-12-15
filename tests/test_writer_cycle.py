@@ -11078,3 +11078,41 @@ def test_render_903_a_curly_quote_takes_no_space_inside(settings, now):
     assert close_quote_spaces("rock ’n’ roll in the ’90s") == "rock ’n’ roll in the ’90s"
     # quotes already closed up, and a new line after a closing quote, are untouched
     assert close_quote_spaces("He said “no.”\n“Yes,” she said.") == "He said “no.”\n“Yes,” she said."
+
+
+def test_render_905_one_production_named_twice_is_one_story(settings, now):
+    """Dec 15, render 905: the Fort Worth Report's "Frida Kahlo ballet leaps into North Texas in spring 2028" went out at 4:26 pm,
+    and CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" (the same announcement) came back to
+    the queue at 5:15 pm: the headlines share only "Frida", "Kahlo" and "ballet", under every other repeat check."""
+    from ftworthtv.filters import filter_stories, same_production, same_story
+    from ftworthtv.state import State
+    fwr = "Frida Kahlo ballet leaps into North Texas in spring 2028"
+    cm = "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
+    assert same_production(cm, fwr) and same_production(fwr, cm)
+    assert not same_story(cm, fwr)
+    for a, b in (
+            # two productions by one company, or one company's season, are two stories
+            ("Texas Ballet Theater brings The Nutcracker back to Bass Hall", cm),
+            ("Fort Worth Opera announces its 2027 season", "Fort Worth Opera opens Carmen at Bass Hall"),
+            # one person in two art forms is two stories
+            ("Frida Kahlo exhibit opens at the Kimbell Art Museum", fwr),
+            # headlines in title case capitalize every word, so their shared words are no name
+            ("Kimbell Exhibit Showcases Impressionist Paintings", "New Exhibit Of Impressionist Paintings Opens At Amon Carter"),
+            # one name is not enough
+            ("Elvis musical opens in Fort Worth", "Elvis musical extends its Dallas run")):
+        assert not same_production(a, b), a
+    # end to end: the filter drops CultureMap's version as a repeat of the post that went out
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["15e5ee546c9008f2"] = {"at": (now - timedelta(hours=1)).isoformat(), "category": "culture",
+                                                "scope": "local", "kind": "rss", "source": "Fort Worth Report", "title": fwr,
+                                                "url": "https://fortworthreport.org/2026/12/15/frida-kahlo-ballet/"}
+    state.save()
+    story = Story(id="8a7aa154d8b5b24b", source="CultureMap Fort Worth", source_kind="rss", title=cm,
+                  summary="Texas Ballet Theater will premiere a new ballet about the life of the painter Frida Kahlo in spring 2028.",
+                  url="https://fortworth.culturemap.com/news/arts/texas-ballet-theater-frida-2028/",
+                  published=now - timedelta(hours=2))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, [s.title for s in kept]
+    assert reasons["8a7aa154d8b5b24b"].startswith("same story already posted (another outlet or format): Frida Kahlo ballet"), reasons
