@@ -1599,3 +1599,35 @@ def test_render_886_a_visit_to_another_texas_city_is_that_citys_calendar(setting
     kept, dropped = filter_stories([relic], settings, state, now)
     assert not kept and dict((s.id, r) for s, r in dropped)["kens-relic"] in (
         "another city's event, not Fort Worth or regional news", "another city's show"), dropped
+
+
+def test_render_887_another_north_texas_city_is_the_city_its_lead_names(settings, now):
+    """Dec 15, render 887: WFAA's "As Texas defies federal hemp-THC ban, another North Texas city is working to regulate the
+    shops that sell the products" (lead: a McKinney City Council member on the shops; link filed under /local/collin-county/)
+    was drafted as DFW politics: "North Texas" in the headline spared it, and the city it leaves unnamed is McKinney, whose
+    council is McKinney's news."""
+    from datetime import timedelta
+    from ftworthtv.filters import unnamed_citys_government
+    title = ("As Texas defies federal hemp-THC ban, another North Texas city is working to regulate the shops that sell the "
+             "products")
+    lead = 'One McKinney City Council member told WFAA he thinks shops that sell THC "detract from our quality of life."'
+    url = ("https://www.wfaa.com/article/news/local/collin-county/as-texas-defies-federal-hemp-thc-ban-another-north-texas-city-"
+           "working-regulate-shops/287-1d5c5313-ae9d-4360-952a-9ad94b47ade1")
+    assert unnamed_citys_government(title, lead, url)
+    assert unnamed_citys_government(title, "", url)                    # the county the link is filed under says whose it is
+    assert unnamed_citys_government("Another North Texas city votes to ban smoke shops near schools",
+                                    "Plano City Council voted 6-2 Monday night to keep the shops 1,000 feet from campuses.")
+    # a lead on our side keeps it ours; a headline that names its city is the other checks' business; no action, no government
+    assert not unnamed_citys_government(title, "Fort Worth City Council member Elizabeth Beck said the shops need limits.", url)
+    assert not unnamed_citys_government("Another North Texas city is working to regulate THC shops",
+                                        "Arlington's council will take up the rules Tuesday.")
+    assert not unnamed_citys_government("McKinney is working to regulate THC shops", lead, url)
+    assert not unnamed_citys_government("North Texas family loses everything in a fire weeks after moving to a new town",
+                                        "Dallas Fire-Rescue said no one was hurt.")
+    assert not unnamed_citys_government("Another North Texas city is working to regulate THC shops", "The shops say sales are down.")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    hemp = Story(id="wfaa-hemp", source="WFAA", source_kind="rss", title=title, summary=lead, url=url,
+                 published=now - timedelta(minutes=20), extra={"scope": "dfw", "feed_tags": ["collin-county", "local", "news"]})
+    kept, dropped = filter_stories([hemp], settings, state, now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["wfaa-hemp"] == "another city's government", dropped

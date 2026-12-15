@@ -10556,3 +10556,44 @@ def test_render_883_a_shower_stall_is_not_weather_and_a_short_denial_stays_with_
     # a denial with nothing kept before it never opens a caption
     assert _sentences("The district denies the claims. Buses will run on the usual routes after the winter break.") \
         == ["Buses will run on the usual routes after the winter break."]
+
+
+def test_render_887_a_story_with_no_search_phrase_gets_no_beat_search(settings, now, tmp_path, monkeypatch):
+    """Dec 15, render 887: WFAA's "As Texas defies federal hemp-THC ban, another North Texas city is working to regulate the
+    shops that sell the products" was drafted with no search phrase (the writer gives a shop or building story none rather
+    than the skyline), and the beat search ran "commons:" with nothing after it: Commons answered with a young dragonfly in
+    Mannheim. No phrase is no search: the library or no picture."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images.providers import PhotoCandidate
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    still = tmp_path / "dragonfly.jpg"
+    Image.new("RGB", (1200, 800), (90, 120, 60)).save(still)
+    dragonfly = PhotoCandidate(id="commons-49859205", url="https://upload.wikimedia.org/dragonfly.jpg",
+                               credit="Photo: Andreas Eichler via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc",
+                               provider="wikimedia", title="File:2016.06.10.-04-Kirschgartshaeuser Schlaege Mannheim--Plattbauch-junges Maennchen.jpg",
+                               source_url="https://commons.wikimedia.org/wiki/File:2016.06.10.-04-Kirschgartshaeuser_Schlaege_Mannheim--Plattbauch-junges_Maennchen.jpg",
+                               width=1200, height=800)
+    calls = []
+
+    def fake_find(queries, *a, **k):
+        calls.append(list(queries) if not isinstance(queries, str) else [queries])
+        return dragonfly
+    monkeypatch.setattr(images, "find_photo", fake_find)
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
+    settings.offline = False
+    title = ("As Texas defies federal hemp-THC ban, another North Texas city is working to regulate the shops that sell the "
+             "products")
+    story = Story(id="wfaa-hemp", source="WFAA", source_kind="rss", title=title,
+                  summary='One McKinney City Council member told WFAA he thinks shops that sell THC "detract from our quality of life."',
+                  url="https://www.wfaa.com/article/news/local/collin-county/as-texas-defies-federal-hemp-thc-ban/287-1d5c5313",
+                  published=now - timedelta(minutes=30), category_hint="politics", extra={"scope": "dfw"})
+    story.category = "politics"
+    copy, writer = write_copy(story, settings, now)
+    copy.image_query = ""                       # what the writer gave it (writer.topic_image_query: a shop story, no skyline)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    searched = [q if isinstance(q, str) else q[0] for qs in calls for q in qs]
+    assert not any(str(q).strip().lower() in ("commons:", "fresh:", "category:", "") for q in searched), searched
+    assert asset.photo_id != "commons-49859205" and asset.subject != "beat:", asset

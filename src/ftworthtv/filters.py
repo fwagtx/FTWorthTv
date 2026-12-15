@@ -2030,6 +2030,34 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
     return bool(_DFW_CIVIC_RE.search(low)) and any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in places)
 
 
+# Dec 15, render 887: WFAA's "As Texas defies federal hemp-THC ban, another North Texas city is working to regulate the shops that
+# sell the products" (lead: "One McKinney City Council member told WFAA he thinks shops that sell THC 'detract from our quality of
+# life'", filed under /local/collin-county/) was drafted as DFW politics: "North Texas" in the headline spared it, and the city the
+# headline leaves unnamed is McKinney, whose council is McKinney's news. "Another North Texas city" is the city the lead names, or
+# the county the link is filed under; a lead that names one of ours keeps it ours
+_UNNAMED_CITY_RE = re.compile(r"\b(?:another|one|a|this)\s+(?:(?:north texas|dfw|d-fw|metroplex|dallas[- ]area|suburban)\s+)?"
+                              r"(?:city|cities|town|suburb)\b")
+_CITY_ACTION_RE = re.compile(r"\b(?:regulat\w*|ban(?:s|ned|ning)?|ordinances?|council|vot(?:e|es|ed|ing)|approv\w*|zoning|permits?|"
+                             r"moratorium|rules?|restrict\w*|tax(?:es)?|budget|ballot)\b")
+_OTHER_COUNTY_PATH_RE = re.compile(r"/(?:collin|dallas|rockwall|kaufman|ellis|hunt|grayson|navarro|van-zandt)-county/")
+
+
+def unnamed_citys_government(title: str, summary: str = "", url: str = "") -> bool:
+    """A headline about "another North Texas city" regulating, banning or voting, whose lead names another DFW city and none
+    of ours (or whose link is filed under a county none of our cities is in): that city's government."""
+    t = _plain(title)
+    if not _UNNAMED_CITY_RE.search(t):
+        return False
+    lead = _plain((summary or "")[:600])
+    if any(re.search(r"\b" + re.escape(w) + r"\b", f"{t} {lead}") for w in _TARRANT_PLACES):
+        return False
+    if not (_CITY_ACTION_RE.search(t) or _DFW_CIVIC_RE.search(t) or _DFW_CIVIC_RE.search(lead)):
+        return False
+    if any(re.search(r"\b" + re.escape(m) + r"\b", lead) for m in _NON_TARRANT_PLACES):
+        return True
+    return bool(_OTHER_COUNTY_PATH_RE.search((url or "").lower()))
+
+
 def another_citys_community_feature(title: str) -> bool:
     """Nov 27, render 309: WFAA's "Forced to flee their countries, Dallas gave them a place at the table this Thanksgiving" (a
     Dallas couple's ministry dinner, from the station's life/heartwarming section) was drafted as regional news with a stock
@@ -6109,6 +6137,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     (tier[0] == "texas" and another_dfw_citys_government(story.title, metroplex_only=True)):
                 # a Dallas spokesperson's leave is Dallas's news; so is Irving's council keeping a gambling ban off its
                 # ballot, scored as Texas news for the Legislature in its lead (render 749)
+                dropped.append((story, "another city's government"))
+                continue
+            if tier[0] in ("dfw", "texas") and unnamed_citys_government(story.title, story.summary or "", story.url or ""):
+                # render 887: "another North Texas city is working to regulate the shops ..." is McKinney's council (its lead)
                 dropped.append((story, "another city's government"))
                 continue
             if tier[0] == "dfw" and cat in ("community", "other", "culture") and \

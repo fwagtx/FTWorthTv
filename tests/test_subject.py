@@ -751,3 +751,25 @@ def test_render_862_a_holidays_day_is_never_a_photo_subject():
     assert any(n.startswith("Macy") and "Thanksgiving" in n for n in names), names
     assert entities("Fort Worth’s Fourth of July fireworks return to Panther Island",
                     "Fort Worth’s Fourth of July fireworks return to Panther Island Pavilion.") == ["Fort Worth", "Panther Island"]
+
+
+def test_render_887_an_empty_search_phrase_searches_for_nothing(settings, monkeypatch):
+    """Dec 15, render 887: WFAA's story on another North Texas city's hemp-shop rules had no search phrase, and the beat search
+    ran "commons:" with nothing after it: Commons answered with any file at all, a young dragonfly in Mannheim."""
+    from ftworthtv.images import providers
+    dragonfly = providers.PhotoCandidate(
+        id="commons-49859205", url="https://upload.wikimedia.org/dragonfly.jpg", credit="Photo: Andreas Eichler via Wikimedia Commons",
+        license="wikimedia-cc", provider="wikimedia", title="File:2016.06.10.-04-Kirschgartshaeuser Schlaege Mannheim--Plattbauch-junges Maennchen.jpg",
+        source_url="https://commons.wikimedia.org/wiki/File:2016.06.10.-04-Kirschgartshaeuser_Schlaege_Mannheim--Plattbauch-junges_Maennchen.jpg",
+        width=1200, height=800)
+    calls = []
+    monkeypatch.setattr(providers, "search_wikimedia", lambda q, **k: (calls.append(q), [dragonfly])[1])
+    monkeypatch.setattr(providers, "search_wikimedia_category", lambda q, **k: (calls.append(q), [dragonfly])[1])
+    monkeypatch.setattr(providers, "search_openverse", lambda q, s=None, **k: (calls.append(q), [dragonfly])[1])
+    monkeypatch.setattr(providers, "_PROVIDERS_DOWN", set())
+    monkeypatch.setattr(providers, "_search_started", [])
+    for q in ("commons:", "commons:   ", "commons: 2026", "fresh:", "category: ", "   "):
+        assert providers._search(q, settings) == [], q
+    assert calls == []
+    assert providers._search("commons:THC shop", settings) == [dragonfly]    # a phrase still searches
+    assert calls == ["THC shop"]

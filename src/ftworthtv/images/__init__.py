@@ -455,6 +455,12 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 # Nov 25: an Openverse/Flickr result for "Sundance Square Fort Worth" was Bass Hall's angels on a rainy day, for the
                 # Sundance Square tree lighting; a beat is looked for on Wikimedia Commons only, where file titles describe the file
                 queries, labels = [f"commons:{copy.image_query}"], [f"beat:{copy.image_query}"]
+                if not (copy.image_query or "").strip():
+                    # Dec 15, render 887: WFAA's "... another North Texas city is working to regulate the shops that sell the
+                    # products" had no search phrase (the writer gives a shop or building story none rather than the skyline),
+                    # and the beat search ran "commons:" with nothing after it: Commons answered with any file at all, a young
+                    # dragonfly in Mannheim. No phrase is no search
+                    queries, labels = [], []
                 scope = str(story.extra.get("scope", "local"))
                 low_text = f"{story.title} {story.summary or ''}".lower()
                 from ..writer import DEFAULT_IMAGE_QUERIES

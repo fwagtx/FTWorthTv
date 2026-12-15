@@ -519,6 +519,11 @@ def _search_each(query: str, settings):
     U2 on tour in 2018 and at the Sphere in 2023."""
     if query.lower().startswith(("category:", "fresh:", "commons:")) and "wikimedia" in _PROVIDERS_DOWN:
         return
+    term = query.split(":", 1)[1] if query.lower().startswith(("category:", "fresh:", "commons:")) else query
+    if not re.search(r"[^\W\d_]", term):
+        # Dec 15, render 887: "commons:" with no words after it (an empty search phrase) asked Commons for any file at all and
+        # got a dragonfly in Mannheim for a city's hemp-shop rules; a bare year ("commons: 2026") is no subject either
+        return
     if _over_budget():
         return
     if query.lower().startswith("commons:"):    # Commons only: "commons:U2 2024" (a subject's recent files, see plan_image)
