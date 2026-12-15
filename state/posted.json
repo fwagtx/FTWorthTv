@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 3
+    "2026-12-15": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -291,7 +291,7 @@
     "2026-12-15": {
       "breaking": 1,
       "politics": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -432,7 +432,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 2
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -571,6 +571,7 @@
       "texas": 3
     },
     "2026-12-15": {
+      "dfw": 1,
       "local": 2,
       "texas": 1
     }
@@ -753,7 +754,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T07:18:00-06:00",
+  "last_post_at": "2026-12-15T08:33:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5491,6 +5492,19 @@
       "title": "Arlington ISD committee to decide on final recommendations for closing campuses",
       "url": "https://www.cbsnews.com/texas/news/arlington-isd-committe-closing-campuses/"
     },
+    "d2f8c2655e62b32b": {
+      "at": "2026-12-15T08:33:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469395489",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7345748034554905787",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Cool and sunny Tuesday for North Texas ahead of a gusty Wednesday",
+      "url": "https://www.cbsnews.com/texas/news/dfw-north-texas-weather-forecast-12-15-2026/"
+    },
     "d3263a6fbcfdf6b3": {
       "at": "2026-12-07T10:12:00-06:00",
       "category": "sports",
@@ -8100,6 +8114,11 @@
       "reason": "the photo was Even Sapir, a village outside Jerusalem, searched for the word 'Even' after the question mark; the story is a 52 Faces of Comm",
       "title": "How does this Eagle Mountain-Saginaw ISD volunteer do it all? Even her friends don’t know"
     },
+    "9623c2c18a106542": {
+      "at": "2026-12-15T12:48:13.329430+00:00",
+      "reason": "the same day's forecast as CBS News Texas's 'Cool and sunny Tuesday for North Texas ahead of a gusty Wednesday' (8:33, drafted in the same r",
+      "title": "Dallas Weather: Sunshine returns today, 'Cedar Fever' flares up ahead of another cold front"
+    },
     "96b1b1546b7d83d3": {
       "at": "2026-11-24T12:45:17.421653+00:00",
       "reason": "CBS Texas freeze conditions: held by the pipeline (the frost photo did not show the story) and a repeat of the 6:47 freeze warning post"
@@ -8684,6 +8703,11 @@
       "reason": "KHOU's Houston-area inmate back in custody after a New Mexico escape: not Fort Worth or regional news; it scored local because 'escape' read",
       "title": "Pregnant inmate with Houston-area ties back in custody after New Mexico escape"
     },
+    "d40ed23c479e9cb5": {
+      "at": "2026-12-15T12:48:13.329449+00:00",
+      "reason": "a morning-show teaser that Fort Worth police will give an update today on the Dec 11 police shooting at the Camp Bowie Boulevard mental heal",
+      "title": "Today: Fort Worth police to provide an update on police shooting"
+    },
     "d4a2cb327d6cc322": {
       "at": "2026-11-20T16:18:32.671884+00:00",
       "reason": "same reopening as WFAA's video already scheduled (Musume)"
@@ -9015,7 +9039,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 470,
+  "total_posts": 471,
   "tried": {
     "0c08bcf3359391c8": {
       "at": "2026-12-14T22:21:14.319143+00:00",
@@ -9154,7 +9178,6 @@
     }
   },
   "used_photos": [
-    "commons-199552537",
     "commons-196088447",
     "clouds-lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "openverse-9fd1f01c-ba88-4699-9323-54aee9a330fa",
@@ -9233,7 +9256,8 @@
     "lib-downtown-fort-worth-jpg",
     "lib-diesel-gas-pump-54474872295-jpg",
     "lib-dell-city-isd-school-bus-jpg",
-    "lib-downtown-fort-worth-in-2015-jpg"
+    "lib-downtown-fort-worth-in-2015-jpg",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
