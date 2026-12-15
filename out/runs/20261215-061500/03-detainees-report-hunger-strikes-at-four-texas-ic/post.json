@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-15T13:05:00.374733+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-061500/03-detainees-report-hunger-strikes-at-four-texas-ic/post.jpg",
+    "credit": "Photo: Paul Ratje for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17570264/hunger-strikes-texas-ice-facilities-immigrants-detainee",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-061500/03-detainees-report-hunger-strikes-at-four-texas-ic/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Detainees report hunger strikes at four Texas ICE facilities over living conditions",
+    "caption": "Immigrants at Texas detention centers have reported hunger strikes over poor medical care, unsanitary conditions and food. People at the South Texas ICE Processing Center in Pearsall wrote letters to news outlets and Democratic elected officials describing worms in the food and mold in the showers.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17570264/hunger-strikes-texas-ice-facilities-immigrants-detainee\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e0d7c51d9269ff33",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Detainees report hunger strikes at four Texas ICE facilities over living conditions",
+    "summary": "Immigrants at Texas detention centers have reported hunger strikes over poor medical care, unsanitary conditions and food. ICE denies the protests. Immigrants in detention centers across Texas are on a hunger strike, protesting what they say are inhumane conditions that include poor medical care , unsanitary dorms, rotting food and dirty water, according to advocates and letters written by the detainees. People at the South Texas ICE Processing Center in Pearsall wrote letters to news outlets and Democratic elected officials describing worms in the food and mold in the showers. Advocates say other detainees at the El Paso Processing Center , the Montgomery Processing Center in Conroe and the T. Don Hutto Detention Center in Taylor have also participated in hunger strikes.",
+    "url": "https://feeds.texastribune.org/link/16799/17570264/hunger-strikes-texas-ice-facilities-immigrants-detainee",
+    "published": "2026-12-15T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20250910-DACA-Detention-PR-19.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Paul Ratje for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Across Texas",
+        "Immigration",
+        "Illegal immigration in Texas",
+        "immigration",
+        "Immigration and Customs Enforcement",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "A sign for the U.S. Department of Homeland Security stands outside of the El Paso Service Processing Center in El Paso on Sept. 10, 2025. Paul Ratje for The Texas Tribune",
+      "page_credit": "Paul Ratje for The Texas Tribune"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.4908
+  }
+}
