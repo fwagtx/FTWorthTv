@@ -788,6 +788,11 @@
       "reason": "daily cap for weather reached",
       "title": "DFW Weather: Light sleet, snow possible for parts of North Texas overnight Sunday, Monday morning"
     },
+    "fbc6a53dfd14bf5f": {
+      "at": "2026-12-15T18:50:20.158146+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "21-year-old man charged with capital murder in Dallas sports bar double shooting"
+    },
     "fdce7319e23b1d22": {
       "at": "2026-12-14T01:16:04.983453+00:00",
       "reason": "daily cap for culture reached",
@@ -9285,11 +9290,6 @@
       "reason": "retry: the downtown skyline for a county property-tax story filed as community on its teaser; a county's taxes are politics and take the cou",
       "title": "Tarrant County property taxes: what homeowners can expect in 2027"
     },
-    "1b8fa8a1b2658141": {
-      "at": "2026-12-14T18:45:50.768255+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "CNN Going Big For New Year’s Eve as Anderson Cooper and Andy Cohen Celebrate 10 Years Hosting"
-    },
     "26b59e4b67d334fe": {
       "at": "2026-12-14T19:17:43.618214+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -9299,6 +9299,11 @@
       "at": "2026-12-14T21:16:04.909190+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas museum dusts off Blockbuster and Beanie Babies in rad '90s exhibit"
+    },
+    "2f81d4fe1e23dc40": {
+      "at": "2026-12-15T18:50:20.156950+00:00",
+      "reason": "retry: photo does not fit: an American Airlines A320 seen from I-395 near Washington, DC, a speck in the sky over a highway bridge, neither ",
+      "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
     },
     "3d97ab7074c3c154": {
       "at": "2026-12-15T18:34:21.604054+00:00",
@@ -9346,12 +9351,12 @@
       "title": "City prepared to provide emergency overflow shelter in cold weather"
     },
     "9f2cb96d6637343b": {
-      "at": "2026-12-15T16:20:54.497106+00:00",
+      "at": "2026-12-15T18:50:20.158917+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Sandman Signature Fort Worth Downtown Welcomes Guests Back to Historic Waggoner Building"
     },
     "a56f6df8e7b9432b": {
-      "at": "2026-12-15T16:20:54.497102+00:00",
+      "at": "2026-12-15T18:50:20.158910+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
@@ -9386,7 +9391,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "d377782fdc56455e": {
-      "at": "2026-12-15T16:20:54.497145+00:00",
+      "at": "2026-12-15T18:50:20.158919+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
     },
