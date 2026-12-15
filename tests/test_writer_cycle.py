@@ -10913,3 +10913,60 @@ def test_render_896_an_airliner_seen_from_a_highway_is_a_speck_not_the_airline(s
     assert find_photo("American Airlines", settings, fallback=False, story_text=story, headline=title) is spotter
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[dca]]))
     assert find_photo("American Airlines", settings, fallback=False, story_text=story, headline=title) is None
+
+
+def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(settings, monkeypatch):
+    """Dec 15, render 899: The Hollywood Reporter's "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature
+    Shortlist Spots" (national, culture) was drafted for 3:13 pm with Commons' "Stèle à la mémoire des victimes du génocide des
+    Tutsi au Rwanda" (Rémih, CC BY-SA 4.0), found by searching "Rwanda": a stone plaque in Paris's Père-Lachaise cemetery. It
+    was skipped by hand. In an awards race a country is its film (Ben'Imana), and a memorial titled in French is a memorial."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import PhotoCandidate, find_photo
+    from ftworthtv.images.subject import awards_entry, plan_subject, provider_queries
+
+    title = "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots"
+    body = ("The pool of contenders has been narrowed from 104 to 15, including some countries' debuts on the shortlist. The list "
+            "of best international feature film Oscar contenders for the 99th Academy Awards has been narrowed from 104 to 15, and "
+            "there are countries that can celebrate their first-ever inclusion in the shortlist , unveiled on Tuesday. Among them "
+            "is one country that submitted an entry for the international feature category for the first time, namely Rwanda, "
+            "which is represented by Ben’Imana , Marie-Clementine Dusabejambo’s debut feature.")
+    plan = plan_subject(title, body, "culture")
+    assert "Rwanda" not in plan.entities and not plan.search_names and plan.mode == "institution", plan
+    assert provider_queries(plan, title, "culture", people_allowed=True) == []
+    # other races: the country is its film, its show or its contestant
+    assert awards_entry("Brazil", "Golden Globes: Brazil's 'The Secret Agent' nominated for best foreign-language film")
+    assert awards_entry("Sweden", "Eurovision 2027: Sweden wins again")
+    assert awards_entry("the Philippines", "Miss Universe 2026: the Philippines finishes runner-up")
+    assert awards_entry("Rwanda", title) and awards_entry("Philippines", title)
+    # whoever else the race names is still searched, and outside a race a country is still a country
+    assert not awards_entry("Fátima Bosch", "Miss Universe 2026: Philippines finishes runner-up as Fátima Bosch wins")
+    assert not awards_entry("Golden Globes", "Golden Globes: Nominations List (Updating Live)")
+    visit = "Rwanda's president to visit Texas next month"
+    assert not awards_entry("Rwanda", visit)
+    assert plan_subject(visit, "", "politics").search_names == ["Rwanda"]
+
+    # the stele itself, for a search that is about Rwanda but not about a memorial
+    def cand(n, name, alt=""):
+        return PhotoCandidate(id=f"commons-{n}", url=f"https://x/{n}.jpg", credit="Photo: A via Wikimedia Commons (CC BY-SA 4.0)",
+                              license="wikimedia-cc", provider="wikimedia", alt=alt,
+                              source_url=f"https://commons.wikimedia.org/wiki/File:{name}", title="File:" + name.replace("_", " "))
+
+    stele = cand(204660356, "Stèle_à_la_mémoire_des_victimes_du_génocide_des_Tutsi_au_Rwanda.jpg",
+                 alt="La stèle à la mémoire des victimes du génocide des Tutsi au Rwanda, Paris, France")
+    hills = cand(2, "Rwanda_hills_near_Musanze.jpg", alt="Terraced hills in Rwanda")
+    pairs = provider_queries(plan_subject(visit, "", "politics"), visit, "politics")
+    queries = [q for q, _ in pairs]
+    assert all({"stèle", "stele", "mémorial"} <= set(q[1]) for q in queries)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[stele, hills]]))
+    assert find_photo(queries, settings, fallback=False, story_text=visit, headline=visit) is hills
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[stele]]))
+    assert find_photo(queries, settings, fallback=False, story_text=visit, headline=visit) is None
+    # the other languages' words, and a headline about a memorial still lets its picture through in any spelling
+    for name in ("Denkmal_für_die_ermordeten_Juden_Europas.jpg", "Gedenkstein_Rwanda.jpg", "Mahnmal_Rwanda.jpg",
+                 "Mémorial_du_génocide_Rwanda.jpg", "Statua_di_Rwanda.jpg", "Rwanda_stela.jpg"):
+        low = name.lower().replace("_", " ")
+        assert any(w in low for w in queries[0][1]), name
+    stele_story = "Rwanda unveils memorial stele for genocide victims"
+    sp = plan_subject(stele_story, "", "community")
+    for q, _ in provider_queries(sp, stele_story, "community"):
+        assert not {"stèle", "stele", "memorial", "mémorial"} & set(q[1]), q

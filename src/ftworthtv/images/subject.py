@@ -14,6 +14,7 @@ nothing verified exists, the card goes out with no photo rather than the wrong o
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from .library import (FORT_WORTH_ONLY, OTHER_CITIES, SCHOOL_TOPICS, SPORTS_VARIANTS, TOPIC_RULES, gathering_title, phrase_in,
@@ -1480,7 +1481,10 @@ SPORT_CONTEXT = ("football|basketball|baseball|softball|soccer|hockey|volleyball
                  "red raiders|mavericks|cowboys|rangers|wings|texans|astros|rockets|spurs|stars")
 # a sculpture, a plaque or a mural of an organisation is not its news: a Salvation Army memorial relief for a meal service
 ART_WORDS = ("sculpture", "statue", "relief", "plaque", "memorial", "monument", "bust", "mural", "painting", "drawing", "engraving",
-             "stained glass", "headstone", "grave")
+             "stained glass", "headstone", "grave",
+             # Dec 15, render 899: Commons titles its files in the language of the place, and "Stèle à la mémoire des victimes du
+             # génocide des Tutsi au Rwanda" (a stone in Paris's Père-Lachaise) passed every English word above
+             "stèle", "stele", "stela", "mémorial", "statua", "denkmal", "gedenk", "mahnmal")
 
 
 _GENERIC_CONTEXT = {"winners", "winner", "after", "before", "about", "their", "there", "these", "those", "where", "which", "while",
@@ -1670,7 +1674,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
                     ((name, venue_avoid, words), label)]
         else:
             avoid = () if performer_story else PERFORMANCE_WORDS
-            avoid = avoid + tuple(w for w in ART_WORDS if w not in low_title)
+            # a headline about a memorial may show it, in any spelling ("stele" lets "Stèle ..." through)
+            avoid = avoid + tuple(w for w in ART_WORDS if _fold(w) not in _fold(low_title))
             if not animal:
                 avoid = avoid + ("inaturalist",)      # a species record: a "Texas Two-step Flasher" firefly for a lottery game (Nov 23)
             if category == "sports" and name not in TEAM_FULL_NAMES.values():
@@ -1734,6 +1739,27 @@ _OPPONENT_RE = re.compile(r"\b(?:ahead of|before|against|vs\.?|versus|facing|to 
 # other things, each searched under its own full name (render 758)
 _CONGRESS_RE = re.compile(r"^(?:(?:the|u\.?\s?s\.?|united states)\s+)?congress$", re.I)
 
+# Dec 15, render 899: The Hollywood Reporter's "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist
+# Spots" searched "Rwanda" and drew the stele to the victims of the genocide against the Tutsi in Paris's Père-Lachaise cemetery.
+# In an awards race a country is its entry (Rwanda is Marie-Clementine Dusabejambo's "Ben'Imana"), never its landscape, its
+# flag or its memorials
+_AWARDS_RACE_RE = re.compile(r"\b(?:oscars?|academy awards?|golden globes?|emmys?|baftas?|palme d'or|cannes|international feature|"
+                             r"foreign[- ]language (?:film|feature)|best picture|eurovision|miss (?:universe|world|international|earth))\b",
+                             re.I)
+
+
+def _fold(text: str) -> str:
+    """Lowercase ASCII: "Stèle à la mémoire" -> "stele a la memoire"."""
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+
+
+def awards_entry(entity: str, title: str) -> bool:
+    """A country named in an awards-race headline stands for its film, show or contestant, not for a place to photograph."""
+    if not _AWARDS_RACE_RE.search(title or ""):
+        return False
+    from .providers import _COUNTRIES
+    return re.sub(r"^the\s+", "", (entity or "").strip().lower()) in _COUNTRIES
+
 
 def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan":
     """The subject plan, without a team's stadium for a story that is not a game (a blood drive, a toy drive, a job fair held
@@ -1759,6 +1785,16 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         # headline names (the FAA head, Jensen Huang, Pelosi) is, and a story about Congress alone is an institution with no
         # picture of its own (the library's capitol is the Texas Capitol), so it takes a picture of its happening or none
         plan.entities = [e for e in plan.entities if e not in congress]
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
+    entries = [e for e in plan.entities if awards_entry(e, title)]
+    if entries:
+        # Dec 15, render 899: "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots" searched
+        # "Rwanda" and drew a genocide memorial in Paris. The films and people the headline names are searched as before; a race
+        # of countries alone has no picture of its own (its films' stills are the studios'), so it takes none
+        plan.entities = [e for e in plan.entities if e not in entries]
+        if plan.primary in entries:
+            plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"
     from .library import drop_stadiums_off_the_field, off_the_field_title, venue_or_team
