@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 17
+    "2026-12-15": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -293,6 +293,7 @@
       "business": 1,
       "community": 3,
       "crime": 3,
+      "culture": 1,
       "politics": 3,
       "sports": 3,
       "traffic": 1,
@@ -437,7 +438,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -578,7 +579,7 @@
     },
     "2026-12-15": {
       "dfw": 4,
-      "local": 9,
+      "local": 10,
       "texas": 4
     }
   },
@@ -718,6 +719,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police to release video of deadly shooting outside mental health facility"
     },
+    "a56f6df8e7b9432b": {
+      "at": "2026-12-15T22:17:14.426184+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Deadly shooting at Amazon warehouse near DFW Airport in \"senseless act of violence\", company says"
+    },
     "a93594770e8afb72": {
       "at": "2026-12-14T19:17:43.617468+00:00",
       "reason": "daily cap for community reached",
@@ -845,7 +851,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T15:38:00-06:00",
+  "last_post_at": "2026-12-15T16:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1275,6 +1281,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Elkin Daniel Hernandez",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "15e5ee546c9008f2": {
+      "at": "2026-12-15T16:26:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "470258350",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4059550375706644027",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Frida Kahlo ballet leaps into North Texas in spring 2028",
+      "url": "https://fortworthreport.org/2026/12/15/frida-kahlo-ballet-leaps-into-north-texas-in-spring-2028/"
     },
     "174549a94769336c": {
       "at": "2026-11-25T19:49:00-06:00",
@@ -9329,7 +9348,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 484,
+  "total_posts": 485,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9437,7 +9456,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-15T19:43:14.845437+00:00",
+      "at": "2026-12-15T22:17:14.426940+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -9478,7 +9497,6 @@
     }
   },
   "used_photos": [
-    "commons-177882492",
     "lib-arlington-june-2020-2-at-t-stadium-jpg",
     "lib-aachen-forest-frosted-soil-01-jpg",
     "lib-tamu-kyle-field-2022-01-14-4-jpg",
@@ -9557,7 +9575,8 @@
     "commons-106345107",
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
-    "lib-boerne-heb-02-jpg"
+    "lib-boerne-heb-02-jpg",
+    "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall"
   ],
   "version": 1
 }
