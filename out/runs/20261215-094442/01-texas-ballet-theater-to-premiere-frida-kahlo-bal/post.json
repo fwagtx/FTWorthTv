@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-094442/01-texas-ballet-theater-to-premiere-frida-kahlo-bal/post.jpg",
+    "credit": "Photo: Somelito via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:C%C3%A1ctus_en_Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo.jpg",
+    "photo_id": "commons-203959380",
+    "subject": "entity:frida kahlo"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-094442/01-texas-ballet-theater-to-premiere-frida-kahlo-bal/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth",
+    "caption": "Iconic Mexican artist Frida Kahlo has been the subject of movies, opera, and now, a full-scale ballet. Texas Ballet Theater will present the Texas premiere of Frida, a ballet inspired by the life and artistic legacy of Kahlo, in spring 2028.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/arts/texas-ballet-theater-frida-2028/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8a7aa154d8b5b24b",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth",
+    "summary": "Iconic Mexican artist Frida Kahlo has been the subject of movies , opera , and now, a full-scale ballet. Texas Ballet Theater will present the Texas premiere of Frida , a ballet inspired by the life and artistic legacy of Kahlo, in spring 2028.",
+    "url": "https://fortworth.culturemap.com/news/arts/texas-ballet-theater-frida-2028/",
+    "published": "2026-12-15T15:43:37+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Arts"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.1226
+  }
+}
