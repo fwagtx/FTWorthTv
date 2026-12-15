@@ -1467,3 +1467,55 @@ def test_render_861_an_outlets_own_giving_campaign_with_a_sponsor_is_its_promoti
     kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
     why = {s.id: r for s, r in dropped}
     assert why.get("cbs-lifeline") == "an outlet's own giving campaign with a sponsor: its promotion, not news", why
+
+
+def test_check_in_1215_a_recap_re_dated_three_days_on_is_the_game_already_posted(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, posted_game
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    # Dec 14 at 9:50: WFAA's feed dated the wire recap of Thursday's game Monday morning, three days after CBS's version went out
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    posted = "Cooper Flagg, Daniel Gafford lead Dallas Mavericks to 129-95 win over Portland Trail Blazers"
+    first = Story(id="cbs", source="CBS News Texas", source_kind="rss", title=posted,
+                  summary="Cooper Flagg had 25 points, 10 assists and eight rebounds, and Daniel Gafford had 22 points, nine rebounds "
+                          "and a season-high four blocks as the Dallas Mavericks beat the Portland Trail Blazers 129-95 on Monday night.",
+                  url="https://www.cbsnews.com/texas/news/cooper-flagg-daniel-gafford-dallas-mavericks-win-portland-trail-blazers-game-score/",
+                  published=now - timedelta(hours=74), category_hint="sports", extra={"scope": "dfw"})
+    at = now - timedelta(hours=73)
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    again = Story(id="wfaa", source="WFAA Sports", source_kind="rss",
+                  title="Cooper Flagg, Daniel Gafford lead Mavericks to 129-95 rout of Trail Blazers",
+                  summary="Cooper Flagg had 25 points, 10 assists and eight rebounds and Daniel Gafford had 22 points.",
+                  url="https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-daniel-gafford-lead-mavericks-to-129-95-rout-of-trail-blazers/616-08a72ed0-f96d-41eb-a725-0c14f48ee2d0",
+                  published=now - timedelta(hours=1), category_hint="sports", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1] == "a game already posted: " + posted[:60], dropped
+    tz = settings.tz
+    # a lead that puts the game on the day before the post went out (Sunday; the post went out Monday afternoon) is that game
+    assert posted_game(state, "Mavericks rout Trail Blazers 129-95",
+                       "The Dallas Mavericks beat the Portland Trail Blazers 129-95 on Sunday night.", now, tz) == posted
+    # another score, another opponent, or a lead that puts the game after the post went out is another game
+    assert posted_game(state, "Mavericks beat Trail Blazers 110-102 behind Flagg's 30", "", now, tz) is None
+    assert posted_game(state, "Flagg scores 30 as Mavericks beat Bucks 129-95", "", now, tz) is None
+    assert posted_game(state, "Mavericks rout Trail Blazers 129-95 again",
+                       "The Dallas Mavericks beat the Portland Trail Blazers 129-95 on Wednesday night.", now, tz) is None
+    assert posted_game(state, "Mavericks host Trail Blazers on Friday", "", now, tz) is None
+    # the same morning, the same feed: the AP recap of a Sunday game CBS's "Seahawks dominate Cowboys 36-10" told six days before
+    sunday = Story(id="cbs-sea", source="CBS News Texas", source_kind="rss", title="Seahawks dominate Cowboys 36-10", summary="",
+                   url="https://www.cbsnews.com/texas/news/seahawks-dominate-cowboys-36-10-12-07-26/",
+                   published=now - timedelta(days=6, hours=3), category_hint="sports", extra={"scope": "dfw"})
+    at = now - timedelta(days=6, hours=2)
+    state.record(PostDraft(story=sunday, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="2"), at, at.astimezone(settings.tz).date().isoformat())
+    assert posted_game(state, "Zach Charbonnet leads dominant Seahawks running game in 36-10 rout of Cowboys",
+                       "Zach Charbonnet rushed for 111 yards and two touchdowns.", now, tz) == "Seahawks dominate Cowboys 36-10"
+    # "to 129-95 rout" is the final score, not the Mavericks' record ("improve to 5-2")
+    from ftworthtv.filters import _final_scores
+    assert _final_scores(again.title) == {(129, 95)} and _final_scores("Mavericks improve to 15-10 with win over Suns") == set()
+    # ten days on, a score is no longer a repeat
+    assert posted_game(state, again.title, again.summary, now + timedelta(days=8), tz) is None
+    assert posted_game(state, "Zach Charbonnet leads dominant Seahawks running game in 36-10 rout of Cowboys", "",
+                       now + timedelta(days=5), tz) is None

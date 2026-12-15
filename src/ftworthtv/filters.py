@@ -2821,9 +2821,12 @@ def _named_teams(title: str) -> set[str]:
     return teams
 
 
-# a team's record is not a final score: "finish 4-0 in NBA Cup group play", "improve to 5-2", "(9-3)", "a 4-0 start"
+# a team's record is not a final score: "finish 4-0 in NBA Cup group play", "improve to 5-2", "(9-3)", "a 4-0 start". A
+# score the headline calls a win or a loss is the final score, whatever comes before it (Dec 15 check-in: "Cooper Flagg, Daniel
+# Gafford lead Mavericks to 129-95 rout of Trail Blazers" read "to 129-95" as the Mavericks' record)
 _RECORD_RE = re.compile(r"\b(?:finish(?:es|ed)?|improves?|improved|moves?|moved|goes|go|went|stays?|stayed|falls?|fell|drops?|"
-                        r"dropped|climbs?|climbed|remains?|remained|now|at|to)\s+(?:to\s+)?\d{1,3}-\d{1,3}\b|"
+                        r"dropped|climbs?|climbed|remains?|remained|now|at|to)\s+(?:to\s+)?\d{1,3}-\d{1,3}\b"
+                        r"(?!\s+(?:win|wins|victory|rout|romp|blowout|shutout|triumph|loss|defeat|comeback|upset)\b)|"
                         # Dec 5, render 549: AP's "The Red Raiders (11-2, No. 9 CFP) couldn't hold a 19-point lead": a record
                         # with a ranking after it is still a record. Render 550: and so is one with the conference record and
                         # its name, "No. 1 Georgia (11-1, 8-1 Southeastern Conference, No. 1 CFP) and No. 5 Texas (10-2, 7-2 SEC,
@@ -3076,6 +3079,40 @@ def game_day(summary: str, local_now: datetime):
     from datetime import timedelta
     back = (local_now.weekday() - _WEEKDAY_NAMES.index(weekday)) % 7
     return (local_now - timedelta(days=back)).date()
+
+
+# Dec 15 check-in: WFAA Sports' "Cooper Flagg, Daniel Gafford lead Mavericks to 129-95 rout of Trail Blazers" went out Dec 14
+# at 9:50, three days after CBS News Texas' "Cooper Flagg, Daniel Gafford lead Dallas Mavericks to 129-95 win over Portland
+# Trail Blazers" (Dec 11, 6:54): the station's feed dated the wire recap of Thursday's game Monday morning, and the 48-hour twin
+# check had let the first post go. A final score and the teams that played it are that game for ten days; a lead that puts
+# the game on a later day than the post went out tells another game (two teams can play the same score twice in a series)
+GAME_REPEAT_HOURS = 10 * 24
+
+
+def posted_game(state: State, title: str, summary: str, now: datetime, tz) -> str | None:
+    """The title of a game result posted in the last ten days that this headline gives the same final score and the same
+    teams for ("... lead Mavericks to 129-95 rout of Trail Blazers" after "... lead Dallas Mavericks to 129-95 win over
+    Portland Trail Blazers"), else None."""
+    scores = _final_scores(title)
+    if not scores:
+        return None
+    day = game_day(summary, now.astimezone(tz))
+    for info in (state.data.get("posted", {}) or {}).values():
+        if not isinstance(info, dict) or not info.get("title"):
+            continue
+        try:
+            at = datetime.fromisoformat(info.get("at", ""))
+        except (TypeError, ValueError):
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=now.tzinfo)
+        if abs((now - at).total_seconds()) > GAME_REPEAT_HOURS * 3600:
+            continue
+        if day and at.astimezone(tz).date() < day:
+            continue                                      # the lead's game came after this post: another game
+        if scores & _final_scores(info["title"]) and same_game(title, info["title"]):
+            return info["title"]
+    return None
 
 
 _GAME_PREVIEW_RE = re.compile(r"\b(?:vs\.?|versus|plays?|playing|face|faces|facing|hosts?|hosting|visits?|visiting|meets?|"
@@ -5788,6 +5825,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_store_news(x, story.summary or "", y))
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
+            continue
+        twin = posted_game(state, story.title, story.summary or "", now, settings.tz)
+        if twin:
+            dropped.append((story, f"a game already posted: {twin[:60]}"))   # check-in Dec 15: a recap re-dated three days on
             continue
         twin = state.recent_title_like(story.title, now, hours=REELECTION_REPEAT_HOURS, match=same_reelection_headline)
         if twin:
