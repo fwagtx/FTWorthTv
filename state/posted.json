@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 13
+    "2026-12-15": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -292,7 +292,7 @@
       "breaking": 1,
       "community": 3,
       "crime": 3,
-      "politics": 2,
+      "politics": 3,
       "sports": 1,
       "traffic": 1,
       "weather": 2
@@ -436,7 +436,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 2
     }
   },
@@ -577,11 +577,16 @@
     },
     "2026-12-15": {
       "dfw": 3,
-      "local": 8,
+      "local": 9,
       "texas": 2
     }
   },
   "deferred": {
+    "00205324e453e5ae": {
+      "at": "2026-12-15T17:22:14.732049+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas man convicted of sexually abusing multiple children gets life in prison, prosecutors say"
+    },
     "0e155d5a52c2d45f": {
       "at": "2026-12-14T20:49:55.133606+00:00",
       "reason": "daily cap for community reached",
@@ -666,6 +671,11 @@
       "at": "2026-12-14T00:25:13.280955+00:00",
       "reason": "daily cap for crime reached",
       "title": "Teen arrested in fatal Fort Worth shooting"
+    },
+    "9b0c226612553dc9": {
+      "at": "2026-12-15T17:22:14.732035+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth police to release video of deadly shooting outside mental health facility"
     },
     "a93594770e8afb72": {
       "at": "2026-12-14T19:17:43.617468+00:00",
@@ -774,7 +784,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T12:43:00-06:00",
+  "last_post_at": "2026-12-15T13:33:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1140,6 +1150,19 @@
       "source": "TCU Athletics (men's basketball)",
       "title": "Big Second Half Leads to 69-53 Win over Tigers",
       "url": "https://gofrogs.com/news/2026/12/12/mens-basketball-big-second-half-leads-to-69-53-win-over-tigers"
+    },
+    "137302fd764e635f": {
+      "at": "2026-12-15T13:33:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469830215",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3067603617842679455",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Tarrant County property taxes: what homeowners can expect in 2027",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-growth-not-producing-higher-property-tax-revenue/"
     },
     "14e2ea2675c0d62e": {
       "at": "2026-12-11T11:29:00-06:00",
@@ -7995,6 +8018,11 @@
       "reason": "photo: the library's \"Downtown Fort Worth in 2015\" stood in for Otto Aerospace's unmanned Invictus aircraft; the page's only picture is the ",
       "title": "Fort Worth defense contractor developing unmanned aircraft for military"
     },
+    "779773a20d8cb4c4": {
+      "at": "2026-12-15T17:22:14.731303+00:00",
+      "reason": "reads like an ad: a city's spotlight on a company that lists its rental products and its clients",
+      "title": "Local Business Leverages Arlington EDC Programs for Continued Growth"
+    },
     "781479b304f46b98": {
       "at": "2026-11-25T16:45:08.067307+00:00",
       "reason": "CBS Sports' 'One bold prediction for each NFL Thanksgiving game': a column of food puns, and its caption reads 'the Philadelphia and the Dal",
@@ -9201,10 +9229,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 480,
+  "total_posts": 481,
   "tried": {
     "00e3cee309a3d916": {
-      "at": "2026-12-15T14:55:22.274771+00:00",
+      "at": "2026-12-15T17:22:14.732707+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Bradford’s recent Fort Worth signings"
     },
@@ -9334,7 +9362,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-15T14:55:22.274759+00:00",
+      "at": "2026-12-15T17:22:14.732701+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -9364,7 +9392,7 @@
       "title": "NET Force demolishes two more nuisance properties in Fort Worth"
     },
     "f2d4fff636234a30": {
-      "at": "2026-12-15T14:55:22.274769+00:00",
+      "at": "2026-12-15T17:22:14.732710+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Denton THC drink maker gets second chance after Texas declines to enforce federal hemp ban"
     },
@@ -9375,7 +9403,6 @@
     }
   },
   "used_photos": [
-    "openverse-9fd1f01c-ba88-4699-9323-54aee9a330fa",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-177882492",
     "lib-arlington-june-2020-2-at-t-stadium-jpg",
@@ -9454,7 +9481,8 @@
     "lib-downtown-fort-worth-in-2015-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-106345107",
-    "lib-fort-worth-convention-center-24823160844-jpg"
+    "lib-fort-worth-convention-center-24823160844-jpg",
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
   ],
   "version": 1
 }
