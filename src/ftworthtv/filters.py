@@ -2021,6 +2021,21 @@ _CITY_SETS_UP_FMT = (r"\b(?:{places})\s+(?:launch(?:es|ed)?|creat(?:es|ed)|forms
                      r"unveiled|names?|named|appoints?|appointed|assembles?|assembled|stands? up)\s+"
                      r"(?:(?:an?|the|its|new|own|city|\d+-member)\s+)*(?:" + _CITY_UNIT + r")\b")
 
+# Dec 15, render 889: NBC 5's "Cedar Hill ISD to close three schools amid declining enrollment, budget shortfall" (the board's vote
+# to merge Coleman Middle School, Highlands Elementary and Lake Ridge Elementary into other campuses in 2027-28) was drafted for
+# 11:28 am as Texas community news with a school bus: "the latest North Texas school district" in its lead scored it as Texas
+# news, past the checks for another DFW city's community feature, and the headline named the district, not its board. Another
+# DFW city's school district closing, merging or rezoning its schools, balancing its budget, cutting staff or choosing a
+# superintendent is that district's government, as its board's vote is (Irving ISD's ten closures and Dallas ISD's six never
+# went out); a headline that names one of our cities or districts, or the region, stays
+_OTHER_DISTRICT_FMT = r"\b(?:{places})\s+(?:isd|independent school district|school district|public schools)\b"
+_DISTRICT_ACTION_RE = re.compile(
+    r"\b(?:clos(?:e|es|ed|ing)\s+(?:(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|a third of|half of|several|more|"
+    r"its|the|some)\s+)?(?:\w+\s+)?(?:schools?|campus(?:es)?|elementar(?:y|ies))|to close|closing|closures?|consolidat\w*|"
+    r"merg(?:e|es|ed|ing|ers?)|realign\w*|rezon\w*|redistrict\w*|boundar(?:y|ies)|attendance zones?|budgets?|shortfalls?|"
+    r"deficits?|layoffs?|lay(?:s|ing)? off|reductions? in force|staff (?:cuts|reductions)|"
+    r"bond (?:elections?|packages?|proposals?|programs?)|superintendents?|start times?|enrollment)\b", re.I)
+
 
 def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bool:
     """A headline about another DFW city's officials, votes or ballot. `metroplex_only` limits it to the Metroplex cities, for
@@ -2033,6 +2048,10 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
         return True
     if re.search(_CITY_SETS_UP_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True                       # "Dallas launches executive team ..." is City Hall staffing (render 767)
+    if re.search(_OTHER_DISTRICT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low) \
+            and _DISTRICT_ACTION_RE.search(low) \
+            and not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):
+        return True                       # "Cedar Hill ISD to close three schools" is Cedar Hill ISD's board (render 889)
     return bool(_DFW_CIVIC_RE.search(low)) and any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in places)
 
 

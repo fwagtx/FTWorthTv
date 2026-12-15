@@ -10639,3 +10639,41 @@ def test_render_888_a_small_citys_arrest_told_again_two_days_later_is_the_arrest
     assert not report.drafts
     assert any(s.id == "82b2db337068b918" and r.startswith("same news already posted: Man arrested for assault")
                for s, r in report.skipped), report.skipped
+
+
+def test_render_889_another_dfw_districts_school_closures_are_its_government(settings):
+    """Dec 15, render 889: NBC 5's "Cedar Hill ISD to close three schools amid declining enrollment, budget shortfall" (the board's
+    vote to merge Coleman Middle School, Highlands Elementary and Lake Ridge Elementary into other campuses in 2027-28) was
+    drafted for 11:28 am as Texas community news with a school bus: "the latest North Texas school district" in its lead scored it
+    as Texas news, and the headline named the district, not its board. Another DFW city's school district closing or merging its
+    schools, balancing its budget or choosing a superintendent is that district's government; ours and the region's stay."""
+    from ftworthtv.filters import another_dfw_citys_government, filter_stories
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 15, 15, 12, tzinfo=timezone.utc)                     # Tuesday, 9:12 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Cedar Hill ISD to close three schools amid declining enrollment, budget shortfall"
+    lead = ("The board approved consolidating one middle school and two elementaries starting in 2027-28 as the district faces a "
+            "budget shortfall. Cedar Hill ISD is the latest North Texas school district to approve school closures as it grapples "
+            "with declining enrollment and budget challenges. The Cedar Hill ISD Board of Trustees voted to consolidate one middle "
+            "school and two elementary schools beginning with the 2027-28 school year. Coleman Middle School, Highlands Elementary "
+            "School and Lake Ridge Elementary School will merge with other campuses.")
+    s = Story(id="d76ce449dbbff241", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead,
+              published=datetime(2026, 12, 15, 14, 35, 47, tzinfo=timezone.utc),
+              url="https://www.nbcdfw.com/news/local/cedar-hill-isd-to-close-three-schools-amid-declining-enrollment-budget-"
+                  "shortfall/4118524/",
+              extra={"feed_title": "NBC 5 Dallas-Fort Worth", "national": False, "feed_tags": ["post"], "scope": "texas"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r == "another city's government" for x, r in dropped), (kept, dropped)
+    for t in (title, "Dallas ISD votes to close six campuses next school year", "Three Cedar Hill ISD schools to close next year",
+              "DeSoto ISD names Elna Davis as superintendent amid projected $21M budget deficit",
+              "Irving ISD eyes 10 school closures amid enrollment decline, funding losses"):
+        assert another_dfw_citys_government(t) and another_dfw_citys_government(t, metroplex_only=True), t
+    # our districts, the region's story, and another district's crime or classroom news are not its board's business
+    for t in ("Fort Worth ISD to close 18 schools amid declining enrollment",
+              "Arlington ISD committee to decide on final recommendations for closing campuses",
+              "Irving ISD and Arlington ISD considering major changes", "Grand Prairie ISD to close two elementary schools",
+              "North Texas districts including Dallas ISD weigh school closures",
+              "Dallas ISD officer uninjured after shooting, police investigating, officials say",
+              "McKinney ISD substitute teacher arrested on child endangerment, drug charges",
+              "Dallas ISD student killed in close-range shooting near campus"):
+        assert not another_dfw_citys_government(t, metroplex_only=True), t
