@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-144229/01-north-texas-golf-community-mourns-sudden-death-o/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-144229/01-north-texas-golf-community-mourns-sudden-death-o/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "North Texas golf community mourns sudden death of 17-year-old standout with a promising future",
+    "caption": "The golf community is mourning the sudden death of 17-year-old Ryan Lee from Plano. The teen was considered one of the top young golfers in the country, with a promising future ahead of him.\n\nLee and his family have been longtime members of Stonebriar Country Club in Frisco. A place where Lee's love for the game first took shape.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/plano-mourns-sudden-death-top-teen-golfer-dec-14-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c20fa67a7a129380",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas golf community mourns sudden death of 17-year-old standout with a promising future",
+    "summary": "The teen was considered one of the top young golfers in the country, with a promising future ahead of him. The golf community is mourning the sudden death of 17-year-old Ryan Lee from Plano . The teen was considered one of the top young golfers in the country, with a promising future ahead of him. Lee and his family have been longtime members of Stonebriar Country Club in Frisco. A place where Lee's love for the game first took shape. \"Before the Lees were even members at the club, they had his first birthday party here,\" said David Rems, Senior Regional Manager at the club. At just 17 years old, Lee had already made a name for himself. Ranking near the top 100 junior golfers in the country, he was considered one of Texas' top prospects. He had committed to Oklahoma State University, where he planned to join his sister, who also plays golf there. In a statement, the university said…",
+    "url": "https://www.cbsnews.com/texas/news/plano-mourns-sudden-death-top-teen-golfer-dec-14-2026/",
+    "published": "2026-12-15T20:18:38+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/14/d569c654-5448-4aaf-b484-8f156cccdba4/thumbnail/1024x576/2185ef8d621e53e2c4d274f618496c0b/snapshot-40.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7898
+  }
+}

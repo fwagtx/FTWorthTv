@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-15T21:07:29.466339+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-144229/02-put-a-freeze-on-winter-fire-risks/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Put-a-Freeze-on-Winter-Fire-Risks",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-144229/02-put-a-freeze-on-winter-fire-risks/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Put a Freeze on Winter Fire Risks",
+    "caption": "Home fires occur more in the winter than during any other season. For more information on how to prevent winter fires, visit the U.S. Fire Administration website.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Put-a-Freeze-on-Winter-Fire-Risks\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6957d4a8c349a80e",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Put a Freeze on Winter Fire Risks",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. Home fires occur more in the winter than during any other season. As you stay cozy and warm this winter, be fire smart in The American Dream City! For more information on how to prevent winter fires, visit the U.S. Fire Administration website .",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Put-a-Freeze-on-Winter-Fire-Risks",
+    "published": "2026-12-15T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/2/news/2025/01/articles-winter-fire-safety-2025-01-08.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/2/news/2025/01/articles-winter-fire-safety-2025-01-08.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "weather",
+    "relevance": 0,
+    "score": 0.7393
+  }
+}
