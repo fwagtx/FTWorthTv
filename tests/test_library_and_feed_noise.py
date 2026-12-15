@@ -326,6 +326,29 @@ def test_a_nonprofit_and_its_students_never_take_a_city_view():
                                    title="Fort Worth unveils new downtown holiday lights")
 
 
+def test_render_904_a_charitable_food_system_never_takes_a_city_view():
+    """Dec 15, render 904: the Fort Worth Report's "Tarrant-area charitable food system feels the pressure of increased need"
+    drew the downtown skyline over the Trinity: the render 450 rule knew "nonprofit" and "charity", not "charitable", nor the
+    food banks and pantries the story is about."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, topics_for
+    cases = [
+        ("Tarrant-area charitable food system feels the pressure of increased need",
+         "Rising food insecurity, coupled with changes in federal assistance programs, has led to increasing costs for food "
+         "pantries and nonprofits.", "other"),
+        ("Fort Worth food pantries brace for longer lines this winter", "Pantries across the city expect more families.", "community"),
+        ("Tarrant Area Food Bank sets record for holiday food drive", "Donations came from across the county.", "community"),
+        ("Fort Worth soup kitchen marks 40 years of serving downtown", "The kitchen serves 300 meals a day.", "community"),
+        ("Food insecurity rises across Tarrant County, report finds", "One in seven residents is affected.", "other"),
+    ]
+    for title, body, category in cases:
+        got = topics_for(f"{title} {body}".lower(), category, "local", title=title)
+        assert not set(got) & GENERIC_CITY_TOPICS, (title, got)
+        assert "grocery" not in got, (title, got)       # render 265: a pantry's line is never a supermarket aisle
+    # a city view is still the picture of a story about the city's own view
+    assert "skyline" in topics_for("fort worth skyline glows for the holidays", "community", "local",
+                                   title="Fort Worth skyline glows for the holidays")
+
+
 def test_the_old_city_hall_photo_stands_only_for_the_old_building():
     """Dec 12 morning check-in: the library's only city-hall photo is Michael Barera's June 2016 "City Hall" at 1000
     Throckmorton, the building Fort Worth left in 2025 (meetings are now "at City Hall, 100 Fort Worth Trail"). Out of

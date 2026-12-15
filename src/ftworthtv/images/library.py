@@ -363,9 +363,13 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 re.I)
 # Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched "Arlington
 # Texas downtown": a graduate, a nurse or a teacher is a person, and a city view stands in for them as it does for students
-_PEOPLE_SUBJECT_RE = re.compile(r"\b(?:nonprofits?|non-profits?|charit(?:y|ies)|foundations?|scholarships?|students?|volunteers?|"
+# Dec 15, render 904: the Fort Worth Report's "Tarrant-area charitable food system feels the pressure of increased need" (food
+# pantries and nonprofits paying more as need rises) drew the downtown skyline over the Trinity: "charitable", and the food
+# banks, pantries, drives and soup kitchens it means, are the nonprofits of render 450 under other words
+_PEOPLE_SUBJECT_RE = re.compile(r"\b(?:nonprofits?|non-profits?|charit(?:y|ies|able)|foundations?|scholarships?|students?|volunteers?|"
                                 r"families|teens?|kids|children|veterans?|graduates?|grads?|nurses?|nursing|teachers?|doctors?|"
-                                r"physicians?|caregivers?)\b", re.I)
+                                r"physicians?|caregivers?|food banks?|food pantr(?:y|ies)|pantr(?:y|ies)|food drives?|"
+                                r"food insecur\w*|soup kitchens?)\b", re.I)
 _HARM_RE = re.compile(r"\b(?:domestic violence|family violence|dating violence|intimate partner|child abuse|elder abuse|abuse[ds]?|"
                       r"abusive|human trafficking|sex trafficking|trafficking|suicides?|overdoses?|self-harm|sexual assault)\b", re.I)
 _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:animal )?shelters?|rec(?:reation)? centers?|"
