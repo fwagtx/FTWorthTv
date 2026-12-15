@@ -708,6 +708,11 @@
       "reason": "daily cap for weather reached",
       "title": "Snow flurries in North Texas?"
     },
+    "bdd79b2cb2eb4018": {
+      "at": "2026-12-15T19:13:31.928738+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "FWPD discusses recent deadly police shooting at MHMR office"
+    },
     "c28d9f9572be045c": {
       "at": "2026-12-13T23:23:41.704299+00:00",
       "reason": "daily cap for crime reached",
@@ -723,6 +728,11 @@
       "reason": "daily cap for weather reached",
       "title": "Snow flurries possible for North Texas overnight as temperatures drop into the 30s"
     },
+    "c6459e3b6800ac31": {
+      "at": "2026-12-15T19:13:31.928716+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "17-year-old killed in Fort Worth shooting identified, 13-year-old charged with murder"
+    },
     "c77dacd0bdf94eb9": {
       "at": "2026-12-15T02:42:55.289008+00:00",
       "reason": "daily cap for crime reached",
@@ -737,6 +747,11 @@
       "at": "2026-12-14T04:14:00.521527+00:00",
       "reason": "daily cap for crime reached",
       "title": "13-year-old arrested for murder after shooting in Fort Worth"
+    },
+    "d37681e18e44430d": {
+      "at": "2026-12-15T19:13:31.928743+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "County officials want Texas lawmakers to fix voter registration problems"
     },
     "d57bc2df5ab11c06": {
       "at": "2026-12-14T02:45:40.407858+00:00",
@@ -9336,7 +9351,7 @@
       "title": "Al Pacino, Carol Burnett & Samuel L. Jackson Among Presenters And Guests For Golden Globes Special Honoring Melissa McCarthy & Sylvester Sta"
     },
     "82b4ba3b8189df26": {
-      "at": "2026-12-15T16:43:58.134233+00:00",
+      "at": "2026-12-15T19:13:31.929486+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
     },
