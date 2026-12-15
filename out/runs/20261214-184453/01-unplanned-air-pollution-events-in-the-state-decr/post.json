@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-184453/01-unplanned-air-pollution-events-in-the-state-decr/post.jpg",
+    "credit": "Photo: Cristian ArguetaSoto | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/14/unplanned-air-pollution-events-in-the-state-decrease-by-half-how-did-north-texas-fare/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-184453/01-unplanned-air-pollution-events-in-the-state-decr/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Unplanned air pollution events in the state decreased by half. How did North Texas fare?",
+    "caption": "The decline in Texas’ unauthorized emissions occurred between 2015 and 2025. DFW sites contributed small portion of unplanned pollution last year.\n\nNorth Texas accounted for a small portion — .2% — of the state’s unplanned emissions between 2024 and 2025, according to newly released data. Advocates with the group attribute the decline to increased state enforcement for air quality violators.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/14/unplanned-air-pollution-events-in-the-state-decrease-by-half-how-did-north-texas-fare/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e74d25a32fa210d2",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Unplanned air pollution events in the state decreased by half. How did North Texas fare?",
+    "summary": "The decline in Texas’ unauthorized emissions occurred between 2015 and 2025. DFW sites contributed small portion of unplanned pollution last year. North Texas accounted for a small portion — .2% — of the state’s unplanned emissions between 2024 and 2025, according to newly released data. A report from the Environment Texas Research & Policy Center shared Dec. 8 showed the state’s industrial facilities released fewer unintentional emissions events between 2024 and 2025 — half the number of events — than a decade ago. Advocates with the group attribute the decline to increased state enforcement for air quality violators. Industrial facilities across the state, including power plants, released 43 million pounds of air pollution between September 2024 and August 2025 during 1,759 emission events, the report by Environment Texas showed. State law describes emission events as moments when…",
+    "url": "https://fortworthreport.org/2026/12/14/unplanned-air-pollution-events-in-the-state-decrease-by-half-how-did-north-texas-fare/",
+    "published": "2026-12-15T00:03:47+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2022/04/CAS_FALCON_TOUR-9-300x200.jpg",
+    "image_credit": "Photo: Cristian ArguetaSoto | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Environment"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Fort Worth’s skyline, as seen from Arlington’s landfill in April 2022. Air quality in North Texas has improved since the 1990s, but that improvement has plateaued in recent years. (Cristian ArguetaSoto | Fort Worth Report)",
+      "page_credit": "Cristian ArguetaSoto | Fort Worth Report"
+    },
+    "category": "other",
+    "relevance": 0,
+    "score": 0.7484
+  }
+}
