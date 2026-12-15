@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 7
+    "2026-12-15": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -290,6 +290,7 @@
     },
     "2026-12-15": {
       "breaking": 1,
+      "community": 1,
       "crime": 1,
       "politics": 2,
       "sports": 1,
@@ -434,7 +435,8 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 6
+      "rss": 6,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -574,7 +576,7 @@
     },
     "2026-12-15": {
       "dfw": 2,
-      "local": 3,
+      "local": 4,
       "texas": 2
     }
   },
@@ -756,7 +758,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T09:48:00-06:00",
+  "last_post_at": "2026-12-15T10:13:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3404,6 +3406,19 @@
       "source": "CBS Texas",
       "title": "What type of mayor does Fort Worth need, Mattie Parker responds",
       "url": "https://www.youtube.com/watch?v=EiSv2uj2k0k"
+    },
+    "8019cc66f0c8ea2b": {
+      "at": "2026-12-15T10:13:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "469491973",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8779308922615777356",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "North Texans line up to receive free food from the Tarrant Area Food Bank",
+      "url": "https://www.youtube.com/watch?v=MxvZ-c6I9XQ"
     },
     "802b6426fca92519": {
       "at": "2026-11-29T10:19:00-06:00",
@@ -8555,6 +8570,11 @@
       "reason": "same news already posted: the Texas Tribune's report of the House District 93 ruling (Ericka Lomick ruled ineligible) came after FOX 4's rep",
       "title": "Democrat who won North Texas House seat declared ineligible by secretary of state"
     },
+    "c0ae21760799027b": {
+      "at": "2026-12-15T13:55:16.047949+00:00",
+      "reason": "a San Antonio event (an 800-year-old St. Francis relic's only Texas stop, at Mission San José, Dec. 16-20), not Fort Worth or regional news;",
+      "title": "800-year-old St. Francis relic makes only Texas stop at Mission San José"
+    },
     "c0b74c244fd05144": {
       "at": "2026-12-12T19:43:44.005541+00:00",
       "reason": "same news already posted at 1:26 pm: ESPN's \"Mavericks' Irving has thumb fracture, but considered day-to-day\" (the same fractured thumb, the",
@@ -8830,6 +8850,11 @@
       "at": "2026-11-21T13:20:14.600227+00:00",
       "reason": "a column (Bob on Business) in the writer's voice, with the developer's rendering credited as the outlet's own photo"
     },
+    "de19aff92ca44397": {
+      "at": "2026-12-15T13:55:16.047924+00:00",
+      "reason": "a player's status for a game already played: WFAA's wire note 'Kyrie Irving out for Mavericks in first game since fracturing thumb' was writ",
+      "title": "Kyrie Irving out for Mavericks in first game since fracturing thumb on non-shooting hand"
+    },
     "dee97de2c25f9a04": {
       "at": "2026-12-09T13:50:06.003203+00:00",
       "reason": "repeat: the Dec 4 post 'Applications for Texas' school voucher program open Dec. 8' already told this window; CBS's opening-day 'opens appli",
@@ -9080,7 +9105,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 474,
+  "total_posts": 475,
   "tried": {
     "0c08bcf3359391c8": {
       "at": "2026-12-14T22:21:14.319143+00:00",
