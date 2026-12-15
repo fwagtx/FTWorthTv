@@ -8,7 +8,7 @@ from urllib.parse import unquote
 
 from .. import http
 from ..state import State
-from ..textutil import strip_html
+from ..textutil import fold, strip_html
 
 log = logging.getLogger(__name__)
 
@@ -964,9 +964,11 @@ _SPECIES_NAMED_FOR_A_COUNTRY_RE = re.compile(r"(?<![a-z])canada (?:goose|geese)(
 
 
 def foreign_place_photo(titled: str, story_text: str) -> bool:
-    """A web file whose name or title sets it in a country, or another US state, the story never names."""
-    low = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", (titled or "").lower()))
-    story = (story_text or "").lower()
+    """A web file whose name or title sets it in a country, or another US state, the story never names. Both are read with
+    their accents folded: Dec 15, render 900, "Kraków 2026 Lockheed Martin F-35 Lightning II (1)" (three F-35s over an air
+    show on the Vistula) went to NBC 5's story on Lockheed's office lease in Fort Worth, because "kraków" is not "krakow"."""
+    low = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", fold(titled)))
+    story = fold(story_text)
     return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))
 
 

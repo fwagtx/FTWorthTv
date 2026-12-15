@@ -14,7 +14,6 @@ nothing verified exists, the card goes out with no photo rather than the wrong o
 from __future__ import annotations
 
 import re
-import unicodedata
 from dataclasses import dataclass, field
 
 from .library import (FORT_WORTH_ONLY, OTHER_CITIES, SCHOOL_TOPICS, SPORTS_VARIANTS, TOPIC_RULES, gathering_title, phrase_in,
@@ -804,6 +803,16 @@ _FACILITY_KINDS = (
     (re.compile(r"\b(?:manufacturing|assembly|production) (?:plants?|facilit(?:y|ies))\b|\bfactor(?:y|ies)\b|"
                 r"\b(?:car|truck|chip|battery|steel) plants?\b", re.I),
      "plant|factory|factories|assembly|manufacturing|works"),
+    # Dec 15, render 900: NBC 5's "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
+    # searched "Lockheed Martin" with nothing to say which picture, and drew three F-35s over an air show in Kraków: a company's
+    # office lease or headquarters move is a building of the company's, never its products. Only words providers._FACILITY_RE
+    # knows, so a campus in another state (Lockheed's Waterton campus in Colorado, render 895) is still caught there.
+    (re.compile(r"\boffice (?:leases?|space|buildings?|towers?|parks?|campus(?:es)?)\b|\bcorporate (?:offices?|campus(?:es)?|"
+                r"headquarters)\b|\b(?:headquarters|hq) (?:leases?|moves?|relocation|campus|building|tower)\b|"
+                r"\b(?:new|future|relocat(?:es?|ed|ing)|moves?|moved|moving|lands?|landed|landing|opens?|opened|opening|builds?|"
+                r"built|leases?|leased|leasing|buys?|bought|acquires?|acquired|purchases?|purchased) (?:[\w'’.&-]+ ){0,5}"
+                r"(?:headquarters|hq)\b", re.I),
+     "headquarters|hq|offices|office building|corporate office|campus|facility|facilities|plant"),
 )
 
 
@@ -1748,9 +1757,7 @@ _AWARDS_RACE_RE = re.compile(r"\b(?:oscars?|academy awards?|golden globes?|emmys
                              re.I)
 
 
-def _fold(text: str) -> str:
-    """Lowercase ASCII: "Stèle à la mémoire" -> "stele a la memoire"."""
-    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+from ..textutil import fold as _fold     # "Stèle à la mémoire" -> "stele a la memoire"
 
 
 def awards_entry(entity: str, title: str) -> bool:

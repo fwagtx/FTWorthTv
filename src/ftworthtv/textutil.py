@@ -4,11 +4,17 @@ from __future__ import annotations
 import hashlib
 import html
 import re
+import unicodedata
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+
+
+def fold(text: str | None) -> str:
+    """Lowercase ASCII: "Stèle à la mémoire" -> "stele a la memoire", "Kraków" -> "krakow"."""
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
 
 
 def strip_html(text: str | None) -> str:

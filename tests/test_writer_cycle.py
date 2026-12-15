@@ -10970,3 +10970,80 @@ def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(se
     sp = plan_subject(stele_story, "", "community")
     for q, _ in provider_queries(sp, stele_story, "community"):
         assert not {"stèle", "stele", "memorial", "mémorial"} & set(q[1]), q
+
+
+def test_render_900_put_a_freeze_on_is_not_the_weather():
+    """Dec 15, render 900: the City of Arlington's "Put a Freeze on Winter Fire Risks" (home fire safety: space heaters,
+    cooking, candles) was filed as weather for "freeze" and drafted under the weather cap. A freeze put on something, and a
+    tax, hiring, rent or rate freeze, is a halt; a freeze on a night is still the cold."""
+    from ftworthtv.filters import infer_category
+    notice = Story(id="6957d4a8c349a80e", source="City of Arlington", source_kind="rss", title="Put a Freeze on Winter Fire Risks",
+                   summary="Stay informed with this twice-weekly e-newsletter sent right to your inbox. Home fires occur more in the "
+                           "winter than during any other season. As you stay cozy and warm this winter, be fire smart in The American "
+                           "Dream City! For more information on how to prevent winter fires, visit the U.S. Fire Administration website .",
+                   url="https://www.arlingtontx.gov/News-Articles/2026/December/Put-a-Freeze-on-Winter-Fire-Risks",
+                   category_hint="community", official=True)
+    assert infer_category(notice) == "community"
+
+    def cat(title, summary=""):
+        return infer_category(Story(id=title[:12], source="t", source_kind="rss", title=title, summary=summary, url="u"))
+    for halt in ("Tarrant County approves tax freeze for seniors", "Fort Worth ISD puts hiring freeze in place",
+                 "Arlington places a freeze on new permits along Cooper Street", "Council lifts the rent freeze for city-owned units"):
+        assert cat(halt) != "weather", halt
+    for cold in ("Hard freeze warning issued for Tarrant County", "Freeze warning tonight for North Texas",
+                 "Forecasters expect a freeze on Tuesday night in Fort Worth", "First freeze of the season arrives",
+                 "Protect pipes before hard freeze"):
+        assert cat(cold) == "weather", cold
+
+
+def test_render_900_an_office_lease_is_a_building_not_the_companys_jets(settings, monkeypatch):
+    """Dec 15, render 900: NBC 5's "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ",
+    retried after render 895, was drafted with Commons' "Kraków 2026 Lockheed Martin F-35 Lightning II (1)" (Januszk57, CC BY-SA
+    4.0): three F-35s, specks over an air show on the Vistula. The name says Kraków, which the place check read as no city it
+    knows ("kraków" is not "krakow"), and the search for "Lockheed Martin" asked for no building. Skipped, to be retried."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import find_photo, foreign_place_photo
+    from ftworthtv.images.subject import facility_words, plan_subject, provider_queries
+    waterton, _, cand = _render_895_files()
+    title = "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
+    story = (f"{title} Lockheed Martin signed a more-than-eight-year lease for a 730,000-square-foot building at the former "
+             "American Airlines headquarters at 4333 Amon Carter Blvd. in Fort Worth. The building will serve as additional office "
+             "space as part of Lockheed's efforts to expand munition production in Grand Prairie.")
+    krakow = cand(193747505, "Kraków_2026_Lockheed_Martin_F-35_Lightning_II_(1).jpg", alt="Kraków 2026 Przelot Lockheed Martin F-35",
+                  places="F-35 Lightning II in Poland|Air shows in Kraków|2026 in Kraków", taken="2026-06-21")
+    # the place check folds accents on both sides
+    name = "kraków 2026 lockheed martin f-35 lightning ii (1).jpg " + krakow.title
+    assert foreign_place_photo(name, story)
+    assert not foreign_place_photo(name, "Fort Worth's sister city Krakow sends a delegation to the Lockheed Martin plant")
+    assert not foreign_place_photo("Krakow Main Square", "A Fort Worth delegation visits Kraków")
+    plain_query = [("Lockheed Martin", (), ("lockheed martin",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[krakow]]))
+    assert find_photo(plain_query, settings, fallback=False, story_text=story, headline=title, home_story=True) is None
+
+    # an office lease or a headquarters move is a building of the company's
+    office = facility_words(title)
+    assert office == "headquarters|hq|offices|office building|corporate office|campus|facility|facilities|plant"
+    assert facility_words("Lockheed Martin to move into the former American Airlines HQ") == office
+    assert facility_words("Charles Schwab moves headquarters to Westlake") == office
+    assert facility_words("Walmart distribution center proposal raises concerns among Fort Worth neighbors").startswith("distribution")
+    for other in ("Lockheed Martin F-35 makes emergency landing at NAS Fort Worth", "Fort Worth police headquarters evacuated after "
+                  "bomb threat", "Man arrested after crash at former Radio Shack HQ"):
+        assert facility_words(other) == "", other
+    plan = plan_subject(title, story, "business")
+    pairs = provider_queries(plan, title, "business", people_allowed=True, city="Fort Worth")
+    lockheed = [q for q, label in pairs if label == "entity:lockheed martin"]
+    assert lockheed and all(office in q[2] for q in lockheed)
+    assert all(office not in q[2] for q, label in pairs if label == "entity:american airlines hq")   # it names the building
+    queries = [q for q, _ in pairs]
+    jet_here = cand(5, "F-35A_Lightning_II_Lockheed_Martin_at_NAS_Fort_Worth_JRB.jpg", alt="An F-35A at NAS Fort Worth JRB, Texas",
+                    places="Lockheed Martin F-35A Lightning II|Naval Air Station Fort Worth Joint Reserve Base")
+    plant = cand(1, "Lockheed_Martin_Aeronautics_plant_Fort_Worth.jpg", alt="Air Force Plant 4, Fort Worth, Texas, U.S.",
+                 places="Air Force Plant 4|Buildings in Fort Worth, Texas|Lockheed Martin")
+    offices = cand(6, "Lockheed_Martin_offices_CentrePort_Fort_Worth.jpg", alt="Lockheed Martin offices at CentrePort, Fort Worth",
+                   places="Buildings in Fort Worth, Texas|Lockheed Martin")
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[krakow, jet_here, waterton]]))
+    assert find_photo(queries, settings, fallback=False, story_text=story, headline=title, home_story=True) is None
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[krakow, jet_here, waterton, offices]]))
+    assert find_photo(queries, settings, fallback=False, story_text=story, headline=title, home_story=True) is offices
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[jet_here, plant]]))
+    assert find_photo(queries, settings, fallback=False, story_text=story, headline=title, home_story=True) is plant

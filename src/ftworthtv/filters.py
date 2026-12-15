@@ -5270,7 +5270,15 @@ _NOT_WEATHER_RE = re.compile(r"\bflood(?:plain|way)s?\b|\bflood (?:mitigation|co
                              # over living conditions" was filed as weather for "mold in the showers" in its lead, its only keyword: a
                              # shower stall, a shower room or a baby shower is not a rain shower ("a break in the showers" still is)
                              r"|(?<!\bbreak )(?<!\blull )(?<!\bpause )(?<!\bletup )\b(?:in|inside) the showers?\b"
-                             r"|\bshowers? (?:stalls?|rooms?|curtains?|floors?|drains?|facilities)\b|\b(?:bridal|baby|wedding) showers?\b",
+                             r"|\bshowers? (?:stalls?|rooms?|curtains?|floors?|drains?|facilities)\b|\b(?:bridal|baby|wedding) showers?\b"
+                             # Dec 15, render 900: the City of Arlington's "Put a Freeze on Winter Fire Risks" (home fire safety) was
+                             # filed as weather for "freeze", and so was "Tarrant County approves tax freeze for seniors": to put a
+                             # freeze on something, or a tax, hiring, rent or rate freeze, is a halt, not the cold ("a freeze on
+                             # Tuesday night" still is)
+                             r"|\b(?:put|puts|putting|place|placed|places|placing|impose|imposed|imposes|imposing|lift|lifted|lifts|"
+                             r"lifting) (?:a|an|the) (?:[\w-]+ ){0,2}freeze on\b"
+                             r"|\b(?:tax|taxes|hiring|rent|rate|price|wage|pay|salary|budget|spending|enrollment|admissions?|funding|grant|"
+                             r"tuition|asset|credit|account|homestead) freezes?\b",
                              re.I)
 # a council's meeting notice is local government, whatever its agenda lists (cold-weather preparations, a flood grant, a museum)
 _MEETING_TITLE_RE = re.compile(r"\b(?:work sessions?|council meetings?|special[- ]called meetings?|city council|commissioners(?:'|’)? court)\b",
