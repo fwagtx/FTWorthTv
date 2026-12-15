@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 10
+    "2026-12-15": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -291,9 +291,10 @@
     "2026-12-15": {
       "breaking": 1,
       "community": 2,
-      "crime": 2,
+      "crime": 3,
       "politics": 2,
       "sports": 1,
+      "traffic": 1,
       "weather": 2
     }
   },
@@ -435,7 +436,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 7,
+      "rss": 9,
       "video": 2
     }
   },
@@ -576,7 +577,7 @@
     },
     "2026-12-15": {
       "dfw": 3,
-      "local": 5,
+      "local": 7,
       "texas": 2
     }
   },
@@ -758,7 +759,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T11:03:00-06:00",
+  "last_post_at": "2026-12-15T12:18:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -6276,6 +6277,19 @@
       "title": "Fort Worth police fatally shoot suspect armed with knife",
       "url": "https://www.fox4news.com/news/fort-worth-police-fatally-shoot-suspect-armed-knife"
     },
+    "edf5fc8fed5ea8aa": {
+      "at": "2026-12-15T11:53:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469686944",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4334655181291471888",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Downtown traffic plan set for Convention Center construction",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/Downtown-traffic-plan-set-for-Convention-Center-construction"
+    },
     "ee49efdab74e6ea5": {
       "at": "2026-12-02T06:19:00-06:00",
       "category": "weather",
@@ -6446,6 +6460,19 @@
       "source": "KXAN Austin",
       "title": "No. 3 Texas clinches SEC Championship Game berth with 16-6 win over Texas A&M",
       "url": "https://www.kxan.com/sports-general/horns-report/live-updates-no-3-texas-vs-texas-am/"
+    },
+    "f979d30551e278e3": {
+      "at": "2026-12-15T12:18:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469687050",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5385794250847598966",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Man fatally shot at Amazon warehouse on DFW Airport property, police investigating",
+      "url": "https://www.nbcdfw.com/news/local/man-fatally-shot-at-warehouse-on-dfw-airport-property-police-investigating/4118544/"
     },
     "f99bdb3e6bdf746a": {
       "at": "2026-11-25T07:35:00-06:00",
@@ -9146,7 +9173,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 477,
+  "total_posts": 479,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T14:55:22.274771+00:00",
@@ -9178,11 +9205,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "CNN Going Big For New Year’s Eve as Anderson Cooper and Andy Cohen Celebrate 10 Years Hosting"
     },
-    "232e7e894a096158": {
-      "at": "2026-12-14T15:20:52.247139+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "‘Avengers: Doomsday’ Criticisms Won’t Change ‘Secret Wars’ Story, Say Directors: ‘We Know Where the Controversy Will Lie. Those Are Premedit"
-    },
     "26b59e4b67d334fe": {
       "at": "2026-12-14T19:17:43.618214+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -9192,11 +9214,6 @@
       "at": "2026-12-14T21:16:04.909190+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas museum dusts off Blockbuster and Beanie Babies in rad '90s exhibit"
-    },
-    "4c2fef2bb38c0c43": {
-      "at": "2026-12-14T15:20:52.247156+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
     "59acda5dfe1be908": {
       "at": "2026-12-15T13:17:41.805679+00:00",
@@ -9222,6 +9239,11 @@
       "at": "2026-12-14T17:46:09.659535+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How to Get a Switch 2 Console + Nintendo Switch Sports Resort Bundle for as Little as $400"
+    },
+    "8a7aa154d8b5b24b": {
+      "at": "2026-12-15T15:54:47.094533+00:00",
+      "reason": "retry: photo does not fit: two cacti dressed in a hat and a flower crown at the Museo Casa Estudio Diego Rivera y Frida Kahlo in Mexico City",
+      "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
     },
     "99fb86aa5f89717c": {
       "at": "2026-12-14T22:52:56.863098+00:00",
@@ -9320,7 +9342,6 @@
     }
   },
   "used_photos": [
-    "clouds-lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "openverse-9fd1f01c-ba88-4699-9323-54aee9a330fa",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-177882492",
@@ -9399,7 +9420,8 @@
     "lib-dell-city-isd-school-bus-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "commons-106345107"
+    "commons-106345107",
+    "lib-fort-worth-convention-center-24823160844-jpg"
   ],
   "version": 1
 }
