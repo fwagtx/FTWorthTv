@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=MxvZ-c6I9XQ",
+  "scheduled_at": "2026-12-15T14:07:43.254000+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texans line up to receive free food from the Tarrant Area Food Bank",
+    "caption": "WATCH: North Texans line up to receive free food from the Tarrant Area Food Bank\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=MxvZ-c6I9XQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8019cc66f0c8ea2b",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "North Texans line up to receive free food from the Tarrant Area Food Bank",
+    "summary": "North Texans line up to receive free food from the Tarrant Area Food Bank and the Texas Rangers Organization.",
+    "url": "https://www.youtube.com/watch?v=MxvZ-c6I9XQ",
+    "published": "2026-12-15T12:50:57+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/MxvZ-c6I9XQ/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "MxvZ-c6I9XQ",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 13,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 0.8566
+  }
+}
