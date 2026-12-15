@@ -577,11 +577,6 @@
       "reason": "daily cap for community reached",
       "title": "City of Fort Worth says city growth isn't producing higher property tax revenue"
     },
-    "202821ee8e3da3f5": {
-      "at": "2026-12-13T04:13:07.341061+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas mosque hosts interfaith gathering in response to recent attacks"
-    },
     "23f159b72f2c68b0": {
       "at": "2026-12-14T21:44:52.095238+00:00",
       "reason": "daily cap for crime reached",
@@ -596,6 +591,11 @@
       "at": "2026-12-14T04:49:50.520999+00:00",
       "reason": "daily cap for weather reached",
       "title": "Blast of cold air moves into North Texas overnight"
+    },
+    "31a61740b9f802b5": {
+      "at": "2026-12-15T04:13:17.597955+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "1 killed in northwest Dallas shooting, police say"
     },
     "429dbe0c8fa88c8c": {
       "at": "2026-12-15T02:42:55.289006+00:00",
@@ -8978,11 +8978,6 @@
       "at": "2026-12-14T18:19:47.218639+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "11 Days of Giving: How Fort Worth Five Loaves & Two Fish feeds neighbors in need"
-    },
-    "134baac012415441": {
-      "at": "2026-12-14T03:52:58.428516+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "DART underground rail gains fresh traction because of downtown Mavericks arena plan"
     },
     "135d11b643cb4f09": {
       "at": "2026-12-14T18:19:47.218631+00:00",
