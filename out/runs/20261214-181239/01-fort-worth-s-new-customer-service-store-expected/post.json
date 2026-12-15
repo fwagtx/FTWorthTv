@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-181239/01-fort-worth-s-new-customer-service-store-expected/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261214-181239/01-fort-worth-s-new-customer-service-store-expected/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Fort Worth’s new customer service store expected to draw 63K toll customers annually",
+    "caption": "Fort Worth’s new North Texas Tollway Authority customer service store is staying busy. The store at 4987 S. Hulen St. opened in September to replace a smaller location a half mile away that attracted about 55,000 customers each year to buy TollTags and pay ZipCash bills.\n\nThe Fort Worth store was previously located at 4825 Overton Ridge Blvd., the agency’s second-busiest customer service location in North Texas. NTTA’s new store, which had a grand opening in October, is expected to bring about 63,000 customers each year, agency officials said.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/14/fort-worths-new-customer-service-store-expected-to-draw-63k-toll-customers-annually/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "20e2cea9bcff75fb",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth’s new customer service store expected to draw 63K toll customers annually",
+    "summary": "North Texas Tollway Authority opened a new Fort Worth store at 4987 S. Hulen St. in Fort Worth. Fort Worth’s new North Texas Tollway Authority customer service store is staying busy. The store at 4987 S. Hulen St. opened in September to replace a smaller location a half mile away that attracted about 55,000 customers each year to buy TollTags and pay ZipCash bills. The Fort Worth store was previously located at 4825 Overton Ridge Blvd., the agency’s second-busiest customer service location in North Texas. NTTA’s new store, which had a grand opening in October, is expected to bring about 63,000 customers each year, agency officials said. “The new store is located just down the street from the previous location, in the Heritage Square Shopping Center,” NTTA spokesman Michael Rey said in an email to the Fort Worth Report. “It has a better walk-up appeal and (gives) us an opportunity to…",
+    "url": "https://fortworthreport.org/2026/12/14/fort-worths-new-customer-service-store-expected-to-draw-63k-toll-customers-annually/",
+    "published": "2026-12-14T23:43:09+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-2.21.16-PM-scaled-e1797279772877-300x161.png",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Fort Worth",
+        "North Texas Tollway Authority"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "North Texas Tollway Authority staffers celebrate the opening of the agency's new retail store at 4987 South Hulen St. in Fort Worth. (Courtesy | North Texas Tollway Authority)",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.1734
+  }
+}
