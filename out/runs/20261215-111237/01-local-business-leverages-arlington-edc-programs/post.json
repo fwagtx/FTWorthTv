@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-111237/01-local-business-leverages-arlington-edc-programs/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Local-Business-Leverages-Arlington-EDC-Programs-for-Continued-Growth",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-111237/01-local-business-leverages-arlington-edc-programs/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Local Business Leverages Arlington EDC Programs for Continued Growth",
+    "caption": "For Leonard and Barbara Oldums, owners of Arlington-based Industrial Solutions Company, business success comes in many forms. Beyond providing quality products and services, they value building relationships and investing in their community.\n\nFor 15 years, the Oldums have served Tarrant and Dallas counties and surrounding areas, providing a wide range of rental products for industrial and construction use. Their offerings include dumpsters, portable restrooms, temporary and sound fencing, jobsite trailers, generators, barricades, and handwashing stations.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Local-Business-Leverages-Arlington-EDC-Programs-for-Continued-Growth\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Globe Life Field",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "779773a20d8cb4c4",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Local Business Leverages Arlington EDC Programs for Continued Growth",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. For Leonard and Barbara Oldums, owners of Arlington-based Industrial Solutions Company, business success comes in many forms. Beyond providing quality products and services, they value building relationships and investing in their community. For 15 years, the Oldums have served Tarrant and Dallas counties and surrounding areas, providing a wide range of rental products for industrial and construction use. Their offerings include dumpsters, portable restrooms, temporary and sound fencing, jobsite trailers, generators, barricades, and handwashing stations. The company also distributes wholesale safety and janitorial supplies and manufactures converted disposable wipes. Industrial Solutions Company serves a range of clientele, including the Texas Rangers, City of Arlington, DFW Airport, Live! by Loews and Texas…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Local-Business-Leverages-Arlington-EDC-Programs-for-Continued-Growth",
+    "published": "2026-12-15T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-oldums-2026-12-15.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-oldums-2026-12-15.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 5,
+    "score": 1.1057
+  }
+}
