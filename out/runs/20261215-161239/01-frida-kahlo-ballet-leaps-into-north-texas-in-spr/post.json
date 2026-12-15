@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-161239/01-frida-kahlo-ballet-leaps-into-north-texas-in-spr/post.jpg",
+    "credit": "Photo: Andrewnward via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Detail_of_statue_on_the_outside_of_the_Bass_Performance_Hall_at_sunset.jpg",
+    "photo_id": "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall",
+    "subject": "topic:bass-hall"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-161239/01-frida-kahlo-ballet-leaps-into-north-texas-in-spr/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Frida Kahlo ballet leaps into North Texas in spring 2028",
+    "caption": "Texas Ballet Theater will honor the iconic Mexican artist with performances at Bass Performance Hall and Winspear Opera House. Frida Kahlo’s life jumps off the canvases of paintings she created as reflections on her identity.\n\nNow, her story will leap across the stage in an elaborate ballet coming to North Texas. In spring 2028, Texas Ballet Theater will present “ Frida,” a dance production inspired by the artistic legacy of the internationally acclaimed Mexican painter.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/15/frida-kahlo-ballet-leaps-into-north-texas-in-spring-2028/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "15e5ee546c9008f2",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Frida Kahlo ballet leaps into North Texas in spring 2028",
+    "summary": "Texas Ballet Theater will honor the iconic Mexican artist with performances at Bass Performance Hall and Winspear Opera House. Frida Kahlo’s life jumps off the canvases of paintings she created as reflections on her identity. Now, her story will leap across the stage in an elaborate ballet coming to North Texas. In spring 2028, Texas Ballet Theater will present “ Frida ,” a dance production inspired by the artistic legacy of the internationally acclaimed Mexican painter. Choreographed by Colombian dancer Annabelle Lopez Ochoa, the contemporary ballet explores Kahlo’s early years, complex relationship with artist Diego Rivera and how emotional and painful physical challenges inspired her 20th-century work. Kahlo, who died in 1954 at age 47, is best known for vibrant self-portraits that explored that pain and also themes of postcolonalism, gender, class and race in Mexico. She continues…",
+    "url": "https://fortworthreport.org/2026/12/15/frida-kahlo-ballet-leaps-into-north-texas-in-spring-2028/",
+    "published": "2026-12-15T21:53:45+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/FridaKeyart_SoloistDaraOda_PhotoByStevenVisneau-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Downtown Fort Worth"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Texas Ballet Theater soloist Dara Oda wears her Frida Kahlo costume. (Courtesy | Steven Visneau Photography)",
+      "page_credit": ""
+    },
+    "category": "culture",
+    "relevance": 0,
+    "score": 1.0414
+  }
+}
