@@ -384,7 +384,15 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   # Nov 30, render 413: the Fort Worth Report's "Where to help Tarrant area pets this holiday
                                   # season" (shelter donation drives) drew the downtown skyline: animals take animals or nothing
                                   r"pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt(?:ion|ions|able)?|rescues?|"
-                                  r"(?:food )?pantr(?:y|ies)|food banks?)\b", re.I)
+                                  r"(?:food )?pantr(?:y|ies)|food banks?|"
+                                  # Dec 14, render 873: the Fort Worth Report's "Fort Worth's new customer service store expected
+                                  # to draw 63K toll customers annually" (the North Texas Tollway Authority's new TollTag store on
+                                  # South Hulen Street; the page's pictures were a screenshot and an NTTA courtesy photo) was
+                                  # drafted with the library's "Downtown Fort Worth": a store, a shop, a mall or a customer service
+                                  # center is a building and the people in it, as a library is, and takes its own picture or none.
+                                  # "In store for" is a forecast's idiom, not a shop
+                                  r"(?<!\bin )stores?|(?:book|drug|super)stores?|storefronts?|shops?|malls?|"
+                                  r"customer service (?:centers?|locations?|offices?))\b", re.I)
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"

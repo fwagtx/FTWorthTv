@@ -7893,6 +7893,52 @@ def test_render_866_a_forecast_that_opens_on_this_mornings_start_is_spent_from_n
         ["Today will be cloudy.", "However, winds gust to 20 mph."]
 
 
+def test_render_873_a_store_takes_its_own_picture_or_none(settings, tmp_path, monkeypatch):
+    """Dec 14, render 873. The Fort Worth Report's "Fort Worth's new customer service store expected to draw 63K toll customers
+    annually" (the North Texas Tollway Authority's new TollTag store at 4987 S. Hulen St.; the page's pictures were a screenshot
+    and an NTTA courtesy photo) was drafted with the library's "Downtown Fort Worth", miles from the store. A store, a shop, a
+    mall or a customer service center is a building and the people in it, like a library: its own picture or none. "In store
+    for" is a forecast's idiom, not a shop."""
+    from ftworthtv import images
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, _FACILITY_SUBJECT_RE, city_view_misfit, topics_for
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    title = "Fort Worth’s new customer service store expected to draw 63K toll customers annually"
+    for t in (title, "Kroger debuts new Marketplace store in booming Fort Worth neighborhood",
+              "A fond farewell: East Fort Worth community print shop closes after 45 years",
+              "Indie coffee shop-bakery Howdy Honey coming to Fort Worth's Northside",
+              "Children's Place to close all Fort Worth-area stores in nationwide exit",
+              "Famous See's Candies unwraps holiday pop-up shop in north Fort Worth",
+              "Hulen Mall adds three new tenants", "Half Price Books opens new bookstore in west Fort Worth",
+              "NTTA opens new customer service center in south Fort Worth", "Main store on Camp Bowie closes"):
+        assert _FACILITY_SUBJECT_RE.search(t), t
+    for t in ("Chilly, windy Sunday in store for North Texas", "Breezy, seasonally chilly Monday for North Texas in store",
+              "Forecast: Warmer afternoons in store ahead of next cold front this weekend",
+              "Fort Worth restores funding for after-school programs", "Holiday shopping season starts early in Fort Worth"):
+        assert not _FACILITY_SUBJECT_RE.search(t), t
+    assert city_view_misfit(title, "business")
+    summary = ("North Texas Tollway Authority opened a new Fort Worth store at 4987 S. Hulen St. in Fort Worth. Fort Worth’s new "
+               "North Texas Tollway Authority customer service store is staying busy. The store at 4987 S. Hulen St. opened in "
+               "September to replace a smaller location a half mile away that attracted about 55,000 customers each year to buy "
+               "TollTags and pay ZipCash bills.")
+    story = Story(id="20e2cea9bcff75fb", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/14/fort-worths-new-customer-service-store-expected-to-draw-63k-toll-"
+                  "customers-annually/", published=datetime(2026, 12, 14, 23, 43, 9, tzinfo=timezone.utc), category="business",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport",
+                         "feed_tags": ["Business", "Fort Worth", "North Texas Tollway Authority"]})
+    assert not set(topics_for(story.text(), "business", "local", title=title)) & GENERIC_CITY_TOPICS
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    copy = PostCopy(category="business", headline=title, caption=summary, image_query="Fort Worth skyline day")
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert not any(set(ts) & GENERIC_CITY_TOPICS for ts in asked), asked
+    from ftworthtv.pipeline import TEXT_CARD_CATEGORIES
+    # no picture of the store: a business story takes no text card, so the pipeline drops it as "no picture of the subject"
+    assert (asset is None or asset.provider == "card") and "business" not in TEXT_CARD_CATEGORIES, asset
+
+
 def test_render_872_a_newsroom_s_sponsorship_disclaimer_is_not_a_caption_sentence(settings):
     """Dec 14, render 872. The Fort Worth Report's "Why Tarrant County could have clout in the new Democrat-led Texas House"
     drafted with "News decisions are made independently of our board members and financial supporters." as its caption's second
