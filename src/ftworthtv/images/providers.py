@@ -998,6 +998,53 @@ def institution_named_after(plain: str, subject: str, story_text: str = "") -> b
     return True
 
 
+# Dec 15, render 890: CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" searched "Frida Kahlo"
+# and drew Commons' "Cáctus en Museo Casa Estudio Diego Rivera y Frida Kahlo.jpg": two cacti dressed in a hat, a bandana and a
+# flower crown before a red wall at the Mexico City museum. The file named her only at the end of the museum's name. A Spanish,
+# Portuguese, Italian or French place name starts with what the place is ("Museo ...", "Casa ...", "Calle ...", "Rue ..."), and a
+# subject named after that word, within the same name, is whom the place is named for: the picture is the place's.
+# (`institution_named_after` reads the English order, "Pearl Harbor Naval Shipyard".) Words that also start English names
+# ("Centro" is downtown, "Plaza", "Hospital Corpsman", "Metro", "Via", "Avenue", "Place") are left out.
+_PLACE_HEADS = frozenset("""museo museu musée musee casa calle avenida paseo parque jardín jardin colegio escuela instituto
+    universidad biblioteca teatro estadio aeropuerto estación estacion puente fundación fundacion galería galeria mercado
+    panteón panteon rue lycée lycee école ecole gare piazza stazione scuola liceo ospedale praça praca rua escola""".split())
+# a word that ends the place's name and starts the rest of the file name: "Cáctus en Museo ...", "Frida Kahlo en la Casa Azul"
+_PLACE_NAME_ENDS = frozenset("""en in at with con por by from near during durante para for visiting visits visita frente dentro
+    inside outside dans chez nel nella presso em""".split())
+_NAME_PART_BREAK_RE = re.compile(r"[,;:()\[\]/|]|\s[-–—]+\s|\.\s")
+
+
+def named_for_place(titled: str, subject: str, story_text: str = "") -> bool:
+    """The file names `subject` only inside a place's name that starts with what the place is, the Spanish, Portuguese,
+    Italian or French way ("Museo Casa Estudio Diego Rivera y Frida Kahlo", "Calle Frida Kahlo", "Rue Frida Kahlo"), and the
+    story does not name that place: the place's picture, not the subject's. `titled` is the lowercased file name and title;
+    `subject` is written the way the file title is read (punctuation as spaces)."""
+    from urllib.parse import unquote
+    words = subject.split()
+    if not words:
+        return False
+    story = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", (story_text or "").lower()) + " "
+    hits = 0
+    for part in _NAME_PART_BREAK_RE.split(unquote(titled or "").lower().replace("_", " ")):
+        toks = re.sub(r"[\s\-.'’\"]+", " ", part).split()
+        for i in range(len(toks) - len(words) + 1):
+            if toks[i:i + len(words)] != words:
+                continue
+            hits += 1
+            head = None
+            for j in range(i - 1, max(-1, i - 7), -1):       # the six words before it, within this part of the name
+                if toks[j] in _PLACE_NAME_ENDS:
+                    break
+                if toks[j] in _PLACE_HEADS:
+                    head = j
+                    break
+            if head is None:
+                return False                                  # the subject itself
+            if f" {' '.join(toks[head:i + len(words)])} " in story:
+                return False                                  # the place the story is about
+    return hits > 0
+
+
 def km_between(a: tuple[float, float], b: tuple[float, float]) -> float:
     """Great-circle distance between two (latitude, longitude) points, in kilometres."""
     import math
@@ -1138,6 +1185,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
             if require and len(require[0].split()) > 1 and \
                     all(institution_named_after(plain, alt, story_text) for alt in require[0].split("|") if f" {alt} " in plain):
                 continue                                      # "Pearl Harbor Naval Shipyard ...": the shipyard, not Pearl Harbor (render 560)
+            if require and all(named_for_place(titled, alt, story_text) for alt in require[0].split("|") if f" {alt} " in plain):
+                continue                                      # "Museo Casa Estudio Diego Rivera y Frida Kahlo": the museum's cacti (render 890)
             if taken_after:                                   # an event wants a picture from the event, not from years ago
                 taken = iso_date(cand.taken)
                 if not taken or taken < taken_after:

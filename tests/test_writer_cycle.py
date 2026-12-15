@@ -10677,3 +10677,42 @@ def test_render_889_another_dfw_districts_school_closures_are_its_government(set
               "McKinney ISD substitute teacher arrested on child endangerment, drug charges",
               "Dallas ISD student killed in close-range shooting near campus"):
         assert not another_dfw_citys_government(t, metroplex_only=True), t
+
+
+def test_render_890_a_file_naming_the_subject_inside_a_place_name_is_the_place(settings, monkeypatch):
+    """Dec 15, render 890: CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" searched "Frida
+    Kahlo" and drew Commons' "Cáctus en Museo Casa Estudio Diego Rivera y Frida Kahlo.jpg" (two cacti dressed in a hat, a
+    bandana and a flower crown at the Mexico City museum): the file named her only at the end of the museum's name."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import named_for_place
+    title = "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
+    story = (f"{title} Iconic Mexican artist Frida Kahlo has been the subject of movies, opera, and now, a full-scale ballet. "
+             "Texas Ballet Theater will present the Texas premiere of Frida in spring 2028.")
+    cactus_name = "C%C3%A1ctus_en_Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo.jpg"
+    cactus_titled = cactus_name.lower().replace("_", " ") + " cáctus en museo casa estudio diego rivera y frida kahlo"
+    assert named_for_place(cactus_titled, "frida kahlo", story)
+    for place in ("museo frida kahlo coyoacán jpg", "calle frida kahlo, ciudad de méxico", "rue frida kahlo à paris",
+                  "parque frida kahlo 2019", "aeropuerto internacional de dallas-fort worth"):
+        subject = "fort worth" if "dallas" in place else "frida kahlo"
+        assert named_for_place(place, subject, story), place
+    # a picture of her, or one that names her before or apart from the place, keeps its subject
+    for keep in ("frida kahlo, by guillermo kahlo 1932", "frida kahlo y diego rivera en la casa azul",
+                 "frida kahlo en el museo de arte moderno", "teatro de la ciudad - frida kahlo", "frida kahlo museum",
+                 "cáctus en museo casa estudio diego rivera y frida kahlo (frida kahlo portrait)", "centro de fort worth, texas"):
+        subject = "fort worth" if "fort worth" in keep else "frida kahlo"
+        assert not named_for_place(keep, subject, story), keep
+    # the place the story is about keeps its picture
+    assert not named_for_place(cactus_titled, "frida kahlo",
+                               "The Museo Casa Estudio Diego Rivera y Frida Kahlo lends its garden to a Fort Worth exhibit")
+
+    def cand(i, name):
+        return providers.PhotoCandidate(id=f"commons-{i}", url=f"https://x/{i}.jpg", credit="c", license="wikimedia-cc",
+                                        provider="wikimedia", title=name.replace("_", " ").rsplit(".", 1)[0],
+                                        source_url=f"https://commons.wikimedia.org/wiki/File:{name}")
+    cactus = cand(203959380, "Cáctus_en_Museo_Casa_Estudio_Diego_Rivera_y_Frida_Kahlo.jpg")
+    portrait = cand(2, "Frida_Kahlo,_by_Guillermo_Kahlo.jpg")
+    query = [("Frida Kahlo", (), ("frida kahlo",))]
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[cactus, portrait]]))
+    assert providers.find_photo(query, settings, fallback=False, story_text=story, headline=title) is portrait
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[cactus]]))
+    assert providers.find_photo(query, settings, fallback=False, story_text=story, headline=title) is None
