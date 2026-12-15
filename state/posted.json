@@ -599,6 +599,11 @@
       "reason": "daily cap for crime reached",
       "title": "Arlington PD Warns Residents About Phone Scams"
     },
+    "09336b1894e0481c": {
+      "at": "2026-12-15T22:48:03.649413+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth homeowners drop lawsuits over failed Keller ISD split"
+    },
     "0e155d5a52c2d45f": {
       "at": "2026-12-14T20:49:55.133606+00:00",
       "reason": "daily cap for community reached",
@@ -9365,11 +9370,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Al Pacino, Samuel L. Jackson and Kathryn Hahn Among Presenters for Golden Globes Special Honoring Melissa McCarthy and Sylvester Stallone"
     },
-    "0c08bcf3359391c8": {
-      "at": "2026-12-14T22:21:14.319143+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Cummings Electrical receives 2026 Local Employer of Excellence award from Workforce Solutions of Tarrant County"
-    },
     "135d11b643cb4f09": {
       "at": "2026-12-15T16:20:54.497151+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -9379,6 +9379,11 @@
       "at": "2026-12-15T14:55:22.273147+00:00",
       "reason": "retry: the downtown skyline for a county property-tax story filed as community on its teaser; a county's taxes are politics and take the cou",
       "title": "Tarrant County property taxes: what homeowners can expect in 2027"
+    },
+    "26016e85f770b556": {
+      "at": "2026-12-15T22:48:03.648595+00:00",
+      "reason": "retry: photo does not fit: the library's downtown Fort Worth skyline over the Trinity stood in for food pantries and nonprofits, and the For",
+      "title": "Tarrant-area charitable food system feels the pressure of increased need"
     },
     "2f81d4fe1e23dc40": {
       "at": "2026-12-15T18:50:20.156950+00:00",
@@ -9486,7 +9491,7 @@
       "title": "NET Force demolishes two more nuisance properties in Fort Worth"
     },
     "f01d3eb83564add4": {
-      "at": "2026-12-15T20:21:22.238489+00:00",
+      "at": "2026-12-15T22:48:03.650224+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "4 Dallas-Fort Worth dishes make Texas Monthly's best taco and BBQ lists"
     },
