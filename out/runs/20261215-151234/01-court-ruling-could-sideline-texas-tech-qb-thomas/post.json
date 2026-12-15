@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-151234/01-court-ruling-could-sideline-texas-tech-qb-thomas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-151234/01-court-ruling-could-sideline-texas-tech-qb-thomas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Court ruling could sideline Texas Tech QB Thomas Castellanos for CFP game at Miami",
+    "caption": "Texas Tech starting quarterback Thomas Castellanos may miss this weekend's College Football Playoff game against Miami due to a court ruling.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/ncaaf/court-ruling-could-sideline-texas-tech-quarterback-thomas-castellanos-for-college-football-playoff-game-at-miami/616-e6ee03ca-d671-4666-a16b-6656e20ff868\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8e4105ac05922f83",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Court ruling could sideline Texas Tech QB Thomas Castellanos for CFP game at Miami",
+    "summary": "Texas Tech starting quarterback Thomas Castellanos may miss this weekend's College Football Playoff game against Miami due to a court ruling. A Kentucky court...",
+    "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/court-ruling-could-sideline-texas-tech-quarterback-thomas-castellanos-for-college-football-playoff-game-at-miami/616-e6ee03ca-d671-4666-a16b-6656e20ff868",
+    "published": "2026-12-15T20:46:33+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/48f6d6e8-3dfd-4a5e-9bc7-6c73e8c7e3f0/20261215T201017/48f6d6e8-3dfd-4a5e-9bc7-6c73e8c7e3f0_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "ncaaf",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "ncaa",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8988
+  }
+}
