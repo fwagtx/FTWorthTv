@@ -994,6 +994,38 @@ def vantage_only(plain: str, subject: str) -> bool:
     return bool(hits) and all(_VANTAGE_BEFORE_RE.search(plain[max(0, h - 60):h]) for h in hits)
 
 
+# Dec 15, render 896: WFAA's "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT
+# report" drew Commons' "American Airlines A320 landing at DCA", described "seen from I-395 in Washington, DC" and filed under
+# "14th Street bridges": a speck of a plane in the sky over a highway bridge and Rosslyn's towers. An airliner photographed from
+# a road, a bridge or a car is too far off to be anyone's airline
+_AIRCRAFT_RE = re.compile(r"(?<![a-z0-9])(?:a3[0-9]{2}(?:neo)?|a220|7[0-9]7(?:-[0-9]+)?|boeing|airbus|embraer|e-?1[79]5|crj-?[0-9]{3}|"
+                          r"md-?[0-9]{2}|airliners?|aircraft|aeroplanes?|airplanes?|planes?|jetliners?)(?![a-z0-9])", re.I)
+_ROADS = (r"(?:i-? ?[0-9]{1,3}|interstates?(?: [0-9]{1,3})?|highways?(?: [0-9]{1,3})?|hwy\.?(?: [0-9]{1,3})?|freeways?|expressways?|"
+          r"parkways?|turnpikes?|tollways?|toll roads?|beltways?|overpass(?:es)?|(?<!jet )(?<!air )(?<!boarding )bridges?|roads?|"
+          r"streets?|avenues?|boulevards?)")       # a jet bridge holds the plane at the gate, close up
+_ROAD_VANTAGE_RE = re.compile(r"\b(?:seen|viewed|photographed|taken|shot|spotted) from ((?:[^.,;|]{0,40}? )?(?:" + _ROADS[3:-1] +
+                              r"|cars?|car windows?|a moving car|taxis?|buses|a bus))(?![a-z])", re.I)
+_ROAD_RE = re.compile(r"(?<![a-z0-9])" + _ROADS + r"(?![a-z0-9])", re.I)
+
+
+def aircraft_from_road(cand: "PhotoCandidate", story_text: str = "") -> bool:
+    """An airliner the file's description says was seen from a road, a bridge or a car, or that its Commons categories file under
+    one ("seen from I-395", "14th Street bridges"): the road is the picture and the plane a speck above it, unless the story is
+    about that road."""
+    name = unquote(cand.source_url.rsplit("/", 1)[-1]).replace("_", " ")
+    if not _AIRCRAFT_RE.search(f"{name} {cand.title or ''} {cand.alt or ''}"):
+        return False
+    story = (story_text or "").lower()
+
+    def named(words: str) -> bool:
+        return bool(words) and re.search(r"(?<![a-z0-9])" + re.escape(words) + r"(?![a-z0-9])", story) is not None
+
+    seen = _ROAD_VANTAGE_RE.search(cand.alt or "")
+    if seen:
+        return not named(re.sub(r"^(?:the|a|an) ", "", seen.group(1).strip().lower()))
+    return any(_ROAD_RE.search(cat) and not named(cat.strip().lower()) for cat in (cand.places or "").split("|"))
+
+
 # Dec 5, render 560: "Pearl Harbor" found "Pearl Harbor Naval Shipyard Supports AUKUS Submarine Maintenance" (two shipyard
 # workers coiling a hose on a pier) for WWII veterans flying to Hawaii for the attack's 85th anniversary, as render 536's search
 # had found the "Pearl Harbor Survivors Association Patch": the subject's name was only the first half of an institution's
@@ -1227,6 +1259,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Dec 8, render 658: a Waymo test car in Munich for Waymo's Dallas service area
             if home_story and facility_elsewhere(cand, story_text):
                 continue                  # Dec 15, render 895: Lockheed Martin's Colorado campus for its Fort Worth office lease
+            if aircraft_from_road(cand, story_text):
+                continue                  # Dec 15, render 896: an American Airlines A320 "seen from I-395", a speck over a bridge
             if stand_in and placed_elsewhere(cand, story_text, home):
                 continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):

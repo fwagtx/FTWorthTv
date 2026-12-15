@@ -10871,3 +10871,45 @@ def test_render_895_a_calavera_dressed_as_frida_kahlo_is_not_kahlo(settings, mon
     assert not likeness_photo(altar, "Dia de Muertos", "Dia de Muertos festival returns to Fort Worth")
     assert find_photo(["Dia de Muertos"], settings, fallback=False, story_text="Dia de Muertos festival returns to Fort Worth",
                       headline="Dia de Muertos festival returns to Fort Worth") is altar
+
+
+def test_render_896_an_airliner_seen_from_a_highway_is_a_speck_not_the_airline(settings, monkeypatch):
+    """Dec 15, render 896: WFAA's "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT
+    report" was drafted with Commons' "American Airlines A320 landing at DCA", described "seen from I-395 in Washington, DC" and
+    filed under "14th Street bridges": a speck of a plane in the sky over a highway bridge. It was skipped by hand (render 685
+    had drafted the same file for an American Airlines landing at DFW)."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.providers import PhotoCandidate, aircraft_from_road, find_photo
+
+    def cand(n, name, alt="", places=""):
+        return PhotoCandidate(id=f"commons-{n}", url=f"https://x/{n}.jpg", credit="Photo: A via Wikimedia Commons (CC BY-SA 4.0)",
+                              license="wikimedia-cc", provider="wikimedia", alt=alt, places=places,
+                              source_url=f"https://commons.wikimedia.org/wiki/File:{name}", title="File:" + name.replace("_", " "))
+
+    title = "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
+    story = (f"{title} Planning holiday travel? October's report highlights delays, baggage problems and customer complaints "
+             "involving two major North Texas carriers and local airports.")
+    dca = cand(1, "American_Airlines_A320_landing_at_DCA.jpg",
+               alt="American Airlines A320 landing at DCA seen from I-395 in Washington, DC.",
+               places="American Airlines|14th Street bridges|Self-published work|Airbus A320 in the United States|Uploads by DiscoA340")
+    assert aircraft_from_road(dca, story)
+    # its description alone, or its categories alone, are enough ("carriers" in the story is not a car)
+    assert aircraft_from_road(cand(2, "AA_A321_approach.jpg", alt="An American Airlines A321 on approach, photographed from a car window"),
+                              story)
+    assert aircraft_from_road(cand(3, "Southwest_737_over_Dallas.jpg", alt="Southwest Airlines Boeing 737",
+                                   places="Southwest Airlines|Interstate 35E in Texas"), story)
+    # a spotter's photo, a plane at its gate's jet bridge and a view from a spotters' park keep their place
+    spotter = cand(4, "American_Airlines_N101NN_landing_at_DFW.jpg", alt="American Airlines Airbus A321 N101NN landing at DFW",
+                   places="American Airlines|Aircraft landing at Dallas/Fort Worth International Airport")
+    gate = cand(5, "AA_777_at_gate_D30.jpg", alt="American Airlines 777 at gate D30",
+                places="Jet bridges at Dallas/Fort Worth International Airport")
+    park = cand(6, "AA_A320_from_Gravelly_Point.jpg", alt="An American Airlines A320 seen from Gravelly Point")
+    for ok in (spotter, gate, park):
+        assert not aircraft_from_road(ok, story), ok.title
+    # a story about the road keeps the road's picture, and a skyline seen from a highway is no airliner
+    assert not aircraft_from_road(dca, "I-395 lanes close near the 14th Street bridges as I-395 traffic backs up")
+    assert not aircraft_from_road(cand(7, "Fort_Worth_skyline_from_I-30.jpg", alt="Fort Worth skyline seen from I-30"), story)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[dca, spotter]]))
+    assert find_photo("American Airlines", settings, fallback=False, story_text=story, headline=title) is spotter
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[dca]]))
+    assert find_photo("American Airlines", settings, fallback=False, story_text=story, headline=title) is None
