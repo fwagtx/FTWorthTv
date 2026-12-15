@@ -2138,3 +2138,41 @@ def test_render_884_an_update_still_to_come_is_the_schedule_not_the_news(setting
     assert not update_not_yet_given("Fort Worth police identify man killed at mental health clinic", lead)
     assert not update_not_yet_given("Fort Worth police release bodycam video of clinic shooting",
                                     "Fort Worth police released body camera video Tuesday.")
+
+
+def test_check_in_1215_the_weekly_feed_check_fails_only_on_an_enabled_feed(settings, monkeypatch, capsys):
+    import argparse
+    from ftworthtv import cli
+    # the check had failed every Monday since Nov 24 on the same ten feeds: three switched off, seven ESPN feeds behind a bot
+    # challenge that lets some runs through. Both are still tried and printed; neither fails the run
+    settings.sources["rss"] = [{"name": "FOX 4 Dallas-Fort Worth", "url": "https://www.fox4news.com/rss/category/local-news"},
+                               {"name": "KERA News", "url": "https://www.keranews.org/news.rss", "enabled": False},
+                               {"name": "ESPN NFL", "url": "https://www.espn.com/espn/rss/nfl/news"}]
+
+    def fetch_one(cfg, now):
+        if cfg["name"] == "KERA News":
+            raise ValueError("403 Client Error: Forbidden for url: https://www.kera.org/news")
+        if cfg["name"] == "ESPN NFL":
+            raise ValueError(rss.feed_problem(202, b"<html>challenge</html>"))
+        return []
+    monkeypatch.setattr(rss, "fetch_one", fetch_one)
+    rows = rss.check(settings)
+    assert [(r["name"], r["ok"], r["enabled"], r["blocked"]) for r in rows] == [
+        ("FOX 4 Dallas-Fort Worth", True, True, False), ("KERA News", False, False, False), ("ESPN NFL", False, True, True)]
+    monkeypatch.setattr(cli, "_settings", lambda args: settings)
+    assert cli.cmd_sources(argparse.Namespace()) == 0
+    out = capsys.readouterr().out
+    assert "OFF  KERA News" in out and "BLOCKED ESPN NFL" in out and "1/3 feeds OK, 1 switched off, 1 behind a bot challenge" in out
+    assert "Fix or delete" not in out
+    # an enabled feed that is gone fails the run, as the check is for
+    settings.sources["rss"].append({"name": "Fort Worth Report", "url": "https://fortworthreport.org/feed/"})
+    real = fetch_one
+
+    def gone(cfg, now):
+        if cfg["name"] == "Fort Worth Report":
+            raise ValueError("404 Client Error: Not Found for url: https://fortworthreport.org/feed/")
+        return real(cfg, now)
+    monkeypatch.setattr(rss, "fetch_one", gone)
+    assert cli.cmd_sources(argparse.Namespace()) == 1
+    out = capsys.readouterr().out
+    assert "FAIL Fort Worth Report" in out and "Fix or delete failing entries" in out

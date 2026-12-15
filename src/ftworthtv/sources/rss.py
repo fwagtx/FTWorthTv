@@ -317,7 +317,8 @@ def check(settings: Settings) -> list[dict]:
     report = []
     now = datetime.now(timezone.utc)
     for cfg in settings.sources.get("rss", []) or []:
-        row = {"name": cfg["name"], "url": cfg["url"], "ok": False, "items": 0, "with_image": 0, "newest": None, "error": ""}
+        row = {"name": cfg["name"], "url": cfg["url"], "ok": False, "items": 0, "with_image": 0, "newest": None, "error": "",
+               "enabled": bool(cfg.get("enabled", True)), "blocked": False}
         try:
             found = fetch_one(cfg, now)
             row.update(ok=True, items=len(found), with_image=sum(1 for s in found if s.image_url))
@@ -325,5 +326,6 @@ def check(settings: Settings) -> list[dict]:
             row["newest"] = max(times).isoformat() if times else None
         except Exception as exc:
             row["error"] = str(exc)[:200]
+            row["blocked"] = row["error"].startswith("blocked by a bot challenge")
         report.append(row)
     return report

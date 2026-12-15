@@ -106,14 +106,28 @@ def cmd_sources(args) -> int:
     settings = _settings(args)
     rows = rss.check(settings)
     width = max(len(r["name"]) for r in rows) if rows else 10
-    bad = 0
+    # Dec 15 check-in: the weekly check had failed every Monday since Nov 24 on the same ten feeds, three of them switched off
+    # in config/sources.yaml (KERA, the Star-Telegram, Fort Worth Magazine) and seven ESPN feeds kept for the runs their bot
+    # challenge lets through. A check that is always red hides the feed that breaks next: switched-off feeds and bot challenges
+    # are still tried and printed, and only an enabled feed that fails for another reason fails the run
+    bad = off = blocked = 0
     for r in rows:
         if r["ok"]:
-            print(f"OK   {r['name']:<{width}}  {r['items']:>3} items  {r['with_image']:>3} with image  newest {r['newest'] or '-'}")
+            back = "" if r.get("enabled", True) else "  (switched off, and it answers again)"
+            print(f"OK   {r['name']:<{width}}  {r['items']:>3} items  {r['with_image']:>3} with image  newest {r['newest'] or '-'}{back}")
+        elif not r.get("enabled", True):
+            off += 1
+            print(f"OFF  {r['name']:<{width}}  {r['url']}\n     {r['error']}")
+        elif r.get("blocked"):
+            blocked += 1
+            print(f"BLOCKED {r['name']:<{width}}  {r['url']}\n     {r['error']}")
         else:
             bad += 1
             print(f"FAIL {r['name']:<{width}}  {r['url']}\n     {r['error']}")
-    print(f"\n{len(rows) - bad}/{len(rows)} feeds OK. Fix or delete failing entries in config/sources.yaml.")
+    good = sum(1 for r in rows if r["ok"])
+    print(f"\n{good}/{len(rows)} feeds OK, {off} switched off, {blocked} behind a bot challenge this run, {bad} failing.")
+    if bad:
+        print("Fix or delete failing entries in config/sources.yaml.")
     return 1 if bad else 0
 
 
