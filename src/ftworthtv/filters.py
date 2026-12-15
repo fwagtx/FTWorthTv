@@ -3115,6 +3115,64 @@ def posted_game(state: State, title: str, summary: str, now: datetime, tz) -> st
     return None
 
 
+# Dec 15, render 886: WFAA Sports' "Kyrie Irving out for Mavericks in first game since fracturing thumb on non-shooting hand"
+# (the wire's note before Monday night's game) came dated 7:14 Tuesday morning, eight minutes after the same feed's "Cooper
+# Flagg has 35 points, 11 assists and 7 rebounds as the Mavericks beat the Bucks 119-104"; CBS News Texas' recap had Irving
+# sitting that game out. The station files the wire's stories under its teams each morning, which dates the night's note and
+# its recap minutes apart. A player's status for a game is news until the game is played: a final score for his team dated
+# from an hour before the note (the same morning's filing) on is that game, or a later one
+_ONE_GAME_STATUS_RE = re.compile(r"\b(?:rul(?:e|es|ed|ing)\s+(?:[\w'’.-]+\s+){0,3}?out|won't play|will not play|"
+                                 r"(?:to|will) miss|sits? out|sitting out|game-time decision|inactives?|"
+                                 r"(?:questionable|doubtful) (?:for|against|vs\.?|versus|tonight|to play))\b", re.I)
+# "Kyrie Irving out for Mavericks ...", "Lively II (ankle) out vs. Lakers": a name, then "out"; not "music store speaks out
+# against tariffs" or "send Texas seniors out in style against Arkansas" (two posts the first draft of this rule read as notes)
+_NAME_OUT_RE = re.compile(r"\b([\w'’.-]+)(?:\s*\([^)]{1,20}\))?\s+(?:is\s+|will be\s+|remains?\s+)?out\s+"
+                          r"(?:for|against|vs\.?|versus|tonight|in\s+(?:first|his|tonight|game))\b", re.I)
+_OUT_VERBS = {"speaks", "spoke", "speak", "sends", "send", "sent", "calls", "called", "call", "lashes", "lashed", "reaches",
+              "reached", "stands", "stood", "sells", "sold", "checks", "checked", "works", "worked", "breaks", "broke", "pulls",
+              "pulled", "walks", "walked", "comes", "came", "turns", "turned", "plays", "played", "holds", "held", "knocks",
+              "knocked", "strikes", "struck", "maps", "mapped", "points", "pointed", "figures", "figured", "carries", "carried",
+              "hands", "handed", "wipes", "wiped", "kicks", "kicked", "rolls", "rolled", "freaks", "branches", "cries", "cried"}
+_ONE_GAME_RE = re.compile(r"\b(?:game|opener|matchup|against|vs\.?|versus|tonight|monday|tuesday|wednesday|thursday|friday|"
+                          r"saturday|sunday)\b", re.I)
+_LONG_ABSENCE_RE = re.compile(r"\b(?:season|year|weeks?|months?|indefinitely|rest of|remainder|playoffs|postseason)\b", re.I)
+STATUS_NOTE_FILING_HOURS = 1.0
+
+
+def player_status_note(title: str) -> bool:
+    """'Kyrie Irving out for Mavericks in first game since fracturing thumb', 'Lively questionable vs. Lakers': a player's
+    status for one game. 'Out for the season' and 'out four to six weeks' are injury news, and 'Irving sits out as Mavericks
+    beat Bucks 119-104' is the game's result."""
+    t = title or ""
+    if _final_scores(t) or _RESULT_RE.search(t) or _LONG_ABSENCE_RE.search(t) or not _ONE_GAME_RE.search(t):
+        return False
+    if _ONE_GAME_STATUS_RE.search(t):
+        return True
+    m = _NAME_OUT_RE.search(t)
+    return bool(m) and m.group(1)[:1].isupper() and m.group(1).lower() not in _OUT_VERBS
+
+
+def status_game_played(story: Story, stories: list[Story]) -> str | None:
+    """The headline, among the stories in hand, of a final score for the team a player-status note names, dated from an hour
+    before the note on: the game the note looks ahead to has been played. Else None."""
+    from datetime import timezone
+
+    def aware(dt: datetime) -> datetime:
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    if not story.published or not player_status_note(story.title):
+        return None
+    teams = _named_teams(story.title)
+    if not teams:
+        return None
+    since = aware(story.published) - timedelta(hours=STATUS_NOTE_FILING_HOURS)
+    for other in stories:
+        if other is story or not other.published or aware(other.published) < since:
+            continue
+        if _final_scores(other.title) and teams & _named_teams(other.title):
+            return other.title
+    return None
+
+
 _GAME_PREVIEW_RE = re.compile(r"\b(?:vs\.?|versus|plays?|playing|face|faces|facing|hosts?|hosting|visits?|visiting|meets?|"
                               r"takes? on|preview|matchup|kickoff|tip-off|game day|gameday|tonight|square off|clash)\b", re.I)
 
@@ -4050,6 +4108,12 @@ _TARRANT_SIDE = ("fort worth", "tarrant", "arlington", "grand prairie", "mansfie
 _ELSEWHERE_CITIES = tuple(dict.fromkeys(c for c in _INCIDENT_CITIES + OTHER_METROS if c not in _TARRANT_SIDE))
 _IN_ELSEWHERE_RE = re.compile(r"\bin (?:downtown |north |south |east |west )?(?:"
                               + "|".join(re.escape(c) for c in sorted(_ELSEWHERE_CITIES, key=len, reverse=True)) + r")\b")
+# Dec 15, render 886: KENS 5's "800-year-old St. Francis relic makes only Texas stop at Mission San José" ("The relic's first
+# journey outside Italy brings it to San Antonio Dec. 16–20") passed as Texas news: a visit that comes to another city is
+# that city's calendar, said with "to" as often as "in"
+_COMES_TO_ELSEWHERE_RE = re.compile(r"\b(?:brings? (?:[\w'’-]+ ){0,3}to|comes? to|coming to|stops? in|on display in|"
+                                    r"makes? (?:[\w'’-]+ ){0,3}stops? in) (?:downtown )?(?:"
+                                    + "|".join(re.escape(c) for c in sorted(_ELSEWHERE_CITIES, key=len, reverse=True)) + r")\b")
 
 
 def event_held_elsewhere(title: str, summary: str = "") -> bool:
@@ -4057,7 +4121,7 @@ def event_held_elsewhere(title: str, summary: str = "") -> bool:
     text = _plain(f"{title or ''} {(summary or '')[:700]}")
     if any(re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", text) for p in _TARRANT_SIDE):
         return False
-    return bool(_IN_ELSEWHERE_RE.search(text))
+    return bool(_IN_ELSEWHERE_RE.search(text) or _COMES_TO_ELSEWHERE_RE.search(text))
 
 
 # Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who killed
@@ -5830,6 +5894,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if twin:
             dropped.append((story, f"a game already posted: {twin[:60]}"))   # check-in Dec 15: a recap re-dated three days on
             continue
+        played = status_game_played(story, stories) if story.source_kind in ("rss", "video") else None
+        if played:
+            dropped.append((story, f"a player's status for a game already played: {played[:60]}"))   # render 886
+            continue
         twin = state.recent_title_like(story.title, now, hours=REELECTION_REPEAT_HOURS, match=same_reelection_headline)
         if twin:
             dropped.append((story, f"an office-holder's decision not to run again, already posted: {twin[:60]}"))   # render 590
@@ -6048,6 +6116,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736),
                 # and a "North Texas mosque" whose lead puts it in Allen and never on our side is Allen's (render 816)
                 dropped.append((story, "another city's arts or culture feature" if cat == "culture" else "another city's community feature"))
+                continue
+            if tier[0] == "texas" and cat in ("community", "other", "culture") and \
+                    event_held_elsewhere(story.title, story.summary or "") and not statewide(story):
+                # render 886: a relic's "only Texas stop", at a San Antonio mission, is San Antonio's calendar
+                dropped.append((story, "another city's event, not Fort Worth or regional news"))
                 continue
             if tier[0] == "dfw" and another_citys_house_fire(story.title):
                 dropped.append((story, "another city's house fire"))         # a Dallas family's house fire, everyone out, is Dallas news

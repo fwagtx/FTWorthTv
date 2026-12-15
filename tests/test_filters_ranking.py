@@ -1519,3 +1519,83 @@ def test_check_in_1215_a_recap_re_dated_three_days_on_is_the_game_already_posted
     assert posted_game(state, again.title, again.summary, now + timedelta(days=8), tz) is None
     assert posted_game(state, "Zach Charbonnet leads dominant Seahawks running game in 36-10 rout of Cowboys", "",
                        now + timedelta(days=5), tz) is None
+
+
+def test_render_886_a_player_out_for_a_game_already_played_is_no_news(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import player_status_note, status_game_played
+    # Dec 15, 7:14 am: WFAA's feed filed the wire's note before Monday night's game eight minutes after that game's recap
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    note = Story(id="wfaa-kyrie", source="WFAA Sports", source_kind="rss",
+                 title="Kyrie Irving out for Mavericks in first game since fracturing thumb on non-shooting hand",
+                 summary="Kyrie Irving is out for the Dallas Mavericks in their first game since he fractured the thumb on his "
+                         "non-shooting hand. Coach Dusty May ruled Irving out before...",
+                 url="https://www.wfaa.com/article/sports/nba/mavericks/kyrie-irving-out-for-mavericks-in-first-game-since-fracturing-thumb-on-non-shooting-hand/616-e5e2a62b-9f9a-4d85-9dc5-f19017402599",
+                 published=now - timedelta(minutes=30), category_hint="sports", extra={"scope": "dfw"})
+    recap = Story(id="wfaa-bucks", source="WFAA Sports", source_kind="rss",
+                  title="Cooper Flagg has 35 points, 11 assists and 7 rebounds as the Mavericks beat the Bucks 119-104",
+                  summary="Cooper Flagg had 35 points, 11 assists and seven rebounds, and the Dallas Mavericks beat the Milwaukee "
+                          "Bucks 119-104 on Monday night.",
+                  url="https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-mavericks-beat-bucks/616-0",
+                  published=note.published - timedelta(minutes=8), category_hint="sports", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([note, recap], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert note not in kept and reasons["wfaa-kyrie"] == "a player's status for a game already played: " + recap.title[:60], reasons
+    assert status_game_played(note, [note, recap]) == recap.title
+    # a recap filed nine hours before the note is an earlier game, as far as the dates tell; one filed hours after is the game
+    cbs = Story(id="cbs", source="CBS News Texas", source_kind="rss", title="Cooper Flagg leads Mavericks past Bucks 119-104",
+                summary="", url="https://www.cbsnews.com/texas/news/cooper-flagg-leads-mavericks-past-bucks-119-104-dec-14-26/",
+                published=note.published - timedelta(hours=9, minutes=30), category_hint="sports")
+    assert status_game_played(note, [note, cbs]) is None
+    assert status_game_played(note, [note, cbs.__class__(**{**cbs.__dict__, "published": note.published + timedelta(hours=3)})]) == cbs.title
+    # the next evening's note for the next game stands while only the night before's results are in hand
+    tonight = Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title="Kyrie Irving ruled out again for Mavericks against Lakers",
+                    summary="", url="https://www.nbcdfw.com/news/sports/nba/kyrie-irving-ruled-out-lakers/1/",
+                    published=recap.published + timedelta(hours=10), category_hint="sports")
+    assert status_game_played(tonight, [tonight, recap, cbs]) is None
+    # another team's score, a story with no score, and a note that names no team prove nothing
+    stars = Story(id="stars", source="WFAA Sports", source_kind="rss",
+                  title="Esa Lindell and Tyler Myers get 1st goals as Stars score season high in 8-4 win over Blues", summary="",
+                  url="https://www.wfaa.com/article/sports/nhl/stars/1/", published=note.published, category_hint="sports")
+    fight = Story(id="fight", source="WFAA Sports", source_kind="rss",
+                  title="Bucks' Rollins and Mavericks' Washington ejected after late-game altercation", summary="",
+                  url="https://www.wfaa.com/article/sports/nba/mavericks/2/", published=note.published, category_hint="sports")
+    assert status_game_played(note, [note, stars, fight]) is None
+    assert status_game_played(Story(id="x", source="AP", source_kind="rss", title="Kyrie Irving out in first game since thumb fracture",
+                                    summary="", url="https://example.com/x", published=note.published), [recap]) is None
+    # a player's status for one game, not injury news or a result
+    assert player_status_note("Dereck Lively II questionable vs. Lakers with ankle sprain")
+    assert player_status_note("Cowboys' CeeDee Lamb won't play Sunday against the Eagles")
+    assert not player_status_note("Cowboys' Micah Parsons out for the season with torn ACL")
+    assert not player_status_note("Mavericks' Irving has thumb fracture, but considered day-to-day")
+    assert not player_status_note("Irving sits out as Mavericks beat Bucks 119-104 behind Flagg's 35")
+    assert not player_status_note("Mavs star Kyrie Irving plans to play through fractured thumb on his non-shooting hand, coach says")
+    # a name, then "out": the two posts the rule's first draft read as notes are not notes
+    assert player_status_note("Dereck Lively II (ankle) out vs. Lakers on Tuesday")
+    assert player_status_note("Mavericks rule Kyrie Irving out against the Bucks")
+    assert not player_status_note("Sarkisian hopes to send Texas seniors out in style against Arkansas")
+    assert not player_status_note("Keller-based music store speaks out against tariffs")
+    assert not player_status_note("Music Store Speaks Out Against Tariffs on Friday")
+    assert not player_status_note("Fans fume over questionable call in Cowboys' Sunday game")
+
+
+def test_render_886_a_visit_to_another_texas_city_is_that_citys_calendar(settings, now):
+    from datetime import timedelta
+    from ftworthtv.filters import event_held_elsewhere
+    title = "800-year-old St. Francis relic makes only Texas stop at Mission San José"
+    lead = "The relic’s first journey outside Italy brings it to San Antonio Dec. 16–20. Admission is free, and people of all faiths are welcome."
+    assert event_held_elsewhere(title, lead)
+    assert event_held_elsewhere("Holiday train exhibit comes to Houston for the season")
+    # a visit to our side, or our people going elsewhere, stays ours
+    assert not event_held_elsewhere("Relic makes only Texas stop in Fort Worth", "It comes to Fort Worth Dec. 16–20.")
+    assert not event_held_elsewhere("Fort Worth nonprofit brings coats to Dallas kids")
+    assert not event_held_elsewhere("North Texas teen heads to Austin for state spelling bee")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    relic = Story(id="kens-relic", source="KENS 5 San Antonio", source_kind="rss", title=title, summary=lead,
+                  url="https://www.kens5.com/article/news/local/800-year-old-st-francis-relic-makes-only-texas-stop-mission-san-jose-assisi-catholic-pilgrimage-veneration-franciscan-free-december/273-14e564a6-2993-4ea6-bde8-8393f567670f",
+                  published=now - timedelta(minutes=20), extra={"scope": "texas", "feed_tags": ["local", "news", "home"]})
+    kept, dropped = filter_stories([relic], settings, state, now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["kens-relic"] in (
+        "another city's event, not Fort Worth or regional news", "another city's show"), dropped
