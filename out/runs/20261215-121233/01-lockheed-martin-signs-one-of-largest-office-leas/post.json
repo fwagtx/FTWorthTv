@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-121233/01-lockheed-martin-signs-one-of-largest-office-leas/post.jpg",
+    "credit": "Photo: Sdkb via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_Waterton_Campus.jpg",
+    "photo_id": "commons-175205897",
+    "subject": "entity:lockheed martin"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-121233/01-lockheed-martin-signs-one-of-largest-office-leas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ",
+    "caption": "Lockheed Martin signed a more-than-eight-year lease for 730,000 square feet at the former American Airlines HQ. Aerospace and defense contractor Lockheed Martin is expanding its North Texas presence, signing one of the largest leases for existing office space in the United States this year.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/lockheed-martin-signs-one-of-largest-office-leases-in-us-at-former-american-airlines-hq/4118567/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3d97ab7074c3c154",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ",
+    "summary": "Lockheed Martin signed a more-than-eight-year lease for 730,000 square feet at the former American Airlines HQ. See why it matters. Aerospace and defense contractor Lockheed Martin is expanding its North Texas presence, signing one of the largest leases for existing office space in the United States this year. Lockheed Martin signed a more-than-eight-year lease for a 730,000-square-foot building at the former American Airlines headquarters at 4333 Amon Carter Blvd. in Fort Worth, the company told The Dallas Morning News. The building will serve as additional office space as part of Lockheed's efforts to expand munition production in Grand Prairie. Lockheed Martin announced in October that it was investing $300 million to add 185,000 square feet of manufacturing space to its Grand Prairie facility. The expansion includes converting about 85,000 square feet of existing office space to…",
+    "url": "https://www.nbcdfw.com/news/local/lockheed-martin-signs-one-of-largest-office-leases-in-us-at-former-american-airlines-hq/4118567/",
+    "published": "2026-12-15T16:27:04+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/aa-old-hq-121526-01.jpg?quality=85&strip=all&fit=5712,3213",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.8488
+  }
+}
