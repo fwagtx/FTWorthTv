@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 18
+    "2026-12-15": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -290,7 +290,7 @@
     },
     "2026-12-15": {
       "breaking": 1,
-      "business": 1,
+      "business": 2,
       "community": 3,
       "crime": 3,
       "culture": 1,
@@ -438,7 +438,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -579,7 +579,7 @@
     },
     "2026-12-15": {
       "dfw": 4,
-      "local": 10,
+      "local": 11,
       "texas": 4
     }
   },
@@ -709,6 +709,11 @@
       "reason": "daily cap for community reached",
       "title": "Wham!’s ‘Last Christmas’ Leads All-Holiday Top 10 on Billboard Global 200"
     },
+    "78ae7f68e0951e73": {
+      "at": "2026-12-15T23:43:43.896679+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus"
+    },
     "82b2db337068b918": {
       "at": "2026-12-14T21:16:04.908430+00:00",
       "reason": "daily cap for crime reached",
@@ -728,6 +733,11 @@
       "at": "2026-12-15T17:22:14.732035+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police to release video of deadly shooting outside mental health facility"
+    },
+    "9da6d1b199b8d555": {
+      "at": "2026-12-15T23:43:43.896703+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas faces record school enrollment decline as North Texas districts adapt"
     },
     "a56f6df8e7b9432b": {
       "at": "2026-12-15T22:17:14.426184+00:00",
@@ -753,11 +763,6 @@
       "at": "2026-12-15T19:13:31.928738+00:00",
       "reason": "daily cap for crime reached",
       "title": "FWPD discusses recent deadly police shooting at MHMR office"
-    },
-    "c28d9f9572be045c": {
-      "at": "2026-12-13T23:23:41.704299+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas police investigating fatal accident in Ellis County, authorities say"
     },
     "c39195d51418c311": {
       "at": "2026-12-14T19:17:43.617460+00:00",
@@ -861,7 +866,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T16:26:00-06:00",
+  "last_post_at": "2026-12-15T17:55:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3626,6 +3631,19 @@
       "source": "WFAA",
       "title": "Fort Worth police ask for help identifying porch pirate, warn about package thefts",
       "url": "https://www.wfaa.com/article/news/crime/fort-worth-police-ask-for-help-identifying-porch-pirate-warn-about-package-thefts/287-c5e5a76e-61c0-44f7-a1b4-24d00c9bc353"
+    },
+    "8323e9fbb9252e26": {
+      "at": "2026-12-15T17:55:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "470352053",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5827057292423743121",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Texas Health expands capacity for burn care with opening of dedicated unit",
+      "url": "https://fortworthreport.org/2026/12/15/texas-health-expands-capacity-for-burn-care-with-opening-of-dedicated-unit/"
     },
     "83ad354dab700578": {
       "at": "2026-11-21T07:35:00-06:00",
@@ -9358,7 +9376,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 485,
+  "total_posts": 486,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9450,11 +9468,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Building Fort Worth’s Innovation Ecosystem: Inside the Switchyard Innovation District with Cameron Cushman"
     },
-    "c3c208019a131886": {
-      "at": "2026-12-14T23:13:38.936162+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "How Fort Worth inspired James V. Hart’s script for Steven Spielberg’s ‘Hook’"
-    },
     "culture-stockyards-christmas-2026-1": {
       "at": "2026-12-15T00:51:41.516086+00:00",
       "reason": "no picture of the moment that we may use",
@@ -9471,9 +9484,14 @@
       "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
     },
     "d3d7f99cd4da69aa": {
-      "at": "2026-12-15T21:15:46.835767+00:00",
+      "at": "2026-12-15T23:43:43.897481+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas’ acclaimed Partenope pizzeria makes long-awaited Fort Worth debut"
+    },
+    "d5fd52692f6aa376": {
+      "at": "2026-12-15T23:43:43.897491+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
     },
     "eab37049c6e98f17": {
       "at": "2026-12-15T14:55:22.274768+00:00",
