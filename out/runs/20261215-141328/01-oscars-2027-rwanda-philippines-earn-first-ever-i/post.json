@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-141328/01-oscars-2027-rwanda-philippines-earn-first-ever-i/post.jpg",
+    "credit": "Photo: Rémih via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:St%C3%A8le_%C3%A0_la_m%C3%A9moire_des_victimes_du_g%C3%A9nocide_des_Tutsi_au_Rwanda.jpg",
+    "photo_id": "commons-204660356",
+    "subject": "entity:rwanda"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-141328/01-oscars-2027-rwanda-philippines-earn-first-ever-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots",
+    "caption": "The pool of contenders has been narrowed from 104 to 15, including some countries' debuts on the shortlist. Among them is one country that submitted an entry for the international feature category for the first time, namely Rwanda, which is represented by Ben’Imana, Marie-Clementine Dusabejambo’s debut feature.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/movies/movie-news/oscars-2027-first-international-feature-shortlist-rwanda-1236774838/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "06232d2770495495",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots",
+    "summary": "The pool of contenders has been narrowed from 104 to 15, including some countries' debuts on the shortlist. The list of best international feature film Oscar contenders for the 99th Academy Awards has been narrowed from 104 to 15, and there are countries that can celebrate their first-ever inclusion in the shortlist , unveiled on Tuesday. Among them is one country that submitted an entry for the international feature category for the first time, namely Rwanda, which is represented by Ben’Imana , Marie-Clementine Dusabejambo’s debut feature. Ben’Imana , which premiered at Cannes, explores the pursuit of justice and reconciliation for survivors of genocide. “Rwandan women confront national wounds and family secrets in a searing drama,” THR ‘s review highlighted. “Through the character’s complex and often tense relationships with her teenage daughter, her sister and her mother, as well as…",
+    "url": "https://www.hollywoodreporter.com/movies/movie-news/oscars-2027-first-international-feature-shortlist-rwanda-1236774838/",
+    "published": "2026-12-15T19:54:10+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "feed_tags": [
+        "Movie News",
+        "Movies",
+        "Awards",
+        "Filipiñana",
+        "international",
+        "Oscars",
+        "Oscars 2027"
+      ],
+      "scope": "national",
+      "national_term": "oscars"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.271
+  }
+}
