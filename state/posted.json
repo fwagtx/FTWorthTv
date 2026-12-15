@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 4
+    "2026-12-15": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -290,7 +290,9 @@
     },
     "2026-12-15": {
       "breaking": 1,
-      "politics": 1,
+      "crime": 1,
+      "politics": 2,
+      "sports": 1,
       "weather": 2
     }
   },
@@ -432,7 +434,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 3
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -571,9 +573,9 @@
       "texas": 3
     },
     "2026-12-15": {
-      "dfw": 1,
-      "local": 2,
-      "texas": 1
+      "dfw": 2,
+      "local": 3,
+      "texas": 2
     }
   },
   "deferred": {
@@ -754,7 +756,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T08:33:00-06:00",
+  "last_post_at": "2026-12-15T09:48:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4780,6 +4782,19 @@
       "title": "Fort Worth firefighters contain Sunday house fire despite gusty winds, active wind advisory",
       "url": "https://www.fox4news.com/news/fort-worth-firefighters-contain-sunday-house-fire-despite-gusty-winds-active-wind-advisory"
     },
+    "bbf56cce11c0fb3b": {
+      "at": "2026-12-15T09:23:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469440158",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3498934485773957759",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "'It just really makes you feel violated': Arlington burglars ransack cars ahead of Christmas",
+      "url": "https://www.wfaa.com/article/news/local/tarrant-county/arlington-burglars-ransack-cars-christmas/287-c3e679d6-9bbd-4a57-a2ee-3102c241faf7"
+    },
     "bc8b54aba5d79363": {
       "at": "2026-11-24T12:54:00-06:00",
       "category": "events",
@@ -5284,6 +5299,19 @@
       "source": "Fort Worth Report",
       "title": "$1.2M in homebuyer assistance available to qualified citizens in Fort Worth",
       "url": "https://fortworthreport.org/2026/12/05/1-2m-in-homebuyer-assistance-available-to-qualified-citizens-in-fort-worth/"
+    },
+    "caa6f08f52e08684": {
+      "at": "2026-12-15T09:48:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469440190",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7531203728128492703",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "Supreme Court allows for Ten Commandments to remain in Texas classrooms",
+      "url": "https://www.kxan.com/news/texas-politics/supreme-court-allows-for-ten-commandments-to-remain-in-texas-classrooms/"
     },
     "caa96982d3cd3629": {
       "at": "2026-12-13T06:30:00-06:00",
@@ -6571,6 +6599,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Arlington man receives 150 days in prison, 7 years' probation for causing fatal street racing crash",
       "url": "https://www.fox4news.com/news/arlington-man-receives-150-days-prison-7-years-probation-causing-fatal-street-racing-crash"
+    },
+    "feb55eea94d22736": {
+      "at": "2026-12-15T08:58:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "469440134",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8548151720951199548",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Cooper Flagg has 35 points, 11 assists and 7 rebounds as the Mavericks beat the Bucks 119-104",
+      "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-35-points-11-assists-and-7-rebounds-as-the-mavericks-beat-the-bucks-119-104/616-bed19503-ba76-4970-9cfe-6336d22db279"
     },
     "fec67b42ed1a3951": {
       "at": "2026-11-23T11:25:00-06:00",
@@ -9039,7 +9080,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 471,
+  "total_posts": 474,
   "tried": {
     "0c08bcf3359391c8": {
       "at": "2026-12-14T22:21:14.319143+00:00",
@@ -9081,6 +9122,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
     },
+    "59acda5dfe1be908": {
+      "at": "2026-12-15T13:17:41.805679+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
+    },
     "6975797aa4a92cfe": {
       "at": "2026-12-14T22:52:56.865814+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9101,15 +9147,15 @@
       "reason": "retry: the downtown skyline (2015) stood in for an overflow shelter; a weather response takes a text card (rule fixed this cycle)",
       "title": "City prepared to provide emergency overflow shelter in cold weather"
     },
+    "9f2cb96d6637343b": {
+      "at": "2026-12-15T13:17:41.805710+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Sandman Signature Fort Worth Downtown Welcomes Guests Back to Historic Waggoner Building"
+    },
     "a52368ac795d75ae": {
       "at": "2026-12-14T16:16:05.960294+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Muslim council urges DFW mosques to hire armed guards amid threats"
-    },
-    "a8c75710d163e213": {
-      "at": "2026-12-14T13:16:24.097200+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘DunesDay’ Box Office: ‘Avengers: Doomsday’ and ‘Dune 3’ Surpass $100 Million in Advance Ticket Sales at AMC Theatres"
     },
     "a93594770e8afb72": {
       "at": "2026-12-14T16:16:05.960273+00:00",
@@ -9151,6 +9197,11 @@
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
+    "d377782fdc56455e": {
+      "at": "2026-12-15T13:17:41.805706+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
+    },
     "d4cd48c066f357ce": {
       "at": "2026-12-14T22:52:56.865826+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9160,11 +9211,6 @@
       "at": "2026-12-14T16:16:05.960298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
-    },
-    "de5e398579f7f84e": {
-      "at": "2026-12-14T13:16:24.097208+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "With more power next year, Texas Democrats eye intercity rail, public transit"
     },
     "e8c0d434822c2fe4": {
       "at": "2026-12-14T17:46:09.659539+00:00",
@@ -9178,7 +9224,6 @@
     }
   },
   "used_photos": [
-    "commons-196088447",
     "clouds-lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
     "openverse-9fd1f01c-ba88-4699-9323-54aee9a330fa",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -9257,7 +9302,8 @@
     "lib-diesel-gas-pump-54474872295-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "commons-106345107"
   ],
   "version": 1
 }
