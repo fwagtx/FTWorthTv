@@ -27,7 +27,7 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 19
+    "2026-12-15": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -291,7 +291,7 @@
     "2026-12-15": {
       "breaking": 1,
       "business": 2,
-      "community": 3,
+      "community": 4,
       "crime": 3,
       "culture": 1,
       "politics": 3,
@@ -438,7 +438,7 @@
     },
     "2026-12-15": {
       "culture": 1,
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -579,7 +579,7 @@
     },
     "2026-12-15": {
       "dfw": 4,
-      "local": 11,
+      "local": 12,
       "texas": 4
     }
   },
@@ -881,7 +881,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T17:55:00-06:00",
+  "last_post_at": "2026-12-15T20:26:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -3425,6 +3425,20 @@
       "source": "NBC 5 DFW",
       "title": "Man dead, another injured after altercation leads to shooting in Fort Worth",
       "url": "https://www.nbcdfw.com/news/local/man-dead-another-injured-after-altercation-leads-to-shooting-in-fort-worth/4109502/"
+    },
+    "78ae7f68e0951e73": {
+      "at": "2026-12-15T20:26:00-06:00",
+      "category": "community",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "470479393",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=256851680688555930",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus",
+      "url": "https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/"
     },
     "78ead7b6e1e65d77": {
       "at": "2026-11-20T06:54:00-06:00",
@@ -9391,7 +9405,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 486,
+  "total_posts": 487,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
