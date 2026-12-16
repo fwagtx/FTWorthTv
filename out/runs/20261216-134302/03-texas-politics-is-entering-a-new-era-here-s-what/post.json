@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T20:33:02.664783+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-134302/03-texas-politics-is-entering-a-new-era-here-s-what/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_01.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-134302/03-texas-politics-is-entering-a-new-era-here-s-what/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas politics is entering a new era",
+    "caption": "A new CBS News Texas video podcast explores the major issues facing a politically divided Texas Legislature following the historic 2026 midterm elections. The 2026 midterm elections brought a seismic shift in Texas politics, with Democrats winning control of statewide offices and the state House.\n\nThose changes take effect in early 2027, with the Legislative session getting underway on Jan. 12 and the inauguration of Gov.-elect Gina Hinojosa the following week. Republicans will maintain a 19-12 majority in the state Senate, leaving an open question on where the parties will find compromise and what issues will be more difficult to solve.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/texas-politics-2027-legislative-session-issues-podcast/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "abf1a63764e04aa8",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Texas politics is entering a new era. Here's what's at stake for lawmakers and Texans in 2027.",
+    "summary": "A new CBS News Texas video podcast explores the major issues facing a politically divided Texas Legislature following the historic 2026 midterm elections. The 2026 midterm elections brought a seismic shift in Texas politics, with Democrats winning control of statewide offices and the state House . Those changes take effect in early 2027, with the Legislative session getting underway on Jan. 12 and the inauguration of Gov.-elect Gina Hinojosa the following week. Republicans will maintain a 19-12 majority in the state Senate, leaving an open question on where the parties will find compromise and what issues will be more difficult to solve. CBS News Texas political reporter Jack Fink sat down with anchor Ken Molestina for a new video podcast, available on the CBS Texas YouTube channel , to discuss some of the major issues awaiting lawmakers in January including: © 2026 CBS Broadcasting…",
+    "url": "https://www.cbsnews.com/texas/news/texas-politics-2027-legislative-session-issues-podcast/",
+    "published": "2026-12-16T19:10:26+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/16/104afcdf-de63-490b-a67a-0d3dd05fde3a/thumbnail/1024x576/98246a635d27aa2a4ed4e1703def37a0/thumbnail.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.48999999999999994,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Politics"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.4961
+  }
+}

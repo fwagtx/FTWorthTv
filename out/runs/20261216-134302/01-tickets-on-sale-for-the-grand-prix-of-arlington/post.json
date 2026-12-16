@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=Er8-KkSQFpc",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Tickets on sale for the Grand Prix of Arlington 2027",
+    "caption": "WATCH: Tickets on sale for the Grand Prix of Arlington 2027\n\nYou’re about to find out just how fast those Arlington Grand Prix cars really are!\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=Er8-KkSQFpc\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "d7e176a0a27b56a3",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Tickets on sale for the Grand Prix of Arlington 2027",
+    "summary": "You’re about to find out just how fast those Arlington Grand Prix cars really are! 🏎️💨",
+    "url": "https://www.youtube.com/watch?v=Er8-KkSQFpc",
+    "published": "2026-12-16T18:04:33+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/Er8-KkSQFpc/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "Er8-KkSQFpc",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 24,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.7564
+  }
+}
