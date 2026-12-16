@@ -616,7 +616,9 @@ def _split_sentences(text: str) -> list[str]:
 # "Here's what their plans could mean for taxpayers.": a teaser for the article, not a sentence of news (Nov 23, Texas Tribune)
 _TEASER_RE = re.compile(r"\s*(?:here[’']s|here is|here are|this is|find out|learn|read on|keep reading|see)\s+(?:what|how|why|who|where|when|the|a)\b", re.I)
 # "Watch Titans rookie Carnell Tate score ...", "Check out the play here": a sentence that points at a clip
-_CLIP_LEAD_RE = re.compile(r"\s*(?:watch|check out|see|listen to|take a look at)\b(?! (?:out|for)\b)", re.I)
+# Dec 15, render 910: NBC 5's "Hear from coaches and friends honoring his kindness, focus, and work ethic." opened the caption
+# of a photo card: the coaches and friends speak in the station's video, which the card does not carry
+_CLIP_LEAD_RE = re.compile(r"\s*(?:watch|check out|see|listen to|take a look at|hear from)\b(?! (?:out|for)\b)", re.I)
 # "That involves the West Fork and Parker County public utility agencies." after a sentence that was dropped for length
 # (Nov 22, Fort Worth Report's water story): a demonstrative opener needs the sentence right before it
 _DEMONSTRATIVE_RE = re.compile(r"^(?:That|This|These|Those|Such)\s+(?:is|are|was|were|involves?|included?|includes|means?|meant|"

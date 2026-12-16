@@ -11116,3 +11116,85 @@ def test_render_905_one_production_named_twice_is_one_story(settings, now):
     reasons = {s.id: r for s, r in dropped}
     assert not kept, [s.title for s in kept]
     assert reasons["8a7aa154d8b5b24b"].startswith("same story already posted (another outlet or format): Frida Kahlo ballet"), reasons
+
+
+def test_render_910_a_teen_golfers_death_never_takes_a_football_stadium(settings, now, tmp_path, monkeypatch):
+    """Dec 15, render 910: NBC 5's "Golf community mourns sudden loss of gifted teen; 'He was going to be something special
+    for sure'" (Ryan Lee, 17, of Plano) names no one in its headline, so its picture was a beat, and the template writer's
+    sports beat, "football stadium Texas", found an aerial of Texas Stadium in Irving. The sports beat stands in for nothing
+    (like the culture, community, business, events and other beats); a death takes a picture of the one who died or none,
+    never a beat or library stand-in; and the outlet's "Hear from coaches and friends ..." points at a clip a card cannot play."""
+    import ftworthtv.images as images
+    import ftworthtv.images.library as library
+    from PIL import Image
+    from ftworthtv.images.library import LibraryPhoto
+    from ftworthtv.images.providers import PhotoCandidate
+    from ftworthtv.images.subject import death_story
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, write_copy
+    still = tmp_path / "stadium.jpg"
+    Image.new("RGB", (1200, 800), (120, 120, 110)).save(still)
+    stadium = PhotoCandidate(id="commons-5143900", url="https://upload.wikimedia.org/Texas_Stadium.jpeg",
+                             credit="Photo: Allspamme via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc",
+                             provider="wikimedia", title="File:Texas Stadium.jpeg",
+                             source_url="https://commons.wikimedia.org/wiki/File:Texas_Stadium.jpeg", width=1200, height=800)
+    calls, picked = [], []
+
+    def fake_find(queries, *a, **k):
+        calls.append(list(queries) if not isinstance(queries, str) else [queries])
+        return stadium
+
+    def fake_pick(root, topics, **k):
+        picked.append(list(topics))
+        return LibraryPhoto(id="lib-christmas-1", path=still, credit="Photo: library", license="cc-by", source_url="s",
+                            topic=topics[0]) if topics else None
+    monkeypatch.setattr(images, "find_photo", fake_find)
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
+    monkeypatch.setattr(library, "pick", fake_pick)
+    settings.offline = False
+    title = "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”"
+    summary = ("Ryan Lee, 17, died at his home in Plano. Hear from coaches and friends honoring his kindness, focus, and work "
+               "ethic. The Texas junior golf community is mourning the sudden passing of a rising star in the sport. Ryan Lee, 17, "
+               "died last week at his home in Plano. The Plano teen is being honored for his skills on the green, and more "
+               "importantly, as the kind of friend anyone would want.")
+    story = Story(id="39baf5e3e90dcac9", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/local/golf-community-mourns-sudden-loss-of-gifted-teen/4118743/",
+                  published=now - timedelta(minutes=50), extra={"scope": "dfw"})
+    story.category = "sports"
+    copy, writer = write_copy(story, settings, now)
+    assert not copy.skip, copy.skip_reason
+    assert "Hear from" not in copy.caption and "Ryan Lee, 17" in copy.caption, copy.caption
+    assert copy.image_query == DEFAULT_IMAGE_QUERIES["sports"]
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    searched = [q if isinstance(q, str) else q[0] for qs in calls for q in qs]
+    assert not any("football stadium" in str(q) for q in searched), searched
+    assert asset.photo_id != "commons-5143900" and not str(asset.subject or "").startswith("beat:"), asset
+
+    # a sports story with no subject of its own: the stadium does not stand in either
+    calls.clear()
+    round_ = Story(id="golf-round", source="NBC 5 DFW", source_kind="rss", title="High school golfer shoots state-record round",
+                   summary="The junior shot a 61 at the state championship on Tuesday.", url="https://example.com/golf",
+                   published=now - timedelta(minutes=50), extra={"scope": "dfw"})
+    round_.category = "sports"
+    copy2, writer2 = write_copy(round_, settings, now)
+    copy2.image_query = DEFAULT_IMAGE_QUERIES["sports"]
+    images.plan_image(PostDraft(story=round_, copy=copy2, writer=writer2), settings, State(tmp_path / "s2.json"), tmp_path / "w2")
+    assert not any("football stadium" in str(q if isinstance(q, str) else q[0]) for qs in calls for q in qs), calls
+
+    # a death in another beat takes no beat search and no library stand-in (the holiday lights are not the crossing guard)
+    calls.clear()
+    picked.clear()
+    guard = Story(id="guard", source="NBC 5 DFW", source_kind="rss",
+                  title="Fort Worth neighbors mourn beloved crossing guard days before Christmas",
+                  summary="Neighbors left flowers and cards at the corner where she worked for 20 years.", url="https://example.com/guard",
+                  published=now - timedelta(minutes=50), extra={"scope": "local"})
+    guard.category = "community"
+    copy3, writer3 = write_copy(guard, settings, now)
+    copy3.image_query = "Christmas lights downtown"
+    asset3 = images.plan_image(PostDraft(story=guard, copy=copy3, writer=writer3), settings, State(tmp_path / "s3.json"), tmp_path / "w3")
+    assert not calls, calls
+    assert not any(picked), picked
+    assert asset3.photo_id not in ("commons-5143900", "lib-christmas-1"), asset3
+    assert death_story(guard.title) and death_story(title) and death_story("Former Fort Worth mayor dies at 98")
+    assert not death_story("Fort Worth golfer wins state title") and not death_story("Dry, windy days lead to increased fire danger")

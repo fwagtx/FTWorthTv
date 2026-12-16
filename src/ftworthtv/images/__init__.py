@@ -406,6 +406,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             lib_topics = topics_for(story.text(), copy.category, scope, title=story.title)
         from .library import STAGE_TOPICS, drop_stadiums_off_the_field
         lib_topics = drop_stadiums_off_the_field(lib_topics, f"{story.title} {story.summary or ''}")
+        from .subject import death_story
+        if sp.mode == "beat" and death_story(story.title):
+            lib_topics = []          # Dec 15, render 910: a death is the one who died, never the library's stand-in (subject.death_story)
         if copy.category in ("events", "culture") and sp.mode in ("entity", "search"):
             stages = [t for t in topics_for(story.text(), copy.category, scope, title=story.title) if t in STAGE_TOPICS]
             if stages:                                    # the stage is a picture the reader knows; another cast is not this one
@@ -484,10 +487,13 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 scope = str(story.extra.get("scope", "local"))
                 low_text = f"{story.title} {story.summary or ''}".lower()
                 from ..writer import DEFAULT_IMAGE_QUERIES
-                if copy.category in ("culture", "community", "business", "events", "other") and \
+                if copy.category in ("culture", "community", "business", "events", "other", "sports") and \
                         copy.image_query == DEFAULT_IMAGE_QUERIES.get(copy.category):
                     # Nov 25: the culture default ("Fort Worth Stockyards") went on a Disney film review and a weekly film
-                    # listings page; a story with no subject of its own gets no landmark standing in for it
+                    # listings page; a story with no subject of its own gets no landmark standing in for it.
+                    # Dec 15, render 910: nor a stadium: the sports default ("football stadium Texas") found an aerial of
+                    # Texas Stadium, torn down in 2010, for NBC 5's story on a 17-year-old golfer's death. A team, a venue
+                    # or a sport the headline names has its own search (writer.TOPIC_IMAGE_QUERIES) or library topic
                     queries, labels = [], []
                 from .library import city_view_misfit
                 if copy.category == "politics" and _CITY_VIEW_QUERY_RE.search(copy.image_query or "") and \
@@ -537,6 +543,10 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     queries = [(f"category:{venue}", venue_avoid), copy.image_query,
                                (f"{venue} exterior", venue_avoid, venue_words), (f"{venue} building", venue_avoid, venue_words)]
                     labels = [f"entity:{venue.lower()}", f"beat:{copy.image_query}", f"entity:{venue.lower()}", f"entity:{venue.lower()}"]
+                if death_story(story.title):
+                    # Dec 15, render 910: NBC 5's "Golf community mourns sudden loss of gifted teen" named no one, and the
+                    # sports beat found an aerial of Texas Stadium: a death is the one who died or no picture at all
+                    queries, labels = [], []
             from .judge import photo_fits
             if sp.mode not in ("entity", "search"):
                 recent_after, recent_flags = "", [False] * len(queries)

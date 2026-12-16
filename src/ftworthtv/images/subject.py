@@ -268,6 +268,13 @@ ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nomine
 HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll")
 _DEATH_RE = re.compile(r"\b(dies|died|dead at|passes away|passed away|obituary|remembered|mourns?|funeral|memorial service)\b", re.I)
 
+
+def death_story(title: str) -> bool:
+    """'Golf community mourns sudden loss of gifted teen': a death is about the one who died. Its picture is that person,
+    found by the plan's own search for a name, or none: a beat or library stand-in (a stadium, a skyline, holiday lights)
+    says nothing about who died (Dec 15, render 910: an aerial of Texas Stadium for a 17-year-old golfer from Plano)."""
+    return bool(_DEATH_RE.search(title or ""))
+
 # Dec 10, render 721: "'Mystery of Magi's Gold'" ended at "Magi's" (a curly apostrophe is the curly closing quote), and "Gold"
 # was left to search: a ’ with a letter right after it is an apostrophe inside the title, never its end
 _QUOTED_RE = re.compile(r"[‘“\"]((?:[^’”\"]|’(?=[^\W\d_])){3,80})[’”\"]|(?<![\w])'([^']{3,80})'(?![\w])")
