@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 6
+    "2026-12-16": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -302,7 +302,6 @@
     },
     "2026-12-16": {
       "crime": 2,
-      "other": 1,
       "sports": 2,
       "weather": 1
     }
@@ -449,8 +448,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 5,
-      "video": 1
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -595,7 +593,7 @@
     },
     "2026-12-16": {
       "dfw": 2,
-      "local": 3,
+      "local": 2,
       "texas": 1
     }
   },
@@ -872,7 +870,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T08:34:00-06:00",
+  "last_post_at": "2026-12-16T08:09:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1939,19 +1937,6 @@
       "source": "NBC 5 DFW",
       "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties",
       "url": "https://www.nbcdfw.com/news/local/730-million-health-insurance-fraud-case-has-north-texas-ties/4115842/"
-    },
-    "33b410171b39dbaa": {
-      "at": "2026-12-16T08:34:00-06:00",
-      "category": "other",
-      "kind": "video",
-      "mode": "link",
-      "post_id": "471134930",
-      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4027081632447220014",
-      "publisher": "metricool-session",
-      "scope": "local",
-      "source": "CBS Texas",
-      "title": "First burn unit opens in Tarrant County",
-      "url": "https://www.youtube.com/watch?v=qycXKdXzrXo"
     },
     "33d4bb6401476f2d": {
       "at": "2026-12-03T10:06:00-06:00",
@@ -7624,6 +7609,11 @@
       "at": "2026-11-24T13:45:31.936413+00:00",
       "reason": "WFAA's 'How to watch the NFL's Thanksgiving Day games': a how-to-watch listing a day after the NFL Thanksgiving schedule post; rule added"
     },
+    "33b410171b39dbaa": {
+      "at": "2026-12-16T13:28:21.867908+00:00",
+      "reason": "a repeat of the Report's Texas Health burn unit story (Dec 15, 5:55 pm); pulled back to a Metricool draft at 7:26 am",
+      "title": "First burn unit opens in Tarrant County"
+    },
     "33ff3d76dedb143d": {
       "at": "2026-12-09T01:47:44.703740+00:00",
       "reason": "same news already posted Dec 7, 10:12 am (Former Texas Rangers manager Bruce Bochy elected to National Baseball Hall of Fame); MLB.com's fea",
@@ -9489,7 +9479,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 493,
+  "total_posts": 492,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
