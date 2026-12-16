@@ -3290,14 +3290,22 @@ def previewed_local_game(state: State, story: Story, now: datetime, hours: float
 
 # Nov 30, render 396: FOX 4's "Fort Worth breaks ground on Panther Island canals and three-acre park" came an hour after WFAA's
 # "Fort Worth's Panther Island hosting groundbreaking today" went out: one ceremony, told before and after
+# Dec 15, render 911: the Fort Worth Report's "Beaming with pride: UTA West signs final structural piece at new Fort Worth
+# campus" went out at 8:26 pm while CBS News Texas's "UT Arlington celebrates construction milestone at new UTA West campus",
+# the same topping-out ceremony, waited on the community cap for a second day: a topping out (the final beam signed and set)
+# is a ceremony too, and a place named with an acronym ("UTA West", "DFW Airport") is a named place
 _CEREMONY_RE = re.compile(r"\b(?:groundbreaking|ground-breaking|breaks? ground|broke ground|breaking ground|ribbon[- ]cutting|"
-                          r"grand opening|dedicat(?:es|ed|ion)|unveil(?:s|ed|ing)?)\b", re.I)
-_PROPER_RUN2_RE = re.compile(r"\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\b")
+                          r"grand opening|dedicat(?:es|ed|ion)|unveil(?:s|ed|ing)?|"
+                          r"topping[- ]out (?:ceremony|celebration)|celebrat\w* (?:the |a |its )?topping[- ]out|"
+                          r"construction milestone|beam[- ]signing|final (?:structural |steel )?beam|"
+                          r"(?:signs?|signed|signing) (?:the |its )?final (?:structural |steel )?(?:beam|piece))\b", re.I)
+_PROPER_RUN2_RE = re.compile(r"\b((?:[A-Z][a-z]+|[A-Z]{2,})(?:\s+(?:[A-Z][a-z]+|[A-Z]{2,}))+)\b")
 _CITY_NAMES = {"fort worth", "north texas", "tarrant county", "dallas fort", "east fort", "west fort"}
 
 
 def same_ceremony(title: str, posted_title: str) -> bool:
-    """Two headlines that report one groundbreaking, ribbon cutting, opening or dedication at the same named place."""
+    """Two headlines that report one groundbreaking, ribbon cutting, opening, dedication or topping out at the same named
+    place."""
     if not (_CEREMONY_RE.search(title or "") and _CEREMONY_RE.search(posted_title or "")):
         return False
 

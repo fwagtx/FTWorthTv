@@ -11198,3 +11198,45 @@ def test_render_910_a_teen_golfers_death_never_takes_a_football_stadium(settings
     assert asset3.photo_id not in ("commons-5143900", "lib-christmas-1"), asset3
     assert death_story(guard.title) and death_story(title) and death_story("Former Fort Worth mayor dies at 98")
     assert not death_story("Fort Worth golfer wins state title") and not death_story("Dry, windy days lead to increased fire danger")
+
+
+def test_render_911_one_topping_out_told_twice_is_one_story(settings, now):
+    """Dec 15, render 911: the Fort Worth Report's "Beaming with pride: UTA West signs final structural piece at new Fort Worth
+    campus" went out at 8:26 pm, while CBS News Texas's "UT Arlington celebrates construction milestone at new UTA West campus"
+    (the same topping-out ceremony, held back by the community cap) was kept for a second day: the headlines share only "UTA",
+    "West" and "campus", and the ceremony check knew neither a topping out nor a name written with an acronym."""
+    from ftworthtv.filters import filter_stories, same_ceremony, same_event, same_story
+    from ftworthtv.state import State
+    fwr = "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus"
+    cbs = "UT Arlington celebrates construction milestone at new UTA West campus"
+    assert same_ceremony(cbs, fwr) and same_ceremony(fwr, cbs)
+    assert not same_story(cbs, fwr) and not same_event(cbs, "", fwr)
+    for a, b in (
+            # another school's topping out is another ceremony
+            ("Tarleton State celebrates topping-out ceremony at its Fort Worth campus", fwr),
+            # a campus milestone that is no ceremony
+            ("UTA West campus set to open for classes in fall 2028", fwr),
+            # temperatures that top out are weather, never a ceremony
+            ("Highs topping out near 80 at DFW Airport on Tuesday", "Highs topping out in the 60s at DFW Airport Wednesday"),
+            # the ceremonies the check already knew still need one named place
+            ("Fort Worth breaks ground on new Northside library", "Fort Worth's Panther Island hosting groundbreaking today")):
+        assert not same_ceremony(a, b), a
+    # end to end: the next morning, the filter drops CBS's cap-held version as a repeat of the post that went out
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["78ae7f68e0951e73"] = {
+        "at": (now - timedelta(hours=10)).isoformat(), "category": "community", "scope": "local", "kind": "rss",
+        "source": "Fort Worth Report", "title": fwr,
+        "url": "https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/"}
+    state.defer("12933f3ea4ea80c8", cbs, "daily cap for community reached", now - timedelta(hours=13))
+    state.save()
+    story = Story(id="12933f3ea4ea80c8", source="CBS News Texas", source_kind="rss", title=cbs,
+                  summary="University leaders signed the final beam for the first building at UTA West, the university's new campus "
+                          "in far west Fort Worth.",
+                  url="https://www.cbsnews.com/texas/news/ut-arlington-uta-west-campus-ceremony-12-15-2026/",
+                  published=now - timedelta(hours=15))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, [s.title for s in kept]
+    assert reasons["12933f3ea4ea80c8"].startswith("same story already posted (another outlet or format): Beaming with pride: UTA"), \
+        reasons
