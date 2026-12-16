@@ -1548,6 +1548,16 @@ AIRLINE_NAMES = {"american airlines", "southwest airlines", "southwest", "delta 
                  "frontier airlines", "alaska airlines", "jetblue", "envoy air", "american eagle"}
 AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|embraer|737|757|767|777|787|a319|a320|a321|a330|livery|terminal"
 
+# Dec 16, render 917: The Texas Tribune's "I requested Flock photos of my car to see how closely the cameras are watching" searched
+# "Flock" and drew Commons' "Mixed Flock Longspur Lark Bunting", birds feeding in the snow. A police technology company named with
+# an ordinary word is that word too (Flock Safety's plate cameras and a flock of birds or sheep, Ring's doorbells and a ring, Axon's
+# body cameras and a nerve cell's axon): the file must show the company's camera or device
+POLICE_TECH_NAMES = {
+    "flock": "safety|camera|cameras|license plate|license plates|plate reader|plate readers|alpr|lpr",
+    "ring": "doorbell|doorbells|video doorbell|security camera|security cameras|camera|cameras|neighbors app",
+    "axon": "taser|tasers|body camera|body cameras|bodycam|bodycams|body cam|body worn|dash camera|dashcam",
+}
+
 # Dec 13, render 823: Variety's "Universal Crosses $2 Billion at the Domestic Box Office, Becoming First Studio to Reach
 # Milestone in 2026" searched "Universal" and drew Commons' "Universal Store Booragoon, 2026 (01).jpg": a shop of the
 # Australian clothing chain Universal Store in a Perth shopping centre, a SALE banner across its window. A film studio's name
@@ -1668,6 +1678,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             # Nov 30, render 422: "American Airlines to bring more than 85 World War II veterans to Hawaii" drew a Flickr
             # snapshot of a flight attendant and a passenger in a 1970s cabin: an airline's picture is its aircraft
             words = words + (AIRCRAFT_WORDS,)
+        if name.lower() in POLICE_TECH_NAMES:
+            words = words + (POLICE_TECH_NAMES[name.lower()],)   # Flock Safety's camera, never a flock of birds (render 917)
         if film_studio(name, title or ""):
             words = words + (STUDIO_WORDS,)             # Universal the studio, never the Universal Store clothing chain (render 823)
         if restaurant_chain(name, title or "", category) and not brand_spelled:

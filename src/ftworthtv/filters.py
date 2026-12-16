@@ -1986,6 +1986,23 @@ def release_section(tags) -> bool:
     return any(str(t or "").strip().lower() in _RELEASE_TAGS for t in (tags or ()))
 
 
+# Dec 16, render 917: The Texas Tribune's "I requested Flock photos of my car to see how closely the cameras are watching. Here's
+# what I learned." was drafted as Texas crime news: on the page's card the reporter's "I" and "my car" read as the page's own. A
+# headline in the first person singular is a reporter's diary, a review, a deal or an essay ("I tried Apple's new indoor security
+# camera", "My favorite albums of 2026", "I'm a High School Junior. ..."), never news we can post as ours. A quote somebody said
+# ("'I just want justice': ...", "I was terrified, mother says") is news, and "I-35W", "I-20" are highways
+_FIRST_PERSON_HEADLINE_RE = re.compile(r"^(?:I(?:'m|’m|'ve|’ve|'d|’d|'ll|’ll)?\s+[a-z]|My\s+[a-z])|"
+                                       r"\b(?:[Hh]ere(?:'s|’s) what I|what I (?:learned|found|saw|discovered))\b")
+_QUOTE_ATTRIBUTED_RE = re.compile(r",\s*(?:\w+\s+){0,4}(?:says|said|tells|told|recalls)\b", re.I)
+
+
+def first_person_headline(title: str) -> bool:
+    """'I requested Flock photos of my car ...', 'My favorite albums of 2026': the writer's own first person, which the page's
+    card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
+    t = (title or "").strip()
+    return bool(_FIRST_PERSON_HEADLINE_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
+
+
 def column_label(title: str, url: str = "") -> bool:
     """"Bob on Business: Biz in the front, party in the back ...", "Opinion: ...": a column speaks in its writer's voice, which is
     not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link,
@@ -6147,6 +6164,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and column_label(story.title, story.url):
             dropped.append((story, "a column"))
+            continue
+        if not story.official and first_person_headline(story.title):
+            dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917
             continue
         if story.source_kind == "rss" and opinion_section(story.extra.get("feed_tags")):
             dropped.append((story, "an opinion piece (the feed files it under Opinion), not news"))

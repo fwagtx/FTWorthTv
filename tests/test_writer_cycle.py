@@ -11240,3 +11240,54 @@ def test_render_911_one_topping_out_told_twice_is_one_story(settings, now):
     assert not kept, [s.title for s in kept]
     assert reasons["12933f3ea4ea80c8"].startswith("same story already posted (another outlet or format): Beaming with pride: UTA"), \
         reasons
+
+
+def test_render_917_a_first_person_headline_is_no_news_and_flock_is_the_camera(settings, now):
+    """Dec 16, render 917: The Texas Tribune's "I requested Flock photos of my car to see how closely the cameras are watching.
+    Here's what I learned." was drafted as Texas crime news with Commons' "Mixed Flock Longspur Lark Bunting", birds feeding in
+    the snow: on the page's card the reporter's "I" and "my car" read as the page's own, and "Flock" (the plate-camera company)
+    searched alone found a flock of birds."""
+    import re
+    from ftworthtv.filters import filter_stories, first_person_headline
+    from ftworthtv.images.subject import POLICE_TECH_NAMES, plan_subject, provider_queries
+    from ftworthtv.state import State
+    title = "I requested Flock photos of my car to see how closely the cameras are watching. Here’s what I learned."
+    body = ("The exercise found police agencies differ in their approach to access. It also found some identification errors, "
+            "including a black sedan described as a white semi-truck. Flock cameras — an estimated 15,000 of them along roads "
+            "across Texas — snap detailed photos of every passing vehicle.")
+    assert first_person_headline(title)
+    for t in ("I tried Apple’s new indoor security camera", "My favorite albums of 2026",
+              "I’m a High School Junior. Today’s Teen Shows Are Terrible",
+              "Reporter's test: Here's what I found when I asked for my own records"):
+        assert first_person_headline(t), t
+    for t in ("I-35W crash closes lanes in north Fort Worth", "I-20 reopens after wreck near Weatherford",
+              "'I just want justice': mother of slain Fort Worth teen speaks", "I was terrified, Fort Worth mother says",
+              "My Chemical Romance announces Arlington stop", "Fort Worth police set new policies for Flock cameras"):
+        assert not first_person_headline(t), t
+    # the picture: "Flock" alone must be the company's camera
+    plan = plan_subject(title, body, "crime")
+    queries = [q for q, label in provider_queries(plan, title, "crime") if label == "entity:flock"]
+    assert queries and all(POLICE_TECH_NAMES["flock"] in words for _, _, words in queries), queries
+
+    def found(file_title: str) -> bool:                # read as find_photo reads a file title against the words it requires
+        plain = " " + re.sub(r"[\s_\-,.:;()'’\"]+", " ", file_title.lower()).strip() + " "
+        _, _, words = queries[0]
+        return all(any(f" {alt} " in plain for alt in w.split("|")) for w in words)
+
+    assert not found("Mixed Flock Longspur Lark Bunting.jpg")
+    assert not found("Mixed_Flock_Longspur_Lark_Bunting.jpg")
+    assert not found("Flock of sheep near Weatherford, Texas.jpg")
+    assert found("Flock Safety camera on a pole in Atlanta.jpg")
+    assert found("Flock license plate reader, Fort Worth, Texas.jpg")
+    # a council story names the company mid-headline too
+    council = "Fort Worth City Council votes to end Flock contract"
+    cq = [q for q, label in provider_queries(plan_subject(council, "", "politics"), council, "politics") if label == "entity:flock"]
+    assert cq and all(POLICE_TECH_NAMES["flock"] in words for _, _, words in cq), cq
+    # end to end: the filter drops the reporter's diary before a draft is made
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="8d9408106b886c2e", source="The Texas Tribune", source_kind="rss", title=title, summary=body,
+                  url="https://feeds.texastribune.org/link/16799/17571077/texas-flock-cameras-reporter-requests-images",
+                  published=now - timedelta(hours=1))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept and reasons["8d9408106b886c2e"].startswith("a first-person piece"), reasons
