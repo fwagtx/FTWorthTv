@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 2
+    "2026-12-16": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -301,7 +301,8 @@
       "weather": 2
     },
     "2026-12-16": {
-      "crime": 1,
+      "crime": 2,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -447,7 +448,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 2
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -592,7 +593,8 @@
     },
     "2026-12-16": {
       "dfw": 1,
-      "local": 1
+      "local": 2,
+      "texas": 1
     }
   },
   "deferred": {
@@ -848,7 +850,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T06:54:00-06:00",
+  "last_post_at": "2026-12-16T07:44:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1654,6 +1656,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Keidasty Walton",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "28455b8d467b39d6": {
+      "at": "2026-12-16T07:19:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471089950",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-904066882571972623",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA Sports",
+      "title": "No. 17 Texas Tech wins 53rd nonconference home game in a row, 79-35 over Incarnate Word",
+      "url": "https://www.wfaa.com/article/sports/ncaa/no-17-texas-tech-wins-53rd-nonconference-home-game-in-a-row-79-35-over-incarnate-word/616-2d10eb89-bf64-41a3-90ad-653a3748faaf"
     },
     "28cc73b0d7c857c6": {
       "at": "2026-12-09T15:16:00-06:00",
@@ -4992,6 +5007,19 @@
       "title": "'It just really makes you feel violated': Arlington burglars ransack cars ahead of Christmas",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/arlington-burglars-ransack-cars-christmas/287-c3e679d6-9bbd-4a57-a2ee-3102c241faf7"
     },
+    "bc29bcfb0ec85acc": {
+      "at": "2026-12-16T07:44:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471090013",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7715994842274481219",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Former Fort Worth police officer faces sentencing today for off-duty road rage shooting",
+      "url": "https://www.fox4news.com/news/former-fort-worth-police-officer-faces-sentencing-today-off-duty-road-rage-shooting"
+    },
     "bc8b54aba5d79363": {
       "at": "2026-11-24T12:54:00-06:00",
       "category": "events",
@@ -7578,6 +7606,11 @@
       "reason": "a consumer explainer on a national class-action settlement, filed as sports (a text card only because of that) on 'qualifies for'; its claim",
       "title": "Deadline to file claim for Amazon returns settlement is Dec. 1. Who qualifies and what to know"
     },
+    "34f37eb4108e5620": {
+      "at": "2026-12-16T12:49:30.778959+00:00",
+      "reason": "not Fort Worth news: a national critics' roundup of a Marvel film ('What The Critics Are Saying'), captioned in Deadline's verdict ('tough r",
+      "title": "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return"
+    },
     "3506623a6a4fe310": {
       "at": "2026-11-24T19:47:10.058386+00:00",
       "reason": "CBS Sports' Texas A&M season analysis ('a cautionary tale', 'the collapse has been stunning', 'hapless Arkansas'), with Kyle Field standing ",
@@ -9403,7 +9436,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 489,
+  "total_posts": 491,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
