@@ -634,6 +634,11 @@
       "reason": "daily cap for community reached",
       "title": "Fort Worth nonprofit helps human trafficking survivors rebuild their lives: 11 Days of Giving"
     },
+    "21771af98db96180": {
+      "at": "2026-12-16T01:48:38.898709+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Former Irving police officer indicted for Feb. 2026 in-custody death ruled homicide"
+    },
     "23f159b72f2c68b0": {
       "at": "2026-12-14T21:44:52.095238+00:00",
       "reason": "daily cap for crime reached",
@@ -713,6 +718,11 @@
       "at": "2026-12-14T20:49:55.133592+00:00",
       "reason": "daily cap for community reached",
       "title": "Wham!’s ‘Last Christmas’ Leads All-Holiday Top 10 on Billboard Global 200"
+    },
+    "7660b9a12a478ec7": {
+      "at": "2026-12-16T01:48:38.898713+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas man sentenced to life for sexually abusing multiple children"
     },
     "78ae7f68e0951e73": {
       "at": "2026-12-15T23:43:43.896679+00:00",
@@ -794,6 +804,11 @@
       "reason": "daily cap for culture reached",
       "title": "The Stockyards in December is a whole vibe"
     },
+    "d1d13beea855fee8": {
+      "at": "2026-12-16T01:48:38.898712+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Why declining enrollment is forcing North Texas schools to consider closures"
+    },
     "d2216ea9bd381295": {
       "at": "2026-12-16T00:47:02.532672+00:00",
       "reason": "daily cap for crime reached",
@@ -823,11 +838,6 @@
       "at": "2026-12-14T18:45:50.767144+00:00",
       "reason": "daily cap for community reached",
       "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
-    },
-    "da40190632802df7": {
-      "at": "2026-12-14T01:16:04.983451+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Universal First Studio To Cross $2B At 2026 Domestic Box Office"
     },
     "e40f25f022d9242f": {
       "at": "2026-12-14T17:46:09.658493+00:00",
@@ -863,11 +873,6 @@
       "at": "2026-12-15T18:50:20.158146+00:00",
       "reason": "daily cap for crime reached",
       "title": "21-year-old man charged with capital murder in Dallas sports bar double shooting"
-    },
-    "fdce7319e23b1d22": {
-      "at": "2026-12-14T01:16:04.983453+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Universal Becomes First Studio to Cross $2B at 2026 Domestic Box Office"
     },
     "fe8136276d7b65ff": {
       "at": "2026-12-15T02:42:55.288998+00:00",
@@ -9422,6 +9427,11 @@
       "at": "2026-12-15T18:50:20.156950+00:00",
       "reason": "retry: photo does not fit: an American Airlines A320 seen from I-395 near Washington, DC, a speck in the sky over a highway bridge, neither ",
       "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
+    },
+    "39baf5e3e90dcac9": {
+      "at": "2026-12-16T01:48:38.897551+00:00",
+      "reason": "retry: photo does not fit: an aerial of Texas Stadium in Irving (the sports beat's \"football stadium Texas\") stood in for a 17-year-old golf",
+      "title": "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”"
     },
     "3d97ab7074c3c154": {
       "at": "2026-12-15T23:13:24.855077+00:00",
