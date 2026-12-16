@@ -188,12 +188,51 @@ def main() -> None:
         r.raise_for_status()
         return r
 
-    def pages_for(params: dict) -> list[dict]:
+    def pages_for(params: dict, want: int = 0) -> list[dict]:
+        """The generator's pages with their image info, following the API's continuation: a batch can hold more files
+        than one answer describes, and `want` asks for more files than one batch."""
         base = {"action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo",
                 "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1400}
-        r = get(API, params={**base, **params})
-        r.raise_for_status()
-        return list((r.json().get("query", {}) or {}).get("pages", []) or [])
+        merged: dict = {}
+        cont: dict = {}
+        for _ in range(20):
+            r = get(API, params={**base, **params, **cont})
+            r.raise_for_status()
+            j = r.json()
+            if j.get("error"):
+                print("api error", (j["error"] or {}).get("info"))
+                break
+            for p in (j.get("query", {}) or {}).get("pages", []) or []:
+                key = p.get("pageid") or p.get("title")
+                if key in merged:
+                    if p.get("imageinfo") and not merged[key].get("imageinfo"):
+                        merged[key]["imageinfo"] = p["imageinfo"]
+                else:
+                    merged[key] = p
+            cont = j.get("continue") or {}
+            described = any(k.startswith("ii") for k in cont)
+            if not cont or (not described and len(merged) >= want):
+                break
+        return list(merged.values())
+
+    def category_pages(cat: str, depth: int) -> list[dict]:
+        """A category's files and, `depth` levels down, its subcategories' files: Dec 16, "Skylines of Fort Worth, Texas"
+        and "Downtown Fort Worth" hold subcategories and no file of their own, and the --months fetch found nothing."""
+        pages = pages_for({"generator": "categorymembers", "gcmtitle": f"Category:{cat}", "gcmtype": "file|subcat",
+                           "gcmlimit": 50}, want=250 if months else 60)
+        files = [p for p in pages if p.get("ns") == 6]
+        subs = [p["title"].split(":", 1)[1] for p in pages if p.get("ns") == 14][:10]
+        if depth > 0:
+            for sub in subs:
+                try:
+                    files += category_pages(sub, depth - 1)
+                except Exception as exc:
+                    print("subcategory failed", sub, exc)
+        dated = [taken_month((((p.get("imageinfo") or [{}])[0]).get("extmetadata") or {})) for p in files]
+        print(f"  {cat}: {len(files)} file(s), {sum(1 for p in files if p.get('imageinfo'))} described, "
+              f"{len(subs)} subcategories, taken in months {sorted({m for m in dated if m})}, "
+              f"{sum(1 for m in dated if months and m in months)} in season")
+        return files
 
     def keep(topic: str, page: dict, how: str) -> bool:
         info = (page.get("imageinfo") or [{}])[0]
@@ -244,8 +283,7 @@ def main() -> None:
             if kept >= PER_TOPIC:
                 break
             try:
-                pages = pages_for({"generator": "categorymembers", "gcmtitle": f"Category:{cat}", "gcmtype": "file",
-                                   "gcmlimit": 250 if months else 60})
+                pages = category_pages(cat, depth=1 if months else 0)
             except Exception as exc:
                 print("category failed", cat, exc)
                 continue
