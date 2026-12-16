@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T14:08:22.824368+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-074322/02-lawsuit-accuses-texas-family-detention-center-of/post.jpg",
+    "credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17570662/texas-detention-center-unsafe-water-corecivic-families-immigration",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-074322/02-lawsuit-accuses-texas-family-detention-center-of/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Lawsuit accuses Texas family detention center of profiting from unsafe drinking water",
+    "caption": "Four former Dilley detainees say CoreCivic supplied unsafe tap water and profited by selling bottled water at inflated prices. “The water is widely reported to be visibly unclean, smell strange, cause stomach pain, nausea, vomiting, and diarrhea,” the detainees say in the lawsuit.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17570662/texas-detention-center-unsafe-water-corecivic-families-immigration\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a68606db65e5abf5",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Lawsuit accuses Texas family detention center of profiting from unsafe drinking water",
+    "summary": "Four former Dilley detainees say CoreCivic supplied unsafe tap water and profited by selling bottled water at inflated prices. Four formerly detained immigrants accused the country’s lone migrant family detention center in Dilley of providing unsafe tap drinking water that “ is not suitable for human consumption ” and filed a proposed class action lawsuit Tuesday in federal court. “The water is widely reported to be visibly unclean, smell strange, cause stomach pain, nausea, vomiting, and diarrhea,” the detainees say in the lawsuit .",
+    "url": "https://feeds.texastribune.org/link/16799/17570662/texas-detention-center-unsafe-water-corecivic-families-immigration",
+    "published": "2026-12-16T00:14:55+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/03/20260128-Dilley-Detention-Center-BB-03.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Across Texas",
+        "Courts",
+        "Immigration",
+        "Dilley",
+        "Illegal immigration in Texas",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "The South Texas Family Residential Center in Dilley on Jan. 28, 2026. Brenda Bazán for The Texas Tribune",
+      "page_credit": "Brenda Bazán for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.1753
+  }
+}

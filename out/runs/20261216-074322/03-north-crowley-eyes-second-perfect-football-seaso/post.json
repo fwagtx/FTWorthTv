@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=JDVuSfKLQ38",
+  "scheduled_at": "2026-12-16T14:33:22.824368+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "North Crowley eyes second perfect football season in three years",
+    "caption": "WATCH: North Crowley eyes second perfect football season in three years\n\nThe unbeaten North Crowley Panthers will face Houston-area C.E. King on Friday in the Class 6A Division II state championship game at AT&T Stadium in Arlington.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=JDVuSfKLQ38\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "34e3d10e075dbdf1",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "North Crowley eyes second perfect football season in three years",
+    "summary": "The unbeaten North Crowley Panthers will face Houston-area C.E. King on Friday in the Class 6A Division II state championship game at AT&T Stadium in Arlington. North Crowley is seeking its second undefeated season in three years.",
+    "url": "https://www.youtube.com/watch?v=JDVuSfKLQ38",
+    "published": "2026-12-16T01:59:14+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/JDVuSfKLQ38/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "JDVuSfKLQ38",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 422,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.27
+  }
+}
