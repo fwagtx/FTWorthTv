@@ -851,6 +851,11 @@
       "reason": "daily cap for politics reached",
       "title": "County officials want Texas lawmakers to fix voter registration problems"
     },
+    "d80c351f4a7f9843": {
+      "at": "2026-12-16T18:13:55.319204+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Two 21-year-olds shot and killed days apart on the same Dallas street"
+    },
     "d81a6ef7a93a246f": {
       "at": "2026-12-14T20:16:14.249551+00:00",
       "reason": "daily cap for community reached",
@@ -9657,10 +9662,20 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech loses QB ahead of CFP | Is Bucky Irving retiring?"
     },
+    "0c54232fec38c86e": {
+      "at": "2026-12-16T18:13:55.320071+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Catalytic $63M project in Historic Southside breaks ground"
+    },
     "12c5982c585b43a5": {
       "at": "2026-12-16T14:22:01.832736+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "MacKenzie Scott donates $1B to Feeding America, millions to go to North Texas food banks"
+    },
+    "17cdd0c99e29dd16": {
+      "at": "2026-12-16T18:13:55.320054+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "TRWD lands nearly $100 million in state and federal grant funding for regional water supply projects"
     },
     "1ac293b66ba55b13": {
       "at": "2026-12-16T17:20:07.398939+00:00",
@@ -9758,7 +9773,7 @@
       "title": "Texas Tech loses QB days before CFP kicks off; Buccaneers' Bucky Irving might be retiring"
     },
     "c5c49aba4bd166b2": {
-      "at": "2026-12-16T15:49:03.710836+00:00",
+      "at": "2026-12-16T18:13:55.320067+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
     },
