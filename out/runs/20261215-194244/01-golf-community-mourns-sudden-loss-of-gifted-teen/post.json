@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-194244/01-golf-community-mourns-sudden-loss-of-gifted-teen/post.jpg",
+    "credit": "Photo: Allspamme via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Texas_Stadium.jpeg",
+    "photo_id": "commons-5143900",
+    "subject": "beat:football stadium Texas"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-194244/01-golf-community-mourns-sudden-loss-of-gifted-teen/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”",
+    "caption": "Hear from coaches and friends honoring his kindness, focus, and work ethic. The Texas junior golf community is mourning the sudden passing of a rising star in the sport.\n\nRyan Lee, 17, died last week at his home in Plano. The Plano teen is being honored for his skills on the green, and more importantly, as the kind of friend anyone would want.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/golf-community-mourns-sudden-loss-of-gifted-teen-he-was-going-to-be-something-special-for-sure/4118743/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "39baf5e3e90dcac9",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”",
+    "summary": "Ryan Lee, 17, died at his home in Plano. Hear from coaches and friends honoring his kindness, focus, and work ethic. The Texas junior golf community is mourning the sudden passing of a rising star in the sport. Ryan Lee, 17, died last week at his home in Plano. The Plano teen is being honored for his skills on the green, and more importantly, as the kind of friend anyone would want. Tributes continue pouring in for the gifted golf phenom loved and admired for his quiet, benevolent nature and unmatched work ethic. \"I'd never seen A kid that young have that much focus and that much love for practicing golf,\" said Brendan Richardson, a player development professional at Stonebriar Country Club in Frisco who met Lee five years ago. \"From that day on, it was just an honor and a privilege to see him work and see him become an incredible young man in this sport.\" The teen died on Dec. 8 at…",
+    "url": "https://www.nbcdfw.com/news/local/golf-community-mourns-sudden-loss-of-gifted-teen-he-was-going-to-be-something-special-for-sure/4118743/",
+    "published": "2026-12-15T22:51:41+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/Ryan-Lee.png?fit=605,340&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7818
+  }
+}
