@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=jNjJ7YiKFCA",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "How to find gifts that give back in North Texas",
+    "caption": "WATCH: How to find gifts that give back in North Texas\n\nThe Communities Foundation of Texas and Dallas Pets Alive share how you can do some good with your holiday shopping!\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=jNjJ7YiKFCA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5411778b4793d143",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "How to find gifts that give back in North Texas",
+    "summary": "The Communities Foundation of Texas and Dallas Pets Alive share how you can do some good with your holiday shopping!",
+    "url": "https://www.youtube.com/watch?v=jNjJ7YiKFCA",
+    "published": "2026-12-16T16:34:44+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/jNjJ7YiKFCA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "jNjJ7YiKFCA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 0,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5219
+  }
+}
