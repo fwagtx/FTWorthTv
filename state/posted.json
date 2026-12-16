@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 13
+    "2026-12-16": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -303,9 +303,9 @@
     "2026-12-16": {
       "community": 3,
       "crime": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 6,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -450,8 +450,8 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 12,
-      "video": 1
+      "rss": 13,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 3,
-      "local": 7,
+      "local": 9,
       "texas": 3
     }
   },
@@ -630,6 +630,11 @@
       "at": "2026-12-15T17:44:36.143097+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police, District 4 leaders crack down on crime at problem convenience stores"
+    },
+    "11a6ea1a2b58c797": {
+      "at": "2026-12-16T21:16:28.162392+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas Tech faces potential playoff forfeit amid Castellanos eligibility battle"
     },
     "12933f3ea4ea80c8": {
       "at": "2026-12-15T17:44:36.143073+00:00",
@@ -761,10 +766,10 @@
       "reason": "daily cap for community reached",
       "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus"
     },
-    "82b2db337068b918": {
-      "at": "2026-12-14T21:16:04.908430+00:00",
+    "84c0dbe429f38291": {
+      "at": "2026-12-16T21:16:28.162400+00:00",
       "reason": "daily cap for crime reached",
-      "title": "Suspect arrested after 2 people shot Friday in White Settlement"
+      "title": "Love Shouldn’t Hurt: Officers make a difference beyond the badge"
     },
     "872c63cfde842509": {
       "at": "2026-12-16T13:16:31.861635+00:00",
@@ -780,6 +785,11 @@
       "at": "2026-12-16T20:50:54.812559+00:00",
       "reason": "daily cap for sports reached",
       "title": "Strawn football kicks off state football championships with six-man DII victory"
+    },
+    "8d54d8adc69a12f9": {
+      "at": "2026-12-16T21:16:28.162384+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth men indicted for possessing machine gun conversion devices, officials report"
     },
     "93375cb7557b0418": {
       "at": "2026-12-16T19:54:18.619171+00:00",
@@ -825,6 +835,11 @@
       "at": "2026-12-15T22:17:14.426184+00:00",
       "reason": "daily cap for crime reached",
       "title": "Deadly shooting at Amazon warehouse near DFW Airport in \"senseless act of violence\", company says"
+    },
+    "ad2a2fde66e9949f": {
+      "at": "2026-12-16T21:16:28.162387+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "3 charged in Fort Worth federal prison drone smuggling scheme"
     },
     "af1ce9ba7779faad": {
       "at": "2026-12-16T04:45:30.743321+00:00",
@@ -958,7 +973,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T14:11:00-06:00",
+  "last_post_at": "2026-12-16T15:52:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3258,6 +3273,19 @@
       "title": "Dallas Marathon runners enjoy warm weather Saturday before cold front",
       "url": "https://www.nbcdfw.com/news/local/dallas-marathon-runners-warm-weather-before-cold-front/4117918/"
     },
+    "694efbc36190fa70": {
+      "at": "2026-12-16T15:52:00-06:00",
+      "category": "politics",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "471860441",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4639783126874962551",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "Tarrant Co. property values could jump",
+      "url": "https://www.youtube.com/watch?v=o_jF_AGpsho"
+    },
     "69917ac2507b898d": {
       "at": "2026-12-11T12:19:00-06:00",
       "category": "community",
@@ -5180,6 +5208,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Arlington man sentenced for 2024 crash that killed motorcycle driver",
       "url": "https://www.fox4news.com/news/arlington-man-sentenced-2024-crash-killed-motorcycle-driver"
+    },
+    "b8b28c20f3a948a3": {
+      "at": "2026-12-16T15:27:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471860185",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7933194302900161341",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Fort Worth",
+      "title": "Plan and prepare: How Fort Worth readies streets for winter weather",
+      "url": "https://www.fortworthtexas.gov/news/2026/12/winter-prep-traffic"
     },
     "b8e98488bc8899a9": {
       "at": "2026-11-21T14:17:00-06:00",
@@ -9746,7 +9787,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 500,
+  "total_posts": 502,
   "tried": {
     "098e5e7ce3df9953": {
       "at": "2026-12-16T17:20:07.398938+00:00",
@@ -9813,20 +9854,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
-    "6957d4a8c349a80e": {
-      "at": "2026-12-15T20:54:47.640636+00:00",
-      "reason": "retry: wrong category: Arlington's home fire-safety notice was filed as weather for \"Put a Freeze on\"; it is community, today's community ca",
-      "title": "Put a Freeze on Winter Fire Risks"
-    },
     "82b4ba3b8189df26": {
       "at": "2026-12-16T00:14:34.882752+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
-    },
-    "8a7aa154d8b5b24b": {
-      "at": "2026-12-15T21:15:46.835781+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
     },
     "995ac0e100322204": {
       "at": "2026-12-16T12:24:15.728435+00:00",
@@ -9837,11 +9868,6 @@
       "at": "2026-12-16T14:22:01.832722+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "College Football Playoff NFL Draft watch: Future first-rounders, sleepers and QBs with something to prove"
-    },
-    "a56f6df8e7b9432b": {
-      "at": "2026-12-15T21:15:46.835777+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
     "aa1bc2a38e2c4a66": {
       "at": "2026-12-16T16:25:12.446320+00:00",
