@@ -1005,5 +1005,19 @@
    "sundance-square"
   ],
   "lesson": "Dec 15 (render 888): CBS News Texas's explainer on Tarrant County property taxes (the Tarrant Appraisal District board's runoff winners, the 2027 reappraisal) was filed as community for its teaser's \"school districts\" and drew the 2015 downtown skyline as the community beat: a county's taxes and its appraisal district are government, so the story is politics, and Tarrant County's government takes the courthouse, never a city view"
+ },
+ {
+  "title": "Bexar County screwworm cases put ranchers, pet owners on alert as Texas lawmakers call for urgent federal action",
+  "body": "The latest case of New World screwworm in Bexar County was detected in a dog.",
+  "category": "other",
+  "scope": "texas",
+  "mode": "beat",
+  "not_topics": [
+   "capitol"
+  ],
+  "not_fallback": [
+   "capitol"
+  ],
+  "lesson": "Dec 16 (render 922): KENS 5's story on Bexar County's screwworm cases (the latest found in a dog) drew the Texas Capitol in Austin as topic:capitol, for the \"Texas lawmakers\" of its trailing clause: the news is the screwworm cases, and lawmakers who call for, urge, weigh or ask in an \"as ...\" clause are the reaction to it (their letter went to Washington; the Capitol had no part in it). An institution named only in that clause is not what the picture shows; the story takes a picture of screwworm, cattle or a pet, or none, never the building"
  }
 ]

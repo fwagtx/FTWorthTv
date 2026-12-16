@@ -773,3 +773,31 @@ def test_render_887_an_empty_search_phrase_searches_for_nothing(settings, monkey
     assert calls == []
     assert providers._search("commons:THC shop", settings) == [dragonfly]    # a phrase still searches
     assert calls == ["THC shop"]
+
+
+def test_render_922_an_institution_reacting_in_an_as_clause_is_not_the_subject():
+    """Dec 16, render 922: KENS 5's "Bexar County screwworm cases put ranchers, pet owners on alert as Texas lawmakers call for
+    urgent federal action" drew the Texas Capitol for "lawmakers". Lawmakers who call for, urge or weigh something in a
+    trailing "as ..." clause are the reaction to the headline's news; an institution that acts there is the news itself."""
+    from ftworthtv.images.subject import reaction_clause
+    title = "Bexar County screwworm cases put ranchers, pet owners on alert as Texas lawmakers call for urgent federal action"
+    body = "The latest case of New World screwworm in Bexar County was detected in a dog."
+    assert reaction_clause(title) == " as Texas lawmakers call for urgent federal action"
+    plan = plan_subject(title, body, "other")
+    assert plan.mode == "beat" and "capitol" not in plan.entity_topics + plan.fallback_topics, plan
+    assert subject_fits(title, body, "other", "topic:capitol")[0] is False        # the queue holds the Capitol card now
+    # the district closing schools is the news; the lawmakers weighing vouchers are not its picture
+    fwisd = plan_subject("Fort Worth ISD to close schools as Texas lawmakers weigh vouchers", "", "community")
+    assert fwisd.mode == "institution" and fwisd.fallback_topics == ["school-bus", "schools"] and "capitol" not in fwisd.entity_topics
+    gas = plan_subject("Gas prices climb across North Texas as Texas lawmakers weigh a fuel tax holiday", "", "business")
+    assert "capitol" not in gas.entity_topics + gas.fallback_topics
+    # lawmakers who are the headline's own subject keep the Capitol, and a council that acts in the clause keeps City Hall
+    own = plan_subject("Texas lawmakers call for urgent federal action on screwworm", "", "other")
+    assert own.mode == "institution" and own.fallback_topics == ["capitol"]
+    assert reaction_clause("Water bills to rise as Fort Worth City Council approves rate hike") == ""
+    assert "city-hall" in plan_subject("Water bills to rise as Fort Worth City Council approves rate hike", "", "politics").entity_topics
+    # a headline with no news of its own before "as", a role after "as", and Title Case keep every name
+    assert reaction_clause("Fort Worth mourns as Mayor Mattie Parker calls for unity") == ""
+    assert reaction_clause("Fort Worth names Jane Doe as Police Chief") == ""
+    assert reaction_clause("Bexar County Screwworm Cases Put Ranchers On Alert As Texas Lawmakers Call For Federal Action") == ""
+    assert reaction_clause("") == ""

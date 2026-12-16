@@ -921,6 +921,30 @@ def county_government(names: list[str], title: str) -> str | None:
     return next((n for n in names if re.search(r"\bcounty$", n, re.I)), None)
 
 
+# Dec 16, render 922: KENS 5's "Bexar County screwworm cases put ranchers, pet owners on alert as Texas lawmakers call for urgent
+# federal action" drew the Texas Capitol for "lawmakers": the news is the screwworm cases (the latest in a dog), and lawmakers who
+# call for, urge, weigh or ask in a trailing "as ..." clause are the reaction to it (their letter went to Washington; the Capitol
+# had no part in it). An institution named only in that clause is not what the picture must show; one that acts there
+# ("as the City Council approves a rate hike") is the news and keeps its picture
+_REACTION_VERBS = (r"call(?:s|ed|ing)?\s+(?:for|on)|urg(?:e|es|ed|ing)|weigh(?:s|ing)?|consider(?:s|ing)?|debat(?:e|es|ing)|"
+                   r"push(?:es|ing)?\s+for|demand(?:s|ing)?|ask(?:s|ing)?|seek(?:s|ing)?|mull(?:s|ing)?|react(?:s|ing)?|"
+                   r"respond(?:s|ing)?|press(?:es|ing)?|plead(?:s|ing)?|warn(?:s|ing)?|sound(?:s|ing)?\s+(?:the\s+)?alarm|"
+                   r"rais(?:e|es|ing)\s+concerns?|scrambl(?:e|es|ing)|look(?:s|ing)?\s+for\s+answers")
+_REACTION_CLAUSE_RE = re.compile(r"(?:,\s*|\s+)[Aa]s\s+(?:the\s+)?(?:[A-Z][\w.’'&-]*\s+){1,4}(?:[a-z][\w’'-]*\s+){0,2}?"
+                                 r"(?:" + _REACTION_VERBS + r")\b")
+_HEAD_WORD_RE = re.compile(r"\b[a-z][a-z’'-]{2,}\b")
+
+
+def reaction_clause(title: str) -> str:
+    """The trailing "as Texas lawmakers call for ..." of a headline whose own clause carries the news ("Bexar County
+    screwworm cases put ranchers, pet owners on alert"), or "" (a headline in Title Case, or one with no news of its own
+    before "as", keeps every name)."""
+    m = _REACTION_CLAUSE_RE.search(title or "")
+    if not m or len(_HEAD_WORD_RE.findall(title[:m.start()])) < 2:      # "Fort Worth ISD to close schools" has news of its own
+        return ""
+    return title[m.start():]
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     found = entities(title, body)
     kin = [n for n in found if private_person(n, title)]
@@ -931,6 +955,10 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
         subjects = [n for n in subjects if not describes_person(n, title)]
+    reaction = reaction_clause(title)
+    if reaction:
+        head = title[: len(title) - len(reaction)].lower()
+        subjects = [n for n in subjects if n.lower() in head or not _institution_words(n, title)]   # render 922
     if _DEATH_RE.search(title or "") and any(looks_like_person(n) for n in subjects):
         subjects = [n for n in subjects if looks_like_person(n)]   # a death is about the person: no team, venue or honor photo
     topics = entity_topics_for(subjects, category, title, body)

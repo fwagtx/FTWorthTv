@@ -1286,6 +1286,25 @@ def look_back_feature(title: str) -> bool:
     return bool(_LOOK_BACK_RE.search(t)) and not _RECENT_DAY_RE.search(t)
 
 
+# Dec 16, render 922: CBS Sports's "Texas Tech's wild QB saga: A timeline of how multiple eligibility battles led to chaos ahead
+# of CFP" was drafted as a sports text card, its caption opening "A timeline of the lawsuits, roster turnover and bizarre twists
+# ...". The news in it (Thomas Castellanos ruled ineligible) went out the day before ("Court ruling could sideline Texas Tech QB
+# Thomas Castellanos for CFP game at Miami", render 901); a timeline retells the story so far, and a post cannot carry it.
+# A storm's timeline (when the rain arrives) is a forecast and stays
+_TIMELINE_RECAP_RE = re.compile(r"(?:^|[:|—–]\s*|\s-\s+)(?:a\s+|the\s+)?(?:full\s+|complete\s+|brief\s+|quick\s+)?"
+                                r"timeline(?:\s+of\b|\s*:|\s*$)", re.I)
+_TIMELINE_WEATHER_RE = re.compile(r"\b(?:storms?|rain|snow|sleet|ice|icy|freez\w*|cold front|front|weather|tornado\w*|hail|"
+                                  r"flood\w*|winds?|forecast|arriv\w*|eclipse)\b", re.I)
+
+
+def timeline_recap(title: str) -> bool:
+    """'Texas Tech's wild QB saga: A timeline of how ...', 'Timeline: How the deal came together', 'The Paxton impeachment:
+    the full timeline': the story so far, not news. 'Timeline: When storms arrive in North Texas' is a forecast's timing and
+    stays, as do 'Fort Worth sets timeline for City Hall move' and 'Hoover's recovery timeline' (render 922)."""
+    t = title or ""
+    return bool(_TIMELINE_RECAP_RE.search(t)) and not _TIMELINE_WEATHER_RE.search(t)
+
+
 # Dec 11, render 769: MLB.com's "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot" (the team
 # site's Rangers News feed: "On July 30, 1973 -- in the midst of the Rangers' second season -- Bibby tossed the first no-hitter in
 # franchise history ...") was drafted as a DFW sports text card for 5:26 pm. Its headline opens on no look back, but its story
@@ -6201,6 +6220,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and look_back_feature(story.title):
             dropped.append((story, "a look back (a history feature), not news"))   # render 629
+            continue
+        if story.source_kind in ("rss", "video") and timeline_recap(story.title):
+            dropped.append((story, "a timeline (the story so far), not news"))   # render 922
             continue
         if story.source_kind in ("rss", "video") and history_feature(story.title, story.summary or "", now):
             dropped.append((story, "a history feature (a story told from a day decades ago), not news"))   # render 769

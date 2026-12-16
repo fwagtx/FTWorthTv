@@ -11466,3 +11466,37 @@ def test_render_921_a_homecoming_after_detention_and_a_hedged_sports_lede_are_no
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "95de345d5c088be5" and r.startswith("a sports feature whose lead is the writer's take")
                for s, r in report.dropped), report.dropped
+
+
+def test_render_922_a_timeline_of_the_story_so_far_is_not_news(settings):
+    """Dec 16, render 922: CBS Sports's "Texas Tech's wild QB saga: A timeline of how multiple eligibility battles led to chaos
+    ahead of CFP" was a sports text card captioned "A timeline of the lawsuits, roster turnover and bizarre twists ...", a day
+    after the page posted the news in it ("Court ruling could sideline Texas Tech QB Thomas Castellanos for CFP game at
+    Miami"). A timeline retells a story; a storm's timeline is a forecast's timing and stays."""
+    from ftworthtv.filters import timeline_recap
+    from ftworthtv.pipeline import run
+    title = "Texas Tech's wild QB saga: A timeline of how multiple eligibility battles led to chaos ahead of CFP"
+    for t in (title, "Timeline: How the Fort Worth Zoo's elephant expansion came together", "The Paxton impeachment: the full timeline",
+              "A timeline of the Panther Island project", "Timeline of events leading up to the Saginaw standoff",
+              "Castellanos saga | The timeline"):
+        assert timeline_recap(t), t
+    for t in ("Timeline: When storms arrive in North Texas Tuesday",
+              "North Texas ice timeline: freezing rain arrives after midnight",
+              "MLB CBA negotiations timeline: MLBPA rejects league's proposal to shorten regular season",
+              "Fort Worth sets timeline for City Hall move", "TCU's Josh Hoover recovery timeline uncertain after injury",
+              "Texas Tech gives timeline of Castellanos decision", ""):
+        assert not timeline_recap(t), t
+
+    now = datetime(2026, 12, 16, 14, 43, tzinfo=timezone.utc)                    # Wednesday, 8:43 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="tt922", source="CBS Sports", source_kind="rss", title=title, category_hint="sports",
+                     summary=("A timeline of the lawsuits, roster turnover and bizarre twists that left the Red Raiders in "
+                              "quarterback turmoil four days before their first-round clash with Miami. On Tuesday, Texas Tech "
+                              "quarterback Thomas Castellanos was suddenly ruled ineligible only four days before the College "
+                              "Football Playoff."),
+                     url=("https://www.cbssports.com/college-football/news/texas-tech-qb-timeline-thomas-castellanos-cfp-chaos-"
+                          "brendan-sorsby/"),
+                     published=datetime(2026, 12, 16, 14, 14, 21, tzinfo=timezone.utc), extra={"scope": "texas"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "tt922" and r == "a timeline (the story so far), not news" for s, r in report.dropped), report.dropped
