@@ -408,7 +408,16 @@ _AWARDS_TRADE_RE = re.compile(r"\b(?:won't|will not|wont|to|doesn't|skips?|skipp
                               # Category" ("likely to make that list", a shortlist ten days off): who is in the running for a
                               # category is the trades' forecast; the nominations and the win are the moments
                               r"\b(?:oscar|academy award|golden globe|grammy|emmy)(?:'s|s'|s)? (?:[a-z-]+ ){0,3}"
-                              r"(?:categor(?:y|ies)|shortlist\w*|frontrunners?|front-runners?)\b", re.I)
+                              r"(?:categor(?:y|ies)|shortlist\w*|frontrunners?|front-runners?)\b|"
+                              # Dec 16, render 927: Variety's "Taylor Swift, Guitarricadelafuente and Ludwig Göransson Lead
+                              # Society of Composers & Lyricists Awards Nominations" passed as a moment on "taylor swift" and was
+                              # drafted with her Golden Globes photo. A guild's or a craft society's awards (film composers,
+                              # producers, writers, art directors, visual effects artists honoring their own) are the trades'
+                              # awards season; the 11 others on record were dropped only for naming no watchlist subject. The
+                              # Oscars, Grammys, Emmys, Golden Globes and the CMA and ACM Awards are the moments. ("The Humane
+                              # Society awards $50,000 in grants" is a gift, not an awards show)
+                              r"\b(?:guild|society)\b[^.:;!?|]{0,50}?\bawards?\b(?!\s+(?:\$|grants?|scholarships?|funds?|funding|"
+                              r"money|\d))|\b(?:scl|ves|adg|cdg|mpse|icg|cas)\s+awards?\b", re.I)
 
 
 def awards_trade(title: str) -> bool:

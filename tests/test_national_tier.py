@@ -629,3 +629,36 @@ def test_render_924_a_season_getting_its_date_is_the_trades_scheduling_news(sett
     assert not kept
     assert {s.id: r for s, r in dropped} == {"variety": "industry trade news about final season, not the moment itself",
                                              "deadline": "industry trade news about final season, not the moment itself"}
+
+
+def test_render_927_a_guilds_awards_are_the_trades_awards_season(settings, now):
+    """Dec 16, render 927: Variety's "Taylor Swift, Guitarricadelafuente and Ludwig Göransson Lead Society of Composers &
+    Lyricists Awards Nominations" passed as a national moment on "taylor swift" (Billboard's "... Nominated for 2027 SCL Awards:
+    Full List" made two outlets) and was drafted with her Golden Globes photo. A guild's or a craft society's awards are the
+    trades' awards season; the Oscars, Grammys, Emmys, Golden Globes and the CMA and ACM Awards are the moments."""
+    from ftworthtv.filters import awards_trade
+    variety = "Taylor Swift, Guitarricadelafuente and Ludwig Göransson Lead Society of Composers & Lyricists Awards Nominations"
+    billboard = "Taylor Swift, Ludwig Göransson & More Nominated for 2027 SCL Awards: Full List"
+    for t in (variety, billboard, "Producers Guild Reveals 2027 PGA Awards Nominations For Documentary Film & Innovation Award",
+              "Visual Effects Society Sets 2027 VES Awards Honorees & Host", "Michael Urie to Host 79th Writers Guild Awards in New York",
+              "Randy Newman to Receive Society of Composers and Lyricists Lifetime Achievement Award",
+              "‘SNL U.K.’ and ‘FIFA World Cup’ Among Royal Television Society Craft and Design Award Winners"):
+        assert awards_trade(t), t
+    for t in ("Grammy Nominations: Taylor Swift Leads With Seven", "Taylor Swift Wins Oscar for Best Original Song",
+              "CMA Awards 2027: Full Winners List", "Golden Globes Nominations: Taylor Swift Earns Nod for ‘Toy Story 5’ Song",
+              "Humane Society awards $50,000 in grants to Fort Worth shelters", "Taylor Swift Joins Songwriters Hall of Fame"):
+        assert not awards_trade(t), t
+    stories = [Story(id="variety", source="Variety", source_kind="rss", title=variety,
+                     summary="Taylor Swift and Guitarricadelafuente are among the nominees at the Society and Lyricist Awards. "
+                             "Swift was nominated in the outstanding original song for a comedy or musical category for “I Knew "
+                             "It, I Knew You” from “Toy Story 5.”",
+                     url="https://variety.com/2026/artisans/news/society-of-composers-lyricists-awards-nominations-2027-1236976555/",
+                     published=now - timedelta(minutes=30), extra={"national": True}),
+               Story(id="billboard", source="Billboard", source_kind="rss", title=billboard,
+                     summary="The Society of Composers & Lyricists announced the nominees for its 2027 awards on Tuesday.",
+                     url="https://www.billboard.com/music/awards/scl-awards-2027-nominations-list-1236120000/",
+                     published=now - timedelta(minutes=45), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept, [(s.title, s.extra) for s in kept]
+    assert {s.id: r for s, r in dropped} == {"variety": "awards-season trade news about taylor swift, not the moment itself",
+                                             "billboard": "awards-season trade news about taylor swift, not the moment itself"}
