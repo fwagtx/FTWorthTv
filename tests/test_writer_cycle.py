@@ -11783,3 +11783,57 @@ def test_render_934_a_stations_live_weather_stream_is_no_story(now):
            '</media:description></media:group></entry></feed>')
     got = [s.title for s in parse_feed(wfaa, xml, now, {})]
     assert got == ["Multiple cold fronts on the way for North Texas"], got
+
+
+def test_render_938_a_column_that_introduces_itself_and_a_tex_mex_sound(settings, now):
+    """Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots" was drafted
+    for 4:56 pm as a food story ("Texas barbecue plate" its picture search) for its teaser's "distinctive Tex-Mex sound", and its
+    page opened "Welcome to The Soundcheck, a biweekly music column ...": the writer cut that line as boilerplate and kept the
+    columnist's voice ("But traditions don't survive on nostalgia alone."). A piece that introduces itself as a column is one,
+    whatever its headline says, and a Tex-Mex sound is music."""
+    from ftworthtv.filters import column_intro, filter_stories, infer_category
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Antique accordion brings Fort Worth musician closer to his roots"
+    teaser = ("Adrian Garza embraces the accordion to preserve its distinctive Tex-Mex sound alongside the city’s Mexican "
+              "American musical heritage.")
+    page = (teaser + " Welcome to The Soundcheck , a biweekly music column keeping you in the loop on what’s happening across "
+            "the Tarrant music scene. The accordion has a sound that is hard to mistake — bright, expressive and impossible to "
+            "ignore. For generations, it has shaped the musical landscape of Fort Worth’s Northside, where Mexican American "
+            "musicians help blend country, conjunto and the rhythms of the borderlands into one sound. But traditions don’t "
+            "survive on nostalgia alone.")
+    url = "https://fortworthreport.org/2026/12/16/antique-accordion-brings-fort-worth-musician-closer-to-his-roots/"
+    extra = {"feed_title": "Fort Worth Report", "feed_tags": ["Arts & Culture", "music", "The Soundcheck"], "scope": "local"}
+
+    def story(sid: str, summary: str, t: str = title) -> Story:
+        return Story(id=sid, source="Fort Worth Report", source_kind="rss", title=t, summary=summary, url=url,
+                     published=now - timedelta(minutes=20), extra=dict(extra))
+
+    # 1. the teaser alone, as the filter reads it: a musician's Tex-Mex sound is the arts, never the food desk
+    assert infer_category(story("a", teaser)) == "culture"
+    assert infer_category(story("b", "The new spot serves Tex-Mex plates and margaritas in Clearfork.",
+                                "Tex-Mex restaurant opens in Clearfork")) == "food"          # the food stays food
+    assert infer_category(story("c", "Fans packed the patio for an evening of Tex-Mex music and dancing.",
+                                "Tex-Mex music night returns to the Northside")) != "food"
+    # 2. the piece's own words call it a column; a story that mentions someone's column, or a column of smoke, is news
+    assert column_intro(page) and not column_intro(teaser)
+    for lead in ("Welcome to Bob on Business, a weekly column on the Fort Worth economy.",
+                 "Welcome back to Weekend Worthy, our weekly column of things to do in Tarrant County.",
+                 "In this week's column, I look at the Stockyards' busiest December.",
+                 "Eats Beat is a biweekly food column from the Fort Worth Report."):
+        assert column_intro(lead), lead
+    for lead in ("Mayor Mattie Parker wrote in her weekly column that the city will add 200 officers.",
+                 "The column of smoke could be seen from downtown Fort Worth.", "The paper's longtime columnist retired in May.",
+                 "Welcome to Fort Worth, a city of 1 million people and growing.", teaser):
+        assert not column_intro(lead), lead
+    # 3. a feed whose description carries the introduction is dropped before a draft is made; the teaser alone stays
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story("46f8cef6930ac723", page)], settings, State(settings.state_path), now)
+    assert [r for s, r in dropped] == ["a column: its lead introduces itself as one"] and not kept, dropped
+    kept, dropped = filter_stories([story("46f8cef6930ac723", teaser)], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["46f8cef6930ac723"] and kept[0].category == "culture", dropped
+    # 4. once the article is read, the writer skips it instead of drafting the columnist's voice
+    read = story("46f8cef6930ac723", page)
+    read.category = "culture"
+    copy, _ = write_copy(read, settings, now)
+    assert copy.skip and copy.skip_reason == "a column: the page introduces itself as one", copy

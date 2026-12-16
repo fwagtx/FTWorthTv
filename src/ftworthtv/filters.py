@@ -80,7 +80,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 # and Letters?" (the founder of "the cultural institution" on its future home) was filed as sports for "Mavericks"
                 # alone and drafted as a sports text card: an arts institution is the arts, whatever arena is planned near it
                 "arts and letters", "cultural institution", "cultural institutions", "performing arts", "arts center",
-                "arts organization", "arts organizations"],
+                "arts organization", "arts organizations",
+                # Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots"
+                # (its teaser: "... to preserve its distinctive Tex-Mex sound alongside the city's Mexican American musical
+                # heritage") was filed as food for "Tex-Mex" alone, with "Texas barbecue plate" as its picture search: "music"
+                # never matched "musician" or "musical", so a musician's story had no culture word at all
+                "musician", "musicians", "musical", "accordion", "accordions", "conjunto", "tejano"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition",
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
@@ -2156,6 +2161,27 @@ def column_label(title: str, url: str = "") -> bool:
     t = (title or "").strip()
     return bool(_COLUMN_RE.match(t) or _NAMED_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or critics_roundup(t)
                 or _REVIEW_URL_RE.search(url or ""))
+
+
+# Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots" carried no
+# column label in its headline, its link or its feed's tags ("Arts & Culture", "music", "The Soundcheck"), but its page opens
+# "Welcome to The Soundcheck, a biweekly music column keeping you in the loop on what's happening across the Tarrant music
+# scene." The writer cut that line as boilerplate and kept the columnist's voice ("The accordion has a sound that is hard to
+# mistake — bright, expressive and impossible to ignore. ... But traditions don't survive on nostalgia alone."), and the draft
+# went to the session for 4:56 pm. A piece that introduces itself as a column is one, whatever its headline says. Only the
+# piece's own words count ("Welcome to ..., a biweekly music column", "In this week's column", "X is a monthly column"): a
+# news story that mentions someone's column ("the mayor wrote in her weekly column") is still news
+_COLUMN_FREQ = r"(?:bi-?weekly|weekly|bi-?monthly|semi-?monthly|twice-monthly|monthly|regular|recurring|occasional|new|newest)"
+_COLUMN_INTRO_RE = re.compile(
+    r"\bwelcome (?:back )?to\b[^.!?]{0,80}?,\s*(?:a|an|our|the)\s+(?:[\w&’'-]+\s+){0,3}column\b|"
+    r"\b(?:in |for )?this (?:" + _COLUMN_FREQ + r"\s+(?:[\w&’'-]+\s+){0,2}|week[’']s |month[’']s )column\b|"
+    r"\bis (?:a|an|our) " + _COLUMN_FREQ + r"\s+(?:[\w&’'-]+\s+){0,2}column\b", re.I)
+
+
+def column_intro(summary: str) -> bool:
+    """'Welcome to The Soundcheck, a biweekly music column ...', 'In this week's column, ...', 'Bob on Business is a weekly
+    column ...': the piece's lead introduces it as a column (Dec 16, render 938)."""
+    return bool(_COLUMN_INTRO_RE.search((summary or "")[:700]))
 
 
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
@@ -5730,6 +5756,10 @@ def aftermath_story(title: str | None) -> bool:
     return not (fire_incident(head) or any(_has_word(w, head.lower()) for w in CATEGORY_KEYWORDS["breaking"]))
 # "a windy weekend in store", "what's in store for ...": the idiom is not a shop (Nov 28, render 337)
 _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purchases?|sales?|credit|deals?|prices?))", re.I)
+# Dec 16, render 938: "its distinctive Tex-Mex sound" is the Northside's conjunto music, not a plate of enchiladas: "Tex-Mex"
+# before a word for music or its players names a sound, and only the food keeps the food desk's word
+_NOT_FOOD_RE = re.compile(r"\btex-mex\s+(?:sounds?|music|musicians?|bands?|conjunto|accordions?|polkas?|rhythms?|songs?|"
+                          r"singers?|roots|style of music|beats?|tunes?)\b", re.I)
 # Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
 # rezoning) was filed as traffic for "Residents worry about traffic": in a land-use story, neighbors' worry that a project
 # will bring traffic is the project's news, never a crash or a closure (and never a traffic text card)
@@ -6019,6 +6049,7 @@ def infer_category(story: Story) -> str:
     text, title = _NOT_BREAKING_RE.sub(" ", text), _NOT_BREAKING_RE.sub(" ", title)
     text, title = _NOT_SPORTS_RE.sub(" ", text), _NOT_SPORTS_RE.sub(" ", title)
     text, title = _NOT_BUSINESS_RE.sub(" in ", text), _NOT_BUSINESS_RE.sub(" in ", title)
+    text, title = _NOT_FOOD_RE.sub(" ", text), _NOT_FOOD_RE.sub(" ", title)   # a Tex-Mex sound is music (render 938)
     text = land_use_traffic(story.title, text)                 # neighbors' worry about a project's traffic (render 702)
     # Dec 10, render 733: NBC 5's (the AP's) "Grapevine's Mckenna Grace outgrows playing the younger version of other actors"
     # ("played the kid versions of other stars") was filed as sports for "stars" alone and became a sports text card. The Stars
@@ -6439,6 +6470,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and column_label(story.title, story.url):
             dropped.append((story, "a column"))
+            continue
+        if story.source_kind == "rss" and not story.official and column_intro(story.summary or ""):
+            dropped.append((story, "a column: its lead introduces itself as one"))   # render 938
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917

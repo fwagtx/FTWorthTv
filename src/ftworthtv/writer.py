@@ -3230,6 +3230,13 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         # BOTTOM LINE: ... TOP PERFORMERS:), checked only before the article was read
         return PostCopy(skip=True, skip_reason="an automated stats preview (LINE / BOTTOM LINE), not news", category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    from .filters import column_intro
+    if story.source_kind == "rss" and not story.official and column_intro(story.summary or ""):
+        # Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots" passed
+        # the filter on the feed's teaser; the article it read opens "Welcome to The Soundcheck, a biweekly music column", and
+        # the caption kept the columnist's voice once that line was cut as boilerplate
+        return PostCopy(skip=True, skip_reason="a column: the page introduces itself as one", category=story.category or "other",
+                        headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and roundup_without_picks(story.title, story.summary or ""):
         # Dec 3, render 477: CultureMap's "These are the 19 best things to do in Fort Worth this weekend" came with its intro
         # only ("... Below are the best ways to spend your free time this weekend. ... City of Grapevine…"): the caption would
