@@ -27,7 +27,8 @@
     "2026-12-12": 16,
     "2026-12-13": 17,
     "2026-12-14": 20,
-    "2026-12-15": 20
+    "2026-12-15": 20,
+    "2026-12-16": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -298,6 +299,10 @@
       "sports": 3,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-16": {
+      "crime": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -440,6 +445,9 @@
       "culture": 1,
       "rss": 17,
       "video": 2
+    },
+    "2026-12-16": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -581,6 +589,10 @@
       "dfw": 4,
       "local": 12,
       "texas": 4
+    },
+    "2026-12-16": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -654,11 +666,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas County renames juvenile justice center after wrongly convicted man"
     },
-    "2a19aadd6c5f6057": {
-      "at": "2026-12-14T04:49:50.520999+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "Blast of cold air moves into North Texas overnight"
-    },
     "31a61740b9f802b5": {
       "at": "2026-12-15T04:13:17.597955+00:00",
       "reason": "daily cap for crime reached",
@@ -704,20 +711,10 @@
       "reason": "daily cap for community reached",
       "title": "Put a Freeze on Winter Fire Risks"
     },
-    "6e5476aeb3f730b7": {
-      "at": "2026-12-14T04:49:50.521012+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
-    },
     "7216f92135cb55dc": {
       "at": "2026-12-14T23:47:29.100933+00:00",
       "reason": "daily cap for community reached",
       "title": "Arlington junior high school evacuated after electronic device malfunctioned, produced smoke"
-    },
-    "73717666a3f23276": {
-      "at": "2026-12-14T04:49:50.520990+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Search for suspect underway after Dallas shooting injures 1"
     },
     "746bc12a331b1ed8": {
       "at": "2026-12-14T20:49:55.133592+00:00",
@@ -799,11 +796,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police chief explains fatal shooting of man by officers after body cam footage released"
     },
-    "culture-stockyards-christmas-2026-1": {
-      "at": "2026-12-14T04:49:50.520962+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "The Stockyards in December is a whole vibe"
-    },
     "d1d13beea855fee8": {
       "at": "2026-12-16T01:48:38.898712+00:00",
       "reason": "daily cap for community reached",
@@ -844,11 +836,6 @@
       "reason": "daily cap for community reached",
       "title": "NET Force demolishes two more nuisance properties in Fort Worth"
     },
-    "f3af91efe1fe4963": {
-      "at": "2026-12-14T04:49:50.520996+00:00",
-      "reason": "daily cap for weather reached",
-      "title": "DFW Weather: More rain showers bringing light slow, sleet to parts of North Texas in 7 day forecast"
-    },
     "fbc6a53dfd14bf5f": {
       "at": "2026-12-15T18:50:20.158146+00:00",
       "reason": "daily cap for crime reached",
@@ -861,7 +848,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-15T20:26:00-06:00",
+  "last_post_at": "2026-12-16T06:54:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -5149,6 +5136,19 @@
       "title": "H-E-B warns of online scam promising shopping spree",
       "url": "https://www.wfaa.com/article/news/local/h-e-b-warns-of-online-scam-promising-shopping-spree-gift-card/287-caa110ba-0ad3-40b4-a9d1-3fbc6b8a2e50"
     },
+    "bf1ca9616f95b019": {
+      "at": "2026-12-16T06:29:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471052722",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6862114397305718995",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "A sunny, windy Wednesday for North Texas is in store",
+      "url": "https://www.cbsnews.com/texas/news/dfw-weather-forecast-texas-12-16-2026/"
+    },
     "bfea22fed0c5972a": {
       "at": "2026-12-08T08:32:00-06:00",
       "category": "politics",
@@ -6314,6 +6314,19 @@
       "source": "WFAA Sports",
       "title": "Texas football, Arch Manning return home for opening round of College Football Playoff",
       "url": "https://www.wfaa.com/article/sports/ncaa/texas-football-arch-manning-return-home-for-opening-round-of-college-football-playoff/287-0e5f9f85-f8f9-46b8-a056-fda15c900024"
+    },
+    "e89a13ee97656c8a": {
+      "at": "2026-12-16T06:54:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471052795",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4474908867499868652",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Masked robbers stab Fort Worth woman, hurt her child during home invasion, police say",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-intruders-stabbing-12-16-2026/"
     },
     "e954eac6ffd95ebf": {
       "at": "2026-12-14T13:56:00-06:00",
@@ -8350,6 +8363,11 @@
       "reason": "photo does not fit: a March 2025 Stars-Kraken game in Seattle with Kraken players in front, for a story about the Stars' arena future (no ga",
       "title": "Now that the Mavericks have a new deal with the City of Dallas, what about the Stars?"
     },
+    "8d9408106b886c2e": {
+      "at": "2026-12-16T12:24:15.726770+00:00",
+      "reason": "photo does not fit: Commons' \"Mixed Flock Longspur Lark Bunting\" (birds feeding in the snow) stood in for Flock's license-plate cameras; and",
+      "title": "I requested Flock photos of my car to see how closely the cameras are watching. Here’s what I learned."
+    },
     "8e92ba58e0d48b39": {
       "at": "2026-11-21T17:16:18.352283+00:00",
       "reason": "a third station video of the day (WFAA weather) is a link post; the feed stays original posts first, two station videos a day"
@@ -9385,7 +9403,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 487,
+  "total_posts": 489,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9412,8 +9430,13 @@
       "reason": "retry: the downtown skyline for a county property-tax story filed as community on its teaser; a county's taxes are politics and take the cou",
       "title": "Tarrant County property taxes: what homeowners can expect in 2027"
     },
+    "1ac293b66ba55b13": {
+      "at": "2026-12-16T12:24:15.728440+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "FAA purchases property in Southlake for Air Traffic Control Center"
+    },
     "26016e85f770b556": {
-      "at": "2026-12-16T01:13:20.981688+00:00",
+      "at": "2026-12-16T12:24:15.728442+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant-area charitable food system feels the pressure of increased need"
     },
@@ -9462,6 +9485,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth"
     },
+    "995ac0e100322204": {
+      "at": "2026-12-16T12:24:15.728435+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
+    },
     "9f2cb96d6637343b": {
       "at": "2026-12-15T18:50:20.158917+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9478,7 +9506,7 @@
       "title": "Building Fort Worth’s Innovation Ecosystem: Inside the Switchyard Innovation District with Cameron Cushman"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-16T00:47:02.533493+00:00",
+      "at": "2026-12-16T12:24:15.728420+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -9496,6 +9524,11 @@
       "at": "2026-12-15T23:43:43.897491+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
+    },
+    "e7d1fd100cb4a80b": {
+      "at": "2026-12-16T12:24:15.728438+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "eab37049c6e98f17": {
       "at": "2026-12-15T14:55:22.274768+00:00",
@@ -9519,7 +9552,6 @@
     }
   },
   "used_photos": [
-    "lib-arlington-june-2020-2-at-t-stadium-jpg",
     "lib-aachen-forest-frosted-soil-01-jpg",
     "lib-tamu-kyle-field-2022-01-14-4-jpg",
     "clouds-lib-fort-worth-courthouse-jpg",
@@ -9598,7 +9630,8 @@
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-boerne-heb-02-jpg",
-    "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall"
+    "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
