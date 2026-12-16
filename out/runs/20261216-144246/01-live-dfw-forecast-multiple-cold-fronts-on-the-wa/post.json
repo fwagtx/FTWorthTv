@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=zdvarXVMU4E",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "LIVE DFW FORECAST: Multiple Cold Fronts On The Way",
+    "caption": "WATCH: LIVE DFW FORECAST: Multiple Cold Fronts On The Way\n\nDFW / North Texas Weather - Meteorologist Drew Davis gives you of the latest forecast data for Dallas - Fort Worth.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=zdvarXVMU4E\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "445202f74cf0d107",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "LIVE DFW FORECAST: Multiple Cold Fronts On The Way",
+    "summary": "DFW / North Texas Weather - Meteorologist Drew Davis gives you of the latest forecast data for Dallas - Fort Worth.",
+    "url": "https://www.youtube.com/watch?v=zdvarXVMU4E",
+    "published": "2026-12-16T20:13:05+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/zdvarXVMU4E/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "zdvarXVMU4E",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 81,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8008
+  }
+}
