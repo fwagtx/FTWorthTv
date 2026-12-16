@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 7
+    "2026-12-16": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -301,6 +301,7 @@
       "weather": 2
     },
     "2026-12-16": {
+      "community": 1,
       "crime": 2,
       "politics": 1,
       "sports": 3,
@@ -449,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 6,
+      "rss": 7,
       "video": 1
     }
   },
@@ -595,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 2,
-      "local": 3,
+      "local": 4,
       "texas": 2
     }
   },
@@ -872,7 +873,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T09:24:00-06:00",
+  "last_post_at": "2026-12-16T10:14:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2297,6 +2298,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Spectator watching street race killed in North Fort Worth hit-and-run crash",
       "url": "https://www.fox4news.com/news/spectator-watching-street-race-killed-north-fort-worth-hit-and-run-crash"
+    },
+    "422a46251d7089e8": {
+      "at": "2026-12-16T10:14:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471231384",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3242265077810379657",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "What new spending did FWISD managers OK in December? Fuel, school repairs and more",
+      "url": "https://fortworthreport.org/2026/12/15/what-new-spending-did-fwisd-managers-ok-in-december-fuel-school-repairs-and-more/"
     },
     "422b065f5486de98": {
       "at": "2026-12-01T13:44:00-06:00",
@@ -7442,6 +7456,11 @@
       "reason": "an automated stats preview (AP BOTTOM LINE) with the Lakers' NBA Cup court in Los Angeles for a game in Phoenix",
       "title": "Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage"
     },
+    "1a58d452682fdc91": {
+      "at": "2026-12-16T14:22:01.830329+00:00",
+      "reason": "the same Jarred Shaw homecoming KHOU told at 7:41 (render 920), filed as sports again because 'returns after detention' escaped the prison r",
+      "title": "Emotional reunion as Dallas basketball player returns after detention in Indonesia"
+    },
     "1acedac3de4baca6": {
       "at": "2026-12-11T22:17:46.891107+00:00",
       "reason": "another city's government: Dallas City Manager Kimberly Bizor Tolbert's new executive team to lead a downtown Dallas sports-entertainment di",
@@ -8562,6 +8581,11 @@
       "reason": "FC Dallas highlights from a playoff win in Portland as a link post: regional, not clearly Fort Worth news (now title_must_name_tarrant on th",
       "title": "FC Dallas at Portland Timbers Highlights | November 28, 2026"
     },
+    "95de345d5c088be5": {
+      "at": "2026-12-16T14:22:01.830352+00:00",
+      "reason": "KXAN's Longhorns mood feature from Austin, no news in it, captioned with the writer's take ('perhaps the most valuable thing Texas gained ..",
+      "title": "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff"
+    },
     "96223eaff58a9cab": {
       "at": "2026-12-06T17:49:01.515147+00:00",
       "reason": "the photo was Even Sapir, a village outside Jerusalem, searched for the word 'Even' after the question mark; the story is a 52 Faces of Comm",
@@ -9512,7 +9536,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 494,
+  "total_posts": 495,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9528,6 +9552,11 @@
       "at": "2026-12-15T16:20:54.497143+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Al Pacino, Samuel L. Jackson and Kathryn Hahn Among Presenters for Golden Globes Special Honoring Melissa McCarthy and Sylvester Stallone"
+    },
+    "12c5982c585b43a5": {
+      "at": "2026-12-16T14:22:01.832736+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "MacKenzie Scott donates $1B to Feeding America, millions to go to North Texas food banks"
     },
     "135d11b643cb4f09": {
       "at": "2026-12-15T16:20:54.497151+00:00",
@@ -9553,6 +9582,11 @@
       "at": "2026-12-15T18:50:20.156950+00:00",
       "reason": "retry: photo does not fit: an American Airlines A320 seen from I-395 near Washington, DC, a speck in the sky over a highway bridge, neither ",
       "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
+    },
+    "332eec50c03c5aca": {
+      "at": "2026-12-16T14:22:01.832740+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Great Women of Texas spotlight: Dr Rachael Capua"
     },
     "39baf5e3e90dcac9": {
       "at": "2026-12-16T01:48:38.897551+00:00",
@@ -9598,6 +9632,11 @@
       "at": "2026-12-16T12:24:15.728435+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
+    },
+    "9aa41109c450ad3f": {
+      "at": "2026-12-16T14:22:01.832722+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "College Football Playoff NFL Draft watch: Future first-rounders, sleepers and QBs with something to prove"
     },
     "9f2cb96d6637343b": {
       "at": "2026-12-15T18:50:20.158917+00:00",
