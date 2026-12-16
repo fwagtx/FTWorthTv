@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 11
+    "2026-12-16": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -304,7 +304,7 @@
       "community": 3,
       "crime": 2,
       "politics": 1,
-      "sports": 4,
+      "sports": 5,
       "weather": 1
     }
   },
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 10,
+      "rss": 11,
       "video": 1
     }
   },
@@ -595,7 +595,7 @@
       "texas": 4
     },
     "2026-12-16": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 6,
       "texas": 3
     }
@@ -721,6 +721,11 @@
       "reason": "daily cap for community reached",
       "title": "Put a Freeze on Winter Fire Risks"
     },
+    "6c15a8e19858f703": {
+      "at": "2026-12-16T18:58:27.710117+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Former Fort Worth officer changes his plea in aggravated assault case"
+    },
     "7216f92135cb55dc": {
       "at": "2026-12-14T23:47:29.100933+00:00",
       "reason": "daily cap for community reached",
@@ -770,6 +775,11 @@
       "at": "2026-12-15T23:43:43.896703+00:00",
       "reason": "daily cap for community reached",
       "title": "Texas faces record school enrollment decline as North Texas districts adapt"
+    },
+    "9ed30d4ceac5d132": {
+      "at": "2026-12-16T18:58:27.710114+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Former Fort Worth officer withdraws guilty plea"
     },
     "a2a97bf2aef1c3ec": {
       "at": "2026-12-16T17:48:55.491836+00:00",
@@ -851,6 +861,11 @@
       "reason": "daily cap for politics reached",
       "title": "County officials want Texas lawmakers to fix voter registration problems"
     },
+    "d512f24333bdfada": {
+      "at": "2026-12-16T18:58:27.710110+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Former Fort Worth officer changes plea in court"
+    },
     "d80c351f4a7f9843": {
       "at": "2026-12-16T18:13:55.319204+00:00",
       "reason": "daily cap for crime reached",
@@ -860,11 +875,6 @@
       "at": "2026-12-14T20:16:14.249551+00:00",
       "reason": "daily cap for community reached",
       "title": "City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026"
-    },
-    "d90739c122d7eb78": {
-      "at": "2026-12-14T18:45:50.767144+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
     "db82c3bb17528f2c": {
       "at": "2026-12-16T16:25:12.447651+00:00",
@@ -913,7 +923,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T12:21:00-06:00",
+  "last_post_at": "2026-12-16T13:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1305,6 +1315,19 @@
       "source": "CBS News Texas",
       "title": "Tarrant County property taxes: what homeowners can expect in 2027",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-growth-not-producing-higher-property-tax-revenue/"
+    },
+    "140522a6ed742cf0": {
+      "at": "2026-12-16T13:21:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471653021",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7615292891539160148",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Crooked goalpost at UNT bowl game was 'dislodged' by kicker during warm-ups, officials say",
+      "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/unt-bowl-game-crooked-goalpost-frisco-football-classic-why-what-happened/287-e680a51f-5dd6-4980-a84a-a4e6710f66be"
     },
     "14e2ea2675c0d62e": {
       "at": "2026-12-11T11:29:00-06:00",
@@ -8107,6 +8130,11 @@
       "reason": "the Cowboys' YouTube 'Recapping The Loss to the Eagles | Talkin' Cowboys': a panel talk show about Thursday's game four days later (already ",
       "title": "Recapping The Loss to the Eagles | Talkin’ Cowboys"
     },
+    "5715c138780aa01c": {
+      "at": "2026-12-16T18:58:27.708994+00:00",
+      "reason": "same news already posted: Third DWI-related arrest leads to murder charge in Fort Worth (Dec 14), NBC 5's video of the same crash",
+      "title": "Fort Worth driver killed in suspected drunk driving crash"
+    },
     "57aab8ca367891f5": {
       "at": "2026-11-21T12:49:26.226495+00:00",
       "reason": "KVUE's Austin forecast page under a statewide headline: another metro's weather, a caption that only named the station's weather team, and a"
@@ -9645,7 +9673,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 498,
+  "total_posts": 499,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9686,11 +9714,6 @@
       "at": "2026-12-16T12:24:15.728442+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant-area charitable food system feels the pressure of increased need"
-    },
-    "2f81d4fe1e23dc40": {
-      "at": "2026-12-15T18:50:20.156950+00:00",
-      "reason": "retry: photo does not fit: an American Airlines A320 seen from I-395 near Washington, DC, a speck in the sky over a highway bridge, neither ",
-      "title": "Southwest ranks last for on-time arrivals, American Airlines tops October complaint list in DOT report"
     },
     "332eec50c03c5aca": {
       "at": "2026-12-16T16:48:28.135181+00:00",
@@ -9742,11 +9765,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "College Football Playoff NFL Draft watch: Future first-rounders, sleepers and QBs with something to prove"
     },
-    "9f2cb96d6637343b": {
-      "at": "2026-12-15T18:50:20.158917+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Sandman Signature Fort Worth Downtown Welcomes Guests Back to Historic Waggoner Building"
-    },
     "a56f6df8e7b9432b": {
       "at": "2026-12-15T21:15:46.835777+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9767,6 +9785,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Building Fort Worth’s Innovation Ecosystem: Inside the Switchyard Innovation District with Cameron Cushman"
     },
+    "b8b28c20f3a948a3": {
+      "at": "2026-12-16T18:58:27.708972+00:00",
+      "reason": "retry: the Feb 2021 snowstorm stood in for city crews readying streets in a dry week; a weather response takes a text card",
+      "title": "Plan and prepare: How Fort Worth readies streets for winter weather"
+    },
     "b9ec9e3bf56e373e": {
       "at": "2026-12-16T17:20:07.398934+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -9781,11 +9804,6 @@
       "at": "2026-12-16T17:20:07.398920+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "d377782fdc56455e": {
-      "at": "2026-12-15T18:50:20.158919+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Braces, a distinctive blouse and a plastic watch: Who was this woman found dead in Texas in 1989?"
     },
     "d3d7f99cd4da69aa": {
       "at": "2026-12-15T23:43:43.897481+00:00",
