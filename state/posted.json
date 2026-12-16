@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 10
+    "2026-12-16": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -304,7 +304,7 @@
       "community": 3,
       "crime": 2,
       "politics": 1,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 9,
+      "rss": 10,
       "video": 1
     }
   },
@@ -597,7 +597,7 @@
     "2026-12-16": {
       "dfw": 2,
       "local": 6,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -666,10 +666,10 @@
       "reason": "daily cap for crime reached",
       "title": "Boyfriend arrested after 1-year-old’s body found in backpack at Dallas park"
     },
-    "28099fd5f5d75057": {
-      "at": "2026-12-14T17:46:09.658520+00:00",
+    "2f99f4a1b3719edf": {
+      "at": "2026-12-16T17:48:55.491852+00:00",
       "reason": "daily cap for crime reached",
-      "title": "Dallas County renames juvenile justice center after wrongly convicted man"
+      "title": "Ex-FWPD officer who pleaded guilty to off‑duty shooting will now have a trial, lawyer says"
     },
     "31a61740b9f802b5": {
       "at": "2026-12-15T04:13:17.597955+00:00",
@@ -771,6 +771,11 @@
       "reason": "daily cap for community reached",
       "title": "Texas faces record school enrollment decline as North Texas districts adapt"
     },
+    "a2a97bf2aef1c3ec": {
+      "at": "2026-12-16T17:48:55.491836+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
+    },
     "a56f6df8e7b9432b": {
       "at": "2026-12-15T22:17:14.426184+00:00",
       "reason": "daily cap for crime reached",
@@ -866,11 +871,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police release bodycam video of deadly shooting at clinic"
     },
-    "e40f25f022d9242f": {
-      "at": "2026-12-14T17:46:09.658493+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Shooting: 21-year-old man killed in West Oak Cliff"
-    },
     "eab37049c6e98f17": {
       "at": "2026-12-15T16:20:54.495572+00:00",
       "reason": "daily cap for crime reached",
@@ -891,6 +891,11 @@
       "reason": "daily cap for community reached",
       "title": "Evans & Rosedale Groundbreaking | City of Fort Worth"
     },
+    "f9d355455a910c9f": {
+      "at": "2026-12-16T17:48:55.491850+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Free & Fun in Arlington | December 16-23, 2026"
+    },
     "fbc6a53dfd14bf5f": {
       "at": "2026-12-15T18:50:20.158146+00:00",
       "reason": "daily cap for crime reached",
@@ -903,7 +908,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T11:29:00-06:00",
+  "last_post_at": "2026-12-16T12:21:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1774,6 +1779,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone",
       "url": "https://www.fox4news.com/news/dallas-man-arrested-felony-online-solicitation-charge-after-prosper-police-track-vehicle-drone"
+    },
+    "2c8b2a324496fa0e": {
+      "at": "2026-12-16T12:21:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471571192",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2316292628972326876",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS Sports",
+      "title": "Texas Tech's Cody Campbell backs playing Thomas Castellanos as CFP mulls possible forfeiture",
+      "url": "https://www.cbssports.com/college-football/news/texas-tech-thomas-castellanos-cfp-forfeit-cody-campbell/"
     },
     "2e00a988176c8a82": {
       "at": "2026-12-03T06:46:00-06:00",
@@ -9622,7 +9640,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 497,
+  "total_posts": 498,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9673,6 +9691,16 @@
       "at": "2026-12-15T23:13:24.855077+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
+    },
+    "41cb60eee83c67ec": {
+      "at": "2026-12-16T17:48:55.491027+00:00",
+      "reason": "retry: a 2019 Stadium Series game in Philadelphia stood in for Riley Green's set at AT&T Stadium; the performer's picture or none",
+      "title": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium"
+    },
+    "460f81bb439d6244": {
+      "at": "2026-12-16T17:48:55.492577+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
     "6957d4a8c349a80e": {
       "at": "2026-12-15T20:54:47.640636+00:00",
@@ -9773,11 +9801,6 @@
       "at": "2026-12-16T17:20:07.398932+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth's Piattello Italian Kitchen debuts in new Clearfork home"
-    },
-    "f2d4fff636234a30": {
-      "at": "2026-12-15T17:22:14.732710+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Denton THC drink maker gets second chance after Texas declines to enforce federal hemp ban"
     }
   },
   "used_photos": [
