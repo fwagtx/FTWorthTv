@@ -1052,7 +1052,8 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         if kind == "nws_forecast":
             text = period_weather(text)          # a day that turns to likely rain is shown as one (render 817)
         if low.startswith("beat:") and topic in named and weather_response(title):
-            return False, f"a {topic} photo cannot stand in for a shelter, a closure or a cancellation"   # render 870
+            return False, (f"a {topic} photo cannot stand in for a shelter, a closure, a cancellation or crews getting "
+                           "ready")                                                       # renders 870 and 930
         if low.startswith("beat:") and topic in named and topic not in weather_topics(text):
             return False, f"a {topic} photo does not show these conditions"   # Nov 23: a freeze drew the 2021 snowstorm
     low = subject.lower()
@@ -1135,12 +1136,25 @@ _WEATHER_RESPONSE_RE = re.compile(
     r"\b(?:(?:emergency|overflow|warming|cold[- ]weather|inclement[- ]weather|winter|homeless|severe[- ]weather|storm)\s+shelters?|"
     r"warming (?:cent(?:er|re)s?|stations?)|cooling (?:cent(?:er|re)s?|stations?)|overflow|closures?|closings?|closed|"
     r"delayed (?:start|opening)s?|(?:school|flight|travel) delays?|cancel(?:s|ed|led|lations?)|postpone[sd]?|outages?)\b", re.I)
+# Dec 16, render 930: the City of Fort Worth's "Plan and prepare: How Fort Worth readies streets for winter weather" (crews
+# readying trucks, equipment and roadway treatment, in a dry week) drew "Snowstorm_Dallas-Fort_Worth_week_of_14_February_2021"
+# through "winter weather": getting ready for the weather is what people do before it comes, and a past storm shows neither the
+# crews nor this week's sky. A city, its crews or its residents readying, preparing, pretreating or brining go out as a text
+# card, like the shelter. A forecast telling readers to get ready ("DFW Weather: Prepare for a rainy start to your weekend",
+# "North Texas, get ready for freezing temps") is still a forecast, with its picture and its holds
+_WEATHER_PREP_RE = re.compile(
+    r"\b(?:readies|readied|readying|prepares|preparing|preparations?|gets ready|getting ready|pre-?treat(?:s|ed|ing|ments?)?|"
+    r"brin(?:e|ing))\b|"
+    r"\b(?:residents|businesses|crews|cities|counties|officials|families|neighbors|schools|districts|utilities|workers|"
+    r"volunteers|farmers|ranchers|texans|shelters|hospitals|airports|stores|drivers)\s+(?:[\w’'-]+\s+){0,2}"
+    r"(?:prepare|get ready)\b", re.I)
 
 
 def weather_response(title: str) -> bool:
     """Whether a weather headline tells what the weather made people do (a shelter or warming center opening, a closure, a
-    delayed start, a cancellation, a postponement, an outage) rather than what the weather will do."""
-    return bool(_WEATHER_RESPONSE_RE.search(title or ""))
+    delayed start, a cancellation, a postponement, an outage) or what they do to get ready for it (crews readying streets,
+    pretreating roads) rather than what the weather will do."""
+    return bool(_WEATHER_RESPONSE_RE.search(title or "") or _WEATHER_PREP_RE.search(title or ""))
 
 
 def weather_topics(text: str) -> list[str]:

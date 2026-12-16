@@ -104,6 +104,9 @@ def test_headline_lessons_fixture():
         if "happened" in row:                      # an event: no library stand-in, a picture of it or a text card
             from ftworthtv.images.subject import happened
             assert happened(row["title"]) == row["happened"], (row["title"], row["lesson"])
+        if "weather_response" in row:              # what people do about the weather takes no weather picture (renders 870, 930)
+            from ftworthtv.images.subject import weather_response
+            assert weather_response(row["title"]) == row["weather_response"], (row["title"], row["lesson"])
         if row.get("not_photos"):                  # a library file that must never stand for this story in that month
             import random
             from ftworthtv.images.library import pick

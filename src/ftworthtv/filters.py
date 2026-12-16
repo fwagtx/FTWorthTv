@@ -4587,6 +4587,33 @@ def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> boo
     return not _newer_fact(title)
 
 
+# Dec 16, render 930: NBC 5's YouTube "Fort Worth driver killed in suspected drunk driving crash" (its lead: "Luis Lopez Jimenez
+# was on his way to work when Victor Medellin hit him. Medellin is charged with murder.") was drafted 49 hours after CBS's "Third
+# DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash" went out on the same Blue Mound Road crash:
+# the deadly-incident match holds 18 hours, the same-news window 48, and the video's lead put no weekday on the crash. A drunk
+# driver charged with murder over a crash death is rare enough that two in one city inside four days are one. The charge the
+# post reported is no newer fact; an indictment, a bond, a plea, a sentence or a second crash is
+_DRUNK_DRIVING_RE = re.compile(r"\b(?:dwi|dui|drunk(?:en)?[- ]driv(?:er|ers|ing)|intoxicat(?:ed|ion)|impaired driv(?:er|ing)|"
+                               r"under the influence)\b", re.I)
+_CRASH_MURDER_RE = re.compile(r"\bmurder\b", re.I)
+_CRASH_WORD_RE = re.compile(r"\b(?:crash(?:es|ed)?|wreck|collision|head-on)\b", re.I)
+_CRASH_CASE_NEWER_RE = re.compile(r"\b(?:identif(?:y|ies|ied)|named|indict(?:ed|ment)|bond|bail|pleads?|pleaded|guilty|"
+                                  r"sentenc(?:e|ed|ing)|convicted|trial|jury|second|another|2nd|again)\b", re.I)
+
+
+def same_dwi_murder(title: str, summary: str, posted_title: str) -> bool:
+    """One drunk-driving crash death charged as murder in one city, told again: drunk driving, a crash, a death and murder in
+    the newer headline and lead and in the posted headline, and nothing newer in the newer headline."""
+    city = _incident_city(title)
+    if not city or city != _incident_city(posted_title):
+        return False
+    for text in (f"{title or ''} {summary or ''}", posted_title or ""):
+        if not (_DRUNK_DRIVING_RE.search(text) and _CRASH_MURDER_RE.search(text) and _CRASH_WORD_RE.search(text)
+                and _DEATH_RE.search(text)):
+            return False
+    return not _CRASH_CASE_NEWER_RE.search(_CO_VICTIM_RE.sub(" ", title or ""))
+
+
 # Dec 11, render 749: WFAA's "Two teenage girls beat Dallas mother to death, dumped body before attempting to flee Texas, affidavit
 # says" went out at 8:34 am while NBC 5's "Dallas teen accused of killing her mother, police searching for second suspect", FOX 4's
 # "17-year-old arrested, another teen wanted in murder of missing Dallas woman" and CBS's "17-year-old charged with murder after

@@ -91,6 +91,7 @@ RETRY_HOURS = 2           # a story the writer could not use is tried again this
 INTRODUCED_HIRE_HOURS = 24 * 14   # another city's new coach introduced after his hire went out: the same hire for two weeks
 WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for a date, then reported on that date (render 653)
 SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
+DWI_MURDER_HOURS = 24 * 4         # a drunk driver charged with murder over a crash death, told again days later (render 930)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
 
 
@@ -427,6 +428,15 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 from .filters import same_small_city_arrest
                 twin = state.recent_title_like(story.title, now, hours=SMALL_CITY_ARREST_HOURS,
                                                match=lambda x, y: same_small_city_arrest(x, story.summary or "", y))
+            if not twin:
+                # Dec 16, render 930: NBC 5's video of the Blue Mound Road crash ("Medellin is charged with murder") came 49 hours
+                # after CBS's "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash" went
+                # out: one drunk driver charged with murder over a crash death, told again past the same-news window
+                from .filters import same_dwi_murder
+                twin = state.recent_title_like(story.title, now, hours=DWI_MURDER_HOURS,
+                                               match=lambda x, y: same_dwi_murder(x, story.summary or "", y))
+                twin = twin or next((d.story.title for d in drafts
+                                     if same_dwi_murder(story.title, story.summary or "", d.story.title)), None)
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
                 from .filters import incident_date, lead_day, same_dated_incident, same_fatal_incident as _sfi, same_people

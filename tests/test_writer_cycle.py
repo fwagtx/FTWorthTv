@@ -11525,3 +11525,82 @@ def test_render_925_billboards_artist_box_is_not_a_sentence_of_the_story(setting
     caption = template_copy(story, settings, now).caption
     assert "latest videos" not in caption.lower() and "explore riley green" not in caption.lower(), caption
     assert "first intermission of the Feb. 20 game at AT&T Stadium" in caption, caption
+
+
+def test_render_930_a_dwi_murder_told_again_and_crews_getting_ready_take_no_storm(settings, tmp_path, monkeypatch):
+    """Dec 16, render 930. NBC 5's YouTube "Fort Worth driver killed in suspected drunk driving crash" ("Luis Lopez Jimenez was
+    on his way to work when Victor Medellin hit him. Medellin is charged with murder.") was drafted for 1:46 pm, 49 hours after
+    CBS's "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash" went out on the same Blue
+    Mound Road crash: the deadly-incident match holds 18 hours, the same-news window 48, and the lead put no weekday on the
+    crash. And the City of Fort Worth's "Plan and prepare: How Fort Worth readies streets for winter weather" (crews readying
+    trucks, equipment and roadway treatment, in a dry week) drew the February 2021 snowstorm through "winter weather"."""
+    from ftworthtv import images
+    from ftworthtv.filters import same_dwi_murder
+    from ftworthtv.images.subject import subject_fits, weather_response
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.pipeline import DWI_MURDER_HOURS, run
+    from ftworthtv.state import State
+    posted = "Third DWI-related arrest leads to murder charge in Fort Worth after deadly head-on crash"
+    nbc = "Fort Worth driver killed in suspected drunk driving crash"
+    lead = "Luis Lopez Jimenez was on his way to work when Victor Medellin hit him. Medellin is charged with murder."
+    assert same_dwi_murder(nbc, lead, posted)
+    assert same_dwi_murder("Driver charged with murder after deadly Fort Worth DWI crash", "", posted)   # the charge we posted
+    assert DWI_MURDER_HOURS >= 72
+    # no murder in the lead, another city, the charge first reported, or something newer is other news
+    assert not same_dwi_murder(nbc, "Police said the driver was hospitalized.", posted)
+    assert not same_dwi_murder("Dallas driver killed in suspected drunk driving crash", lead, posted)
+    assert not same_dwi_murder("Fort Worth driver charged with murder after deadly DWI crash", "",
+                               "Driver killed in head-on crash on Blue Mound Road in Fort Worth")
+    for later in ("Driver charged with murder in deadly Fort Worth DWI crash indicted",
+                  "Bond set for driver charged with murder in deadly Fort Worth DWI crash",
+                  "Fort Worth man sentenced for murder in drunk driving crash that killed father",
+                  "Second deadly DWI crash in Fort Worth this week leads to murder charge",
+                  "Witness to deadly Fort Worth crash says accused driver was his childhood friend"):
+        assert not same_dwi_murder(later, "", posted), later
+    # end to end: the run 49 hours after CBS's post skips NBC 5's video as the crash already posted
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["eb75477643eed2c8"] = {"at": "2026-12-14T11:30:00-06:00", "category": "crime", "scope": "local",
+                                                "kind": "rss", "source": "CBS News Texas", "title": posted,
+                                                "url": "https://www.cbsnews.com/texas/news/fort-worth-dwi-murder-arrest-12-14-2026/"}
+    state.save()
+    now = datetime(2026, 12, 16, 18, 42, tzinfo=timezone.utc)
+    video = Story(id="5715c138780aa01c", source="NBC 5 DFW", source_kind="video", title=nbc, summary=lead,
+                  url="https://www.youtube.com/watch?v=kND6JV8zDQU", published=datetime(2026, 12, 16, 18, 28, 58, tzinfo=timezone.utc),
+                  extra={"video_id": "kND6JV8zDQU", "channel": "NBC 5 DFW", "handle": "@NBCDFW", "views": 2,
+                         "feed_title": "NBC 5 DFW", "scope": "local"})
+    report = run(settings, now=now, stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "5715c138780aa01c" and r.startswith("same news already posted: Third DWI-related arrest")
+               for s, r in report.skipped), report.skipped
+
+    city = "Plan and prepare: How Fort Worth readies streets for winter weather"
+    body = ("Transportation & Public Works crews are preparing vehicles, equipment and roadway treatment materials as they do "
+            "each winter in case freezing temperatures hit our region.")
+    assert weather_response(city)
+    for title in ("TxDOT crews pretreat North Texas highways ahead of winter storm", "Fort Worth gets ready for the hard freeze",
+                  "City crews preparing brine for icy roads", "How North Texas is preparing for the arctic blast"):
+        assert weather_response(title), title
+    assert weather_response("Plan and prepare: How Fort Worth gets ready for winter weather")         # the City's first title
+    assert weather_response("North Texas residents, businesses prepare for freezing temperatures before Thanksgiving")
+    # a forecast telling readers to get ready is still a forecast, with its picture and its holds
+    for title in ("Dry weather sticks for North Texas for the rest of the week", "Winter storm watch issued for North Texas",
+                  "Snow flurries possible overnight", "Freezing cold to start Tuesday morning in North Texas",
+                  "Are you ready for the freeze? Temperatures fall into the 20s tonight",
+                  "DFW Weather: Prepare for a rainy start to your weekend", "North Texas, get ready for freezing temps",
+                  "DFW Weather: Prepare for a chilly Thanksgiving morning, temps warm up a bit this weekend",
+                  "DFW Weather: A warmer day, but get ready for the cooldown!",
+                  "How to prepare your home for cold weather and reduce fire risk"):
+        assert not weather_response(title), title
+    ok, why = subject_fits(city, body, "weather", "beat:ice")
+    assert not ok and "crews getting ready" in why
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    streets = Story(id="b8b28c20f3a948a3", source="City of Fort Worth", source_kind="opencities", title=city, summary=body,
+                    url="https://www.fortworthtexas.gov/news/2026/12/plan-and-prepare-winter-weather", category="weather",
+                    official=True, extra={"scope": "local"})
+    scopy = PostCopy(category="weather", headline=city, caption=body, image_query="Fort Worth winter weather")
+    asset = images.plan_image(PostDraft(story=streets, copy=scopy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
