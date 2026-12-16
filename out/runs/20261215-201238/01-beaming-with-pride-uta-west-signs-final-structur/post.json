@@ -1,0 +1,64 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-201238/01-beaming-with-pride-uta-west-signs-final-structur/post.jpg",
+    "credit": "Photo: Elvis Martinez-Cartagena / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261215-201238/01-beaming-with-pride-uta-west-signs-final-structur/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus",
+    "caption": "The first building’s framework is complete at the University of Texas at Arlington’s new campus at Walsh development in far west Fort Worth. Every time another beam went up at UTA West, Wayne Atchley would try to take a picture.\n\n“I’m the weird guy that messes up your traffic flow because I’m stopping in the road to take pictures,” said Atchley, UTA’s vice president for regional campuses and development leader of UTA West. Atchley had a significant milestone to document Dec. 15.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "78ae7f68e0951e73",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus",
+    "summary": "The first building’s framework is complete at the University of Texas at Arlington’s new campus at Walsh development in far west Fort Worth. Every time another beam went up at UTA West, Wayne Atchley would try to take a picture. “I’m the weird guy that messes up your traffic flow because I’m stopping in the road to take pictures,” said Atchley, UTA’s vice president for regional campuses and development leader of UTA West. Atchley had a significant milestone to document Dec. 15. University leaders, construction workers on the project and community supporters signed the final structural beam for the first building on the University of Texas at Arlington’s new campus in far west Fort Worth . The topping-out ceremony marked completion of the building’s framework. The 51-acre campus at Walsh, near the split of Interstates 20 and 30, is scheduled to open for classes in fall 2028. Atchley has…",
+    "url": "https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/",
+    "published": "2026-12-15T23:20:40+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/3R6A4401-300x191.jpg",
+    "image_credit": "Photo: Elvis Martinez-Cartagena / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "Arlington",
+        "Fort Worth",
+        "UTA West"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "cap_fill": true,
+      "page_caption": "Construction workers sign a beam during a topping-out ceremony for the UTA West campus on Dec. 15, 2026, in Fort Worth. (Elvis Martinez-Cartagena | Fort Worth Report) Credit: Elvis Martinez-Cartagena",
+      "page_credit": "Elvis Martinez-Cartagena"
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 1.2477
+  }
+}
