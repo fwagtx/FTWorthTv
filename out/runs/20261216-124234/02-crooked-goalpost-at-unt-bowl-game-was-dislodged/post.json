@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T19:07:34.019415+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-124234/02-crooked-goalpost-at-unt-bowl-game-was-dislodged/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-124234/02-crooked-goalpost-at-unt-bowl-game-was-dislodged/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Crooked goalpost at UNT bowl game was 'dislodged' by kicker during warm-ups, officials say",
+    "caption": "UNT's bowl game against Buffalo was delayed after a goalpost at The Star in Frisco was found to be crooked.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/ncaaf/unt-bowl-game-crooked-goalpost-frisco-football-classic-why-what-happened/287-e680a51f-5dd6-4980-a84a-a4e6710f66be\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "140522a6ed742cf0",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Crooked goalpost at UNT bowl game was 'dislodged' by kicker during warm-ups, officials say",
+    "summary": "UNT's bowl game against Buffalo was delayed after a goalpost at The Star in Frisco was found to be crooked.",
+    "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/unt-bowl-game-crooked-goalpost-frisco-football-classic-why-what-happened/287-e680a51f-5dd6-4980-a84a-a4e6710f66be",
+    "published": "2026-12-16T18:14:14+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/df3c549a-c826-418c-864b-b86428626ad2/20261216T180322/df3c549a-c826-418c-864b-b86428626ad2_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "ncaaf",
+        "football",
+        "sports",
+        "ncaa"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0291
+  }
+}

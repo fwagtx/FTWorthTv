@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=kND6JV8zDQU",
+  "scheduled_at": "2026-12-16T19:32:34.019415+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Fort Worth driver killed in suspected drunk driving crash",
+    "caption": "WATCH: Fort Worth driver killed in suspected drunk driving crash\n\nLuis Lopez Jimenez was on his way to work when Victor Medellin hit him.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=kND6JV8zDQU\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5715c138780aa01c",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Fort Worth driver killed in suspected drunk driving crash",
+    "summary": "Luis Lopez Jimenez was on his way to work when Victor Medellin hit him. Medellin is charged with murder.",
+    "url": "https://www.youtube.com/watch?v=kND6JV8zDQU",
+    "published": "2026-12-16T18:28:58+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/kND6JV8zDQU/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "kND6JV8zDQU",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 2,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9312
+  }
+}
