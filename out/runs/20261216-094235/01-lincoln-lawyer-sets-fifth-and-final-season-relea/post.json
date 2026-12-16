@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-094235/01-lincoln-lawyer-sets-fifth-and-final-season-relea/post.jpg",
+    "credit": "Photo: Tebo Steele from Plymouth, England via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Control_edited_(52497748114).jpg",
+    "photo_id": "lib-control-edited-52497748114-jpg",
+    "subject": "topic:streaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-094235/01-lincoln-lawyer-sets-fifth-and-final-season-relea/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix",
+    "caption": "\"The Lincoln Lawyer\" has set the premiere date for Season 5 at Netflix.",
+    "first_comment": "Source: Variety https://variety.com/2026/tv/news/lincoln-lawyer-final-season-5-release-date-netflix-1236976547/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "09c3e805087e1381",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix",
+    "summary": "\"The Lincoln Lawyer\" has set the premiere date for Season 5 at Netflix. The Lincoln Lawyer ” has set the premiere date for Season 5 at Netflix . The fifth season of the drama series, which will also be the show’s last , is set to launch on Feb. 11, 2027. Season 5 consists of 10 episodes and is based on the Mickey Haller book “Resurrection Walk” by author Michael Connelly. Manuel Garcia Rulfo returns to star as Haller one last time.",
+    "url": "https://variety.com/2026/tv/news/lincoln-lawyer-final-season-5-release-date-netflix-1236976547/",
+    "published": "2026-12-16T15:15:42+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/The_Lincoln_Lawyer_n_S5_E6_00_48_46_09R.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Netflix",
+        "The Lincoln Lawyer"
+      ],
+      "scope": "national",
+      "national_term": "final season"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.2671
+  }
+}
