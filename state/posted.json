@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 5
+    "2026-12-16": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -302,7 +302,8 @@
     },
     "2026-12-16": {
       "crime": 2,
-      "sports": 2,
+      "politics": 1,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -448,7 +449,8 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 5
+      "rss": 6,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -593,8 +595,8 @@
     },
     "2026-12-16": {
       "dfw": 2,
-      "local": 2,
-      "texas": 1
+      "local": 3,
+      "texas": 2
     }
   },
   "deferred": {
@@ -870,7 +872,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T08:09:00-06:00",
+  "last_post_at": "2026-12-16T09:24:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -2001,6 +2003,19 @@
       "source": "CBS News Texas",
       "title": "Cowboys blow 21-point lead in 39-38 Thanksgiving loss to Eagles",
       "url": "https://www.cbsnews.com/texas/news/cowboys-blow-21-point-lead-eagles-thanksgiving-november-2026/"
+    },
+    "34e3d10e075dbdf1": {
+      "at": "2026-12-16T09:24:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "471188065",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8240810237562043701",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "North Crowley eyes second perfect football season in three years",
+      "url": "https://www.youtube.com/watch?v=JDVuSfKLQ38"
     },
     "34f3ba2f1087787d": {
       "at": "2026-12-03T09:16:00-06:00",
@@ -4613,6 +4628,19 @@
       "source": "WFAA Sports",
       "title": "SMU to face UCLA in Sun Bowl, extending record postseason streak",
       "url": "https://www.wfaa.com/article/sports/ncaa/smu/smu-face-ucla-sun-bowl-extending-record-postseason-streak/287-bc135f58-727a-42ae-872c-7589b4234d66"
+    },
+    "a68606db65e5abf5": {
+      "at": "2026-12-16T08:59:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471187977",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-694088331378343200",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Lawsuit accuses Texas family detention center of profiting from unsafe drinking water",
+      "url": "https://feeds.texastribune.org/link/16799/17570662/texas-detention-center-unsafe-water-corecivic-families-immigration"
     },
     "a6ea3e7042a06af0": {
       "at": "2026-11-20T13:09:00-06:00",
@@ -8258,6 +8286,11 @@
       "reason": "photo: the library's \"Downtown Fort Worth in 2015\" stood in for Otto Aerospace's unmanned Invictus aircraft; the page's only picture is the ",
       "title": "Fort Worth defense contractor developing unmanned aircraft for military"
     },
+    "771ea92020e90361": {
+      "at": "2026-12-16T13:50:50.068465+00:00",
+      "reason": "not sports: a former basketball player home in Dallas after 19 months in an Indonesian prison is a homecoming, not a game (filed as sports f",
+      "title": "Texas basketball player returns to mother's embrace after 19 months in Indonesian prison"
+    },
     "779773a20d8cb4c4": {
       "at": "2026-12-15T17:22:14.731303+00:00",
       "reason": "reads like an ad: a city's spotlight on a company that lists its rental products and its clients",
@@ -9479,7 +9512,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 492,
+  "total_posts": 494,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9600,6 +9633,11 @@
       "at": "2026-12-15T23:43:43.897491+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
+    },
+    "da3664cec8a98312": {
+      "at": "2026-12-16T13:50:50.069948+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "GOODWILL NORTH CENTRAL TEXAS RECEIVES FUNDING THROUGH VERIZON AI SKILLS FOR AMERICA TO EXPAND AI TRAINING AND CAREER OPPORTUNITIES"
     },
     "e7d1fd100cb4a80b": {
       "at": "2026-12-16T12:24:15.728438+00:00",
