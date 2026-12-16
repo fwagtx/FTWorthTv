@@ -11406,3 +11406,63 @@ def test_render_920_a_player_home_from_prison_abroad_is_not_sports():
         assert not prison_story(t) or cat == "crime", t
         s = Story(id="k920", source="X", source_kind="rss", title=t, summary="", url="https://example.com/k920")
         assert infer_category(s) == cat, (t, infer_category(s))
+
+
+def test_render_921_a_homecoming_after_detention_and_a_hedged_sports_lede_are_not_sports_posts(settings):
+    """Dec 16, render 921: NBC 5's "Emotional reunion as Dallas basketball player returns after detention in Indonesia" (the
+    Jarred Shaw homecoming KHOU told at 7:41) was filed as sports again, since "after detention" had no "in"/"of" before the
+    noun, and the summary's "arrested" would have made it the crime desk's. KXAN's "Texas embraces fresh start after grueling SEC
+    stretch ahead of College Football Playoff" was a sports text card captioned with the writer's take: "perhaps the most
+    valuable thing Texas gained heading into the College Football Playoff was a weekend without football"."""
+    from ftworthtv.filters import infer_category, prison_story, sports_musing_lede
+    from ftworthtv.pipeline import run
+    shaw_title = "Emotional reunion as Dallas basketball player returns after detention in Indonesia"
+    shaw = Story(id="1a58d452682fdc91", source="NBC 5 DFW", source_kind="rss", title=shaw_title,
+                 summary=("After 19 months detained in Indonesia over cannabis gummies, Jarred Shaw is back in Dallas. See the "
+                          "emotional moment he reunited with his family. Dallas professional basketball player Jarred Shaw is back "
+                          "home after spending 19 months detained in Indonesia, where he faced drug-related charges punishable by "
+                          "life in prison or death. Shaw was arrested after cannabis gummies were mailed to him while he was "
+                          "playing professional basketball in Indonesia."),
+                 url=("https://www.nbcdfw.com/news/local/emotional-reunion-as-dallas-basketball-player-returns-after-detention-"
+                      "in-indonesia/4118856/"),
+                 published=datetime(2026, 12, 16, 3, 57, 15, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    assert prison_story(shaw_title)
+    assert infer_category(shaw) == "other"                  # not sports, and the arrest abroad is not the crime desk's
+    for t in ("Ex-TCU star back home after imprisonment in Russia",
+              "Former Mavericks guard home after detention in Venezuela",
+              "Former Rangers pitcher home after incarceration abroad"):
+        assert prison_story(t), t
+        s = Story(id="p921", source="X", source_kind="rss", title=t, summary="He was arrested at the airport in 2024.",
+                  url="https://example.com/p921")
+        assert infer_category(s) not in ("sports", "crime"), (t, infer_category(s))
+    for t, cat in (("Mavericks guard returns after 10-game suspension", "sports"),
+                   ("Cowboys rookie back after missing practice", "sports"),
+                   ("TCU wins after a slow start in Fort Worth", "sports")):
+        assert not prison_story(t), t
+        s = Story(id="k921", source="X", source_kind="rss", title=t, summary="", url="https://example.com/k921")
+        assert infer_category(s) == cat, (t, infer_category(s))
+
+    kxan_title = "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff"
+    kxan_summary = ("After nine consecutive games against Southeastern Conference opponents, perhaps the most valuable thing Texas "
+                    "gained heading into the College Football Playoff was a weekend without football.")
+    for s in (kxan_summary, "Perhaps the biggest change is that the Rangers now have a closer.",
+              "Arguably the best moment of the night was Robertson's third goal."):
+        assert sports_musing_lede(s), s
+    # a hedge about a person, a hedge after the lead, a preview of a game and plain news keep their stories
+    for s in ("The Rangers' new ace, maybe the best pitcher in baseball, signed a five-year deal Tuesday.",
+              "Maybe the best pitcher in baseball is joining the Rangers.",
+              "TCU beat Baylor 31-24 on Saturday. Perhaps the biggest play was a fourth-down stop.",
+              "Possibly the most important game of the season is Saturday at Amon G. Carter Stadium.",
+              "Fort Worth ISD approved $9.3 million in spending.", ""):
+        assert not sports_musing_lede(s), s
+
+    now = datetime(2026, 12, 16, 14, 12, tzinfo=timezone.utc)                    # Wednesday, 8:12 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="95de345d5c088be5", source="KXAN Austin", source_kind="rss", title=kxan_title, summary=kxan_summary,
+                     url=("https://www.kxan.com/sports-general/horns-report/texas-embraces-fresh-start-after-grueling-sec-stretch-"
+                          "ahead-of-college-football-playoff/"),
+                     published=datetime(2026, 12, 16, 3, 22, 7, tzinfo=timezone.utc), extra={"scope": "texas"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "95de345d5c088be5" and r.startswith("a sports feature whose lead is the writer's take")
+               for s, r in report.dropped), report.dropped

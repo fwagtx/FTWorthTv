@@ -1201,6 +1201,27 @@ def sports_diagnosis_column(title: str) -> bool:
     return bool(_SPORTS_DIAGNOSIS_RE.search(title or ""))
 
 
+# Dec 16, render 921: KXAN's "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff" (an
+# Austin team's mood between games) was drafted as a sports text card captioned with its lead: "After nine consecutive games
+# against Southeastern Conference opponents, perhaps the most valuable thing Texas gained heading into the College Football
+# Playoff was a weekend without football." A lead that hedges a superlative about a thing, a change or a moment ("perhaps the
+# most valuable thing ... was", "arguably the best moment of the night was") is the writer's take, and the piece has no news
+# in it. A hedge about a person or a game ("maybe the best pitcher in baseball, signed ...") is not this, nor a hedge after
+# the lead sentence, and a game result in the headline keeps the story
+_MUSING_LEDE_RE = re.compile(
+    r"\b(?:perhaps|arguably|maybe|possibly)\s+(?:even\s+)?the\s+(?:single\s+)?"
+    r"(?:most|biggest|best|greatest|only|largest|clearest|strangest|toughest|hardest)\s+(?:[\w’'-]+\s+){0,3}?"
+    r"(?:thing|part|change|moment|question|storyline|takeaway|lesson|development|sign|difference|surprise|concern|reason|"
+    r"factor|challenge|benefit|improvement|issue|problem|revelation|silver lining)s?\b[^.!?]{0,120}?"
+    r"\b(?:was|is|will be|has been|might be|may be|could be)\b", re.I)
+
+
+def sports_musing_lede(summary: str) -> bool:
+    """A lead sentence that hedges a superlative ('perhaps the most valuable thing Texas gained ... was'): a column's take."""
+    first = re.split(r"(?<=[.!?])\s+(?=[\"“‘'A-Z])", (summary or "").strip(), maxsplit=1)[0]
+    return bool(_MUSING_LEDE_RE.search(first))
+
+
 # Dec 10, render 733: NBC 5's "Grapevine's Mckenna Grace outgrows playing the younger version of other actors" was the AP's
 # interview with the actress ("now, she tells the AP what it took to step into her own stardom"), localized by her hometown in
 # the headline, and was drafted as a sports text card. A celebrity's interview about a career is an entertainment feature,
@@ -5787,17 +5808,22 @@ def team_named_in_transit(story: Story, text: str) -> bool:
 # Shaw, a former player, home in Dallas after a drug-possession term abroad) was filed as sports for "basketball" alone and
 # drafted as a sports text card. Someone held in, or home from, a prison, a jail or a detention is the story, and the sport only
 # says who: it takes the next desk its words name, or "other", and a picture of the person or no post. A sentence handed down
-# is the crime title rule's, which runs first; a game is decided before the keywords are counted
+# is the crime title rule's, which runs first; a game is decided before the keywords are counted.
+# Dec 16, render 921: NBC 5's "Emotional reunion as Dallas basketball player returns after detention in Indonesia" (the same
+# Jarred Shaw homecoming) was filed as sports again: "after detention" had no "in"/"of" before the noun. The noun may follow
+# "after" or "from" directly, and imprisonment and incarceration are such nouns too. The arrest abroad the summary recalls
+# does not make the homecoming the crime desk's either, so the next desk is any but sports and crime
+_PRISON_WORDS = "prison|jail|detention|captivity|imprisonment|incarceration"
 _PRISON_STORY_RE = re.compile(
-    r"\b(?:after|from)\s+(?:[\w’'-]+\s+){0,4}?(?:(?:in|of)\s+(?:an?\s+|the\s+)?(?:[\w’'-]+\s+){0,2}?"
-    r"(?:prison|jail|detention|captivity)|behind\s+bars)\b|"
+    r"\b(?:after|from)\s+(?:[\w’'-]+\s+){0,4}?(?:(?:(?:in|of)\s+(?:an?\s+|the\s+)?(?:[\w’'-]+\s+){0,2}?)?"
+    r"(?:" + _PRISON_WORDS + r")|behind\s+bars)\b|"
     r"\b(?:freed|released|home|returns?|returned|returning)\s+from\s+(?:an?\s+|the\s+)?(?:[\w’'-]+\s+){0,2}?"
-    r"(?:prison|jail|detention|custody|captivity)\b|"
+    r"(?:custody|" + _PRISON_WORDS + r")\b|"
     r"\b(?:wrongfully\s+)?(?:detained|imprisoned|jailed)\s+(?:in|abroad|overseas)\b", re.I)
 
 
 def prison_story(title: str) -> bool:
-    """A headline about someone held in, or home from, a prison, a jail or a detention (render 920)."""
+    """A headline about someone held in, or home from, a prison, a jail or a detention (renders 920, 921)."""
     return bool(_PRISON_STORY_RE.search(title or ""))
 
 
@@ -5902,8 +5928,8 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "sports" and prison_story(story.title):
         # an athlete home from a prison abroad is a homecoming, and the sport only says who (render 920): the next desk
-        # its words name, or "other"
-        rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
+        # its words name, or "other"; the arrest abroad the summary recalls is not the crime desk's either (render 921)
+        rest = [(cat, hits) for cat, hits in scores.items() if cat not in ("sports", "crime") and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
@@ -6155,6 +6181,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 and not _GAME_RESULT_RE.search(story.title or "") \
                 and (story.category_hint == "sports" or infer_category(story) == "sports"):
             dropped.append((story, "a sports analysis piece (the writer's diagnosis of a season), not news"))   # render 733
+            continue
+        if story.source_kind in ("rss", "video") and sports_musing_lede(story.summary or "") \
+                and not _GAME_RESULT_RE.search(story.title or "") \
+                and (story.category_hint == "sports" or infer_category(story) == "sports"):
+            dropped.append((story, "a sports feature whose lead is the writer's take (\"perhaps the most ...\"), not news"))  # render 921
             continue
         if story.source_kind == "rss" and entertainment_interview(story.title, story.summary or "", story.url or ""):
             dropped.append((story, "a celebrity's interview with the AP (an entertainment feature), not news"))   # render 733
