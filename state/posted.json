@@ -646,6 +646,16 @@
       "reason": "daily cap for community reached",
       "title": "City of Fort Worth says city growth isn't producing higher property tax revenue"
     },
+    "14cffd398a9ffc45": {
+      "at": "2026-12-16T22:13:26.104787+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police fire one officer after arrest, another over harassment and on-duty sexual conduct"
+    },
+    "1e41716547533e3a": {
+      "at": "2026-12-16T22:13:26.104763+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "TCU tennis star Cam Norrie weds at William and Kate's palace in London"
+    },
     "210738cf32e9fd79": {
       "at": "2026-12-16T00:47:02.532675+00:00",
       "reason": "daily cap for community reached",
@@ -655,11 +665,6 @@
       "at": "2026-12-16T01:48:38.898709+00:00",
       "reason": "daily cap for crime reached",
       "title": "Former Irving police officer indicted for Feb. 2026 in-custody death ruled homicide"
-    },
-    "23f159b72f2c68b0": {
-      "at": "2026-12-14T21:44:52.095238+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Boyfriend arrested after 1-year-old’s body found in backpack at Dallas park"
     },
     "2f99f4a1b3719edf": {
       "at": "2026-12-16T17:48:55.491852+00:00",
@@ -730,6 +735,11 @@
       "at": "2026-12-16T20:50:54.812596+00:00",
       "reason": "daily cap for sports reached",
       "title": "Sources: Texas Tech could forfeit CFP game if ineligible QB Castellanos plays"
+    },
+    "5b302fd1940bdde8": {
+      "at": "2026-12-16T22:13:26.104798+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks"
     },
     "66efb54877286a9a": {
       "at": "2026-12-16T19:23:37.187526+00:00",
@@ -9910,7 +9920,7 @@
       "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-16T19:54:18.620002+00:00",
+      "at": "2026-12-16T22:13:26.105517+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -9940,7 +9950,7 @@
       "title": "4 Dallas-Fort Worth dishes make Texas Monthly's best taco and BBQ lists"
     },
     "f292e7b26f4f6ccd": {
-      "at": "2026-12-16T19:54:18.620017+00:00",
+      "at": "2026-12-16T22:13:26.105524+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth's Piattello Italian Kitchen debuts in new Clearfork home"
     }
