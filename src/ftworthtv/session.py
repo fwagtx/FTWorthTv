@@ -335,3 +335,29 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
     state.prune(datetime.now(timezone.utc))
     state.save()
     return n
+
+
+def pull_posted(settings: Settings, story_id: str, reason: str, now: datetime | None = None) -> dict | None:
+    """`session pull STORY --reason R`: a scheduled post the session pulled back to a Metricool draft (updateScheduledPost
+    with draft: true) before it went out leaves the posted memory, its day's counts and its day's review log (the posts
+    that went out), and is remembered as a skip with the reason. Returns the posted entry, or None when it was not posted."""
+    now = now or datetime.now(timezone.utc)
+    state = State(settings.state_path)
+    entry = state.unrecord(story_id, reason, now, settings.tz)
+    if entry is None:
+        return None
+    day = datetime.fromisoformat(entry["at"]).astimezone(settings.tz).date().isoformat()
+    path = settings.state_path.parent / "review" / f"{day}.jsonl"
+    if path.exists():
+        def same(line: str) -> bool:
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                return False
+            if entry.get("post_id") and row.get("post_id"):
+                return str(row["post_id"]) == str(entry["post_id"])
+            return row.get("url") == entry.get("url") and row.get("at") == entry.get("at")
+        lines = [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        path.write_text("".join(ln + "\n" for ln in lines if not same(ln)), encoding="utf-8")
+    state.save()
+    return entry

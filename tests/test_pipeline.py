@@ -898,3 +898,58 @@ def test_render_884_the_run_keeps_its_first_weather_story_when_none_has_a_pictur
     assert urgent.is_urgent
     alone = [draft(urgent, 4), draft(cbs, 5, provider="library")]
     assert _one_weather_story_per_run(alone, SimpleNamespace(skipped=[]), now, gap, run_dir) == alone
+
+
+def test_session_pull_forgets_a_post_pulled_back_to_a_draft(settings, now):
+    """Dec 16, morning check-in: CBS's YouTube "First burn unit opens in Tarrant County" was scheduled for 8:34 am and
+    recorded, then pulled back to a Metricool draft as a repeat of the Report's burn-unit story the evening before. The
+    pull leaves the posted memory, the day's counts and the review log of the posts that went out, and stays a skip."""
+    import json as _json
+    from datetime import timedelta
+    from ftworthtv.session import build_manifest, pull_posted, record_posted
+    from ftworthtv.state import State
+    settings.max_posts = 2
+    report = run(settings, now=now, stories=example_stories(settings, now), publisher_name="dryrun")
+    live = [r for r in build_manifest(report.run_dir, settings, branch="renders/t", repo="me/repo", start=now) if not r.get("skip")]
+    first, second = live[0]["story_id"], live[1]["story_id"]
+    early, late = now + timedelta(minutes=10), now + timedelta(minutes=40)
+    assert record_posted(report.run_dir, settings, {first: {"post_id": "1", "at": early.isoformat()},
+                                                     second: {"post_id": "2", "at": late.isoformat()}}) == 2
+    day = now.astimezone(settings.tz).date().isoformat()
+    before = State(settings.state_path)
+    cat = before.data["posted"][second]["category"]
+    counts = (before.posts_on(day), before.posts_on_by_category(day, cat), before.total_posts)
+    assert pull_posted(settings, second, "a repeat: the burn unit went out last night", now=now)["post_id"] == "2"
+    state = State(settings.state_path)
+    assert not state.has(second) and state.has(first) and state.skipped(second)
+    assert state.data["skipped"][second]["reason"].startswith("a repeat")
+    assert (state.posts_on(day), state.posts_on_by_category(day, cat), state.total_posts) == tuple(c - 1 for c in counts)
+    assert state.last_post_at == early                                    # the latest post is the one before it now
+    rows = [_json.loads(x) for x in (settings.state_path.parent / "review" / f"{day}.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [r["post_id"] for r in rows] == ["1"]
+    assert pull_posted(settings, second, "again", now=now) is None        # pulling twice changes nothing
+    assert State(settings.state_path).posts_on(day) == counts[0] - 1
+
+
+def test_dec16_a_station_video_of_a_new_burn_unit_is_the_report_story_again(settings, now):
+    """Dec 16, morning check-in: CBS Texas's YouTube "First burn unit opens in Tarrant County" was scheduled for 8:34 am, 14
+    hours after the Fort Worth Report's "Texas Health expands capacity for burn care with opening of dedicated unit" went
+    out, and was pulled back to a draft."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["fwr-burn"] = {"at": (now - timedelta(hours=14, minutes=40)).isoformat(), "category": "business",
+                                        "scope": "local",
+                                        "title": "Texas Health expands capacity for burn care with opening of dedicated unit"}
+    state.save()
+    settings.max_posts = 1
+    video = Story(id="cbs-burn", source="CBS Texas", source_kind="video", title="First burn unit opens in Tarrant County",
+                  summary="Trevor Sochocki gets a closer look from Texas Health Harris Methodist Hospital.",
+                  url="https://www.youtube.com/watch?v=qycXKdXzrXo", published=now - timedelta(minutes=25),
+                  extra={"video_id": "qycXKdXzrXo", "channel": "CBS Texas", "scope": "local"}, always_relevant=True)
+    report = run(settings, now=now, stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: Texas Health expands capacity for burn care") for _, why in report.skipped), \
+        report.skipped

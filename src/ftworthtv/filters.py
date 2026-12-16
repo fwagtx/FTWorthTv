@@ -3673,6 +3673,68 @@ def same_store_news(title: str, summary: str, posted_title: str) -> bool:
             and bool(_title_places(title) & _title_places(posted_title)))
 
 
+# Dec 16, morning check-in: CBS Texas's YouTube "First burn unit opens in Tarrant County" (Texas Health Harris Methodist
+# Hospital, in its description) was scheduled for 8:34 am, fourteen hours after the Fort Worth Report's "Texas Health expands
+# capacity for burn care with opening of dedicated unit" went out, and was pulled back to a draft: the two share "burn",
+# "unit" and an opening, a word under same_story's four, and the video's headline names no business for same_store_news. A
+# new unit, center, clinic or branch opening, told twice with the same kind of place for the same specialty, is one story
+_FACILITY_OPENING_RE = re.compile(r"\b(?:opens?|opened|opening|to open|will open|debuts?|debuted)\b", re.I)
+_FACILITY_NOUNS = ("unit", "units", "center", "centers", "centre", "clinic", "clinics", "ward", "wing", "library", "branch",
+                   "museum", "shelter", "lab", "laboratory", "terminal", "trauma center", "emergency room", "er", "pool",
+                   "playground", "skate park", "dog park", "rec center", "recreation center", "fire station", "police station")
+_FACILITY_NOUN_RE = re.compile(r"\b(" + "|".join(sorted((re.escape(n) for n in _FACILITY_NOUNS), key=len, reverse=True)) + r")\b",
+                               re.I)
+_GENERIC_FACILITY_WORDS = frozenset({
+    "new", "first", "dedicated", "largest", "biggest", "newest", "only", "second", "third", "its", "the", "a", "an", "their",
+    "his", "her", "our", "this", "that", "city", "county", "local", "area", "regional", "state", "public", "main", "free",
+    "temporary", "permanent", "mobile", "pop-up", "popup", "expanded", "renovated", "modern", "own", "full", "additional",
+    "another", "two", "three", "one", "north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest",
+    "downtown", "opens", "open", "opening", "will", "to", "of", "in", "at", "for", "with", "and", "or", "care"})
+
+
+def _facility_kinds(title: str) -> dict[str, set[str]]:
+    """{facility noun: the specialty words just before it} for every facility named in a headline: "First burn unit
+    opens" -> {"unit": {"burn"}}; "urgent care clinic" -> {"clinic": {"urgent"}}."""
+    out: dict[str, set[str]] = {}
+    for m in _FACILITY_NOUN_RE.finditer(title or ""):
+        noun = _stem(m.group(1).lower())
+        before = re.findall(r"[A-Za-z][A-Za-z'-]*", (title or "")[:m.start()])[-2:]
+        out.setdefault(noun, set()).update(_stem(w.lower()) for w in before if w.lower() not in _GENERIC_FACILITY_WORDS)
+    return out
+
+
+# the place an opening is "in" or "at" ("in Keller", "in Prosper"): a county, a region, an institution named for the state
+# or a date is no place that tells two openings apart
+_OPENING_PLACE_RE = re.compile(r"\b(?:in|at)\s+([A-Z][A-Za-z'’.-]+(?:\s+[A-Z][A-Za-z'’.-]+){0,2})")
+_NOT_AN_OPENING_PLACE_RE = re.compile(r"\b(?:county|counties|north texas|dfw|metroplex|tarrant|texas|january|february|march|april|"
+                                      r"may|june|july|august|september|october|november|december|jan|feb|aug|sept?|oct|nov|"
+                                      r"dec|monday|tuesday|wednesday|thursday|friday|saturday|sunday|spring|summer|fall|"
+                                      r"winter|time)\b", re.I)
+
+
+def _opening_places(title: str) -> set[str]:
+    return {m.group(1).lower() for m in _OPENING_PLACE_RE.finditer(title or "")
+            if not _NOT_AN_OPENING_PLACE_RE.search(m.group(1))}
+
+
+def same_new_facility(title: str, posted_title: str) -> bool:
+    """Two headlines about the opening of the same kind of place for the same specialty (a burn unit, a dog park, an urgent
+    care clinic): an opening word in both, the same facility noun in both, and a specialty word before it in one headline
+    that the other headline also has. Two cities, or two places it opens "in", named apart are two openings."""
+    if not (_FACILITY_OPENING_RE.search(title or "") and _FACILITY_OPENING_RE.search(posted_title or "")):
+        return False
+    pa, pb = _opening_places(title), _opening_places(posted_title)
+    if pa and pb and not (pa & pb):
+        return False
+    ka, kb = _facility_kinds(title), _facility_kinds(posted_title)
+    words_a = {_stem(w) for w in re.findall(r"[a-z][a-z'-]*", (title or "").lower())}
+    words_b = {_stem(w) for w in re.findall(r"[a-z][a-z'-]*", (posted_title or "").lower())}
+    for noun in set(ka) & set(kb):
+        if (ka[noun] & words_b) or (kb[noun] & words_a):
+            return not two_cities(title, posted_title)
+    return False
+
+
 # Nov 27, render 309: WFAA's "Jerry Jones says he still believes in Brian Schottenheimer despite mounting meltdowns by Cowboys"
 # was drafted six hours after ESPN's "Cowboys' Jones backing Schottenheimer despite 'damning setbacks'" went out: an owner's vote
 # of confidence in his coach is one piece of news, whoever reports it and however they word the backing

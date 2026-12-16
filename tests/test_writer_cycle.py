@@ -11349,3 +11349,28 @@ def test_render_919_an_immigration_detention_center_is_not_a_jail():
         assert not topic_excluded("jail", x), x
     jail = "Tarrant County jail inmate population hits a record as county weighs expansion"
     assert "jail" in topics_for(jail.lower(), "politics", "local", title=jail)
+
+
+def test_dec16_one_new_burn_unit_opening_is_one_story():
+    """Dec 16, morning check-in: five headlines over ten days told one Texas Health burn unit opening; the two that met
+    within two days share "burn", "unit" and an opening, a word under same_story's four."""
+    from ftworthtv.filters import same_new_facility, same_story
+    report = "Texas Health expands capacity for burn care with opening of dedicated unit"
+    for later in ("First burn unit opens in Tarrant County",
+                  "Only burn unit in Tarrant County opens this week",
+                  "First-ever burn unit to open in Fort Worth this month, officials say",
+                  "Texas Health Fort Worth to Open Tarrant County’s First Dedicated Burn Unit Specialized program will expand "
+                  "access to advanced burn care across Fort Worth, Tarrant County and beyond"):
+        assert same_new_facility(later, report), later
+        assert same_new_facility(report, later), later
+    assert not same_story("First burn unit opens in Tarrant County", report)      # the miss the rule covers
+    for a, b in (
+            ("Cook Children's opens urgent care clinic in Keller", "Cook Children's opens urgent care clinic in Prosper"),
+            ("New library opens in Keller", "New library opens in Saginaw"),                  # two cities, two openings
+            ("Texas Health opens new hospital in Fort Worth", "Medical City opens new hospital in Fort Worth"),
+            ("Dog park opens in Arlington", "Skate park opens in Arlington"),                  # two kinds of park
+            ("First burn unit opens in Tarrant County", "Burn ban lifted in Tarrant County"),  # no opening of a unit
+            ("First burn unit opens in Tarrant County", "Texas Health opens new behavioral health unit"),
+            ("Fort Worth opens new animal shelter", "Fort Worth opens new police station in far north"),
+            ("Burn unit nurses honored at Texas Health", "Texas Health expands capacity for burn care with opening of dedicated unit")):
+        assert not same_new_facility(a, b), (a, b)

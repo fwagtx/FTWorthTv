@@ -163,10 +163,21 @@ def cmd_state(args) -> int:
 
 
 def cmd_session(args) -> int:
-    """`session queue RUN --branch B`: write RUN/manifest.json for a reviewing session; `session record RUN --posted JSON`."""
+    """`session queue RUN --branch B`: write RUN/manifest.json for a reviewing session; `session record RUN --posted JSON`;
+    `session pull STORY_ID --reason R`: forget a recorded post pulled back to a Metricool draft before it went out."""
     import json as _json
-    from .session import build_manifest, record_posted
+    from .session import build_manifest, pull_posted, record_posted
     settings = _settings(args)
+    if args.action == "pull":
+        if not args.reason:
+            print("session pull needs --reason (why the post was pulled back to a draft)")
+            return 2
+        entry = pull_posted(settings, args.run_dir, args.reason)
+        if entry is None:
+            print(f"{args.run_dir} is not a recorded post")
+            return 1
+        print(f"pulled {args.run_dir} ({entry.get('at', '')[:16]} {entry.get('title', '')[:70]}): now a skip in {settings.state_path}")
+        return 0
     run_dir = Path(args.run_dir)
     if not run_dir.is_absolute():
         run_dir = settings.root / run_dir
@@ -240,8 +251,9 @@ def build_parser() -> argparse.ArgumentParser:
     st.add_argument("--limit", type=int, default=20)
     st.set_defaults(func=cmd_state)
     se = sub.add_parser("session", help="publish from a Claude session: queue a rendered run for review, record what was scheduled")
-    se.add_argument("action", choices=["queue", "record"])
-    se.add_argument("run_dir")
+    se.add_argument("action", choices=["queue", "record", "pull"])
+    se.add_argument("run_dir", help="the run folder (queue, record) or the story id of a recorded post (pull)")
+    se.add_argument("--reason", default="", help="pull: why the post was pulled back to a Metricool draft")
     se.add_argument("--branch", default="", help="renders/<run>-<n> branch the run folder was pushed to")
     se.add_argument("--repo", default="fwagtx/FTWorthTv")
     se.add_argument("--spacing", type=int, default=None, help="minutes between posts (default: brand.yaml)")

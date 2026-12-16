@@ -204,6 +204,38 @@ class State:
             used.append(draft.image.photo_id)
             del used[:-MAX_USED_PHOTOS]
 
+    def unrecord(self, story_id: str, reason: str, when: datetime, tz) -> dict | None:
+        """A recorded post the session pulled back to a Metricool draft before it went out (Dec 16: CBS's burn-unit video,
+        a repeat of the Report's story the evening before, found by the morning check-in): it leaves the posted memory and
+        its day's counts, and is remembered as a skip so neither it nor its twin is drafted again."""
+        entry = self.data.get("posted", {}).pop(story_id, None)
+        if entry is None:
+            return None
+        day = datetime.fromisoformat(entry["at"]).astimezone(tz).date().isoformat()
+
+        def drop(key: str, bucket: str | None = None) -> None:
+            counts = self.data.get(key, {})
+            if bucket is None:
+                if day in counts:
+                    counts[day] = max(0, int(counts[day]) - 1)
+                return
+            by = counts.get(day, {})
+            if bucket in by:
+                by[bucket] = int(by[bucket]) - 1
+                if by[bucket] <= 0:
+                    del by[bucket]
+
+        drop("daily")
+        drop("daily_by_category", entry.get("category") or "other")
+        drop("daily_by_scope", entry.get("scope", "local"))
+        drop("daily_by_kind", entry.get("kind"))
+        self.data["total_posts"] = max(0, self.total_posts - 1)
+        if self.data.get("last_post_at") == entry["at"]:   # the latest post is now the one before it
+            times = [v["at"] for v in self.data.get("posted", {}).values() if v.get("at")]
+            self.data["last_post_at"] = max(times, key=datetime.fromisoformat) if times else None
+        self.mark_skipped(story_id, reason, when, title=entry.get("title", ""))
+        return entry
+
     def prune(self, now: datetime | None = None, days: int = PRUNE_DAYS) -> int:
         now = now or datetime.now(timezone.utc)
         cutoff = now - timedelta(days=days)
