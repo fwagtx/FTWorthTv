@@ -242,6 +242,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if cycle_twin:
                 report.skipped.append((story, f"a forecast made within six hours of the one posted: {cycle_twin[:60]}"))
                 continue
+            day_twin = _same_day_forecast(state, story, settings.tz)
+            if day_twin:                                   # render 931: today's forecast told again in the afternoon
+                report.skipped.append((story, f"today's forecast already went out: {day_twin[:60]}"))
+                continue
             run_twin = _run_weather_twin(drafts)
             if run_twin:                                   # render 884: one weather story a run, its picture chosen
                 report.skipped.append((story, f"a weather story already chosen this run: {run_twin[:60]}"))
@@ -592,6 +596,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 cycle_twin = _same_forecast_cycle(state, story)
                 if cycle_twin:
                     report.skipped.append((story, f"a forecast made within six hours of the one posted: {cycle_twin[:60]}"))
+                    continue
+                day_twin = _same_day_forecast(state, story, settings.tz)
+                if day_twin:
+                    report.skipped.append((story, f"today's forecast already went out: {day_twin[:60]}"))
                     continue
                 run_twin = _run_weather_twin(drafts)
                 if run_twin:
@@ -1022,6 +1030,77 @@ def _same_forecast_cycle(state, story, hours: float = 6) -> str:
             if kinds - hazard_kinds(str(info.get("title") or "")):
                 continue                     # it names weather the posted forecast did not: the next forecast (render 842)
             return str(info.get("title") or "a forecast")
+    return ""
+
+
+# Dec 16, render 931: CBS News Texas's "A sunny, windy Wednesday for North Texas is in store" went out at 6:29 ("abundant
+# sunshine and compressional heating ahead of an approaching cold front"), and WFAA's YouTube "DFW Weather: Windy conditions
+# today, with a cold front heading into town", made at 12:35, six hours and six minutes later, was drafted for 13:46 as a
+# link. A forecast for today, once today's forecast has gone out, is that forecast again whenever in the day it was made.
+_FORECAST_HEAD_RE = re.compile(r"^[\w .'-]{0,30}\bweather\s*:|\bforecasts?\b|^(?:an?\s+)?(?:sunny|windy|cloudy|partly cloudy|"
+                               r"breezy|gusty|warm(?:er)?|cool(?:er)?|cold(?:er)?|chilly|mild|dry|wet|rainy|foggy|hot|humid|"
+                               r"pleasant|gr[ae]y|soggy|stormy|clear|calm|crisp|frosty|seasonable)\b", re.I)
+_TODAY_RE = re.compile(r"\b(?:today|this (?:morning|afternoon|evening))\b", re.I)
+_LOOK_AHEAD_RE = re.compile(r"\b(?:tomorrow|tonight|overnight|weekend|weeks?|next|days|\d+-day|seven-day|extended|holidays?|"
+                            r"christmas|thanksgiving|new year'?s?|later|rest of)\b", re.I)
+_DAY_WEATHER_EXTRA = {"rain": re.compile(r"\b(?:rain\w*|showers?|drizzle|precip\w*)\b", re.I),
+                      "fire": re.compile(r"\b(?:fire (?:danger|risk)|wildfires?|grass ?fires?|burn bans?)\b", re.I)}
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+_FORECASTISH_RE = re.compile(r"\b(?:expected|possible|likely|chances?|threat(?:en)?s?|in the cards|in store|on tap|ahead|coming|"
+                             r"returns?|arriv\w*|approach\w*|brings?|moves? in|outlook|warnings?|watch(?:es)?|advisor(?:y|ies)|"
+                             r"tonight|tomorrow|this week(?:end)?)\b", re.I)
+
+
+def _day_weather_kinds(title: str) -> set[str]:
+    """The kinds of weather a headline names, counting rain and fire danger as well: a dry morning forecast does not
+    tell of rain moving in this afternoon."""
+    return hazard_kinds(title) | {kind for kind, rx in _DAY_WEATHER_EXTRA.items() if rx.search(title or "")}
+
+
+def forecast_for_today_only(title: str, day) -> bool:
+    """A forecast headline about `day` alone: labelled as weather or a forecast, or led by the conditions ("A sunny, windy
+    Wednesday ..."), naming today (today, this afternoon, the weekday) and nothing later (tonight, tomorrow, another weekday,
+    the weekend, the week)."""
+    title = title or ""
+    if not _FORECAST_HEAD_RE.search(title) or weather_response(title):
+        return False
+    today = _WEEKDAYS[day.weekday()]
+    words = set(re.findall(r"[a-z]+", title.lower()))
+    if not (_TODAY_RE.search(title) or today in words):
+        return False
+    return not (_LOOK_AHEAD_RE.search(title) or any(w in words for w in _WEEKDAYS if w != today))
+
+
+def _same_day_forecast(state, story, tz) -> str:
+    """The forecast that went out (or is scheduled) the day `story` was made, when `story` is an everyday forecast (no hazard
+    in its title or lead) for that day alone, naming no rain or fire danger the posted headline did not (render 931). Returns
+    the posted forecast's title, or ''. A forecast that looks ahead (tonight, tomorrow, the weekend) is the next forecast."""
+    from datetime import datetime as _dt, timezone as _tz
+    if not story.published or _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}"):
+        return ""                            # an everyday forecast only: a storm day's updates meet the six-hour holds
+    pub = story.published if story.published.tzinfo else story.published.replace(tzinfo=_tz.utc)
+    day = pub.astimezone(tz)
+    if not forecast_for_today_only(story.title, day):
+        return ""
+    kinds = _day_weather_kinds(story.title)
+    for info in (state.data.get("posted", {}) or {}).values():
+        if not isinstance(info, dict):
+            continue
+        title = str(info.get("title") or "")
+        if info.get("kind") != "nws_forecast":
+            if info.get("category") != "weather" or info.get("kind") not in ("rss", "video") or weather_response(title):
+                continue
+            if not (_FORECAST_HEAD_RE.search(title) or (hazard_kinds(title) and _FORECASTISH_RE.search(title))):
+                continue                     # a feature ("Dallas Marathon runners enjoy warm weather"), a flood-damage study
+        try:
+            at = _dt.fromisoformat(str(info.get("at", "")))
+        except ValueError:
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=_tz.utc)
+        if at.astimezone(tz).date() != day.date() or kinds - _day_weather_kinds(title):
+            continue
+        return title or "today's forecast"
     return ""
 
 

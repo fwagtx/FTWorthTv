@@ -11604,3 +11604,71 @@ def test_render_930_a_dwi_murder_told_again_and_crews_getting_ready_take_no_stor
     asset = images.plan_image(PostDraft(story=streets, copy=scopy, writer="template"), settings, State(tmp_path / "s.json"),
                               tmp_path / "w")
     assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
+
+
+def test_render_931_todays_forecast_told_again_in_the_afternoon_is_held(settings, tmp_path):
+    """Dec 16, render 931. CBS News Texas's "A sunny, windy Wednesday for North Texas is in store" went out at 6:29 ("abundant
+    sunshine and compressional heating ahead of an approaching cold front"), and WFAA's YouTube "DFW Weather: Windy conditions
+    today, with a cold front heading into town", made at 12:35, was drafted for 13:46 as a link: the six-hour forecast hold
+    counts from when a forecast was made, and the morning's was six hours and six minutes older. A forecast for today alone,
+    once today's forecast has gone out, is that forecast again; one that looks ahead or names new weather is the next one."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.pipeline import _same_day_forecast, forecast_for_today_only, run
+    from ftworthtv.state import State
+    tz = ZoneInfo("America/Chicago")
+    wed = datetime(2026, 12, 16, 12, 35, tzinfo=tz)
+    wfaa = "DFW Weather: Windy conditions today, with a cold front heading into town"
+    cbs = "A sunny, windy Wednesday for North Texas is in store"
+    for title in (wfaa, cbs, "Cool, breezy, cloudy Wednesday in store for North Texas",
+                  "Dallas Weather: Sunshine returns today, 'Cedar Fever' flares up", "Forecast: mild and breezy this afternoon"):
+        assert forecast_for_today_only(title, wed), title
+    # a forecast that looks ahead, a feature on the weather, a closure, or one for another day is not today's forecast again
+    for title in ("Dry weather sticks for North Texas for the rest of the week",
+                  "DFW Weather: Windy today, cold front arrives tonight",
+                  "Cool and sunny Wednesday for North Texas ahead of a gusty Thursday", "DFW Weather: Chilly weekend ahead",
+                  "Dallas Marathon runners enjoy warm weather Wednesday before cold front",
+                  "Fort Worth ISD closes schools today as ice coats roads", "A sunny, windy Tuesday for North Texas is in store",
+                  "Strong winds, dry conditions raise wildfire danger today"):
+        assert not forecast_for_today_only(title, wed), title
+
+    def story(title, published, summary=""):
+        return Story(id="x", source="WFAA", source_kind="video", title=title, summary=summary, url="https://example.com/x",
+                     published=published, extra={"scope": "dfw"})
+
+    def day_state(*rows):
+        st = State(tmp_path / f"d{len(rows)}{rows[0][2][:3]}.json")
+        for i, (at, kind, title) in enumerate(rows):
+            st.data["posted"][f"p{i}"] = {"at": at, "kind": kind, "category": "weather", "source": "CBS News Texas",
+                                          "title": title}
+        return st
+
+    made = datetime(2026, 12, 16, 18, 35, 47, tzinfo=timezone.utc)
+    morning = day_state(("2026-12-16T06:29:00-06:00", "rss", cbs))
+    assert _same_day_forecast(morning, story(wfaa, made), tz) == cbs
+    assert _same_day_forecast(day_state(("2026-12-16T08:12:00-06:00", "nws_forecast",
+                                         "Fort Worth forecast for Wednesday, December 16")), story(wfaa, made), tz)
+    # rain the morning did not name, a storm day's update, the next day's forecast, or no forecast that morning
+    assert not _same_day_forecast(morning, story("DFW Weather: Rain moves in this afternoon", made), tz)
+    assert not _same_day_forecast(morning, story("Dallas weather: Severe storms likely this afternoon", made), tz)
+    assert not _same_day_forecast(morning, story("DFW Weather: Windy conditions today", made + timedelta(days=1)), tz)
+    assert not _same_day_forecast(day_state(("2026-12-16T06:29:00-06:00", "rss",
+                                             "Study finds North Texas could see billions in flood damages")),
+                                  story(wfaa, made), tz)
+    assert not _same_day_forecast(day_state(("2026-12-16T06:29:00-06:00", "rss",
+                                             "Fort Worth opens warming centers as temperatures drop")), story(wfaa, made), tz)
+
+    # end to end: the 1:13 pm run skips WFAA's video as today's forecast
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["bf1ca9616f95b019"] = {"at": "2026-12-16T06:29:00-06:00", "category": "weather", "scope": "dfw",
+                                                "kind": "rss", "mode": "photo", "source": "CBS News Texas", "title": cbs,
+                                                "url": "https://www.cbsnews.com/texas/news/dfw-weather-forecast-texas-12-16-2026/"}
+    state.save()
+    video = Story(id="b68af4f7057a4a2b", source="WFAA", source_kind="video", title=wfaa, summary=wfaa,
+                  url="https://www.youtube.com/watch?v=MMiOQ7fPDnw", published=made,
+                  extra={"video_id": "MMiOQ7fPDnw", "channel": "WFAA", "handle": "@WFAA8", "views": 182,
+                         "feed_title": "WFAA", "scope": "dfw"})
+    report = run(settings, now=datetime(2026, 12, 16, 19, 13, tzinfo=timezone.utc), stories=[video], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "b68af4f7057a4a2b" and r == f"today's forecast already went out: {cbs}" for s, r in report.skipped), \
+        report.skipped
