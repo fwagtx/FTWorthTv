@@ -11291,3 +11291,36 @@ def test_render_917_a_first_person_headline_is_no_news_and_flock_is_the_camera(s
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     reasons = {s.id: r for s, r in dropped}
     assert not kept and reasons["8d9408106b886c2e"].startswith("a first-person piece"), reasons
+
+
+def test_render_918_a_critics_roundup_is_the_critics_opinion(settings, now):
+    """Dec 16, render 918: Deadline's "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return" was
+    drafted as national culture news with a photo of replica Marvel props on a fan-convention table in Bari, Italy, its caption
+    the critics' verdict ("they’ll make tough reading for Marvel execs, with multiple outlets panning the comic book flick"). A
+    roundup of reviews is the critics' opinion, as one review is, and is dropped with the columns."""
+    from ftworthtv.filters import column_label, critics_roundup, filter_stories
+    from ftworthtv.state import State
+    title = "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return"
+    for t in (title, "‘Avengers: Doomsday’ Reviews: Here’s What Critics Are Saying", "The reviews are in for ‘Wicked: For Good’",
+              "‘Wicked: For Good’ First Reviews: Critics Call It a Triumph", "Reviews are in for Fort Worth Opera’s new season",
+              "What critics are saying about the new ‘Avatar’ movie", "The Hollywood Reporter Critics Pick the Best Films of 2026",
+              "‘Avengers: Doomsday’ review roundup", "‘Avengers: Doomsday’ Rotten Tomatoes score revealed"):
+        assert critics_roundup(t) and column_label(t), t
+    for t in ("New York Film Critics Circle Picks ‘You Can See Everything’ as Best Film of 2026",
+              "Critics Choice Awards 2027 Nominations: (Updating Live)",
+              "Trump wants to fund his arch with TikTok settlement money. Critics call it illegal",
+              "What critics say about Fort Worth's new budget", "What critics say about Fort Worth Stock Show changes",
+              "What critics are saying about the DOJ review of Fort Worth police",
+              "Arlington ISD performance reviews are in: 3 campuses improve", "Fort Worth ISD campus reviews are in progress",
+              "Two killed, two critically injured in late-night two-vehicle crash in south Fort Worth"):
+        assert not critics_roundup(t) and not column_label(t), t
+    # end to end: the filter drops the roundup before a draft is made
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    body = ("'Avengers: Doomsday' is in U.K cinemas now and from December 18 in the United States. The first Avengers: Doomsday "
+            "reviews are in, and they’ll make tough reading for Marvel execs, with multiple outlets panning the comic book flick.")
+    story = Story(id="34f37eb4108e5620", source="Deadline", source_kind="rss", title=title, summary=body,
+                  url="https://deadline.com/2026/12/avengers-doomsday-what-the-critics-are-saying-marvel-1237251886/",
+                  published=now - timedelta(hours=1))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept and reasons["34f37eb4108e5620"] == "a column", reasons

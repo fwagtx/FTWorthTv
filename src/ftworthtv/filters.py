@@ -2003,12 +2003,38 @@ def first_person_headline(title: str) -> bool:
     return bool(_FIRST_PERSON_HEADLINE_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
 
 
+# Dec 16, render 918: Deadline's "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return" was drafted
+# as national culture news, its caption the critics' verdict ("tough reading for Marvel execs", "the comic book flick") over a
+# photo of replica Marvel props on a fan-convention table in Bari, Italy. A roundup of critics' reviews is their opinion, as one
+# review is: "‘Avengers: Doomsday’ Reviews: Here’s What Critics Are Saying", "The reviews are in for ...", "review roundup", a
+# "Rotten Tomatoes score", "Critics Pick the Best Films of 2026". A critics' group's awards ("New York Film Critics Circle Picks
+# ...", "Critics Choice Awards nominations") are news, and so are a school's "performance reviews are in" and the critically
+# injured. "What critics say" about a budget or a bill means its opponents, which is news: a roundup needs a work named with it
+# (a quoted title leading the headline, a film, an album, an episode)
+_CRITICS_ROUNDUP_RE = re.compile(
+    r"\bwhat (?:the )?reviewers (?:are saying|say|think)\b|(?:^|\bthe |[’'\"”]\s+)(?:first |early )?reviews are in"
+    r"(?:\s*[:,.!—–-]|\s+for\b|\s*$)|\breviews? round-?ups?\b|\brotten tomatoes score\b|"
+    r"\bcritics (?:pick|picks|choose|rank) the (?:best|top|worst)\b|^[‘'\"“][^’'\"”]{1,80}[’'\"”]\s+(?:first |early )?reviews\s*[:|—–-]\s",
+    re.I)
+_WHAT_CRITICS_SAY_RE = re.compile(r"\bwhat (?:the )?critics (?:are saying|say|think)\b", re.I)
+_NAMED_WORK_RE = re.compile(r"^[‘“\"'][^’”\"']{2,80}[’”\"']|\b(?:film|movie|album|sequel|episode|musical|novel|miniseries|tv series|"
+                            r"video game|premiere)s?\b", re.I)
+
+
+def critics_roundup(title: str) -> bool:
+    """'‘Avengers: Doomsday’: What The Critics Are Saying ...', 'The reviews are in for ...': the critics' verdict on a work,
+    which is their opinion, not news."""
+    t = (title or "").strip()
+    return bool(_CRITICS_ROUNDUP_RE.search(t) or (_WHAT_CRITICS_SAY_RE.search(t) and _NAMED_WORK_RE.search(t)))
+
+
 def column_label(title: str, url: str = "") -> bool:
     """"Bob on Business: Biz in the front, party in the back ...", "Opinion: ...": a column speaks in its writer's voice, which is
     not a caption we can post as news. So does a critic's review of a film, a show or a restaurant, in its headline or its link,
-    and a writer's named feature ("Trotter's Trends: ...", "Snyder's Soapbox: ...")."""
+    a roundup of what the critics are saying, and a writer's named feature ("Trotter's Trends: ...", "Snyder's Soapbox: ...")."""
     t = (title or "").strip()
-    return bool(_COLUMN_RE.match(t) or _NAMED_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or _REVIEW_URL_RE.search(url or ""))
+    return bool(_COLUMN_RE.match(t) or _NAMED_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or critics_roundup(t)
+                or _REVIEW_URL_RE.search(url or ""))
 
 
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
