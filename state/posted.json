@@ -681,6 +681,11 @@
       "reason": "daily cap for crime reached",
       "title": "Bodycam video shows deadly Fort Worth police shooting at mental health facility"
     },
+    "41cb60eee83c67ec": {
+      "at": "2026-12-16T19:54:18.619154+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium"
+    },
     "422a46251d7089e8": {
       "at": "2026-12-15T23:13:24.854098+00:00",
       "reason": "daily cap for community reached",
@@ -695,6 +700,11 @@
       "at": "2026-12-15T21:43:47.279463+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Police release bodycam video of deadly mental health clinic shooting"
+    },
+    "460f81bb439d6244": {
+      "at": "2026-12-16T19:54:18.619179+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
     "54a6da4b237ff3bd": {
       "at": "2026-12-15T02:42:55.289002+00:00",
@@ -755,6 +765,16 @@
       "at": "2026-12-16T13:16:31.861635+00:00",
       "reason": "daily cap for crime reached",
       "title": "Witness to deadly Fort Worth crash knows suspect, feels for victim's family"
+    },
+    "93375cb7557b0418": {
+      "at": "2026-12-16T19:54:18.619171+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Big 12 announces hiring of Fox Sports executive Jordan Bazant as its new commissioner"
+    },
+    "995ac0e100322204": {
+      "at": "2026-12-16T19:54:18.619182+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
     },
     "9a3d8227649eccdf": {
       "at": "2026-12-15T20:54:47.641448+00:00",
@@ -831,6 +851,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police chief explains fatal shooting of man by officers after body cam footage released"
     },
+    "cb9a4b4607c45848": {
+      "at": "2026-12-16T19:54:18.619177+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Texas ties to the AP All-America teams"
+    },
     "d1d13beea855fee8": {
       "at": "2026-12-16T01:48:38.898712+00:00",
       "reason": "daily cap for community reached",
@@ -895,6 +920,11 @@
       "at": "2026-12-16T17:48:55.491850+00:00",
       "reason": "daily cap for community reached",
       "title": "Free & Fun in Arlington | December 16-23, 2026"
+    },
+    "fb73ab15649d0e32": {
+      "at": "2026-12-16T19:54:18.619144+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Trio accused of trying to use drones to smuggle drugs into Fort Worth federal prison, DOJ says"
     },
     "fbc6a53dfd14bf5f": {
       "at": "2026-12-15T18:50:20.158146+00:00",
@@ -8435,6 +8465,11 @@
       "reason": "reads like an ad: a city's spotlight on a company that lists its rental products and its clients",
       "title": "Local Business Leverages Arlington EDC Programs for Continued Growth"
     },
+    "77eea437d2f81ec9": {
+      "at": "2026-12-16T19:54:18.618326+00:00",
+      "reason": "a column's rhetoric (\"even Tim Dunn has become a RINO\") and a wrong photo: \"Now\" searched as a name found a boat named ONLY NOW",
+      "title": "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems"
+    },
     "781479b304f46b98": {
       "at": "2026-11-25T16:45:08.067307+00:00",
       "reason": "CBS Sports' 'One bold prediction for each NFL Thanksgiving game': a column of food puns, and its caption reads 'the Philadelphia and the Dal",
@@ -8929,6 +8964,11 @@
       "reason": "photo shows Natchitoches, Louisiana's Christmas festival of lights, not Fort Worth",
       "title": "Ultimate guide to Fort Worth's best Christmas lights for 2026"
     },
+    "abf1a63764e04aa8": {
+      "at": "2026-12-16T19:54:18.618330+00:00",
+      "reason": "the station's pitch for its own new video podcast, then a recap of last month's results: its promotion, not news",
+      "title": "Texas politics is entering a new era. Here's what's at stake for lawmakers and Texans in 2027."
+    },
     "ac550681e56b0a65": {
       "at": "2026-12-06T12:48:22.756523+00:00",
       "reason": "its time window has passed: the tornado watch it describes ran till 5am, and the overnight showers it looks ahead to are over",
@@ -9377,6 +9417,11 @@
       "reason": "another city's government: Cedar Hill ISD (Dallas County) closing three of its own schools is Cedar Hill's news, not Fort Worth or regional ",
       "title": "Cedar Hill ISD to close three schools amid declining enrollment, budget shortfall"
     },
+    "d7e176a0a27b56a3": {
+      "at": "2026-12-16T19:54:18.618306+00:00",
+      "reason": "a ticket sale for the Grand Prix of Arlington shared as a YouTube link: the race's promotion, not news",
+      "title": "Tickets on sale for the Grand Prix of Arlington 2027"
+    },
     "d85129b66c999686": {
       "at": "2026-11-26T13:17:57.558730+00:00",
       "reason": "the photo was a supercell (the library read 'Others hail the mockingbird' as hail); with that fixed the beat falls back to the Capitol, and ",
@@ -9678,11 +9723,6 @@
   },
   "total_posts": 500,
   "tried": {
-    "00e3cee309a3d916": {
-      "at": "2026-12-15T19:43:14.845444+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Bradford’s recent Fort Worth signings"
-    },
     "06232d2770495495": {
       "at": "2026-12-15T20:21:22.236963+00:00",
       "reason": "retry: photo does not fit: a stone plaque in Paris's Père-Lachaise cemetery to the victims of the 1994 genocide against the Tutsi, neither t",
@@ -9709,7 +9749,7 @@
       "title": "TRWD lands nearly $100 million in state and federal grant funding for regional water supply projects"
     },
     "1ac293b66ba55b13": {
-      "at": "2026-12-16T17:20:07.398939+00:00",
+      "at": "2026-12-16T19:54:18.620022+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "FAA purchases property in Southlake for Air Traffic Control Center"
     },
@@ -9809,7 +9849,7 @@
       "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-16T17:20:07.398920+00:00",
+      "at": "2026-12-16T19:54:18.620002+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -9839,7 +9879,7 @@
       "title": "4 Dallas-Fort Worth dishes make Texas Monthly's best taco and BBQ lists"
     },
     "f292e7b26f4f6ccd": {
-      "at": "2026-12-16T17:20:07.398932+00:00",
+      "at": "2026-12-16T19:54:18.620017+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth's Piattello Italian Kitchen debuts in new Clearfork home"
     }
