@@ -6,6 +6,12 @@ then looks at the contact sheets and keeps the ones that really show the subject
 
     python scripts/fetch_photo_library.py out/library            # all topics
     python scripts/fetch_photo_library.py out/library skyline tcu # some topics
+    python scripts/fetch_photo_library.py out/library sunshine --months=11,12,1,2   # only files taken in those months
+
+Dec 16 check-in: from November to February the sunshine beat had one picture in season (Downtown_Fort_Worth.jpg), which
+went out with the Dec 15 and Dec 16 morning forecasts and was 11 of the last 80 photos. The Dec 7 fetch searched winter
+words and found summer bridges, a shopping mall and churches: a title rarely names its month, but the camera's date does.
+`--months` keeps only files whose capture date (DateTimeOriginal) falls in those months, and scans more of each category.
 """
 from __future__ import annotations
 
@@ -99,8 +105,10 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # Dec 7: from November to February one file of the sunshine beat is in season ("Downtown Fort Worth", bare trees), so every
     # sunny forecast drew it: six of the last 61 photos, the Dec 6 and Dec 7 forecasts back to back. Clear days over the city
     # (the first fetch found summer bridges and a rainy Dallas tour: a file named for a winter month is a winter picture)
-    "sunshine": (["Trinity River in Fort Worth, Texas"], ["Fort Worth December", "Fort Worth January", "Fort Worth February",
-                                                          "Fort Worth skyline winter", "Fort Worth skyline blue sky"]),
+    "sunshine": (["Trinity River in Fort Worth, Texas", "Skylines of Fort Worth, Texas", "Downtown Fort Worth",
+                  "Sundance Square", "Fort Worth Water Gardens", "Trinity Park (Fort Worth, Texas)"],
+                 ["Fort Worth December", "Fort Worth January", "Fort Worth February",
+                  "Fort Worth skyline winter", "Fort Worth skyline blue sky", "Downtown Fort Worth skyline"]),
     "bbq": (["Barbecue in Texas"], ["Texas barbecue brisket plate"]),
     "tacos": ([], ["tacos plate Texas"]),
     "power": ([], ["transmission lines Texas", "ERCOT"]),
@@ -137,9 +145,30 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
 }
 
 
+_TAKEN_RE = re.compile(r"\b(?:19|20)\d\d[-:](0[1-9]|1[0-2])(?:[-:](?:0[1-9]|[12]\d|3[01]))?\b")
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+           "december")
+_MONTH_NAME_RE = re.compile(r"\b(" + "|".join(_MONTHS) + r")\b(?:\s+\d{1,2},?)?\s+(?:19|20)\d\d\b", re.I)
+
+
+def taken_month(meta: dict) -> int | None:
+    """The month a Commons file was taken, from its camera date (DateTimeOriginal: "2019-12-14 13:45:00", or
+    `<time datetime="2021-01-30">30 January 2021</time>`), or None when it has none."""
+    raw = str((meta.get("DateTimeOriginal", {}) or {}).get("value", ""))
+    m = _TAKEN_RE.search(raw)
+    if m:
+        return int(m.group(1))
+    m = _MONTH_NAME_RE.search(re.sub(r"<[^>]+>", " ", raw))
+    return _MONTHS.index(m.group(1).lower()) + 1 if m else None
+
+
 def main() -> None:
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("out/library")
-    wanted = sys.argv[2:] or list(TOPICS)
+    args = sys.argv[1:]
+    months = next((tuple(int(x) for x in a.split("=", 1)[1].split(",") if x.strip())
+                   for a in args if a.startswith("--months=")), ())
+    args = [a for a in args if not a.startswith("--months=")]
+    out = Path(args[0]) if args else Path("out/library")
+    wanted = args[1:] or list(TOPICS)
     out.mkdir(parents=True, exist_ok=True)
     s = requests.Session()
     s.headers["User-Agent"] = UA
@@ -187,6 +216,8 @@ def main() -> None:
             return False
         if w < MIN_WIDTH or h < 600 or w / max(h, 1) > 3.2 or h / max(w, 1) > 1.6:
             return False
+        if months and taken_month(meta) not in months:
+            return False
         url = info.get("thumburl") or info["url"]
         try:
             r = get(url)
@@ -202,7 +233,7 @@ def main() -> None:
         desc = re.sub(r"<[^>]+>", "", (meta.get("ImageDescription", {}) or {}).get("value", "")).strip()[:240]
         cands.append({"file": name, "topic": topic, "title": title, "how": how, "license": lic, "artist": artist,
                       "credit": f"Photo: {artist} via Wikimedia Commons ({lic})", "description": desc,
-                      "source_url": info.get("descriptionurl"), "width": w, "height": h})
+                      "source_url": info.get("descriptionurl"), "width": w, "height": h, "taken_month": taken_month(meta)})
         seen.add(title)
         return True
 
@@ -213,7 +244,8 @@ def main() -> None:
             if kept >= PER_TOPIC:
                 break
             try:
-                pages = pages_for({"generator": "categorymembers", "gcmtitle": f"Category:{cat}", "gcmtype": "file", "gcmlimit": 60})
+                pages = pages_for({"generator": "categorymembers", "gcmtitle": f"Category:{cat}", "gcmtype": "file",
+                                   "gcmlimit": 250 if months else 60})
             except Exception as exc:
                 print("category failed", cat, exc)
                 continue
