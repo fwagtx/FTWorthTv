@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-091220/01-fort-worth-homeowners-drop-lawsuits-over-failed/post.jpg",
+    "credit": "Photo: Matthew Sgroi | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/15/fort-worth-homeowners-drop-lawsuits-over-failed-keller-isd-split/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-091220/01-fort-worth-homeowners-drop-lawsuits-over-failed/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth homeowners drop lawsuits over failed Keller ISD split",
+    "caption": "Trustees will consider a policy Thursday that would prevent the board from initiating a district split through a resolution. The Heritage Homeowners Association voted Monday to voluntarily dismiss the lawsuits, citing changes in district leadership and a proposed policy that would restrict future efforts to split Keller ISD.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/15/fort-worth-homeowners-drop-lawsuits-over-failed-keller-isd-split/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Keller Texas",
+    "location": "Keller, TX"
+  },
+  "story": {
+    "id": "09336b1894e0481c",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth homeowners drop lawsuits over failed Keller ISD split",
+    "summary": "Trustees will consider a policy Thursday that would prevent the board from initiating a district split through a resolution. Following a nearly two-year legal fight against Keller ISD , a north Fort Worth homeowners association is ending two lawsuits alleging former trustees violated state transparency laws while pursuing a split of the district . The Heritage Homeowners Association voted Monday to voluntarily dismiss the lawsuits, citing changes in district leadership and a proposed policy that would restrict future efforts to split Keller ISD. No settlement agreement was reached, Cary Moon, chairman of the Heritage Legal Task Force, confirmed during a Tuesday news conference. On Thursday, Keller ISD trustees will consider adoption of a policy prohibiting the board from initiating detachment and creation of a new school district through a board resolution — an avenue previously…",
+    "url": "https://fortworthreport.org/2026/12/15/fort-worth-homeowners-drop-lawsuits-over-failed-keller-isd-split/",
+    "published": "2026-12-15T22:15:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_2118-300x225.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "Keller ISD"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "Heritage Homeowners Association President Brian Black, second from right, announces the association’s decision to voluntarily dismiss two lawsuits against Keller ISD during a Dec. 15, 2026, news conference at the Heritage Clubhouse in north",
+      "page_credit": "Matthew Sgroi | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 0.2056
+  }
+}

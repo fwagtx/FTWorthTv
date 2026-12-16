@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=wqHfBUpTano",
+  "scheduled_at": "2026-12-16T15:37:20.991636+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Salvation Army of North Texas struggles to recruit holiday bell ringers",
+    "caption": "WATCH: Salvation Army of North Texas struggles to recruit holiday bell ringers\n\nThe Salvation Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in its Red Kettle Campaign.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=wqHfBUpTano\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9431809a7e22ccc1",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Salvation Army of North Texas struggles to recruit holiday bell ringers",
+    "summary": "The Salvation Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in its Red Kettle Campaign.",
+    "url": "https://www.youtube.com/watch?v=wqHfBUpTano",
+    "published": "2026-12-16T04:29:41+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/wqHfBUpTano/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "wqHfBUpTano",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 184,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.1845
+  }
+}
