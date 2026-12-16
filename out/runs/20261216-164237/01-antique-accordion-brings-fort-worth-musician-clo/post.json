@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-164237/01-antique-accordion-brings-fort-worth-musician-clo/post.jpg",
+    "credit": "Photo: Stephen Montoya for Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/16/antique-accordion-brings-fort-worth-musician-closer-to-his-roots/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-164237/01-antique-accordion-brings-fort-worth-musician-clo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Antique accordion brings Fort Worth musician closer to his roots",
+    "caption": "Adrian Garza embraces the accordion to preserve its distinctive Tex-Mex sound alongside the city’s Mexican American musical heritage. The accordion has a sound that is hard to mistake — bright, expressive and impossible to ignore.\n\nFor generations, it has shaped the musical landscape of Fort Worth’s Northside, where Mexican American musicians help blend country, conjunto and the rhythms of the borderlands into one sound. But traditions don’t survive on nostalgia alone.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/16/antique-accordion-brings-fort-worth-musician-closer-to-his-roots/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "46f8cef6930ac723",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Antique accordion brings Fort Worth musician closer to his roots",
+    "summary": "Adrian Garza embraces the accordion to preserve its distinctive Tex-Mex sound alongside the city’s Mexican American musical heritage. Welcome to The Soundcheck , a biweekly music column keeping you in the loop on what’s happening across the Tarrant music scene. The accordion has a sound that is hard to mistake — bright, expressive and impossible to ignore. For generations, it has shaped the musical landscape of Fort Worth’s Northside, where Mexican American musicians help blend country, conjunto and the rhythms of the borderlands into one sound. But traditions don’t survive on nostalgia alone. Preservation requires people willing not only to learn the music but also to play it and pass it on. Fort Worth musician Adrian Garza is doing just that. As he prepares to release his next album, Texas Son , in spring 2027, he is embracing the accordion both as an instrument and a connection to…",
+    "url": "https://fortworthreport.org/2026/12/16/antique-accordion-brings-fort-worth-musician-closer-to-his-roots/",
+    "published": "2026-12-16T22:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Lead-Adrian-Photo-300x168.jpg",
+    "image_credit": "Photo: Stephen Montoya for Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "music",
+        "The Soundcheck"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Fort Worth musician Adrian Garza is turning his passion for vintage accordions into a mission to preserve a rich musical heritage. (Stephen Montoya for Fort Worth Report)",
+      "page_credit": "Stephen Montoya for Fort Worth Report"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.3834
+  }
+}
