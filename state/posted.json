@@ -629,6 +629,11 @@
       "reason": "daily cap for community reached",
       "title": "City of Fort Worth says city growth isn't producing higher property tax revenue"
     },
+    "210738cf32e9fd79": {
+      "at": "2026-12-16T00:47:02.532675+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth nonprofit helps human trafficking survivors rebuild their lives: 11 Days of Giving"
+    },
     "23f159b72f2c68b0": {
       "at": "2026-12-14T21:44:52.095238+00:00",
       "reason": "daily cap for crime reached",
@@ -719,11 +724,6 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect arrested after 2 people shot Friday in White Settlement"
     },
-    "8c44beab5749a5e4": {
-      "at": "2026-12-14T00:25:13.280955+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Teen arrested in fatal Fort Worth shooting"
-    },
     "9a3d8227649eccdf": {
       "at": "2026-12-15T20:54:47.641448+00:00",
       "reason": "daily cap for community reached",
@@ -793,6 +793,11 @@
       "at": "2026-12-14T04:49:50.520962+00:00",
       "reason": "daily cap for culture reached",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "d2216ea9bd381295": {
+      "at": "2026-12-16T00:47:02.532672+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth nonprofit helps teens rescued from Tren de Aragua sex trafficking ring"
     },
     "d2295ac3b1cc0834": {
       "at": "2026-12-14T04:14:00.521527+00:00",
@@ -9474,7 +9479,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-15T22:17:14.426940+00:00",
+      "at": "2026-12-16T00:47:02.533493+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
