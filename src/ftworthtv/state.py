@@ -146,6 +146,14 @@ class State:
         key = photo_key(photo_id)
         return any(photo_key(u) == key for u in self.data.get("used_photos", []))
 
+    def photo_last_seen(self, photo_id: str | None) -> int:
+        """Where a photo last ran among the recent ones (a larger number is more recent), or -1 when it has not run lately:
+        when every right picture has run lately, the one seen longest ago goes next (Dec 16)."""
+        if not photo_id:
+            return -1
+        key = photo_key(photo_id)
+        return max((i for i, u in enumerate(self.data.get("used_photos", [])) if photo_key(u) == key), default=-1)
+
     def flag(self, name: str) -> str | None:
         return self.data.get("flags", {}).get(name)
 

@@ -784,8 +784,12 @@ def in_season(entry: dict, month: int) -> bool:
 
 
 def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recently_used=None, rng: random.Random | None = None,
-         text: str | None = None, month: int | None = None, title_words: str | None = None) -> LibraryPhoto | None:
-    """The first topic with a photo not used in this run or recently; a random one among its files for variety.
+         text: str | None = None, month: int | None = None, title_words: str | None = None,
+         last_seen=None) -> LibraryPhoto | None:
+    """The first topic with a photo not used in this run or recently; a random one among its files for variety. When
+    every right photo ran lately, `last_seen` (where a photo last ran, larger is more recent) sends the one seen longest
+    ago: Dec 16, two school-bus pictures had both run in the last 80 posts, and the random draw gave Dell City ISD's bus
+    seven ISD stories in a row (8 of the last 80 photos) while the Army's "Back to school" buses, last seen Dec 4, waited.
     A photo that shows one agency or one owner (a "DFW Airport Police" SUV) carries `only_when` phrases and is used only
     when the story names one of them: a reader takes the badge on the door for the subject of the post.
     `title_words` ("christmas|wreaths|...") keeps only files whose title names one of them: a culture moment's picture
@@ -809,6 +813,9 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one
+        if not fresh and have and last_seen:
+            oldest = min(last_seen(e.get("id")) for e in have)        # and the one seen longest ago beats one seen yesterday
+            pool = [e for e in have if last_seen(e.get("id")) == oldest]
         if pool:
             e = rng.choice(pool)
             return LibraryPhoto(id=e["id"], path=root / e["file"], topic=topic, credit=clean_credit(e.get("credit", "Photo: Wikimedia Commons")),

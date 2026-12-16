@@ -659,6 +659,34 @@ def test_dec16_a_sunny_winter_forecast_has_more_than_one_picture_in_season():
     assert {p.id for p in got} <= new and len({p.id for p in got}) == 2
 
 
+def test_dec16_when_every_right_picture_ran_lately_the_one_seen_longest_ago_goes_next(tmp_path):
+    """Dec 16: the school-bus topic's two pictures had both run in the last 80 posts, so each ISD story drew one at random,
+    and Dell City ISD's bus ran on seven ISD stories in a row from Dec 5 to Dec 14 (8 of the last 80 photos) while the Army's
+    "Back to school" buses, last seen Dec 4, waited. When every right picture ran lately, the one seen longest ago goes next."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick
+    from ftworthtv.state import State
+    root = Path(__file__).resolve().parents[1]
+    army, dell = "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri", "lib-dell-city-isd-school-bus-jpg"
+    state = State(tmp_path / "posted.json")
+    state.data["used_photos"] = [army, "lib-x", army, "lib-y", dell, "lib-z", dell, dell]
+    assert (state.photo_last_seen(army), state.photo_last_seen(dell), state.photo_last_seen("lib-never")) == (2, 7, -1)
+    assert state.photo_last_seen("school-bus-" + dell) == 7                  # a topic's copy of a file is the same photo
+    text = "Fort Worth ISD managers approved $5 million for fuel services and school repairs"
+
+    def picks(**kw):
+        return {pick(root, ["school-bus", "schools"], rng=random.Random(seed), text=text, month=12, **kw).id for seed in range(12)}
+
+    memory = {"recently_used": state.photo_recently_used, "last_seen": state.photo_last_seen}
+    assert picks(**memory) == {army}
+    state.data["used_photos"].append(army)                 # the Army's buses ran last: Dell City's bus goes next
+    assert picks(**memory) == {dell}
+    state.data["used_photos"] = [army]                     # a picture that has not run lately still comes first
+    assert picks(**memory) == {dell}
+    assert len(picks()) == 2                               # with no memory the pick stays a draw among the right ones
+
+
 def test_another_dfw_citys_cold_case_and_a_traditions_history_are_not_this_pages_news():
     """Nov 26, render 263: FOX 4's "Trackdown: Help find Dallas rapper BFG Baandz's killer" (a shooting "earlier this year")
     and CBS News Texas's "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history"."""

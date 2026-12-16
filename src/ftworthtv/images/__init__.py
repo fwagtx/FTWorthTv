@@ -444,6 +444,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 return None
             return pick_library(settings.root, lib_topics, used=exclude_photos,
                                 recently_used=state.photo_recently_used if state is not None else None,
+                                last_seen=state.photo_last_seen if state is not None else None,
                                 text=f"{story.title} {story.summary or ''}", title_words=moment_words or None)
 
         def label_for_library(photo):
