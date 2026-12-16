@@ -945,6 +945,33 @@ def reaction_clause(title: str) -> str:
     return title[m.start():]
 
 
+# Dec 16, render 925: Billboard's "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas" (the country singer's set
+# in the first intermission of the Stars' outdoor game at AT&T Stadium) drew the Stars' ice inside the American Airlines Center
+# from "NHL": a performer booked for a game, a festival or a stage is the subject, and the event's league, team or venue is where
+# the performer plays, not who. The performer's own topic or a search for the performer, never the event's picture. (A player
+# is another matter: the team's arena at a home game stands in for Cooper Flagg's 33 points.)
+_PERFORMER_BOOKED_RE = re.compile(r"^\s*(?:(?:is|was|will|to|set to|tapped to|picked to|chosen to|named to|announced to|confirmed to)\s+)?"
+                                  r"(?:headline[sd]?|headlining|perform(?:s|ed|ing)?|sing(?:s|ing)?|sang|"
+                                  r"(?:play(?:s|ed|ing)?|rock(?:s|ed|ing)?)\s+(?:the\s+)?(?:halftime|intermission|pregame|"
+                                  r"post-?game|anthem)|"
+                                  r"(?:to\s+)?(?:sing|perform)\s+(?:the\s+)?(?:national\s+)?anthem)\b", re.I)
+
+
+def performer_booked(name: str, title: str) -> bool:
+    """'Riley Green to Headline NHL Stadium Series Outdoor Game in Texas': the headline's first name is a performer booked
+    for an event (to headline, perform, sing, play the halftime show)."""
+    if not name or not title:
+        return False
+    i = title.find(name)
+    if i < 0:                                      # a surname the story completed ("Green" -> "Riley Green")
+        last = name.split()[-1]
+        m = re.search(r"\b" + re.escape(last) + r"\b", title)
+        if not m:
+            return False
+        i, name = m.start(), last
+    return bool(_PERFORMER_BOOKED_RE.match(title[i + len(name):]))
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     found = entities(title, body)
     kin = [n for n in found if private_person(n, title)]
@@ -961,6 +988,8 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         subjects = [n for n in subjects if n.lower() in head or not _institution_words(n, title)]   # render 922
     if _DEATH_RE.search(title or "") and any(looks_like_person(n) for n in subjects):
         subjects = [n for n in subjects if looks_like_person(n)]   # a death is about the person: no team, venue or honor photo
+    if subjects and looks_like_person(subjects[0]) and performer_booked(subjects[0], title):
+        subjects = subjects[:1]                    # the performer, never the event's team, league or venue (render 925)
     topics = entity_topics_for(subjects, category, title, body)
     if light_show(title):
         topics = []                  # the garden by day is not the light trail (Nov 23: Christmas in the Garden, Oct 2019 arbors)

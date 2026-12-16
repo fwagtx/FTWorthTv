@@ -477,7 +477,10 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                # Hart."), which on our page reads as our own board and supporters
                "news decisions are made independently", "independently of our board", "our editorial independence",
                "editorial independence policy", "financial supporter of the fort worth report",
-               "financial supporters of the fort worth report")
+               "financial supporters of the fort worth report",
+               # Dec 16, render 925: Billboard's artist box, "Explore Riley Green See latest videos, charts and news", went
+               # into the Riley Green caption as a sentence of the story
+               "latest videos, charts and news")
 
 
 def is_boilerplate(text: str) -> bool:

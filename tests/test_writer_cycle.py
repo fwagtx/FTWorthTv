@@ -11500,3 +11500,28 @@ def test_render_922_a_timeline_of_the_story_so_far_is_not_news(settings):
     report = run(settings, now=now, stories=stories, publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "tt922" and r == "a timeline (the story so far), not news" for s, r in report.dropped), report.dropped
+
+
+def test_render_925_billboards_artist_box_is_not_a_sentence_of_the_story(settings):
+    """Dec 16, render 925: Billboard's artist box, "Explore Riley Green See latest videos, charts and news", went into the
+    Riley Green caption as a sentence of the story."""
+    from ftworthtv.writer import is_boilerplate
+    assert is_boilerplate("Explore Riley Green See latest videos, charts and news.")
+    assert is_boilerplate("Explore Lainey Wilson See latest videos, charts and news")
+    assert not is_boilerplate("Green will perform during the first intermission of the Feb. 20 game at AT&T Stadium in Arlington, Texas.")
+    summary = ("Riley Green is set to headline the NHL Stadium Series Outdoor Game in Texas in February. Riley Green just celebrated "
+               "his first win as a coach on NBC’s The Voice , thanks to his team’s champion contestant Joe Henley. Now, Green is set "
+               "to bring his own winning hits to the stage when he headlines the 2027 Navy Federal Credit Union NHL Stadium Series "
+               "Outdoor Game next year. Explore Riley Green See latest videos, charts and news. Green will perform during the first "
+               "intermission of the Feb. 20 game at AT&T Stadium in Arlington, Texas. There, the Dallas Stars will take on the Vegas "
+               "Golden Knights. Live coverage of the game will begin at 8 p.m. ET, airing on ABC, SN1 and TVAS2. Related Superdrag "
+               "Parts Ways With Founding Drummer Don Coffey Jr.: 'It's Not Something Any of Us Wanted' OFFICIAL HIGE DANDISM Talk "
+               "Creative Process of Pokémon 30th Collab 'Evergreen,' Depicting Growth and 'Updating the…")
+    now = datetime(2026, 12, 16, 16, 20, tzinfo=timezone.utc)
+    story = Story(id="rg925", source="Billboard", source_kind="rss", title="Riley Green to Headline NHL Stadium Series Outdoor Game in Texas",
+                  summary=summary, published=datetime(2026, 12, 16, 16, 0, tzinfo=timezone.utc),
+                  url="https://www.billboard.com/music/country/riley-green-headline-nhl-stadium-series-outdoor-game-texas-1236407760/",
+                  extra={"national": True, "scope": "local", "feed_tags": ["Country", "Music", "genre country", "sports", "TV / Film"]})
+    caption = template_copy(story, settings, now).caption
+    assert "latest videos" not in caption.lower() and "explore riley green" not in caption.lower(), caption
+    assert "first intermission of the Feb. 20 game at AT&T Stadium" in caption, caption

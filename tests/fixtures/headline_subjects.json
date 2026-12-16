@@ -1019,5 +1019,42 @@
    "capitol"
   ],
   "lesson": "Dec 16 (render 922): KENS 5's story on Bexar County's screwworm cases (the latest found in a dog) drew the Texas Capitol in Austin as topic:capitol, for the \"Texas lawmakers\" of its trailing clause: the news is the screwworm cases, and lawmakers who call for, urge, weigh or ask in an \"as ...\" clause are the reaction to it (their letter went to Washington; the Capitol had no part in it). An institution named only in that clause is not what the picture shows; the story takes a picture of screwworm, cattle or a pet, or none, never the building"
+ },
+ {
+  "title": "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas",
+  "body": "Riley Green is set to headline the NHL Stadium Series Outdoor Game in Texas in February. Green will perform during the first intermission of the Feb. 20 game at AT&T Stadium in Arlington, Texas. There, the Dallas Stars will take on the Vegas Golden Knights.",
+  "category": "sports",
+  "scope": "local",
+  "mode": "search",
+  "search": [
+   "Riley Green"
+  ],
+  "not_topics": [
+   "stars-ice",
+   "aac",
+   "att-stadium"
+  ],
+  "not_beat_topics": [
+   "stars-ice",
+   "aac"
+  ],
+  "lesson": "Dec 16 (render 925): Billboard's \"Riley Green to Headline NHL Stadium Series Outdoor Game in Texas\" (the country singer's set in the first intermission of the Stars and the Golden Knights at AT&T Stadium on Feb. 20) drew the Stars' ice inside the American Airlines Center from \"NHL\": a performer booked to headline, perform, sing the anthem or play the halftime show is the subject, never the event's team, league or venue (U2's Arlington stop searched for U2, never the stadium), and an outdoor game is never played in the team's arena"
+ },
+ {
+  "title": "Stars, Golden Knights to meet in NHL Stadium Series outdoor game at AT&T Stadium",
+  "body": "The Dallas Stars will host the Vegas Golden Knights on Feb. 20 at AT&T Stadium in Arlington.",
+  "category": "sports",
+  "scope": "local",
+  "mode": "entity",
+  "first_topic": "att-stadium",
+  "not_topics": [
+   "stars-ice",
+   "aac"
+  ],
+  "not_beat_topics": [
+   "stars-ice",
+   "aac"
+  ],
+  "lesson": "Dec 16 (render 925): an outdoor game (the NHL Stadium Series at AT&T Stadium, the Winter Classic, the Heritage Classic) is played in a football or baseball stadium: the stadium named in the headline is its place, never the Stars' ice inside the American Airlines Center"
  }
 ]

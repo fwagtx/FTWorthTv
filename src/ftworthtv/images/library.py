@@ -523,8 +523,17 @@ _JAIL_AS_SUBJECT_RE = re.compile(r"\b(?:recommend\w*|polic(?:y|ies)|proposals?|p
                                  r"funding|expansion|conditions|standards|inspections?|reforms?)\b", re.I)
 
 
+# Dec 16, render 925: Billboard's "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas" (the Stars and the Golden
+# Knights at AT&T Stadium on Feb. 20) drew the Stars' ice inside the American Airlines Center from "NHL": an outdoor game (the
+# NHL's Stadium Series, the Winter Classic) is played in a football or baseball stadium, never in the team's arena
+_OUTDOOR_GAME_RE = re.compile(r"\b(?:stadium series|winter classic|heritage classic|outdoor (?:hockey )?games?|"
+                              r"outdoor (?:nhl|hockey) (?:game|matchup|showdown)s?)\b", re.I)
+
+
 def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
+    if topic in ("stars-ice", "aac") and _OUTDOOR_GAME_RE.search(text or ""):
+        return True                  # an outdoor game is not the arena (render 925)
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):
         return True                  # a student's or a teacher's profile is about the person
     if topic == "school-bus" and _PRIVATE_SCHOOL_RE.search(text or "") and not _BUS_RE.search(text or ""):

@@ -801,3 +801,50 @@ def test_render_922_an_institution_reacting_in_an_as_clause_is_not_the_subject()
     assert reaction_clause("Fort Worth names Jane Doe as Police Chief") == ""
     assert reaction_clause("Bexar County Screwworm Cases Put Ranchers On Alert As Texas Lawmakers Call For Federal Action") == ""
     assert reaction_clause("") == ""
+
+
+def test_render_925_a_performer_booked_for_a_game_is_the_performer_never_the_teams_arena():
+    """Dec 16, render 925: Billboard's "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas" (the country singer's
+    set in the first intermission of the Stars and the Golden Knights at AT&T Stadium on Feb. 20) drew the Stars' ice inside
+    the American Airlines Center from "NHL". A performer booked to headline, perform or sing at a game is the subject (U2's
+    Arlington stop searched for U2, never the stadium), and an outdoor game is never played in the team's arena."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    from ftworthtv.images.subject import performer_booked
+    title = "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas"
+    body = ("Riley Green is set to headline the NHL Stadium Series Outdoor Game in Texas in February. Green will perform during "
+            "the first intermission of the Feb. 20 game at AT&T Stadium in Arlington, Texas. There, the Dallas Stars will take "
+            "on the Vegas Golden Knights.")
+    for cat in ("sports", "events"):
+        plan = plan_subject(title, body, cat)
+        assert plan.mode == "search" and plan.primary == "Riley Green" and not plan.entity_topics, plan
+        assert not {"stars-ice", "aac"} & set(topics_for(f"{title} {body}", cat, "local", title=title))
+    # a performer booked for a game, a festival or a stage: to headline, perform, sing the anthem, play the halftime show
+    for name, t in (("Riley Green", title), ("Riley Green", "Green to headline NHL Stadium Series game at AT&T Stadium"),
+                    ("George Strait", "George Strait to perform at AT&T Stadium in June"),
+                    ("Pat Green", "Pat Green to sing national anthem before Rangers opener"),
+                    ("Mariah Carey", "Mariah Carey Set to Sing National Anthem at 2027 Super Bowl"),
+                    ("Kirk Franklin", "Kirk Franklin headlines special holiday concert in Arlington"),
+                    ("Leon Bridges", "Leon Bridges to play the halftime show at the Cotton Bowl")):
+        assert performer_booked(name, t), (name, t)
+    # a player who leads, scores or plays the hero is the game's own subject, and a tour's colon title books nobody
+    for name, t in (("Dak Prescott", "Dak Prescott leads Cowboys past Eagles at AT&T Stadium"),
+                    ("Cooper Flagg", "Cooper Flagg scores 33 as Mavs keep Warriors winless since Curry's injury"),
+                    ("Jake Oettinger", "Jake Oettinger plays the hero as Stars beat Avalanche"),
+                    ("Ty Myers", "Ty Myers: The Legal Tour 2026 at Dickies Arena"),
+                    ("Joe Henley", title), ("Riley Green", ""), ("", title)):
+        assert not performer_booked(name, t), (name, t)
+    anthem = plan_subject("Pat Green to sing national anthem before Rangers opener", "", "sports")
+    assert anthem.mode == "search" and anthem.primary == "Pat Green" and not anthem.entity_topics, anthem
+    george = plan_subject("George Strait to perform at AT&T Stadium in June", "", "events")
+    assert george.mode == "search" and george.primary == "George Strait" and "att-stadium" not in george.entity_topics, george
+    # the players and the tour stop keep their pictures
+    assert plan_subject("Dak Prescott leads Cowboys past Eagles at AT&T Stadium", "", "sports").entity_topics == ["att-stadium"]
+    assert plan_subject("Ty Myers: The Legal Tour 2026 at Dickies Arena", "", "events").entity_topics == ["dickies-arena"]
+    # an outdoor game is played in a football or baseball stadium, never in the team's arena; a home game keeps the ice
+    outdoor = plan_subject("Stars, Golden Knights to meet in NHL Stadium Series outdoor game at AT&T Stadium", "", "sports")
+    assert outdoor.mode == "entity" and outdoor.entity_topics[0] == "att-stadium" and "stars-ice" not in outdoor.entity_topics
+    for t in ("Stars to host Blues in the 2027 Winter Classic", "NHL Stadium Series returns to Texas",
+              "Stars win outdoor game in front of 70,000"):
+        assert topic_excluded("stars-ice", t) and topic_excluded("aac", t), t
+    assert not topic_excluded("stars-ice", "Dallas Stars beat Predators 4-2")
+    assert plan_subject("Dallas Stars beat Predators 4-2", "", "sports").entity_topics == ["stars-ice"]
