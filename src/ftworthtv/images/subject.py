@@ -620,6 +620,16 @@ def entities(title: str, body: str = "") -> list[str]:
             words = words[1:]                              # "Big crash on I-35W" -> no "Big"; "at Big Bear's Smokehouse" keeps it
             dropped_first = True
         words = [w for w in words if not _ORDINAL_RE.match(w)]    # "Macy's 100th Thanksgiving Day Parade" -> the parade, not "Macy"
+        # Dec 16, render 940: the Fort Worth Business Press's "Worthington Bank to Relocate Downtown Fort Worth Headquarters to
+        # City Center" dropped "City" as a common word, kept "Center" because the text writes "City Center Tower One", and the
+        # search for any "center" drew a concrete hall with a glass front beside a red-and-white lattice tower, nowhere in Fort
+        # Worth, for the bank's new downtown home. A building's generic word left alone once the capitalised common word before
+        # it goes ("City Center", "City Hall closes early", "New Park") is any town's center, hall or park: no subject on its own
+        after_common = dropped_first or (i > 0 and tokens[i - 1] != "|" and _capitalised(tokens[i - 1])
+                                         and _clean(tokens[i - 1]).lower() in STOP)
+        if after_common and len(words) == 1 and words[0].lower() in GENERIC_PLACE_WORDS:
+            i = max(j, i + 1)
+            continue
         if len(words) == 1 and words[0].islower() and words[0] in INSTITUTION_FALLBACK:
             # Dec 2, render 472: "No. 2 metro" left "metro" once the number went, and the photo search found Stockholm's Stadion
             # metro station for CultureMap's DFW apartments story: an institution word with no name before it is not a subject

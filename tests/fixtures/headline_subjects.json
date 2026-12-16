@@ -1099,5 +1099,19 @@
    "Now"
   ],
   "lesson": "Dec 16 (render 932): Texas Monthly's Tim Dunn column searched \"Now\" and found a harbour tender named ONLY NOW at Rhodes: the text opens sentences with \"Now, ...\", \"No person ...\" and \"“Let’s ...\" and never writes those words in lowercase, so they counted as names. A word the text capitalises only to open a sentence is a name only when it could be one: an adverb, a conjunction, a pronoun or \"let\" never is."
+ },
+ {
+  "title": "Worthington Bank to Relocate Downtown Fort Worth Headquarters to City Center",
+  "body": "Worthington Bank announces plans to relocate its downtown Fort Worth headquarters and full-service branch to City Center Tower One in 2027. As the independent bank approaches its 25th year of operation, the move marks another milestone in its growth and reinforces its longstanding commitment to the downtown Fort Worth community.",
+  "category": "business",
+  "scope": "local",
+  "mode": "search",
+  "search": [
+   "Worthington Bank"
+  ],
+  "not_search": [
+   "Center"
+  ],
+  "lesson": "Dec 16 (render 940): the Fort Worth Business Press's Worthington Bank story, drafted for 6:21 pm, dropped \"City\" from \"City Center\" as a common word and kept \"Center\" because the text writes \"City Center Tower One\"; the search for any \"center\" drew a concrete hall with a glass front beside a red-and-white lattice tower, nowhere in Fort Worth. A building's generic word left alone once the capitalised common word before it goes (\"City Center\", \"City Hall\", \"New Park\") is any town's: no subject on its own"
  }
 ]

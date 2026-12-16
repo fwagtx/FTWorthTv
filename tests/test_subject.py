@@ -6,6 +6,15 @@ def test_headline_subjects():
     assert entities("Largest enrollment drop in Texas' recorded history means challenges for public schools, Morath says", "Mike Morath said.") == ["Texas"]
     assert entities("Northwest ISD approves revised high school boundaries after parents speak out") == ["Northwest ISD"]
     assert entities("Fort Worth police set new policies for Flock cameras", "Flock cameras.") == ["Fort Worth police", "Flock"]
+    # render 940: "City" goes as a common word, and the "Center" left behind is any town's center (a hall beside a lattice tower)
+    assert entities("Worthington Bank to Relocate Downtown Fort Worth Headquarters to City Center",
+                    "Worthington Bank announces plans to relocate its downtown Fort Worth headquarters and full-service branch to "
+                    "City Center Tower One in 2027.") == ["Worthington Bank", "Fort Worth"]
+    assert entities("City Hall closes early Friday", "City Hall will close at noon.") == []          # opening the headline too
+    assert entities("Protesters gather at City Hall over budget", "Dozens rallied outside City Hall on Tuesday.") == []
+    assert entities("Voters will likely decide Dallas City Hall's future in May election") == ["Dallas City Hall"]   # a named one stays
+    assert entities("Southlake Town Square tree lighting is Friday", "Southlake Town Square hosts it.") == ["Southlake Town Square"]
+    assert entities("Hall scores 20 as TCU beats Baylor", "Micah Hall scored 20 points.")[0] == "Hall"   # a surname: not this rule
 
 
 def test_plan_picks_the_subject_not_the_venue():
