@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T19:38:03.889130+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-131303/02-tcu-football-adds-big-ten-foe-to-updated-2027-sc/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-131303/02-tcu-football-adds-big-ten-foe-to-updated-2027-sc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU Football Adds Big Ten Foe to Updated 2027 Schedule",
+    "caption": "TCU will host Big Ten-member Oregon on Sept. 18, 2027, the program announced as part of an updated schedule for next season, the first under head coach Jason Eck.",
+    "first_comment": "Source: TCU Athletics https://gofrogs.com/news/2026/12/16/tcu-football-adds-big-ten-foe-to-updated-2027-schedule\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "00095771505dadca",
+    "source": "TCU Athletics",
+    "source_kind": "rss",
+    "title": "TCU Football Adds Big Ten Foe to Updated 2027 Schedule",
+    "summary": "FORT WORTH – TCU will host Big Ten-member Oregon on Sept. 18, 2027, the program announced today as part of an updated schedule for next season, the first under head coach Jason Eck.",
+    "url": "https://gofrogs.com/news/2026/12/16/tcu-football-adds-big-ten-foe-to-updated-2027-schedule",
+    "published": "2026-12-16T18:00:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/14/251108_IowaState_RS-03.jpg",
+    "image_credit": "Photo: TCU Athletics",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Football"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 0.7526
+  }
+}
