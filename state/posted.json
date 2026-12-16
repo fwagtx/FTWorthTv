@@ -791,10 +791,25 @@
       "reason": "daily cap for politics reached",
       "title": "Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas"
     },
+    "b5817ce6ce40a80d": {
+      "at": "2026-12-16T16:25:12.447636+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspect shot by off-duty Dallas ISD officer identified after armed ATM robbery, affidavit says"
+    },
+    "b9d80231409955aa": {
+      "at": "2026-12-16T16:25:12.447643+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Mansfield ISD approves school closures amid $20 million budget shortfall, dropping enrollment"
+    },
     "bdd79b2cb2eb4018": {
       "at": "2026-12-15T19:13:31.928738+00:00",
       "reason": "daily cap for crime reached",
       "title": "FWPD discusses recent deadly police shooting at MHMR office"
+    },
+    "c04fa574f806f24d": {
+      "at": "2026-12-16T16:25:12.447646+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Mansfield ISD school board approves campus consolidation plan"
     },
     "c39195d51418c311": {
       "at": "2026-12-14T19:17:43.617460+00:00",
@@ -841,6 +856,11 @@
       "reason": "daily cap for community reached",
       "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
+    "db82c3bb17528f2c": {
+      "at": "2026-12-16T16:25:12.447651+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Mansfield ISD approves plan to consolidate schools"
+    },
     "de067657203439d2": {
       "at": "2026-12-16T13:16:31.861644+00:00",
       "reason": "daily cap for crime reached",
@@ -855,6 +875,11 @@
       "at": "2026-12-15T16:20:54.495572+00:00",
       "reason": "daily cap for crime reached",
       "title": "Amazon employee killed in shooting outside warehouse near DFW Airport"
+    },
+    "edb26fa516e9f588": {
+      "at": "2026-12-16T16:25:12.447640+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
     },
     "ef8b11e11dddf97c": {
       "at": "2026-12-15T16:43:58.133499+00:00",
@@ -9594,11 +9619,6 @@
       "reason": "retry: photo does not fit: a stone plaque in Paris's Père-Lachaise cemetery to the victims of the 1994 genocide against the Tutsi, neither t",
       "title": "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots"
     },
-    "0878b56f58c89d1d": {
-      "at": "2026-12-15T16:20:54.497143+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Al Pacino, Samuel L. Jackson and Kathryn Hahn Among Presenters for Golden Globes Special Honoring Melissa McCarthy and Sylvester Stallone"
-    },
     "098e5e7ce3df9953": {
       "at": "2026-12-16T14:51:34.771289+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -9608,11 +9628,6 @@
       "at": "2026-12-16T14:22:01.832736+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "MacKenzie Scott donates $1B to Feeding America, millions to go to North Texas food banks"
-    },
-    "135d11b643cb4f09": {
-      "at": "2026-12-15T16:20:54.497151+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
     },
     "1ac293b66ba55b13": {
       "at": "2026-12-16T14:51:34.771287+00:00",
@@ -9644,25 +9659,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
     },
-    "59acda5dfe1be908": {
-      "at": "2026-12-15T16:20:54.497077+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
-    },
     "6957d4a8c349a80e": {
       "at": "2026-12-15T20:54:47.640636+00:00",
       "reason": "retry: wrong category: Arlington's home fire-safety notice was filed as weather for \"Put a Freeze on\"; it is community, today's community ca",
       "title": "Put a Freeze on Winter Fire Risks"
-    },
-    "7216f92135cb55dc": {
-      "at": "2026-12-15T16:20:54.497149+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Arlington junior high school evacuated after electronic device malfunctioned, produced smoke"
-    },
-    "7f5ea0a2f2e335b6": {
-      "at": "2026-12-15T16:20:54.497138+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Al Pacino, Carol Burnett & Samuel L. Jackson Among Presenters And Guests For Golden Globes Special Honoring Melissa McCarthy & Sylvester Sta"
     },
     "82b4ba3b8189df26": {
       "at": "2026-12-16T00:14:34.882752+00:00",
@@ -9693,6 +9693,11 @@
       "at": "2026-12-15T21:15:46.835777+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
+    },
+    "aa1bc2a38e2c4a66": {
+      "at": "2026-12-16T16:25:12.446320+00:00",
+      "reason": "retry: the Stars' indoor arena for a singer's set at an outdoor game at AT&T Stadium; Billboard's 'See latest videos' box in the caption",
+      "title": "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas"
     },
     "af1ce9ba7779faad": {
       "at": "2026-12-16T15:21:30.614976+00:00",
@@ -9735,7 +9740,7 @@
       "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
     },
     "da3664cec8a98312": {
-      "at": "2026-12-16T13:50:50.069948+00:00",
+      "at": "2026-12-16T16:25:12.448979+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS RECEIVES FUNDING THROUGH VERIZON AI SKILLS FOR AMERICA TO EXPAND AI TRAINING AND CAREER OPPORTUNITIES"
     },
