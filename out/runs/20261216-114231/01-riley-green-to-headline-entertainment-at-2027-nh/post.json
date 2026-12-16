@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-114231/01-riley-green-to-headline-entertainment-at-2027-nh/post.jpg",
+    "credit": "Photo: Patriarca12 (CC BY 4.0) via Wikimedia",
+    "license": "openverse-cc",
+    "provider": "openverse",
+    "source_url": "https://commons.wikimedia.org/w/index.php?curid=76819929",
+    "photo_id": "openverse-1666420c-7825-4c53-abed-f0c09d09b0c5",
+    "subject": "entity:nhl stadium series"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-114231/01-riley-green-to-headline-entertainment-at-2027-nh/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium",
+    "caption": "Riley Green will perform during the first intermission as the Dallas Stars and Vegas Golden Knights face off in the outdoor game at AT&T Stadium.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nhl/stars/riley-green-nhl-stadium-series-game-att-stadium-texas-dallas-stars/287-92a2901b-a03a-40b1-8153-ad52ae791343\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "41cb60eee83c67ec",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium",
+    "summary": "Riley Green will perform during the first intermission as the Dallas Stars and Vegas Golden Knights face off in the outdoor game at AT&T Stadium.",
+    "url": "https://www.wfaa.com/article/sports/nhl/stars/riley-green-nhl-stadium-series-game-att-stadium-texas-dallas-stars/287-92a2901b-a03a-40b1-8153-ad52ae791343",
+    "published": "2026-12-16T17:30:48+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/c74f517c-0981-419c-bb94-9bef7e1d6a43/20261216T171943/c74f517c-0981-419c-bb94-9bef7e1d6a43_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "stars",
+        "sports",
+        "nhl"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0266
+  }
+}
