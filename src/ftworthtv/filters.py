@@ -500,10 +500,30 @@ def outlet_press_room(url: str) -> bool:
     return bool(_PRESS_ROOM_RE.search(url or ""))
 
 
+# Dec 16, render 924: Variety's "'Lincoln Lawyer' Sets Fifth and Final Season Release Date at Netflix" (Deadline carried it too:
+# "'The Lincoln Lawyer' Sets Premiere Date For Fifth & Final Season As First-Look Images Drop") passed as a moment on "final
+# season" and was drafted with a stock TV remote. A series' season or a streaming release getting its date is the trades'
+# scheduling beat; the premiere, when it airs, is the moment (render 515's "'Practical Magic 2' Sets HBO Max Streaming Release
+# Date" was skipped the same way). Only television and streaming: a console's or a game's release date can be a watchlist moment
+_SCREEN_RE = re.compile(r"\b(?:seasons?|(?<!world )series|miniseries|docuseries|episodes?|netflix|hbo max|disney\+|hulu|peacock|"
+                        r"paramount\+|prime video|apple tv\+|streaming|streamer)(?!\w)", re.I)
+_DATE_SET_RE = re.compile(r"\b(?:sets?|setting|announces?|announced|reveals?|revealed|unveils?|unveiled|gets?|got|lands?|landed|"
+                          r"confirms?|confirmed|locks?|locked)\b[^.:;!?|]{0,60}?\b(?:premiere|release|launch|debut|streaming|"
+                          r"return) dates?\b|"
+                          r"\b(?:premiere|release|launch|debut|streaming|return) dates?\b[^.:;!?|]{0,30}?\b(?:set|revealed|"
+                          r"announced|confirmed|unveiled|locked)\b", re.I)
+
+
+def screen_date_set(title: str) -> bool:
+    """A series' season or a streaming release getting its premiere or release date: the trades' scheduling news."""
+    t = title or ""
+    return bool(_DATE_SET_RE.search(t) and _SCREEN_RE.search(t))
+
+
 def industry_trade(title: str, url: str = "", summary: str = "") -> bool:
     lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0][:400]
     return bool(_INDUSTRY_TRADE_RE.search(title or "") or _INDUSTRY_TRADE_RE.search(url or "")
-                or any(_BRAND_DEAL_RE.search(x) for x in (title or "", url or "", lead)))
+                or any(_BRAND_DEAL_RE.search(x) for x in (title or "", url or "", lead)) or screen_date_set(title))
 
 
 # Dec 9, render 688: The Hollywood Reporter's "Disney+ to Stream Telenovela 'Family Secrets' Episodes Early in Portugal Under

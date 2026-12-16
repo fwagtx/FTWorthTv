@@ -594,3 +594,38 @@ def test_render_867_a_quoted_title_does_not_make_a_national_story_local(settings
     why = {s.id: r for s, r in dropped}
     assert why.get("q1") == "national outlet, no watchlist or shared big-moment term", (kept, dropped)
     assert [s.extra.get("scope") for s in kept if s.id == "q4"] == ["local"], (kept, dropped)
+
+
+def test_render_924_a_season_getting_its_date_is_the_trades_scheduling_news(settings, now):
+    """Dec 16, render 924: Variety's "'Lincoln Lawyer' Sets Fifth and Final Season Release Date at Netflix" passed as a national
+    moment on "final season" (Deadline carried it too) and was drafted with a stock TV remote. A series' season or a streaming
+    release getting its date is the trades' scheduling beat; the premiere, when it airs, is the moment."""
+    from ftworthtv.filters import industry_trade, screen_date_set
+    variety = "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix"
+    deadline = "‘The Lincoln Lawyer’ Sets Premiere Date For Fifth & Final Season As First-Look Images Drop"
+    for t in (variety, deadline, "‘Practical Magic 2’ Sets HBO Max Streaming Release Date", "‘The Pitt’ Sets Season 3 Premiere Date",
+              "‘A Knight of the Seven Kingdoms’ Season 2 Trailer and Premiere Date Revealed",
+              "‘Coyote Vs. Acme’ Lands Streaming Date On Paramount+ Following Golden Globe Nom",
+              "‘Kennedy’ Drama Series Gets Netflix Release Date; First-Look Photos"):
+        assert screen_date_set(t) and industry_trade(t), t
+    # the premiere itself, a record, a price, a game's or a console's date (watchlist moments) are weighed by the other rules;
+    # the World Series is no TV series
+    for t in ("‘The Lincoln Lawyer’ final season premieres on Netflix", "‘From’ final season premieres in April",
+              "‘Stranger Things’ series finale breaks Netflix record", "Netflix raises prices again for US subscribers",
+              "Sony sets PlayStation 6 release date", "Rockstar confirms GTA VI release date",
+              "Topps sets World Series commemorative card release date", "Fort Worth Stock Show sets attendance record"):
+        assert not screen_date_set(t), t
+    assert not industry_trade("Sony sets PlayStation 6 release date")
+    stories = [Story(id="variety", source="Variety", source_kind="rss", title=variety,
+                     summary="“The Lincoln Lawyer” has set the premiere date for Season 5 at Netflix. The fifth season of the drama "
+                             "series, which will also be the show’s last, is set to launch on Feb. 11, 2027.",
+                     url="https://variety.com/2026/tv/news/lincoln-lawyer-final-season-5-release-date-netflix-1236976547/",
+                     published=now - timedelta(minutes=40), extra={"national": True}),
+               Story(id="deadline", source="Deadline", source_kind="rss", title=deadline,
+                     summary="Netflix has set Feb. 11 for the fifth and final season of The Lincoln Lawyer.",
+                     url="https://deadline.com/2026/12/the-lincoln-lawyer-season-5-premiere-date-1237251000/",
+                     published=now - timedelta(minutes=55), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept
+    assert {s.id: r for s, r in dropped} == {"variety": "industry trade news about final season, not the moment itself",
+                                             "deadline": "industry trade news about final season, not the moment itself"}
