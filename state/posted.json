@@ -706,6 +706,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas mother seeks answers after 18-year-old daughter killed in shooting"
     },
+    "438b23d84354550b": {
+      "at": "2026-12-16T23:13:30.525744+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos plays"
+    },
     "4535487a0724c4be": {
       "at": "2026-12-15T21:43:47.279463+00:00",
       "reason": "daily cap for crime reached",
@@ -9819,13 +9824,18 @@
   },
   "total_posts": 502,
   "tried": {
+    "0466b0be6ebc89c0": {
+      "at": "2026-12-16T23:13:30.526512+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
+    },
     "098e5e7ce3df9953": {
       "at": "2026-12-16T17:20:07.398938+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech loses QB ahead of CFP | Is Bucky Irving retiring?"
     },
     "0c54232fec38c86e": {
-      "at": "2026-12-16T20:50:54.813390+00:00",
+      "at": "2026-12-16T23:13:30.526513+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
@@ -9835,7 +9845,7 @@
       "title": "MacKenzie Scott donates $1B to Feeding America, millions to go to North Texas food banks"
     },
     "17cdd0c99e29dd16": {
-      "at": "2026-12-16T20:50:54.813394+00:00",
+      "at": "2026-12-16T23:13:30.526507+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "TRWD lands nearly $100 million in state and federal grant funding for regional water supply projects"
     },
@@ -9850,7 +9860,7 @@
       "title": "Tarrant-area charitable food system feels the pressure of increased need"
     },
     "297593347baf73e6": {
-      "at": "2026-12-16T20:50:54.813381+00:00",
+      "at": "2026-12-16T23:13:30.526501+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
     },
@@ -9863,11 +9873,6 @@
       "at": "2026-12-16T01:48:38.897551+00:00",
       "reason": "retry: photo does not fit: an aerial of Texas Stadium in Irving (the sports beat's \"football stadium Texas\") stood in for a 17-year-old golf",
       "title": "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”"
-    },
-    "3d97ab7074c3c154": {
-      "at": "2026-12-15T23:13:24.855077+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lockheed Martin signs one of largest office leases in US at former American Airlines HQ"
     },
     "41cb60eee83c67ec": {
       "at": "2026-12-16T17:48:55.491027+00:00",
@@ -9908,11 +9913,6 @@
       "at": "2026-12-16T15:21:30.614976+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas"
-    },
-    "b45948419e048886": {
-      "at": "2026-12-15T23:13:24.855095+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Building Fort Worth’s Innovation Ecosystem: Inside the Switchyard Innovation District with Cameron Cushman"
     },
     "b8b28c20f3a948a3": {
       "at": "2026-12-16T18:58:27.708972+00:00",
