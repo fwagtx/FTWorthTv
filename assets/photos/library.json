@@ -2889,6 +2889,32 @@
   "height": 933
  },
  {
+  "id": "lib-amon-carter-museum-view-jpg",
+  "file": "assets/photos/sunshine/amon-carter-museum-view-jpg.jpg",
+  "topic": "sunshine",
+  "title": "File:Amon Carter Museum view.jpg",
+  "credit": "Photo: Joe Mabel via Wikimedia Commons (CC BY-SA 3.0)",
+  "license": "wikimedia-cc",
+  "licence_name": "CC BY-SA 3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Amon_Carter_Museum_view.jpg",
+  "width": 1280,
+  "height": 658,
+  "season": "winter"
+ },
+ {
+  "id": "lib-fort-worth-skyline-2025-cropped-jpg",
+  "file": "assets/photos/sunshine/fort-worth-skyline-2025-cropped-jpg.jpg",
+  "topic": "sunshine",
+  "title": "File:Fort Worth Skyline 2025 (cropped).jpg",
+  "credit": "Photo: Bob 123ehhdee via Wikimedia Commons (CC BY 4.0)",
+  "license": "wikimedia-cc",
+  "licence_name": "CC BY 4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Skyline_2025_(cropped).jpg",
+  "width": 1280,
+  "height": 486,
+  "season": "winter"
+ },
+ {
   "id": "lib-downtown-fort-worth-in-2015-jpg",
   "file": "assets/photos/skyline/downtown-fort-worth-in-2015-jpg.jpg",
   "topic": "skyline",

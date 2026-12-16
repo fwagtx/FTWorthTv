@@ -639,6 +639,26 @@ def test_a_forecast_takes_a_picture_in_season_or_a_text_card(settings, tmp_path,
     assert calls == []
 
 
+def test_dec16_a_sunny_winter_forecast_has_more_than_one_picture_in_season():
+    """Dec 16: from November to February the sunshine topic held one picture in season (its other two show June), so every
+    sunny winter forecast drew the same Downtown Fort Worth skyline: 11 of the last 80 photos posted. The library keeps
+    winter sunshine pictures to rotate, each file on disk, and a picture seen lately gives way to another one."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import in_season, load_library, pick
+    root = Path(__file__).resolve().parents[1]
+    lib = load_library(root)
+    new = {"lib-amon-carter-museum-view-jpg", "lib-fort-worth-skyline-2025-cropped-jpg"}
+    for month in (11, 12, 1, 2):
+        winter = {e["id"] for e in lib if e.get("topic") == "sunshine" and in_season(e, month) and (root / e["file"]).exists()}
+        assert {"sunshine-lib-downtown-fort-worth-jpg"} | new <= winter, month
+    assert all(not in_season(e, 7) for e in lib if e["id"] in new)       # bare trees stay out of a July forecast
+    seen_lately = lambda pid: "downtown-fort-worth-jpg" in (pid or "")
+    got = [pick(root, ["sunshine", "skyline"], recently_used=seen_lately, rng=random.Random(seed), month=12) for seed in range(8)]
+    assert None not in got and {p.topic for p in got} == {"sunshine"}
+    assert {p.id for p in got} <= new and len({p.id for p in got}) == 2
+
+
 def test_another_dfw_citys_cold_case_and_a_traditions_history_are_not_this_pages_news():
     """Nov 26, render 263: FOX 4's "Trackdown: Help find Dallas rapper BFG Baandz's killer" (a shooting "earlier this year")
     and CBS News Texas's "Why do the Detroit Lions and Dallas Cowboys play every year on Thanksgiving? The history"."""
