@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 4
+    "2026-12-16": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -302,7 +302,8 @@
     },
     "2026-12-16": {
       "crime": 2,
-      "sports": 1,
+      "other": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -448,7 +449,8 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 4
+      "rss": 5,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -592,8 +594,8 @@
       "texas": 4
     },
     "2026-12-16": {
-      "dfw": 1,
-      "local": 2,
+      "dfw": 2,
+      "local": 3,
       "texas": 1
     }
   },
@@ -678,6 +680,11 @@
       "reason": "daily cap for community reached",
       "title": "Silent Night: How to give a shelter pet a holiday getaway"
     },
+    "36791ebb6b57bf40": {
+      "at": "2026-12-16T13:16:31.861637+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Bodycam video shows deadly Fort Worth police shooting at mental health facility"
+    },
     "422a46251d7089e8": {
       "at": "2026-12-15T23:13:24.854098+00:00",
       "reason": "daily cap for community reached",
@@ -728,6 +735,11 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas man sentenced to life for sexually abusing multiple children"
     },
+    "785ea3ca393c31a5": {
+      "at": "2026-12-16T13:16:31.861620+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth Police release bodycam video of fatal shooting inside mental health clinic | NBCDFW"
+    },
     "78ae7f68e0951e73": {
       "at": "2026-12-15T23:43:43.896679+00:00",
       "reason": "daily cap for community reached",
@@ -737,6 +749,11 @@
       "at": "2026-12-14T21:16:04.908430+00:00",
       "reason": "daily cap for crime reached",
       "title": "Suspect arrested after 2 people shot Friday in White Settlement"
+    },
+    "872c63cfde842509": {
+      "at": "2026-12-16T13:16:31.861635+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Witness to deadly Fort Worth crash knows suspect, feels for victim's family"
     },
     "9a3d8227649eccdf": {
       "at": "2026-12-15T20:54:47.641448+00:00",
@@ -823,6 +840,11 @@
       "reason": "daily cap for community reached",
       "title": "Rael Corp, B2 Design Co and partners complete 463-bed Premium Student Housing in Denton"
     },
+    "de067657203439d2": {
+      "at": "2026-12-16T13:16:31.861644+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth police release bodycam video of deadly shooting at clinic"
+    },
     "e40f25f022d9242f": {
       "at": "2026-12-14T17:46:09.658493+00:00",
       "reason": "daily cap for crime reached",
@@ -850,7 +872,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T07:44:00-06:00",
+  "last_post_at": "2026-12-16T08:34:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1448,6 +1470,19 @@
       "title": "Tyre leads North Texas to 23-8 win over UAB for spot in American Conference title game",
       "url": "https://www.wfaa.com/article/sports/football/tyre-leads-north-texas-23-8-win-over-uab-for-spot-american-conference-title-game/287-f0a564b2-fb98-47e0-a725-841acd721cba"
     },
+    "1c1f89f1c6f2ee05": {
+      "at": "2026-12-16T08:09:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471134847",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4831608259116777021",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Capitals surge to a fifth straight win, beating the Stars 3-1 behind Protas and Ovechkin",
+      "url": "https://www.wfaa.com/article/sports/nhl/stars/capitals-surge-to-a-fifth-straight-win-beating-the-stars-3-1-behind-protas-and-ovechkin/616-69e9aa04-371d-402e-a2a2-d42d90d1dd51"
+    },
     "1e9622bb525e0df0": {
       "at": "2026-11-22T12:19:00-06:00",
       "category": "community",
@@ -1904,6 +1939,19 @@
       "source": "NBC 5 DFW",
       "title": "Wigs, disguises and stolen identities: $730 million health insurance fraud case has North Texas ties",
       "url": "https://www.nbcdfw.com/news/local/730-million-health-insurance-fraud-case-has-north-texas-ties/4115842/"
+    },
+    "33b410171b39dbaa": {
+      "at": "2026-12-16T08:34:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "471134930",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4027081632447220014",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "First burn unit opens in Tarrant County",
+      "url": "https://www.youtube.com/watch?v=qycXKdXzrXo"
     },
     "33d4bb6401476f2d": {
       "at": "2026-12-03T10:06:00-06:00",
@@ -9363,6 +9411,11 @@
       "reason": "a viewing guide for Saturday's SEC Championship drafted the morning after the game; Texas's 34-17 loss to Georgia went out at 6:58",
       "title": "SEC Championship: How to watch Texas vs. Georgia, ticket info"
     },
+    "f4347d7a5be67464": {
+      "at": "2026-12-16T13:16:31.860813+00:00",
+      "reason": "photo does not fit: 'Jail cells at the former police headquarters in San Diego' (Rhododendrites, CC BY-SA 4.0) for a lawsuit over bottled wa",
+      "title": "Formerly detained families sue over alleged bottled water markup at Texas detention center"
+    },
     "f53af5dd5b9ebb9e": {
       "at": "2026-12-01T18:44:34.009796+00:00",
       "reason": "not Fort Worth or regional news: a Hays County (Wimberley) wastewater dispute from an Austin station, with a historic house in Wimberley as ",
@@ -9436,7 +9489,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 491,
+  "total_posts": 493,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
