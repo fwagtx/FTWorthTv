@@ -784,6 +784,11 @@
       "reason": "daily cap for crime reached",
       "title": "1-year-old boy found dead in backpack at Dallas park; 20-year-old man charged with abuse"
     },
+    "caf87c6e72fe04ab": {
+      "at": "2026-12-16T00:14:34.881933+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fort Worth police chief explains fatal shooting of man by officers after body cam footage released"
+    },
     "culture-stockyards-christmas-2026-1": {
       "at": "2026-12-14T04:49:50.520962+00:00",
       "reason": "daily cap for culture reached",
@@ -9428,11 +9433,6 @@
       "reason": "retry: wrong category: Arlington's home fire-safety notice was filed as weather for \"Put a Freeze on\"; it is community, today's community ca",
       "title": "Put a Freeze on Winter Fire Risks"
     },
-    "6e5476aeb3f730b7": {
-      "at": "2026-12-14T23:47:29.101666+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Grapevine baseball coach Jimmy Webster retires amid investigation into alleged recruiting violations"
-    },
     "7216f92135cb55dc": {
       "at": "2026-12-15T16:20:54.497149+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9444,7 +9444,7 @@
       "title": "Al Pacino, Carol Burnett & Samuel L. Jackson Among Presenters And Guests For Golden Globes Special Honoring Melissa McCarthy & Sylvester Sta"
     },
     "82b4ba3b8189df26": {
-      "at": "2026-12-15T21:43:47.280131+00:00",
+      "at": "2026-12-16T00:14:34.882752+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
     },
