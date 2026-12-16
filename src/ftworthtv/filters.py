@@ -239,8 +239,16 @@ _CIVIC_RE = re.compile(r"\b(mayor|mayor pro tem|city council|council ?(?:member|
 
 # Dec 7, render 639: KVUE's "Central Texas holiday gift drives work to ensure teens aren't overlooked" was dropped as a
 # shopping guide for "holiday gift": a gift drive collects presents for children in need, a charity drive like a toy drive
+# Dec 16, render 926: CBS Texas's YouTube "How to find gifts that give back in North Texas" ("The Communities Foundation of
+# Texas and Dallas Pets Alive share how you can do some good with your holiday shopping!") was drafted as a link post, and NBC
+# DFW's "Holiday gifts that give back to North Texas nonprofits" and "Shop local in North Texas for one-of-a-kind gifts" had
+# been held back only by the day's video cap: a station's holiday-shopping segment is a shopping guide, whoever it features.
+# A gift drive, a toy drive or "a gift that gives back" (one person's kidney) is not
 _SHOPPING_RE = re.compile(r"\b(gift guide|gifts? of 20\d\d|best gifts|holiday gift(?!s? drives?\b)|black friday deals|deals? (?:on|for)|where to buy|shopping guide|"
-                          r"top \d+ (?:gifts|products)|stocking stuffers)\b", re.I)
+                          r"top \d+ (?:gifts|products)|stocking stuffers|gifts that give back|gift ideas|one-of-a-kind gifts?|"
+                          r"last[- ]minute gift(?:s|ing)?(?!\s+drives?\b)|gifts? for (?:him|her|mom|dad|everyone)|"
+                          r"how to (?:find|choose|pick|buy|shop for) (?:the )?(?:perfect |best |right |unique )?gifts?|"
+                          r"shop(?:ping)? (?:local|small)\b[^.:;!?|]{0,40}?\bgifts?)\b", re.I)
 
 
 _MOVE_RE = re.compile(r"\b(names? [A-Z][\w.'-]+ (?:[A-Z][\w.'-]+ )?(?:to|as)\b|joins? .{0,40}\bas (?:chief|vice president|director|officer|partner)|"

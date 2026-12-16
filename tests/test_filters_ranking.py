@@ -1663,3 +1663,36 @@ def test_render_916_a_charitys_holiday_drive_is_community_not_a_political_campai
     # an election campaign is still politics
     assert infer_category(_story("Tarrant County judge candidate launches campaign",
                                  "The former commissioner announced her campaign for county judge on Monday.")) == "politics"
+
+
+def test_render_926_a_stations_holiday_shopping_segment_is_a_shopping_guide(settings, now):
+    """Dec 16, render 926: CBS Texas's YouTube "How to find gifts that give back in North Texas" (the Communities Foundation
+    of Texas and Dallas Pets Alive on "how you can do some good with your holiday shopping!") was drafted as a link post; NBC
+    DFW's "Holiday gifts that give back to North Texas nonprofits" and "Shop local in North Texas for one-of-a-kind gifts"
+    had been held back only by the day's video cap. A station's holiday-shopping segment is a shopping guide."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, shopping_guide
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    for t in ("How to find gifts that give back in North Texas", "Holiday gifts that give back to North Texas nonprofits | NBC DFW",
+              "Shop local in North Texas for one-of-a-kind gifts", "4 Tech Gift Ideas from Insta360, Segway, Bose, and Oura Ring",
+              "Gifts for her 2026: Thoughtful finds she'll actually love",
+              "Last-minute gifts you can still get in Fort Worth", "How to choose the perfect gift for a Cowboys fan",
+              "Shop small in Fort Worth for gifts this season"):
+        assert shopping_guide(t), t
+    # a drive collects presents for people in need, and one person's gift is a story
+    for t in ("Fort Worth toy drive collects 4,000 gifts for Tarrant County kids",
+              "Central Texas holiday gift drives work to ensure teens aren't overlooked",
+              "Fort Worth ISD holds last-minute gift drive for families displaced by fire",
+              "A gift that gives back: Fort Worth man donates kidney to a stranger",
+              "Fort Worth officers 'Shop with a Cop' with 100 kids", "Fort Worth nonprofit delivers holiday gifts to 500 families",
+              "Shop local: Fort Worth's small businesses brace for a slow Small Business Saturday",
+              "Salvation Army Angel Tree still needs gifts for 1,200 Tarrant County children"):
+        assert not shopping_guide(t), t
+    video = Story(id="yt926", source="CBS Texas", source_kind="video", title="How to find gifts that give back in North Texas",
+                  summary=("The Communities Foundation of Texas and Dallas Pets Alive share how you can do some good with your "
+                           "holiday shopping!"),
+                  url="https://www.youtube.com/watch?v=jNjJ7YiKFCA", published=now - timedelta(minutes=10),
+                  extra={"video_id": "jNjJ7YiKFCA", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw"})
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
+    assert not kept and dropped and dropped[0][1] == "shopping guide, not news", dropped
