@@ -34,13 +34,15 @@ PACE = 1.2          # seconds between requests to Commons
 
 # topic -> (Commons categories to try, search queries to try)
 TOPICS: dict[str, tuple[list[str], list[str]]] = {
-    "skyline": (["Skylines of Fort Worth, Texas"], ["Fort Worth skyline"]),
+    # Dec 16: Commons names these "Fort Worth, Texas skylines", "Downtown Fort Worth, Texas" and "Sundance Square (Fort
+    # Worth, Texas)"; the old names held no file and no subcategory, so these topics only ever came from the searches
+    "skyline": (["Fort Worth, Texas skylines"], ["Fort Worth skyline"]),
     # Dec 3: the mayor's two biggest stories of the week (weighing a fourth term; not running) went unposted for want of
     # a verified photo of her
     "mattie-parker": (["Mattie Parker"], ["Mattie Parker", "Mayor Mattie Parker Fort Worth"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
-    "downtown": (["Downtown Fort Worth"], ["Downtown Fort Worth street"]),
-    "sundance-square": (["Sundance Square"], ["Sundance Square Fort Worth"]),
+    "downtown": (["Downtown Fort Worth, Texas"], ["Downtown Fort Worth street"]),
+    "sundance-square": (["Sundance Square (Fort Worth, Texas)"], ["Sundance Square Fort Worth"]),
     "courthouse": (["Tarrant County Courthouse"], ["Tarrant County Courthouse"]),
     "city-hall": (["Fort Worth City Hall"], ["Fort Worth City Hall Texas"]),
     "transit": (["Trinity Metro", "Fort Worth Central Station", "Fort Worth Intermodal Transportation Center"], ["Trinity Metro bus Fort Worth", "TEXRail train"]),
@@ -105,8 +107,8 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # Dec 7: from November to February one file of the sunshine beat is in season ("Downtown Fort Worth", bare trees), so every
     # sunny forecast drew it: six of the last 61 photos, the Dec 6 and Dec 7 forecasts back to back. Clear days over the city
     # (the first fetch found summer bridges and a rainy Dallas tour: a file named for a winter month is a winter picture)
-    "sunshine": (["Trinity River in Fort Worth, Texas", "Skylines of Fort Worth, Texas", "Downtown Fort Worth",
-                  "Sundance Square", "Fort Worth Water Gardens", "Trinity Park (Fort Worth, Texas)"],
+    "sunshine": (["Fort Worth, Texas skylines", "Downtown Fort Worth, Texas", "Sundance Square (Fort Worth, Texas)",
+                  "Fort Worth Water Gardens", "Trinity Park (Fort Worth, Texas)"],
                  ["Fort Worth December", "Fort Worth January", "Fort Worth February",
                   "Fort Worth skyline winter", "Fort Worth skyline blue sky", "Downtown Fort Worth skyline"]),
     "bbq": (["Barbecue in Texas"], ["Texas barbecue brisket plate"]),
@@ -221,7 +223,9 @@ def main() -> None:
         pages = pages_for({"generator": "categorymembers", "gcmtitle": f"Category:{cat}", "gcmtype": "file|subcat",
                            "gcmlimit": 50}, want=250 if months else 60)
         files = [p for p in pages if p.get("ns") == 6]
-        subs = [p["title"].split(":", 1)[1] for p in pages if p.get("ns") == 14][:10]
+        # a night skyline is never a day's weather, and the skyline-night topic names no category
+        subs = [p["title"].split(":", 1)[1] for p in pages if p.get("ns") == 14
+                and not re.search(r"\bnight\b", p["title"], re.I)][:10]
         if depth > 0:
             for sub in subs:
                 try:
@@ -276,11 +280,12 @@ def main() -> None:
         seen.add(title)
         return True
 
+    per_topic = PER_TOPIC * 2 if months else PER_TOPIC
     for topic in wanted:
         cats, queries = TOPICS[topic]
         kept = 0
         for cat in cats:
-            if kept >= PER_TOPIC:
+            if kept >= per_topic:
                 break
             try:
                 pages = category_pages(cat, depth=1 if months else 0)
@@ -289,12 +294,12 @@ def main() -> None:
                 continue
             pages.sort(key=lambda p: -int(((p.get("imageinfo") or [{}])[0].get("width") or 0)))
             for page in pages:
-                if kept >= PER_TOPIC:
+                if kept >= per_topic:
                     break
                 if keep(topic, page, f"category:{cat}"):
                     kept += 1
         for q in queries:
-            if kept >= PER_TOPIC:
+            if kept >= per_topic:
                 break
             try:
                 pages = pages_for({"generator": "search", "gsrsearch": f"{q} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 40})
@@ -303,7 +308,7 @@ def main() -> None:
                 continue
             pages.sort(key=lambda p: -int(((p.get("imageinfo") or [{}])[0].get("width") or 0)))
             for page in pages:
-                if kept >= PER_TOPIC:
+                if kept >= per_topic:
                     break
                 if keep(topic, page, f"search:{q}"):
                     kept += 1
