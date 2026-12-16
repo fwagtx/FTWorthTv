@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 8
+    "2026-12-16": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -301,7 +301,7 @@
       "weather": 2
     },
     "2026-12-16": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
       "politics": 1,
       "sports": 3,
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 2,
-      "local": 4,
+      "local": 5,
       "texas": 2
     }
   },
@@ -873,7 +873,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T10:14:00-06:00",
+  "last_post_at": "2026-12-16T10:39:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -1083,6 +1083,19 @@
       "source": "WFAA Sports",
       "title": "Stanford rallies past SMU 35-34 on Davis Warren’s late TD pass",
       "url": "https://www.wfaa.com/article/syndication/associatedpress/stanford-rallies-past-smu-35-34-on-davis-warrens-late-td-pass/616-9a829136-ebe1-499a-a2cd-1ae0c5a40c65"
+    },
+    "09336b1894e0481c": {
+      "at": "2026-12-16T10:39:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471324112",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3146712236498895256",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth homeowners drop lawsuits over failed Keller ISD split",
+      "url": "https://fortworthreport.org/2026/12/15/fort-worth-homeowners-drop-lawsuits-over-failed-keller-isd-split/"
     },
     "09c44c3d3b108d3b": {
       "at": "2026-12-14T07:20:00-06:00",
@@ -8561,6 +8574,11 @@
       "at": "2026-11-20T15:19:26.662237+00:00",
       "reason": "a Dallas park amenity is not Fort Worth news"
     },
+    "9431809a7e22ccc1": {
+      "at": "2026-12-16T15:21:30.613439+00:00",
+      "reason": "a YouTube link that is not clearly Fort Worth news: CBS Texas's 'Salvation Army of North Texas struggles to recruit holiday bell ringers' is",
+      "title": "Salvation Army of North Texas struggles to recruit holiday bell ringers"
+    },
     "945c2d5a1b1543a6": {
       "at": "2026-12-10T17:16:21.700872+00:00",
       "reason": "same news already posted: FOX 4's \"1 dead, 2 injured after stabbing inside Fort Worth bar restroom\" (Dec 9, 6:27 am) told this stabbing at 4",
@@ -9546,7 +9564,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 495,
+  "total_posts": 496,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9577,11 +9595,6 @@
       "at": "2026-12-15T16:20:54.497151+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
-    },
-    "137302fd764e635f": {
-      "at": "2026-12-15T14:55:22.273147+00:00",
-      "reason": "retry: the downtown skyline for a county property-tax story filed as community on its teaser; a county's taxes are politics and take the cou",
-      "title": "Tarrant County property taxes: what homeowners can expect in 2027"
     },
     "1ac293b66ba55b13": {
       "at": "2026-12-16T14:51:34.771287+00:00",
@@ -9663,6 +9676,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Amazon worker killed at warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
+    "af1ce9ba7779faad": {
+      "at": "2026-12-16T15:21:30.614976+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas"
+    },
     "b45948419e048886": {
       "at": "2026-12-15T23:13:24.855095+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9702,16 +9720,6 @@
       "at": "2026-12-16T12:24:15.728438+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
-    },
-    "eab37049c6e98f17": {
-      "at": "2026-12-15T14:55:22.274768+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Amazon employee killed in warehouse parking lot near DFW Airport"
-    },
-    "ef8b11e11dddf97c": {
-      "at": "2026-12-15T14:55:22.274766+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "NET Force demolishes two more nuisance properties in Fort Worth"
     },
     "f01d3eb83564add4": {
       "at": "2026-12-16T01:13:20.981698+00:00",
