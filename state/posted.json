@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 15
+    "2026-12-16": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -303,7 +303,7 @@
     "2026-12-16": {
       "community": 3,
       "crime": 2,
-      "politics": 2,
+      "politics": 3,
       "sports": 6,
       "weather": 2
     }
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 3,
-      "local": 9,
+      "local": 10,
       "texas": 3
     }
   },
@@ -760,6 +760,11 @@
       "at": "2026-12-16T18:58:27.710117+00:00",
       "reason": "daily cap for crime reached",
       "title": "Former Fort Worth officer changes his plea in aggravated assault case"
+    },
+    "6eb62c2f3c8c27f9": {
+      "at": "2026-12-16T23:44:19.420935+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "More cameras, more congestion: High school football sidelines face new challenges"
     },
     "7216f92135cb55dc": {
       "at": "2026-12-14T23:47:29.100933+00:00",
@@ -1003,7 +1008,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T15:52:00-06:00",
+  "last_post_at": "2026-12-16T17:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2467,6 +2472,19 @@
       "source": "WFAA Sports",
       "title": "The Mavericks will sell Cooper Flag's secret weapon outside the AAC this weekend",
       "url": "https://www.wfaa.com/article/sports/basketball/cooper-flagg-peanut-butter-and-jelly-pop-up-aac-the-jam-box/287-690d7924-7be8-4a56-9879-75d7a226e1cc"
+    },
+    "4179e0d301a8c598": {
+      "at": "2026-12-16T17:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472029676",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2771323565156121681",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Texas dismisses special education complaint, considers another at FWISD’s Walton Elementary",
+      "url": "https://fortworthreport.org/2026/12/16/texas-dismisses-special-education-complaint-considers-another-at-fwisds-walton-elementary/"
     },
     "41d108e765cc3ca3": {
       "at": "2026-12-06T12:25:00-06:00",
@@ -7820,6 +7838,11 @@
       "reason": "ESPN NHL's 'Rangers explode for first 10-goal game since 1998 in blowout of Sharks' is the New York Rangers (10-3 over San Jose): not Fort W",
       "title": "Rangers explode for first 10-goal game since 1998 in blowout of Sharks"
     },
+    "28f739ec0211bb46": {
+      "at": "2026-12-16T23:44:19.420046+00:00",
+      "reason": "photo does not fit: the subject resolver cut \"City Center\" down to the bare word \"center\" and the photo is a concert hall in Japan (Asturio ",
+      "title": "Worthington Bank to Relocate Downtown Fort Worth Headquarters to City Center"
+    },
     "290a1c5982d4d382": {
       "at": "2026-12-03T17:49:45.396883+00:00",
       "reason": "WFAA's NBA-arena price story: the fourth post on the Mavericks' downtown arena deal in 30 hours (the deal, the Wings, Plano's Stars arena), ",
@@ -9822,7 +9845,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 502,
+  "total_posts": 503,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -9889,6 +9912,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
+    "77c47e8540c3b26c": {
+      "at": "2026-12-16T23:44:19.421778+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Lockheed Martin’s production boom fuels lease of former American Airlines headquarters"
+    },
     "82b4ba3b8189df26": {
       "at": "2026-12-16T00:14:34.882752+00:00",
       "reason": "no picture of the subject that we may use",
@@ -9933,16 +9961,6 @@
       "at": "2026-12-16T22:13:26.105517+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "d3d7f99cd4da69aa": {
-      "at": "2026-12-15T23:43:43.897481+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Dallas’ acclaimed Partenope pizzeria makes long-awaited Fort Worth debut"
-    },
-    "d5fd52692f6aa376": {
-      "at": "2026-12-15T23:43:43.897491+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
     },
     "da3664cec8a98312": {
       "at": "2026-12-16T19:23:37.188256+00:00",
