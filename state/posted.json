@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 9
+    "2026-12-16": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -301,7 +301,7 @@
       "weather": 2
     },
     "2026-12-16": {
-      "community": 2,
+      "community": 3,
       "crime": 2,
       "politics": 1,
       "sports": 3,
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 2,
-      "local": 5,
+      "local": 6,
       "texas": 2
     }
   },
@@ -873,7 +873,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T10:39:00-06:00",
+  "last_post_at": "2026-12-16T11:29:00-06:00",
   "posted": {
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
@@ -4385,6 +4385,19 @@
       "title": "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild",
       "url": "https://www.espn.com/college-football/story/_/id/50746602/jason-eck-sees-reload-not-rebuild-takes-tcu"
     },
+    "9da6d1b199b8d555": {
+      "at": "2026-12-16T11:29:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471380909",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1420464618702391428",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Texas faces record school enrollment decline as North Texas districts adapt",
+      "url": "https://www.nbcdfw.com/news/local/texas-faces-record-school-enrollment-decline-as-north-texas-districts-adapt/4118750/"
+    },
     "9e162c1750326578": {
       "at": "2026-11-21T08:00:00-06:00",
       "category": "community",
@@ -7363,6 +7376,11 @@
       "at": "2026-11-22T19:26:15.235108+00:00",
       "reason": "a national Coaches Poll list captioned from its middle (Iowa at No. 13); rankings rule added"
     },
+    "09c3e805087e1381": {
+      "at": "2026-12-16T15:49:03.709138+00:00",
+      "reason": "trade scheduling news, not a moment: Variety's 'Lincoln Lawyer' final-season premiere date; the stock TV remote shows nothing of the show",
+      "title": "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix"
+    },
     "0d2375f9243ca9af": {
       "at": "2026-11-26T14:16:03.077089+00:00",
       "reason": "another DFW city's cold case: FOX 4's Trackdown appeal for a Dallas shooting from earlier this year, not Fort Worth news",
@@ -9564,7 +9582,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 496,
+  "total_posts": 497,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9691,6 +9709,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech loses QB days before CFP kicks off; Buccaneers' Bucky Irving might be retiring"
     },
+    "c5c49aba4bd166b2": {
+      "at": "2026-12-16T15:49:03.710836+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
+    },
     "culture-stockyards-christmas-2026-2": {
       "at": "2026-12-16T14:51:34.771269+00:00",
       "reason": "no picture of the moment that we may use",
@@ -9733,7 +9756,6 @@
     }
   },
   "used_photos": [
-    "lib-aachen-forest-frosted-soil-01-jpg",
     "lib-tamu-kyle-field-2022-01-14-4-jpg",
     "clouds-lib-fort-worth-courthouse-jpg",
     "lib-fuel-pumps-at-a-pilot-flying-j-gas-station-in-cleveland-tenn",
@@ -9812,7 +9834,8 @@
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-boerne-heb-02-jpg",
     "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri"
   ],
   "version": 1
 }
