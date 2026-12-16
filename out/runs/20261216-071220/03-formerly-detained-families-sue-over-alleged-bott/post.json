@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T14:02:20.107196+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-071220/03-formerly-detained-families-sue-over-alleged-bott/post.jpg",
+    "credit": "Photo: Rhododendrites via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jail_cells_at_the_former_police_headquarters_in_San_Diego_(00003).jpg",
+    "photo_id": "lib-jail-cells-at-the-former-police-headquarters-in-san-diego-00",
+    "subject": "beat:jail"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-071220/03-formerly-detained-families-sue-over-alleged-bott/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Formerly detained families sue over alleged bottled water markup at Texas detention center",
+    "caption": "A new lawsuit alleges that the detention center for immigrant families in Texas charged detainees as much as 2,000% more than local market prices for water bottles.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/texas/formerly-detained-families-sue-over-alleged-bottled-water-markup-at-texas-detention-center/616-0f83d9e9-2316-4b8c-a594-9849937b9fd2\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f4347d7a5be67464",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Formerly detained families sue over alleged bottled water markup at Texas detention center",
+    "summary": "A new lawsuit alleges that the detention center for immigrant families in Texas charged detainees as much as 2,000% more than local market prices for water bottles.",
+    "url": "https://www.wfaa.com/article/news/local/texas/formerly-detained-families-sue-over-alleged-bottled-water-markup-at-texas-detention-center/616-0f83d9e9-2316-4b8c-a594-9849937b9fd2",
+    "published": "2026-12-16T12:13:47+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/5a335898-fb7e-4e91-bf5d-7787efa05299/20261215T213531/5a335898-fb7e-4e91-bf5d-7787efa05299_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "texas",
+        "syndication",
+        "associatedpress",
+        "news",
+        "local"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6879
+  }
+}

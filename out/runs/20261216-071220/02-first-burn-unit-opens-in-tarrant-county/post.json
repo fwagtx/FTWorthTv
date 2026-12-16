@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=qycXKdXzrXo",
+  "scheduled_at": "2026-12-16T13:37:20.107196+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "First burn unit opens in Tarrant County",
+    "caption": "WATCH: First burn unit opens in Tarrant County\n\nTrevor Sochocki gets a closer look from Texas Health Harris Methodist Hospital.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=qycXKdXzrXo\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "33b410171b39dbaa",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "First burn unit opens in Tarrant County",
+    "summary": "Trevor Sochocki gets a closer look from Texas Health Harris Methodist Hospital.",
+    "url": "https://www.youtube.com/watch?v=qycXKdXzrXo",
+    "published": "2026-12-16T12:52:24+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/qycXKdXzrXo/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "qycXKdXzrXo",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 4,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.69
+  }
+}
