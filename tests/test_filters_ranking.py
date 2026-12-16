@@ -1647,3 +1647,19 @@ def test_render_888_a_countys_property_taxes_are_politics_and_take_the_courthous
     assert plan.mode == "institution" and plan.fallback_topics == ["courthouse"], plan
     assert infer_category(_story("Early voting begins in Tarrant Appraisal District board runoff")) == "politics"
     assert infer_category(_story("Fort Worth ISD students collect coats for families in need")) == "community"
+
+
+def test_render_916_a_charitys_holiday_drive_is_community_not_a_political_campaign():
+    """Dec 15, render 916: CBS News Texas's "Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas" and
+    CBS Texas's "Salvation Army of North Texas struggles to recruit holiday bell ringers" were filed as politics for the kettle
+    "Campaign" (a tie with "volunteer" in the first, the only word in the second) and held back by the politics cap."""
+    kettle = _story("Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas",
+                    "Fundraising is down about 30% from a year ago.")
+    bells = _story("Salvation Army of North Texas struggles to recruit holiday bell ringers",
+                   "The Salvation Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in "
+                   "its Red Kettle Campaign.")
+    assert infer_category(kettle) == "community"
+    assert infer_category(bells) == "community"
+    # an election campaign is still politics
+    assert infer_category(_story("Tarrant County judge candidate launches campaign",
+                                 "The former commissioner announced her campaign for county judge on Monday.")) == "politics"

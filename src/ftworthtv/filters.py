@@ -123,7 +123,13 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                   "teacher", "classroom", "campus", "families", "foster", "adoption",
                   # Dec 3, render 476: WFAA's "Arlington mother said her son's life has improved thanks to a local youth program"
                   # was filed as crime for the "police officer" who started the program
-                  "youth program", "youth programs", "mentor", "mentors", "mentoring", "mentorship", "after-school program"],
+                  "youth program", "youth programs", "mentor", "mentors", "mentoring", "mentorship", "after-school program",
+                  # Dec 15, render 916: CBS News Texas's "Salvation Army's Red Kettle Campaign faces volunteer shortage in North
+                  # Texas" ("Fundraising is down about 30% from a year ago.") tied politics with community, "campaign" against
+                  # "volunteer", and CBS Texas's "Salvation Army of North Texas struggles to recruit holiday bell ringers" ("...
+                  # with just over a week remaining in its Red Kettle Campaign") had no other word: both were filed as politics
+                  # and held back by its cap. A charity's holiday drive is community, whatever the drive is called
+                  "salvation army", "red kettle", "red kettles", "bell ringer", "bell ringers", "angel tree", "angel trees"],
     "breaking": ["breaking:", "breaking news", "developing:", "developing story", "evacuat", "explosion", "massive fire", "amber alert",
                  "active shooter", "lockdown", "shelter in place",   # "breaking records" is not breaking news
                  "house fire", "apartment fire", "structure fire", "home fire", "grass fire", "brush fire", "wildfire", "blaze",
