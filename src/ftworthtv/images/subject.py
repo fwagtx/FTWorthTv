@@ -990,6 +990,11 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         subjects = [n for n in subjects if looks_like_person(n)]   # a death is about the person: no team, venue or honor photo
     if subjects and looks_like_person(subjects[0]) and performer_booked(subjects[0], title):
         subjects = subjects[:1]                    # the performer, never the event's team, league or venue (render 925)
+        # Dec 16, render 928: WFAA's "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium"
+        # planned a search for Riley Green, found no picture of him, and the search went on to the next name: "NHL Stadium
+        # Series" drew the 2019 Flyers-Penguins game in Philadelphia. The event and the venue are not searched either: the
+        # performer's picture or none
+        names = [n for n in names if n == subjects[0] or _is_place(n)]
     topics = entity_topics_for(subjects, category, title, body)
     if light_show(title):
         topics = []                  # the garden by day is not the light trail (Nov 23: Christmas in the Garden, Oct 2019 arbors)

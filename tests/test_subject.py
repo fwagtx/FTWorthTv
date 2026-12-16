@@ -848,3 +848,29 @@ def test_render_925_a_performer_booked_for_a_game_is_the_performer_never_the_tea
         assert topic_excluded("stars-ice", t) and topic_excluded("aac", t), t
     assert not topic_excluded("stars-ice", "Dallas Stars beat Predators 4-2")
     assert plan_subject("Dallas Stars beat Predators 4-2", "", "sports").entity_topics == ["stars-ice"]
+
+
+def test_render_928_a_booked_performer_is_the_only_name_searched():
+    """Dec 16, render 928: WFAA's "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium" planned
+    a search for Riley Green, found no picture of him, and the search went on to the next name: "NHL Stadium Series" drew the
+    2019 Flyers-Penguins game in Philadelphia. A booked performer is the only name searched: the performer's picture or none."""
+    from ftworthtv.images.subject import provider_queries
+    title = "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium"
+    body = ("Riley Green will perform during the first intermission as the Dallas Stars and Vegas Golden Knights face off in "
+            "the outdoor game at AT&T Stadium.")
+    for cat in ("sports", "events"):
+        plan = plan_subject(title, body, cat)
+        assert plan.mode == "search" and plan.primary == "Riley Green" and not plan.entity_topics, plan
+        assert plan.search_names == ["Riley Green"], plan.search_names
+        assert provider_queries(plan, title, cat, people_allowed=False, city="Fort Worth") == []
+        labels = [lab for _, lab in provider_queries(plan, title, cat, people_allowed=True, city="Fort Worth")]
+        assert labels and all(lab == "entity:riley green" for lab in labels), labels
+    # Billboard's version of the same booking, and the other bookings, search for the performer alone
+    for name, t in (("Riley Green", "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas"),
+                    ("George Strait", "George Strait to perform at AT&T Stadium in June"),
+                    ("Pat Green", "Pat Green to sing national anthem before Rangers opener"),
+                    ("Kirk Franklin", "Kirk Franklin headlines special holiday concert in Arlington")):
+        assert plan_subject(t, "", "events").search_names == [name], t
+    # a player's story keeps the team and the venue it names
+    dak = plan_subject("Dak Prescott leads Cowboys past Eagles at AT&T Stadium", "", "sports")
+    assert dak.entity_topics == ["att-stadium"] and "Dak Prescott" in dak.search_names, dak
