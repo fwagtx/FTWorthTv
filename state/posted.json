@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 12
+    "2026-12-16": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -304,7 +304,7 @@
       "community": 3,
       "crime": 2,
       "politics": 1,
-      "sports": 5,
+      "sports": 6,
       "weather": 1
     }
   },
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 11,
+      "rss": 12,
       "video": 1
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 3,
-      "local": 6,
+      "local": 7,
       "texas": 3
     }
   },
@@ -640,11 +640,6 @@
       "at": "2026-12-15T17:44:36.143073+00:00",
       "reason": "daily cap for community reached",
       "title": "UT Arlington celebrates construction milestone at new UTA West campus"
-    },
-    "135d11b643cb4f09": {
-      "at": "2026-12-14T19:17:43.617448+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth pub surprises students by fulfilling Christmas wish lists"
     },
     "137302fd764e635f": {
       "at": "2026-12-14T23:47:29.100953+00:00",
@@ -701,11 +696,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Police release bodycam video of deadly mental health clinic shooting"
     },
-    "4c2fef2bb38c0c43": {
-      "at": "2026-12-14T19:17:43.617471+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Texas' 1st state park commemorated with Parks & Wildlife ornament"
-    },
     "54a6da4b237ff3bd": {
       "at": "2026-12-15T02:42:55.289002+00:00",
       "reason": "daily cap for crime reached",
@@ -715,6 +705,11 @@
       "at": "2026-12-15T16:43:58.133553+00:00",
       "reason": "daily cap for community reached",
       "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
+    },
+    "66efb54877286a9a": {
+      "at": "2026-12-16T19:23:37.187526+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Greater Fort Worth Chapter of the Public Relations Society of America names officers, board directors for 2027"
     },
     "6957d4a8c349a80e": {
       "at": "2026-12-15T21:15:46.835049+00:00",
@@ -791,11 +786,6 @@
       "reason": "daily cap for crime reached",
       "title": "Deadly shooting at Amazon warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
-    "a93594770e8afb72": {
-      "at": "2026-12-14T19:17:43.617468+00:00",
-      "reason": "daily cap for community reached",
-      "title": "'Anything could have happened': UT students raise campus homelessness concerns"
-    },
     "ab75d25fb59261f0": {
       "at": "2026-12-14T20:49:55.133599+00:00",
       "reason": "daily cap for community reached",
@@ -825,11 +815,6 @@
       "at": "2026-12-16T16:25:12.447646+00:00",
       "reason": "daily cap for community reached",
       "title": "Mansfield ISD school board approves campus consolidation plan"
-    },
-    "c39195d51418c311": {
-      "at": "2026-12-14T19:17:43.617460+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Kirk Franklin joins choir to celebrate Arlington's 150th anniversary"
     },
     "c6459e3b6800ac31": {
       "at": "2026-12-15T19:13:31.928716+00:00",
@@ -923,8 +908,21 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T13:21:00-06:00",
+  "last_post_at": "2026-12-16T14:11:00-06:00",
   "posted": {
+    "00095771505dadca": {
+      "at": "2026-12-16T14:11:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "471708141",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6874623422897567801",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "TCU Football Adds Big Ten Foe to Updated 2027 Schedule",
+      "url": "https://gofrogs.com/news/2026/12/16/tcu-football-adds-big-ten-foe-to-updated-2027-schedule"
+    },
     "00c9e1bc4c8d21b5": {
       "at": "2026-11-24T16:19:00-06:00",
       "category": "politics",
@@ -9048,6 +9046,11 @@
       "reason": "a weekend roundup whose 19 picks did not come with the feed: the caption named none of them and pointed 'below' to a list the post does not ",
       "title": "These are the 19 best things to do in Fort Worth this weekend"
     },
+    "b68af4f7057a4a2b": {
+      "at": "2026-12-16T19:23:37.186627+00:00",
+      "reason": "today's forecast already went out at 6:29 (CBS's sunny, windy Wednesday ahead of a cold front); WFAA's video tells it again as a link",
+      "title": "DFW Weather: Windy conditions today, with a cold front heading into town"
+    },
     "b6e32dd61760ce70": {
       "at": "2026-12-05T12:52:13.505403+00:00",
       "reason": "not Fort Worth or regional news: a 2024 smuggling crash in Del Rio on the border, a Western District of Texas case",
@@ -9673,7 +9676,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 499,
+  "total_posts": 500,
   "tried": {
     "00e3cee309a3d916": {
       "at": "2026-12-15T19:43:14.845444+00:00",
@@ -9739,6 +9742,11 @@
       "at": "2026-12-16T17:48:55.492577+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
+    },
+    "5d5f4b359571e571": {
+      "at": "2026-12-16T19:23:37.188248+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
     "6957d4a8c349a80e": {
       "at": "2026-12-15T20:54:47.640636+00:00",
@@ -9816,7 +9824,7 @@
       "title": "The Cost of Tariffs to Texas: Economic Effects of Presidential Tariffs, March 2025–October 2026"
     },
     "da3664cec8a98312": {
-      "at": "2026-12-16T16:25:12.448979+00:00",
+      "at": "2026-12-16T19:23:37.188256+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS RECEIVES FUNDING THROUGH VERIZON AI SKILLS FOR AMERICA TO EXPAND AI TRAINING AND CAREER OPPORTUNITIES"
     },
