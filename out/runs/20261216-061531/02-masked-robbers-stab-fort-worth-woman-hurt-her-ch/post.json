@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T12:40:31.655581+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-061531/02-masked-robbers-stab-fort-worth-woman-hurt-her-ch/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-061531/02-masked-robbers-stab-fort-worth-woman-hurt-her-ch/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Masked robbers stab Fort Worth woman, hurt her child during home invasion, police say",
+    "caption": "Fort Worth Police say masked intruders reportedly broke into a home early Wednesday morning before allegedly attacking a woman and hurting her young child. The department said officers were called to the 5500 block of Grande Court around 1 a.m. for what was initially described as a cutting call.\n\nPolice said the woman was asleep in her home when two masked intruders broke in. The department said one intruder reportedly demanded money, and that one of the intruders also stabbed her in the lower torso.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-intruders-stabbing-12-16-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e89a13ee97656c8a",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Masked robbers stab Fort Worth woman, hurt her child during home invasion, police say",
+    "summary": "The investigation remains ongoing. Fort Worth Police say masked intruders reportedly broke into a home early Wednesday morning before allegedly attacking a woman and hurting her young child. The department said officers were called to the 5500 block of Grande Court around 1 a.m. for what was initially described as a cutting call. Police said the woman was asleep in her home when two masked intruders broke in. The department said one intruder reportedly demanded money, and that one of the intruders also stabbed her in the lower torso. Her injuries were described as non-life-threatening. Police also said that during this, one suspect shoved the woman's five-year-old child, injuring the child. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-intruders-stabbing-12-16-2026/",
+    "published": "2026-12-16T11:51:00+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/01/519b863c-f67a-487b-8ec5-bbc4aa94dcdc/thumbnail/1024x576/6837990e1bf5cc93165cd3236caa69be/gettyimages-1889004791.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8346
+  }
+}

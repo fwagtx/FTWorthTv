@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T13:05:31.655581+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-061531/03-i-requested-flock-photos-of-my-car-to-see-how-cl/post.jpg",
+    "credit": "Photo: DuckWrangler97 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mixed_Flock_Longspur_Lark_Bunting.jpg",
+    "photo_id": "commons-185496191",
+    "subject": "entity:flock"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-061531/03-i-requested-flock-photos-of-my-car-to-see-how-cl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "I requested Flock photos of my car to see how closely the cameras are watching",
+    "caption": "The exercise found police agencies differ in their approach to access. It also found some identification errors, including a black sedan described as a white semi-truck.\n\nFlock cameras — an estimated 15,000 of them along roads across Texas — snap detailed photos of every passing vehicle.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17571077/texas-flock-cameras-reporter-requests-images\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8d9408106b886c2e",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "I requested Flock photos of my car to see how closely the cameras are watching. Here’s what I learned.",
+    "summary": "The exercise found police agencies differ in their approach to access. It also found some identification errors, including a black sedan described as a white semi-truck. You and I are being watched — but you probably know that. Flock cameras — an estimated 15,000 of them along roads across Texas — snap detailed photos of every passing vehicle, creating a searchable database that gives police access to a wealth of information about Texas drivers. I pass dozens of these devices on my frequent trips to the Dallas and Houston areas, providing plenty of opportunity for pictures of my little black sedan to be captured on camera networks operated by police departments along the way. As a reporter who writes about Flock cameras and the controversy surrounding the surveillance devices, I wondered what that monitoring looks like and how much I was entitled to see under the state’s public records…",
+    "url": "https://feeds.texastribune.org/link/16799/17571077/texas-flock-cameras-reporter-requests-images",
+    "published": "2026-12-16T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Ayden-Flock-LEDE-01.jpg?fit=1024%2C682&ssl=1",
+    "image_credit": "Photo: Cibolo Police Department / The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "State Government",
+        "Dallas",
+        "Gina Hinojosa",
+        "Greg Abbott",
+        "Houston",
+        "Well A Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "An image of Texas Tribune reporter Ayden Runnels’ car on Nov. 27 taken by a Flock camera registered under the Sienna Regional Municipal Utility District in Fort Bend County. A second Flock camera can be seen in the background, which snapped",
+      "page_credit": "Cibolo Police Department"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.6537
+  }
+}
