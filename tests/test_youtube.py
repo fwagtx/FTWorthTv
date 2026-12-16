@@ -407,3 +407,37 @@ def test_render_850_a_north_texas_golfer_with_no_town_is_not_ours():
     # the region's weather and roads stay the region's
     assert names_our_place("north texas weather: freeze tonight", "")
     assert names_our_place("widespread freeze expected across north texas tonight", "")
+
+
+def test_render_923_an_organization_named_for_north_texas_is_ours_only_when_the_description_says_so():
+    """Dec 16, render 923: CBS Texas's "Salvation Army of North Texas struggles to recruit holiday bell ringers" ("The Salvation
+    Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in its Red Kettle Campaign.")
+    was drafted as a link post. "North Texas" there is part of a charity's name, not where the story happened; a video goes out
+    only when it is clearly Fort Worth news."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    cbs = {"name": "CBS Texas", "title_must_name_place": True}
+    title = "Salvation Army of North Texas struggles to recruit holiday bell ringers"
+    desc = ("The Salvation Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in its "
+            "Red Kettle Campaign.")
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(cbs, title, {}, desc)
+    # the same gate held the others that had passed on the region's name alone
+    for t, d in (("Make-A-Wish North Texas: 1,100 children waiting for wishes", "Wishes are on hold for hundreds of kids."),
+                 ("North Texas Food Bank helps feed 1,000 families ahead of Thanksgiving", "Volunteers packed boxes on Saturday."),
+                 ("North Texas Commission announces potential impact of casino resorts", "A new report weighs the costs."),
+                 ("Ballet North Texas brings holiday magic to life with “The Nutcracker”", "The show runs through December."),
+                 ("North Texas medical center files for bankruptcy, puts historic hospital's future in limbo", "Patients worry."),
+                 ("University of North Texas students rally for a new stadium", "Students marched across campus.")):
+        assert not names_our_place(t.lower(), d), t
+    # our side named, in the title or the description: ours
+    assert names_our_place(title.lower(), desc + " Kettles at Fort Worth stores are short of ringers.")
+    # Fort Worth's own organizations that carry the region's name are ours, as a town is
+    assert names_our_place("humane society of north texas takes in dozens of dogs", "The dogs were rescued from a hoarding case.")
+    assert names_our_place("north texas community foundation announces grants", "")
+    assert names_our_place("unt health science center opens a new clinic", "")
+    assert names_our_place("north texans line up to receive free food from the tarrant area food bank", "")
+    assert wanted_title(cbs, "Fort Worth Salvation Army opens its doors for the freeze", {}, "")
+    # the region's weather, a freeze across North Texas, and a game won in North Texas stay as they were
+    assert names_our_place("cool and sunny tuesday for north texas ahead of a gusty wednesday", "")
+    assert names_our_place("widespread freeze expected across north texas tonight", "")
+    assert names_our_place("north texas weather: storms possible thursday", "")

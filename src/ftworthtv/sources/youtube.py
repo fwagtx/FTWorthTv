@@ -116,6 +116,29 @@ _REGIONAL_EVENT_RE = re.compile(
     r"\bbring(?:s|ing)?\b[^.:;!?|]{0,50}?\b" + _EVENT_NOUN + r"\b[^.:;!?|]{0,20}?\bto\s+" + _REGION + r"\b", re.I)
 
 
+# Dec 16, render 923: CBS Texas's "Salvation Army of North Texas struggles to recruit holiday bell ringers" ("The Salvation
+# Army of North Texas is facing challenges recruiting volunteers with just over a week remaining in its Red Kettle Campaign.")
+# was drafted as a link post. "North Texas" there is part of a charity's name (a Dallas-based command that serves the whole
+# region), not where anything happened. Make-A-Wish North Texas, the North Texas Commission, Ballet North Texas and a "North
+# Texas medical center" had passed the gate the same way (a "North Texas food bank" already needed our side, as a bank, since
+# render 432). An organization named for the region is ours only when the description puts the story on our side, like a
+# North Texas store.
+_ORG_NOUN = (r"(?:salvation army|army|society|food banks?|banks?|university|college|foundation|alliance|associations?|council|"
+             r"coalition|clubs?|league|chapter|network|cent(?:er|re)|institute|authority|commission|ministr(?:y|ies)|missions?|"
+             r"charities|services|partnership|fund|trust|united way|humanity|red cross|make-a-wish|goodwill|scouts|big sisters|"
+             r"ymca|ywca|spca|special olympics|orchestra|symphony|opera|ballet|chorus|chorale|theat(?:er|re)|museum|tollway|"
+             r"water district)")
+_REGIONAL_ORG_RE = re.compile(
+    r"\b" + _ORG_NOUN + r"\s+(?:of\s+(?:greater\s+)?)?" + _REGION + r"\b|"
+    r"\b" + _REGION + r"(?:'s|’s)?\s+(?:[a-z'’-]+\s+){0,2}?" + _ORG_NOUN + r"\b", re.I)
+# Fort Worth's own organizations that carry the region's name: naming one names our side, as a town does (the North Texas
+# Community Foundation, the Humane Society of North Texas, North Texas Area Community Health Centers and UNT's Health Science
+# Center are all in Fort Worth)
+_OUR_REGIONAL_ORG_RE = re.compile(
+    r"\b(?:north texas community foundation|community foundation of north texas|humane society of north texas|"
+    r"north texas area community health cent(?:er|re)s?|(?:university of north texas|unt) health science cent(?:er|re))\b", re.I)
+
+
 # Nov 28, render 328: WFAA's "3 strangers, 1 rental car: An unlikely road trip from DFW to Tucson" passed on "DFW": a trip that
 # leaves DFW for somewhere else is about where it goes; the airport as a starting line is not our place
 _TRIP_FROM_RE = re.compile(r"\b(?:from|out of|leaving|left)\s+(?:dfw|dallas-fort worth|north texas)(?:\s+airport)?\s+(?:to|for|bound for)\b",
@@ -158,7 +181,7 @@ def names_our_place(title: str, desc: str = "") -> bool:
     ... to North Texas nonprofits") does not become ours because it also says North Texas, and "a North Texas woman" is
     ours only when the description says she is from our side."""
     text = place_text(title).lower()
-    if any(p in text for p in PLACE_WORDS if p not in REGIONAL_WORDS):
+    if any(p in text for p in PLACE_WORDS if p not in REGIONAL_WORDS) or _OUR_REGIONAL_ORG_RE.search(text):
         return True
     if not any(p in text for p in REGIONAL_WORDS):
         return False
@@ -166,7 +189,8 @@ def names_our_place(title: str, desc: str = "") -> bool:
         return False
     low_desc = (desc or "").lower()
     if _REGIONAL_PERSON_RE.search(text) or _REGIONAL_PLACE_RE.search(text) or _REGIONAL_OFFICIALS_RE.search(text) or \
-            _REGIONAL_EVENT_RE.search(text) or names_one_business(text) or names_one_business(low_desc):
+            _REGIONAL_EVENT_RE.search(text) or _REGIONAL_ORG_RE.search(text) or names_one_business(text) or \
+            names_one_business(low_desc):
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
     # Dec 6, render 580: FOX 4's "Severe storms cause damage in North Texas, but some events go on" ("... some events being
     # postponed. But a holiday tradition in Denton went on."): a regional title whose description sets the story in other
