@@ -11324,3 +11324,28 @@ def test_render_918_a_critics_roundup_is_the_critics_opinion(settings, now):
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     reasons = {s.id: r for s, r in dropped}
     assert not kept and reasons["34f37eb4108e5620"] == "a column", reasons
+
+
+def test_render_919_an_immigration_detention_center_is_not_a_jail():
+    """Dec 16, render 919: WFAA's "Formerly detained families sue over alleged bottled water markup at Texas detention center"
+    ("the detention center for immigrant families in Texas") was drafted with "Jail cells at the former police headquarters in
+    San Diego": an immigration detention center is not a jail, and another city's empty cells stand in for the place the story
+    names. It takes a picture of that center or none; a county jail stays the jail, ICE or not."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    t = "Formerly detained families sue over alleged bottled water markup at Texas detention center"
+    s = ("A new lawsuit alleges that the detention center for immigrant families in Texas charged detainees as much as 2,000% "
+         "more than local market prices for water bottles.")
+    for text in (f"{t} {s}", f"{t} {s}".lower()):
+        assert "jail" not in topics_for(text, "politics", "texas", title=t)
+        assert "jail" not in topics_for(text, "politics", "local", title=t)
+    for x in ("ICE detention center in Dilley holds families for months",
+              "Migrants describe conditions at Prairieland Detention Center in Alvarado",
+              "Asylum seekers moved from Texas detention center before hearings"):
+        assert topic_excluded("jail", x), x
+    # the county jail, its inmates and its staff keep the jail's picture, an ICE agreement or an ice storm included
+    for x in ("Tarrant County jail to hold inmates for ICE under new agreement", "Tarrant County jail inmate population hits a record",
+              "County commissioners approve jail staffing contract", "Ice storm leaves inmates at county jail without heat",
+              "Juvenile detention center in Fort Worth gets new director"):
+        assert not topic_excluded("jail", x), x
+    jail = "Tarrant County jail inmate population hits a record as county weighs expansion"
+    assert "jail" in topics_for(jail.lower(), "politics", "local", title=jail)

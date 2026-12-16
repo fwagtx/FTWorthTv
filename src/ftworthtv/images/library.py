@@ -509,6 +509,14 @@ _JAIL_PENALTY_RE = re.compile(r"\bjail (?:time|terms?|sentences?|stints?)\b|"
                               r"\b(?:face|faces|facing|faced|risk|risks|risking|avoid|avoids|avoided|avoiding|spared|"
                               r"punishable by|up to) (?:possible |potential |a |more )?jail\b", re.I)
 _JAIL_WORDS_RE = re.compile(r"\bjail|\binmates?\b|\bdetention center|\bbooked into\b", re.I)
+# Dec 16, render 919: WFAA's "Formerly detained families sue over alleged bottled water markup at Texas detention center" ("the
+# detention center for immigrant families in Texas") was drafted with "Jail cells at the former police headquarters in San
+# Diego": an immigration detention center (ICE's, a family or asylum center, Dilley's, Prairieland's in Alvarado) is not a jail,
+# and another city's empty cells stand in for a place the story names. It takes a picture of that center or none. A county
+# jail that holds people for ICE is still the jail
+_IMMIGRATION_DETENTION_RE = re.compile(r"\b(?:immigra\w*|migrants?|asylum|deport\w*|(?-i:ICE)|border patrol|dilley|karnes|"
+                                       r"prairieland|hutto|bluebonnet detention|family residential center)\b", re.I)
+_COUNTY_JAIL_RE = re.compile(r"\b(?:county|city|municipal) jails?\b|\bjail (?:inmates?|staff|deaths?|population)\b", re.I)
 # the jail itself is the subject: "Texas agency recommends jail release for pregnant inmates charged with misdemeanors"
 _JAIL_AS_SUBJECT_RE = re.compile(r"\b(?:recommend\w*|polic(?:y|ies)|proposals?|proposed|bills?|laws?|budgets?|contracts?|"
                                  r"staffing|population|overcrowd\w*|crowding|audits?|stud(?:y|ies)|plans?|votes?|approv\w*|"
@@ -531,6 +539,8 @@ def topic_excluded(topic: str, text: str) -> bool:
         return True                  # "Gas prices drop ahead of Thanksgiving": the holiday is when, not what (Nov 22)
     if topic == "jail" and not _JAIL_WORDS_RE.search(_JAIL_PENALTY_RE.sub(" ", low)):
         return True                  # "jail time" is a penalty, not a jail (render 691)
+    if topic == "jail" and _IMMIGRATION_DETENTION_RE.search(text or "") and not _COUNTY_JAIL_RE.search(text or ""):
+        return True                  # an immigration detention center is not a jail (render 919)
     return any(p in low for p in TOPIC_EXCLUDE.get(topic, ()))
 
 
