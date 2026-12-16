@@ -11741,3 +11741,45 @@ def test_render_932_a_ticket_sale_a_columnists_taunt_and_an_outlets_podcast_pitc
     assert why.get("77eea437d2f81ec9", "").startswith("a column's rhetoric"), why
     assert why.get("abf1a63764e04aa8", "").startswith("an outlet's pitch for its own new podcast"), why
     assert not kept
+
+
+def test_render_934_a_stations_live_weather_stream_is_no_story(now):
+    """Dec 16, render 934: WFAA's "LIVE DFW FORECAST: Multiple Cold Fronts On The Way" (a meteorologist's live forecast stream,
+    under the channel's stock line "Meteorologist Drew Davis gives you of the latest forecast data") was drafted as a link post
+    for 2:56 pm, forty minutes after the stream began: SKIP_TITLE keeps "LIVE: ..." out, but a label between LIVE and the colon
+    let it through. The station's live stream is a broadcast, not a story; its forecast or the alert is."""
+    from ftworthtv.sources.youtube import live_stream_label, parse_feed, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True, "id": "UCBu0KdNokE4MqdkacvH37_A", "handle": "@WFAA8", "weight": 0.7}
+    title = "LIVE DFW FORECAST: Multiple Cold Fronts On The Way"
+    desc = ("DFW / North Texas Weather - Meteorologist Drew Davis gives you of the latest forecast data for Dallas - Fort Worth.")
+    assert live_stream_label(title) and not wanted_title(wfaa, title, {}, desc)
+    # 1. the station's live labels as the record holds them, and the other ways a stream says so
+    for t in ("LIVE DFW FORECAST: Two Cold Fronts Are on the Way", "LIVE DFW FORECAST: Cold front set to arrive this weekend",
+              "LIVE DFW FORECAST: Freezing Temps Expected Again on Thanksgiving Morning",
+              "LIVE DFW Weather: Freezing temps possible outside of the Metroplex Tuesday Morning",
+              "LIVE FORECAST: A Freeze Warning has been issued for Parts of North Texas",
+              "LIVE RADAR: Tracking scattered rain in North Texas; Snow near Red River", "LIVE RADAR: Tracking weather across North Texas",
+              "LIVE RADAR: Storms remain north of North Texas", "Live Radar: Line of showers, storms continue to push east",
+              "LIVE COVERAGE | Severe storms move into Tarrant County", "LIVE NOW: Fort Worth police update on officer-involved shooting",
+              "Live updates: Fort Worth City Council votes on the budget", "🔴 LIVE Fort Worth Christmas parade",
+              "Fort Worth Christmas parade (LIVE)", "LIVE Dallas weather: Tornado watch issued for parts of North Texas"):
+        assert live_stream_label(t), t
+        assert not wanted_title(wfaa, t, {}, ""), t
+    # 2. "live" that is no label: the word in a story, a name, a tree
+    for t in ("Live music returns to Sundance Square for the holidays", "Live oak trees: Fort Worth plants 500 along the Trinity",
+              "Live Nation announces new amphitheater in Fort Worth", "Fort Worth's live music venues brace for a slow January",
+              "Living with Long COVID: a Fort Worth nurse's story", "Live Oak ISD board approves new calendar",
+              "Delivery robots: Arlington tests sidewalk couriers", "DFW Weather: Cold front arrives Thursday in North Texas"):
+        assert not live_stream_label(t), t
+    assert wanted_title(wfaa, "Multiple cold fronts on the way for North Texas", {}, "")    # the forecast itself still may go
+    # 3. end to end: the channel's feed keeps the forecast video and leaves the stream out
+    at = (now - timedelta(minutes=30)).isoformat()
+    xml = ('<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" '
+           'xmlns:media="http://search.yahoo.com/mrss/">'
+           f'<entry><yt:videoId>zdvarXVMU4E</yt:videoId><title>{title}</title><published>{at}</published>'
+           f'<media:group><media:description>{desc}</media:description></media:group></entry>'
+           '<entry><yt:videoId>abcdEFGH123</yt:videoId><title>Multiple cold fronts on the way for North Texas</title>'
+           f'<published>{at}</published><media:group><media:description>Two fronts reach North Texas this week.'
+           '</media:description></media:group></entry></feed>')
+    got = [s.title for s in parse_feed(wfaa, xml, now, {})]
+    assert got == ["Multiple cold fronts on the way for North Texas"], got

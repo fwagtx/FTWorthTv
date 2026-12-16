@@ -30,6 +30,24 @@ log = logging.getLogger(__name__)
 FEED = "https://www.youtube.com/feeds/videos.xml?channel_id={id}"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 SKIP_TITLE = ("live stream", "livestream", "#live", "live:", "watch live", "full game", "full episode", "full show")
+# Dec 16, render 934: WFAA's "LIVE DFW FORECAST: Multiple Cold Fronts On The Way" (a meteorologist's live forecast stream at 2:13
+# pm, under the channel's stock line "Meteorologist Drew Davis gives you of the latest forecast data for Dallas - Fort Worth") was
+# drafted as a 2:56 pm link post. SKIP_TITLE keeps "LIVE: ..." streams out, but a label between LIVE and the colon ("LIVE DFW
+# FORECAST:", "LIVE RADAR:", "LIVE DFW Weather:", "LIVE COVERAGE |") let the station's live stream through. A stream is a
+# broadcast, not a story: by the time the post goes out it has ended or is a replay that still says LIVE, and what it covers (the
+# fronts, the freeze warning) reaches the page as the forecast story or the alert. "Live music returns to Sundance Square" and
+# "Live oak trees: ..." carry no label
+_LIVE_WORDS = (r"dfw|north texas|dallas|fort worth|tarrant|texas|weather|forecast|radar|doppler|coverage|now|updates?|stream|"
+               r"streaming|news|report|look|chopper|sky\w*|cam(?:era)?|storms?|severe|tracker|alert")
+_LIVE_LABEL_RE = re.compile(r"^\W*(?:LIVE(?:\s+(?:[A-Z][\w/&.'’-]*|(?i:" + _LIVE_WORDS + r"))){0,3}"
+                            r"|(?i:live)(?:\s+(?i:" + _LIVE_WORDS + r")){1,3})\s*[:|]\s|"
+                            r"🔴\s*(?i:live)\b|[(\[](?i:live)[)\]]")
+
+
+def live_stream_label(title: str) -> bool:
+    """'LIVE DFW FORECAST: ...', 'LIVE RADAR: ...', 'Live Radar: ...', 'LIVE COVERAGE | ...', '🔴 LIVE ...', '... (LIVE)': a
+    station's live stream, not a story (Dec 16, render 934)."""
+    return bool(_LIVE_LABEL_RE.search(title or ""))
 
 
 PLACE_WORDS = ("fort worth", "ft. worth", "ft worth", "tarrant", "tcu", "arlington", "keller", "southlake", "mansfield", "grand prairie",
@@ -396,6 +414,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
     skip = list((global_cfg or {}).get("skip_in_title", []) or []) + list(cfg.get("skip_in_title", []) or [])
     if any(s in low for s in SKIP_TITLE) or any(str(s).lower() in low for s in skip):
         return False
+    if live_stream_label(title):
+        return False                    # "LIVE DFW FORECAST: ..." is the station's live stream, not a story (render 934)
     if _BUSINESS_PROFILE_RE.search(low):
         return False                    # a business profile is a feature, and a video only goes out as news
     if _CEREMONY_RE.search(low):
