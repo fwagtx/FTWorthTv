@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T15:02:21.261890+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-081221/03-texas-embraces-fresh-start-after-grueling-sec-st/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-081221/03-texas-embraces-fresh-start-after-grueling-sec-st/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff",
+    "caption": "After nine consecutive games against Southeastern Conference opponents, perhaps the most valuable thing Texas gained heading into the College Football Playoff was a weekend without football.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/sports-general/horns-report/texas-embraces-fresh-start-after-grueling-sec-stretch-ahead-of-college-football-playoff/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "95de345d5c088be5",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff",
+    "summary": "After nine consecutive games against Southeastern Conference opponents, perhaps the most valuable thing Texas gained heading into the College Football Playoff was a weekend without football.",
+    "url": "https://www.kxan.com/sports-general/horns-report/texas-embraces-fresh-start-after-grueling-sec-stretch-ahead-of-college-football-playoff/",
+    "published": "2026-12-16T03:22:07+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/AP26327008191539.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Horns Report",
+        "Austin",
+        "Local",
+        "Local Sports",
+        "Sports",
+        "Texas",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.2331
+  }
+}

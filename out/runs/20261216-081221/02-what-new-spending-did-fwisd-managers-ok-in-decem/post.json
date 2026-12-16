@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-16T14:37:21.261890+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-081221/02-what-new-spending-did-fwisd-managers-ok-in-decem/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/15/what-new-spending-did-fwisd-managers-ok-in-december-fuel-school-repairs-and-more/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-081221/02-what-new-spending-did-fwisd-managers-ok-in-decem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "What new spending did FWISD managers OK in December? Fuel, school repairs and more",
+    "caption": "Fort Worth ISD managers approved $5 million for fuel services, nearly $1.8 million for school repairs and $1 million for student transportation. Fort Worth ISD’s Texas-appointed board of managers approved nearly $9.3 million in spending in December.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/15/what-new-spending-did-fwisd-managers-ok-in-december-fuel-school-repairs-and-more/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Benbrook, TX"
+  },
+  "story": {
+    "id": "422a46251d7089e8",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "What new spending did FWISD managers OK in December? Fuel, school repairs and more",
+    "summary": "Fort Worth ISD managers approved $5 million for fuel services, nearly $1.8 million for school repairs and $1 million for student transportation. Fort Worth ISD’s Texas-appointed board of managers approved nearly $9.3 million in spending in December. The largest item was $5 million in districtwide fuel supply and management services. Managers also approved nearly $1.8 million for structural repairs at South Hi Mount and Benbrook elementary schools and an additional $1 million in annual transportation services for students receiving special education services or experiencing homelessness. Other expenses included cybersecurity services, graduation ceremonies and teacher incentive fees. Manager Laurie George was absent during passage of the consent agenda. Matthew Sgroi is an education reporter for the Fort Worth Report. Contact him at matthew.sgroi@fortworthreport.org or @matthewsgroi1 .…",
+    "url": "https://fortworthreport.org/2026/12/15/what-new-spending-did-fwisd-managers-ok-in-december-fuel-school-repairs-and-more/",
+    "published": "2026-12-15T23:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/04/0428-FWISDMeeting-MC-05-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "Fort Worth ISD"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "The Fort Worth ISD board of managers listens to speakers during a meeting on April 28, 2026. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2412
+  }
+}
