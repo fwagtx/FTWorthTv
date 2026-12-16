@@ -11374,3 +11374,35 @@ def test_dec16_one_new_burn_unit_opening_is_one_story():
             ("Fort Worth opens new animal shelter", "Fort Worth opens new police station in far north"),
             ("Burn unit nurses honored at Texas Health", "Texas Health expands capacity for burn care with opening of dedicated unit")):
         assert not same_new_facility(a, b), (a, b)
+
+
+def test_render_920_a_player_home_from_prison_abroad_is_not_sports():
+    """Dec 16, render 920: KHOU's "Texas basketball player returns to mother's embrace after 19 months in Indonesian prison"
+    (Jarred Shaw, a former player, home in Dallas after a drug-possession term abroad) was filed as sports for "basketball"
+    alone and drafted as a sports text card: someone held in, or home from, a prison or a detention is the story, and the
+    sport only says who. It takes its next desk, "other" here, and a picture of the person or no post."""
+    from ftworthtv.filters import infer_category, prison_story
+    title = "Texas basketball player returns to mother's embrace after 19 months in Indonesian prison"
+    story = Story(id="e560efe1", source="KHOU 11 Houston", source_kind="rss", title=title,
+                  summary="Jarred Shaw, a former basketball player, reunited with his family in Dallas after serving 19 months in "
+                          "an Indonesian prison for drug possession.",
+                  url="https://www.khou.com/article/news/local/dallas-basketball-player-returns-mother-embrace-after-19-months-"
+                      "indonesian-prison/287-e560efe1-bf9d-4305-bbfc-d7ea45a4deee",
+                  published=datetime(2026, 12, 16, 13, 9, 5, tzinfo=timezone.utc), extra={"scope": "texas"})
+    assert prison_story(title)
+    assert infer_category(story) == "other"
+    for t in ("Former TCU linebacker home after 3 years behind bars",
+              "Ex-Mavericks player detained in Venezuela, family says",
+              "Former Cowboys receiver returns home from Mexican jail",
+              "Former Rangers pitcher freed from Russian detention"):
+        assert prison_story(t), t
+        s = Story(id="p920", source="X", source_kind="rss", title=t, summary="", url="https://example.com/p920")
+        assert infer_category(s) != "sports", t
+    # a player's comeback, a trip home, a sentence and a custody fight keep their desks
+    for t, cat in (("Rangers ace returns after 19 months on the injured list", "sports"),
+                   ("Stars return home after six-game road trip", "sports"),
+                   ("TCU basketball returns home after a week in the Bahamas", "sports"),
+                   ("Former Cowboys player sentenced to 10 years in prison for fraud", "crime")):
+        assert not prison_story(t) or cat == "crime", t
+        s = Story(id="k920", source="X", source_kind="rss", title=t, summary="", url="https://example.com/k920")
+        assert infer_category(s) == cat, (t, infer_category(s))

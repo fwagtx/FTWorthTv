@@ -5783,6 +5783,24 @@ def team_named_in_transit(story: Story, text: str) -> bool:
     return _team_named_on_desk(story, text, _TRANSIT_SECTIONS)
 
 
+# Dec 16, render 920: KHOU's "Texas basketball player returns to mother's embrace after 19 months in Indonesian prison" (Jarred
+# Shaw, a former player, home in Dallas after a drug-possession term abroad) was filed as sports for "basketball" alone and
+# drafted as a sports text card. Someone held in, or home from, a prison, a jail or a detention is the story, and the sport only
+# says who: it takes the next desk its words name, or "other", and a picture of the person or no post. A sentence handed down
+# is the crime title rule's, which runs first; a game is decided before the keywords are counted
+_PRISON_STORY_RE = re.compile(
+    r"\b(?:after|from)\s+(?:[\w’'-]+\s+){0,4}?(?:(?:in|of)\s+(?:an?\s+|the\s+)?(?:[\w’'-]+\s+){0,2}?"
+    r"(?:prison|jail|detention|captivity)|behind\s+bars)\b|"
+    r"\b(?:freed|released|home|returns?|returned|returning)\s+from\s+(?:an?\s+|the\s+)?(?:[\w’'-]+\s+){0,2}?"
+    r"(?:prison|jail|detention|custody|captivity)\b|"
+    r"\b(?:wrongfully\s+)?(?:detained|imprisoned|jailed)\s+(?:in|abroad|overseas)\b", re.I)
+
+
+def prison_story(title: str) -> bool:
+    """A headline about someone held in, or home from, a prison, a jail or a detention (render 920)."""
+    return bool(_PRISON_STORY_RE.search(title or ""))
+
+
 # Dec 13, render 847: WFAA's "North Texas police investigating fatal accident in Ellis County, authorities say" (a 67-year-old
 # woman from Temple killed in a Saturday evening crash) was filed as crime for "police", twice in the headline, against the one
 # "crash" of its lead, and waited all evening behind the day's spent crime posts with no traffic post made. WFAA filed it under
@@ -5880,6 +5898,11 @@ def infer_category(story: Story) -> str:
     elif best == "sports" and team_named_in_transit(story, text):
         # a rail plan that names the arena it would serve is transportation news (render 844): the next desk its words
         # name, or "other"
+        rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
+    elif best == "sports" and prison_story(story.title):
+        # an athlete home from a prison abroad is a homecoming, and the sport only says who (render 920): the next desk
+        # its words name, or "other"
         rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
