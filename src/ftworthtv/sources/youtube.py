@@ -272,6 +272,25 @@ def show_promo(title: str, desc: str = "") -> bool:
     return bool(_SHOW_AHEAD_RE.search(title or "") and _HOW_TO_SEE_RE.search(f"{title or ''} {desc or ''}"))
 
 
+# Dec 16, render 932: CBS Texas's "Tickets on sale for the Grand Prix of Arlington 2027" ("You’re about to find out just how fast
+# those Arlington Grand Prix cars really are! 🏎️💨") was drafted as a link post: a title that announces tickets going on sale
+# ("Tickets on sale for ...", "... tickets go on sale Friday", "How to get tickets to ...") is the event's promotion, and a
+# video goes out only when it is clearly news. Tickets as a story (a scam, an outage, a lawsuit, prices that soared, angry
+# fans) still get in
+_TICKET_SALE_TITLE_RE = re.compile(r"\btickets?\s+(?:(?:are|is|now|go|goes|went|going|officially)\s+){0,2}(?:on sale|available)\b|"
+                                   r"\bon sale now\b|\b(?:how|where) to (?:get|buy|score|snag) tickets\b", re.I)
+_TICKET_STORY_RE = re.compile(r"\b(?:scams?|fraud\w*|lawsuits?|sue[sd]?|suing|outages?|glitch\w*|crash\w*|refunds?|gouging|"
+                              r"investigat\w*|complain\w*|frustrat\w*|angry|furious|backlash|soar\w*|skyrocket\w*|spike[sd]?|"
+                              r"sold out|sell out|sells out|resale|scalp\w*)\b", re.I)
+
+
+def ticket_sale_promo(title: str) -> bool:
+    """'Tickets on sale for the Grand Prix of Arlington 2027': a ticket sale announced is the event's promotion, not news
+    (Dec 16, render 932). 'Fans furious as World Cup tickets go on sale' is a story."""
+    t = title or ""
+    return bool(_TICKET_SALE_TITLE_RE.search(t)) and not _TICKET_STORY_RE.search(t)
+
+
 # Dec 11, render 751: WFAA's "Grapevine celebrates the holiday season with ice skating this weekend" ("..., and all December
 # long.") was drafted as a link post, a day after its "Olympic skaters will put on a show in Grapevine this weekend" was skipped:
 # a town celebrating the season with something to do this weekend or all month long is a things-to-do feature that sells the
@@ -389,6 +408,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a show's name and a date is its episode, not a story (render 766)
     if show_promo(title, desc):
         return False                    # a show still to come and how to see it is a preview that sells it (render 750)
+    if ticket_sale_promo(title):
+        return False                    # "Tickets on sale for the Grand Prix of Arlington" sells the race (render 932)
     if seasonal_outing(title, desc):
         return False                    # the season's fun on offer this weekend is a things-to-do feature (render 751)
     if studio_promo(title, desc):

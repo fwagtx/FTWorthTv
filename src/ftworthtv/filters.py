@@ -1550,6 +1550,30 @@ def own_campaign_promotion(source: str, summary: str) -> bool:
     return False
 
 
+# Dec 16, render 932: CBS News Texas's "Texas politics is entering a new era. Here's what's at stake for lawmakers and Texans in
+# 2027." was drafted as Texas politics news, its caption the station's pitch for its own show ("A new CBS News Texas video podcast
+# explores the major issues facing a politically divided Texas Legislature ...", then a recap of last month's results): an
+# outlet's item that opens on its own new podcast, series or show is its promotion, as its ticketed events (render 679) and its
+# giving campaigns (render 861) are. Another outlet's podcast in the news (a host sued, a show cancelled) is not its own pitch
+_OWN_SHOW_KINDS = (r"(?:video\s+|weekly\s+|daily\s+|streaming\s+|digital\s+)?(?:podcast(?:\s+series)?|docu-?series|documentary(?:\s+series)?|"
+                   r"series|show|newsletter|newscast)\b")
+
+
+def own_show_promotion(source: str, summary: str) -> bool:
+    """'A new CBS News Texas video podcast explores ...': the outlet's lead is the pitch for its own new show (render 932)."""
+    name = (source or "").strip()
+    names = {name, _OUTLET_PLACE_RE.sub("", name)}
+    names = sorted((n for n in names if len(n) >= 3), key=len, reverse=True)
+    if not names:
+        return False
+    brand = r"(?:" + "|".join(re.escape(n) for n in names) + r")(?:\s+[A-Z][\w.'’-]*){0,2}"
+    own = re.compile(r"\b(?:[Aa]|[Tt]he|[Oo]ur|[Ii]ts)\s+new\s+" + brand + r"\s+" + _OWN_SHOW_KINDS + r"|\b[Oo]ur\s+new\s+" +
+                     _OWN_SHOW_KINDS + r"|\b" + brand + r"\s+(?:launches|debuts|premieres|unveils|introduces)\s+(?:a\s+|its\s+)?new\s+" +
+                     r"(?:[\w’'-]+\s+){0,2}" + _OWN_SHOW_KINDS)
+    lead = re.split(r"(?<=[.!?])\s+", (summary or "").strip())[0]
+    return bool(own.search(lead))
+
+
 # Dec 12, render 782: Fort Worth Weekly's "The Music Awards Ballot for 2026 is Now Live!" ("Complete your online ballot by New
 # Year's Eve. Here at the Weekly, winter means Music Awards season! ... now it's time to make your final selections by Thu, Dec
 # 31 at midnight. Without further ado, here are the #FWWMA26 nominees: ...") was drafted as culture news: an outlet's call to
@@ -2078,6 +2102,26 @@ def first_person_headline(title: str) -> bool:
     card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
     t = (title or "").strip()
     return bool(_FIRST_PERSON_HEADLINE_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
+
+
+# Dec 16, render 932: Texas Monthly's "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems" was drafted as Texas
+# politics news, its caption the writer's taunt ("The election was so bad for the GOP, even Tim Dunn has become a RINO", "the blue
+# midterm tsunami"): a headline that calls a public figure a name ("Billionaire Bully") or a lead that uses a partisan slur in
+# the writer's own voice (RINO, libtard, wingnut) is a column's rhetoric, never news we can post as ours. The same word quoted
+# from somebody ("Texas GOP leaders tell party to drop the “RINO” attacks") is news, and so is a school's bully
+_EPITHET_HEAD_RE = re.compile(r"\b(?:billionaire|tycoon|mogul|megadonor|donor|governor|senator|lawmaker|politician|mayor|president|"
+                              r"speaker|commissioner|congress(?:man|woman)|candidate|official)s?\s+(?:bull(?:y|ies)|crooks?|clowns?|"
+                              r"grifters?|hucksters?|demagogues?|thugs?|stooges?|puppets?|puppet ?masters?|bigots?)\b", re.I)
+_PARTISAN_SLUR_RE = re.compile(r"\bRINOs?\b|\b(?i:libtards?|leftards?|wingnuts?|moonbats?|MAGA cult(?:ists?)?|commies)\b")
+_QUOTED_SPAN_RE = re.compile(r"“[^”]{0,200}”|\"[^\"]{0,200}\"|‘[^’]{0,80}’(?!\w)")
+
+
+def partisan_voice(title: str, summary: str = "") -> bool:
+    """'Texas’s Right-Wing Billionaire Bully ...', '... even Tim Dunn has become a RINO': the writer's own name-calling, which
+    is a column's rhetoric. A slur somebody else said, in quotation marks, is news (Dec 16, render 932)."""
+    head = _QUOTED_SPAN_RE.sub(" ", title or "")
+    lead = " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip())[:2])
+    return bool(_EPITHET_HEAD_RE.search(head) or _PARTISAN_SLUR_RE.search(f"{head} {_QUOTED_SPAN_RE.sub(' ', lead)}"))
 
 
 # Dec 16, render 918: Deadline's "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return" was drafted
@@ -6130,6 +6174,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if not story.official and own_campaign_promotion(story.source, story.summary or ""):
             dropped.append((story, "an outlet's own giving campaign with a sponsor: its promotion, not news"))   # render 861
             continue
+        if story.source_kind == "rss" and not story.official and own_show_promotion(story.source, story.summary or ""):
+            dropped.append((story, "an outlet's pitch for its own new podcast or show: its promotion, not news"))   # render 932
+            continue
         if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
             dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782
             continue
@@ -6395,6 +6442,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917
+            continue
+        if story.source_kind == "rss" and not story.official and partisan_voice(story.title, story.summary or ""):
+            dropped.append((story, "a column's rhetoric: the writer calls people names in the page's voice, not news"))   # render 932
             continue
         if story.source_kind == "rss" and opinion_section(story.extra.get("feed_tags")):
             dropped.append((story, "an opinion piece (the feed files it under Opinion), not news"))

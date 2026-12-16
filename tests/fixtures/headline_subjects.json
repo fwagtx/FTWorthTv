@@ -1088,5 +1088,16 @@
   "mode": "beat",
   "weather_response": true,
   "lesson": "Dec 16 (render 930): the City of Fort Worth's street-readiness story, drafted for 12:56 pm in a dry week, drew the NWS's February 2021 snowstorm photo through \"winter weather\": crews getting ready for the weather (readying, preparing, pretreating, brining) are what people do before it comes, and a past storm shows neither them nor this week's sky; it goes out as a weather text card, like a shelter opening"
+ },
+ {
+  "title": "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems",
+  "body": "The election was so bad for the GOP, even Tim Dunn has become a RINO. No person has been more responsible for Texas’s rightward swing over the past fifteen years than Tim Dunn. Now, in the wake of the blue midterm tsunami, Dunn has indicated he could take a softer, more collaborative approach to politics. “Let’s see them deliver,” Dunn told Scorecard leader Michael Quinn Sullivan in a podcast interview.",
+  "category": "politics",
+  "scope": "texas",
+  "mode": "beat",
+  "not_search": [
+   "Now"
+  ],
+  "lesson": "Dec 16 (render 932): Texas Monthly's Tim Dunn column searched \"Now\" and found a harbour tender named ONLY NOW at Rhodes: the text opens sentences with \"Now, ...\", \"No person ...\" and \"“Let’s ...\" and never writes those words in lowercase, so they counted as names. A word the text capitalises only to open a sentence is a name only when it could be one: an adverb, a conjunction, a pronoun or \"let\" never is."
  }
 ]

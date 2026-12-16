@@ -368,6 +368,28 @@ def _mid_capitals(text: str) -> set[str]:
     return out
 
 
+# Dec 16, render 932: Texas Monthly's "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems" searched "Now" and
+# found a harbour tender named ONLY NOW at Rhodes: the text opens sentences with "Now, in the wake of ...", "No person ..." and
+# "“Let’s see them deliver,”" and never writes those words in lowercase, so they counted as names. A word the text capitalises
+# only to open a sentence is a name only when it could be one: an adverb, a conjunction, a pronoun or "let" never is (names
+# that are also words, "Will", "May", "Hope", "Rich", stay out of this list)
+_OPENERS = frozenset({
+    "now", "then", "so", "yet", "still", "even", "also", "instead", "meanwhile", "however", "once", "soon", "later", "again",
+    "already", "just", "only", "perhaps", "maybe", "indeed", "thus", "hence", "therefore", "otherwise", "nonetheless",
+    "nevertheless", "furthermore", "moreover", "besides", "finally", "eventually", "ultimately", "currently", "recently",
+    "previously", "earlier", "there", "too", "almost", "nearly", "rather", "really", "actually", "certainly", "clearly",
+    "obviously", "apparently", "fortunately", "unfortunately", "sadly", "luckily", "hopefully", "overall", "together",
+    "elsewhere", "afterward", "afterwards", "anyway", "likewise", "similarly", "specifically", "notably", "importantly",
+    "additionally", "alternatively", "accordingly", "consequently", "subsequently", "initially", "originally", "typically",
+    "usually", "generally", "often", "sometimes", "always", "never", "ever", "nor", "while", "since", "if", "though",
+    "although", "because", "unless", "until", "whether", "whereas", "where", "which", "whose", "whom", "i", "me", "my",
+    "mine", "us", "he", "him", "she", "them", "that", "someone", "everyone", "anyone", "nobody", "everybody", "somebody",
+    "nothing", "everything", "something", "anything", "each", "every", "all", "both", "either", "neither", "none", "few",
+    "much", "such", "other", "others", "any", "let", "yes", "oh", "please", "do", "does", "did", "might", "must", "yesterday",
+    "no", "not", "the", "a", "an", "it", "its", "this", "these", "those", "here", "what", "when", "how", "why", "who", "we",
+    "you", "they", "our", "your", "their", "his", "her"})
+
+
 def _sentence_case(tokens: list[str], title: str, body: str) -> tuple[list[str], set[str]]:
     """A Title Case headline rewritten the way the story text writes it: words the text never capitalises are lowered, so
     they end a run. Acronyms, places and library subjects stay ("TCU Falls to Utah" -> "TCU", "Utah"). With no text to go
@@ -383,7 +405,7 @@ def _sentence_case(tokens: list[str], title: str, body: str) -> tuple[list[str],
         for w in words:
             (caps if w[0].isupper() else lower).add(_clean(w).lower())
         mid = _mid_capitals(text)
-        proper = mid | (caps - lower)
+        proper = mid | {w for w in caps - lower if w not in _OPENERS}    # "Now, in the wake of ..." names nothing (render 932)
         for k, tok in enumerate(tokens):
             word = _clean(tok)
             keep = tok == "|" or not _capitalised(tok) or k in known or word.lower() in proper or (

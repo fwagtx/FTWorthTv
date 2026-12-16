@@ -11672,3 +11672,72 @@ def test_render_931_todays_forecast_told_again_in_the_afternoon_is_held(settings
     assert not report.drafts
     assert any(s.id == "b68af4f7057a4a2b" and r == f"today's forecast already went out: {cbs}" for s, r in report.skipped), \
         report.skipped
+
+
+def test_render_932_a_ticket_sale_a_columnists_taunt_and_an_outlets_podcast_pitch(settings, now):
+    """Dec 16, render 932: three drafts, none news we can post. CBS Texas's "Tickets on sale for the Grand Prix of Arlington 2027"
+    was a link post selling the race; Texas Monthly's "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems"
+    searched "Now" (the text opens sentences with "Now, ..." and "“Let’s ...") and found a harbour tender named ONLY NOW at
+    Rhodes, its caption the writer's taunt ("even Tim Dunn has become a RINO"); CBS News Texas's "Texas politics is entering a
+    new era" opened on the station's pitch for its own new video podcast."""
+    from ftworthtv.filters import filter_stories, own_show_promotion, partisan_voice
+    from ftworthtv.images.subject import entities, plan_subject
+    from ftworthtv.sources.youtube import ticket_sale_promo, wanted_title
+    from ftworthtv.state import State
+    # 1. a ticket sale announced is the event's promotion; tickets as a story are news
+    race = "Tickets on sale for the Grand Prix of Arlington 2027"
+    desc = "You’re about to find out just how fast those Arlington Grand Prix cars really are! 🏎️💨"
+    assert ticket_sale_promo(race) and not wanted_title({"name": "CBS Texas"}, race, {}, desc)
+    for t in ("Rodeo tickets go on sale Friday for the Fort Worth Stock Show", "Tickets now available for Texas Rangers opening day",
+              "How to get tickets to the Stars' outdoor game at AT&T Stadium", "Grand Prix of Arlington tickets on sale now"):
+        assert ticket_sale_promo(t), t
+    for t in ("Fans furious as World Cup tickets go on sale at AT&T Stadium", "Ticket scam targets Cowboys fans in Arlington",
+              "Grand Prix of Arlington cars hit 180 mph on the new street course", "Fort Worth Stock Show sells record 1.3 million tickets",
+              "Tickets sold out in minutes for the Grand Prix of Arlington"):
+        assert not ticket_sale_promo(t), t
+    # 2. the writer's name-calling is a column's rhetoric; a slur somebody said, quoted, is news
+    dunn = "Texas’s Right-Wing Billionaire Bully Now Wants to Play Nice With Dems"
+    lead = ("The election was so bad for the GOP, even Tim Dunn has become a RINO. No person has been more responsible for Texas’s "
+            "rightward swing over the past fifteen years than Tim Dunn. The West Texas oil tycoon has pumped a fortune into far-right "
+            "causes in the state. Now, in the wake of the blue midterm tsunami, Dunn has indicated he could take a softer, more "
+            "collaborative approach to politics. “Let’s see them deliver,” Dunn told Scorecard leader Michael Quinn Sullivan.")
+    assert partisan_voice(dunn, lead)
+    assert partisan_voice("Tim Dunn wants to play nice with Democrats", "Even Tim Dunn has become a RINO, it seems.")
+    assert partisan_voice("Abbott's Billionaire Donor Bullies Look for a New Target", "")
+    assert not partisan_voice("After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging",
+                              "Party leaders said “RINO” attacks on fellow Republicans had cost them suburban seats.")
+    assert not partisan_voice("Tim Dunn says Republicans should work with Democrats on affordability",
+                              "The Midland billionaire told a podcast that Republicans should not obstruct Democrats on some issues.")
+    assert not partisan_voice("Fort Worth ISD adds anti-bullying program after school bully video spreads", "")
+    assert not partisan_voice("Rino Gattuso named coach of Italy", "Rino Gattuso will lead the national team.")
+    # 3. an outlet's lead pitching its own new show is its promotion; another outlet's podcast in the news is not
+    pitch = ("A new CBS News Texas video podcast explores the major issues facing a politically divided Texas Legislature following "
+             "the historic 2026 midterm elections. The 2026 midterm elections brought a seismic shift in Texas politics.")
+    assert own_show_promotion("CBS News Texas", pitch)
+    assert own_show_promotion("FOX 4 Dallas-Fort Worth", "FOX 4 launches a new weekly podcast on North Texas high school football.")
+    assert own_show_promotion("Fort Worth Report", "Our new newsletter brings you the week's education news every Friday.")
+    assert not own_show_promotion("CBS News Texas", "The 2026 midterm elections brought a seismic shift in Texas politics. "
+                                                    "A new CBS News Texas video podcast explores what comes next.")   # not its lead
+    assert not own_show_promotion("WFAA", "A new Netflix series filmed in Fort Worth premieres Friday.")
+    assert not own_show_promotion("KERA News", "The host of a popular Dallas podcast was sued Tuesday by a former co-host.")
+    assert not own_show_promotion("", pitch)
+    # 4. the picture: a word the text capitalises only to open a sentence ("Now, ...", "“Let’s ...") is no name to search
+    assert entities(dunn, lead) == ["Texas"]
+    plan = plan_subject(dunn, lead, "politics")
+    assert "Now" not in plan.search_names and "Now" not in plan.entities, (plan.search_names, plan.entities)
+    assert entities("Mavericks Now Lead the West", "Now the Mavericks lead the conference. The Mavericks won again on Sunday "
+                                                   "night against the Lakers.") == ["Mavericks"]
+    # 5. end to end: the column and the podcast pitch are dropped before a draft is made
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="77eea437d2f81ec9", source="Texas Monthly", source_kind="rss", title=dunn, summary=lead,
+                     url="https://www.texasmonthly.com/news-politics/tim-dunn-playing-nice-with-dems/",
+                     published=now - timedelta(hours=1)),
+               Story(id="abf1a63764e04aa8", source="CBS News Texas", source_kind="rss",
+                     title="Texas politics is entering a new era. Here's what's at stake for lawmakers and Texans in 2027.",
+                     summary=pitch, url="https://www.cbsnews.com/texas/news/texas-politics-2027-legislative-session-issues-podcast/",
+                     published=now - timedelta(hours=1))]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("77eea437d2f81ec9", "").startswith("a column's rhetoric"), why
+    assert why.get("abf1a63764e04aa8", "").startswith("an outlet's pitch for its own new podcast"), why
+    assert not kept
