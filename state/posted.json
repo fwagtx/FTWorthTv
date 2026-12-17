@@ -701,11 +701,6 @@
       "reason": "daily cap for crime reached",
       "title": "17-year-old remembered at Fort Worth vigil, 13-year-old charged with murder"
     },
-    "31a61740b9f802b5": {
-      "at": "2026-12-15T04:13:17.597955+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "1 killed in northwest Dallas shooting, police say"
-    },
     "33681f8d45003179": {
       "at": "2026-12-15T18:34:21.605297+00:00",
       "reason": "daily cap for community reached",
@@ -835,6 +830,11 @@
       "at": "2026-12-16T21:16:28.162400+00:00",
       "reason": "daily cap for crime reached",
       "title": "Love Shouldn’t Hurt: Officers make a difference beyond the badge"
+    },
+    "85566875b85c80da": {
+      "at": "2026-12-17T04:14:51.856156+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "‘It’s senseless’: Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
     },
     "871a7292ac8aeb61": {
       "at": "2026-12-17T00:14:35.555597+00:00",
@@ -985,6 +985,11 @@
       "at": "2026-12-16T00:47:02.532672+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth nonprofit helps teens rescued from Tren de Aragua sex trafficking ring"
+    },
+    "d24badb7616fff18": {
+      "at": "2026-12-17T04:14:51.856146+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Mavericks' Irving exits return with left knee soreness"
     },
     "d37681e18e44430d": {
       "at": "2026-12-15T19:13:31.928743+00:00",
@@ -9228,6 +9233,11 @@
       "at": "2026-12-05T15:51:24.823938+00:00",
       "reason": "a prediction-market ad: CBS Sports' Kalshi piece ('according to Kalshi', 'Kalshi promo code CBSSPORTS55', a $55 sign-up bonus) passed the be",
       "title": "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi"
+    },
+    "ad53fdea281bc122": {
+      "at": "2026-12-17T04:14:51.854099+00:00",
+      "reason": "photo does not show the subject: the library's \"Downtown Fort Worth in 2015\" (the skyline over a parking lot) for NBC 5's story on the bison",
+      "title": "Forget reindeer. Fort Worth has bison for the holidays"
     },
     "adab0e98a6cc0329": {
       "at": "2026-11-28T13:15:51.196174+00:00",
