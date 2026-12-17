@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 7
+    "2026-12-17": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -311,7 +311,7 @@
     "2026-12-17": {
       "community": 1,
       "crime": 3,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -461,7 +461,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 5,
+      "rss": 6,
       "video": 2
     }
   },
@@ -612,7 +612,8 @@
     },
     "2026-12-17": {
       "dfw": 4,
-      "local": 3
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -1113,7 +1114,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T09:48:00-06:00",
+  "last_post_at": "2026-12-17T10:38:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3634,6 +3635,19 @@
       "source": "KXAN Austin",
       "title": "Texas volleyball earns No. 5 seed, will face Pepperdine in NCAA Tournament",
       "url": "https://www.kxan.com/sports-general/horns-report/texas-volleyball-earns-no-5-seed-will-face-pepperdine-in-ncaa-tournament/"
+    },
+    "6eb62c2f3c8c27f9": {
+      "at": "2026-12-17T10:38:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472872378",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5625260635816673800",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "NBC 5 DFW",
+      "title": "More cameras, more congestion: High school football sidelines face new challenges",
+      "url": "https://www.nbcdfw.com/news/local/high-school-football-sidelines-challenges-safety-referee-fall-concerns/4119127/"
     },
     "6ec001fe3e21c662": {
       "at": "2026-12-07T08:57:00-06:00",
@@ -9327,6 +9341,11 @@
       "reason": "photo is Winston-Salem, N.C.'s 100 North Main tower (Commons, matched on the street name), not Fort Worth's North Main or Howdy Honey; the t",
       "title": "Howdy, Fort Worth! Howdy Honey Brings Its Coffee and Bakery Concept to North Main"
     },
+    "a8f9d1b10e907976": {
+      "at": "2026-12-17T13:52:16.227436+00:00",
+      "reason": "a re-run, not fresh news: KXAN Austin's copy of the Texas Tribune's story of Dec 15 (19:02 UTC), which this run dropped as older than 14h; a",
+      "title": "County officials want Texas lawmakers to fix voter registration problems"
+    },
     "a9cb74c033a1a073": {
       "at": "2026-11-24T13:21:02.022970+00:00",
       "reason": "ESPN's 'To stay alive in NFC East, Cowboys need first back-to-back wins': an analysis piece drafted as a sports text card, with a FRISCO dat"
@@ -10103,7 +10122,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 513,
+  "total_posts": 514,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -10136,7 +10155,7 @@
       "title": "FAA purchases property in Southlake for Air Traffic Control Center"
     },
     "297593347baf73e6": {
-      "at": "2026-12-16T23:13:30.526501+00:00",
+      "at": "2026-12-17T13:52:16.229908+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
     },
@@ -10219,6 +10238,11 @@
       "at": "2026-12-16T19:23:37.188256+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS RECEIVES FUNDING THROUGH VERIZON AI SKILLS FOR AMERICA TO EXPAND AI TRAINING AND CAREER OPPORTUNITIES"
+    },
+    "e7d1fd100cb4a80b": {
+      "at": "2026-12-17T13:52:16.229883+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "f292e7b26f4f6ccd": {
       "at": "2026-12-17T03:18:12.595705+00:00",
