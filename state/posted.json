@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 8
+    "2026-12-17": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -311,7 +311,7 @@
     "2026-12-17": {
       "community": 1,
       "crime": 3,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -461,7 +461,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -613,7 +613,7 @@
     "2026-12-17": {
       "dfw": 4,
       "local": 3,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -1114,7 +1114,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T10:38:00-06:00",
+  "last_post_at": "2026-12-17T11:03:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2697,6 +2697,19 @@
       "source": "CBS News Texas",
       "title": "New video shows wanted capital murder suspect allegedly shooting Dallas man in 2023, police say",
       "url": "https://www.cbsnews.com/texas/news/dallas-police-video-capital-murder-suspect-prince-gilbert-wanted-lyrone-moore-shooting/"
+    },
+    "438b23d84354550b": {
+      "at": "2026-12-17T11:03:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472924713",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5369010883455073029",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS Sports",
+      "title": "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos plays",
+      "url": "https://www.cbssports.com/college-football/news/cfp-forfeit-texas-tech-miami-ineligible-thomas-castellanos/"
     },
     "43e025b7b01b885e": {
       "at": "2026-12-04T07:10:27-06:00",
@@ -9003,6 +9016,11 @@
       "reason": "not Fort Worth or regional news: a streaming service's bundle update (industry trade), with a generic TV remote",
       "title": "Disney+ Adds Hulu + Live TV and Premium Add-Ons as Streaming Platforms Keep Bundling"
     },
+    "871a7292ac8aeb61": {
+      "at": "2026-12-17T14:23:32.745230+00:00",
+      "reason": "a schedule-release teaser: KXAN Austin's caption only says the SEC unveiled its 2027 schedules and names none of Texas's games, so the post ",
+      "title": "Full 2027 Texas football schedule released"
+    },
     "878bac06c65c6e48": {
       "at": "2026-12-01T16:46:24.344076+00:00",
       "reason": "the City of Arlington's Spanish version of its tree-recycling notice (Dec 26 - Jan 14); the page posts in English",
@@ -10122,10 +10140,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 514,
+  "total_posts": 515,
   "tried": {
     "0466b0be6ebc89c0": {
-      "at": "2026-12-16T23:13:30.526512+00:00",
+      "at": "2026-12-17T14:23:32.747024+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
     },
@@ -10138,11 +10156,6 @@
       "at": "2026-12-17T04:43:31.003697+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
-    },
-    "12c5982c585b43a5": {
-      "at": "2026-12-16T14:22:01.832736+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "MacKenzie Scott donates $1B to Feeding America, millions to go to North Texas food banks"
     },
     "17cdd0c99e29dd16": {
       "at": "2026-12-17T04:43:31.003702+00:00",
@@ -10163,6 +10176,11 @@
       "at": "2026-12-16T16:48:28.135181+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas spotlight: Dr Rachael Capua"
+    },
+    "3c82daf9b2fa8e9f": {
+      "at": "2026-12-17T14:23:32.747029+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
     },
     "41cb60eee83c67ec": {
       "at": "2026-12-16T17:48:55.491027+00:00",
@@ -10198,11 +10216,6 @@
       "at": "2026-12-17T12:16:42.733900+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?"
-    },
-    "9aa41109c450ad3f": {
-      "at": "2026-12-16T14:22:01.832722+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "College Football Playoff NFL Draft watch: Future first-rounders, sleepers and QBs with something to prove"
     },
     "aa1bc2a38e2c4a66": {
       "at": "2026-12-16T16:25:12.446320+00:00",
@@ -10243,6 +10256,11 @@
       "at": "2026-12-17T13:52:16.229883+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
+    },
+    "f02e2cdfd85e88ea": {
+      "at": "2026-12-17T14:23:32.747032+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "PT Solutions, Part of Texas Health, Expands Access to Rehabilitation Care with Two New Clinics"
     },
     "f292e7b26f4f6ccd": {
       "at": "2026-12-17T03:18:12.595705+00:00",
