@@ -5756,6 +5756,29 @@ def chief_personnel(title: str | None) -> bool:
     return bool(_CHIEF_PERSONNEL_RE.search(title or ""))
 
 
+# Dec 17, render 973: NBC 5's "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons" (Sheriff Waybourn and the
+# county judge-elect who will oversee county business, his office included, setting aside years of public clashes over the jail)
+# was the evening's best-scored local story and waited behind the day's spent crime cap for "sheriff". A sheriff, a police chief or
+# a district attorney dealing with the county's or the city's elected leaders (a fresh start, a clash, a meeting, oversight, a
+# budget, an endorsement) is county or city politics, as a chief's appointment is (render 625). An arrest, a charge, a shooting or
+# an investigation in the headline keeps it crime
+_LAW_CHIEF = r"(?:sheriffs?|sheriff['’]s office|police chiefs?|district attorneys?|(?-i:DA))"
+_ELECTED_LEADER = (r"(?:county judges?(?:[- ]elect)?|judge[- ]elect|commissioners?(?: court)?|commissioner[- ]elect|"
+                   r"mayors?(?:[- ]elect)?|city council|council ?members?|councilm[ae]n|councilwom[ae]n|county leaders|"
+                   r"county officials|(?:county|city|texas|state|new) leadership|governor|lawmakers?|legislators?)")
+_OFFICIALS_RE = re.compile(rf"\b{_LAW_CHIEF}\b[^.!?]{{0,80}}?\b{_ELECTED_LEADER}\b|"
+                           rf"\b{_ELECTED_LEADER}\b[^.!?]{{0,80}}?\b{_LAW_CHIEF}\b", re.I)
+_OFFICIALS_CRIME_RE = re.compile(r"\b(?:arrest\w*|charged|charges|indict\w*|shoot\w*|shot|kill\w*|murder\w*|stabb\w*|"
+                                 r"investigat\w*|suspects?|warrants?|raids?|convicted|sentenced|pleads?|bodycam|chase)\b", re.I)
+
+
+def officials_politics(title: str | None) -> bool:
+    """'Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons': the county's officials and its elected
+    leaders, not a crime (render 973)."""
+    t = title or ""
+    return bool(_OFFICIALS_RE.search(t)) and not _OFFICIALS_CRIME_RE.search(t)
+
+
 # Dec 7, render 628: the City of Arlington's "Arlington Ranked #1 in 2026 National Night Out Awards" was filed as crime for the
 # police department its summary named and waited behind the day's crime cap; with room under it, it would have gone out on a
 # crime text card. National Night Out, Shop with a Cop and the like are neighborhoods meeting their officers: community news,
@@ -6208,6 +6231,8 @@ def infer_category(story: Story) -> str:
         return "politics"                   # "Work session, special called meeting scheduled Dec. 1" is the council's business
     if chief_personnel(story.title) and story.category_hint != "sports":
         return "politics"                   # a city's new police chief is its personnel news (render 625)
+    if officials_politics(story.title) and story.category_hint != "sports":
+        return "politics"                   # the sheriff and the county judge-elect are county politics (render 973)
     if police_community_event(story.title) and story.category_hint != "sports":
         return "community"                  # National Night Out is the neighborhoods' night with their officers (render 628)
     if faith_gathering(story.title) and story.category_hint != "sports":

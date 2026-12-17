@@ -12348,3 +12348,30 @@ def test_render_958_a_closing_told_without_the_word_plan_is_that_plan_decided():
     assert not same_district_plan("Mansfield ISD schools will close Monday due to icy roads", "", fox)
     assert not same_district_plan(fox, fox_lead, "Mansfield ISD schools will close Friday after a threat")
     assert not same_district_plan("Mansfield ISD adopts 2027-28 budget", "", report)
+
+
+
+def test_render_973_a_sheriff_and_the_county_judge_elect_are_county_politics():
+    """Dec 17, render 973: NBC 5's "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons" waited behind the
+    day's spent crime cap for "sheriff": a sheriff or a police chief dealing with elected leaders is politics; an arrest, a
+    charge, a shooting or an investigation in the headline keeps a story crime."""
+    from ftworthtv.filters import infer_category, officials_politics
+
+    def cat(title, summary=""):
+        return infer_category(Story(id="s", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                                    url="https://www.nbcdfw.com/news/local/s/1/"))
+
+    sheriff = "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons"
+    assert officials_politics(sheriff)
+    assert cat(sheriff, "Tarrant County Sheriff Bill Waybourn says he is ready for a fresh start with Judge-elect Alisa Simmons "
+                        "after years of public disagreements between the two. There have been 79 reported jail deaths since "
+                        "Waybourn took office.") == "politics"
+    for t in ("Extended Interview: Tarrant Co. Sheriff Bill Waybourn talks change in Texas leadership | NBC DFW",
+              "Commissioners court questions sheriff over jail staffing budget",
+              "Mayor, police chief at odds over department's overtime spending"):
+        assert officials_politics(t) and cat(t) == "politics", t
+    for t in ("Sheriff's deputies arrest county commissioner on DWI charge",
+              "Sheriff investigating threats made against county judge",
+              "Tarrant County sheriff's deputies investigating deadly shooting in Haslet"):
+        assert not officials_politics(t), t
+        assert cat(t) == "crime", t
