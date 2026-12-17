@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T13:37:29.146571+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-071229/02-legendary-north-texas-football-coach-reginald-sa/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-071229/02-legendary-north-texas-football-coach-reginald-sa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Legendary North Texas football coach Reginald Samples announces retirement",
+    "caption": "Coach Samples has spent the last decade at Duncanville High School, and a combined 25 years at Lincoln High School and Dallas Skyline.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/high-school/hs-football/duncanville-reginald-samples-retirement/287-84ce4189-4867-469b-89f1-528a6a3018c1\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "890c2f0cad3614e9",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Legendary North Texas football coach Reginald Samples announces retirement",
+    "summary": "Coach Samples has spent the last decade at Duncanville High School, and a combined 25 years at Lincoln High School and Dallas Skyline.",
+    "url": "https://www.wfaa.com/article/sports/high-school/hs-football/duncanville-reginald-samples-retirement/287-84ce4189-4867-469b-89f1-528a6a3018c1",
+    "published": "2026-12-17T05:01:40+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/cdd3824c-57c3-4e03-b0fc-9dedb9565f2f/cdd3824c-57c3-4e03-b0fc-9dedb9565f2f_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "hs-football",
+        "sports",
+        "high-school"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3673
+  }
+}

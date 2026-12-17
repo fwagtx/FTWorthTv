@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T14:02:29.146571+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-071229/03-a-christmas-reunion-becomes-farewell-after-deadl/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-071229/03-a-christmas-reunion-becomes-farewell-after-deadl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "A Christmas reunion becomes farewell after deadly shooting at Amazon near DFW Airport",
+    "caption": "New Orleans mother mourns the loss of her 23-year-old son. Keshone Encalade had planned to travel from New Orleans to North Texas for Christmas, in part to take family pictures.\n\nNow, she's making the more than 500-mile trip to say goodbye to her firstborn. Sedrick Michael Scott, 23, was fatally shot in the parking lot of an Amazon warehouse near DFW Airport shortly before 2 a.m. Monday, according to the Dallas County Office of the Medical Examiner.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dfw-airport-amazon-warehouse-fatal-shooting-mother-son-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "90cb5354a347392a",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "A Christmas reunion becomes farewell after deadly shooting at Amazon near DFW Airport",
+    "summary": "New Orleans mother mourns the loss of her 23-year-old son. Keshone Encalade had planned to travel from New Orleans to North Texas for Christmas, in part to take family pictures. Now, she's making the more than 500-mile trip to say goodbye to her firstborn. Sedrick Michael Scott, 23, was fatally shot in the parking lot of an Amazon warehouse near DFW Airport shortly before 2 a.m. Monday, according to the Dallas County Office of the Medical Examiner. The airport's Department of Public Safety is investigating. A detective called Encalade around 5:30 a.m. Monday. Her son had survived a shooting before in New Orleans. She thought this would be another hard lesson she could mother him through. Encalade, 41, had Scott during her senior year of high school. In many ways, she said, they grew up together. She remembers the little boy who was obsessed with Michael Jackson, watching \"The Wiz\"…",
+    "url": "https://www.cbsnews.com/texas/news/dfw-airport-amazon-warehouse-fatal-shooting-mother-son-december-2026/",
+    "published": "2026-12-17T04:26:42+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/17/858bc9c6-c1df-476f-b2aa-d1600bf8e7d4/thumbnail/1024x576/420ee95a6c25a2b9058ba795cd0a91c1/28d95830-3cdf-42e4-bdb8-8f5771999c79.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.3179
+  }
+}
