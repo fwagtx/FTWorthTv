@@ -11837,3 +11837,42 @@ def test_render_938_a_column_that_introduces_itself_and_a_tex_mex_sound(settings
     read.category = "culture"
     copy, _ = write_copy(read, settings, now)
     assert copy.skip and copy.skip_reason == "a column: the page introduces itself as one", copy
+
+
+def test_render_947_a_former_players_wedding_is_not_sports():
+    """Dec 16, render 947: CultureMap Fort Worth's "TCU tennis star Cam Norrie weds at William and Kate's palace in London" (a
+    former TCU player's Dec 5 wedding at Kensington Palace, filed under society) was filed as sports for "TCU" alone and
+    drafted as a sports text card. A wedding is the story and the team only says who: it takes the feed's culture desk, and as
+    a ceremony a picture of the wedding or none."""
+    from ftworthtv.filters import infer_category, wedding
+    from ftworthtv.images.subject import happened
+    title = "TCU tennis star Cam Norrie weds at William and Kate's palace in London"
+    story = Story(id="1e41716547533e3a", source="CultureMap Fort Worth", source_kind="rss", title=title,
+                  summary="Former TCU tennis superstar Cameron Norrie, who was king of the college court in his Fort Worth days, "
+                          "just tied the knot in a royal palace. Norrie married longtime girlfriend Louise Jacobi on December 5 "
+                          "at Kensington Palace, the famous London home of William and Catherine, the Prince and Princess of Wales.",
+                  url="https://fortworth.culturemap.com/news/society/cameron-norrie-wedding-kensington-palace/",
+                  published=datetime(2026, 12, 16, 22, 2, 40, tzinfo=timezone.utc), category_hint="culture",
+                  extra={"scope": "local", "feed_title": "CultureMap Fort Worth",
+                         "feed_tags": ["Fort Worth", "Texas", "Local", "News", "Society"]})
+    assert wedding(title) and happened(title)
+    assert infer_category(story) == "culture"
+    for t in ("Former TCU star Cam Norrie ties the knot at Kensington Palace",
+              "Cowboys QB Dak Prescott marries Sarah Jane Ramos in Fort Worth",
+              "Rangers pitcher gets married at the Fort Worth Stockyards",
+              "Inside Patrick Mahomes' wedding at a Fort Worth ranch",
+              "Mavericks star to wed longtime girlfriend in Dallas"):
+        assert wedding(t) and happened(t), t
+        s = Story(id="w947", source="X", source_kind="rss", title=t, summary="", url="https://example.com/w947")
+        assert infer_category(s) != "sports", t
+    # "Wed." for Wednesday, "wedded to", a wedding venue, a married couple and a winery's name are no weddings
+    for t, cat in (("Wed., Dec. 17: TCU hosts Baylor at Schollmaier Arena", "sports"),
+                   ("TCU wedded to the Big 12 for another decade", "sports"),
+                   ("Cowboys wed to 4-3 defense, Schottenheimer says", "sports"),
+                   ("Fort Worth wedding venue sold to new owners", None),
+                   ("Married couple wins Cowtown Marathon", None),
+                   ("Wedding Oak Winery opens new tasting room in Grapevine", None)):
+        assert not wedding(t), t
+        if cat:
+            s = Story(id="n947", source="X", source_kind="rss", title=t, summary="", url="https://example.com/n947")
+            assert infer_category(s) == cat, (t, infer_category(s))

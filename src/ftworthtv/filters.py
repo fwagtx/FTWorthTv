@@ -5984,6 +5984,23 @@ def prison_story(title: str) -> bool:
     return bool(_PRISON_STORY_RE.search(title or ""))
 
 
+# Dec 16, render 947: CultureMap Fort Worth's "TCU tennis star Cam Norrie weds at William and Kate's palace in London" (a
+# former TCU player's Dec 5 wedding at Kensington Palace, filed under society) was filed as sports for "TCU" alone and drafted
+# as a sports text card. A wedding is the story, and the team or the sport only says who: it takes the next desk its words
+# name, or the feed's own, and as a ceremony it takes a picture of the wedding or none. "Wedded to", "Wed." for Wednesday, a
+# wedding venue and a married couple are not weddings
+_WEDDING_RE = re.compile(
+    r"\b(?:weds|marries|ties the knot|tied the knot|tie the knot|tying the knot|(?:to|will) wed|"
+    r"(?:gets?|got|getting|just) married|married (?:his|her|their|longtime|long-time|fianc[eé]e?|girlfriend|boyfriend|partner)|"
+    r"exchanged? vows|says? ['‘’\"]?I do\b|"
+    r"\w+(?:['’]s|s['’])\s+(?:[\w-]+\s+){0,2}?wedding|wedding (?:at|in|ceremony|day|vows))\b", re.I)
+
+
+def wedding(title: str) -> bool:
+    """A headline about someone's wedding (render 947): never a sports story, and a ceremony with a picture of it or none."""
+    return bool(_WEDDING_RE.search(title or ""))
+
+
 # Dec 13, render 847: WFAA's "North Texas police investigating fatal accident in Ellis County, authorities say" (a 67-year-old
 # woman from Temple killed in a Saturday evening crash) was filed as crime for "police", twice in the headline, against the one
 # "crash" of its lead, and waited all evening behind the day's spent crime posts with no traffic post made. WFAA filed it under
@@ -6088,6 +6105,11 @@ def infer_category(story: Story) -> str:
         # an athlete home from a prison abroad is a homecoming, and the sport only says who (render 920): the next desk
         # its words name, or "other"; the arrest abroad the summary recalls is not the crime desk's either (render 921)
         rest = [(cat, hits) for cat, hits in scores.items() if cat not in ("sports", "crime") and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
+    elif best == "sports" and wedding(story.title):
+        # a former player's wedding is a society item, and the team only says who (render 947): the next desk its words
+        # name, or the feed's own, or "other"
+        rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)

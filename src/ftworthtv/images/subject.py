@@ -1468,7 +1468,10 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import break_in, charged, fire_incident
+    from ..filters import break_in, charged, fire_incident, wedding
+    if wedding(title):
+        return True                       # Dec 16, render 947: a former TCU player's wedding in London is a ceremony: a
+                                          # picture of the wedding or none, never a file photo of him on a tennis court
     if fire_incident(title):
         return True                       # Nov 27, render 301: a "Thanksgiving Day fire" drew the courthouse: a fire is a happening
     if charged(title):
