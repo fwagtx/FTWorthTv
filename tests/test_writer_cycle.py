@@ -11914,3 +11914,38 @@ def test_render_948_a_killing_on_the_crime_desk_is_crime():
     assert cat(title, url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local"), summary=summary) == "other"
     assert cat("Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks",
                url="https://www.kens5.com/article/news/crime/soh-dental/273-1", tags=("crime",)) == "other"
+
+
+def test_render_949_an_animal_in_the_headline_takes_no_city_view():
+    """Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" (the bison feeding hayrides at the
+    Fort Worth Nature Center and Refuge) was drafted with the library's "Downtown Fort Worth in 2015", the skyline over a
+    parking lot: an animal the headline names is its subject as surely as "pets" or "animals" are (render 413), and takes a
+    picture of that animal or none. A headline that names downtown, Sundance Square or the skyline keeps that view; a word
+    that names a place, a team's town or a figure of speech more often than an animal is no animal."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, _ANIMAL_SUBJECT_RE, city_view_misfit, topics_for
+    title = "Forget reindeer. Fort Worth has bison for the holidays"
+    body = ("A holiday tradition at the Fort Worth Nature Center and Refuge lets families feed bison treats and learn their "
+            "history. Reindeer aren't the only animals getting attention during the holidays.")
+    assert not set(topics_for(f"{title} {body}", "community", "local", title=title)) & GENERIC_CITY_TOPICS
+    assert city_view_misfit(title, "community") and city_view_misfit(title, "community", ("downtown",))
+    # the Stockyards' cattle drive keeps the Stockyards, not the skyline
+    t = "Fort Worth Stockyards kicks off Christmas season with cattle drive, Santa Claus"
+    tops = topics_for(t, "culture", "local", title=t)
+    assert "stockyards" in tops and not set(tops) & GENERIC_CITY_TOPICS
+    # a headline that names the view keeps it
+    t = "Photos with the Easter Bunny return to Sundance Square"
+    assert "sundance-square" in topics_for(t, "events", "local", title=t)
+    # the same headline without an animal keeps the city's views, as it did
+    t = "Fort Worth has hayrides for the holidays"
+    assert set(topics_for(t, "community", "local", title=t)) & GENERIC_CITY_TOPICS and not city_view_misfit(t, "community")
+    # a place, a team's town or a figure of speech is no animal
+    for t in ("Panther Island canal plan moves ahead", "Eagle Mountain-Saginaw ISD names new superintendent",
+              "Deer Park refinery fire sends smoke over Houston", "Lame duck council approves budget",
+              "Dark horse candidate wins runoff", "Bad Bunny adds AT&T Stadium show", "TCU Horned Frogs host Baylor",
+              "FOX 4 anchor retires", "Bull market lifts Fort Worth bank stocks", "Spelling bees return to Fort Worth ISD",
+              "The elephant in the room at City Hall"):
+        assert not _ANIMAL_SUBJECT_RE.search(t), t
+    for t in ("Bald eagles nest at Eagle Mountain Lake", "Feral hogs tear up Keller yards", "Coyote sightings rise in Benbrook",
+              "Fort Worth Zoo welcomes baby giraffe", "Rattlesnakes are out early this year",
+              "Tarrant County mosquitoes test positive for West Nile"):
+        assert _ANIMAL_SUBJECT_RE.search(t), t

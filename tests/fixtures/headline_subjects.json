@@ -1131,5 +1131,19 @@
   "mode": "entity",
   "happened": true,
   "lesson": "Dec 16 (render 948): WFAA's story on a 23-year-old killed outside the Amazon warehouse near DFW Airport, filed under news/crime, came out as \"other\" (\"killed\" is no crime word) and was held at 7:15 pm and again at 9:42 pm for want of a picture of the subject instead of going to the crime desk. A death the outlet filed under crime is crime; a killing is a happening: a picture of it or none, never the warehouse or the airport"
+ },
+ {
+  "title": "Forget reindeer. Fort Worth has bison for the holidays",
+  "body": "A holiday tradition at the Fort Worth Nature Center and Refuge lets families feed bison treats and learn their history. Reindeer aren't the only animals getting attention during the holidays. In Fort Worth, bison are the stars of a longtime tradition that brings families face to face with a piece of the Old West. A few times a year, the Fort Worth Nature Center and Refuge takes visitors on bison feeding hayrides, offering a chance to see the massive animals up close while learning about their history and natural habitat.",
+  "category": "community",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night"
+  ],
+  "lesson": "Dec 16 (render 949): NBC 5's story on the bison feeding hayrides at the Fort Worth Nature Center and Refuge was drafted with the library's \"Downtown Fort Worth in 2015\", the skyline over a parking lot (\"bison\" and \"reindeer\" were not among the animal words that keep city views away). An animal the headline names is the subject: that animal or no picture"
  }
 ]

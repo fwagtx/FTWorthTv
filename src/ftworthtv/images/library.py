@@ -414,6 +414,25 @@ _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-dr
                                r"unmanned (?:aircraft|aerial (?:vehicles?|systems?))|uavs?|(?-i:UAS)|aircraft|(?:air|war)?planes?|"
                                r"(?:fighter|business|private|passenger|cargo|military|stealth) jets?|jetliners?|helicopters?|"
                                r"air taxis?|evtols?|flying cars?|airships?)\b", re.I)
+# Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" (the bison feeding hayrides at the Fort
+# Worth Nature Center and Refuge) was drafted with the library's "Downtown Fort Worth in 2015", the skyline over a parking lot:
+# an animal the headline names (bison, deer, owls, a herd of longhorns) is its subject as surely as "pets" or "animals" are
+# (render 413), and takes a picture of that animal or none; a city view stands in for it. Words that name a team, a place, a
+# thing or a figure of speech more often than an animal stay out ("Panther Island", "Eagle Mountain", the Horned Frogs, FOX 4,
+# "lame duck", "dark horse", "bull market", "Falcon 9"), and the writer's shelter search stays with pets (_FACILITY_SUBJECT_RE)
+_ANIMAL_SUBJECT_RE = re.compile(r"\b(?:bison|reindeer|deer(?! park| creek)|elk|moose|longhorns?|cattle|cows|calves|livestock|herds?|"
+                                r"(?<!trojan )(?<!dark )horses?|ponies|donkeys?|goats?|sheep|lambs|pigs?|piglets?|"
+                                r"(?:feral|wild) hogs?|chickens|hens|roosters?|birds|birding|birders?|"
+                                r"bird (?:flu|migration|watching|watchers?|sanctuary)|(?<!night )owls?|hawks|red-tailed hawks?|"
+                                r"(?:bald |golden )eagles?|eagles|eaglets?|falcons|peregrine falcons?|ducks|ducklings?|geese|"
+                                r"swans|pelicans?|herons?|egrets?|hummingbirds?|(?<!spelling )bees|honey ?bees?|beehives?|"
+                                r"butterflies|monarch butterfl(?:y|ies)|bats|mosquito(?:e?s)?|(?:rattle)?snakes?|copperheads?|"
+                                r"alligators?|crocodiles?|turtles?|tortoises?|coyotes?|bobcats?|mountain lions?|black bears?|"
+                                r"grizzl(?:y|ies)|polar bears?|bear cubs?|wolves|raccoons?|squirrels?|armadillos?|o?possums?|"
+                                r"skunks?|rabbits?|(?<!bad )bunn(?:y|ies)|giraffes?|elephants?(?! in the room)|lions|tigers|"
+                                r"gorillas?|chimpanzees?|chimps?|monkeys?|orangutans?|penguins?|flamingos?|rhinos?|"
+                                r"rhinoceros(?:es)?|hippos?|zebras?|cheetahs?|leopards?|kangaroos?|koalas?|sloths?|otters?|"
+                                r"meerkats?|lemurs?|camels?|alpacas?|llamas?|wildlife)\b", re.I)
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
                     "skyline-night": ("skyline",), "dallas-skyline": ("skyline",)}
@@ -448,7 +467,7 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
-    if cat == "politics" or _THING_SUBJECT_RE.search(t) or part_of_town(t):
+    if cat == "politics" or _THING_SUBJECT_RE.search(t) or _ANIMAL_SUBJECT_RE.search(t) or part_of_town(t):
         return not any(w in t.lower() for w in view_words)
     return False
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
@@ -668,6 +687,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if title and _ANIMAL_SUBJECT_RE.search(title):
+        # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" drew the downtown skyline over a
+        # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance
+        # Square or the skyline keeps that view (the Easter Bunny in Sundance Square)
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     if category == "politics" or (title and _THING_SUBJECT_RE.search(title)):
         # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" (a city plan the
         # council discussed) drew the downtown skyline when City Hall's one photo had just been used: a city's government is
