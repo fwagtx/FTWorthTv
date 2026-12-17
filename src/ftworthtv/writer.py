@@ -1748,6 +1748,15 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     elif (dek_dated and len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
             and any(shared_run(out[0], s) for s in whole[1:] if re.sub(r"\W+", " ", s).strip().lower() != raw_first)):
         out.pop(0)
+    # Dec 17, render 954: NBC 5's dek "A content creator caused a referee to fall, raising new questions about credentials and
+    # how to keep high school football sidelines safe." and its lede "A content creator in an off-limits area caused a referee to
+    # fall during the game, putting a spotlight on how schools and officials manage sideline access ..." were the whole caption
+    # of "More cameras, more congestion: High school football sidelines face new challenges" (the sentence between them ran past
+    # the limit, and the lead ended before the next one): the caption told the fall twice. A dek that the only other sentence
+    # says again in fuller words goes, as it does ahead of two
+    elif (len(out) == 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
+            and shared_run(out[0], out[1], n=5) and _restates_clause(out[0], out[1])):
+        out.pop(0)
     out = out[:max_n]
 
     def _backref(s: str) -> bool:

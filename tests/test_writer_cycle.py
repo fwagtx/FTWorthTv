@@ -12085,3 +12085,62 @@ def test_render_952_a_tarrant_town_headline_takes_no_fort_worth_view(settings):
     assert "lake worth" not in TARRANT_TOWNS and not headline_elsewhere("Boat ramp at Lake Worth reopens after repairs")
     assert not headline_elsewhere("Pinehurst golf course hosts charity tournament")              # not Hurst
     assert not set(TARRANT_TOWNS) & set(OTHER_CITIES)
+
+
+def test_render_954_a_partners_rerun_is_as_old_as_the_first_copy_of_its_headline(settings, now):
+    """Dec 17, render 954: KXAN Austin's copy of the Texas Tribune's "County officials want Texas lawmakers to fix voter
+    registration problems" carried KXAN's own date and went to the queue as fresh news, while the Tribune's copy, a day and a
+    half older, was dropped from the same run as older than 14h."""
+    from ftworthtv.filters import filter_stories, first_copies, first_copy_of
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    settings.since_hours = 14
+    title = "County officials want Texas lawmakers to fix voter registration problems"
+    summary = ("Officials' legislative priorities include establishing online voter registration, ensuring ballot secrecy and "
+               "correcting problems with the statewide election management system.")
+    tribune = Story(id="tt", source="The Texas Tribune", source_kind="rss", title=title, summary=summary,
+                    url="https://www.texastribune.org/2026/12/15/texas-county-election-officials-legislative-priorities/",
+                    published=now - timedelta(hours=31))
+    kxan = Story(id="kx", source="KXAN Austin", source_kind="rss", title=title, summary=summary,
+                 url="https://www.kxan.com/news/texas-politics/county-officials-want-texas-lawmakers-to-fix-voter-registration-problems/",
+                 published=now - timedelta(hours=7))
+    kept, dropped = filter_stories([tribune, kxan], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons["tt"] == "older than 14h"
+    assert reasons["kx"] == "older than 14h (The Texas Tribune ran this headline first)"
+    assert "kx" not in [s.id for s in kept]
+    # the copy is checked against the first copy's age: two outlets' copies of a fresh headline both stay fresh
+    first = first_copies([tribune, kxan])
+    assert first_copy_of(kxan, first) is tribune and first_copy_of(tribune, first) is tribune
+    early = Story(id="e1", source="WFAA", source_kind="rss", title="Arlington police arrest man in deadly shooting at apartment complex",
+                  summary="", url="https://x/e1", published=now - timedelta(hours=3))
+    later = Story(id="e2", source="NBC 5 DFW", source_kind="rss", title="Arlington police arrest man in deadly shooting at apartment complex",
+                  summary="", url="https://x/e2", published=now - timedelta(hours=1))
+    _, dropped = filter_stories([early, later], settings, State(settings.state_path), now)
+    assert not [r for s, r in dropped if r.startswith("older than")]
+    # one outlet's own headline again is its own story, and a short headline is too common to be one story
+    same = Story(id="s2", source="The Texas Tribune", source_kind="rss", title=title, summary="", url="https://x/s2", published=now - timedelta(hours=2))
+    assert first_copy_of(same, first_copies([tribune, same])) is same
+    short = [Story(id=f"w{i}", source=src, source_kind="rss", title="Fort Worth weather forecast", summary="", url=f"https://x/w{i}",
+                   published=now - timedelta(hours=h)) for i, (src, h) in enumerate((("FOX 4", 30), ("WFAA", 2)))]
+    assert first_copy_of(short[1], first_copies(short)) is short[1]
+
+
+def test_render_954_a_dek_the_only_other_sentence_says_again_in_fuller_words_goes():
+    """Dec 17, render 954: NBC 5's dek and its lede both said a content creator caused a referee to fall, and the two were the
+    whole caption: the sentence between them ran past the limit and the lead ended before the next one."""
+    title = "More cameras, more congestion: High school football sidelines face new challenges"
+    dek = ("A content creator caused a referee to fall, raising new questions about credentials and how to keep high school "
+           "football sidelines safe.")
+    lede = ("A content creator in an off-limits area caused a referee to fall during the game, putting a spotlight on how schools "
+            "and officials manage sideline access as coverage of high school sports continues to expand.")
+    summary = (f"{dek} The growing number of cameras and independent content creators covering North Texas high school football is "
+               "raising concerns about crowded sidelines and safety — especially after a recent incident during a playoff game "
+               f"between Allen and Duncanville. {lede} Matt Stepp, who has covered Texas high school football for nearly 20 "
+               "seasons, said the increase in independent videographers is contributing to the congestion. \"I mean, parents are "
+               "hiring videographers, personal videographers, to do highlights, thinking that it will help with recruiting. And to be…")
+    assert _sentences(summary, title=title) == [lede]
+    # a second sentence that tells something else stays with the dek
+    other = ("Matt Stepp, who has covered Texas high school football for nearly 20 seasons, said the increase in independent "
+             "videographers is contributing to the congestion.")
+    assert _sentences(f"{dek} {other}", title=title) == [dek, other]

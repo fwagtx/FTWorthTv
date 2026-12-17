@@ -6229,6 +6229,40 @@ def is_fresh(story: Story, now: datetime, max_age_hours: float) -> bool:
     return story.age_hours(now) <= max_age_hours
 
 
+# Dec 17, render 954: KXAN Austin's copy of the Texas Tribune's "County officials want Texas lawmakers to fix voter registration
+# problems" carried KXAN's own date (Dec 17, 00:43 UTC) and went to the queue as fresh news, while the Tribune's copy of Dec 15
+# (19:02 UTC) in the same run was dropped as older than 14h: a partner's re-run of another outlet's headline is as old as the
+# first copy of it. Only another outlet's copy counts (one outlet's daily headline is a new story each day), and only a
+# headline of six words or more (two outlets' "Weather forecast" are two stories)
+REPUBLISHED_MIN_WORDS = 6
+
+
+def _headline_key(title: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", "", _plain(title))).strip()
+
+
+def first_copies(stories: list[Story]) -> dict[str, Story]:
+    """The earliest dated copy of each headline among the candidates."""
+    first: dict[str, Story] = {}
+    for s in stories:
+        if s.source_kind not in ("rss", "video") or s.published is None:
+            continue
+        key = _headline_key(s.title)
+        if len(key.split()) >= REPUBLISHED_MIN_WORDS and (key not in first or s.published < first[key].published):
+            first[key] = s
+    return first
+
+
+def first_copy_of(story: Story, first: dict[str, Story]) -> Story:
+    """Another outlet's earlier copy of the story's headline, or the story itself."""
+    if story.source_kind not in ("rss", "video") or story.published is None:
+        return story
+    other = first.get(_headline_key(story.title))
+    if other is None or other.source == story.source or other.published >= story.published:
+        return story
+    return other
+
+
 def filter_stories(stories: list[Story], settings: Settings, state: State, now: datetime) -> tuple[list[Story], list[tuple[Story, str]]]:
     """Returns (kept, [(story, reason)]) and annotates kept stories with category + relevance."""
     rel = settings.relevance
@@ -6280,6 +6314,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
     # "... Set Multiyear Partnership ..." (trade news): another outlet's version of a deal is the same deal, in this run (a
     # national headline that is trade news marks its moment) and after the session skipped it
     trade_titles = [s.title for s in stories if s.extra.get("national") and industry_trade(s.title, s.url, s.summary or "")]
+    first_copy = first_copies(stories)
 
     def same_moment_as(term: str, story: Story, titles: list[str]) -> str | None:
         key, mine = watch_term(term), watch_title(story.title)
@@ -6548,8 +6583,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))
             continue
-        if not is_fresh(story, now, max_age) and not (state.deferred(story.id) and is_fresh(story, now, DEFERRED_MAX_AGE_HOURS)):
-            dropped.append((story, f"older than {max_age:.0f}h"))      # a cap-held story gets a second day (State.defer)
+        origin = first_copy_of(story, first_copy)          # a partner's re-run is as old as the first copy (render 954)
+        if not is_fresh(origin, now, max_age) and not (state.deferred(story.id) and is_fresh(origin, now, DEFERRED_MAX_AGE_HOURS)):
+            dropped.append((story, f"older than {max_age:.0f}h"         # a cap-held story gets a second day (State.defer)
+                            + ("" if origin is story else f" ({origin.source} ran this headline first)")))
             continue
         if stale_closure(story, now):
             dropped.append((story, f"a road closure reported over {CLOSURE_MAX_AGE_HOURS:.0f} hours ago: the road has likely reopened"))
