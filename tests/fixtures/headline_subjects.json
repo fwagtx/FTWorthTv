@@ -1177,5 +1177,34 @@
    "police"
   ],
   "lesson": "Dec 17 (morning check-in): the Fort Worth Report's feature on Jake, the dog of Fort Worth Fire Station 8, and a fire department employee's 3-year-old son (filed under Arts & Culture) waited as breaking news in every render from 944 to 953 for the \"firefighters\" of its lead, the only category word it names. Firefighters named in a feature desk's story are who it is about: the story is the community's (responders_named_on_feature_desk), it is no event, and no skyline, city hall or police car stands in for it."
+ },
+ {
+  "title": "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses",
+  "body": "A Red Bird area property meant for permanent housing for the homeless could be sold by the City of Dallas for millions in losses after a development plan never came to fruition.",
+  "category": "business",
+  "scope": "dfw",
+  "mode": "beat",
+  "not_search": [
+   "Red Bird"
+  ],
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "dallas-skyline"
+  ],
+  "lesson": "Dec 17 (render 971): FOX 4's story on the City of Dallas selling land in the Red Bird area of southern Dallas searched \"Red Bird\" as its subject and drew JJ Harrison's red birds-of-paradise (CC BY-SA 4.0): a neighborhood is where a story happens, never what its photo shows"
+ },
+ {
+  "title": "Hottest design trends for Fort Worth homes hitting the market in 2027",
+  "body": "Fort Worth homeowners who are considering selling in the new year are getting an early look at the home design tips and tricks that might help them stand out among a sea of listings in 2027.",
+  "category": "culture",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night"
+  ],
+  "lesson": "Dec 17 (render 971): CultureMap's story on Zillow's design trends for Fort Worth homes going on sale drew Nicolas Henderson's view of downtown over a parking lot: the library has no photo of homes, and homes take a picture of homes or none, never a city view"
  }
 ]

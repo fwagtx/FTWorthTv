@@ -444,6 +444,15 @@ _ANIMAL_SUBJECT_RE = re.compile(r"\b(?:bison|reindeer|deer(?! park| creek)|elk|m
                                 r"gorillas?|chimpanzees?|chimps?|monkeys?|orangutans?|penguins?|flamingos?|rhinos?|"
                                 r"rhinoceros(?:es)?|hippos?|zebras?|cheetahs?|leopards?|kangaroos?|koalas?|sloths?|otters?|"
                                 r"meerkats?|lemurs?|camels?|alpacas?|llamas?|wildlife)\b", re.I)
+# Dec 17, render 971: CultureMap's "Hottest design trends for Fort Worth homes hitting the market in 2027" (Zillow's design trends
+# for homes put up for sale) was drafted with Nicolas Henderson's view of downtown over a parking lot: the library has no photo
+# of homes, and the housing beat fell through to the skyline. Homes (their design, sale, prices, listings, buyers and sellers)
+# are the subject as an animal or a thing is, and take a picture of homes or none; a city view stands in for them. "Home" alone
+# stays out (a home game, Home Depot, home for the holidays)
+_HOMES_SUBJECT_RE = re.compile(r"\b(?:homes|houses|housing market|home (?:prices?|values?|sales?|design|d[eé]cor|buyers?|sellers?|"
+                               r"builders?|listings?|inventory|market|staging|trends?|renovations?|remodel\w*)|"
+                               r"homebuy\w*|homeowners?|homebuilders?|home ?sellers?|real estate (?:market|listings?|agents?)|"
+                               r"listings|mortgages?|mortgage rates?)\b", re.I)
 # the words with which a headline names a city view itself ("Downtown Fort Worth plan", "Sundance Square")
 _CITY_VIEW_WORDS = {"downtown": ("downtown",), "sundance-square": ("sundance square",), "skyline": ("skyline",),
                     "skyline-night": ("skyline",), "dallas-skyline": ("skyline",)}
@@ -718,6 +727,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     if part_of_town(title):
         # Dec 13, render 839: "9-acre far north Fort Worth site to be developed into multifamily housing" drew the downtown
         # skyline: a part of town, or a piece of land, takes a picture of that place or none
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
+    if title and _HOMES_SUBJECT_RE.search(title):
+        # Dec 17, render 971: CultureMap's "Hottest design trends for Fort Worth homes hitting the market in 2027" drew the
+        # downtown skyline over a parking lot: homes take a picture of homes or none; a headline that names downtown, Sundance
+        # Square or the skyline keeps that view
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):

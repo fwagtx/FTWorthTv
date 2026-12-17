@@ -2249,6 +2249,17 @@ _CITY_SETS_UP_FMT = (r"\b(?:{places})\s+(?:launch(?:es|ed)?|creat(?:es|ed)|forms
                      r"unveiled|names?|named|appoints?|appointed|assembles?|assembled|stands? up)\s+"
                      r"(?:(?:an?|the|its|new|own|city|\d+-member)\s+)*(?:" + _CITY_UNIT + r")\b")
 
+# Dec 17, render 971: FOX 4's "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses"
+# (land the City of Dallas bought for permanent housing that was never built) was drafted as DFW business, with a photo of birds:
+# the headline's subject is the City of Dallas as a landowner, and no civic word matched. Another DFW city buying, selling or
+# leasing its own land or buildings is that city's government. A company, a team or a family there buying land ("Dallas developer
+# buys ...", "Jerry Jones' firm buys ...") is not the city, and the city's name must be the one doing it
+_CITY_LAND_FMT = (r"\b(?:{places})(?:'s|’s)?\s+(?:(?:could|may|might|will|would|to|plans? to|wants? to|votes? to|moves? to|"
+                  r"looks? to|agrees? to|set to|poised to|considers?|considering)\s+)?"
+                  r"(?:sells?|sold|selling|buys?|bought|buying|purchases?|purchased|purchasing|leases?|leased|leasing|"
+                  r"acquires?|acquired|acquiring|offloads?|unloads?)\s+(?:[\w'’$.,-]+\s+){{0,4}}?"
+                  r"(?:property|properties|land|acres?|acreage|lots?|sites?|parcels?|buildings?|hotels?|motels?)\b")
+
 # Dec 15, render 889: NBC 5's "Cedar Hill ISD to close three schools amid declining enrollment, budget shortfall" (the board's vote
 # to merge Coleman Middle School, Highlands Elementary and Lake Ridge Elementary into other campuses in 2027-28) was drafted for
 # 11:28 am as Texas community news with a school bus: "the latest North Texas school district" in its lead scored it as Texas
@@ -2276,6 +2287,8 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
         return True
     if re.search(_CITY_SETS_UP_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True                       # "Dallas launches executive team ..." is City Hall staffing (render 767)
+    if re.search(_CITY_LAND_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
+        return True                       # "Dallas could sell undeveloped Red Bird property" is the city as a landowner (render 971)
     if re.search(_OTHER_DISTRICT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low) \
             and _DISTRICT_ACTION_RE.search(low) \
             and not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):

@@ -796,6 +796,22 @@ def test_a_weekly_events_column_and_another_dfw_citys_officials_are_not_this_pag
     assert not another_dfw_citys_government("Fort Worth police chief named")
 
 
+
+def test_render_971_another_dfw_city_selling_its_land_is_that_citys_government():
+    """Dec 17, render 971: FOX 4's "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in
+    losses" (land the City of Dallas bought for permanent housing) was drafted as DFW business: the city as a landowner is its
+    government. A developer, a team or an owner's firm buying land there is not the city, and our cities' land stays ours."""
+    from ftworthtv.filters import another_dfw_citys_government
+    assert another_dfw_citys_government(
+        "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses")
+    assert another_dfw_citys_government("Frisco buys 20 acres for new park")
+    assert another_dfw_citys_government("Plano to sell former city hall building")
+    assert not another_dfw_citys_government("Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County")
+    assert not another_dfw_citys_government("Dallas developer buys 40 acres near Frisco for new homes")
+    assert not another_dfw_citys_government("Dallas Cowboys buy land for new practice facility")
+    assert not another_dfw_citys_government("Fort Worth could sell former Central Library land")
+    assert not another_dfw_citys_government("Dallas sold out: holiday shows")
+
 def test_one_verdict_told_twice_a_verdicts_picture_and_a_holiday_that_has_come():
     """Nov 26, render 265: FOX 4's "Fort Worth country singer found not guilty after murder trial" (the Tarrant County
     Courthouse for its picture) a day after CBS's "Fort Worth recording artist acquitted of murder ...", and CBS's "Dallas food

@@ -48,6 +48,12 @@ PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "nort
           # Dec 14, render 849 ("Cleburne" searched as a land sale's subject): Tarrant County's other towns are places too
           "haltom city", "richland hills", "kennedale", "everman", "pantego", "dalworthington gardens", "blue mound", "sansom park",
           "westworth village", "edgecliff village",
+          # Dec 17, render 971: FOX 4's "Dallas could sell undeveloped Red Bird property meant for homeless housing" searched "Red
+          # Bird" (the area of southern Dallas around the old Red Bird Mall) as its subject and found red birds-of-paradise: a
+          # neighborhood is where a story happens, like a town, never what its photo shows
+          "red bird", "redbird", "oak cliff", "pleasant grove", "deep ellum", "bishop arts", "lake highlands", "preston hollow",
+          "west dallas", "south dallas", "southern dallas", "east dallas", "north dallas", "far north dallas", "northwest dallas",
+          "lower greenville", "the cedars", "kessler park", "uptown dallas",
           "parker county", "johnson county", "dallas county", "u.s.", "america", "united states",
           "south central texas", "central texas", "north central texas", "hill country", "coastal bend", "rio grande valley", "east texas",
           "west texas", "south texas", "southeast texas", "panhandle", "texas panhandle", "gulf coast", "big bend", "permian basin",
