@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T15:37:32.578644+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-091232/02-loews-hotels-arlington-parks-plant-trees-at-two/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-091232/02-loews-hotels-arlington-parks-plant-trees-at-two/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks",
+    "caption": "In celebration of Arlington’s 150th anniversary, Arlington Parks partnered with Loews Hotels to plant trees at Robert Cluck Linear Park and Richard Greene Linear Park.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "5b302fd1940bdde8",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks",
+    "summary": "In celebration of Arlington’s 150th anniversary, Arlington Parks partnered with Loews Hotels to plant trees at Robert Cluck Linear Park and Richard Greene Linear Park.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks",
+    "published": "2026-12-16T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-loews-hotel-tree-planting.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-loews-hotel-tree-planting.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0629
+  }
+}

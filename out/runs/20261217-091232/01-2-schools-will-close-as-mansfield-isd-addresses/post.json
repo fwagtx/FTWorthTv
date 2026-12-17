@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-091232/01-2-schools-will-close-as-mansfield-isd-addresses/post.jpg",
+    "credit": "Photo: Drew Shaw | Arlington Report / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/16/2-schools-will-close-as-mansfield-isd-addresses-budget-enrollment-issues/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-091232/01-2-schools-will-close-as-mansfield-isd-addresses/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "2 schools will close as Mansfield ISD addresses budget, enrollment issues",
+    "caption": "The school closures will be the first step in a larger plan to rightsize MISD, district officials said. Two Mansfield ISD schools will close next year as trustees tee up additional closures and future changes.\n\nTrustees unanimously made the decision Tuesday night after months of deliberation about the district’s $24 million shortfall in the adopted budget and declining enrollment. The closures are expected to save the district $1.5 million per campus, according to board documents.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/16/2-schools-will-close-as-mansfield-isd-addresses-budget-enrollment-issues/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "3c82ba6010b82f05",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues",
+    "summary": "The school closures will be the first step in a larger plan to rightsize MISD, district officials said. Two Mansfield ISD schools will close next year as trustees tee up additional closures and future changes. Trustees unanimously made the decision Tuesday night after months of deliberation about the district’s $24 million shortfall in the adopted budget and declining enrollment. The closures are expected to save the district $1.5 million per campus, according to board documents. Superintendent Tiffanie Spencer said that the larger changes trustees approved will better prepare Mansfield ISD for the future. “This is the time that we imagine for the future,” Spencer said. “Is it easy? I don’t claim for it to be easy. We want to continue to hear from you. This is not the last meeting. We will still come out and still hear from you. This is part of the hard work that it takes.” Imogene…",
+    "url": "https://fortworthreport.org/2026/12/16/2-schools-will-close-as-mansfield-isd-addresses-budget-enrollment-issues/",
+    "published": "2026-12-17T00:06:51+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Mansfield-ISD-5-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "#ARLead",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "scope": "local",
+      "page_caption": "Trustees voted unanimously on Dec. 15 to put a plan in motion that will see two Mansfield ISD schools closed next year. (Drew Shaw | Arlington Report)",
+      "page_credit": "Drew Shaw | Arlington Report"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2124
+  }
+}
