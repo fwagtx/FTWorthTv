@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 2
+    "2026-12-17": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -309,7 +309,8 @@
       "weather": 2
     },
     "2026-12-17": {
-      "crime": 1,
+      "community": 1,
+      "crime": 2,
       "weather": 1
     }
   },
@@ -459,8 +460,8 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 1,
-      "video": 1
+      "rss": 2,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -609,8 +610,8 @@
       "texas": 3
     },
     "2026-12-17": {
-      "dfw": 1,
-      "local": 1
+      "dfw": 2,
+      "local": 2
     }
   },
   "deferred": {
@@ -1111,7 +1112,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T07:18:00-06:00",
+  "last_post_at": "2026-12-17T08:33:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1452,6 +1453,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "AFFIDAVIT: Fort Worth narcotics officer charged with fentanyl possession after overdose",
       "url": "https://www.fox4news.com/news/affidavit-fort-worth-narcotics-officer-charged-fentanyl-possession-after-apparent-overdose"
+    },
+    "10cf31aa2f5d7754": {
+      "at": "2026-12-17T07:43:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472773152",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8580235277003344260",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say",
+      "url": "https://www.cbsnews.com/texas/news/dallas-area-ice-officer-kicked-head-spat-on-december-2026/"
     },
     "115a90ad0de69620": {
       "at": "2026-12-13T15:56:00-06:00",
@@ -2359,6 +2373,19 @@
       "source": "CBS News Texas",
       "title": "Heavy, disruptive rain possible across North Texas as threat of severe storms returns this weekend",
       "url": "https://www.cbsnews.com/texas/news/rain-dallas-texas-weather-fort-worth-forecast-dec-3/"
+    },
+    "373a710dd4ecb39f": {
+      "at": "2026-12-17T08:33:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "472773276",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1039501587594654507",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Inside the Arlington neighborhood keeping Christmas magic alive for generations",
+      "url": "https://www.youtube.com/watch?v=_N-EI-Jm-m4"
     },
     "378ffbc9c4982a6a": {
       "at": "2026-12-13T17:57:00-06:00",
@@ -7976,6 +8003,11 @@
       "reason": "Variety's Shawn Levy interview about 'Star Wars: Starfighter' (captioned with the trailer's 'viral crotch grab'): national entertainment, no",
       "title": "Shawn Levy on Breaking ‘Star Wars’ ‘Rules’ With ‘Starfighter’ and How Ryan Gosling’s On-Set Improv Shaped His ‘Audacious’ Character"
     },
+    "25440b8749f8bef8": {
+      "at": "2026-12-17T12:45:41.183469+00:00",
+      "reason": "photo misfit: the library's 'Downtown Fort Worth in 2015' (the skyline over a parking lot) for a Grapevine story (an education program's zon",
+      "title": "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law"
+    },
     "25e49f53e01c2739": {
       "at": "2026-12-08T13:45:33.710343+00:00",
       "reason": "photo does not fit: the Stars' ice at the American Airlines Center on a game night for players at a HopeKids shopping spree in a Preston Hol",
@@ -10031,7 +10063,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 508,
+  "total_posts": 510,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -10062,11 +10094,6 @@
       "at": "2026-12-16T19:54:18.620022+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "FAA purchases property in Southlake for Air Traffic Control Center"
-    },
-    "26016e85f770b556": {
-      "at": "2026-12-16T12:24:15.728442+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Tarrant-area charitable food system feels the pressure of increased need"
     },
     "297593347baf73e6": {
       "at": "2026-12-16T23:13:30.526501+00:00",
@@ -10113,11 +10140,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?"
     },
-    "995ac0e100322204": {
-      "at": "2026-12-16T12:24:15.728435+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
-    },
     "9aa41109c450ad3f": {
       "at": "2026-12-16T14:22:01.832722+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10157,11 +10179,6 @@
       "at": "2026-12-16T19:23:37.188256+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GOODWILL NORTH CENTRAL TEXAS RECEIVES FUNDING THROUGH VERIZON AI SKILLS FOR AMERICA TO EXPAND AI TRAINING AND CAREER OPPORTUNITIES"
-    },
-    "e7d1fd100cb4a80b": {
-      "at": "2026-12-16T12:24:15.728438+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "f292e7b26f4f6ccd": {
       "at": "2026-12-17T03:18:12.595705+00:00",
