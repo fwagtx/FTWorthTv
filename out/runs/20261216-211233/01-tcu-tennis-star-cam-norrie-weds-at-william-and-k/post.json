@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-211233/01-tcu-tennis-star-cam-norrie-weds-at-william-and-k/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-211233/01-tcu-tennis-star-cam-norrie-weds-at-william-and-k/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU tennis star Cam Norrie weds at William and Kate's palace in London",
+    "caption": "Former TCU tennis superstar Cameron Norrie, who was king of the college court in his Fort Worth days, just tied the knot in a royal palace. Norrie married longtime girlfriend Louise Jacobi on December 5 at Kensington Palace, the famous London home of William and Catherine, the Prince and Princess of Wales.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/society/cameron-norrie-wedding-kensington-palace/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1e41716547533e3a",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "TCU tennis star Cam Norrie weds at William and Kate's palace in London",
+    "summary": "Former TCU tennis superstar Cameron Norrie , who was king of the college court in his Fort Worth days, just tied the knot in a royal palace. Norrie married longtime girlfriend Louise Jacobi on December 5 at Kensington Palace, the famous London home of William and Catherine, the Prince and Princess of Wales.",
+    "url": "https://fortworth.culturemap.com/news/society/cameron-norrie-wedding-kensington-palace/",
+    "published": "2026-12-16T22:02:40+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Society"
+      ],
+      "scope": "local",
+      "cap_fill": "pace"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 0.7155
+  }
+}
