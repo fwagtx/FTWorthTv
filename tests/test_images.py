@@ -863,3 +863,58 @@ def test_render_773_a_captions_closing_credit_names_the_reports_photographer(set
         assert not caption_credit(closing(theirs)) or "Fort Worth Report/CatchLight" in theirs, theirs
     # a credit line on the page still comes first
     assert photo_credit_line(closing("The dais. (Maria Crane | Fort Worth Report)", line="Nicole Lopez")) == "Nicole Lopez"
+
+
+def test_render_959_a_file_photo_of_a_town_the_story_never_names_is_not_its_picture(settings, now, tmp_path, monkeypatch):
+    """Dec 17, render 959: the Texas Tribune's "Texas saw slowest population growth since 1988 amid immigration crackdown" led
+    with the file photo from its October story on Sabinal's mayor, captioned "Sabinal is a small town near Uvalde, about 60
+    miles west of San Antonio.": the town's main street, "Welcome to SABINAL" painted on a wall. The article never names
+    Sabinal, and on the card the statewide census story read as that town's. Held back by hand for a re-render (`retry:`)."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images import other_place_photo
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    caption = "Sabinal is a small town near Uvalde, about 60 miles west of San Antonio. Brenda Bazán for The Texas Tribune"
+    story = Story(id="1d43213ac5266169", source="The Texas Tribune", source_kind="rss",
+                  title="Texas saw slowest population growth since 1988 amid immigration crackdown",
+                  summary="Texas gained more residents than any other state, despite more people leaving the state than moving here. "
+                          "Nationally, population growth also slowed. Texas added 188,429 residents between July 1, 2025 and July 1, "
+                          "2026, the most of any state, according to census figures released Thursday.",
+                  url="https://feeds.texastribune.org/link/16799/17571801/texas-population-growth-slowed-2026", published=now,
+                  image_url="https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20261006-Sabinal-Mayor-BB-01.jpg",
+                  image_credit="Photo: Brenda Bazán for The Texas Tribune", image_license="republish-ok",
+                  image_policy="source_image",
+                  extra={"feed_title": "The Texas Tribune", "scope": "texas", "social_tag": "@TexasTribune",
+                         "page_caption": caption, "page_credit": "Brenda Bazán for The Texas Tribune"})
+    assert other_place_photo(story) == "Sabinal"
+    photo = tmp_path / "sabinal.jpg"
+    Image.new("RGB", (900, 600), (200, 200, 200)).save(photo)
+    downloads = []
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: downloads.append(url) or photo)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    copy, writer = write_copy(story, settings, now)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is None or asset.provider != "source"
+    assert not any("Sabinal" in u for u in downloads)
+
+    def told(title, cap, summary=""):
+        s = Story(id="x", source="Fort Worth Report", source_kind="rss", title=title, summary=summary, url="", published=now)
+        s.extra["page_caption"] = cap
+        return s
+    # the town's own story keeps the photo, whether the headline or the summary names it
+    assert not other_place_photo(told("Sabinal's mayor steps down after six years", caption))
+    assert not other_place_photo(told("A small town's mayor steps down", caption, summary="Sabinal's mayor said Monday ..."))
+    # a "Welcome to" sign makes the place the subject too
+    assert other_place_photo(told("Rural Texas keeps losing residents", "A mural reads Welcome to Sabinal on the town's main street."))
+    assert not other_place_photo(told("Colleyville City Council considering pet resort permit",
+                                      "A mural on the side of a commercial building in Colleyville, photographed Feb. 13, 2026, "
+                                      "welcomes visitors. (Scott Nishimura | Fort Worth Report)"))
+    # a photo of homes, a street or a campus that merely says where it was taken is the beat, as before
+    for cap in ("Streetlights begin to turn on as evening descends on a Round Rock neighborhood on Dec. 13, 2023.",
+                "Construction at a data center site in Milam County on May 4, 2026. Leila Saidane for The Texas Tribune",
+                "The city of Fort Worth originally purchased the property at 512 W. 4th St., pictured Dec. 7, 2026.",
+                "This is a small town in West Texas.", ""):
+        assert not other_place_photo(told("Texas Republicans spent billions lowering property taxes", cap)), cap

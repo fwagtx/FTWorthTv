@@ -259,6 +259,33 @@ def named_credit(story: Story) -> bool:
     return bool(re.search(r"\b[A-Z][a-z]+\b", rest))
 
 
+# Dec 17, render 959: the Texas Tribune's "Texas saw slowest population growth since 1988 amid immigration crackdown" led with
+# the file photo from its October story on Sabinal's mayor, captioned "Sabinal is a small town near Uvalde, about 60 miles west
+# of San Antonio.": the town's main street, "Welcome to SABINAL" painted on a wall. The article never names Sabinal, and on
+# the card the census story read as that town's. A caption that introduces a place ("Sabinal is a small town near Uvalde",
+# "Welcome to Sabinal") makes the place the photo's subject: the photo fits a story that names the place, and no other.
+_PLACE_NAME = r"(?!(?:This|That|It|There|Here|What|Which|The|A|An)\b)(?P<place>[A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){0,3})"
+_PLACE_INTRO_RES = (
+    re.compile(r"^\s*" + _PLACE_NAME + r"(?:,\s*Texas)?,?\s+is\s+an?\s+(?:[\w-]+\s+){0,3}?"
+               r"(?:town|city|village|community|suburb)\b"),
+    re.compile(r"\b(?:Welcome to|welcomes visitors to)\s+" + _PLACE_NAME),
+)
+
+
+def other_place_photo(story: Story) -> str:
+    """The page's caption introduces a place as the photo's subject ("Sabinal is a small town near Uvalde ...") and the
+    headline and summary never name it: that place, else "" (render 959)."""
+    caption = (story.extra.get("page_caption") or "").strip()
+    if not caption:
+        return ""
+    text = f"{story.title or ''} {story.summary or ''}".lower()
+    for rx in _PLACE_INTRO_RES:
+        m = rx.search(caption)
+        if m and m.group("place").strip().lower() not in text:
+            return m.group("place").strip()
+    return ""
+
+
 def third_party_photo(story: Story) -> bool:
     """An outlet's CC terms cover its own photographs: a courtesy rendering, a handout or a wire photo on its page is not ours
     to take. The page's first figure caption and credit are read once and kept on the story."""
@@ -331,6 +358,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         elif not story.official and not named_credit(story):
             background = None                      # the outlet's terms cover its staff's photos, credited by name; no name, no proof
             log.info("source photo has no photographer's credit (%s): no picture", story.title[:60])
+        elif not story.official and other_place_photo(story):
+            background = None                      # a file photo of a town the story never names (render 959)
+            log.info("source photo shows %s, which the story never names: no picture", other_place_photo(story))
         else:
             background = _download(story.image_url, workdir / "source")
         if background:
