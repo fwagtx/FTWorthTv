@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 17
+    "2026-12-17": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -312,7 +312,7 @@
       "community": 3,
       "crime": 5,
       "culture": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 5,
       "weather": 1
     }
@@ -463,7 +463,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 13,
+      "rss": 14,
       "video": 2,
       "wanted": 2
     }
@@ -615,7 +615,7 @@
     },
     "2026-12-17": {
       "dfw": 4,
-      "local": 9,
+      "local": 10,
       "national": 1,
       "texas": 3
     }
@@ -826,11 +826,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth Police release bodycam video of fatal shooting inside mental health clinic | NBCDFW"
     },
-    "78ae7f68e0951e73": {
-      "at": "2026-12-15T23:43:43.896679+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus"
-    },
     "84c0dbe429f38291": {
       "at": "2026-12-16T21:16:28.162400+00:00",
       "reason": "daily cap for crime reached",
@@ -895,11 +890,6 @@
       "at": "2026-12-16T22:46:04.821328+00:00",
       "reason": "daily cap for sports reached",
       "title": "Legendary Duncanville football coach Reginald Samples announces his retirement"
-    },
-    "9da6d1b199b8d555": {
-      "at": "2026-12-15T23:43:43.896703+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Texas faces record school enrollment decline as North Texas districts adapt"
     },
     "9ed30d4ceac5d132": {
       "at": "2026-12-16T18:58:27.710114+00:00",
@@ -1073,7 +1063,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T16:25:00-06:00",
+  "last_post_at": "2026-12-17T17:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1362,6 +1352,19 @@
       "source": "Fort Worth Report",
       "title": "When is winter break for Fort Worth-area students? Here are the dates",
       "url": "https://fortworthreport.org/2026/11/29/when-is-winter-break-for-fort-worth-area-students-here-are-the-dates/"
+    },
+    "0cf29730a2285e8d": {
+      "at": "2026-12-17T17:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "473707504",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2459274492792060687",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons",
+      "url": "https://www.nbcdfw.com/news/local/tarrant-county-sheriff-signals-fresh-start-judge-elect-alisa-simmons/4119525/"
     },
     "0d9f97b133b4998a": {
       "at": "2026-12-13T13:26:00-06:00",
@@ -9894,6 +9897,11 @@
       "at": "2026-11-24T14:45:45.670523+00:00",
       "reason": "Fort Worth Business Press's McAdams hiring press release with a swimming pool in McAdams Park, Wichita, Kansas; rules added"
     },
+    "d6da871ca0beee44": {
+      "at": "2026-12-17T23:47:47.224139+00:00",
+      "reason": "photo does not show the subject: 'Cleburne_Station.jpg' is Cleburne's Amtrak depot, not the Cleburne Station shopping development where Acad",
+      "title": "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station"
+    },
     "d73af533e1265eb4": {
       "at": "2026-12-03T16:45:03.363041+00:00",
       "reason": "Fort Worth Business Press's Syndicate Smokedown 2027 announcement with the Midwest Country Music Theater in Sandstone, Minnesota as its phot",
@@ -10213,7 +10221,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 523,
+  "total_posts": 524,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-17T22:43:24.829212+00:00",
@@ -10347,7 +10355,6 @@
     }
   },
   "used_photos": [
-    "lib-i-35w-south-exit-82-fm2449-49166504151-jpg",
     "commons-145438696",
     "lib-nov2025-dallas-mavericks-game-panorama-jpg",
     "commons-145047354",
@@ -10426,7 +10433,8 @@
     "commons-195950617",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "commons-163188276",
-    "lib-at-t-stadium-inside-dec-2025-jpg"
+    "lib-at-t-stadium-inside-dec-2025-jpg",
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
   ],
   "version": 1
 }
