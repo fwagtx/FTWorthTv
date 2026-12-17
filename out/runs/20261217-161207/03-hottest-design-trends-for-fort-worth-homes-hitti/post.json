@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T23:02:07.560590+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-161207/03-hottest-design-trends-for-fort-worth-homes-hitti/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-161207/03-hottest-design-trends-for-fort-worth-homes-hitti/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Hottest design trends for Fort Worth homes hitting the market in 2027",
+    "caption": "Fort Worth homeowners who are considering selling in the new year are getting an early look at the home design tips and tricks that might help them stand out among a sea of listings in 2027.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/home-design/2027-home-design-trends-zillow/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8f8e2b2d14d31fd9",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Hottest design trends for Fort Worth homes hitting the market in 2027",
+    "summary": "Fort Worth homeowners who are considering selling in the new year are getting an early look at the home design tips and tricks that might help them stand out among a sea of listings in 2027.",
+    "url": "https://fortworth.culturemap.com/news/home-design/2027-home-design-trends-zillow/",
+    "published": "2026-12-17T17:30:03+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Home + Design"
+      ],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.6536
+  }
+}

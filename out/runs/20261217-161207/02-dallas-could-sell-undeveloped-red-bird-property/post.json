@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T22:37:07.560590+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-161207/02-dallas-could-sell-undeveloped-red-bird-property/post.jpg",
+    "credit": "Photo: JJ Harrison via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Red_Bird-of-Paradise_0A2A2853.jpg",
+    "photo_id": "commons-154372077",
+    "subject": "entity:red bird"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-161207/02-dallas-could-sell-undeveloped-red-bird-property/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses",
+    "caption": "A Red Bird area property meant for permanent housing for the homeless could be sold by the City of Dallas for millions in losses after a development plan never came to fruition.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/dallas-selling-7m-undeveloped-red-bird-property-meant-homeless-housing\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0a290c54fead088b",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses",
+    "summary": "A Red Bird area property meant for permanent housing for the homeless could be sold by the City of Dallas for millions in losses after a development plan never came to fruition.",
+    "url": "https://www.fox4news.com/news/dallas-selling-7m-undeveloped-red-bird-property-meant-homeless-housing",
+    "published": "2026-12-17T21:25:54+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/121726-dallas-independence-dr-motel-sale-qt-broll__00.00.00.00.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.7154
+  }
+}
