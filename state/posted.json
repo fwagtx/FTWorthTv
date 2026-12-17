@@ -28,7 +28,8 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 19
+    "2026-12-16": 19,
+    "2026-12-17": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -306,6 +307,10 @@
       "politics": 4,
       "sports": 7,
       "weather": 2
+    },
+    "2026-12-17": {
+      "crime": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -452,6 +457,10 @@
     "2026-12-16": {
       "rss": 17,
       "video": 2
+    },
+    "2026-12-17": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -598,6 +607,10 @@
       "dfw": 3,
       "local": 13,
       "texas": 3
+    },
+    "2026-12-17": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -1098,7 +1111,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T21:56:00-06:00",
+  "last_post_at": "2026-12-17T07:18:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3723,6 +3736,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: Breezy, near-freezing ‘festive chill’ grips North Texas for Thanksgiving",
       "url": "https://www.fox4news.com/weather/dallas-weather-breezy-near-freezing-festive-chill-grips-north-texas-thanksgiving"
+    },
+    "743cc2892d40ff99": {
+      "at": "2026-12-17T07:18:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472731832",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3387627960231611084",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say",
+      "url": "https://www.cbsnews.com/texas/news/weatherford-meth-monster-tattoo-methamphetamine-life-sentence-parker-county-december-2026/"
     },
     "74bd230d3811f177": {
       "at": "2026-12-04T07:35:27-06:00",
@@ -6971,6 +6997,19 @@
       "title": "Fort Worth police fatally shoot suspect armed with knife",
       "url": "https://www.fox4news.com/news/fort-worth-police-fatally-shoot-suspect-armed-knife"
     },
+    "ed67d579dda2d417": {
+      "at": "2026-12-17T06:53:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "472731805",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3792518669772605007",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Will North Texas see a white Christmas? A look at history and this year's forecast",
+      "url": "https://www.youtube.com/watch?v=QuUcKsHJ7x0"
+    },
     "edf5fc8fed5ea8aa": {
       "at": "2026-12-15T11:53:00-06:00",
       "category": "traffic",
@@ -7946,6 +7985,11 @@
       "at": "2026-12-10T21:22:25.771030+00:00",
       "reason": "WFAA's 'This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup': the headline keeps back which stadium and the feed'",
       "title": "This North Texas stadium was named a host venue for the 2027 Concacaf Gold Cup"
+    },
+    "26e8d99d69f46058": {
+      "at": "2026-12-17T12:16:42.731865+00:00",
+      "reason": "not a crime: WFAA's story on Plano police corralling a loose horse at an intersection, filed under its life/animals desk, came out as crime ",
+      "title": "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling horse at busy intersection"
     },
     "2739ccb60dc3cd5c": {
       "at": "2026-11-22T05:02:52.173729+00:00",
@@ -9987,7 +10031,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 506,
+  "total_posts": 508,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -10045,7 +10089,7 @@
       "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
     "491562ccd71b31a5": {
-      "at": "2026-12-17T02:14:05.487047+00:00",
+      "at": "2026-12-17T12:16:42.733905+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
     },
@@ -10063,6 +10107,11 @@
       "at": "2026-12-17T03:46:19.502152+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘It’s senseless’: Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
+    },
+    "948b2903c310bbbd": {
+      "at": "2026-12-17T12:16:42.733900+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?"
     },
     "995ac0e100322204": {
       "at": "2026-12-16T12:24:15.728435+00:00",
@@ -10100,7 +10149,7 @@
       "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-17T03:18:12.595691+00:00",
+      "at": "2026-12-17T12:16:42.733883+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
