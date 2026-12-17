@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 16
+    "2026-12-17": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -310,7 +310,7 @@
     },
     "2026-12-17": {
       "community": 3,
-      "crime": 4,
+      "crime": 5,
       "culture": 2,
       "politics": 1,
       "sports": 5,
@@ -465,7 +465,7 @@
     "2026-12-17": {
       "rss": 13,
       "video": 2,
-      "wanted": 1
+      "wanted": 2
     }
   },
   "daily_by_scope": {
@@ -615,7 +615,7 @@
     },
     "2026-12-17": {
       "dfw": 4,
-      "local": 8,
+      "local": 9,
       "national": 1,
       "texas": 3
     }
@@ -630,11 +630,6 @@
       "at": "2026-12-17T00:14:35.555611+00:00",
       "reason": "daily cap for politics reached",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
-    },
-    "07fcb10288e4b628": {
-      "at": "2026-12-15T21:15:46.835047+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Arlington PD Warns Residents About Phone Scams"
     },
     "09336b1894e0481c": {
       "at": "2026-12-15T22:48:03.649413+00:00",
@@ -665,6 +660,11 @@
       "at": "2026-12-17T02:14:05.485811+00:00",
       "reason": "daily cap for crime reached",
       "title": "Weatherford's 'Meth Monster' sentenced to two life terms in prison"
+    },
+    "1743a8ac92222cc3": {
+      "at": "2026-12-17T22:16:31.853870+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas teen confessed on Facetime to beating her mother to death, affidavit says"
     },
     "1b86d2cae9d3b271": {
       "at": "2026-12-17T03:18:12.594658+00:00",
@@ -751,11 +751,6 @@
       "reason": "daily cap for sports reached",
       "title": "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos plays"
     },
-    "4535487a0724c4be": {
-      "at": "2026-12-15T21:43:47.279463+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth Police release bodycam video of deadly mental health clinic shooting"
-    },
     "460f81bb439d6244": {
       "at": "2026-12-16T19:54:18.619179+00:00",
       "reason": "daily cap for sports reached",
@@ -790,11 +785,6 @@
       "at": "2026-12-16T19:23:37.187526+00:00",
       "reason": "daily cap for community reached",
       "title": "Greater Fort Worth Chapter of the Public Relations Society of America names officers, board directors for 2027"
-    },
-    "6957d4a8c349a80e": {
-      "at": "2026-12-15T21:15:46.835049+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Put a Freeze on Winter Fire Risks"
     },
     "6c15a8e19858f703": {
       "at": "2026-12-16T18:58:27.710117+00:00",
@@ -1026,6 +1016,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police release bodycam video of deadly shooting at clinic"
     },
+    "e1de76d91bf7893b": {
+      "at": "2026-12-17T22:16:31.853856+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas rapper Yella Beezy seeks new trial after MO3 murder conviction"
+    },
     "e7d1fd100cb4a80b": {
       "at": "2026-12-17T00:14:35.555631+00:00",
       "reason": "daily cap for politics reached",
@@ -1073,7 +1068,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T13:58:00-06:00",
+  "last_post_at": "2026-12-17T16:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2565,6 +2560,19 @@
       "source": "CBS News Texas",
       "title": "Dallas Cowboys mark 30 years of giving back with Salvation Army",
       "url": "https://www.cbsnews.com/texas/video/dallas-cowboys-mark-30-years-of-giving-back-with-salvation-army/"
+    },
+    "3ff0c364d6eacf20": {
+      "at": "2026-12-17T16:25:00-06:00",
+      "category": "crime",
+      "kind": "wanted",
+      "mode": "photo",
+      "post_id": "473607425",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7911102940655694245",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Arlington Police Department",
+      "title": "WANTED: Sabrina Williams",
+      "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
     "400f3cd639599cbd": {
       "at": "2026-12-13T07:45:00-06:00",
@@ -7909,6 +7917,11 @@
       "reason": "trade scheduling news, not a moment: Variety's 'Lincoln Lawyer' final-season premiere date; the stock TV remote shows nothing of the show",
       "title": "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix"
     },
+    "0a290c54fead088b": {
+      "at": "2026-12-17T22:16:31.852588+00:00",
+      "reason": "photo does not show the subject: 'Red Bird' (the Red Bird area of southern Dallas) was searched as a name and drew a red bird-of-paradise; a",
+      "title": "Dallas could sell undeveloped Red Bird property meant for homeless housing for millions in losses"
+    },
     "0d2375f9243ca9af": {
       "at": "2026-11-26T14:16:03.077089+00:00",
       "reason": "another DFW city's cold case: FOX 4's Trackdown appeal for a Dallas shooting from earlier this year, not Fort Worth news",
@@ -9123,6 +9136,11 @@
       "reason": "a 'search ongoing' video of the Arlington shooting posted Nov 28, with nothing new (now an ONGOING_RE rule)",
       "title": "Search ongoing for deadly Arlington shooting suspect"
     },
+    "8f8e2b2d14d31fd9": {
+      "at": "2026-12-17T22:16:31.852613+00:00",
+      "reason": "photo does not show the subject: a home-design story drew the downtown skyline over a parking lot (the library has no photo of homes); the c",
+      "title": "Hottest design trends for Fort Worth homes hitting the market in 2027"
+    },
     "8fcb634aa107e3ee": {
       "at": "2026-12-06T13:45:30.189737+00:00",
       "reason": "the same forecast as the NWS forecast for Fort Worth scheduled 25 minutes earlier (7:48: sunny, high 66): a station's everyday forecast with",
@@ -10190,7 +10208,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 522,
+  "total_posts": 523,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-17T20:13:16.371534+00:00",
@@ -10218,7 +10236,7 @@
       "title": "Texas saw slowest population growth since 1988 amid immigration crackdown"
     },
     "284a69142f681d37": {
-      "at": "2026-12-17T17:18:46.353957+00:00",
+      "at": "2026-12-17T22:16:31.854679+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
@@ -10288,7 +10306,7 @@
       "title": "Texas ties to the AP All-America teams"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-17T17:18:46.353942+00:00",
+      "at": "2026-12-17T22:16:31.854670+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
