@@ -641,6 +641,11 @@
       "reason": "daily cap for politics reached",
       "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be"
     },
+    "0e0f937ad92e5294": {
+      "at": "2026-12-17T22:43:24.828411+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Gaylord Texan’s Ice! experience delivers holiday magic for Harry Potter fans"
+    },
     "10cf31aa2f5d7754": {
       "at": "2026-12-17T02:14:05.485761+00:00",
       "reason": "daily cap for crime reached",
@@ -716,6 +721,11 @@
       "reason": "daily cap for crime reached",
       "title": "Bodycam video shows deadly Fort Worth police shooting at mental health facility"
     },
+    "3a27a9b4d452139c": {
+      "at": "2026-12-17T22:43:24.828409+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Graduation is just around the corner. Here’s when FWISD students cross the stage"
+    },
     "3aaf7357566cfdcd": {
       "at": "2026-12-16T20:50:54.812599+00:00",
       "reason": "daily cap for sports reached",
@@ -780,6 +790,11 @@
       "at": "2026-12-16T22:13:26.104798+00:00",
       "reason": "daily cap for community reached",
       "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks"
+    },
+    "62b09c1453f7f254": {
+      "at": "2026-12-17T22:43:24.828387+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Here’s when winter break starts and ends for Arlington-area schools"
     },
     "66efb54877286a9a": {
       "at": "2026-12-16T19:23:37.187526+00:00",
@@ -905,11 +920,6 @@
       "at": "2026-12-16T17:48:55.491836+00:00",
       "reason": "daily cap for community reached",
       "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
-    },
-    "a56f6df8e7b9432b": {
-      "at": "2026-12-15T22:17:14.426184+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Deadly shooting at Amazon warehouse near DFW Airport in \"senseless act of violence\", company says"
     },
     "a89db33a500d3484": {
       "at": "2026-12-17T18:14:38.031538+00:00",
@@ -10211,7 +10221,7 @@
   "total_posts": 523,
   "tried": {
     "00fc8ef99195ad27": {
-      "at": "2026-12-17T20:13:16.371534+00:00",
+      "at": "2026-12-17T22:43:24.829212+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County"
     },
