@@ -1,0 +1,64 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-101234/01-texas-saw-slowest-population-growth-since-1988-a/post.jpg",
+    "credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17571801/texas-population-growth-slowed-2026",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-101234/01-texas-saw-slowest-population-growth-since-1988-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Texas saw slowest population growth since 1988 amid immigration crackdown",
+    "caption": "Texas gained more residents than any other state, despite more people leaving the state than moving here. Texas added 188,429 residents between July 1, 2025 and July 1, 2026, the most of any state, according to census figures released Thursday.\n\nThe Lone Star State’s population now stands at 31.9 million.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17571801/texas-population-growth-slowed-2026\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1d43213ac5266169",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas saw slowest population growth since 1988 amid immigration crackdown",
+    "summary": "Texas gained more residents than any other state, despite more people leaving the state than moving here. Nationally, population growth also slowed. Texas saw its slowest population growth since the 1980s within the past year as more people left the state for other countries than moved here from abroad amid the Trump administration’s immigration crackdown, new U.S. Census Bureau data show. Texas added 188,429 residents between July 1, 2025 and July 1, 2026, the most of any state, according to census figures released Thursday. The Lone Star State’s population now stands at 31.9 million. Texas grew by about 0.6%, the slowest rate since 1988 — continuing the state’s population slowdown following years of red-hot growth during the COVID-19 pandemic. The state saw a considerable drop off in net international migration, mirroring the nation as a whole. Some 26,836 more people moved from…",
+    "url": "https://feeds.texastribune.org/link/16799/17571801/texas-population-growth-slowed-2026",
+    "published": "2026-12-17T15:46:53+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20261006-Sabinal-Mayor-BB-01.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Demographics",
+        "Economy",
+        "Politics",
+        "State Government",
+        "Uncategorized"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Sabinal is a small town near Uvalde, about 60 miles west of San Antonio. Brenda Bazán for The Texas Tribune",
+      "page_credit": "Brenda Bazán for The Texas Tribune"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5396
+  }
+}
