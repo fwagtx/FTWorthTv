@@ -5094,7 +5094,9 @@ _PLAN_TOPICS = (("district of innovation", r"district of innovation|innovation p
                 ("certification", r"teacher certification|certif\w+ requirements?|uncertified teachers?"),
                 ("hiring", r"hiring|probationary contracts?"), ("attendance", r"attendance (?:rules?|requirements?|for credit)"),
                 ("complaints", r"(?:parent )?complaint (?:deadlines?|process)|grievances?"),
-                ("closures", r"(?:school |campus )?closures?|consolidat\w+|clos(?:e|ing) (?:schools|campuses)"),
+                ("closures", r"(?:school |campus )?closures?|consolidat\w+|"
+                              r"clos(?:e|ing) (?:(?:\d+|two|three|four|five|six|several|some|more) )?"
+                              r"(?:(?:elementary|middle|high|junior high) )?(?:schools|campuses)"),
                 ("boundaries", r"(?:attendance )?boundar(?:y|ies)|rezoning"), ("bell schedule", r"bell schedules?|start times?"),
                 ("budget", r"budget(?: cuts?| deficit| shortfall)?|funding gap|deficit"), ("bond", r"bond (?:election|package|proposal)"),
                 ("tax rate", r"tax rate"), ("dress code", r"uniforms?|dress code"), ("phones", r"cell ?phones?|phone ban"),
@@ -5111,12 +5113,42 @@ def _districts(text: str) -> list[str]:
     return [m.group(1).lower() for m in _DISTRICT_NAME_RE.finditer(text or "")]
 
 
+# Dec 17, render 956: the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues" (dek:
+# "The school closures will be the first step in a larger plan to rightsize MISD"; lead: "Trustees unanimously made the decision
+# Tuesday night") was held as the same news as WFAA's Monday-morning "Mansfield ISD to discuss proposed school closures tonight":
+# the board's vote is news after a post that said the plan would be discussed. A decision told again stays one story (render 778)
+_PLAN_DECIDED_RE = re.compile(r"\b(?:approv(?:e|es|ed)|pass(?:es|ed)|adopt(?:s|ed)|"
+                              r"vot(?:e|es|ed)\s+(?:\d+-\d+\s+|unanimously\s+)?(?:to|for|against|in favor)\b|"
+                              r"voted unanimously|unanimously (?:voted|approved|decided)|decided|made the decision|"
+                              r"renew(?:s|ed)|reject(?:s|ed)|scrap(?:s|ped)|green-?light(?:s|ed)|finaliz(?:es|ed)|OKs|OK['’]?d|"
+                              r"will (?:close|be closed|shut(?: down)?|consolidate|merge))\b", re.I)
+_PLAN_OPEN_RE = re.compile(r"\?|n['’]t\b|\b(?:(?-i:may)|could|might|would|whether|if|not|yet to|"
+                           r"(?:to|will) (?:vote|review|consider|discuss|weigh|decide)|votes? on|"
+                           r"vote (?:is )?(?:set|scheduled|expected)|ahead of|discuss(?:es|ing)?|consider(?:s|ing)?|"
+                           r"weigh(?:s|ing)?|propos(?:es|ing))\b", re.I)
+
+
+def plan_decided(title: str, summary: str = "") -> bool:
+    """The headline says the board decided (a vote, an approval, a closing that is settled: "will close"), in a sentence with
+    no vote still ahead, no question and no "could"; a headline with none of that either way goes by the lead's first sentence."""
+    heads = [s for s in re.split(r"(?<=[.!?])\s+", title or "") if s.strip()]
+    if any(_PLAN_DECIDED_RE.search(s) and not _PLAN_OPEN_RE.search(s) for s in heads):
+        return True
+    if any(_PLAN_OPEN_RE.search(s) for s in heads):       # "to discuss", "to vote", "weighs": the decision is still ahead
+        return False
+    first = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0]
+    return bool(_PLAN_DECIDED_RE.search(first) and not _PLAN_OPEN_RE.search(first))
+
+
 def same_district_plan(title: str, summary: str, posted_title: str) -> bool:
     """A post in the last two days said a school district is weighing a plan; a story that says the same district is weighing a
     plan on the same thing (a District of Innovation plan covers its exemptions) is the same news. Only the headlines name the
-    district: a lead's mention of another district is background."""
+    district: a lead's mention of another district is background. The board's decision after a post that only said the plan
+    was coming up is news of its own."""
     mine = f"{title or ''} {(summary or '')[:300]}"
     if not (_PENDING_PLAN_RE.search(mine) and _PENDING_PLAN_RE.search(posted_title or "")):
+        return False
+    if plan_decided(title, summary) and not plan_decided(posted_title):
         return False
     # a headline in title case can run words into the name ("Parents Push Back As Arlington ISD ..."): one name ending the other
     if not any(a == b or a.endswith(" " + b) or b.endswith(" " + a)

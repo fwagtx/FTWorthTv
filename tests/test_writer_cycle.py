@@ -12194,3 +12194,34 @@ def test_render_955_a_schedule_story_whose_caption_gives_none_of_the_schedule_is
                                "Airlines Center.", "Dallas Wings schedule released for the 2027 WNBA season")
     assert not schedule_teaser("The Longhorns open at home against Rice.", title)
     assert not schedule_teaser(summary, "Texas football coach talks about the 2027 season")   # no schedule news in the headline
+
+
+def test_render_956_a_board_decision_after_the_preview_is_news_of_its_own():
+    """Dec 17, render 956: the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    (dek: "The school closures will be the first step in a larger plan to rightsize MISD"; lead: "Trustees unanimously made the
+    decision Tuesday night") was held as the same news as WFAA's Monday-morning "Mansfield ISD to discuss proposed school
+    closures tonight": the board's vote is news after a post that said the plan would be discussed. A decision told again, or a
+    plan still being weighed, stays the story we posted (renders 613, 778)."""
+    from ftworthtv.filters import plan_decided, same_district_plan
+    posted = "Mansfield ISD to discuss proposed school closures tonight"
+    title = "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    lead = ("The school closures will be the first step in a larger plan to rightsize MISD, district officials said. Two "
+            "Mansfield ISD schools will close next year as trustees tee up additional closures and future changes.")
+    assert not same_district_plan(title, lead, posted)
+    assert not same_district_plan("Mansfield ISD trustees vote to close two elementary schools", lead, posted)
+    assert not same_district_plan("What Mansfield ISD's school closure plan means for families",
+                                  "Trustees voted unanimously Tuesday to close Imogene Gideon and Kenneth Davis elementaries.",
+                                  posted)
+    # the decision still ahead, or told again, is the story we posted
+    assert same_district_plan("Mansfield ISD weighs closing schools to address $24 million shortfall", "", posted)
+    assert same_district_plan("Which Mansfield ISD schools will close? Board to vote tonight on school closures", "", posted)
+    assert same_district_plan("Mansfield ISD could close 2 schools under proposed plan", "", posted)
+    assert same_district_plan("Arlington ISD renewed a district of innovation plan. What does that mean for schools?", "",
+                              "Arlington ISD revised innovation plan passed after public feedback")
+    # what counts as decided
+    assert plan_decided(title) and plan_decided("Arlington ISD revised innovation plan passed after public feedback")
+    assert plan_decided("Arlington ISD renewed a district of innovation plan. What does that mean for schools?")
+    assert plan_decided("Closure plan explained", "Trustees approved the closures Tuesday night.")
+    assert not plan_decided(posted) and not plan_decided("Fort Worth ISD board to vote on closing schools")
+    assert not plan_decided("Trustees have not decided which schools will close")
+    assert not plan_decided("Board to discuss closures", "Last year, trustees voted to hire a consultant.")
