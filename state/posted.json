@@ -736,11 +736,6 @@
       "reason": "daily cap for community reached",
       "title": "What new spending did FWISD managers OK in December? Fuel, school repairs and more"
     },
-    "429dbe0c8fa88c8c": {
-      "at": "2026-12-15T02:42:55.289006+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas mother seeks answers after 18-year-old daughter killed in shooting"
-    },
     "438b23d84354550b": {
       "at": "2026-12-16T23:13:30.525744+00:00",
       "reason": "daily cap for sports reached",
@@ -756,15 +751,15 @@
       "reason": "daily cap for sports reached",
       "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
+    "491562ccd71b31a5": {
+      "at": "2026-12-17T02:43:06.085543+00:00",
+      "reason": "daily cap for community reached",
+      "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
+    },
     "50c177c236467e23": {
       "at": "2026-12-16T20:50:54.812598+00:00",
       "reason": "daily cap for sports reached",
       "title": "Texas Tech board chair Campbell on QB Castellanos: 'Going to play either way'"
-    },
-    "54a6da4b237ff3bd": {
-      "at": "2026-12-15T02:42:55.289002+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Toddler found dead in backpack at Dallas park after alleged abuse, affidavit reveals"
     },
     "59acda5dfe1be908": {
       "at": "2026-12-15T16:43:58.133553+00:00",
@@ -805,6 +800,11 @@
       "at": "2026-12-16T23:44:19.420935+00:00",
       "reason": "daily cap for sports reached",
       "title": "More cameras, more congestion: High school football sidelines face new challenges"
+    },
+    "743cc2892d40ff99": {
+      "at": "2026-12-17T02:43:06.085576+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say"
     },
     "7660b9a12a478ec7": {
       "at": "2026-12-16T01:48:38.898713+00:00",
@@ -951,11 +951,6 @@
       "reason": "daily cap for crime reached",
       "title": "17-year-old killed in Fort Worth shooting identified, 13-year-old charged with murder"
     },
-    "c77dacd0bdf94eb9": {
-      "at": "2026-12-15T02:42:55.289008+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "1-year-old boy found dead in backpack at Dallas park; 20-year-old man charged with abuse"
-    },
     "caf87c6e72fe04ab": {
       "at": "2026-12-16T00:14:34.881933+00:00",
       "reason": "daily cap for crime reached",
@@ -1065,11 +1060,6 @@
       "at": "2026-12-15T18:50:20.158146+00:00",
       "reason": "daily cap for crime reached",
       "title": "21-year-old man charged with capital murder in Dallas sports bar double shooting"
-    },
-    "fe8136276d7b65ff": {
-      "at": "2026-12-15T02:42:55.288998+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Affidavit: Dallas SWAT standoff suspect assaulted grandfather, fired 40 shots at officers"
     }
   },
   "flags": {},
@@ -10001,7 +9991,7 @@
       "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
     },
     "5d5f4b359571e571": {
-      "at": "2026-12-17T00:14:35.556630+00:00",
+      "at": "2026-12-17T02:43:06.086680+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
