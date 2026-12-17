@@ -6011,13 +6011,39 @@ _CRIME_SECTIONS = {"crime", "crimes", "courts", "police", "public-safety"}
 _POLICE_NAMES = {"police", "fwpd", "deputies", "sheriff"}
 
 
-def police_named_in_traffic(story: Story, text: str) -> bool:
-    """A story the outlet filed under traffic and never under crime, whose only crime words name the police (render 847)."""
+def _police_named_on_desk(story: Story, text: str, desks: set[str]) -> bool:
+    """A story the outlet filed under one of these desks and never under crime, whose only crime words name the police."""
     sections = outlet_sections(story)
-    if not sections & _TRAFFIC_SECTIONS or sections & _CRIME_SECTIONS:
+    if not sections & desks or sections & _CRIME_SECTIONS:
         return False
     hits = [w for w in CATEGORY_KEYWORDS["crime"] if _has_word(w, text)]
     return bool(hits) and all(w in _POLICE_NAMES for w in hits)
+
+
+def police_named_in_traffic(story: Story, text: str) -> bool:
+    """A story the outlet filed under traffic and never under crime, whose only crime words name the police (render 847)."""
+    return _police_named_on_desk(story, text, _TRAFFIC_SECTIONS)
+
+
+# Dec 17, render 951: WFAA's "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling horse at
+# busy intersection" ("Plano police officers helped corral a loose horse at an intersection to prevent it from being injured";
+# filed under life/animals) was filed as crime for "police" alone and drafted as a crime text card for 6:28 am. Officers
+# helping an animal the outlet filed under its animals desk make the animal's story, the community's, with a picture of it or
+# none (render 740). A crime word beyond the police themselves (an arrest, a theft, a suspect), a harm or a search its headline
+# or lead names (shot, killed, abandoned, cruelty, "seek help to identify") or a crime desk keeps it crime
+_ANIMAL_SECTIONS = {"animals", "animal", "pets", "pet", "wildlife"}
+_ANIMAL_HARM_RE = re.compile(r"\b(?:cruelty|abus(?:e|ed|ing)|neglect(?:ed|ing)?|abandon(?:ed|ing|s)?|dump(?:ed|ing)|starv(?:ed|ing)|"
+                             r"hoard(?:er|ers|ing)|poach(?:ed|er|ers|ing)|slash(?:ed|es|ing)?|attack(?:ed|s)?|maul(?:ed|ing|s)?|"
+                             r"bit(?:e|es|ten)|shoots|seek(?:s|ing)?|search(?:es|ing)? for|identify|investigat\w*|"
+                             r"dog ?fight\w*|cock ?fight\w*)\b", re.I)
+
+
+def police_named_with_animals(story: Story, text: str) -> bool:
+    """A story the outlet filed under its animals desk and never under crime, whose only crime words name the police and
+    whose headline and lead name no harm and no search (render 951)."""
+    words = f"{story.title or ''} {story.summary or ''}"
+    return _police_named_on_desk(story, text, _ANIMAL_SECTIONS) and not _INCIDENT_WORDS_RE.search(words) and \
+        not _ANIMAL_HARM_RE.search(words)
 
 
 # Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
@@ -6126,6 +6152,8 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
+    elif best == "crime" and police_named_with_animals(story, text):
+        best = "community"                  # officers corralling a loose horse, filed under the animals desk (render 951)
     if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
         best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):

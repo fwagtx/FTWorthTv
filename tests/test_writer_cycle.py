@@ -11949,3 +11949,41 @@ def test_render_949_an_animal_in_the_headline_takes_no_city_view():
               "Fort Worth Zoo welcomes baby giraffe", "Rattlesnakes are out early this year",
               "Tarrant County mosquitoes test positive for West Nile"):
         assert _ANIMAL_SUBJECT_RE.search(t), t
+
+
+def test_render_951_officers_helping_an_animal_on_the_animals_desk_are_not_crime():
+    """Dec 17, render 951: WFAA's "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling
+    horse at busy intersection" (filed under life/animals) was filed as crime for "police" alone and drafted as a crime text
+    card for 6:28 am. Officers helping an animal the outlet filed under its animals desk make the animal's story, the
+    community's, with a picture of it or none. A crime word beyond the police, a harm or a search its headline or lead names,
+    or a crime desk keeps it crime."""
+    from ftworthtv.filters import infer_category, police_named_with_animals
+    title = ("'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling horse at busy "
+             "intersection")
+    summary = "Plano police officers helped corral a loose horse at an intersection to prevent it from being injured."
+    story = Story(id="26e8d99d69f46058", source="WFAA", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/life/animals/i-dont-know-how-to-talk-to-horses-bodycam-video-shows-plano-"
+                      "police-safely-corralling-horse-at-busy-intersection/287-968df043-2bec-4608-90b5-219be60fdd9f",
+                  published=datetime(2026, 12, 17, 3, 0, tzinfo=timezone.utc),
+                  extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": ["animals", "life", "local", "news"],
+                         "scope": "dfw", "national": False})
+    assert police_named_with_animals(story, story.text().lower())
+    assert infer_category(story) == "community"
+
+    def cat(t, url="https://www.wfaa.com/article/life/animals/x/287-1", tags=("animals", "life", "news"), summary=""):
+        return infer_category(Story(id="c951", source="WFAA", source_kind="rss", title=t, summary=summary, url=url,
+                                    extra={"feed_tags": list(tags)}))
+    # officers helping an animal on the animals desk
+    assert cat("Fort Worth police officers help family of ducks cross busy road") == "community"
+    assert cat("Deputies rescue dog stuck in drainage pipe in Parker County") == "community"
+    # a crime word beyond the police, a harm or a search keeps it crime
+    assert cat("Man arrested after Plano police find horses starving in field") == "crime"
+    assert cat("Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter") == "crime"
+    assert cat("Dallas police search for suspect who slashed dog's face with machete") == "crime"
+    assert cat("Arlington police officer shoots dog while responding to commercial alarm") == "crime"
+    assert cat("Sheriff investigating after 12 horses found in neglected pasture") == "crime"
+    assert cat("Police called after loose dogs attack runner in east Fort Worth") == "crime"
+    assert cat("Plano police corral loose horse", summary="The horse's owner was charged with animal cruelty.") == "crime"
+    # the desk is the outlet's word: the same headline filed under local news or under crime stays crime
+    assert cat(title, url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local"), summary=summary) == "crime"
+    assert cat(title, url="https://www.wfaa.com/article/news/crime/x/287-1", tags=("animals", "crime"), summary=summary) == "crime"
