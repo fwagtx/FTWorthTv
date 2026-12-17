@@ -11876,3 +11876,41 @@ def test_render_947_a_former_players_wedding_is_not_sports():
         if cat:
             s = Story(id="n947", source="X", source_kind="rss", title=t, summary="", url="https://example.com/n947")
             assert infer_category(s) == cat, (t, infer_category(s))
+
+
+def test_render_948_a_killing_on_the_crime_desk_is_crime():
+    """Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW
+    Airport" (filed under news/crime, tagged "crime" in the feed) was filed as "other": "killed" is no crime word, since a
+    crash or a storm kills too, and the writer looked for a picture of the subject instead of making the crime text card. A
+    death the outlet filed under its crime desk is the crime desk's, unless its words make it a crash, a fire or the
+    weather's; a happening, it takes a picture of itself or none, never the warehouse or the airport."""
+    from ftworthtv.filters import death_on_crime_desk, infer_category
+    from ftworthtv.images.subject import happened
+    title = "‘It’s senseless’: Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
+    summary = ("Keshone Encalade says her 23-year-old son, Sedrick Scott, had recently started a full-time job at Amazon. "
+               "He leaves behind a 3-year-old daughter.")
+    story = Story(id="85566875b85c80da", source="WFAA", source_kind="rss", title=title, summary=summary,
+                  url="https://www.wfaa.com/article/news/crime/its-senseless-mother-seeks-justice-after-son-killed-outside-"
+                      "amazon-warehouse-near-dfw-airport/287-33ad7d03-e1c6-459e-9a5e-68d55c3c7951",
+                  published=datetime(2026, 12, 17, 0, 44, 34, tzinfo=timezone.utc),
+                  extra={"feed_title": "WFAA", "feed_tags": ["crime", "news", "local"]})
+    assert death_on_crime_desk(story) and happened(title)
+    assert infer_category(story) == "crime"
+
+    def cat(t, url="https://www.wfaa.com/article/news/crime/x/287-1", tags=("crime", "news"), summary=""):
+        return infer_category(Story(id="c948", source="WFAA", source_kind="rss", title=t, summary=summary, url=url,
+                                    extra={"feed_tags": list(tags)}))
+    # a death on the crime desk is crime, whatever else its words name (a team, a bar), and so is one on the courts desk
+    assert cat("Former TCU linebacker killed outside Dallas bar") == "crime"
+    assert cat("Man found dead inside Arlington apartment") == "crime"
+    assert cat("Mother seeks justice after son killed outside Amazon warehouse",
+               url="https://www.example.com/news/courts/x", tags=()) == "crime"
+    # unless its words make it a crash, a fire or the weather's
+    assert cat("Driver killed in wrong-way crash on I-20 in Fort Worth") == "traffic"
+    assert cat("Man dies in house fire in east Fort Worth") == "breaking"
+    assert cat("Storm death toll rises to 3 in North Texas") == "weather"
+    # the desk is the outlet's word: the same headline filed under local news is decided by its own words, and a crime-desk
+    # story with no death in its headline is decided by its words too
+    assert cat(title, url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local"), summary=summary) == "other"
+    assert cat("Former Texas dental operator agrees to pay $3.9 million over alleged Medicaid kickbacks",
+               url="https://www.kens5.com/article/news/crime/soh-dental/273-1", tags=("crime",)) == "other"

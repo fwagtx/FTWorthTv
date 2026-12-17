@@ -6020,6 +6020,19 @@ def police_named_in_traffic(story: Story, text: str) -> bool:
     return bool(hits) and all(w in _POLICE_NAMES for w in hits)
 
 
+# Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
+# (a 23-year-old who had just started full-time at Amazon; filed under news/crime, tagged "crime" in the feed) was filed as
+# "other": "killed" is no crime word, since a crash or a storm kills too, and the writer looked for a picture of the subject
+# instead of making the crime text card. A death the outlet itself filed under its crime desk is the crime desk's, unless its
+# words make it a crash, a fire or the weather's
+_DESK_DEATH_RE = re.compile(r"\b(?:killed|killing|slain|slaying|dies|died|death|dead|bodies|body (?:was |is )?found)\b", re.I)
+
+
+def death_on_crime_desk(story: Story) -> bool:
+    """A headline about someone's death that the outlet filed under its crime desk (render 948)."""
+    return bool(outlet_sections(story) & _CRIME_SECTIONS) and bool(_DESK_DEATH_RE.search(story.title or ""))
+
+
 def infer_category(story: Story) -> str:
     if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title) or break_in(story.title)) and \
             story.category_hint != "sports":
@@ -6113,6 +6126,8 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
+    if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
+        best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
