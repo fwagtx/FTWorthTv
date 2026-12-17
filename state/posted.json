@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 17
+    "2026-12-16": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -302,7 +302,7 @@
     },
     "2026-12-16": {
       "community": 3,
-      "crime": 2,
+      "crime": 3,
       "politics": 4,
       "sports": 6,
       "weather": 2
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 3,
-      "local": 11,
+      "local": 12,
       "texas": 3
     }
   },
@@ -641,6 +641,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police, District 4 leaders crack down on crime at problem convenience stores"
     },
+    "10cf31aa2f5d7754": {
+      "at": "2026-12-17T02:14:05.485761+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say"
+    },
     "11a6ea1a2b58c797": {
       "at": "2026-12-16T21:16:28.162392+00:00",
       "reason": "daily cap for sports reached",
@@ -655,6 +660,11 @@
       "at": "2026-12-16T22:13:26.104787+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police fire one officer after arrest, another over harassment and on-duty sexual conduct"
+    },
+    "1662d21ceb8e4ecb": {
+      "at": "2026-12-17T02:14:05.485811+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Weatherford's 'Meth Monster' sentenced to two life terms in prison"
     },
     "1e41716547533e3a": {
       "at": "2026-12-16T22:13:26.104763+00:00",
@@ -1063,7 +1073,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T19:26:00-06:00",
+  "last_post_at": "2026-12-16T20:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3492,6 +3502,20 @@
       "source": "NBC 5 DFW",
       "title": "Bedford firefighter helps man in crisis | NBCDFW",
       "url": "https://www.youtube.com/watch?v=u-ZFxQlojrE"
+    },
+    "6d56780d8b324e15": {
+      "at": "2026-12-16T20:26:00-06:00",
+      "category": "crime",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472158497",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1124921317217710819",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Convicted felon who escaped federal facility in Fort Worth faces new charges after 7 months on the run: DOJ",
+      "url": "https://www.fox4news.com/news/convicted-felon-who-escaped-federal-facility-fort-worth-faces-new-charges-after-7-months-run-doj"
     },
     "6db6cf52283b0203": {
       "at": "2026-11-20T10:39:00-06:00",
@@ -9914,7 +9938,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 504,
+  "total_posts": 505,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -9961,11 +9985,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas spotlight: Dr Rachael Capua"
     },
-    "39baf5e3e90dcac9": {
-      "at": "2026-12-16T01:48:38.897551+00:00",
-      "reason": "retry: photo does not fit: an aerial of Texas Stadium in Irving (the sports beat's \"football stadium Texas\") stood in for a 17-year-old golf",
-      "title": "Golf community mourns sudden loss of gifted teen; “He was going to be something special for sure”"
-    },
     "41cb60eee83c67ec": {
       "at": "2026-12-16T17:48:55.491027+00:00",
       "reason": "retry: a 2019 Stadium Series game in Philadelphia stood in for Riley Green's set at AT&T Stadium; the performer's picture or none",
@@ -9976,13 +9995,18 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
+    "491562ccd71b31a5": {
+      "at": "2026-12-17T02:14:05.487047+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
+    },
     "5d5f4b359571e571": {
       "at": "2026-12-17T00:14:35.556630+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
     "77c47e8540c3b26c": {
-      "at": "2026-12-16T23:44:19.421778+00:00",
+      "at": "2026-12-17T02:14:05.487064+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lockheed Martin’s production boom fuels lease of former American Airlines headquarters"
     },
