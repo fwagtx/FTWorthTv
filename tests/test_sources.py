@@ -255,6 +255,73 @@ def test_a_bot_challenge_or_an_empty_body_is_a_failure_not_a_quiet_feed():
     assert feed_problem(200, b'<?xml version="1.0"?><rss><channel><title>x</title></channel></rss>') is None
 
 
+def _serve_429_then(monkeypatch, answers):
+    """A local server that answers each GET with the next (status, headers) in `answers` (the last one repeats)."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    hits = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            status, headers = answers[min(len(hits), len(answers) - 1)]
+            hits.append(self.path)
+            body = b"{}"
+            self.send_response(status)
+            for k, v in headers.items():
+                self.send_header(k, v)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, hits
+
+
+def test_render_970_a_long_retry_after_fails_the_request_instead_of_sleeping(monkeypatch):
+    """Dec 17, render 970: Openverse's anonymous search quota answered 429 with "Retry-After: 57636" (16 hours), urllib3 slept
+    that long inside one photo search and the job hit its 15-minute limit with nothing pushed. A wait longer than
+    http.RETRY_AFTER_MAX_S fails the request at once, in both sessions, without asking again."""
+    import time
+    import pytest
+    import requests
+    from ftworthtv import http
+    slept = []
+    monkeypatch.setattr("urllib3.util.retry.time.sleep", lambda s: slept.append(s))
+    server, hits = _serve_429_then(monkeypatch, [(429, {"Retry-After": "57636"})])
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/v1/images/"
+        for quick in (True, False):
+            hits.clear()
+            started = time.monotonic()
+            with pytest.raises(requests.exceptions.RetryError, match="asks to retry after"):   # urllib3 itself caps it at 6 hours
+                http.get_json(url, params={"q": "Red Bird"}, timeout=(3, 3), quick=quick)
+            assert time.monotonic() - started < 5 and len(hits) == 1
+        assert not [s for s in slept if s > http.RETRY_AFTER_MAX_S]
+    finally:
+        server.shutdown()
+
+
+def test_a_short_retry_after_is_still_waited_out(monkeypatch):
+    from ftworthtv import http
+    slept = []
+    monkeypatch.setattr("urllib3.util.retry.time.sleep", lambda s: slept.append(s))
+    server, hits = _serve_429_then(monkeypatch, [(429, {"Retry-After": "1"}), (200, {})])
+    try:
+        assert http.get_json(f"http://127.0.0.1:{server.server_address[1]}/feed", timeout=(3, 3), quick=True) == {}
+        assert len(hits) == 2 and slept == [1.0]
+    finally:
+        server.shutdown()
+
+
 def test_feeds_use_the_quick_session_so_a_tarpit_costs_one_timeout():
     from ftworthtv import http
     retry = http.quick_session().get_adapter("https://example.com/feed").max_retries

@@ -262,6 +262,42 @@ def test_a_provider_that_times_out_is_not_asked_again_this_run(monkeypatch, sett
     assert calls["openverse"] == 1 and calls["wikimedia"] == 2
 
 
+def test_render_970_a_provider_that_turns_searches_away_is_not_asked_again_this_run(monkeypatch, settings):
+    """Dec 17, render 970: Openverse's anonymous searches (10 a day) were used up and it answered every search with 429 and
+    a 16-hour Retry-After. Once it turns a search away (http.PoliteRetry gives up: requests raises RetryError, or a bare 429),
+    the rest of the run asks the next provider."""
+    import requests
+    from ftworthtv.images import providers
+    for refusal in (requests.exceptions.RetryError("429 asks to retry after 57636 s"),
+                    requests.exceptions.HTTPError("429 Client Error: Too Many Requests",
+                                                  response=type("R", (), {"status_code": 429})())):
+        monkeypatch.setattr(providers, "_PROVIDERS_DOWN", set())
+        monkeypatch.setattr(providers, "_search_started", [])
+        calls = {"openverse": 0, "wikimedia": 0}
+        def refused(query, settings=None, _exc=refusal, **kw):
+            calls["openverse"] += 1
+            raise _exc
+        def commons(query, fresh=False):
+            calls["wikimedia"] += 1
+            return []
+        monkeypatch.setattr(providers, "search_openverse", refused)
+        monkeypatch.setattr(providers, "search_wikimedia", commons)
+        monkeypatch.setattr(providers, "provider_order", lambda s: ["openverse", "wikimedia"])
+        providers._search("Red Bird", settings)
+        providers._search("Red Bird Dallas", settings)
+        assert calls == {"openverse": 1, "wikimedia": 2}
+    # a provider that answers with an ordinary error (a 500 once) is asked again on the next query, as before
+    monkeypatch.setattr(providers, "_PROVIDERS_DOWN", set())
+    calls = {"openverse": 0}
+    def broken(query, settings=None, **kw):
+        calls["openverse"] += 1
+        raise requests.exceptions.HTTPError("500 Server Error", response=type("R", (), {"status_code": 500})())
+    monkeypatch.setattr(providers, "search_openverse", broken)
+    providers._search("Red Bird", settings)
+    providers._search("Red Bird Dallas", settings)
+    assert calls["openverse"] == 2
+
+
 def test_photo_searches_stop_when_the_run_budget_is_spent(monkeypatch, settings):
     import time
     from ftworthtv.images import providers

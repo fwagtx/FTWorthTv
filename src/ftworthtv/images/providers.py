@@ -508,6 +508,16 @@ def _is_timeout(exc: Exception) -> bool:
     return isinstance(exc, (requests.exceptions.Timeout, requests.exceptions.ConnectionError)) or "timed out" in str(exc).lower()
 
 
+def _is_rate_limited(exc: Exception) -> bool:
+    """A 429, or a wait the server asks for that http.PoliteRetry will not sit out: the provider's quota is spent for now.
+    Dec 17, render 970: Openverse's anonymous searches (10 a day) were used up and every search answered 429 with a
+    16-hour Retry-After; asking again for each query of the run only spends requests."""
+    import requests
+    if isinstance(exc, requests.exceptions.RetryError):
+        return True
+    return getattr(getattr(exc, "response", None), "status_code", None) == 429
+
+
 def _search(query: str, settings) -> list[PhotoCandidate]:
     """The first provider's results for the query."""
     return next(_search_each(query, settings), [])
@@ -531,7 +541,7 @@ def _search_each(query: str, settings):
             found = search_wikimedia(query.split(":", 1)[1].strip())
         except Exception as exc:
             log.warning("wikimedia search failed for %r: %s", query, exc)
-            if _is_timeout(exc):
+            if _is_timeout(exc) or _is_rate_limited(exc):
                 _PROVIDERS_DOWN.add("wikimedia")
             return
         if found:
@@ -543,7 +553,7 @@ def _search_each(query: str, settings):
             found = search_wikimedia_category(query.split(":", 1)[1].strip())
         except Exception as exc:
             log.warning("wikimedia category failed for %r: %s", query, exc)
-            if _is_timeout(exc):
+            if _is_timeout(exc) or _is_rate_limited(exc):
                 _PROVIDERS_DOWN.add("wikimedia")
             return
         if found:
@@ -554,7 +564,7 @@ def _search_each(query: str, settings):
             found = search_wikimedia(query.split(":", 1)[1].strip(), fresh=True)
         except Exception as exc:
             log.warning("wikimedia fresh search failed for %r: %s", query, exc)
-            if _is_timeout(exc):
+            if _is_timeout(exc) or _is_rate_limited(exc):
                 _PROVIDERS_DOWN.add("wikimedia")
             return
         if found:
@@ -576,9 +586,10 @@ def _search_each(query: str, settings):
             found = fn()
         except Exception as exc:
             log.warning("%s search failed for %r: %s", name, query, exc)
-            if _is_timeout(exc):
+            if _is_timeout(exc) or _is_rate_limited(exc):
                 _PROVIDERS_DOWN.add(name)     # Nov 22: Openverse answering in minutes ran a render past its 15-minute limit
-                log.warning("%s is not answering: no more %s searches this run", name, name)
+                log.warning("%s is %s: no more %s searches this run", name,
+                            "not answering" if _is_timeout(exc) else "turning searches away", name)
             continue
         if found:
             log.info("photo: %s gave %d result(s) for %r", name, len(found), query)
