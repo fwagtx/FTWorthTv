@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 4
+    "2026-12-17": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -310,7 +310,8 @@
     },
     "2026-12-17": {
       "community": 1,
-      "crime": 2,
+      "crime": 3,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -460,7 +461,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 2,
+      "rss": 5,
       "video": 2
     }
   },
@@ -610,8 +611,8 @@
       "texas": 3
     },
     "2026-12-17": {
-      "dfw": 2,
-      "local": 2
+      "dfw": 4,
+      "local": 3
     }
   },
   "deferred": {
@@ -1112,7 +1113,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T08:33:00-06:00",
+  "last_post_at": "2026-12-17T09:48:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4192,6 +4193,19 @@
       "title": "Fort Worth's Optimist Club offers real Christmas trees for the season",
       "url": "https://www.youtube.com/watch?v=8l_dZzNtj9k"
     },
+    "885d90aaafd52fe2": {
+      "at": "2026-12-17T08:58:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472820895",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4142365157857379070",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "LIST: North Texas high schools win UIL football state championships",
+      "url": "https://www.wfaa.com/article/sports/high-school/hs-football/texas-high-school-football-uil-state-scores/287-4e8873ae-0bef-43df-afa8-a36c3d0c4c65"
+    },
     "88a172ec53913e50": {
       "at": "2026-12-03T16:48:35-06:00",
       "category": "politics",
@@ -4204,6 +4218,19 @@
       "source": "KXAN Austin",
       "title": "Texas legislators file over 100 bills to repeal state laws; school vouchers, abortion ban targeted",
       "url": "https://www.kxan.com/news/texas-politics/texas-legislators-file-over-100-bills-to-repeal-state-laws-school-vouchers-abortion-ban-targeted/"
+    },
+    "890c2f0cad3614e9": {
+      "at": "2026-12-17T09:23:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472820945",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5606165361631448654",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Legendary North Texas football coach Reginald Samples announces retirement",
+      "url": "https://www.wfaa.com/article/sports/high-school/hs-football/duncanville-reginald-samples-retirement/287-84ce4189-4867-469b-89f1-528a6a3018c1"
     },
     "8a4e79c88d52f027": {
       "at": "2026-12-06T08:13:00-06:00",
@@ -4498,6 +4525,19 @@
       "source": "City of Arlington",
       "title": "December 2026 Student-Athlete of the Month: Malik Almaguer",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/December-2026-Student-Athlete-of-the-Month-Malik-Almaguer"
+    },
+    "90cb5354a347392a": {
+      "at": "2026-12-17T09:48:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472821004",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5462335597813150730",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "A Christmas reunion becomes farewell after deadly shooting at Amazon near DFW Airport",
+      "url": "https://www.cbsnews.com/texas/news/dfw-airport-amazon-warehouse-fatal-shooting-mother-son-december-2026/"
     },
     "910c7b047cee351c": {
       "at": "2026-11-30T07:36:00-06:00",
@@ -10063,7 +10103,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 510,
+  "total_posts": 513,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -10184,6 +10224,11 @@
       "at": "2026-12-17T03:18:12.595705+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth's Piattello Italian Kitchen debuts in new Clearfork home"
+    },
+    "f61935c9f34f9e51": {
+      "at": "2026-12-17T13:17:15.740324+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas Comptroller Huffines touts $5M in staff bonuses, buying $500M in gold as he prepares exit"
     }
   },
   "used_photos": [
