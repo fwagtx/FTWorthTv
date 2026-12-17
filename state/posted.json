@@ -28,7 +28,7 @@
     "2026-12-13": 17,
     "2026-12-14": 20,
     "2026-12-15": 20,
-    "2026-12-16": 18
+    "2026-12-16": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -304,7 +304,7 @@
       "community": 3,
       "crime": 3,
       "politics": 4,
-      "sports": 6,
+      "sports": 7,
       "weather": 2
     }
   },
@@ -450,7 +450,7 @@
       "video": 2
     },
     "2026-12-16": {
-      "rss": 16,
+      "rss": 17,
       "video": 2
     }
   },
@@ -596,7 +596,7 @@
     },
     "2026-12-16": {
       "dfw": 3,
-      "local": 12,
+      "local": 13,
       "texas": 3
     }
   },
@@ -695,6 +695,11 @@
       "at": "2026-12-16T17:48:55.491852+00:00",
       "reason": "daily cap for crime reached",
       "title": "Ex-FWPD officer who pleaded guilty to off‑duty shooting will now have a trial, lawyer says"
+    },
+    "3081e3455b8cc444": {
+      "at": "2026-12-17T03:46:19.501072+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "17-year-old remembered at Fort Worth vigil, 13-year-old charged with murder"
     },
     "31a61740b9f802b5": {
       "at": "2026-12-15T04:13:17.597955+00:00",
@@ -860,6 +865,11 @@
       "at": "2026-12-16T21:16:28.162384+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth men indicted for possessing machine gun conversion devices, officials report"
+    },
+    "90cb5354a347392a": {
+      "at": "2026-12-17T03:46:19.501076+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "A Christmas reunion becomes farewell after deadly shooting at Amazon near DFW Airport"
     },
     "93375cb7557b0418": {
       "at": "2026-12-16T19:54:18.619171+00:00",
@@ -1065,10 +1075,15 @@
       "at": "2026-12-15T18:50:20.158146+00:00",
       "reason": "daily cap for crime reached",
       "title": "21-year-old man charged with capital murder in Dallas sports bar double shooting"
+    },
+    "ffb3010e7d95e127": {
+      "at": "2026-12-17T03:46:19.501047+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Vigil held for Fort Worth man killed by police at mental health facility last week"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-16T20:26:00-06:00",
+  "last_post_at": "2026-12-16T21:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2559,6 +2574,20 @@
       "source": "Fort Worth Report",
       "title": "Texas dismisses special education complaint, considers another at FWISD’s Walton Elementary",
       "url": "https://fortworthreport.org/2026/12/16/texas-dismisses-special-education-complaint-considers-another-at-fwisds-walton-elementary/"
+    },
+    "41cb60eee83c67ec": {
+      "at": "2026-12-16T21:56:00-06:00",
+      "category": "sports",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "472224698",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5413652292285647718",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium",
+      "url": "https://www.wfaa.com/article/sports/nhl/stars/riley-green-nhl-stadium-series-game-att-stadium-texas-dallas-stars/287-92a2901b-a03a-40b1-8153-ad52ae791343"
     },
     "41d108e765cc3ca3": {
       "at": "2026-12-06T12:25:00-06:00",
@@ -9938,7 +9967,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 505,
+  "total_posts": 506,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-16T23:13:30.526512+00:00",
@@ -10011,7 +10040,7 @@
       "title": "Lockheed Martin’s production boom fuels lease of former American Airlines headquarters"
     },
     "85566875b85c80da": {
-      "at": "2026-12-17T01:15:22.338428+00:00",
+      "at": "2026-12-17T03:46:19.502152+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘It’s senseless’: Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
     },
