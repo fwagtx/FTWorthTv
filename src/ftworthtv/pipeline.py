@@ -539,6 +539,17 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if twin:                  # the lead the article gave names the departure already posted ("Change in Leadership");
                 report.skipped.append((story, f"same news already posted: {twin[:60]}"))   # Nov 24: a 160-character teaser
                 continue               # skipped the check, so WFAA's copy of a story NBC 5's was skipped for went through
+            # Dec 17, render 958: FOX 4's "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall" was drafted
+            # while the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues" (the same
+            # board vote, with the district's own photo of its buses) waited out a retry for a sharper card, and WFAA's version
+            # waited in the pool behind it. The version the session held for a retry keeps its place: another outlet's version
+            # of that news waits until the retry comes back. Breaking news never waits
+            from .filters import same_story as _same_story
+            held = None if story.is_urgent else state.pending_retry_like(
+                story.title, now, RETRY_HOURS, match=lambda x, y: _same_story(x, y) or _same_news(x, y), story_id=story.id)
+            if held:
+                report.skipped.append((story, f"the same news as a draft held for a retry: {held[:60]}"))
+                continue
         if story.source_kind == "rss" and story.official:
             # Dec 7, render 618: the City of Arlington's "Homicide Investigation - Report #2026-03400289" was drafted the morning
             # after NBC 5's "Man found shot, killed near Stovall Park in Arlington" went out: an official release about an

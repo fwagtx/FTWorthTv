@@ -117,6 +117,33 @@ class State:
     def posts_on_scope(self, day: str, scope: str) -> int:
         return int(self.data.get("daily_by_scope", {}).get(day, {}).get(scope, 0))
 
+    def pending_retry_like(self, title: str, now: datetime, hours: float, match, story_id: str = "") -> str | None:
+        """The title of a draft the session held for a retry ("retry: ...") in the last `hours`, not posted or skipped since,
+        that `match(title, held_title)` calls the same news, else None. A writer's failure is no such hold, and a story held
+        for its own retry before that one keeps its place (Dec 17, render 958)."""
+        tried = self.data.get("tried", {}) or {}
+
+        def _at(info):
+            try:
+                at = datetime.fromisoformat(str((info or {}).get("at", "")))
+            except ValueError:
+                return None
+            return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+        own = _at(tried[story_id]) if story_id and isinstance(tried.get(story_id), dict) else None
+        for sid, info in tried.items():
+            if sid == story_id or not isinstance(info, dict) or self.has(sid) or self.skipped(sid):
+                continue
+            if not str(info.get("reason", "")).lower().startswith("retry:"):
+                continue
+            at = _at(info)
+            if at is None or not timedelta(0) <= now - at < timedelta(hours=hours):
+                continue
+            if own is not None and own <= at:
+                continue
+            if match(title, info.get("title", "")):
+                return info.get("title", "")
+        return None
+
     def recent_title_like(self, title: str, now: datetime, hours: int = 48, match=None) -> str | None:
         """The title of a post from the last `hours` that `match(title, posted_title)` says is the same story, else None."""
         if match is None:

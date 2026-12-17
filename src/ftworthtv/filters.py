@@ -5096,7 +5096,8 @@ _PLAN_TOPICS = (("district of innovation", r"district of innovation|innovation p
                 ("complaints", r"(?:parent )?complaint (?:deadlines?|process)|grievances?"),
                 ("closures", r"(?:school |campus )?closures?|consolidat\w+|"
                               r"clos(?:e|ing) (?:(?:\d+|two|three|four|five|six|several|some|more) )?"
-                              r"(?:(?:elementary|middle|high|junior high) )?(?:schools|campuses)"),
+                              r"(?:(?:elementary|middle|high|junior high) )?(?:schools|campuses)|"
+                              r"(?:schools?|campuses) (?:will|to) (?:close|be closed|shut down|consolidate|merge)"),
                 ("boundaries", r"(?:attendance )?boundar(?:y|ies)|rezoning"), ("bell schedule", r"bell schedules?|start times?"),
                 ("budget", r"budget(?: cuts?| deficit| shortfall)?|funding gap|deficit"), ("bond", r"bond (?:election|package|proposal)"),
                 ("tax rate", r"tax rate"), ("dress code", r"uniforms?|dress code"), ("phones", r"cell ?phones?|phone ban"),
@@ -5140,21 +5141,46 @@ def plan_decided(title: str, summary: str = "") -> bool:
     return bool(_PLAN_DECIDED_RE.search(first) and not _PLAN_OPEN_RE.search(first))
 
 
+# Dec 17, render 958: FOX 4's "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall" (the board's Tuesday vote)
+# was drafted while the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues" (the same
+# vote, with the district's own photo of its buses) waited to be drafted again. Had the Report's gone out first, FOX 4's would
+# have come back as news of its own: that headline tells the decision without the word "plan", so it never counted as a district
+# plan. A closing for a weather day, a threat or a holiday is no plan, and a budget named beside a decision is its reason
+_TEMPORARY_CLOSURE_RE = re.compile(r"\b(?:weather|ic[ey]|snow\w*|sleet|storms?|freez\w*|power (?:outages?|loss)|outages?|"
+                                   r"boil[- ]water|water main|threats?|gas leak|flood\w*|holidays?|"
+                                   r"early (?:release|dismissal)|tomorrow)\b", re.I)
+_CONTEXT_TOPICS = {"budget"}
+
+
+def _district_plan_story(text: str, decided: bool) -> bool:
+    """A story about a district plan: one still being weighed (a plan, a proposal, a vote ahead), or the decision on one of a
+    plan's subjects (closures, boundaries, a calendar ...) told without the word, unless it closes schools for the weather, a
+    threat or a holiday."""
+    if _PENDING_PLAN_RE.search(text or ""):
+        return True
+    return decided and bool(_plan_topics(text) - _CONTEXT_TOPICS) and not _TEMPORARY_CLOSURE_RE.search(text or "")
+
+
 def same_district_plan(title: str, summary: str, posted_title: str) -> bool:
     """A post in the last two days said a school district is weighing a plan; a story that says the same district is weighing a
     plan on the same thing (a District of Innovation plan covers its exemptions) is the same news. Only the headlines name the
     district: a lead's mention of another district is background. The board's decision after a post that only said the plan
-    was coming up is news of its own."""
+    was coming up is news of its own. A headline that tells the decision on a plan's subject without the word ("2 schools will
+    close as Mansfield ISD ...") is that plan, decided (render 958)."""
     mine = f"{title or ''} {(summary or '')[:300]}"
-    if not (_PENDING_PLAN_RE.search(mine) and _PENDING_PLAN_RE.search(posted_title or "")):
+    decided, posted_decided = plan_decided(title, summary), plan_decided(posted_title)
+    if not (_district_plan_story(mine, decided) and _district_plan_story(posted_title or "", posted_decided)):
         return False
-    if plan_decided(title, summary) and not plan_decided(posted_title):
+    if decided and not posted_decided:
         return False
     # a headline in title case can run words into the name ("Parents Push Back As Arlington ISD ..."): one name ending the other
     if not any(a == b or a.endswith(" " + b) or b.endswith(" " + a)
                for a in _districts(title) for b in _districts(posted_title)):
         return False
-    return bool(_plan_topics(mine) & _plan_topics(posted_title))
+    shared = _plan_topics(mine) & _plan_topics(posted_title)
+    if not (_PENDING_PLAN_RE.search(mine) and _PENDING_PLAN_RE.search(posted_title or "")):
+        shared -= _CONTEXT_TOPICS
+    return bool(shared)
 
 
 # Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort Worth middle school" came

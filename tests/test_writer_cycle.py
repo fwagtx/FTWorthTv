@@ -12276,3 +12276,31 @@ def test_render_957_a_wordpress_photo_too_big_to_fetch_comes_from_its_2560_pixel
     monkeypatch.setattr(images, "download_image", only_copy)
     assert images._download(base + "logo-150x150.png", tmp_path / "post3") is not None
     assert tried == [base + "logo-scaled.png", base + "logo.png", base + "logo-150x150.png"]
+
+
+def test_render_958_a_closing_told_without_the_word_plan_is_that_plan_decided():
+    """Dec 17, render 958: FOX 4's "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall" (the board's Tuesday
+    vote) was drafted while the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    (the same vote, with the district's own photo of its buses) waited to be drafted again. Had the Report's gone out first,
+    FOX 4's would have come back as news of its own: that headline tells the decision without the word "plan", so it never
+    counted as a district plan. A closing for a weather day, a threat or a holiday is no plan, and a budget named beside a
+    decision is its reason, not its subject."""
+    from ftworthtv.filters import same_district_plan
+    fox = "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
+    fox_lead = ("The Mansfield ISD Board of Trustees approved a three-year plan Tuesday night to consolidate four elementary "
+                "campuses and eliminate intermediate schools.")
+    report = "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    report_lead = ("The school closures will be the first step in a larger plan to rightsize MISD, district officials said. Two "
+                   "Mansfield ISD schools will close next year as trustees tee up additional closures and future changes.")
+    assert same_district_plan(fox, fox_lead, report)                 # the Report's went out first
+    assert same_district_plan(report, report_lead, fox)              # FOX 4's went out first (as before)
+    assert same_district_plan("Mansfield ISD approves plan to consolidate schools", "", report)
+    assert same_district_plan("Mansfield ISD votes to consolidate several schools amid decreasing enrollment", "", report)
+    assert same_district_plan("Mansfield ISD trustees vote to close two elementary schools", "", report)
+    # a decision after a post that only said it was coming up is still news of its own (render 956)
+    assert not same_district_plan(report, report_lead, "Mansfield ISD to discuss proposed school closures tonight")
+    # another district, a closing for the weather or a threat, or a budget alone is not that plan
+    assert not same_district_plan("Arlington ISD approves plan to consolidate campuses", "", report)
+    assert not same_district_plan("Mansfield ISD schools will close Monday due to icy roads", "", fox)
+    assert not same_district_plan(fox, fox_lead, "Mansfield ISD schools will close Friday after a threat")
+    assert not same_district_plan("Mansfield ISD adopts 2027-28 budget", "", report)

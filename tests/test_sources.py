@@ -2278,3 +2278,46 @@ def test_render_893_a_company_profile_of_its_catalog_and_clients_is_an_ad_and_a_
     game = Story(id="y", source="Fort Worth Report", source_kind="rss", title="Texas Rangers beat Astros in Arlington",
                  summary="The Texas Rangers won 5-3 on Tuesday night.", url="https://fortworthreport.org/y", published=now)
     assert infer_category(game) == "sports"
+
+
+def test_render_958_another_version_waits_for_the_one_held_for_a_retry(settings, now, tmp_path):
+    """Dec 17, render 958: FOX 4's "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall" was drafted while
+    the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues" (the same board vote,
+    with the district's own photo of its buses) waited out a retry for a sharper card, and WFAA's version waited in the pool
+    behind it. The version the session held for a retry keeps its place until the retry comes back; a writer's failure holds
+    nothing back, and the version held first is never held behind a later one."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import same_district_plan
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import RETRY_HOURS, run
+    from ftworthtv.state import State
+    held_at = datetime(2026, 12, 17, 15, 18, tzinfo=timezone.utc)
+    report_title = "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    fox = "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
+    state = State(settings.state_path)
+    state.mark_tried("fwr", report_title, "retry: the card was drawn from the feed's 300-pixel copy of the article's photo",
+                     held_at)
+    state.mark_tried("nopic", "Fort Worth ISD to close 3 schools next year", "no picture of the subject that we may use",
+                     held_at)
+    state.save()
+
+    def match(a, b):
+        return same_district_plan(a, "", b)
+    assert state.pending_retry_like(fox, held_at + timedelta(minutes=30), RETRY_HOURS, match) == report_title
+    assert state.pending_retry_like(fox, held_at + timedelta(hours=RETRY_HOURS, minutes=1), RETRY_HOURS, match) is None
+    # a writer's failure (no picture we may use) holds no other version back
+    assert state.pending_retry_like("Fort Worth ISD approves plan to close 3 schools", held_at + timedelta(minutes=30),
+                                    RETRY_HOURS, match) is None
+    # the version held first keeps its place: FOX 4's, held after it, does not hold the Report's back
+    state.mark_tried("fox", fox, "retry: the same board vote as the Fort Worth Report's", held_at + timedelta(minutes=30))
+    assert state.pending_retry_like(report_title, held_at + timedelta(hours=2, minutes=24), RETRY_HOURS, match,
+                                    story_id="fwr") is None
+    assert state.pending_retry_like(fox, held_at + timedelta(minutes=45), RETRY_HOURS, match, story_id="fox") == report_title
+    # in a run, WFAA's version waits for the Report's retry
+    wfaa = Story(id="wfaa", source="WFAA", source_kind="rss",
+                 url="https://www.wfaa.com/article/news/education/mansfield-isd-approves-plan-to-consolidate-schools/287-1",
+                 published=held_at - timedelta(hours=10), title="Mansfield ISD approves plan to consolidate schools",
+                 summary="Mansfield ISD trustees approved a plan Tuesday night to consolidate campuses in Mansfield.")
+    report = run(settings, now=held_at + timedelta(minutes=40), stories=[wfaa], publisher_name="dryrun")
+    assert any(s.id == "wfaa" and r.startswith("the same news as a draft held for a retry") for s, r in report.skipped), \
+        (report.skipped, report.dropped)
