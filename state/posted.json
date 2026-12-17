@@ -616,6 +616,11 @@
       "reason": "daily cap for crime reached",
       "title": "Machete attack leaves 1 critically injured near downtown Fort Worth, authorities say"
     },
+    "0466b0be6ebc89c0": {
+      "at": "2026-12-17T00:14:35.555611+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
+    },
     "07fcb10288e4b628": {
       "at": "2026-12-15T21:15:46.835047+00:00",
       "reason": "daily cap for crime reached",
@@ -625,6 +630,11 @@
       "at": "2026-12-15T22:48:03.649413+00:00",
       "reason": "daily cap for community reached",
       "title": "Fort Worth homeowners drop lawsuits over failed Keller ISD split"
+    },
+    "0aa5ac34940109c1": {
+      "at": "2026-12-17T00:14:35.555546+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be"
     },
     "0e8a5e5297072079": {
       "at": "2026-12-15T17:44:36.143097+00:00",
@@ -640,11 +650,6 @@
       "at": "2026-12-15T17:44:36.143073+00:00",
       "reason": "daily cap for community reached",
       "title": "UT Arlington celebrates construction milestone at new UTA West campus"
-    },
-    "137302fd764e635f": {
-      "at": "2026-12-14T23:47:29.100953+00:00",
-      "reason": "daily cap for community reached",
-      "title": "City of Fort Worth says city growth isn't producing higher property tax revenue"
     },
     "14cffd398a9ffc45": {
       "at": "2026-12-16T22:13:26.104787+00:00",
@@ -665,6 +670,11 @@
       "at": "2026-12-16T01:48:38.898709+00:00",
       "reason": "daily cap for crime reached",
       "title": "Former Irving police officer indicted for Feb. 2026 in-custody death ruled homicide"
+    },
+    "297593347baf73e6": {
+      "at": "2026-12-17T00:14:35.555579+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
     },
     "2f99f4a1b3719edf": {
       "at": "2026-12-16T17:48:55.491852+00:00",
@@ -690,6 +700,16 @@
       "at": "2026-12-16T20:50:54.812599+00:00",
       "reason": "daily cap for sports reached",
       "title": "Dates for Texas-Alabama and every other SEC game in 2027"
+    },
+    "3c82ba6010b82f05": {
+      "at": "2026-12-17T00:14:35.555574+00:00",
+      "reason": "daily cap for community reached",
+      "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    },
+    "3c82daf9b2fa8e9f": {
+      "at": "2026-12-17T00:14:35.555601+00:00",
+      "reason": "daily cap for community reached",
+      "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
     },
     "41cb60eee83c67ec": {
       "at": "2026-12-16T19:54:18.619154+00:00",
@@ -766,11 +786,6 @@
       "reason": "daily cap for sports reached",
       "title": "More cameras, more congestion: High school football sidelines face new challenges"
     },
-    "7216f92135cb55dc": {
-      "at": "2026-12-14T23:47:29.100933+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Arlington junior high school evacuated after electronic device malfunctioned, produced smoke"
-    },
     "7660b9a12a478ec7": {
       "at": "2026-12-16T01:48:38.898713+00:00",
       "reason": "daily cap for crime reached",
@@ -790,6 +805,11 @@
       "at": "2026-12-16T21:16:28.162400+00:00",
       "reason": "daily cap for crime reached",
       "title": "Love Shouldn’t Hurt: Officers make a difference beyond the badge"
+    },
+    "871a7292ac8aeb61": {
+      "at": "2026-12-17T00:14:35.555597+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Full 2027 Texas football schedule released"
     },
     "872c63cfde842509": {
       "at": "2026-12-16T13:16:31.861635+00:00",
@@ -870,6 +890,11 @@
       "at": "2026-12-16T21:16:28.162387+00:00",
       "reason": "daily cap for crime reached",
       "title": "3 charged in Fort Worth federal prison drone smuggling scheme"
+    },
+    "ad53fdea281bc122": {
+      "at": "2026-12-17T00:14:35.555586+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Forget reindeer. Fort Worth has bison for the holidays"
     },
     "af1ce9ba7779faad": {
       "at": "2026-12-16T04:45:30.743321+00:00",
@@ -955,6 +980,11 @@
       "at": "2026-12-16T13:16:31.861644+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police release bodycam video of deadly shooting at clinic"
+    },
+    "e7d1fd100cb4a80b": {
+      "at": "2026-12-17T00:14:35.555631+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "eab37049c6e98f17": {
       "at": "2026-12-15T16:20:54.495572+00:00",
@@ -9908,7 +9938,7 @@
       "title": "Texas Tech, Indiana finalizing nonconference matchups in 2028 and 2029"
     },
     "5d5f4b359571e571": {
-      "at": "2026-12-16T21:43:16.285419+00:00",
+      "at": "2026-12-17T00:14:35.556630+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Catalytic $63M project in Historic Southside breaks ground"
     },
@@ -9916,11 +9946,6 @@
       "at": "2026-12-16T23:44:19.421778+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Lockheed Martin’s production boom fuels lease of former American Airlines headquarters"
-    },
-    "82b4ba3b8189df26": {
-      "at": "2026-12-16T00:14:34.882752+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "ANDY DUNNING: A CAREER BUILT ON LEADERSHIP, A LEGACY FOCUSED ON GIVING"
     },
     "995ac0e100322204": {
       "at": "2026-12-16T12:24:15.728435+00:00",
