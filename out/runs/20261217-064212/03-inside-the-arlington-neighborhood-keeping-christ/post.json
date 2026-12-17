@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=_N-EI-Jm-m4",
+  "scheduled_at": "2026-12-17T13:32:12.467954+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Inside the Arlington neighborhood keeping Christmas magic alive for generations",
+    "caption": "WATCH: Inside the Arlington neighborhood keeping Christmas magic alive for generations\n\nFor decades, families have flocked to one Arlington neighborhood to experience its elaborate Christmas light displays.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=_N-EI-Jm-m4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "373a710dd4ecb39f",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Inside the Arlington neighborhood keeping Christmas magic alive for generations",
+    "summary": "For decades, families have flocked to one Arlington neighborhood to experience its elaborate Christmas light displays. But the magic goes beyond the lights. Behind the dazzling displays are neighbors who have carried on the tradition for generations and newcomers who are creating holiday memories of their own. NBC 5’s Juan Carlos Chaoui introduces us to the people who make this Arlington Christmas tradition shine year after year.",
+    "url": "https://www.youtube.com/watch?v=_N-EI-Jm-m4",
+    "published": "2026-12-17T04:32:10+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/_N-EI-Jm-m4/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "_N-EI-Jm-m4",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 99,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2912
+  }
+}

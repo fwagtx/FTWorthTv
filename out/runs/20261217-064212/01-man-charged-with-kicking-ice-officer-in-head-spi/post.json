@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-064212/01-man-charged-with-kicking-ice-officer-in-head-spi/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-064212/01-man-charged-with-kicking-ice-officer-in-head-spi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say",
+    "caption": "A man accused of repeatedly kicking a federal immigration officer in the head and spitting on him during an arrest in the Dallas area faces up to eight years in federal prison, prosecutors said. Juan Carlos Orellana-Erazo, a citizen of El Salvador, is charged with assaulting a federal officer, according to the U.S. Attorney's Office for the Northern District of Texas.\n\n\"Federal officers carry out their duties on behalf of the American people and deserve to do so without being assaulted,\" U.S. Attorney Ryan Raybould said.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-area-ice-officer-kicked-head-spat-on-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "10cf31aa2f5d7754",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say",
+    "summary": "The man faces up to eight years in federal prison. A man accused of repeatedly kicking a federal immigration officer in the head and spitting on him during an arrest in the Dallas area faces up to eight years in federal prison, prosecutors said. Juan Carlos Orellana-Erazo, a citizen of El Salvador, is charged with assaulting a federal officer, according to the U.S. Attorney's Office for the Northern District of Texas. \"Federal officers carry out their duties on behalf of the American people and deserve to do so without being assaulted,\" U.S. Attorney Ryan Raybould said. \"... These allegations are extremely serious and demonstrate how vital it is to protect our great officers who protect all of us.\" The incident occurred Nov. 13 when U.S. Immigration and Customs Enforcement officers detained Orellana-Erazo after determining he was in the country illegally, according to a criminal…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-area-ice-officer-kicked-head-spat-on-december-2026/",
+    "published": "2026-12-17T11:41:30+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2025/11/20/571ca597-0d45-49fc-9290-d45b12d3d6a1/thumbnail/1024x576/12fcff37cf92fded31308caca181aacb/gettyimages-2216629435.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.6617
+  }
+}
