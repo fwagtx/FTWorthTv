@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-104235/01-1-anti-trans-bill-pre-filed-for-2027-texas-legis/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_01.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-104235/01-1-anti-trans-bill-pre-filed-for-2027-texas-legis/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025",
+    "caption": "Democratic lawmakers have already pre-filed more than 100 pro-LGBTQ+ bills.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/outlaw/1-anti-trans-bill-pre-filed-for-2027-texas-legislative-session-200-anti-lgbtq-bills-filed-in-2025/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "eb3600cedfcc34dd",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025",
+    "summary": "Democratic lawmakers have already pre-filed more than 100 pro-LGBTQ+ bills.",
+    "url": "https://www.kxan.com/outlaw/1-anti-trans-bill-pre-filed-for-2027-texas-legislative-session-200-anti-lgbtq-bills-filed-in-2025/",
+    "published": "2026-12-17T16:37:30+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/11/IMG_9120.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "OutLaw",
+        "LGBTQ+",
+        "News",
+        "Texas",
+        "Texas Politics",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3899
+  }
+}
