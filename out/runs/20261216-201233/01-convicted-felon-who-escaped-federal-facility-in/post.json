@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-201233/01-convicted-felon-who-escaped-federal-facility-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-201233/01-convicted-felon-who-escaped-federal-facility-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Convicted felon who escaped federal facility in Fort Worth faces new charges after 7 months on the run: DOJ",
+    "caption": "A convicted felon has been charged for escaping from federal custody in North Texas after authorities said he spent seven months on the run.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/convicted-felon-who-escaped-federal-facility-fort-worth-faces-new-charges-after-7-months-run-doj\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6d56780d8b324e15",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Convicted felon who escaped federal facility in Fort Worth faces new charges after 7 months on the run: DOJ",
+    "summary": "A convicted felon has been charged for escaping from federal custody in North Texas after authorities said he spent seven months on the run. FORT WORTH, Texas - A convicted felon has been charged for escaping from federal custody in North Texas after authorities said he spent seven months on the run. Walter Leonard Jenkins escaped on March 24 from the Volunteers of America Residential Reentry Center in Fort Worth, a federal halfway house where he was serving out the last few months of a five-year sentence, according to the U.S. Department of Justice. Acting U.S. Marshal for the Northern District of Texas Sean Malecha said a \"series of bad decisions\" landed Jenkins in federal custody. His sentence was imposed in October 2022 after he was found guilty of possessing a firearm as a convicted felon. Authorities said he would have been released early in April, followed by three years of…",
+    "url": "https://www.fox4news.com/news/convicted-felon-who-escaped-federal-facility-fort-worth-faces-new-charges-after-7-months-run-doj",
+    "published": "2026-12-17T01:15:37+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2023/01/GettyImages-1323530502.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local",
+      "cap_fill": "pace"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 1.0306
+  }
+}
