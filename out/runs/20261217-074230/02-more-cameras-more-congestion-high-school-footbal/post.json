@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-17T14:07:30.652108+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-074230/02-more-cameras-more-congestion-high-school-footbal/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-074230/02-more-cameras-more-congestion-high-school-footbal/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "More cameras, more congestion: High school football sidelines face new challenges",
+    "caption": "A content creator caused a referee to fall, raising new questions about credentials and how to keep high school football sidelines safe. A content creator in an off-limits area caused a referee to fall during the game, putting a spotlight on how schools and officials manage sideline access as coverage of high school sports continues to expand.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/high-school-football-sidelines-challenges-safety-referee-fall-concerns/4119127/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6eb62c2f3c8c27f9",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "More cameras, more congestion: High school football sidelines face new challenges",
+    "summary": "A content creator caused a referee to fall, raising new questions about credentials and how to keep high school football sidelines safe. The growing number of cameras and independent content creators covering North Texas high school football is raising concerns about crowded sidelines and safety — especially after a recent incident during a playoff game between Allen and Duncanville. A content creator in an off-limits area caused a referee to fall during the game, putting a spotlight on how schools and officials manage sideline access as coverage of high school sports continues to expand. Matt Stepp, who has covered Texas high school football for nearly 20 seasons, said the increase in independent videographers is contributing to the congestion. \"I mean, parents are hiring videographers, personal videographers, to do highlights, thinking that it will help with recruiting. And to be…",
+    "url": "https://www.nbcdfw.com/news/local/high-school-football-sidelines-challenges-safety-referee-fall-concerns/4119127/",
+    "published": "2026-12-16T22:45:48+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/split-2-diagonal-1200x675-38-1.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1933
+  }
+}
