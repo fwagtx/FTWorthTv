@@ -5969,6 +5969,29 @@ def test_render_960_a_pre_filed_bill_is_the_legislatures_news(now):
               "Houston lawmaker pre-files bill on Harris County flood control"):
         assert not state_legislation(t), t
 
+def test_render_961_a_comedy_is_a_work_and_a_comedy_show_an_event(now):
+    """Dec 17, render 961: Deadline's "Glen Powell's 'Chad Powers' Renewed For Third & Final Season At Hulu" was filed as events
+    for "the Glen Powell-starring comedy" in its lead and went out as culture by hand."""
+    from ftworthtv.filters import infer_category
+
+    def story(title, summary="", source="Deadline"):
+        return Story(id="t", source=source, source_kind="rss", title=title, summary=summary, url="https://example.com/x",
+                     published=now - timedelta(minutes=20))
+    chad = story("Glen Powell’s ‘Chad Powers’ Renewed For Third & Final Season At Hulu",
+                 "Hulu has renewed the Glen Powell-starring comedy Chad Powers for a third and final season. The renewal comes "
+                 "months after Season 2 dropped on the Disney streamer, with all eight episodes available in September. Powell "
+                 "stars as Russ Holliday/Chad Powers and co-created and executive-produced the series alongside Michael Waldron.")
+    assert infer_category(chad) == "culture"             # was events
+    # a film shot in a Texas town is a film, not a shooting (was crime)
+    assert infer_category(story("Why Kevin Bacon Shot His New Comedy-Horror Movie in the Antiques Capital of Texas",
+                                source="Texas Monthly")) == "culture"
+    assert infer_category(story("Will Ferrell Comedy ‘The Hawk’ Canceled By Netflix After One Season")) == "culture"
+    # a comedy show, a club or a stand-up night is still an event
+    for t in ("Comedy night at Hyena's brings stand-up comedy back to Fort Worth",
+              "Funny Bone comedy club opens in Arlington this weekend",
+              "Comedian Matt Friend Sets Blame The Voices Stand-Up Tour For 2027"):
+        assert infer_category(story(t, source="Fort Worth Report")) == "events", t
+
 TOLL_SUMMARY = ("The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway. . AUSTIN, Texas — "
                 "A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and "
                 "require existing toll roads to become free once they are paid off. Senate Bill 437, filed by Republican State Sen. Bob "

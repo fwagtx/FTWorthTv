@@ -63,7 +63,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
     "food": ["restaurant", "barbecue", "bbq", "brisket", "taco", "brewery", "bar ", "cafe", "coffee", "bakery", "food hall",
              "menu", "chef", "opens its", "grand opening", "margarita", "tex-mex", "burger", "pizza"],
     "events": ["concert", "festival", "tour", "live at", "dickies arena", "billy bob", "bass hall", "will rogers", "fair",
-               "parade", "fireworks", "mayfest", "oktoberfest", "arts festival", "tickets", "show at", "comedy"],
+               "parade", "fireworks", "mayfest", "oktoberfest", "arts festival", "tickets", "show at",
+               # Dec 17, render 961: Deadline's "Glen Powell's 'Chad Powers' Renewed For Third & Final Season At Hulu" was
+               # filed as events for "the Glen Powell-starring comedy" in its lead, the one desk word it had: a comedy is a
+               # work, like a film (culture, below), and only a comedy show, a club or a stand-up night is an event
+               "comedy show", "comedy shows", "comedy club", "comedy clubs", "comedy nightclub", "stand-up comedy",
+               "standup comedy", "comedy night"],
     "culture": ["museum", "kimbell", "amon carter", "modern art", "stockyards", "cattle drive", "sundance square", "cultural district",
                 "band", "album", "single", "song", "singer", "residency", "music", "mural", "artist",
                 "zoo", "botanic", "theater", "theatre", "gallery", "mural", "historic", "film", "cinema", "documentary", "film festival",
@@ -85,7 +90,9 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 # (its teaser: "... to preserve its distinctive Tex-Mex sound alongside the city's Mexican American musical
                 # heritage") was filed as food for "Tex-Mex" alone, with "Texas barbecue plate" as its picture search: "music"
                 # never matched "musician" or "musical", so a musician's story had no culture word at all
-                "musician", "musicians", "musical", "accordion", "accordions", "conjunto", "tejano"],
+                "musician", "musicians", "musical", "accordion", "accordions", "conjunto", "tejano",
+                # Dec 17, render 961: a comedy series or film is the arts' (see events above)
+                "comedy"],
     "business": ["headquarters", "development", "jobs", "layoffs", "opening", "expansion", "investment", "real estate",
                  "apartments", "retail", "store", "company", "startup", "acquisition",
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
