@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-094240/01-dallas-fort-worth-film-critics-pick-the-odyssey/post.jpg",
+    "credit": "Photo: WMrapids via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Odyssey_(2026_film)_IMAX_70_mm_film_reels.jpg",
+    "photo_id": "commons-195950617",
+    "subject": "entity:the odyssey"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-094240/01-dallas-fort-worth-film-critics-pick-the-odyssey/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Dallas-Fort Worth film critics pick The Odyssey as best movie of 2026",
+    "caption": "The Dallas-Fort Worth Film Critics Association has voted Christopher Nolan's historical epic The Odyssey as the best film of 2026, according to the results of its 33rd annual critics’ poll released on Wednesday, December 16.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/dfw-film-critics-movies-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6b520643b22ab070",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas-Fort Worth film critics pick The Odyssey as best movie of 2026",
+    "summary": "The Dallas-Fort Worth Film Critics Association has voted Christopher Nolan's historical epic The Odyssey as the best film of 2026, according to the results of its 33rd annual critics’ poll released on Wednesday, December 16.",
+    "url": "https://fortworth.culturemap.com/news/entertainment/dfw-film-critics-movies-2026/",
+    "published": "2026-12-17T15:15:02+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Entertainment"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.2267
+  }
+}
