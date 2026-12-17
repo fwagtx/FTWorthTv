@@ -1145,5 +1145,20 @@
    "skyline-night"
   ],
   "lesson": "Dec 16 (render 949): NBC 5's story on the bison feeding hayrides at the Fort Worth Nature Center and Refuge was drafted with the library's \"Downtown Fort Worth in 2015\", the skyline over a parking lot (\"bison\" and \"reindeer\" were not among the animal words that keep city views away). An animal the headline names is the subject: that animal or no picture"
+ },
+ {
+  "title": "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law",
+  "body": "A Grapevine education program serving 13 children alleges the city violated state law by forcing it out of its downtown location.",
+  "category": "other",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night",
+   "city-hall"
+  ],
+  "lesson": "Dec 17 (render 952): WFAA's story on a Grapevine education program suing the city over zoning was drafted with the library's \"Downtown Fort Worth in 2015\", the skyline over a parking lot: Grapevine was in neither OTHER_CITIES nor the headline check, so the story read as Fort Worth's. A headline that names one of Tarrant County's other cities and neither Fort Worth nor Tarrant County is set there, and Fort Worth's views never stand in for it"
  }
 ]

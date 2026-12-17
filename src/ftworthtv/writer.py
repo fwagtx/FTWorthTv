@@ -2217,7 +2217,7 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import _FACILITY_SUBJECT_RE, city_view_misfit, topic_excluded
+    from .images.library import _FACILITY_SUBJECT_RE, city_view_misfit, headline_elsewhere, topic_excluded
     text = story.text()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
@@ -2228,8 +2228,15 @@ def topic_image_query(story: Story, default: str) -> str:
         return default if default not in ("Fort Worth skyline",) else ""
     category = story.category or story.category_hint or "other"
     title = (story.title or "").lower()
+    elsewhere = headline_elsewhere(story.title)
     for key, query in TOPIC_IMAGE_QUERIES:
         if not beat_key_in(key, text):
+            continue
+        if elsewhere and "fort worth" in query.lower() and not (key in CITY_VIEW_KEYS - {"downtown"} and beat_key_in(key, title)):
+            # Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions ..." searched "Fort
+            # Worth downtown" for its summary's "forcing it out of its downtown location" (downtown Grapevine): a headline set
+            # in another city searches for no Fort Worth place, as the library takes none (library.headline_elsewhere); a
+            # town's own view stays with city_view_misfit (the Haslet search, for a headline that names Haslet)
             continue
         if key in DISH_KEYS and (category not in DISH_CATEGORIES or not beat_key_in(key, title)):
             continue

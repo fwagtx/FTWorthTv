@@ -534,6 +534,16 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     # Nov 25: The Hollywood Reporter's Avengers/Dune box office story was drafted with the downtown Fort Worth
                     # skyline (the business beat's default query); a story that never names Fort Worth gets no Fort Worth picture
                     queries, labels = [], []
+                from .library import OTHER_CITIES, TARRANT_TOWNS, headline_elsewhere, phrase_in
+                q_low = (copy.image_query or "").lower()
+                if headline_elsewhere(story.title) and _CITY_VIEW_QUERY_RE.search(q_low) and \
+                        not any(phrase_in(c, q_low) for c in OTHER_CITIES + TARRANT_TOWNS):
+                    # Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions ..." had the
+                    # writer's "Fort Worth downtown" (its summary's "downtown location" is downtown Grapevine) once the library's
+                    # downtown Fort Worth was out: a headline set in another city takes no skyline or downtown but its own
+                    # ("Arlington Texas downtown" stays with city_view_misfit), never Fort Worth's and never a downtown of
+                    # nowhere in particular ("Christmas lights downtown", which the home check fills with Fort Worth's)
+                    queries, labels = [], []
                 venue = story.extra.get("venue")
                 if story.source_kind in ("event", "event_roundup") and venue:
                     # generic genre photo first; a venue photo only when the file is clearly of the building, never another artist's show

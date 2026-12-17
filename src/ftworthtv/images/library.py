@@ -178,6 +178,17 @@ OTHER_CITIES = ("dallas", "houston", "austin", "san antonio", "arlington", "dent
                 # cars, fire trucks and city hall never stand in for theirs
                 "cleburne", "granbury", "mineral wells", "decatur", "waxahachie", "midlothian", "stephenville", "glen rose",
                 "springtown", "willow park")
+# Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law" (a
+# program for 13 children forced out of its downtown Grapevine location) was drafted with the library's "Downtown Fort Worth in
+# 2015", the skyline over a parking lot: Tarrant County's other cities are where their own stories happen, as Arlington is, and
+# a headline that names one of them and neither Fort Worth nor Tarrant County is set there, so Fort Worth's skyline, downtown,
+# police cars, fire trucks and city hall never stand in for theirs. Only the headline counts (a body naming Keller or Hurst in
+# passing moves no story out of Fort Worth); Lake Worth stays out, the lake being Fort Worth's own
+TARRANT_TOWNS = ("grapevine", "keller", "southlake", "colleyville", "mansfield", "euless", "bedford", "hurst",
+                 "north richland hills", "richland hills", "haltom city", "watauga", "saginaw", "haslet", "azle", "benbrook",
+                 "white settlement", "crowley", "burleson", "kennedale", "everman", "forest hill", "grand prairie", "roanoke",
+                 "trophy club", "westlake", "pantego", "dalworthington gardens", "blue mound", "sansom park", "westworth village",
+                 "edgecliff village", "river oaks")
 
 
 VENUE_NAMES = {"att-stadium": ("at&t stadium",), "globe-life-field": ("globe life",), "aac": ("american airlines center",),
@@ -600,10 +611,11 @@ def quoted_work(title: str | None) -> bool:
 
 
 def headline_elsewhere(title: str | None) -> bool:
-    """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629)."""
+    """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629),
+    one of Tarrant County's other cities included ('Grapevine education program sues city ...', render 952)."""
     head = (title or "").lower()
     return (bool(head) and "fort worth" not in head and "tarrant" not in head
-            and any(phrase_in(c, head) for c in OTHER_CITIES))
+            and any(phrase_in(c, head) for c in OTHER_CITIES + TARRANT_TOWNS))
 
 
 # Dec 11, render 749: FOX 4's "Irving leaders tables idea of letting residents decide on city-wide gambling ban" drew the Texas

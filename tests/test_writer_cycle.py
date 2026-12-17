@@ -11987,3 +11987,52 @@ def test_render_951_officers_helping_an_animal_on_the_animals_desk_are_not_crime
     # the desk is the outlet's word: the same headline filed under local news or under crime stays crime
     assert cat(title, url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local"), summary=summary) == "crime"
     assert cat(title, url="https://www.wfaa.com/article/news/crime/x/287-1", tags=("animals", "crime"), summary=summary) == "crime"
+
+
+def test_render_952_a_tarrant_town_headline_takes_no_fort_worth_view(settings):
+    """Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law"
+    (a program for 13 children forced out of its downtown location) was drafted with the library's "Downtown Fort Worth in 2015",
+    the skyline over a parking lot. Grapevine was in neither OTHER_CITIES nor the headline check, so the story read as Fort
+    Worth's and took the city views, and the writer searched "Fort Worth downtown" for the summary's "downtown location"."""
+    from ftworthtv.images.library import (FORT_WORTH_ONLY, GENERIC_CITY_TOPICS, OTHER_CITIES, TARRANT_TOWNS, headline_elsewhere,
+                                          topics_for)
+    from ftworthtv.writer import topic_image_query
+    title = "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law"
+    summary = ("A Grapevine education program serving 13 children alleges the city violated state law by forcing it out of its "
+               "downtown location.")
+    assert headline_elsewhere(title)
+    for cat in ("other", "politics", "community", "business"):
+        got = topics_for(f"{title} {summary}", cat, "local", title=title)
+        assert not any(t in FORT_WORTH_ONLY or t in GENERIC_CITY_TOPICS for t in got), (cat, got)
+
+    def query(t, s="", cat="other"):
+        story = Story(id="q", source="WFAA", source_kind="rss", title=t, summary=s, url="https://www.wfaa.com/article/x",
+                      extra={"scope": "local"})
+        story.category = cat
+        return topic_image_query(story, "default")
+    assert query(title, summary) == "default"                       # no "Fort Worth downtown" for downtown Grapevine
+    assert query("Fort Worth education program sues city over zoning", "forced out of its downtown location") == "Fort Worth downtown"
+    assert query("Grapevine family visits the Stockyards", "They toured the Fort Worth Stockyards.") == "default"
+    assert query("Haslet approves new park", "The park sits near downtown Haslet.") == "Fort Worth suburb"   # its own view
+    assert query("Elves in the window returns to downtown Arlington", "A downtown tradition.") == "Arlington Texas downtown"
+    # a suburb's police, council and schools are its own: FWPD's cars, Fort Worth's city hall and its skyline never stand in
+    body = " The council voted Tuesday; officials in Keller and Hurst said they would watch closely."
+
+    def topics(t, cat):
+        return topics_for(t + body, cat, "local", title=t)
+    assert "police" not in topics("Keller police arrest man accused of stealing catalytic converters", "crime")
+    assert "police" not in topics("North Richland Hills police investigate shooting", "crime")
+    assert "fire" not in topics("Benbrook family loses home in house fire", "breaking")
+    assert "city-hall" not in topics("Colleyville City Council approves budget", "politics")
+    mansfield = topics("Mansfield ISD trustees approve new school start times", "community")
+    assert "schools" in mansfield and not any(t in GENERIC_CITY_TOPICS for t in mansfield)   # the district's own topics stay
+    assert not any(t in FORT_WORTH_ONLY for t in topics("Downtown Grapevine shops prepare for holiday crowds", "business"))
+    # Fort Worth or Tarrant County in the headline keeps the story here, and a body naming a suburb in passing moves nothing
+    assert not headline_elsewhere("Fort Worth and Grapevine leaders discuss regional transit plan")
+    assert "city-hall" in topics("Fort Worth and Grapevine leaders discuss regional transit plan", "politics")
+    assert not headline_elsewhere("Tarrant County commissioners approve Keller road project")
+    assert "city-hall" in topics("Fort Worth City Council approves budget", "politics")
+    # Lake Worth (the lake is Fort Worth's own) and the words inside other names stay out
+    assert "lake worth" not in TARRANT_TOWNS and not headline_elsewhere("Boat ramp at Lake Worth reopens after repairs")
+    assert not headline_elsewhere("Pinehurst golf course hosts charity tournament")              # not Hurst
+    assert not set(TARRANT_TOWNS) & set(OTHER_CITIES)
