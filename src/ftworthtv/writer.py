@@ -3013,6 +3013,63 @@ def drop_spent_today(caption: str, published_local: datetime | None, at_local: d
     return "\n\n".join(paras) if changed else text
 
 
+# Dec 17, render 955: CBS Sports' "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos
+# plays" (published Wednesday at 5:03 pm) opened "After a meeting today, the College Football Playoff is siding with the NCAA on
+# Castellanos' eligibility case." and was drafted for Thursday at 11:28 am, where "today" is the day after the meeting. The
+# article itself says "announced Thursday" further down, so the weekday is not ours to name either: once the post goes out on a
+# later day, a "today" that dates something that already happened goes and the news stays ("After a meeting, the College
+# Football Playoff is siding ..."). Only where the words show a past event: after a past verb ("said today"), before one ("today
+# announced"), in an opening "After a meeting today," and in an opening "Today, police said". Anything else ("Today, the cemetery
+# contains", "expires at 10:59 tonight"), a condition ("If the regular season ended today") and a quotation stay as they are
+_DAY_PHRASE = r"(?:(?:earlier|early|late|later)\s+)?(?:today|tonight|this (?:morning|afternoon|evening))(?!['’]s)\b"
+_NOT_PAST = (r"expected|scheduled|planned|slated|intended|hoped|needed|need|required|proposed|anticipated|feed|seed|speed|breed|"
+             r"proceed|succeed|exceed|bed|red|shed|wed|led")
+_PAST_VERB = (r"(?:said|told|met|held|won|lost|beat|fell|hit|took|made|gave|got|went|came|saw|left|found|shot|struck|"
+              rf"(?!(?:{_NOT_PAST})\b)[a-z]{{2,}}ed)\b")
+_SENTENCE_START = r"(?:^|(?<=[.!?] )|(?<=[.!?][\"”’)] ))"
+_PAST_THEN_DAY_RE = re.compile(rf"\b({_PAST_VERB})\s+{_DAY_PHRASE}", re.I)
+_DAY_THEN_PAST_RE = re.compile(rf"\b{_DAY_PHRASE}\s+(?={_PAST_VERB})", re.I)
+_EVENT_DAY_RE = re.compile(rf"{_SENTENCE_START}((?:After|Following|During|At|In)\s+(?:a|an|the|his|her|their|its)\s+"
+                           rf"[^,.;:!?\"“”\n]{{1,50}}?)\s+{_DAY_PHRASE}(?=,)", re.M)
+_CONDITIONAL_RE = re.compile(r"\b(?:if|unless|whether)\b", re.I)
+_DAY_OPENER_RE = re.compile(rf"{_SENTENCE_START}(?:Earlier (?:today|tonight|this (?:morning|afternoon|evening))|Today|Tonight|"
+                            rf"This (?:morning|afternoon|evening)),\s+"
+                            rf"(?=(?:[^\s.!?]+\s+){{0,5}}?{_PAST_VERB})", re.M)
+
+
+def drop_reported_today(caption: str, published_local: datetime | None, at_local: datetime) -> str:
+    """The caption without the "today" ("tonight", "this morning", ...) that dates a past event of the day its story was
+    written, when the post goes out on a later day: "After a meeting today, the CFP is siding ..." -> "After a meeting, the CFP
+    is siding ...", "Police said today that ..." -> "Police said that ...", "Today, police said ..." -> "Police said ..."."""
+    text = caption or ""
+    if published_local is None or at_local.date() <= published_local.astimezone(at_local.tzinfo).date():
+        return text
+
+    def outside_quotes(s: str, i: int) -> bool:
+        return not any(q.start() <= i < q.end() for q in re.finditer(r'"[^"\n]*"|“[^”\n]*”', s))
+
+    def reported(s: str, i: int) -> bool:               # "If the regular season ended today, ..." is no report of the day
+        return outside_quotes(s, i) and not _CONDITIONAL_RE.search(re.split(r"[.!?]\s+|\n", s[:i])[-1])
+
+    def apply(rx: re.Pattern, s: str, repl) -> str:
+        out, last = [], 0
+        for m in rx.finditer(s):
+            if reported(s, m.start()):
+                out.append(s[last:m.start()] + repl(m))
+                last = m.end()
+        return "".join(out) + s[last:] if out else s
+
+    text = apply(_PAST_THEN_DAY_RE, text, lambda m: m.group(1))
+    text = apply(_DAY_THEN_PAST_RE, text, lambda m: "")
+    text = apply(_EVENT_DAY_RE, text, lambda m: m.group(1))
+    out, last = [], 0
+    for m in _DAY_OPENER_RE.finditer(text):               # "Today, police said" -> "Police said"
+        if reported(text, m.start()) and m.end() < len(text):
+            out.append(text[last:m.start()] + text[m.end()].upper())
+            last = m.end() + 1
+    return "".join(out) + text[last:] if out else text
+
+
 # Dec 10, render 741: CBS's "Coldest air of season? North Texas to stay warm ahead of rain, cold front ..." opened "On Thursday,
 # North Texans can expect it to be sunny, breezy and nice. By the afternoon, temperatures climb into the mid-60s." and was
 # rendered at 8:13 pm that Thursday for 8:26: from 5 pm on, the day a forecast opens on is spent. Its sentences about today's

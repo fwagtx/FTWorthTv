@@ -198,6 +198,14 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
                 draft.copy = draft.copy.model_copy(update={"caption": unspent})
             else:
                 problems.append(f"it only looks ahead to {published_local:%A}, the day it was written, and goes out {at:%A}")
+        # Dec 17, render 955: "After a meeting today, the College Football Playoff is siding ..." written Wednesday, going out
+        # Thursday: an article's "today" that dates what already happened goes (a forecast's and a video title's are left to
+        # their own rules)
+        if draft.story.source_kind == "rss" and (draft.copy.category or "") != "weather":
+            from .writer import drop_reported_today
+            reported = drop_reported_today(draft.copy.caption or "", published_local, at)
+            if reported != (draft.copy.caption or ""):
+                draft.copy = draft.copy.model_copy(update={"caption": reported})
         # Dec 3, render 476: CBS's "... will become widespread during the morning commute." was rendered at 7:43 and queued
         # for 9:41, behind the posts already scheduled: the caption is read at the time the post goes out
         from .writer import drop_passed_commute, passed_daypart, passed_window

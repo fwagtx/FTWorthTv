@@ -172,6 +172,9 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
         unnamed = unnamed_team(caption, story.title or "")
         if unnamed:
             problems.append(unnamed)
+        teaser = schedule_teaser(caption, story.title or "")
+        if teaser:
+            problems.append(teaser)
     problems += weekday_mismatches(caption, story.published)
     problems += name_spellings(caption)
     clash = status_clash(story.title or "", caption)
@@ -210,6 +213,27 @@ def unnamed_team(caption: str, headline: str) -> str:
     if not teams or _named_teams(caption) & teams:
         return ""
     return 'the caption says "the team" but never names the team the headline is about'
+
+
+# Dec 17, render 955: KXAN's "Full 2027 Texas football schedule released" (from its Austin Horns Report desk) came with the one
+# line "The full 2027 regular season schedule has now been unveiled for teams in the Southeastern Conference.": the post said a
+# schedule was out and gave none of it, so the news was only in the outlet's article. A schedule story's caption carries some of
+# the schedule: TCU's "TCU will host Big Ten-member Oregon on Sept. 18, 2027" and the Wings' "There will be 50 regular season
+# games this season, with 25 set to be played at American Airlines Center" do
+_SCHEDULE_OUT_RE = re.compile(r"\bschedules?\b[^.:;!?]{0,40}?\b(?:released|unveiled|announced|revealed|out|set)\b|"
+                              r"\b(?:releases?|unveils?|announces?|reveals?|sets?)\b[^.:;!?]{0,40}?\bschedules?\b", re.I)
+_SCHEDULE_FACT_RE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|"
+                               r"\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b|"
+                               r"\b(?!(?:19|20)\d\d\b)\d+\b|"
+                               r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen)\b|"
+                               r"\b(?:vs\.?|versus|against|hosts?|hosting|visits?|opens?|opener|faces?|travels?\s+to)\b", re.I)
+
+
+def schedule_teaser(caption: str, headline: str) -> str:
+    """The headline says a schedule is out and the caption gives none of it: no game, date, day or count."""
+    if not _SCHEDULE_OUT_RE.search(headline or "") or _SCHEDULE_FACT_RE.search(caption or ""):
+        return ""
+    return "the headline says a schedule is out and the caption gives none of it (no game, date or count)"
 
 
 # Nov 25: Billboard's "Macy's 100th Thanksgiving Day Parade Has Been Postponed: Here's the New Date" came with the dek "The

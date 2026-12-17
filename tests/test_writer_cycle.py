@@ -12144,3 +12144,53 @@ def test_render_954_a_dek_the_only_other_sentence_says_again_in_fuller_words_goe
     other = ("Matt Stepp, who has covered Texas high school football for nearly 20 seasons, said the increase in independent "
              "videographers is contributing to the congestion.")
     assert _sentences(f"{dek} {other}", title=title) == [dek, other]
+
+
+def test_render_955_a_today_that_dates_what_happened_goes_when_the_post_goes_out_the_next_day():
+    """Dec 17, render 955: CBS Sports' CFP story (published Wednesday at 5:03 pm) opened "After a meeting today, ..." and was
+    queued for Thursday at 11:28 am; its article also says "announced Thursday", so the word goes and no weekday comes in."""
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv.writer import drop_reported_today
+    tz = ZoneInfo("America/Chicago")
+    wed, thu = datetime(2026, 12, 16, 17, 3, tzinfo=tz), datetime(2026, 12, 17, 11, 28, tzinfo=tz)
+    caption = ("After a meeting today, the College Football Playoff is siding with the NCAA on Castellanos' eligibility case. "
+               "\"The CFP requires participating institutions to follow NCAA eligibility rules,\" the College Football Playoff "
+               "committee wrote in a statement.")
+    assert drop_reported_today(caption, wed, thu) == caption.replace("After a meeting today,", "After a meeting,")
+    assert drop_reported_today(caption, wed, wed.replace(hour=20)) == caption          # the same evening: today is today
+    assert drop_reported_today(caption, None, thu) == caption
+    assert drop_reported_today("Today, police said the man was taken to a hospital.", wed, thu) == \
+        "Police said the man was taken to a hospital."
+    assert drop_reported_today("Earlier this morning, Fort Worth police arrested a man.", wed, thu) == \
+        "Fort Worth police arrested a man."
+    assert drop_reported_today("Police said today that the road is open.", wed, thu) == "Police said that the road is open."
+    assert drop_reported_today("Fort Worth Mayor Mattie Parker today announced a new plan.", wed, thu) == \
+        "Fort Worth Mayor Mattie Parker announced a new plan."
+    # what is not a past event of that day stays as it is: a quotation, a condition, the day as subject, a present or future
+    for kept in ("\"We won today,\" the coach said.", "If the regular season ended today, Dallas would be in.",
+                 "Today is the last day to register.", "Today, the cemetery contains nearly 260 gravesites.",
+                 "The league's agreement expires at 10:59 Central Time tonight.", "Trustees are expected to vote today.",
+                 "The deadline was moved to today."):
+        assert drop_reported_today(kept, wed, thu) == kept, kept
+
+
+def test_render_955_a_schedule_story_whose_caption_gives_none_of_the_schedule_is_held(now):
+    """Dec 17, render 955: KXAN's "Full 2027 Texas football schedule released" came with one line about the SEC's schedules and
+    none of Texas's games, so the post would only have pointed at the outlet's article."""
+    from ftworthtv.checks import caption_problems, schedule_teaser
+    from ftworthtv.models import PostCopy
+    title = "Full 2027 Texas football schedule released"
+    summary = "The full 2027 regular season schedule has now been unveiled for teams in the Southeastern Conference."
+    story = Story(id="kx", source="KXAN Austin", source_kind="rss", title=title, summary=summary,
+                  url="https://www.kxan.com/sports-general/horns-report/full-2027-texas-football-schedule-released/",
+                  published=now - timedelta(hours=8))
+    copy = PostCopy(headline=title, caption=summary, first_comment="Source: KXAN Austin", category="sports")
+    assert any("says a schedule is out" in p for p in caption_problems(copy, story))
+    # a caption that carries some of the schedule goes: a game and its date, or a count
+    assert not schedule_teaser("TCU will host Big Ten-member Oregon on Sept. 18, 2027, the program announced as part of an "
+                               "updated schedule for next season.", "TCU Football Adds Big Ten Foe to Updated 2027 Schedule")
+    assert not schedule_teaser("There will be 50 regular season games this season, with 25 set to be played at American "
+                               "Airlines Center.", "Dallas Wings schedule released for the 2027 WNBA season")
+    assert not schedule_teaser("The Longhorns open at home against Rice.", title)
+    assert not schedule_teaser(summary, "Texas football coach talks about the 2027 season")   # no schedule news in the headline
