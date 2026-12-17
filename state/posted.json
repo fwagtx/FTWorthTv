@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 9
+    "2026-12-17": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -309,7 +309,7 @@
       "weather": 2
     },
     "2026-12-17": {
-      "community": 1,
+      "community": 2,
       "crime": 3,
       "sports": 4,
       "weather": 1
@@ -461,7 +461,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -612,7 +612,7 @@
     },
     "2026-12-17": {
       "dfw": 4,
-      "local": 3,
+      "local": 4,
       "texas": 2
     }
   },
@@ -1114,7 +1114,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T11:03:00-06:00",
+  "last_post_at": "2026-12-17T11:28:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3172,6 +3172,19 @@
       "source": "City of Fort Worth",
       "title": "Rethink waste during the holidays",
       "url": "https://www.fortworthtexas.gov/news/2026/12/Rethink-waste-during-the-holidays"
+    },
+    "5b302fd1940bdde8": {
+      "at": "2026-12-17T11:28:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "473012154",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6551393544306932778",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks"
     },
     "5cb4a2f6f91bce4b": {
       "at": "2026-12-12T18:00:00-06:00",
@@ -10140,7 +10153,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 515,
+  "total_posts": 516,
   "tried": {
     "0466b0be6ebc89c0": {
       "at": "2026-12-17T14:23:32.747024+00:00",
@@ -10181,6 +10194,11 @@
       "at": "2026-12-16T16:48:28.135181+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas spotlight: Dr Rachael Capua"
+    },
+    "3c82ba6010b82f05": {
+      "at": "2026-12-17T15:18:08.529238+00:00",
+      "reason": "retry: the card was drawn from the feed's 300-pixel copy of the article's photo (the 22.8 MB original is past the download limit) and came o",
+      "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
     },
     "3c82daf9b2fa8e9f": {
       "at": "2026-12-17T14:23:32.747029+00:00",
@@ -10227,6 +10245,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Four data centers are coming to this drought-prone Texas county. How much water will they need?"
     },
+    "995ac0e100322204": {
+      "at": "2026-12-17T15:18:08.530720+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
+    },
     "a2a97bf2aef1c3ec": {
       "at": "2026-12-17T14:49:31.393975+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10256,6 +10279,16 @@
       "at": "2026-12-16T20:50:54.813396+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas wildlife area to expand by 7,500 acres to protect rare coastal habitat"
+    },
+    "c91803b1a4a928c7": {
+      "at": "2026-12-17T15:18:08.530714+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Elite edge rusher Colin Simmons ready to lead the Longhorns into the CFP after ankle injury"
+    },
+    "cb9a4b4607c45848": {
+      "at": "2026-12-17T15:18:08.530718+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas ties to the AP All-America teams"
     },
     "culture-stockyards-christmas-2026-2": {
       "at": "2026-12-17T14:49:31.393943+00:00",
