@@ -11989,6 +11989,55 @@ def test_render_951_officers_helping_an_animal_on_the_animals_desk_are_not_crime
     assert cat(title, url="https://www.wfaa.com/article/news/crime/x/287-1", tags=("animals", "crime"), summary=summary) == "crime"
 
 
+def test_checkin_dec_17_firefighters_named_in_a_feature_are_not_breaking_news():
+    """Dec 17, morning check-in: the Fort Worth Report's "'It wrote itself': How a Fort Worth dog and a child found a home in
+    each other" (Jake, the dog of Fort Worth Fire Station 8, and a fire department employee's 3-year-old son; filed under
+    Arts & Culture) was filed as breaking news in every render from 944 to 953 for the "firefighters" of its lead, the only
+    category word it names. Firefighters named in a story the outlet filed under a feature desk say who it is about: the next
+    desk its words name, or the community's. A fire, a rescue, an injury or a death its headline or lead names, or a news,
+    crime or weather desk with no feature desk, keeps it breaking news."""
+    from ftworthtv.filters import infer_category, responders_named_on_feature_desk
+    title = "‘It wrote itself’: How a Fort Worth dog and a child found a home in each other"
+    lead = ("Kristen O’Hare didn’t think she would hear her son laugh again. But there he was, running around the fire station "
+            "with a caramel brown pitbull. “And a whole bunch of firefighters are like, ‘Why is the girl who does our social "
+            "media crying?’” Over the last eight months, Fort Worth Fire Station 8’s newest addition to the force — Jake, a "
+            "7-year-old pooch — has brought the Near Southside station a litany of media attention.")
+    story = Story(id="b9da5bc94aa061b2", source="Fort Worth Report", source_kind="rss", title=title, summary=lead,
+                  url="https://fortworthreport.org/2026/12/16/it-wrote-itself-how-a-fort-worth-dog-and-a-child-found-a-home-in-"
+                      "each-other/",
+                  published=datetime(2026, 12, 17, 1, 18, tzinfo=timezone.utc),
+                  extra={"feed_title": "Fort Worth Report", "feed_tags": ["Arts & Culture"], "national": False})
+    assert responders_named_on_feature_desk(story, story.text().lower())
+    assert infer_category(story) == "community"
+
+    def cat(t, url="https://fortworthreport.org/2026/12/16/x/", tags=("Arts & Culture",), summary=""):
+        return infer_category(Story(id="cff", source="Fort Worth Report", source_kind="rss", title=t, summary=summary, url=url,
+                                    extra={"feed_tags": list(tags)}))
+    # firefighters who are only who a feature is about
+    assert cat("Fort Worth firefighters' dog Jake gets his own book", summary="Jake joined the station in 2025.") == "community"
+    assert cat("Fort Worth firefighters' pipe band plays holiday concert at Bass Hall",           # the next desk its words name
+               url="https://www.wfaa.com/article/entertainment/music/x/287-1", tags=("entertainment", "music")) == "events"
+    # a fire, a rescue, an injury or a death in the headline or the lead keeps it breaking news
+    assert cat("Fort Worth family finds comfort in fire station dog",
+               summary="After a fire destroyed their home in March, firefighters at Station 8 let their son play with Jake.") == "breaking"
+    assert cat("Fort Worth family finds comfort in fire station dog",
+               summary="After a house fire, firefighters at Station 8 let their son play with Jake.") == "breaking"
+    assert cat("Firefighters rescue kitten stuck in drainage pipe", url="https://www.wfaa.com/article/life/animals/x/287-1",
+               tags=("animals", "life", "news")) == "breaking"
+    assert cat("Fort Worth firefighters' dog Jake gets his own book",
+               summary="Jake joined the station after a crash in which no one was hurt.") == "breaking"
+    assert cat("Firefighters remember beloved station dog who died this week") == "breaking"
+    assert cat("Firefighters save horses from barn blaze in Parker County", url="https://www.wfaa.com/article/life/animals/x/287-1",
+               tags=("animals", "life", "news")) == "breaking"
+    # the desk is the outlet's word: the same story filed under local news, a crime desk or the weather stays breaking news
+    assert cat(title, url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local"), summary=lead) == "breaking"
+    assert cat(title, tags=("Arts & Culture", "public-safety"), summary=lead) == "breaking"
+    assert cat("Fort Worth firefighters' dog Jake gets his own book", url="https://www.wfaa.com/article/weather/x/287-1",
+               tags=("weather", "life"), summary="Jake joined the station in 2025.") == "breaking"
+    assert cat("Fort Worth firefighters battle two-alarm fire at abandoned country club",
+               url="https://www.wfaa.com/article/news/local/x/287-1", tags=("news", "local")) == "breaking"
+
+
 def test_render_952_a_tarrant_town_headline_takes_no_fort_worth_view(settings):
     """Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions, citing Texas learning pod law"
     (a program for 13 children forced out of its downtown location) was drafted with the library's "Downtown Fort Worth in 2015",

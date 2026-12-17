@@ -1160,5 +1160,22 @@
    "city-hall"
   ],
   "lesson": "Dec 17 (render 952): WFAA's story on a Grapevine education program suing the city over zoning was drafted with the library's \"Downtown Fort Worth in 2015\", the skyline over a parking lot: Grapevine was in neither OTHER_CITIES nor the headline check, so the story read as Fort Worth's. A headline that names one of Tarrant County's other cities and neither Fort Worth nor Tarrant County is set there, and Fort Worth's views never stand in for it"
+ },
+ {
+  "title": "‘It wrote itself’: How a Fort Worth dog and a child found a home in each other",
+  "body": "Kristen O’Hare didn’t think she would hear her son laugh again. But there he was, running around the fire station with a caramel brown pitbull. “And a whole bunch of firefighters are like, ‘Why is the girl who does our social media crying?’” Over the last eight months, Fort Worth Fire Station 8’s newest addition to the force — Jake, a 7-year-old pooch — has brought the Near Southside station a litany of media attention.",
+  "category": "community",
+  "scope": "local",
+  "mode": "beat",
+  "happened": false,
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night",
+   "city-hall",
+   "police"
+  ],
+  "lesson": "Dec 17 (morning check-in): the Fort Worth Report's feature on Jake, the dog of Fort Worth Fire Station 8, and a fire department employee's 3-year-old son (filed under Arts & Culture) waited as breaking news in every render from 944 to 953 for the \"firefighters\" of its lead, the only category word it names. Firefighters named in a feature desk's story are who it is about: the story is the community's (responders_named_on_feature_desk), it is no event, and no skyline, city hall or police car stands in for it."
  }
 ]

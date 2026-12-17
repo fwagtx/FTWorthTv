@@ -6046,6 +6046,38 @@ def police_named_with_animals(story: Story, text: str) -> bool:
         not _ANIMAL_HARM_RE.search(words)
 
 
+# Dec 17, morning check-in: the Fort Worth Report's "'It wrote itself': How a Fort Worth dog and a child found a home in each
+# other" (Jake, the dog of Fort Worth Fire Station 8, and the 3-year-old son of the fire department's communications
+# specialist; filed under Arts & Culture) was filed as breaking news in every render from 944 to 953 for the "firefighters" of
+# its lead, the only category word it names. Firefighters named in a story the outlet filed under a feature desk say who the
+# story is about, not that something is burning: the next desk its words name, or the community's. A fire, a rescue, an
+# injury or a crime word in its headline or lead ("a house fire", "rescued", "no one was hurt", "died"), or an emergency
+# desk (crime, breaking news, weather, traffic), keeps it breaking news. A TEGNA "community" or CultureMap "city-life"
+# section holds hard news too, so neither counts as a feature desk
+_FEATURE_SECTIONS = {"arts & culture", "arts", "culture", "entertainment", "music", "film", "movies", "movie-news", "tv", "life",
+                     "features", "feature", "heartwarming", "society", "religion", "home-design", "animals", "animal", "pets",
+                     "pet", "wildlife", "food", "dining", "restaurants-bars", "events", "awards", "holidays"}
+_EMERGENCY_SECTIONS = _CRIME_SECTIONS | {"breaking", "breaking-news", "breaking news", "weather", "local-weather", "forecast",
+                                         "traffic"}
+_RESPONDER_NAMES = {"firefighters"}
+_RESPONSE_RE = re.compile(r"\b(?:fires?(?![\s-]+(?:stations?|departments?|dept|chiefs?|captains?|safety|prevention|trucks?|"
+                          r"engines?|halls?|marshals?|academy|explorers?)\b)|blaze|flames?|ablaze|burn(?:ed|ing|s|t)?|smoke|"
+                          r"engulf\w*|rescu(?:e|ed|es|ing)|evacuat\w*|trapped|injur\w*|hurt|hospitali[sz]ed|collaps\w*|"
+                          r"explo(?:sion|sions|ded|des)|gas leak|hazmat|drown\w*)\b", re.I)
+
+
+def responders_named_on_feature_desk(story: Story, text: str) -> bool:
+    """A story the outlet filed under a feature desk and never under an emergency desk, whose only breaking-news words name
+    the firefighters, and whose headline and lead name no fire, rescue, injury or crime (morning check-in, Dec 17)."""
+    sections = outlet_sections(story)
+    if not sections & _FEATURE_SECTIONS or sections & _EMERGENCY_SECTIONS:
+        return False
+    hits = [w for w in CATEGORY_KEYWORDS["breaking"] if _has_word(w, text)]
+    words = f"{story.title or ''} {story.summary or ''}"
+    return bool(hits) and all(w in _RESPONDER_NAMES for w in hits) and not _RESPONSE_RE.search(words) and \
+        not _INCIDENT_WORDS_RE.search(words)
+
+
 # Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
 # (a 23-year-old who had just started full-time at Amazon; filed under news/crime, tagged "crime" in the feed) was filed as
 # "other": "killed" is no crime word, since a crash or a storm kills too, and the writer looked for a picture of the subject
@@ -6154,6 +6186,11 @@ def infer_category(story: Story) -> str:
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
     elif best == "crime" and police_named_with_animals(story, text):
         best = "community"                  # officers corralling a loose horse, filed under the animals desk (render 951)
+    elif best == "breaking" and responders_named_on_feature_desk(story, text):
+        # a fire station's dog in an arts and culture feature (morning check-in, Dec 17): the next desk its words name, never
+        # the crime desk's, or the community's (or the feed's own, which wins over a desk no word names)
+        rest = [(cat, hits) for cat, hits in scores.items() if cat not in ("breaking", "crime") and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else ("community", 0)
     if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
         best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
