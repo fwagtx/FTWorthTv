@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-191304/01-fort-worth-commission-oks-2026-public-art-bond-p/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/16/fort-worth-commission-oks-2026-public-art-bond-plan-heres-where-future-projects-could-be/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261216-191304/01-fort-worth-commission-oks-2026-public-art-bond-p/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth commission OKs 2026 public art bond plan",
+    "caption": "20 new public art projects are proposed for public spaces across Fort Worth. The plan heads to city council for final approval.\n\nThe Fort Worth Art Commission voted 5-1 on Dec. 14 to approve nearly $10.8 million worth of projects at parks, community centers, streets, libraries, fire stations and animal control shelters. Commissioner Bernardo Vallarino voted against the plan.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/16/fort-worth-commission-oks-2026-public-art-bond-plan-heres-where-future-projects-could-be/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0aa5ac34940109c1",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be",
+    "summary": "20 new public art projects are proposed for public spaces across Fort Worth. The plan heads to city council for final approval. Twenty new public art installations could be headed to Fort Worth communities in the coming years after a city commission endorsed a list of projects funded by the 2026 bond. The Fort Worth Art Commission voted 5-1 on Dec. 14 to approve nearly $10.8 million worth of projects at parks, community centers, streets, libraries, fire stations and animal control shelters. Commissioner Bernardo Vallarino voted against the plan. Public art proposed in the plan includes a $940,000 project at Trinity Park, a $600,000 installation at Meadowbrook Golf Course and a $286,000 piece at Southwest Regional Library. The 2026 public art bond plan will go to Fort Worth City Council for final approval in January or February. Residents had the opportunity to give feedback on proposed…",
+    "url": "https://fortworthreport.org/2026/12/16/fort-worth-commission-oks-2026-public-art-bond-plan-heres-where-future-projects-could-be/",
+    "published": "2026-12-16T23:55:19+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/0827-MillionMilestoneWater-01-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Local Government"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "cap_fill": "pace",
+      "page_caption": "A runner crosses the Trinity pedestrian bridge in Fort Worth Aug. 27, 2025. Trinity Park is being considered as a location for a new public art project. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.2785
+  }
+}
