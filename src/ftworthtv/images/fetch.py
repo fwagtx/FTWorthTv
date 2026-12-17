@@ -21,6 +21,13 @@ def wp_original(url: str) -> str | None:
     return url[:m.start()] + m.group(1) + m.group(2) if m else None
 
 
+def wp_scaled(url: str) -> str | None:
+    """WordPress's 2560-pixel copy of a large upload behind a size copy ("photo-300x196.jpg" -> "photo-scaled.jpg"), or None
+    when `url` is not a size copy. WordPress makes it for any upload over 2560 pixels and serves it as the full size."""
+    m = _WP_SIZE_RE.search(url or "")
+    return url[:m.start()] + m.group(1) + "-scaled" + m.group(2) if m else None
+
+
 def download_image(url: str, dest: Path, *, headers: dict | None = None, max_side: int = 3000) -> Path:
     if url.startswith("data:image"):  # agencies such as Texas DPS embed the photo in the page
         import base64

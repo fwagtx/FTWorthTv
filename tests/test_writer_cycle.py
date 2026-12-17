@@ -4129,17 +4129,20 @@ def test_render_560_rules(settings, monkeypatch, tmp_path):
 
     def fake_download(url, dest, headers=None):
         tried.append(url)
+        if url.endswith("-scaled.jpg"):          # a 2300-pixel upload has no 2560-pixel copy (render 957 tries that first)
+            raise OSError("404")
         if fail_original and url == base + "mayors_BW.jpg":
             raise OSError("404")
         return dest.with_suffix(".jpg")
     monkeypatch.setattr(images, "download_image", fake_download)
     fail_original = False
     assert images._download(base + "mayors_BW-300x196.jpg", tmp_path / "source") == tmp_path / "source.jpg"
-    assert tried == [base + "mayors_BW.jpg"]                                   # the original, first and only
+    assert tried == [base + "mayors_BW-scaled.jpg", base + "mayors_BW.jpg"]   # the original, never the size copy
     tried.clear()
     fail_original = True
     assert images._download(base + "mayors_BW-300x196.jpg", tmp_path / "source") == tmp_path / "source.jpg"
-    assert tried == [base + "mayors_BW.jpg", base + "mayors_BW-300x196.jpg"]   # the copy when the original will not come
+    assert tried == [base + "mayors_BW-scaled.jpg", base + "mayors_BW.jpg",
+                     base + "mayors_BW-300x196.jpg"]                           # the copy when the original will not come
     tried.clear()
     images._download("https://www.fortworthtexas.gov/files/assets/public/v/1/news/photo.jpg", tmp_path / "x")
     assert tried == ["https://www.fortworthtexas.gov/files/assets/public/v/1/news/photo.jpg"]
@@ -12225,3 +12228,51 @@ def test_render_956_a_board_decision_after_the_preview_is_news_of_its_own():
     assert not plan_decided(posted) and not plan_decided("Fort Worth ISD board to vote on closing schools")
     assert not plan_decided("Trustees have not decided which schools will close")
     assert not plan_decided("Board to discuss closures", "Last year, trustees voted to hire a consultant.")
+
+
+def test_render_957_a_wordpress_photo_too_big_to_fetch_comes_from_its_2560_pixel_copy(monkeypatch, tmp_path):
+    """Dec 17, render 957: the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
+    came with the feed's "Mansfield-ISD-5-300x200.jpg"; the original upload ("Mansfield-ISD-5.jpg") is a 22.8 MB camera file,
+    past the 20 MB download limit, so the card fell back to the 300-pixel copy and came out soft. WordPress keeps a 2560-pixel
+    copy of any upload over 2560 pixels ("Mansfield-ISD-5-scaled.jpg"): that copy first, then the original, then the size copy."""
+    from ftworthtv import images
+    from ftworthtv.images.fetch import wp_scaled
+    base = "https://fortworthreport.org/wp-content/uploads/2026/12/"
+    assert wp_scaled(base + "Mansfield-ISD-5-300x200.jpg") == base + "Mansfield-ISD-5-scaled.jpg"
+    assert wp_scaled(base + "0801-BenbrookLake-02-1024x683.jpg?w=640") == base + "0801-BenbrookLake-02-scaled.jpg"
+    assert wp_scaled(base + "Mansfield-ISD-5-scaled.jpg") is None
+    assert wp_scaled("https://www.arlingtontx.gov/images/trees.jpg") is None
+    tried = []
+
+    def big_original(url, dest, headers=None, **kw):
+        tried.append(url)
+        if url.endswith("-scaled.jpg"):
+            return dest.with_suffix(".jpg")
+        raise ValueError(f"download exceeds 20000000 bytes: {url}")
+    monkeypatch.setattr(images, "download_image", big_original)
+    assert images._download(base + "Mansfield-ISD-5-300x200.jpg", tmp_path / "post") is not None
+    assert tried == [base + "Mansfield-ISD-5-scaled.jpg"]
+
+    # an upload under 2560 pixels has no scaled copy: its original, as before (render 560)
+    tried.clear()
+
+    def small_original(url, dest, headers=None, **kw):
+        tried.append(url)
+        if url == base + "mayors_BW.jpg":
+            return dest.with_suffix(".jpg")
+        raise ValueError(f"404: {url}")
+    monkeypatch.setattr(images, "download_image", small_original)
+    assert images._download(base + "mayors_BW-300x196.jpg", tmp_path / "post2") is not None
+    assert tried == [base + "mayors_BW-scaled.jpg", base + "mayors_BW.jpg"]
+
+    # neither copy there: the size copy the feed gave
+    tried.clear()
+
+    def only_copy(url, dest, headers=None, **kw):
+        tried.append(url)
+        if url == base + "logo-150x150.png":
+            return dest.with_suffix(".jpg")
+        raise ValueError(f"404: {url}")
+    monkeypatch.setattr(images, "download_image", only_copy)
+    assert images._download(base + "logo-150x150.png", tmp_path / "post3") is not None
+    assert tried == [base + "logo-scaled.png", base + "logo.png", base + "logo-150x150.png"]

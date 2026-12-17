@@ -129,8 +129,12 @@ def immigration_enforcement(text: str) -> bool:
 
 
 def _download(url: str, dest: Path, headers: dict | None = None) -> Path | None:
-    from .fetch import wp_original
-    for attempt in (wp_original(url), url):      # a WordPress size copy: the original upload first (render 560), the copy if not
+    from .fetch import wp_original, wp_scaled
+    # Dec 17, render 957: the Fort Worth Report's "2 schools will close as Mansfield ISD addresses budget, enrollment issues" came
+    # with the feed's "Mansfield-ISD-5-300x200.jpg"; the original upload is a 22.8 MB camera file, past the download limit, so
+    # the card fell back to the 300-pixel copy and came out soft. A WordPress upload over 2560 pixels also has a 2560-pixel copy
+    # ("Mansfield-ISD-5-scaled.jpg", the page's own og:image): that copy first, the original next (render 560), the size copy last
+    for attempt in (wp_scaled(url), wp_original(url), url):
         if not attempt:
             continue
         try:
