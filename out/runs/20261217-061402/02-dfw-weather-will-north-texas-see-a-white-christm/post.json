@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=QuUcKsHJ7x0",
+  "scheduled_at": "2026-12-17T12:39:02.040056+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Will North Texas see a white Christmas? A look at history and this year's forecast",
+    "caption": "WATCH: DFW Weather: Will North Texas see a white Christmas? A look at history and this year's forecast\n\nDallas-Fort Worth has seen only three white Christmases since 1898.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=QuUcKsHJ7x0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ed67d579dda2d417",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "DFW Weather: Will North Texas see a white Christmas? A look at history and this year's forecast",
+    "summary": "Dallas-Fort Worth has seen only three white Christmases since 1898. This year's holiday forecast calls for temperatures near 50 degrees on Christmas Day.",
+    "url": "https://www.youtube.com/watch?v=QuUcKsHJ7x0",
+    "published": "2026-12-17T04:54:13+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/QuUcKsHJ7x0/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "QuUcKsHJ7x0",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 4260,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.3635
+  }
+}
