@@ -631,15 +631,15 @@
       "reason": "daily cap for politics reached",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
     },
-    "09336b1894e0481c": {
-      "at": "2026-12-15T22:48:03.649413+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth homeowners drop lawsuits over failed Keller ISD split"
-    },
     "0aa5ac34940109c1": {
       "at": "2026-12-17T00:14:35.555546+00:00",
       "reason": "daily cap for politics reached",
       "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be"
+    },
+    "0cf29730a2285e8d": {
+      "at": "2026-12-17T23:15:46.366416+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons"
     },
     "0e0f937ad92e5294": {
       "at": "2026-12-17T22:43:24.828411+00:00",
@@ -750,11 +750,6 @@
       "at": "2026-12-16T19:54:18.619154+00:00",
       "reason": "daily cap for sports reached",
       "title": "Riley Green to headline entertainment at 2027 NHL Stadium Series game at AT&T Stadium"
-    },
-    "422a46251d7089e8": {
-      "at": "2026-12-15T23:13:24.854098+00:00",
-      "reason": "daily cap for community reached",
-      "title": "What new spending did FWISD managers OK in December? Fuel, school repairs and more"
     },
     "438b23d84354550b": {
       "at": "2026-12-16T23:13:30.525744+00:00",
@@ -10319,6 +10314,11 @@
       "at": "2026-12-17T22:16:31.854670+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "d00074bbdee7e51e": {
+      "at": "2026-12-17T23:15:46.367239+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "New BBQ restaurant Smokehouse Republic fires up in southeast Fort Worth"
     },
     "e7d1fd100cb4a80b": {
       "at": "2026-12-17T16:19:00.729748+00:00",
