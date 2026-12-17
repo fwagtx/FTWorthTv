@@ -29,7 +29,7 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 12
+    "2026-12-17": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -312,6 +312,7 @@
       "community": 2,
       "crime": 4,
       "culture": 1,
+      "politics": 1,
       "sports": 4,
       "weather": 1
     }
@@ -462,7 +463,7 @@
       "video": 2
     },
     "2026-12-17": {
-      "rss": 9,
+      "rss": 10,
       "video": 2,
       "wanted": 1
     }
@@ -615,7 +616,7 @@
     "2026-12-17": {
       "dfw": 4,
       "local": 6,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -793,11 +794,6 @@
       "at": "2026-12-16T20:50:54.812598+00:00",
       "reason": "daily cap for sports reached",
       "title": "Texas Tech board chair Campbell on QB Castellanos: 'Going to play either way'"
-    },
-    "59acda5dfe1be908": {
-      "at": "2026-12-15T16:43:58.133553+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Mansfield ISD student leader turns passion for robotics, engineering into action"
     },
     "5acd68418dcd9e39": {
       "at": "2026-12-16T20:50:54.812596+00:00",
@@ -1059,11 +1055,6 @@
       "reason": "daily cap for politics reached",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
-    "eab37049c6e98f17": {
-      "at": "2026-12-15T16:20:54.495572+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Amazon employee killed in shooting outside warehouse near DFW Airport"
-    },
     "edb26fa516e9f588": {
       "at": "2026-12-16T16:25:12.447640+00:00",
       "reason": "daily cap for community reached",
@@ -1073,11 +1064,6 @@
       "at": "2026-12-16T20:50:54.812595+00:00",
       "reason": "daily cap for sports reached",
       "title": "Nobody has dealt with tough opponents more than Arch Manning and Texas"
-    },
-    "ef8b11e11dddf97c": {
-      "at": "2026-12-15T16:43:58.133499+00:00",
-      "reason": "daily cap for community reached",
-      "title": "NET Force demolishes two more nuisance properties in Fort Worth"
     },
     "f02e2cdfd85e88ea": {
       "at": "2026-12-16T21:43:16.284588+00:00",
@@ -1116,7 +1102,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T12:18:00-06:00",
+  "last_post_at": "2026-12-17T12:43:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6990,6 +6976,19 @@
       "title": "UT Arlington may regain much-debated polling site after Democrats take over county government",
       "url": "https://fortworthreport.org/2026/12/10/ut-arlington-may-regain-much-debated-polling-site-after-democrats-take-over-county-government/"
     },
+    "eb3600cedfcc34dd": {
+      "at": "2026-12-17T12:43:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "473154341",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2585663548890526006",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025",
+      "url": "https://www.kxan.com/outlaw/1-anti-trans-bill-pre-filed-for-2027-texas-legislative-session-200-anti-lgbtq-bills-filed-in-2025/"
+    },
     "eb72e1365c1ecbe6": {
       "at": "2026-11-26T12:45:00-06:00",
       "category": "community",
@@ -10181,10 +10180,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 518,
+  "total_posts": 519,
   "tried": {
     "0466b0be6ebc89c0": {
-      "at": "2026-12-17T14:23:32.747024+00:00",
+      "at": "2026-12-17T16:46:53.244452+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
     },
@@ -10234,7 +10233,7 @@
       "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
     },
     "3c82daf9b2fa8e9f": {
-      "at": "2026-12-17T14:23:32.747029+00:00",
+      "at": "2026-12-17T16:46:53.244464+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
     },
@@ -10288,11 +10287,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
     },
-    "aa1bc2a38e2c4a66": {
-      "at": "2026-12-16T16:25:12.446320+00:00",
-      "reason": "retry: the Stars' indoor arena for a singer's set at an outdoor game at AT&T Stadium; Billboard's 'See latest videos' box in the caption",
-      "title": "Riley Green to Headline NHL Stadium Series Outdoor Game in Texas"
-    },
     "b8b28c20f3a948a3": {
       "at": "2026-12-16T18:58:27.708972+00:00",
       "reason": "retry: the Feb 2021 snowstorm stood in for city crews readying streets in a dry week; a weather response takes a text card",
@@ -10339,7 +10333,7 @@
       "title": "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
     },
     "f02e2cdfd85e88ea": {
-      "at": "2026-12-17T14:23:32.747032+00:00",
+      "at": "2026-12-17T16:46:53.244461+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "PT Solutions, Part of Texas Health, Expands Access to Rehabilitation Care with Two New Clinics"
     },
@@ -10355,7 +10349,6 @@
     }
   },
   "used_photos": [
-    "clouds-lib-fort-worth-courthouse-jpg",
     "lib-fuel-pumps-at-a-pilot-flying-j-gas-station-in-cleveland-tenn",
     "lib-fort-worth-june-2016-55-bass-performance-hall-jpg",
     "lib-i-35w-south-exit-82-fm2449-49166504151-jpg",
@@ -10434,7 +10427,8 @@
     "lib-detail-of-statue-on-the-outside-of-the-bass-performance-hall",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
-    "commons-195950617"
+    "commons-195950617",
+    "lib-2026-05-26-texas-state-capitol-01-jpg"
   ],
   "version": 1
 }
