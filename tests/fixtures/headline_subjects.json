@@ -1206,5 +1206,15 @@
    "skyline-night"
   ],
   "lesson": "Dec 17 (render 971): CultureMap's story on Zillow's design trends for Fort Worth homes going on sale drew Nicolas Henderson's view of downtown over a parking lot: the library has no photo of homes, and homes take a picture of homes or none, never a city view"
+ },
+ {
+  "title": "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station",
+  "body": "New Era Companies has signed a lease with Academy Sports + Outdoors for a new store at Cleburne Station, a 52-acre mixed-use development located at the southeast corner of US 67 and Nolan River Road.",
+  "category": "business",
+  "mode": "search",
+  "search": [
+   "Cleburne Station"
+  ],
+  "lesson": "Dec 17 (render 974): the Business Press's release on an Academy Sports + Outdoors store at Cleburne Station, a mixed-use development, drew \"Cleburne_Station.jpg\" (Jacobthetrain, CC BY 4.0), the town's Amtrak depot: a shopping center named like a station must show shops or the site, never the depot (the words are tested in test_render_974_a_shopping_center_named_like_a_station_is_never_the_depot)"
  }
 ]

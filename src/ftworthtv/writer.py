@@ -1015,7 +1015,10 @@ _ANNOUNCED_TODAY_RE = re.compile(r"\b(?:announced today|today announced)\b")
 _COMPANY_MARK_RE = re.compile(r"\b(?:Inc|LLC|Corp|Ltd|L\.P)\b\.?|\b(?:company|firm|corporation|manufacturer|retailer|franchisor|"
                               r"subsidiary|provider of|leader in|leading provider)\b|[®™]|\((?:NYSE|NASDAQ|Nasdaq|OTC)\b")
 # the dateline-with-date form without parentheses: "MINERAL WELLS, Texas Nov. 23, 2026 — XMX Defense, an American ..." (Nov 24)
-_PRESS_DATELINE_RE = re.compile(r"(?:^|\s)[A-Z][A-Z .'’-]{2,},\s+[A-Z][A-Za-z.]+\.?,?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
+# Dec 17, render 974: the Business Press's "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station" was the
+# developer's own release ("CLEBURNE, Texas — December 15, 2026 — New Era Companies has signed a lease ...") and was drafted with
+# its date for the caption's first words: a dash between the place and the date is the same release dateline
+_PRESS_DATELINE_RE = re.compile(r"(?:^|\s)[A-Z][A-Z .'’-]{2,},\s+[A-Z][A-Za-z.]+\.?,?\s+(?:[—–-]\s*)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
                                 r"[a-z]*\.?\s+\d{1,2},\s+\d{4}\s*[—–-]")
 
 

@@ -869,6 +869,25 @@ def facility_words(title: str) -> str:
     return ""
 
 
+# Dec 17, render 974: the Business Press's "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station" (a store
+# at Cleburne Station, a 52-acre mixed-use development) searched "Cleburne Station" and drew "Cleburne_Station.jpg", the town's Amtrak
+# depot: a shopping center or a development named like a station, a depot or a junction is a retail site, and its file must show
+# shops, a store or the site. A story about trains, a depot or a rail line keeps the station
+_STATION_NAME_RE = re.compile(r"(?<!fire )(?<!police )(?<!radio )(?<!space )(?<!gas )(?<!power )(?<!service )(?<!weather )"
+                              r"\b(?:station|depot|junction|crossing|yards?)$", re.I)   # a fire or police station is its own picture
+_RETAIL_SITE_TITLE_RE = re.compile(r"\b(?:leases?|leased|leasing|tenants?|anchors?|stores?|retail\w*|shopping|shops|mixed-use|"
+                                   r"developments?|developers?|outlets?|restaurants?)\b", re.I)
+_RAIL_TITLE_RE = re.compile(r"\b(?:amtrak|trains?|rail\w*|railroad\w*|depot|commuter|passengers?|texrail|tre|platforms?|locomotives?|"
+                            r"transit)\b", re.I)
+RETAIL_SITE_WORDS = "shopping|shops|store|stores|retail|mall|plaza|development|construction|storefront|storefronts"
+
+
+def retail_site_named_station(name: str, title: str) -> bool:
+    """'... Lease at Cleburne Station': the shopping center, never the Amtrak depot it is named like (render 974)."""
+    return bool(_STATION_NAME_RE.search((name or "").strip())) and bool(_RETAIL_SITE_TITLE_RE.search(title or "")) \
+        and not _RAIL_TITLE_RE.search(title or "")
+
+
 _HIGHER_COURT_RE = re.compile(r"\b(?:supreme|appeals?|appellate|federal|circuit|u\.s\.|criminal appeals)\b", re.I)
 
 
@@ -1807,6 +1826,8 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             from .library import names_any
             if not names_any(name, facility):
                 words = words + (facility,)             # Walmart's distribution center, never a Walmart store aisle (render 702)
+        if retail_site_named_station(name, title or ""):
+            words = words + (RETAIL_SITE_WORDS,)        # Cleburne Station the shopping center, never the Amtrak depot (render 974)
         label = f"entity:{name.lower()}"
         if looks_like_person(name) and not people_allowed:
             continue                                   # a stranger with the same name is the worst mistake a page can make

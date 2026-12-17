@@ -886,3 +886,23 @@ def test_render_928_a_booked_performer_is_the_only_name_searched():
     # a player's story keeps the team and the venue it names
     dak = plan_subject("Dak Prescott leads Cowboys past Eagles at AT&T Stadium", "", "sports")
     assert dak.entity_topics == ["att-stadium"] and "Dak Prescott" in dak.search_names, dak
+
+
+def test_render_974_a_shopping_center_named_like_a_station_is_never_the_depot():
+    """Dec 17, render 974: "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station" drew Cleburne's Amtrak
+    depot ("Cleburne_Station.jpg"): a retail site named like a station must show shops or the site; a rail story keeps the station."""
+    from ftworthtv.images.subject import RETAIL_SITE_WORDS, plan_subject, provider_queries
+    title = "New Era Companies Announces Academy Sports + Outdoors Lease at Cleburne Station"
+    plan = plan_subject(title, "New Era Companies has signed a lease with Academy Sports + Outdoors for a new store at Cleburne "
+                               "Station, a 52-acre mixed-use development.", "business")
+    station = [words for (q, _, words), label in provider_queries(plan, title, "business", people_allowed=True)
+               if label == "entity:cleburne station"]
+    assert station and all(RETAIL_SITE_WORDS in words for words in station)
+    plain = " cleburne station jpg "
+    assert all(not all(any(f" {alt} " in plain for alt in w.split("|")) for w in words) for words in station)
+    rail = "Amtrak adds a platform at Cleburne Station"
+    rail_plan = plan_subject(rail, "The Texas Eagle stops at Cleburne Station.", "traffic")
+    kept = [words for (q, _, words), label in provider_queries(rail_plan, rail, "traffic", people_allowed=True)
+            if label == "entity:cleburne station"]
+    assert all(RETAIL_SITE_WORDS not in words for words in kept)
+

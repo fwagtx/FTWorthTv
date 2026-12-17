@@ -12375,3 +12375,16 @@ def test_render_973_a_sheriff_and_the_county_judge_elect_are_county_politics():
               "Tarrant County sheriff's deputies investigating deadly shooting in Haslet"):
         assert not officials_politics(t), t
         assert cat(t) == "crime", t
+
+
+def test_render_974_a_release_dateline_with_a_dash_before_the_date_is_a_press_release():
+    """Dec 17, render 974: "CLEBURNE, Texas — December 15, 2026 — New Era Companies has signed a lease ..." is the developer's own
+    release, as "MINERAL WELLS, Texas Nov. 23, 2026 — ..." was; a news dateline without a date stays news."""
+    from ftworthtv.writer import press_release
+    assert press_release("City of Cleburne recognized for helping bring the approximately 55,000-square-foot store to the "
+                         "community. CLEBURNE, Texas — December 15, 2026 — New Era Companies has signed a lease with Academy "
+                         "Sports + Outdoors for a new store at Cleburne Station.")
+    assert press_release("MINERAL WELLS, Texas Nov. 23, 2026 — XMX Defense, an American defense company, announced ...")
+    assert not press_release("FORT WORTH, Texas — Fort Worth police said Tuesday that a man was hurt in a crash on I-35W.")
+    assert not press_release("CLEBURNE, Texas — The city council voted Tuesday to approve the budget for 2027.")
+
