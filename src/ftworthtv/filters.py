@@ -2936,13 +2936,17 @@ def station_investigation(story) -> bool:
 # Nichols" (HB 1328, which would drop the reservoir from state water planning) was filed as business for the Texas Water
 # Development Board in its lead and held by the day's business cap: a bill that seeks, aims, targets or proposes is the
 # Legislature's news too. Only the singular "bill" opens the phrase, so "Bills aim to clinch the AFC East" stays sports.
+# Dec 17, render 960: KXAN's "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in
+# 2025" was filed as other and went out as politics by hand: a bill that is pre-filed, and the Texas legislative session, are
+# the Legislature's news like a bill that is filed. Over the 19,880 past headlines, only that one uses either phrase.
 _LAW_NOUN = (r"(?:bills?|laws?|legislation)\b(?! (?:firms?|schools?|offices?|enforcement|clinics?|centers?|library|degrees?|students?|"
              r"graduates?|practice|partners?|professors?|deans?|review|journal|payments?|pay|due|collectors?)\b)")
 _STATE_LAW_RE = re.compile(r"\btexas " + _LAW_NOUN + r"|\b(?:new|proposed) (?:state |texas )?" + _LAW_NOUN +
                            r"|\b(?:house|senate) bills?\b|\b(?:hb|sb) ?\d+\b|\btexas (?:house|senate)\b|"
                            r"\b(?:bill|legislation) (?:passes|passed|filed|signed|advances|clears|heads to|"
                            r"seeks|aims|targets|proposes)\b|"
-                           r"\b(?:texas|state) (?:lawmakers?|legislators?|legislature)\b", re.I)
+                           r"\b(?:texas|state) (?:lawmakers?|legislators?|legislature)\b|"
+                           r"\bpre-?fil(?:es?|ed|ing)\b|\btexas legislative sessions?\b", re.I)
 
 
 def state_legislation(title: str) -> bool:

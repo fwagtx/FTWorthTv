@@ -5948,6 +5948,27 @@ def test_render_671_a_bill_that_seeks_is_the_legislatures_news(now):
         assert not state_legislation(t), t
 
 
+def test_render_960_a_pre_filed_bill_is_the_legislatures_news(now):
+    """Dec 17, render 960: KXAN's "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed
+    in 2025" was filed as other (no bill phrase matched "pre-filed") and went out as politics by hand."""
+    from ftworthtv.filters import infer_category, state_legislation
+    title = "1 anti-trans bill pre-filed for 2027 Texas legislative session; 200+ anti-LGBTQ bills filed in 2025"
+    kxan = Story(id="kxan-prefiled", source="KXAN Austin", source_kind="rss", title=title,
+                 summary="Democratic lawmakers have already pre-filed more than 100 pro-LGBTQ+ bills.",
+                 url=("https://www.kxan.com/outlaw/"
+                      "1-anti-trans-bill-pre-filed-for-2027-texas-legislative-session-200-anti-lgbtq-bills-filed-in-2025/"),
+                 published=now - timedelta(minutes=30))
+    assert state_legislation(title)
+    assert infer_category(kxan) == "politics"            # was other
+    for t in ("Lawmakers prefile bills on property taxes ahead of the 2027 session",
+              "North Texas lawmaker pre-files measure to ban THC sales near schools",
+              "Prefiling opens for the next session", "What the 2027 Texas legislative session could mean for Fort Worth schools"):
+        assert state_legislation(t), t
+    for t in ("Prefilled tax forms arrive in mailboxes this week", "Bills aim to clinch the AFC East against the Jets",
+              "Oklahoma's legislative session opens with a budget fight", "Fort Worth water bills could rise next year",
+              "Houston lawmaker pre-files bill on Harris County flood control"):
+        assert not state_legislation(t), t
+
 TOLL_SUMMARY = ("The bill would also tighten rules to restrict toll projects on all or part of a nontolled highway. . AUSTIN, Texas — "
                 "A new bill filed ahead of the upcoming Texas legislative session would ban new toll road projects across the state and "
                 "require existing toll roads to become free once they are paid off. Senate Bill 437, filed by Republican State Sen. Bob "
