@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 8
+    "2026-12-18": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -321,7 +321,7 @@
       "business": 1,
       "crime": 2,
       "politics": 2,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -476,7 +476,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -634,7 +634,7 @@
     "2026-12-18": {
       "dfw": 3,
       "local": 4,
-      "texas": 1
+      "texas": 2
     }
   },
   "deferred": {
@@ -1085,7 +1085,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T09:22:00-06:00",
+  "last_post_at": "2026-12-18T09:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5376,6 +5376,19 @@
       "source": "CBS News Texas",
       "title": "Severe afternoon storms in the cards for North Texas",
       "url": "https://www.cbsnews.com/texas/news/north-texas-severe-storms-forecast-12-5-2026/"
+    },
+    "ad66070fad2ed342": {
+      "at": "2026-12-18T09:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474682316",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8017897377490681975",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS News Texas",
+      "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+      "url": "https://www.cbsnews.com/texas/news/ttexas-tech-thomas-castellanos-ncaa-eligibility-ruling-college-football-playoff-miami/"
     },
     "ae4f7d22f459ccdd": {
       "at": "2026-12-10T10:12:00-06:00",
@@ -10257,6 +10270,11 @@
       "at": "2026-12-05T00:46:52.657694+00:00",
       "reason": "Deadline's 'Avengers: Doomsday' tribute to Chadwick Boseman is Hollywood news, not Fort Worth or regional news (held back as crime for a cam"
     },
+    "ef41915025b2c02d": {
+      "at": "2026-12-18T15:45:01.614165+00:00",
+      "reason": "ESPN's analysis piece, not news: its headline argues a case ('Nobody has dealt with tough opponents more than Arch Manning and Texas') and i",
+      "title": "Nobody has dealt with tough opponents more than Arch Manning and Texas"
+    },
     "ef6d8ee4082d08d6": {
       "at": "2026-11-24T15:45:40.458458+00:00",
       "reason": "WFAA's Texas A&M interim AD: the same news skipped yesterday from ESPN, with Kyle Field standing in for a job change again ('Dr.' hid it); r",
@@ -10389,7 +10407,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 534,
+  "total_posts": 535,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10412,7 +10430,7 @@
       "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like"
     },
     "284a69142f681d37": {
-      "at": "2026-12-18T13:17:03.047017+00:00",
+      "at": "2026-12-18T15:45:01.615643+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
@@ -10420,11 +10438,6 @@
       "at": "2026-12-18T14:43:35.921265+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "CFP picks as Texas Tech gets QB back | 49ers lose Mike Evans in 'TNF' victory"
-    },
-    "3c82ba6010b82f05": {
-      "at": "2026-12-17T15:18:08.529238+00:00",
-      "reason": "retry: the card was drawn from the feed's 300-pixel copy of the article's photo (the 22.8 MB original is past the download limit) and came o",
-      "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
     },
     "3c82daf9b2fa8e9f": {
       "at": "2026-12-17T16:46:53.244464+00:00",
@@ -10461,11 +10474,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
-    "995ac0e100322204": {
-      "at": "2026-12-17T15:18:08.530720+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas Tech's Castellanos, Louisville's Trimble among those to lose eligibility with court ruling"
-    },
     "aa48d4e2c32fbb20": {
       "at": "2026-12-18T14:20:04.296190+00:00",
       "reason": "retry: the caption was the headline again: the release's one sentence (\"... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, .",
@@ -10475,16 +10483,6 @@
       "at": "2026-12-18T13:17:03.045284+00:00",
       "reason": "retry: the card's picture was an empty Jones AT&T Stadium (topic:texas-tech) for a judge's ruling that clears QB Thomas Castellanos to play;",
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
-    },
-    "c91803b1a4a928c7": {
-      "at": "2026-12-17T15:18:08.530714+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Elite edge rusher Colin Simmons ready to lead the Longhorns into the CFP after ankle injury"
-    },
-    "cb9a4b4607c45848": {
-      "at": "2026-12-17T15:18:08.530718+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas ties to the AP All-America teams"
     },
     "culture-stockyards-christmas-2026-2": {
       "at": "2026-12-18T14:43:35.921257+00:00",
@@ -10497,7 +10495,7 @@
       "title": "New BBQ restaurant Smokehouse Republic fires up in southeast Fort Worth"
     },
     "d75f00d02af9403f": {
-      "at": "2026-12-18T13:17:03.047001+00:00",
+      "at": "2026-12-18T15:45:01.615636+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
     },
@@ -10505,6 +10503,11 @@
       "at": "2026-12-18T14:43:35.921272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Sen.-elect James Talarico meets Pope Leo XIV, invites him to Texas"
+    },
+    "e1cfd7f8741544f2": {
+      "at": "2026-12-18T15:45:01.615641+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "e7d1fd100cb4a80b": {
       "at": "2026-12-17T16:19:00.729748+00:00",
