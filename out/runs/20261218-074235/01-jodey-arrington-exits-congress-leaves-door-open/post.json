@@ -1,0 +1,68 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-074235/01-jodey-arrington-exits-congress-leaves-door-open/post.jpg",
+    "credit": "Photo: Leila Saidane for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17572312/jodey-arrington-exit-interview-texas-republicans-statewide-run",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-074235/01-jodey-arrington-exits-congress-leaves-door-open/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Jodey Arrington exits Congress, leaves door open to a statewide run in Texas",
+    "caption": "Arrington carried the GOP’s 2025 megabill as House Budget Committee chair. Leaving Congress, he says Republicans need a “bigger tent” and a return to sound fiscal policy.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17572312/jodey-arrington-exit-interview-texas-republicans-statewide-run\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "72b740f167a1e5f4",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Jodey Arrington exits Congress, leaves door open to a statewide run in Texas",
+    "summary": "Arrington carried the GOP’s 2025 megabill as House Budget Committee chair. Leaving Congress, he says Republicans need a “bigger tent” and a return to sound fiscal policy.",
+    "url": "https://feeds.texastribune.org/link/16799/17572312/jodey-arrington-exit-interview-texas-republicans-statewide-run",
+    "published": "2026-12-18T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260926-Regulate-AI-LS-TTF2605.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Leila Saidane for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Congress",
+        "Democrats",
+        "Dustin Burrows",
+        "George W. Bush",
+        "Jodey Arrington",
+        "Lubbock",
+        "Republicans",
+        "Texas congressional delegation",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Outgoing U.S. Rep. Jodey Arrington, R-Lubbock (right), speaks during a panel discussion at The Texas Tribune Festival on Sept. 26, 2026. Leila Saidane for The Texas Tribune",
+      "page_credit": "Leila Saidane for The Texas Tribune"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6081
+  }
+}

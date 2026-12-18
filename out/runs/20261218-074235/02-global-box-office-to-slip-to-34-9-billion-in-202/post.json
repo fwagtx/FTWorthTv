@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T14:07:35.849444+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-074235/02-global-box-office-to-slip-to-34-9-billion-in-202/post.jpg",
+    "credit": "Photo: China in Zahlen und Graphiken via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:VR-China-Binnenh%C3%A4fen-2023.jpg",
+    "photo_id": "commons-153270174",
+    "subject": "entity:china"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-074235/02-global-box-office-to-slip-to-34-9-billion-in-202/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street Predicts",
+    "caption": "Gower Street projects $34.9 billion in 2027 global box office, down under 2% on 2026, as China rebounds 19% and other markets dip. That’s a dip of under 2% from the firm’s current figure for 2026, but it would still be higher than any year since 2019.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/box-office/global-box-office-slip-34-billion-2027-gower-street-1236978109/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "76fb27fa843cc48d",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street Predicts",
+    "summary": "Gower Street projects $34.9 billion in 2027 global box office, down under 2% on 2026, as China rebounds 19% and other markets dip. Worldwide box office will reach $34.9 billion in 2027, according to an early estimate from Gower Street Analytics . That’s a dip of under 2% from the firm’s current figure for 2026, but it would still be higher than any year since 2019.",
+    "url": "https://variety.com/2026/film/box-office/global-box-office-slip-34-billion-2027-gower-street-1236978109/",
+    "published": "2026-12-18T09:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/Wandering-Earth-3-poster.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "Asia",
+        "Box Office",
+        "Global",
+        "News",
+        "China",
+        "Gower Street Analytics"
+      ],
+      "scope": "national",
+      "national_term": "box office"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2176
+  }
+}
