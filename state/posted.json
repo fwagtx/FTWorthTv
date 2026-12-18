@@ -29,7 +29,8 @@
     "2026-12-14": 20,
     "2026-12-15": 20,
     "2026-12-16": 19,
-    "2026-12-17": 20
+    "2026-12-17": 20,
+    "2026-12-18": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -315,6 +316,11 @@
       "politics": 2,
       "sports": 6,
       "weather": 1
+    },
+    "2026-12-18": {
+      "crime": 1,
+      "politics": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -466,6 +472,9 @@
       "rss": 16,
       "video": 2,
       "wanted": 2
+    },
+    "2026-12-18": {
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -618,6 +627,9 @@
       "local": 11,
       "national": 1,
       "texas": 3
+    },
+    "2026-12-18": {
+      "local": 3
     }
   },
   "deferred": {
@@ -956,11 +968,6 @@
       "reason": "daily cap for community reached",
       "title": "Forget reindeer. Fort Worth has bison for the holidays"
     },
-    "af1ce9ba7779faad": {
-      "at": "2026-12-16T04:45:30.743321+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Salvation Army's Red Kettle Campaign faces volunteer shortage in North Texas"
-    },
     "b5817ce6ce40a80d": {
       "at": "2026-12-16T16:25:12.447636+00:00",
       "reason": "daily cap for crime reached",
@@ -1088,7 +1095,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-17T21:56:00-06:00",
+  "last_post_at": "2026-12-18T07:17:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3251,6 +3258,19 @@
       "title": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood"
     },
+    "5e16ba0487dce59f": {
+      "at": "2026-12-18T06:27:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474379748",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2314980584365797801",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "The Texas Tribune",
+      "title": "Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+      "url": "https://feeds.texastribune.org/link/16799/17572311/marc-veasey-exit-interview-congress-texas-redistricting-fort-worth"
+    },
     "5e77cdaf8ea31f66": {
       "at": "2026-11-28T08:10:00-06:00",
       "category": "sports",
@@ -5262,6 +5282,19 @@
       "source": "The Texas Tribune",
       "title": "Texas Sports Academy, tied to AI-driven Alpha School, is Texas’ biggest voucher recipient so far",
       "url": "https://feeds.texastribune.org/link/16799/17537271/texas-school-vouchers-alpha-sports-academy-ai"
+    },
+    "a96e38fc159d7791": {
+      "at": "2026-12-18T07:17:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474379898",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8056356356378377596",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Southlake man crowned fastest American after completing the 2026 Antarctic Ice Marathon",
+      "url": "https://www.wfaa.com/article/news/local/southlake-man-crowned-fastest-american-after-completing-2026-antarctic-ice-marathon/287-45fa2fd0-a9e6-4304-82be-4cef8a1372d4"
     },
     "a988d9b00f6937fb": {
       "at": "2026-12-08T12:25:00-06:00",
@@ -7379,6 +7412,19 @@
       "source": "CultureMap Fort Worth",
       "title": "Iconic toy retailer Toys 'R' Us opens holiday pop-up store in Fort Worth",
       "url": "https://fortworth.culturemap.com/news/home-design/toys-r-us-tanger-outlets/"
+    },
+    "f85265d91db5f63a": {
+      "at": "2026-12-18T06:52:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474379827",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8373135497334995936",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Person of interest detained after deadly fight inside Fort Worth home",
+      "url": "https://www.fox4news.com/news/person-interest-detained-after-deadly-fight-inside-east-fort-worth-home"
     },
     "f963447ae521206e": {
       "at": "2026-11-25T17:20:00-06:00",
@@ -10278,7 +10324,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 526,
+  "total_posts": 529,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10289,16 +10335,6 @@
       "at": "2026-12-17T16:46:53.244452+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
-    },
-    "0c54232fec38c86e": {
-      "at": "2026-12-17T04:43:31.003697+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Catalytic $63M project in Historic Southside breaks ground"
-    },
-    "17cdd0c99e29dd16": {
-      "at": "2026-12-17T04:43:31.003702+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "TRWD lands nearly $100 million in state and federal grant funding for regional water supply projects"
     },
     "1d43213ac5266169": {
       "at": "2026-12-17T16:19:00.728299+00:00",
@@ -10325,6 +10361,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
     },
+    "47bdc75be3b694a0": {
+      "at": "2026-12-18T12:17:25.805306+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
+    },
     "491562ccd71b31a5": {
       "at": "2026-12-17T17:46:13.729628+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10334,11 +10375,6 @@
       "at": "2026-12-18T02:43:11.364802+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
-    },
-    "77c47e8540c3b26c": {
-      "at": "2026-12-17T04:43:31.003681+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Lockheed Martin’s production boom fuels lease of former American Airlines headquarters"
     },
     "93375cb7557b0418": {
       "at": "2026-12-17T14:49:31.393978+00:00",
@@ -10371,7 +10407,7 @@
       "title": "Texas ties to the AP All-America teams"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-18T03:44:58.623246+00:00",
+      "at": "2026-12-18T12:17:25.805283+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
