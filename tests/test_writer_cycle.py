@@ -12583,3 +12583,50 @@ def test_render_988_rules():
     assert not_a_photo(cand("Mapa de Texas 1836.jpg", "Photo: Someone via Wikimedia Commons (CC BY 4.0)"))
     assert not not_a_photo(cand("Shanghai Bund at night.jpg", "Photo: Jane Doe via Wikimedia Commons (CC BY-SA 4.0)"))
     assert not not_a_photo(cand("Carter Stadium 2019.jpg", "Photo: Graham Mapes via Wikimedia Commons (CC BY-SA 4.0)"))
+
+
+def test_render_989_rules(settings, now):
+    """Dec 18, render 989: the City of Arlington's Christmas closings were drafted with the headline for a caption (the release's
+    one sentence, "... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, ...", was read as a figure caption's date),
+    and NBC 5's "$67,000 hospital bill keeps man in China after emergency surgery" drew a camera expo's booth model for "China"."""
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    from ftworthtv.images.subject import plan_subject, provider_queries, setting_country
+    from ftworthtv.writer import looks_like_photo_caption
+    notice = ("City of Arlington municipal offices and facilities will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, "
+              "in observance of the Christmas holiday.")
+    # a notice of the days to come is the news; a figure caption's date is still a figure caption
+    assert not looks_like_photo_caption(notice)
+    assert not looks_like_photo_caption("The application window will remain open through March 4, 2027.")
+    assert not looks_like_photo_caption("The Arlington City Council will hold its afternoon and evening meetings on Tuesday, "
+                                        "December 15, 2026.")
+    assert not looks_like_photo_caption("Occupancy is scheduled for no later than October 1, 2027.")
+    assert looks_like_photo_caption("Dallas Cowboys quarterback Dak Prescott throws a pass during the first half of an NFL football "
+                                    "game against the Tennessee Titans, Thursday, Dec. 29, 2022, in Nashville, Tenn.")
+    assert looks_like_photo_caption("Fans tailgate outside AT&T Stadium before the game on November 16, 2026.")
+    story = Story(id="a989", source="City of Arlington", source_kind="rss",
+                  title="2026 Christmas Closings and Service Schedules in Arlington", summary=notice,
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/2026-Christmas-Closings-and-Service-Schedules-in-Arlington",
+                  published=now - timedelta(hours=20), category_hint="community", extra={"scope": "local"})
+    caption = template_copy(story, settings, now).caption
+    assert "Dec. 24" in caption and "Dec. 25" in caption, caption
+
+    # a country the headline names only as where it happens is the setting: the man and his bill have no picture, China's is none
+    title = "$67,000 hospital bill keeps man in China after emergency surgery"
+    body = ("Mike Clarke’s daughters say the hospital won’t discharge him until the bill is paid in full. A business trip to China "
+            "turned into a life-threatening medical emergency for a North Texas family.")
+    plan = plan_subject(title, body, "other")
+    assert "China" not in plan.entities and not plan.search_names and plan.mode == "institution", plan
+    assert provider_queries(plan, title, "other", city="Fort Worth") == []
+    assert setting_country("Indonesia", "Emotional reunion as Dallas basketball player returns after detention in Indonesia")
+    assert setting_country("Kenya", "5 dead, 23 hospitalized after eating anthrax-infected hippo meat in Kenya")
+    assert not setting_country("Israel", "Israel's new government reverses some Netanyahu policies, hoping to ease its isolation")
+    assert not setting_country("Mexico", "Mexico demands SpaceX clean up suspected rocket debris washing ashore near Texas")
+    assert not setting_country("Arlington", "2026 Christmas Closings and Service Schedules in Arlington")   # a city is no country
+
+    # a trade show's booth model is never the picture of anything the story is about
+    def cand(name):
+        return PhotoCandidate(id="x", url="u", credit="Photo: TurnOnTheNight via Wikimedia Commons (CC BY-SA 4.0)", license="cc",
+                              provider="wikimedia", source_url="https://commons.wikimedia.org/wiki/File:" + name.replace(" ", "_"),
+                              title=name)
+    assert not_a_photo(cand("Viltrox booth model at 2026 China P&E 20260516153813.jpg"))
+    assert not not_a_photo(cand("Shenzhen skyline at dusk 2026.jpg"))

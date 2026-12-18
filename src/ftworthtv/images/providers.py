@@ -324,6 +324,10 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
                              r"photoshop|photoshopped|manipulated|digital art|painting|drawing|"
                              # Nov 23: "Marvel" found a Scarlet Witch cosplayer at a fair in Bari for an Avengers: Doomsday story
                              r"cosplay|cosplayer|cosplayers|cosplaying|fan art|fanart|"
+                             # Dec 18, render 989: "China" found "Viltrox booth model at 2026 China P&E.jpg", a trade show's
+                             # promotional model at a camera maker's stand, for a North Texas man held in a hospital in China
+                             r"booth (?:models?|babes?|girls?|hostess(?:es)?)|promotional models?|promo models?|race queens?|"
+                             r"campaign girls?|showgirls? at|"
                              # Dec 4, render 520: "Avengers" found "The First Family from Davao City & Avengers Artwork.jpg", a museum
                              # wall in Manila with the Dutertes' portrait and a meme of them as Avengers, for an Avengers: Doomsday story
                              r"artworks?|"

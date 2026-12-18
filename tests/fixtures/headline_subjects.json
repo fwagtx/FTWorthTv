@@ -1250,5 +1250,15 @@
    "Gower Street"
   ],
   "lesson": "Dec 18 (render 988): Variety's global box-office forecast searched \"China\" and drew \"VR-China-Binnenhäfen-2023.jpg\" (China in Zahlen und Graphiken, CC BY-SA 4.0), a German map of the country's inland ports and waterways: a country in a market's numbers is the market, the firm that predicts is a source, and a market has no picture of its own (also tested in test_render_988_rules)"
+ },
+ {
+  "title": "$67,000 hospital bill keeps man in China after emergency surgery",
+  "body": "Mike Clarke’s daughters say the hospital won’t discharge him until the bill is paid in full. A business trip to China turned into a life-threatening medical emergency for a North Texas family.",
+  "category": "other",
+  "mode": "institution",
+  "not_search": [
+   "China"
+  ],
+  "lesson": "Dec 18, render 989: a country the headline names only as where it happens ('keeps man in China') is the setting, not the subject; the search for China drew a camera expo's booth model"
  }
 ]

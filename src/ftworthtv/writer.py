@@ -850,14 +850,28 @@ _DATELINE_RE = re.compile(r"^(?:[A-Z][A-Z .'’-]{2,40}, (?:" + _DATELINE_STATES
 _CAPTION_RE = re.compile(r"\b(?:on )?(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}\.$")
 _PHOTO_CAPTION_RE = re.compile(
     r"\(\d{1,2}\) [a-z]"                                                                                         # "Dak Prescott (4) looks to pass": a jersey number
-    r"|\b(?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),? (?:Jan|Feb|March|April|May|June|July|Aug|Sept?|Oct|Nov|Dec)\.? \d{1,2}, (?:19|20)\d{2}\b"   # "Thursday, Dec. 29, 2022"
     r"|\b(?:AP Photo|Getty Images|USA TODAY Sports|Imagn Images|Mandatory Credit)\b"
     r"|^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? \d{1,2}, (?:19|20)\d{2}; ")           # "Nov 15, 2026; Arlington, Texas, USA; ..."
+_CAPTION_WEEKDAY = r"(?:Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)"
+_CAPTION_MONTH = r"(?:Jan|Feb|March|April|May|June|July|Aug|Sept?|Oct|Nov|Dec)"
+_WEEKDAY_DATE_RE = re.compile(r"\b" + _CAPTION_WEEKDAY + r",? " + _CAPTION_MONTH + r"\.? \d{1,2}, (?:19|20)\d{2}\b")   # "Thursday, Dec. 29, 2022"
+# Dec 18, render 989: the City of Arlington's "City of Arlington municipal offices and facilities will be closed on Thursday,
+# Dec. 24 and Friday, Dec. 25, 2026, in observance of the Christmas holiday." was read as a figure caption's date, and the
+# release's only sentence went: the caption was the headline again. A photo shows what was; a sentence that says what will
+# be (will, won't, is scheduled/set/planned to) or lists its days ("Thursday, Dec. 24 and Friday, Dec. 25, 2026") is a notice
+_NOTICE_RE = re.compile(r"\b(?:will|won['’]t|(?:is|are) (?:scheduled|set|slated|planned|expected) (?:to|for))\b", re.I)
+_DAY_LIST_RE = re.compile(r"\b" + _CAPTION_WEEKDAY + r",? " + _CAPTION_MONTH + r"\.? \d{1,2},? (?:and|or|through|to|until|&|-|–) "
+                          r"(?:" + _CAPTION_WEEKDAY + r"|" + _CAPTION_MONTH + r")\b")
 
 
 def looks_like_photo_caption(sentence: str) -> bool:
-    """A page's figure caption scraped as the lead ("... at Nissan Stadium Thursday, Dec. 29, 2022, in Nashville, Tenn.") is not news."""
-    return bool(_CAPTION_RE.search(sentence) or _PHOTO_CAPTION_RE.search(sentence))
+    """A page's figure caption scraped as the lead ("... at Nissan Stadium Thursday, Dec. 29, 2022, in Nashville, Tenn.") is not
+    news; a notice that dates the days to come so ("... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026") is."""
+    if _PHOTO_CAPTION_RE.search(sentence):
+        return True
+    if _CAPTION_RE.search(sentence) or _WEEKDAY_DATE_RE.search(sentence):
+        return not (_NOTICE_RE.search(sentence) or _DAY_LIST_RE.search(sentence))
+    return False
 
 
 _QUESTION_REF_RE = re.compile(r"\b(?:that|this|the|those|these) questions?\b", re.I)

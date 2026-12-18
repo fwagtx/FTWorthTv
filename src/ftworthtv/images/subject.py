@@ -1934,13 +1934,32 @@ _MARKET_PLACES = frozenset({"china", "mexico", "united states", "u.s.", "us", "u
                             "africa", "latin america", "cuba"})
 
 
-def market_country(entity: str, title: str) -> bool:
-    """A country named in a headline about a market's numbers stands for that market, not for a place to photograph."""
-    if not _MARKET_HEADLINE_RE.search(title or ""):
-        return False
+def is_country(entity: str) -> bool:
+    """A country (or a continent or union of them), by the providers' file-name list and the names it leaves out."""
     from .providers import _COUNTRIES
     name = re.sub(r"^the\s+", "", (entity or "").strip().lower())
     return name in _COUNTRIES or name in _MARKET_PLACES
+
+
+def market_country(entity: str, title: str) -> bool:
+    """A country named in a headline about a market's numbers stands for that market, not for a place to photograph."""
+    return bool(_MARKET_HEADLINE_RE.search(title or "")) and is_country(entity)
+
+
+# Dec 18, render 989: NBC 5's "$67,000 hospital bill keeps man in China after emergency surgery" (a North Texas man held in a
+# Shenzhen hospital until his bill is paid) searched "China" and drew a booth model at a camera expo. A country the headline
+# names only as where things happen ("detention in Indonesia", "hippo meat in Kenya", "data centers boom in Brazil") is the
+# story's setting: its picture shows none of what happened there
+_SETTING_PREP_RE = re.compile(r"\b(?:in|inside)\s+(?:the\s+)?$", re.I)
+
+
+def setting_country(entity: str, title: str) -> bool:
+    """A country the headline names only after "in" is where the story happens, not what it is about."""
+    if not is_country(entity):
+        return False
+    t = title or ""
+    found = list(re.finditer(r"(?<![\w'’])" + re.escape((entity or "").strip()) + r"(?!\w)", t, re.I))
+    return bool(found) and all(_SETTING_PREP_RE.search(t[:m.start()]) for m in found)
 
 
 def awards_entry(entity: str, title: str) -> bool:
@@ -1993,6 +2012,15 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         # ports: a country in a market's numbers is the market, and a market has no picture of its own
         plan.entities = [e for e in plan.entities if e not in markets]
         if plan.primary in markets:
+            plan.primary = plan.entities[0] if plan.entities else None
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
+    settings_ = [e for e in plan.entities if setting_country(e, title)]
+    if settings_:
+        # Dec 18, render 989: "$67,000 hospital bill keeps man in China after emergency surgery" searched "China" and drew a
+        # camera expo's booth model: the man and his bill are the story, China is where he is, and neither has a picture
+        plan.entities = [e for e in plan.entities if e not in settings_]
+        if plan.primary in settings_:
             plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"
