@@ -12434,3 +12434,44 @@ def test_render_975_rules(settings, now):
     police.category = "crime"
     police_copy, _ = write_copy(police, settings, now, force_template=True)
     assert police_copy.skip_reason != "a company press release"
+
+
+def test_render_985_rules(now):
+    """Dec 18, render 985: the Texas Tribune's "Drawn out of his seat, Fort Worth's Marc Veasey leaves Congress calling for fair
+    maps in all 50 states" closed its caption "... midterm convention in Dallas. Camilo Diaz Jr. for The Texas Tribune", and the
+    post credited "Diaz Jr. for The Texas Tribune"; and "fair" tied "Congress", so the exit interview was filed as events. A name
+    suffix belongs to the name before it, and "fair" before what it qualifies is an adjective, never a fair."""
+    from ftworthtv.filters import infer_category
+    from ftworthtv.sources.article import photo_credit
+
+    def credit(text):
+        return photo_credit(f"<figure><figcaption>{text}</figcaption></figure>", {})
+    assert credit("U.S. Rep Marc Veasey, D-Fort Worth, speaks during a Democratic counter-rally at Dallas City Hall Plaza on "
+                  "Sept. 10, 2026. The We the People Rally for Democracy took place during Republican' midterm convention in "
+                  "Dallas. Camilo Diaz Jr. for The Texas Tribune") == "Camilo Diaz Jr. for The Texas Tribune"
+    assert credit("A crowd gathers in Austin. John Smith III for The Texas Tribune") == "John Smith III for The Texas Tribune"
+    assert credit("A crowd gathers. Jane Doe Sr. | Fort Worth Report") == "Jane Doe Sr. | Fort Worth Report"
+    assert credit("Members of the team in Dallas Kevin Smith, Jr. for The Texas Tribune") == "Kevin Smith, Jr. for The Texas Tribune"
+    # the two-word rule still stops at the place before the name (Nov 23)
+    assert credit("Students walk in Lago Vista Sergio Flores for The Texas Tribune") == "Sergio Flores for The Texas Tribune"
+    assert credit("Students walk in Lago Vista Sergio Flores Jr. for The Texas Tribune") == "Sergio Flores Jr. for The Texas Tribune"
+
+    def category(title, summary, source="The Texas Tribune"):
+        return infer_category(Story(id="t", source=source, source_kind="rss", title=title, summary=summary,
+                                    url="https://example.com/t", published=now - timedelta(hours=1)))
+    assert category("Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+                    "Veasey calls the federal money he brought to Fort Worth his greatest achievement. He leaves worried about a "
+                    "Congress he says rewards social media stars over legislating.") == "politics"
+    # fair maps and a district map are the politics desk's; a fair price or a fair question is no event
+    assert category("Texas voting groups call for fair maps ahead of new session", "Advocates want an independent commission.") \
+        == "politics"
+    assert category("Lawmakers redraw congressional districts in special session", "The new map favors incumbents.") == "politics"
+    assert category("Fort Worth renters push for fair rents as prices climb", "Tenants asked the city for help.") != "events"
+    assert category("Is it fair? Fort Worth parents question new school start times", "Parents spoke at the board meeting.") \
+        != "events"
+    # the fair itself, and Fair Park, stay the events desk's
+    assert category("Fair Park streets dedicated in honor of 2 leaders from African American Museum in Dallas",
+                    "Two streets in Fair Park are now dedicated to two leaders from the African American Museum in Dallas.",
+                    source="CBS News Texas") == "events"
+    assert category("Job fair at Will Rogers draws hundreds of seekers", "Employers met job seekers at the fair.") == "events"
+    assert category("Christmas craft fair returns to Grapevine this weekend", "More than 100 vendors.") == "events"

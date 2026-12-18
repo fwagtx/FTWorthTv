@@ -37,7 +37,12 @@ _SITE_NOTICE_RE = re.compile(r"\b(?:get articles like this|subscribe to city new
                              r"mailing/physical address)|\{[^{}]*:[^{}]*;", re.I)
 _CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)\b[^>]*class=\"[^\"]*(?:caption|credit|photo-info|image-info)[^\"]*\"[^>]*>.*?</\1>", re.I | re.S)
 _BYLINE_TAIL_RE = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")   # "Michael Cavazos for The Texas Tribune", "(Cristian ArguetaSoto | Fort Worth Report)"
-_BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")
+# Dec 18, render 985: the Texas Tribune's "Drawn out of his seat, Fort Worth's Marc Veasey leaves Congress calling for fair maps
+# in all 50 states" closed its caption "... midterm convention in Dallas. Camilo Diaz Jr. for The Texas Tribune": the two-word
+# rule took "Diaz Jr." for the name, and the post credited "Diaz Jr. for The Texas Tribune". A suffix (Jr., Sr., II, III, IV)
+# is part of the name before it, never a name of its own
+_NAME_SUFFIX = r"(?:,? (?:Jr|Sr)\.?|,? (?:II|III|IV))"
+_BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+" + _NAME_SUFFIX + r"?) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")
 # a byline in parentheses is the whole name: "(Mary Abby Goss | Fort Worth Report)" lost "Mary" to the two-word rule (Nov 23)
 # Dec 13, render 838: the Report's "'We gotta come take care of Momma': Fort Worth Catholics honor Our Lady of Guadalupe" led
 # with a clip credited "(Elvis Martinez-Cartagena, Marissa Greene | Fort Worth Report)"; the parenthesis rule took one name

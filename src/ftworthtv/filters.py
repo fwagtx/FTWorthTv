@@ -126,7 +126,11 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # teaser's "school districts" and drew the downtown skyline as the community beat: what a county or a city
                  # taxes and how its appraisal district values homes is government, and a county's taxes take its courthouse
                  "property tax", "property taxes", "appraisal district", "appraisal districts", "appraisal review board",
-                 "tax rate", "tax rates", "homestead exemption", "homestead exemptions"],
+                 "tax rate", "tax rates", "homestead exemption", "homestead exemptions",
+                 # Dec 18, render 985: a district map drawn by lawmakers is politics, whatever else the story names
+                 "redistricting", "gerrymander", "gerrymandered", "gerrymandering", "congressional map", "congressional maps",
+                 "fair maps", "fair districts",
+                 "congressional district", "congressional districts"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community
@@ -5865,6 +5869,18 @@ _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purch
 # before a word for music or its players names a sound, and only the food keeps the food desk's word
 _NOT_FOOD_RE = re.compile(r"\btex-mex\s+(?:sounds?|music|musicians?|bands?|conjunto|accordions?|polkas?|rhythms?|songs?|"
                           r"singers?|roots|style of music|beats?|tunes?)\b", re.I)
+# Dec 18, render 985: the Texas Tribune's "Drawn out of his seat, Fort Worth's Marc Veasey leaves Congress calling for fair maps
+# in all 50 states" (an exit interview with the congressman) was filed as events: "fair" tied "Congress", and the events desk
+# comes first. "Fair" before what it qualifies (fair maps, fair prices, a fair trial, a fair share, free and fair elections,
+# "it's not fair", "Is it fair?") is an adjective: only the fair itself (the State Fair, a job fair, Fair Park) is the events
+# desk's word. The adjective is read away for the events desk alone, so "fair maps" stays the politics desk's
+_NOT_EVENTS_RE = re.compile(r"\bfair(?=\s+(?:maps?|districts?|redistricting|lines|representation|elections?|voting|votes?|"
+                            r"share|shares|trials?|hearings?|housing|pay|wages?|prices?|pricing|rates?|rents?|chance|shot|"
+                            r"play|game|deal|treatment|use|market|value|lending|competition|labor|trade|warning|process|"
+                            r"questions?|enough|weather|skies|oaks|and (?:square|balanced|impartial|equitable|transparent|"
+                            r"just|honest|accurate|reasonable))\b)|\bfair(?=\s*\?)|"
+                            r"\b(?:free and|not|isn't|wasn't|be|unfair and|it's|that's|is it|was it|it is|that is|is that) fair\b",
+                            re.I)
 # Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
 # rezoning) was filed as traffic for "Residents worry about traffic": in a land-use story, neighbors' worry that a project
 # will bring traffic is the project's news, never a crash or a closure (and never a traffic text card)
@@ -6259,9 +6275,11 @@ def infer_category(story: Story) -> str:
     for cat, words in CATEGORY_KEYWORDS.items():
         if cat == "breaking" and (aftermath or (title_only_breaking and not any(_has_word(w, title) for w in words))):
             continue
-        hits = sum(1 for w in words if _has_word(w, text))
+        # fair maps are no fair (render 985): the adjective is read away for the events desk alone
+        t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)
+        hits = sum(1 for w in words if _has_word(w, t))
         # title hits count double
-        hits += sum(1 for w in words if _has_word(w, title))
+        hits += sum(1 for w in words if _has_word(w, tt))
         scores[cat] = hits
         if hits > best_hits:
             best, best_hits = cat, hits
