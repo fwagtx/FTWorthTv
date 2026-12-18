@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-101237/01-fort-worth-311-now-offers-customer-service-in-sp/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-101237/01-fort-worth-311-now-offers-customer-service-in-sp/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth 311 now offers customer service in Spanish via text",
+    "caption": "The City of Fort Worth is making it easier for Spanish-speaking residents to connect with City services. Customer service has always been available in Spanish through the 311 Fort Worth Contact Center, and now residents can receive that same assistance through text messages.\n\nResidents can submit service requests by text in Spanish and receive a response in Spanish. Whether residents have questions about trash pickup, street conditions or other City services, they can simply text 817311 in Spanish to connect with the City's Customer Care team.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/spanish-311\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c7df6702d6398b57",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth 311 now offers customer service in Spanish via text",
+    "summary": "The City of Fort Worth is making it easier for Spanish-speaking residents to connect with City services. Customer service has always been available in Spanish through the 311 Fort Worth Contact Center, and now residents can receive that same assistance through text messages. Residents can submit service requests by text in Spanish and receive a response in Spanish. Whether residents have questions about trash pickup, street conditions or other City services, they can simply text 817311 in Spanish to connect with the City's Customer Care team. Have a request or encountered an issue with a City service? Text 817311 in Spanish to submit your request and receive assistance from the 311 Fort Worth Contact Center. Customer Care assists residents with nonemergency services, including: The Customer Care Division provides residents with several ways to request services and receive assistance.…",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/spanish-311",
+    "published": "2026-12-18T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/news/images/city-news-cpe-311-spanish-texting.png",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.9
+  }
+}
