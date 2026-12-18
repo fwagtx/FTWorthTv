@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 10
+    "2026-12-18": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -320,7 +320,7 @@
     "2026-12-18": {
       "business": 1,
       "community": 1,
-      "crime": 2,
+      "crime": 3,
       "politics": 2,
       "sports": 3,
       "weather": 1
@@ -477,7 +477,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -634,7 +634,7 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 5,
+      "local": 6,
       "texas": 2
     }
   },
@@ -809,11 +809,6 @@
       "reason": "daily cap for sports reached",
       "title": "Rangers' 5 best homegrown Draft picks"
     },
-    "6c15a8e19858f703": {
-      "at": "2026-12-16T18:58:27.710117+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Former Fort Worth officer changes his plea in aggravated assault case"
-    },
     "6c25379a9545d74f": {
       "at": "2026-12-18T01:13:18.912551+00:00",
       "reason": "daily cap for community reached",
@@ -919,11 +914,6 @@
       "reason": "daily cap for sports reached",
       "title": "Legendary Duncanville football coach Reginald Samples announces his retirement"
     },
-    "9ed30d4ceac5d132": {
-      "at": "2026-12-16T18:58:27.710114+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Former Fort Worth officer withdraws guilty plea"
-    },
     "9fd7adb635d06889": {
       "at": "2026-12-16T20:50:54.812581+00:00",
       "reason": "daily cap for sports reached",
@@ -989,11 +979,6 @@
       "reason": "daily cap for sports reached",
       "title": "Mavericks' Irving exits return with left knee soreness"
     },
-    "d512f24333bdfada": {
-      "at": "2026-12-16T18:58:27.710110+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Former Fort Worth officer changes plea in court"
-    },
     "d57e1e65f6527ff7": {
       "at": "2026-12-16T20:50:54.812579+00:00",
       "reason": "daily cap for sports reached",
@@ -1046,7 +1031,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T10:56:00-06:00",
+  "last_post_at": "2026-12-18T13:50:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2745,6 +2730,20 @@
       "source": "The Texas Tribune",
       "title": "A Thanksgiving without a turkey: Texas food banks struggle to meet demand ahead of the holidays",
       "url": "https://feeds.texastribune.org/link/16799/17540209/texas-food-banks-turkeys-holidays"
+    },
+    "47d84c9d5d34dae8": {
+      "at": "2026-12-18T13:50:00-06:00",
+      "category": "crime",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474987685",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7206775330748580589",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-sex-offender-dennis-craff-life-sentence-child-sexual-assault-december-2026/"
     },
     "480d1f633e1d5614": {
       "at": "2026-11-26T07:08:00-06:00",
@@ -10240,6 +10239,11 @@
       "reason": "NBC 5's (the AP's) 'Cowboys can't seem to fix their defense as another season slips away': the writer's diagnosis of the Cowboys' season, an",
       "title": "Cowboys can't seem to fix their defense as another season slips away"
     },
+    "ead291a1e0ea0f5a": {
+      "at": "2026-12-18T19:14:56.898468+00:00",
+      "reason": "photo does not fit: the library's 'Big Christmas present', a lit gift-box decoration on a Warsaw square, stands in for Fort Worth restaurant",
+      "title": "Best Fort Worth restaurants to dine out on Christmas Day 2026"
+    },
     "ed4f180280604dda": {
       "at": "2026-12-01T01:46:11.020903+00:00",
       "reason": "WFAA's grand jury indictment of the former TCU player: the same indictment NBC 5's story told at 11:20 am; and a 2009 TCU game photo stood i",
@@ -10391,7 +10395,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 536,
+  "total_posts": 537,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10505,7 +10509,6 @@
     }
   },
   "used_photos": [
-    "commons-145438696",
     "lib-nov2025-dallas-mavericks-game-panorama-jpg",
     "commons-145047354",
     "lib-fort-worth-june-2016-62-fort-worth-convention-center-jpg",
@@ -10584,6 +10587,7 @@
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "commons-163188276",
     "lib-at-t-stadium-inside-dec-2025-jpg",
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
   ],
   "version": 1
