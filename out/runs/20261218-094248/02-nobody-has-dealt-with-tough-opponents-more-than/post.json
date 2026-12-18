@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T16:07:48.346442+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-094248/02-nobody-has-dealt-with-tough-opponents-more-than/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-094248/02-nobody-has-dealt-with-tough-opponents-more-than/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Nobody has dealt with tough opponents more than Arch Manning and Texas",
+    "caption": "The Longhorns and their quarterback have had to grind out wins all season. Arch Manning has played in a lot of big games at Texas.\n\nHis first contest as the full-time starter last season was leading the preseason No. 1 Longhorns into The Horseshoe to face No. 3 Ohio State in the most-watched college football season opener in history. Overall, eight of his 28 career starts have been against teams ranked in the top 10.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50790797/arch-manning-texas-longhorns-cfp-tough-opponents\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ef41915025b2c02d",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Nobody has dealt with tough opponents more than Arch Manning and Texas",
+    "summary": "The Longhorns and their quarterback have had to grind out wins all season. Has their tough path to the CFP prepared them well? Arch Manning has played in a lot of big games at Texas . His first contest as the full-time starter last season was leading the preseason No. 1 Longhorns into The Horseshoe to face No. 3 Ohio State in the most-watched college football season opener in history. Overall, eight of his 28 career starts have been against teams ranked in the top 10. Manning's last name and his famous family's history combined with his role as the Longhorns' quarterback have combined to make a draw like no other in college football: Texas has played in five of the 11 highest-rated games of this season, according to Sports Media Watch. The week of the SEC championship game, Steve Sarkisian said he'd never experienced anything like it. \"From the moment this guy committed to us, I don't…",
+    "url": "https://www.espn.com/college-football/story/_/id/50790797/arch-manning-texas-longhorns-cfp-tough-opponents",
+    "published": "2026-12-18T03:23:15+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.1991
+  }
+}
