@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T13:37:23.138544+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-071223/02-judge-clears-texas-tech-qb-thomas-castellanos-to/post.jpg",
+    "credit": "Photo: Falcon8765 via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jones_Stadium_North_End_Zone_and_video_board.JPG",
+    "photo_id": "lib-jones-stadium-north-end-zone-and-video-board-jpg",
+    "subject": "topic:texas-tech"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-071223/02-judge-clears-texas-tech-qb-thomas-castellanos-to/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+    "caption": "Temporary order covers all remaining Texas Tech games. A hometown judge on Thursday night cleared the way for Texas Tech starting quarterback Thomas Castellanos to play in the Red Raiders' first-round College Football Playoff game at Miami this weekend.\n\nJudge John Grace issued a temporary restraining order allowing Castellanos to play after a hearing in Lubbock County District Court.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/ttexas-tech-thomas-castellanos-ncaa-eligibility-ruling-college-football-playoff-miami/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ad66070fad2ed342",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+    "summary": "Temporary order covers all remaining Texas Tech games. LUBBOCK (AP) – A hometown judge on Thursday night cleared the way for Texas Tech starting quarterback Thomas Castellanos to play in the Red Raiders' first-round College Football Playoff game at Miami this weekend. Judge John Grace issued a temporary restraining order allowing Castellanos to play after a hearing in Lubbock County District Court. The order covers any remaining games for Texas Tech this season. The emergency hearing was granted hours after his attorneys asked the court to prevent the NCAA from declaring Castellanos ineligible and from preventing him from practicing or playing in any remaining games this season. Castellanos' lawyers also sought to bar the NCAA from imposing forfeiture on Texas Tech. The reversal in Castellanos' case came two days after the Commonwealth of Kentucky Court of Appeals ruled in favor of the…",
+    "url": "https://www.cbsnews.com/texas/news/ttexas-tech-thomas-castellanos-ncaa-eligibility-ruling-college-football-playoff-miami/",
+    "published": "2026-12-18T03:46:33+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/18/1e61cd5a-ca4e-4a90-962c-240d9eb294b0/thumbnail/1024x576/2b3cfed8cda9e293758c42b1c8fa8ea8/gettyimages-2307288365.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3199
+  }
+}
