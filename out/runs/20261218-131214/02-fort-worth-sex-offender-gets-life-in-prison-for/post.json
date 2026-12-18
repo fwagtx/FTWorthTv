@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T19:37:14.409218+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-131214/02-fort-worth-sex-offender-gets-life-in-prison-for/post.jpg",
+    "credit": "Photo: Jruizalvarez via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tarrant_County_Courthouse,_Fort_Worth,_TX.jpg",
+    "photo_id": "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
+    "subject": "beat:courthouse"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-131214/02-fort-worth-sex-offender-gets-life-in-prison-for/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say",
+    "caption": "State records list two previous child indecency offenses. A Tarrant County jury has sentenced a 47-year-old registered sex offender to life in prison for repeatedly sexually assaulting a young girl, prosecutors said.\n\nDennis Craff Jr. was convicted this week of aggravated sexual assault of a child in the 297th District Court, according to the Tarrant County Criminal District Attorney's Office. The case dates to Dec. 20, 2024, when a 10-year-old girl told a teacher that Craff had sexually assaulted her multiple times, authorities said.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-sex-offender-dennis-craff-life-sentence-child-sexual-assault-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "47d84c9d5d34dae8",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say",
+    "summary": "State records list two previous child indecency offenses. A Tarrant County jury has sentenced a 47-year-old registered sex offender to life in prison for repeatedly sexually assaulting a young girl, prosecutors said. Dennis Craff Jr. was convicted this week of aggravated sexual assault of a child in the 297th District Court, according to the Tarrant County Criminal District Attorney's Office. The case dates to Dec. 20, 2024, when a 10-year-old girl told a teacher that Craff had sexually assaulted her multiple times, authorities said. \"Thanks to the Arlington Police Department for their work on this case and for their commitment to keeping our community safe,\" the district attorney's office said Thursday in a social media post. Craff's history of sex offenses involving children dates back more than a decade. According to the Texas Department of Public Safety's sex offender registry…",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-sex-offender-dennis-craff-life-sentence-child-sexual-assault-december-2026/",
+    "published": "2026-12-18T03:20:36+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/02/02/adce0f9c-8d2a-4e54-b795-463cc3de6225/thumbnail/1024x576/009b26e67309270864bdb5fe5f5c9de3/gettyimages-53059923.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.14
+  }
+}
