@@ -12547,3 +12547,39 @@ def test_render_987_a_court_case_is_never_the_stadium():
                  "Texas Tech hosts Oklahoma State at Jones AT&T Stadium",
                  "Tropical storm watch: TCU hosts SMU on Saturday"):
         assert drop_stadiums_off_the_field(list(venues), text) == venues, text
+
+
+def test_render_988_rules():
+    """Dec 18, render 988: Variety's "Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street
+    Predicts" passed as a moment two trades shared and drew a German map of China's inland ports and waterways."""
+    from ftworthtv.filters import industry_trade
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    from ftworthtv.images.subject import market_country, plan_subject
+    title = 'Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street Predicts'
+    url = "https://variety.com/2026/film/box-office/global-box-office-slip-34-billion-2027-gower-street-1236978109/"
+    # a box-office forecast and a market's box office are the trades' numbers; a film's own result stays the moment
+    assert industry_trade(title, url)
+    assert industry_trade("No ‘Dunesday,’ No Problem: 2027 Box Office Forecast to Hit $35B")
+    assert industry_trade("Domestic box office forecast: 2027 to fall short of 2019")
+    assert not industry_trade("‘Wicked: For Good’ tops box office with $150 million opening")
+    assert not industry_trade("'Avatar: Fire and Ash' crosses $1 billion at global box office")
+    # a country in a market's numbers is the market, and the firm that predicts is a source
+    plan = plan_subject(title, 'Gower Street projects $34.9 billion in 2027 global box office, down under 2% on 2026, as China rebounds 19% and other markets dip.', "culture")
+    assert plan.mode == "institution" and not plan.search_names, plan
+    assert market_country("China", title)
+    assert market_country("Argentina", "Trump administration renews $20B currency swap for Argentina as debt fears mount")
+    assert not market_country("China", "China's new consul general visits Fort Worth")
+    assert not market_country("China", "$67,000 hospital bill keeps man in China after emergency surgery")
+    ntsb = plan_subject("Inadequate maintenance led to 2025 DART train fire that injured several passengers, NTSB finds", "", "traffic")
+    assert "NTSB" not in ntsb.search_names and "DART" in ntsb.entities, ntsb
+
+    # a maker of maps and charts, and a map named in another language, are not photographs
+    def cand(name, credit):
+        return PhotoCandidate(id="x", url="u", credit=credit, license="cc", provider="wikimedia",
+                              source_url="https://commons.wikimedia.org/wiki/File:" + name.replace(" ", "_"), title=name)
+    assert not_a_photo(cand("VR-China-Binnenhäfen-2023.jpg",
+                            "Photo: China in Zahlen und Graphiken via Wikimedia Commons (CC BY-SA 4.0)"))
+    assert not_a_photo(cand("Karte der Binnenhäfen Chinas.jpg", "Photo: Someone via Wikimedia Commons (CC BY-SA 4.0)"))
+    assert not_a_photo(cand("Mapa de Texas 1836.jpg", "Photo: Someone via Wikimedia Commons (CC BY 4.0)"))
+    assert not not_a_photo(cand("Shanghai Bund at night.jpg", "Photo: Jane Doe via Wikimedia Commons (CC BY-SA 4.0)"))
+    assert not not_a_photo(cand("Carter Stadium 2019.jpg", "Photo: Graham Mapes via Wikimedia Commons (CC BY-SA 4.0)"))

@@ -343,7 +343,17 @@ _NOT_A_PHOTO_RE = re.compile(r"\b(screenshot|screen shot|screencap|screen captur
                              # Dec 3, render 474: "Port Arthur" found a gray synthetic-aperture-radar scene of the city ("Port Arthur,
                              # Jefferson County, Texas, United States (2026-11-11-18-21-15 UMBRA-09).tiff") for a message in a bottle
                              r"umbra-\d+|synthetic aperture radar|sar (?:image|imagery|scene)|sentinel-[12][a-z]?|landsat|"
-                             r"satellite (?:image|imagery|scene|view|photo)|radar (?:image|imagery|scene)|orthophoto|orthoimagery)\b", re.I)
+                             r"satellite (?:image|imagery|scene|view|photo)|radar (?:image|imagery|scene)|orthophoto|orthoimagery|"
+                             # Dec 18, render 988: a map named in German ("Karte"), French ("carte"), Spanish or Portuguese
+                             # ("mapa"), Italian ("mappa", "cartina") or Dutch ("kaart", "plattegrond") is a map too
+                             r"karte|landkarte|kartographie|kartografie|carte|cartes|mapa|mapas|mappa|cartina|kaart|plattegrond|"
+                             r"cartograph\w*)\b", re.I)
+# Dec 18, render 988: "China" found "VR-China-Binnenhäfen-2023.jpg", a German map of the country's major inland ports and
+# waterways by the Commons account "China in Zahlen und Graphiken" ("China in numbers and graphics"), for Variety's global
+# box-office forecast; nothing in the file's name says map. A maker whose name says maps, charts, graphics or statistics makes
+# maps, charts, graphics and statistics
+_CHART_MAKER_RE = re.compile(r"\b(?:graphi[ck]s?|graphiken|grafiken?|grafik|infografi[ck]\w*|charts?|maps?|mapping|kartographie|"
+                             r"kartografie|cartograph\w*|statisti[ck]\w*|zahlen)\b", re.I)
 # Nov 22, render 128: "Medicare" found DonkeyHotey's "Dr. Oz Is In Charge of Your Medicare and Medicaid. You Better Watch
 # Out!", a caricature captioned "Medicare for All Sucks, Go Trumpcare!", for a Medicare counseling story
 _OPINION_TITLE_RE = re.compile(r"[!?]|\byou better\b|\byour\b.{0,40}\b(?:watch out|beware)\b", re.I)
@@ -388,6 +398,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
         return True                                           # a caricaturist's work, whatever its file is called
     if re.search(r"\bumbra lab\b", cand.credit or "", re.I):
         return True                                           # a radar satellite company's scenes are not photographs
+    if _CHART_MAKER_RE.search(cand.credit or ""):
+        return True                                           # "China in Zahlen und Graphiken": a maker of maps and charts (render 988)
     if emblem_file(f"{name} {cand.title or ''}"):
         return True                                           # an organisation's patch or badge (render 536)
     if _PROMO_TITLE_RE.search(f"{name} {cand.title or ''}"):

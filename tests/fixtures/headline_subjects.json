@@ -1239,5 +1239,16 @@
    "texas-tech"
   ],
   "lesson": "Dec 18 (render 987): CBS News Texas's AP story on a Lubbock County judge's restraining order that lets the QB play drew an empty Jones AT&T Stadium (topic:texas-tech, Falcon8765, CC BY-SA 3.0): a court case is decided in a courtroom, never on the field, so the team's stadium stays out and the card shows the QB or goes out as a sports text card (the words are tested in test_render_987_a_court_case_is_never_the_stadium)"
+ },
+ {
+  "title": "Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street Predicts",
+  "body": "Gower Street projects $34.9 billion in 2027 global box office, down under 2% on 2026, as China rebounds 19% and other markets dip.",
+  "category": "culture",
+  "mode": "institution",
+  "not_search": [
+   "China",
+   "Gower Street"
+  ],
+  "lesson": "Dec 18 (render 988): Variety's global box-office forecast searched \"China\" and drew \"VR-China-Binnenhäfen-2023.jpg\" (China in Zahlen und Graphiken, CC BY-SA 4.0), a German map of the country's inland ports and waterways: a country in a market's numbers is the market, the firm that predicts is a source, and a market has no picture of its own (also tested in test_render_988_rules)"
  }
 ]

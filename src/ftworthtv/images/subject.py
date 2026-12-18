@@ -39,7 +39,9 @@ INSTITUTION_FALLBACK = {
     "house": ["capitol"], "senate": ["capitol"], "legislature": ["capitol"], "lawmakers": ["capitol"],
     "netflix": ["streaming"], "hbo": ["streaming"], "disney+": ["streaming"], "hulu": ["streaming"],
 }
-ATTRIBUTION = ("says", "said", "tells", "told", "warns", "warned", "announces", "announced", "reports", "reported", "confirms")
+ATTRIBUTION = ("says", "said", "tells", "told", "warns", "warned", "announces", "announced", "reports", "reported", "confirms",
+               # Dec 18, render 988: "..., Gower Street Predicts" searched the analytics firm's name, a London street
+               "predicts", "predicted", "forecasts", "estimates", "finds")
 # "FW" and "FTW" are Fort Worth in a headline ("... in FW this weekend", render 721), never a subject to search for
 PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "arlington",
           "keller", "southlake", "mansfield", "grand prairie", "burleson", "haslet", "north richland hills", "hurst", "euless",
@@ -1917,6 +1919,30 @@ _AWARDS_RACE_RE = re.compile(r"\b(?:oscars?|academy awards?|golden globes?|emmys
 from ..textutil import fold as _fold     # "Stèle à la mémoire" -> "stele a la memoire"
 
 
+# Dec 18, render 988: Variety's "Global Box Office to Slip to $34.9 Billion in 2027 as China Rebounds, Gower Street Predicts"
+# searched "China" and drew a German map of the country's inland ports and waterways. In a headline about a market's numbers
+# (box office, sales, prices, demand, an economy, a forecast, a sum of money or a percentage) a country is that market, never
+# a place to photograph
+_MARKET_HEADLINE_RE = re.compile(r"\b(?:box[- ]office|ticket sales|sales|revenues?|earnings|profits?|prices?|demand|markets?|"
+                                 r"econom(?:y|ies|ic)|gdp|exports?|imports?|tariffs?|inflation|recession|forecasts?|projections?|"
+                                 r"predicts?|estimates?|rebound(?:s|ed|ing)?|slump(?:s|ed|ing)?|percent)\b|"
+                                 r"\$\s?[\d.,]+\s?(?:[mbt]\b|million\b|billion\b|trillion\b)|\d\s?%",
+                                 re.I)
+# the file-name country list leaves out China (porcelain), Mexico (New Mexico) and the U.S.; in a market headline they are markets
+_MARKET_PLACES = frozenset({"china", "mexico", "united states", "u.s.", "us", "usa", "america", "south korea", "north korea",
+                            "hong kong", "britain", "great britain", "uk", "u.k.", "europe", "european union", "eu", "asia",
+                            "africa", "latin america", "cuba"})
+
+
+def market_country(entity: str, title: str) -> bool:
+    """A country named in a headline about a market's numbers stands for that market, not for a place to photograph."""
+    if not _MARKET_HEADLINE_RE.search(title or ""):
+        return False
+    from .providers import _COUNTRIES
+    name = re.sub(r"^the\s+", "", (entity or "").strip().lower())
+    return name in _COUNTRIES or name in _MARKET_PLACES
+
+
 def awards_entry(entity: str, title: str) -> bool:
     """A country named in an awards-race headline stands for its film, show or contestant, not for a place to photograph."""
     if not _AWARDS_RACE_RE.search(title or ""):
@@ -1958,6 +1984,15 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         # of countries alone has no picture of its own (its films' stills are the studios'), so it takes none
         plan.entities = [e for e in plan.entities if e not in entries]
         if plan.primary in entries:
+            plan.primary = plan.entities[0] if plan.entities else None
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
+    markets = [e for e in plan.entities if market_country(e, title)]
+    if markets:
+        # Dec 18, render 988: "Global Box Office to Slip ... as China Rebounds" searched "China" and drew a map of its inland
+        # ports: a country in a market's numbers is the market, and a market has no picture of its own
+        plan.entities = [e for e in plan.entities if e not in markets]
+        if plan.primary in markets:
             plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"

@@ -484,7 +484,19 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 r"complete[sd]?)\b|"
                                 r"\bwrap(?:s|ped|ping)?\s+(?:production|shooting)\b|\b(?:production|shooting)\s+(?:has\s+)?wrap(?:s|ped)?\b|"
                                 r"\bcameras (?:roll|rolling|start rolling|began rolling|begin rolling)\b|"
-                                r"\btheatrical (?:release )?windows?\b|\bexclusive theatrical (?:run|window)s?\b",
+                                r"\btheatrical (?:release )?windows?\b|\bexclusive theatrical (?:run|window)s?\b|"
+                                # Dec 18, render 988: Variety's "Global Box Office to Slip to $34.9 Billion in 2027 as China
+                                # Rebounds, Gower Street Predicts" (an analytics firm's early estimate for a year of ticket sales
+                                # worldwide) passed as a moment two trades shared and drew a German map of China's inland ports:
+                                # a box-office forecast, a market's box office and an analyst's projection are the trades'
+                                # numbers; a film's own record ("crosses $1 billion at the global box office") stays the moment
+                                r"\bgower[- ]street\b|"
+                                r"^\W*(?:the\s+)?(?:global|worldwide|international|domestic|north american|annual|yearly|full-year|"
+                                r"year-end|china'?s?|chinese)\s+box[- ]office\b|"
+                                r"\bbox[- ]office\b.{0,60}\b(?:forecasts?|projections?|predictions?|outlook)\b|"
+                                r"\b(?:forecasts?|projections?|predictions?|outlook)\b.{0,40}\bbox[- ]office\b|"
+                                r"\bbox[- ]office (?:to|will|could|should|is expected to) (?:slip|dip|fall|drop|decline|shrink|rise|grow|"
+                                r"climb|reach|hit|top|exceed|surpass|rebound|recover)\b",
                                 re.I)
 # Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in
 # 2027" (Wizards of the Coast's licensing deal with Lucasfilm for a run of Star Wars card sets) passed as a moment on "star wars"
