@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 14
+    "2026-12-18": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -324,7 +324,7 @@
       "culture": 1,
       "other": 1,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -479,7 +479,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -638,7 +638,7 @@
       "dfw": 3,
       "local": 8,
       "national": 1,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -731,11 +731,6 @@
       "at": "2026-12-17T00:45:14.404531+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas dog \"Scooby\" recovering after machete attack caught on camera"
-    },
-    "438b23d84354550b": {
-      "at": "2026-12-16T23:13:30.525744+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "CFP to forfeit Texas Tech, send Miami to quarterfinals if ineligible QB Thomas Castellanos plays"
     },
     "47d84c9d5d34dae8": {
       "at": "2026-12-18T04:13:44.890843+00:00",
@@ -832,11 +827,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas rapper Yella Beezy claims misconduct, new evidence in push for new trial in Mo3 killing"
     },
-    "9b8cb62c0fd71af8": {
-      "at": "2026-12-16T22:46:04.821328+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Legendary Duncanville football coach Reginald Samples announces his retirement"
-    },
     "a89db33a500d3484": {
       "at": "2026-12-17T18:14:38.031538+00:00",
       "reason": "daily cap for crime reached",
@@ -924,7 +914,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T16:20:00-06:00",
+  "last_post_at": "2026-12-18T17:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6720,6 +6710,19 @@
       "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play",
       "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-leads-mavericks-rally-to-beat-suns-finish-4-0-in-nba-cup-group-play/616-d4bcb61f-da11-4740-a64a-7bfaece1b1a6"
     },
+    "e0aff0b85b3d5a0c": {
+      "at": "2026-12-18T17:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475268743",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8373142451287966400",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS Sports",
+      "title": "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility case",
+      "url": "https://www.cbssports.com/college-football/news/ncaa-appeals-court-thomas-castellanos-texas-techs-cfp-miami/"
+    },
     "e0d7c51d9269ff33": {
       "at": "2026-12-15T07:18:00-06:00",
       "category": "politics",
@@ -10337,7 +10340,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 540,
+  "total_posts": 541,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10348,6 +10351,11 @@
       "at": "2026-12-18T21:43:46.344417+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews"
+    },
+    "218d5747abaf05c6": {
+      "at": "2026-12-18T23:14:50.147851+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Simu Liu Says He Taught Angelina Jolie About League of Legends at an Avengers: Endgame Cast Dinner"
     },
     "21eda2bd9622801b": {
       "at": "2026-12-18T16:17:00.548486+00:00",
@@ -10478,6 +10486,11 @@
       "at": "2026-12-18T22:44:30.944275+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
+    },
+    "f3d64517d8b431b1": {
+      "at": "2026-12-18T23:14:50.147839+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
     }
   },
   "used_photos": [
