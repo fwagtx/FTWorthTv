@@ -5903,6 +5903,31 @@ def aftermath_story(title: str | None) -> bool:
         return False
     head = t[:m.start()]
     return not (fire_incident(head) or any(_has_word(w, head.lower()) for w in CATEGORY_KEYWORDS["breaking"]))
+
+
+# Dec 18, render 1000: NBC 5's "State trooper who survived horrific crash inspires future healthcare workers in Grand Prairie"
+# (Trooper Curtis Putz, struck at a crash scene in 2023, meeting ninth graders at Uplift Grand who had studied his medical
+# case) was filed as traffic for "crash" and drafted as a traffic text card: a person who survived a crash, a shooting or a
+# fire is the subject of a story about today, and the incident is their history. Their story is the community's, with their
+# picture or none, unless the rest of the headline is news of its own ("Man who survived crash charged with DWI", "Shooting
+# survivor testifies at trial", "Teen who survived crash that killed 3 friends ...")
+_SURVIVOR_RE = re.compile(r"\b(?:who|that)\s+(?:(?:barely|narrowly|miraculously)\s+)?(?:survived|lived through|walked away from)\s+"
+                          r"(?:[\w'’-]+\s+){0,4}?(?:crash(?:es)?|wrecks?|collisions?|shootings?|fires?|blaze|tornado(?:es)?|"
+                          r"explosions?|attacks?|stabbings?|accidents?)\b|"
+                          r"\b(?:crash|wreck|collision|shooting|fire|tornado|explosion|attack|stabbing) survivors?\b", re.I)
+_SURVIVOR_NEWS_RE = re.compile(r"\b(?:dies|died|dead|death|killed|kills|charged|arrested|indicted|sentenced|convicted|pleads?|"
+                               r"sues|sued|lawsuit|testif(?:y|ies|ied)|trial|verdict|jury|crash(?:es|ed)?|wrecks?|collisions?|shot|"
+                               r"shootings?|stabbed|injured|hospitali[sz]ed|missing|fires?|blaze|explosion)\b", re.I)
+
+
+def survivor_story(title: str | None) -> bool:
+    """'State trooper who survived horrific crash inspires future healthcare workers': the person is the story and the
+    crash their history (render 1000). Not when the rest of the headline is news of its own."""
+    t = title or ""
+    m = _SURVIVOR_RE.search(t)
+    if not m:
+        return False
+    return not _SURVIVOR_NEWS_RE.search(f"{t[:m.start()]} {t[m.end():]}")
 # "a windy weekend in store", "what's in store for ...": the idiom is not a shop (Nov 28, render 337)
 _NOT_BUSINESS_RE = re.compile(r"\bin store\b(?![- ](?:pickup|only|shopping|purchases?|sales?|credit|deals?|prices?))", re.I)
 # Dec 16, render 938: "its distinctive Tex-Mex sound" is the Northside's conjunto music, not a plate of enchiladas: "Tex-Mex"
@@ -6253,6 +6278,9 @@ def death_on_crime_desk(story: Story) -> bool:
 
 
 def infer_category(story: Story) -> str:
+    if survivor_story(story.title) and story.category_hint != "sports":
+        return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
+                                            # a shooting's survivor meeting the officers who saved her is not a crime (render 1000)
     if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title) or break_in(story.title)) and \
             story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says

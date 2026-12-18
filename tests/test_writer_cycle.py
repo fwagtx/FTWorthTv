@@ -12780,3 +12780,46 @@ def test_render_999_rules(settings, now):
     for t in ("Test clip: color bars for the publishing pipeline.", "Gold bars stolen from Fort Worth jeweler",
               "Man behind bars after Christmas Day robbery", "Monkey bars removed from Fort Worth park"):
         assert not _DINING_SUBJECT_RE.search(t), t
+
+
+def test_render_1000_rules(settings, now):
+    """Dec 18, render 1000: NBC 5's "State trooper who survived horrific crash inspires future healthcare workers in Grand
+    Prairie" (Trooper Curtis Putz, struck at a crash scene in 2023, meeting ninth graders at Uplift Grand who had studied his
+    medical case) was filed as traffic for "crash" and drafted as a traffic text card. A person who survived a crash, a
+    shooting or a fire is the subject of a story about today and the incident is their history: the community's story, with
+    their picture or none, never a text card. A headline whose rest is news of its own keeps its desk."""
+    from ftworthtv.filters import infer_category, survivor_story
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import TEXT_CARD_CATEGORIES
+    from ftworthtv.writer import write_copy
+    title = "State trooper who survived horrific crash inspires future healthcare workers in Grand Prairie"
+    summary = ("Texas DPS Trooper Curtis Putz had an 8% chance of survival. See how he's turning his recovery into a lesson for "
+               "ninth graders. A Texas state trooper who was given a slim chance of survival after a devastating crash is now "
+               "using his remarkable recovery story to inspire the next generation of healthcare workers. Trooper Curtis Putz, "
+               "who nearly lost his life while responding to a crash three years ago, visited Uplift Grand in Grand Prairie on "
+               "Friday morning to meet ninth-grade students who have been studying his medical case.")
+    story = Story(id="trooper", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/local/state-trooper-who-survived-horrific-crash-inspires-future-healthcare-workers-in-grand-prairie/4119839/",
+                  published=now, extra={"scope": "dfw"})
+    assert survivor_story(title)
+    story.category = infer_category(story)
+    assert story.category == "community" and story.category not in TEXT_CARD_CATEGORIES, story.category
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.category not in TEXT_CARD_CATEGORIES, copy.category
+
+    def desk(t):
+        return infer_category(Story(id="x", source="NBC 5 DFW", source_kind="rss", title=t, summary="",
+                                    url="https://www.nbcdfw.com/news/local/x/1/", published=now, extra={"scope": "dfw"}))
+    # the survivor's own story, whichever incident is their history
+    for t in ("Woman who survived Fort Worth bar shooting reunites with officers who saved her",
+              "Crash survivor graduates from TCU nursing school", "Arlington teen who narrowly survived tornado returns to school"):
+        assert survivor_story(t) and desk(t) == "community", (t, desk(t))
+    # news of its own keeps its desk; a crash today is traffic; a wrestling card, a film's cast or puppies are no survivor story
+    assert not survivor_story("Man who survived crash charged with DWI") and desk("Man who survived crash charged with DWI") == "crime"
+    assert not survivor_story("Shooting survivor testifies at trial") and desk("Shooting survivor testifies at trial") == "crime"
+    assert not survivor_story("Teen who survived crash that killed 3 friends speaks out")
+    assert desk("Driver killed in crash on I-35W in north Fort Worth") == "traffic"
+    for t in ("WWE Survivor Series 2026 card: Complete list of matches and participants for WarGames in Houston",
+              "9 newborn puppies barely survive after being abandoned in cooler outside North Texas shelter",
+              "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’"):
+        assert not survivor_story(t), t
