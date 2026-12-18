@@ -415,6 +415,16 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   # "In store for" is a forecast's idiom, not a shop
                                   r"(?<!\bin )stores?|(?:book|drug|super)stores?|storefronts?|shops?|malls?|"
                                   r"customer service (?:centers?|locations?|offices?))\b", re.I)
+# Dec 18, render 993: the City of Fort Worth's "Fort Worth 311 now offers customer service in Spanish via text" (residents
+# texting 817311 in Spanish to reach the 311 contact center's Customer Care team) was drafted with the library's "Downtown Fort
+# Worth in 2015", the skyline over a parking lot: a city service (311, a hotline, a contact or call center, a text line, a city
+# app) is the people who answer it and the thing residents reach it with, and a city view stands in for it as it does for a
+# customer service store (render 873). Its own picture or none. A count ("311 people", "311 homes") is no service
+_SERVICE_SUBJECT_RE = re.compile(r"(?<![\d$.,-])\b311\b(?![\d.,%-]|\s+(?:people|persons|residents|homes|houses|cases|deaths|"
+                                 r"students|votes|acres|miles|units|jobs|percent|million|billion|days|years)\b)|"
+                                 r"\b(?:customer (?:service|care)|contact cent(?:er|re)s?|call cent(?:er|re)s?|"
+                                 r"(?:hot|help|tip|crisis) ?lines?|text(?:ing)? (?:lines?|services?)|(?:via|by) text(?: messages?)?|"
+                                 r"service requests?|(?:mobile|smartphone|phone|city|county|311) apps?)\b", re.I)
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -491,7 +501,7 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
     t = title or ""
     cat = category or "other"
     if _PERSON_PROFILE_RE.search(t) or _PERSON_ROLE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or \
-            _FACILITY_SUBJECT_RE.search(t):
+            _FACILITY_SUBJECT_RE.search(t) or _SERVICE_SUBJECT_RE.search(t):
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
@@ -717,6 +727,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if title and _SERVICE_SUBJECT_RE.search(title):
+        # Dec 18, render 993: the City of Fort Worth's "Fort Worth 311 now offers customer service in Spanish via text" drew the
+        # downtown skyline over a parking lot: a city service (311, a hotline, a contact center, a city app) takes its own
+        # picture or none, and no city's view
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES]
     if title and _ANIMAL_SUBJECT_RE.search(title):
         # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" drew the downtown skyline over a
         # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance

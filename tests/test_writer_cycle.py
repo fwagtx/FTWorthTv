@@ -12644,3 +12644,31 @@ def test_render_992_rules():
     assert not national_feature("No one has scored more than 30 points against Texas this season")
     assert not national_feature("No one was injured when more than a dozen cars crashed on I-35W")
     assert not national_feature("Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami")
+
+
+def test_render_993_rules():
+    """Dec 18, render 993: the City of Fort Worth's "Fort Worth 311 now offers customer service in Spanish via text" (residents
+    texting 817311 in Spanish to reach the 311 contact center) was drafted with the library's "Downtown Fort Worth in 2015", the
+    skyline over a parking lot: a city service (311, a hotline, a contact center, a text line, a city app) is the people who
+    answer it and the thing residents reach it with, and takes its own picture or none, never a city view."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, OTHER_CITY_SKYLINES, _SERVICE_SUBJECT_RE, city_view_misfit, topics_for
+    title = "Fort Worth 311 now offers customer service in Spanish via text"
+    body = ("The City of Fort Worth is making it easier for Spanish-speaking residents to connect with City services. Customer "
+            "service has always been available in Spanish through the 311 Fort Worth Contact Center, and now residents can "
+            "receive that same assistance through text messages.")
+    assert not set(topics_for(f"{title} {body}", "community", "local", title=title)) & GENERIC_CITY_TOPICS
+    assert city_view_misfit(title, "community") and city_view_misfit(title, "community", ("downtown",))
+    # its kin: a hotline, a city app, a call center, a text line, another city's 311
+    for t in ("Arlington launches new hotline for seniors facing scams", "Fort Worth 311 app lets residents report potholes",
+              "Tarrant County call center adds weekend hours", "City of Fort Worth adds text line for water outages",
+              "Dallas 311 wait times grow as calls climb"):
+        assert _SERVICE_SUBJECT_RE.search(t), t
+        assert city_view_misfit(t, "community"), t
+        assert not set(topics_for(t, "community", "local", title=t)) & (GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES), t
+    # a count, a highway or a sum is no service
+    for t in ("311 people displaced after apartment fire", "Fort Worth adds 311 homes to tax rolls", "I-311 ramp closes",
+              "$311 million bond package heads to voters", "Fort Worth ranks among fastest-growing big cities"):
+        assert not _SERVICE_SUBJECT_RE.search(t), t
+    # and a story about the city itself keeps its views
+    t = "Fort Worth ranks among fastest-growing big cities"
+    assert set(topics_for(t, "community", "local", title=t)) & GENERIC_CITY_TOPICS and not city_view_misfit(t, "community")

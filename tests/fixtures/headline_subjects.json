@@ -1260,5 +1260,19 @@
    "China"
   ],
   "lesson": "Dec 18, render 989: a country the headline names only as where it happens ('keeps man in China') is the setting, not the subject; the search for China drew a camera expo's booth model"
+ },
+ {
+  "title": "Fort Worth 311 now offers customer service in Spanish via text",
+  "body": "The City of Fort Worth is making it easier for Spanish-speaking residents to connect with City services. Customer service has always been available in Spanish through the 311 Fort Worth Contact Center, and now residents can receive that same assistance through text messages.",
+  "category": "community",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night"
+  ],
+  "lesson": "Dec 18, render 993: the City of Fort Worth's notice that 311 now answers texts in Spanish was drafted with the library's \"Downtown Fort Worth in 2015\", the skyline over a parking lot. A city service (311, a hotline, a contact center, a text line, a city app) takes its own picture or none, never a city view"
  }
 ]
