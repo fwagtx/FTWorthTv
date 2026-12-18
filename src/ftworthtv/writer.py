@@ -489,7 +489,7 @@ def is_boilerplate(text: str) -> bool:
     into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
     return (any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
-            or bool(_MENU_RUN_RE.search(low)))
+            or bool(_MENU_RUN_RE.search(low)) or bool(_BYLINE_SENTENCE_RE.match(text or "")))
 
 
 # Dec 13, render 829: NBC 5's "Six DFW teams headed to high school football state championships this week in Arlington" kept
@@ -497,6 +497,13 @@ def is_boilerplate(text: str) -> bool:
 # sentence. Words split by pipes are the page's menu or a list of links, never a sentence of the story. One pipe can be a
 # photo credit's "(Name | Outlet)", which the byline rules handle; two within a few words are a menu
 _MENU_RUN_RE = re.compile(r"\|[^|.!?]{1,40}\|")
+# Dec 18, render 1003: the City of Arlington's "A Year to Remember: Five Stories That Defined Arlington in 2026" drafted with
+# "By Cynthia Lemus, Office of Communication." as its caption's first sentence: a sentence that is only a byline (a name, or
+# two joined by "and", and the writer's office or outlet in title case) is the page's credit line, never the story. "By
+# Christmas Day, crews expect to finish the work." and "By Friday, the road reopens." go on to say something and stay
+_BYLINE_SENTENCE_RE = re.compile(r"^\s*By\s+[A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){1,3}"
+                                 r"(?:\s+(?:and|&)\s+[A-Z][\w.'’-]+(?:\s+[A-Z][\w.'’-]+){1,3})?"
+                                 r"(?:\s*,\s*(?:[A-Z][\w.'’&-]*|of|and|the|for|&)(?:\s+(?:[A-Z][\w.'’&-]*|of|and|the|for|&)){0,6})?\s*\.?\s*$")
 
 
 # Dec 9, render 685: FOX 4's "FOX 4 is working to gather more details." closed the American Airlines caption: the newsroom's
@@ -2098,6 +2105,25 @@ _GUIDE_ROUNDUP_RE = re.compile(r"^(?:the\s+)?(?:[\w.&-]+(?:\s+[\w.&-]+){0,2}(?:'
                                r"\bwhere to (?:eat|dine|drink|brunch)\b|"
                                r"\brestaurants (?:open|serving|offering)\s+(?:on|for|this|over|during|christmas|thanksgiving|new year)", re.I)
 
+# Dec 18, render 1003: the City of Arlington's "A Year to Remember: Five Stories That Defined Arlington in 2026" drafted with its
+# intro alone ("... here are five stories that defined Arlington in 2026") under the city's "Top Stories 2026" title graphic,
+# naming none of the five: the roundup rules knew numbered and guide roundups and never read an official release. A year's top
+# stories ("five stories that defined", "the biggest stories of 2026", "2026 in review", "year in pictures") are stories
+# already told, from any source; "five stories of apartments" and "the best photos from the parade" are not
+_YEAR_ROUNDUP_RE = re.compile(r"\b(?:\d{1,2}|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|"
+                              r"top|biggest)\s+(?:[\w'’-]+\s+){0,2}?(?:stories|moments|headlines|highlights|memories|milestones|photos|"
+                              r"images|pictures)\s+(?:that\s+|which\s+)?(?:defined|shaped|made|marked|mattered|changed|captured|dominated|"
+                              r"rocked|stood out|summed up)\b|"
+                              r"\b(?:top|biggest|best|most[- ](?:read|popular|viewed|clicked|shared))\s+(?:\d{1,2}\s+)?(?:[\w'’-]+\s+){0,2}?"
+                              r"(?:stories|headlines|moments)\s+(?:of|from|in)\s+(?:the\s+)?(?:year|decade|20\d\d)\b|"
+                              r"\b(?:year|decade|20\d\d)[- ]in[- ](?:review|pictures|photos)\b", re.I)
+
+
+def year_roundup(title: str) -> bool:
+    """A year-end roundup of stories already told: "Five Stories That Defined Arlington in 2026", "Our top global health
+    stories of 2026", "Fort Worth's 2026 in review"."""
+    return bool(_YEAR_ROUNDUP_RE.search(title or ""))
+
 
 def roundup_without_picks(title: str, summary: str) -> bool:
     """A roundup headline promising its picks, when the caption cannot carry them: the writer lists only dated items
@@ -3360,6 +3386,12 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         # have named none of the 19 picks
         return PostCopy(skip=True, skip_reason="a roundup whose picks the caption cannot carry", category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    if story.source_kind in ("rss", "video") and year_roundup(story.title):
+        # Dec 18, render 1003: the City of Arlington's "A Year to Remember: Five Stories That Defined Arlington in 2026", an
+        # official release, drafted with its intro alone and the city's "Top Stories 2026" title graphic
+        return PostCopy(skip=True, skip_reason="a year-in-review roundup: stories already told, which the caption cannot carry",
+                        category=story.category or "other", headline=truncate(story.title, 110, ""), caption="", first_comment="",
+                        hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and not _sentences(story.summary or ""):
         # the feed gave a headline and nothing to say under it: a post that is its own headline is not a post
         return PostCopy(skip=True, skip_reason="no summary to post: the feed gave only a headline", category=story.category or "other",

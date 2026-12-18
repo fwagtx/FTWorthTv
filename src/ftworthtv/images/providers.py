@@ -371,6 +371,18 @@ _PROMO_TITLE_RE = re.compile(r"\b(?:lessons? (?:from|of|learned|learnt)|tips? (?
                              r"success(?:ful)? (?:stor(?:y|ies)|investors?|mindset|habits|tips|formula)|"
                              r"(?:investing|investment|trading|stock market|money|wealth) (?:tips|lessons|secrets|rules|mantras?))\b", re.I)
 
+# Dec 18, render 1003: "Kendrick Lamar" found "Ag cur leathanach ar Vicipéid in eagar Kendrick Lamar Campa Samhraidh Vicipéid
+# 2025.jpg" (Irish: "editing a page on Wikipedia, Kendrick Lamar, Wikipedia Summer Camp 2025"), a desk monitor showing his
+# Irish Wikipedia article being edited, for Variety's story of him leaving a film: a file named for Wikipedia in any language,
+# its editors, its editing or its gatherings (Wikimania, WikiCon, an edit-a-thon, a Wikipedia camp or club) shows a screen, a
+# workshop or a meetup, never the person or the place it names. "Wiki Loves Monuments" entries and portrait projects are named
+# for their subjects, and the credit's "via Wikimedia Commons" is never read
+_WIKI_FILE_RE = re.compile(r"\b(?:wikip[eé]d\w*|wicipedia\w*|vicip[eé]id\w*|vicipaedia|uicipeid\w*|vikip(?:e|ē|ee)d\w*|"
+                           r"wikimedia\w*|wikimania|wikicon\w*|wikiconference|wikidata|wikiprojects?|wiki ?camps?|wiki ?clubs?|"
+                           r"wiki ?meet-?ups?|edit-?a-?thons?|editathons?|editat[oó]n\w*)\b|"
+                           r"википеди|вікіпеді|уикипеди|википедиј|βικιπαίδεια|ويكيبيديا|ویکی‌پدیا|ויקיפדיה|维基百科|維基百科|ウィキペディア|위키백과",
+                           re.I)
+
 
 # Dec 4, render 536: "Pearl Harbor" found "Pearl Harbor Survivors Association Patch.jpg", an embroidered emblem, for WFAA's story
 # of a sailor killed in the attack coming home to North Texas: a patch, badge, insignia or coat of arms is an organisation's mark,
@@ -408,6 +420,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
         return True                                           # an organisation's patch or badge (render 536)
     if _PROMO_TITLE_RE.search(f"{name} {cand.title or ''}"):
         return True                                           # a post's graphic: "Lessons from Warren Buffett" (render 566)
+    if _WIKI_FILE_RE.search(f"{unquote(name)} {cand.title or ''}"):
+        return True                                           # a Wikipedia article on a screen, an edit-a-thon (render 1003)
     return bool(_NOT_A_PHOTO_RE.search(blob)) or "property of" in blob.lower() or bool(_OPINION_TITLE_RE.search(title))
 
 

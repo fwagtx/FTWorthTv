@@ -12823,3 +12823,68 @@ def test_render_1000_rules(settings, now):
               "9 newborn puppies barely survive after being abandoned in cooler outside North Texas shelter",
               "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’"):
         assert not survivor_story(t), t
+
+
+def test_render_1003_rules(settings, now):
+    """Dec 18, render 1003: Variety's "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From 'South Park' Creators"
+    drew "Ag cur leathanach ar Vicipéid in eagar Kendrick Lamar Campa Samhraidh Vicipéid 2025.jpg", a desk monitor showing his
+    Irish Wikipedia article being edited at a Wikipedia summer camp; and the City of Arlington's "A Year to Remember: Five
+    Stories That Defined Arlington in 2026", an official release, drafted with its byline ("By Cynthia Lemus, Office of
+    Communication.") and its intro alone, naming none of the five. A file named for Wikipedia, its editing or its gatherings is
+    not a photo of what it names; a year's top stories are stories already told, from any source; a sentence that is only a
+    byline is boilerplate."""
+    from ftworthtv.images.providers import PhotoCandidate, not_a_photo
+    from ftworthtv.models import Story
+    from ftworthtv.writer import is_boilerplate, write_copy, year_roundup
+
+    def cand(url, title=""):
+        return PhotoCandidate(id="x", url=url, credit="OifigeachWMIE via Wikimedia Commons (CC BY-SA 4.0)", license="CC BY-SA 4.0",
+                              provider="wikimedia", source_url=url, width=2000, height=1500, alt="", title=title)
+    url = ("https://commons.wikimedia.org/wiki/File:Ag_cur_leathanach_ar_Vicip%C3%A9id_in_eagar_Kendrick_Lamar_Campa_Samhraidh_"
+           "Vicip%C3%A9id_2025.jpg")
+    assert not_a_photo(cand(url, "Ag cur leathanach ar Vicipéid in eagar Kendrick Lamar Campa Samhraidh Vicipéid 2025"))
+    assert not_a_photo(cand(url))                                   # the file's name alone, percent-encoded as the URL has it
+    for t in ("Wikipedia edit-a-thon at the Fort Worth Public Library 2019", "Wikimania 2025 Nairobi group photo",
+              "Editatón Wikipedia Mujeres 2024", "Семинар Википедия 2023", "WikiConference North America 2019 Dallas"):
+        assert not_a_photo(cand("https://commons.wikimedia.org/wiki/File:x.jpg", t)), t
+    # the person, a contest entry named for its place, a portrait project's file, whatever the credit says
+    for t in ("Kendrick Lamar 2018 (cropped)", "Kendrick Lamar performing at Coachella 2017",
+              "Fort Worth Stockyards - Wiki Loves Monuments 2023", "Hanneke Groenteman (Wikiportret)"):
+        assert not not_a_photo(cand("https://commons.wikimedia.org/wiki/File:" + t.replace(" ", "_") + ".jpg", t)), t
+
+    title = "A Year to Remember: Five Stories That Defined Arlington in 2026"
+    summary = ("Stay informed with this twice-weekly e-newsletter sent right to your inbox. By Cynthia Lemus, Office of Communication. "
+               "If 2026 proved anything, it is that Arlington knows how to make history. The city welcomed hundreds of thousands of "
+               "international visitors, hosted world-class sporting events, celebrated major community investments and marked its "
+               "150th anniversary. From the Entertainment District to neighborhoods across the city, here are five stories that "
+               "defined Arlington in 2026.")
+    story = Story(id="arl", source="City of Arlington", source_kind="rss", title=title, summary=summary,
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/A-Year-to-Remember-Five-Stories-That-Defined-Arlington-in-2026",
+                  published=now, official=True, category_hint="community", extra={"scope": "local"})
+    story.category = "community"
+    assert year_roundup(title)
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.skip and "year-in-review" in copy.skip_reason, copy.skip_reason
+    for t in ("The 10 biggest Fort Worth stories of 2026", "Fort Worth's 2026 in review", "Photos: Tarrant County's year in pictures",
+              "12 moments that shaped Fort Worth in 2026",
+              "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026"):
+        assert year_roundup(t), t
+    for t in ("Five-story apartment complex planned near TCU", "Developer plans five stories of apartments near Sundance Square",
+              "The best photos from the Stock Show parade", "A year to remember for TCU football",
+              "Cowboys' best moments from Sunday's win", "Top 5 storylines to watch in Cowboys-Eagles"):
+        assert not year_roundup(t), t
+
+    # the byline is the page's credit line; a sentence that goes on to say something stays
+    assert is_boilerplate("By Cynthia Lemus, Office of Communication.")
+    assert is_boilerplate("By Jane Doe and John Roe, Staff Writers.")
+    for s in ("By Christmas Day, crews expect to finish the work.", "By Friday, the road reopens.",
+              "By Monday, Fort Worth Police said the suspect was in custody.", "By the numbers, the city grew by 20,000 people."):
+        assert not is_boilerplate(s), s
+    capsule = Story(id="arl2", source="City of Arlington", source_kind="rss", title="Arlington seals its 150th anniversary time capsule",
+                    summary=("By Cynthia Lemus, Office of Communication. The city sealed a time capsule at City Hall on Thursday "
+                             "to close its 150th anniversary year. It will be opened in 2076."),
+                    url="https://www.arlingtontx.gov/News-Articles/2026/December/time-capsule", published=now, official=True,
+                    category_hint="community", extra={"scope": "local"})
+    capsule.category = "community"
+    copy, _ = write_copy(capsule, settings, now, force_template=True)
+    assert not copy.skip and "Cynthia Lemus" not in copy.caption and "time capsule" in copy.caption, copy.caption
