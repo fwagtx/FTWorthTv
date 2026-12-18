@@ -1020,13 +1020,22 @@ _COMPANY_MARK_RE = re.compile(r"\b(?:Inc|LLC|Corp|Ltd|L\.P)\b\.?|\b(?:company|fi
 # its date for the caption's first words: a dash between the place and the date is the same release dateline
 _PRESS_DATELINE_RE = re.compile(r"(?:^|\s)[A-Z][A-Z .'’-]{2,},\s+[A-Z][A-Za-z.]+\.?,?\s+(?:[—–-]\s*)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
                                 r"[a-z]*\.?\s+\d{1,2},\s+\d{4}\s*[—–-]")
+# Dec 17, render 975: the Business Press's "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole"
+# opened "KELLER, Texas. For decades, business owners have been sold one-eighth of business development ...", a founder's
+# pitch for his own platform sent in as a release, and M2G's gala release that day opened "FORT WORTH, TX – Soar: ...". A
+# newsroom's dateline spells the state out and follows it with a dash ("ALLEN, Texas - One day after ..."); a dateline that
+# opens the text with the postal "TX", or ends on a period, is the sender's own. The police department's releases open that
+# way too ("FORT WORTH, TX - The Fort Worth Police Department is investigating ..."): an official source's release is its
+# news, and the check runs for outlets only
+_RELEASE_DATELINE_RE = re.compile(r"^\s*[A-Z][A-Z .'’-]{2,},\s+(?:TX\.?,?\s*(?:[—–:-]|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|"
+                                  r"Nov|Dec)[a-z]*\.?\s+\d)|T(?:exas|EXAS)\.\s+[A-Z])")
 
 
 def press_release(summary: str) -> bool:
     """A company's announcement in press-release form is its advertising, not news. A mayor or a police department that
     "announced today" is news."""
     text = summary or ""
-    if _PRESS_RELEASE_RE.search(text) or _PRESS_DATELINE_RE.search(text):
+    if _PRESS_RELEASE_RE.search(text) or _PRESS_DATELINE_RE.search(text) or _RELEASE_DATELINE_RE.search(text):
         return True
     said = _ANNOUNCED_TODAY_RE.search(text)
     return bool(said) and bool(_COMPANY_MARK_RE.search(text[:said.end() + 200]))

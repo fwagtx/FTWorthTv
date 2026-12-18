@@ -372,6 +372,13 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 r"moms?|dads?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|founded|creates?|created|"
                                 r"launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|collected|donates?|donated)\b",
                                 re.I)
+# Dec 17, render 975: the Business Press's "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole" (a
+# Keller founder's pitch for his own business-development platform) searched "Keller Texas" for the town's name and drew the
+# Keller Recreation Center: a founder, an entrepreneur, a business owner or an inventor named in a headline is a person, and a
+# view of the town stands in for them no more than for a student. Founders Day and a founders' plaza, park or award are no people
+_PERSON_ROLE_RE = re.compile(r"\b(?:co-?)?founders?\b(?!['’]?s?\s+(?:day|days|plaza|park|square|hall|cup|club|field|trail|week|"
+                             r"festival|circle|street|tower|bank|room|awards?|gala|dinner|lunch|luncheon)\b)|\bentrepreneurs?\b|"
+                             r"\b(?:small[- ])?business ?owners?\b|\bbusiness(?:m[ae]n|wom[ae]n|people|person)\b|\binventors?\b", re.I)
 # Dec 6, render 601: NBC 5's "Arlington nursing graduate enters high-demand field as Texas faces shortage" searched "Arlington
 # Texas downtown": a graduate, a nurse or a teacher is a person, and a city view stands in for them as it does for students
 # Dec 15, render 904: the Fort Worth Report's "Tarrant-area charitable food system feels the pressure of increased need" (food
@@ -483,7 +490,8 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
     nursing graduate searched "Arlington Texas downtown")."""
     t = title or ""
     cat = category or "other"
-    if _PERSON_PROFILE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or _FACILITY_SUBJECT_RE.search(t):
+    if _PERSON_PROFILE_RE.search(t) or _PERSON_ROLE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or \
+            _FACILITY_SUBJECT_RE.search(t):
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
@@ -693,8 +701,9 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # weekend" (a show at McDavid Studio) was drafted with Bass Hall, and without it would have had the downtown skyline: a
         # headline that quotes a work's title is about the work, which takes its own picture, its stage, or none
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
-    if title and _PERSON_PROFILE_RE.search(title):
-        out = [t for t in out if t not in GENERIC_CITY_TOPICS]   # a profile of a person takes the person or no picture
+    if title and (_PERSON_PROFILE_RE.search(title) or _PERSON_ROLE_RE.search(title)):
+        # a profile of a person (a student, a volunteer; a founder or a business owner: render 975) takes the person or no picture
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS]
     if title and _PEOPLE_SUBJECT_RE.search(title):
         # Dec 1, render 450: the Fort Worth Report's "Nonprofit gives Fort Worth college students resources, support needed
         # for studies abroad" drew the downtown skyline: a nonprofit, its students or its volunteers are the subject, and

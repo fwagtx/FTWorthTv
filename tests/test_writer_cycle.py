@@ -12388,3 +12388,49 @@ def test_render_974_a_release_dateline_with_a_dash_before_the_date_is_a_press_re
     assert not press_release("FORT WORTH, Texas — Fort Worth police said Tuesday that a man was hurt in a crash on I-35W.")
     assert not press_release("CLEBURNE, Texas — The city council voted Tuesday to approve the budget for 2027.")
 
+
+def test_render_975_rules(settings, now):
+    """Dec 17, render 975: the Business Press's "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole"
+    (a Keller founder's pitch for his own business-development platform, sent in as a release: "KELLER, Texas. For decades ...")
+    searched "Keller Texas" for the town's name and drew the Keller Recreation Center. A founder, an entrepreneur or a business
+    owner is a person, whom a view of the town does not show; and a dateline that opens the text with the postal "TX", or ends
+    on a period, is the sender's own, where a newsroom spells the state out and follows it with a dash."""
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, city_view_misfit, topics_for
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, press_release, topic_image_query, write_copy
+    title = "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole"
+    lead = ("KELLER, Texas. For decades, business owners have been sold one-eighth of business development and told it was the "
+            "whole. Networking, the breakfasts, mixers, and exchange of cards, is only the second of eight components. A Keller "
+            "founder with thirty years in business development has named all eight, put them in sequence, and designed a "
+            "platform to run them.")
+    story = Story(id="fwbp", source="Fort Worth Business Press", source_kind="rss", title=title, summary=lead,
+                  url="https://fortworthbusiness.com/business/the-discipline-nobody-built-keller-founder-assembles-business-development-whole/",
+                  published=now - timedelta(hours=1), category_hint="business", extra={"scope": "local"})
+    story.category = "business"
+    assert city_view_misfit(title, "business")
+    assert topic_image_query(story, DEFAULT_IMAGE_QUERIES["business"]) == DEFAULT_IMAGE_QUERIES["business"]
+    assert not set(topics_for(f"{title} {lead}".lower(), "business", "local", title=title)) & GENERIC_CITY_TOPICS
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.skip and copy.skip_reason == "a company press release", copy.skip_reason
+    # a business owner or an entrepreneur is a person wherever the headline sets them; a festival named for founders is not
+    assert city_view_misfit("Arlington small business owner turns her garage into a bakery", "food")
+    assert city_view_misfit("Fort Worth entrepreneur opens third coffee shop", "business")
+    assert not city_view_misfit("Founders Day festival returns to downtown Keller this weekend", "events")
+    assert not city_view_misfit("Keller Founders' Day parade draws thousands", "events")
+    # the sender's dateline
+    assert press_release("FORT WORTH, TX – Soar: The M2G Mental Health Initiative hosted its annual Art of the Mind gala.")
+    assert press_release("FLOWER MOUND, TX – December 2026 – Vision Commercial Real Estate has completed the sale of an office "
+                         "property.")
+    # a newsroom's dateline, a wire's, another state's, and a town named in a sentence stay news
+    assert not press_release("ALLEN, Texas - One day after a deadly shooting at a Milwaukee mosque, a North Texas mosque hosted "
+                             "an interfaith gathering.")
+    assert not press_release("HALLETTSVILLE, Texas (Nexstar) -- Greg Abbott, in one of his last public appearances ...")
+    assert not press_release("FORT MYERS, Fla. – No. 15 TCU led by as many as 21 points.")
+    assert not press_release("The suspect drove to Keller, Texas. He was arrested there on Tuesday.")
+    # the police department's own release opens the same way, and an official source's release is its news
+    police = Story(id="fwpd", source="Fort Worth Police Department", source_kind="rss", title="Homicide on 4200 block of Bridgestone Dr.",
+                   summary="FORT WORTH, TX - The Fort Worth Police Department is investigating a homicide that occurred on the 4200 "
+                           "block of Bridgestone Drive.", url="https://police.fortworthtexas.gov/news/x",
+                   published=now - timedelta(hours=1), category_hint="crime", official=True, extra={"scope": "local"})
+    police.category = "crime"
+    police_copy, _ = write_copy(police, settings, now, force_template=True)
+    assert police_copy.skip_reason != "a company press release"

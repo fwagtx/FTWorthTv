@@ -1216,5 +1216,18 @@
    "Cleburne Station"
   ],
   "lesson": "Dec 17 (render 974): the Business Press's release on an Academy Sports + Outdoors store at Cleburne Station, a mixed-use development, drew \"Cleburne_Station.jpg\" (Jacobthetrain, CC BY 4.0), the town's Amtrak depot: a shopping center named like a station must show shops or the site, never the depot (the words are tested in test_render_974_a_shopping_center_named_like_a_station_is_never_the_depot)"
+ },
+ {
+  "title": "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole",
+  "body": "KELLER, Texas. For decades, business owners have been sold one-eighth of business development and told it was the whole.",
+  "category": "business",
+  "mode": "beat",
+  "not_beat_topics": [
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square"
+  ],
+  "lesson": "Dec 17 (render 975): the Business Press's pitch by a Keller founder for his own business-development platform drew \"Keller Recreation Center\" (Larry D. Moore, CC BY 4.0) from the writer's \"Keller Texas\" search: a founder, an entrepreneur or a business owner named in a headline is a person, and no town view or skyline stands in (the writer's search is tested in test_render_975_rules)"
  }
 ]
