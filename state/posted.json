@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 5
+    "2026-12-18": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -318,6 +318,7 @@
       "weather": 1
     },
     "2026-12-18": {
+      "business": 1,
       "crime": 2,
       "politics": 1,
       "sports": 1,
@@ -476,7 +477,7 @@
     },
     "2026-12-18": {
       "rss": 4,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -631,7 +632,7 @@
       "texas": 3
     },
     "2026-12-18": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 4
     }
   },
@@ -716,10 +717,10 @@
       "reason": "daily cap for crime reached",
       "title": "Victim identified in fatal northwest Dallas shooting"
     },
-    "36791ebb6b57bf40": {
-      "at": "2026-12-16T13:16:31.861637+00:00",
+    "338cbc8cc18e2767": {
+      "at": "2026-12-18T13:17:03.046132+00:00",
       "reason": "daily cap for crime reached",
-      "title": "Bodycam video shows deadly Fort Worth police shooting at mental health facility"
+      "title": "Texas Gov.-elect says she'd help extradite agent charged with Alex Pretti's murder"
     },
     "3a27a9b4d452139c": {
       "at": "2026-12-17T22:43:24.828409+00:00",
@@ -836,11 +837,6 @@
       "reason": "daily cap for crime reached",
       "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say"
     },
-    "785ea3ca393c31a5": {
-      "at": "2026-12-16T13:16:31.861620+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth Police release bodycam video of fatal shooting inside mental health clinic | NBCDFW"
-    },
     "84c0dbe429f38291": {
       "at": "2026-12-16T21:16:28.162400+00:00",
       "reason": "daily cap for crime reached",
@@ -860,11 +856,6 @@
       "at": "2026-12-17T00:14:35.555597+00:00",
       "reason": "daily cap for sports reached",
       "title": "Full 2027 Texas football schedule released"
-    },
-    "872c63cfde842509": {
-      "at": "2026-12-16T13:16:31.861635+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Witness to deadly Fort Worth crash knows suspect, feels for victim's family"
     },
     "87f17ef35546015b": {
       "at": "2026-12-16T20:50:54.812591+00:00",
@@ -1036,11 +1027,6 @@
       "reason": "daily cap for community reached",
       "title": "Mansfield ISD approves plan to consolidate schools"
     },
-    "de067657203439d2": {
-      "at": "2026-12-16T13:16:31.861644+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police release bodycam video of deadly shooting at clinic"
-    },
     "e1de76d91bf7893b": {
       "at": "2026-12-17T22:16:31.853856+00:00",
       "reason": "daily cap for crime reached",
@@ -1098,7 +1084,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T08:07:00-06:00",
+  "last_post_at": "2026-12-18T08:32:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7024,6 +7010,19 @@
       "title": "Train derails in Saginaw overnight",
       "url": "https://www.youtube.com/watch?v=v7J5uKx_Tvc"
     },
+    "e6c909826f3cea18": {
+      "at": "2026-12-18T08:32:00-06:00",
+      "category": "business",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "474460535",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5052485969993841990",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "White Castle reveals its plan for expansion in DFW",
+      "url": "https://www.youtube.com/watch?v=gxdIFMPkQfg"
+    },
     "e6cf48cccea7e79f": {
       "at": "2026-12-07T16:41:00-06:00",
       "category": "sports",
@@ -10353,7 +10352,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 531,
+  "total_posts": 532,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10371,7 +10370,7 @@
       "title": "Texas saw slowest population growth since 1988 amid immigration crackdown"
     },
     "284a69142f681d37": {
-      "at": "2026-12-17T22:16:31.854679+00:00",
+      "at": "2026-12-18T13:17:03.047017+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
@@ -10430,6 +10429,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
     },
+    "ad66070fad2ed342": {
+      "at": "2026-12-18T13:17:03.045284+00:00",
+      "reason": "retry: the card's picture was an empty Jones AT&T Stadium (topic:texas-tech) for a judge's ruling that clears QB Thomas Castellanos to play;",
+      "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
+    },
     "c91803b1a4a928c7": {
       "at": "2026-12-17T15:18:08.530714+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10449,6 +10453,11 @@
       "at": "2026-12-18T01:44:39.136726+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "New BBQ restaurant Smokehouse Republic fires up in southeast Fort Worth"
+    },
+    "d75f00d02af9403f": {
+      "at": "2026-12-18T13:17:03.047001+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
     },
     "e7d1fd100cb4a80b": {
       "at": "2026-12-17T16:19:00.729748+00:00",
