@@ -425,6 +425,16 @@ _SERVICE_SUBJECT_RE = re.compile(r"(?<![\d$.,-])\b311\b(?![\d.,%-]|\s+(?:people|
                                  r"\b(?:customer (?:service|care)|contact cent(?:er|re)s?|call cent(?:er|re)s?|"
                                  r"(?:hot|help|tip|crisis) ?lines?|text(?:ing)? (?:lines?|services?)|(?:via|by) text(?: messages?)?|"
                                  r"service requests?|(?:mobile|smartphone|phone|city|county|311) apps?)\b", re.I)
+# Dec 18, render 999: CultureMap's "Best Fort Worth restaurants to dine out on Christmas Day 2026" drew the library's only
+# Christmas file, a giant lit gift box in a square in Warsaw, under beat:christmas: a restaurant, a bakery, a menu or a meal
+# out is a place and its food, like a building and the people in it, and takes that place or its food or no picture; a
+# holiday decoration or a city view only stands in for it. The Thanksgiving files are the holiday's own dinner and still fit
+# a dining story ("Christmas dinner" and meals given away were kept off the Christmas file already). A bar is a bar for
+# drinks only beside a word that says so: color bars, gold bars and "behind bars" are not
+_DINING_SUBJECT_RE = re.compile(r"\b(?:restaurants?|eater(?:y|ies)|diners?|dine|dining|brunch(?:es)?|buffets?|menus?|caf(?:e|é)s?|"
+                                r"bakery|bakeries|steakhouses?|bistros?|takeout|take-out|food trucks?|chefs?|"
+                                r"(?:pop-up|cocktail|wine|sports|dive|rooftop|piano|tiki|holiday|christmas) bars?|bar crawls?|"
+                                r"(?:eat|eats|eating) out|where to (?:eat|dine|drink))\b", re.I)
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -505,7 +515,7 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
-    if cat == "politics" or _THING_SUBJECT_RE.search(t) or _ANIMAL_SUBJECT_RE.search(t) or part_of_town(t):
+    if cat == "politics" or _THING_SUBJECT_RE.search(t) or _ANIMAL_SUBJECT_RE.search(t) or part_of_town(t) or _DINING_SUBJECT_RE.search(t):
         return not any(w in t.lower() for w in view_words)
     return False
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
@@ -732,6 +742,12 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # downtown skyline over a parking lot: a city service (311, a hotline, a contact center, a city app) takes its own
         # picture or none, and no city's view
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES]
+    if title and _DINING_SUBJECT_RE.search(title):
+        # Dec 18, render 999: "Best Fort Worth restaurants to dine out on Christmas Day 2026" drew the Warsaw gift box: a
+        # restaurant or a meal out takes the place or its food or no picture, never a holiday decoration nor a city view (a
+        # headline that names downtown, Sundance Square or the skyline keeps that view, as for an animal)
+        out = [t for t in out if t != "christmas" and (t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES
+                                                       or any(w in head for w in _CITY_VIEW_WORDS.get(t, ())))]
     if title and _ANIMAL_SUBJECT_RE.search(title):
         # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" drew the downtown skyline over a
         # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance

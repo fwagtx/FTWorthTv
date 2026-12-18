@@ -2088,13 +2088,22 @@ _NUMBERED_ROUNDUP_RE = re.compile(r"\b\d{1,3}\s+(?:[\w'’-]+\s+){0,3}?(?:things
                                   r"(?:holiday )?events (?:this|to|happening)|places to (?:eat|see|visit|go|shop)|restaurants to try|"
                                   r"new restaurants|spots to|light displays|things to try|(?:travel|gift|date|getaway|trip|vacation|weekend) ideas|getaways|"
                                   r"day trips|road trips|destinations|small towns|holiday markets)\b|\bbest things to do\b", re.I)
+# Dec 18, render 999: CultureMap's "Best Fort Worth restaurants to dine out on Christmas Day 2026" came with its intro alone
+# ("Leaving the cooking to someone else on Christmas Day can be a true gift, and this year, lots of Fort Worth-area restaurants
+# are here to help ..."), naming none of its restaurants: a guide to the best restaurants, bars, brunches or patios, where to
+# eat, or which restaurants are open on a holiday is a roundup of picks too, numbered or not
+_GUIDE_ROUNDUP_RE = re.compile(r"^(?:the\s+)?(?:[\w.&-]+(?:\s+[\w.&-]+){0,2}(?:'s|’s)\s+)?(?:best|top)\s+(?:[\w'’&+.-]+\s+){0,4}?"
+                               r"(?:restaurants|bars|brunch(?:es)?|patios|eateries|cafes|coffee shops|bakeries|breweries|food trucks|"
+                               r"happy hours|buffets|steakhouses|(?:places|spots) to (?:eat|dine|drink|brunch))\b|"
+                               r"\bwhere to (?:eat|dine|drink|brunch)\b|"
+                               r"\brestaurants (?:open|serving|offering)\s+(?:on|for|this|over|during|christmas|thanksgiving|new year)", re.I)
 
 
 def roundup_without_picks(title: str, summary: str) -> bool:
     """A roundup headline promising its picks, when the caption cannot carry them: the writer lists only dated items
     ("Dec. 21–Jan. 4: Burleson ISD"), so a roundup of things to do or places to eat would post its intro alone, a teaser
     that names none of the picks."""
-    if not _NUMBERED_ROUNDUP_RE.search(title or ""):
+    if not (_NUMBERED_ROUNDUP_RE.search(title or "") or _GUIDE_ROUNDUP_RE.search(title or "")):
         return False
     return not promised_list(title, summary)[0]
 
@@ -2259,7 +2268,7 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import _FACILITY_SUBJECT_RE, city_view_misfit, headline_elsewhere, topic_excluded
+    from .images.library import _DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, city_view_misfit, headline_elsewhere, topic_excluded
     text = story.text()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
@@ -2294,6 +2303,8 @@ def topic_image_query(story: Story, default: str) -> str:
             # "police car lights" for the word "police" in its lead and found blue police lights over marchers on a night street:
             # the police beat's picture is for a crime, a crash or breaking news, and nothing stands in for the story's own subject
             return default
+        if key == "christmas" and _DINING_SUBJECT_RE.search(story.title or ""):
+            continue                  # Dec 18, render 999: a meal out on Christmas Day is not the season's lights downtown
         if not (key in ("thanksgiving", "christmas") and topic_excluded(key, text)):
             return query
     return default

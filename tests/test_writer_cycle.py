@@ -12711,3 +12711,72 @@ def test_render_995_rules(settings):
     assert "Rangers" in without_other_rangers("Rangers draft Texas high school shortstop in first round",
                                               "The Texas Rangers took the shortstop with the 12th pick of the MLB draft.")
     assert "Rangers" in without_other_rangers("Rangers sign closer", "The Texas Rangers acquired the closer for two prospects.")
+
+
+def test_render_999_rules(settings, now):
+    """Dec 18, render 999: CultureMap's "Best Fort Worth restaurants to dine out on Christmas Day 2026" came with its intro
+    alone ("Leaving the cooking to someone else on Christmas Day can be a true gift ...") and the library's only Christmas
+    file, a giant lit gift box in a square in Warsaw, under beat:christmas. A guide to the best restaurants, bars or patios,
+    where to eat, or which restaurants are open on a holiday is a roundup of picks, numbered or not, and a caption that
+    names none of them is skipped; a restaurant, a bakery or a meal out takes that place or its food or no picture, never a
+    holiday decoration nor a city view."""
+    from ftworthtv import images
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.library import GENERIC_CITY_TOPICS, OTHER_CITY_SKYLINES, _DINING_SUBJECT_RE, city_view_misfit, topics_for
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import roundup_without_picks, topic_image_query, write_copy
+    title = "Best Fort Worth restaurants to dine out on Christmas Day 2026"
+    summary = ("Leaving the cooking to someone else on Christmas Day can be a true gift, and this year, lots of Fort Worth-area "
+               "restaurants are here to help eliminate the stress of preparing the holiday feast.")
+    story = Story(id="xmas-dining", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworth.culturemap.com/news/restaurants-bars/christmas-day-2026-dining/", published=now,
+                  category_hint="culture", extra={"scope": "local"})
+    story.category = infer_category(story)
+    copy, _ = write_copy(story, settings, now, force_template=True)
+    assert copy.skip and "roundup" in copy.skip_reason, (copy.skip, copy.skip_reason, copy.caption)
+    # the guide's kin, numbered or not
+    for t in (title, "Fort Worth restaurants open on Christmas Day", "Fort Worth's best new restaurants of 2026",
+              "Top Fort Worth patios for spring", "Where to eat brunch in Fort Worth", "Best Fort Worth bakeries for holiday pies",
+              "Arlington restaurants serving Thanksgiving dinner"):
+        assert roundup_without_picks(t, ""), t
+    # news about one restaurant, a ranking that names its pick, or where to watch a game is no guide
+    for t in ("Yelp names Goldee's among best restaurants in US", "H-E-B named best company in Texas, according to report",
+              "Two restaurants open in Fort Worth's Near Southside", "The best native Texans to play for the Rangers",
+              "Where to watch Indiana vs. BYU: College Football Playoff first round live stream, TV, kickoff time",
+              "Fort Worth steakhouse closing after 40 years"):
+        assert not roundup_without_picks(t, ""), t
+    # the picture: neither the Christmas decoration nor a city view stands in for a restaurant or a meal out
+    for t, cat in ((title, "culture"), ("Fort Worth steakhouse opens its doors on Christmas Day for the first time", "food"),
+                   ("Christmas menus arrive at Fort Worth restaurants", "food"),
+                   ("Acclaimed Fort Worth bakery The Sour Boule closes both locations", "food"),
+                   ("White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants", "food"),
+                   ("Get holly jolly at these 2026 holiday pop-up bars around Fort Worth", "community")):
+        assert _DINING_SUBJECT_RE.search(t), t
+        got = topics_for(t, cat, "local", title=t)
+        assert "christmas" not in got and not set(got) & (GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES), (t, got)
+        assert city_view_misfit(t, cat), t
+    xmas = Story(id="steak", source="CultureMap Fort Worth", source_kind="rss",
+                 title="Fort Worth steakhouse opens its doors on Christmas Day for the first time",
+                 summary=("The Camp Bowie steakhouse has closed every Dec. 25 since 1985; this year its owners say it will open "
+                          "from noon to 8 p.m. with a prime rib menu."),
+                 url="https://fortworth.culturemap.com/news/restaurants-bars/steakhouse-christmas/", published=now,
+                 category_hint="food", extra={"scope": "local"})
+    xmas.category = infer_category(xmas)
+    assert "christmas" not in topic_image_query(xmas, "DEFAULT").lower()
+    copy, writer = write_copy(xmas, settings, now, force_template=True)
+    assert not copy.skip, copy.skip_reason
+    asset = images.plan_image(PostDraft(story=xmas, copy=copy, writer=writer), settings, State(settings.state_path), settings.out_dir / "w")
+    assert asset is None or not asset.photo_id or ("christmas-present" not in asset.photo_id and "downtown" not in asset.photo_id
+                                                    and "skyline" not in asset.photo_id), asset
+    # a headline that names the view keeps it; the Thanksgiving dinner still fits a meal on the holiday; the Christmas file
+    # still fits Christmas itself; color bars, gold bars and "behind bars" are no bar for drinks
+    assert "downtown" in topics_for("Musume restaurant reopens 3 years after hotel blast in downtown Fort Worth", "food", "local",
+                                    title="Musume restaurant reopens 3 years after hotel blast in downtown Fort Worth")
+    assert "thanksgiving" in topics_for("Fort Worth restaurants open on Thanksgiving Day", "food", "local",
+                                        title="Fort Worth restaurants open on Thanksgiving Day")
+    assert "christmas" in topics_for("Christmas in the Stockyards returns this weekend", "culture", "local",
+                                     title="Christmas in the Stockyards returns this weekend")
+    for t in ("Test clip: color bars for the publishing pipeline.", "Gold bars stolen from Fort Worth jeweler",
+              "Man behind bars after Christmas Day robbery", "Monkey bars removed from Fort Worth park"):
+        assert not _DINING_SUBJECT_RE.search(t), t
