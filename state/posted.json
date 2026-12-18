@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 13
+    "2026-12-18": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -319,7 +319,7 @@
     },
     "2026-12-18": {
       "business": 1,
-      "community": 1,
+      "community": 2,
       "crime": 3,
       "culture": 1,
       "other": 1,
@@ -479,7 +479,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -636,7 +636,7 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 7,
+      "local": 8,
       "national": 1,
       "texas": 2
     }
@@ -666,11 +666,6 @@
       "at": "2026-12-17T02:14:05.485761+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say"
-    },
-    "11a6ea1a2b58c797": {
-      "at": "2026-12-16T21:16:28.162392+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Texas Tech faces potential playoff forfeit amid Castellanos eligibility battle"
     },
     "14cffd398a9ffc45": {
       "at": "2026-12-16T22:13:26.104787+00:00",
@@ -727,11 +722,6 @@
       "reason": "daily cap for community reached",
       "title": "Graduation is just around the corner. Here’s when FWISD students cross the stage"
     },
-    "3aaf7357566cfdcd": {
-      "at": "2026-12-16T20:50:54.812599+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Dates for Texas-Alabama and every other SEC game in 2027"
-    },
     "3ba0327e1e301e69": {
       "at": "2026-12-18T03:44:58.622392+00:00",
       "reason": "daily cap for sports reached",
@@ -772,16 +762,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Police search for suspect who slashed dog's face with machete in fenced yard"
     },
-    "50c177c236467e23": {
-      "at": "2026-12-16T20:50:54.812598+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Texas Tech board chair Campbell on QB Castellanos: 'Going to play either way'"
-    },
-    "5acd68418dcd9e39": {
-      "at": "2026-12-16T20:50:54.812596+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Sources: Texas Tech could forfeit CFP game if ineligible QB Castellanos plays"
-    },
     "5b302fd1940bdde8": {
       "at": "2026-12-16T22:13:26.104798+00:00",
       "reason": "daily cap for community reached",
@@ -817,11 +797,6 @@
       "reason": "daily cap for crime reached",
       "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say"
     },
-    "84c0dbe429f38291": {
-      "at": "2026-12-16T21:16:28.162400+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Love Shouldn’t Hurt: Officers make a difference beyond the badge"
-    },
     "85566875b85c80da": {
       "at": "2026-12-17T04:14:51.856156+00:00",
       "reason": "daily cap for crime reached",
@@ -837,25 +812,10 @@
       "reason": "daily cap for sports reached",
       "title": "Full 2027 Texas football schedule released"
     },
-    "87f17ef35546015b": {
-      "at": "2026-12-16T20:50:54.812591+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Cowboys' Jones on if coach's deal a factor when mulling change: 'Not at all'"
-    },
-    "885d90aaafd52fe2": {
-      "at": "2026-12-16T20:50:54.812559+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Strawn football kicks off state football championships with six-man DII victory"
-    },
     "890c2f0cad3614e9": {
       "at": "2026-12-16T21:43:16.284572+00:00",
       "reason": "daily cap for sports reached",
       "title": "Legendary North Texas football coach Reginald Samples announces retirement"
-    },
-    "8d54d8adc69a12f9": {
-      "at": "2026-12-16T21:16:28.162384+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth men indicted for possessing machine gun conversion devices, officials report"
     },
     "8df47f6bd6d246b9": {
       "at": "2026-12-18T00:17:57.488040+00:00",
@@ -897,11 +857,6 @@
       "reason": "daily cap for sports reached",
       "title": "Legendary Duncanville football coach Reginald Samples announces his retirement"
     },
-    "9fd7adb635d06889": {
-      "at": "2026-12-16T20:50:54.812581+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Answering questions about Castellanos' eligibility, Texas Tech and the playoff"
-    },
     "a89db33a500d3484": {
       "at": "2026-12-17T18:14:38.031538+00:00",
       "reason": "daily cap for crime reached",
@@ -921,11 +876,6 @@
       "at": "2026-12-17T19:43:02.306951+00:00",
       "reason": "daily cap for community reached",
       "title": "2026 Christmas Closings and Service Schedules in Arlington"
-    },
-    "ad2a2fde66e9949f": {
-      "at": "2026-12-16T21:16:28.162387+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "3 charged in Fort Worth federal prison drone smuggling scheme"
     },
     "ad53fdea281bc122": {
       "at": "2026-12-17T00:14:35.555586+00:00",
@@ -957,11 +907,6 @@
       "reason": "daily cap for sports reached",
       "title": "Mavericks' Irving exits return with left knee soreness"
     },
-    "d57e1e65f6527ff7": {
-      "at": "2026-12-16T20:50:54.812579+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Kyrie Irving (thumb fracture) cleared to play in Mavs' game Wednesday"
-    },
     "d7522e58459d14e2": {
       "at": "2026-12-17T01:45:00.210004+00:00",
       "reason": "daily cap for crime reached",
@@ -976,11 +921,6 @@
       "at": "2026-12-17T00:14:35.555631+00:00",
       "reason": "daily cap for politics reached",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
-    },
-    "ef41915025b2c02d": {
-      "at": "2026-12-16T20:50:54.812595+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Nobody has dealt with tough opponents more than Arch Manning and Texas"
     },
     "f02e2cdfd85e88ea": {
       "at": "2026-12-16T21:43:16.284588+00:00",
@@ -1004,7 +944,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T15:05:00-06:00",
+  "last_post_at": "2026-12-18T16:20:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2459,6 +2399,19 @@
       "source": "Fort Worth Report",
       "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues",
       "url": "https://fortworthreport.org/2026/12/16/2-schools-will-close-as-mansfield-isd-addresses-budget-enrollment-issues/"
+    },
+    "3d5812ed8848be73": {
+      "at": "2026-12-18T16:20:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475146115",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6012726976728120232",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "City Dedicates Public Art, 'Touched by Time,' in Downtown Arlington",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/City-Dedicates-Public-Art-Touched-by-Time-in-Downtown-Arlington"
     },
     "3dca0114e05c86b0": {
       "at": "2026-11-30T06:46:00-06:00",
@@ -9265,6 +9218,11 @@
       "reason": "photo: a hockey-player sculpture in Windsor, Ontario found under 'Made' (the series label 'Made in Tarrant'); now a series_label rule",
       "title": "Made in Tarrant: Fort Worth-area roofing company looks to build trust with clients"
     },
+    "8ae271b7fc2e386a": {
+      "at": "2026-12-18T21:17:36.628523+00:00",
+      "reason": "a year-in-review roundup (\"Five Stories That Defined Arlington in 2026\") whose caption names none of its five stories, opens with the releas",
+      "title": "A Year to Remember: Five Stories That Defined Arlington in 2026"
+    },
     "8b0408c367a2ebd7": {
       "at": "2026-12-09T12:17:17.941009+00:00",
       "reason": "the Fort Worth Business Press's own awards event sold through its own shop ('Join us as we celebrate ...', 'Tickets available'): an ad, not ",
@@ -10399,7 +10357,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 539,
+  "total_posts": 540,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10442,7 +10400,7 @@
       "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
     },
     "591f52a3aea13bdc": {
-      "at": "2026-12-18T18:43:41.039434+00:00",
+      "at": "2026-12-18T21:17:36.630298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
@@ -10462,12 +10420,17 @@
       "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
     "8eebb597500f23d0": {
-      "at": "2026-12-18T18:43:41.039437+00:00",
+      "at": "2026-12-18T21:17:36.630301+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
+    "8fddf16941dd2b30": {
+      "at": "2026-12-18T21:17:36.628550+00:00",
+      "reason": "retry: the Commons file found for Kendrick Lamar (\"Ag cur leathanach ar Vicipéid in eagar Kendrick Lamar Campa Samhraidh Vicipéid 2025.jpg\")",
+      "title": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker and Matt Stone"
+    },
     "9c72cf1a3cc33cac": {
-      "at": "2026-12-18T18:43:41.039428+00:00",
+      "at": "2026-12-18T21:17:36.630286+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
