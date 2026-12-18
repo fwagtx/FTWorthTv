@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 11
+    "2026-12-18": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -321,6 +321,8 @@
       "business": 1,
       "community": 1,
       "crime": 3,
+      "culture": 1,
+      "other": 1,
       "politics": 2,
       "sports": 3,
       "weather": 1
@@ -477,7 +479,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 9,
+      "rss": 11,
       "video": 2
     }
   },
@@ -634,7 +636,8 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 6,
+      "local": 7,
+      "national": 1,
       "texas": 2
     }
   },
@@ -799,11 +802,6 @@
       "reason": "daily cap for community reached",
       "title": "Here’s when winter break starts and ends for Arlington-area schools"
     },
-    "66efb54877286a9a": {
-      "at": "2026-12-16T19:23:37.187526+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Greater Fort Worth Chapter of the Public Relations Society of America names officers, board directors for 2027"
-    },
     "6a64344193f03291": {
       "at": "2026-12-18T03:44:58.622402+00:00",
       "reason": "daily cap for sports reached",
@@ -903,6 +901,11 @@
       "at": "2026-12-16T19:54:18.619171+00:00",
       "reason": "daily cap for sports reached",
       "title": "Big 12 announces hiring of Fox Sports executive Jordan Bazant as its new commissioner"
+    },
+    "97882d751a3c3e66": {
+      "at": "2026-12-18T19:46:36.888201+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas rapper Yella Beezy claims misconduct, new evidence in push for new trial in Mo3 killing"
     },
     "995ac0e100322204": {
       "at": "2026-12-16T19:54:18.619182+00:00",
@@ -1031,7 +1034,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T13:50:00-06:00",
+  "last_post_at": "2026-12-18T15:05:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3554,6 +3557,19 @@
       "source": "NBC 5 DFW",
       "title": "Arlington ISD revised innovation plan passed after public feedback",
       "url": "https://www.nbcdfw.com/news/local/arlington-isd-to-vote-on-revised-innovation-plan-after-public-feedback/4117075/"
+    },
+    "69c2ced45b38025a": {
+      "at": "2026-12-18T14:40:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475031539",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=389375407339225883",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage",
+      "url": "https://www.wfaa.com/article/life/food/whataburger-dfw-airport-bun-shortage-no-buns-travel-shortage-rush/287-f85b455d-b968-4ab9-b070-14ed2fe3c3e8"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T06:33:00-06:00",
@@ -7493,6 +7509,19 @@
       "title": "Man fatally shot at Amazon warehouse on DFW Airport property, police investigating",
       "url": "https://www.nbcdfw.com/news/local/man-fatally-shot-at-warehouse-on-dfw-airport-property-police-investigating/4118544/"
     },
+    "f9916f0e585e371b": {
+      "at": "2026-12-18T15:05:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475031610",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6226120589465665138",
+      "publisher": "metricool-session",
+      "scope": "national",
+      "source": "The Hollywood Reporter",
+      "title": "Randy Newman’s Latest Song Is About Taylor Swift",
+      "url": "https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/"
+    },
     "f99bdb3e6bdf746a": {
       "at": "2026-11-25T07:35:00-06:00",
       "category": "crime",
@@ -9221,6 +9250,11 @@
       "reason": "a wait on today's Selection Sunday: the bracket comes out this morning, and the caption is a roundup of other teams' title games that never ",
       "title": "Indiana, Georgia, Wake Forest, Utah get CFP auto bids. Texas awaits word on bye or home game"
     },
+    "83d68cf2ae327763": {
+      "at": "2026-12-18T19:46:36.887370+00:00",
+      "reason": "a trooper's recovery story (Curtis Putz, hurt in a 2023 crash, visiting Grand Prairie ninth graders) filed as traffic for its 'crash' and dr",
+      "title": "State trooper who survived horrific crash inspires future healthcare workers in Grand Prairie"
+    },
     "84265f099341c2ad": {
       "at": "2026-11-28T16:46:40.152606+00:00",
       "reason": "a WWE match-card listing for an event in Houston, not Fort Worth news; caption leaned on column rhetoric (now a digest_title rule)",
@@ -10395,7 +10429,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 537,
+  "total_posts": 539,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10428,7 +10462,7 @@
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
     "47bdc75be3b694a0": {
-      "at": "2026-12-18T17:17:59.646415+00:00",
+      "at": "2026-12-18T19:46:36.888943+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10483,7 +10517,7 @@
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-18T17:17:59.646411+00:00",
+      "at": "2026-12-18T19:46:36.888930+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10509,8 +10543,6 @@
     }
   },
   "used_photos": [
-    "lib-nov2025-dallas-mavericks-game-panorama-jpg",
-    "commons-145047354",
     "lib-fort-worth-june-2016-62-fort-worth-convention-center-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-2021-12-22-annateich-01-jpg",
@@ -10588,7 +10620,9 @@
     "commons-163188276",
     "lib-at-t-stadium-inside-dec-2025-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
-    "lib-tarrant-county-courthouse-fort-worth-tx-jpg"
+    "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
+    "lib-whataburger-2-jpg",
+    "commons-148869467"
   ],
   "version": 1
 }
