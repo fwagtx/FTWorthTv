@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 7
+    "2026-12-18": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -321,7 +321,7 @@
       "business": 1,
       "crime": 2,
       "politics": 2,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -476,7 +476,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 5,
+      "rss": 6,
       "video": 2
     }
   },
@@ -632,7 +632,7 @@
       "texas": 3
     },
     "2026-12-18": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 4,
       "texas": 1
     }
@@ -1085,7 +1085,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T08:57:00-06:00",
+  "last_post_at": "2026-12-18T09:22:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4295,6 +4295,19 @@
       "source": "WFAA",
       "title": "Fort Worth's Panther Island hosting groundbreaking today",
       "url": "https://www.youtube.com/watch?v=v0c281v00rc"
+    },
+    "86696c92402968df": {
+      "at": "2026-12-18T09:22:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474552491",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=292248252020441820",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double",
+      "url": "https://www.cbsnews.com/texas/news/mavericks-vs-76ers-game-score/"
     },
     "86f1021042d7c4e4": {
       "at": "2026-11-23T15:58:00-06:00",
@@ -9510,6 +9523,11 @@
       "at": "2026-11-23T17:24:33.134159+00:00",
       "reason": "NBC 5's Christmas in the Garden as a text card: tagged sports (NBC items are being read as sports), and a community story needs a picture of"
     },
+    "a086ef891e80e13b": {
+      "at": "2026-12-18T14:20:04.296207+00:00",
+      "reason": "the card's picture was a camera expo's booth model (Wikimedia 'Viltrox booth model at 2026 China P&E') searched as 'China' for a North Texas",
+      "title": "$67,000 hospital bill keeps man in China after emergency surgery"
+    },
     "a12feafea9d57ad0": {
       "at": "2026-11-26T21:16:06.612251+00:00",
       "reason": "an affiliate watch-for-free pitch (reads like an ad), national, and a turkey plate standing in for a halftime show",
@@ -10371,7 +10389,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 533,
+  "total_posts": 534,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10397,11 +10415,6 @@
       "at": "2026-12-18T13:17:03.047017+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
-    },
-    "297593347baf73e6": {
-      "at": "2026-12-17T13:52:16.229908+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
     },
     "3c82ba6010b82f05": {
       "at": "2026-12-17T15:18:08.529238+00:00",
@@ -10462,6 +10475,11 @@
       "at": "2026-12-17T14:49:31.393975+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
+    },
+    "aa48d4e2c32fbb20": {
+      "at": "2026-12-18T14:20:04.296190+00:00",
+      "reason": "retry: the caption was the headline again: the release's one sentence (\"... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, .",
+      "title": "2026 Christmas Closings and Service Schedules in Arlington"
     },
     "ad66070fad2ed342": {
       "at": "2026-12-18T13:17:03.045284+00:00",
