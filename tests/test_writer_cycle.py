@@ -12475,3 +12475,45 @@ def test_render_985_rules(now):
                     source="CBS News Texas") == "events"
     assert category("Job fair at Will Rogers draws hundreds of seekers", "Employers met job seekers at the fair.") == "events"
     assert category("Christmas craft fair returns to Grapevine this weekend", "More than 100 vendors.") == "events"
+
+
+def test_render_986_rules(monkeypatch):
+    """Dec 18, render 986: the Texas Tribune's "Dan Patrick pushed to take power away from Texas universities. His efforts may
+    endure." (co-published with the Houston Chronicle and ProPublica) led with a collage captioned "Emily Scherer for The Texas
+    Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by the Houston Chronicle."; the credit line
+    took the source list ("The Texas Tribune and documents obtained by the Houston Chro"), and the card went out as the
+    Tribune's own photo. A collage's maker is its credit, and an illustration made for ProPublica or from another newsroom's
+    material is not the Tribune's to lend."""
+    from ftworthtv.images import newsroom_credit, third_party_photo
+    import ftworthtv.sources.article as article
+    from ftworthtv.sources.article import photo_credit
+
+    def credit(text):
+        return photo_credit(f"<figure><img src='a.jpg'><figcaption>{text}</figcaption></figure>", {})
+    caption = ("Emily Scherer for The Texas Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by "
+               "the Houston Chronicle.")
+    assert credit(caption) == "Emily Scherer for The Texas Tribune and ProPublica"
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"caption": caption, "credit": credit(caption)})
+    s = Story(id="6bab180aa2bc050f", source="The Texas Tribune", source_kind="rss",
+              title="Dan Patrick pushed to take power away from Texas universities. His efforts may endure.", summary="",
+              url="https://feeds.texastribune.org/link/16799/17572310/dan-patrick-texas-higher-education",
+              image_policy="source_image")
+    assert third_party_photo(s) and newsroom_credit(s) == "ProPublica"
+    # "Source images:" is never the credit; a "Photo by" line, a closing byline and an opening one still are
+    assert credit("Lt. Gov. Dan Patrick at the Capitol. Source images: Texas Senate video") == ""
+    assert credit("Photo by Jane Doe") == "Jane Doe"
+    assert credit("Gov. Greg Abbott speaks in Austin. Michael Cavazos for The Texas Tribune") == "Michael Cavazos for The Texas Tribune"
+    assert credit("Jane Doe and John Smith for The Texas Tribune. Protesters gather outside the Capitol.") == \
+        "Jane Doe and John Smith for The Texas Tribune"
+
+    def credited(credit_line, caption, source="The Texas Tribune"):
+        story = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="")
+        story.extra["page_credit"], story.extra["page_caption"] = credit_line, caption
+        return newsroom_credit(story)
+    # a collage made from another newsroom's material is theirs too
+    assert credited("Jane Doe for The Texas Tribune", "A collage. Source images: Texas Senate video and the Houston Chronicle.") \
+        == "Houston Chronicle"
+    assert credited("Emily Scherer for The Texas Tribune and ProPublica", "") == "ProPublica"
+    # the Tribune's own staff and its own source images stay the Tribune's
+    assert not credited("Emily Scherer for The Texas Tribune", "Emily Scherer for The Texas Tribune. Source images: The Texas Tribune.")
+    assert not credited("Bob Daemmrich for The Texas Tribune", "Lt. Gov. Dan Patrick at the Capitol.")

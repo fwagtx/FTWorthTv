@@ -192,7 +192,8 @@ _NEWSROOM_CREDIT_RE = re.compile(
     r"\b(?:KERA|KXAS|KDFW|KTVT|KTXA|WFAA|KXAN|KVUE|KUT|KRLD|NBC|NBCDFW|FOX|CBS|ABC|CNN|NPR|PBS|Fox (?:4|News|Sports)|"
     r"Telemundo|Univision|Spectrum News|Star-Telegram|Dallas Morning News|Houston Chronicle|Express-News|American-Statesman|"
     r"Dallas Observer|D Magazine|Texas Monthly|Fort Worth Weekly|Fort Worth Business Press|Fort Worth Magazine|Dallas Express|"
-    r"Houston Public Media|Texas Standard|Texas Tribune|Fort Worth Report|New York Times|Washington Post|USA Today|Bloomberg)\b")
+    r"Houston Public Media|Texas Standard|Texas Tribune|Fort Worth Report|New York Times|Washington Post|USA Today|Bloomberg|"
+    r"ProPublica)\b")
 _OWN_NEWSROOMS = {"fort worth report": ("Fort Worth Report", "Arlington Report"), "the texas tribune": ("Texas Tribune",)}
 # Dec 8, render 672: the Report's "Bill seeks to shut off water projects 50 years in planning, including Marvin Nichols" led with
 # KERA's 2021 photo of a Northeast Texas timber farm, its caption closing "(Keren Carrión | KERA News) Credit: Keren Carrión |
@@ -200,6 +201,12 @@ _OWN_NEWSROOMS = {"fort worth report": ("Fort Worth Report", "Arlington Report")
 # word, so the card said "Photo: Keren Carrión / Fort Worth Report (CC BY-ND)". A closing "Credit:" line is read whole, and the
 # (credit) just before it too.
 _CLOSING_CREDIT_RE = re.compile(r"\b(?:photo\s+)?credit:\s*([^()\n]{3,80})$", re.I)
+# Dec 18, render 986: the Texas Tribune's Dan Patrick story (co-published with the Houston Chronicle and ProPublica) led with a
+# collage captioned "Emily Scherer for The Texas Tribune and ProPublica. Source images: The Texas Tribune and documents obtained
+# by the Houston Chronicle.", and the card went out as the Tribune's own photo. ProPublica keeps its photos and illustrations,
+# and a collage made from another newsroom's material is that newsroom's too: the caption's "Source images:" list is read
+# like a credit
+_SOURCE_LIST_RE = re.compile(r"\bsource (?:images?|photos?|photographs?|material|footage)\s*:\s*([^\n]{3,160}?)\.?\s*$", re.I)
 
 
 def newsroom_credit(story: Story) -> str:
@@ -208,6 +215,10 @@ def newsroom_credit(story: Story) -> str:
     words."""
     caption = (story.extra.get("page_caption") or "").strip()
     credits = [story.extra.get("page_credit") or ""]
+    source_list = _SOURCE_LIST_RE.search(caption)
+    if source_list:                                    # what a collage was made from (render 986)
+        credits.append(source_list.group(1))
+        caption = caption[:source_list.start()].rstrip()
     closing = _CLOSING_CREDIT_RE.search(caption)
     if closing:
         credits.append(closing.group(1))

@@ -51,7 +51,15 @@ _BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+" + _NAME_SUFF
 _BYLINE_NAME = r"[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}"
 _BYLINE_PAREN_RE = re.compile(r"\(\s*" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and| &) " + _BYLINE_NAME + r")*"
                               r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,40}?\s*\)\s*\.?$")
-_CREDIT_RE = re.compile(r"(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|courtesy(?: of)?|credit:)\s*([^()|<\n/]{3,60})", re.I)
+# Dec 18, render 986: the Texas Tribune's "Dan Patrick pushed to take power away from Texas universities. His efforts may
+# endure." (co-published with the Houston Chronicle and ProPublica) captioned its lead collage "Emily Scherer for The Texas
+# Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by the Houston Chronicle.", and the credit
+# line took the source list ("The Texas Tribune and documents obtained by the Houston Chro") for the credit. "Source images:"
+# lists what a collage was made from, never who made it; a caption that opens on a byline sentence names its maker
+_CREDIT_RE = re.compile(r"(?<!source )(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|courtesy(?: of)?|credit:)\s*([^()|<\n/]{3,60})",
+                        re.I)
+_BYLINE_OPENING_RE = re.compile(r"^\s*(" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and| &) " + _BYLINE_NAME + r")*"
+                                r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,60}?)\s*\.(?=\s|$)")
 
 
 _REPEAT_RE = re.compile(r"^((?:\S+\s+){1,3}?\S+)\s+\1(?=\s|$)")
@@ -105,6 +113,9 @@ def photo_credit(html: str, meta: dict[str, str]) -> str:
         if tail:                                                   # no "Photo by": the byline at the caption's end is the credit
             return _once(tail.group(0).strip(" .,-()")[:80])     # (two-word names first: "... in Lago Vista Sergio Flores for
                                                                    #  The Texas Tribune" is Sergio Flores, Nov 23)
+        opening = _BYLINE_OPENING_RE.search(text)
+        if opening:                                                # a collage's caption opens on its maker (render 986)
+            return _once(opening.group(1).strip(" .,-")[:80])
         if 0 < len(text) <= 60 and ("/" in text or " by " in text.lower()):
             return _once(text.strip(" .,-"))
     alt = meta.get("og:image:alt") or meta.get("twitter:image:alt") or ""
