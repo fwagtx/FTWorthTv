@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-181216/01-the-discipline-nobody-built-keller-founder-assem/post.jpg",
+    "credit": "Photo: Larry D. Moore via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Keller_Recreation_Center.jpg",
+    "photo_id": "commons-71997099",
+    "subject": "beat:Keller Texas"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261217-181216/01-the-discipline-nobody-built-keller-founder-assem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole",
+    "caption": "For decades, business owners have been sold one-eighth of business development and told it was the whole. Networking, the breakfasts, mixers, and exchange of cards, is only the second of eight components.\n\nLendon Wilson, a Keller founder with thirty years in business development, has named all eight, put them in sequence, and designed a platform to run them.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/business/the-discipline-nobody-built-keller-founder-assembles-business-development-whole/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Keller Texas",
+    "location": "Keller, TX"
+  },
+  "story": {
+    "id": "0b4940bbf4983bf1",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole",
+    "summary": "KELLER, Texas. For decades, business owners have been sold one-eighth of business development and told it was the whole. Networking, the breakfasts, mixers, and exchange of cards, is only the second of eight components. Lendon Wilson, a Keller founder with thirty years in business development, has named all eight, put them in sequence, and designed a platform to run them. The Business Development Alliance, BDA, is built on the Eight Pillars, in order: Prospecting, Networking, Top of Value, Top of Mind, Brand Relevance, Behavioral Branding, Brand Differentiation, and Exit Strategy and Legacy. Each pillar creates the conditions the next one requires. Prospecting chooses the right people on purpose. Networking builds the relationships that make those people reachable. Top of Value makes a professional welcome in the room. Top of Mind is, in Wilson’s words, “Staying present steadily…",
+    "url": "https://fortworthbusiness.com/business/the-discipline-nobody-built-keller-founder-assembles-business-development-whole/",
+    "published": "2026-12-18T00:08:54+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Featured",
+        "BDA",
+        "The Business Development Alliance"
+      ],
+      "scope": "local"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.4968
+  }
+}
