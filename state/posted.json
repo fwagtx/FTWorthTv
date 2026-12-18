@@ -681,11 +681,6 @@
       "reason": "daily cap for sports reached",
       "title": "TCU tennis star Cam Norrie weds at William and Kate's palace in London"
     },
-    "210738cf32e9fd79": {
-      "at": "2026-12-16T00:47:02.532675+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth nonprofit helps human trafficking survivors rebuild their lives: 11 Days of Giving"
-    },
     "21771af98db96180": {
       "at": "2026-12-16T01:48:38.898709+00:00",
       "reason": "daily cap for crime reached",
@@ -800,6 +795,11 @@
       "at": "2026-12-16T18:58:27.710117+00:00",
       "reason": "daily cap for crime reached",
       "title": "Former Fort Worth officer changes his plea in aggravated assault case"
+    },
+    "6c25379a9545d74f": {
+      "at": "2026-12-18T01:13:18.912551+00:00",
+      "reason": "daily cap for community reached",
+      "title": "This Texas university puts Tarrant County high school students on college track"
     },
     "6d56780d8b324e15": {
       "at": "2026-12-17T01:45:00.209954+00:00",
@@ -975,11 +975,6 @@
       "at": "2026-12-16T01:48:38.898712+00:00",
       "reason": "daily cap for community reached",
       "title": "Why declining enrollment is forcing North Texas schools to consider closures"
-    },
-    "d2216ea9bd381295": {
-      "at": "2026-12-16T00:47:02.532672+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth nonprofit helps teens rescued from Tren de Aragua sex trafficking ring"
     },
     "d24badb7616fff18": {
       "at": "2026-12-17T04:14:51.856146+00:00",
@@ -10239,7 +10234,7 @@
   "total_posts": 524,
   "tried": {
     "00fc8ef99195ad27": {
-      "at": "2026-12-17T22:43:24.829212+00:00",
+      "at": "2026-12-18T01:13:18.913540+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County"
     },
