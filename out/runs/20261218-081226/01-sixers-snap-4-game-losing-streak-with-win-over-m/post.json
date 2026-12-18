@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/01-sixers-snap-4-game-losing-streak-with-win-over-m/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/01-sixers-snap-4-game-losing-streak-with-win-over-m/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double",
+    "caption": "Tyrese Maxey, Joel Embiid and LeBron James led the Sixers to a 111-108 win over the Dallas Mavericks on Thursday night. Flagg, who turns 20 on Monday, had 19 points, 13 rebounds and 13 assists.\n\nHe has one more chance Saturday against Chicago to score 30 points and tie Philadelphia's LeBron James for most 30-point games as a teenager with 20.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/mavericks-vs-76ers-game-score/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "86696c92402968df",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double",
+    "summary": "Tyrese Maxey, Joel Embiid and LeBron James led the Sixers to a 111-108 win over the Dallas Mavericks on Thursday night. Tyrese Maxey scored 31 points, Joel Embiid had 30 and the Philadelphia 76ers spoiled Cooper Flagg's first career triple-double with a 111-108 win over the Dallas Mavericks on Thursday night that snapped a four-game losing streak. Flagg, who turns 20 on Monday, had 19 points, 13 rebounds and 13 assists. He has one more chance Saturday against Chicago to score 30 points and tie Philadelphia's LeBron James for most 30-point games as a teenager with 20. Flagg one-upped James when he became the sixth teenager in NBA history with a triple-double; James got his first when he was 20. Flagg, who also had 10 turnovers, was the first teenager to have a triple-double against James. James, who turns 42 on Dec. 30, scored 21 points and showed he still has some zip in his step when…",
+    "url": "https://www.cbsnews.com/texas/news/mavericks-vs-76ers-game-score/",
+    "published": "2026-12-18T02:44:10+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/18/f405b459-91a4-426d-9bfb-6d80ccec312f/thumbnail/1024x576/580535745795042c16a9e2180b8bfafe/lebron-james-sixers.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Sports",
+        "Syndicated Local",
+        "Basketball",
+        "Sixers",
+        "Local News"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.2527
+  }
+}

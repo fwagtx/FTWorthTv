@@ -1,0 +1,53 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T14:37:26.273268+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/02-2026-christmas-closings-and-service-schedules-in/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/2026-Christmas-Closings-and-Service-Schedules-in-Arlington",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/02-2026-christmas-closings-and-service-schedules-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "2026 Christmas Closings and Service Schedules in Arlington",
+    "caption": "2026 Christmas Closings and Service Schedules in Arlington",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/2026-Christmas-Closings-and-Service-Schedules-in-Arlington\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "aa48d4e2c32fbb20",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "2026 Christmas Closings and Service Schedules in Arlington",
+    "summary": "City of Arlington municipal offices and facilities will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, in observance of the Christmas holiday.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/2026-Christmas-Closings-and-Service-Schedules-in-Arlington",
+    "published": "2026-12-17T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/2/news/articles-christmas.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/2/news/articles-christmas.jpg",
+      "generic_image": false,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0812
+  }
+}

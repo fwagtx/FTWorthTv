@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T15:02:26.273268+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/03-67-000-hospital-bill-keeps-man-in-china-after-em/post.jpg",
+    "credit": "Photo: TurnOnTheNight via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Viltrox_booth_model_at_2026_China_P%26E_20260516153813.jpg",
+    "photo_id": "commons-192500725",
+    "subject": "entity:china"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-081226/03-67-000-hospital-bill-keeps-man-in-china-after-em/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "$67,000 hospital bill keeps man in China after emergency surgery",
+    "caption": "Mike Clarke’s daughters say the hospital won’t discharge him until the bill is paid in full. A business trip to China turned into a life-threatening medical emergency for a North Texas family.\n\nMike Clarke survived an eight-hour open-heart surgery. But now, there's another hurdle standing between him and home.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/hospital-bill-keeps-man-in-china-after-emergency-surgery/4119682/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a086ef891e80e13b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "$67,000 hospital bill keeps man in China after emergency surgery",
+    "summary": "Mike Clarke’s daughters say the hospital won’t discharge him until the bill is paid in full. A business trip to China turned into a life-threatening medical emergency for a North Texas family. Mike Clarke survived an eight-hour open-heart surgery. But now, there's another hurdle standing between him and home. His family says he can't leave the hospital until a bill topping $65,000 is paid. Clarke spoke with NBC 5 from his bed inside a hospital in Shenzhen, China, where he's been since a business trip to the country took the life-threatening turn. Clarke says he arrived in China on December 2 and was about to visit a factory two days later but never showed up for a meeting, so his business partner and cousin went looking for him. “[They] made a split decision to break the door down in the hotel. They said it almost came off the hinges so I can only imagine that, but they got in and I…",
+    "url": "https://www.nbcdfw.com/news/local/hospital-bill-keeps-man-in-china-after-emergency-surgery/4119682/",
+    "published": "2026-12-18T04:13:31+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/2_12-KXAS-10P-M-F-_-PKG-DFW-McKinney-Man-Stuck-in-China.png?fit=1920,1080&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1657
+  }
+}
