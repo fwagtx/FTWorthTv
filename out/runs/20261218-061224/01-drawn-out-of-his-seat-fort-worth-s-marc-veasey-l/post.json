@@ -1,0 +1,71 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-061224/01-drawn-out-of-his-seat-fort-worth-s-marc-veasey-l/post.jpg",
+    "credit": "Photo: Diaz Jr. for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17572311/marc-veasey-exit-interview-congress-texas-redistricting-fort-worth",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-061224/01-drawn-out-of-his-seat-fort-worth-s-marc-veasey-l/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+    "caption": "Veasey calls the federal money he brought to Fort Worth his greatest achievement. He leaves worried about a Congress he says rewards social media stars over legislating.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17572311/marc-veasey-exit-interview-congress-texas-redistricting-fort-worth\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5e16ba0487dce59f",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
+    "summary": "Veasey calls the federal money he brought to Fort Worth his greatest achievement. He leaves worried about a Congress he says rewards social media stars over legislating.",
+    "url": "https://feeds.texastribune.org/link/16799/17572311/marc-veasey-exit-interview-congress-texas-redistricting-fort-worth",
+    "published": "2026-12-18T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260910-Dems-Rally-City-Hall-CD-01.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Diaz Jr. for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Congress",
+        "Democrats",
+        "energy",
+        "Fort Worth",
+        "Joe Biden",
+        "Marc Veasey",
+        "Randy Weber",
+        "redistricting",
+        "Republicans",
+        "Roger Williams",
+        "Texas congressional delegation",
+        "Well A Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "U.S. Rep Marc Veasey, D-Fort Worth, speaks during a Democratic counter-rally at Dallas City Hall Plaza on Sept. 10, 2026. The We the People Rally for Democracy took place during Republican' midterm convention in Dallas. Camilo Diaz Jr. for ",
+      "page_credit": "Diaz Jr. for The Texas Tribune"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 1.0334
+  }
+}

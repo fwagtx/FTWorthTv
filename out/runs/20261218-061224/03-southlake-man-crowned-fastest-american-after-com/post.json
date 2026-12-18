@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T13:02:24.054825+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-061224/03-southlake-man-crowned-fastest-american-after-com/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-061224/03-southlake-man-crowned-fastest-american-after-com/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Southlake man crowned fastest American after completing the 2026 Antarctic Ice Marathon",
+    "caption": "Kaleb Bryan becomes first American to cross the 2026 finish line, placing 7th place overall.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/news/local/southlake-man-crowned-fastest-american-after-completing-2026-antarctic-ice-marathon/287-45fa2fd0-a9e6-4304-82be-4cef8a1372d4\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Southlake, TX"
+  },
+  "story": {
+    "id": "a96e38fc159d7791",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Southlake man crowned fastest American after completing the 2026 Antarctic Ice Marathon",
+    "summary": "Kaleb Bryan becomes first American to cross the 2026 finish line, placing 7th place overall.",
+    "url": "https://www.wfaa.com/article/news/local/southlake-man-crowned-fastest-american-after-completing-2026-antarctic-ice-marathon/287-45fa2fd0-a9e6-4304-82be-4cef8a1372d4",
+    "published": "2026-12-18T04:43:40+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/b3de33f4-e69c-46c3-97c1-4b398ec46227/20261218T020847/b3de33f4-e69c-46c3-97c1-4b398ec46227_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "sports",
+        "local-sports",
+        "news",
+        "home"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4425
+  }
+}
