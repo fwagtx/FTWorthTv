@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T21:37:33.688847+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-151233/02-kendrick-lamar-dave-free-drop-out-as-producers-o/post.jpg",
+    "credit": "Photo: OifigeachWMIE via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ag_cur_leathanach_ar_Vicip%C3%A9id_in_eagar_Kendrick_Lamar_Campa_Samhraidh_Vicip%C3%A9id_2025.jpg",
+    "photo_id": "commons-170695936",
+    "subject": "entity:kendrick lamar"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-151233/02-kendrick-lamar-dave-free-drop-out-as-producers-o/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker",
+    "caption": "Kendrick Lamar and Dave Free have exited their roles as producers of a much-anticipated movie from “South Park” creators Trey Parker and Matt Stone. The project was first announced in 2022, with Lamar and Free‘s pgLang teaming with Stone and Parker‘s Park County banner to produce a new feature film for Paramount.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/news/kendrick-lamar-dave-free-exit-movie-south-park-trey-parker-matt-stone-1236979241/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8fddf16941dd2b30",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker and Matt Stone",
+    "summary": "Kendrick Lamar and Dave Free have exited their roles as producers of a much-anticipated movie from “South Park” creators Trey Parker and Matt Stone. The project was first announced in 2022, with Lamar and Free‘s pgLang teaming with Stone and Parker‘s Park County banner to produce a new feature film for Paramount. Production was set …",
+    "url": "https://variety.com/2026/film/news/kendrick-lamar-dave-free-exit-movie-south-park-trey-parker-matt-stone-1236979241/",
+    "published": "2026-12-18T21:03:39+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/2197338578.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Dave Free",
+        "Kendrick Lamar",
+        "Matt Stone",
+        "Trey Parker"
+      ],
+      "scope": "national",
+      "national_term": "kendrick"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.4792
+  }
+}

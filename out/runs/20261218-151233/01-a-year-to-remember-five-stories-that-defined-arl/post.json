@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-151233/01-a-year-to-remember-five-stories-that-defined-arl/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/A-Year-to-Remember-Five-Stories-That-Defined-Arlington-in-2026",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-151233/01-a-year-to-remember-five-stories-that-defined-arl/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "A Year to Remember: Five Stories That Defined Arlington in 2026",
+    "caption": "By Cynthia Lemus, Office of Communication. If 2026 proved anything, it is that Arlington knows how to make history.\n\nThe city welcomed hundreds of thousands of international visitors, hosted world-class sporting events, celebrated major community investments and marked its 150th anniversary. From the Entertainment District to neighborhoods across the city, here are five stories that defined Arlington in 2026.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/A-Year-to-Remember-Five-Stories-That-Defined-Arlington-in-2026\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "8ae271b7fc2e386a",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "A Year to Remember: Five Stories That Defined Arlington in 2026",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. By Cynthia Lemus, Office of Communication. If 2026 proved anything, it is that Arlington knows how to make history. The city welcomed hundreds of thousands of international visitors, hosted world-class sporting events, celebrated major community investments and marked its 150th anniversary. From the Entertainment District to neighborhoods across the city, here are five stories that defined Arlington in 2026. Arlington made history in 2026 as host of two major sporting events. In March, more than 70,000 fans attended the inaugural INDYCAR Grand Prix of Arlington , as drivers raced along a 2.73-mile street circuit surrounding AT&T Stadium and Globe Life Field. Then came the FIFA World Cup 2026™ . AT&T Stadium hosted nine matches, including a semifinal, welcoming more than 631,000 spectators throughout June and…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/A-Year-to-Remember-Five-Stories-That-Defined-Arlington-in-2026",
+    "published": "2026-12-18T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-top-stories-2026.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-top-stories-2026.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.7044
+  }
+}
