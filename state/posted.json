@@ -704,11 +704,6 @@
       "reason": "daily cap for politics reached",
       "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
     },
-    "2f99f4a1b3719edf": {
-      "at": "2026-12-16T17:48:55.491852+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Ex-FWPD officer who pleaded guilty to off‑duty shooting will now have a trial, lawyer says"
-    },
     "3081e3455b8cc444": {
       "at": "2026-12-17T03:46:19.501072+00:00",
       "reason": "daily cap for crime reached",
@@ -894,6 +889,11 @@
       "reason": "daily cap for culture reached",
       "title": "Hottest design trends for Fort Worth homes hitting the market in 2027"
     },
+    "903c3234904f768b": {
+      "at": "2026-12-18T18:15:07.868017+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Charges upgraded to capital murder for man accused of leaving 1-year-old's body in Dallas park backpack"
+    },
     "90cb5354a347392a": {
       "at": "2026-12-17T03:46:19.501076+00:00",
       "reason": "daily cap for crime reached",
@@ -928,11 +928,6 @@
       "at": "2026-12-16T20:50:54.812581+00:00",
       "reason": "daily cap for sports reached",
       "title": "Answering questions about Castellanos' eligibility, Texas Tech and the playoff"
-    },
-    "a2a97bf2aef1c3ec": {
-      "at": "2026-12-16T17:48:55.491836+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Police seek help to identify man who abandoned 9 newborn puppies outside North Texas animal shelter in freezing temperatures"
     },
     "a89db33a500d3484": {
       "at": "2026-12-17T18:14:38.031538+00:00",
@@ -1004,11 +999,6 @@
       "reason": "daily cap for crime reached",
       "title": "Three men indicted for Fort Worth prison drone smuggling drug scheme"
     },
-    "d80c351f4a7f9843": {
-      "at": "2026-12-16T18:13:55.319204+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Two 21-year-olds shot and killed days apart on the same Dallas street"
-    },
     "e1de76d91bf7893b": {
       "at": "2026-12-17T22:16:31.853856+00:00",
       "reason": "daily cap for crime reached",
@@ -1033,11 +1023,6 @@
       "at": "2026-12-17T01:45:00.210012+00:00",
       "reason": "daily cap for politics reached",
       "title": "Texas Comptroller Huffines touts $5M in staff bonuses, buying $500M in gold as he prepares exit"
-    },
-    "f9d355455a910c9f": {
-      "at": "2026-12-16T17:48:55.491850+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Free & Fun in Arlington | December 16-23, 2026"
     },
     "fb73ab15649d0e32": {
       "at": "2026-12-16T19:54:18.619144+00:00",
@@ -10414,7 +10399,7 @@
       "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like"
     },
     "284a69142f681d37": {
-      "at": "2026-12-18T15:45:01.615643+00:00",
+      "at": "2026-12-18T18:15:07.868618+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
@@ -10437,11 +10422,6 @@
       "at": "2026-12-18T17:17:59.646415+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
-    },
-    "491562ccd71b31a5": {
-      "at": "2026-12-17T17:46:13.729628+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
     },
     "545c1b3ef2793c67": {
       "at": "2026-12-18T02:43:11.364802+00:00",
@@ -10499,7 +10479,7 @@
       "title": "New BBQ restaurant Smokehouse Republic fires up in southeast Fort Worth"
     },
     "d75f00d02af9403f": {
-      "at": "2026-12-18T15:45:01.615636+00:00",
+      "at": "2026-12-18T18:15:07.868609+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
     },
@@ -10509,7 +10489,7 @@
       "title": "Texas Sen.-elect James Talarico meets Pope Leo XIV, invites him to Texas"
     },
     "e1cfd7f8741544f2": {
-      "at": "2026-12-18T15:45:01.615641+00:00",
+      "at": "2026-12-18T18:15:07.868614+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     }
