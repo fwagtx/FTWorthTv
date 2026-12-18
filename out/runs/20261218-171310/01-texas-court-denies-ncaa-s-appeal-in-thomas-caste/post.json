@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-171310/01-texas-court-denies-ncaa-s-appeal-in-thomas-caste/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-171310/01-texas-court-denies-ncaa-s-appeal-in-thomas-caste/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility case",
+    "caption": "A Texas court quickly shut down the NCAA's latest effort to deny the Texas Tech QB's eligibility for the CFP. The NCAA filed the appeal mere hours after a Lubbock judge cleared him to play with a temporary restraining order.\n\nJudge John Grace's TRO signed late Thursday night bars the NCAA from declaring Castellanos ineligible for 14 days.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/ncaa-appeals-court-thomas-castellanos-texas-techs-cfp-miami/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e0aff0b85b3d5a0c",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility case",
+    "summary": "A Texas court quickly shut down the NCAA's latest effort to deny the Texas Tech QB's eligibility for the CFP. The NCAA's latest appeal to stop Texas Tech quarterback Thomas Castellanos from playing in Saturday's College Football Playoff game against Miami has been denied, according to a document released by the Seventh District of Texas Court in Amarillo Friday afternoon. The NCAA filed the appeal mere hours after a Lubbock judge cleared him to play with a temporary restraining order. Judge John Grace's TRO signed late Thursday night bars the NCAA from declaring Castellanos ineligible for 14 days. It also bars the NCAA from punishing Texas Tech for playing him, including by forcing the Red Raiders to forfeit games or vacate wins. \"Once the games are played, those losses cannot be undone,\" Grace wrote. No. 10 seed Texas Tech plays No. 7 seed Miami at 6:30 p.m. CT at Hard Rock Stadium.…",
+    "url": "https://www.cbssports.com/college-football/news/ncaa-appeals-court-thomas-castellanos-texas-techs-cfp-miami/",
+    "published": "2026-12-18T23:05:45+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/18/1e212de8-1501-45cd-b85a-202c91240702/texas-tech-courth-1.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6696
+  }
+}
