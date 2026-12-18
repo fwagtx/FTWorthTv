@@ -1034,11 +1034,6 @@
       "reason": "daily cap for politics reached",
       "title": "Texas Comptroller Huffines touts $5M in staff bonuses, buying $500M in gold as he prepares exit"
     },
-    "f65eddd5fe77d600": {
-      "at": "2026-12-16T16:48:28.133787+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Evans & Rosedale Groundbreaking | City of Fort Worth"
-    },
     "f9d355455a910c9f": {
       "at": "2026-12-16T17:48:55.491850+00:00",
       "reason": "daily cap for community reached",
@@ -8011,6 +8006,11 @@
       "at": "2026-11-23T23:50:26.016678+00:00",
       "reason": "FOX 4's Cowboys blood-drive raffle: the same Cowboys and Carter BloodCare blood drive posted at 12:15, with AT&T Stadium standing in for a b"
     },
+    "03198897056c75f3": {
+      "at": "2026-12-18T17:17:59.645122+00:00",
+      "reason": "not Fort Worth or regional news: KENS 5 San Antonio's story on a Spring Branch high school's fans (Smithson Valley) gathering at their own f",
+      "title": "One win from a three-peat: Smithson Valley fans invited to give their Rangers a state-sized sendoff"
+    },
     "0371ea918b3d54b5": {
       "at": "2026-12-09T23:56:42.622957+00:00",
       "reason": "photo: the library's 'Big Christmas present' (a giant lit gift box in a square in Warsaw) stood in for Fort Worth-area homes and neighborhoo",
@@ -10408,11 +10408,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County"
     },
-    "0466b0be6ebc89c0": {
-      "at": "2026-12-17T16:46:53.244452+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
-    },
     "21eda2bd9622801b": {
       "at": "2026-12-18T16:17:00.548486+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10423,18 +10418,18 @@
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
+    "292023891bdb80f0": {
+      "at": "2026-12-18T17:17:59.646421+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Avengers: Doomsday’ Conquers All-Time Preview Record With $75M U.S.; ‘Dune 3’ Rises To $20M – Box Office Update"
+    },
     "3578d218eeb91647": {
-      "at": "2026-12-18T14:43:35.921265+00:00",
+      "at": "2026-12-18T17:17:59.646419+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "CFP picks as Texas Tech gets QB back | 49ers lose Mike Evans in 'TNF' victory"
     },
-    "3c82daf9b2fa8e9f": {
-      "at": "2026-12-17T16:46:53.244464+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
-    },
     "47bdc75be3b694a0": {
-      "at": "2026-12-18T14:43:35.921268+00:00",
+      "at": "2026-12-18T17:17:59.646415+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10453,6 +10448,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
+    "69c2ced45b38025a": {
+      "at": "2026-12-18T17:17:59.645139+00:00",
+      "reason": "retry: the caption opened 'Airport Whataburger said ...' where WFAA's summary says 'Whataburger said ...' (the writer took the headline's 'A",
+      "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage"
+    },
     "6bab180aa2bc050f": {
       "at": "2026-12-18T12:47:52.240838+00:00",
       "reason": "retry: the card's picture was an illustration made for The Texas Tribune and ProPublica (Emily Scherer) from the Tribune's images and docume",
@@ -10468,6 +10468,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
+    "9ecbf6ac0707c4f7": {
+      "at": "2026-12-18T17:17:59.646418+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Avengers: Doomsday’ Breaks Box Office Record With $75 Million in Previews, Beating ‘Spider-Man: Brand New Day’"
+    },
     "aa48d4e2c32fbb20": {
       "at": "2026-12-18T14:20:04.296190+00:00",
       "reason": "retry: the caption was the headline again: the release's one sentence (\"... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, .",
@@ -10479,7 +10484,7 @@
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-18T14:43:35.921257+00:00",
+      "at": "2026-12-18T17:17:59.646411+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10502,11 +10507,6 @@
       "at": "2026-12-18T15:45:01.615641+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
-    },
-    "f02e2cdfd85e88ea": {
-      "at": "2026-12-17T16:46:53.244461+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "PT Solutions, Part of Texas Health, Expands Access to Rehabilitation Care with Two New Clinics"
     }
   },
   "used_photos": [
