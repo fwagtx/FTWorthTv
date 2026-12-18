@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T20:32:39.079711+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-134239/03-randy-newman-s-latest-song-is-about-taylor-swift/post.jpg",
+    "credit": "Photo: iHeartRadioCA via Wikimedia Commons (CC BY 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_Golden_Globes_2024_(Enhanced,_cropped)_1.jpg",
+    "photo_id": "commons-148869467",
+    "subject": "entity:taylor swift"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-134239/03-randy-newman-s-latest-song-is-about-taylor-swift/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Randy Newman’s Latest Song Is About Taylor Swift",
+    "caption": "Randy Newman released new music on Friday, and his muse was none other than his fellow Toy Story songwriter Taylor Swift. Newman dropped “Take Me Back (My Night of Glory),” his first non-soundtrack single in six years, on Friday.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f9916f0e585e371b",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "Randy Newman’s Latest Song Is About Taylor Swift",
+    "summary": "Newman dropped “Take Me Back (My Night of Glory),” his first non-soundtrack single in six years, on Friday. Randy Newman released new music on Friday, and his muse was none other than his fellow Toy Story songwriter Taylor Swift. Newman’s latest single, “Take Me Back (My Night of Glory),” his first non-soundtrack song in six years, is about when Newman performed a duet of “You’ve Got a Friend In Me” at the Toy Story 5 film premiere with Swift back in June. He debuted the song at an intimate concert at The Largo in Los Angeles last week as well. “Take me back / to where I was part of the story / yes, I was / of the grandest celebrity the world has ever known,” Newman sings. He also referenced Swift and husband Travis Kelce’s wedding from this year, singing, “I heard that she got married to a tight end from Cleveland.” Related Stories Movies Pixar Honored as PETA's 2026 Company of the…",
+    "url": "https://www.hollywoodreporter.com/music/music-news/randy-newman-releases-taylor-swift-inspired-single-1236780189/",
+    "published": "2026-12-18T19:19:48+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "feed_tags": [
+        "Music",
+        "Music News",
+        "Randy Newman",
+        "Taylor Swift",
+        "Toy Story 5"
+      ],
+      "scope": "national",
+      "national_term": "taylor swift"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.4127
+  }
+}
