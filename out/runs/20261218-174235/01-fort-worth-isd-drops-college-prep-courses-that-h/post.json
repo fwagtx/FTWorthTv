@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-174235/01-fort-worth-isd-drops-college-prep-courses-that-h/post.jpg",
+    "credit": "Photo: Camilo Diaz | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/18/fort-worth-isd-drops-college-prep-courses-that-helped-boost-readiness-ratings/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-174235/01-fort-worth-isd-drops-college-prep-courses-that-h/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth ISD drops college-prep courses that helped boost readiness ratings",
+    "caption": "Without the courses, the share of 2026 graduates deemed college, career or military ready drops from 93.2% to 69%. No longer will Fort Worth ISD take the easy way out to determine whether graduates are labeled ready for life after high school.\n\nHigh schools used to rely on a flawed college-prep course, Deputy Superintendent Mohammed Choudhury told the board of managers Dec. 8. Now, the district plans to meaningfully prepare students for college, a career and military, all while still meeting state accountability standards.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/18/fort-worth-isd-drops-college-prep-courses-that-helped-boost-readiness-ratings/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "82c4c33641c99870",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth ISD drops college-prep courses that helped boost readiness ratings",
+    "summary": "Without the courses, the share of 2026 graduates deemed college, career or military ready drops from 93.2% to 69%. No longer will Fort Worth ISD take the easy way out to determine whether graduates are labeled ready for life after high school. High schools used to rely on a flawed college-prep course, Deputy Superintendent Mohammed Choudhury told the board of managers Dec. 8. Now, the district plans to meaningfully prepare students for college, a career and military, all while still meeting state accountability standards. “What we have begun to do is wean off of college prep,” Choudhury said. “It wasn’t easy, I will tell you, because it was the easiest way to get what I call a cheap CCMR point.” He presented data illustrating how heavily some of Fort Worth’s high schools relied on the courses to meet state accountability standards for college, career and military readiness and outlined…",
+    "url": "https://fortworthreport.org/2026/12/18/fort-worth-isd-drops-college-prep-courses-that-helped-boost-readiness-ratings/",
+    "published": "2026-12-18T23:35:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2024/09/SchoolBoard_Sep17_CamiloDiaz0153-300x200.jpg",
+    "image_credit": "Photo: Camilo Diaz | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "#Lead",
+        "Fort Worth ISD"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Deputy Superintendent Mohammed Choudhury speaks to Steven Poole, executive director of the United Educators Association, while former Superintendent Karen Molinar listens after a Fort Worth ISD school board special meeting Sept. 17, 2024, a",
+      "page_credit": "Camilo Diaz | Fort Worth Report"
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 1.4368
+  }
+}
