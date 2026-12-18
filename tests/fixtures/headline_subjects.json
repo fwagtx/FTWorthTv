@@ -1229,5 +1229,15 @@
    "sundance-square"
   ],
   "lesson": "Dec 17 (render 975): the Business Press's pitch by a Keller founder for his own business-development platform drew \"Keller Recreation Center\" (Larry D. Moore, CC BY 4.0) from the writer's \"Keller Texas\" search: a founder, an entrepreneur or a business owner named in a headline is a person, and no town view or skyline stands in (the writer's search is tested in test_render_975_rules)"
+ },
+ {
+  "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+  "body": "Temporary order covers all remaining Texas Tech games. LUBBOCK (AP) – A hometown judge on Thursday night cleared the way for Texas Tech starting quarterback Thomas Castellanos to play in the Red Raiders' first-round College Football Playoff game at Miami this weekend. Judge John Grace issued a temporary restraining order allowing Castellanos to play after a hearing in Lubbock County District Court.",
+  "category": "sports",
+  "mode": "entity",
+  "not_topics": [
+   "texas-tech"
+  ],
+  "lesson": "Dec 18 (render 987): CBS News Texas's AP story on a Lubbock County judge's restraining order that lets the QB play drew an empty Jones AT&T Stadium (topic:texas-tech, Falcon8765, CC BY-SA 3.0): a court case is decided in a courtroom, never on the field, so the team's stadium stays out and the card shows the QB or goes out as a sports text card (the words are tested in test_render_987_a_court_case_is_never_the_stadium)"
  }
 ]

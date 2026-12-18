@@ -787,10 +787,24 @@ STADIUM_TOPICS = {"att-stadium", "globe-life-field", "aac", "stars-ice", "toyota
 # HopeKids shopping spree at a Preston Hollow toy store) drew the Stars' ice at the American Airlines Center on a game night
 _OFF_FIELD_WORDS = (r"shopping spree|nonprofits?|holiday cheer|serious(?:ly)? ill(?:ness(?:es)?)?|life-threatening|"
                     r"hospital visits?|visit(?:s|ed|ing)? (?:sick |young )?(?:kids|children|patients)")
+# Dec 18, render 987: CBS News Texas's (AP) "Judge clears Texas Tech QB Thomas Castellanos to play in College Football
+# Playoff at Miami" (a Lubbock County judge's restraining order against the NCAA) drew an empty Jones AT&T Stadium
+# (topic:texas-tech): a court case is argued and decided in a courtroom, never on the field. Aaron Judge, a basketball
+# court and a team's bowl eligibility are still the game, and a stadium the story names is what its case is about (Nov 24:
+# "Judge rejects lawsuit to stop deal extending Dallas Cowboys lease of AT&T Stadium without election")
+_COURT_CASE_WORDS = (r"lawsuits?|sues|sued|suing|litigation|restraining orders?|(?-i:TROs?)|injunctions?|courtroom|court of appeals|"
+                     r"court (?:orders?|rulings?|hearings?|cases?|filings?|dates?|battles?|fights?|records|documents)|"
+                     r"(?:district|appeals|appellate|supreme|federal|county|state|bankruptcy|circuit|civil|criminal) court|"
+                     r"judge (?:clears?|cleared|rules?|ruled|grants?|granted|denies|denied|blocks?|blocked|orders?|ordered|"
+                     r"rejects?|rejected|issues?|issued|sides? with|sided with)|"
+                     r"eligibility (?:fights?|battles?|disputes?|saga|case|lawsuit|hearing|ruling)|"
+                     r"(?:regain|regains|regained|restore|restores|restored|lose|loses|lost|losing) (?:his |her |their )?eligibility|"
+                     r"(?:ruled|declared|deemed) ineligible|ineligible (?:qb|quarterback|players?)|forum shopping")
 _NOT_A_GAME_RE = re.compile(r"\b(?:blood drive|toy drive|food drive|coat drive|clothing drive|donors?|donat\w*|volunteers?|charity|"
                             r"fundraiser|job fair|hiring event|vaccin\w*|clinic|graduation|commencement|lighting ceremony|"
                             r"partnership|giveaway|turkey|jobs?|employ\w*|workers?|staffers?|disabilit\w*|condiments?|"
                             r"concessions?|vendors?|watch (?:party|parties)|viewing (?:party|parties)|" + _OFF_FIELD_WORDS + r")\b", re.I)
+_COURT_CASE_RE = re.compile(r"\b(?:" + _COURT_CASE_WORDS + r")\b", re.I)
 
 
 # the headline itself says the story is people off the field (a drive, a job, workers), so the venue and the team are where
@@ -814,9 +828,12 @@ def venue_or_team(name: str) -> bool:
 
 
 def drop_stadiums_off_the_field(topics: list[str], text: str) -> list[str]:
-    if not _NOT_A_GAME_RE.search(text or ""):
-        return topics
-    return [t for t in topics if t not in STADIUM_TOPICS]
+    if _NOT_A_GAME_RE.search(text or ""):
+        return [t for t in topics if t not in STADIUM_TOPICS]
+    if _COURT_CASE_RE.search(text or ""):           # render 987: a judge's order is not the team's empty stadium
+        low = (text or "").lower()
+        return [t for t in topics if t not in STADIUM_TOPICS or any(v in low for v in VENUE_NAMES.get(t, ()))]
+    return topics
 
 
 # a show coming to a local stage takes the stage, not a photo of another company's production: Nov 24, "Mamma Mia! coming

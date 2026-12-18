@@ -12517,3 +12517,33 @@ def test_render_986_rules(monkeypatch):
     # the Tribune's own staff and its own source images stay the Tribune's
     assert not credited("Emily Scherer for The Texas Tribune", "Emily Scherer for The Texas Tribune. Source images: The Texas Tribune.")
     assert not credited("Bob Daemmrich for The Texas Tribune", "Lt. Gov. Dan Patrick at the Capitol.")
+
+
+def test_render_987_a_court_case_is_never_the_stadium():
+    """Dec 18, render 987: CBS News Texas's AP "Judge clears Texas Tech QB Thomas Castellanos to play in College Football
+    Playoff at Miami" drew an empty Jones AT&T Stadium (topic:texas-tech). A court case is argued and decided in a courtroom:
+    a lawsuit, a restraining order, an injunction or an eligibility ruling keeps the team's stadium out, unless the case is
+    about the stadium itself."""
+    from ftworthtv.images.library import drop_stadiums_off_the_field
+    from ftworthtv.images.subject import plan_subject
+    title = "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
+    body = ("Temporary order covers all remaining Texas Tech games. LUBBOCK (AP) – A hometown judge on Thursday night cleared the way for Texas Tech starting quarterback Thomas Castellanos to play in the Red Raiders' first-round College Football Playoff game at Miami this weekend. Judge John Grace issued a temporary restraining order allowing Castellanos to play after a hearing in Lubbock County District Court.")
+    plan = plan_subject(title, body, "sports")
+    assert plan.mode == "entity" and "texas-tech" not in plan.entity_topics, plan
+    for text in ("Texas Tech QB Thomas Castellanos sues NCAA to regain eligibility",
+                 "Texas Tech QB files lawsuit calling on court to restore eligibility, NCAA blasts 'forum shopping'",
+                 "Judge grants TRO to Castellanos, clearing way for Texas Tech QB to play in CFP",
+                 "Texas Tech QB Thomas Castellanos gets court order allowing him to play in CFP game vs. Miami",
+                 "Texas Tech would forfeit CFP game if ineligible QB Castellanos plays, committee says",
+                 "Trimble lawyer: Asking Kentucky Supreme Court to reinstate injunction"):
+        assert drop_stadiums_off_the_field(["texas-tech", "texas-am"], text) == [], text
+    # a stadium the case is about stays (Nov 24, the Cowboys' lease), and so do the games
+    lease = "Judge rejects lawsuit to stop deal extending Dallas Cowboys lease of AT&T Stadium without election"
+    assert drop_stadiums_off_the_field(["att-stadium"], lease) == ["att-stadium"]
+    venues = ["globe-life-field", "tcu-football", "aac", "texas-tech"]
+    for text in ("Rangers host Yankees as Aaron Judge returns to the lineup",
+                 "TCU needs one win for bowl eligibility against Baylor",
+                 "Mavericks guard returns to the court after knee surgery",
+                 "Texas Tech hosts Oklahoma State at Jones AT&T Stadium",
+                 "Tropical storm watch: TCU hosts SMU on Saturday"):
+        assert drop_stadiums_off_the_field(list(venues), text) == venues, text
