@@ -9936,6 +9936,11 @@
       "reason": "Netflix House Las Vegas again (Las Vegas is in the summary and the URL): not Fort Worth news, and the photo is a stock TV remote",
       "title": "Netflix Is Recreating Willy Wonka’s Chocolate Factory for Its Latest Experiential Push"
     },
+    "c7df6702d6398b57": {
+      "at": "2026-12-18T16:17:00.547084+00:00",
+      "reason": "photo does not fit: the library's downtown Fort Worth skyline over a parking lot (beat:skyline) stands in for a city service, the 311 contac",
+      "title": "Fort Worth 311 now offers customer service in Spanish via text"
+    },
     "c832f03c76bc50fc": {
       "at": "2026-11-24T13:24:16.478705+00:00",
       "reason": "WFAA's 'Texas high school football: Playoff matchups, schedule': a statewide listing with a one-line caption, and a Dell City ISD school bus"
@@ -10425,7 +10430,7 @@
       "title": "Texas saw slowest population growth since 1988 amid immigration crackdown"
     },
     "21eda2bd9622801b": {
-      "at": "2026-12-18T13:44:51.361242+00:00",
+      "at": "2026-12-18T16:17:00.548486+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like"
     },
@@ -10459,18 +10464,23 @@
       "reason": "no picture of the subject that we may use",
       "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
     },
+    "591f52a3aea13bdc": {
+      "at": "2026-12-18T16:17:00.548492+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "For fourth consecutive year, Texas adds more new residents than any other state"
+    },
     "6bab180aa2bc050f": {
       "at": "2026-12-18T12:47:52.240838+00:00",
       "reason": "retry: the card's picture was an illustration made for The Texas Tribune and ProPublica (Emily Scherer) from the Tribune's images and docume",
       "title": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure."
     },
     "833ac6bd91355847": {
-      "at": "2026-12-18T13:44:51.361250+00:00",
+      "at": "2026-12-18T16:17:00.548495+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
     "8eebb597500f23d0": {
-      "at": "2026-12-18T13:44:51.361254+00:00",
+      "at": "2026-12-18T16:17:00.548498+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
@@ -10514,20 +10524,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
-    "edb26fa516e9f588": {
-      "at": "2026-12-17T15:48:26.160617+00:00",
-      "reason": "retry: the same Mansfield ISD board vote as the Fort Worth Report's \"2 schools will close as Mansfield ISD addresses budget, enrollment issu",
-      "title": "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
-    },
     "f02e2cdfd85e88ea": {
       "at": "2026-12-17T16:46:53.244461+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "PT Solutions, Part of Texas Health, Expands Access to Rehabilitation Care with Two New Clinics"
-    },
-    "f61935c9f34f9e51": {
-      "at": "2026-12-17T15:48:26.162499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Comptroller Huffines touts $5M in staff bonuses, buying $500M in gold as he prepares exit"
     }
   },
   "used_photos": [
