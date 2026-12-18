@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 3
+    "2026-12-18": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -318,9 +318,10 @@
       "weather": 1
     },
     "2026-12-18": {
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
-      "sports": 1
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -474,7 +475,8 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 3
+      "rss": 4,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -629,7 +631,8 @@
       "texas": 3
     },
     "2026-12-18": {
-      "local": 3
+      "dfw": 1,
+      "local": 4
     }
   },
   "deferred": {
@@ -1095,7 +1098,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T07:17:00-06:00",
+  "last_post_at": "2026-12-18T08:07:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1358,6 +1361,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be",
       "url": "https://fortworthreport.org/2026/12/16/fort-worth-commission-oks-2026-public-art-bond-plan-heres-where-future-projects-could-be/"
+    },
+    "0af65783326864e8": {
+      "at": "2026-12-18T07:42:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474423083",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8201336415973819268",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: North Texas faces brief warmup into the 70s before big temperature drop for Christmas",
+      "url": "https://www.fox4news.com/weather/dallas-weather-north-texas-faces-brief-warmup-70s-before-big-temperature-drop-christmas"
     },
     "0bd65867a7b07758": {
       "at": "2026-12-07T12:53:00-06:00",
@@ -7556,6 +7572,19 @@
       "title": "Arlington ISD connects students with their culinary dreams",
       "url": "https://www.youtube.com/watch?v=dDvFfG7JRD0"
     },
+    "fb2b123467b9bebe": {
+      "at": "2026-12-18T08:07:00-06:00",
+      "category": "crime",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "474423130",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8042854696284108292",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "1 man killed, 2 people injured in Fort Worth shooting",
+      "url": "https://www.youtube.com/watch?v=59gcbsQXYNU"
+    },
     "fc62da39f45d0a39": {
       "at": "2026-11-25T09:40:00-06:00",
       "category": "crime",
@@ -10324,7 +10353,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 529,
+  "total_posts": 531,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10375,6 +10404,11 @@
       "at": "2026-12-18T02:43:11.364802+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
+    },
+    "6bab180aa2bc050f": {
+      "at": "2026-12-18T12:47:52.240838+00:00",
+      "reason": "retry: the card's picture was an illustration made for The Texas Tribune and ProPublica (Emily Scherer) from the Tribune's images and docume",
+      "title": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure."
     },
     "93375cb7557b0418": {
       "at": "2026-12-17T14:49:31.393978+00:00",
