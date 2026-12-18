@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 15
+    "2026-12-18": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -319,7 +319,7 @@
     },
     "2026-12-18": {
       "business": 1,
-      "community": 2,
+      "community": 3,
       "crime": 3,
       "culture": 1,
       "other": 1,
@@ -479,7 +479,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -636,7 +636,7 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 8,
+      "local": 9,
       "national": 1,
       "texas": 3
     }
@@ -847,6 +847,11 @@
       "reason": "daily cap for community reached",
       "title": "2026 Christmas Closings and Service Schedules in Arlington"
     },
+    "ad0ac7fb31ba0b90": {
+      "at": "2026-12-18T23:43:55.413022+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Fort Worth mission helps families in need make Christmas special"
+    },
     "ad53fdea281bc122": {
       "at": "2026-12-17T00:14:35.555586+00:00",
       "reason": "daily cap for community reached",
@@ -914,7 +919,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T17:26:00-06:00",
+  "last_post_at": "2026-12-18T17:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4100,6 +4105,19 @@
       "source": "NBC 5 DFW",
       "title": "Plano weighs future Stars arena as exclusive talks end; Mavs choose downtown Dallas",
       "url": "https://www.nbcdfw.com/news/sports/stars-central/plano-weighs-future-of-stars-arena-as-exclusive-talks-end-mavs-choose-downtown-dallas/4113689/"
+    },
+    "82c4c33641c99870": {
+      "at": "2026-12-18T17:56:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475292967",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=9206207269732827563",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth ISD drops college-prep courses that helped boost readiness ratings",
+      "url": "https://fortworthreport.org/2026/12/18/fort-worth-isd-drops-college-prep-courses-that-helped-boost-readiness-ratings/"
     },
     "82f37e3407c9a986": {
       "at": "2026-12-03T18:50:02-06:00",
@@ -10340,7 +10358,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 541,
+  "total_posts": 542,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10377,10 +10395,25 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "CFP picks as Texas Tech gets QB back | 49ers lose Mike Evans in 'TNF' victory"
     },
+    "386d5c5f6eb44188": {
+      "at": "2026-12-18T23:43:55.414082+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Kendrick Lamar & Dave Free Exit as Producers of Movie With ‘South Park’ Creators After Years of Delays"
+    },
+    "41a8dcde568a5ff9": {
+      "at": "2026-12-18T23:43:55.414069+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas lawmakers developing statewide e-bike safety proposals after recent crashes"
+    },
     "43e0053d2267b833": {
       "at": "2026-12-18T22:13:13.388667+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston suburb reports increased helmet use after adopting new e-bike safety ordinance"
+    },
+    "4633ebd59d7d13a7": {
+      "at": "2026-12-18T23:43:55.414088+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Kendrick Lamar & Dave Free’s pgLang, Park County Part Ways On Matt Stone And Trey Parker Film As Project Continues To Move Forward At Paramo"
     },
     "479bdf58b5381e7e": {
       "at": "2026-12-18T22:44:30.944266+00:00",
@@ -10401,6 +10434,11 @@
       "at": "2026-12-18T21:17:36.630298+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
+    },
+    "657d115c7bc4cdd6": {
+      "at": "2026-12-18T23:43:55.414079+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
     },
     "69c2ced45b38025a": {
       "at": "2026-12-18T17:17:59.645139+00:00",
@@ -10423,8 +10461,8 @@
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
     "8fddf16941dd2b30": {
-      "at": "2026-12-18T21:17:36.628550+00:00",
-      "reason": "retry: the Commons file found for Kendrick Lamar (\"Ag cur leathanach ar Vicipéid in eagar Kendrick Lamar Campa Samhraidh Vicipéid 2025.jpg\")",
+      "at": "2026-12-18T23:43:55.414084+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker and Matt Stone"
     },
     "9c72cf1a3cc33cac": {
