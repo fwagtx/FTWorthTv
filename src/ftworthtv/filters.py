@@ -386,6 +386,16 @@ _FEATURE_TITLE_RE = re.compile(r"(?:^|[:—–]\s*|,\s+)(?:how(?! to\b)|why|insi
                                r"\bappears? to (?:have|show|tease|hint at|confirm|reference)\b|"
                                # Nov 24: CBS Sports' "One year after 11-0 start, Texas A&M enters rivalry week as a cautionary tale"
                                r"\bcautionary tale\b|\bwhat went wrong\b|\bpost-?mortem\b|"
+                               # Dec 18, render 992: ESPN's "Nobody has dealt with tough opponents more than Arch Manning and
+                               # Texas" ("Has their tough path to the CFP prepared them well?"), an analysis piece, was drafted
+                               # as a sports text card: a headline that argues a superlative (nobody, no one, no team has ...
+                               # more than, better than, quite like) is a column's case. A count is not an argument: "No one
+                               # hurt after car plunges more than 30 feet" names no such verb, and "more than 30" is a number
+                               r"^(?:nobody|no one|no-one|no team|no player|no program|no school|no coach|no quarterback|no club|"
+                               r"no franchise|no other \w+)\s+(?:has|have|had|does|did|can|could)\b[^.:?!]{0,90}?\b"
+                               r"(?:more than|better than|quite like|harder than|tougher than|longer than)\s+"
+                               r"(?!(?:\d|\$|an?\b|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|nine\b|ten\b|dozens?\b|"
+                               r"half\b|hundreds?\b|thousands?\b|millions?\b))|"
                                # Nov 24: Variety's "'To Me, My X-Men': James Marsden Says It Was 'Important' for Cyclops ...": a
                                # quote, a colon and someone saying something is an interview
                                r"^[‘'\"“][^’'\"”]{3,80}[’'\"”]\s*:\s.*\bsays\b|"

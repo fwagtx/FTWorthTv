@@ -12630,3 +12630,17 @@ def test_render_989_rules(settings, now):
                               title=name)
     assert not_a_photo(cand("Viltrox booth model at 2026 China P&E 20260516153813.jpg"))
     assert not not_a_photo(cand("Shenzhen skyline at dusk 2026.jpg"))
+
+
+def test_render_992_rules():
+    """Dec 18, render 992: ESPN's "Nobody has dealt with tough opponents more than Arch Manning and Texas" ("Has their tough path
+    to the CFP prepared them well?"), an analysis piece, was drafted as a sports text card."""
+    from ftworthtv.filters import national_feature
+    url = "https://www.espn.com/college-football/story/_/id/50790797/arch-manning-texas-longhorns-cfp-tough-opponents"
+    assert national_feature("Nobody has dealt with tough opponents more than Arch Manning and Texas", url)
+    assert national_feature("No team has done it better than the Longhorns this season")
+    # a count is not an argument, and news that starts "No one" stays news
+    assert not national_feature("No one hurt after car plunges more than 30 feet off bridge")
+    assert not national_feature("No one has scored more than 30 points against Texas this season")
+    assert not national_feature("No one was injured when more than a dozen cars crashed on I-35W")
+    assert not national_feature("Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami")
