@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 9
+    "2026-12-18": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -319,6 +319,7 @@
     },
     "2026-12-18": {
       "business": 1,
+      "community": 1,
       "crime": 2,
       "politics": 2,
       "sports": 3,
@@ -476,7 +477,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -633,7 +634,7 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 4,
+      "local": 5,
       "texas": 2
     }
   },
@@ -963,21 +964,6 @@
       "reason": "daily cap for community reached",
       "title": "Forget reindeer. Fort Worth has bison for the holidays"
     },
-    "b5817ce6ce40a80d": {
-      "at": "2026-12-16T16:25:12.447636+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Suspect shot by off-duty Dallas ISD officer identified after armed ATM robbery, affidavit says"
-    },
-    "b9d80231409955aa": {
-      "at": "2026-12-16T16:25:12.447643+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Mansfield ISD approves school closures amid $20 million budget shortfall, dropping enrollment"
-    },
-    "c04fa574f806f24d": {
-      "at": "2026-12-16T16:25:12.447646+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Mansfield ISD school board approves campus consolidation plan"
-    },
     "c32103165130df42": {
       "at": "2026-12-18T02:43:11.363767+00:00",
       "reason": "daily cap for culture reached",
@@ -1023,11 +1009,6 @@
       "reason": "daily cap for crime reached",
       "title": "Two 21-year-olds shot and killed days apart on the same Dallas street"
     },
-    "db82c3bb17528f2c": {
-      "at": "2026-12-16T16:25:12.447651+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Mansfield ISD approves plan to consolidate schools"
-    },
     "e1de76d91bf7893b": {
       "at": "2026-12-17T22:16:31.853856+00:00",
       "reason": "daily cap for crime reached",
@@ -1037,11 +1018,6 @@
       "at": "2026-12-17T00:14:35.555631+00:00",
       "reason": "daily cap for politics reached",
       "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
-    },
-    "edb26fa516e9f588": {
-      "at": "2026-12-16T16:25:12.447640+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Mansfield ISD approves plan to consolidate campuses amid $20M shortfall"
     },
     "ef41915025b2c02d": {
       "at": "2026-12-16T20:50:54.812595+00:00",
@@ -1085,7 +1061,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T09:56:00-06:00",
+  "last_post_at": "2026-12-18T10:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5337,6 +5313,19 @@
       "source": "TCU Athletics",
       "title": "Five Horned Frogs Tabbed All-Texas Selections",
       "url": "https://gofrogs.com/news/2026/12/8/football-five-horned-frogs-tabbed-all-texas-selections"
+    },
+    "aa48d4e2c32fbb20": {
+      "at": "2026-12-18T10:56:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "474776863",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6167372660339852515",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "2026 Christmas Closings and Service Schedules in Arlington",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/2026-Christmas-Closings-and-Service-Schedules-in-Arlington"
     },
     "aa57a172837d72b4": {
       "at": "2026-11-28T12:19:00-06:00",
@@ -10412,7 +10401,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 535,
+  "total_posts": 536,
   "tried": {
     "00fc8ef99195ad27": {
       "at": "2026-12-18T01:13:18.913540+00:00",
@@ -10423,11 +10412,6 @@
       "at": "2026-12-17T16:46:53.244452+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
-    },
-    "1d43213ac5266169": {
-      "at": "2026-12-17T16:19:00.728299+00:00",
-      "reason": "retry: the photo is the Tribune's October file shot of Sabinal's main street (\"Welcome to SABINAL\"), a town the census story never names; th",
-      "title": "Texas saw slowest population growth since 1988 amid immigration crackdown"
     },
     "21eda2bd9622801b": {
       "at": "2026-12-18T16:17:00.548486+00:00",
@@ -10518,11 +10502,6 @@
       "at": "2026-12-18T15:45:01.615641+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
-    },
-    "e7d1fd100cb4a80b": {
-      "at": "2026-12-17T16:19:00.729748+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "f02e2cdfd85e88ea": {
       "at": "2026-12-17T16:46:53.244461+00:00",
