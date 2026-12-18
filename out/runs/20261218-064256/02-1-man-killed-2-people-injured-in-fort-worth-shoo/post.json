@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=59gcbsQXYNU",
+  "scheduled_at": "2026-12-18T13:07:56.086437+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "1 man killed, 2 people injured in Fort Worth shooting",
+    "caption": "WATCH: 1 man killed, 2 people injured in Fort Worth shooting\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=59gcbsQXYNU\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fb2b123467b9bebe",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "1 man killed, 2 people injured in Fort Worth shooting",
+    "summary": "1 man killed, 2 people injured in Fort Worth shooting. Police are investigating the incident.",
+    "url": "https://www.youtube.com/watch?v=59gcbsQXYNU",
+    "published": "2026-12-18T11:55:23+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/59gcbsQXYNU/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "59gcbsQXYNU",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 48,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.8723
+  }
+}

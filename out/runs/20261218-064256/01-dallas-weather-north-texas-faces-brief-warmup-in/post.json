@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-064256/01-dallas-weather-north-texas-faces-brief-warmup-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-064256/01-dallas-weather-north-texas-faces-brief-warmup-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas faces brief warmup into the 70s before big temperature drop for Christmas",
+    "caption": "North Texans looking for chilly holiday weather will get their wish by Christmas, right after a brief warm-up sends afternoon highs into the 70s early next week.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/weather/dallas-weather-north-texas-faces-brief-warmup-70s-before-big-temperature-drop-christmas\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0af65783326864e8",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas Weather: North Texas faces brief warmup into the 70s before big temperature drop for Christmas",
+    "summary": "North Texans looking for chilly holiday weather will get their wish by Christmas, right after a brief warm-up sends afternoon highs into the 70s early next week.",
+    "url": "https://www.fox4news.com/weather/dallas-weather-north-texas-faces-brief-warmup-70s-before-big-temperature-drop-christmas",
+    "published": "2026-12-18T12:22:59+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/e63409bf-41975572121-97.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9816
+  }
+}

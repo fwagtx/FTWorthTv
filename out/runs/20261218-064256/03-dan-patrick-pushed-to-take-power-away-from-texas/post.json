@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-18T13:32:56.086437+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-064256/03-dan-patrick-pushed-to-take-power-away-from-texas/post.jpg",
+    "credit": "Photo: The Texas Tribune and documents obtained by the Houston Chro",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17572310/dan-patrick-texas-higher-education",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-064256/03-dan-patrick-pushed-to-take-power-away-from-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure",
+    "caption": "The outgoing lieutenant governor worked to end DEI policies in higher education and to chip away at faculty’s job protections and influence. In spring 2025, Texas Lt. Gov. Dan Patrick took to social media to celebrate the state Senate’s passage of a bill that would significantly weaken the power of college and university faculty to decide what they teach.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17572310/dan-patrick-texas-higher-education\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6bab180aa2bc050f",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure.",
+    "summary": "The outgoing lieutenant governor worked to end DEI policies in higher education and to chip away at faculty’s job protections and influence. This article is co-published with the Houston Chronicle and ProPublica as part of an initiative to report on state and federal efforts to restrict local control. In spring 2025, Texas Lt. Gov. Dan Patrick took to social media to celebrate the state Senate’s passage of a bill that would significantly weaken the power of college and university faculty to decide what they teach. He’d targeted college curriculum more than a decade earlier, when, as a senator, he proposed a bill that would have prevented students from taking ethnic studies classes to fulfill history course requirements for graduation, but the measure failed. In the intervening 12 years, attitudes toward higher education within his Republican party had shifted dramatically, partly…",
+    "url": "https://feeds.texastribune.org/link/16799/17572310/dan-patrick-texas-higher-education",
+    "published": "2026-12-18T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Dan-Final_preview_maxWidth_3000_maxHeight_3000_ppi_72_embedColorProfile_true_quality_95.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: The Texas Tribune and documents obtained by the Houston Chro",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Higher Education",
+        "State Government",
+        "Dan Patrick",
+        "Lieutenant Governor",
+        "Texas A&M University",
+        "texas higher education",
+        "University of Texas-Austin",
+        "Well C Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Emily Scherer for The Texas Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by the Houston Chronicle.",
+      "page_credit": "The Texas Tribune and documents obtained by the Houston Chro"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.6821
+  }
+}
