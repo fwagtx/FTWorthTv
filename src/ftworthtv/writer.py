@@ -1904,9 +1904,16 @@ def _bare_surname_opener(first: str, title: str, out: list[str]) -> tuple[str, s
 
 
 # words that come before a surname without being a first name: titles and the places in team and agency names
+# Dec 18, render 995: WFAA's "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage" had the summary
+# "Whataburger said a bun delivery to Terminal D was delayed ..." and the caption opened "Airport Whataburger said ...": a
+# company that "said" read as a person's bare surname, and "Airport" as the first name the headline gave it. A place or an
+# institution (an airport, a terminal, a stadium, a school, a park, a street) is never a first name
 _NOT_A_GIVEN_NAME = frozenset("""mayor coach judge gov governor sen senator rep president chief officer officers sheriff dr mr mrs
     ms miss commissioner councilmember councilman councilwoman superintendent pastor rev detective deputy trooper sgt lt capt
-    texas dallas fort worth north south east west arlington tarrant county city state the new san los las el""".split())
+    texas dallas fort worth north south east west arlington tarrant county city state the new san los las el
+    airport airports terminal terminals stadium arena center centre park lake river creek university college school academy
+    hospital church street avenue road highway freeway parkway bridge district mall market plaza square station field hall
+    library museum zoo club company store restaurant downtown uptown midtown""".split())
 _NAME_WORD_RE = re.compile(r"[A-Z][a-z]+(?:-[A-Z][a-z]+)*")
 
 

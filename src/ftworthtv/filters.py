@@ -171,9 +171,27 @@ _OTHER_RANGERS_RE = re.compile(r"\b(?:mighty morphin(?: power)?|power|park|state
                                r"\brangers f\.?c\b\.?", re.I)
 
 
-def without_other_rangers(text: str) -> str:
-    """The text with every Rangers that is not the Texas Rangers taken out, for the place and team checks."""
-    return _OTHER_RANGERS_RE.sub(" ", text or "")
+# Dec 18, render 995: KENS 5's "One win from a three-peat: Smithson Valley fans invited to give their Rangers a state-sized
+# sendoff" (a Spring Branch high school's fans gathering at its field house before a title rematch with the Frisco Lone Star
+# Rangers) passed as DFW news on "Rangers" and "Frisco" and went to a sports text card: in a high school story the Rangers are
+# a school's team (Smithson Valley's, Frisco Lone Star's), never the ballclub, unless the story names the ballclub (a draft
+# pick, a clinic at Globe Life Field)
+_SCHOOL_SPORTS_RE = re.compile(r"\bhigh[- ]?schools?\b|\bhs[- ](?:football|sports|basketball|baseball|softball|soccer|volleyball)\b|"
+                               r"\b(?-i:UIL)\b|\bisds?\b|\bvarsity\b|\bbooster[- ]clubs?\b|\bfield[- ]?houses?\b|"
+                               r"\bstate (?:championships?|titles?|semifinals?|finals?)\b", re.I)
+_BALLCLUB_RE = re.compile(r"\btexas rangers\b|\bmlb\b|\bmajor leagues?\b|\bglobe life\b|\bspring training\b|\bworld series\b|"
+                          r"\bal west\b|\bminor leagues?\b|\bfarm system\b|\bbochy\b", re.I)
+_ANY_RANGERS_RE = re.compile(r"\brangers?\b", re.I)
+
+
+def without_other_rangers(text: str, context: str = "") -> str:
+    """The text with every Rangers that is not the Texas Rangers taken out, for the place and team checks. `context` (the
+    rest of the story: its headline, summary and link) tells a high school's Rangers from the ballclub."""
+    out = _OTHER_RANGERS_RE.sub(" ", text or "")
+    ctx = f"{text or ''} {context or ''}"
+    if _SCHOOL_SPORTS_RE.search(ctx) and not _BALLCLUB_RE.search(ctx):
+        out = _ANY_RANGERS_RE.sub(" ", out)
+    return out
 
 
 # Dec 10, render 716: KXAN's "'We almost can't help but grow': Texas State pushes to boost graduation rates, upgrade campuses"
@@ -6797,11 +6815,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             tier = None
             # a national outlet is only "Texas news" when its headline names the place or the team, never on words
             # like "lawmakers" or "governor" that any state's story carries
-            place_in_title = any(w in _plain(without_other_rangers(unquote_titles(story.title))) for w in PLACE_WORDS)
-            import dataclasses as _dc
             both = f"{story.title} {story.summary or ''}"              # Texas State, the San Marcos university, is not Texas
-            scored = _dc.replace(story, title=without_texas_state_university(without_other_rangers(unquote_titles(story.title)), both),
-                                 summary=without_texas_state_university(without_other_rangers(story.summary or ""), both))
+            linked = f"{both} {story.url or ''}"                        # a high school's Rangers are not the ballclub (render 995)
+            place_in_title = any(w in _plain(without_other_rangers(unquote_titles(story.title), linked)) for w in PLACE_WORDS)
+            import dataclasses as _dc
+            scored = _dc.replace(story, title=without_texas_state_university(without_other_rangers(unquote_titles(story.title), linked), both),
+                                 summary=without_texas_state_university(without_other_rangers(story.summary or "", linked), both))
             # (a song called "Choosin' Texas" is not Texas, nor Power Rangers)
             wire_national = not story.extra.get("national") and national_section_url(story.url)
             for name, mult in (("dfw", 0.85), ("texas", 0.7)):

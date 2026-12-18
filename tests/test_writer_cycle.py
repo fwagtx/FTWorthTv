@@ -12672,3 +12672,42 @@ def test_render_993_rules():
     # and a story about the city itself keeps its views
     t = "Fort Worth ranks among fastest-growing big cities"
     assert set(topics_for(t, "community", "local", title=t)) & GENERIC_CITY_TOPICS and not city_view_misfit(t, "community")
+
+
+def test_render_995_rules(settings):
+    """Dec 18, render 995: WFAA's "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage" was captioned
+    "Airport Whataburger said a bun delivery ..." (the summary: "Whataburger said ..."): a company that "said" read as a
+    person's bare surname and the headline's "Airport" as the first name. And KENS 5's "One win from a three-peat: Smithson
+    Valley fans invited to give their Rangers a state-sized sendoff" passed as DFW news on "Rangers" and "Frisco": in a high
+    school story the Rangers are a school's team, never the ballclub."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, without_other_rangers
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import _sentences
+    title = "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage"
+    summary = "Whataburger said a bun delivery to Terminal D was delayed, causing a temporary outage of the critical ingredient."
+    assert _sentences(summary, title=title)[0].startswith("Whataburger said a bun delivery")
+    # a place or an institution is never a first name; a person the headline names in full still is
+    assert _sentences("Hawkins said the game would go on.", title="Snow can't stop Stadium Hawkins crowd")[0].startswith("Hawkins said")
+    wings = "With Mavericks moving downtown, Wings want solutions from Dallas: CEO Greg Bibb"
+    assert _sentences("Bibb, the Dallas Wings’ CEO and managing partner, spoke about the team.", title=wings)[0].startswith("Greg Bibb, ")
+
+    tz = ZoneInfo("America/Chicago")
+    render = datetime(2026, 12, 18, 11, 12, tzinfo=tz)
+    sendoff = Story(id="sv", source="KENS 5 San Antonio", source_kind="rss",
+                    title="One win from a three-peat: Smithson Valley fans invited to give their Rangers a state-sized sendoff",
+                    summary=("Wear Ranger blue and gather at the field house Friday at 12:45 p.m. before Saturday’s championship "
+                             "rematch against the Frisco Lone Star Rangers."),
+                    url=("https://www.kens5.com/article/sports/local-sports/3peat-smithson-valley-fans-invited-give-rangers-state-"
+                         "sized-sendoff-football-playoffs-frisco-lone-star-championship-booster-club-highschool/273-542992c9"),
+                    published=render - timedelta(minutes=30))
+    kept, dropped = filter_stories([sendoff], settings, State(settings.state_path), render.astimezone(timezone.utc))
+    assert not kept, [(s.title, s.extra.get("scope")) for s in kept]
+    ctx = "Smithson Valley high school fans gather at the field house"
+    assert "rangers" not in without_other_rangers("Smithson Valley fans give their Rangers a sendoff", ctx).lower()
+    assert "rangers" not in without_other_rangers("Lone Star Rangers win 6A state title").lower()
+    # the ballclub stays the ballclub, in a high school story too, when the story names it
+    assert "Rangers" in without_other_rangers("Rangers draft Texas high school shortstop in first round",
+                                              "The Texas Rangers took the shortstop with the 12th pick of the MLB draft.")
+    assert "Rangers" in without_other_rangers("Rangers sign closer", "The Texas Rangers acquired the closer for two prospects.")
