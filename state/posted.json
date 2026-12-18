@@ -907,6 +907,11 @@
       "reason": "daily cap for crime reached",
       "title": "Three men indicted for Fort Worth prison drone smuggling drug scheme"
     },
+    "e15e2eb3691a01db": {
+      "at": "2026-12-18T22:13:13.387998+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Delta passenger indicted after urinating in galley on flight diverted to DFW Airport, feds say"
+    },
     "e1de76d91bf7893b": {
       "at": "2026-12-17T22:16:31.853856+00:00",
       "reason": "daily cap for crime reached",
@@ -10379,13 +10384,18 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "CFP picks as Texas Tech gets QB back | 49ers lose Mike Evans in 'TNF' victory"
     },
+    "43e0053d2267b833": {
+      "at": "2026-12-18T22:13:13.388667+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Houston suburb reports increased helmet use after adopting new e-bike safety ordinance"
+    },
     "479bdf58b5381e7e": {
       "at": "2026-12-18T20:13:14.784838+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
     "47bdc75be3b694a0": {
-      "at": "2026-12-18T19:46:36.888943+00:00",
+      "at": "2026-12-18T22:13:13.388670+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10454,8 +10464,13 @@
       "reason": "retry: the card's picture was an empty Jones AT&T Stadium (topic:texas-tech) for a judge's ruling that clears QB Thomas Castellanos to play;",
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
     },
+    "b1edc3278ef7b3ce": {
+      "at": "2026-12-18T22:13:13.388672+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
+    },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-18T19:46:36.888930+00:00",
+      "at": "2026-12-18T22:13:13.388662+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
