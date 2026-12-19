@@ -12888,3 +12888,46 @@ def test_render_1003_rules(settings, now):
     capsule.category = "community"
     copy, _ = write_copy(capsule, settings, now, force_template=True)
     assert not copy.skip and "Cynthia Lemus" not in copy.caption and "time capsule" in copy.caption, copy.caption
+
+
+def test_render_1018_a_noun_and_its_verb_are_one_story(settings, now):
+    """Dec 18, render 1018: CBS News Texas's "Unruly Delta passenger indicted after urinating in galley on flight diverted to
+    DFW, feds say" was held for the next day's crime cap after WFAA's version went out at 8:27 pm: "diversion" and "diverted",
+    "federal" and "feds" did not meet, and the two headlines shared five words of ten. A verdict and its sentencing stay two
+    stories."""
+    from ftworthtv.filters import filter_stories, same_story
+    from ftworthtv.state import State
+    wfaa = "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges"
+    cbs = "Unruly Delta passenger indicted after urinating in galley on flight diverted to DFW, feds say"
+    for a in (cbs, "Delta passenger indicted after urinating in galley on flight diverted to DFW Airport, feds say"):
+        assert same_story(a, wfaa) and same_story(wfaa, a), a
+    for a, b in (
+            # a verdict, then the sentence: two stories
+            ("Baytown officer convicted of aggravated assault in crash that killed 2 brothers",
+             "Baytown officer gets 10 years’ probation after conviction in crash that killed 2 children"),
+            # two people indicted in two cities
+            ("Fort Worth man indicted on federal charges in fraud scheme",
+             "Arlington woman indicted on federal charges in drug case"),
+            # an evacuation here and one there
+            ("Evacuation ordered after gas leak at Arlington apartment complex",
+             "Crews evacuate Dallas office tower after bomb threat")):
+        assert not same_story(a, b) and not same_story(b, a), a
+    # end to end: the next morning, the filter drops CBS's cap-held version as a repeat of the post that went out
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["6c11fb5435a288c7"] = {
+        "at": (now - timedelta(hours=10)).isoformat(), "category": "crime", "scope": "local", "kind": "rss",
+        "source": "WFAA", "title": wfaa,
+        "url": "https://www.wfaa.com/article/news/crime/man-accused-forcing-flight-diversion-to-dfw-airport-indicted-federal-"
+               "charges/287-10480148-e533-4e15-aead-25791ac6cd0b"}
+    state.defer("e15e2eb3691a01db", cbs, "daily cap for crime reached", now - timedelta(hours=13))
+    state.save()
+    story = Story(id="e15e2eb3691a01db", source="CBS News Texas", source_kind="rss", title=cbs,
+                  summary="Federal prosecutors say the passenger's conduct forced the flight to divert to DFW Airport.",
+                  url="https://www.cbsnews.com/texas/news/delta-passenger-indicted-flight-diverted-dfw/",
+                  published=now - timedelta(hours=15))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, [s.title for s in kept]
+    assert reasons["e15e2eb3691a01db"].startswith("same story already posted (another outlet or format): Man accused of forcing"), \
+        reasons

@@ -3578,12 +3578,37 @@ def same_ceremony(title: str, posted_title: str) -> bool:
     return bool(names(title) & names(posted_title))
 
 
+# Dec 18, render 1018: CBS News Texas's "Unruly Delta passenger indicted after urinating in galley on flight diverted to DFW,
+# feds say" was held for the next day's crime cap after WFAA's "Man accused of forcing flight diversion to DFW Airport by
+# urinating in plane indicted on federal charges" went out at 8:27 pm, and same_story did not call them one story: one outlet's
+# noun was the other's verb ("diversion", "diverted") and "feds" is "federal", so the two shared five words of ten. These word
+# families meet in same_story only (the stemmer also serves the caption checks). A conviction and its sentence stay apart:
+# a verdict and the sentencing that follows are two stories (a Baytown officer's, in the headline corpus)
+_STORY_WORD_FAMILIES = {
+    "diversion": "divert", "diversions": "divert", "feds": "federal", "federally": "federal",
+    "indictment": "indict", "indictments": "indict", "explosion": "explod", "explosions": "explod", "explode": "explod",
+    "collision": "collid", "collisions": "collid", "collide": "collid",
+    "evacuation": "evacuat", "evacuations": "evacuat", "evacuate": "evacuat",
+    "investigation": "investigat", "investigations": "investigat", "investigate": "investigat",
+    "closure": "clos", "closures": "clos", "expansion": "expand", "expansions": "expand",
+    "acquisition": "acquir", "acquisitions": "acquir", "acquire": "acquir",
+    "resignation": "resign", "resignations": "resign", "retirement": "retir", "retirements": "retir", "retire": "retir",
+    "announcement": "announc", "announcements": "announc", "announce": "announc",
+    "rescue": "rescu", "charge": "charg", "sentence": "sentenc",
+}
+
+
+def _story_stem(word: str) -> str:
+    """_stem, with a noun and its verb in one family ("diversion" and "diverted", "indictment" and "indicted")."""
+    return _STORY_WORD_FAMILIES.get(word) or _stem(word)
+
+
 def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     """Two headlines about the same event (an outlet's and a station's): the shorter one's content words are mostly
     contained in the other's, and at least four of them match. A game's preview and its result are two stories."""
     a0, b0 = a, b
     a, b = _digits_to_words(a), _digits_to_words(b)          # "3 years" and "three years" are the same words
-    ka, kb = {_stem(w) for w in title_key(a)}, {_stem(w) for w in title_key(b)}
+    ka, kb = {_story_stem(w) for w in title_key(a)}, {_story_stem(w) for w in title_key(b)}
     if len(ka) < 3 or len(kb) < 3:
         return False
     shared = len(ka & kb)
