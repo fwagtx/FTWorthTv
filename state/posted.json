@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 4
+    "2026-12-19": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -330,6 +330,7 @@
     },
     "2026-12-19": {
       "crime": 2,
+      "other": 1,
       "sports": 1,
       "weather": 1
     }
@@ -489,7 +490,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 2,
+      "rss": 3,
       "video": 2
     }
   },
@@ -652,7 +653,7 @@
     },
     "2026-12-19": {
       "dfw": 3,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -843,7 +844,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T07:41:00-06:00",
+  "last_post_at": "2026-12-19T11:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3939,6 +3940,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Daryine JONES",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "7e3349d26ccc517a": {
+      "at": "2026-12-19T11:26:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476094030",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6990321222589107499",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?",
+      "url": "https://fortworthreport.org/2026/12/19/how-did-tarrant-tapped-reservoirs-hold-up-after-a-drought-stricken-year/"
     },
     "7efd96df60758948": {
       "at": "2026-12-11T06:54:00-06:00",
@@ -10358,7 +10372,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 547,
+  "total_posts": 548,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10366,7 +10380,7 @@
       "title": "Every Avengers: Doomsday Character Ranked By Usefulness"
     },
     "17bb55b91651781f": {
-      "at": "2026-12-19T14:48:35.163638+00:00",
+      "at": "2026-12-19T17:18:15.868321+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
@@ -10394,11 +10408,6 @@
       "at": "2026-12-19T04:43:57.068282+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ To Topple ‘Brand New Day’ All-Time U.S. Opening With $360M-$380M; ‘Dune 3’ $85M Start – Box Office Update"
-    },
-    "3578d218eeb91647": {
-      "at": "2026-12-18T17:17:59.646419+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "CFP picks as Texas Tech gets QB back | 49ers lose Mike Evans in 'TNF' victory"
     },
     "386d5c5f6eb44188": {
       "at": "2026-12-18T23:43:55.414082+00:00",
@@ -10445,19 +10454,14 @@
       "reason": "no picture of the subject that we may use",
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
     },
-    "69c2ced45b38025a": {
-      "at": "2026-12-18T17:17:59.645139+00:00",
-      "reason": "retry: the caption opened 'Airport Whataburger said ...' where WFAA's summary says 'Whataburger said ...' (the writer took the headline's 'A",
-      "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage"
-    },
     "833ac6bd91355847": {
       "at": "2026-12-19T00:43:53.342323+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
     "8ad069bd07bc76e6": {
-      "at": "2026-12-19T14:48:35.161866+00:00",
-      "reason": "retry: the photo (File:Cable-suspended footbridge at DFW terminal D.JPG) names no author on Commons, so the card credited \"Wikimedia Commons",
+      "at": "2026-12-19T17:18:15.866940+00:00",
+      "reason": "retry: the photo is a TEXRail commuter train at the airport's rail station (transit), not air travel; a re-render looks for an airport termi",
       "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
     "8eebb597500f23d0": {
@@ -10474,11 +10478,6 @@
       "at": "2026-12-19T02:43:22.252554+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
-    },
-    "9ecbf6ac0707c4f7": {
-      "at": "2026-12-18T17:17:59.646418+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘Avengers: Doomsday’ Breaks Box Office Record With $75 Million in Previews, Beating ‘Spider-Man: Brand New Day’"
     },
     "a1428a2caa4d4f0d": {
       "at": "2026-12-19T03:43:22.347925+00:00",
@@ -10516,7 +10515,7 @@
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-19T14:48:35.163629+00:00",
+      "at": "2026-12-19T17:18:15.868313+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10526,7 +10525,7 @@
       "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
     },
     "e0f809dfd1c09ab1": {
-      "at": "2026-12-19T14:48:35.163640+00:00",
+      "at": "2026-12-19T17:18:15.868323+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
