@@ -1488,6 +1488,46 @@ def missing_person(title: str) -> bool:
     return bool(_MISSING_PERSON_RE.search(title or ""))
 
 
+# Dec 19 (morning review), render 999: CBS News Texas's "Fort Worth sex offender gets life in prison for sexually assaulting
+# girl, prosecutors say" (a Tarrant County jury's life sentence for Dennis Craff Jr.) went out on Dec 18 at 1:50 pm with the
+# library's Tarrant County Courthouse (beat:courthouse). "Sentenced" was a happening word, but a sentence told as "gets life",
+# "receives a life sentence", "handed a 20-year prison sentence", "given 10 years probation", "to spend 30 years behind bars"
+# or "jury gives man 99 years" was not, so the building stood in for what the court did. A sentence handed down is a
+# happening like the verdict: a picture of it or a text card, never the courthouse. A term of years needs a custody or crime
+# word after it, so "gets 5-year extension" and "gets two years to fix" stay out; "gets new life" never matches.
+_SENTENCE_NUMBER = (r"(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+                    r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
+                    r"(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(?:one|two|three|four|five|six|seven|eight|nine))")
+_SENTENCE_VERBS = (r"(?:gets?|got|receives?|received|given|handed|draws?|drew|to\s+serve|will\s+serve|must\s+serve|"
+                   r"ordered\s+to\s+serve|to\s+spend|will\s+spend|serving)")
+# what makes a term of years a sentence: a custody word or a crime after it ("gets 45 years in prison", "15 years for deadly DWI crash")
+_SENTENCE_CONTEXT = (r"(?=[^.!?]{0,60}?\b(?:prison|jail|behind\s+bars|probation|sentences?|parole|murder|killings?|killed|death|"
+                     r"manslaughter|homicide|assault(?:ing)?|abus(?:e|ing)|robber(?:y|ies)|stabbing|crash|dwi|dui|intoxication|fraud|"
+                     r"theft|trafficking|sexual(?:ly)?|rape|kidnapping|burglar(?:y|ies)|arson|smuggling|exploitation|bribery|"
+                     r"embezzl\w*)\b)")
+_SENTENCE_GIVEN_RE = re.compile(
+    # "gets life in prison", "receives a life sentence", "handed life without parole", "gets life, prosecutors say"
+    r"\b" + _SENTENCE_VERBS + r"\s+(?:a\s+)?life(?=\s+(?:in\s+(?:federal\s+|state\s+)?prison|sentences?|terms?|without\b|"
+    r"behind\s+bars|for\b|after\b|in\b)|\s*(?:$|[,.;:!?—–]))|"
+    # "receives two life sentences", "given consecutive life terms"
+    r"\b" + _SENTENCE_VERBS + r"\s+(?:[\w'’-]+\s+){0,2}?(?:" + _SENTENCE_NUMBER + r"\s+)?(?:consecutive\s+|concurrent\s+)?"
+    r"life\s+(?:sentences?|terms?)\b|"
+    # "given the death penalty", "gets probation", "receives deferred adjudication probation"
+    r"\b" + _SENTENCE_VERBS + r"\s+(?:the\s+|a\s+)?(?:death\s+(?:penalty|sentence)|(?:deferred\s+adjudication\s+)?probation)\b|"
+    # "gets 45 years in prison", "handed 20-year prison sentence", "given 10 years probation", "to spend 30 years behind bars"
+    r"\b" + _SENTENCE_VERBS + r"\s+(?:[\w'’-]+\s+){0,2}?" + _SENTENCE_NUMBER +
+    r"(?:[- ]and[- ]a[- ]half)?[- ](?:years?|months?|decades?|days?|weeks?)\b" + _SENTENCE_CONTEXT + r"|"
+    # "jury gives man 99 years for Fort Worth murder", "judge hands ex-officer 6 months", "jury recommends death";
+    # "Retiring judge gives 40 years of service" is a career
+    r"\b(?:jury|jurors|judge)\s+(?:gives?|gave|hands?|handed|assess(?:es|ed)?)\s+(?:[\w'’-]+\s+){0,3}?(?:life\b|"
+    + _SENTENCE_NUMBER + r"(?:[- ]and[- ]a[- ]half)?[- ](?:years?|months?|decades?)\b)(?:" + _SENTENCE_CONTEXT +
+    r"|(?=\s*(?:$|[,;:!?—–])))|"
+    r"\b(?:jury|jurors)\s+(?:recommends?|recommended|chooses|chose|votes?\s+for|voted\s+for)\s+(?:the\s+)?death\b|"
+    # "Judge sentences Fort Worth man to life", "sentences him to 40 years"
+    r"\bsentences\s+(?:[\w'’-]+\s+){0,4}?to\s+(?:life|death|prison|probation|jail|" + _SENTENCE_NUMBER + r")\b",
+    re.I)
+
+
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
     its picture must be of that happening, or the outlet's own photo in a link preview; a file photo of the stadium or
@@ -1510,6 +1550,9 @@ def happened(title: str, kind: str = "rss") -> bool:
         return True                       # Dec 11, render 765: a school's lockdown drew another district's bus
     if missing_person(title):
         return True                       # Dec 12, render 799: an Amber Alert drew a church in the town the teen was last seen in
+    if _SENTENCE_GIVEN_RE.search(title or ""):
+        return True                       # Dec 19 review, render 999: "gets life in prison" drew the courthouse: a sentence
+                                          # handed down is a happening like the verdict, a picture of it or a text card
     low = f" {(title or '').lower()} "
     hits = [w for w in HAPPENED_WORDS if w in low]
     if not hits:

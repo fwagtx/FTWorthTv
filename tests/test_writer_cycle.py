@@ -12982,3 +12982,46 @@ def test_render_1020_one_court_ruling_is_one_story(settings, now):
     assert not kept, [s.title for s in kept]
     assert reasons["eecb5250565ce830"].startswith("same story already posted (another outlet or format): Texas court denies"), \
         reasons
+
+
+def test_review_dec19_a_sentence_handed_down_is_a_happening(settings, tmp_path, monkeypatch):
+    """Dec 19 review, render 999: CBS News Texas's "Fort Worth sex offender gets life in prison for sexually assaulting girl,
+    prosecutors say" (a Tarrant County jury's life sentence for Dennis Craff Jr.) went out on Dec 18 at 1:50 pm with the
+    library's Tarrant County Courthouse: "sentenced" was a happening word and "gets life in prison" was not, so the building
+    stood in for what the court did. A sentence handed down, however it is told, is a happening: a picture of it or a text
+    card. A contract, a career, a renovation, a debate or a feature is not a sentence."""
+    from ftworthtv import images
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    title = "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say"
+    body = ("State records list two previous child indecency offenses. A Tarrant County jury has sentenced a 47-year-old "
+            "registered sex offender to life in prison for repeatedly sexually assaulting a young girl, prosecutors said.")
+    for t in (title, "Man receives life sentence for killing Fort Worth officer",
+              "Former teacher handed 20-year prison sentence for abusing students",
+              "Woman given 10 years probation in toddler's death",
+              "Fort Worth man to spend 30 years behind bars for robbery spree",
+              "Jury gives man 99 years for Fort Worth murder", "Man gets life, prosecutors say",
+              "Tarrant County man receives two life sentences for child sexual abuse",
+              "Judge sentences Fort Worth man to life for 2022 murder", "Driver gets 15 years for deadly DWI crash on I-30",
+              "Dallas man gets death sentence for killing 2",
+              "Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare's Brian Thompson"):
+        assert happened(t), t
+    for t in ("Old Fort Worth theater gets new life as event venue", "Cowboys' Parsons gets 5-year extension worth $200M",
+              "City gets two years to fix downtown sidewalks", "Fort Worth gets life-saving AED donations for parks",
+              "Councilmember gets death threats after vote", "Lawmakers want longer sentences to deter fentanyl dealers",
+              "Retiring judge gives 40 years of service to Tarrant County", "Judge gives city 30 days to respond to lawsuit",
+              "Rangers give Seager 10 years, $325 million", "Texas lawmakers weigh sentencing reform for nonviolent offenders",
+              "Inside life in prison: a documentary from Huntsville"):
+        assert not happened(t), t
+    # end to end: no library stand-in is asked for, and the crime story goes out as a text card
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    story = Story(id="47d84c9d5d34dae8", source="CBS News Texas", source_kind="rss", title=title, summary=body,
+                  url="https://www.cbsnews.com/texas/news/fort-worth-sex-offender-dennis-craff-life-sentence-child-sexual-assault-december-2026/",
+                  category="crime", extra={"scope": "local"})
+    copy = PostCopy(category="crime", headline=title, caption=body, image_query="police lights street night")
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
