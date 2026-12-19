@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 9
+    "2026-12-19": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,7 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
-      "community": 2,
+      "community": 3,
       "crime": 2,
       "other": 1,
       "politics": 1,
@@ -492,7 +492,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 7,
+      "rss": 8,
       "video": 2
     }
   },
@@ -655,7 +655,7 @@
     },
     "2026-12-19": {
       "dfw": 4,
-      "local": 5
+      "local": 6
     }
   },
   "deferred": {
@@ -821,7 +821,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T15:10:00-06:00",
+  "last_post_at": "2026-12-19T15:35:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3852,6 +3852,19 @@
       "source": "NBC 5 DFW",
       "title": "Cowboys strip play-calling duties from defensive coordinator Christian Parker",
       "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-strip-play-calling-duties-from-defensive-coordinator-christian-parker/4107747/"
+    },
+    "7c3494835b727d62": {
+      "at": "2026-12-19T15:35:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476299507",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7474565557906459071",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "DFW Airport increase in Thanksgiving travelers despite nationwide ground stop",
+      "url": "https://fortworthreport.org/2026/12/19/dfw-airport-increase-in-thanksgiving-travelers-despite-nationwide-ground-stop/"
     },
     "7c5ef2155c13093c": {
       "at": "2026-12-11T18:16:00-06:00",
@@ -10416,7 +10429,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 552,
+  "total_posts": 553,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10514,7 +10527,7 @@
       "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years"
     },
     "825034f847c13d6f": {
-      "at": "2026-12-19T18:18:30.172847+00:00",
+      "at": "2026-12-19T20:43:47.812522+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
@@ -10588,11 +10601,6 @@
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
-    "d75f00d02af9403f": {
-      "at": "2026-12-18T20:43:20.072844+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
-    },
     "e0f809dfd1c09ab1": {
       "at": "2026-12-19T17:18:15.868323+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10614,7 +10622,7 @@
       "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
     },
     "f868f28722d62ebc": {
-      "at": "2026-12-19T18:18:30.172856+00:00",
+      "at": "2026-12-19T20:43:47.812514+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     }
