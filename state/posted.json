@@ -702,11 +702,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say"
     },
-    "491562ccd71b31a5": {
-      "at": "2026-12-17T02:43:06.085543+00:00",
-      "reason": "daily cap for community reached",
-      "title": "12 teachers earned FWISD’s highest honor. One wasn’t sure she made a difference"
-    },
     "4ebc8af5fbff38d0": {
       "at": "2026-12-17T04:43:31.002538+00:00",
       "reason": "daily cap for crime reached",
@@ -731,11 +726,6 @@
       "at": "2026-12-18T01:13:18.912551+00:00",
       "reason": "daily cap for community reached",
       "title": "This Texas university puts Tarrant County high school students on college track"
-    },
-    "743cc2892d40ff99": {
-      "at": "2026-12-17T02:43:06.085576+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Weatherford \"Meth Monster\" sentenced to life in prison, testified he began using meth at age 9, prosecutors say"
     },
     "85566875b85c80da": {
       "at": "2026-12-17T04:14:51.856156+00:00",
@@ -811,6 +801,11 @@
       "at": "2026-12-19T00:13:10.088140+00:00",
       "reason": "daily cap for community reached",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
+    },
+    "bb872c8550c6c05c": {
+      "at": "2026-12-19T02:43:22.251481+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Police investigating motive in Thursday homicide"
     },
     "bdd79b2cb2eb4018": {
       "at": "2026-12-18T18:43:41.038742+00:00",
@@ -10320,7 +10315,7 @@
   "total_posts": 543,
   "tried": {
     "1baa0c6736c5fc14": {
-      "at": "2026-12-19T00:13:10.089187+00:00",
+      "at": "2026-12-19T02:43:22.252545+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews"
     },
@@ -10384,13 +10379,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
-    "545c1b3ef2793c67": {
-      "at": "2026-12-18T02:43:11.364802+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
-    },
     "591f52a3aea13bdc": {
-      "at": "2026-12-19T00:13:10.089192+00:00",
+      "at": "2026-12-19T02:43:22.252558+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
@@ -10425,7 +10415,7 @@
       "title": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker and Matt Stone"
     },
     "9c72cf1a3cc33cac": {
-      "at": "2026-12-19T00:13:10.089189+00:00",
+      "at": "2026-12-19T02:43:22.252554+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
