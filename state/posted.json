@@ -732,6 +732,11 @@
       "reason": "daily cap for sports reached",
       "title": "Rangers' 5 best homegrown Draft picks"
     },
+    "6c11fb5435a288c7": {
+      "at": "2026-12-19T01:43:42.729450+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges"
+    },
     "6c25379a9545d74f": {
       "at": "2026-12-18T01:13:18.912551+00:00",
       "reason": "daily cap for community reached",
@@ -756,6 +761,11 @@
       "at": "2026-12-18T03:44:58.622369+00:00",
       "reason": "daily cap for sports reached",
       "title": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double"
+    },
+    "8ad069bd07bc76e6": {
+      "at": "2026-12-19T01:43:42.729470+00:00",
+      "reason": "daily cap for community reached",
+      "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
     "8df47f6bd6d246b9": {
       "at": "2026-12-18T00:17:57.488040+00:00",
@@ -796,11 +806,6 @@
       "at": "2026-12-17T18:14:38.031538+00:00",
       "reason": "daily cap for crime reached",
       "title": "Burleson spa raid leads to arrest, $40,000 cash and meth seizure"
-    },
-    "a8f9d1b10e907976": {
-      "at": "2026-12-17T01:15:22.337486+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "County officials want Texas lawmakers to fix voter registration problems"
     },
     "a96e38fc159d7791": {
       "at": "2026-12-18T02:43:11.363735+00:00",
@@ -10331,9 +10336,14 @@
       "title": "Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews"
     },
     "218d5747abaf05c6": {
-      "at": "2026-12-18T23:14:50.147851+00:00",
+      "at": "2026-12-19T01:43:42.730449+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Simu Liu Says He Taught Angelina Jolie About League of Legends at an Avengers: Endgame Cast Dinner"
+    },
+    "21b9d0c16c46f724": {
+      "at": "2026-12-19T01:43:42.730446+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas population growth slows, raising workforce concerns"
     },
     "21eda2bd9622801b": {
       "at": "2026-12-18T16:17:00.548486+00:00",
@@ -10496,7 +10506,7 @@
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "f3d64517d8b431b1": {
-      "at": "2026-12-18T23:14:50.147839+00:00",
+      "at": "2026-12-19T01:43:42.730438+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
     }
