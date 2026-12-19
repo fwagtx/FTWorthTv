@@ -434,13 +434,18 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             sp.mode = "beat"
         elif sp.mode == "entity":
             lib_topics = list(sp.entity_topics)
+            from .library import CITY_STAND_INS, story_elsewhere
+            if story_elsewhere(story.title, story.summary or "", scope):
+                # Dec 19, render 1031: the Texas Tribune's "Lawsuit blaming Texas' abortion ban for San Antonio woman's death can
+                # continue, judge rules" (a Bexar County judge) drew the Tarrant County Courthouse through its first word: a
+                # named subject's courthouse, city hall, police or skyline from the library is Fort Worth's, and a story set
+                # elsewhere never takes it (a Fort Worth venue the story names, Dickies Arena or the Kimbell, it still takes)
+                lib_topics = [t for t in lib_topics if t not in CITY_STAND_INS]
         elif sp.mode == "institution":
             lib_topics = list(sp.fallback_topics)
-            from .library import FORT_WORTH_ONLY, OTHER_CITIES, headline_elsewhere
-            low_story = f"{story.title} {story.summary or ''}".lower()
+            from .library import FORT_WORTH_ONLY, story_elsewhere
             # (Dec 7, render 629: a headline that names another city is set there, whatever its body mentions in passing)
-            if headline_elsewhere(story.title) or "fort worth" not in low_story and "tarrant" not in low_story and \
-                    (scope in ("texas", "national") or any(c in low_story for c in OTHER_CITIES)):
+            if story_elsewhere(story.title, story.summary or "", scope):
                 # Dec 3, render 479: KHOU's (HOUSTON) "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding"
                 # drew the Tarrant County Courthouse through "court": the library's courthouse, police cars, fire trucks and
                 # city hall are Fort Worth's, never a stand-in for another city's or the nation's institution

@@ -13046,3 +13046,51 @@ def test_render_1028_a_reservoir_story_is_water_news_not_weather(settings):
     assert cat("Lake levels rise after weekend rain soaks North Texas", "Heavy rain over the weekend filled area reservoirs.") == "weather"
     assert cat("Fort Worth forecast: more dry weather as reservoirs drop", "No rain is expected this week.") == "weather"
     assert cat("Winter storm watch for North Texas", "Freezing rain and sleet could fall on Tarrant County.") == "weather"
+
+
+def test_render_1031_a_ruling_elsewhere_never_takes_fort_worths_courthouse(settings, tmp_path, monkeypatch):
+    """Dec 19, render 1031: the Texas Tribune's "Lawsuit blaming Texas' abortion ban for San Antonio woman's death can
+    continue, judge rules" (a Bexar County judge's ruling) was drafted for 12:25 pm with the library's Tarrant County
+    Courthouse: the planner took the headline's first word, "Lawsuit", as its named subject, the library's "lawsuit" reached the
+    courthouse, and the test that keeps Fort Worth's institutions off a story set elsewhere ran for institutions, not for
+    named subjects. A court's words name nothing, and a story set elsewhere takes no library courthouse, city hall, police,
+    fire truck, hospital, train, highway or skyline, whatever reached it; a Fort Worth venue the story names it still takes."""
+    from ftworthtv import images
+    from ftworthtv.images.library import CITY_STAND_INS, story_elsewhere
+    from ftworthtv.images.subject import plan_subject
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    title = "Lawsuit blaming Texas’ abortion ban for San Antonio woman’s death can continue, judge rules"
+    body = ("Tierra Walker was 20 weeks pregnant when she died from preeclampsia. On Friday, the judge ruled in favor of Walker’s "
+            "family, who sued the state and doctors involved. A Bexar County judge has rejected a request to dismiss a lawsuit "
+            "by the family of a 37-year-old pregnant San Antonio woman who claimed Texas’ abortion ban led to her death.")
+    for t in (title, "Verdict reached in Arlington murder trial", "Lawsuit challenges Texas abortion ban",
+              "Ruling expected Friday in Paxton case", "Trial begins for former Dallas officer", "Indictment unsealed against Houston doctor"):
+        sp = plan_subject(t, "", "politics")
+        assert "courthouse" not in sp.entity_topics and not {"Lawsuit", "Verdict", "Ruling", "Trial", "Indictment"} & set(sp.entities), (t, sp)
+    assert story_elsewhere(title, body, "texas") and story_elsewhere("Bexar County Courthouse evacuated after threat", "", "texas")
+    assert story_elsewhere("Lawsuit challenges Texas abortion ban", "", "texas")
+    assert not story_elsewhere("Tarrant County Courthouse closes early for holiday", "", "local")
+    assert not story_elsewhere("Lawsuit claims Fort Worth police used excessive force", "", "local")
+
+    def asked_for(t, summary, scope, category="politics", query="Fort Worth skyline"):
+        asked = []
+        monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+        monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+        story = Story(id="1c3d2f270d7f337b", source="The Texas Tribune", source_kind="rss", title=t, summary=summary,
+                      url="https://www.texastribune.org/2026/12/19/texas-abortion-ban-lawsuit-tierra-walker-san-antonio-bexar-county/",
+                      category=category, extra={"scope": scope})
+        copy = PostCopy(category=category, headline=t, caption=summary or t, image_query=query)
+        images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / f"s{len(t)}.json"),
+                          tmp_path / f"w{len(t)}")
+        return [x for topics in asked for x in topics]
+
+    assert not set(asked_for(title, body, "texas")) & CITY_STAND_INS
+    assert "courthouse" not in asked_for("Bexar County Courthouse evacuated after threat",
+                                         "Deputies cleared the Bexar County Courthouse in San Antonio after a threat.", "texas")
+    assert "dickies-arena" in asked_for("Dallas Stars to play outdoor game at Dickies Arena",
+                                        "The Dallas Stars will host an outdoor game at Dickies Arena next season.", "dfw",
+                                        category="sports", query="Dickies Arena")
+    assert "courthouse" in asked_for("Tarrant County Courthouse closes early for holiday",
+                                     "The Tarrant County Courthouse in Fort Worth will close at noon on Christmas Eve.", "local",
+                                     category="community", query="Tarrant County Courthouse")

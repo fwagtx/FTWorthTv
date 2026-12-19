@@ -663,6 +663,19 @@ def headline_elsewhere(title: str | None) -> bool:
 _CITY_BODY_RE = re.compile(r"\b(?:city|town) (?:council|leaders|officials|manager|hall)\b|\bcouncil ?members?\b", re.I)
 
 
+# the library's pictures of what every city has (its courthouse, city hall, police, fire trucks, hospital, trains, highways and
+# skyline) are Fort Worth's: they stand in for no other city's (render 479, render 1031)
+CITY_STAND_INS = {"skyline", "skyline-night", "downtown", "courthouse", "city-hall", "transit", "police", "fire", "highway", "hospital"}
+
+
+def story_elsewhere(title: str | None, summary: str, scope: str) -> bool:
+    """A story set somewhere other than Fort Worth: its headline names another city (render 629), or it never names Fort Worth
+    or Tarrant County and is a statewide or national story or names another city (render 479)."""
+    low = f"{title or ''} {summary or ''}".lower()
+    return headline_elsewhere(title) or "fort worth" not in low and "tarrant" not in low and \
+        (scope in ("texas", "national") or any(c in low for c in OTHER_CITIES))
+
+
 def capitol_for_city_body(title: str | None, text: str) -> bool:
     """True when the Capitol would stand in for a city's government (render 749)."""
     return title is not None and bool(_CITY_BODY_RE.search(text or "")) and not _LEGISLATURE_RE.search(title)

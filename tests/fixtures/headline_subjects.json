@@ -1298,5 +1298,22 @@
   "mode": "beat",
   "happened": true,
   "lesson": "Dec 19 (review), render 999: CBS News Texas's life sentence for a Fort Worth sex offender, told as 'gets life in prison', went out on Dec 18 with the library's Tarrant County Courthouse: 'sentenced' was a happening and 'gets life' was not. A sentence handed down, however it is told ('gets life', 'receives a life sentence', 'handed a 20-year prison sentence', 'given 10 years probation', 'jury gives man 99 years'), is a happening: a picture of it or a text card, never the courthouse"
+ },
+ {
+  "title": "Lawsuit blaming Texas’ abortion ban for San Antonio woman’s death can continue, judge rules",
+  "body": "Tierra Walker was 20 weeks pregnant when she died from preeclampsia. On Friday, the judge ruled in favor of Walker’s family, who sued the state and doctors involved. A Bexar County judge has rejected a request to dismiss a lawsuit by the family of a 37-year-old pregnant San Antonio woman who claimed Texas’ abortion ban led to her death.",
+  "category": "politics",
+  "scope": "texas",
+  "mode": "beat",
+  "not_topics": [
+   "courthouse"
+  ],
+  "not_beat_topics": [
+   "courthouse",
+   "skyline",
+   "downtown",
+   "city-hall"
+  ],
+  "lesson": "Dec 19, render 1031: the Texas Tribune's ruling on a Bexar County lawsuit was drafted with the library's Tarrant County Courthouse: the headline's first word, 'Lawsuit', was taken as its named subject, and the library's 'lawsuit' reached the courthouse. A court's words name nothing, and a story set elsewhere takes no Fort Worth institution from the library, whatever reached it"
  }
 ]

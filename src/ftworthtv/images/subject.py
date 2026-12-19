@@ -240,7 +240,11 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 "playlist",
                 # the words an award or a cause uses for people are not a name: Dec 9, render 679, the Business Press's "2027
                 # Business Press Advocates for Healthcare" searched "Advocates" and found Wikimedia volunteers in Manila
-                "advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
+                "advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists",
+                # a court's words are not a name: Dec 19, render 1031, the Texas Tribune's "Lawsuit blaming Texas' abortion ban for
+                # San Antonio woman's death can continue, judge rules" took its first word, "Lawsuit", as its named subject, and the
+                # library's "lawsuit" reached the Tarrant County Courthouse for a Bexar County judge's ruling
+                "lawsuit", "lawsuits", "verdict", "verdicts", "ruling", "rulings", "trial", "trials", "indictment", "indictments"}
 
 
 # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" drew a Dallas skyline:
