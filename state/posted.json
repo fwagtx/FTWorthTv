@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 11
+    "2026-12-19": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,6 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
+      "breaking": 1,
       "community": 3,
       "crime": 2,
       "other": 1,
@@ -492,7 +493,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 9,
+      "rss": 10,
       "video": 2
     }
   },
@@ -654,7 +655,7 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 6
     }
   },
@@ -663,11 +664,6 @@
       "at": "2026-12-17T23:15:46.366416+00:00",
       "reason": "daily cap for crime reached",
       "title": "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons"
-    },
-    "0e0f937ad92e5294": {
-      "at": "2026-12-17T22:43:24.828411+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Gaylord Texan’s Ice! experience delivers holiday magic for Harry Potter fans"
     },
     "17bb55b91651781f": {
       "at": "2026-12-19T21:14:06.494899+00:00",
@@ -678,11 +674,6 @@
       "at": "2026-12-18T13:17:03.046132+00:00",
       "reason": "daily cap for crime reached",
       "title": "Texas Gov.-elect says she'd help extradite agent charged with Alex Pretti's murder"
-    },
-    "3a27a9b4d452139c": {
-      "at": "2026-12-17T22:43:24.828409+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Graduation is just around the corner. Here’s when FWISD students cross the stage"
     },
     "3ba0327e1e301e69": {
       "at": "2026-12-18T03:44:58.622392+00:00",
@@ -703,11 +694,6 @@
       "at": "2026-12-19T04:13:54.809070+00:00",
       "reason": "daily cap for crime reached",
       "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
-    },
-    "62b09c1453f7f254": {
-      "at": "2026-12-17T22:43:24.828387+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Here’s when winter break starts and ends for Arlington-area schools"
     },
     "6a64344193f03291": {
       "at": "2026-12-18T03:44:58.622402+00:00",
@@ -821,7 +807,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T16:00:00-06:00",
+  "last_post_at": "2026-12-19T16:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7609,6 +7595,19 @@
       "title": "1 man killed, 2 people injured in Fort Worth shooting",
       "url": "https://www.youtube.com/watch?v=59gcbsQXYNU"
     },
+    "fc5868dcc02c4cbe": {
+      "at": "2026-12-19T16:56:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476404322",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8112637750257761213",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Dallas firefighters rescue woman trapped in manhole, officials say",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/dallas-firefighters-rescue-woman-trapped-manhole/287-f67dcffe-63aa-4192-8b70-41b87e1ca853"
+    },
     "fc62da39f45d0a39": {
       "at": "2026-11-25T09:40:00-06:00",
       "category": "crime",
@@ -9797,6 +9796,11 @@
       "reason": "another city's government: former Dallas mayors' views on the City of Dallas's $3.2 billion Mavericks arena and City Hall deal, from a polit",
       "title": "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development deal"
     },
+    "b98c1d6d1df9865f": {
+      "at": "2026-12-19T22:45:31.305805+00:00",
+      "reason": "a history feature (Ted Williams managing the Rangers in their 1972 inaugural season, told from the middle of the 20th century), not news",
+      "title": "When the great Ted Williams managed Rangers in their inaugural season"
+    },
     "ba06f9326f6b48f2": {
       "at": "2026-11-30T14:23:35.979520+00:00",
       "reason": "IGN's GTA 6 soundtrack topping the Billboard 200: national gaming/chart news, not Fort Worth or regional news, eleven days after the launch ",
@@ -10447,7 +10451,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 554,
+  "total_posts": 555,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10510,7 +10514,7 @@
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
     "47bdc75be3b694a0": {
-      "at": "2026-12-19T18:18:30.172865+00:00",
+      "at": "2026-12-19T22:45:31.307525+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10590,12 +10594,12 @@
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
     "ad0ac7fb31ba0b90": {
-      "at": "2026-12-19T20:14:37.123888+00:00",
+      "at": "2026-12-19T22:45:31.307510+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
     "b1edc3278ef7b3ce": {
-      "at": "2026-12-19T18:18:30.172859+00:00",
+      "at": "2026-12-19T22:45:31.307521+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
     },
