@@ -13025,3 +13025,24 @@ def test_review_dec19_a_sentence_handed_down_is_a_happening(settings, tmp_path, 
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
                               tmp_path / "w")
     assert asked == [] and (asset is None or asset.provider == "card"), (asked, asset)
+
+
+def test_render_1028_a_reservoir_story_is_water_news_not_weather(settings):
+    """Dec 19, render 1028: the Fort Worth Report's "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?"
+    (filed under Environment) was held as weather by the six-hour weather spacing: its one-sentence summary's "lack of rain" was
+    its only category word. The reservoirs are the water supply's story; the rain is why they ran low."""
+    from ftworthtv.filters import infer_category
+
+    def cat(title, summary):
+        return infer_category(Story(id="r", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                                    url="https://fortworthreport.org/2026/12/19/x/", extra={"scope": "local"}))
+    assert cat("How did Tarrant-tapped reservoirs hold up after a drought-stricken year?",
+               "The two East Texas reservoirs that provide up to 85% of Tarrant’s water held the least amount of resources due to "
+               "a lack of rain.") == "other"
+    assert cat("Fort Worth water restrictions start Monday as lake levels fall", "Little rain has fallen since August.") != "weather"
+    assert cat("Aqua Avengers Bring Water Conservation Message to Arlington Schools",
+               "Students learned how rain refills the lakes the city drinks from.") != "weather"
+    # a headline that names the weather stays weather
+    assert cat("Lake levels rise after weekend rain soaks North Texas", "Heavy rain over the weekend filled area reservoirs.") == "weather"
+    assert cat("Fort Worth forecast: more dry weather as reservoirs drop", "No rain is expected this week.") == "weather"
+    assert cat("Winter storm watch for North Texas", "Freezing rain and sleet could fall on Tarrant County.") == "weather"

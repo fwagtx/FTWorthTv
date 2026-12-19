@@ -6184,6 +6184,14 @@ _BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 # ("emergency overflow shelter as cold settles in" stays weather)
 _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|animals?|horses?|ponies|cattle|calves|livestock|"
                               r"wildlife|animal (?:shelters?|services|control|rescues?))\b", re.I)
+# Dec 19, render 1028: the Fort Worth Report's "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?" (filed
+# under Environment) was held for six hours as weather, behind the morning's forecast: its one-sentence summary's "lack of rain"
+# was its only category word. A headline about the water supply (reservoirs, lake levels, water restrictions, the water
+# district) is the water supply's story; the rain or the drought is why, and it stays weather only when its headline names
+# the weather
+_WATER_SUPPLY_TITLE_RE = re.compile(r"\b(?:reservoirs?|lake levels?|water levels?|water suppl(?:y|ies)|water restrictions?|"
+                                    r"watering restrictions?|water conservation|drought restrictions?|water district|"
+                                    r"water planning|water utilit(?:y|ies)|aquifers?)\b", re.I)
 # Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
 # a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
 # (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive
@@ -6463,6 +6471,9 @@ def infer_category(story: Story) -> str:
         # Texas shelter" was filed as weather for its lead's "29-degree weather" and "freezing temperatures" and went out
         # with the downtown skyline: the cold is what the animals went through, and the story is theirs
         best = "community"
+    if best == "weather" and _WATER_SUPPLY_TITLE_RE.search(story.title or "") and \
+            not any(_has_word(w, named) for w in CATEGORY_KEYWORDS["weather"]):
+        best = "other"                      # the reservoirs' story, not the forecast's (render 1028)
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     elif best == "sports" and team_named_in_transit(story, text):
