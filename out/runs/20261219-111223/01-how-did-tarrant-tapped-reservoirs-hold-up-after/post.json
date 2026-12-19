@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-111223/01-how-did-tarrant-tapped-reservoirs-hold-up-after/post.jpg",
+    "credit": "Photo: Nicole Lopez / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/19/how-did-tarrant-tapped-reservoirs-hold-up-after-a-drought-stricken-year/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-111223/01-how-did-tarrant-tapped-reservoirs-hold-up-after/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?",
+    "caption": "The two East Texas reservoirs that provide up to 85% of Tarrant’s water held the least amount of resources due to a lack of rain. Most Tarrant-owned reservoirs received just under normal rainfall throughout 2026, while East Texas resources saw even less.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/19/how-did-tarrant-tapped-reservoirs-hold-up-after-a-drought-stricken-year/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7e3349d26ccc517a",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?",
+    "summary": "The two East Texas reservoirs that provide up to 85% of Tarrant’s water held the least amount of resources due to a lack of rain. Most Tarrant-owned reservoirs received just under normal rainfall throughout 2026, while East Texas resources saw even less. The Tarrant Regional Water District’s reservoirs in the Fort Worth area received near-normal rainfall, water resources engineering director Zach Huff told Tarrant Regional Water District board directors in a Tuesday meeting. Of the seven reservoirs from which the agency is permitted to draw water, the following are in Fort Worth and Tarrant County: The Lake Bridgeport watershed received the most rainfall out of all of the water district-tapped reservoirs this year. That reservoir exceeded its maximum capacity, receiving 104% of normal rainfall, according to data collected between Jan. 1 and Dec. 9. Eagle Mountain Lake followed just…",
+    "url": "https://fortworthreport.org/2026/12/19/how-did-tarrant-tapped-reservoirs-hold-up-after-a-drought-stricken-year/",
+    "published": "2026-12-19T16:25:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2025/04/DSC_4592-300x200.jpg",
+    "image_credit": "Photo: Nicole Lopez / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Environment",
+        "Arlington"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The two East Texas reservoirs that provide up to 85% of Tarrant’s water held the least amount of resources due to a lack of rain.",
+      "page_credit": "Nicole Lopez"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.9242
+  }
+}
