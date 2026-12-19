@@ -2537,6 +2537,13 @@ def other_metro_local(title: str) -> bool:
 
 
 _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest headlines\b|\bnews roundup\b|\bweekly roundup\b|\bmorning briefing\b|"
+                        # Dec 19, render 1044: CultureMap's "Top-notch taqueria and bar comes to Arlington and more popular
+                        # stories" (its weekly digest worded another way, a headline only, retried every two hours for a summary
+                        # the feed never gives): "and more <popular, big, ...> stories, headlines or news" and a list of the most
+                        # read stories are a digest, as "and more top stories" is; a tower "and more than 40 stories" is not
+                        r"\band more (?!than\b)(?:[\w'’-]+\s+){0,3}(?:stories|headlines)\b|"
+                        r"\band more (?!than\b)(?:[\w'’-]+\s+){0,2}news(?:\s+(?:from|of|out of|this)\b|\s*$)|"
+                        r"\b(?:most[- ](?:popular|read|viewed)|popular|trending|top-read) (?:stories|headlines|articles)\b|"
                         # Nov 30, render 409: CBS Sports' "TCU football coaching search 2026: Candidates, hot board, names to watch
                         # from Horned Frogs experts", after the page posted the search's real news at 9:40 and 12:50: a list of
                         # who might be hired is a board, not news

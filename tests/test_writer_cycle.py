@@ -13249,3 +13249,34 @@ def test_render_1040_a_headline_that_tells_a_finished_story_is_history(settings)
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "tw1040" and r == "a history feature (a headline that tells a finished story), not news"
                for s, r in report.dropped), report.dropped
+
+
+def test_render_1044_and_more_popular_stories_is_a_digest(settings):
+    """Dec 19, render 1044: CultureMap's "Top-notch taqueria and bar comes to Arlington and more popular stories" is the
+    outlet's weekly digest worded another way than "and more top stories" (Nov 21). It came as a headline only and was
+    retried every two hours for a summary the feed never gives. "And more <popular, big, ...> stories, headlines or news"
+    and a most-read list are a digest; a tower "and more than 40 stories" and news about more people stay news."""
+    from ftworthtv.filters import digest_title
+    from ftworthtv.pipeline import run
+    title = "Top-notch taqueria and bar comes to Arlington and more popular stories"
+    for t in (title, "Hot dog chain Portillo's closes 2 DFW restaurants and more top stories",
+              "‘Kingdom Hearts 4,’ ‘The Simpsons: Hit & Run’ Remake and More Big News From 2026 Game Awards",
+              "Fort Worth ISD board picks a new superintendent and more news this week",
+              "Our most-read stories of 2026", "The most popular stories on Fort Worth Daily this week"):
+        assert digest_title(t), t
+    for t in ("Downtown tower would add 400 apartments and more than 40 stories to the skyline",
+              "Tarrant Area Food Bank receives $5.75 million donation",
+              "Fort Worth mission helps families in need make Christmas special",
+              "More families and more children seek help from Fort Worth food pantries",
+              "Police release suspect's name and more details at news conference",
+              "Stories of survival: Fort Worth woman shares cancer journey", ""):
+        assert not digest_title(t), t
+
+    now = datetime(2026, 12, 19, 23, 43, tzinfo=timezone.utc)                    # Saturday, 5:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="cm1044", source="CultureMap Fort Worth", source_kind="rss", title=title, category_hint="food",
+                     summary="", url="https://fortworth.culturemap.com/news/restaurants-bars/top-notch-taqueria-arlington/",
+                     published=datetime(2026, 12, 19, 16, 0, tzinfo=timezone.utc), extra={"scope": "local"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "cm1044" and r == "a digest, not a story" for s, r in report.dropped), report.dropped
