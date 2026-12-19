@@ -662,11 +662,6 @@
       "reason": "daily cap for community reached",
       "title": "Architects hired to design Fort Worth flagship library"
     },
-    "3081e3455b8cc444": {
-      "at": "2026-12-17T03:46:19.501072+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "17-year-old remembered at Fort Worth vigil, 13-year-old charged with murder"
-    },
     "31a61740b9f802b5": {
       "at": "2026-12-17T04:43:31.002605+00:00",
       "reason": "daily cap for crime reached",
@@ -701,6 +696,11 @@
       "at": "2026-12-17T04:43:31.002538+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas Police search for suspect who slashed dog's face with machete in fenced yard"
+    },
+    "54bf3d1d68cdad25": {
+      "at": "2026-12-19T04:13:54.809070+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
     },
     "62b09c1453f7f254": {
       "at": "2026-12-17T22:43:24.828387+00:00",
@@ -756,11 +756,6 @@
       "at": "2026-12-18T18:15:07.868017+00:00",
       "reason": "daily cap for crime reached",
       "title": "Charges upgraded to capital murder for man accused of leaving 1-year-old's body in Dallas park backpack"
-    },
-    "90cb5354a347392a": {
-      "at": "2026-12-17T03:46:19.501076+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "A Christmas reunion becomes farewell after deadly shooting at Amazon near DFW Airport"
     },
     "90dd2033cbe53be0": {
       "at": "2026-12-18T00:43:23.275096+00:00",
@@ -846,11 +841,6 @@
       "at": "2026-12-18T00:17:57.488034+00:00",
       "reason": "daily cap for community reached",
       "title": "How are Lake Worth ISD kindergarteners doing in reading, math? Here’s what new data shows"
-    },
-    "ffb3010e7d95e127": {
-      "at": "2026-12-17T03:46:19.501047+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Vigil held for Fort Worth man killed by police at mental health facility last week"
     }
   },
   "flags": {},
@@ -10315,12 +10305,12 @@
       "title": "Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews"
     },
     "218d5747abaf05c6": {
-      "at": "2026-12-19T01:43:42.730449+00:00",
+      "at": "2026-12-19T04:13:54.810142+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Simu Liu Says He Taught Angelina Jolie About League of Legends at an Avengers: Endgame Cast Dinner"
     },
     "21b9d0c16c46f724": {
-      "at": "2026-12-19T01:43:42.730446+00:00",
+      "at": "2026-12-19T04:13:54.810138+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas population growth slows, raising workforce concerns"
     },
@@ -10480,7 +10470,7 @@
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "f3d64517d8b431b1": {
-      "at": "2026-12-19T01:43:42.730438+00:00",
+      "at": "2026-12-19T04:13:54.810129+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
     }
