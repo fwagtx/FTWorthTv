@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 5
+    "2026-12-19": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -331,7 +331,7 @@
     "2026-12-19": {
       "crime": 2,
       "other": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -490,7 +490,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 3,
+      "rss": 4,
       "video": 2
     }
   },
@@ -653,7 +653,7 @@
     },
     "2026-12-19": {
       "dfw": 3,
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -824,7 +824,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T11:26:00-06:00",
+  "last_post_at": "2026-12-19T12:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5637,6 +5637,19 @@
       "title": "U2 will bring 'Greatest Show' to Arlington on 2027 world tour",
       "url": "https://fortworth.culturemap.com/news/entertainment/u2-2027-world-tour-arlington/"
     },
+    "bcd09f510f0a6bb4": {
+      "at": "2026-12-19T12:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476187251",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6733039005203972530",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN College Football",
+      "title": "Source: TCU finalizing deal to hire ex-Bama OC Grubb",
+      "url": "https://www.espn.com/college-football/story/_/id/50826803/source-tcu-finalizing-hire-ex-alabama-oc-ryan-grubb"
+    },
     "bcd9a16f160cd1bd": {
       "at": "2026-12-06T19:26:00-06:00",
       "category": "sports",
@@ -9178,6 +9191,11 @@
       "reason": "a column's ranked list (ten disappointing college football teams) in the outlet's voice ('we're going to take a look at'), not news",
       "title": "Underwhelming and overpaid: Texas A&M, Michigan among biggest disappointments of 2026 college football season"
     },
+    "8496b18c9f6db6a8": {
+      "at": "2026-12-19T18:46:16.629752+00:00",
+      "reason": "a national outlet's poll of anonymous NFL scouts on a hypothetical (if Manning goes pro): a feature's survey, not news",
+      "title": "Poll: NFL scouts split on Manning as first-rounder if Texas QB opts to go pro"
+    },
     "85589bec68efd430": {
       "at": "2026-12-07T21:18:56.924575+00:00",
       "reason": "not Fort Worth news: a trade outlet's piece on Netflix's box office and the 45-day theatrical window; the photo is a TV remote, not Ted Sara",
@@ -10357,7 +10375,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 548,
+  "total_posts": 549,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10500,7 +10518,7 @@
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
     "c0def8dc2e5d674d": {
-      "at": "2026-12-19T16:18:05.742127+00:00",
+      "at": "2026-12-19T18:46:16.631708+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
