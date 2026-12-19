@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 10
+    "2026-12-19": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -333,7 +333,7 @@
       "crime": 2,
       "other": 1,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -492,7 +492,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 8,
+      "rss": 9,
       "video": 2
     }
   },
@@ -654,7 +654,7 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 6
     }
   },
@@ -673,6 +673,11 @@
       "at": "2026-12-17T22:16:31.853870+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas teen confessed on Facetime to beating her mother to death, affidavit says"
+    },
+    "17bb55b91651781f": {
+      "at": "2026-12-19T21:14:06.494899+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
     "338cbc8cc18e2767": {
       "at": "2026-12-18T13:17:03.046132+00:00",
@@ -814,6 +819,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas rapper Yella Beezy seeks new trial after MO3 murder conviction"
     },
+    "ee7d895a2e5d1ea8": {
+      "at": "2026-12-19T21:14:06.494912+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
+    },
     "fb8e5419411821da": {
       "at": "2026-12-18T00:17:57.488034+00:00",
       "reason": "daily cap for community reached",
@@ -821,7 +831,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T15:35:00-06:00",
+  "last_post_at": "2026-12-19T16:00:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3747,6 +3757,19 @@
       "source": "WFAA",
       "title": "Fort Worth narcotics officer arrested for possession of controlled substance, officials say",
       "url": "https://www.wfaa.com/article/news/crime/fort-worth-narcotics-officer-arrested-for-possession-of-controlled-substance-officials-say/287-e1b0e5c4-74c9-4fa1-8549-aef5d9b7fff2"
+    },
+    "76ba11e4fac1c4ca": {
+      "at": "2026-12-19T16:00:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476326721",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4027749581169671706",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "KXAN Austin",
+      "title": "Frisco Lone Star avenges loss to Smithson Valley, captures first football state championship in Class 5A Division I",
+      "url": "https://www.kxan.com/news/texas/how-to-watch-lone-star-vs-smithson-valley-in-5a-division-i-football-state-championship/"
     },
     "775abf4cbd9a7161": {
       "at": "2026-12-07T09:22:00-06:00",
@@ -9971,6 +9994,11 @@
       "reason": "the same Chris Bosh mansion fire WFAA's 10:18 am post covered (now a same_incident possessive rule)",
       "title": "Chris Bosh's Texas home burns in massive fire"
     },
+    "cb754ae72615f63a": {
+      "at": "2026-12-19T21:14:06.494040+00:00",
+      "reason": "a recap of the week (the story so far): the AP's \"A long, strange week for Texas Tech QB Thomas Castellanos\" (\"What a week it was ...\") rete",
+      "title": "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game"
+    },
     "cc8450be858adb46": {
       "at": "2026-11-29T12:45:26.597747+00:00",
       "reason": "NBC 5's Small Business Saturday video for Sunday morning: the shopping day has passed, and 'North Texas shops' is not clearly Fort Worth (no",
@@ -10429,7 +10457,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 553,
+  "total_posts": 554,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10592,7 +10620,7 @@
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
     "c0def8dc2e5d674d": {
-      "at": "2026-12-19T18:46:16.631708+00:00",
+      "at": "2026-12-19T21:14:06.495651+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
