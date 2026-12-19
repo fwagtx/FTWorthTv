@@ -30,7 +30,8 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 17
+    "2026-12-18": 17,
+    "2026-12-19": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -326,6 +327,10 @@
       "politics": 2,
       "sports": 4,
       "weather": 1
+    },
+    "2026-12-19": {
+      "crime": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -481,6 +486,10 @@
     "2026-12-18": {
       "rss": 15,
       "video": 2
+    },
+    "2026-12-19": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -639,6 +648,10 @@
       "local": 10,
       "national": 1,
       "texas": 3
+    },
+    "2026-12-19": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -829,7 +842,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T20:27:00-06:00",
+  "last_post_at": "2026-12-19T06:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4763,6 +4776,19 @@
       "title": "Ready for play: Fort Worth restaurant featuring board games gives Arlington a turn",
       "url": "https://fortworthreport.org/2026/12/04/ready-for-play-fort-worth-restaurant-featuring-board-games-gives-arlington-a-turn/"
     },
+    "9ac960934e7cb158": {
+      "at": "2026-12-19T06:51:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475793931",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2411552180154748257",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting",
+      "url": "https://www.cbsnews.com/texas/news/north-texas-muslim-community-safety-concerns-mosque-shooting-fires-december-2026/"
+    },
     "9b488baa436c569b": {
       "at": "2026-11-30T11:20:00-06:00",
       "category": "crime",
@@ -5252,6 +5278,19 @@
       "source": "WFAA Sports",
       "title": "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities",
       "url": "https://www.wfaa.com/article/news/community/at-att-stadium-a-cowboys-game-day-job-can-open-doors-for-people-with-disabilities/287-575c6735-9bec-45f3-bf40-6d495db0469c"
+    },
+    "aff8f3c19ac6747c": {
+      "at": "2026-12-19T06:26:00-06:00",
+      "category": "sports",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "475793916",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7416818748433937091",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Big Game Friday: Championship glory and heartbreak at AT&T Stadium",
+      "url": "https://www.youtube.com/watch?v=IQb_B4j7jxY"
     },
     "affde6ed3e580996": {
       "at": "2026-12-12T19:55:00-06:00",
@@ -10282,7 +10321,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 543,
+  "total_posts": 545,
   "tried": {
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T02:43:22.252545+00:00",
@@ -10349,6 +10388,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
+    "54bf3d1d68cdad25": {
+      "at": "2026-12-19T12:14:39.079630+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
+    },
     "591f52a3aea13bdc": {
       "at": "2026-12-19T02:43:22.252558+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10373,6 +10417,11 @@
       "at": "2026-12-19T00:43:53.342323+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A closer look: KXAN's most impactful investigations of 2026"
+    },
+    "8ad069bd07bc76e6": {
+      "at": "2026-12-19T12:14:39.079620+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
     "8eebb597500f23d0": {
       "at": "2026-12-18T21:17:36.630301+00:00",
@@ -10435,7 +10484,7 @@
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-19T03:13:33.343864+00:00",
+      "at": "2026-12-19T12:14:39.079587+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10450,7 +10499,7 @@
       "title": "Texas Sen.-elect James Talarico meets Pope Leo XIV, invites him to Texas"
     },
     "e0f809dfd1c09ab1": {
-      "at": "2026-12-19T04:43:57.068270+00:00",
+      "at": "2026-12-19T12:14:39.079626+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
