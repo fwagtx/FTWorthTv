@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-144226/01-dfw-airport-increase-in-thanksgiving-travelers-d/post.jpg",
+    "credit": "Photo: Doug Wilhelm | Fort Worth Report Documenters (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/19/dfw-airport-increase-in-thanksgiving-travelers-despite-nationwide-ground-stop/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-144226/01-dfw-airport-increase-in-thanksgiving-travelers-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "DFW Airport increase in Thanksgiving travelers despite nationwide ground stop",
+    "caption": "Travel volume was up by 2.5% compared with the same period last year, according to information presented at the airport’s board meeting. Just over 3 million passengers were welcomed to Dallas Fort Worth International Airport over the Thanksgiving holiday travel period — an increase of 2.5% over last year’s number, according to airport officials.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/19/dfw-airport-increase-in-thanksgiving-travelers-despite-nationwide-ground-stop/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7c3494835b727d62",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "DFW Airport increase in Thanksgiving travelers despite nationwide ground stop",
+    "summary": "Travel volume was up by 2.5% compared with the same period last year, according to information presented at the airport’s board meeting. Just over 3 million passengers were welcomed to Dallas Fort Worth International Airport over the Thanksgiving holiday travel period — an increase of 2.5% over last year’s number, according to airport officials. The airport experienced this increase despite significant disruption that occurred less than a week before the start of the Thanksgiving travel period as a result of the Nov. 13 nationwide ground stop directed by the Federal Aviation Administration. DFW Airport CEO Chris McLaughlin at the airport’s December board of directors meeting credited Emergency Operations Center training that happened to be conducted just 24 hours prior to the ground stop for the airport’s handling of the situation. The Fort Worth Report Documenters program empowers…",
+    "url": "https://fortworthreport.org/2026/12/19/dfw-airport-increase-in-thanksgiving-travelers-despite-nationwide-ground-stop/",
+    "published": "2026-12-19T20:15:55+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Preparing-for-Takeoff-at-DFW-Airport-300x165.jpeg",
+    "image_credit": "Photo: Doug Wilhelm | Fort Worth Report Documenters",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Local Government",
+        "#DFW Airport",
+        "#Documenters"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "An American Airlines flight prepares for takeoff at DFW International Airport. (Doug Wilhelm | Fort Worth Report Documenters)",
+      "page_credit": "Doug Wilhelm | Fort Worth Report Documenters"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 1.1545
+  }
+}
