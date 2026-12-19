@@ -93,6 +93,20 @@ WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for
 SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
 DWI_MURDER_HOURS = 24 * 4         # a drunk driver charged with murder over a crash death, told again days later (render 930)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
+# Dec 19, render 1041: WFAA's YouTube "Firefighters from multiple agencies responding to fire near southwest Fort Worth"
+# ("Firefighters from Fort Worth, Everman, Edgecliff Village and other cities are responding to the incident."), out half an
+# hour before the run and its best-scored local story, was skipped because the day's two video shares were used. A video can
+# only be shared as a link, and that budget keeps the feed original posts first; but a local fire, crime or crash is news in
+# whatever form the outlet gave it. Once the video shares are spent (or the run has its one), a local breaking, crime or
+# traffic video with words of its own goes out as a text card, as an article with no licensed picture would: an original
+# post, the station credited in the first comment. It never becomes a link post and never spends a video share
+VIDEO_CARD_CATEGORIES = ("breaking", "crime", "traffic")
+
+
+def video_as_text_card(story: Story) -> bool:
+    """A local breaking, crime or traffic video whose link share is spent, with a description to tell it: a text card (render 1041)."""
+    return story.source_kind == "video" and story.extra.get("scope", "local") == "local" and \
+        (story.category or "") in VIDEO_CARD_CATEGORIES and bool((story.summary or "").strip())
 
 
 def run(settings: Settings, *, now: datetime | None = None, stories: list[Story] | None = None,
@@ -185,7 +199,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             return "wanted bulletins for today are used up"
         if story.source_kind == "wanted" and wanted_held:
             return "a wanted bulletin went out less than three hours ago"
-        if story.source_kind == "video" and videos_day_left <= 0:
+        if story.source_kind == "video" and videos_day_left <= 0 and not video_as_text_card(story):
             return "video share used (a few a day, one a run)"
         if story.source_kind == "submission" and clips_day_left <= 0:
             return "viewer clip used (a couple a day, one a run)"
@@ -265,9 +279,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             report.skipped.append((story, "same story as one already chosen this run"))
             continue
         if story.source_kind == "video":
-            if videos_day_left <= 0 or any(d.story.source_kind == "video" for d in drafts):
-                report.skipped.append((story, "video share used (a few a day, one a run)"))
-                continue
+            if videos_day_left <= 0 or any(d.story.source_kind == "video" and not d.story.extra.get("text_card") for d in drafts):
+                if not video_as_text_card(story):
+                    report.skipped.append((story, "video share used (a few a day, one a run)"))
+                    continue
+                story.extra["text_card"] = True      # its link share is spent: a local fire or crash goes out as a text card (render 1041)
         from .filters import stale_dated_title
         if stale_dated_title(story.title, now.astimezone(settings.tz)):
             report.skipped.append((story, "dated for a day that has passed"))
@@ -668,7 +684,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             import shutil
             draft.video_path = Path(shutil.copyfile(story.extra["video_path"], workdir / "clip.mp4"))
             draft.mode = "video"
-        elif story.source_kind in ("reddit", "video") or (story.source_kind == "rss" and link_mode and (story.image_policy == "none" or not story.image_url)):
+        elif (story.source_kind in ("reddit", "video") and not story.extra.get("text_card")) or \
+                (story.source_kind == "rss" and link_mode and (story.image_policy == "none" or not story.image_url)):
             draft.mode, draft.link = "link", story.url     # a YouTube link: Facebook renders the channel's video, playable, credited
             workdir.mkdir(parents=True, exist_ok=True)
         else:
@@ -685,8 +702,9 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     draft = None
                 if draft is None:
                     continue
-                if draft.image and draft.image.provider in ("card", "placeholder") and story.source_kind == "rss" and story.url:
-                    if posting.get("link_when_no_photo", False):
+                if draft.image and draft.image.provider in ("card", "placeholder") and story.url and \
+                        (story.source_kind == "rss" or story.extra.get("text_card")):
+                    if posting.get("link_when_no_photo", False) and not story.extra.get("text_card"):
                         # the article's own photo appears through Facebook's link preview (the outlet's image, no copy made)
                         draft.image, draft.story_path, draft.mode, draft.link = None, None, "link", story.url
                         report.notes.append(f"link post (outlet's own photo in the preview): {story.title[:60]}")
@@ -721,6 +739,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             except Exception as exc:
                 log.warning("image pipeline failed for %s: %s", story.title[:60], exc)
                 draft.mode, draft.link = "link", story.url
+            if story.extra.get("text_card") and (draft.mode != "photo" or draft.image is None):
+                # a spent video share never comes back as a link post (render 1041)
+                report.skipped.append((story, "video share used (a few a day, one a run), and no text card could be made"))
+                continue
             if story.source_kind == "nws_alert" and posting.get("weather_radar_video", False) and story.extra.get("radar_loop") and not settings.offline:
                 try:
                     from . import http
@@ -738,7 +760,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         drafts.append(draft)
         # the shares are spent by drafts, never by candidates that failed on the way (a Dallas story with no picture must not
         # use up the DFW share for the NBC 5 forecast behind it)
-        if story.source_kind == "video":
+        if story.source_kind == "video" and not story.extra.get("text_card"):
             videos_day_left -= 1
         if story.source_kind == "submission":
             clips_day_left -= 1

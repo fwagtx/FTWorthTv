@@ -318,8 +318,10 @@ def test_kinds_whose_daily_share_is_spent_do_not_fill_the_writer_pool(settings, 
     settings.sources.setdefault("youtube", {})["max_per_day"] = 0
 
     def stuck(i, kind):
+        # the videos are a parade's scenes: a local crime or fire video whose share is spent goes out as a text card (render 1041)
         return Story(id=f"{kind}{i}", source=f"agency-{i}", source_kind=kind, title=f"WANTED: Person Number{i}" if kind == "wanted" else f"Fort Worth clip {i}",
-                     summary="Police are asking for help finding this person, the department said.", url=f"https://x/{kind}{i}",
+                     summary="Police are asking for help finding this person, the department said." if kind == "wanted" else
+                     "Scenes from the holiday parade downtown, the city said.", url=f"https://x/{kind}{i}",
                      published=now - timedelta(minutes=30), category_hint="crime" if kind == "wanted" else "community", always_relevant=True, weight=3.0)
     blockers = [stuck(i, "wanted") for i in range(10)] + [stuck(i, "video") for i in range(6)]
     recap = Story(id="mavs", source="WFAA Sports", source_kind="rss", title="Mavericks beat the Clippers 110-100 behind Irving and Flagg in Dallas",
@@ -953,3 +955,30 @@ def test_dec16_a_station_video_of_a_new_burn_unit_is_the_report_story_again(sett
     assert not report.drafts
     assert any(why.startswith("same news already posted: Texas Health expands capacity for burn care") for _, why in report.skipped), \
         report.skipped
+
+
+def test_render_1041_a_local_breaking_video_whose_share_is_spent_goes_out_as_a_text_card(settings, now):
+    """Dec 19, render 1041: WFAA's YouTube "Firefighters from multiple agencies responding to fire near southwest Fort Worth",
+    the run's best-scored local story, was skipped because the day's two video shares were used. A local breaking, crime or
+    traffic video whose link share is spent goes out as a text card (an original post, never a link post, spending no video
+    share); a video of anything else still waits for tomorrow's shares."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    settings.max_posts = 2
+    settings.sources.setdefault("youtube", {})["max_per_day"] = 0
+    fire = Story(id="fire", source="WFAA", source_kind="video",
+                 title="Firefighters from multiple agencies responding to fire near southwest Fort Worth",
+                 summary="Firefighters from Fort Worth, Everman, Edgecliff Village and other cities are responding to the incident.",
+                 url="https://www.youtube.com/watch?v=fx5c90l5G-o", published=now - timedelta(minutes=30), always_relevant=True)
+    lights = Story(id="lights", source="City of Fort Worth", source_kind="video", title="Fort Worth lights its holiday tree at City Hall",
+                   summary="The City of Fort Worth lit its holiday tree outside City Hall with music from local schools.",
+                   url="https://www.youtube.com/watch?v=abc", published=now - timedelta(minutes=40), always_relevant=True,
+                   category_hint="community")
+    report = run(settings, now=now, stories=[fire, lights], publisher_name="dryrun")
+    drafts = {d.story.id: d for d in report.drafts}
+    assert "fire" in drafts, (report.skipped, report.dropped)
+    assert drafts["fire"].mode == "photo" and drafts["fire"].link is None and drafts["fire"].image.provider == "card"
+    assert "lights" not in drafts
+    assert any(s.id == "lights" and r.startswith("video share used") for s, r in report.skipped) or \
+        any(s.id == "lights" for s, r in report.dropped)
