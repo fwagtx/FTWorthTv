@@ -1495,6 +1495,40 @@ def history_feature(title: str, summary: str = "", now: datetime | None = None) 
     return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", text))
 
 
+# Dec 19, render 1040: MLB.com's "When the great Ted Williams managed Rangers in their inaugural season" (the team site's Rangers
+# News feed: "Ted Williams is practically synonymous with baseball in America in the middle of the 20th century. He was a 19-year
+# MLB veteran whose Hall of Fame career was interrupted by military service in World War II ...") was drafted as a DFW sports
+# text card for 5:21 pm. It names no dated day, so the history rule (render 769) never saw it, but its headline tells a story
+# that is over: "When <someone> <did something>" (a statement, not a question) and an old franchise's "inaugural season" (the
+# Rangers' was 1972) are history features, not news. Questions ("When is winter break for Fort Worth-area students?"), advice
+# ("When the power goes out, ..."), a new study about an old day and a story with today in it (an anniversary, a death, an
+# honor) stay
+_EPITHET = r"(?:great|legendary|late|young|mighty|iconic)"
+_NAME_TOKEN = r"(?-i:[A-Z][\w.'’&-]*|\d[\w.'’-]*)"
+_NAME_LINK = rf"\s+(?:{_NAME_TOKEN}|of|the|de|la)"
+_PAST_VERB = (r"(?:\w{3,}ed|won|beat|threw|took|came|became|made|ran|led|hit|built|broke|wore|went|got|held|met|sang|fought|"
+              r"flew|drove|left|brought|wrote|stood|struck|swept|lost|was|were|had|saw|gave|began|rode|stole|caught|shot|chose)")
+_WHEN_THEN_RE = re.compile(rf"^\W*when\s+(?:the\s+(?:{_EPITHET}\s+)?{_NAME_TOKEN}(?:{_NAME_LINK}){{0,4}}|"
+                           rf"(?:{_EPITHET}\s+)?{_NAME_TOKEN}(?:{_NAME_LINK}){{1,4}})\s+{_PAST_VERB}\b", re.I)
+_OLD_FIRST_SEASON_RE = re.compile(r"(?-i:\b(?:Rangers|Cowboys|Mavericks|Mavs)\b)[^.?!]{0,40}?\binaugural (?:season|year|campaign)\b|"
+                                  r"\binaugural (?:season|year|campaign)\b[^.?!]{0,20}?(?-i:\b(?:Rangers|Cowboys|Mavericks|Mavs)\b)",
+                                  re.I)
+_NEW_FINDING_RE = re.compile(r"\b(?:study|studies|survey|poll|finds|report(?:s|ed)?|according to|announc\w*|lawsuit|sues?|court)\b",
+                             re.I)
+
+
+def then_story(title: str, summary: str = "") -> bool:
+    """'When the great Ted Williams managed Rangers in their inaugural season': a headline that tells a finished story ('When
+    <someone> <did something>', never a question) or an old franchise's first season is a history feature, not news, unless the
+    story has today in it (an anniversary, a death, an honor, a day of the week) or a new finding (render 1040)."""
+    t = title or ""
+    if "?" in t or _NEW_FINDING_RE.search(t):
+        return False
+    if not (_WHEN_THEN_RE.search(t) or _OLD_FIRST_SEASON_RE.search(t)):
+        return False
+    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", f"{t} {summary or ''}"))
+
+
 # Dec 11, render 770: WFAA's YouTube "DFW Weather: Chilly and breezy start to the weekend is ahead" was drafted as a link post
 # for 6:41 pm while its own 7-day graphic and the National Weather Service had Friday night at 54 and Saturday at 73-74 and
 # sunny (the front comes Saturday night): a forecast headline that promises cold for days forecast warm, or warmth for days
@@ -6862,6 +6896,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and history_feature(story.title, story.summary or "", now):
             dropped.append((story, "a history feature (a story told from a day decades ago), not news"))   # render 769
+            continue
+        if story.source_kind in ("rss", "video") and then_story(story.title, story.summary or ""):
+            dropped.append((story, "a history feature (a headline that tells a finished story), not news"))   # render 1040
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))

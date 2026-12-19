@@ -13214,3 +13214,38 @@ def test_render_1039_a_governors_political_crusade_is_politics_not_the_community
     assert cat("Fort Worth Muslim community gathers to celebrate Eid", "FOX 4") == "community"
     assert cat("‘Abbott Elementary’ star reads to students at Fort Worth school", "NBC 5 DFW") == "community"
     assert cat("Abbott issues disaster declaration as winter storm nears North Texas", "NBC 5 DFW") == "weather"
+
+
+def test_render_1040_a_headline_that_tells_a_finished_story_is_history(settings):
+    """Dec 19, render 1040: MLB.com's "When the great Ted Williams managed Rangers in their inaugural season" ("Ted Williams is
+    practically synonymous with baseball in America in the middle of the 20th century ...") was drafted as a DFW sports text
+    card for 5:21 pm. It names no dated day, so the history rule (render 769) never saw it: "When <someone> <did something>"
+    (never a question) and an old franchise's "inaugural season" tell a story that is over. Questions, advice, a new study
+    about an old day and a story with today in it stay."""
+    from ftworthtv.filters import then_story
+    from ftworthtv.pipeline import run
+    title = "When the great Ted Williams managed Rangers in their inaugural season"
+    summary = ("Ted Williams is practically synonymous with baseball in America in the middle of the 20th century. He was a "
+               "19-year MLB veteran whose Hall of Fame career was interrupted by military service in World War II.")
+    assert then_story(title, summary)
+    for t in ("When Nolan Ryan threw his seventh no-hitter", "When the Cowboys won their first Super Bowl",
+              "When Fort Worth flooded: the Trinity River in 1949", "Ted Williams and the Rangers’ inaugural season"):
+        assert then_story(t), t
+    for t in ("When is winter break for Fort Worth-area students? Here are the dates",
+              "When Will PS6 Come Out? Sony Says PS5 Is Doing So Well, It Doesn't Need to 'Push a Generational Transition'",
+              "When the power goes out, here’s what to do", "When Christmas came early for a Fort Worth family",
+              "When Taylor Swift played AT&T Stadium, Arlington’s economy got a boost, study finds",
+              "Rangers open inaugural season at new spring training complex Monday",
+              "Dallas firefighters rescue woman trapped in manhole, officials say", ""):
+        assert not then_story(t), t
+    assert not then_story("When Nolan Ryan threw his seventh no-hitter", "Thirty-five years ago today, Ryan struck out 16.")
+
+    now = datetime(2026, 12, 19, 22, 43, tzinfo=timezone.utc)                    # Saturday, 4:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="tw1040", source="Texas Rangers (MLB.com)", source_kind="rss", title=title, category_hint="sports",
+                     summary=summary, url="https://www.mlb.com/rangers/news/ted-williams-washington-senators-texas-rangers-manager",
+                     published=datetime(2026, 12, 19, 18, 0, tzinfo=timezone.utc), extra={"scope": "dfw"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "tw1040" and r == "a history feature (a headline that tells a finished story), not news"
+               for s, r in report.dropped), report.dropped
