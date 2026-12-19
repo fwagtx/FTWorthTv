@@ -130,7 +130,17 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # Dec 18, render 985: a district map drawn by lawmakers is politics, whatever else the story names
                  "redistricting", "gerrymander", "gerrymandered", "gerrymandering", "congressional map", "congressional maps",
                  "fair maps", "fair districts",
-                 "congressional district", "congressional districts"],
+                 "congressional district", "congressional districts",
+                 # Dec 19, render 1039: Texas Monthly's "How Texas's Environmental Regulator Pushed Greg Abbott's Political
+                 # Crusade Against a Muslim Community" (the TCEQ and the governor against the EPIC City development) was
+                 # filed as community for "Muslim Community" alone and waited behind the day's spent community cap, and
+                 # KHOU's "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports" went the
+                 # same way. The community a headline names is whose story it is; the governor's crusade, a candidate,
+                 # a political landscape and an ICE enforcement surge are politics. The state's leaders count by full
+                 # name only (never "Abbott" alone, which is also a school, a lab and a TV show). Of 3,472 past headlines
+                 # these words refile seven, all from other or community to politics
+                 "political", "politically", "politician", "politicians", "greg abbott", "gov. abbott", "governor abbott",
+                 "dan patrick", "ken paxton", "ice enforcement"],
     "community": ["volunteer", "nonprofit", "fundraiser", "community", "neighborhood", "school", "schools", "students", "library", "park",
                   # Dec 9, render 680: FOX 4's "North Texas family launches website to find kidney donor for 'Uncle Mike'" was
                   # filed as politics for its "campaign" (the family's, for donors): a family's search for a donor is community

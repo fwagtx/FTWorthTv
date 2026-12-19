@@ -13191,3 +13191,26 @@ def test_render_1037_a_recap_of_someones_week_is_not_news(settings):
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "tt1037" and r == "a recap of someone's week (the story so far), not news" for s, r in report.dropped), \
         report.dropped
+
+
+def test_render_1039_a_governors_political_crusade_is_politics_not_the_community_it_names():
+    """Dec 19, render 1039: Texas Monthly's "How Texas's Environmental Regulator Pushed Greg Abbott's Political Crusade Against
+    a Muslim Community" was filed as community for "Muslim Community" alone and waited behind the day's spent community cap,
+    and KHOU's "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports" went the same way. The
+    community a headline names is whose story it is; the governor's crusade, a political landscape and an ICE enforcement
+    surge are politics. The state's leaders count by full name only: "Abbott" alone is also a school and a TV show."""
+    from ftworthtv.filters import infer_category
+
+    def cat(title, source="Texas Monthly"):
+        return infer_category(Story(id="x", title=title, url="u", source=source, source_kind="rss", summary=""))
+
+    assert cat("How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community") == "politics"
+    assert cat("Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports", "KHOU 11 Houston") == "politics"
+    assert cat("Dan Patrick pushed to take power away from Texas universities. His efforts may endure.", "The Texas Tribune") == "politics"
+    assert cat("Is Texas a swing state? Poll points to a changing political landscape", "KXAN Austin") == "politics"
+    assert cat("After years of public clashes, Waybourn faces new political reality in Tarrant County", "Fort Worth Report") == "politics"
+    # a community's own news stays the community's, "Abbott" alone is not the governor, and a storm stays weather
+    assert cat("Fort Worth Muslim community hosts interfaith gathering after attacks", "FOX 4") == "community"
+    assert cat("Fort Worth Muslim community gathers to celebrate Eid", "FOX 4") == "community"
+    assert cat("‘Abbott Elementary’ star reads to students at Fort Worth school", "NBC 5 DFW") == "community"
+    assert cat("Abbott issues disaster declaration as winter storm nears North Texas", "NBC 5 DFW") == "weather"
