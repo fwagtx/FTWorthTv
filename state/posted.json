@@ -672,11 +672,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas teen confessed on Facetime to beating her mother to death, affidavit says"
     },
-    "284a69142f681d37": {
-      "at": "2026-12-17T18:14:38.031535+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Architects hired to design Fort Worth flagship library"
-    },
     "338cbc8cc18e2767": {
       "at": "2026-12-18T13:17:03.046132+00:00",
       "reason": "daily cap for crime reached",
@@ -747,11 +742,6 @@
       "reason": "daily cap for community reached",
       "title": "Flower Mound graduate named North Texas' only 2026 U.S. Presidential Scholar"
     },
-    "8f8e2b2d14d31fd9": {
-      "at": "2026-12-17T17:46:13.728829+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "Hottest design trends for Fort Worth homes hitting the market in 2027"
-    },
     "903c3234904f768b": {
       "at": "2026-12-18T18:15:07.868017+00:00",
       "reason": "daily cap for crime reached",
@@ -771,11 +761,6 @@
       "at": "2026-12-19T04:43:57.067232+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting"
-    },
-    "a89db33a500d3484": {
-      "at": "2026-12-17T18:14:38.031538+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Burleson spa raid leads to arrest, $40,000 cash and meth seizure"
     },
     "a96e38fc159d7791": {
       "at": "2026-12-18T02:43:11.363735+00:00",
@@ -816,11 +801,6 @@
       "at": "2026-12-18T01:44:39.135542+00:00",
       "reason": "daily cap for sports reached",
       "title": "These are the 11 best things to do in Fort Worth this weekend"
-    },
-    "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-17T17:46:13.728808+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "The Stockyards in December is a whole vibe"
     },
     "e15e2eb3691a01db": {
       "at": "2026-12-18T22:13:13.387998+00:00",
@@ -8152,6 +8132,11 @@
       "reason": "another city's government: Dallas City Manager Kimberly Bizor Tolbert's new executive team to lead a downtown Dallas sports-entertainment di",
       "title": "Dallas launches executive team to spearhead downtown sports district with Mavericks"
     },
+    "1c3d2f270d7f337b": {
+      "at": "2026-12-19T18:18:30.171324+00:00",
+      "reason": "the photo is Fort Worth's Tarrant County Courthouse for a Bexar County (San Antonio) judge's ruling: the wrong city's courthouse, and a ruli",
+      "title": "Lawsuit blaming Texas’ abortion ban for San Antonio woman’s death can continue, judge rules"
+    },
     "1c4a52cd06b83191": {
       "at": "2026-11-28T22:44:29.603373+00:00",
       "reason": "a student's community-service profile drawn with a Dell City ISD school bus: the picture is not the person, and a profile has no text card (",
@@ -10435,7 +10420,7 @@
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
     "47bdc75be3b694a0": {
-      "at": "2026-12-19T15:43:17.131569+00:00",
+      "at": "2026-12-19T18:18:30.172865+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10453,6 +10438,11 @@
       "at": "2026-12-19T04:43:57.068277+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
+    },
+    "825034f847c13d6f": {
+      "at": "2026-12-19T18:18:30.172847+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
     "833ac6bd91355847": {
       "at": "2026-12-19T00:43:53.342323+00:00",
@@ -10495,7 +10485,7 @@
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
     "b1edc3278ef7b3ce": {
-      "at": "2026-12-19T15:43:17.131545+00:00",
+      "at": "2026-12-19T18:18:30.172859+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
     },
@@ -10530,7 +10520,7 @@
       "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
     "e1cfd7f8741544f2": {
-      "at": "2026-12-19T15:43:17.131566+00:00",
+      "at": "2026-12-19T18:18:30.172863+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
@@ -10543,6 +10533,11 @@
       "at": "2026-12-19T04:13:54.810129+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
+    },
+    "f868f28722d62ebc": {
+      "at": "2026-12-19T18:18:30.172856+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     }
   },
   "used_photos": [
