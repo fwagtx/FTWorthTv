@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 6
+    "2026-12-19": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,8 +329,10 @@
       "weather": 1
     },
     "2026-12-19": {
+      "community": 1,
       "crime": 2,
       "other": 1,
+      "politics": 1,
       "sports": 2,
       "weather": 1
     }
@@ -490,7 +492,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 4,
+      "rss": 6,
       "video": 2
     }
   },
@@ -652,8 +654,8 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 3,
-      "local": 3
+      "dfw": 4,
+      "local": 4
     }
   },
   "deferred": {
@@ -767,11 +769,6 @@
       "reason": "daily cap for sports reached",
       "title": "Southlake man crowned fastest American after completing the 2026 Antarctic Ice Marathon"
     },
-    "aa48d4e2c32fbb20": {
-      "at": "2026-12-17T19:43:02.306951+00:00",
-      "reason": "daily cap for community reached",
-      "title": "2026 Christmas Closings and Service Schedules in Arlington"
-    },
     "ad0ac7fb31ba0b90": {
       "at": "2026-12-18T23:43:55.413022+00:00",
       "reason": "daily cap for community reached",
@@ -824,7 +821,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T12:56:00-06:00",
+  "last_post_at": "2026-12-19T14:45:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3999,6 +3996,19 @@
       "title": "Early-morning AutoZone fire in Irving leaves partial fire and smoke damage",
       "url": "https://www.fox4news.com/news/early-morning-autozone-fire-irving-leaves-partial-fire-smoke-damage"
     },
+    "8077fd93b36e01f8": {
+      "at": "2026-12-19T13:55:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476248165",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2799014741572499218",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Tarrant County mom wants this simple tool for every Texas first responder",
+      "url": "https://fortworthreport.org/2026/12/19/tarrant-county-mom-wants-this-simple-tool-for-every-texas-first-responder/"
+    },
     "80cdc0ffe7b05957": {
       "at": "2026-12-10T09:22:00-06:00",
       "category": "breaking",
@@ -4282,6 +4292,19 @@
       "source": "Texas Rangers (MLB.com)",
       "title": "OF Luke Raley heading to Rangers on 1-year deal (source)",
       "url": "https://www.mlb.com/rangers/news/luke-raley-rangers-contract"
+    },
+    "8ad069bd07bc76e6": {
+      "at": "2026-12-19T14:45:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476248193",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2481553536296269767",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "North Texas families trade Christmas traditions for holiday getaways",
+      "url": "https://www.cbsnews.com/texas/news/dfw-airport-north-texas-families-christmas-holiday-travel-december-2026/"
     },
     "8aee3b5a91b98ecf": {
       "at": "2026-12-03T14:19:25-06:00",
@@ -7981,6 +8004,11 @@
       "reason": "the Eagles' side of the 39-38 game already posted at 8:22 p.m.",
       "title": "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
     },
+    "0520920832f0c7e8": {
+      "at": "2026-12-19T19:51:45.603819+00:00",
+      "reason": "the photo is the library's 2015 downtown skyline over a parking lot, a stand-in for a city board's zoning case (a backyard greenhouse in Arl",
+      "title": "Fort Worth adjustments board considers unique backyard greenhouse proposal"
+    },
     "06c8b758398176b9": {
       "at": "2026-12-08T12:18:28.523268+00:00",
       "reason": "photo does not fit: a Dell City ISD school bus for a Dallas man freed after 30 years for a wrongful murder conviction (the body's 'near H. G",
@@ -10375,7 +10403,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 549,
+  "total_posts": 551,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10383,7 +10411,7 @@
       "title": "Every Avengers: Doomsday Character Ranked By Usefulness"
     },
     "17bb55b91651781f": {
-      "at": "2026-12-19T17:18:15.868321+00:00",
+      "at": "2026-12-19T19:51:45.605551+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
@@ -10452,10 +10480,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
+    "61fcdd35dfa02878": {
+      "at": "2026-12-19T19:51:45.605555+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Regional semiconductor development hub provides update to Council of Governments"
+    },
     "657d115c7bc4cdd6": {
       "at": "2026-12-19T04:43:57.068277+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
+    },
+    "69890c095b5153cb": {
+      "at": "2026-12-19T19:51:45.605566+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas Gov.-elect Gina Hinojosa would 'absolutely' cooperate with extraditing federal agent to Minnesota"
     },
     "7b2e271863867169": {
       "at": "2026-12-19T19:13:24.267287+00:00",
@@ -10533,7 +10571,7 @@
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-19T17:18:15.868313+00:00",
+      "at": "2026-12-19T19:51:45.605540+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10569,7 +10607,6 @@
     }
   },
   "used_photos": [
-    "lib-fort-worth-june-2016-62-fort-worth-convention-center-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-2021-12-22-annateich-01-jpg",
     "sunshine-lib-downtown-fort-worth-skyline-jpg",
@@ -10648,7 +10685,8 @@
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-tarrant-county-courthouse-fort-worth-tx-jpg",
     "lib-whataburger-2-jpg",
-    "commons-148869467"
+    "commons-148869467",
+    "commons-157022535"
   ],
   "version": 1
 }
