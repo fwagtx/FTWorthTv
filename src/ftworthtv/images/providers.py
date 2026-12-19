@@ -524,6 +524,28 @@ def film_set_photo(file_title: str, story_text: str) -> bool:
     return bool(_FILM_SET_RE.search(file_title or "") and not _FILMING_STORY_RE.search(story_text or ""))
 
 
+# Dec 19, render 1029: CBS's holiday-getaways story (DFW Airport's 4.8 million holiday travelers) searched "DFW Airport terminal"
+# and drew "TEXRail DFW Airport Terminal B Nov 2019 2.jpg": a commuter train at the airport's rail station. The file names the
+# terminal, but the picture is the transit beat's, not air travel. For an airport search, a file that names a train, a rail
+# line or a people mover is a story's picture only when the story is about the rail
+_AIR_QUERY_RE = re.compile(r"\b(?:airports?|terminals?|airlines?|airliners?|flights?|air travel|airfield|love field|concourses?)\b", re.I)
+_RAIL_WORDS = (r"texrail|trinity railway express|light rail|commuter rail|rail(?:way|road)s?|rail (?:station|line|service|yard)s?|"
+               r"rail ?cars?|trains?|train station|locomotives?|trams?|streetcars?|monorails?|skylink|people ?movers?|"
+               r"amtrak|(?:orange|silver|red|blue|green) line")
+_RAIL_FILE_RE = re.compile(rf"\b(?:{_RAIL_WORDS})\b", re.I)
+_RAIL_STORY_RE = re.compile(rf"\b(?:{_RAIL_WORDS}|rail)\b", re.I)
+_RAIL_ACRONYM_RE = re.compile(r"\b(?:DART|TRE)\b")        # Dallas Area Rapid Transit, the Trinity Railway Express: capitals only
+
+
+def rail_for_air_travel(file_title: str, query: str, story_text: str) -> bool:
+    """'TEXRail DFW Airport Terminal B' for an airport story that never mentions the rail: the train, not the air travel."""
+    if not _AIR_QUERY_RE.search(query or "") or _RAIL_STORY_RE.search(query or "") or _RAIL_ACRONYM_RE.search(query or ""):
+        return False
+    if not (_RAIL_FILE_RE.search(file_title or "") or _RAIL_ACRONYM_RE.search(file_title or "")):
+        return False
+    return not (_RAIL_STORY_RE.search(story_text or "") or _RAIL_ACRONYM_RE.search(story_text or ""))
+
+
 def archive_photo(cand: "PhotoCandidate") -> bool:
     name = (cand.source_url or "").rsplit("/", 1)[-1].replace("_", " ")
     return bool(_ARCHIVE_RE.search(" ".join([cand.credit or "", cand.title or "", cand.alt or "", name])))
@@ -1314,6 +1336,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a company's hangar is not its satellite approval
             if film_set_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # a film set's street and crowd are not the character (render 1027)
+            if rail_for_air_travel(cand.source_url.rsplit("/", 1)[-1].replace("_", " ") + " " + (cand.title or ""), q, story_text):
+                continue                  # a TEXRail train at the airport's station is not holiday air travel (render 1029)
             if shop_for_institution(name + " " + (cand.title or ""), q, story_text):
                 continue                  # the campus bookstore and a café's sign are not SMU's Nike deal (render 797)
             if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):

@@ -1008,3 +1008,33 @@ def test_render_1027_a_film_sets_street_is_not_the_character(settings, monkeypat
         title="Movie set of Spider-Man Brand New Day (2025) (1)", width=2400, height=3600)
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[set_photo]]))
     assert providers.find_photo("Spider-Man", settings, story_text=story, fallback=False) is None
+
+
+def test_render_1029_an_airport_search_does_not_take_the_commuter_train(settings, monkeypatch):
+    """Dec 19, render 1029: CBS's holiday-getaways story searched "DFW Airport terminal" and drew "TEXRail DFW Airport Terminal
+    B Nov 2019 2.jpg", a commuter train at the airport's rail station: the transit beat's picture, not air travel."""
+    from ftworthtv.images import providers
+    story = ("North Texas families trade Christmas traditions for holiday getaways DFW Airport expects 4.8 million holiday "
+             "travelers. With Christmas a week away, the holiday travel season is already underway in North Texas.")
+    assert providers.rail_for_air_travel("TEXRail DFW Airport Terminal B Nov 2019 2.jpg", "DFW Airport terminal", story)
+    for f in ("DART Orange Line at DFW Airport Station.jpg", "Skylink train at DFW Terminal D.jpg",
+              "Trinity Railway Express at CentrePort station.jpg", "Love Field people mover, 2023.jpg"):
+        assert providers.rail_for_air_travel(f, "DFW Airport", story), f
+    for f in ("Cable-suspended footbridge at DFW terminal D.JPG", "Luggage trolleys at DFW Terminal E.jpg",
+              "American Airlines 777 at DFW.jpg", "Dartmouth Street terminal.jpg", "Tre Cime from the airport.jpg"):
+        assert not providers.rail_for_air_travel(f, "DFW Airport terminal", story), f
+    # a story about the rail, or a search for it, keeps the train
+    assert not providers.rail_for_air_travel("TEXRail DFW Airport Terminal B Nov 2019 2.jpg", "DFW Airport terminal",
+                                             "TEXRail adds late trips to DFW Airport for holiday travelers")
+    assert not providers.rail_for_air_travel("DART Silver Line at DFW Terminal B.jpg", "DFW Airport terminal",
+                                             "DART's Silver Line opens with service to DFW Airport's Terminal B")
+    assert not providers.rail_for_air_travel("TEXRail DFW Airport Terminal B Nov 2019 2.jpg", "TEXRail train", story)
+    assert not providers.rail_for_air_travel("TEXRail at T&P Station.jpg", "Fort Worth Central Station", story)
+
+    train = providers.PhotoCandidate(
+        id="commons-83838948", url="https://upload.wikimedia.org/b.jpg", credit="Photo: Danazar via Wikimedia Commons (CC BY-SA 4.0)",
+        license="wikimedia-cc", provider="wikimedia",
+        source_url="https://commons.wikimedia.org/wiki/File:TEXRail_DFW_Airport_Terminal_B_Nov_2019_2.jpg",
+        title="TEXRail DFW Airport Terminal B Nov 2019 2", width=4000, height=2667)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[train]]))
+    assert providers.find_photo("DFW Airport terminal", settings, story_text=story, fallback=False) is None
