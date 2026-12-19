@@ -702,11 +702,6 @@
       "reason": "daily cap for sports reached",
       "title": "Frisco Lone Star seeks redemption in state championship rematch with Smithson Valley"
     },
-    "402c7159d50bb949": {
-      "at": "2026-12-17T00:45:14.404531+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas dog \"Scooby\" recovering after machete attack caught on camera"
-    },
     "47bdc75be3b694a0": {
       "at": "2026-12-19T00:13:10.088146+00:00",
       "reason": "daily cap for community reached",
@@ -10330,11 +10325,6 @@
   },
   "total_posts": 542,
   "tried": {
-    "00fc8ef99195ad27": {
-      "at": "2026-12-18T01:13:18.913540+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County"
-    },
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T00:13:10.089187+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10351,7 +10341,7 @@
       "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like"
     },
     "284a69142f681d37": {
-      "at": "2026-12-18T22:44:30.944276+00:00",
+      "at": "2026-12-19T01:13:57.041484+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Architects hired to design Fort Worth flagship library"
     },
@@ -10386,7 +10376,7 @@
       "title": "Kendrick Lamar & Dave Free’s pgLang, Park County Part Ways On Matt Stone And Trey Parker Film As Project Continues To Move Forward At Paramo"
     },
     "479bdf58b5381e7e": {
-      "at": "2026-12-18T22:44:30.944266+00:00",
+      "at": "2026-12-19T01:13:57.041477+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
@@ -10446,7 +10436,7 @@
       "title": "‘Avengers: Doomsday’ Breaks Box Office Record With $75 Million in Previews, Beating ‘Spider-Man: Brand New Day’"
     },
     "a1428a2caa4d4f0d": {
-      "at": "2026-12-18T22:44:30.944271+00:00",
+      "at": "2026-12-19T01:13:57.041482+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DHS responds to Reuters report that ICE will ramp up operations in Texas this month"
     },
@@ -10459,6 +10449,11 @@
       "at": "2026-12-19T00:13:10.089183+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin Technology Council joins as division of Austin Chamber"
+    },
+    "ad0ac7fb31ba0b90": {
+      "at": "2026-12-19T01:13:57.041471+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Fort Worth mission helps families in need make Christmas special"
     },
     "ad66070fad2ed342": {
       "at": "2026-12-18T13:17:03.045284+00:00",
