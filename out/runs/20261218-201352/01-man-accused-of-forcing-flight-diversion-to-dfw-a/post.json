@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-201352/01-man-accused-of-forcing-flight-diversion-to-dfw-a/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261218-201352/01-man-accused-of-forcing-flight-diversion-to-dfw-a/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges",
+    "caption": "Officials say the man interfered with flight crew and other passengers, causing the diversion last December.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/man-accused-forcing-flight-diversion-to-dfw-airport-indicted-federal-charges/287-10480148-e533-4e15-aead-25791ac6cd0b\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6c11fb5435a288c7",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges",
+    "summary": "Officials say the man interfered with flight crew and other passengers, causing the diversion last December.",
+    "url": "https://www.wfaa.com/article/news/crime/man-accused-forcing-flight-diversion-to-dfw-airport-indicted-federal-charges/287-10480148-e533-4e15-aead-25791ac6cd0b",
+    "published": "2026-12-19T01:25:19+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e1fb08df-f72b-4021-9985-3ca6e4b4bcbf/20261027T163508/e1fb08df-f72b-4021-9985-3ca6e4b4bcbf_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "crime",
+        "news",
+        "local",
+        "home"
+      ],
+      "scope": "local",
+      "cap_fill": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.9107
+  }
+}
