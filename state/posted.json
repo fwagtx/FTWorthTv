@@ -10355,6 +10355,11 @@
   },
   "total_posts": 547,
   "tried": {
+    "17bb55b91651781f": {
+      "at": "2026-12-19T14:48:35.163638+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
+    },
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T02:43:22.252545+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10446,8 +10451,8 @@
       "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
     "8ad069bd07bc76e6": {
-      "at": "2026-12-19T12:14:39.079620+00:00",
-      "reason": "no picture of the subject that we may use",
+      "at": "2026-12-19T14:48:35.161866+00:00",
+      "reason": "retry: the photo (File:Cable-suspended footbridge at DFW terminal D.JPG) names no author on Commons, so the card credited \"Wikimedia Commons",
       "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
     "8eebb597500f23d0": {
@@ -10475,11 +10480,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "DHS responds to Reuters report that ICE will ramp up operations in Texas this month"
     },
-    "aa48d4e2c32fbb20": {
-      "at": "2026-12-18T14:20:04.296190+00:00",
-      "reason": "retry: the caption was the headline again: the release's one sentence (\"... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026, .",
-      "title": "2026 Christmas Closings and Service Schedules in Arlington"
-    },
     "abbed9c19327a36d": {
       "at": "2026-12-19T04:43:57.068289+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10506,7 +10506,7 @@
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-19T12:14:39.079587+00:00",
+      "at": "2026-12-19T14:48:35.163629+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10515,13 +10515,8 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet the historic newcomers replacing Hinojosa, Goodwin in the Texas House"
     },
-    "de6f76202235e2e1": {
-      "at": "2026-12-18T14:43:35.921272+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas Sen.-elect James Talarico meets Pope Leo XIV, invites him to Texas"
-    },
     "e0f809dfd1c09ab1": {
-      "at": "2026-12-19T12:14:39.079626+00:00",
+      "at": "2026-12-19T14:48:35.163640+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
