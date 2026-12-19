@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 8
+    "2026-12-19": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,7 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
       "other": 1,
       "politics": 1,
@@ -492,7 +492,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 6,
+      "rss": 7,
       "video": 2
     }
   },
@@ -655,7 +655,7 @@
     },
     "2026-12-19": {
       "dfw": 4,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -821,7 +821,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T14:45:00-06:00",
+  "last_post_at": "2026-12-19T15:10:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3969,6 +3969,19 @@
       "source": "CBS Texas",
       "title": "What type of mayor does Fort Worth need, Mattie Parker responds",
       "url": "https://www.youtube.com/watch?v=EiSv2uj2k0k"
+    },
+    "7f9a5df0566c1b9d": {
+      "at": "2026-12-19T15:10:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476273192",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8750685155644490752",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Community Action Partners reports aid to 5,145 households, launches workforce initiatives",
+      "url": "https://fortworthreport.org/2026/12/19/community-action-partners-reports-aid-to-5145-households-launches-workforce-initiatives/"
     },
     "8019cc66f0c8ea2b": {
       "at": "2026-12-15T10:13:00-06:00",
@@ -10403,7 +10416,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 551,
+  "total_posts": 552,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10546,7 +10559,7 @@
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
     "ad0ac7fb31ba0b90": {
-      "at": "2026-12-19T17:43:50.599857+00:00",
+      "at": "2026-12-19T20:14:37.123888+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
