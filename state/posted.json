@@ -642,16 +642,6 @@
     }
   },
   "deferred": {
-    "0466b0be6ebc89c0": {
-      "at": "2026-12-17T00:14:35.555611+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "'You're on notice': DOJ sends message to Texas cities considering anti-ICE policies after election"
-    },
-    "0aa5ac34940109c1": {
-      "at": "2026-12-17T00:14:35.555546+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be"
-    },
     "0cf29730a2285e8d": {
       "at": "2026-12-17T23:15:46.366416+00:00",
       "reason": "daily cap for crime reached",
@@ -687,11 +677,6 @@
       "reason": "daily cap for community reached",
       "title": "Architects hired to design Fort Worth flagship library"
     },
-    "297593347baf73e6": {
-      "at": "2026-12-17T00:14:35.555579+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Arlington officials increase fees to run for city office weeks before filing period begins"
-    },
     "3081e3455b8cc444": {
       "at": "2026-12-17T03:46:19.501072+00:00",
       "reason": "daily cap for crime reached",
@@ -716,16 +701,6 @@
       "at": "2026-12-18T03:44:58.622392+00:00",
       "reason": "daily cap for sports reached",
       "title": "Frisco Lone Star seeks redemption in state championship rematch with Smithson Valley"
-    },
-    "3c82ba6010b82f05": {
-      "at": "2026-12-17T00:14:35.555574+00:00",
-      "reason": "daily cap for community reached",
-      "title": "2 schools will close as Mansfield ISD addresses budget, enrollment issues"
-    },
-    "3c82daf9b2fa8e9f": {
-      "at": "2026-12-17T00:14:35.555601+00:00",
-      "reason": "daily cap for community reached",
-      "title": "6 Stones helps North Texas families fight hunger and overcome poverty: 11 Days of Giving"
     },
     "402c7159d50bb949": {
       "at": "2026-12-17T00:45:14.404531+00:00",
@@ -787,11 +762,6 @@
       "reason": "daily cap for sports reached",
       "title": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double"
     },
-    "871a7292ac8aeb61": {
-      "at": "2026-12-17T00:14:35.555597+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Full 2027 Texas football schedule released"
-    },
     "8df47f6bd6d246b9": {
       "at": "2026-12-18T00:17:57.488040+00:00",
       "reason": "daily cap for culture reached",
@@ -852,11 +822,6 @@
       "reason": "daily cap for community reached",
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
-    "ad53fdea281bc122": {
-      "at": "2026-12-17T00:14:35.555586+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Forget reindeer. Fort Worth has bison for the holidays"
-    },
     "b1edc3278ef7b3ce": {
       "at": "2026-12-19T00:13:10.088140+00:00",
       "reason": "daily cap for community reached",
@@ -906,11 +871,6 @@
       "at": "2026-12-17T22:16:31.853856+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas rapper Yella Beezy seeks new trial after MO3 murder conviction"
-    },
-    "e7d1fd100cb4a80b": {
-      "at": "2026-12-17T00:14:35.555631+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "After midterm rout, Texas GOP leaders tell party to drop the “RINO” attacks it spent years waging"
     },
     "f61935c9f34f9e51": {
       "at": "2026-12-17T01:45:00.210012+00:00",
@@ -10416,7 +10376,7 @@
       "title": "Texas lawmakers developing statewide e-bike safety proposals after recent crashes"
     },
     "43e0053d2267b833": {
-      "at": "2026-12-18T22:13:13.388667+00:00",
+      "at": "2026-12-19T00:43:53.342319+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston suburb reports increased helmet use after adopting new e-bike safety ordinance"
     },
@@ -10461,7 +10421,7 @@
       "title": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure."
     },
     "833ac6bd91355847": {
-      "at": "2026-12-18T18:43:41.039439+00:00",
+      "at": "2026-12-19T00:43:53.342323+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
@@ -10510,8 +10470,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
     },
+    "b1f999646aadc263": {
+      "at": "2026-12-19T00:43:53.342326+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas opens applications for year two of education savings accounts amid questions about program's future"
+    },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-18T22:13:13.388662+00:00",
+      "at": "2026-12-19T00:43:53.342311+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
