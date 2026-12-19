@@ -3680,6 +3680,71 @@ def preview_and_result(a: str, b: str) -> bool:
     return preview(b) and result(a)
 
 
+# Dec 19, render 1020: ESPN's "Court denies NCAA emergency request; Texas Tech QB Castellanos can play in CFP" was drafted the
+# morning after CBS Sports' "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility case"
+# went out at 5:26 pm: one ruling (the Seventh Court of Appeals turning down the NCAA's emergency motion) told in other words
+# ("request" and "appeal", "CFP" and "College Football Playoff"), three shared words of ten. Two headlines report one ruling
+# when both name a court and the same kind of ruling (denies, grants, blocks, upholds, overturns) and two names of one of them
+# (the parties, the people) are in the other; a ruling "again", or by a court of another level (a judge, an appeals court, the
+# Supreme Court), is a new one. Two rulings of one kind for the same people within two days stay a risk the check accepts
+_COURT_RE = re.compile(r"\b(?:courts?|judges?|justices?|appeals|appellate)\b", re.I)
+_RULING_FAMILIES = (
+    re.compile(r"\b(?:den(?:y|ies|ied|ying)|reject(?:s|ed|ing)?|turn(?:s|ed|ing)? down|refus(?:es|ed|ing))\b", re.I),
+    re.compile(r"\b(?:grant(?:s|ed|ing)?|clear(?:s|ed|ing)?|allow(?:s|ed|ing)?|approv(?:es|ed|ing))\b", re.I),
+    re.compile(r"\b(?:block(?:s|ed|ing)?|halt(?:s|ed|ing)?|paus(?:es|ed|ing))\b", re.I),
+    re.compile(r"\b(?:uph(?:olds?|eld|olding)|affirm(?:s|ed|ing)?)\b", re.I),
+    re.compile(r"\b(?:overturn(?:s|ed|ing)?|revers(?:es|ed|ing)|vacat(?:es|ed|ing)|str(?:ikes|uck|iking) down)\b", re.I),
+)
+_NEW_RULING_RE = re.compile(r"\b(?:again|another|once more|second time|third time)\b", re.I)
+_RULING_NAME_STOP = frozenset({"court", "courts", "judge", "judges", "justice", "justices", "appeal", "appeals", "appellate",
+                               "supreme", "state", "federal", "district", "county", "qb"})
+_RULING_WORD_RE = re.compile(r"[A-Za-z][\w'’.&-]*")
+
+
+def _court_level(title: str) -> int:
+    """3 the Supreme Court, 2 an appeals court (or an appeal), 1 a judge or a trial court, 0 a court left unnamed."""
+    if re.search(r"\bsupreme\b", title, re.I):
+        return 3
+    if re.search(r"\b(?:appeals?|appellate|circuit)\b", title, re.I):
+        return 2
+    if re.search(r"\b(?:judges?|district court|trial court)\b", title, re.I):
+        return 1
+    return 0
+
+
+def _ruling_word(word: str) -> str:
+    return re.sub(r"(?:'s|’s|'|’)$", "", word).strip(".").lower()
+
+
+def _ruling_names(title: str) -> set[str]:
+    """The capitalized words after the first (possessives dropped) that are no court word: the parties and the people."""
+    return {n for w in _RULING_WORD_RE.findall(title or "")[1:]
+            if w[0].isupper() and len(n := _ruling_word(w)) > 1 and n not in _RULING_NAME_STOP and n not in _STOP}
+
+
+def _title_cased(title: str) -> bool:
+    words = [w for w in _RULING_WORD_RE.findall(title or "") if len(w) > 3]
+    return bool(words) and sum(w[0].isupper() for w in words) / len(words) >= 0.8
+
+
+def same_ruling(title: str, posted_title: str) -> bool:
+    """Two headlines that report one court ruling: both name a court and the same kind of ruling, and two names of one in
+    sentence case are in the other. A ruling "again" is a new one, and so is one by a court of another level."""
+    a, b = title or "", posted_title or ""
+    if not (_COURT_RE.search(a) and _COURT_RE.search(b)):
+        return False
+    if not any(rx.search(a) and rx.search(b) for rx in _RULING_FAMILIES):
+        return False
+    if _NEW_RULING_RE.search(a) or _NEW_RULING_RE.search(b):
+        return False
+    la, lb = _court_level(a), _court_level(b)
+    if (la and lb and la != lb) or ((la == 3) != (lb == 3)):
+        return False
+    wa = {_ruling_word(w) for w in _RULING_WORD_RE.findall(a)}
+    wb = {_ruling_word(w) for w in _RULING_WORD_RE.findall(b)}
+    return any(len(_ruling_names(h) & other) >= 2 for h, other in ((a, wb), (b, wa)) if not _title_cased(h))
+
+
 # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" was drafted the morning
 # after the City of Fort Worth's video "Say Hello to Daxbot! Fort Worth's New Sidewalk Assessment Robot" went out: the
 # headlines share only "robot" and "sidewalk", under same_story's four words. A new kind of machine in town (a robot, a
@@ -6764,7 +6829,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_new_thing(x, y) or same_production(x, y)
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
-                                       or same_store_news(x, story.summary or "", y))
+                                       or same_store_news(x, story.summary or "", y)
+                                       or same_ruling(x, y))                 # one court ruling, two outlets (render 1020)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue

@@ -12931,3 +12931,54 @@ def test_render_1018_a_noun_and_its_verb_are_one_story(settings, now):
     assert not kept, [s.title for s in kept]
     assert reasons["e15e2eb3691a01db"].startswith("same story already posted (another outlet or format): Man accused of forcing"), \
         reasons
+
+
+def test_render_1020_one_court_ruling_is_one_story(settings, now):
+    """Dec 19, render 1020: ESPN's "Court denies NCAA emergency request; Texas Tech QB Castellanos can play in CFP" was drafted
+    the morning after CBS Sports' "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility
+    case" went out: one ruling (the Seventh Court of Appeals turning down the NCAA), three shared words of ten."""
+    from ftworthtv.filters import filter_stories, same_ruling, same_story
+    from ftworthtv.state import State
+    espn = "Court denies NCAA emergency request; Texas Tech QB Castellanos can play in CFP"
+    cbs = "Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eligibility case"
+    assert not same_story(espn, cbs)
+    assert same_ruling(espn, cbs) and same_ruling(cbs, espn)
+    # the trial court's order, from four outlets, is one ruling too
+    tro = ("Texas Tech QB Thomas Castellanos gets court order allowing him to play in CFP game vs. Miami",
+           "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+           "Texas Tech QB Thomas Castellanos cleared to play through College Football Playoff after judge grants TRO",
+           "Judge grants TRO to Castellanos, clearing way for Texas Tech QB to play in CFP")
+    for a in tro[1:]:
+        assert same_ruling(a, tro[0]) and same_ruling(tro[0], a), a
+    for a, b in (
+            # the judge's order and the appeals court's ruling on it are two rulings
+            (tro[1], cbs), (tro[3], espn),
+            # the Supreme Court after the appeals court
+            ("Texas Supreme Court denies NCAA's request to block Castellanos from CFP game", cbs),
+            # a ruling again
+            ("Court again denies NCAA request in Thomas Castellanos case", cbs),
+            # a judge and an appeals court
+            ("Judge denies NCAA motion in Thomas Castellanos case", "Appeals court denies NCAA's appeal in Thomas Castellanos case"),
+            # two defendants, two rulings
+            ("Judge denies bond for Fort Worth man accused in Stockyards shooting", "Judge denies bond for Arlington woman in fatal crash"),
+            # no court
+            ("NCAA denies Texas Tech waiver request for Castellanos", cbs)):
+        assert not same_ruling(a, b) and not same_ruling(b, a), a
+    # end to end: the morning after, the filter drops ESPN's story as a repeat of the post that went out
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["3f0a5c1e9b7d2a64"] = {
+        "at": (now - timedelta(hours=13)).isoformat(), "category": "sports", "scope": "texas", "kind": "rss",
+        "source": "CBS Sports", "title": cbs,
+        "url": "https://www.cbssports.com/college-football/news/ncaa-appeals-court-thomas-castellanos-texas-techs-cfp/"}
+    state.save()
+    story = Story(id="eecb5250565ce830", source="WFAA Sports", source_kind="rss", title=espn,
+                  summary="A Texas appeals court denied an NCAA request for an emergency order, keeping Texas Tech QB Thomas "
+                          "Castellanos on track to play in the College Football Playoff.",
+                  url="https://www.wfaa.com/article/sports/ncaa/ncaaf/court-denies-ncaa-emergency-request-castellanos/",
+                  published=now - timedelta(hours=2))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, [s.title for s in kept]
+    assert reasons["eecb5250565ce830"].startswith("same story already posted (another outlet or format): Texas court denies"), \
+        reasons
