@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-101254/01-what-exactly-is-going-on-with-spider-man-in-aven/post.jpg",
+    "credit": "Photo: S. Perquin via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Movie_set_of_Spider-Man_Brand_New_Day_(2025)_(1).jpg",
+    "photo_id": "commons-172300173",
+    "subject": "entity:spider-man"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-101254/01-what-exactly-is-going-on-with-spider-man-in-aven/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?",
+    "caption": "New fan theories suggest a different way to interpret a key sequence that happens early in Marvel Studios' latest release, Avengers: Doomsday. Full spoilers follow for Avengers: Doomsday.",
+    "first_comment": "Source: IGN https://www.ign.com/articles/avengers-doomsday-spider-man-theory\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ba8486b9a036428e",
+    "source": "IGN",
+    "source_kind": "rss",
+    "title": "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?",
+    "summary": "New fan theories suggest a different way to interpret a key sequence that happens early in Marvel Studios' latest release, Avengers: Doomsday. Full spoilers follow for Avengers: Doomsday . The action-packed first act of Avengers: Doomsday sees the X-Men’s Wolverine, Deadpool and Magneto attempting to thwart the incursion threatening the existence of their Earth by detonating a planet-killing bomb on the Earth that’s poised to collide with theirs. This other Earth is home to Tobey Maguire’s incarnation of Spider-Man from the original Sam Raimi trilogy. Or maybe not? Some eagle-eyed fans on social media have noted aspects of this Spidey and his New York City that seem different from the Maguire films, which suggests that Doomsday’s Tobey-Spidey may actually be a variant instead. It would be similar to how we saw a variant of Doctor Strange in the Multiverse of Madness or even the Tony…",
+    "url": "https://www.ign.com/articles/avengers-doomsday-spider-man-theory",
+    "published": "2026-12-19T14:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://assets-prd.ignimgs.com/2026/12/19/spidey-movies-chest-logo-1797639451943.jpg",
+    "image_credit": "Photo: IGN",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "IGN All",
+      "national": true,
+      "feed_tags": [],
+      "scope": "national",
+      "national_term": "avengers"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2903
+  }
+}
