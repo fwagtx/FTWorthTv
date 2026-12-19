@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 12
+    "2026-12-19": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,7 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
-      "breaking": 1,
+      "breaking": 2,
       "community": 3,
       "crime": 2,
       "other": 1,
@@ -494,7 +494,7 @@
     },
     "2026-12-19": {
       "rss": 10,
-      "video": 2
+      "video": 3
     }
   },
   "daily_by_scope": {
@@ -656,7 +656,7 @@
     },
     "2026-12-19": {
       "dfw": 6,
-      "local": 6
+      "local": 7
     }
   },
   "deferred": {
@@ -802,7 +802,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T16:56:00-06:00",
+  "last_post_at": "2026-12-19T17:34:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2683,6 +2683,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Mattea Ayuk",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "520cfee7f93b64e2": {
+      "at": "2026-12-19T17:34:00-06:00",
+      "category": "breaking",
+      "kind": "video",
+      "mode": "photo",
+      "post_id": "476436250",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3298719330439576602",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Firefighters from multiple agencies responding to fire near southwest Fort Worth",
+      "url": "https://www.youtube.com/watch?v=fx5c90l5G-o"
     },
     "529acb723845394e": {
       "at": "2026-11-28T22:18:00-06:00",
@@ -10446,7 +10459,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 555,
+  "total_posts": 556,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10609,7 +10622,7 @@
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
     "c0def8dc2e5d674d": {
-      "at": "2026-12-19T21:14:06.495651+00:00",
+      "at": "2026-12-19T23:23:04.807784+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
