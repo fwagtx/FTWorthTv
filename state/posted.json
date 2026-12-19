@@ -30,7 +30,7 @@
     "2026-12-15": 20,
     "2026-12-16": 19,
     "2026-12-17": 20,
-    "2026-12-18": 16
+    "2026-12-18": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -320,7 +320,7 @@
     "2026-12-18": {
       "business": 1,
       "community": 3,
-      "crime": 3,
+      "crime": 4,
       "culture": 1,
       "other": 1,
       "politics": 2,
@@ -479,7 +479,7 @@
       "wanted": 2
     },
     "2026-12-18": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -636,7 +636,7 @@
     },
     "2026-12-18": {
       "dfw": 3,
-      "local": 9,
+      "local": 10,
       "national": 1,
       "texas": 3
     }
@@ -651,16 +651,6 @@
       "at": "2026-12-17T22:43:24.828411+00:00",
       "reason": "daily cap for community reached",
       "title": "Gaylord Texan’s Ice! experience delivers holiday magic for Harry Potter fans"
-    },
-    "10cf31aa2f5d7754": {
-      "at": "2026-12-17T02:14:05.485761+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man charged with kicking ICE officer in head, spitting on him during Dallas-area operation, prosecutors say"
-    },
-    "1662d21ceb8e4ecb": {
-      "at": "2026-12-17T02:14:05.485811+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Weatherford's 'Meth Monster' sentenced to two life terms in prison"
     },
     "1743a8ac92222cc3": {
       "at": "2026-12-17T22:16:31.853870+00:00",
@@ -741,11 +731,6 @@
       "at": "2026-12-18T01:13:18.912551+00:00",
       "reason": "daily cap for community reached",
       "title": "This Texas university puts Tarrant County high school students on college track"
-    },
-    "6d56780d8b324e15": {
-      "at": "2026-12-17T01:45:00.209954+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Convicted felon who escaped federal facility in Fort Worth faces new charges after 7 months on the run: DOJ"
     },
     "743cc2892d40ff99": {
       "at": "2026-12-17T02:43:06.085576+00:00",
@@ -852,11 +837,6 @@
       "reason": "daily cap for sports reached",
       "title": "Mavericks' Irving exits return with left knee soreness"
     },
-    "d7522e58459d14e2": {
-      "at": "2026-12-17T01:45:00.210004+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Three men indicted for Fort Worth prison drone smuggling drug scheme"
-    },
     "e15e2eb3691a01db": {
       "at": "2026-12-18T22:13:13.387998+00:00",
       "reason": "daily cap for crime reached",
@@ -872,11 +852,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas rapper Yella Beezy seeks new trial after MO3 murder conviction"
     },
-    "f61935c9f34f9e51": {
-      "at": "2026-12-17T01:45:00.210012+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Texas Comptroller Huffines touts $5M in staff bonuses, buying $500M in gold as he prepares exit"
-    },
     "fb8e5419411821da": {
       "at": "2026-12-18T00:17:57.488034+00:00",
       "reason": "daily cap for community reached",
@@ -889,7 +864,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-18T17:56:00-06:00",
+  "last_post_at": "2026-12-18T20:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3515,6 +3490,20 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Zariah Robinson",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "6c11fb5435a288c7": {
+      "at": "2026-12-18T20:27:00-06:00",
+      "category": "crime",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475401148",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=9097046106695225220",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges",
+      "url": "https://www.wfaa.com/article/news/crime/man-accused-forcing-flight-diversion-to-dfw-airport-indicted-federal-charges/287-10480148-e533-4e15-aead-25791ac6cd0b"
     },
     "6d2d58fe4d075786": {
       "at": "2026-11-30T13:50:00-06:00",
@@ -10328,7 +10317,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 542,
+  "total_posts": 543,
   "tried": {
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T00:13:10.089187+00:00",
@@ -10356,7 +10345,7 @@
       "title": "Architects hired to design Fort Worth flagship library"
     },
     "292023891bdb80f0": {
-      "at": "2026-12-19T00:13:10.089175+00:00",
+      "at": "2026-12-19T02:15:59.366143+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ To Topple ‘Brand New Day’ All-Time U.S. Opening With $360M-$380M; ‘Dune 3’ $85M Start – Box Office Update"
     },
@@ -10371,7 +10360,7 @@
       "title": "Kendrick Lamar & Dave Free Exit as Producers of Movie With ‘South Park’ Creators After Years of Delays"
     },
     "41a8dcde568a5ff9": {
-      "at": "2026-12-18T23:43:55.414069+00:00",
+      "at": "2026-12-19T02:15:59.366129+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas lawmakers developing statewide e-bike safety proposals after recent crashes"
     },
@@ -10406,7 +10395,7 @@
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
     "657d115c7bc4cdd6": {
-      "at": "2026-12-18T23:43:55.414079+00:00",
+      "at": "2026-12-19T02:15:59.366140+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
     },
@@ -10456,7 +10445,7 @@
       "title": "2026 Christmas Closings and Service Schedules in Arlington"
     },
     "abbed9c19327a36d": {
-      "at": "2026-12-19T00:13:10.089183+00:00",
+      "at": "2026-12-19T02:15:59.366145+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
@@ -10480,15 +10469,15 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas opens applications for year two of education savings accounts amid questions about program's future"
     },
+    "bde40f4cd9a936df": {
+      "at": "2026-12-19T02:15:59.366137+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
+    },
     "culture-stockyards-christmas-2026-2": {
       "at": "2026-12-19T00:43:53.342311+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "d00074bbdee7e51e": {
-      "at": "2026-12-18T01:44:39.136726+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "New BBQ restaurant Smokehouse Republic fires up in southeast Fort Worth"
     },
     "d75f00d02af9403f": {
       "at": "2026-12-18T20:43:20.072844+00:00",
