@@ -748,10 +748,22 @@ _FEATURE_LEAD_RE = re.compile(r"\b(?:(?:full|major|minor|mild|heavy|light|big|so
                               r"\bfan theor(?:y|ies)\b|\btheories (?:suggest|claim|point)\b", re.I)
 
 
+# Dec 19, render 1032: ESPN's "Poll: NFL scouts split on Manning as first-rounder if Texas QB opts to go pro" was drafted as a
+# sports text card: anonymous scouts' or executives' opinions on what a player would be if he went pro are a feature's survey
+# of a hypothetical, not news. A poll of voters or fans, or the coaches' and AP rankings, is news and stays
+_INSIDERS = (r"(?:nfl |nba |mlb |nhl |college |league |front[- ]office )?"
+             r"(?:scouts?|execs?|executives|gms|general managers|talent evaluators|evaluators|insiders|agents)")
+_INSIDER_POLL_RE = re.compile(rf"^(?:poll|survey):\s+{_INSIDERS}\b|\b{_INSIDERS}\s+(?:poll|survey)\b|"
+                              rf"\bwe (?:asked|polled|surveyed)\s+(?:\d+\s+|dozens of\s+|several\s+)?{_INSIDERS}\b|"
+                              rf"\b{_INSIDERS}\s+(?:split|divided|torn|disagree|weigh in|debate)\s+(?:on|over|about)\b|"
+                              r"\bif\s+(?:[\w.'’-]+\s+){1,4}(?:opts|decides|chooses|elects)\s+to\s+(?:go pro|turn pro|declare|"
+                              r"enter the (?:nfl |nba )?draft)\b", re.I)
+
+
 def national_feature(title: str, url: str = "", summary: str = "") -> bool:
     t = title or ""
     return bool(_FEATURE_TITLE_RE.search(t) or _INTERVIEW_TITLE_RE.search(t) or _HOPE_QUOTE_RE.search(t) or _FEATURE_URL_RE.search(url or "")
-                or _FEATURE_LEAD_RE.search((summary or "")[:400]))
+                or _INSIDER_POLL_RE.search(t) or _FEATURE_LEAD_RE.search((summary or "")[:400]))
 
 
 # Dec 14, render 855: IGN's "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's

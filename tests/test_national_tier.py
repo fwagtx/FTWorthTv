@@ -687,3 +687,30 @@ def test_render_1027_a_fan_theory_piece_is_a_feature_not_the_moment(settings, no
                   published=now - timedelta(minutes=40), extra={"national": True})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dict((s.id, r) for s, r in dropped)["ign"] == "a national outlet's magazine feature or explainer, not news"
+
+
+def test_render_1032_a_poll_of_scouts_on_a_hypothetical_is_a_feature(settings, now):
+    """Dec 19, render 1032: ESPN's "Poll: NFL scouts split on Manning as first-rounder if Texas QB opts to go pro" was drafted
+    as a sports text card for 1:21 pm: anonymous scouts' opinions on what a player would be if he went pro are a survey of a
+    hypothetical, not news. A poll of voters, the coaches' or AP rankings, and the player's own decision stay news."""
+    from ftworthtv.filters import national_feature
+    title = "Poll: NFL scouts split on Manning as first-rounder if Texas QB opts to go pro"
+    lead = ("With a decision about where he will play next year still to be made, NFL scouts are split on whether Texas QB Arch "
+            "Manning would be a first-round draft pick if he went pro.")
+    assert national_feature(title, summary=lead)
+    for t in ("NFL execs poll: Who is the best quarterback prospect in the 2027 class?", "We asked 10 NFL scouts about Arch Manning",
+              "Survey: NBA executives pick the Mavericks' best trade chip", "Scouts divided on Texas Tech's Castellanos as a pro",
+              "Would Manning go in the first round if he decides to declare?"):
+        assert national_feature(t), t
+    for t in ("Coaches Poll top 25: Texas, Tennessee climb; UCLA, Indiana tumble in college football rankings",
+              "Is Texas a swing state? Poll points to a changing political landscape",
+              "Arch Manning opts to return to Texas for 2027 season", "Texas QB Arch Manning declares for NFL draft",
+              "Source: TCU finalizing deal to hire ex-Bama OC Grubb",
+              "Cardinals exec Ryan Gold expected to be charged with felony related to gambling, per report",
+              "Texas Tech climbs to No. 4 in AP poll ahead of playoff"):
+        assert not national_feature(t), t
+    story = Story(id="espn-poll", source="ESPN Top Headlines", source_kind="rss", title=title, summary=lead,
+                  url="https://www.espn.com/college-football/story/_/id/50827420/scouts-split-arch-manning-first-round-nfl-draft-pick",
+                  published=now - timedelta(minutes=40), extra={"national": True})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["espn-poll"] == "a national outlet's magazine feature or explainer, not news"
