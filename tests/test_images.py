@@ -954,3 +954,32 @@ def test_render_959_a_file_photo_of_a_town_the_story_never_names_is_not_its_pict
                 "The city of Fort Worth originally purchased the property at 512 W. 4th St., pictured Dec. 7, 2026.",
                 "This is a small town in West Texas.", ""):
         assert not other_place_photo(told("Texas Republicans spent billions lowering property taxes", cap)), cap
+
+
+def test_render_1024_a_photo_that_names_no_author_is_not_used():
+    """Dec 19, render 1024: CBS News Texas's "North Texas families trade Christmas traditions for holiday getaways" drew
+    "File:Cable-suspended footbridge at DFW terminal D.JPG", marked public domain on Commons with an empty author field, so
+    the card's credit read "Photo: Wikimedia Commons contributor via Wikimedia Commons (Public domain)"."""
+    from ftworthtv.images.providers import NO_AUTHOR, _candidates_from_pages, _clean_artist, parse_openverse, unknown_author
+    assert _clean_artist("") == NO_AUTHOR and _clean_artist("No machine-readable author provided.") == NO_AUTHOR
+    assert unknown_author("") and unknown_author(NO_AUTHOR) and unknown_author("Unknown author")
+    assert not unknown_author("Michael Barera") and not unknown_author("DerekAyala27")
+    assert not unknown_author(_clean_artist("No machine-readable author provided. Tokoroten assumed (based on copyright claims)."))
+
+    def page(meta):
+        return {"query": {"pages": [{"pageid": 202375, "title": "File:Cable-suspended footbridge at DFW terminal D.JPG", "imageinfo": [{
+            "url": "https://upload.wikimedia.org/a.jpg", "width": 2048, "height": 1536,
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Cable-suspended_footbridge_at_DFW_terminal_D.JPG",
+            "extmetadata": {"LicenseShortName": {"value": "Public domain"}, **meta}}]}]}}
+    assert _candidates_from_pages(page({})) == []
+    assert _candidates_from_pages(page({"Artist": {"value": ""}})) == []
+    assert _candidates_from_pages(page({"Artist": {"value": "No machine-readable author provided."}})) == []
+    kept = _candidates_from_pages(page({"Artist": {"value": "<a href='//commons.wikimedia.org/wiki/User:Jane_Doe'>Jane Doe</a>"}}))
+    assert len(kept) == 1 and kept[0].credit == "Photo: Jane Doe via Wikimedia Commons (Public domain)"
+
+    def result(creator):
+        return {"results": [{"id": "x1", "license": "cc0", "url": "https://live.staticflickr.com/a.jpg", "width": 2000, "height": 1500,
+                             "creator": creator, "source": "flickr", "foreign_landing_url": "https://www.flickr.com/photos/x/1",
+                             "title": "DFW Airport Terminal D"}]}
+    assert parse_openverse(result(None)) == [] and parse_openverse(result("")) == [] and parse_openverse(result("unknown")) == []
+    assert [c.credit for c in parse_openverse(result("Jane Doe"))] == ["Photo: Jane Doe (CC0) via Flickr"]

@@ -82,7 +82,12 @@ def _clean_artist(raw: str) -> str:
     a = re.sub(r"\s+from\s+[A-Z][\w.]*(?:[ ,]+[A-Z][\w.]*)*\s*$", "", a)   # "Jane Doe from Austin, Texas. USA"
     a = re.sub(r"\s+from\s+[A-Z][\w.]*(?:[ ,]+[A-Z][\w.]*)*(?=\s|$)", "", a)
     a = re.sub(r"\s{2,}", " ", a).strip(" .,-")
-    return a[:60] or "Wikimedia Commons contributor"
+    return a[:60] or NO_AUTHOR
+
+
+# what _clean_artist gives when a Commons file names nobody (an empty Artist field, or Commons' own "No machine-readable
+# author provided." with no name after it): not a person, so unknown_author() treats it as no author
+NO_AUTHOR = "Wikimedia Commons contributor"
 
 
 _UNKNOWN_AUTHOR_RE = re.compile(r"^(?:(?:unknown|anonymous|unidentified|not known)(?: (?:author|photographer|creator|artist))?[\s,;.]*)+$|"
@@ -90,8 +95,9 @@ _UNKNOWN_AUTHOR_RE = re.compile(r"^(?:(?:unknown|anonymous|unidentified|not know
 
 
 def unknown_author(artist: str) -> bool:
-    """'Unknown author', 'Unknown author Unknown author', 'Anonymous': nobody stands behind the licence."""
-    return bool(_UNKNOWN_AUTHOR_RE.match((artist or "").strip()))
+    """'Unknown author', 'Unknown author Unknown author', 'Anonymous', or no author at all: nobody stands behind the licence."""
+    a = (artist or "").strip()
+    return not a or a == NO_AUTHOR or bool(_UNKNOWN_AUTHOR_RE.match(a))
 
 
 def _candidates_from_pages(payload: dict) -> list[PhotoCandidate]:
@@ -114,7 +120,10 @@ def _candidates_from_pages(payload: dict) -> list[PhotoCandidate]:
             continue
         if unknown_author(artist):
             # Dec 2, render 470: "File:Bad bunny red.jpg", a studio press portrait marked CC0 by "Unknown author", was drafted
-            # for Deadline's Spotify Wrapped story: a licence no named author gave cannot be checked
+            # for Deadline's Spotify Wrapped story: a licence no named author gave cannot be checked.
+            # Dec 19, render 1024: "File:Cable-suspended footbridge at DFW terminal D.JPG", marked public domain with an
+            # empty author field, was drafted for CBS's holiday-travel story credited "Wikimedia Commons contributor": the
+            # same gap, so a file that names no author at all is left out too
             continue
         out.append(PhotoCandidate(
             id=f"commons-{page.get('pageid')}", url=url,
@@ -244,6 +253,8 @@ def parse_openverse(payload: dict) -> list[PhotoCandidate]:
         lic = str(r.get("license", "")).lower()
         if lic not in OPENVERSE_OK or not r.get("url"):
             continue
+        if unknown_author(str(r.get("creator") or "")):
+            continue                 # Dec 19, render 1024: no creator named, nobody stands behind the licence (as on Commons)
         if int(r.get("width") or 0) and int(r.get("width") or 0) < 900:
             continue
         lic_label = {"cc0": "CC0", "pdm": "Public Domain", "by": "CC BY", "by-sa": "CC BY-SA"}[lic] + (f" {r.get('license_version')}" if r.get("license_version") and lic in ("by", "by-sa") else "")
