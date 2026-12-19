@@ -732,6 +732,11 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas dog \"Scooby\" recovering after machete attack caught on camera"
     },
+    "47bdc75be3b694a0": {
+      "at": "2026-12-19T00:13:10.088146+00:00",
+      "reason": "daily cap for community reached",
+      "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
+    },
     "47d84c9d5d34dae8": {
       "at": "2026-12-18T04:13:44.890843+00:00",
       "reason": "daily cap for crime reached",
@@ -766,11 +771,6 @@
       "at": "2026-12-17T01:45:00.209954+00:00",
       "reason": "daily cap for crime reached",
       "title": "Convicted felon who escaped federal facility in Fort Worth faces new charges after 7 months on the run: DOJ"
-    },
-    "6eb62c2f3c8c27f9": {
-      "at": "2026-12-16T23:44:19.420935+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "More cameras, more congestion: High school football sidelines face new challenges"
     },
     "743cc2892d40ff99": {
       "at": "2026-12-17T02:43:06.085576+00:00",
@@ -857,6 +857,11 @@
       "reason": "daily cap for community reached",
       "title": "Forget reindeer. Fort Worth has bison for the holidays"
     },
+    "b1edc3278ef7b3ce": {
+      "at": "2026-12-19T00:13:10.088140+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
+    },
     "bdd79b2cb2eb4018": {
       "at": "2026-12-18T18:43:41.038742+00:00",
       "reason": "daily cap for crime reached",
@@ -891,6 +896,11 @@
       "at": "2026-12-18T22:13:13.387998+00:00",
       "reason": "daily cap for crime reached",
       "title": "Delta passenger indicted after urinating in galley on flight diverted to DFW Airport, feds say"
+    },
+    "e1cfd7f8741544f2": {
+      "at": "2026-12-19T00:13:10.088144+00:00",
+      "reason": "daily cap for community reached",
+      "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "e1de76d91bf7893b": {
       "at": "2026-12-17T22:16:31.853856+00:00",
@@ -10366,7 +10376,7 @@
       "title": "Cowboys owner Jerry Jones' firm buys nearly 300 acres for major project in Denton County"
     },
     "1baa0c6736c5fc14": {
-      "at": "2026-12-18T21:43:46.344417+00:00",
+      "at": "2026-12-19T00:13:10.089187+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews"
     },
@@ -10386,7 +10396,7 @@
       "title": "Architects hired to design Fort Worth flagship library"
     },
     "292023891bdb80f0": {
-      "at": "2026-12-18T21:43:46.344406+00:00",
+      "at": "2026-12-19T00:13:10.089175+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ To Topple ‘Brand New Day’ All-Time U.S. Opening With $360M-$380M; ‘Dune 3’ $85M Start – Box Office Update"
     },
@@ -10431,7 +10441,7 @@
       "title": "White Castle plans 2027 openings of Fort Worth, Grand Prairie restaurants"
     },
     "591f52a3aea13bdc": {
-      "at": "2026-12-18T21:17:36.630298+00:00",
+      "at": "2026-12-19T00:13:10.089192+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
@@ -10466,7 +10476,7 @@
       "title": "Kendrick Lamar, Dave Free Drop Out as Producers of New Movie From ‘South Park’ Creators Trey Parker and Matt Stone"
     },
     "9c72cf1a3cc33cac": {
-      "at": "2026-12-18T21:17:36.630286+00:00",
+      "at": "2026-12-19T00:13:10.089189+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
@@ -10486,7 +10496,7 @@
       "title": "2026 Christmas Closings and Service Schedules in Arlington"
     },
     "abbed9c19327a36d": {
-      "at": "2026-12-18T21:43:46.344414+00:00",
+      "at": "2026-12-19T00:13:10.089183+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
