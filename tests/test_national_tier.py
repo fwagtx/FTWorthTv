@@ -662,3 +662,28 @@ def test_render_927_a_guilds_awards_are_the_trades_awards_season(settings, now):
     assert not kept, [(s.title, s.extra) for s in kept]
     assert {s.id: r for s, r in dropped} == {"variety": "awards-season trade news about taylor swift, not the moment itself",
                                              "billboard": "awards-season trade news about taylor swift, not the moment itself"}
+
+
+def test_render_1027_a_fan_theory_piece_is_a_feature_not_the_moment(settings, now):
+    """Dec 19, render 1027: IGN's "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?" took the national slot on
+    "avengers" and was drafted for 10:26 with its lead, fan theories and a spoiler warning, as the caption."""
+    from ftworthtv.filters import national_feature
+    title = "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?"
+    lead = ("New fan theories suggest a different way to interpret a key sequence that happens early in Marvel Studios' latest "
+            "release, Avengers: Doomsday. Full spoilers follow for Avengers: Doomsday . The action-packed first act ...")
+    assert national_feature(title)
+    for t in ("What's going on with the new Zelda movie?", "What is happening with GTA 6's online mode"):
+        assert national_feature(t), t
+    assert national_feature("Avengers: Doomsday's ending explained", summary=lead)
+    for s in ("Major spoilers ahead for the finale.", "Warning: spoilers for the season premiere follow.",
+              "This article contains spoilers for Stranger Things 5.", "Spoiler alert: the hero survives."):
+        assert national_feature("Stranger Things finale recap", summary=s), s
+    for t, s in (("Avengers: Doomsday breaks December box office record", "The Marvel film took in $310 million in its first weekend."),
+                 ("What we know about the I-35W closure this weekend", "TxDOT will close the main lanes Saturday night."),
+                 ("Disney sues leaker over Avengers: Doomsday footage", "The studio says the clips spoiled a key scene.")):
+        assert not national_feature(t, summary=s), t
+    story = Story(id="ign", source="IGN", source_kind="rss", title=title, summary=lead,
+                  url="https://www.ign.com/articles/avengers-doomsday-spider-man-theory",
+                  published=now - timedelta(minutes=40), extra={"national": True})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["ign"] == "a national outlet's magazine feature or explainer, not news"

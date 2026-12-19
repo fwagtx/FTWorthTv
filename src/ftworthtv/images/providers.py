@@ -508,6 +508,22 @@ def other_production(cand: "PhotoCandidate") -> bool:
     return bool(_OTHER_PRODUCTION_RE.search(" ".join([cand.title or "", cand.alt or "", name])))
 
 
+# Dec 19, render 1027: IGN's Avengers: Doomsday fan-theory piece searched "Spider-Man" and drew "Movie set of Spider-Man Brand
+# New Day (2025) (1).jpg": onlookers behind barriers on a Glasgow street dressed up for another film, with no Spider-Man in it.
+# A file titled as a film or TV set, a shoot or the filming of something shows the street, the crew and the crowd, never the
+# character or the star; it is a story's picture only when the story is about filming
+_FILM_SET_RE = re.compile(r"\b(?:movie|film|tv|television)\s+sets?\b|\bon\s+(?:the\s+)?set\s+of\b|\bset\s+of\s+(?:the\s+)?(?:movie|film)\b|"
+                          r"\bfilming\s+(?:of|for|at|in|on|location)\b|\b(?:film|movie|location|video)\s+shoots?\b", re.I)
+_FILMING_STORY_RE = re.compile(r"\b(?:filming|filmed|film shoot|movie shoot|location shoot|on set|on the set|movie set|film set|set photos?|"
+                               r"principal photography|shooting (?:scenes|in|at|on)|shot (?:in|at|on location)|"
+                               r"production (?:begins|began|starts|started|wraps|wrapped|underway|crews?|company))\b", re.I)
+
+
+def film_set_photo(file_title: str, story_text: str) -> bool:
+    """'Movie set of Spider-Man Brand New Day (2025)' for a story that is not about the filming: the set, not the subject."""
+    return bool(_FILM_SET_RE.search(file_title or "") and not _FILMING_STORY_RE.search(story_text or ""))
+
+
 def archive_photo(cand: "PhotoCandidate") -> bool:
     name = (cand.source_url or "").rsplit("/", 1)[-1].replace("_", " ")
     return bool(_ARCHIVE_RE.search(" ".join([cand.credit or "", cand.title or "", cand.alt or "", name])))
@@ -1296,6 +1312,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Dec 15, render 895: a Day of the Dead calavera dressed as Frida Kahlo is not Kahlo
             if facility_for_other_news(cand.title or cand.source_url.rsplit("/", 1)[-1].replace("_", " "), story_text):
                 continue                  # a company's hangar is not its satellite approval
+            if film_set_photo(name + " " + (cand.title or ""), story_text):
+                continue                  # a film set's street and crowd are not the character (render 1027)
             if shop_for_institution(name + " " + (cand.title or ""), q, story_text):
                 continue                  # the campus bookstore and a café's sign are not SMU's Nike deal (render 797)
             if story_text and foreign_place_photo(name + " " + (cand.title or ""), story_text):

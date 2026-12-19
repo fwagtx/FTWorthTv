@@ -983,3 +983,28 @@ def test_render_1024_a_photo_that_names_no_author_is_not_used():
                              "title": "DFW Airport Terminal D"}]}
     assert parse_openverse(result(None)) == [] and parse_openverse(result("")) == [] and parse_openverse(result("unknown")) == []
     assert [c.credit for c in parse_openverse(result("Jane Doe"))] == ["Photo: Jane Doe (CC0) via Flickr"]
+
+
+def test_render_1027_a_film_sets_street_is_not_the_character(settings, monkeypatch):
+    """Dec 19, render 1027: IGN's Avengers: Doomsday fan-theory piece searched "Spider-Man" and drew "Movie set of Spider-Man
+    Brand New Day (2025) (1).jpg", a crowd behind barriers on a Glasgow street, with no Spider-Man in it."""
+    from ftworthtv.images import providers
+    story = ("What Exactly Is Going on With Spider-Man in Avengers: Doomsday? New fan theories suggest a different way to interpret "
+             "a key sequence that happens early in Marvel Studios' latest release, Avengers: Doomsday.")
+    assert providers.film_set_photo("movie set of spider-man brand new day (2025) (1).jpg", story)
+    for f in ("Filming of Dallas (2012 TV series) at Southfork.jpg", "On the set of Walker in Austin.jpg",
+              "Location shoot for Landman, Fort Worth.jpg", "Spider-Man film set, Glasgow 2025.jpg"):
+        assert providers.film_set_photo(f, "Landman's second season premieres on Paramount+"), f
+    filming = ("Landman crews filming in downtown Fort Worth this week",
+               "The Taylor Sheridan series is shooting scenes on Main Street through Friday, the city said.")
+    assert not providers.film_set_photo("Location shoot for Landman, Fort Worth.jpg", " ".join(filming))
+    for f in ("Sundance Square Plaza at night.jpg", "TV tower in Cedar Hill.jpg", "Set of drums at Billy Bob's.jpg"):
+        assert not providers.film_set_photo(f, story), f
+
+    set_photo = providers.PhotoCandidate(
+        id="commons-172300173", url="https://upload.wikimedia.org/a.jpg", credit="Photo: S. Perquin via Wikimedia Commons (CC BY-SA 4.0)",
+        license="wikimedia-cc", provider="wikimedia",
+        source_url="https://commons.wikimedia.org/wiki/File:Movie_set_of_Spider-Man_Brand_New_Day_(2025)_(1).jpg",
+        title="Movie set of Spider-Man Brand New Day (2025) (1)", width=2400, height=3600)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[set_photo]]))
+    assert providers.find_photo("Spider-Man", settings, story_text=story, fallback=False) is None

@@ -401,6 +401,10 @@ _FEATURE_TITLE_RE = re.compile(r"(?:^|[:—–]\s*|,\s+)(?:how(?! to\b)|why|insi
                                r"\b(?:may|might|could) be (?:resurrecting|reviving|bringing back|teasing|setting up|hinting at)\b|"
                                # (Nov 30, render 421: Billboard's "'Avengers: Doomsday' Appears to Have an MF DOOM Easter Egg")
                                r"\bburning questions\b|\beaster[- ]eggs?\b|\beverything we know\b|\bfan theor(?:y|ies)\b|"
+                               # Dec 19, render 1027: IGN's "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?"
+                               # (fan theories about a scene, "Full spoilers follow"): a question about what is going on with
+                               # something is the explainer's headline
+                               r"\bwhat(?:'s|’s|\s+is)?\s+(?:exactly\s+)?(?:is\s+)?(?:going on|happening)\s+with\b|"
                                r"\bappears? to (?:have|show|tease|hint at|confirm|reference)\b|"
                                # Nov 24: CBS Sports' "One year after 11-0 start, Texas A&M enters rivalry week as a cautionary tale"
                                r"\bcautionary tale\b|\bwhat went wrong\b|\bpost-?mortem\b|"
@@ -734,9 +738,20 @@ _HOPE_QUOTE_RE = re.compile(r"^(?:[‘'\"“][^‘’'\"“”]{1,40}[’'\"”]
                             r"[Ii]s [Hh]oping|[Ii]s [Pp]raying)\b.{0,80}?(?<![\w])[‘'\"“]\w")
 
 
-def national_feature(title: str, url: str = "") -> bool:
+# Dec 19, render 1027: IGN's "What Exactly Is Going on With Spider-Man in Avengers: Doomsday?" took the national slot on
+# "avengers" and was drafted for 10:26 with its lead as the caption: "New fan theories suggest a different way to interpret a
+# key sequence ... Full spoilers follow for Avengers: Doomsday." A lead that warns of spoilers, or that trades in fan theories,
+# opens a fan feature whatever its headline says; read in the first 400 characters, where the outlet puts its warning
+_FEATURE_LEAD_RE = re.compile(r"\b(?:(?:full|major|minor|mild|heavy|light|big|some)\s+)?spoilers?\s+(?:follow|ahead|below|abound)\b|"
+                              r"\bspoiler (?:warning|alert)\b|\bwarning:\s*(?:(?:full|major|heavy)\s+)?spoilers\b|"
+                              r"\b(?:contains?|containing)\s+(?:(?:full|major|minor|heavy)\s+)?spoilers\b|"
+                              r"\bfan theor(?:y|ies)\b|\btheories (?:suggest|claim|point)\b", re.I)
+
+
+def national_feature(title: str, url: str = "", summary: str = "") -> bool:
     t = title or ""
-    return bool(_FEATURE_TITLE_RE.search(t) or _INTERVIEW_TITLE_RE.search(t) or _HOPE_QUOTE_RE.search(t) or _FEATURE_URL_RE.search(url or ""))
+    return bool(_FEATURE_TITLE_RE.search(t) or _INTERVIEW_TITLE_RE.search(t) or _HOPE_QUOTE_RE.search(t) or _FEATURE_URL_RE.search(url or "")
+                or _FEATURE_LEAD_RE.search((summary or "")[:400]))
 
 
 # Dec 14, render 855: IGN's "Kevin Feige Says Miles Morales Isn't in Avengers: Secret Wars, but Plays Coy on Tom Holland's
@@ -6676,7 +6691,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # Nov 27, render 302: IGN's "New Avengers: Doomsday Teaser Shows Steve Rogers in Latveria ..."
             dropped.append((story, "a studio's teaser or trailer: promotion, not news"))
             continue
-        if story.extra.get("national") and national_feature(story.title, story.url):
+        if story.extra.get("national") and national_feature(story.title, story.url, story.summary or ""):
             # Nov 24: CBS Sports' "Why the Cowboys and Lions always play on Thanksgiving Day" passed on the Cowboys' name
             dropped.append((story, "a national outlet's magazine feature or explainer, not news"))
             continue
@@ -6976,7 +6991,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                     dropped.append((story, "a tour with no Texas stop"))   # Nov 24: U2's 2027 stadium tour, Miami and two LA shows
                     continue
                 seen = hit or lone
-                if seen and national_feature(story.title, story.url):
+                if seen and national_feature(story.title, story.url, story.summary or ""):
                     dropped.append((story, f"a magazine feature about {seen}, not the moment itself"))
                     continue
                 if seen and casting_talk(story.title, seen):
