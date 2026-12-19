@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 3
+    "2026-12-19": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,7 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
-      "crime": 1,
+      "crime": 2,
       "sports": 1,
       "weather": 1
     }
@@ -489,7 +489,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 1,
+      "rss": 2,
       "video": 2
     }
   },
@@ -651,7 +651,7 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 1
     }
   },
@@ -843,7 +843,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T07:16:00-06:00",
+  "last_post_at": "2026-12-19T07:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4465,6 +4465,19 @@
       "source": "The Texas Tribune",
       "title": "“We need to be compensated”: Texas Tech chair pushed Fermi data center company for lucrative deals, despite university ties",
       "url": "https://feeds.texastribune.org/link/16799/17536360/texas-tech-cody-campbell-board-fermi-data-center-matador"
+    },
+    "903c3234904f768b": {
+      "at": "2026-12-19T07:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "475851935",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7741535357274442063",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Charges upgraded to capital murder for man accused of leaving 1-year-old's body in Dallas park backpack",
+      "url": "https://www.fox4news.com/news/charges-upgraded-capital-murder-man-accused-leaving-1-year-olds-body-dallas-park-backpack"
     },
     "905da0fd339ccfff": {
       "at": "2026-12-09T09:30:00-06:00",
@@ -10340,7 +10353,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 546,
+  "total_posts": 547,
   "tried": {
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T02:43:22.252545+00:00",
@@ -10353,7 +10366,7 @@
       "title": "Simu Liu Says He Taught Angelina Jolie About League of Legends at an Avengers: Endgame Cast Dinner"
     },
     "21b9d0c16c46f724": {
-      "at": "2026-12-19T04:13:54.810138+00:00",
+      "at": "2026-12-19T13:15:22.283538+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas population growth slows, raising workforce concerns"
     },
@@ -10383,7 +10396,7 @@
       "title": "Kendrick Lamar & Dave Free Exit as Producers of Movie With ‘South Park’ Creators After Years of Delays"
     },
     "41a8dcde568a5ff9": {
-      "at": "2026-12-19T04:43:57.068285+00:00",
+      "at": "2026-12-19T13:15:22.283530+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas lawmakers developing statewide e-bike safety proposals after recent crashes"
     },
@@ -10403,7 +10416,7 @@
       "title": "Dallas-Fort Worth unemployment sits at 4.0% as Texas hits record highs for jobs and workforce"
     },
     "47bdc75be3b694a0": {
-      "at": "2026-12-18T22:13:13.388670+00:00",
+      "at": "2026-12-19T13:15:22.283544+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
@@ -10426,11 +10439,6 @@
       "at": "2026-12-18T17:17:59.645139+00:00",
       "reason": "retry: the caption opened 'Airport Whataburger said ...' where WFAA's summary says 'Whataburger said ...' (the writer took the headline's 'A",
       "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage"
-    },
-    "6bab180aa2bc050f": {
-      "at": "2026-12-18T12:47:52.240838+00:00",
-      "reason": "retry: the card's picture was an illustration made for The Texas Tribune and ProPublica (Emily Scherer) from the Tribune's images and docume",
-      "title": "Dan Patrick pushed to take power away from Texas universities. His efforts may endure."
     },
     "833ac6bd91355847": {
       "at": "2026-12-19T00:43:53.342323+00:00",
@@ -10488,17 +10496,17 @@
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami"
     },
     "b1edc3278ef7b3ce": {
-      "at": "2026-12-18T22:13:13.388672+00:00",
+      "at": "2026-12-19T13:15:22.283509+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
     },
     "b1f999646aadc263": {
-      "at": "2026-12-19T03:13:33.343876+00:00",
+      "at": "2026-12-19T13:15:22.283540+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas opens applications for year two of education savings accounts amid questions about program's future"
     },
     "bde40f4cd9a936df": {
-      "at": "2026-12-19T04:43:57.068287+00:00",
+      "at": "2026-12-19T13:15:22.283535+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
@@ -10523,7 +10531,7 @@
       "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
     "e1cfd7f8741544f2": {
-      "at": "2026-12-18T22:44:30.944275+00:00",
+      "at": "2026-12-19T13:15:22.283542+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
