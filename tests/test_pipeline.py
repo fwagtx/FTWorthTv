@@ -979,6 +979,10 @@ def test_render_1041_a_local_breaking_video_whose_share_is_spent_goes_out_as_a_t
     drafts = {d.story.id: d for d in report.drafts}
     assert "fire" in drafts, (report.skipped, report.dropped)
     assert drafts["fire"].mode == "photo" and drafts["fire"].link is None and drafts["fire"].image.provider == "card"
+    caption = drafts["fire"].copy.caption or ""
+    # a text card has nothing to watch: the description alone, the station credited in the first comment
+    assert "WATCH" not in caption and "Video:" not in caption and "Edgecliff Village" in caption, caption
+    assert "youtube.com/watch?v=fx5c90l5G-o" in (drafts["fire"].copy.first_comment or "")
     assert "lights" not in drafts
     assert any(s.id == "lights" and r.startswith("video share used") for s, r in report.skipped) or \
         any(s.id == "lights" for s, r in report.dropped)

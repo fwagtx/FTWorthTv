@@ -2175,6 +2175,10 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         channel = x.get("channel") or story.source
         lead = _first_sentence(story.summary or "", 200)
         title = video_title(story.title)
+        if x.get("text_card"):
+            # a video whose link share is spent goes out as a text card (render 1041): the card carries the headline and
+            # there is nothing to watch, so no WATCH line and no "Video:" credit; the station is credited in the first comment
+            return [lead or _tidy(title)]
         parts = [f"WATCH: {truncate(title, 140, '')}"]
         if lead and not _similar(title, lead):
             parts.append(lead)
@@ -2429,6 +2433,8 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         lead = _first_sentence(story.summary or "", 200)
         title = video_title(story.title)
         lines = [f"WATCH: {truncate(title, 140, '')}"] + ([lead] if lead and not _similar(title, lead) else []) + [f"Video: {channel} on YouTube"]
+        if story.extra.get("text_card"):
+            lines = [lead or _tidy(title)]      # a text card has nothing to watch (render 1041)
         headline = truncate(title, 110, "")
         first_comment = f"Source: {channel} on YouTube {story.url}"
     elif kind == "reddit":
