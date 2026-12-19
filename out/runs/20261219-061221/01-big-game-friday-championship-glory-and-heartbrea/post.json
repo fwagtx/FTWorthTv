@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=IQb_B4j7jxY",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Big Game Friday: Championship glory and heartbreak at AT&T Stadium",
+    "caption": "WATCH: Big Game Friday: Championship glory and heartbreak at AT&T Stadium\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=IQb_B4j7jxY\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "aff8f3c19ac6747c",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "Big Game Friday: Championship glory and heartbreak at AT&T Stadium",
+    "summary": "Championship glory, heartbreak and record-breaking performances at AT&T Stadium! Brock captured the Class 4A state championship with a dominant 41-0 victory over Waco Robinson. Mansfield Timberview made its first state championship appearance in school history, falling 55-54 to Fort Bend Crawford as standout receiver Trysten Shaw broke CeeDee Lamb’s Class 5A single-season receiving touchdown record. Meanwhile, North Crowley battled Houston’s Sheldon King for a Class 6A championship. NBC 5’s Meredith Yeomans recaps Friday’s action and looks ahead to Saturday’s championship matchups featuring…",
+    "url": "https://www.youtube.com/watch?v=IQb_B4j7jxY",
+    "published": "2026-12-19T04:42:52+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/IQb_B4j7jxY/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "IQb_B4j7jxY",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 286,
+      "feed_title": "NBC 5 DFW",
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 4,
+    "score": 0.5069
+  }
+}

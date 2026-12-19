@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-19T12:37:21.493110+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-061221/02-north-texas-muslims-voice-safety-concerns-after/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-061221/02-north-texas-muslims-voice-safety-concerns-after/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting",
+    "caption": "Suspected arson at South Texas mosques adds to concerns. Following last week's deadly shooting outside a Milwaukee mosque, safety concerns are growing in the local Muslim community.\n\nOn behalf of the North Texas Islamic Council, President Mujeeb Kazi attended David Alston's funeral on Tuesday. The 21-year-old volunteer security guard was killed last Friday in a shooting outside a mosque in Milwaukee.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-muslim-community-safety-concerns-mosque-shooting-fires-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9ac960934e7cb158",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting",
+    "summary": "Suspected arson at South Texas mosques adds to concerns. Following last week's deadly shooting outside a Milwaukee mosque , safety concerns are growing in the local Muslim community. On behalf of the North Texas Islamic Council , President Mujeeb Kazi attended David Alston's funeral on Tuesday. The 21-year-old volunteer security guard was killed last Friday in a shooting outside a mosque in Milwaukee. Police believe it was a targeted attack on the Muslim community. \"It was a very emotional day,\" he said. \"He gave everything that he had on that day – including his life – so it was a very emotional and very charged environment.\" Earlier this month, Kazi visited two mosques in South Texas that caught fire in what mosque leaders suspect were acts of arson. One was destroyed, and the other was significantly damaged. Surveillance video appears to show someone in a mask kicking open a door…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-muslim-community-safety-concerns-mosque-shooting-fires-december-2026/",
+    "published": "2026-12-19T04:29:34+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/19/fa7f526f-5e81-426b-94ef-d82bbb741b6f/thumbnail/1024x576/dd036318eaa990c0339fcafb423cba61/erin.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.3051
+  }
+}
