@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-19T21:37:06.717172+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-151206/02-a-long-strange-week-for-texas-tech-qb-thomas-cas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-151206/02-a-long-strange-week-for-texas-tech-qb-thomas-cas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game",
+    "caption": "What a week it was for Texas Tech quarterback Thomas Castellanos. He needed a temporary restraining order to play in the College Football Playoff.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/a-long-strange-week-for-texas-tech-qb-thomas-castellanos-leads-him-to-miami-for-cfp-game/616-18448a0e-55c7-4834-984e-6ed107b9aaa2\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cb754ae72615f63a",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game",
+    "summary": "What a week it was for Texas Tech quarterback Thomas Castellanos. He needed a temporary restraining order to play in the College Football Playoff. Despite an...",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/a-long-strange-week-for-texas-tech-qb-thomas-castellanos-leads-him-to-miami-for-cfp-game/616-18448a0e-55c7-4834-984e-6ed107b9aaa2",
+    "published": "2026-12-19T16:49:48+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/461db22e-5639-40a9-8d92-66acd2db8ee6/20261219T152007/461db22e-5639-40a9-8d92-66acd2db8ee6_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "syndication",
+        "associatedpress"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5703
+  }
+}

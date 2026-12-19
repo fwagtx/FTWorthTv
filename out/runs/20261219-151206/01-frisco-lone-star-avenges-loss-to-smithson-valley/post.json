@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-151206/01-frisco-lone-star-avenges-loss-to-smithson-valley/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-151206/01-frisco-lone-star-avenges-loss-to-smithson-valley/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Frisco Lone Star avenges loss to Smithson Valley, captures first football state championship",
+    "caption": "USC commit Trey Wright III accounted for 466 yards of total offense and seven touchdowns as Frisco Lone Star dethroned two-time defending state champion Smithson Valley.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/how-to-watch-lone-star-vs-smithson-valley-in-5a-division-i-football-state-championship/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "76ba11e4fac1c4ca",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Frisco Lone Star avenges loss to Smithson Valley, captures first football state championship in Class 5A Division I",
+    "summary": "USC commit Trey Wright III accounted for 466 yards of total offense and seven touchdowns as Frisco Lone Star dethroned two-time defending state champion Smithson Valley.",
+    "url": "https://www.kxan.com/news/texas/how-to-watch-lone-star-vs-smithson-valley-in-5a-division-i-football-state-championship/",
+    "published": "2026-12-19T17:10:00+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2022/12/state-football.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "Austin",
+        "High School Sports",
+        "Local",
+        "Local Sports",
+        "News",
+        "Sports",
+        "Top Stories"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5781
+  }
+}
