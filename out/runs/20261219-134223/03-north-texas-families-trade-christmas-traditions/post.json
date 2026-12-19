@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-19T20:32:23.515684+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-134223/03-north-texas-families-trade-christmas-traditions/post.jpg",
+    "credit": "Photo: Chew via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Terminal_D_near_D15_at_DFW_Airport_(2024).jpg",
+    "photo_id": "commons-157022535",
+    "subject": "beat:DFW Airport terminal"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-134223/03-north-texas-families-trade-christmas-traditions/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas families trade Christmas traditions for holiday getaways",
+    "caption": "DFW Airport expects 4.8 million holiday travelers. With Christmas a week away, the holiday travel season is already underway in North Texas.\n\nWhile many North Texans are preparing to celebrate at home, others are trading their traditional Christmas celebrations for holiday getaways, with destinations ranging from Cancun to New York City. Among those travelers is the Longoria family, which is heading to New York City for Christmas.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dfw-airport-north-texas-families-christmas-holiday-travel-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8ad069bd07bc76e6",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas families trade Christmas traditions for holiday getaways",
+    "summary": "DFW Airport expects 4.8 million holiday travelers. With Christmas a week away, the holiday travel season is already underway in North Texas . DFW International Airport expects 4.8 million travelers between Dec. 17 and Jan. 5, with Wednesday, Dec. 23, projected to be the busiest day. While many North Texans are preparing to celebrate at home, others are trading their traditional Christmas celebrations for holiday getaways, with destinations ranging from Cancun to New York City. Among those travelers is the Longoria family, which is heading to New York City for Christmas. \"I've never been to New York, so I'm so excited, especially going with all my family and just during all the holidays,\" said Gabriella Longoria. \"We're going with 15 other family members.\" For Matthew Longoria, the trip brings a mix of excitement and nostalgia for the family's Christmas traditions. \"I'm a little bit…",
+    "url": "https://www.cbsnews.com/texas/news/dfw-airport-north-texas-families-christmas-holiday-travel-december-2026/",
+    "published": "2026-12-19T01:17:32+00:00",
+    "category_hint": null,
+    "image_url": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/19/f97a41c7-7020-4bac-978b-4745d9ce27a0/thumbnail/1024x576/65086ffc0ffcb1f41705792f65109836/marissa.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0917
+  }
+}
