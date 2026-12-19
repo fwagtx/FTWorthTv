@@ -2294,7 +2294,8 @@ def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
     beat search asks for things, not people."""
-    from .images.library import _DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, city_view_misfit, headline_elsewhere, topic_excluded
+    from .images.library import (_DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, NOT_ARLINGTON_TX_RE, city_view_misfit,
+                                  headline_elsewhere, topic_excluded)
     text = story.text()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
@@ -2309,6 +2310,8 @@ def topic_image_query(story: Story, default: str) -> str:
     for key, query in TOPIC_IMAGE_QUERIES:
         if not beat_key_in(key, text):
             continue
+        if key == "arlington" and not beat_key_in(key, NOT_ARLINGTON_TX_RE.sub(" ", text)):
+            continue                  # Dec 19, render 1034: Arlington Heights is in Fort Worth (library.NOT_ARLINGTON_TX_RE)
         if elsewhere and "fort worth" in query.lower() and not (key in CITY_VIEW_KEYS - {"downtown"} and beat_key_in(key, title)):
             # Dec 17, render 952: WFAA's "Grapevine education program sues city over zoning restrictions ..." searched "Fort
             # Worth downtown" for its summary's "forcing it out of its downtown location" (downtown Grapevine): a headline set

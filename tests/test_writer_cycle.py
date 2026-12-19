@@ -12107,7 +12107,8 @@ def test_render_952_a_tarrant_town_headline_takes_no_fort_worth_view(settings):
         story.category = cat
         return topic_image_query(story, "default")
     assert query(title, summary) == "default"                       # no "Fort Worth downtown" for downtown Grapevine
-    assert query("Fort Worth education program sues city over zoning", "forced out of its downtown location") == "Fort Worth downtown"
+    # (a zoning case takes no city view at all since render 1034: the control names a lease)
+    assert query("Fort Worth education program sues city over its lease", "forced out of its downtown location") == "Fort Worth downtown"
     assert query("Grapevine family visits the Stockyards", "They toured the Fort Worth Stockyards.") == "default"
     assert query("Haslet approves new park", "The park sits near downtown Haslet.") == "Fort Worth suburb"   # its own view
     assert query("Elves in the window returns to downtown Arlington", "A downtown tradition.") == "Arlington Texas downtown"
@@ -13094,3 +13095,65 @@ def test_render_1031_a_ruling_elsewhere_never_takes_fort_worths_courthouse(setti
     assert "courthouse" in asked_for("Tarrant County Courthouse closes early for holiday",
                                      "The Tarrant County Courthouse in Fort Worth will close at noon on Christmas Eve.", "local",
                                      category="community", query="Tarrant County Courthouse")
+
+
+def test_render_1034_a_city_board_takes_no_city_view_and_arlington_heights_is_fort_worth(settings, monkeypatch, tmp_path):
+    """Dec 19, render 1034: the Fort Worth Report's "Fort Worth adjustments board considers unique backyard greenhouse proposal"
+    (the Board of Adjustment's docket: a backyard greenhouse in Arlington Heights, a tire shop near Haslet) was filed under
+    "other" and drafted with the library's "Downtown Fort Worth in 2015", the skyline over a parking lot, after asking the
+    library for Arlington's picture; the writer searched "Arlington Texas downtown". A city board and its zoning cases are a
+    city's government whatever the category, and Arlington Heights is a Fort Worth neighborhood, not the city of Arlington."""
+    from ftworthtv import images
+    from ftworthtv.images.library import (GENERIC_CITY_TOPICS, OTHER_CITY_SKYLINES, city_view_misfit, headline_elsewhere,
+                                          story_elsewhere, topics_for)
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, topic_image_query
+    title = "Fort Worth adjustments board considers unique backyard greenhouse proposal"
+    summary = ("A Mavis Tire shop near Haslet and a Chick-fil-A on the east side get go-aheads, while the case for an Arlington "
+               "Heights greenhouse stalls. A proposed backyard greenhouse in Arlington Heights was one of several cases on the Fort "
+               "Worth Board of Adjustment’s November docket. The case, which will continue to be heard in January, involved Joshua "
+               "and Jessica Dazey’s request to build a 300-square-foot greenhouse behind their home at 2121 Carleton Ave.")
+    views = GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES | {"arlington"}
+    for cat in ("other", "business", "community", "politics"):
+        assert not set(topics_for(f"{title} {summary}", cat, "local", title=title)) & views, cat
+        assert city_view_misfit(title, cat), cat
+    for t in ("Fort Worth plan commission approves platting waivers, closing an alley for development",
+              "Zoning commission recommends denial of Benbrook apartments", "Council rezones land for new homes",
+              "Fort Worth Board of Adjustment grants variance for carport", "Planning and Zoning Commission tables gas station plan"):
+        assert city_view_misfit(t, "other"), t
+        assert not set(topics_for(t, "other", "local", title=t)) & GENERIC_CITY_TOPICS, t
+    # the board's own subject stays, and a headline that names the view keeps it
+    assert "stockyards" in topics_for("Landmark Commission approves 9 waivers for new Stockyards boutique hotel", "business",
+                                      "local", title="Landmark Commission approves 9 waivers for new Stockyards boutique hotel")
+    assert "downtown" in topics_for("Fort Worth zoning commission backs downtown tower", "business", "local",
+                                    title="Fort Worth zoning commission backs downtown tower")
+    assert not city_view_misfit("Fort Worth unveils new downtown holiday lights", "community")
+
+    def query(t, s="", cat="community"):
+        story = Story(id="q", source="Fort Worth Report", source_kind="rss", title=t, summary=s, url="https://example.com/x",
+                      extra={"scope": "local"})
+        story.category = cat
+        return topic_image_query(story, "default")
+    assert query(title, summary, "other") == "default"
+    assert query("Fort Worth education program sues city over zoning", "forced out of its downtown location", "other") == "default"
+    assert query("Neighbors light up Carleton Avenue for Christmas", "Homes in the Arlington Heights neighborhood glow.") == "default"
+    assert query("Wreaths honor veterans at DFW National Cemetery", "The tradition began at Arlington National Cemetery.") == "default"
+    assert query("Arlington ranks among the best places to live in Texas", "Arlington landed in the top ten.") == "Arlington Texas downtown"
+    assert query("Holiday lights tour", "From Arlington Heights to the city of Arlington, lights glow.") == "Arlington Texas downtown"
+    assert not headline_elsewhere("Arlington Heights High School wins state title")
+    assert headline_elsewhere("Arlington council approves budget")
+    assert not story_elsewhere("Neighbors light up Carleton Avenue", "Homes in the Arlington Heights neighborhood glow.", "local")
+    assert "arlington" in topics_for("arlington lights up its entertainment district", "community", "local",
+                                     title="Arlington lights up its entertainment district")
+
+    # end to end: the library is asked for no city view and no Arlington picture
+    asked = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    story = Story(id="0520920832f0c7e8", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/19/fort-worth-adjustments-board-considers-unique-backyard-greenhouse-proposal/",
+                  category="other", extra={"scope": "local"})
+    copy = PostCopy(category="other", headline=title, caption=summary, image_query=DEFAULT_IMAGE_QUERIES["other"])
+    images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert not {x for topics in asked for x in topics} & views, asked

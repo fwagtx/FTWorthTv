@@ -159,6 +159,11 @@ def load_library(root: Path) -> list[dict]:
 FORT_WORTH_ONLY = {"skyline", "skyline-night", "downtown", "sundance-square", "courthouse", "city-hall", "transit", "stockyards", "police", "fire",
                    "trinity-river", "highway", "police", "fire", "hospital", "water-gardens", "convention-center", "kimbell", "modern",
                    "bass-hall", "zoo", "botanic-garden", "will-rogers", "dickies-arena"}
+# Dec 19, render 1034: the Fort Worth Report's Board of Adjustment story (a backyard greenhouse in Arlington Heights) asked the
+# library for Arlington's picture and the writer searched "Arlington Texas downtown": Arlington Heights is a Fort Worth
+# neighborhood (and its high school), and Arlington National Cemetery or Arlington, Virginia is no part of the city of Arlington
+# either. Read on lowercased text, before any place name is looked for
+NOT_ARLINGTON_TX_RE = re.compile(r"\barlington,? (?:heights|national cemetery|county|va|virginia|mass(?:achusetts)?)\b", re.I)
 OTHER_CITIES = ("dallas", "houston", "austin", "san antonio", "arlington", "denton", "plano", "frisco", "carrollton", "irving",
                 "garland", "mckinney", "el paso", "lubbock", "waco", "galveston", "corpus christi", "college station", "amarillo",
                 # Nov 26, render 283: "Rabid dog found in San Marcos ..." searched "San Marcos" as its subject and found the
@@ -452,6 +457,16 @@ _THING_SUBJECT_RE = re.compile(r"\b(?:robots?|robotic|drones?|driverless|self-dr
                                r"unmanned (?:aircraft|aerial (?:vehicles?|systems?))|uavs?|(?-i:UAS)|aircraft|(?:air|war)?planes?|"
                                r"(?:fighter|business|private|passenger|cargo|military|stealth) jets?|jetliners?|helicopters?|"
                                r"air taxis?|evtols?|flying cars?|airships?)\b", re.I)
+# Dec 19, render 1034: the Fort Worth Report's "Fort Worth adjustments board considers unique backyard greenhouse proposal" (the
+# Board of Adjustment's docket: a backyard greenhouse in Arlington Heights, a tire shop near Haslet, a Chick-fil-A) was drafted
+# with the library's "Downtown Fort Worth in 2015", the skyline over a parking lot, because the story was filed under "other":
+# a city board or commission (adjustment, zoning, planning, landmarks, appeals) and its zoning cases are a city's government
+# as the council is, whatever the category, and a city view stands in for them. City Hall, the site itself or none; a headline
+# that names downtown, Sundance Square or the skyline keeps that view
+_CITY_BOARD_RE = re.compile(r"\b(?:boards? of (?:zoning )?adjustments?|adjustments? boards?|"
+                            r"(?:planning|zoning|plan|landmarks?|historic (?:preservation|district|(?:and|&) cultural landmarks)|"
+                            r"building standards) (?:(?:and|&) (?:zoning|planning) )?(?:commissions?|boards?)|"
+                            r"boards? of appeals?|appeals boards?|zoning|rezon(?:e|es|ed|ing)|variances?)\b", re.I)
 # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" (the bison feeding hayrides at the Fort
 # Worth Nature Center and Refuge) was drafted with the library's "Downtown Fort Worth in 2015", the skyline over a parking lot:
 # an animal the headline names (bison, deer, owls, a herd of longhorns) is its subject as surely as "pets" or "animals" are
@@ -515,7 +530,8 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
-    if cat == "politics" or _THING_SUBJECT_RE.search(t) or _ANIMAL_SUBJECT_RE.search(t) or part_of_town(t) or _DINING_SUBJECT_RE.search(t):
+    if cat == "politics" or _CITY_BOARD_RE.search(t) or _THING_SUBJECT_RE.search(t) or _ANIMAL_SUBJECT_RE.search(t) or \
+            part_of_town(t) or _DINING_SUBJECT_RE.search(t):
         return not any(w in t.lower() for w in view_words)
     return False
 _PRIVATE_SCHOOL_RE = re.compile(r"\b(?:christian|catholic|episcopal|lutheran|baptist|jewish|islamic|montessori|preparatory|prep|"
@@ -650,7 +666,7 @@ def quoted_work(title: str | None) -> bool:
 def headline_elsewhere(title: str | None) -> bool:
     """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629),
     one of Tarrant County's other cities included ('Grapevine education program sues city ...', render 952)."""
-    head = (title or "").lower()
+    head = NOT_ARLINGTON_TX_RE.sub(" ", (title or "").lower()).strip()
     return (bool(head) and "fort worth" not in head and "tarrant" not in head
             and any(phrase_in(c, head) for c in OTHER_CITIES + TARRANT_TOWNS))
 
@@ -671,7 +687,7 @@ CITY_STAND_INS = {"skyline", "skyline-night", "downtown", "courthouse", "city-ha
 def story_elsewhere(title: str | None, summary: str, scope: str) -> bool:
     """A story set somewhere other than Fort Worth: its headline names another city (render 629), or it never names Fort Worth
     or Tarrant County and is a statewide or national story or names another city (render 479)."""
-    low = f"{title or ''} {summary or ''}".lower()
+    low = NOT_ARLINGTON_TX_RE.sub(" ", f"{title or ''} {summary or ''}".lower())
     return headline_elsewhere(title) or "fort worth" not in low and "tarrant" not in low and \
         (scope in ("texas", "national") or any(c in low for c in OTHER_CITIES))
 
@@ -687,6 +703,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     from ..filters import _NOT_WEATHER_RE        # "Others hail the mockingbird" is no hailstorm, a flood-control grant no flood
     low = " " + _NOT_WEATHER_RE.sub(" ", (text or "").lower()) + " "
     head = " " + _NOT_WEATHER_RE.sub(" ", (title if title is not None else text or "").lower()) + " "
+    low, head = NOT_ARLINGTON_TX_RE.sub(" ", low), NOT_ARLINGTON_TX_RE.sub(" ", head)   # Arlington Heights is Fort Worth's (render 1034)
     # Nov 25: KHOU's "Texas pharmacy recalls medications nationwide" (a Tomball pharmacy) was drafted with the downtown Fort Worth
     # skyline. A statewide or national story that never names Fort Worth or Tarrant County gets no Fort Worth landmark either.
     # Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" drew the
@@ -766,7 +783,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance
         # Square or the skyline keeps that view (the Easter Bunny in Sundance Square)
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
-    if category == "politics" or (title and _THING_SUBJECT_RE.search(title)):
+    if category == "politics" or (title and (_THING_SUBJECT_RE.search(title) or _CITY_BOARD_RE.search(title))):
         # Dec 5, render 545: NBC 5's "Robots will soon roam Fort Worth sidewalks to assess accessibility" (a city plan the
         # council discussed) drew the downtown skyline when City Hall's one photo had just been used: a city's government is
         # an institution like a district or a department, and a city view stands in for it, as it does for the robots and the
@@ -776,6 +793,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # council seats and two appraisal district board seats in Tarrant and Denton counties) drew the Dallas skyline at dusk:
         # the library has no voting photo, City Hall's one photo is a June view kept out of December, and the DFW scope's
         # default came next. Another city's skyline stands in for a government or an election no less than ours does
+        # Dec 19, render 1034: a city board's case filed under "other" (the Board of Adjustment's greenhouse) is a city's
+        # government all the same (_CITY_BOARD_RE)
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     if part_of_town(title):
         # Dec 13, render 839: "9-acre far north Fort Worth site to be developed into multifamily housing" drew the downtown
