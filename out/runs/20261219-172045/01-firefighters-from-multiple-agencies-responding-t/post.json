@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-172045/01-firefighters-from-multiple-agencies-responding-t/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-172045/01-firefighters-from-multiple-agencies-responding-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Firefighters from multiple agencies responding to fire near southwest Fort Worth",
+    "caption": "Firefighters from Fort Worth, Everman, Edgecliff Village and other cities are responding to the incident.",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=fx5c90l5G-o\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "520cfee7f93b64e2",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Firefighters from multiple agencies responding to fire near southwest Fort Worth",
+    "summary": "Firefighters from Fort Worth, Everman, Edgecliff Village and other cities are responding to the incident.",
+    "url": "https://www.youtube.com/watch?v=fx5c90l5G-o",
+    "published": "2026-12-19T22:39:20+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/fx5c90l5G-o/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "fx5c90l5G-o",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 373,
+      "feed_title": "WFAA",
+      "scope": "local",
+      "text_card": true
+    },
+    "category": "breaking",
+    "relevance": 3,
+    "score": 1.3508
+  }
+}
