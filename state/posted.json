@@ -662,11 +662,6 @@
       "reason": "daily cap for community reached",
       "title": "Architects hired to design Fort Worth flagship library"
     },
-    "31a61740b9f802b5": {
-      "at": "2026-12-17T04:43:31.002605+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Victim identified in fatal northwest Dallas shooting"
-    },
     "338cbc8cc18e2767": {
       "at": "2026-12-18T13:17:03.046132+00:00",
       "reason": "daily cap for crime reached",
@@ -692,11 +687,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say"
     },
-    "4ebc8af5fbff38d0": {
-      "at": "2026-12-17T04:43:31.002538+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police search for suspect who slashed dog's face with machete in fenced yard"
-    },
     "54bf3d1d68cdad25": {
       "at": "2026-12-19T04:13:54.809070+00:00",
       "reason": "daily cap for crime reached",
@@ -721,11 +711,6 @@
       "at": "2026-12-18T01:13:18.912551+00:00",
       "reason": "daily cap for community reached",
       "title": "This Texas university puts Tarrant County high school students on college track"
-    },
-    "85566875b85c80da": {
-      "at": "2026-12-17T04:14:51.856156+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "‘It’s senseless’: Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
     },
     "86696c92402968df": {
       "at": "2026-12-18T03:44:58.622369+00:00",
@@ -766,6 +751,11 @@
       "at": "2026-12-18T19:46:36.888201+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas rapper Yella Beezy claims misconduct, new evidence in push for new trial in Mo3 killing"
+    },
+    "9ac960934e7cb158": {
+      "at": "2026-12-19T04:43:57.067232+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting"
     },
     "a89db33a500d3484": {
       "at": "2026-12-17T18:14:38.031538+00:00",
@@ -816,11 +806,6 @@
       "at": "2026-12-17T17:46:13.728808+00:00",
       "reason": "daily cap for culture reached",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "d24badb7616fff18": {
-      "at": "2026-12-17T04:14:51.856146+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "Mavericks' Irving exits return with left knee soreness"
     },
     "e15e2eb3691a01db": {
       "at": "2026-12-18T22:13:13.387998+00:00",
@@ -10325,7 +10310,7 @@
       "title": "Architects hired to design Fort Worth flagship library"
     },
     "292023891bdb80f0": {
-      "at": "2026-12-19T02:15:59.366143+00:00",
+      "at": "2026-12-19T04:43:57.068282+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ To Topple ‘Brand New Day’ All-Time U.S. Opening With $360M-$380M; ‘Dune 3’ $85M Start – Box Office Update"
     },
@@ -10340,7 +10325,7 @@
       "title": "Kendrick Lamar & Dave Free Exit as Producers of Movie With ‘South Park’ Creators After Years of Delays"
     },
     "41a8dcde568a5ff9": {
-      "at": "2026-12-19T02:15:59.366129+00:00",
+      "at": "2026-12-19T04:43:57.068285+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas lawmakers developing statewide e-bike safety proposals after recent crashes"
     },
@@ -10370,7 +10355,7 @@
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
     "657d115c7bc4cdd6": {
-      "at": "2026-12-19T02:15:59.366140+00:00",
+      "at": "2026-12-19T04:43:57.068277+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
     },
@@ -10420,7 +10405,7 @@
       "title": "2026 Christmas Closings and Service Schedules in Arlington"
     },
     "abbed9c19327a36d": {
-      "at": "2026-12-19T02:15:59.366145+00:00",
+      "at": "2026-12-19T04:43:57.068289+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
@@ -10445,7 +10430,7 @@
       "title": "Texas opens applications for year two of education savings accounts amid questions about program's future"
     },
     "bde40f4cd9a936df": {
-      "at": "2026-12-19T02:15:59.366137+00:00",
+      "at": "2026-12-19T04:43:57.068287+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas gives Tesla $40M to expand Austin Gigafactory"
     },
@@ -10463,6 +10448,11 @@
       "at": "2026-12-18T14:43:35.921272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas Sen.-elect James Talarico meets Pope Leo XIV, invites him to Texas"
+    },
+    "e0f809dfd1c09ab1": {
+      "at": "2026-12-19T04:43:57.068270+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Cyber incident disrupts Texas environmental agency’s online services"
     },
     "e1cfd7f8741544f2": {
       "at": "2026-12-18T22:44:30.944275+00:00",
