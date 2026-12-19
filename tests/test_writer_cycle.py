@@ -13157,3 +13157,37 @@ def test_render_1034_a_city_board_takes_no_city_view_and_arlington_heights_is_fo
     copy = PostCopy(category="other", headline=title, caption=summary, image_query=DEFAULT_IMAGE_QUERIES["other"])
     images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert not {x for topics in asked for x in topics} & views, asked
+
+
+def test_render_1037_a_recap_of_someones_week_is_not_news(settings):
+    """Dec 19, render 1037: WFAA's AP story "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP
+    game" ("What a week it was for Texas Tech quarterback Thomas Castellanos. He needed a temporary restraining order to play in
+    the College Football Playoff.") was drafted as a sports text card after five Castellanos posts that week. A recap of someone's
+    week retells the story so far, as a timeline does (render 922); a week of storms, a week's picks and a long list stay."""
+    from ftworthtv.filters import week_recap
+    from ftworthtv.pipeline import run
+    title = "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game"
+    for t in (title, "What a week for the Texas Rangers", "What a wild week it was for TCU basketball",
+              "A whirlwind week for Fort Worth ISD's new superintendent", "Castellanos' wild week ends in Miami",
+              "Cowboys' chaotic week: what we learned", "The week that was in Tarrant County politics",
+              "A busy, emotional month for the Fort Worth Zoo"):
+        assert week_recap(t), t
+    for t in ("A wild week of storms ahead for North Texas", "Week 15 NFL picks: Cowboys at Eagles",
+              "Fantasy football rankings Week 15: tough start/sit calls",
+              "Path of Exile 2 Hasn't Even Been Out for a Week, but Grinding Gear Games Is Already Supporting It With a Long List of Fixes",
+              "Fort Worth plans a long week of road closures for the parade", "A long weekend for travelers: what to know",
+              "Texas Tech QB Thomas Castellanos can play in CFP, court rules", ""):
+        assert not week_recap(t), t
+
+    now = datetime(2026, 12, 19, 21, 12, tzinfo=timezone.utc)                    # Saturday, 3:12 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="tt1037", source="WFAA Sports", source_kind="rss", title=title, category_hint="sports",
+                     summary=("What a week it was for Texas Tech quarterback Thomas Castellanos. He needed a temporary "
+                              "restraining order to play in the College Football Playoff."),
+                     url=("https://www.wfaa.com/article/syndication/associatedpress/a-long-strange-week-for-texas-tech-qb-thomas-"
+                          "castellanos-leads-him-to-miami-for-cfp-game/616-18448a0e-55c7-4834-984e-6ed107b9aaa2"),
+                     published=datetime(2026, 12, 19, 16, 49, 48, tzinfo=timezone.utc), extra={"scope": "texas"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "tt1037" and r == "a recap of someone's week (the story so far), not news" for s, r in report.dropped), \
+        report.dropped

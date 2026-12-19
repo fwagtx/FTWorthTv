@@ -1425,6 +1425,29 @@ def timeline_recap(title: str) -> bool:
     return bool(_TIMELINE_RECAP_RE.search(t)) and not _TIMELINE_WEATHER_RE.search(t)
 
 
+# Dec 19, render 1037: WFAA's AP story "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game"
+# ("What a week it was for Texas Tech quarterback Thomas Castellanos. He needed a temporary restraining order to play in the
+# College Football Playoff.") was drafted as a sports text card for 4:25 pm after five Castellanos posts that week, the last the
+# NCAA's appeal denied (5:26 pm Dec 18): a headline that sums up someone's week ("A long, strange week for ...", "What a week",
+# "the week that was", "Castellanos' wild week") retells the story so far, as a timeline does. A week of weather stays, as do
+# "Week 15 picks" and "a long list of fixes"
+_RECAP_ADJ = (r"long|strange|wild|whirlwind|crazy|chaotic|tumultuous|eventful|bizarre|turbulent|dramatic|weird|surreal|hectic|"
+              r"roller-?coaster|emotional|unforgettable|remarkable|incredible|wacky|stressful|head-spinning|dizzying|busy|rough|"
+              r"tough|memorable|difficult|trying|nightmare")
+_RECAP_ADJS = rf"(?:(?:{_RECAP_ADJ})(?:,?\s+(?:and\s+)?|\s+))+"
+_WEEK_RECAP_RE = re.compile(rf"^(?:(?:a|an|one)\s+)?{_RECAP_ADJS}(?:week|month|few days|few weeks)\s+(?:for|of|in|at)\b"
+                            rf"|^what an?\s+(?:(?:{_RECAP_ADJ})\s+)?(?:week|month|few days)\b"
+                            rf"|\b(?:the\s+)?week that was\b"
+                            rf"|[’']s?\s+{_RECAP_ADJS}(?:week|month)\b", re.I)
+
+
+def week_recap(title: str) -> bool:
+    """'A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami', 'What a week for the Rangers', 'TCU's
+    wild week': a recap of someone's week, the story so far, not news. A week of storms stays (render 1037)."""
+    t = title or ""
+    return bool(_WEEK_RECAP_RE.search(t)) and not _TIMELINE_WEATHER_RE.search(t)
+
+
 # Dec 11, render 769: MLB.com's "Rangers' first franchise no-hitter earned rookie pitcher a 33% raise on the spot" (the team
 # site's Rangers News feed: "On July 30, 1973 -- in the midst of the Rangers' second season -- Bibby tossed the first no-hitter in
 # franchise history ...") was drafted as a DFW sports text card for 5:26 pm. Its headline opens on no look back, but its story
@@ -6823,6 +6846,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and timeline_recap(story.title):
             dropped.append((story, "a timeline (the story so far), not news"))   # render 922
+            continue
+        if story.source_kind in ("rss", "video") and week_recap(story.title):
+            dropped.append((story, "a recap of someone's week (the story so far), not news"))   # render 1037
             continue
         if story.source_kind in ("rss", "video") and history_feature(story.title, story.summary or "", now):
             dropped.append((story, "a history feature (a story told from a day decades ago), not news"))   # render 769
