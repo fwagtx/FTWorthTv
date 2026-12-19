@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 2
+    "2026-12-19": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -330,7 +330,8 @@
     },
     "2026-12-19": {
       "crime": 1,
-      "sports": 1
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -489,7 +490,7 @@
     },
     "2026-12-19": {
       "rss": 1,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -650,7 +651,7 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 1
     }
   },
@@ -842,7 +843,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T06:51:00-06:00",
+  "last_post_at": "2026-12-19T07:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5980,6 +5981,19 @@
       "title": "Smooth start to Thanksgiving travel in DFW as gas prices continue to fall, short airport lines",
       "url": "https://www.fox4news.com/news/smooth-start-thanksgiving-travel-dfw-gas-prices-continue-fall-short-airport-lines"
     },
+    "c600e4a80faabee0": {
+      "at": "2026-12-19T07:16:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "475822039",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3749041412818226129",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Here's your Christmas week forecast, from the 70s to a Christmas chill",
+      "url": "https://www.youtube.com/watch?v=x4PsVSzp2fo"
+    },
     "c6088b6658d80470": {
       "at": "2026-12-10T11:02:00-06:00",
       "category": "community",
@@ -10184,6 +10198,11 @@
       "at": "2026-12-05T00:46:52.657694+00:00",
       "reason": "Deadline's 'Avengers: Doomsday' tribute to Chadwick Boseman is Hollywood news, not Fort Worth or regional news (held back as crime for a cam"
     },
+    "eecb5250565ce830": {
+      "at": "2026-12-19T12:45:04.868953+00:00",
+      "reason": "same news already posted at 5:26 pm Dec 18: CBS Sports' \"Texas court denies NCAA's appeal in Thomas Castellanos College Football Playoff eli",
+      "title": "Court denies NCAA emergency request; Texas Tech QB Castellanos can play in CFP"
+    },
     "ef41915025b2c02d": {
       "at": "2026-12-18T15:45:01.614165+00:00",
       "reason": "ESPN's analysis piece, not news: its headline argues a case ('Nobody has dealt with tough opponents more than Arch Manning and Texas') and i",
@@ -10321,7 +10340,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 545,
+  "total_posts": 546,
   "tried": {
     "1baa0c6736c5fc14": {
       "at": "2026-12-19T02:43:22.252545+00:00",
@@ -10459,7 +10478,7 @@
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
     "ad0ac7fb31ba0b90": {
-      "at": "2026-12-19T03:43:22.347913+00:00",
+      "at": "2026-12-19T12:45:04.871671+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
