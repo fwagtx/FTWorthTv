@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-164243/01-dallas-firefighters-rescue-woman-trapped-in-manh/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-164243/01-dallas-firefighters-rescue-woman-trapped-in-manh/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Dallas firefighters rescue woman trapped in manhole, officials say",
+    "caption": "According to Dallas Fire-Rescue, the woman was stuck in the manhole up to her chest.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/dallas-county/dallas-firefighters-rescue-woman-trapped-manhole/287-f67dcffe-63aa-4192-8b70-41b87e1ca853\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "fc5868dcc02c4cbe",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Dallas firefighters rescue woman trapped in manhole, officials say",
+    "summary": "According to Dallas Fire-Rescue, the woman was stuck in the manhole up to her chest.",
+    "url": "https://www.wfaa.com/article/news/local/dallas-county/dallas-firefighters-rescue-woman-trapped-manhole/287-f67dcffe-63aa-4192-8b70-41b87e1ca853",
+    "published": "2026-12-19T22:09:58+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e67a2482-3008-4a3f-b58b-6ce7f9160752/20250416T202835/e67a2482-3008-4a3f-b58b-6ce7f9160752_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "dallas-county",
+        "news",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.2769
+  }
+}
