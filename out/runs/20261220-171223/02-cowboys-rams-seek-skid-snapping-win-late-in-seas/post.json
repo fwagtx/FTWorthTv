@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-20T23:37:23.801731+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-171223/02-cowboys-rams-seek-skid-snapping-win-late-in-seas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-171223/02-cowboys-rams-seek-skid-snapping-win-late-in-seas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment",
+    "caption": "Although the Dallas Cowboys and the Los Angeles Rams are still part of the NFC playoff race, they're currently on the outside looking in — and time is running short. Both of these teams are coming off back-to-back losses, and both can only reach the postseason with an outstanding finish to a regular season that hasn't gone nearly as well as either team hoped.\n\nWhen the Cowboys (5-8) visit SoFi Stadium on Sunday, they realize they'll need a win to stay playoff-eligible if the New York Giants beat Cleveland earlier in the day.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/cowboys-rams-both-seek-a-skid-snapping-win-late-in-seasons-rife-with-disappointment/4120257/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5f35ff8505291cf3",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment",
+    "summary": "Both of these teams are coming off back-to-back losses, and both can only reach the postseason with an outstanding finish to a regular season that hasn’t gone nearly as well as either team hoped. Although the Dallas Cowboys and the Los Angeles Rams are still part of the NFC playoff race, they're currently on the outside looking in — and time is running short. Both of these teams are coming off back-to-back losses, and both can only reach the postseason with an outstanding finish to a regular season that hasn't gone nearly as well as either team hoped. When the Cowboys (5-8) visit SoFi Stadium on Sunday, they realize they'll need a win to stay playoff-eligible if the New York Giants beat Cleveland earlier in the day. “You talk about the process,” Dallas coach Brian Schottenheimer said. “That’s important. But we also know that we put ourselves in this position where we have no room for…",
+    "url": "https://www.nbcdfw.com/news/sports/cowboys-rams-both-seek-a-skid-snapping-win-late-in-seasons-rife-with-disappointment/4120257/",
+    "published": "2026-12-20T22:35:55+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AP26342143202083.jpg?quality=85&strip=all&fit=8486,5657",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1256
+  }
+}
