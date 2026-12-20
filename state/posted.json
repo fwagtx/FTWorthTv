@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 14
+    "2026-12-19": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -329,7 +329,7 @@
       "weather": 1
     },
     "2026-12-19": {
-      "breaking": 2,
+      "breaking": 3,
       "community": 3,
       "crime": 2,
       "other": 1,
@@ -493,7 +493,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 11,
+      "rss": 12,
       "video": 3
     }
   },
@@ -656,7 +656,7 @@
     },
     "2026-12-19": {
       "dfw": 6,
-      "local": 7,
+      "local": 8,
       "texas": 1
     }
   },
@@ -761,11 +761,6 @@
       "reason": "daily cap for culture reached",
       "title": "Tarrant County dedicates downtown plaque honoring famous “Victory or Death” letter"
     },
-    "cb193d5b7b550cc9": {
-      "at": "2026-12-18T01:44:39.135542+00:00",
-      "reason": "daily cap for sports reached",
-      "title": "These are the 11 best things to do in Fort Worth this weekend"
-    },
     "e15e2eb3691a01db": {
       "at": "2026-12-18T22:13:13.387998+00:00",
       "reason": "daily cap for crime reached",
@@ -783,7 +778,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T19:51:00-06:00",
+  "last_post_at": "2026-12-19T20:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1137,6 +1132,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Kevin Hogan",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "102abcc702432bc9": {
+      "at": "2026-12-19T20:16:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476532123",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-419258158555117374",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say",
+      "url": "https://www.cbsnews.com/texas/news/mansfield-swat-standoff-paul-person-arrest-december-2026/"
     },
     "108a18494ff379a2": {
       "at": "2026-12-01T14:09:00-06:00",
@@ -10463,7 +10471,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 557,
+  "total_posts": 558,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10551,7 +10559,7 @@
       "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years"
     },
     "825034f847c13d6f": {
-      "at": "2026-12-19T23:17:11.153084+00:00",
+      "at": "2026-12-20T01:47:52.030744+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
@@ -10641,7 +10649,7 @@
       "title": "Samuel L. Jackson Questions Nick Fury’s Absence From ‘Avengers’: “How The F*** Did I Miss That?”"
     },
     "f868f28722d62ebc": {
-      "at": "2026-12-19T23:17:11.153092+00:00",
+      "at": "2026-12-20T01:47:52.030752+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     }
