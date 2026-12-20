@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-191230/01-follow-live-miami-hosts-texas-tech-in-round-1-of/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-191230/01-follow-live-miami-hosts-texas-tech-in-round-1-of/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff",
+    "caption": "All the action and analysis from the first four games of the 2026 CFP. The first round began Friday with No. 8 BYU taking down No. 9 Indiana.\n\nThe defending champion Hoosiers never led in their 31-21 loss. The 2026 playoff features four first-timers (BYU, Iowa, Wake Forest and Utah ) and one last bit of legal drama.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/college-football/story/_/id/50819169/cfp-live-highlights-takeaways\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "45b49583771d1136",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff",
+    "summary": "All the action and analysis from the first four games of the 2026 CFP. Let the College Football Playoff begin! The first round began Friday with No. 8 BYU taking down No. 9 Indiana . The defending champion Hoosiers never led in their 31-21 loss . The 2026 playoff features four first-timers (BYU, Iowa , Wake Forest and Utah ) and one last bit of legal drama. Texas Tech QB Thomas Castellanos was ruled ineligible earlier this week, then was granted a temporary restraining order allowing him to play. But now we can play the games. We'll be tracking all the best moments and analyzing how each game was won.",
+    "url": "https://www.espn.com/college-football/story/_/id/50819169/cfp-live-highlights-takeaways",
+    "published": "2026-12-20T01:01:36+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6651
+  }
+}
