@@ -9037,6 +9037,11 @@
       "at": "2026-11-23T19:21:26.509535+00:00",
       "reason": "FOX 4's Dallas North Tollway overnight closure at Northwest Highway: Dallas's own road, not Fort Worth traffic; rule added"
     },
+    "6baf3ecb8c9c2443": {
+      "at": "2026-12-20T12:47:08.130710+00:00",
+      "reason": "not Fort Worth news: stores pulling AI toys is a national story whose only North Texas tie is the maker of one toy, and a video can only be ",
+      "title": "Stores pulling AI toys off shelves — including one made by North Texas company"
+    },
     "6c595148dfbc1224": {
       "at": "2026-11-22T18:14:13.279753+00:00",
       "reason": "a Houston college result with the Houston skyline as a stand-in (rule added)"
@@ -10316,6 +10321,11 @@
       "at": "2026-11-22T18:44:36.022499+00:00",
       "reason": "a WFAA studio interview with St. Vincent de Paul, not clearly Fort Worth news"
     },
+    "e6c4cbd7c1241475": {
+      "at": "2026-12-20T12:47:08.130692+00:00",
+      "reason": "a sports analysis piece, not news: CBS Sports' look ahead at Texas Tech's offseason needs, its caption carrying the writer's 'questionable d",
+      "title": "What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades headline offseason needs"
+    },
     "e71b22dd91794ba1": {
       "at": "2026-12-01T00:14:19.958901+00:00",
       "reason": "NBC 5's Forney house fire from Saturday, told Monday as the family's story: another metro's breaking news, not statewide (rule added)",
@@ -10559,7 +10569,7 @@
       "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years"
     },
     "825034f847c13d6f": {
-      "at": "2026-12-20T04:12:48.119207+00:00",
+      "at": "2026-12-20T12:47:08.132078+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
