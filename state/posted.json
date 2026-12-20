@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 6
+    "2026-12-20": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -340,7 +340,7 @@
     },
     "2026-12-20": {
       "business": 1,
-      "community": 1,
+      "community": 2,
       "politics": 1,
       "sports": 1,
       "traffic": 1,
@@ -507,7 +507,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -674,7 +674,7 @@
     },
     "2026-12-20": {
       "dfw": 2,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -745,7 +745,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T13:00:00-06:00",
+  "last_post_at": "2026-12-20T15:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4927,6 +4927,20 @@
       "source": "ESPN College Football",
       "title": "Eck embraces high expectations at TCU, sees 'reload' rather than rebuild",
       "url": "https://www.espn.com/college-football/story/_/id/50746602/jason-eck-sees-reload-not-rebuild-takes-tcu"
+    },
+    "9d00c6f85d205a55": {
+      "at": "2026-12-20T15:26:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Natalie and Brian Vines’ new home in Northlake was custom-built for the couple by Building Homes for Heroes.",
+      "mode": "photo",
+      "post_id": "477518644",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4408072042190123949",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "North Texas veteran couple receives national nonprofit’s 500th home",
+      "url": "https://fortworthreport.org/2026/12/20/north-texas-veteran-couple-receives-national-nonprofits-500th-home/"
     },
     "9da6d1b199b8d555": {
       "at": "2026-12-16T11:29:00-06:00",
@@ -10588,7 +10602,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 566,
+  "total_posts": 567,
   "tried": {
     "17bb55b91651781f": {
       "at": "2026-12-20T20:42:20.999098+00:00",
@@ -10681,7 +10695,7 @@
       "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     },
     "fd575e4f34d2441a": {
-      "at": "2026-12-20T19:13:46.596925+00:00",
+      "at": "2026-12-20T21:12:38.890161+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tesla gets $40M grant for semiconductor research, fabrication learning facility"
     }
