@@ -372,14 +372,20 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          r"prediction[- ]markets?[’']? (?:odds|prices)|"
                          # Dec 7, render 640: CBS Sports' "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle,
                          # Dallas aim to bounce back": a guess at a game's winner is the prediction desk's question, not news
-                         r"who(?: will|['’]ll) come out on top)\b",
+                         r"who(?: will|['’]ll) come out on top|"
+                         # Dec 19, render 1046: CBS Sports' "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance
+                         # to College Football Playoff quarterfinals" (its lead: Wake Forest's interim coach) was drafted as a
+                         # sports text card: a game's "preview, odds" is the betting desk's preview, as "odds, picks" is, and the
+                         # result it names ("Texas winning in the College Football Playoff First Round") is the game story's
+                         r"previews?,? (?:and |& )?odds|odds,? (?:and |& )?previews?)\b",
                          re.I)
 # a sports site's betting or prediction-market desk: CBS Sports files its Kalshi pieces under /prediction/
 _BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/")
 # Dec 7, render 640: the same Seahawks-Cowboys piece named no odds in its headline; its address did ("/nfl/news/
 # seahawks-vs-cowboys-how-to-watch-odds-preview-prediction/"), and it was drafted for 9:20 p.m., two hours after the kickoff
 # it previewed. An address that names two of the betting desk's words is the betting desk's preview
-_BETTING_SLUG_WORDS = {"odds", "prediction", "predictions", "picks", "spread", "props", "parlay", "parlays", "sportsbook", "bets"}
+_BETTING_SLUG_WORDS = {"odds", "prediction", "predictions", "picks", "spread", "props", "parlay", "parlays", "sportsbook", "bets",
+                       "preview"}       # render 1046: ".../texas-wake-forest-rose-bowl-2027-preview-odds-college-football-playoff/"
 
 
 def _betting_slug(path: str) -> bool:

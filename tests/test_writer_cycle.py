@@ -13280,3 +13280,38 @@ def test_render_1044_and_more_popular_stories_is_a_digest(settings):
     report = run(settings, now=now, stories=stories, publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "cm1044" and r == "a digest, not a story" for s, r in report.dropped), report.dropped
+
+
+def test_render_1046_a_games_preview_with_odds_is_the_betting_desks(settings):
+    """Dec 19, render 1046: CBS Sports' "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance to College
+    Football Playoff quarterfinals" (led by Wake Forest's interim coach) was drafted as a sports text card. The betting rule
+    knew "odds, picks" and "bowl odds" but not "preview, odds", and its address named one betting word where two are needed.
+    A game's "preview, odds" (and an address naming "preview" with "odds") is the betting desk's preview; the game's
+    result, a preview with no odds and a film's box-office "previews" stay."""
+    from ftworthtv.filters import betting_promo
+    from ftworthtv.pipeline import run
+    title = "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance to College Football Playoff quarterfinals"
+    url = "https://www.cbssports.com/college-football/news/texas-wake-forest-rose-bowl-2027-preview-odds-college-football-playoff/"
+    summary = ("Interim coach Justin Kramer will lead Wake Forest in the Granddaddy of Them All after Jake Dickert's exit to "
+               "Michigan. With (5) Texas winning in the College Football Playoff First Round on Saturday, the stage is set for "
+               "Jan. 1 in the Rose Bowl for a clash between the Longhorns and (4) Wake Forest.")
+    for t in (title, "Georgia vs. BYU: Peach Bowl preview, odds as Cougars advance to face Bulldogs in College Football Playoff",
+              "Notre Dame vs. Iowa: Cotton Bowl preview, odds as Hawkeyes advance to face Fighting Irish in CFP quarterfinals",
+              "TCU vs. Baylor odds and preview for Saturday's Big 12 game"):
+        assert betting_promo(t), t
+    assert betting_promo("Texas vs. Wake Forest: Rose Bowl matchup set as Longhorns advance", "", url)
+    for t, u in (("Texas advances to the Rose Bowl after a College Football Playoff first-round win", ""),
+                 ("TCU women's basketball preview: Horned Frogs open Big 12 play at home", ""),
+                 ("'Avengers: Doomsday' breaks box office record with $75 million in previews",
+                  "https://www.ign.com/articles/avengers-doomsday-breaks-box-office-record-with-75-million-in-previews"),
+                 ("Against all odds, Fort Worth family reunites for Christmas", "")):
+        assert not betting_promo(t, "", u), t
+
+    now = datetime(2026, 12, 20, 0, 43, tzinfo=timezone.utc)                     # Saturday, 6:43 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="rb1046", source="CBS Sports", source_kind="rss", title=title, category_hint="sports",
+                     summary=summary, url=url, published=datetime(2026, 12, 19, 23, 30, tzinfo=timezone.utc),
+                     extra={"scope": "texas"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "rb1046" and r == "sports betting picks or promo, not news" for s, r in report.dropped), report.dropped
