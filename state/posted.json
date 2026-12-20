@@ -9005,6 +9005,11 @@
       "at": "2026-11-24T12:21:45.940128+00:00",
       "reason": "City of Arlington's People Library (Dec. 5): captioned only with the city's promotional blurb, no time and no place, eleven days out; rule a"
     },
+    "5f35ff8505291cf3": {
+      "at": "2026-12-20T23:22:14.324817+00:00",
+      "reason": "a preview of today's Cowboys-Rams game, which kicked off at 3:25 pm: drafted for 5:51 it would go out mid-game; the result is the story (ren",
+      "title": "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment"
+    },
     "5f51ff12ef5d8c8d": {
       "at": "2026-12-11T19:17:48.908177+00:00",
       "reason": "a YouTube link that is not clearly Fort Worth news: WFAA's 13-second clip 'World Robotics Championship comes to North Texas' names no city i",
@@ -10613,10 +10618,20 @@
   },
   "total_posts": 568,
   "tried": {
+    "0e7c498b5c88415c": {
+      "at": "2026-12-20T23:12:23.801731+00:00",
+      "reason": "retry: the card showed The Shops at Chestnut Hill, a mall in Massachusetts (Commons, under entity:the shops), not Piattello or The Shops at ",
+      "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
+    },
     "17bb55b91651781f": {
       "at": "2026-12-20T22:42:32.387175+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
+    },
+    "231ec7228de4cc4f": {
+      "at": "2026-12-20T23:12:23.801731+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
     },
     "3432264c15399099": {
       "at": "2026-12-20T22:42:32.387175+00:00",
@@ -10699,7 +10714,7 @@
       "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     },
     "fd575e4f34d2441a": {
-      "at": "2026-12-20T21:12:38.890161+00:00",
+      "at": "2026-12-20T23:12:23.801731+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tesla gets $40M grant for semiconductor research, fabrication learning facility"
     }
