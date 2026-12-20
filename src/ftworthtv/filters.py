@@ -1978,7 +1978,11 @@ def company_pitch(title: str, summary: str = "") -> bool:
 
 _IN_GAME_RE = re.compile(r"\b(?:at halftime|at the half|at the break|halftime (?:lead|score|deficit|update)|lead[s]? .{0,40} at halftime|"
                          r"after (?:the )?(?:first|second|third|1st|2nd|3rd) (?:quarter|period|half|inning)|through \d+ innings|"
-                         r"live updates?|live score|live blog|live coverage|in progress)\b", re.I)
+                         r"live updates?|live score|live blog|live coverage|in progress|"
+                         # Dec 19, render 1047: ESPN's "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff"
+                         # (".../cfp-live-highlights-takeaways", its lead the day before's BYU-Indiana score) was drafted as a
+                         # sports text card while the game was on: a game blog to follow is the game still in progress
+                         r"follow(?: along)? live)\b", re.I)
 
 
 # Dec 8, render 654: WFAA's "Pack it up. The Cowboys are getting destroyed in Seattle." ("It's been an embarrassing first half

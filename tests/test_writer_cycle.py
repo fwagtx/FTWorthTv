@@ -13315,3 +13315,33 @@ def test_render_1046_a_games_preview_with_odds_is_the_betting_desks(settings):
     report = run(settings, now=now, stories=stories, publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "rb1046" and r == "sports betting picks or promo, not news" for s, r in report.dropped), report.dropped
+
+
+def test_render_1047_a_game_blog_to_follow_live_is_the_game_in_progress(settings):
+    """Dec 19, render 1047: ESPN's "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff" was drafted
+    as a sports text card for 7:26 pm while the game was on, captioned with the day before's BYU-Indiana score. The in-game
+    rule knew "live updates" and "live blog"; ESPN's other "Follow live:" pages had only been dropped for naming no team of
+    ours. A game blog to follow live is the game in progress, and the final is the post. The final itself, "live music"
+    and "Where I Live" stay."""
+    from ftworthtv.filters import in_game_update
+    from ftworthtv.pipeline import run
+    title = "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff"
+    summary = ("All the action and analysis from the first four games of the 2026 CFP. The first round began Friday with No. 8 "
+               "BYU taking down No. 9 Indiana.")
+    for t in (title, "Follow live: Eagles, Seahawks trade field goals early in tight NFC matchup",
+              "Follow along live as TCU hosts Baylor"):
+        assert in_game_update(t), t
+    for t in ("Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose Bowl",
+              "Where I Live: Ryanwood resident calls for more city support in east Fort Worth",
+              "Live music returns to Sundance Square for the holidays",
+              "Fort Worth families follow Santa's route live on the NORAD tracker"):
+        assert not in_game_update(t), t
+
+    now = datetime(2026, 12, 20, 1, 13, tzinfo=timezone.utc)                     # Saturday, 7:13 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    stories = [Story(id="tt1047", source="ESPN Top Headlines", source_kind="rss", title=title, category_hint="sports",
+                     summary=summary, url="https://www.espn.com/college-football/story/_/id/50819169/cfp-live-highlights-takeaways",
+                     published=datetime(2026, 12, 20, 0, 30, tzinfo=timezone.utc), extra={"scope": "texas"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == "tt1047" and r == "an in-game score update: the final is the post" for s, r in report.dropped), report.dropped
