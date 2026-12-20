@@ -747,11 +747,34 @@ _GROUP_REF_RE = re.compile(r"\b(?:the|that) (?:(?:advocacy|nonprofit|environment
 _ORG_NAME_RE = re.compile(r"(?:\b[A-Z][\w&'’.-]*\s+(?:&\s+)?){1,6}(?:Center|Centre|Institute|Foundation|Association|Coalition|"
                           r"Council|Society|Alliance|Fund|Project|Network|Group|League|Federation|Partnership|Collaborative|"
                           r"Initiative|Committee|Commission|Organization|Union|Club)\b")
+# Dec 20, render 1070: the Fort Worth Report's "Fort Worth zeros in on location for new animal control center" lost "On Dec. 8,
+# members of the city council’s Community Development Committee identified a potential site at 6797 Brentwood Stair Road." as
+# a repeat of the dek's "A site on Brentwood Stair Road ..." and kept "..., Assistant City Manager Dana Burghdoff told the
+# committee.": which committee went with the sentence before it. "The committee" (the commission, the panel, the task force)
+# points back at the sentence that named it as "the group" does, and another kind of body the caption names (the Silcox
+# center) is not it
+_BODY_REF_RE = re.compile(r"\b(?:the|that) (sub-?committee|committee|commission|panel|task force)s?\b", re.I)
+
+
+def _names_dropped_body(part: str, dropped: list[str], kept: list[str], title: str = "") -> bool:
+    """"..., Assistant City Manager Dana Burghdoff told the committee." right after a dropped "On Dec. 8, members of the city
+    council’s Community Development Committee identified ...": the committee was named only in the sentences that went, and no
+    kept sentence, the headline or the sentence itself names one (render 1070)."""
+    m = _BODY_REF_RE.search(part or "")
+    if not m or not dropped:
+        return False
+    noun = re.compile(rf"\b{re.escape(m.group(1))}s?\b", re.I)
+    if len(noun.findall(part)) > 1 or noun.search(f"{' '.join(kept)} {title or ''}"):
+        return False
+    return bool(noun.search(" ".join(dropped)))
 
 
 def _names_dropped_group(part: str, dropped: list[str], kept: list[str], title: str = "") -> bool:
     """"Advocates with the group attribute ..." right after a dropped "A report from the Environment Texas Research & Policy
-    Center ...": the group was named only in the sentences that went, and no kept sentence or the headline names one."""
+    Center ...": the group was named only in the sentences that went, and no kept sentence or the headline names one. A
+    committee, a commission, a panel or a task force named only in what went counts the same way (render 1070)."""
+    if _names_dropped_body(part, dropped, kept, title):
+        return True
     m = _GROUP_REF_RE.search(part or "")
     if not m or not dropped or _ORG_NAME_RE.search(part):
         return False

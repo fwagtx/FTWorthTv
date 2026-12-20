@@ -7996,6 +7996,55 @@ def test_render_874_the_group_keeps_the_sentence_that_names_it(settings):
                                     [report], [north], title)
 
 
+def test_render_1070_the_committee_keeps_the_sentence_that_names_it(settings):
+    """Dec 20, render 1070. The Fort Worth Report's "Fort Worth zeros in on location for new animal control center" lost "On
+    Dec. 8, members of the city council’s Community Development Committee identified a potential site at 6797 Brentwood Stair
+    Road." as a repeat of the dek's "A site on Brentwood Stair Road ..." and kept "..., Assistant City Manager Dana Burghdoff
+    told the committee.": on our page, which committee was never said. "The committee" (the commission, the panel, the task
+    force) points back at the sentence that named it as "the group" does (render 874); the Silcox center the caption names is
+    another kind of body, not it."""
+    from ftworthtv.writer import _names_dropped_body, _names_dropped_group, write_copy
+    title = "Fort Worth zeros in on location for new animal control center"
+    dek = ("A site on Brentwood Stair Road has emerged as the city’s preferred location. Voters approved $59.8M in May to replace "
+           "the Silcox center.")
+    lead = ("Fort Worth is closing in on a location for a new, larger animal control center to replace the Chuck & Brenda Silcox "
+            "Animal Care & Adoption Center in southeast Fort Worth.")
+    site = ("On Dec. 8, members of the city council’s Community Development Committee identified a potential site at 6797 "
+            "Brentwood Stair Road.")
+    told = ("The city would have to purchase the 5.5-acres, but the owner has indicated a willingness to sell, Assistant City "
+            "Manager Dana Burghdoff told the committee.")
+    summary = " ".join([dek, lead, site, told, "“We’ve heard from the owner that they don’t want acquisition to be a barrier to "
+                        "considering the site,” Burghdoff said. “It sounds like they would be willing to consider a reduced "
+                        "below-market price, but I don’t want to speculate beyond that.” Voters in May approved $59.8 million in "
+                        "bond money to…"])
+    story = Story(id="4f232be693cc36d3", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/20/fort-worth-zeros-in-on-location-for-new-animal-control-center/",
+                  published=datetime(2026, 12, 20, 18, 25, 7, tzinfo=timezone.utc), category="business",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport", "feed_tags": []})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 20, 18, 43, tzinfo=timezone.utc), force_template=True)
+    assert "the committee" not in copy.caption, copy.caption
+    assert copy.caption.startswith("A site on Brentwood Stair Road"), copy.caption
+    assert "Fort Worth is closing in on a location" in copy.caption, copy.caption
+
+    assert _names_dropped_group(told, [site], [dek, lead], title)
+    assert _names_dropped_body(told, [site], [dek, lead], title)
+    for t, gone in (("The commission voted 4-1 to deny the permit.", "Members of the Planning Commission met Monday."),
+                    ("She told the panel the plan is ready.", "A review panel heard from residents on Dec. 8."),
+                    ("That task force will report in March.", "The mayor named a housing task force last month."),
+                    ("The subcommittee met Tuesday.", "The council's budget subcommittee took up the bond.")):
+        assert _names_dropped_body(t, [gone], [lead], title), t
+    # nothing went, what went named no committee, or a kept sentence, the headline or the sentence itself names one: the
+    # reader knows which
+    assert not _names_dropped_body(told, [], [dek, lead], title)
+    assert not _names_dropped_body(told, ["The site sits east of Loop 820."], [dek, lead], title)
+    assert not _names_dropped_body(told, [site], [dek, site], title)
+    assert not _names_dropped_body(told, [site], [dek], "Committee picks site for new Fort Worth animal shelter")
+    assert not _names_dropped_body("The Community Development Committee heard the plan, and the committee will vote in January.",
+                                   [site], [dek], title)
+    # "the council" is the City Council to a Fort Worth reader and stays
+    assert not _names_dropped_body("Burghdoff told the council the site is ready.", [site], [dek, lead], title)
+
+
 def test_render_873_a_store_takes_its_own_picture_or_none(settings, tmp_path, monkeypatch):
     """Dec 14, render 873. The Fort Worth Report's "Fort Worth's new customer service store expected to draw 63K toll customers
     annually" (the North Texas Tollway Authority's new TollTag store at 4987 S. Hulen St.; the page's pictures were a screenshot
