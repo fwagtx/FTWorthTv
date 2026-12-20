@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 15
+    "2026-12-19": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -334,8 +334,8 @@
       "crime": 2,
       "other": 1,
       "politics": 1,
-      "sports": 4,
-      "weather": 1
+      "sports": 5,
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -493,7 +493,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 12,
+      "rss": 14,
       "video": 3
     }
   },
@@ -655,8 +655,8 @@
       "texas": 3
     },
     "2026-12-19": {
-      "dfw": 6,
-      "local": 8,
+      "dfw": 7,
+      "local": 9,
       "texas": 1
     }
   },
@@ -778,7 +778,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T20:16:00-06:00",
+  "last_post_at": "2026-12-19T21:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1093,6 +1093,19 @@
       "source": "NBC 5 DFW",
       "title": "Tarrant County sheriff signals fresh start with judge-elect Alisa Simmons",
       "url": "https://www.nbcdfw.com/news/local/tarrant-county-sheriff-signals-fresh-start-judge-elect-alisa-simmons/4119525/"
+    },
+    "0d6616286f76d855": {
+      "at": "2026-12-19T20:41:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476549051",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4322821028697292863",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "TCU Beats Holy Cross, 90-67",
+      "url": "https://gofrogs.com/news/2026/12/19/mens-basketball-tcu-beats-holy-cross-90-67"
     },
     "0d9f97b133b4998a": {
       "at": "2026-12-13T13:26:00-06:00",
@@ -2246,6 +2259,19 @@
       "source": "KXAN Austin",
       "title": "Texas Railroad Commission's lone Democrat Jon Rosenthal outlines plans for change",
       "url": "https://www.kxan.com/state-of-texas/newsmaker-interviews/texas-railroad-commissions-lone-democrat-jon-rosenthal-outlines-plans-for-change/"
+    },
+    "3c2f9c18ba932baa": {
+      "at": "2026-12-19T21:06:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476549149",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4016584229837426468",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "First Alert Weather Day issued for Tuesday as severe storms threaten North Texas",
+      "url": "https://www.cbsnews.com/texas/news/north-texas-first-alert-weather-day-tuesday-severe-storms-december-2026/"
     },
     "3c82ba6010b82f05": {
       "at": "2026-12-17T13:58:00-06:00",
@@ -10471,7 +10497,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 558,
+  "total_posts": 560,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
