@@ -715,11 +715,6 @@
       "reason": "daily cap for community reached",
       "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
-    "8df47f6bd6d246b9": {
-      "at": "2026-12-18T00:17:57.488040+00:00",
-      "reason": "daily cap for culture reached",
-      "title": "M2G Venturesʼ Mental Health Initiative Hosts 7th Annual Art of the Mind, Bringing Fundraising to $2.9 Million"
-    },
     "8eebb597500f23d0": {
       "at": "2026-12-18T03:44:58.622396+00:00",
       "reason": "daily cap for community reached",
@@ -729,11 +724,6 @@
       "at": "2026-12-18T18:15:07.868017+00:00",
       "reason": "daily cap for crime reached",
       "title": "Charges upgraded to capital murder for man accused of leaving 1-year-old's body in Dallas park backpack"
-    },
-    "90dd2033cbe53be0": {
-      "at": "2026-12-18T00:43:23.275096+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Tarrant Area Food Bank helps put meals on Arlington tables for the holidays"
     },
     "97882d751a3c3e66": {
       "at": "2026-12-18T19:46:36.888201+00:00",
@@ -794,11 +784,6 @@
       "at": "2026-12-19T21:14:06.494912+00:00",
       "reason": "daily cap for community reached",
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
-    },
-    "fb8e5419411821da": {
-      "at": "2026-12-18T00:17:57.488034+00:00",
-      "reason": "daily cap for community reached",
-      "title": "How are Lake Worth ISD kindergarteners doing in reading, math? Here’s what new data shows"
     }
   },
   "flags": {},
@@ -9452,6 +9437,11 @@
       "at": "2026-12-05T17:19:54.606338+00:00",
       "reason": "AP's 'Georgia and Texas bring the curtain down on 35 years of SEC championship games' is a second preview of tonight's SEC title game (KXAN'"
     },
+    "97f4ecf464fe1859": {
+      "at": "2026-12-20T00:46:08.161592+00:00",
+      "reason": "a betting preview (\"Rose Bowl preview, odds\"), the sportsbooks' story led by Wake Forest's interim coach, not news (rule: betting_promo now ",
+      "title": "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance to College Football Playoff quarterfinals"
+    },
     "97fdf3135cfeec3b": {
       "at": "2026-11-27T15:16:45.728888+00:00",
       "reason": "Jones AT&T Stadium in Lubbock stood in for a Big 12 title game at AT&T Stadium in Arlington",
@@ -10527,7 +10517,7 @@
       "title": "For fourth consecutive year, Texas adds more new residents than any other state"
     },
     "61fcdd35dfa02878": {
-      "at": "2026-12-19T22:19:30.859807+00:00",
+      "at": "2026-12-20T00:46:08.163534+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Regional semiconductor development hub provides update to Council of Governments"
     },
@@ -10537,7 +10527,7 @@
       "title": "Amid federal THC restrictions, an uncertain future for Texas hemp businesses"
     },
     "69890c095b5153cb": {
-      "at": "2026-12-19T22:19:30.859811+00:00",
+      "at": "2026-12-20T00:46:08.163538+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Gov.-elect Gina Hinojosa would 'absolutely' cooperate with extraditing federal agent to Minnesota"
     },
@@ -10550,11 +10540,6 @@
       "at": "2026-12-19T23:17:11.153084+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
-    },
-    "833ac6bd91355847": {
-      "at": "2026-12-19T00:43:53.342323+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "A closer look: KXAN's most impactful investigations of 2026"
     },
     "84393757569b117a": {
       "at": "2026-12-20T00:13:15.314256+00:00",
@@ -10617,7 +10602,7 @@
       "title": "Top-notch taqueria and bar comes to Arlington and more popular stories"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-19T22:19:30.859800+00:00",
+      "at": "2026-12-20T00:46:08.163520+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
