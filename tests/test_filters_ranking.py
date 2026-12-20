@@ -1137,6 +1137,60 @@ def test_render_790_tarrant_countys_small_cities_are_local_news_and_their_namesa
     assert kept[0].extra.get("scope") == "local"
 
 
+def test_render_1077_a_dallas_neighborhood_is_dallas_and_parents_shot_dead_are_crime(settings, tmp_path):
+    """Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" was dropped as
+    "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods (WFAA's
+    southeast Oak Cliff grocery store fire went the same way on Dec 17). Let through, it was filed as community for its
+    headline's "community", though its lead says the two parents were shot and killed."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import violent_death
+
+    dfw = settings.relevance["dfw_keywords"]
+    for title in ("West Oak Cliff community left shaken after young parents killed days apart",
+                  "Significant damage to southeast Oak Cliff grocery store after overnight fire",
+                  "Shooting near Deep Ellum bar leaves 2 hurt", "Police chase ends in Pleasant Grove crash",
+                  "Southwest flight returns to Love Field after bird strike", "Body found in White Rock Lake"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    # a neighborhood is Dallas once: with "Dallas police" in the lead it is one place, not two
+    assert relevance_score(_story("Two killed at apartment complex", "Shots rang out in Oak Cliff. Dallas police said ..."), dfw) == 1
+    # names that mean other places stay out, and Pleasant Grove, Utah is not Dallas's
+    for title in ("Pleasant Grove, Utah man charged after crash", "Lakewood Church service draws thousands",
+                  "Highland Park parade shooting suspect sentenced"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Oak Cliff is not local news
+    assert relevance_score(_story("West Oak Cliff community left shaken after young parents killed days apart"),
+                           settings.relevance["keywords"]) == 0
+
+    lead = ("Demetrics Watson worries about walking past the windows in her own apartment. Two people, both 21 and parents of young "
+            "sons, were shot and killed last week at the sprawling Fairway Village Apartments in west Oak Cliff. Lakeevon Coats died "
+            "Sunday and LaKenya Marsh died Tuesday. Dallas police haven’t announced any arrests or said whether the shootings are "
+            "connected. The killings have left families grieving and residents questioning their safety less than a week before "
+            "Christmas.")
+    now = datetime(2026, 12, 20, 21, 42, tzinfo=timezone.utc)
+    nbc = Story(id="oc", source="NBC 5 DFW", source_kind="rss", title="West Oak Cliff community left shaken after young parents killed days apart",
+                summary=lead, url="https://www.nbcdfw.com/news/local/west-oak-cliff-community-shaken-young-parents-killed/4120227/",
+                published=now)
+    assert infer_category(nbc) == "crime"
+    kept, dropped = filter_stories([nbc], settings, State(tmp_path / "s.json"), now)
+    assert [s.title for s in kept] == [nbc.title], dropped
+    assert kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime"
+    # a neighborhood's church food drive is still another city's community feature
+    church = Story(id="ch", source="CBS News Texas", source_kind="rss", title="Oak Cliff church hopes to reach more families in need: Free food, no questions",
+                   summary="", url="https://www.cbsnews.com/texas/news/oak-cliff-church-families-in-need/", published=now)
+    kept, dropped = filter_stories([church], settings, State(tmp_path / "s2.json"), now)
+    assert not kept and dropped[0][1] == "another city's community feature"
+
+    # "killed" is crime only when the lead says they were shot or stabbed, and the headline names no crash, fire, bill or film
+    assert violent_death("Young parents killed days apart", "were shot and killed last week")
+    assert violent_death("Man slain outside Fort Worth convenience store", "Police said he was fatally shot.")
+    assert not violent_death("Young parents killed days apart", "The two died in separate crashes.")
+    assert not violent_death("Two killed in crash on I-35W", "A gunman was not involved; the shootings last week were elsewhere.")
+    assert not violent_death("Bill to raise gun age killed in committee", "filed after the Uvalde shooting")
+    assert not violent_death("New documentary revisits the man who killed Kennedy", "the assassination's gunfire")
+    assert not violent_death("Fort Worth family killed in house fire", "Neighbors heard what sounded like gunshots, then flames.")
+
+
 def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
     """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
     cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the

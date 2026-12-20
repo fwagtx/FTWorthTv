@@ -1106,6 +1106,17 @@ _CIVIC_NAMING_RE = re.compile(r"\b(?:streets?|roads?|avenues?|parks?|schools?|pl
                               r"\b(?:streets?|roads?|parks?|schools?|plazas?|library|bridges?)\b", re.I)
 _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irving", "mckinney", "denton", "richardson", "mesquite",
                        "carrollton", "lewisville", "allen", "rowlett", "desoto", "duncanville", "cedar hill", "lancaster", "addison")
+# Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
+# 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
+# "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
+# crime story the page posts most weeks ("Two men killed in shooting at Dallas sports bar") went missing whenever the station
+# named the neighborhood instead (WFAA's "Significant damage to southeast Oak Cliff grocery store after overnight fire", Dec 17).
+# A Dallas neighborhood is Dallas: it scores as the keyword "dallas" does, once, never as a second place (PLACE_ALIASES), and a
+# neighborhood's church food drive is another city's community feature, as Dallas's would be. Only names that mean Dallas
+# wherever they appear (no "Uptown", "Lakewood" or "Highland Park"; Pleasant Grove, Utah is read away as a namesake).
+DALLAS_NEIGHBORHOODS = ("oak cliff", "deep ellum", "bishop arts", "lake highlands", "preston hollow", "pleasant grove",
+                        "lower greenville", "kessler park", "vickery meadow", "trinity groves", "love field", "white rock lake",
+                        "fair park", "klyde warren park", "dealey plaza", "bachman lake")
 _TARRANT_PLACES = ("fort worth", "tarrant", "arlington", "grand prairie", "mansfield", "keller", "southlake", "grapevine", "colleyville",
                    "euless", "bedford", "hurst", "north richland hills", "haltom city", "benbrook", "crowley", "saginaw", "azle",
                    "white settlement", "watauga", "richland hills", "forest hill", "kennedale", "burleson", "weatherford")
@@ -1115,7 +1126,7 @@ def other_city_civic(title: str) -> bool:
     """'Fair Park streets dedicated in honor of 2 leaders from African American Museum in Dallas': another city's street
     names, park names and dedications are that city's civic news, not Fort Worth's (Nov 23, CBS News Texas)."""
     low = (title or "").lower()
-    return bool(_CIVIC_NAMING_RE.search(title or "")) and any(p in low for p in _NON_TARRANT_PLACES) \
+    return bool(_CIVIC_NAMING_RE.search(title or "")) and any(p in low for p in _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS) \
         and not any(p in low for p in _TARRANT_PLACES)
 
 
@@ -2599,7 +2610,8 @@ def another_citys_community_feature(title: str) -> bool:
     low = (title or "").lower()
     if any(w in low for w in _OUR_TITLE_PLACES) or any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):
         return False
-    return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in _NON_TARRANT_PLACES)
+    # a Dallas neighborhood's church food drive is Dallas's too (render 1077)
+    return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS)
 
 
 # Dec 7, render 618: WFAA's copy of the Dallas Business Journal's "Mavericks arena deal may bring downtown retail revival — as well
@@ -5832,7 +5844,12 @@ _PLACE_NAMESAKES = {
     "watauga": re.compile(r"\bwatauga(?:\s+(?:county|river|lake|medical)\b|,?\s+(?:n\.\s?c\.|nc\b|north carolina\b|tenn\b\.?|tennessee\b))", re.I),
     "forest hill": re.compile(r"\bforest hill,?\s+(?:md\b\.?|maryland\b|la\.|louisiana\b|ontario\b|toronto\b|london\b)", re.I),
     "richland hills": re.compile(r"\bnorth richland hills\b", re.I),
+    "pleasant grove": re.compile(r"\bpleasant grove,?\s+(?:utah\b|ut\b|ala\b\.?|alabama\b)", re.I),
 }
+
+# A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at
+# DALLAS_NEIGHBORHOODS); the Fort Worth keywords have no aliases.
+PLACE_ALIASES = {"dallas": DALLAS_NEIGHBORHOODS}
 
 
 def _place_hit(kw: str, text: str) -> bool:
@@ -5851,9 +5868,10 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
     score = 0
     for kw in keywords:
         kw = kw.lower()
-        if _place_hit(kw, title):
+        names = (kw,) + PLACE_ALIASES.get(kw, ())          # a Dallas neighborhood counts as "dallas" (render 1077)
+        if any(_place_hit(n, title) for n in names):
             score += 2
-        elif _place_hit(kw, summary):
+        elif any(_place_hit(n, summary) for n in names):
             score += 1
     return score
 
@@ -6005,6 +6023,28 @@ def break_in(title: str | None) -> bool:
     """'Dallas bar owner speaks out after break-in', 'String of break-ins hits Near Southside', 'Fort Worth church
     burglarized twice': a break-in, never a series called 'The Break-In' (render 846)."""
     return bool(_BREAK_IN_RE.search(title or ""))
+
+
+# Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (lead: two parents,
+# both 21, "were shot and killed last week" at an apartment complex; "Dallas police haven't announced any arrests or said whether
+# the shootings are connected") was filed as community for its headline's "community", which counts double: the community's fear
+# is the angle, and the killings are the news. "Killed" alone is no crime word (crashes, fires and storms kill too), so a
+# headline's killing is crime when the lead says the victims were shot or stabbed, and the headline names no crash, fire, storm
+# or accident; a bill "killed" in committee is the Legislature's, whatever its lead says about a shooting.
+_KILLED_TITLE_RE = re.compile(r"\b(?:killed|slain|gunned down)\b", re.I)
+_OTHER_DEATH_TITLE_RE = re.compile(r"\b(?:crash\w*|collision|wreck\w*|fires?|blaze|burn\w*|storms?|tornado\w*|flood\w*|accident\w*|"
+                                   r"drown\w*|explosion|blast|overdose\w*|bills?|measures?|amendments?|proposals?|deals?|plans?|"
+                                   r"projects?|ideas?|feature|show|season|war|airstrike|strike|bombing|attack|film|movie|"
+                                   r"documentary|docuseries|series|book|novel|podcast|play|musical|episode)\b", re.I)
+_SHOT_LEAD_RE = re.compile(r"\b(?:shot and killed|fatally (?:shot|stabbed|wounded)|shot (?:to death|dead)|stabbed to death|"
+                           r"gunfire|gunshots?|gunman|shootings?|homicides?|murder(?:s|ed)?)\b", re.I)
+
+
+def violent_death(title: str | None, summary: str | None) -> bool:
+    """'West Oak Cliff community left shaken after young parents killed days apart' over a lead where they 'were shot and
+    killed': people killed by gunfire or a knife, however the headline puts them, is crime (render 1077)."""
+    t = title or ""
+    return bool(_KILLED_TITLE_RE.search(t)) and not _OTHER_DEATH_TITLE_RE.search(t) and bool(_SHOT_LEAD_RE.search(summary or ""))
 
 
 # Nov 22: "North Texas traffic stop leads to arrest of armed man accused of soliciting 15-year-old on Snapchat" was filed as traffic
@@ -6656,6 +6696,8 @@ def infer_category(story: Story) -> str:
         return "politics"                   # Dec 7, render 639: "Could Texas ban new toll roads? New bill aims ..." was traffic
     if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):
         return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
+    if violent_death(story.title, story.summary) and story.category_hint != "sports":
+        return "crime"                      # parents "killed days apart" whose lead says they were shot (render 1077)
     if re.search(r"\bmenus?\b", story.title or "", re.I):
         return "food"                       # Nov 25: NBC 5's "Annual Dallas Cowboys Thanksgiving Day game menu revealed" is food, not
                                             # sports: a menu takes a picture of the food, never a text card
