@@ -7481,6 +7481,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.category == "sports" and waits_on_todays_selection(story.title, story.summary or "", now.astimezone(settings.tz)):
             dropped.append((story, "a wait on today's Selection Sunday: the bracket itself is the story"))   # render 585
             continue
+        if story.category == "sports" and story.source_kind in ("rss", "video"):
+            begun = preview_game_begun(story.title, story.summary or "", story.published, now.astimezone(settings.tz))
+            if begun:
+                dropped.append((story, f"a preview of {begun}'s game, which has begun or been played by the time it would go "
+                                       f"out: the result is the story"))   # render 1081
+                continue
         if story.category in ("breaking", "crime", "traffic") and story.source_kind == "rss":
             gone = stale_happening(story.title, story.summary or "", now.astimezone(settings.tz))
             if gone:
@@ -7741,4 +7747,80 @@ def passed_announced_day(title: str, published, now_local) -> str:
         when = day + timedelta(days=(_WEEKDAYS.index(name) - day.weekday()) % 7)
         if now_local.date() > when:
             return name.capitalize()
+    return ""
+
+
+# Dec 20, render 1081: NBC 5's (AP) "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment" ("When the
+# Cowboys (5-8) visit SoFi Stadium on Sunday, they realize they'll need a win ... if the New York Giants beat Cleveland earlier
+# in the day") came through the station's feed at 4:35 pm that Sunday and was drafted for 5:51, with the 3:25 kickoff gone two
+# and a half hours: a preview read once its game has begun is overtaken by the game, and the result is the story to post
+_GAME_SENTENCE_RE = re.compile(r"\b(?:visits?|visiting|hosts?|hosting|faces?|facing|plays?|playing|meets?|meeting|"
+                               r"takes? on|taking on|travels? to|kicks? off|kickoff|tip-?off|square off|clash|game|matchup|"
+                               r"opener|finale|showdown|rematch)\b", re.I)
+# "played the Eagles on Sunday", "after facing ..." read on Sunday night: the game the day belongs to is over
+_PAST_GAME_RE = re.compile(r"\b(?:played|faced|hosted|visited|met|took on|traveled to|travelled to|kicked off|squared off|clashed|"
+                           r"after (?:facing|playing|hosting|visiting|meeting))\b", re.I)
+_LAST_DAY_RE = re.compile(rf"\b(?:last|this past|previous)\s+(?:{_DAY_ALT})\b|\b(?:{_DAY_ALT})(?:'s|’s)\b", re.I)
+_KICKOFF_TIME_RE = re.compile(r"\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)(?:\s*\(?\s*(ET|EST|EDT|Eastern|CT|CST|CDT|Central|"
+                              r"MT|MST|MDT|Mountain|PT|PST|PDT|Pacific)\b)?", re.I)
+_NIGHT_GAME_RE = re.compile(rf"\btonight\b|\b(?:{_DAY_ALT})\s+night\b|\bnight game\b|\bprime[- ]?time\b", re.I)
+_ZONE_TO_CENTRAL = {"e": -1, "c": 0, "m": 1, "p": 2}
+# a result the lead only supposes ("if the New York Giants beat Cleveland earlier in the day", "need to beat") tells no game
+_IF_RESULT_RE = re.compile(r"\b(?:if|unless|to|would|could|can|must|will|should|might)\s+(?:[\w.'’-]+\s+){0,5}$", re.I)
+PREVIEW_DAY_GAME_HOUR = 12        # a game-day preview that names no time goes out before noon
+PREVIEW_NIGHT_GAME_HOUR = 18      # one that names a night game, before 6 pm
+PREVIEW_LEAD_MINUTES = 30         # a draft goes out up to half an hour after the render that wrote it
+
+
+def preview_game_begun(title: str, summary: str, published, now_local) -> str:
+    """A game preview ("seek skid-snapping win", "visit", "face") whose lead sets the game on a weekday, counted from the day
+    the story was published, when that game was played before today or has begun by the time the post would go out: the
+    weekday, else ''. The kickoff is the clock time the lead names (an ET time is an hour earlier here); with none, a night
+    game ("tonight", "Sunday night") counts from 6 pm and any other game from noon. A result, a score or off-field news is no
+    preview, and "next Sunday" is left alone."""
+    from datetime import timedelta, timezone as _tz
+    t = title or ""
+    if published is None or not t or _final_scores(t) or _reads_as_result(t) or _OFF_FIELD_RE.search(t):
+        return ""
+    if not (_PREVIEW_INTENT_RE.search(t) or _GAME_PREVIEW_RE.search(t)):
+        return ""
+    from .writer import _split_sentences
+    lead = _split_sentences(re.sub(r"\s+", " ", (summary or "")[:900]))[:5]
+    pub = published if published.tzinfo else published.replace(tzinfo=_tz.utc)
+    day = pub.astimezone(now_local.tzinfo).date()
+    for sent in [t] + lead:
+        told = [r for r in _RESULT_RE.finditer(sent) if not _IF_RESULT_RE.search(sent[:r.start()])]
+        if _final_scores(sent) or told or not _GAME_SENTENCE_RE.search(sent):
+            continue
+        if re.search(rf"\bnext\s+(?:{_DAY_ALT})\b", sent, re.I):
+            return ""
+        for m in re.finditer(rf"\b({_DAY_ALT})\b", sent, re.I):
+            if any(x.start() <= m.start() < x.end() for x in _LAST_DAY_RE.finditer(sent)):
+                continue                       # "after Sunday's loss", "last Sunday": a game already told
+            window = sent[max(0, m.start() - 60):m.start()]
+            near = sorted(list(_GAME_SENTENCE_RE.finditer(window)) + list(_PAST_GAME_RE.finditer(window)), key=lambda x: x.end())
+            if not near:
+                continue                       # "a judge on Thursday night cleared the way ... to play": the day is the ruling's
+            if _PAST_GAME_RE.search(near[-1].group(0)) or near[-1].group(0).lower().startswith("after"):
+                continue                       # "played the Eagles on Sunday": the day of a game already told
+            if sent[m.end():m.end() + 1] == ":" or re.search(r"(?-i:[A-Z][a-z]+)\s+$", sent[max(0, m.start() - 12):m.start()]) \
+                    and re.search(r"(?-i:Game|Football|Feature|Friday Night|Night)\s+$", sent[max(0, m.start() - 16):m.start()]):
+                continue                       # NBC 5's show "Big Game Friday: North Crowley hopes to win ..." names no game day
+            name = m.group(1).lower()
+            when = day + timedelta(days=(_WEEKDAYS.index(name) - day.weekday()) % 7)
+            today = now_local.date()
+            if when > today:
+                return ""
+            if when < today:
+                return name.capitalize()
+            clock = _KICKOFF_TIME_RE.search(sent) or _KICKOFF_TIME_RE.search(" ".join(lead))
+            if clock:
+                hour = int(clock.group(1)) % 12 + (12 if clock.group(3).lower().startswith("p") else 0)
+                hour += _ZONE_TO_CENTRAL.get((clock.group(4) or "c")[0].lower(), 0)
+                kickoff = now_local.replace(hour=max(0, min(23, hour)), minute=int(clock.group(2) or 0), second=0, microsecond=0)
+            else:
+                night = _NIGHT_GAME_RE.search(sent) or _NIGHT_GAME_RE.search(t)
+                kickoff = now_local.replace(hour=PREVIEW_NIGHT_GAME_HOUR if night else PREVIEW_DAY_GAME_HOUR, minute=0,
+                                            second=0, microsecond=0)
+            return name.capitalize() if now_local + timedelta(minutes=PREVIEW_LEAD_MINUTES) >= kickoff else ""
     return ""

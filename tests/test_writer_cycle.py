@@ -12744,6 +12744,30 @@ def test_render_1075_where_it_happened_is_not_the_picture():
     assert not only_where("Mexico", "Murder suspect arrested in Mexico", ["Mexico"])
 
 
+def test_render_1081_a_lone_shops_is_no_name_and_a_business_that_moves_is_one_place():
+    """Dec 20, render 1081: the Fort Worth Report's "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
+    (the Report's photo was the restaurant's courtesy photo) found no picture of Piattello and searched "Shops", the shopping
+    center's name cut at "at": Commons' "The Shops at Chestnut Hill October 2026" is a mall in Massachusetts."""
+    from ftworthtv.images.providers import _OPENING_STORY_RE, other_event_photo
+    from ftworthtv.images.subject import plan_subject
+    title = "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
+    body = ("From Scratch Hospitality restaurant group relocated its popular Italian concept in shopping center near Heart of the "
+            "Ranch. Chef/owner Marcus Paslay sat at a table at the recently relocated Piattello Italian Kitchen Thursday afternoon.")
+    plan = plan_subject(title, body, "food")
+    assert "Shops" not in plan.search_names and plan.search_names[0] == "Piattello Italian", plan
+    for headline in ("New stores open at The Shops at Clearfork", "Shops at Park Lane adds a tenant", "Stores close early for the storm"):
+        assert not {"Shops", "Stores", "Shop", "Store"} & set(plan_subject(headline, "", "business").search_names), headline
+    # a business that moves is one place, the new one: a file naming somewhere the story never names is another location
+    text = f"{title}. {body}"
+    assert _OPENING_STORY_RE.search(text[:300])
+    assert other_event_photo("the shops at chestnut hill october 2026.jpg The Shops at Chestnut Hill October 2026", "Shops", text)
+    assert not other_event_photo("piattello italian kitchen clearfork.jpg Piattello Italian Kitchen at Clearfork", "Piattello", text)
+    for moved in ("Bakery relocates to new spot in Near Southside", "Taqueria moves to a new location on Hemphill",
+                  "Record store finds new home in the Cultural District", "Gym moving into new building downtown"):
+        assert _OPENING_STORY_RE.search(moved), moved
+    assert not _OPENING_STORY_RE.search("Fort Worth police chief moves on from department after 5 years")
+
+
 def test_render_992_rules():
     """Dec 18, render 992: ESPN's "Nobody has dealt with tough opponents more than Arch Manning and Texas" ("Has their tough path
     to the CFP prepared them well?"), an analysis piece, was drafted as a sports text card."""

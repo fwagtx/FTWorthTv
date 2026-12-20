@@ -1344,5 +1344,22 @@
    "Paris"
   ],
   "lesson": "Dec 20, render 1075: NBC 5's museum award story found no picture of the museum and searched 'Paris', drawing the Grand Palais during the 2024 Olympics: a name the headline gives only after 'in' is where it happened, never the picture"
+ },
+ {
+  "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork",
+  "body": "From Scratch Hospitality restaurant group relocated its popular Italian concept in shopping center near Heart of the Ranch. Chef/owner Marcus Paslay sat at a table at the recently relocated Piattello Italian Kitchen Thursday afternoon, along with From Scratch Hospitality executive chef Scott Lewis.",
+  "category": "food",
+  "scope": "local",
+  "mode": "search",
+  "search": [
+   "Piattello Italian"
+  ],
+  "not_search": [
+   "Shops"
+  ],
+  "rejected_photos": [
+   "The Shops at Chestnut Hill October 2026.jpg"
+  ],
+  "lesson": "Dec 20, render 1081: the Fort Worth Report's Piattello move searched 'Shops' (The Shops at Clearfork cut at 'at') and drew a mall in Chestnut Hill, Massachusetts: a lone 'Shops' names no place, and a business that moves is one place, so a file naming somewhere the story never names is another location"
  }
 ]

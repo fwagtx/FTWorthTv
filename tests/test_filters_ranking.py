@@ -1232,6 +1232,54 @@ def test_render_1080_an_announced_weekday_that_has_passed_is_gone(settings, tmp_
     assert not any("has passed" in why for _, why in dropped), dropped
 
 
+def test_render_1081_a_preview_read_after_its_game_began_is_overtaken(settings, tmp_path):
+    """Dec 20, render 1081: NBC 5's (AP) "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment" came
+    through the feed at 4:35 pm that Sunday and was drafted for 5:51, with the 3:25 kickoff two and a half hours gone."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv.filters import preview_game_begun
+
+    tz = ZoneInfo("America/Chicago")
+    title = "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment"
+    lead = ("Both of these teams are coming off back-to-back losses. Although the Dallas Cowboys and the Los Angeles Rams are still "
+            "part of the NFC playoff race, they're currently on the outside looking in. When the Cowboys (5-8) visit SoFi Stadium on "
+            "Sunday, they realize they'll need a win to stay playoff-eligible if the New York Giants beat Cleveland earlier in the day.")
+    sunday_pm = datetime(2026, 12, 20, 22, 35, 55, tzinfo=timezone.utc)
+    thursday = datetime(2026, 12, 17, 15, 0, tzinfo=timezone.utc)
+    assert preview_game_begun(title, lead, sunday_pm, datetime(2026, 12, 20, 17, 12, tzinfo=tz)) == "Sunday"
+    assert preview_game_begun(title, lead, thursday, datetime(2026, 12, 18, 10, 0, tzinfo=tz)) == ""          # days ahead
+    assert preview_game_begun(title, lead, thursday, datetime(2026, 12, 20, 9, 0, tzinfo=tz)) == ""           # game-day morning
+    assert preview_game_begun(title, lead, thursday, datetime(2026, 12, 21, 9, 0, tzinfo=tz)) == "Sunday"     # played
+    # a kickoff the lead names counts (an ET time is an hour earlier here); a night game counts from 6 pm
+    timed = lead.replace("on Sunday", "on Sunday at 7:20 p.m. ET")
+    assert preview_game_begun(title, timed, sunday_pm, datetime(2026, 12, 20, 17, 0, tzinfo=tz)) == ""
+    assert preview_game_begun(title, timed, sunday_pm, datetime(2026, 12, 20, 17, 55, tzinfo=tz)) == "Sunday"
+    night = "Dallas hosts Los Angeles on Sunday night at American Airlines Center."
+    assert preview_game_begun("Mavericks host Lakers tonight", night, sunday_pm, datetime(2026, 12, 20, 16, 0, tzinfo=tz)) == ""
+    assert preview_game_begun("Mavericks host Lakers tonight", night, sunday_pm, datetime(2026, 12, 20, 17, 45, tzinfo=tz)) == "Sunday"
+    # a result, off-field news, a ruling's day, a game already played, a show's name and "next Sunday" are no preview's game day
+    late = datetime(2026, 12, 20, 21, 0, tzinfo=tz)
+    assert preview_game_begun("Cowboys beat Rams 27-20 to stay alive", "Dallas won on Sunday.", sunday_pm, late) == ""
+    assert preview_game_begun("Cowboys fire defensive coordinator", "The Cowboys visit the Rams on Sunday.", sunday_pm, late) == ""
+    assert preview_game_begun("Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
+                              "A hometown judge on Thursday night cleared the way for Castellanos to play in the first-round "
+                              "College Football Playoff game at Miami this weekend.", thursday, datetime(2026, 12, 18, 7, 12, tzinfo=tz)) == ""
+    assert preview_game_begun("Cowboys look to regroup after facing Eagles", "Dallas played Philadelphia on Sunday. The Cowboys "
+                              "visit the Rams next week.", sunday_pm, late) == ""
+    assert preview_game_begun("Big Game Friday: North Crowley hopes to win 6A state championship", "",
+                              datetime(2026, 12, 18, 14, 0, tzinfo=timezone.utc), datetime(2026, 12, 18, 18, 42, tzinfo=tz)) == ""
+    assert preview_game_begun(title, "The Cowboys visit the Rams next Sunday.", sunday_pm, late) == ""
+
+    story = Story(id="cr", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead, published=sunday_pm,
+                  url="https://www.nbcdfw.com/news/sports/cowboys-rams-both-seek-a-skid-snapping-win-late-in-seasons-rife-with-disappointment/4120257/")
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), datetime(2026, 12, 20, 23, 12, tzinfo=timezone.utc))
+    assert not kept and "a preview of Sunday's game" in dropped[0][1], (kept, dropped)
+    early = Story(id="cr2", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead, published=thursday, url=story.url + "?x")
+    kept, dropped = filter_stories([early], settings, State(tmp_path / "s2.json"), datetime(2026, 12, 18, 15, 0, tzinfo=timezone.utc))
+    assert not any("a preview of" in why for _, why in dropped), dropped
+
+
 def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
     """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
     cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the

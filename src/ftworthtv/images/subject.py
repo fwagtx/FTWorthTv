@@ -226,6 +226,10 @@ COMMON_NOUNS = {"theater", "theatre", "theaters", "performances", "performance",
                 # Dec 9, render 685: "Children's Place to close all Fort Worth-area stores" searched "Place" and drew a map of "The
                 # longest place names in Europe": a lone "Place" names nothing
                 "place", "places",
+                # Dec 20, render 1081: the Fort Worth Report's "More seating, new dishes: Piattello finds new home at The Shops at
+                # Clearfork" searched "Shops" (the shopping center's name cut at "at") and drew "The Shops at Chestnut Hill October
+                # 2026", a mall in Massachusetts: a lone "Shops" or "Stores" names no place
+                "shop", "shops", "shoppes", "store", "stores", "outlets",
                 "fans", "kids", "students", "teachers", "voters", "residents", "families", "workers", "update", "updates", "video", "photos",
                 "watch", "live", "breaking", "exclusive", "report", "news", "forecast", "birthday", "b-day", "christmas", "thanksgiving",
                 "college", "football", "basketball", "baseball", "softball", "soccer", "hockey", "volleyball", "grades", "week", "stats",

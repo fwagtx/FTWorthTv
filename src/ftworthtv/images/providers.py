@@ -844,7 +844,12 @@ _OPENING_STORY_RE = re.compile(r"\b(?:opens?|opened|opening|debuts?|debuted|reop
                                r"[^.]{0,60}?\b(?:store|shop|pop-?up|location|restaurant|branch|outlet|bar|cafe|café|eatery|taproom|"
                                r"brewery|gym|clinic|dealership|showroom|market|grocery|supermarket|boutique|bakery|diner|salon|"
                                r"headquarters|hq|office|campus|warehouse|plant|factory|center)\b|\bpop-?up (?:store|shop)\b|"
-                               r"\bnew location\b|\bnow open\b", re.I)
+                               r"\bnew location\b|\bnow open\b|"
+                               # Dec 20, render 1081: a business that moves is one place too, the new one ("Piattello finds new
+                               # home at The Shops at Clearfork", "relocated its popular Italian concept"), and the Massachusetts
+                               # mall's file named a place the story never names
+                               r"\brelocat(?:es?|ed|ing|ions?)\b|\bfinds? (?:a )?new home\b|\bnew (?:home|digs) (?:at|in|on)\b|"
+                               r"\bmov(?:es?|ed|ing) (?:in)?to (?:a |its |their )?new\b", re.I)
 
 
 # a planned facility is one place too: Dec 9, render 707, NBC 5's "Walmart distribution center proposal raises concerns among
