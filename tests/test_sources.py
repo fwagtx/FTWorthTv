@@ -1161,6 +1161,47 @@ def test_a_story_the_writer_could_not_use_gives_its_slot_away_for_two_hours(sett
     assert any(s.id == "musume" and r.startswith("tried at ") for s, r in report.skipped), (report.skipped, report.dropped)
 
 
+def test_render_1074_a_retry_falls_due_at_the_run_nearest_two_hours(settings, tmp_path):
+    """Dec 20, render 1074: the Medal of Honor Museum, the DFW National Cemetery wreaths and the pet fosters, tried by the 12:12
+    render, were marked "tried at 12:13", the minute the session recorded the run, and the 14:12 render found them a minute
+    short of their retry: every retry waited a fifth half hour. The marker carries the render's own time, and a retry falls
+    due at the run nearest the two-hour mark, never a half hour early."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import RETRY_DUE_HOURS, RETRY_HOURS, _tried_recently
+    from ftworthtv.session import record_posted, run_started
+    from ftworthtv.state import State
+    assert RETRY_HOURS - 0.5 < RETRY_DUE_HOURS < RETRY_HOURS
+    started = datetime(2026, 12, 20, 18, 12, 13, tzinfo=timezone.utc)          # the 12:12 render
+    museum = "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    (run_dir / "report.json").write_text(json.dumps({"started": started.isoformat(), "skipped_by_writer": [
+        {"id": "museum", "title": museum, "reason": "no picture of the subject that we may use"}]}), encoding="utf-8")
+    assert run_started(run_dir) == started
+    record_posted(run_dir, settings, {}, {"held": "retry: the card was drawn from the feed's 300-pixel copy"})
+    state = State(settings.state_path)
+    assert datetime.fromisoformat(state.tried("museum")["at"]) == started
+    assert datetime.fromisoformat(state.tried("held")["at"]) == started          # a session's hold is stamped the same way
+    story = Story(id="museum", source="NBC 5 DFW", source_kind="rss", url="https://www.nbcdfw.com/news/local/museum/1/",
+                  published=started - timedelta(hours=1), title=museum,
+                  summary="The National Medal of Honor Museum in Arlington was named the world's most beautiful museum.")
+    # the 13:42 render still gives the slot away; the 14:12 render, seconds short of two hours, tries the story again
+    assert _tried_recently(state, story, started + timedelta(hours=1, minutes=30), settings.tz).startswith("tried at 12:12 ")
+    assert _tried_recently(state, story, started + timedelta(hours=RETRY_HOURS, seconds=-40), settings.tz) is None
+    # a report without its start time, or one that starts ahead of this clock, is stamped when it is recorded
+    (run_dir / "report.json").write_text(json.dumps({"started": "soon"}), encoding="utf-8")
+    assert run_started(run_dir) is None
+    late = tmp_path / "late"
+    late.mkdir()
+    ahead = datetime.now(timezone.utc) + timedelta(hours=1)
+    (late / "report.json").write_text(json.dumps({"started": ahead.isoformat(), "skipped_by_writer": [
+        {"id": "wreaths", "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday",
+         "reason": "no picture of the subject that we may use"}]}), encoding="utf-8")
+    record_posted(late, settings, {}, {})
+    assert datetime.fromisoformat(State(settings.state_path).tried("wreaths")["at"]) <= datetime.now(timezone.utc)
+
+
 def test_a_fire_at_a_named_place_is_a_fire():
     """Nov 27, render 308: NBC 5's "'Everything is under control' after fire at Aerospace facility: Weatherford fire chief"
     was filed as "other", so it could neither be breaking news nor take a text card."""

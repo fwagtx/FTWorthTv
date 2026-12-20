@@ -288,6 +288,18 @@ def writer_failed(run_dir: Path) -> list[tuple[str, str, str]]:
 RETRY_PREFIX = "retry:"      # a skip reason that starts so: the story is good and only its picture failed
 
 
+def run_started(run_dir: Path) -> datetime | None:
+    """When the render looked at its stories (report.json's "started"). Dec 20, render 1074: a story tried by the 12:12 render
+    was marked "tried at 12:13", the minute the session recorded the run, and the 14:12 render found it a minute short of
+    its retry; a story the writer could not use is tried again RETRY_HOURS after the run that tried it."""
+    try:
+        raw = json.loads((Path(run_dir) / "report.json").read_text(encoding="utf-8")).get("started")
+        at = datetime.fromisoformat(str(raw))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
+    return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+
+
 def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], skipped: dict[str, str] | None = None) -> int:
     """posted: {story_id: {"post_id": ..., "story_post_id": ..., "at": iso}} -> state + review log, like the publish step.
     skipped: {story_id: reason} for drafts the session chose not to post; they are remembered so no later render redrafts them.
@@ -295,6 +307,8 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
     state = State(settings.state_path)
     n = 0
     titles = {}
+    now = datetime.now(timezone.utc)
+    tried_at = min(run_started(Path(run_dir)) or now, now)     # when the render tried the story, not when it was recorded
     for folder in sorted(p for p in Path(run_dir).iterdir() if p.is_dir()):
         try:
             d = load_draft(folder)
@@ -307,7 +321,7 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
         if reason.lower().startswith(RETRY_PREFIX):
             # Dec 3, render 486: FOX 4's H-E-B Arlington store came with a closing-store photo the same cycle's rule fixed;
             # a draft skipped for its picture alone is tried again after pipeline.RETRY_HOURS instead of being dropped
-            state.mark_tried(story_id, titles.get(story_id, ""), reason, datetime.now(timezone.utc))
+            state.mark_tried(story_id, titles.get(story_id, ""), reason, tried_at)
         else:
             state.mark_skipped(story_id, reason, datetime.now(timezone.utc), title=titles.get(story_id, ""))
     for sid, title, reason in cap_held(Path(run_dir)):
@@ -315,7 +329,7 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
             state.defer(sid, title, reason, datetime.now(timezone.utc))      # tomorrow's render may still take it
     for sid, title, reason in writer_failed(Path(run_dir)):
         if not state.has(sid) and sid not in posted and not state.skipped(sid):
-            state.mark_tried(sid, title, reason, datetime.now(timezone.utc))   # the next runs give its slot to another story
+            state.mark_tried(sid, title, reason, tried_at)     # the next runs give its slot to another story
     for folder in sorted(p for p in Path(run_dir).iterdir() if p.is_dir()):
         draft = load_draft(folder)
         if not draft or draft.story.id not in posted or state.has(draft.story.id):

@@ -88,6 +88,12 @@ def in_quiet_hours(local: datetime, window) -> bool:
 
 WRITER_POOL_MIN = 12      # ranked candidates the writer may look at in one run, however few posts it needs
 RETRY_HOURS = 2           # a story the writer could not use is tried again this long after, not every run
+# Dec 20, render 1074: the Medal of Honor Museum, the DFW National Cemetery wreaths and the pet fosters, tried by the 12:12
+# render, were still "tried at 12:13" for the 14:12 render and waited for the 14:42 one: the runs start at the same minute past
+# the half hour, and the marker carried the minute the session recorded the run. A retry falls due at the run nearest the
+# two-hour mark (session.run_started stamps the render's own time), so it never waits a fifth half hour
+RETRY_EARLY_MINUTES = 10
+RETRY_DUE_HOURS = RETRY_HOURS - RETRY_EARLY_MINUTES / 60
 INTRODUCED_HIRE_HOURS = 24 * 14   # another city's new coach introduced after his hire went out: the same hire for two weeks
 WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for a date, then reported on that date (render 653)
 SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
@@ -562,7 +568,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # of that news waits until the retry comes back. Breaking news never waits
             from .filters import same_story as _same_story
             held = None if story.is_urgent else state.pending_retry_like(
-                story.title, now, RETRY_HOURS, match=lambda x, y: _same_story(x, y) or _same_news(x, y), story_id=story.id)
+                story.title, now, RETRY_DUE_HOURS, match=lambda x, y: _same_story(x, y) or _same_news(x, y), story_id=story.id)
             if held:
                 report.skipped.append((story, f"the same news as a draft held for a retry: {held[:60]}"))
                 continue
@@ -966,7 +972,7 @@ def _tried_recently(state, story, now, tz) -> str | None:
         return None
     if at.tzinfo is None:
         at = at.replace(tzinfo=timezone.utc)
-    if timedelta(0) <= now - at < timedelta(hours=RETRY_HOURS):
+    if timedelta(0) <= now - at < timedelta(hours=RETRY_DUE_HOURS):
         return f"tried at {at.astimezone(tz).strftime('%H:%M')} ({info.get('reason', '')}): tried again after {RETRY_HOURS} hours"
     return None
 
