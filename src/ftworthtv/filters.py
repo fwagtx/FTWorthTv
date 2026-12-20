@@ -3986,6 +3986,37 @@ def same_new_thing(title: str, posted_title: str) -> bool:
     return bool(places(title) & places(posted_title))        # a Dallas drone and a Fort Worth drone are two stories
 
 
+# Dec 20, render 1062: WFAA's "North Texas SWAT team spent hours getting barricaded person out of Mansfield home" reached the
+# writer the morning after CBS News Texas's "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say"
+# went out at 8:16 pm, held only for want of a picture, so its retry could have posted the standoff again: the headlines share
+# "SWAT", "Mansfield" and "home", under same_story's four words, and one says "standoff" where the other says "barricaded". A
+# standoff is rare news in a city: two headlines that both tell one (SWAT, a standoff, a barricaded person, a hostage), name the
+# same city and share another content word are one story. A police force's stock words and a part of town are no such word, so
+# two Fort Worth standoffs, at a home and at an apartment, stay two stories
+_STANDOFF_WORDS = ("swat", "standoff", "standoffs", "barricaded", "barricade", "barricades", "hostage", "hostages")
+_STANDOFF_WORD_RE = re.compile(r"\b(?:" + "|".join(_STANDOFF_WORDS) + r")\b", re.I)
+_STANDOFF_STOCK_WORDS = ("police", "officer", "officers", "authorities", "officials", "say", "says", "said", "man", "woman",
+                         "person", "people", "suspect", "suspects", "team", "unit", "units", "county", "sheriff", "deputies",
+                         "hour", "hours", "long", "after", "end", "ends", "ended", "situation", "scene", "incident", "call",
+                         "called", "respond", "responds", "responded", "responding", "response", "near", "north", "south", "east",
+                         "west", "northeast", "northwest", "southeast", "southwest", "downtown", "texas")
+
+
+def same_standoff(title: str, posted_title: str) -> bool:
+    """Two headlines that tell one standoff: both name SWAT, a standoff, a barricaded person or a hostage, the same city, and
+    another content word beyond the police's stock words ("home")."""
+    if not (_STANDOFF_WORD_RE.search(title or "") and _STANDOFF_WORD_RE.search(posted_title or "")):
+        return False
+    ca, cb = _headline_cities(title), _headline_cities(posted_title)
+    if not ca & cb:
+        return False
+    drop = ({_stem(w) for w in _STANDOFF_WORDS + _STANDOFF_STOCK_WORDS}
+            | {_stem(w) for c in ca | cb for w in re.findall(r"[a-z0-9']+", c.lower())})
+    ka = {_stem(w) for w in title_key(_digits_to_words(title))} - drop
+    kb = {_stem(w) for w in title_key(_digits_to_words(posted_title))} - drop
+    return bool(ka & kb)
+
+
 # Dec 15, render 905: the Fort Worth Report's "Frida Kahlo ballet leaps into North Texas in spring 2028" went out at 4:26 pm, and
 # CultureMap's "Texas Ballet Theater to premiere Frida Kahlo ballet in Fort Worth" (the same announcement) came back to the queue
 # an hour later: the headlines share only "Frida", "Kahlo" and "ballet", under every other repeat check. A work named for a
@@ -7075,6 +7106,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=48, match=lambda x, y: same_story(x, y) or same_game(x, y) or same_ceremony(x, y)
                                        or same_new_thing(x, y) or same_production(x, y)
+                                       or same_standoff(x, y)                # one standoff, two outlets (render 1062)
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
                                        or same_store_news(x, story.summary or "", y)

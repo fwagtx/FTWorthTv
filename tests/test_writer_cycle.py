@@ -13639,3 +13639,38 @@ def test_render_1061_an_overreactions_column_named_in_its_link_is_a_roundup_colu
               published=datetime(2026, 12, 20, 13, 57, 26, tzinfo=timezone.utc), category_hint="sports", extra={"scope": "texas"})
     kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a roundup column (its link names it"), dropped
+
+
+def test_render_1062_two_headlines_telling_one_standoff_in_one_city_are_one_story(settings):
+    """Dec 20, render 1062: WFAA's "North Texas SWAT team spent hours getting barricaded person out of Mansfield home" reached the
+    writer the morning after CBS News Texas's "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities
+    say" went out at 8:16 pm; only the missing picture held it, so its retry could have posted the standoff again. A standoff is
+    rare news in a city: two headlines that tell one, name the same city and share another content word are one story."""
+    from ftworthtv.filters import filter_stories, same_standoff
+    from ftworthtv.state import State
+    posted = "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say"
+    title = "North Texas SWAT team spent hours getting barricaded person out of Mansfield home"
+    assert same_standoff(title, posted)
+    assert same_standoff("Man taken into custody after hours-long Mansfield standoff", posted)
+    # another city, another place in the same city, or a home that saw no standoff is another story
+    for t in ("SWAT team spends hours getting barricaded person out of Arlington home",
+              "Fort Worth SWAT standoff at east side apartment ends with arrest",
+              "Mansfield home damaged in overnight fire",
+              "Police say SWAT responded in Mansfield"):
+        assert not same_standoff(t, posted), t
+    assert not same_standoff("SWAT standoff ends at Fort Worth apartment complex, police say",
+                             "Man arrested after SWAT standoff at Fort Worth home, police say")
+
+    now = datetime(2026, 12, 20, 15, 13, tzinfo=timezone.utc)                    # 9:13 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"102abcc702432bc9": {"at": "2026-12-19T20:16:00-06:00", "title": posted, "category": "breaking",
+                                                  "scope": "local", "kind": "rss", "source": "CBS News Texas"}}}
+    state.save()
+    s = Story(id="7f49a42d921cbcb1", source="WFAA", source_kind="rss", title=title,
+              summary="Mansfield police said officers were called to the home Friday afternoon.",
+              url="https://www.wfaa.com/article/news/crime/north-texas-swat-team-spent-hours-getting-barricaded-person-out-of-"
+                  "mansfield-home/287-d9cc67c9-fd25-496f-9f53-f1b696c3034e",
+              published=datetime(2026, 12, 20, 14, 57, 33, tzinfo=timezone.utc), category_hint=None, extra={"scope": "local"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and any(x is s and r.startswith("same story already posted") for x, r in dropped), dropped
