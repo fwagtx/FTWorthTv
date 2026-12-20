@@ -13345,3 +13345,38 @@ def test_render_1047_a_game_blog_to_follow_live_is_the_game_in_progress(settings
     report = run(settings, now=now, stories=stories, publisher_name="dryrun")
     assert not report.drafts, [d.story.title for d in report.drafts]
     assert any(s.id == "tt1047" and r == "an in-game score update: the final is the post" for s, r in report.dropped), report.dropped
+
+
+def test_render_1048_a_dek_the_caption_says_again_in_other_words_goes(settings):
+    """Dec 19, render 1048: CBS News Texas's dek "The man's wife got out of the home safely." opened the caption of "Wanted man
+    taken into custody after SWAT standoff at Mansfield home, authorities say", ahead of the lede that introduces the man and
+    of "Paul Person had barricaded himself inside the residence with his wife, who managed to leave safely": the caption told
+    the wife's escape twice, the first time about a man it had not named. No five-word run, so the dek rules never saw it. A
+    dek every content word of which the sentences kept after it say again ("got out" aside) goes; a dek with a fact of its
+    own stays."""
+    from ftworthtv.writer import _dek_said_again, write_copy
+    now = datetime(2026, 12, 20, 1, 43, tzinfo=timezone.utc)
+    st = Story(id="102abcc702432bc9", source="CBS News Texas", source_kind="rss",
+               url="https://www.cbsnews.com/texas/news/mansfield-swat-standoff-paul-person-arrest-december-2026/",
+               published=datetime(2026, 12, 20, 1, 25, 55, tzinfo=timezone.utc),
+               title="Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say",
+               summary="The man's wife got out of the home safely. A 55-year-old man wanted on multiple warrants was taken into "
+                       "custody Saturday following a SWAT standoff at a Mansfield home , authorities said. Paul Person had "
+                       "barricaded himself inside the residence with his wife, who managed to leave safely, according to the "
+                       "Tarrant County Sheriff's Office . The sheriff's office SWAT team was called around 8:25 a.m. to assist "
+                       "Mansfield police in the 3000 block of St. Lynda Drive. The standoff ended around 1 p.m. when officers got "
+                       "Person out of the home.")
+    st.category = "breaking"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith("A 55-year-old man wanted on multiple warrants was taken into custody Saturday"), copy.caption
+    assert "got out of the home safely" not in copy.caption and copy.caption.count("safely") == 1, copy.caption
+
+    dek = "The man's wife got out of the home safely."
+    lede = "A 55-year-old man wanted on multiple warrants was taken into custody Saturday following a SWAT standoff at a Mansfield home."
+    told = "Paul Person had barricaded himself inside the residence with his wife, who managed to leave safely."
+    first = "the man s wife got out of the home safely"
+    assert _dek_said_again([dek, lede, told], first)
+    # a dek with a fact of its own ("hurt"), a dek that is not the feed's first sentence, or one sentence after it: it stays
+    assert not _dek_said_again(["The man's wife was hurt.", lede, told], "the man s wife was hurt")
+    assert not _dek_said_again([dek, lede, told], "a 55 year old man wanted on multiple warrants")
+    assert not _dek_said_again([dek, told], first)

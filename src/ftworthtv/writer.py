@@ -1541,6 +1541,21 @@ _SHORT_DENIAL_RE = re.compile(
     r"wrongdoing|it|them)\.$")
 
 
+# a light verb and its particle ("got out", "made it back") say how, not what: the dek's nouns and the rest carry it
+_LIGHT_STEMS = {"got", "get", "gett", "out", "made", "make", "took", "take", "went", "came", "come", "put", "back", "off", "away"}
+
+
+def _dek_said_again(out: list[str], raw_first: str) -> bool:
+    """The caption's dek (the feed's first sentence) ahead of two or more sentences that between them say every content word
+    of it again (a light verb such as "got out" aside), one of them two or more of its words: "The man's wife got out of the
+    home safely." ahead of "A 55-year-old man ... at a Mansfield home" and "... his wife, who managed to leave safely"."""
+    if len(out) < 3 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first:
+        return False
+    dek = _content_stems(out[0]) - _LIGHT_STEMS
+    later = [_content_stems(s) for s in out[1:]]
+    return len(dek) >= 2 and dek <= set().union(*later) and any(len(dek & s) >= 2 for s in later)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1789,6 +1804,13 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # says again in fuller words goes, as it does ahead of two
     elif (len(out) == 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first
             and shared_run(out[0], out[1], n=5) and _restates_clause(out[0], out[1])):
+        out.pop(0)
+    # Dec 19, render 1048: CBS News Texas's dek "The man's wife got out of the home safely." opened the caption of "Wanted man
+    # taken into custody after SWAT standoff at Mansfield home, authorities say", ahead of the lede that introduces the man
+    # ("A 55-year-old man wanted on multiple warrants was taken into custody ...") and of the sentence that tells the wife's
+    # escape again in other words ("... with his wife, who managed to leave safely"): no five-word run, so the rules above
+    # never saw it. A dek every content word of which the sentences kept after it say again adds nothing: it goes
+    elif _dek_said_again(out, raw_first):
         out.pop(0)
     out = out[:max_n]
 
