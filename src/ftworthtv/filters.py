@@ -2339,6 +2339,24 @@ def column_intro(summary: str) -> bool:
     return bool(_COLUMN_INTRO_RE.search((summary or "")[:700]))
 
 
+# Dec 20, render 1056: CBS Sports' "Miami overcomes controversial calls to beat Texas Tech in wild College Football Playoff
+# finish" was drafted as a Texas sports text card whose caption said, in the page's voice, "Full disclosure: We had a story
+# prepared about Miami losing to Texas Tech on a controversial fumble ruling" and called the win "a testament to the resilience
+# of the entire Miami program". A writer who talks about the writer's own newsroom ("full disclosure", "we had a story
+# prepared") is writing a column, and on our page that "we" would be ours. Only the lead counts, outside quotation marks: a
+# coach's quoted "we", "Here's what we know" and a sponsor's "Disclosure:" line at a story's end are news
+_NEWSROOM_VOICE_RE = re.compile(
+    r"\bfull disclosure\b|\bwe(?:['’]d| had)(?: already)?(?: had)? (?:a |the |our )?(?:story|stories|column|piece|article|"
+    r"obituary|headline|take|recap)s? (?:prepared|written|drafted|ready|lined up|filed)\b", re.I)
+
+
+def newsroom_voice(summary: str) -> bool:
+    """'Full disclosure: We had a story prepared about Miami losing ...': the writer's own newsroom in the lead's first three
+    sentences, outside quotation marks, which is a column's voice (Dec 20, render 1056)."""
+    lead = " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip())[:3])
+    return bool(_NEWSROOM_VOICE_RE.search(_QUOTED_SPAN_RE.sub(" ", lead)))
+
+
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
                         "kbtx", "kfdx", "kltv", "ktxs", "kgns", "kfox", "ktsm", "kvia", "kcbd", "klbk", "kamr", "kfda", "kavu", "kwes")
 
@@ -6969,6 +6987,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
+        led = state.recent_lead_like(story.title, now, hours=48, match=same_story)
+        if led:                                   # render 1056: a post's caption led with this headline's news
+            dropped.append((story, f"same story already posted (another post's caption led with it): {led[:60]}"))
+            continue
         twin = posted_game(state, story.title, story.summary or "", now, settings.tz)
         if twin:
             dropped.append((story, f"a game already posted: {twin[:60]}"))   # check-in Dec 15: a recap re-dated three days on
@@ -7031,6 +7053,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and column_intro(story.summary or ""):
             dropped.append((story, "a column: its lead introduces itself as one"))   # render 938
+            continue
+        if story.source_kind == "rss" and not story.official and newsroom_voice(story.summary or ""):
+            dropped.append((story, "a column: the writer speaks of the writer's own newsroom (\"full disclosure\", \"we had a story "
+                                   "prepared\"), which would read as the page's own"))   # render 1056
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917

@@ -7,6 +7,30 @@ from pathlib import Path
 
 from .models import PostDraft, PublishResult
 
+# Dec 20, render 1056: CBS News Texas's "North Texas families trade Christmas traditions for holiday getaways" went out at 2:45
+# pm on Dec 19 with the caption's first sentence "DFW Airport expects 4.8 million holiday travelers.", and the next morning CBS
+# Texas's video "DFW Airport expects nearly 5 million travelers over the holidays" was drafted as news of its own: the twin
+# check compares headlines, and the posted headline was the families' getaways. A post keeps the first sentence it gave
+# readers when that is a short line of its own (a dek: twenty words at most), so a later headline that tells that line's news
+# is the same story. A long lede shares too many stock words to say so, and a link post's "WATCH: <headline>" is the headline
+POSTED_LEAD_MAX_WORDS = 20
+
+
+def posted_lead(caption: str, title: str) -> str:
+    """The first sentence of a post's caption when it is a short line other than the headline, else ""."""
+    import re
+    from .writer import _split_sentences
+    first = re.split(r"\n\s*\n", (caption or "").strip(), maxsplit=1)[0].strip()
+    first = re.sub(r"^(?:WATCH|LISTEN|VIDEO|BREAKING|UPDATE|LIVE)\s*:\s*", "", first, flags=re.I)
+    parts = _split_sentences(first)
+    lead = (parts[0] if parts else first).strip()
+
+    def norm(t: str) -> str:
+        return re.sub(r"\W+", " ", t or "").strip().lower()
+    if not lead or norm(lead) == norm(title) or not 4 <= len(lead.split()) <= POSTED_LEAD_MAX_WORDS:
+        return ""
+    return lead
+
 PRUNE_DAYS = 45
 MAX_USED_PHOTOS = 80
 DEFER_PRUNE_HOURS = 48      # a cap-held story is forgotten two days after it was held
@@ -159,6 +183,25 @@ class State:
                 return info.get("title", "")
         return None
 
+    def recent_lead_like(self, title: str, now: datetime, hours: int = 48, match=None) -> str | None:
+        """The title of a post from the last `hours` whose caption's first line (its kept `lead`) `match(title, lead)` says
+        tells this headline's news, else None (Dec 20, render 1056)."""
+        if match is None:
+            return None
+        for info in self.data.get("posted", {}).values():
+            lead = info.get("lead") if isinstance(info, dict) else None
+            if not lead:
+                continue
+            try:
+                at = datetime.fromisoformat(info.get("at", ""))
+            except Exception:
+                continue
+            if at.tzinfo is None:
+                at = at.replace(tzinfo=timezone.utc)
+            if abs((now - at).total_seconds()) <= hours * 3600 and match(title, lead):
+                return info.get("title", "")
+        return None
+
     def posts_on_kind(self, day: str, kind: str) -> int:
         return int(self.data.get("daily_by_kind", {}).get(day, {}).get(kind, 0))
 
@@ -206,6 +249,7 @@ class State:
     # ---- mutations --------------------------------------------------------
     def record(self, draft: PostDraft, result: PublishResult, when: datetime, day: str) -> None:
         story = draft.story
+        lead = posted_lead(draft.copy.caption, story.title)        # the caption's own first line (render 1056)
         self.data["posted"][story.id] = {
             "at": when.isoformat(),
             "title": story.title[:140],
@@ -220,6 +264,7 @@ class State:
             "scope": story.extra.get("scope", "local"),   # the one-post-a-day rule counts an outlet's statewide/national posts only
             # a quiet page's post past its category's cap ("cap"), or a day behind its pace's ("pace", not one of the quiet two)
             **({"fill": "pace" if story.extra.get("cap_fill") == "pace" else "cap"} if story.extra.get("cap_fill") else {}),
+            **({"lead": lead} if lead else {}),
         }
         prev = self.last_post_at
         if prev is None or when > prev:               # a session records several posts in any order: keep the latest time

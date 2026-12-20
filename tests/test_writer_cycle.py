@@ -13419,3 +13419,82 @@ def test_render_1052_a_team_that_rolls_over_a_named_opponent_won(settings):
                   extra={"scope": "texas"})
     kept, dropped = filter_stories([again], settings, state, now)
     assert not kept and dropped[0][1].startswith("same story already posted"), dropped
+
+
+def test_render_1056_a_headline_a_posted_captions_first_line_told_is_the_same_story(settings):
+    """Dec 20, render 1056: CBS News Texas's "North Texas families trade Christmas traditions for holiday getaways" went out on
+    Dec 19 at 2:45 pm, its caption opening "DFW Airport expects 4.8 million holiday travelers.", and the next morning CBS Texas's
+    video "DFW Airport expects nearly 5 million travelers over the holidays" (Dec. 23 the busiest day again) was drafted as news
+    of its own: the twin check compared it with the posted headline only. A post keeps its caption's first line when that is a
+    short line of its own, and a headline that line already told is the same story."""
+    from ftworthtv.filters import filter_stories
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State, posted_lead
+    posted_title = "North Texas families trade Christmas traditions for holiday getaways"
+    cap = ("DFW Airport expects 4.8 million holiday travelers. With Christmas a week away, the holiday travel season is already "
+           "underway in North Texas.\n\nWhile many North Texans are preparing to celebrate at home, others are trading their "
+           "traditional Christmas celebrations for holiday getaways, with destinations ranging from Cancun to New York City.")
+    assert posted_lead(cap, posted_title) == "DFW Airport expects 4.8 million holiday travelers."
+    # a link post's "WATCH: <headline>" is the headline, and a long lede is no line of its own
+    assert posted_lead("WATCH: DFW Airport expects nearly 5 million travelers over the holidays\n\nDallas Fort Worth International "
+                       "Airport expects nearly 5 million travelers.", "DFW Airport expects nearly 5 million travelers over the holidays") == ""
+    assert posted_lead("With one month until the Texas Legislature gets back to work in Austin, leaders from across the aisle discuss "
+                       "their newly formed caucus intended to benefit North Texans. The caucus includes House members.",
+                       "Behind the new \"ONE DFW\" Legislative Caucus working across the aisle for North Texas") == ""
+
+    now = datetime(2026, 12, 20, 12, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="8ad069bd07bc76e6", source="CBS News Texas", source_kind="rss", title=posted_title, summary="",
+                  url="https://www.cbsnews.com/texas/news/dfw-airport-north-texas-families-christmas-holiday-travel-december-2026/",
+                  published=datetime(2026, 12, 19, 19, 30, tzinfo=timezone.utc), category_hint="community", extra={"scope": "dfw"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="community", headline=posted_title, caption=cap, first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="476248193"), datetime(2026, 12, 19, 20, 45, tzinfo=timezone.utc),
+                 "2026-12-19")
+    assert state.data["posted"]["8ad069bd07bc76e6"]["lead"] == "DFW Airport expects 4.8 million holiday travelers."
+    video = Story(id="187e4c50e2a03a2e", source="CBS Texas", source_kind="video",
+                  title="DFW Airport expects nearly 5 million travelers over the holidays",
+                  summary="Dallas Fort Worth International Airport expects nearly 5 million travelers over the next three weeks, "
+                          "with Dec. 23 projected to be its busiest day.",
+                  url="https://www.youtube.com/watch?v=u2hznISHesg", published=datetime(2026, 12, 20, 2, 36, 18, tzinfo=timezone.utc),
+                  category_hint="community", extra={"scope": "local"})
+    other = Story(id="lf1", source="NBC 5 DFW", source_kind="rss", title="Love Field expects 1 million holiday travelers",
+                  summary="", url="https://www.nbcdfw.com/news/local/love-field-holiday-travelers/1/",
+                  published=datetime(2026, 12, 20, 11, 0, tzinfo=timezone.utc), category_hint="community", extra={"scope": "dfw"})
+    kept, dropped = filter_stories([video, other], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons.get("187e4c50e2a03a2e", "").startswith("same story already posted (another post's caption led with it)"), reasons
+    assert not reasons.get("lf1", "").startswith("same story already posted"), reasons
+
+
+def test_render_1056_a_lead_about_the_writers_own_newsroom_is_a_column(settings):
+    """Dec 20, render 1056: CBS Sports' "Miami overcomes controversial calls to beat Texas Tech in wild College Football Playoff
+    finish" was drafted as a Texas sports text card whose caption said "Full disclosure: We had a story prepared about Miami
+    losing to Texas Tech on a controversial fumble ruling" and called the win "a testament to the resilience of the entire Miami
+    program": the writer's own newsroom, in the page's voice. A lead that speaks of it is a column; a quoted coach's "we",
+    "Here's what we know" and a sponsor's "Disclosure:" line are not."""
+    from ftworthtv.filters import filter_stories, newsroom_voice
+    from ftworthtv.state import State
+    lead = ("The Hurricanes stepped up in the face of adversity to reach the Fiesta Bowl. Full disclosure: We had a story prepared "
+            "about Miami losing to Texas Tech on a controversial fumble ruling. Then, the Hurricanes forced overtime. Then, they "
+            "forced double overtime, where they defeated the Red Raiders to reach the College Football Playoff quarterfinal.")
+    assert newsroom_voice(lead)
+    assert newsroom_voice("We'd already had our story written about the Cowboys' collapse. Then Dak Prescott happened.")
+    for news in ("Here's what we know about the shooting in east Fort Worth.",
+                 '"We had a game plan prepared for their pressure," coach Joey McGuire said after the loss.',
+                 "Texas Tech lost 35-33 in double overtime. Disclosure: Texas Tech University has been a financial supporter of "
+                 "The Texas Tribune.",
+                 "Police said they had a warrant prepared for the man's arrest."):
+        assert not newsroom_voice(news), news
+
+    now = datetime(2026, 12, 20, 12, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="75363c9aa2b4c133", source="CBS Sports", source_kind="rss",
+               title="Miami overcomes controversial calls to beat Texas Tech in wild College Football Playoff finish", summary=lead,
+               url="https://www.cbssports.com/college-football/news/miami-overcomes-controversial-calls-beat-texas-tech-college-"
+                   "football-playoff/",
+               published=datetime(2026, 12, 20, 5, 47, 11, tzinfo=timezone.utc), category_hint="sports",
+               extra={"feed_title": "CBS Sports Headlines", "national": True, "feed_tags": [], "scope": "texas"})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a column: the writer speaks of the writer's own newsroom"), dropped
