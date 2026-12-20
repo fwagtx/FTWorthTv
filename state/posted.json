@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 4
+    "2026-12-20": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -339,6 +339,7 @@
       "weather": 2
     },
     "2026-12-20": {
+      "community": 1,
       "politics": 1,
       "sports": 1,
       "traffic": 1,
@@ -505,7 +506,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 3
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -672,7 +673,7 @@
     },
     "2026-12-20": {
       "dfw": 2,
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -758,7 +759,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T10:25:00-06:00",
+  "last_post_at": "2026-12-20T12:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5625,6 +5626,20 @@
       "source": "NBC 5 DFW",
       "title": "Investigation underway after 3 injured in Fort Worth shooting",
       "url": "https://www.nbcdfw.com/news/local/investigation-underway-after-three-injured-in-fort-worth-shooting/4110873/"
+    },
+    "b7640eb53f816378": {
+      "at": "2026-12-20T12:25:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Hunter Johnson heeded his grandmother’s advice to ‘volunteer someplace else first,’ sparking a dedication to the Fort Worth Stock Show.",
+      "mode": "photo",
+      "post_id": "477316706",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1096587083084941361",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Grandson of Ruth Carter Stevenson blazed his own path to volunteerism",
+      "url": "https://fortworthreport.org/2026/12/20/grandson-of-ruth-carter-stevenson-blazed-his-own-path-to-volunteerism/"
     },
     "b7d958555f9a76c9": {
       "at": "2026-11-19T16:05:00+00:00",
@@ -10573,12 +10588,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 564,
+  "total_posts": 565,
   "tried": {
     "17bb55b91651781f": {
-      "at": "2026-12-20T15:47:19.033539+00:00",
+      "at": "2026-12-20T18:13:41.746090+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
+    },
+    "3432264c15399099": {
+      "at": "2026-12-20T18:13:41.746061+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
     "47bdc75be3b694a0": {
       "at": "2026-12-19T22:45:31.307525+00:00",
@@ -10656,7 +10676,7 @@
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "ee7d895a2e5d1ea8": {
-      "at": "2026-12-20T15:47:19.033569+00:00",
+      "at": "2026-12-20T18:13:41.746096+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     },
