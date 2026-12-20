@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 5
+    "2026-12-20": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -339,6 +339,7 @@
       "weather": 2
     },
     "2026-12-20": {
+      "business": 1,
       "community": 1,
       "politics": 1,
       "sports": 1,
@@ -506,7 +507,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 4
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -673,7 +674,7 @@
     },
     "2026-12-20": {
       "dfw": 2,
-      "local": 3
+      "local": 4
     }
   },
   "deferred": {
@@ -707,11 +708,6 @@
       "reason": "daily cap for community reached",
       "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
-    "903c3234904f768b": {
-      "at": "2026-12-18T18:15:07.868017+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Charges upgraded to capital murder for man accused of leaving 1-year-old's body in Dallas park backpack"
-    },
     "97882d751a3c3e66": {
       "at": "2026-12-18T19:46:36.888201+00:00",
       "reason": "daily cap for crime reached",
@@ -737,11 +733,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Police investigating motive in Thursday homicide"
     },
-    "bdd79b2cb2eb4018": {
-      "at": "2026-12-18T18:43:41.038742+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Video from deadly Fort Worth PD shooting at mental health office released"
-    },
     "e15e2eb3691a01db": {
       "at": "2026-12-18T22:13:13.387998+00:00",
       "reason": "daily cap for crime reached",
@@ -759,7 +750,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T12:25:00-06:00",
+  "last_post_at": "2026-12-20T13:00:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2655,6 +2646,20 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Daniel Muniz",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "4f232be693cc36d3": {
+      "at": "2026-12-20T13:00:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "lead": "A site on Brentwood Stair Road has emerged as the city’s preferred location.",
+      "mode": "photo",
+      "post_id": "477352806",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4303133086050139130",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth zeros in on location for new animal control center",
+      "url": "https://fortworthreport.org/2026/12/20/fort-worth-zeros-in-on-location-for-new-animal-control-center/"
     },
     "4f67c5413da71dff": {
       "at": "2026-12-10T08:32:00-06:00",
@@ -10588,7 +10593,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 565,
+  "total_posts": 566,
   "tried": {
     "17bb55b91651781f": {
       "at": "2026-12-20T18:13:41.746090+00:00",
@@ -10669,11 +10674,6 @@
       "at": "2026-12-20T17:13:19.830125+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
-    },
-    "e1cfd7f8741544f2": {
-      "at": "2026-12-19T18:18:30.172863+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "ee7d895a2e5d1ea8": {
       "at": "2026-12-20T18:13:41.746096+00:00",
