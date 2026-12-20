@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-144220/01-arlington-s-national-medal-of-honor-museum-accep/post.jpg",
+    "credit": "Photo: AlSepPhoenix via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Grand-Palais_JO_Paris_2024_Taekwondo.jpg",
+    "photo_id": "commons-151473506",
+    "subject": "entity:paris"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-144220/01-arlington-s-national-medal-of-honor-museum-accep/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris",
+    "caption": "The National Medal of Honor Museum in Arlington is receiving international recognition for its architecture and cultural impact, less than two years after opening its doors to the public. Museum leadership traveled to Paris last week to formally accept the World Selection award during the Prix Versailles World Ceremony, held at UNESCO headquarters.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/arlingtons-national-medal-of-honor-museum-accepts-worlds-most-beautiful-museum-award-in-paris/4119890/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "3432264c15399099",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris",
+    "summary": "The National Medal of Honor Museum just earned a major architecture honor at UNESCO. See why it made the 2026 world's most beautiful list. The National Medal of Honor Museum in Arlington is receiving international recognition for its architecture and cultural impact, less than two years after opening its doors to the public . Museum leadership traveled to Paris last week to formally accept the World Selection award during the Prix Versailles World Ceremony, held at UNESCO headquarters. The Prix Versailles, a global architecture and design program, named the National Medal of Honor Museum one of seven museums on its 2026 World's Most Beautiful Museums list. The Arlington museum was the only institution in the Western Hemisphere to earn the distinction. Designed by Rafael Viñoly Architects, the museum incorporates architectural elements that reflect its mission of honoring Medal of Honor…",
+    "url": "https://www.nbcdfw.com/news/local/arlingtons-national-medal-of-honor-museum-accepts-worlds-most-beautiful-museum-award-in-paris/4119890/",
+    "published": "2026-12-20T18:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2025/03/National-Medal-of-Honor-Museum-sign.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.7315
+  }
+}
