@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-124642/01-fort-worth-zeros-in-on-location-for-new-animal-c/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/20/fort-worth-zeros-in-on-location-for-new-animal-control-center/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-124642/01-fort-worth-zeros-in-on-location-for-new-animal-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Fort Worth zeros in on location for new animal control center",
+    "caption": "A site on Brentwood Stair Road has emerged as the city’s preferred location. Voters approved $59.8M in May to replace the Silcox center.\n\nFort Worth is closing in on a location for a new, larger animal control center to replace the Chuck & Brenda Silcox Animal Care & Adoption Center in southeast Fort Worth.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/20/fort-worth-zeros-in-on-location-for-new-animal-control-center/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4f232be693cc36d3",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth zeros in on location for new animal control center",
+    "summary": "A site on Brentwood Stair Road has emerged as the city’s preferred location. Voters approved $59.8M in May to replace the Silcox center. Fort Worth is closing in on a location for a new, larger animal control center to replace the Chuck & Brenda Silcox Animal Care & Adoption Center in southeast Fort Worth. On Dec. 8, members of the city council’s Community Development Committee identified a potential site at 6797 Brentwood Stair Road. The city would have to purchase the 5.5-acres, but the owner has indicated a willingness to sell, Assistant City Manager Dana Burghdoff told the committee. “We’ve heard from the owner that they don’t want acquisition to be a barrier to considering the site,” Burghdoff said. “It sounds like they would be willing to consider a reduced below-market price, but I don’t want to speculate beyond that.” Voters in May approved $59.8 million in bond money to…",
+    "url": "https://fortworthreport.org/2026/12/20/fort-worth-zeros-in-on-location-for-new-animal-control-center/",
+    "published": "2026-12-20T18:25:07+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/04/0403-ShelterBond-MC-09-1-300x200.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "animal shelters"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A puppy sleeps by its mom inside the Chuck & Brenda Silcox Animal Care & Control Center on April 3, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": ""
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.117
+  }
+}
