@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 7
+    "2026-12-20": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -341,6 +341,7 @@
     "2026-12-20": {
       "business": 1,
       "community": 2,
+      "crime": 1,
       "politics": 1,
       "sports": 1,
       "traffic": 1,
@@ -507,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 6
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -673,7 +674,7 @@
       "texas": 1
     },
     "2026-12-20": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 5
     }
   },
@@ -728,11 +729,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Police investigating motive in Thursday homicide"
     },
-    "e15e2eb3691a01db": {
-      "at": "2026-12-18T22:13:13.387998+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Delta passenger indicted after urinating in galley on flight diverted to DFW Airport, feds say"
-    },
     "e1cfd7f8741544f2": {
       "at": "2026-12-19T00:13:10.088144+00:00",
       "reason": "daily cap for community reached",
@@ -745,7 +741,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T15:26:00-06:00",
+  "last_post_at": "2026-12-20T16:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3043,6 +3039,19 @@
       "source": "City of Arlington",
       "title": "$3.7 Million Asphalt Reclamation in Colonial Estates Neighborhood",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/3.7-Million-Asphalt-Reclamation-in-Colonial-Estates-Neighborhood"
+    },
+    "5df797296e5c00c5": {
+      "at": "2026-12-20T16:27:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "477586070",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4261230587008468418",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "West Oak Cliff community left shaken after young parents killed days apart",
+      "url": "https://www.nbcdfw.com/news/local/west-oak-cliff-community-shaken-young-parents-killed/4120227/"
     },
     "5e16ba0487dce59f": {
       "at": "2026-12-18T06:27:00-06:00",
@@ -10602,7 +10611,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 567,
+  "total_posts": 568,
   "tried": {
     "17bb55b91651781f": {
       "at": "2026-12-20T20:42:20.999098+00:00",
