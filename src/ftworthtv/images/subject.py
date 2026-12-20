@@ -1035,6 +1035,28 @@ def performer_booked(name: str, title: str) -> bool:
     return bool(_PERFORMER_BOOKED_RE.match(title[i + len(name):]))
 
 
+def only_where(name: str, title: str, names: list[str]) -> bool:
+    """Dec 20, render 1075: NBC 5's "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in
+    Paris" found no picture of the museum, and the search went on to the next name: "Paris" drew the Grand Palais during the
+    2024 Olympics. A name the headline gives only after "in", once it has named another subject or one of our places, is where
+    something happened, never the picture ("... award in Paris", "Fort Worth company wins award in Las Vegas", "Stars fall to
+    the Blues in St. Louis"). A subject the library knows ("Christmas in the Stockyards") or a venue keeps its place."""
+    spelled = r"\.?\s+".join(re.escape(w) for w in name.split())      # the name drops the headline's periods ("St. Louis")
+    hits = list(re.finditer(r"(?<![\w'’])" + spelled + r"(?![\w'’])", title or "", re.I))
+    if not hits or _known_subject(name.lower()) or is_venue(name):
+        return False
+    if not all(re.search(r"\bin\s+(?:the\s+)?$", title[:m.start()], re.I) for m in hits):
+        return False
+    low = (title or "").lower()
+    for other in names:
+        if other == name or not other.split():
+            continue
+        m = re.search(r"(?<![\w'’])" + re.escape(other.split()[0].lower()) + r"(?![\w])", low)
+        if m and m.start() < hits[0].start():
+            return True
+    return False
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     found = entities(title, body)
     kin = [n for n in found if private_person(n, title)]
@@ -2068,6 +2090,14 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         # camera expo's booth model: the man and his bill are the story, China is where he is, and neither has a picture
         plan.entities = [e for e in plan.entities if e not in settings_]
         if plan.primary in settings_:
+            plan.primary = plan.entities[0] if plan.entities else None
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
+    where = [e for e in plan.entities if not _is_place(e) and only_where(e, title, plan.entities)]
+    if where:
+        # Dec 20, render 1075: "... museum award in Paris" searched "Paris" once the museum had no picture (only_where)
+        plan.entities = [e for e in plan.entities if e not in where]
+        if plan.primary in where:
             plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"

@@ -1330,5 +1330,19 @@
    "arlington"
   ],
   "lesson": "Dec 19, render 1034: the Fort Worth Report's Board of Adjustment docket (a backyard greenhouse in Arlington Heights) was filed under 'other' and drafted with the library's downtown skyline over a parking lot, after asking for Arlington's picture: a city board and its zoning cases are a city's government whatever the category, and Arlington Heights is a Fort Worth neighborhood, not the city of Arlington"
+ },
+ {
+  "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris",
+  "body": "The National Medal of Honor Museum just earned a major architecture honor at UNESCO. The National Medal of Honor Museum in Arlington is receiving international recognition for its architecture and cultural impact. Museum leadership traveled to Paris last week to formally accept the World Selection award during the Prix Versailles World Ceremony, held at UNESCO headquarters.",
+  "category": "culture",
+  "scope": "local",
+  "mode": "search",
+  "search": [
+   "Arlington National Medal of Honor Museum"
+  ],
+  "not_search": [
+   "Paris"
+  ],
+  "lesson": "Dec 20, render 1075: NBC 5's museum award story found no picture of the museum and searched 'Paris', drawing the Grand Palais during the 2024 Olympics: a name the headline gives only after 'in' is where it happened, never the picture"
  }
 ]

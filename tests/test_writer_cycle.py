@@ -12716,6 +12716,34 @@ def test_render_989_rules(settings, now):
     assert not not_a_photo(cand("Shenzhen skyline at dusk 2026.jpg"))
 
 
+def test_render_1075_where_it_happened_is_not_the_picture():
+    """Dec 20, render 1075: NBC 5's "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in
+    Paris" found no picture of the museum, and the search went on to "Paris": the Grand Palais during the 2024 Olympics. A name
+    the headline gives only after "in", once it has named another subject or one of our places, is where it happened."""
+    from ftworthtv.images.subject import only_where, plan_subject, provider_queries
+    title = "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
+    plan = plan_subject(title, "Museum leadership traveled to Paris last week to formally accept the award.", "culture")
+    assert plan.search_names == ["Arlington National Medal of Honor Museum"] and plan.mode == "search", plan
+    assert {lab for _, lab in provider_queries(plan, title, "culture", people_allowed=True, city="Fort Worth")} == \
+        {"entity:arlington national medal of honor museum"}
+    # another city, a far-off palace, a hall of fame's town: where it happened, named after the subject or one of our places
+    for headline, gone in (("Fort Worth company wins award in Las Vegas", "Las Vegas"),
+                           ("Stars fall to the Blues in St. Louis", "St Louis"),
+                           ("TCU tennis star Cam Norrie weds at William and Kate's palace in London", "London"),
+                           ("Four-time World Series champ Bochy earns spot in Cooperstown", "Cooperstown")):
+        assert gone not in plan_subject(headline, "", "other").search_names, headline
+    # with nothing left to search there is no picture, never the place where it happened
+    vegas = plan_subject("Fort Worth company wins award in Las Vegas", "", "business")
+    assert not vegas.search_names and vegas.mode == "institution", vegas
+    # a subject the library knows or a venue keeps its place, and so does a name with nothing named before it
+    assert "Stockyards" in plan_subject("Christmas in the Stockyards", "", "culture").entities
+    assert not only_where("Bass Hall", "Fort Worth Symphony plays in Bass Hall", ["Fort Worth Symphony", "Bass Hall"])
+    assert not only_where("Globe Life Field", "Arlington ISD graduates walk in Globe Life Field",
+                          ["Arlington ISD", "Globe Life Field"])
+    assert not only_where("Paris", "Paris named world's best city for museums in survey", ["Paris"])
+    assert not only_where("Mexico", "Murder suspect arrested in Mexico", ["Mexico"])
+
+
 def test_render_992_rules():
     """Dec 18, render 992: ESPN's "Nobody has dealt with tough opponents more than Arch Manning and Texas" ("Has their tough path
     to the CFP prepared them well?"), an analysis piece, was drafted as a sports text card."""
