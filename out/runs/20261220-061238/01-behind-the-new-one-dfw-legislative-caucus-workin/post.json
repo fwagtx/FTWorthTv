@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-061238/01-behind-the-new-one-dfw-legislative-caucus-workin/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_06.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-061238/01-behind-the-new-one-dfw-legislative-caucus-workin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Behind the new \"ONE DFW\" Legislative Caucus working across the aisle for North Texas",
+    "caption": "With one month until the Texas Legislature gets back to work in Austin, leaders from across the aisle discuss their newly formed caucus intended to benefit North Texans. The \"ONE DFW\" Legislative Caucus includes House members from Dallas, Tarrant, Denton, Collin, and Rockwall Counties.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/behind-new-one-dfw-legislative-caucus-working-across-aisle-north-texas-dallas-tarrant-denton-collin-rockwall/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f8dbd69e198c3b82",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Behind the new \"ONE DFW\" Legislative Caucus working across the aisle for North Texas",
+    "summary": "With one month until the Texas Legislature gets back to work in Austin, leaders from across the aisle discuss their newly formed caucus intended to benefit North Texans. The \"ONE DFW\" Legislative Caucus includes House members from Dallas, Tarrant, Denton, Collin, and Rockwall Counties. Their mission states, \"ONE DFW exists to collaborate, advocate, and deliver for the Dallas-Fort Worth Metroplex by advancing regional priorities, securing strategic investments, and strengthening the long-term prosperity of North Texas.\" Republican Rep. Jared Patterson is the Chairman of the newly formed legislative caucus, with Democratic Rep. Ramon Romero Jr. serving as Vice Chair. They told Jack Fink that the purpose of the caucus is to be more intentional, and work together as a region. \"The game here is that we just want to be more intentional about representing our region, in Austin ,\" said…",
+    "url": "https://www.cbsnews.com/texas/news/behind-new-one-dfw-legislative-caucus-working-across-aisle-north-texas-dallas-tarrant-denton-collin-rockwall/",
+    "published": "2026-12-20T11:00:11+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/19/701f3d6b-5bb3-4569-b0ca-524132384563/thumbnail/1024x576/c2f7f217f1ffcf73455f279eaa114fa8/adobestock-10015837.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.558
+  }
+}

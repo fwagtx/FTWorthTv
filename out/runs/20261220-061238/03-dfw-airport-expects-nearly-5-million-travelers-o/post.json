@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=u2hznISHesg",
+  "scheduled_at": "2026-12-20T13:02:38.416986+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "DFW Airport expects nearly 5 million travelers over the holidays",
+    "caption": "WATCH: DFW Airport expects nearly 5 million travelers over the holidays\n\nDallas Fort Worth International Airport expects nearly 5 million travelers over the next three weeks, with Dec. 23 projected to be its busiest day.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=u2hznISHesg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "187e4c50e2a03a2e",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "DFW Airport expects nearly 5 million travelers over the holidays",
+    "summary": "Dallas Fort Worth International Airport expects nearly 5 million travelers over the next three weeks, with Dec. 23 projected to be its busiest day. McKinney National Airport expects as many as 40,000 passengers through Jan. 4.",
+    "url": "https://www.youtube.com/watch?v=u2hznISHesg",
+    "published": "2026-12-20T02:36:18+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/u2hznISHesg/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "u2hznISHesg",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 689,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 0.2713
+  }
+}
