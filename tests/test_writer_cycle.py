@@ -13565,3 +13565,46 @@ def test_render_1057_a_video_whose_only_local_tie_is_a_company_is_not_fort_worth
                                              "feed_title": "WFAA", "scope": "dfw"})
     kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a national story whose only North Texas tie is a company"), dropped
+
+
+def test_render_1059_a_video_title_cut_mid_sentence_is_read_with_the_rest_of_its_sentence(settings):
+    """Dec 20, render 1059: CBS Texas's YouTube "Democratic State Rep. Ramon Romero Jr. is one of the leaders of a new caucus in
+    North Texas" was drafted as a link share 90 minutes after CBS News Texas's story on the same caucus went out. The channel cuts
+    its titles mid-sentence and the description finishes the sentence ("that pledges to work across the aisle ..."), so the title
+    alone shared no topic phrase with the post. A description that opens in lower case is the rest of the title's sentence."""
+    from ftworthtv.filters import filter_stories, title_sentence
+    from ftworthtv.state import State
+    posted = 'Behind the new "ONE DFW" Legislative Caucus working across the aisle for North Texas'
+    title = "Democratic State Rep. Ramon Romero Jr. is one of the leaders of a new caucus in North Texas"
+    summary = ("that pledges to work across the aisle in the upcoming legislative session. He told Jack Fink, “There is "
+               "bipartisanship. It’s on its way.” Eye On Politics online now.")
+    assert title_sentence(title, summary) == (f"{title} that pledges to work across the aisle in the upcoming legislative "
+                                              "session.")
+    # a description that starts a sentence of its own, or a title that ends one, is not the title's sentence
+    assert title_sentence(title, "He told Jack Fink there is bipartisanship.") == title
+    assert title_sentence("Caucus forms. Watch", "then more words.") == "Caucus forms. Watch then more words."
+    assert title_sentence("Fort Worth caucus forms.", "and works across the aisle.") == "Fort Worth caucus forms."
+    assert title_sentence(title, "") == title
+
+    now = datetime(2026, 12, 20, 13, 44, tzinfo=timezone.utc)                    # 7:44 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"f8dbd69e198c3b82": {"at": "2026-12-20T06:26:00-06:00", "title": posted, "category": "politics",
+                                                  "scope": "dfw", "kind": "rss", "source": "CBS News Texas"}}}
+    state.save()
+
+    def video(sid, t, s):
+        return Story(id=sid, source="CBS Texas", source_kind="video", title=t, summary=s,
+                     url=f"https://www.youtube.com/watch?v={sid}", published=datetime(2026, 12, 20, 13, 20, 42, tzinfo=timezone.utc),
+                     category_hint=None, extra={"video_id": sid, "channel": "CBS Texas", "handle": "@CBSTexas", "views": 2,
+                                                "feed_title": "CBS Texas", "scope": "dfw"})
+    repeat = video("Oqg_4Ct5JYI", title, summary)
+    kept, dropped = filter_stories([repeat], settings, State(settings.state_path), now)
+    assert not kept and any(x is repeat and r.startswith("a video of a story already posted") for x, r in dropped), dropped
+    # the description is read only as the rest of the title's own sentence: a later sentence sharing a phrase with the post,
+    # or a description that starts afresh, does not make another story that story again
+    for s in ("that will build a new fire station in Keller. Leaders across the aisle praised it.",
+              "Leaders from across the aisle cut the ribbon on the station."):
+        other = video("ab12cd34ef5", "Keller council approves a new fire station on the city's north side", s)
+        kept, dropped = filter_stories([other], settings, State(settings.state_path), now)
+        assert not any(x is other and r.startswith("a video of a story already posted") for x, r in dropped), (s, dropped)

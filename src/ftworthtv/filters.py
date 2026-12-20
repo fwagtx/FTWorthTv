@@ -1238,6 +1238,24 @@ def same_topic_phrase(text: str, posted_title: str) -> bool:
     return bool(_topic_phrases(text) & _topic_phrases(posted_title)) or same_annual_address(text, posted_title)
 
 
+# Dec 20, render 1059: CBS Texas's YouTube "Democratic State Rep. Ramon Romero Jr. is one of the leaders of a new caucus in North
+# Texas" was drafted as a link share 90 minutes after CBS News Texas's "Behind the new "ONE DFW" Legislative Caucus working across
+# the aisle for North Texas" went out: the channel cuts its titles mid-sentence and the description goes on ("that pledges to
+# work across the aisle in the upcoming legislative session"), so the title alone shared no topic phrase with the post. A
+# description that opens in lower case finishes the title's sentence, and the video twin check reads the whole sentence
+_SENTENCE_END_RE = re.compile(r"(.+?[.!?])(?=\s|$)", re.S)
+
+
+def title_sentence(title: str, summary: str) -> str:
+    """A video's title, with the rest of its sentence when the description goes on from it in lower case ("... a new caucus in
+    North Texas" + "that pledges to work across the aisle ..."). Any other description is not the title's sentence."""
+    t, s = (title or "").strip(), (summary or "").strip()
+    if not t or not s[:1].islower() or t[-1:] in ".!?":
+        return t
+    m = _SENTENCE_END_RE.match(s)
+    return f"{t} {(m.group(1) if m else s)[:240]}"
+
+
 def highlight_reel(title: str) -> bool:
     """'George Pickens' Best Plays from 102-yard game | Week 11 Highlights': a team channel's highlight reel is a link
     to a clip, not Fort Worth news, and the sports cap carried two of them to the next morning (Nov 22)."""
@@ -6921,9 +6939,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                    "this is not Fort Worth news"))   # render 1057
             continue
         if story.source_kind == "video":
+            sentence = title_sentence(story.title, story.summary or "")      # a title cut mid-sentence (render 1059)
             vtwin = state.recent_title_like(story.title, now, hours=48,
                                             match=lambda x, y: same_subjects(f"{x}. {(story.summary or '')[:300]}", y)
-                                            or same_topic_phrase(x, y))
+                                            or same_topic_phrase(sentence, y))
             if vtwin:
                 dropped.append((story, f"a video of a story already posted: {vtwin[:60]}"))
                 continue
