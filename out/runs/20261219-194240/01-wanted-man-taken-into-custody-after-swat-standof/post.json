@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-194240/01-wanted-man-taken-into-custody-after-swat-standof/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-194240/01-wanted-man-taken-into-custody-after-swat-standof/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say",
+    "caption": "The man's wife got out of the home safely. A 55-year-old man wanted on multiple warrants was taken into custody Saturday following a SWAT standoff at a Mansfield home, authorities said.\n\nPaul Person had barricaded himself inside the residence with his wife, who managed to leave safely, according to the Tarrant County Sheriff's Office. The sheriff's office SWAT team was called around 8:25 a.m. to assist Mansfield police in the 3000 block of St. Lynda Drive.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/mansfield-swat-standoff-paul-person-arrest-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "102abcc702432bc9",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Wanted man taken into custody after SWAT standoff at Mansfield home, authorities say",
+    "summary": "The man's wife got out of the home safely. A 55-year-old man wanted on multiple warrants was taken into custody Saturday following a SWAT standoff at a Mansfield home , authorities said. Paul Person had barricaded himself inside the residence with his wife, who managed to leave safely, according to the Tarrant County Sheriff's Office . The sheriff's office SWAT team was called around 8:25 a.m. to assist Mansfield police in the 3000 block of St. Lynda Drive. The standoff ended around 1 p.m. when officers got Person out of the home. \"Due to the hard work and strategic actions of the Tarrant County SWAT team, the community is safer today with this felon off the streets,\" Sheriff Bill Waybourn said. Authorities said Person had a history of violence involving homicide and domestic violence and was wanted in Tarrant County on several warrants, including theft of a firearm and failure to…",
+    "url": "https://www.cbsnews.com/texas/news/mansfield-swat-standoff-paul-person-arrest-december-2026/",
+    "published": "2026-12-20T01:25:55+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/10/14/74f9ecef-76de-4a21-9d81-c0844c4e7870/thumbnail/1024x576/1f18177c059a644c1d5cc0f827fe9d7b/gettyimages-2230620310.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.3556
+  }
+}
