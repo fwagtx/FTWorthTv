@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-161343/01-west-oak-cliff-community-left-shaken-after-young/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-161343/01-west-oak-cliff-community-left-shaken-after-young/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "West Oak Cliff community left shaken after young parents killed days apart",
+    "caption": "Families are grieving and residents are worried about safety after two killings days apart at a West Oak Cliff apartment complex. Demetrics Watson worries about walking past the windows in her own apartment.\n\nThe 63-year-old grandmother said her 11-year-old grandson had just gotten up to get something to eat Tuesday when a bullet came through one of the windows. “It’s not safe,” Watson said, pointing at the hole in the glass.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/west-oak-cliff-community-shaken-young-parents-killed/4120227/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5df797296e5c00c5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "West Oak Cliff community left shaken after young parents killed days apart",
+    "summary": "Families are grieving and residents are worried about safety after two killings days apart at a West Oak Cliff apartment complex. Demetrics Watson worries about walking past the windows in her own apartment. The 63-year-old grandmother said her 11-year-old grandson had just gotten up to get something to eat Tuesday when a bullet came through one of the windows. The glass remained shattered Friday. “It’s not safe,” Watson said, pointing at the hole in the glass. “My window tells me that.” Two people, both 21 and parents of young sons, were shot and killed last week at the sprawling Fairway Village Apartments in west Oak Cliff. Lakeevon Coats died Sunday and LaKenya Marsh died Tuesday. Dallas police haven’t announced any arrests or said whether the shootings are connected. The killings have left families grieving and residents questioning their safety less than a week before Christmas.…",
+    "url": "https://www.nbcdfw.com/news/local/west-oak-cliff-community-shaken-young-parents-killed/4120227/",
+    "published": "2026-12-20T21:17:47+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/oakcliff.webp?fit=1440,960&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7632
+  }
+}
