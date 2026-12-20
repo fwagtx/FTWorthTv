@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-094226/01-arlington-crash-kills-3-people-injures-2-others/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-094226/01-arlington-crash-kills-3-people-injures-2-others/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Arlington crash kills 3 people, injures 2 others, police say",
+    "caption": "Investigators have promised to share more information. Arlington Police are investigating a deadly single-car crash that unfolded early Sunday morning.\n\nThe department said the crash happened around 1:40 a.m. along the 2000 block of Timberlake Drive. Officers reported that three people were killed, while two others were taken to a nearby hospital with serious injuries.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/deadly-crash-arlington-12-20-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "51f2fa7067759fac",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Arlington crash kills 3 people, injures 2 others, police say",
+    "summary": "Investigators have promised to share more information. Arlington Police are investigating a deadly single-car crash that unfolded early Sunday morning. The department said the crash happened around 1:40 a.m. along the 2000 block of Timberlake Drive. Officers reported that three people were killed, while two others were taken to a nearby hospital with serious injuries. Further details were not immediately available. Arlington Police have promised to share an update as more details become available. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/deadly-crash-arlington-12-20-2026/",
+    "published": "2026-12-20T15:20:45+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/01/519b863c-f67a-487b-8ec5-bbc4aa94dcdc/thumbnail/1024x576/6837990e1bf5cc93165cd3236caa69be/gettyimages-1889004791.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 1.1098
+  }
+}
