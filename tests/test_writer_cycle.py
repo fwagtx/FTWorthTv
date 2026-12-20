@@ -13608,3 +13608,34 @@ def test_render_1059_a_video_title_cut_mid_sentence_is_read_with_the_rest_of_its
         other = video("ab12cd34ef5", "Keller council approves a new fire station on the city's north side", s)
         kept, dropped = filter_stories([other], settings, State(settings.state_path), now)
         assert not any(x is other and r.startswith("a video of a story already posted") for x, r in dropped), (s, dropped)
+
+
+def test_render_1061_an_overreactions_column_named_in_its_link_is_a_roundup_column(settings):
+    """Dec 20, render 1061: CBS Sports' "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the
+    conversation" reached the writer as Texas sports news and was held only because its feed gave no summary yet. Its link names
+    the piece, the outlet's weekly "overreactions" column; an outlet's own label for a roundup column in the last part of the link
+    counts as it does in the headline."""
+    from ftworthtv.filters import filter_stories, roundup_column
+    from ftworthtv.state import State
+    title = "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the conversation"
+    url = "https://www.cbssports.com/college-football/news/college-football-playoff-overreactions-texas-tech-tennessee-coaching/"
+    assert roundup_column(title, url)
+    for u in ("https://www.cbssports.com/nfl/news/nfl-week-15-winners-and-losers-cowboys/",
+              "https://www.espn.com/nfl/story/_/id/1/3-takeaways-cowboys-loss",
+              "https://www.dallasnews.com/sports/cowboys/2026/12/20/cowboys-mailbag-what-next/"):
+        assert roundup_column("Cowboys fall to Eagles", u), u
+    # a word that is only part of a news story's link is no column's name
+    for u in ("https://www.nbcdfw.com/news/local/fort-worth-lottery-winners-claim-prize/",
+              "https://www.weather.gov/fwd/observations",
+              "https://www.fox4news.com/news/fort-worth-students-learned-to-code",
+              "https://www.cbsnews.com/texas/news/overreaction-to-storm-warnings-fort-worth/",
+              ""):
+        assert not roundup_column("Fort Worth news", u), u
+
+    now = datetime(2026, 12, 20, 14, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    s = Story(id="c2cf91c96a869090", source="CBS Sports", source_kind="rss", title=title,
+              summary="Texas Tech's decision to go for two late will be debated for years.", url=url,
+              published=datetime(2026, 12, 20, 13, 57, 26, tzinfo=timezone.utc), category_hint="sports", extra={"scope": "texas"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a roundup column (its link names it"), dropped

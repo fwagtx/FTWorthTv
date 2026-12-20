@@ -1700,10 +1700,26 @@ def forecast_contradiction(title: str, periods: list[dict], now_local: datetime)
     return f"the headline says {'cold' if cold else 'warm'} for {label}, but the National Weather Service has {shown}"
 
 
-def roundup_column(title: str) -> bool:
+# Dec 20, render 1061: CBS Sports' "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the
+# conversation" reached the writer as Texas sports news, held only because its feed gave no summary yet: its link says what it is,
+# ".../college-football-playoff-overreactions-texas-tech-tennessee-coaching/", the outlet's weekly overreactions column. An outlet's
+# own name for a roundup column in the last part of the link counts as it would in the headline
+_COLUMN_ROUNDUP_SLUG_RE = re.compile(r"(?:^|-)(?:overreactions|winners-and-losers|takeaways|what-we-learned|things-we-learned|"
+                                     r"instant-analysis|hot-takes?|mailbag|studs-and-duds|stock-up-stock-down|observations-from)(?:-|$)",
+                                     re.I)
+
+
+def roundup_column_link(url: str) -> bool:
+    """The outlet's link names a roundup column the headline does not name
+    ('.../college-football-playoff-overreactions-texas-tech-tennessee-coaching/', render 1061)."""
+    slug = urlsplit(url or "").path.rstrip("/").rsplit("/", 1)[-1]
+    return bool(_COLUMN_ROUNDUP_SLUG_RE.search(slug))
+
+
+def roundup_column(title: str, url: str = "") -> bool:
     """'NFL Week 11 winners and losers: Cowboys offense makes history ...', '3 takeaways from ...': a writer's verdict on
-    games the page has already reported, not news (Nov 22, CBS Sports)."""
-    return bool(_COLUMN_ROUNDUP_RE.search(title or ""))
+    games the page has already reported, not news (Nov 22, CBS Sports), in the headline or, when given, the link's own words."""
+    return bool(_COLUMN_ROUNDUP_RE.search(title or "")) or (bool(url) and roundup_column_link(url))
 
 
 # Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." was drafted
@@ -7032,6 +7048,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and in_game_update(story.title, story.summary or ""):
             dropped.append((story, "an in-game score update: the final is the post"))
+            continue
+        if story.source_kind == "rss" and roundup_column_link(story.url or ""):
+            dropped.append((story, "a roundup column (its link names it: overreactions, takeaways), not news"))   # render 1061
             continue
         if story.source_kind == "rss" and remarks_not_yet_given(story.title, story.summary or ""):
             dropped.append((story, "a speech filed before it was given: the news is what is said"))
