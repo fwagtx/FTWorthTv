@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 1
+    "2026-12-20": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -339,7 +339,8 @@
       "weather": 2
     },
     "2026-12-20": {
-      "politics": 1
+      "politics": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -501,6 +502,7 @@
       "video": 3
     },
     "2026-12-20": {
+      "nws_forecast": 1,
       "rss": 1
     }
   },
@@ -667,7 +669,8 @@
       "texas": 1
     },
     "2026-12-20": {
-      "dfw": 1
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -758,7 +761,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T06:26:00-06:00",
+  "last_post_at": "2026-12-20T07:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8000,6 +8003,20 @@
       "title": "Fort Worth forecast for Sunday, December 13",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-20": {
+      "at": "2026-12-20T07:26:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "lead": "Sunny and a high of 69 in Fort Worth today.",
+      "mode": "photo",
+      "post_id": "476983381",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6016630611953234871",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Sunday, December 20",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -10526,7 +10543,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 561,
+  "total_posts": 562,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10534,7 +10551,7 @@
       "title": "Every Avengers: Doomsday Character Ranked By Usefulness"
     },
     "17bb55b91651781f": {
-      "at": "2026-12-19T19:51:45.605551+00:00",
+      "at": "2026-12-20T13:13:52.497613+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
@@ -10552,6 +10569,11 @@
       "at": "2026-12-19T22:45:31.307525+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
+    },
+    "54bf3d1d68cdad25": {
+      "at": "2026-12-20T13:13:52.497617+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
     },
     "61fcdd35dfa02878": {
       "at": "2026-12-20T03:17:27.332315+00:00",
@@ -10594,7 +10616,7 @@
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
     "b11eb7a128d69626": {
-      "at": "2026-12-20T00:13:15.314248+00:00",
+      "at": "2026-12-20T13:13:52.497590+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "State of Texas: 'I want to work in a collaborative fashion' Vikki Goodwin outlines priorities, potential Senate power struggle"
     },
@@ -10634,7 +10656,7 @@
       "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "ee7d895a2e5d1ea8": {
-      "at": "2026-12-19T19:13:24.267282+00:00",
+      "at": "2026-12-20T13:13:52.497619+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     },
@@ -10645,7 +10667,6 @@
     }
   },
   "used_photos": [
-    "lib-2021-12-22-annateich-01-jpg",
     "sunshine-lib-downtown-fort-worth-skyline-jpg",
     "lib-gas-pump-fueling-toyota-4runner-53999956018-jpg",
     "openverse-245d4b45-1d0e-43a5-b771-9272ab306893",
@@ -10724,7 +10745,8 @@
     "lib-whataburger-2-jpg",
     "commons-148869467",
     "commons-157022535",
-    "lib-2026-05-26-texas-state-capitol-06-jpg"
+    "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "lib-fort-worth-skyline-2025-cropped-jpg"
   ],
   "version": 1
 }
