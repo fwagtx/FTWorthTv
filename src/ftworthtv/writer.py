@@ -489,7 +489,28 @@ def is_boilerplate(text: str) -> bool:
     into a caption: the list says "editor's note" with a straight apostrophe and the outlet typed a curly one."""
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
     return (any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
-            or bool(_MENU_RUN_RE.search(low)) or bool(_BYLINE_SENTENCE_RE.match(text or "")))
+            or bool(_MENU_RUN_RE.search(low)) or bool(_BYLINE_SENTENCE_RE.match(text or ""))
+            or bool(_MORE_TO_COME_RE.search((text or "").strip())))
+
+
+# Dec 20, render 1063: CBS News Texas's dek "Investigators have promised to share more information." opened the Arlington crash
+# caption ahead of its lead ("Arlington Police are investigating a deadly single-car crash that unfolded early Sunday morning."):
+# a sentence that only says more information is to come, or is not there yet, tells nothing ("Further details were not
+# immediately available.", "Arlington Police have promised to share an update as more details become available."). A sentence
+# that says what is still missing ("Police have not released the names of the three people killed.") or brings something with
+# the promise ("... at a meeting Tuesday") stays
+_MORE_TO_COME_RE = re.compile(
+    r"^[^.!?]{0,60}?\b(?:(?:have|has|had)\s+)?"
+    r"(?:promised|pledged|vowed|planned|plans?|expects?|expected|said (?:they|it|he|she) (?:will|would)|will|would)\s+"
+    r"(?:to\s+)?(?:share|release|provide|give|post|offer)\s+"
+    r"(?:(?:more|further|additional|new)\s+(?:information|details|info)|an?\s+updates?)"
+    r"(?:\s+(?:as|when|once)\s+(?:more\s+|further\s+|new\s+)?(?:details|information|it|they)\s+(?:become|becomes|is|are)\s+available"
+    r"|\s+(?:soon|as soon as possible|in the coming (?:hours|days)|later(?:\s+(?:today|tonight|this (?:morning|afternoon|evening|week)))?))?"
+    r"\s*[.!?]?\s*$|"
+    r"^(?:further|more|additional|other|no (?:further|more|additional|other))\s+(?:details|information|info)\s+"
+    r"(?:(?:were|was|are|is|have been|has been)\s+(?:not\s+)?(?:immediately\s+|yet\s+)?(?:available|released)"
+    r"|(?:will|would|are expected to|is expected to)\s+be\s+(?:released|shared|provided|available))"
+    r"(?:\s+(?:soon|later|at this time|at that time|yet))?\s*[.!?]?\s*$", re.I)
 
 
 # Dec 13, render 829: NBC 5's "Six DFW teams headed to high school football state championships this week in Arlington" kept

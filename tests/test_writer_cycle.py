@@ -13674,3 +13674,40 @@ def test_render_1062_two_headlines_telling_one_standoff_in_one_city_are_one_stor
               published=datetime(2026, 12, 20, 14, 57, 33, tzinfo=timezone.utc), category_hint=None, extra={"scope": "local"})
     kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
     assert not kept and any(x is s and r.startswith("same story already posted") for x, r in dropped), dropped
+
+
+def test_render_1063_a_sentence_that_only_promises_more_information_is_no_caption_line(settings):
+    """Dec 20, render 1063: CBS News Texas's dek "Investigators have promised to share more information." opened the Arlington
+    crash caption ahead of its lead: a sentence that only says more information is to come, or is not there yet, tells nothing.
+    A sentence that says what is still missing, or brings something with the promise, stays."""
+    from ftworthtv.writer import is_boilerplate
+    for t in ("Investigators have promised to share more information.",
+              "Arlington Police have promised to share an update as more details become available.",
+              "Further details were not immediately available.",
+              "No further information was released.",
+              "We will provide more information as it becomes available.",
+              "The department will release more information later today."):
+        assert is_boilerplate(t), t
+    for t in ("Police have not released the names of the three people killed.",
+              "Officials said they will share more information about the plan at a meeting Tuesday.",
+              "Police said more details would be released Monday.",
+              "The city will release more details on the bond package next month.",
+              "Officers will give an update at a 2 p.m. news conference."):
+        assert not is_boilerplate(t), t
+
+    now = datetime(2026, 12, 20, 15, 43, tzinfo=timezone.utc)
+    s = Story(id="51f2fa7067759fac", source="CBS News Texas", source_kind="rss",
+              title="Arlington crash kills 3 people, injures 2 others, police say",
+              summary="Investigators have promised to share more information. Arlington Police are investigating a deadly single-car "
+                      "crash that unfolded early Sunday morning. The department said the crash happened around 1:40 a.m. along the "
+                      "2000 block of Timberlake Drive. Officers reported that three people were killed, while two others were taken "
+                      "to a nearby hospital with serious injuries. Further details were not immediately available. Arlington Police "
+                      "have promised to share an update as more details become available. © 2026 CBS Broadcasting Inc. All Rights "
+                      "Reserved.",
+              url="https://www.cbsnews.com/texas/news/deadly-crash-arlington-12-20-2026/",
+              published=datetime(2026, 12, 20, 15, 20, 45, tzinfo=timezone.utc), category_hint=None, extra={"scope": "local"})
+    copy = template_copy(s, settings, now)
+    assert not copy.skip, copy.skip_reason
+    assert copy.caption.startswith("Arlington Police are investigating a deadly single-car crash"), copy.caption
+    assert "promised" not in copy.caption and "not immediately available" not in copy.caption, copy.caption
+    assert "three people were killed" in copy.caption, copy.caption
