@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-184253/01-texas-vs-wake-forest-rose-bowl-preview-odds-as-l/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261219-184253/01-texas-vs-wake-forest-rose-bowl-preview-odds-as-l/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance to College Football Playoff quarterfinals",
+    "caption": "Interim coach Justin Kramer will lead Wake Forest in the Granddaddy of Them All after Jake Dickert's exit to Michigan. With (5) Texas winning in the College Football Playoff First Round on Saturday, the stage is set for Jan. 1 in the Rose Bowl for a clash between the Longhorns and (4) Wake Forest.\n\nThe quarterfinal round will be the CFP debut for the Demon Deacons, who enter the playoff without former head coach Jake Dickert. Dickert left to take the job at Michigan, but his staff -- some of whom will join him in Ann Arbor -- have remained in Winston-Salem to lead the team in the postseason.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/texas-wake-forest-rose-bowl-2027-preview-odds-college-football-playoff/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "97f4ecf464fe1859",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Texas vs. Wake Forest: Rose Bowl preview, odds as Longhorns advance to College Football Playoff quarterfinals",
+    "summary": "Interim coach Justin Kramer will lead Wake Forest in the Granddaddy of Them All after Jake Dickert's exit to Michigan. With (5) Texas winning in the College Football Playoff First Round on Saturday, the stage is set for Jan. 1 in the Rose Bowl for a clash between the Longhorns and (4) Wake Forest . The quarterfinal round will be the CFP debut for the Demon Deacons, who enter the playoff without former head coach Jake Dickert. Dickert left to take the job at Michigan , but his staff -- some of whom will join him in Ann Arbor -- have remained in Winston-Salem to lead the team in the postseason. Justin Kramer has been named interim coach, while Rob Ezell and Scottie Hazelton will remain in their positions as the team's coordinators. That's made for a tough couple of weeks since the highs of the ACC Championship Game win against Miami , which locked in a school-record 12 wins and the…",
+    "url": "https://www.cbssports.com/college-football/news/texas-wake-forest-rose-bowl-2027-preview-odds-college-football-playoff/",
+    "published": "2026-12-20T00:39:19+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/20/349db088-f795-48d6-849c-46e079b3c4b8/wake-forest.png",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.7626
+  }
+}
