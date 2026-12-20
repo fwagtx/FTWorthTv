@@ -3173,6 +3173,13 @@ _SCORE_RE = re.compile(r"\b\d{1,3}-\d{1,3}\b")
 _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edged|routs?|routed|blows? out|blew out|wins? over|"
                         r"loss to|loses to|lost to|comes? up short|came up short|seals?|sealed|holds? on|held on|knocks? off|"
                         r"outduels?|takes? down|dominates?|dominated|crush(?:es|ed)?|cruises? past|rolls? past|rall(?:y|ies|ied) past|"
+                        # Dec 19, render 1052: ESPN's "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose
+                        # Bowl" went out at 7:51 as no result ("rolls past" was one, "rolls over" was not), so NBC 5 DFW's "Manning
+                        # and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round" was another game and waited
+                        # for the morning's Texas share. A team that rolls over a named opponent won; a truck rolls over on a road,
+                        # or over the road it names ("rolls over I-35W railing")
+                        r"roll(?:s|ed)? over (?!(?:I-|Interstate|Highway|Hwy|U\.?S\.? |SH |State Highway|Loop|Spur|FM |Farm)\b)"
+                        r"(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*|rolled past|"
                         r"stuns?|stunned|upsets?|shuts? out|blanks?|outlasts?|ends? in|ended in|scorigami|final score|"
                         # Nov 27, render 298: ESPN's "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
                         r"shocks?|shocked|stuns?|rallies past|rally past|comes? back to beat|came back to beat|survives?|survived|"

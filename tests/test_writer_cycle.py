@@ -13380,3 +13380,42 @@ def test_render_1048_a_dek_the_caption_says_again_in_other_words_goes(settings):
     assert not _dek_said_again(["The man's wife was hurt.", lede, told], "the man s wife was hurt")
     assert not _dek_said_again([dek, lede, told], "a 55 year old man wanted on multiple warrants")
     assert not _dek_said_again([dek, told], first)
+
+
+def test_render_1052_a_team_that_rolls_over_a_named_opponent_won(settings):
+    """Dec 19, render 1052: ESPN's "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose Bowl" went out
+    at 7:51 and was read as no result ("rolls past" was a result verb, "rolls over" was not), so NBC 5 DFW's "Manning and
+    Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round" was not the game already posted and only the
+    day's Texas share held it back. A team that rolls over a named opponent won; a vehicle that rolls over on a road, or over the road it
+    names, is a crash."""
+    from ftworthtv.filters import _RESULT_RE, filter_stories, same_game
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    posted = "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose Bowl"
+    recap = "Manning and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round"
+    assert same_game(recap, posted)
+    for won in (posted, "Cowboys roll over Giants", "Aledo rolled over No. 3 Lake Belton", "Mavericks rolled past Jazz"):
+        assert _RESULT_RE.search(won), won
+    for crash in ("Truck rolls over on I-35W in Fort Worth", "18-wheeler rolls over I-35W railing in Fort Worth",
+                  "Car rolled over Interstate 30 median", "SUV rolls over in Arlington crash", "Vehicle rolls over, killing driver",
+                  "Pickup rolls over into creek near Keller"):
+        assert not _RESULT_RE.search(crash), crash
+    # the bowl game a different night is not this one
+    assert not same_game("Texas rolls over Wake Forest in Rose Bowl", "Texas rolls over Boise State, setting up quarterfinal date")
+
+    now = datetime(2026, 12, 20, 12, 11, tzinfo=timezone.utc)          # 6:11 the next morning, a new day's Texas share
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="2e9c3bbf5497b593", source="ESPN Top Headlines", source_kind="rss", title=posted, summary="",
+                  url="https://www.espn.com/college-football/story/_/id/50832364/manning-wingo-lead-texas-first-round-cfp-win-boise-st", category_hint="sports",
+                  published=datetime(2026, 12, 20, 0, 40, tzinfo=timezone.utc), extra={"scope": "texas"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="476511164"), datetime(2026, 12, 20, 1, 51, tzinfo=timezone.utc),
+                 "2026-12-19")
+    again = Story(id="6c8858c81f6e98c9", source="NBC 5 DFW", source_kind="rss", title=recap, summary="",
+                  url="https://www.nbcdfw.com/news/sports/ncaaf/texas-boise-state-college-football-playoff-final-score/4120138/",
+                  category_hint="sports", published=datetime(2026, 12, 20, 0, 41, 21, tzinfo=timezone.utc),
+                  extra={"scope": "texas"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted"), dropped
