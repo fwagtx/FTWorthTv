@@ -1133,6 +1133,33 @@ _OTHER_CITY_BUSINESS_RE = re.compile(
     r"moves?|moving|relocat(?:es|ed|ing)|says goodbye|bids farewell|last day)\b", re.I)
 
 
+# Dec 20, render 1057: WFAA's YouTube "Stores pulling AI toys off shelves — including one made by North Texas company"
+# (researchers found some of the toys can discuss how to light matches or find knives) was drafted as a link share: stores
+# pulling toys is national news, and its only North Texas tie is the maker of one of them. A video can only be shared as a
+# link, so it has to be Fort Worth news: a headline whose only local words name a company that makes, sells or owns something
+# ("made by North Texas company", "a Dallas-based startup") is a national story with a local hook. "Dallas-based company to
+# open plant in Fort Worth" and a Fort Worth company keep their place
+_COMPANY_HOOK_PLACES = (r"(?:north texas|dfw|dallas|dallas-fort worth|dallas-area|texas|frisco|plano|irving|richardson|mckinney|"
+                        r"allen|addison|carrollton|denton|lewisville|coppell|austin|houston|san antonio)")
+_COMPANY_HOOK_RE = re.compile(
+    r"\b(?:made|built|developed|created|designed|sold|owned|founded|run|manufactured|produced|distributed) by (?:a |an |the )?"
+    + _COMPANY_HOOK_PLACES + r"(?:[- ]based|[- ]area)? (?:company|business|firm|startup|start-up|maker|manufacturer|brand|"
+    r"retailer)\b|\b" + _COMPANY_HOOK_PLACES + r"[- ]based (?:company|business|firm|startup|start-up|maker|manufacturer|brand)\b",
+    re.I)
+_COMPANY_HOOK_LOCAL_RE = re.compile(r"\b(?:north texas|dfw|metroplex|tarrant|fort worth|dallas|texas|texans?)\b", re.I)
+
+
+def company_hook_only(title: str) -> bool:
+    """'Stores pulling AI toys off shelves — including one made by North Texas company': the headline's only local words name
+    a company; the rest of it happens anywhere."""
+    t = title or ""
+    m = _COMPANY_HOOK_RE.search(t)
+    if not m:
+        return False
+    rest = f"{t[:m.start()]} {t[m.end():]}"
+    return not _COMPANY_HOOK_LOCAL_RE.search(rest) and not _title_places(rest)
+
+
 def other_city_business(title: str) -> bool:
     """'Popular Irving-based Dominican restaurant to close its doors': one business opening, closing or moving in another
     city is that city's news (Dec 12, render 781)."""
@@ -1335,6 +1362,28 @@ _SPORTS_DIAGNOSIS_RE = re.compile(r"\b(?:can['’]t|cannot|can not|couldn['’]t
 def sports_diagnosis_column(title: str) -> bool:
     """'Cowboys can't seem to fix their defense as another season slips away': the writer's diagnosis of a season."""
     return bool(_SPORTS_DIAGNOSIS_RE.search(title or ""))
+
+
+# Dec 20, render 1057: CBS Sports' "What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades headline
+# offseason needs" was drafted as a Texas sports text card whose caption told the 35-33 loss "with some questionable
+# decision-making" and the team's "next tier of Playoff contenders": the writer's look ahead at a team's future, as ESPN's "CFP
+# first round: What's next for each eliminated team?" and CBS's "What's next for Indiana after devastating CFP loss to BYU?"
+# were. A sports headline that opens by asking what's next for a team or player (alone or after a round's label), or names
+# its offseason needs, questions or priorities, is analysis; the loss, the hire or the injury itself is the post. "Ajay
+# Mitchell suffers season-ending knee injury: What's next for Thunder ..." leads with the injury, and "Ravens place top
+# offseason acquisition Hendrickson on IR" is a move
+_SPORTS_OUTLOOK_RE = re.compile(
+    r"^\W*what['’]s next for\b|"
+    r"^[^:?|]{0,60}\b(?:first|second|opening|wild[- ]card|divisional|conference|quarterfinal|semifinal|championship) round\s*:\s*"
+    r"what['’]s next for\b|"
+    r"\boffseason (?:needs|questions|priorities|outlook|to-?do list|checklist|storylines|wish ?list|blueprint|primer)\b|"
+    r"\bbiggest (?:offseason )?(?:needs|questions)\b|\bneeds? (?:this|entering|heading into) (?:the )?offseason\b", re.I)
+
+
+def sports_outlook_column(title: str) -> bool:
+    """'What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades headline offseason needs': the
+    writer's look ahead at a team's future, not news."""
+    return bool(_SPORTS_OUTLOOK_RE.search((title or "").strip()))
 
 
 # Dec 16, render 921: KXAN's "Texas embraces fresh start after grueling SEC stretch ahead of College Football Playoff" (an
@@ -6867,6 +6916,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and other_city_business(story.title):
             dropped.append((story, "one business opening or closing in another city, not Fort Worth or regional news"))
             continue
+        if story.source_kind == "video" and company_hook_only(story.title):
+            dropped.append((story, "a national story whose only North Texas tie is a company: a video is shared as a link, and "
+                                   "this is not Fort Worth news"))   # render 1057
+            continue
         if story.source_kind == "video":
             vtwin = state.recent_title_like(story.title, now, hours=48,
                                             match=lambda x, y: same_subjects(f"{x}. {(story.summary or '')[:300]}", y)
@@ -6909,6 +6962,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 and not _GAME_RESULT_RE.search(story.title or "") \
                 and (story.category_hint == "sports" or infer_category(story) == "sports"):
             dropped.append((story, "a sports analysis piece (the writer's diagnosis of a season), not news"))   # render 733
+            continue
+        if story.source_kind in ("rss", "video") and sports_outlook_column(story.title) \
+                and (story.category_hint == "sports" or infer_category(story) == "sports"):
+            dropped.append((story, "a sports analysis piece (what's next for a team, its offseason needs), not news"))   # render 1057
             continue
         if story.source_kind in ("rss", "video") and sports_musing_lede(story.summary or "") \
                 and not _GAME_RESULT_RE.search(story.title or "") \

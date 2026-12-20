@@ -13498,3 +13498,70 @@ def test_render_1056_a_lead_about_the_writers_own_newsroom_is_a_column(settings)
                extra={"feed_title": "CBS Sports Headlines", "national": True, "feed_tags": [], "scope": "texas"})
     kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a column: the writer speaks of the writer's own newsroom"), dropped
+
+
+def test_render_1057_whats_next_for_a_team_and_its_offseason_needs_are_analysis(settings):
+    """Dec 20, render 1057: CBS Sports' "What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades
+    headline offseason needs" was drafted as a Texas sports text card telling the loss "with some questionable decision-making":
+    the writer's look ahead at a team's future. The loss, the hire or the injury is the post; a headline that leads with one
+    keeps its "What's next" and an offseason acquisition placed on IR is a move."""
+    from ftworthtv.filters import filter_stories, sports_outlook_column
+    from ftworthtv.state import State
+    for t in ("What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades headline offseason needs",
+              "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
+              "2026 College Football Playoff first round: What's next for Indiana?",
+              "👀 CFP first round: What's next for each eliminated team?",
+              "Cowboys' biggest offseason needs after missing the playoffs",
+              "Rams could face massive offseason overhaul: Matthew Stafford, Sean McVay among biggest questions"):
+        assert sports_outlook_column(t), t
+    for t in ("Ravens place top offseason acquisition Hendrickson on IR",
+              "Ajay Mitchell suffers season-ending knee injury: What's next for Thunder as team loses another key player",
+              "Rangers begin offseason overhaul by trading Adolis Garcia",
+              "Lagoon in Leander scrapped by developers | What's next for the site?",
+              "TCU finalizing deal to hire ex-Bama OC Grubb"):
+        assert not sports_outlook_column(t), t
+
+    now = datetime(2026, 12, 20, 12, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="e6c4cbd7c1241475", source="CBS Sports", source_kind="rss",
+               title="What's next for Texas Tech after heartbreaking loss? QB pursuit, defensive upgrades headline offseason needs",
+               summary="The Red Raiders head into the offseason facing plenty of questions as they try to take the next step as a "
+                       "Playoff contender. Texas Tech's season came to an end late Saturday night in Miami in one of the craziest "
+                       "games in College Football Playoff history.",
+               url="https://www.cbssports.com/college-football/news/texas-tech-heartbreaking-qb-pursuit-defensive-upgrades-"
+                   "offseason-needs/",
+               published=datetime(2026, 12, 20, 6, 18, 8, tzinfo=timezone.utc), category_hint="sports",
+               extra={"feed_title": "CBS Sports Headlines", "national": True, "feed_tags": [], "scope": "texas"})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a sports analysis piece (what's next for a team"), dropped
+
+
+def test_render_1057_a_video_whose_only_local_tie_is_a_company_is_not_fort_worth_news(settings):
+    """Dec 20, render 1057: WFAA's YouTube "Stores pulling AI toys off shelves — including one made by North Texas company" was
+    drafted as a link share: stores pulling toys is national news, and its only North Texas tie is the maker of one of them. A
+    video is only shared as a link, so it has to be Fort Worth news; a company moving to Fort Worth, or one of Fort Worth's own,
+    keeps its place."""
+    from ftworthtv.filters import company_hook_only, filter_stories
+    from ftworthtv.state import State
+    for t in ("Stores pulling AI toys off shelves — including one made by North Texas company",
+              "Recalled baby loungers include one sold by a Dallas-based company",
+              "Stores pull AI toys, including one made by a Frisco startup"):
+        assert company_hook_only(t), t
+    for t in ("Toys made by North Texas company pulled from Fort Worth stores",
+              "Dallas-based company to open plant in Fort Worth",
+              "AI toys made by Fort Worth company pulled from shelves",
+              "North Texas company lays off 300 workers",
+              "Dallas-based company recalls 2 million space heaters sold in Arlington"):
+        assert not company_hook_only(t), t
+
+    now = datetime(2026, 12, 20, 12, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    video = Story(id="6baf3ecb8c9c2443", source="WFAA", source_kind="video",
+                  title="Stores pulling AI toys off shelves — including one made by North Texas company",
+                  summary="Researchers have found some of the toys can discuss dangerous topics with children, like how to light "
+                          "matches or find knives.",
+                  url="https://www.youtube.com/watch?v=2LrIhZc6-HQ", published=datetime(2026, 12, 20, 3, 51, 9, tzinfo=timezone.utc),
+                  category_hint=None, extra={"video_id": "2LrIhZc6-HQ", "channel": "WFAA", "handle": "@WFAA8", "views": 592,
+                                             "feed_title": "WFAA", "scope": "dfw"})
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a national story whose only North Texas tie is a company"), dropped
