@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 3
+    "2026-12-20": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -340,6 +340,7 @@
     },
     "2026-12-20": {
       "politics": 1,
+      "sports": 1,
       "traffic": 1,
       "weather": 1
     }
@@ -504,7 +505,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 2
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -670,7 +671,7 @@
       "texas": 1
     },
     "2026-12-20": {
-      "dfw": 1,
+      "dfw": 2,
       "local": 2
     }
   },
@@ -757,7 +758,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T09:59:00-06:00",
+  "last_post_at": "2026-12-20T10:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4004,6 +4005,20 @@
       "source": "The Hollywood Reporter",
       "title": "Justin Timberlake Documentary Trailer: “He’s Not Who I Thought He Was”",
       "url": "https://www.hollywoodreporter.com/tv/tv-news/justin-timberlake-documentary-trailer-apple-1236761080/"
+    },
+    "7f81aa0e47d971a9": {
+      "at": "2026-12-20T10:25:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Former Chicago Blackhawks, San Jose Sharks, and Dallas Stars goaltender Antti Niemi has died, the Blackhawks announced Sunday morning.",
+      "mode": "photo",
+      "post_id": "477177209",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2303518148691539822",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Antti Niemi, former Blackhawks, Sharks and Stars goaltender, dies at 43",
+      "url": "https://www.cbsnews.com/texas/news/antti-niemi-former-blackhawks-goaltender-obit/"
     },
     "7f96edcb7498468b": {
       "at": "2026-12-06T10:51:00-06:00",
@@ -10558,7 +10573,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 563,
+  "total_posts": 564,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
