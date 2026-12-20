@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=2LrIhZc6-HQ",
+  "scheduled_at": "2026-12-20T13:07:42.766372+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Stores pulling AI toys off shelves — including one made by North Texas company",
+    "caption": "WATCH: Stores pulling AI toys off shelves — including one made by North Texas company\n\nResearchers have found some of the toys can discuss dangerous topics with children, like how to light matches or find knives.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=2LrIhZc6-HQ\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6baf3ecb8c9c2443",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Stores pulling AI toys off shelves — including one made by North Texas company",
+    "summary": "Researchers have found some of the toys can discuss dangerous topics with children, like how to light matches or find knives.",
+    "url": "https://www.youtube.com/watch?v=2LrIhZc6-HQ",
+    "published": "2026-12-20T03:51:09+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/2LrIhZc6-HQ/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "2LrIhZc6-HQ",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 592,
+      "feed_title": "WFAA",
+      "scope": "dfw"
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.2031
+  }
+}
