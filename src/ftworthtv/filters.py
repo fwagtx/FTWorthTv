@@ -1548,6 +1548,24 @@ _TODAY_HOOK_RE = re.compile(
     r"post-?game|pre-?game|died|dies|passed away|death|funeral|obituary|memorial|laid to rest|buried|burial|identified|"
     r"returns? home|reunit(?:e|es|ed|ing)|reunion|honou?r(?:s|ed|ing)?|induct(?:s|ed|ion|ee)|statue|unveil(?:s|ed)?|"
     r"retir(?:e|es|ed|ing)\b[^.]{0,40}?\b(?:number|jersey)|arrest(?:s|ed)?|charged|cold case|police|sheriff)\b", re.I)
+# Dec 20, render 1066: KXAN's "What to know about the automatic draft" ("Almost all male U.S. citizens and immigrants who are
+# born on or after Dec. 18, 2000, are included in automatic registration ...") was dropped as a history feature: a birth-date
+# cutoff, a deadline ("on or before Dec. 31, 2015") or the far end of such a range names who or what a rule covers, not a day
+# the story is told from
+_CUTOFF_LEAD_RE = re.compile(r"(?:\bborn(?:\s+(?:on|or|before|after|between|since|in|from))*|\bon or (?:before|after)|"
+                             r"\bprior to|\bno later than|\b(?:between|from)\s+" + _MONTH_DAY +
+                             r",?\s+(?:1[89]|20)\d\d,?\s+(?:and|to|through))\s*$", re.I)
+
+
+def _story_years(text: str) -> list[int]:
+    """The years of the dated days a story is told from ('On July 30, 1973', 'In 1991, ...'), leaving out birth-date cutoffs,
+    deadlines and their ranges ('born on or after Dec. 18, 2000', 'on or before Dec. 31, 2015') (render 1066)."""
+    years = []
+    for m in _OLD_DAY_RE.finditer(text):
+        if m.group(1) and _CUTOFF_LEAD_RE.search(text[max(0, m.start() - 60):m.start()]):
+            continue
+        years.append(int(m.group(1) or m.group(2)))
+    return years
 
 
 def history_feature(title: str, summary: str = "", now: datetime | None = None) -> bool:
@@ -1559,7 +1577,7 @@ def history_feature(title: str, summary: str = "", now: datetime | None = None) 
     a death or a number retired keep their news."""
     t, s = title or "", summary or ""
     year_now = (now or datetime.now()).year
-    old = [int(a or b) for a, b in _OLD_DAY_RE.findall(f"{t}. {s[:400]}")]
+    old = _story_years(f"{t}. {s[:400]}")
     if not old or min(old) > year_now - 10:
         return False
     text = f"{t} {s}"

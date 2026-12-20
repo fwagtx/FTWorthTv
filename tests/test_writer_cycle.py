@@ -9093,6 +9093,40 @@ def test_render_769_a_story_told_from_a_day_decades_ago_is_a_history_feature(set
         assert not history_feature(t, lead, now), t
 
 
+def test_render_1066_a_birth_date_cutoff_is_no_day_a_story_is_told_from(settings):
+    """Dec 20, render 1066: KXAN's "What to know about the automatic draft" ("Almost all male U.S. citizens and immigrants who
+    are born on or after Dec. 18, 2000, are included in automatic registration ...") was dropped as a history feature (a story
+    told from a day decades ago). A birth-date cutoff, a deadline or the far end of such a range says who or what a rule
+    covers; it is not a day the story is told from."""
+    from ftworthtv.filters import filter_stories, history_feature
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 20, 16, 43, tzinfo=timezone.utc)                     # Sunday, 10:43 am Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "What to know about the automatic draft"
+    summary = ("Almost all male U.S. citizens and immigrants who are born on or after Dec. 18, 2000, are included in automatic "
+               "registration “regardless of their physical location, housing, social status, academic or employment situation,” "
+               "according to the SSS website.")
+    assert not history_feature(title, summary, now)
+    s = Story(id="6b0b2f1e9c4d7a35", source="KXAN Austin", source_kind="rss", title=title, summary=summary,
+              published=datetime(2026, 12, 20, 15, 30, tzinfo=timezone.utc),
+              url="https://www.kxan.com/news/what-to-know-about-the-automatic-draft/",
+              extra={"national": False, "feed_tags": [], "scope": "texas"})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    reasons = [r for x, r in dropped if x is s]
+    assert reasons and not any(r.startswith("a history feature") for r in reasons), (kept, dropped)
+    # deadlines and ranges are cutoffs too; a dated day the story is told from still makes it history, with or without a
+    # birth date beside it
+    for lead in ("Texans born before Jan. 1, 1960, can renew their licenses by mail.",
+                 "Seniors born between Jan. 1, 1950, and Dec. 31, 1955, qualify for the new freeze.",
+                 "Claims filed on or before Dec. 31, 2015, are paid first.",
+                 "Homes sold prior to March 1, 2010, are exempt."):
+        assert not history_feature("What to know about the new rule", lead, now), lead
+    assert history_feature("Rangers' first franchise no-hitter",
+                           "Bibby, born Oct. 29, 1944, in Franklinton, N.C., was 28. On July 30, 1973, he no-hit the A's.", now)
+    assert history_feature("How the Stockyards became Cowtown",
+                           "The founder, born Jan. 2, 1850, was there. On Oct. 5, 1887, the first cattle pens opened.", now)
+
+
 _NWS_DEC_11 = [("This Afternoon", "2026-12-11T17:00:00-06:00", True, 72, "Sunny"),
                ("Tonight", "2026-12-11T18:00:00-06:00", False, 54, "Partly Cloudy"),
                ("Saturday", "2026-12-12T06:00:00-06:00", True, 74, "Sunny"),
