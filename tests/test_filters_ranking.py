@@ -1191,6 +1191,47 @@ def test_render_1077_a_dallas_neighborhood_is_dallas_and_parents_shot_dead_are_c
     assert not violent_death("Fort Worth family killed in house fire", "Neighbors heard what sounded like gunshots, then flames.")
 
 
+def test_render_1080_an_announced_weekday_that_has_passed_is_gone(settings, tmp_path):
+    """Dec 20, render 1080: NBC 5's "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday", published that
+    Saturday morning, was still waiting for a picture on Sunday evening: had one turned up, the page would have announced Saturday's
+    wreath-laying a day after it happened."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    from ftworthtv.filters import passed_announced_day
+
+    tz = ZoneInfo("America/Chicago")
+    title = "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
+    saturday = datetime(2026, 12, 19, 14, 32, 39, tzinfo=timezone.utc)          # 8:32 am Central, the day of the event
+    sunday = datetime(2026, 12, 20, 16, 42, tzinfo=tz)
+    assert passed_announced_day(title, saturday, sunday) == "Saturday"
+    assert passed_announced_day(title, saturday, datetime(2026, 12, 19, 20, 0, tzinfo=tz)) == ""     # that evening it still stands
+    monday = datetime(2026, 12, 14, 15, 0, tzinfo=timezone.utc)
+    assert passed_announced_day("Fort Worth to host tree lighting Saturday", monday, sunday) == "Saturday"
+    assert passed_announced_day("Fort Worth to host tree lighting Saturday", monday, datetime(2026, 12, 18, 9, 0, tzinfo=tz)) == ""
+    assert passed_announced_day("Funeral set for Saturday for slain officer", monday, sunday) == "Saturday"
+    assert passed_announced_day("City council to vote on budget Tuesday", monday, sunday) == "Tuesday"
+    # the weekday is counted from the day the story came out: Wednesday's "Tuesday" is the coming one
+    assert passed_announced_day("City council to vote on budget Tuesday", datetime(2026, 12, 16, 15, 0, tzinfo=timezone.utc), sunday) == ""
+    # a report of what happened, a "to" after a verb, "next Saturday" and a headline with no weekday are left alone
+    assert passed_announced_day("Volunteers lay 61,000 wreaths at DFW National Cemetery Saturday", saturday, sunday) == ""
+    assert passed_announced_day("Man taken to hospital after shooting Saturday", saturday, sunday) == ""
+    assert passed_announced_day("TCU to face Holy Cross next Saturday", monday, sunday) == ""
+    assert passed_announced_day("Home for the holidays: Eight North Texas shelters seek short-term pet fosters", saturday, sunday) == ""
+    assert passed_announced_day("Severe storms expected to hit North Texas Tuesday", saturday, sunday) == ""
+    assert passed_announced_day(title, None, sunday) == ""
+
+    summary = ("Volunteers will place wreaths on the graves of veterans at DFW National Cemetery on Saturday as part of Wreaths Across "
+               "America. The ceremony begins at 11 a.m.")
+    story = Story(id="wr", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/local/wreaths-across-america-dfw-national-cemetery/4119000/", published=saturday)
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s.json"), sunday.astimezone(timezone.utc))
+    assert not kept and "Saturday" in dropped[0][1] and "has passed" in dropped[0][1], dropped
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "s2.json"),
+                                   datetime(2026, 12, 19, 16, 0, tzinfo=timezone.utc))
+    assert not any("has passed" in why for _, why in dropped), dropped
+
+
 def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
     """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
     cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the

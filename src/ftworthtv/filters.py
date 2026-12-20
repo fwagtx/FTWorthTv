@@ -7232,6 +7232,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if past_forecast_page(story.url, story.title, now.astimezone(settings.tz)):
             dropped.append((story, "a forecast page dated for a day that has passed"))   # CBS's Dec 2 page, read on Dec 3
             continue
+        gone = "" if story.source_kind == "event" else passed_announced_day(story.title, story.published, now.astimezone(settings.tz))
+        if gone:
+            dropped.append((story, f"announces what happens on {gone}, and that {gone} has passed since it was published"))   # render 1080
+            continue
         if story.source_kind == "event" and not story.image_url:
             dropped.append((story, "event listing without its own picture"))  # an original post needs the listing's own picture
             continue
@@ -7702,3 +7706,39 @@ def stale_dated_title(title: str, now_local) -> bool:
     if when - now_local.date() > __import__("datetime").timedelta(days=200):   # a January date seen in December belongs to next year
         when = when.replace(year=when.year - 1)
     return when < now_local.date()
+
+
+# Dec 20, render 1080: NBC 5's "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday", published that
+# Saturday morning, was still waiting for a picture on Sunday evening: a headline that sets what it announces on a weekday,
+# counted from the day the story was published, tells of something that has already happened once that day is gone
+_ANNOUNCE_VERBS = (r"lay|place|host|hold|open|reopen|close|celebrate|honou?r|mark|gather|march|rally|hand out|give away|distribute|"
+                   r"light|begin|start|launch|unveil|dedicate|kick off|present|perform|vote|decide|consider|meet|debate|discuss|"
+                   r"offer|serve|collect|deliver|clean up|plant|walk|ride|parade|raise|remember|commemorate|welcome|showcase|"
+                   r"debut|premiere|break ground|resume|wrap up|take place|visit|face|play|take on")
+_DAY_ALT = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+_ANNOUNCED_DAY_RE = re.compile(
+    rf"(?:(?<![\w'’])(?:to|will)\s+(?:{_ANNOUNCE_VERBS})\b|\b(?:set|scheduled|slated|planned|expected)\s+(?:to|for)\b|\bplans?\s+to\b)"
+    rf"[^.!?:;|]{{0,90}}?\b(?:on\s+|this\s+)?({_DAY_ALT})\b", re.I)
+# "taken to hospital Saturday", "went to vote Tuesday": a "to" after a verb is no announcement
+_NOT_ANNOUNCING_TO_RE = re.compile(r"\b(?:\w+ed|went|came|began|had|has|have|got|was|were|is|are|used|taken|sent|flown|"
+                                   r"returns?|heads?|comes?|goes?|due|back)\s+$", re.I)
+
+
+def passed_announced_day(title: str, published, now_local) -> str:
+    """The weekday a headline sets what it announces on ("Volunteers to lay ... wreaths ... Saturday", "set for Tuesday"),
+    counted from the day the story was published, when that day is gone. '' otherwise. A headline that says "next Saturday"
+    is left alone: which Saturday it means depends on the writer."""
+    t = title or ""
+    if published is None or re.search(rf"\bnext\s+(?:{_DAY_ALT})\b", t, re.I):
+        return ""
+    from datetime import timedelta, timezone as _tz
+    pub = published if published.tzinfo else published.replace(tzinfo=_tz.utc)
+    day = pub.astimezone(now_local.tzinfo).date()
+    for m in _ANNOUNCED_DAY_RE.finditer(t):
+        if m.group(0)[:2].lower() in ("to", "wi") and _NOT_ANNOUNCING_TO_RE.search(t[:m.start()]):
+            continue
+        name = m.group(1).lower()
+        when = day + timedelta(days=(_WEEKDAYS.index(name) - day.weekday()) % 7)
+        if now_local.date() > when:
+            return name.capitalize()
+    return ""
