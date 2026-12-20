@@ -31,7 +31,7 @@
     "2026-12-16": 19,
     "2026-12-17": 20,
     "2026-12-18": 17,
-    "2026-12-19": 13
+    "2026-12-19": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -334,7 +334,7 @@
       "crime": 2,
       "other": 1,
       "politics": 1,
-      "sports": 3,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -493,7 +493,7 @@
       "video": 2
     },
     "2026-12-19": {
-      "rss": 10,
+      "rss": 11,
       "video": 3
     }
   },
@@ -656,7 +656,8 @@
     },
     "2026-12-19": {
       "dfw": 6,
-      "local": 7
+      "local": 7,
+      "texas": 1
     }
   },
   "deferred": {
@@ -699,11 +700,6 @@
       "at": "2026-12-19T01:43:42.729450+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges"
-    },
-    "6c25379a9545d74f": {
-      "at": "2026-12-18T01:13:18.912551+00:00",
-      "reason": "daily cap for community reached",
-      "title": "This Texas university puts Tarrant County high school students on college track"
     },
     "86696c92402968df": {
       "at": "2026-12-18T03:44:58.622369+00:00",
@@ -787,7 +783,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-19T17:34:00-06:00",
+  "last_post_at": "2026-12-19T19:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1828,6 +1824,19 @@
       "source": "WFAA",
       "title": "Mansfield ISD to discuss proposed school closures tonight",
       "url": "https://www.youtube.com/watch?v=7vy7TTNJmb0"
+    },
+    "2e9c3bbf5497b593": {
+      "at": "2026-12-19T19:51:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "476511164",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5922675792903031929",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "ESPN Top Headlines",
+      "title": "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose Bowl",
+      "url": "https://www.espn.com/college-football/story/_/id/50832364/manning-wingo-lead-texas-first-round-cfp-win-boise-st"
     },
     "2f12e0d3c0ce3e3f": {
       "at": "2026-12-05T11:01:00-06:00",
@@ -8667,6 +8676,11 @@
       "reason": "another city's police personnel matter (two Dallas officers on leave after misdemeanor indictments, a day old): not Fort Worth or regional n",
       "title": "Two Dallas police officers on leave after misdemeanor indictments"
     },
+    "45b49583771d1136": {
+      "at": "2026-12-20T01:15:25.575871+00:00",
+      "reason": "a live game blog (\"Follow live:\") while the game was on, captioned with the day before's BYU-Indiana score: the final is the post (rule: in_",
+      "title": "Follow live: Miami hosts Texas Tech in Round 1 of College Football Playoff"
+    },
     "461ecbd45f87c35c": {
       "at": "2026-11-22T00:47:03.700665+00:00",
       "reason": "a recap of the Nov. 4 Colleyville council meeting published Nov. 21: more than two weeks old"
@@ -10449,7 +10463,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 556,
+  "total_posts": 557,
   "tried": {
     "15eb68197fe3811f": {
       "at": "2026-12-19T16:18:05.742144+00:00",
@@ -10572,7 +10586,7 @@
       "title": "Austin Technology Council joins as division of Austin Chamber"
     },
     "ad0ac7fb31ba0b90": {
-      "at": "2026-12-19T22:45:31.307510+00:00",
+      "at": "2026-12-20T01:15:25.578239+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth mission helps families in need make Christmas special"
     },
@@ -10582,7 +10596,7 @@
       "title": "State of Texas: 'I want to work in a collaborative fashion' Vikki Goodwin outlines priorities, potential Senate power struggle"
     },
     "b1edc3278ef7b3ce": {
-      "at": "2026-12-19T22:45:31.307521+00:00",
+      "at": "2026-12-20T01:15:25.578257+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
     },
