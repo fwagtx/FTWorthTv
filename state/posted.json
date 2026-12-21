@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 9
+    "2026-12-21": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -350,9 +350,10 @@
     },
     "2026-12-21": {
       "community": 1,
-      "crime": 1,
+      "crime": 2,
       "politics": 3,
       "sports": 3,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -520,7 +521,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 8,
+      "rss": 10,
       "video": 1
     }
   },
@@ -692,7 +693,7 @@
     },
     "2026-12-21": {
       "dfw": 2,
-      "local": 4,
+      "local": 6,
       "texas": 3
     }
   },
@@ -717,6 +718,11 @@
       "reason": "daily cap for community reached",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
+    "c3af321548042776": {
+      "at": "2026-12-21T22:15:34.726473+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police investigate deadly shooting of 18-year-old on Pluto Street"
+    },
     "c934a2e5a1c0894d": {
       "at": "2026-12-21T04:44:57.617895+00:00",
       "reason": "daily cap for crime reached",
@@ -729,7 +735,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T15:28:00-06:00",
+  "last_post_at": "2026-12-21T16:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1201,6 +1207,19 @@
       "source": "CBS News Texas",
       "title": "Fort Worth ISD reports projected academic gains across grade levels amid state takeover",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-isd-academic-growth-12-9-2026/"
+    },
+    "131f8c783c4726f6": {
+      "at": "2026-12-21T16:51:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479418714",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7596737157725703557",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth construction company offering reward for stolen vintage truck",
+      "url": "https://www.fox4news.com/news/fort-worth-construction-company-offering-reward-stolen-vintage-truck"
     },
     "1328fa64ec8e875c": {
       "at": "2026-12-14T15:56:00-06:00",
@@ -3496,6 +3515,20 @@
       "source": "WFAA",
       "title": "DFW Weather: Storm system may bring showers, storms to North Texas Tuesday in 7 day forecast",
       "url": "https://www.youtube.com/watch?v=V-QArM9svuM"
+    },
+    "69e29b496e95e99b": {
+      "at": "2026-12-21T16:26:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "lead": "Trinity Metro announced its holiday schedule, including some service reductions.",
+      "mode": "photo",
+      "post_id": "479418680",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3287917164641274045",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Trinity Metro offers free rides on New Year’s Eve",
+      "url": "https://fortworthreport.org/2026/12/21/trinity-metro-offers-free-rides-on-new-years-eve/"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T06:33:00-06:00",
@@ -10904,7 +10937,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 583,
+  "total_posts": 585,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -10972,7 +11005,7 @@
       "title": "BLUE SKY BANK NAMES BOK FINANCIAL VETERAN DAVID JETER CHIEF EXECUTIVE OFFICER"
     },
     "6d47dc3f1c3e9167": {
-      "at": "2026-12-21T20:12:21.452790+00:00",
+      "at": "2026-12-21T22:13:02.132899+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community"
     },
@@ -10997,7 +11030,7 @@
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
     "a1fb16aa38e2fa8e": {
-      "at": "2026-12-21T20:12:21.452790+00:00",
+      "at": "2026-12-21T22:13:02.132899+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Why did this North Texas hospital suddenly close? Here's what we know"
     },
@@ -11012,7 +11045,7 @@
       "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-21T20:12:21.452790+00:00",
+      "at": "2026-12-21T22:13:02.132899+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
