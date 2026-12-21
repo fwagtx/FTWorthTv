@@ -1459,5 +1459,14 @@
    "lottery"
   ],
   "lesson": "Dec 21, render 1101: NBC 5's (the Dallas Morning News's) prize and lottery scams story was drafted with the library's \"Filling lottery ticket\" (Santeri Viinamäki, CC BY-SA 4.0), a hand marking a Finnish Lotto slip: a scam that promises a prize is fraud, and a real ticket being played is no picture of it (library._SCAM_RE through topic_excluded)"
+ },
+ {
+  "title": "Fuel leak halts launch countdown for SpaceX's super-sized Starship",
+  "body": "A fuel leak nixed SpaceX's attempt to launch its Starship rocket on Sunday afternoon.",
+  "category": "other",
+  "scope": "texas",
+  "mode": "search",
+  "happened": true,
+  "lesson": "Dec 21, render 1113: CBS News Texas's Starship scrub was drafted with \"Sunset in the Rocket Garden at SpaceX Starbase\" (Steve Jurvetson, CC BY 2.0), retired Starship prototypes on display: a leak that halts a countdown, a launch, a scrub or a test flight is a happening, a picture of that rocket that day or none, like another plane for an emergency landing (subject._LAUNCH_EVENT_RE with filters.space_launch_title)"
  }
 ]

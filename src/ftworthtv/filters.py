@@ -6751,6 +6751,13 @@ _WATER_SUPPLY_TITLE_RE = re.compile(r"\b(?:reservoirs?|lake levels?|water levels
 _SPACE_LAUNCH_TITLE_RE = re.compile(r"\b(?:rocket|(?-i:rockets)|starship|spacex|falcon (?:9|heavy)|blue origin|new glenn|starbase|"
                                     r"spacecraft|spaceflight|space station|astronauts?|lift-?off|"
                                     r"launch (?:pad|window|countdown|attempt|tower|site))\b", re.I)
+
+
+def space_launch_title(title: str) -> bool:
+    """A headline about a rocket, a spacecraft or a launch (SpaceX, Starship, a launch countdown), render 1112."""
+    return bool(_SPACE_LAUNCH_TITLE_RE.search(title or ""))
+
+
 # Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
 # a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
 # (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive

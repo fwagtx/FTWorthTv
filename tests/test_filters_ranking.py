@@ -770,7 +770,8 @@ def test_one_deadly_incident_told_twice_is_the_same_news():
     assert not same_fatal_incident("Fort Worth shooting leaves man dead", "", posted)
     assert not same_fatal_incident("Arlington crash leaves 1 dead", "", posted)
     assert not same_fatal_incident("Arlington shooting leaves man hurt", "", posted)
-    assert "hours=18" in inspect.getsource(pipeline)
+    assert pipeline.FATAL_TWIN_HOURS == 18      # from the later story's own publication (render 1113)
+    assert "hours=FATAL_TWIN_HOURS" in inspect.getsource(pipeline)
 
 
 def test_a_possessive_ends_a_name_in_the_incident_check():

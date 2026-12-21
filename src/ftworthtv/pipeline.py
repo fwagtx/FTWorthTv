@@ -96,6 +96,7 @@ RETRY_EARLY_MINUTES = 10
 RETRY_DUE_HOURS = RETRY_HOURS - RETRY_EARLY_MINUTES / 60
 INTRODUCED_HIRE_HOURS = 24 * 14   # another city's new coach introduced after his hire went out: the same hire for two weeks
 WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for a date, then reported on that date (render 653)
+FATAL_TWIN_HOURS = 18             # one deadly incident told by two outlets, hours apart (render 342), from the later story's own time
 SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
 DWI_MURDER_HOURS = 24 * 4         # a drunk driver charged with murder over a crash death, told again days later (render 930)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
@@ -436,9 +437,15 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             twin = twin or state.recent_title_like(story.title, now, hours=WINDOW_OPENING_HOURS,
                                                    match=lambda x, y: same_window_opening(x, y, open_day))
             if not twin:
-                from .filters import same_fatal_incident
-                # one deadly incident, two outlets, hours apart (Nov 28, render 342: Arlington's fatal parking-lot shooting)
-                twin = state.recent_title_like(story.title, now, hours=18,
+                from .filters import DEFERRED_MAX_AGE_HOURS, same_fatal_incident
+                # one deadly incident, two outlets, hours apart (Nov 28, render 342: Arlington's fatal parking-lot shooting). The
+                # hours are the outlets' own: Dec 21, render 1113, WFAA's "Man fatally shot during argument outside Fort Worth
+                # home, police say", published three hours after FOX 4's "Man dead after two men pull guns during east Fort Worth
+                # altercation, police say" went out and held overnight by the crime cap, was drafted 18 hours and 11 minutes
+                # after that post. The window runs from 18 hours before the story came out, however long a cap held it
+                age_h = min(max(0.0, (now - story.published).total_seconds() / 3600) if story.published else 0.0,
+                            DEFERRED_MAX_AGE_HOURS)
+                twin = state.recent_title_like(story.title, now, hours=FATAL_TWIN_HOURS + age_h,
                                                match=lambda x, y: same_fatal_incident(x, story.summary or "", y))
                 twin = twin or next((d.story.title for d in drafts if same_fatal_incident(story.title, "", d.story.title)), None)
             if not twin:

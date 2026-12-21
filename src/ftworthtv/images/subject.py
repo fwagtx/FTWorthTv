@@ -1558,6 +1558,14 @@ _SENTENCE_GIVEN_RE = re.compile(
     re.I)
 
 
+# what a rocket does on a given day, in a headline that names a rocket, a spacecraft or a launch (filters.space_launch_title)
+_LAUNCH_EVENT_RE = re.compile(r"\b(?:countdowns?|scrub(?:s|bed|bing)?|lift(?:s|ed)? off|lift-?off|blast(?:s|ed)? off|"
+                              r"fuel leaks?|leak(?:s|ed)?|launch(?:es|ed|ing)?|launch attempts?|attempts?|test flights?|"
+                              r"flight tests?|splash(?:es|ed)? down|splashdown|explod(?:es|ed|ing)|blew up|blows up|"
+                              r"abort(?:s|ed)?|delay(?:s|ed)?|halt(?:s|ed)?|catch(?:es)?|caught|land(?:s|ed|ing)?|"
+                              r"docks?|docked|reaches orbit|reached orbit)\b", re.I)
+
+
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
     its picture must be of that happening, or the outlet's own photo in a link preview; a file photo of the stadium or
@@ -1565,7 +1573,7 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import break_in, charged, fire_incident, wedding
+    from ..filters import break_in, charged, fire_incident, space_launch_title, wedding
     if wedding(title):
         return True                       # Dec 16, render 947: a former TCU player's wedding in London is a ceremony: a
                                           # picture of the wedding or none, never a file photo of him on a tennis court
@@ -1580,6 +1588,10 @@ def happened(title: str, kind: str = "rss") -> bool:
         return True                       # Dec 11, render 765: a school's lockdown drew another district's bus
     if missing_person(title):
         return True                       # Dec 12, render 799: an Amber Alert drew a church in the town the teen was last seen in
+    if space_launch_title(title) and _LAUNCH_EVENT_RE.search(title or ""):
+        return True                       # Dec 21, render 1113: a fuel leak that halted Starship's countdown drew retired
+                                          # prototypes in Starbase's Rocket Garden: a launch, a scrub or a test flight is a
+                                          # happening, a picture of that rocket on that day or none, never another rocket
     if _SENTENCE_GIVEN_RE.search(title or ""):
         return True                       # Dec 19 review, render 999: "gets life in prison" drew the courthouse: a sentence
                                           # handed down is a happening like the verdict, a picture of it or a text card

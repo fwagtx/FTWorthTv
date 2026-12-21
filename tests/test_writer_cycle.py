@@ -14361,3 +14361,42 @@ def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_
               published=datetime(2026, 12, 21, 13, 0, tzinfo=timezone.utc), extra={"scope": "texas"})
     kept, dropped = filter_stories([q], settings, state, now)
     assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
+
+
+def test_render_1113_a_deadly_incident_held_by_the_cap_is_still_the_one_posted_and_a_launch_is_a_happening(settings):
+    """Dec 21, render 1113: WFAA's "Man fatally shot during argument outside Fort Worth home, police say" came out three hours
+    after FOX 4's "Man dead after two men pull guns during east Fort Worth altercation, police say" went out (Dec 20, 7:01 pm),
+    was held overnight by the crime cap, and was drafted 18 hours and 11 minutes after that post: the deadly-incident window
+    ran 18 hours from the run, not from the story. The same render drew "Sunset in the Rocket Garden at SpaceX Starbase"
+    (retired Starship prototypes) for "Fuel leak halts launch countdown for SpaceX's super-sized Starship": a leak that halts a
+    countdown is a happening, a picture of that rocket that day or none, like another plane for an emergency landing."""
+    from ftworthtv.images.subject import happened
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    for t in ("Fuel leak halts launch countdown for SpaceX's super-sized Starship",
+              "SpaceX preparing to launch super-sized Starship; fuel leak halted Sunday's attempt",
+              "Starship lifts off from Starbase on its 12th test flight", "SpaceX scrubs Starship launch for second day"):
+        assert happened(t), t
+    for t in ("SpaceX gets FCC approval for 1 million satellites to build data centers in space, Brendan Carr says",
+              "Tesla, SpaceX call off merger plans after failing to reach deal", "Fort Worth launches new recycling program",
+              "Houston Rockets sign guard to 10-day contract", "Starbase residents vote on city charter"):
+        assert not happened(t), t
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["5cb82641b9fd938b"] = {
+        "at": "2026-12-20T19:01:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+        "source": "FOX 4 Dallas-Fort Worth", "title": "Man dead after two men pull guns during east Fort Worth altercation, police say",
+        "url": "https://www.fox4news.com/news/man-dead-after-two-men-pull-guns-during-east-fort-worth-altercation-police-say"}
+    title = "Man fatally shot during argument outside Fort Worth home, police say"
+    state.defer("1482f13297ff48c6", title, "daily cap for crime reached", datetime(2026, 12, 21, 4, 44, 57, tzinfo=timezone.utc))
+    state.save()
+    story = Story(id="1482f13297ff48c6", source="WFAA", source_kind="rss", title=title,
+                  summary="Police said two men who knew each other pulled guns during an argument. The shooter remained at the "
+                          "scene and wasn't arrested.",
+                  url="https://www.wfaa.com/article/news/local/tarrant-county/man-fatally-shot-argument-outside-fort-worth-home-police/287-a22b9f52",
+                  published=datetime(2026, 12, 21, 4, 23, 31, tzinfo=timezone.utc))
+    report = run(settings, now=datetime(2026, 12, 21, 19, 12, 19, tzinfo=timezone.utc), stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == "1482f13297ff48c6" and r.startswith("same news already posted: Man dead after two men pull guns")
+               for s, r in report.skipped), (report.skipped, report.dropped)
