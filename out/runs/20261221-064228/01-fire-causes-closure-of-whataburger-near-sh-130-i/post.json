@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-064228/01-fire-causes-closure-of-whataburger-near-sh-130-i/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:WhataburgermealTexas.jpg",
+    "photo_id": "lib-whataburgermealtexas-jpg",
+    "subject": "topic:whataburger"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-064228/01-fire-causes-closure-of-whataburger-near-sh-130-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Fire causes closure of Whataburger near SH 130 in Hutto",
+    "caption": "The cause of the fire remains under investigation.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/local/fire-causes-closure-whataburger-sh-130-hutto-texas/269-d037be4b-04e8-4ab6-b392-e4ecb02b7fa9\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4bb37a9835d4d55e",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "Fire causes closure of Whataburger near SH 130 in Hutto",
+    "summary": "The cause of the fire remains under investigation.",
+    "url": "https://www.kvue.com/article/news/local/fire-causes-closure-whataburger-sh-130-hutto-texas/269-d037be4b-04e8-4ab6-b392-e4ecb02b7fa9",
+    "published": "2026-12-21T04:44:32+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KVUE/images/622413980/622413980_750x422.png",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news",
+        "williamson-county",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1569
+  }
+}
