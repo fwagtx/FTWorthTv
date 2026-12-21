@@ -383,7 +383,15 @@ _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|pr
                          # to College Football Playoff quarterfinals" (its lead: Wake Forest's interim coach) was drafted as a
                          # sports text card: a game's "preview, odds" is the betting desk's preview, as "odds, picks" is, and the
                          # result it names ("Texas winning in the College Football Playoff First Round") is the game story's
-                         r"previews?,? (?:and |& )?odds|odds,? (?:and |& )?previews?)\b",
+                         r"previews?,? (?:and |& )?odds|odds,? (?:and |& )?previews?|"
+                         # Dec 20, render 1092: ESPN's "Lower-seeded Texas, Miami favored in CFP quarterfinal games" ("Georgia and
+                         # Notre Dame opened as double-digit chalk, while oddsmakers made Texas and Miami small favorites") was
+                         # drafted as a sports text card: the opening lines are the sportsbooks' story. Oddsmakers who set a line
+                         # ("made", "installed") and "double-digit chalk" are the betting desk's words; a recap "defying the
+                         # oddsmakers" stays
+                         r"odds-?makers? (?:have |had )?(?:made|make|makes|installed|install|installs|set|sets|list|lists|listed|"
+                         r"favou?r|favou?rs|favou?red|opened|open|opens|pegged|peg|pegs)|"
+                         r"(?:double-digit|heavy|big|slight|small) chalk)\b",
                          re.I)
 # a sports site's betting or prediction-market desk: CBS Sports files its Kalshi pieces under /prediction/
 _BETTING_PATHS = ("/prediction/", "/predictions/", "/betting/", "/sportsbook/", "/sportsbooks/")
@@ -3636,7 +3644,12 @@ _OFF_FIELD_RE = re.compile(r"\b(?:fires?|fired|firing|hires?|hired|names?|named|
                            r"retires?|retired|extensions?|contracts?|signs?|signed|trades?|traded|waived?|released?|suspend(?:s|ed)?|"
                            r"suspensions?|back(?:s|ing)|stands? by|supports?|commits?|transfers?|portal|injur(?:y|ies|ed)|surgery|"
                            r"ruled out|out for|arrest(?:s|ed)?|charged|lawsuits?|sues?|sued|fined?|ejected|ejections?|grades?|"
-                           r"power rankings?|rankings?|polls?|top 25|mock drafts?|awards?|heisman)\b", re.I)
+                           r"power rankings?|rankings?|polls?|top 25|mock drafts?|awards?|heisman|"
+                           # Dec 20, render 1092: ESPN's "Source: Cowboys' Pickens benched for 1st series for disciplinary
+                           # reasons" (its lead: "... the first series of Sunday's 30-23 loss to the Los Angeles Rams") was
+                           # dropped as the loss already posted: a player benched or disciplined is news of its own, as a
+                           # suspension or an ejection is
+                           r"benched|benching|disciplin(?:e|ed|es|ary|ing))\b", re.I)
 
 
 def _reads_as_result(t: str) -> bool:
@@ -3656,6 +3669,32 @@ def same_game_told(title: str, summary: str, posted_title: str) -> bool:
         return False
     sent = result_sentence(summary)
     return bool(sent) and same_game(f"{title} {sent}", posted_title)
+
+
+# Dec 20, render 1092: ESPN's "'Bronco busters': Texas trolls Boise State after College Football Playoff win" (its lead: "...
+# after a 44-18 win") was drafted 25 hours after ESPN's "Texas rolls over Boise State, setting up quarterfinal date vs. Wake
+# in Rose Bowl" went out: the check that reads a lead's score against the posted results looked back one day, as teams that
+# meet on consecutive nights need (a baseball series, a hockey back-to-back). A football team plays once a week: when both
+# stories are football, the lead's game is the posted one for six days
+GAME_TOLD_HOURS = 24
+FOOTBALL_GAME_TOLD_HOURS = 6 * 24
+_FOOTBALL_RE = re.compile(r"\b(?:[Ff]ootball|CFP|NFL|[Tt]ouchdowns?|[Qq]uarterbacks?|QBs?|[Ff]ield goals?|[Kk]ickoffs?|"
+                          r"(?:[A-Z][\w'’.-]*\s)+Bowl)\b")
+_FOOTBALL_PATHS = ("/college-football/", "/nfl/", "/ncaaf/", "/football/", "/ncaa-football/")
+
+
+def football_story(text: str, url: str = "") -> bool:
+    """A football story: its words ("College Football Playoff", "Rose Bowl", "touchdown") or its address ("/college-football/",
+    "/nfl/", "/ncaaf/") say so."""
+    path = urlsplit(url or "").path.lower()
+    return any(seg in path for seg in _FOOTBALL_PATHS) or bool(_FOOTBALL_RE.search(text or ""))
+
+
+def game_told_hours(title: str, summary: str, url: str, posted_title: str, posted_url: str = "") -> int:
+    """How long a posted result tells the game a new story's lead scores: a day, or six days when both are football."""
+    if football_story(f"{title} {(summary or '')[:600]}", url) and football_story(posted_title, posted_url):
+        return FOOTBALL_GAME_TOLD_HOURS
+    return GAME_TOLD_HOURS
 
 
 def game_weekday(summary: str) -> str:

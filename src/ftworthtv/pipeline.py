@@ -540,7 +540,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 # likely awaits" was drafted 50 minutes after ESPN's "McGuire touts Texas Tech for top-8 CFP seed after taking
                 # Utah 'down to the wire'" went out: its headline names one team, the lead's score sentence the other. A game is
                 # one post; a game the lead puts on a later day than the post went out is another game
-                from .filters import game_day as _game_day, same_game_told
+                from .filters import game_day as _game_day, game_told_hours, same_game_told
                 game_day = _game_day(story.summary or "", now.astimezone(settings.tz))
                 for info in (state.data.get("posted", {}) or {}).values():
                     if not isinstance(info, dict) or info.get("category") != "sports":
@@ -549,7 +549,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         at = datetime.fromisoformat(info.get("at", ""))
                     except Exception:
                         continue
-                    if not at.tzinfo or abs((now - at).total_seconds()) > 24 * 3600:
+                    # a day back, or six for a football game (render 1092: a troll of the opponent 25 hours after the result)
+                    hours = game_told_hours(story.title, story.summary or "", story.url or "", info.get("title", ""),
+                                            info.get("url", ""))
+                    if not at.tzinfo or abs((now - at).total_seconds()) > hours * 3600:
                         continue
                     if game_day and at.astimezone(settings.tz).date() < game_day:
                         continue

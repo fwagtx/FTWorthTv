@@ -13971,3 +13971,89 @@ def test_render_1063_a_sentence_that_only_promises_more_information_is_no_captio
     assert copy.caption.startswith("Arlington Police are investigating a deadly single-car crash"), copy.caption
     assert "promised" not in copy.caption and "not immediately available" not in copy.caption, copy.caption
     assert "three people were killed" in copy.caption, copy.caption
+
+
+def test_render_1092_rules(settings, monkeypatch):
+    """Dec 20, render 1092, three ESPN stories. (1) "'Bronco busters': Texas trolls Boise State after College Football Playoff
+    win" (its lead: "... after a 44-18 win") was drafted 25 hours after "Texas rolls over Boise State, setting up quarterfinal
+    date vs. Wake in Rose Bowl" went out: the check that reads a lead's score against the posted results looked back one day.
+    A football team plays once a week, so between two football stories it looks back six days; anything else keeps one day
+    (a baseball series plays on consecutive nights). (2) "Lower-seeded Texas, Miami favored in CFP quarterfinal games"
+    ("opened as double-digit chalk, while oddsmakers made Texas and Miami small favorites") was drafted as a sports text card:
+    oddsmakers setting lines and "double-digit chalk" are the betting desk's words. (3) "Source: Cowboys' Pickens benched for
+    1st series for disciplinary reasons" was dropped as the Rams loss already posted: a player benched or disciplined is news
+    of its own, as a suspension or an ejection is."""
+    from ftworthtv.filters import (FOOTBALL_GAME_TOLD_HOURS, GAME_TOLD_HOURS, betting_promo, football_story, game_told_hours,
+                                   same_game_told)
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    # (1) six days between two football stories, one day otherwise
+    posted = "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose Bowl"
+    posted_url = "https://www.espn.com/college-football/story/_/id/50832364/manning-wingo-lead-texas-first-round-cfp-win-boise-st"
+    title = "'Bronco busters': Texas trolls Boise State after College Football Playoff win"
+    lead = ("The Longhorns deployed some alliteration to the visiting Broncos after a 44-18 win. Sometimes, the best postgame "
+            "jabs are the simplest.\n\nTexas took such a mantra to heart after its win over Boise State in Austin. The Longhorns "
+            "punched their ticket to the Rose Bowl and College Football Playoff quarterfinal round in assertive fashion Saturday, "
+            "racing out to a 24-point halftime lead before eventually closing out a 44-18 victory.")
+    url = "https://www.espn.com/college-football/story/_/id/50833337/texas-boise-state-caption-college-football-playoff-troll"
+    assert same_game_told(title, lead, posted)
+    assert football_story(posted, posted_url) and football_story(title, url) and football_story(posted)    # "Rose Bowl"
+    assert football_story("Cowboys fall to Rams", "https://www.wfaa.com/article/sports/nfl/dallas-cowboys/cowboys-rams/287-1")
+    assert game_told_hours(title, lead, url, posted, posted_url) == FOOTBALL_GAME_TOLD_HOURS == 144
+    assert game_told_hours("Astros even series with Rangers", "The Astros beat the Rangers 4-2.", "", "Rangers rally past Astros",
+                           "") == GAME_TOLD_HOURS == 24
+    assert game_told_hours("Mavericks fall to Suns again", "Phoenix beat Dallas 120-110.", "https://www.espn.com/nba/story/_/id/1",
+                           posted, posted_url) == GAME_TOLD_HOURS                   # one football story is not two
+    for not_football in ("Bowl game tickets", "Mavericks beat Suns 120-110", "Super bowl of chili at the Stockyards"):
+        assert not football_story(not_football), not_football
+
+    now = datetime(2026, 12, 21, 2, 44, tzinfo=timezone.utc)                     # Sunday, 8:44 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="2e9c3bbf5497b593", source="ESPN Top Headlines", source_kind="rss", title=posted, summary="", url=posted_url,
+                  category_hint="sports", published=datetime(2026, 12, 20, 0, 40, tzinfo=timezone.utc), extra={"scope": "texas"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="476511164"), datetime(2026, 12, 19, 19, 51, tzinfo=settings.tz),
+                 "2026-12-19")                                                  # 7:51 pm Saturday, as the session records it
+    state.save()
+    troll = Story(id="46e9613fe08ba536", source="ESPN Top Headlines", source_kind="rss", title=title, summary=lead, url=url,
+                  category_hint="sports", published=datetime(2026, 12, 20, 21, 5, tzinfo=timezone.utc), extra={"scope": "texas"})
+
+    def no_net(*a, **k):                # a draft that got past the check would search for photos: fail fast instead
+        raise OSError("network blocked in this test")
+    import socket
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setattr(socket, "create_connection", no_net)
+    report = run(settings, now=now, stories=[troll], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(s.id == troll.id and r.startswith("same news already posted: Texas rolls over Boise State")
+               for s, r in report.skipped), report.skipped
+
+    # (2) the opening lines are the sportsbooks' story
+    odds = "Lower-seeded Texas, Miami favored in CFP quarterfinal games"
+    odds_lead = ("Georgia and Notre Dame are favored in CFP quarterfinals along with lower-seeded Texas and Miami, which won "
+                 "first-round matchups Saturday. Georgia and Notre Dame opened as double-digit chalk, while oddsmakers made Texas "
+                 "and Miami small favorites as the College Football Playoff heads toward the quarterfinals.")
+    assert not betting_promo(odds)                                              # the headline alone names no line
+    assert betting_promo(odds, odds_lead, "https://www.espn.com/college-football/story/_/id/50838316/georgia-notre-dame-favored")
+    for line in ("Oddsmakers installed TCU as a slight favorite over Baylor", "Cowboys open as heavy chalk against the Giants",
+                 "Vegas oddsmakers have made the Mavericks underdogs in Phoenix"):
+        assert betting_promo(line), line
+    for news in ("Defying the oddsmakers, TCU stunned No. 4 Texas 24-21 Saturday", "Kids cover Sundance Square in sidewalk chalk art",
+                 "Chalk art festival returns to Fort Worth's Near Southside", "Texas rolls over Boise State in CFP first round"):
+        assert not betting_promo(news, news), news
+
+    # (3) a player benched or disciplined is news of its own
+    pickens = "Source: Cowboys' Pickens benched for 1st series for disciplinary reasons"
+    pickens_lead = ("Dallas Cowboys receiver George Pickens was disciplined for off-field issues, and was kept off the field for "
+                    "the first series of Sunday's 30-23 loss to the Los Angeles Rams, and after the game, coach Brian "
+                    "Schottenheimer said it was a \"coach's decision.\"")
+    loss = "Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams"
+    assert not same_game_told(pickens, pickens_lead, loss)
+    assert not same_game_told("Schottenheimer explains benching Pickens for Cowboys' opening drive", pickens_lead, loss)
+    # a team's bench (its reserves) is no benching: the recap told from the bench is the game already posted
+    assert same_game_told("Mavericks' bench carries Dallas past Suns", "The Mavericks beat the Suns 120-110 on Friday.",
+                          "Mavericks beat Suns 120-110")
+    assert same_game_told("Cowboys' playoff hopes end in Los Angeles", pickens_lead, loss)    # the game told again stays a repeat
