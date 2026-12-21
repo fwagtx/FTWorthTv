@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T15:37:58.197919+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-091258/02-grapevine-christmas-capital-of-texas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-091258/02-grapevine-christmas-capital-of-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Grapevine Christmas Capital of Texas",
+    "caption": "Grapevine is magical any time of day, but the Christmas Capital of Texas truly comes to life after dark.",
+    "first_comment": "Source: Trinity Metro on YouTube https://www.youtube.com/watch?v=St-DprdDd0g\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Grapevine, TX"
+  },
+  "story": {
+    "id": "88d2837d8439abf6",
+    "source": "Trinity Metro",
+    "source_kind": "video",
+    "title": "Grapevine Christmas Capital of Texas",
+    "summary": "Grapevine is magical any time of day, but the Christmas Capital of Texas truly comes to life after dark. ✨🎄",
+    "url": "https://www.youtube.com/watch?v=St-DprdDd0g",
+    "published": "2026-12-21T15:00:25+00:00",
+    "category_hint": "traffic",
+    "image_url": "https://i4.ytimg.com/vi/St-DprdDd0g/hqdefault.jpg",
+    "image_credit": "Video: Trinity Metro",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "St-DprdDd0g",
+      "channel": "Trinity Metro",
+      "handle": "@TrinityMetro",
+      "views": 84,
+      "feed_title": "Trinity Metro",
+      "scope": "local",
+      "text_card": true
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9331
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=ItrbRlIjOfI",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Stop Illegal Gunfire & Fireworks in Fort Worth",
+    "caption": "WATCH: Stop Illegal Gunfire & Fireworks in Fort Worth\n\nVideo: City of Fort Worth on YouTube",
+    "first_comment": "Source: City of Fort Worth on YouTube https://www.youtube.com/watch?v=ItrbRlIjOfI\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c9e9d0e97cb67e4e",
+    "source": "City of Fort Worth",
+    "source_kind": "video",
+    "title": "Stop Illegal Gunfire & Fireworks in Fort Worth",
+    "summary": "",
+    "url": "https://www.youtube.com/watch?v=ItrbRlIjOfI",
+    "published": "2026-12-21T15:00:08+00:00",
+    "category_hint": "community",
+    "image_url": "https://i2.ytimg.com/vi/ItrbRlIjOfI/hqdefault.jpg",
+    "image_credit": "Video: City of Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.9,
+    "extra": {
+      "video_id": "ItrbRlIjOfI",
+      "channel": "City of Fort Worth",
+      "handle": "@CityofFortWorth",
+      "views": 0,
+      "feed_title": "City of Fort Worth",
+      "scope": "local"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 1.1469
+  }
+}
