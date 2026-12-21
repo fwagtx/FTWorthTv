@@ -680,6 +680,11 @@
     }
   },
   "deferred": {
+    "1482f13297ff48c6": {
+      "at": "2026-12-21T04:44:57.617871+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man fatally shot during argument outside Fort Worth home, police say"
+    },
     "17bb55b91651781f": {
       "at": "2026-12-19T21:14:06.494899+00:00",
       "reason": "daily cap for community reached",
@@ -695,10 +700,10 @@
       "reason": "daily cap for community reached",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
-    "9ac960934e7cb158": {
-      "at": "2026-12-19T04:43:57.067232+00:00",
+    "c934a2e5a1c0894d": {
+      "at": "2026-12-21T04:44:57.617895+00:00",
       "reason": "daily cap for crime reached",
-      "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting"
+      "title": "Man shot, killed during argument outside Fort Worth home, police say"
     },
     "ee7d895a2e5d1ea8": {
       "at": "2026-12-19T21:14:06.494912+00:00",
@@ -10721,7 +10726,7 @@
       "title": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
     },
     "3432264c15399099": {
-      "at": "2026-12-21T02:44:13.315869+00:00",
+      "at": "2026-12-21T04:43:43.890123+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
