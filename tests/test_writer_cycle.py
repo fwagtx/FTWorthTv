@@ -9909,6 +9909,54 @@ def test_render_803_a_setup_never_ends_the_caption_without_its_answer(settings):
     assert not _PAYOFF_RE.match("It is unclear what caused the crash.") and not _PAYOFF_RE.match("It was not immediately known.")
 
 
+def test_render_1084_a_step_of_a_scene_never_ends_the_caption_without_its_next_beat(settings):
+    """Dec 20, render 1084: FOX 4's "Man dead after two men pull guns during east Fort Worth altercation, police say" closed
+    its caption on "At some point, one man produced a gun.": the four-sentence cap left out the next sentence ("The other man
+    also pulled out a gun and shot the first man at least once, police said."), and the post read as if the man who drew first
+    had fired, when he was the one shot. A step of a scene and the beat that goes on with it go together as one item; a step
+    whose next beat cannot come along goes; a step the next sentence does not go on from stays as it was."""
+    from ftworthtv.writer import _NEXT_BEAT_RE, _STEP_RE, write_copy
+    now = datetime(2026, 12, 21, 0, 42, tzinfo=timezone.utc)
+    summary = ("A man died Sunday afternoon after being shot during an altercation with another man in east Fort Worth, police "
+               "said. Fort Worth officers were dispatched to a shooting in the 4300 block of Avenue H at about 3 p.m. Dec. 20, "
+               "according to the Fort Worth Police Department. Initial information indicates two adult men who knew each other "
+               "were involved in a verbal altercation outside a residence. At some point, one man produced a gun. The other man "
+               "also pulled out a gun and shot the first man at least once, police said. First responders attempted lifesaving "
+               "measures, but the victim was pronounced dead at the scene at about 3:30 p.m. The shooter remained at the scene, "
+               "and Fort Worth police homicide detectives are investigating the circumstances surrounding the shooting.")
+    st = Story(id="5cb82641b9fd938b", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+               url="https://www.fox4news.com/news/man-dead-after-two-men-pull-guns-during-east-fort-worth-altercation-police-say",
+               published=datetime(2026, 12, 20, 23, 57, 35, tzinfo=timezone.utc),
+               title="Man dead after two men pull guns during east Fort Worth altercation, police say", summary=summary,
+               extra={"scope": "local"})
+    st.category = "crime"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.endswith("At some point, one man produced a gun. The other man also pulled out a gun and shot the first "
+                                 "man at least once, police said."), copy.caption
+    assert copy.caption.split("\n\n")[1].startswith("Initial information indicates"), copy.caption   # the beat stays with its step
+    # the step is the last sentence the cap keeps: its next beat comes along as part of it
+    text = ("Two men got into an argument at a gas station on East Lancaster Avenue in Fort Worth on Saturday night, police said. "
+            "At one point, one of the men pulled out a knife. He then stabbed the other man in the arm before running away, police "
+            "said. The injured man was taken to a hospital and is expected to survive.")
+    out = _sentences(text, max_n=2)
+    assert out[-1] == ("At one point, one of the men pulled out a knife. He then stabbed the other man in the arm before running "
+                       "away, police said."), out
+    # a next beat too long to come along takes its step with it: the caption never stops halfway through
+    long_beat = text.replace("before running away, police said.", "before running away, " + "and " * 60 + "more.")
+    assert not any("At one point" in s for s in _sentences(long_beat, max_n=2)), _sentences(long_beat, max_n=2)
+    # a step that the next sentence does not go on from stays as it was
+    plain = ("A fire broke out at a vacant house on Hemphill Street in Fort Worth early Sunday, firefighters said. At one point, "
+             "the flames spread to a detached garage behind the house. Firefighters said no one was hurt in the fire.")
+    assert _sentences(plain, max_n=2) == ["A fire broke out at a vacant house on Hemphill Street in Fort Worth early Sunday, "
+                                          "firefighters said.", "At one point, the flames spread to a detached garage behind the "
+                                          "house."], _sentences(plain, max_n=2)
+    assert _STEP_RE.match("At some point, one man produced a gun.") and _STEP_RE.match("That’s when the driver ran.")
+    assert not _STEP_RE.match("Shortly after 3 p.m., officers found a man shot.")
+    assert _NEXT_BEAT_RE.match("The other man also pulled out a gun and shot the first man at least once, police said.")
+    assert _NEXT_BEAT_RE.match("He then stabbed the other man in the arm.")
+    assert not _NEXT_BEAT_RE.match("Firefighters said no one was hurt in the fire.")
+
+
 def test_render_804_a_missing_persons_caption_keeps_the_alerts_tip_line(settings):
     """Dec 12, render 804: NBC 5's "Amber Alert issued for missing teen from Pilot Point" ended its caption on where Chloe
     Aviles was last seen: the four-sentence cap left out the alert's own ask ("People are urged to call 911 if they see the

@@ -1535,6 +1535,15 @@ _SETUP_RE = re.compile(r"\bthe\s+(?:[\w’'-]+\s+){0,2}?(?:best|biggest|greatest
 # ... and the answer opens on "It was", "It's" or "They were" ("It is unclear ..." answers nothing)
 _PAYOFF_RE = re.compile(r"(?:(?:instead|rather)\s*,?\s+)?(?:it|they)\s*(?:was|is|were|are|[’']s|[’']re)\b"
                         r"(?!\s+(?:not|unclear|unknown|still|also|too)\b)", re.I)
+# Dec 20, render 1084: FOX 4's "Man dead after two men pull guns during east Fort Worth altercation, police say" closed its
+# caption on "At some point, one man produced a gun.": the four-sentence cap left out the next sentence ("The other man also
+# pulled out a gun and shot the first man at least once, police said."), and the post read as if the man who drew first had
+# fired, when he was the one shot. A sentence that opens on a step of a scene ("At some point", "At one point", "That's when",
+# "Moments later") is half of what happened when the sentence after it goes on with the same scene (the other man, he, she,
+# they, then, also): the two go together, or the step goes, and the caption never stops halfway through what happened
+_STEP_RE = re.compile(r"^(?:at\s+(?:some|one|that)\s+point|that[’']s\s+when|suddenly|(?:moments|seconds)\s+later)\b", re.I)
+_NEXT_BEAT_RE = re.compile(r"^(?:the\s+(?:other|second|first)\b|another\b|(?:he|she|they)\b|then\b|in\s+response\b|"
+                           r"(?:[\w’'-]+\s+){1,3}(?:also|then)\b)", re.I)
 
 
 # Dec 13, render 834: the Fort Worth Report's "West siders anticipate restaurant’s opening" (Duong DeVille's soft opening in
@@ -1914,6 +1923,25 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             elif (len(answer) <= limit and answer.endswith((".", "!", '"', "”", "’")) and not is_boilerplate(answer)
                   and answer.count('"') % 2 == 0 and answer.count("“") == answer.count("”")):
                 out[i] = f"{out[i]} {answer}"
+            else:
+                out.pop(i)
+                continue
+        i += 1
+    # a step of a scene and the beat that goes on with it go together as one item, so no cap splits them; a step whose next
+    # beat cannot come along (too long, cut off, a tip line) goes, and the caption never stops halfway through (render 1084)
+    i = 0
+    while i < len(out):
+        k = origin.get(out[i])
+        if k is not None and k + 1 < len(merged) and _STEP_RE.match(out[i]) and _NEXT_BEAT_RE.match(merged[k + 1]):
+            beat = re.sub(r"(?<=\w)\s+([,;])", r"\1", merged[k + 1]).strip()
+            if beat in out:
+                j = out.index(beat)
+                if j > i:                     # kept further down: it comes up to the step it goes on from
+                    out.pop(j)
+                    out[i] = f"{out[i]} {beat}"
+            elif (len(beat) <= limit and beat.endswith((".", "!", '"', "”", "’")) and not is_boilerplate(beat)
+                  and not tip_line(beat) and beat.count('"') % 2 == 0 and beat.count("“") == beat.count("”")):
+                out[i] = f"{out[i]} {beat}"
             else:
                 out.pop(i)
                 continue
