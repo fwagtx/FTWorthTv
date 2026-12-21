@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-151432/01-texas-lawmakers-file-bills-to-raise-minimum-wage/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_09.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-151432/01-texas-lawmakers-file-bills-to-raise-minimum-wage/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas lawmakers file bills to raise minimum wage to $15, $17 and even $20 an hour",
+    "caption": "Texas is one of 20 states without a minimum wage above the federal rate of $7.25 an hour, which hasn't increased since 2009.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/politics/texas-minimum-wage-increase-proposals/285-2bdc4ad9-d713-4b3d-ad3c-80c081830893\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "97d47a26bcd963e4",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "Texas lawmakers file bills to raise minimum wage to $15, $17 and even $20 an hour",
+    "summary": "Texas is one of 20 states without a minimum wage above the federal rate of $7.25 an hour, which hasn't increased since 2009.",
+    "url": "https://www.khou.com/article/news/politics/texas-minimum-wage-increase-proposals/285-2bdc4ad9-d713-4b3d-ad3c-80c081830893",
+    "published": "2026-12-21T20:54:24+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media_750x422.com",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "politics",
+        "news",
+        "texas",
+        "local"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.5555
+  }
+}
