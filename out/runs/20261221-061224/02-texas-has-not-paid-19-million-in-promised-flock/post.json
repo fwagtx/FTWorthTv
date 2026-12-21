@@ -1,0 +1,72 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T12:37:24.288497+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-061224/02-texas-has-not-paid-19-million-in-promised-flock/post.jpg",
+    "credit": "Photo: Ben Torres for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17573968/texas-flock-grant-reimbursements-abbott-grant-pause",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-061224/02-texas-has-not-paid-19-million-in-promised-flock/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas has not paid $19 million in promised Flock grants to cities, counties",
+    "caption": "Almost 130 Texas cities and counties face “great financial hardship” after Gov. Greg Abbott blocked $19.1 million in promised state grants for Flock cameras in August, a state agency official said.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17573968/texas-flock-grant-reimbursements-abbott-grant-pause\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "927a8c0a283b652f",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas has not paid $19 million in promised Flock grants to cities, counties",
+    "summary": "Almost 130 cities and counties are on the hook after Gov. Greg Abbott blocked state reimbursements for surveillance camera costs. Almost 130 Texas cities and counties face “great financial hardship” after Gov. Greg Abbott blocked $19.1 million in promised state grants for Flock cameras in August, a state agency official said. The grants, offered to reimburse costs associated with Flock cameras and similar license-plate reading devices, were approved by the Texas Motor Vehicle Crime Prevention Authority, a state agency under the Texas Department of Motor Vehicles. The agency’s director, William Diggs, asked Abbott’s office in a Nov. 23 letter to lift his pause so the agency could reimburse cities and counties for “significant amounts of local resources” already spent on the roadside surveillance cameras. “Many of the MVCPA grantees that have expended local resources for the purchase or…",
+    "url": "https://feeds.texastribune.org/link/16799/17573968/texas-flock-grant-reimbursements-abbott-grant-pause",
+    "published": "2026-12-21T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261024-Flock-Cameras-North-Texas-BT-36.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Ben Torres for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "State Government",
+        "Chambers County",
+        "Dallas",
+        "Gina Hinojosa",
+        "Greg Abbott",
+        "Laredo",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "A Flock camera is installed on Singleton Boulevard between the Trinity Groves entertainment district and the Margaret Hunt Hill Bridge in Dallas on Oct. 24, 2026. Ben Torres for The Texas Tribune",
+      "page_credit": "Ben Torres for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261024-Flock-Cameras-North-Texas-BT-36.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "A Flock camera is installed on Singleton Boulevard between the Trinity Groves entertainment district and the Margaret Hunt Hill Bridge in Dallas on Oct. 24, 2026. Ben Torres for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7234
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T13:02:24.288497+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-061224/03-fort-worth-nonprofit-fills-1-000-christmas-stock/post.jpg",
+    "credit": "Photo: Thomas Quine via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Big_Christmas_present_(21881450133).jpg",
+    "photo_id": "lib-big-christmas-present-21881450133-jpg",
+    "subject": "beat:christmas"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-061224/03-fort-worth-nonprofit-fills-1-000-christmas-stock/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother",
+    "caption": "In honor of her late brother, Rachel Phillips and the Thomas Effect are spreading holiday cheer across Fort Worth. Over the weekend, they filled 1,000 Christmas stockings with snacks, hygiene products, and pet essentials.\n\nRachel Phillips is determined to bring a little bit of joy to everyone in Fort Worth this holiday season.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/fort-worth-nonprofit-fills-1000-christmas-stockings-in-honor-of-founders-late-brother/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1481b17e421706c2",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother",
+    "summary": "Rachel Phillips is determined to bring a little bit of joy to everyone in Fort Worth this holiday season. In honor of her late brother, Rachel Phillips and the Thomas Effect are spreading holiday cheer across Fort Worth, filling 1,000 Christmas stockings with essentials and small comforts for people experiencing homelessness and others working to rebuild their lives. Phillips is determined to bring a little bit of joy to everyone in Fort Worth this holiday season. Over the weekend, they filled 1,000 Christmas stockings with snacks, hygiene products, and pet essentials. \"These are going to people in low-income rehab facilities, including veterans, youth, and then the majority will be going out to our homeless community,\" said Phillips. Phillips started the nonprofit in 2023 as a way to honor her brother, Thomas Alex McConatha, who died from fentanyl poisoning. Thomas was 44 at the time…",
+    "url": "https://www.cbsnews.com/texas/news/fort-worth-nonprofit-fills-1000-christmas-stockings-in-honor-of-founders-late-brother/",
+    "published": "2026-12-21T05:00:11+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/21/ec075f9b-2b5c-4401-b50f-700d31636f61/thumbnail/1024x576/3cc815a12647b6e8bb24a9c764a9d20a/snapshot-46.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.3426
+  }
+}
