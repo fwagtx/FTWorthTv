@@ -1320,6 +1320,21 @@ def file_name_title(title: str) -> bool:
     return bool(_FILE_NAME_TITLE_RE.search(title or ""))
 
 
+# Dec 21, render 1111: WFAA's YouTube Short "You may have seen the commercials. Casa Manana in Fort Worth is performing "A
+# Christmas Carol: A…" ("And there's one performer who stuck out to us."; its thumbnail asks "Is this Matt Howerton's
+# doppelgänger?", a WFAA reporter beside a Casa Mañana actor) was drafted as a link post: a station's joke about its own people
+# is no news. A video that talks about the station itself ("stuck out to us", "our own reporter") or a look-alike is a novelty
+# short. A department mourning "one of our own" is news and stays
+_STATION_NOVELTY_RE = re.compile(r"\b(?:stuck out to us|caught our eyes?|we had to share|we couldn['’]t resist|"
+                                 r"our (?:very )?own (?:anchors?|reporters?|meteorologists?|photographers?|producers?|crew)|"
+                                 r"doppelg[aä]ngers?|look-?alikes?)\b", re.I)
+
+
+def station_novelty_video(title: str, summary: str = "") -> bool:
+    """A station's short about itself or a look-alike ("Is this Matt Howerton's doppelgänger?"), render 1111."""
+    return bool(_STATION_NOVELTY_RE.search(f"{title or ''} {(summary or '')[:400]}"))
+
+
 def same_topic_phrase(text: str, posted_title: str) -> bool:
     """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days, or
     names the same place's annual address ("State of the City") as that story (render 762)."""
@@ -7311,6 +7326,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if atwin:
                 dropped.append((story, f"a video of an annual address already posted: {atwin[:60]}"))
                 continue
+        if story.source_kind == "video" and station_novelty_video(story.title, story.summary or ""):
+            dropped.append((story, "a station's novelty short (about itself or a look-alike): a video is shared as a link, and "
+                                   "this is not news"))   # render 1111
+            continue
         if story.source_kind == "video" and story.official and file_name_title(story.title):
             dropped.append((story, "a video titled with its editing file's name (\"FINAL\"): an upload, not a headline"))  # render 1110
             continue

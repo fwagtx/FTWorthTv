@@ -14273,3 +14273,45 @@ def test_render_1110_a_file_named_upload_and_a_late_address_video_are_no_news(se
     assert "editing file's name" in reasons.get("kOn6PE_1IVo", ""), dropped
     assert reasons.get("sotc2026", "").startswith("a video of an annual address already posted"), dropped
     assert "annual address" not in reasons.get("arl2026", ""), dropped          # another city's address is its own event
+
+
+def test_render_1111_a_stations_look_alike_short_is_no_news_and_a_cut_title_is_finished(settings):
+    """Dec 21, render 1111: WFAA's YouTube Short "You may have seen the commercials. Casa Manana in Fort Worth is performing "A
+    Christmas Carol: A…" ("...A New Musical Comedy." And there's one performer who stuck out to us.") was drafted as a link post;
+    its thumbnail asked "Is this Matt Howerton's doppelgänger?", a WFAA reporter beside a Casa Mañana actor. A station's joke
+    about its own people is no news. Its caption also read "WATCH: ... "A Christmas Carol: A…": the feed's cut title went out as
+    the headline and the description that finishes it was dropped as the same text."""
+    from ftworthtv.filters import filter_stories, station_novelty_video
+    from ftworthtv.state import State
+    from ftworthtv.writer import full_video_title, write_copy
+    title = 'You may have seen the commercials. Casa Manana in Fort Worth is performing "A Christmas Carol: A…'
+    summary = ('You may have seen the commercials. Casa Manana in Fort Worth is performing "A Christmas Carol: A New Musical '
+               'Comedy." And there\'s one performer who stuck out to us.')
+    assert station_novelty_video(title, summary)
+    for t in ("Is this Matt Howerton's doppelgänger?", "Our very own meteorologist Pete Delkus gets a star", "We had to share this",
+              "This Cowboys fan is a Dak Prescott look-alike"):
+        assert station_novelty_video(t), t
+    for t in ("Fort Worth police mourn one of our own after officer killed on I-20", "Casa Mañana announces its 2027 season",
+              "Casa Manana in Fort Worth is performing A Christmas Carol", "Our own backyard: Fort Worth's new nature trail opens"):
+        assert not station_novelty_video(t), t
+
+    now = datetime(2026, 12, 21, 18, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="297a3f9efab66020", source="WFAA", source_kind="video", title=title, summary=summary,
+                  url="https://www.youtube.com/shorts/casa", published=datetime(2026, 12, 21, 17, 30, tzinfo=timezone.utc),
+                  category_hint="culture", extra={"scope": "local", "channel": "WFAA"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "novelty short" in dict((s.id, r) for s, r in dropped).get("297a3f9efab66020", ""), dropped
+
+    # a title the feed cut with an ellipsis is finished from the description it opens
+    full = 'You may have seen the commercials. Casa Manana in Fort Worth is performing "A Christmas Carol: A New Musical Comedy."'
+    assert full_video_title(title, summary) == full
+    assert full_video_title(title, "Something else entirely.") == title                  # no description to finish it from
+    assert full_video_title("Crews battle a fire in north Fort Worth", summary) == "Crews battle a fire in north Fort Worth"
+    st = Story(id="v1111", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=casa",
+               published=datetime(2026, 12, 21, 17, 30, tzinfo=timezone.utc), title=title, summary=summary, extra={"channel": "WFAA"})
+    st.category = "culture"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith(f"WATCH: {full}"), copy.caption
+    assert "A…" not in copy.caption, copy.caption

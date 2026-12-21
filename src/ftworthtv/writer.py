@@ -2343,7 +2343,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     if kind == "video":                      # a YouTube link post: WATCH line, the channel's own first sentence, the credit
         channel = x.get("channel") or story.source
         lead = _first_sentence(story.summary or "", 200)
-        title = video_title(story.title)
+        title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
         if x.get("text_card"):
             # a video whose link share is spent goes out as a text card (render 1041): the card carries the headline and
             # there is nothing to watch, so no WATCH line and no "Video:" credit; the station is credited in the first comment
@@ -2600,7 +2600,7 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
     elif kind == "video":
         channel = story.extra.get("channel") or story.source
         lead = _first_sentence(story.summary or "", 200)
-        title = video_title(story.title)
+        title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
         lines = [f"WATCH: {truncate(title, 140, '')}"] + ([lead] if lead and not _similar(title, lead) else []) + [f"Video: {channel} on YouTube"]
         if story.extra.get("text_card"):
             lines = [lead or _tidy(title)]      # a text card has nothing to watch (render 1041)
@@ -3427,6 +3427,29 @@ def video_title(title: str) -> str:
     Signature Hotel ahead of reopening after explosion | NBC DFW". The caption names the channel on its own line."""
     head, sep, tail = (title or "").rpartition(" | ")
     return head.strip() if sep and head.strip() and len(tail.split()) <= 4 else (title or "")
+
+
+_CUT_TITLE_RE = re.compile(r"(?:…|\.\.\.)\s*$")
+
+
+def full_video_title(title: str, summary: str, limit: int = 200) -> str:
+    """A title the feed cut with an ellipsis ('Casa Manana in Fort Worth is performing "A Christmas Carol: A…') whose
+    description opens with it is finished from the description, to the end of the sentence it was cut in (Dec 21, render
+    1111: the link post read "WATCH: ... "A Christmas Carol: A…"). Any other title, or a finish over `limit`, stays."""
+    t = collapse_ws(title or "")
+    m = _CUT_TITLE_RE.search(t)
+    if not m:
+        return title or ""
+    stem = t[:m.start()].rstrip()
+    text = collapse_ws(summary or "")
+    if len(stem) < 20 or not text.startswith(stem):
+        return title or ""
+    out = ""
+    for sentence in _split_sentences(text):
+        out = f"{out} {sentence.strip()}".strip()
+        if len(out) >= len(stem):
+            break
+    return out if len(stem) < len(out) <= limit else (title or "")
 
 
 def only_tail_places(head: str, tail: str) -> bool:

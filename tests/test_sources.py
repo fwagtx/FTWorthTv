@@ -1172,7 +1172,9 @@ def test_render_1074_a_retry_falls_due_at_the_run_nearest_two_hours(settings, tm
     from ftworthtv.session import record_posted, run_started
     from ftworthtv.state import State
     assert RETRY_HOURS - 0.5 < RETRY_DUE_HOURS < RETRY_HOURS
-    started = datetime(2026, 12, 20, 18, 12, 13, tzinfo=timezone.utc)          # the 12:12 render
+    # the 12:12 render, placed a few minutes back on this clock: recording prunes markers a day old (state.TRIED_PRUNE_HOURS),
+    # so a fixed date failed every run a day after it (Dec 21)
+    started = (datetime.now(timezone.utc) - timedelta(minutes=5)).replace(microsecond=0)
     museum = "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     run_dir = tmp_path / "run"
     run_dir.mkdir()
@@ -1187,7 +1189,8 @@ def test_render_1074_a_retry_falls_due_at_the_run_nearest_two_hours(settings, tm
                   published=started - timedelta(hours=1), title=museum,
                   summary="The National Medal of Honor Museum in Arlington was named the world's most beautiful museum.")
     # the 13:42 render still gives the slot away; the 14:12 render, seconds short of two hours, tries the story again
-    assert _tried_recently(state, story, started + timedelta(hours=1, minutes=30), settings.tz).startswith("tried at 12:12 ")
+    assert _tried_recently(state, story, started + timedelta(hours=1, minutes=30), settings.tz).startswith(
+        f"tried at {started.astimezone(settings.tz):%H:%M} ")
     assert _tried_recently(state, story, started + timedelta(hours=RETRY_HOURS, seconds=-40), settings.tz) is None
     # a report without its start time, or one that starts ahead of this clock, is stamped when it is recorded
     (run_dir / "report.json").write_text(json.dumps({"started": "soon"}), encoding="utf-8")
