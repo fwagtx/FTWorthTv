@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 6
+    "2026-12-21": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -352,7 +352,7 @@
       "community": 1,
       "crime": 1,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -520,7 +520,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -692,7 +692,7 @@
     },
     "2026-12-21": {
       "dfw": 2,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -729,7 +729,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T09:21:00-06:00",
+  "last_post_at": "2026-12-21T10:20:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5811,6 +5811,20 @@
       "title": "Largest enrollment drop in Texas’ recorded history means challenges for public schools, Morath says",
       "url": "https://www.kxan.com/news/texas/declining-enrollment-texas/"
     },
+    "b817021545a0510d": {
+      "at": "2026-12-21T10:20:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "The Pro Football Hall of Famer wants to bring UNC's coach to Dallas.",
+      "mode": "photo",
+      "post_id": "478785911",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8650548215302865093",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Sports",
+      "title": "Cowboys legend Michael Irvin offers to pitch in 'personal money' to hire away Bill Belichick",
+      "url": "https://www.cbssports.com/nfl/news/cowboys-coaching-michael-irvin-offers-to-pitch-in-personal-money-bill-belichick/"
+    },
     "b84e660fc86a5e06": {
       "at": "2026-12-05T06:51:00-06:00",
       "category": "crime",
@@ -9996,6 +10010,11 @@
       "reason": "yesterday's forecast: CBS's Dec 2 article opens 'off to a cool and breezy start to Wednesday' and would have posted Thursday morning, the Fi",
       "title": "North Texas temperatures gradually climb ahead of severe weather threat"
     },
+    "aa7f56acce896c53": {
+      "at": "2026-12-21T15:47:25.545153+00:00",
+      "reason": "a CBS Sports writer's own reseeding of the College Football Playoff field (an analysis column): the headline states a change of seeds that n",
+      "title": "Reseeding the College Football Playoff bracket: Miami unseats Texas as No. 5 seed entering quarterfinals"
+    },
     "abbcff0c3cc1f521": {
       "at": "2026-12-04T12:26:45.629118+00:00",
       "reason": "photo shows Natchitoches, Louisiana's Christmas festival of lights, not Fort Worth",
@@ -10818,7 +10837,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 580,
+  "total_posts": 581,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T12:42:28.733378+00:00",
@@ -10861,7 +10880,7 @@
       "title": "An afternoon of mahjong funds diabetes research"
     },
     "4443b29260ddb823": {
-      "at": "2026-12-21T13:12:33.321387+00:00",
+      "at": "2026-12-21T15:42:21.530521+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Q&A: How KXAN investigations could shape Texas' 2027 legislative session"
     },
@@ -10869,11 +10888,6 @@
       "at": "2026-12-21T14:42:36.649167+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
-    },
-    "54bf3d1d68cdad25": {
-      "at": "2026-12-20T15:47:19.033564+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
     },
     "6a0b43965b972fec": {
       "at": "2026-12-21T15:12:58.197919+00:00",
