@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T22:38:02.132899+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-161302/02-fort-worth-construction-company-offering-reward/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-161302/02-fort-worth-construction-company-offering-reward/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth construction company offering reward for stolen vintage truck",
+    "caption": "After a vintage 1969 truck was stolen from its property earlier this month, a Tarrant County construction company has turned to Fort Worth Police and the public for help.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/fort-worth-construction-company-offering-reward-stolen-vintage-truck\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "131f8c783c4726f6",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth construction company offering reward for stolen vintage truck",
+    "summary": "After a vintage 1969 truck was stolen from its property earlier this month, a Tarrant County construction company has turned to Fort Worth Police and the public for help.",
+    "url": "https://www.fox4news.com/news/fort-worth-construction-company-offering-reward-stolen-vintage-truck",
+    "published": "2026-12-21T21:31:21+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/truck4-scaled.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 3,
+    "score": 1.0152
+  }
+}
