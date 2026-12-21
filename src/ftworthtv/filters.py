@@ -3315,6 +3315,29 @@ def other_metro_title(title: str) -> bool:
     return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in OTHER_METROS + OTHER_METRO_AGENCIES)
 
 
+# Dec 21, render 1118: KVUE's "Pregnant woman from Austin previously detained at Dilley Detention Center released from ICE
+# custody" ("The attorney for 29-year-old Carolina Ortega Tovar says she was released from ICE custody on Monday.") was held only
+# by the day's politics cap, and so would have come back the next morning. A politics headline may name another metro (Austin
+# is the Capitol's city), but a person from another metro ("woman from Austin", "Houston man", "San Antonio family") is that
+# metro's local story whatever its beat: one person's immigration case is not the Legislature's
+_PERSON_NOUN = (r"(?:man|men|woman|women|teens?|teenagers?|girls?|boys?|mothers?|fathers?|moms?|dads?|famil(?:y|ies)|couples?|"
+                r"students?|residents?|veterans?|child|children|bab(?:y|ies)|toddlers?|grandmothers?|grandfathers?|pastors?|"
+                r"nurses?|doctors?|teachers?|workers?|immigrants?|migrants?|asylum seekers?|dreamers?)")
+_METRO_ALT = "|".join(re.escape(m) for m in OTHER_METROS)
+_OTHER_METRO_PERSON_RE = re.compile(
+    r"\b" + _PERSON_NOUN + r"\s+(?:from|of)\s+(?:" + _METRO_ALT + r")\b|"
+    r"\b(?:" + _METRO_ALT + r")(?:-area| area)?\s+(?:[a-z'-]+\s+)?" + _PERSON_NOUN + r"\b", re.I)
+
+
+def other_metro_person(title: str) -> bool:
+    """'Pregnant woman from Austin ... released from ICE custody', 'Houston man deported': one person from another metro is
+    that metro's local story, whatever its beat (render 1118). Not when our places or the whole state are in the headline."""
+    low = (title or "").lower()
+    if any(w in low for w in _OUR_TITLE_PLACES + ("texas",)):
+        return False
+    return bool(_OTHER_METRO_PERSON_RE.search(low))
+
+
 _METRO_EVENT_RE = re.compile(r"\b(?:rodeo|livestock show|stock show|state fair|county fair|festival|parade|concert series|"
                              r"lineup|line-up|performers|headliners?)\b", re.I)
 
@@ -7782,6 +7805,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if tier[0] == "texas" and cat not in ("sports", "politics", "business") and other_metro_title(story.title) \
                     and not statewide(story):
                 dropped.append((story, "another metro's local story"))         # a body found in a downtown Houston elevator shaft is Houston's news
+                continue
+            if tier[0] == "texas" and cat == "politics" and other_metro_person(story.title) and not statewide(story):
+                dropped.append((story, "another metro's local story: one person from there, whatever the beat"))   # render 1118
                 continue
             if tier[0] == "texas" and cat == "sports" and other_metro_game(story.title) and not statewide(story):
                 dropped.append((story, "another metro's game: none of the teams we follow"))   # the USWNT in Austin (render 621)

@@ -14493,3 +14493,30 @@ def test_render_1116_a_stations_upload_days_after_its_skipped_article_is_that_st
     later = datetime(2026, 12, 18, 19, 46, 36, tzinfo=timezone.utc) + timedelta(hours=RERUN_TWIN_HOURS, minutes=30)
     _, dropped = filter_stories([upload(later - timedelta(minutes=20))], settings, state, later)
     assert not any(r.startswith("the same headline") for _, r in dropped), dropped
+
+
+def test_render_1118_one_person_from_another_metro_is_that_metros_story_whatever_the_beat(settings):
+    """Dec 21, render 1118: KVUE's "Pregnant woman from Austin previously detained at Dilley Detention Center released from ICE
+    custody" was filed as politics, which lets another metro's name through (Austin is the Capitol's city), and was held only by
+    the day's politics cap: it would have come back the next morning."""
+    from ftworthtv.filters import filter_stories, other_metro_person
+    from ftworthtv.state import State
+    title = "Pregnant woman from Austin previously detained at Dilley Detention Center released from ICE custody"
+    assert other_metro_person(title)
+    assert other_metro_person("Houston man deported after 20 years in the U.S.")
+    for t in ("Texas Senate passes bill named for Houston girl", "Austin lawmakers file bill to cap property taxes",
+              "Fort Worth woman testifies at the Capitol in Austin"):
+        assert not other_metro_person(t), t
+    now = datetime(2026, 12, 21, 21, 45, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="fcde3a6cbfd456f5", source="KVUE Austin", source_kind="rss", title=title,
+                  summary="The attorney for 29-year-old Carolina Ortega Tovar says she was released from ICE custody on Monday.",
+                  url="https://www.kvue.com/article/news/politics/immigration-news/pregnant-woman-from-austin-detained-dilley-"
+                      "detention-center-released-ice-custody/269-13ce2963-e215-4057-b84a-c80566e1d5b9",
+                  published=datetime(2026, 12, 21, 21, 23, 2, tzinfo=timezone.utc),
+                  extra={"feed_title": "KVUE RSS Feed: local", "national": False,
+                         "feed_tags": ["immigration-news", "news", "politics", "texas", "local", "home"]})
+    kept, dropped = filter_stories([story], settings, state, now)
+    reasons = [r for _, r in dropped]
+    assert not kept and reasons and reasons[0].startswith("another metro's local story"), reasons
