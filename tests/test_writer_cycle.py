@@ -14424,3 +14424,32 @@ def test_render_1114_a_segment_titled_with_a_students_name_and_school_is_no_news
                   published=datetime(2026, 12, 21, 18, 30, tzinfo=timezone.utc), extra={"scope": "dfw", "channel": "WFAA"})
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and "student's name and school" in dict((s.id, r) for s, r in dropped).get("ce0734c53c1942ca", ""), dropped
+
+
+def test_render_1115_a_transit_agencys_ride_it_video_is_a_promotion(settings):
+    """Dec 21, render 1115: Trinity Metro's YouTube "Ride TEXRail to and from DFW Airport" ("Flying out of DFW Airport? Skip the
+    traffic and airport parking with Trinity Metro TEXRail ... this step-by-step guide ... Let's Ride!") was drafted as a link
+    post for 2:25 pm: a how-to that sells the ride, not news. The render 1105 rule wanted two selling words it knew."""
+    from ftworthtv.filters import filter_stories, promo_video
+    from ftworthtv.state import State
+    desc = ("Flying out of DFW Airport? Skip the traffic and airport parking with Trinity Metro TEXRail. 🚆✈️\n\nWhether you're "
+            "heading out on vacation, traveling for work or returning home, this step-by-step guide will help you navigate your "
+            "journey between Fort Worth and DFW Airport.\n\nIn this video, we'll cover:\n- How to plan your TEXRail trip and "
+            "purchase tickets.")
+    assert promo_video("Ride TEXRail to and from DFW Airport", desc)
+    assert promo_video("Ride TEXRail to the Grapevine Parade of Lights", "")          # the channel's ride-it series, by title
+    assert promo_video("Grapevine Christmas Capital of Texas",
+                       "Grapevine is magical any time of day and truly comes to life after dark")   # render 1105 still holds
+    for t, d in (("TEXRail Extension Groundbreaking", "Trinity Metro broke ground on the TEXRail extension."),
+                 ("TEXRail service changes for the holidays", "Plan your trip ahead. Skip the traffic."),
+                 ("Ride TEXRail free on New Year's Eve, Trinity Metro announces", "")):
+        assert not promo_video(t, d), t
+    now = datetime(2026, 12, 21, 20, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="69f0d30ac4e58ec2", source="Trinity Metro", source_kind="video", official=True,
+                  title="Ride TEXRail to and from DFW Airport", summary=desc, url="https://www.youtube.com/watch?v=oEWkQGIqO0M",
+                  published=datetime(2026, 12, 21, 19, 44, 29, tzinfo=timezone.utc), category_hint="traffic",
+                  extra={"scope": "local", "always_relevant": True, "channel": "Trinity Metro"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("69f0d30ac4e58ec2", ""), dropped

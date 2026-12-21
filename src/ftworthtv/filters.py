@@ -1215,10 +1215,19 @@ def psa_video(title: str, summary: str = "") -> bool:
 
 
 # a visit's selling words: one is a lively lead ("the parade comes to life"), two or more are a promotion
-_PROMO_COPY_RE = re.compile(r"\b(?:is magical|so magical|truly magical|comes? to life|come alive|don['’]?t miss|plan your (?:visit|day)|"
+_PROMO_COPY_RE = re.compile(r"\b(?:is magical|so magical|truly magical|comes? to life|come alive|don['’]?t miss|"
+                            r"plan your(?: \w+)? (?:visit|day|trip|ride|journey)|"
                             r"hop (?:on|aboard)|all aboard|ride with us|make (?:memories|a day of it)|"
                             r"perfect (?:day|outing|getaway|gift|date)|bucket list|must-see|you won['’]t want to miss|"
-                            r"get in the (?:holiday|christmas) spirit|festive fun|holiday magic|christmas capital of texas)\b", re.I)
+                            r"get in the (?:holiday|christmas) spirit|festive fun|holiday magic|christmas capital of texas|"
+                            # Dec 21, render 1115: Trinity Metro's "Ride TEXRail to and from DFW Airport" ("Flying out of DFW
+                            # Airport? Skip the traffic and airport parking ... this step-by-step guide ... Let's Ride!")
+                            r"skip the (?:traffic|parking|hassle|lines?|stress)|let['’]s ride|step-by-step guide|"
+                            r"easier than you think|from train to plane)\b", re.I)
+# a transit agency's own "ride it to ..." video ("Ride TEXRail to and from DFW Airport", "Ride TEXRail to the Grapevine Parade of
+# Lights") sells the ride by its title alone
+_RIDE_PROMO_TITLE_RE = re.compile(r"^\W*(?:ride|take|hop on|catch)\s+(?:the\s+)?(?:TEXRail|TRE|Trinity Railway Express|Trinity Metro|"
+                                  r"DART|the bus|the train|ZIPZONE|the Molly|Molly the Trolley|TEXRail and TRE)\b", re.I)
 _PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure|cancel(?:s|ed|led)?|delays?|delayed|detours?|"
                             r"crash|fire|killed|dies|died|dead|arrest(?:s|ed)?|announces?|approves?|approved|votes?|"
                             r"new (?:route|line|service|station|schedule|fares?)|service (?:change|alert|update)s?|schedules?|"
@@ -1228,9 +1237,13 @@ _PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure
 def promo_video(title: str, summary: str = "") -> bool:
     """A place's or a service's promotion ("Grapevine Christmas Capital of Texas": "Grapevine is magical any time of day ...
     truly comes to life after dark"): its words sell a visit, and its headline reports nothing."""
+    if _PROMO_NEWS_RE.search(title or ""):
+        return False
+    if _RIDE_PROMO_TITLE_RE.search(title or ""):
+        return True                         # "Ride TEXRail to and from DFW Airport" (render 1115)
     text = f"{title or ''} {(summary or '')[:400]}"
     sold = {m.group(0).lower() for m in _PROMO_COPY_RE.finditer(text)}
-    return len(sold) >= 2 and not _PROMO_NEWS_RE.search(title or "")
+    return len(sold) >= 2
 
 
 def other_city_business(title: str) -> bool:
