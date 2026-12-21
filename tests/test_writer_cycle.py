@@ -14202,3 +14202,32 @@ def test_render_1106_a_writers_reseeding_of_the_bracket_is_no_news(settings):
                   extra={"national": True, "scope": "texas"})
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and any("roundup column" in r for _, r in dropped), dropped
+
+
+def test_render_1108_a_teams_top_5_at_a_position_is_a_history_list(settings):
+    """Dec 21, render 1108: MLB.com's "Rangers' Top 5 second basemen" (the "for fun and debate" series of render 624, its
+    headline with no "of all time") went to a sports text card whose caption opened mid-list ("Ian Kinsler, 2006-13 Key stat:
+    ..."). A team's name ahead of a numbered list of a position, ending the headline, is that history feature, and so is a lead
+    in the series' own words. A list of current players, or one that goes on, stays."""
+    from ftworthtv.filters import all_time_list, filter_stories
+    from ftworthtv.state import State
+    for t in ("Rangers’ Top 5 second basemen", "Rangers' Top 5 left fielders", "Cowboys' top 10 quarterbacks",
+              "Rangers' Top 5 right-handed starters", "Stars' top 5 defensemen"):
+        assert all_time_list(t), t
+    for t in ("Rangers' top 30 prospects", "Mavericks' Top 10 plays of the season",
+              "Rangers' top 5 second basemen available in free agency", "Rangers hire new hitting coach"):
+        assert not all_time_list(t), t
+    lead = ("No one loves a good debate quite like baseball fans, and with that in mind, we asked each of our beat reporters to "
+            "rank the top five players by position in the history of their franchise, based on their career while playing for "
+            "that club. These rankings are for fun and debate purposes only.")
+    assert all_time_list("The best to ever man second base in Arlington", lead)
+
+    now = datetime(2026, 12, 21, 16, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="5e1eb9b5613d7239", source="Texas Rangers (MLB.com)", source_kind="rss", title="Rangers’ Top 5 second basemen",
+                  summary=lead + " Here is the ranking of the top 5 second basemen in Rangers history. 1. Ian Kinsler , 2006-13",
+                  url="https://www.mlb.com/rangers/news/rangers-all-time-top-second-basemen", category_hint="sports",
+                  extra={"scope": "dfw"}, published=datetime(2026, 12, 21, 16, 30, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept
+    assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped

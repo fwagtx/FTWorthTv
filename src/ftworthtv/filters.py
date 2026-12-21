@@ -2007,10 +2007,26 @@ _ALL_TIME_LIST_RE = re.compile(
     re.I)
 
 
-def all_time_list(title: str) -> bool:
-    """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history': a ranked list of a team's past
-    is a history feature. A record set today ('TCU's best start in program history') does not open the headline and stays."""
-    return bool(_ALL_TIME_LIST_RE.search(title or ""))
+# Dec 21, render 1108: MLB.com's "Rangers' Top 5 second basemen" (the same "for fun and debate" series as render 624, its
+# headline with no "of all time") went to a sports text card whose caption opened mid-list ("Ian Kinsler, 2006-13 Key stat:
+# ..."). A team's name ahead of a numbered list of a position, ending the headline, is that feature, and the series says so in
+# its lead. A list of current players ("Rangers' top 30 prospects") or one that goes on ("... available in free agency") stays
+_POSITION_LIST_RE = re.compile(
+    r"^\W*(?:the\s+)?(?:(?:texas|dallas|houston|san antonio|north texas)\s+)?(?:" + _ALL_TIME_TEAMS + r"|tcu)['’]s?\s+"
+    r"(?:all[- ]time\s+)?(?:top\s+\d+|\d+\s+(?:best|greatest))\s+(?:[\w'’-]+\s+){0,2}?"
+    r"(?:basemen|catchers|shortstops|outfielders|fielders|infielders|pitchers|starters|relievers|closers|hitters|"
+    r"designated hitters|dhs|managers|quarterbacks|qbs|receivers|running backs|tight ends|linebackers|cornerbacks|safeties|"
+    r"linemen|guards|forwards|centers|goalies|goaltenders|defensemen|coaches)\s*$", re.I)
+_FUN_RANKING_RE = re.compile(r"\b(?:these rankings are for fun|for fun and debate purposes|rank the top (?:five|\d+) players by "
+                             r"position in the history)\b", re.I)
+
+
+def all_time_list(title: str, summary: str = "") -> bool:
+    """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history', 'Rangers' Top 5 second
+    basemen': a ranked list of a team's past is a history feature. A record set today ('TCU's best start in program history')
+    does not open the headline and stays."""
+    t = title or ""
+    return bool(_ALL_TIME_LIST_RE.search(t) or _POSITION_LIST_RE.search(t) or _FUN_RANKING_RE.search((summary or "")[:600]))
 
 
 def rankings_list(title: str) -> bool:
@@ -7351,7 +7367,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and search_trend_piece(story.title, story.summary or ""):
             dropped.append((story, "a search-trend piece (a person's age or fortune, fans' comments on their health), not news"))
             continue                                                                                       # render 683
-        if story.source_kind in ("rss", "video") and all_time_list(story.title):
+        if story.source_kind in ("rss", "video") and all_time_list(story.title, story.summary or ""):
             dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587
             continue
         if story.source_kind == "rss" and rankings_list(story.title):
