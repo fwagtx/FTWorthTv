@@ -13681,6 +13681,42 @@ def test_render_1052_a_team_that_rolls_over_a_named_opponent_won(settings):
     assert not kept and dropped[0][1].startswith("same story already posted"), dropped
 
 
+def test_render_1103_a_team_that_holds_off_a_named_opponent_won(settings):
+    """Dec 21, render 1103: TCU Athletics' "TCU Holds off Cincinnati Behind Double-Double from Silva" read as no result ("holds on"
+    was a result verb, "holds off" was not), so it was not the game NBC 5 DFW's "Silva has double-double, key buckets for No. 12
+    TCU women in win over Cincinnati" told at 7:26, and it waited out a writer retry as news of its own. A team that holds off a
+    named opponent, or a late rally, won; a council that holds off on a vote did not play."""
+    from ftworthtv.filters import _RESULT_RE, filter_stories, same_game
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    posted = "Silva has double-double, key buckets for No. 12 TCU women in win over Cincinnati"
+    recap = "TCU Holds off Cincinnati Behind Double-Double from Silva"
+    assert same_game(recap, posted)
+    for won in (recap, "Mavericks hold off late Spurs rally", "Stars hold off No. 3 Jets in overtime", "Texas held off Texas A&M",
+                "Horned Frogs hold off a furious comeback"):
+        assert _RESULT_RE.search(won), won
+    for other in ("Fort Worth council holds off on vote over Panther Island", "City Holds Off On Decision", "Fed holds off rate cut",
+                  "Firefighters held off the flames", "Arlington holds off until spring", "Abbott holds off for now"):
+        assert not _RESULT_RE.search(other), other
+
+    now = datetime(2026, 12, 21, 16, 12, tzinfo=timezone.utc)          # the retry, two hours on
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="09023cf2606f0679", source="NBC 5 DFW", source_kind="rss", title=posted, summary="",
+                  url="https://www.nbcdfw.com/news/sports/ncaab/clara-silva-has-a-double-double-key-buckets-for-no-12-tcu-women-in-"
+                      "win-over-cincinnati/4120398/", category_hint="sports",
+                  published=datetime(2026, 12, 21, 1, 5, tzinfo=timezone.utc), extra={"scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="478513425"), datetime(2026, 12, 21, 13, 26, tzinfo=timezone.utc),
+                 "2026-12-21")
+    again = Story(id="e5a3e1d509999f4d", source="TCU Athletics (women's basketball)", source_kind="rss", title=recap, summary="",
+                  url="https://gofrogs.com/news/2026/12/20/womens-basketball-tcu-holds-off-cincinnati-behind-double-double-from-silva",
+                  category_hint="sports", published=datetime(2026, 12, 21, 0, 32, tzinfo=timezone.utc), extra={"scope": "local"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted"), dropped
+
+
 def test_render_1056_a_headline_a_posted_captions_first_line_told_is_the_same_story(settings):
     """Dec 20, render 1056: CBS News Texas's "North Texas families trade Christmas traditions for holiday getaways" went out on
     Dec 19 at 2:45 pm, its caption opening "DFW Airport expects 4.8 million holiday travelers.", and the next morning CBS Texas's

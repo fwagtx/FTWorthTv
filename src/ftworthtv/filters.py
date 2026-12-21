@@ -3345,6 +3345,13 @@ _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edge
                         # or over the road it names ("rolls over I-35W railing")
                         r"roll(?:s|ed)? over (?!(?:I-|Interstate|Highway|Hwy|U\.?S\.? |SH |State Highway|Loop|Spur|FM |Farm)\b)"
                         r"(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*|rolled past|"
+                        # Dec 21, render 1103: TCU Athletics' "TCU Holds off Cincinnati Behind Double-Double from Silva" read as no
+                        # result, so it was not the game NBC 5's "Silva has double-double, key buckets for No. 12 TCU women in win
+                        # over Cincinnati" (out at 7:26) told, and it waited for a retry as news of its own. A team that holds off a
+                        # named opponent, or a late rally, won; a council holds off on a vote
+                        r"(?:holds?|held|holding) off (?!(?:on|until|till|for|from|making|deciding|voting|a|an|the)\b)"
+                        r"(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*|"
+                        r"(?:holds?|held|holding) off (?:a |an |the )?(?:[\w'’-]+ ){0,2}(?:rally|charge|comeback|surge)\b|"
                         r"stuns?|stunned|upsets?|shuts? out|blanks?|outlasts?|ends? in|ended in|scorigami|final score|"
                         # Nov 27, render 298: ESPN's "Joe Milton has huge game as Eagles shock Cowboys on Thanksgiving"
                         r"shocks?|shocked|stuns?|rallies past|rally past|comes? back to beat|came back to beat|survives?|survived|"
