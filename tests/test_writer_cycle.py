@@ -14453,3 +14453,43 @@ def test_render_1115_a_transit_agencys_ride_it_video_is_a_promotion(settings):
                   extra={"scope": "local", "always_relevant": True, "channel": "Trinity Metro"})
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("69f0d30ac4e58ec2", ""), dropped
+
+
+def test_render_1116_a_stations_upload_days_after_its_skipped_article_is_that_story_again(settings):
+    """Dec 21, render 1116: NBC 5's YouTube "DPS trooper who survived crash inspires future healthcare workers in Grand
+    Prairie" went up three days after the session skipped NBC 5's article "State trooper who survived horrific crash inspires
+    ..." (Dec 18, 19:46 UTC) and was drafted at 20:43 UTC Dec 21, an hour after the three-day twin window had closed."""
+    from ftworthtv.filters import RERUN_TWIN_HOURS, filter_stories, same_headline
+    from ftworthtv.state import State
+    article = "State trooper who survived horrific crash inspires future healthcare workers in Grand Prairie"
+    video = "DPS trooper who survived crash inspires future healthcare workers in Grand Prairie | NBCDFW"
+    assert same_headline(video, article) and same_headline(article, video)
+    # a headline that adds news to the old one is a development, and another week's segment of a series is another story
+    for new, old in (("Fort Worth police search for missing 12-year-old girl, found safe",
+                      "Fort Worth police search for missing 12-year-old girl"),
+                     ("Missing 12-year-old Fort Worth girl found safe, police say",
+                      "Fort Worth police search for missing 12-year-old girl"),
+                     ("Big Game Friday: Mansfield Timberview vs. Argyle highlights",
+                      "Big Game Friday: Southlake Carroll vs. Denton Guyer highlights"),
+                     ("DFW weather: Warmer air arrives along with increased rain chances before expected Christmas cold snap",
+                      "Dallas Weather: Storms and freezing cold heading to North Texas ahead of Christmas")):
+        assert not same_headline(new, old), new
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.mark_skipped("83d68cf2ae327763", "a trooper's recovery story filed as traffic and drafted as a text card",
+                       datetime(2026, 12, 18, 19, 46, 36, tzinfo=timezone.utc), title=article)
+    desc = ("Watch a state trooper who survived a horrific crash share a message that inspires future healthcare workers. "
+            "NBC 5's Alanna Quillen explains.")
+
+    def upload(published):
+        return Story(id="320e1505f1649011", source="NBC 5 DFW", source_kind="video", title=video, summary=desc,
+                     url="https://www.youtube.com/watch?v=mrx5E5uFhso", published=published,
+                     extra={"video_id": "mrx5E5uFhso", "channel": "NBC 5 DFW", "handle": "@NBCDFW", "scope": "dfw"})
+    now = datetime(2026, 12, 21, 20, 43, 7, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([upload(datetime(2026, 12, 21, 19, 31, 52, tzinfo=timezone.utc))], settings, state, now)
+    reasons = [r for _, r in dropped]
+    assert not kept and reasons and reasons[0].startswith("the same headline as one the page posted or skipped this week"), reasons
+    # a week on, the old headline no longer holds it back
+    later = datetime(2026, 12, 18, 19, 46, 36, tzinfo=timezone.utc) + timedelta(hours=RERUN_TWIN_HOURS, minutes=30)
+    _, dropped = filter_stories([upload(later - timedelta(minutes=20))], settings, state, later)
+    assert not any(r.startswith("the same headline") for _, r in dropped), dropped

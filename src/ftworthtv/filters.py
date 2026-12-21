@@ -1,6 +1,7 @@
 """Is this story about Fort Worth, fresh, brand-safe, and what kind of story is it?"""
 from __future__ import annotations
 
+import functools
 import logging
 import re
 import unicodedata
@@ -4104,6 +4105,32 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     return not preview_and_result(a0, b0)
 
 
+# Dec 21, render 1116: NBC 5's YouTube "DPS trooper who survived crash inspires future healthcare workers in Grand Prairie"
+# went up three days after the session skipped NBC 5's article "State trooper who survived horrific crash inspires future
+# healthcare workers in Grand Prairie" (Dec 18), and was drafted an hour after the three-day twin window had closed. A station
+# uploads its segment days after its article ran, and a partner re-runs a story days later: a headline that is the same
+# headline in other words as one the page posted or skipped in the past week is that story again. Both headlines must be
+# mostly the same words: one that adds news to the old one ("..., found safe", "... dies") is a development, not a re-run
+RERUN_TWIN_HOURS = 168
+_TITLE_TAG_RE = re.compile(r"\s+\|\s+[\w .&'’-]{2,24}$")         # "... | NBCDFW": the channel's tag is no word of the story
+
+
+@functools.lru_cache(maxsize=8192)
+def _headline_stems(title: str) -> frozenset[str]:
+    return frozenset(_story_stem(w) for w in title_key(_digits_to_words(_TITLE_TAG_RE.sub("", title or ""))))
+
+
+def same_headline(a: str, b: str, share: float = 0.8) -> bool:
+    """'DPS trooper who survived crash inspires future healthcare workers in Grand Prairie | NBCDFW' and 'State trooper who
+    survived horrific crash inspires future healthcare workers in Grand Prairie': at least four content words in common, and
+    `share` of each headline's words in the other (render 1116)."""
+    ka, kb = _headline_stems(a), _headline_stems(b)
+    shared = len(ka & kb)
+    if shared < 4 or shared / max(len(ka), len(kb)) < share:
+        return False
+    return same_story(a, b)
+
+
 # Dec 21, render 1104: WFAA's "Lancaster woman shot and killed by 20-year-old man, police say" was dropped as the story of
 # "18-year-old man shot, killed in Dallas, police say", posted at 8:56 am: the two shared only a crime headline's stock words
 # (shot, killed, man, police, say, year-old), and Lancaster is no city the place list knows, so the two-cities check had one
@@ -7203,6 +7230,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
     venue_titles = state.recent_titles(now, hours=48)
     launch_titles = state.recent_titles(now, hours=24 * 30)
     skipped_titles = state.recent_skipped_titles(now, hours=72) if hasattr(state, "recent_skipped_titles") else []
+    rerun_titles = state.recent_titles(now, hours=RERUN_TWIN_HOURS) + (                  # a week of headlines (render 1116)
+        state.recent_skipped_titles(now, hours=RERUN_TWIN_HOURS) if hasattr(state, "recent_skipped_titles") else [])
     watchlist = [w.lower() for w in (rel.get("watchlist", []) or [])]
     national_terms = [w.lower() for w in (rel.get("national_keywords", []) or [])]
     min_outlets = int(rel.get("national_min_outlets", 2))
@@ -7561,6 +7590,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         stwin = next((t for t in skipped_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)), None)
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))
+            continue
+        rerun = next((t for t in rerun_titles if same_headline(story.title, t)), None) \
+            if story.source_kind in ("rss", "video") else None
+        if rerun:                                     # a station's upload days after its article (render 1116)
+            dropped.append((story, f"the same headline as one the page posted or skipped this week: {rerun[:60]}"))
             continue
         origin = first_copy_of(story, first_copy)          # a partner's re-run is as old as the first copy (render 954)
         if not is_fresh(origin, now, max_age) and not (state.deferred(story.id) and is_fresh(origin, now, DEFERRED_MAX_AGE_HOURS)):
