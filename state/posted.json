@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 8
+    "2026-12-21": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -351,7 +351,7 @@
     "2026-12-21": {
       "community": 1,
       "crime": 1,
-      "politics": 2,
+      "politics": 3,
       "sports": 3,
       "weather": 1
     }
@@ -520,7 +520,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -693,7 +693,7 @@
     "2026-12-21": {
       "dfw": 2,
       "local": 4,
-      "texas": 2
+      "texas": 3
     }
   },
   "deferred": {
@@ -701,11 +701,6 @@
       "at": "2026-12-21T04:44:57.617871+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot during argument outside Fort Worth home, police say"
-    },
-    "17bb55b91651781f": {
-      "at": "2026-12-19T21:14:06.494899+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
     "5e3f9bdd898c3e41": {
       "at": "2026-12-21T02:15:42.417492+00:00",
@@ -721,15 +716,10 @@
       "at": "2026-12-21T04:44:57.617895+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man shot, killed during argument outside Fort Worth home, police say"
-    },
-    "ee7d895a2e5d1ea8": {
-      "at": "2026-12-19T21:14:06.494912+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T10:45:00-06:00",
+  "last_post_at": "2026-12-21T15:28:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4954,6 +4944,19 @@
       "source": "City of Arlington",
       "title": "H-E-B to Anchor Major Mixed-Use Development in Arlington",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington"
+    },
+    "97d47a26bcd963e4": {
+      "at": "2026-12-21T15:28:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479332767",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5356859966928798492",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KHOU 11 Houston",
+      "title": "Texas lawmakers file bills to raise minimum wage to $15, $17 and even $20 an hour",
+      "url": "https://www.khou.com/article/news/politics/texas-minimum-wage-increase-proposals/285-2bdc4ad9-d713-4b3d-ad3c-80c081830893"
     },
     "981c655dd4f75ac7": {
       "at": "2026-12-01T12:19:00-06:00",
@@ -10891,7 +10894,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 582,
+  "total_posts": 583,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T12:42:28.733378+00:00",
@@ -10943,6 +10946,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
     },
+    "5e0284aa9d2e746c": {
+      "at": "2026-12-21T21:14:32.656188+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "How Texas GSP Rescue makes a difference for dogs in need: 11 Days of Giving"
+    },
     "6a0b43965b972fec": {
       "at": "2026-12-21T19:12:19.317722+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10964,7 +10972,7 @@
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
     "98984a0ffd82f47e": {
-      "at": "2026-12-21T17:12:59.574246+00:00",
+      "at": "2026-12-21T21:14:32.656188+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Coach's decision': Cowboys WR Pickens benched for opening series of loss"
     },
@@ -11010,7 +11018,6 @@
     }
   },
   "used_photos": [
-    "lib-gas-pump-fueling-toyota-4runner-53999956018-jpg",
     "openverse-245d4b45-1d0e-43a5-b771-9272ab306893",
     "lib-thanksgiving-turkey-on-platter-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -11089,7 +11096,8 @@
     "commons-157022535",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-fort-worth-skyline-2025-cropped-jpg",
-    "commons-193999286"
+    "commons-193999286",
+    "lib-2026-05-26-texas-state-capitol-09-jpg"
   ],
   "version": 1
 }
