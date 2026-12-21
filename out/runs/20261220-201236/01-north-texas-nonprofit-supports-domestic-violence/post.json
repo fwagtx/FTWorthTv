@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=j8heOLK5cD0",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas nonprofit supports domestic violence survivors during the holidays",
+    "caption": "WATCH: North Texas nonprofit supports domestic violence survivors during the holidays\n\nWhile the holiday season brings many families together, it can be an especially difficult time for survivors of domestic violence.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=j8heOLK5cD0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0f65fbd7e9e67574",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "North Texas nonprofit supports domestic violence survivors during the holidays",
+    "summary": "While the holiday season brings many families together, it can be an especially difficult time for survivors of domestic violence. Hope’s Door New Beginning Center, a nonprofit that has served Dallas and Collin counties for about 40 years, says it sees an increase in calls for help during the holidays. From basic necessities to holiday gifts, the organization is helping survivors navigate the challenges of escaping abusive situations during this time of year.",
+    "url": "https://www.youtube.com/watch?v=j8heOLK5cD0",
+    "published": "2026-12-21T01:43:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/j8heOLK5cD0/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "j8heOLK5cD0",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 2,
+      "feed_title": "NBC 5 DFW",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6007
+  }
+}
