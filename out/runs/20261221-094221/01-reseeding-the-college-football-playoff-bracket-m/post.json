@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-094221/01-reseeding-the-college-football-playoff-bracket-m/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-094221/01-reseeding-the-college-football-playoff-bracket-m/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Reseeding the College Football Playoff bracket: Miami unseats Texas as No. 5 seed entering quarterfinals",
+    "caption": "Georgia commands the top spot while four rested contenders look to reverse a brutal 1-7 quarterfinal record for teams coming off a first-round bye. Three of the four opening-round games in the College Football Playoff came down to the final minutes.\n\nNo. 11 seed Iowa became the lowest-seeded team to ever win a CFP game, rallying to beat Tennessee 25-24. Miami built a lead, watched it evaporate, then came back improbably to knock off Texas Tech in double overtime.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/college-football/news/college-football-playoff-bracket-reseeding-2026-field-quarterfinals/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "aa7f56acce896c53",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Reseeding the College Football Playoff bracket: Miami unseats Texas as No. 5 seed entering quarterfinals",
+    "summary": "Georgia commands the top spot while four rested contenders look to reverse a brutal 1-7 quarterfinal record for teams coming off a first-round bye. Three of the four opening-round games in the College Football Playoff came down to the final minutes. No. 11 seed Iowa became the lowest-seeded team to ever win a CFP game, rallying to beat Tennessee 25-24. Miami built a lead, watched it evaporate, then came back improbably to knock off Texas Tech in double overtime. BYU knocked off Indiana , the defending national champion, in perhaps the most physical game of the first round, 31-21. Then there was Texas, which walloped Boise State 44-18. Predictably, the critics pushed to the front of the line, decrying the Group of Six's postseason involvement after dropping to 0-5 all-time in the playoff. But that won't continue forever, especially with the field doubling to 24 teams next season. The…",
+    "url": "https://www.cbssports.com/college-football/news/college-football-playoff-bracket-reseeding-2026-field-quarterfinals/",
+    "published": "2026-12-21T15:23:23+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/21/20d15893-88af-437f-8378-87f8215010c6/miami-football.png",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6549
+  }
+}

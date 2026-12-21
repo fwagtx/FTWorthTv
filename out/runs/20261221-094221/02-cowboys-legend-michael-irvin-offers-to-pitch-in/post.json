@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T16:07:21.530521+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-094221/02-cowboys-legend-michael-irvin-offers-to-pitch-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-094221/02-cowboys-legend-michael-irvin-offers-to-pitch-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys legend Michael Irvin offers to pitch in 'personal money' to hire away Bill Belichick",
+    "caption": "The Pro Football Hall of Famer wants to bring UNC's coach to Dallas. Michael Irvin is pushing for the Dallas Cowboys to hire Bill Belichick as the franchise's next head coach, and he's willing to put his money where his mouth is.\n\n\"That would be one of the most glorious days of my life,\" Irvin told Outkick in a recent interview.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/cowboys-coaching-michael-irvin-offers-to-pitch-in-personal-money-bill-belichick/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b817021545a0510d",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Cowboys legend Michael Irvin offers to pitch in 'personal money' to hire away Bill Belichick",
+    "summary": "The Pro Football Hall of Famer wants to bring UNC's coach to Dallas. Michael Irvin is pushing for the Dallas Cowboys to hire Bill Belichick as the franchise's next head coach, and he's willing to put his money where his mouth is. Brian Schottenheimer remains employed despite the Cowboys' 5-9 slide this season, but Irvin said he would \"pitch in personal money\" to land Belichick, who is finishing his second season at North Carolina in Duke's Mayo Bowl later this month. \"That would be one of the most glorious days of my life,\" Irvin told Outkick in a recent interview . Irvin helped the Cowboys win three Super Bowls during the 1990s and said he has always respected one of football's legendary leaders. Belichick, a six-time Super Bowl champion as coach of the New England Patriots , stiff-armed NFL speculation earlier this month , saying he was focused on the Tar Heels' final game. \"I love…",
+    "url": "https://www.cbssports.com/nfl/news/cowboys-coaching-michael-irvin-offers-to-pitch-in-personal-money-bill-belichick/",
+    "published": "2026-12-21T15:34:36+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/21/c35cb693-9331-4002-9068-d55e5d4c222f/mcihaelirvin.png",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6465
+  }
+}
