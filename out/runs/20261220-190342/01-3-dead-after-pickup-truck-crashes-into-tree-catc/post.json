@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-190342/01-3-dead-after-pickup-truck-crashes-into-tree-catc/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-190342/01-3-dead-after-pickup-truck-crashes-into-tree-catc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "3 dead after pickup truck crashes into tree, catches fire in Arlington",
+    "caption": "Police say five people were in the pickup when it hit a sign and slammed into a tree before catching fire. Three people were killed and two others were injured in a fiery pickup truck crash in Arlington early this morning, police said.\n\nOfficers responded to the scene in the 2000 block of Timberlake Drive at approximately 1:38 a.m. Upon arrival they found the pickup truck fully engulfed in flames.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/3-dead-after-pickup-truck-crashes-into-tree-catches-fire-in-arlington/4120265/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "27aca86ff1c3c18e",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "3 dead after pickup truck crashes into tree, catches fire in Arlington",
+    "summary": "Police say five people were in the pickup when it hit a sign and slammed into a tree before catching fire. Three died, two were hurt. Three people were killed and two others were injured in a fiery pickup truck crash in Arlington early this morning, police said. Five people were inside the pickup truck when it went off the road on Timberlake Drive, hit a street sign and slammed into a tree before catching fire. Officers responded to the scene in the 2000 block of Timberlake Drive at approximately 1:38 a.m. Upon arrival they found the pickup truck fully engulfed in flames. The driver and two passengers died at the scene, police said. The two other people were taken to the hospital with non-life-threatening injuries. Investigators are still working to determine what caused the crash. The Tarrant County Medical Examiner’s Office will release the names of the deceased once their identities…",
+    "url": "https://www.nbcdfw.com/news/local/3-dead-after-pickup-truck-crashes-into-tree-catches-fire-in-arlington/4120265/",
+    "published": "2026-12-20T23:46:03+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/0_08-KXAS-WKND-5P-SUN-_-VO-DFW-Arlington-Timberlake-Dr-Fatal-Crash-.png?fit=1920,1080&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 3,
+    "score": 1.0893
+  }
+}
