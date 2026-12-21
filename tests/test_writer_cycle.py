@@ -14231,3 +14231,45 @@ def test_render_1108_a_teams_top_5_at_a_position_is_a_history_list(settings):
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept
     assert [r for _, r in dropped] == ["a team's all-time list (the best to play for it), a history feature, not news"], dropped
+
+
+def test_render_1110_a_file_named_upload_and_a_late_address_video_are_no_news(settings):
+    """Dec 21, render 1110: the City of Fort Worth's YouTube upload "Fort Worth Forward - 311 Call Center FINAL" (no description,
+    one view) was drafted as a link post: its title is its editing file's name and reports nothing. A minute later the City put
+    up "State of the City 2026", eleven days after WFAA's "Fort Worth Mayor Mattie Parker will deliver her last state of the city
+    speech" went out: a place's annual address is one event a year, and a video of it within a month is that story again."""
+    from ftworthtv.filters import file_name_title, filter_stories
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    for t in ("Fort Worth Forward - 311 Call Center FINAL", "Holiday lights PSA_final_v2", "council_recap_EXPORT", "Mayor update.mp4",
+              "Budget explainer v2", "Parks promo FINAL CUT"):
+        assert file_name_title(t), t
+    for t in ("Fort Worth Forward - 311 Call Center", "The Final Four comes to Fort Worth", "FINAL: TCU beats Baylor 31-24",
+              "TCU vs. Baylor: The Final", "State of the City 2026", "Arlington ISD board approves final budget",
+              "City Council Meeting | December 8, 2026"):
+        assert not file_name_title(t), t
+
+    now = datetime(2026, 12, 21, 17, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="60c11e89a01bf42b", source="WFAA", source_kind="video",
+                  title="Fort Worth Mayor Mattie Parker will deliver her last state of the city speech", summary="",
+                  url="https://www.youtube.com/watch?v=sotc", published=datetime(2026, 12, 10, 11, 0, tzinfo=timezone.utc),
+                  extra={"scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), datetime(2026, 12, 10, 12, 27, tzinfo=timezone.utc),
+                 "2026-12-10")
+
+    def video(i, title, source="City of Fort Worth"):
+        return Story(id=i, source=source, source_kind="video", official=True, title=title, summary="",
+                     url=f"https://www.youtube.com/watch?v={i}", published=datetime(2026, 12, 21, 17, 10, tzinfo=timezone.utc),
+                     category_hint="community", extra={"scope": "local", "always_relevant": True})
+
+    kept, dropped = filter_stories([video("kOn6PE_1IVo", "Fort Worth Forward - 311 Call Center FINAL"),
+                                    video("sotc2026", "State of the City 2026"),
+                                    video("arl2026", "State of the City 2026", source="City of Arlington")], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert "editing file's name" in reasons.get("kOn6PE_1IVo", ""), dropped
+    assert reasons.get("sotc2026", "").startswith("a video of an annual address already posted"), dropped
+    assert "annual address" not in reasons.get("arl2026", ""), dropped          # another city's address is its own event

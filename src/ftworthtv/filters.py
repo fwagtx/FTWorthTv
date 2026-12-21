@@ -1305,6 +1305,21 @@ def same_annual_address(text: str, posted_title: str) -> bool:
                for p in _TARRANT_PLACES + _NON_TARRANT_PLACES)
 
 
+# Dec 21, render 1110: the City of Fort Worth's YouTube upload "Fort Worth Forward - 311 Call Center FINAL" (no description, one
+# view, put up a minute before "State of the City 2026", eleven days after the mayor's address) was drafted as a link post: its
+# title is its editing file's name, a series name and a department, and reports nothing. An official channel's video whose title
+# ends on an editing tag (FINAL, EXPORT, MASTER, _final_v2, .mp4) is an upload of a file, not a headline. A title that only
+# opens on "FINAL:" (a score) or says "the Final Four" stays
+_FILE_NAME_TITLE_RE = re.compile(r"(?:\s|[_-])(?:FINAL|EXPORT|MASTER|RENDER|DRAFT)(?:[ _-]?(?:[vV]?\d+|CUT|EDIT))?\s*$|"
+                                 r"[_-](?i:final|export|master|draft)(?:[_-]?(?i:v)?\d+)?\s*$|"
+                                 r"[ _-][vV]\d+(?:\.\d+)?\s*$|\.(?i:mp4|mov|m4v|avi|wmv)\s*$")
+
+
+def file_name_title(title: str) -> bool:
+    """'Fort Worth Forward - 311 Call Center FINAL': a video titled with its editing file's name (render 1110)."""
+    return bool(_FILE_NAME_TITLE_RE.search(title or ""))
+
+
 def same_topic_phrase(text: str, posted_title: str) -> bool:
     """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days, or
     names the same place's annual address ("State of the City") as that story (render 762)."""
@@ -7289,6 +7304,16 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if vtwin:
                 dropped.append((story, f"a video of a story already posted: {vtwin[:60]}"))
                 continue
+            # Dec 21, render 1110: the City put up "State of the City 2026" eleven days after WFAA's "Fort Worth Mayor Mattie
+            # Parker will deliver her last state of the city speech" went out. A place's annual address is one event a year: a
+            # video of it within a month of a post on it is that story again, the channel's own name giving the place
+            atwin = state.recent_title_like(f"{story.title} ({story.source})", now, hours=24 * 30, match=same_annual_address)
+            if atwin:
+                dropped.append((story, f"a video of an annual address already posted: {atwin[:60]}"))
+                continue
+        if story.source_kind == "video" and story.official and file_name_title(story.title):
+            dropped.append((story, "a video titled with its editing file's name (\"FINAL\"): an upload, not a headline"))  # render 1110
+            continue
         if story.source_kind == "video" and highlight_reel(story.title):
             dropped.append((story, "a team's highlight reel video"))
             continue
