@@ -1,0 +1,72 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-075251/01-made-in-tarrant-colleyville-bakery-rises-to-the/post.jpg",
+    "credit": "Photo: Grant Hutchins via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Barbecue_from_Terry_Black%27s.jpg",
+    "photo_id": "commons-175780900",
+    "subject": "beat:Texas barbecue plate"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-075251/01-made-in-tarrant-colleyville-bakery-rises-to-the/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community",
+    "caption": "GrainRoot began operating at local farmers markets in 2023. Radu Cornea previously baked bread for friends and family.\n\nThe hobby garnered attention — and demand. So the native of Romania decided to start GrainRoot Sourdough Breads and Pastry, a bakery based in Colleyville.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/21/made-in-tarrant-colleyville-bakery-rises-to-the-occasion-making-bread-creating-community/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Colleyville, TX"
+  },
+  "story": {
+    "id": "6d47dc3f1c3e9167",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community",
+    "summary": "GrainRoot began operating at local farmers markets in 2023. Editor’s note: Made in Tarrant is an occasional Q&A series on small businesses started in Tarrant County. Submit your business here . Radu Cornea previously baked bread for friends and family. The hobby garnered attention — and demand. So the native of Romania decided to start GrainRoot Sourdough Breads and Pastry, a bakery based in Colleyville. GrainRoot stands out compared to other competitors due to the meticulous and long process Cornea goes through to make the bread. The business uses organic flour and naturally ferments all of their bread. As Cornea says, “There’s no shortcuts.” Since its first farmers market in December 2023, GrainRoot’s popularity in the area has grown along with the number of products offered. The business now has a storefront located at 6400 Colleyville Blvd., and has added new offerings such as…",
+    "url": "https://fortworthreport.org/2026/12/21/made-in-tarrant-colleyville-bakery-rises-to-the-occasion-making-bread-creating-community/",
+    "published": "2026-12-21T13:30:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/958084077_2249140139368453_4858223054831077084_n-e1797828529361-300x159.jpg",
+    "image_credit": "Photo: GrainRootSourdough Breads and Pastry / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "News",
+        "Made in Tarrant"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "GrainRoot sells an assortment of bread products, including pizza, croissants, pastries and sourdough. (Courtesy | GrainRootSourdough Breads and Pastry)",
+      "page_credit": "GrainRootSourdough Breads and Pastry",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/958084077_2249140139368453_4858223054831077084_n-e1797828529361.jpg?fit=1778%2C945&ssl=1",
+          "caption": "GrainRoot sells an assortment of bread products, including pizza, croissants, pastries and sourdough. (Courtesy | GrainRootSourdough Breads and Pastry)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/957926401_1049853207373023_5665187274502881432_n-edited.jpg?fit=946%2C1458&ssl=1",
+          "caption": "GrainRoot sells an assortment of bread products, including pizza, croissants, pastries and sourdough. (Courtesy | GrainRootSourdough Breads and Pastry)"
+        }
+      ]
+    },
+    "category": "food",
+    "relevance": 4,
+    "score": 1.6278
+  }
+}

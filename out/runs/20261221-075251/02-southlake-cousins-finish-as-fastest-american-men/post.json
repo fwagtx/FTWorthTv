@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T14:17:51.542623+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-075251/02-southlake-cousins-finish-as-fastest-american-men/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-075251/02-southlake-cousins-finish-as-fastest-american-men/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th",
+    "caption": "Two cousins from Southlake are among the fastest American men to finish the Runbuk's Antarctic Ice Marathon, after completing the 26.2-mile race in 4 hours, 17 minutes and tying for seventh place. Kaleb Bryan and Giovanni Ganzalez have only been running for about three years, but their shared passion for challenging themselves led them to take on one of the most extreme marathon experiences imaginable.\n\nFor the cousins, the challenge was about more than running.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/southlake-cousins-antarctic-ice-marathon-finish-tied-7th/4120319/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Southlake, TX"
+  },
+  "story": {
+    "id": "a94aba74a72b25b5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th",
+    "summary": "Kaleb Bryan and Giovanni Ganzalez trained for months and finished the Antarctic Ice Marathon in 4:17, tying for seventh place. Two cousins from Southlake are among the fastest American men to finish the Runbuk's Antarctic Ice Marathon, after completing the 26.2-mile race in 4 hours, 17 minutes and tying for seventh place. Kaleb Bryan and Giovanni Ganzalez have only been running for about three years, but their shared passion for challenging themselves led them to take on one of the most extreme marathon experiences imaginable. For the cousins, the challenge was about more than running. It was about pushing their limits and taking on an unforgettable experience together. \"Everyone there gives, goes all in, in everything that they do. So we were all there to run a marathon, but we all wanted to do the most extreme marathon. We all wanted it to go all in on this experience,\" Bryan said.…",
+    "url": "https://www.nbcdfw.com/news/local/southlake-cousins-antarctic-ice-marathon-finish-tied-7th/4120319/",
+    "published": "2026-12-21T04:04:23+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/9Y0A2835.jpg?quality=85&strip=all&fit=3457,2305",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3381
+  }
+}
