@@ -9957,6 +9957,83 @@ def test_render_1084_a_step_of_a_scene_never_ends_the_caption_without_its_next_b
     assert not _NEXT_BEAT_RE.match("Firefighters said no one was hurt in the fire.")
 
 
+def test_render_1086_the_lede_that_names_whom_the_next_sentence_calls_by_surname_stays(settings):
+    """Dec 20, render 1086: NBC 5's AP story "Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams" lost
+    its 254-character lede (the 30-23 score, "Matthew Stafford threw scoring passes ...") for its length, and the caption went
+    on "Stafford passed for 180 yards ...": a quarterback by his surname alone and no final score. The sentence that gives the
+    full name of someone the next one opens on by surname alone runs 40 characters long to stay; a place ("North Texas") is not
+    a name, and a surname the caption already gives needs nothing more."""
+    from ftworthtv.writer import _named_by_surname, write_copy
+    now = datetime(2026, 12, 21, 0, 52, tzinfo=timezone.utc)
+    summary = ("Dak Prescott rushed for a career high-tying three touchdowns for the Cowboys (5-9), but their third consecutive loss "
+               "means they will miss the playoffs in three straight seasons for the first time since 2013. Blake Corum rushed for "
+               "150 yards and a touchdown, Matthew Stafford threw scoring passes to Kyren Williams and Konata Mumpfield in the "
+               "second half, and the Los Angeles Rams eliminated the Dallas Cowboys from playoff contention with a 30-23 victory "
+               "Sunday. Stafford passed for 180 yards and receiver Xavier Smith rushed for a go-ahead score for the Rams (8-6), who "
+               "scored on their first four drives of the second half to take control. Los Angeles has won six of eight overall "
+               "after snapping a two-game skid, but its playoff hopes hinge on beating the defending champion Seattle Seahawks "
+               "twice in the final three weeks of a season that began with enormous promise and expectation. Dak Prescott…")
+    st = Story(id="5f35ff8505291cf3", source="NBC 5 DFW", source_kind="rss",
+               url="https://www.nbcdfw.com/news/sports/nfl/dallas-cowboys/cowboys-rams-game-recap/4010000/",
+               published=datetime(2026, 12, 21, 0, 30, tzinfo=timezone.utc),
+               title="Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams", summary=summary,
+               extra={"scope": "dfw"})
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert "with a 30-23 victory Sunday." in copy.caption, copy.caption
+    assert copy.caption.index("Matthew Stafford") < copy.caption.index("Stafford passed"), copy.caption
+    lede = ("Blake Corum rushed for 150 yards and a touchdown, Matthew Stafford threw scoring passes to Kyren Williams and Konata "
+            "Mumpfield in the second half, and the Los Angeles Rams eliminated the Dallas Cowboys from playoff contention with a "
+            "30-23 victory Sunday.")
+    nxt = "Stafford passed for 180 yards and receiver Xavier Smith rushed for a go-ahead score for the Rams (8-6)."
+    assert _named_by_surname(nxt, lede, [])
+    assert not _named_by_surname(nxt, lede, ["Matthew Stafford threw for 180 yards."])      # the caption already named him
+    assert not _named_by_surname(nxt, lede, [], "Matthew Stafford leads Rams past Cowboys")   # so did the headline
+    assert not _named_by_surname("Texas has more freeze warnings than any state.",
+                                 "Freezing rain moved across North Texas overnight, and more than 300 crashes were reported.", [])
+    assert not _named_by_surname("The Rams scored on four straight drives.", lede, [])        # a team is not a surname
+
+
+def test_render_1086_the_dek_gives_way_to_the_lede_that_says_it_with_its_source(settings):
+    """Dec 20, render 1086: ESPN's dek "Cowboys wide receiver George Pickens was disciplined for off-field issues as he was
+    kept off the field ..." opened the caption of "Source: Cowboys' Pickens benched for 1st series for disciplinary reasons",
+    and the lede that says it "according to a source" (231 characters) went for its length: the caption told a reported claim
+    as fact, then "The source said recently ..." with no source before it. The dek's claim again with the attribution the dek
+    left out runs 40 characters long and takes the dek's place; a dek that names its source keeps its place."""
+    import re
+    from ftworthtv.writer import _attributes_dek, write_copy
+    now = datetime(2026, 12, 21, 0, 52, tzinfo=timezone.utc)
+    summary = ("Cowboys wide receiver George Pickens was disciplined for off-field issues as he was kept off the field for the "
+               "first series Sunday against the Rams. INGLEWOOD, Calif. -- For the second time in as many seasons, Dallas Cowboys "
+               "wide receiver George Pickens was disciplined for off-field issues, according to a source, as he was kept off the "
+               "field for the first series Sunday against the Los Angeles Rams . Last year against the Las Vegas Raiders , he was "
+               "benched for the opening series as well. The source said recently that Pickens missed some \"team requirements "
+               "that were not met over the course of the week.\" Pickens still finished Sunday's game as the team's leading "
+               "receiver with five catches for 90 yards. The Cowboys, however, lost 30-23 and were eliminated from playoff "
+               "contention for the third straight season. Asked last week about how Pickens has been off the field this season "
+               "compared…")
+    st = Story(id="98984a0ffd82f47e", source="ESPN Top Headlines", source_kind="rss",
+               url="https://www.espn.com/nfl/story/_/id/50841379/pickens-benched-1st-series-disciplinary-reasons",
+               published=datetime(2026, 12, 21, 0, 20, tzinfo=timezone.utc),
+               title="Source: Cowboys' Pickens benched for 1st series for disciplinary reasons", summary=summary,
+               extra={"scope": "dfw"})
+    st.category = "sports"
+    copy, _ = write_copy(st, settings, now, force_template=True)
+    assert copy.caption.startswith("For the second time in as many seasons, Dallas Cowboys wide receiver George Pickens was "
+                                   "disciplined for off-field issues, according to a source,"), copy.caption
+    assert copy.caption.index("according to a source") < copy.caption.index("The source said"), copy.caption
+    assert not copy.caption.startswith("Cowboys wide receiver"), copy.caption                 # the dek said once, not twice
+    dek = "Police arrested a man accused of setting a fire at an east Fort Worth apartment complex on Sunday."
+    lede = ("Police arrested a man accused of setting a fire at an east Fort Worth apartment complex on Sunday, according to the "
+            "Fort Worth Fire Department.")
+    raw = re.sub(r"\W+", " ", dek).strip().lower()
+    assert _attributes_dek([dek], lede, raw)
+    assert not _attributes_dek([dek + " Police said."], lede, raw)                            # not the dek
+    said = "Police said they arrested a man accused of setting a fire at an east Fort Worth apartment complex on Sunday."
+    assert not _attributes_dek([said], lede, re.sub(r"\W+", " ", said).strip().lower())     # the dek names its source
+    assert not _attributes_dek([dek], "The complex has 40 units, according to the city.", raw)   # another claim
+
+
 def test_render_804_a_missing_persons_caption_keeps_the_alerts_tip_line(settings):
     """Dec 12, render 804: NBC 5's "Amber Alert issued for missing teen from Pilot Point" ended its caption on where Chloe
     Aviles was last seen: the four-sentence cap left out the alert's own ask ("People are urged to call 911 if they see the

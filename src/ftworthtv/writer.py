@@ -788,8 +788,37 @@ def _names_dropped_group(part: str, dropped: list[str], kept: list[str], title: 
 
 def _named_by_next(part: str, following: str, kept: list[str], title: str = "") -> bool:
     """The sentence the next one points back at ("State regulators requesting ..." before "The request comes after ...", "A
-    report from the Environment Texas Research & Policy Center ..." before "Advocates with the group ...")."""
-    return _names_dropped_act(following, [part], kept, title) or _names_dropped_group(following, [part], kept, title)
+    report from the Environment Texas Research & Policy Center ..." before "Advocates with the group ...", "..., Matthew
+    Stafford threw scoring passes ..." before "Stafford passed for 180 yards ...")."""
+    return (_names_dropped_act(following, [part], kept, title) or _names_dropped_group(following, [part], kept, title)
+            or _named_by_surname(following, part, kept, title))
+
+
+# Dec 20, render 1086: NBC 5's AP story "Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams" lost its
+# lede ("Blake Corum rushed for 150 yards and a touchdown, Matthew Stafford threw scoring passes to Kyren Williams and Konata
+# Mumpfield in the second half, and the Los Angeles Rams eliminated the Dallas Cowboys from playoff contention with a 30-23
+# victory Sunday.", 254 characters) for its length, and the caption went on "Stafford passed for 180 yards ...": a quarterback
+# by his surname alone, introduced nowhere, and no final score. The sentence that gives the full name of someone the next one
+# opens on by surname alone is the sentence that one points back at: it may run 40 characters long to stay. "North Texas" and
+# "Fort Worth" are places, not a first name and a surname
+_FULL_NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:[-'’][A-Z]?[a-z]+)?) (?:[A-Z]\. )?([A-Z][a-z]+(?:[-'’][A-Z]?[a-z]+)?)\b")
+_PLACE_FIRST = frozenset("""North South East West Northeast Northwest Southeast Southwest Central Fort New San Santa Los Las El
+    La Grand Lake Mount Port Saint St Upper Lower Greater Downtown United Texas Dallas Tarrant Arlington Denton Collin""".split())
+
+
+def _named_by_surname(following: str, part: str, kept: list[str], title: str = "") -> bool:
+    """`following` opens on someone's surname alone ("Stafford passed for 180 yards ...") whom `part` names in full ("Matthew
+    Stafford threw ...") and no kept sentence nor the headline names (render 1086)."""
+    have = f"{' '.join(kept)} {title or ''}"
+    for m in _FULL_NAME_RE.finditer(part or ""):
+        first, last = m.group(1), m.group(2)
+        if first in _NOT_A_NAME or first in _PLACE_FIRST or last in _NOT_A_NAME:
+            continue
+        if re.search(rf"\b{re.escape(last)}\b", have):
+            continue                                  # the caption or the headline already says who that is
+        if re.match(rf"{re.escape(last)}(?:['’]s)?\s+[a-z]", following or ""):
+            return True
+    return False
 
 
 # Dec 6, render 609: CBS News Texas's "Pedestrian killed in street racing incident, Fort Worth police say" kept "He is not
@@ -1409,6 +1438,28 @@ def _word_set(s: str, names_only: bool = False) -> set[str]:
     return {re.sub(r"[’']s$", "", w.lower()) for i, w in enumerate(words) if not names_only or (i and w[:1].isupper())}
 
 
+# Dec 20, render 1086: ESPN's dek "Cowboys wide receiver George Pickens was disciplined for off-field issues as he was kept off
+# the field for the first series Sunday against the Rams." opened the caption of "Source: Cowboys' Pickens benched for 1st
+# series for disciplinary reasons", and the lede that says it with its source ("For the second time in as many seasons, ...
+# was disciplined for off-field issues, according to a source, as he was kept off the field ...", 231 characters) went for its
+# length: the caption told a reported claim as fact, then "The source said recently ..." with no source before it. The dek's
+# claim said again with the attribution the dek left out may run 40 characters long, and it takes the dek's place
+_ATTRIBUTED_RE = re.compile(r"\baccording to\b|\b(?:a|one|two|three|several|multiple|league|team) sources?\b|"
+                            r"\bsources? (?:said|say|says|told|confirmed)\b|\b(?:said|says|told)\b", re.I)
+
+
+def _attributes_dek(out: list[str], part: str, raw_first: str) -> bool:
+    """`part` says the caption's only sentence, the feed's dek, again (nine in ten of its words) with an attribution the dek
+    does not give ("according to a source", "police said") (render 1086). A sentence that only opens on the dek's words ("The
+    former Texas high school coaching legend ... takes over in Waco ...") says something else."""
+    if len(out) != 1 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first or "…" in part or "..." in part:
+        return False
+    if _ATTRIBUTED_RE.search(out[0]) or not _ATTRIBUTED_RE.search(part):
+        return False
+    dek = _content_stems(out[0])
+    return len(dek) >= 4 and len(dek & _content_stems(part)) >= 0.9 * len(dek)
+
+
 def _dek_with_its_day(out: list[str], part: str, raw_first: str) -> bool:
     """`part` says seven of the caption's dek's own words in a row again (names left out, a date read as its month), names
     the day the dek does not and every name it gives, can open a caption, and repeats none of the other sentences kept."""
@@ -1742,6 +1793,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             elif (len(part) <= limit + 40 and not trimmed and k + 1 < len(merged)
                   and _named_by_next(part, merged[k + 1], out, title)):
                 cap = limit + 40      # Dec 11, render 774: "State regulators requesting ..." before "The request comes after ..."
+            elif len(part) <= limit + 40 and not trimmed and _attributes_dek(out, part, raw_first):
+                cap = limit + 40      # Dec 20, render 1086: the dek's claim again, "according to a source"
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if out and last_kept == k - 1 and _SHORT_DENIAL_RE.match(part):
@@ -1774,7 +1827,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             # improvement project is currently being outlined for the McCart Avenue-Berry Street area.", went as its repeat;
             # the caption never said what the plan was. The sentence that names it takes the dek's place
             if not (_fuller_than_dek(out, part, title, raw_first) or _says_dek_fuller(out, part, raw_first)
-                    or _names_more_of_headline(out, part, title, raw_first)):
+                    or _names_more_of_headline(out, part, title, raw_first) or _attributes_dek(out, part, raw_first)):
                 continue
             swap = True
         else:
