@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 10
+    "2026-12-20": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -343,7 +343,7 @@
       "community": 2,
       "crime": 2,
       "politics": 1,
-      "sports": 1,
+      "sports": 2,
       "traffic": 1,
       "weather": 2
     }
@@ -508,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -675,7 +675,7 @@
       "texas": 1
     },
     "2026-12-20": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 6
     }
   },
@@ -722,7 +722,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T19:01:00-06:00",
+  "last_post_at": "2026-12-20T19:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4579,6 +4579,19 @@
       "source": "The Texas Tribune",
       "title": "“We need to be compensated”: Texas Tech chair pushed Fermi data center company for lucrative deals, despite university ties",
       "url": "https://feeds.texastribune.org/link/16799/17536360/texas-tech-cody-campbell-board-fermi-data-center-matador"
+    },
+    "8fea87d81e7fff4d": {
+      "at": "2026-12-20T19:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "477732659",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2412931326462507108",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "ESPN NBA",
+      "title": "In final outing as teenager, Flagg pours in 48 points in Mavericks victory",
+      "url": "https://www.espn.com/nba/story/_/id/50835272/cooper-flagg-authors-48-point-night-mavericks-victory"
     },
     "903c3234904f768b": {
       "at": "2026-12-19T07:41:00-06:00",
@@ -10624,7 +10637,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 570,
+  "total_posts": 571,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-20T23:12:23.801731+00:00",
