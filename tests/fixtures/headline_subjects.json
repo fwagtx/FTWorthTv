@@ -1407,5 +1407,14 @@
    "skyline-night"
   ],
   "lesson": "Dec 21, render 1098: CBS News Texas's story of the Thomas Effect filling 1,000 stockings for people experiencing homelessness was drafted with the library's only Christmas file, a lit gift-box decoration on a square in Warsaw (Thomas Quine, CC BY 2.0), the third Fort Worth story it stood in for: a nonprofit or charity at work, people in need or without a home, and stockings, gift bags or care packages being filled are a holiday deed (library._HOLIDAY_DEED_RE), and a decoration is no picture of one"
+ },
+ {
+  "title": "Fire causes closure of Whataburger near SH 130 in Hutto",
+  "body": "The cause of the fire remains under investigation.",
+  "category": "breaking",
+  "scope": "texas",
+  "mode": "entity",
+  "happened": true,
+  "lesson": "Dec 21, render 1099: KVUE's fire at a Hutto Whataburger was filed as \"other\" Texas news and drafted with the library's Whataburger meal on a hotel desk (WhisperToMe, CC0): \"fire causes\" was not on the fire-verb list, so the fire was no happening and the chain's file photo stood in for it; a fire that causes, closes, forces, leaves or threatens something is a fire that happened (filters._FIRE_TITLE_RE), it takes a picture of the fire or a text card, and a station's feed tag for a county outside the Metroplex marks the story as that county's news (filters.other_metro_tags)"
  }
 ]

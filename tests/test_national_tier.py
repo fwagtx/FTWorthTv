@@ -714,3 +714,49 @@ def test_render_1032_a_poll_of_scouts_on_a_hypothetical_is_a_feature(settings, n
                   published=now - timedelta(minutes=40), extra={"national": True})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dict((s.id, r) for s, r in dropped)["espn-poll"] == "a national outlet's magazine feature or explainer, not news"
+
+
+def test_render_1099_a_fire_that_closes_a_business_and_a_stations_county_tag(settings, now):
+    """Dec 21, render 1099: KVUE's "Fire causes closure of Whataburger near SH 130 in Hutto" passed as Texas "other" news
+    (kvue.com/article/news/local/<slug>/..., tagged "williamson-county" in the feed) and was drafted with a library photo of a
+    Whataburger meal: the fire verb list lacked "causes", and the station's links no longer carry the county folder."""
+    from ftworthtv.filters import fire_incident, infer_category, other_metro_tags
+    from ftworthtv.images.subject import happened
+
+    hutto = "Fire causes closure of Whataburger near SH 130 in Hutto"
+
+    def cat(title):
+        return infer_category(Story(id="x", title=title, url="u", source="KVUE Austin", source_kind="rss", summary=""))
+
+    for t in (hutto, "Fire forces evacuation of Fort Worth apartment complex", "Fire leaves Arlington family without a home",
+              "Fire shuts down I-35W lanes in north Fort Worth", "Fire threatens homes near Lake Worth"):
+        assert fire_incident(t) and cat(t) == "breaking", t
+    assert happened(hutto)
+    for t in ("Cowboys fire left tackle coach after loss", "Fire safety tips: what causes most holiday house fires",
+              "Fort Worth fire academy graduates 40 recruits"):
+        assert not fire_incident(t), t
+
+    def kvue(tags, source="KVUE Austin", url="https://www.kvue.com/article/news/local/fire-causes-closure-whataburger/269-1"):
+        return Story(id="k", source=source, source_kind="rss", title=hutto, url=url, summary="",
+                     published=now - timedelta(hours=1), extra={"feed_tags": tags})
+
+    assert other_metro_tags(kvue(["local", "news", "williamson-county", "home"]))
+    assert other_metro_tags(kvue(["Hays County"]))
+    assert not other_metro_tags(kvue(["local", "tarrant-county"]))
+    assert not other_metro_tags(kvue(["williamson-county", "dallas-county"]))     # a story that reaches the Metroplex too
+    assert not other_metro_tags(kvue(["palo-pinto-county"]))
+    assert not other_metro_tags(kvue(["local", "news"]))
+    assert not other_metro_tags(kvue([]))
+    assert not other_metro_tags(kvue(["williamson-county"], source="Texas Tribune", url="https://www.texastribune.org/2026/12/21/x/"))
+
+    # in the run: a Hutto story that is no fire goes as another metro's local story on its tag alone (its link has no county)
+    state = State(settings.state_path)
+    story = Story(id="h", source="KVUE Austin", source_kind="rss", title="H-E-B to open new store near SH 130 in Hutto next fall",
+                  url="https://www.kvue.com/article/news/local/heb-new-store-sh-130-hutto/269-2",
+                  summary="The Texas grocer says the store will open next fall.",
+                  published=now - timedelta(hours=1), extra={"feed_tags": ["local", "williamson-county"]})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and [d[1] for d in dropped] == ["another metro's local story"]
+    story.extra = {"feed_tags": ["local"]}
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert [k.id for k in kept] == ["h"]

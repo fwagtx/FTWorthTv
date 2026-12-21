@@ -3132,6 +3132,26 @@ def other_metro_url(url: str) -> bool:
     return any(st in low for st in OTHER_METRO_STATIONS) and bool(re.search(r"/(?:things-to-do|events|entertainment/events)/", low))
 
 
+# Dec 21, render 1099: KVUE's "Fire causes closure of Whataburger near SH 130 in Hutto" (kvue.com/article/news/local/<slug>/...)
+# passed as Texas news: the station's links no longer carry the county folder the URL check reads (render 442), but its feed
+# still tags the item with the county ("williamson-county"), and a county outside the Metroplex is another region's local news
+_COUNTY_TAG_RE = re.compile(r"([a-z]+(?:-[a-z]+)?)-county")
+
+
+def other_metro_tags(story) -> bool:
+    """An out-of-market station's feed item tagged only with counties outside the Metroplex ("williamson-county",
+    "hays-county") is that county's local story; one that also names a Metroplex county is not."""
+    src = f"{story.source or ''} {story.url or ''}".lower()
+    if not any(st in src for st in OTHER_METRO_STATIONS):
+        return False
+    counties = set()
+    for t in (story.extra or {}).get("feed_tags") or []:
+        m = _COUNTY_TAG_RE.fullmatch(re.sub(r"\s+", "-", str(t).strip().lower()))
+        if m:
+            counties.add(m.group(1))
+    return bool(counties) and not counties & DFW_COUNTIES
+
+
 # Nov 26, render 283: KXAN's "Rabid dog found in San Marcos as Texas rabies cases top 2025 totals" passed for "Texas" in its
 # second clause: the headline's own story (its first clause) is set in another metro, and the state's count is the context
 _CLAUSE_SPLIT_RE = re.compile(r"\s+(?:as|while|amid|after|but|with)\s+|[;:—–]\s*|,\s+")
@@ -6343,7 +6363,11 @@ _FIRE_TITLE_RE = re.compile(
     # Nov 27, render 301: "Dallas family escapes devastating Thanksgiving Day fire" was filed as community with a courthouse
     r"(?:thanksgiving|christmas|new year'?s|holiday) (?:day|eve|night|morning))\s+fires?\b"
     r"|(?<!\bon )\bfires?\s+(?:destroys?|destroyed|damages?|damaged|displaces?|displaced|guts?|gutted|engulfs?|engulfed|kills?|killed|"
-    r"injures?|injured|breaks? out|broke out|spreads?|rips? through|tears? through|burns?|burned|burning|scorches?|scorched)\b"
+    r"injures?|injured|breaks? out|broke out|spreads?|rips? through|tears? through|burns?|burned|burning|scorches?|scorched|"
+    # Dec 21, render 1099: KVUE's "Fire causes closure of Whataburger near SH 130 in Hutto" was filed as "other" (and drew a
+    # library photo of a Whataburger meal): a fire that closes, forces, leaves or threatens something is a fire that happened
+    r"causes?|caused|closes?|closed|shuts? down|forces?|forced|leaves?|sends?|sent|claims?|claimed|consumes?|consumed|razes?|razed|"
+    r"ravages?|ravaged|threatens?|threatened|erupts?|erupted|reignites?|reignited|chars?|charred|smolders?|smoldered)\b"
     r"|\b(?:sparks?|sparked|ignites?|ignited|battle|battles|battling|respond(?:s|ed|ing)? to|extinguish(?:es|ed)?|put out|douse[sd]?)\b"
     r"(?:\s+[\w'-]+){0,3}?\s+fires?\b"
     # Nov 27, render 308: NBC 5's "'Everything is under control' after fire at Aerospace facility: Weatherford fire chief"
@@ -7477,8 +7501,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 # struck 2-inch line): another city's gas leak, water main or small fire with no one hurt is that city's news
                 dropped.append((story, "another city's minor incident: no one hurt"))
                 continue
-            if tier[0] == "texas" and other_metro_url(story.url) and not statewide(story):
-                dropped.append((story, "another metro's local story"))         # the outlet filed it under its own city
+            if tier[0] == "texas" and (other_metro_url(story.url) or other_metro_tags(story)) and not statewide(story):
+                dropped.append((story, "another metro's local story"))         # the outlet filed or tagged it under its own area
                 continue
             if tier[0] == "texas" and cat not in ("sports", "politics", "business") and other_metro_title(story.title) \
                     and not statewide(story):
