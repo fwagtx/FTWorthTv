@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 12
+    "2026-12-21": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -349,9 +349,9 @@
       "weather": 2
     },
     "2026-12-21": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
-      "politics": 3,
+      "politics": 4,
       "sports": 3,
       "traffic": 1,
       "weather": 2
@@ -521,7 +521,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 10,
+      "rss": 12,
       "video": 2
     }
   },
@@ -693,7 +693,7 @@
     },
     "2026-12-21": {
       "dfw": 3,
-      "local": 6,
+      "local": 8,
       "texas": 3
     }
   },
@@ -723,6 +723,11 @@
       "reason": "daily cap for community reached",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
+    "ab7e4f68278c94e7": {
+      "at": "2026-12-21T23:53:45.608808+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas police officer arrested on family violence charge"
+    },
     "c3af321548042776": {
       "at": "2026-12-21T22:15:34.726473+00:00",
       "reason": "daily cap for crime reached",
@@ -750,7 +755,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T17:16:00-06:00",
+  "last_post_at": "2026-12-21T18:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1027,6 +1032,20 @@
       "title": "Fort Worth commission OKs 2026 public art bond plan. Here’s where future projects could be",
       "url": "https://fortworthreport.org/2026/12/16/fort-worth-commission-oks-2026-public-art-bond-plan-heres-where-future-projects-could-be/"
     },
+    "0ab23617b893dad0": {
+      "at": "2026-12-21T18:21:00-06:00",
+      "category": "politics",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479535537",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2780516726592289692",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible",
+      "url": "https://www.fox4news.com/news/gov-abbott-sets-special-election-texas-house-district-93-after-winner-ruled-ineligible"
+    },
     "0af65783326864e8": {
       "at": "2026-12-18T07:42:00-06:00",
       "category": "weather",
@@ -1261,6 +1280,20 @@
       "source": "TCU Athletics (men's basketball)",
       "title": "Big Second Half Leads to 69-53 Win over Tigers",
       "url": "https://gofrogs.com/news/2026/12/12/mens-basketball-big-second-half-leads-to-69-53-win-over-tigers"
+    },
+    "135169f273991468": {
+      "at": "2026-12-21T18:46:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Interfaith gatherings promoting spiritual solidarity across religions in Tarrant County seek to overcome Islamophobia fueling violence.",
+      "mode": "photo",
+      "post_id": "479535583",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8099254017281180472",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Tarrant faith leaders gather at Southlake mosque in solidarity with Muslim community",
+      "url": "https://fortworthreport.org/2026/12/21/tarrant-faith-leaders-gather-at-southlake-mosque-in-solidarity-with-muslim-community/"
     },
     "137302fd764e635f": {
       "at": "2026-12-15T13:33:00-06:00",
@@ -10965,7 +10998,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 586,
+  "total_posts": 588,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11012,6 +11045,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Q&A: How KXAN investigations could shape Texas' 2027 legislative session"
     },
+    "4885ee6828bef2fb": {
+      "at": "2026-12-21T23:42:57.382110+00:00",
+      "reason": "retry: drafted as traffic, but a bill is politics (rule 2ddcbe40), and the day's politics posts are spent, House District 93 taking the slow",
+      "title": "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington"
+    },
     "49b20914f5b32745": {
       "at": "2026-12-21T20:43:07.872725+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -11031,6 +11069,11 @@
       "at": "2026-12-21T22:13:02.132899+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community"
+    },
+    "742a91b57a41bfc6": {
+      "at": "2026-12-21T23:42:57.382110+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Respiratory viruses climbing across North Texas"
     },
     "7f2f721555c867bb": {
       "at": "2026-12-21T17:12:59.574246+00:00",
@@ -11082,6 +11125,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     },
+    "f299da377502433a": {
+      "at": "2026-12-21T23:42:57.382110+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'Order early': North Texas bakery owners warn as tamale demand soars for the holidays"
+    },
     "fd575e4f34d2441a": {
       "at": "2026-12-21T02:53:56.474876+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11089,7 +11137,6 @@
     }
   },
   "used_photos": [
-    "openverse-245d4b45-1d0e-43a5-b771-9272ab306893",
     "lib-thanksgiving-turkey-on-platter-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-corsicana-september-2017-24-h-e-b-jpg",
@@ -11168,7 +11215,8 @@
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "commons-193999286",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "lib-2026-05-26-texas-state-capitol-01-jpg"
   ],
   "version": 1
 }
