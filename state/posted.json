@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 12
+    "2026-12-20": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -339,7 +339,7 @@
       "weather": 2
     },
     "2026-12-20": {
-      "business": 1,
+      "business": 2,
       "community": 2,
       "crime": 2,
       "politics": 1,
@@ -508,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 10,
+      "rss": 11,
       "video": 1
     }
   },
@@ -676,7 +676,7 @@
     },
     "2026-12-20": {
       "dfw": 5,
-      "local": 7
+      "local": 8
     }
   },
   "deferred": {
@@ -690,20 +690,10 @@
       "reason": "daily cap for crime reached",
       "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
     },
-    "6c11fb5435a288c7": {
-      "at": "2026-12-19T01:43:42.729450+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges"
-    },
     "825034f847c13d6f": {
       "at": "2026-12-20T04:45:34.568441+00:00",
       "reason": "daily cap for community reached",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
-    },
-    "8ad069bd07bc76e6": {
-      "at": "2026-12-19T01:43:42.729470+00:00",
-      "reason": "daily cap for community reached",
-      "title": "North Texas families trade Christmas traditions for holiday getaways"
     },
     "9ac960934e7cb158": {
       "at": "2026-12-19T04:43:57.067232+00:00",
@@ -722,7 +712,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T19:51:00-06:00",
+  "last_post_at": "2026-12-20T20:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -998,6 +988,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: North Texas faces brief warmup into the 70s before big temperature drop for Christmas",
       "url": "https://www.fox4news.com/weather/dallas-weather-north-texas-faces-brief-warmup-70s-before-big-temperature-drop-christmas"
+    },
+    "0bb6e734fb7a0c3c": {
+      "at": "2026-12-20T20:16:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "lead": "Even with new state leadership, Jamie Dimon sees Texas remaining at the forefront of the bank’s investment.",
+      "mode": "photo",
+      "post_id": "477780918",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6484084475836938657",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
+      "url": "https://fortworthreport.org/2026/12/20/jpmorgan-ceo-bullish-on-fort-worth-texas-with-growing-presence/"
     },
     "0bd65867a7b07758": {
       "at": "2026-12-07T12:53:00-06:00",
@@ -10660,7 +10664,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 572,
+  "total_posts": 573,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T01:03:42.558237+00:00",
@@ -10703,7 +10707,7 @@
       "title": "North Texas SWAT team spent hours getting barricaded person out of Mansfield home"
     },
     "825034f847c13d6f": {
-      "at": "2026-12-20T23:42:45.298176+00:00",
+      "at": "2026-12-21T01:43:50.162263+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
     },
@@ -10717,18 +10721,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "State of Texas: 'I want to work in a collaborative fashion' Vikki Goodwin outlines priorities, potential Senate power struggle"
     },
-    "b1edc3278ef7b3ce": {
-      "at": "2026-12-20T01:15:25.578257+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
-    },
     "c2cf91c96a869090": {
       "at": "2026-12-20T14:48:15.038492+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the conversation"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-20T23:42:45.298176+00:00",
+      "at": "2026-12-21T01:43:50.162263+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -10736,11 +10735,6 @@
       "at": "2026-12-21T01:13:23.295283+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
-    },
-    "f868f28722d62ebc": {
-      "at": "2026-12-20T01:47:52.030752+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     },
     "fd575e4f34d2441a": {
       "at": "2026-12-21T01:03:42.558237+00:00",
