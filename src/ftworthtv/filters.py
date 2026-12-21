@@ -3959,9 +3959,35 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     shared = len(ka & kb)
     if not (shared >= 4 and shared / min(len(ka), len(kb)) >= threshold):
         return False
-    if two_cities(a0, b0):
+    if two_cities(a0, b0) or different_ages(a0, b0):
         return False
     return not preview_and_result(a0, b0)
+
+
+# Dec 21, render 1104: WFAA's "Lancaster woman shot and killed by 20-year-old man, police say" was dropped as the story of
+# "18-year-old man shot, killed in Dallas, police say", posted at 8:56 am: the two shared only a crime headline's stock words
+# (shot, killed, man, police, say, year-old), and Lancaster is no city the place list knows, so the two-cities check had one
+# city to read. Two headlines that each give a person's age, and no age in common, are about different people
+_AGE_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+              "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
+              "eighteen": 18, "nineteen": 19, "twenty": 20}
+_AGE_RE = re.compile(r"\b(\d{1,3}|" + "|".join(_AGE_WORDS) + r")[- ](?:years?|yrs?)[- ]old\b", re.I)
+
+
+def headline_ages(title: str) -> set[int]:
+    """The ages a headline gives ("18-year-old man", "a three-year-old"); months, weeks and days are no age here."""
+    out = set()
+    for m in _AGE_RE.finditer(title or ""):
+        w = m.group(1).lower()
+        out.add(int(w) if w.isdigit() else _AGE_WORDS[w])
+    return out
+
+
+def different_ages(a: str, b: str) -> bool:
+    """Do two headlines each give an age, and none in common (an 18-year-old killed in Dallas, a woman killed by a 20-year-old
+    in Lancaster)? A follow-up that names the victim's age beside the suspect's still meets the first story."""
+    aa, ab = headline_ages(a), headline_ages(b)
+    return bool(aa and ab and not (aa & ab))
 
 
 # Dec 8, render 676: WFAA's "Juvenile arrested, charged in November fatal shooting of 29-year-old woman in South Dallas, police
@@ -4200,8 +4226,8 @@ def same_event(title: str, summary: str, posted_title: str) -> bool:
     ka = {_stem(w) for w in title_key(_digits_to_words(title))}
     kb = {_stem(w) for w in title_key(_digits_to_words(posted_title))}
     shared = ka & kb
-    if len(shared) < 4:
-        return False
+    if len(shared) < 4 or different_ages(title, posted_title):
+        return False                       # render 1104: a woman killed by a 20-year-old is not the 18-year-old's killing
     names = []
     for n in re.findall(r"\b[A-Z][A-Za-z&'’.-]*(?:\s+[A-Z][A-Za-z&'’.-]*)*", posted_title or ""):
         words = [w for w in re.findall(r"[a-z0-9']+", n.lower()) if w not in _NOT_NAMES and len(w) > 2]

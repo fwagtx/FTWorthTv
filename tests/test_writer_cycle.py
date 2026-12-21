@@ -13717,6 +13717,44 @@ def test_render_1103_a_team_that_holds_off_a_named_opponent_won(settings):
     assert not kept and dropped[0][1].startswith("same story already posted"), dropped
 
 
+def test_render_1104_two_shootings_with_different_ages_are_two_stories(settings):
+    """Dec 21, render 1104: WFAA's "Lancaster woman shot and killed by 20-year-old man, police say" was dropped as the story of
+    "18-year-old man shot, killed in Dallas, police say", posted at 8:56 am: the two shared only a crime headline's stock words,
+    and Lancaster is no city the place list knows, so the two-cities check had one city to read. Two headlines that each give
+    a person's age, and no age in common, are about different people; a follow-up that gives the victim's age beside the
+    suspect's still meets the first story."""
+    from ftworthtv.filters import different_ages, filter_stories, headline_ages, same_story
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    posted = "18-year-old man shot, killed in Dallas, police say"
+    other = "Lancaster woman shot and killed by 20-year-old man, police say"
+    assert headline_ages(other) == {20} and headline_ages(posted) == {18}
+    assert headline_ages("Three-year-old found safe; a 3 year old's mother, 25, charged") == {3}
+    assert different_ages(other, posted) and not same_story(other, posted)
+    assert same_story("Police arrest 20-year-old in killing of 18-year-old in Dallas", posted)       # the follow-up meets it
+    assert same_story("Three-year-old found safe after Amber Alert in Fort Worth", "3-year-old found safe after Fort Worth Amber Alert")
+    assert not different_ages(other, "Woman shot and killed in Lancaster, police say")             # one age only: no reading
+
+    now = datetime(2026, 12, 21, 14, 42, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="5e3f9bdd898c3e41", source="WFAA", source_kind="rss", title=posted, summary="",
+                  url="https://www.wfaa.com/article/news/local/dallas-county/18-year-old-man-shot-killed-dallas-police/287-34d6af5d",
+                  published=datetime(2026, 12, 21, 1, 58, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="478586617"), datetime(2026, 12, 21, 14, 56, tzinfo=timezone.utc),
+                 "2026-12-21")
+    story = Story(id="lancaster", source="WFAA", source_kind="rss", title=other,
+                  summary="Lancaster police said a 20-year-old man shot and killed a woman Sunday night in Dallas County.",
+                  url="https://www.wfaa.com/article/news/local/dallas-county/lancaster-woman-shot-killed-20-year-old-man/287-x",
+                  published=datetime(2026, 12, 21, 13, 40, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not any("already posted" in r for _, r in dropped), dropped        # judged on its own (here: not local enough)
+    from ftworthtv.filters import same_event
+    assert not same_event(other, story.summary, posted)                       # the lead's "Dallas County" is no twin either
+
+
 def test_render_1056_a_headline_a_posted_captions_first_line_told_is_the_same_story(settings):
     """Dec 20, render 1056: CBS News Texas's "North Texas families trade Christmas traditions for holiday getaways" went out on
     Dec 19 at 2:45 pm, its caption opening "DFW Airport expects 4.8 million holiday travelers.", and the next morning CBS Texas's
