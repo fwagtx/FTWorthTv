@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 5
+    "2026-12-21": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -349,6 +349,7 @@
       "weather": 2
     },
     "2026-12-21": {
+      "community": 1,
       "crime": 1,
       "politics": 1,
       "sports": 2,
@@ -519,7 +520,8 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 5
+      "rss": 5,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -690,7 +692,7 @@
     },
     "2026-12-21": {
       "dfw": 2,
-      "local": 2,
+      "local": 3,
       "texas": 1
     }
   },
@@ -727,7 +729,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T08:56:00-06:00",
+  "last_post_at": "2026-12-21T09:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4304,6 +4306,19 @@
       "source": "CBS News Texas",
       "title": "Sixers snap 4-game losing streak with win over Mavericks, spoiling Cooper Flagg's 1st career triple-double",
       "url": "https://www.cbsnews.com/texas/news/mavericks-vs-76ers-game-score/"
+    },
+    "86efc218dcedda0a": {
+      "at": "2026-12-21T09:21:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "478618420",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4579199052426987255",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Texas",
+      "title": "Fort Worth nonprofit fills 1,000 Christmas stockings",
+      "url": "https://www.youtube.com/watch?v=kcFuJhG9whE"
     },
     "86f1021042d7c4e4": {
       "at": "2026-11-23T15:58:00-06:00",
@@ -10793,16 +10808,21 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 579,
+  "total_posts": 580,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T12:42:28.733378+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
     },
+    "1455371b82f1700f": {
+      "at": "2026-12-21T14:12:18.300951+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Abbott spent 30 years building power in Texas. Here's what he leaves behind"
+    },
     "1481b17e421706c2": {
-      "at": "2026-12-21T12:12:24.288497+00:00",
-      "reason": "retry: photo does not fit: the library's 'Big Christmas present' (a lit gift-box decoration on a square in Warsaw) stood in for a Fort Worth",
+      "at": "2026-12-21T14:12:18.300951+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother"
     },
     "17bb55b91651781f": {
@@ -10880,8 +10900,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the conversation"
     },
+    "cc72736d7a9ecb61": {
+      "at": "2026-12-21T14:12:18.300951+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
+    },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-21T12:12:24.288497+00:00",
+      "at": "2026-12-21T14:12:18.300951+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
