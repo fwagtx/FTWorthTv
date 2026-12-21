@@ -2051,6 +2051,24 @@ _FUN_RANKING_RE = re.compile(r"\b(?:these rankings are for fun|for fun and debat
                              r"position in the history)\b", re.I)
 
 
+# Dec 21, render 1112: KXAN's "Q&A: How KXAN investigations could shape Texas' 2027 legislative session" waited on a picture
+# retry: an outlet's piece about its own reporting (what its investigations found this year, how they could shape a session)
+# sells the outlet, and the news is in the stories it points to. A result of one ("Agency changes rule after KXAN
+# investigation") names what changed and stays
+_OWN_REPORTING_RE = r"(?:{o})(?:['’]s)?\s+(?:investigations|investigative (?:team|reporting|work)|reporting|coverage|i-team)"
+
+
+def own_reporting_story(title: str, source: str = "") -> bool:
+    """A headline whose subject is the outlet's own reporting ("Q&A: How KXAN investigations could shape ..."), render 1112."""
+    t = title or ""
+    names = [re.escape(w) for w in re.findall(r"\b[A-Z]{3,5}\b|\b(?:NBC|FOX|CBS|ABC) ?\d+\b", source or "")] + ["our"]
+    pat = _OWN_REPORTING_RE.format(o="|".join(names))
+    return bool(re.search(rf"^\W*(?:q\s*&\s*a|q and a|explainer)\b.*\b{pat}\b", t, re.I) or
+                re.search(rf"\bhow\s+{pat}\s+(?:could|will|may|might|can|would|helped|shaped|changed)\b", t, re.I) or
+                re.search(rf"\b{pat}\s+(?:could|will|may|might|can|would)\s+(?:shape|change|influence|drive|steer)\b", t, re.I) or
+                re.search(rf"\b(?:year|best|top \d+) (?:in|of) {pat}\b", t, re.I))
+
+
 def all_time_list(title: str, summary: str = "") -> bool:
     """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history', 'Rangers' Top 5 second
     basemen': a ranked list of a team's past is a history feature. A record set today ('TCU's best start in program history')
@@ -6725,6 +6743,14 @@ _ANIMAL_TITLE_RE = re.compile(r"\b(?:pupp(?:y|ies)|kittens?|dogs?|cats?|pets?|an
 _WATER_SUPPLY_TITLE_RE = re.compile(r"\b(?:reservoirs?|lake levels?|water levels?|water suppl(?:y|ies)|water restrictions?|"
                                     r"watering restrictions?|water conservation|drought restrictions?|water district|"
                                     r"water planning|water utilit(?:y|ies)|aquifers?)\b", re.I)
+# Dec 21, render 1112: CBS News Texas's "Fuel leak halts launch countdown for SpaceX's super-sized Starship" ("Better weather is
+# expected.") and NBC 5's "SpaceX preparing to launch super-sized Starship; fuel leak halted Sunday's attempt" ("Overcast skies
+# may have prompted a delay anyway", "questionable weather") were filed as weather and held behind the morning's forecast as a
+# second one: a launch's weather is its circumstance, and the story is the rocket's, whatever its headline says of the sky. The
+# Houston Rockets are a team, written with a capital
+_SPACE_LAUNCH_TITLE_RE = re.compile(r"\b(?:rocket|(?-i:rockets)|starship|spacex|falcon (?:9|heavy)|blue origin|new glenn|starbase|"
+                                    r"spacecraft|spaceflight|space station|astronauts?|lift-?off|"
+                                    r"launch (?:pad|window|countdown|attempt|tower|site))\b", re.I)
 # Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
 # a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
 # (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive
@@ -7027,6 +7053,8 @@ def infer_category(story: Story) -> str:
     if best == "weather" and _WATER_SUPPLY_TITLE_RE.search(story.title or "") and \
             not any(_has_word(w, named) for w in CATEGORY_KEYWORDS["weather"]):
         best = "other"                      # the reservoirs' story, not the forecast's (render 1028)
+    if best == "weather" and _SPACE_LAUNCH_TITLE_RE.search(story.title or ""):
+        best = "other"                      # a launch the weather may hold up is the rocket's story (render 1112)
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     elif best == "sports" and team_named_in_transit(story, text):
@@ -7411,6 +7439,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and search_trend_piece(story.title, story.summary or ""):
             dropped.append((story, "a search-trend piece (a person's age or fortune, fans' comments on their health), not news"))
             continue                                                                                       # render 683
+        if story.source_kind in ("rss", "video") and own_reporting_story(story.title, story.source):
+            dropped.append((story, "an outlet's piece about its own reporting (it sells the outlet; the news is in the stories it "
+                                   "points to)"))   # render 1112
+            continue
         if story.source_kind in ("rss", "video") and all_time_list(story.title, story.summary or ""):
             dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587
             continue

@@ -14315,3 +14315,49 @@ def test_render_1111_a_stations_look_alike_short_is_no_news_and_a_cut_title_is_f
     copy, _ = write_copy(st, settings, now, force_template=True)
     assert copy.caption.startswith(f"WATCH: {full}"), copy.caption
     assert "A…" not in copy.caption, copy.caption
+
+
+def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_reporting_is_no_news(settings):
+    """Dec 21, render 1112: CBS News Texas's "Fuel leak halts launch countdown for SpaceX's super-sized Starship" ("Better
+    weather is expected.") and NBC 5's "SpaceX preparing to launch super-sized Starship; fuel leak halted Sunday's attempt"
+    ("Overcast skies may have prompted a delay anyway") were filed as weather and held behind the morning's forecast as a second
+    one. KXAN's "Q&A: How KXAN investigations could shape Texas' 2027 legislative session" waited on a picture retry: an outlet's
+    piece about its own reporting sells the outlet."""
+    from ftworthtv.filters import filter_stories, infer_category, own_reporting_story
+    from ftworthtv.state import State
+
+    def cat(title, summary, source="CBS News Texas"):
+        return infer_category(Story(id="x", source=source, source_kind="rss", title=title, summary=summary,
+                                    url="https://www.cbsnews.com/texas/news/x/"))
+    assert cat("Fuel leak halts launch countdown for SpaceX's super-sized Starship",
+               "SpaceX said it will try again Monday following repairs. Better weather is expected.") == "other"
+    assert cat("SpaceX preparing to launch super-sized Starship; fuel leak halted Sunday's attempt",
+               "A fuel leak nixed SpaceX's attempt to launch its Starship rocket on Sunday afternoon. Overcast skies may have "
+               "prompted a delay anyway. SpaceX said it will try Monday again following repairs. Better weather is expected. "
+               "\"Several issues today, including questionable weather\"", source="NBC 5 DFW") == "other"
+    assert cat("Weather delays Starship launch at Starbase", "Strong winds and storms pushed the launch window") == "other"
+    # the weather's own stories, and the Houston team, stay where they were
+    assert cat("Winter storm warning: Ice and freezing rain for Fort Worth tonight",
+               "The National Weather Service issued a winter storm warning.") == "weather"
+    assert cat("Rockets game in Houston postponed as winter storm hits", "Ice and freezing rain, winter storm warning") == "weather"
+
+    for t, src in (("Q&A: How KXAN investigations could shape Texas' 2027 legislative session", "KXAN Austin"),
+                   ("How WFAA investigations changed Texas law in 2026", "WFAA"),
+                   ("Our reporting could shape the next session", "Texas Tribune")):
+        assert own_reporting_story(t, src), t
+    for t, src in (("Agency changes rule after KXAN investigation", "KXAN Austin"),
+                   ("KXAN investigation finds state lab backlog", "KXAN Austin"),
+                   ("How investigators found the Arlington shooter", "NBC 5 DFW"),
+                   ("Q&A: What to know about Fort Worth's new budget", "Fort Worth Report"),
+                   ("FOX 4 coverage: live updates on the storm", "FOX 4 Dallas-Fort Worth")):
+        assert not own_reporting_story(t, src), t
+
+    now = datetime(2026, 12, 21, 18, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    q = Story(id="4443b29260ddb823", source="KXAN Austin", source_kind="rss",
+              title="Q&A: How KXAN investigations could shape Texas' 2027 legislative session",
+              summary="KXAN's investigative team looks ahead to the 2027 session.", url="https://www.kxan.com/investigations/qa/",
+              published=datetime(2026, 12, 21, 13, 0, tzinfo=timezone.utc), extra={"scope": "texas"})
+    kept, dropped = filter_stories([q], settings, state, now)
+    assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
