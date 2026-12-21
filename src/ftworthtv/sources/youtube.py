@@ -145,7 +145,12 @@ _ORG_NOUN = (r"(?:salvation army|army|society|food banks?|banks?|university|coll
              r"coalition|clubs?|league|chapter|network|cent(?:er|re)|institute|authority|commission|ministr(?:y|ies)|missions?|"
              r"charities|services|partnership|fund|trust|united way|humanity|red cross|make-a-wish|goodwill|scouts|big sisters|"
              r"ymca|ywca|spca|special olympics|orchestra|symphony|opera|ballet|chorus|chorale|theat(?:er|re)|museum|tollway|"
-             r"water district)")
+             r"water district|"
+             # Dec 20, render 1091: NBC 5's "North Texas nonprofit supports domestic violence survivors during the holidays"
+             # ("Hope's Door New Beginning Center, a nonprofit that has served Dallas and Collin counties for about 40 years")
+             # was drafted as a link post: a North Texas nonprofit, organization, agency or shelter is one organization
+             # somewhere in a 13-county region, like the region's food bank
+             r"non-?profits?(?: organizations?)?|organi[sz]ations?|charity|agenc(?:y|ies)|shelters?)")
 _REGIONAL_ORG_RE = re.compile(
     r"\b" + _ORG_NOUN + r"\s+(?:of\s+(?:greater\s+)?)?" + _REGION + r"\b|"
     r"\b" + _REGION + r"(?:'s|’s)?\s+(?:[a-z'’-]+\s+){0,2}?" + _ORG_NOUN + r"\b", re.I)

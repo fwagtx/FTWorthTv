@@ -441,3 +441,29 @@ def test_render_923_an_organization_named_for_north_texas_is_ours_only_when_the_
     assert names_our_place("cool and sunny tuesday for north texas ahead of a gusty wednesday", "")
     assert names_our_place("widespread freeze expected across north texas tonight", "")
     assert names_our_place("north texas weather: storms possible thursday", "")
+
+
+def test_render_1091_a_north_texas_nonprofit_is_ours_only_when_the_description_says_so():
+    """Dec 20, render 1091: NBC 5's "North Texas nonprofit supports domestic violence survivors during the holidays" (Hope's
+    Door New Beginning Center, which serves Dallas and Collin counties) was drafted as a link post: a video goes out only when
+    it is clearly Fort Worth news."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    nbc = {"name": "NBC 5 DFW", "title_must_name_place": True}
+    title = "North Texas nonprofit supports domestic violence survivors during the holidays"
+    desc = ("While the holiday season brings many families together, it can be an especially difficult time for survivors of "
+            "domestic violence. Hope’s Door New Beginning Center, a nonprofit that has served Dallas and Collin counties for "
+            "about 40 years, says it sees an increase in calls for help during the holidays.")
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(nbc, title, {}, desc)
+    for t, d in (("North Texas organization collects coats for kids", "Volunteers sorted coats in Plano."),
+                 ("Eight North Texas shelters seek short-term pet fosters", "Shelters in Dallas and Denton need help."),
+                 ("North Texas non-profit organization gives away bikes", "Kids picked out bikes on Saturday."),
+                 ("North Texas agency warns of utility scam", "Customers got calls asking for payment.")):
+        assert not names_our_place(t.lower(), d), t
+    # our side named in the description: ours
+    assert names_our_place(title.lower(), "SafeHaven of Tarrant County sees more calls for help during the holidays.")
+    assert names_our_place("north texas nonprofit opens a new shelter", "The shelter opened in east Fort Worth on Saturday.")
+    # the region's weather and a game stay as they were; "nonprofits" Dallas gives to are still Dallas's
+    assert names_our_place("north texas weather: storms possible thursday", "")
+    assert not names_our_place("The Dallas Foundation awards nearly $2.7 million to North Texas nonprofits")
+
