@@ -1,0 +1,82 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T00:32:57.382110+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-174257/03-tarrant-faith-leaders-gather-at-southlake-mosque/post.jpg",
+    "credit": "Photo: Ismael Belkoura / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/21/tarrant-faith-leaders-gather-at-southlake-mosque-in-solidarity-with-muslim-community/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-174257/03-tarrant-faith-leaders-gather-at-southlake-mosque/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Tarrant faith leaders gather at Southlake mosque in solidarity with Muslim community",
+    "caption": "Interfaith gatherings promoting spiritual solidarity across religions in Tarrant County seek to overcome Islamophobia fueling violence. Before the sunset prayer began at about 5:30 p.m., religious leaders from around northeast Tarrant County gathered at the Islamic Center of Southlake.\n\nThey broke bread — or in this case, crackers, cheese and doughnuts — and mingled, sharing the gift of shared spirituality despite their different religious backgrounds. When Imam Baqir Shah spoke to the crowd of about two dozen people in the mosque’s prayer hall, he quoted the Quran when emphasizing what connected them all: brotherhood.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/21/tarrant-faith-leaders-gather-at-southlake-mosque-in-solidarity-with-muslim-community/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Southlake, TX"
+  },
+  "story": {
+    "id": "135169f273991468",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Tarrant faith leaders gather at Southlake mosque in solidarity with Muslim community",
+    "summary": "Interfaith gatherings promoting spiritual solidarity across religions in Tarrant County seek to overcome Islamophobia fueling violence. Before the sunset prayer began at about 5:30 p.m., religious leaders from around northeast Tarrant County gathered at the Islamic Center of Southlake. They broke bread — or in this case, crackers, cheese and doughnuts — and mingled, sharing the gift of shared spirituality despite their different religious backgrounds. When Imam Baqir Shah spoke to the crowd of about two dozen people in the mosque’s prayer hall, he quoted the Quran when emphasizing what connected them all: brotherhood. “God didn’t just speak about the believing brothers and the believing sisters. He spoke about all people — Ya ayyuhann-nas, ” Shah said. “(He said), ‘All people, we created you, men and women, in tribes and nations, so that you may get to know one another, take care of…",
+    "url": "https://fortworthreport.org/2026/12/21/tarrant-faith-leaders-gather-at-southlake-mosque-in-solidarity-with-muslim-community/",
+    "published": "2026-12-21T23:38:13+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_9076-300x200.jpg",
+    "image_credit": "Photo: Ismael Belkoura / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Religion"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Imam Baqir Shah speaks with attendees of an interfaith open house at the Islamic Center of Southlake on Dec. 18, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura",
+      "page_credit": "Ismael Belkoura",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_9076.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Imam Baqir Shah speaks with attendees of an interfaith open house at the Islamic Center of Southlake on Dec. 18, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_9082.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Ryan Moore, president of The Church of Jesus Christ of Latter-day Saints Colleyville congregation, speaks to attendees of an interfaith open house at the Islamic Center of Southlake on Dec. 18, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_9086.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Howard Rosenthal, founder of Peace Together, addresses an interfaith open house at the Islamic Center of Southlake on Dec. 18, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_9103.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "The Islamic Center of Southlake received flowers from The Church of Jesus Christ of Latter-day Saints Colleyville congregation. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_9106-2.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Attendees at an interfaith open house at the Islamic Center of Southlake pose for a photo on Dec. 18, 2026. (Ismael M. Belkoura | Fort Worth Report) Credit: Ismael Belkoura"
+        }
+      ]
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 1.4448
+  }
+}
