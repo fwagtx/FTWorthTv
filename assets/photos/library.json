@@ -420,7 +420,22 @@
   "licence_name": "CC BY 2.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Big_Christmas_present_(21881450133).jpg",
   "width": 1280,
-  "height": 853
+  "height": 853,
+  "only_when": [
+   "gifts",
+   "christmas gift",
+   "holiday gift",
+   "gift idea",
+   "gift guide",
+   "gift-giving",
+   "gift giving",
+   "gift shopping",
+   "gift wrap",
+   "wrapping paper",
+   "christmas presents",
+   "holiday presents"
+  ],
+  "note": "A lit gift-box decoration on a square in Warsaw, in front of a palace: a picture of gifts, never of Fort Worth's Christmas (homes in lights, restaurants open, a charity's stockings: renders 702, 999, 1098)"
  },
  {
   "id": "lib-fort-worth-june-2016-16-city-hall-jpg",

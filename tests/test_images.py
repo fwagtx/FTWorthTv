@@ -1218,3 +1218,50 @@ def test_render_1098_a_charitys_holiday_deed_takes_no_holiday_decoration(setting
     copy = copy.model_copy(update={"category": "community"})
     asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
     assert asset is None or asset.provider != "library", (asset.provider, asset.subject, asset.photo_id)
+
+
+def test_dec21_review_sundance_alone_is_the_film_festival_and_the_warsaw_gift_box_shows_gifts():
+    """Dec 21 (morning review), two probes of the library. "Fort Worth film premieres at Sundance" planned Sundance Square, the
+    downtown skyline and the night skyline: "Sundance" without "Square" or "Plaza", beside a film, a festival, a premiere or
+    the Institute, is the film festival in Park City, Utah, and a film there takes its own picture or none. The library's only
+    Christmas file, a lit gift-box decoration on a square in Warsaw in front of a palace, was drafted for three Fort Worth
+    stories and right for none (Dec 9 homes in lights, Dec 18 restaurants open on Christmas Day, Dec 21 a charity's
+    stockings): it goes only with a story about gifts."""
+    from pathlib import Path
+
+    from ftworthtv.images.library import load_library, pick, sundance_festival, topic_excluded, topics_for
+    from ftworthtv.images.subject import plan_subject
+    root = Path(__file__).resolve().parents[1]
+    views = {"sundance-square", "skyline", "downtown", "skyline-night"}
+    for title, body in (("Fort Worth film premieres at Sundance",
+                         "A film made in Fort Worth will premiere at the Sundance Film Festival in January."),
+                        ("Fort Worth filmmaker's documentary selected for Sundance",
+                         "The documentary was one of 12 picked for the festival's lineup."),
+                        ("Robert Redford's Sundance Institute names Fort Worth native to film lab", "")):
+        assert sundance_festival(f"{title} {body}") and topic_excluded("sundance-square", f"{title} {body}"), title
+        got = topics_for(f"{title} {body}", "culture", "local", title=title)
+        assert not set(got) & views, (title, got)
+        assert "sundance-square" not in plan_subject(title, body, "culture").entity_topics, title
+    # the plaza downtown keeps its picture, and so does a festival story whose headline names a city view
+    for title in ("Sundance Square hosts free 'Elf' movie night on the plaza", "Sundance Square to host New Year's Eve celebration",
+                  "84-foot Christmas tree arrives in Sundance Square for Fort Worth festivities"):
+        assert not sundance_festival(title), title
+        assert "sundance-square" in topics_for(title, "events", "local", title=title), title
+        assert "sundance-square" in plan_subject(title, "", "events").entity_topics, title
+    skyline = "Sundance film shot against the Fort Worth skyline premieres in Park City"
+    assert "skyline" in topics_for(skyline, "culture", "local", title=skyline)
+    assert not sundance_festival("Fort Worth's Christmas tree lighting in Sundance draws thousands")   # no film, no festival
+
+    warsaw = "lib-big-christmas-present-21881450133-jpg"
+    box = next(e for e in load_library(root) if e["id"] == warsaw)
+    assert box["only_when"] and "warsaw" in box["note"].lower()
+    for text in ("Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights",
+                 "Could AI ruin Santa for kids this Christmas?", "Christmas lights display returns to Fort Worth Botanic Garden",
+                 "Best Fort Worth restaurants to dine out on Christmas Day 2026 Leaving the cooking to someone else on Christmas Day "
+                 "can be a true gift."):
+        got = pick(root, ["christmas"], text=text, month=12)
+        assert got is None or got.id != warsaw, text
+    for text in ("Texans plan to spend more on Christmas gifts this year, survey finds",
+                 "Last-minute holiday gift ideas as Christmas nears"):
+        got = pick(root, ["christmas"], text=text, month=12)
+        assert got is not None, text                 # a story about gifts still has a picture of one

@@ -1416,5 +1416,37 @@
   "mode": "entity",
   "happened": true,
   "lesson": "Dec 21, render 1099: KVUE's fire at a Hutto Whataburger was filed as \"other\" Texas news and drafted with the library's Whataburger meal on a hotel desk (WhisperToMe, CC0): \"fire causes\" was not on the fire-verb list, so the fire was no happening and the chain's file photo stood in for it; a fire that causes, closes, forces, leaves or threatens something is a fire that happened (filters._FIRE_TITLE_RE), it takes a picture of the fire or a text card, and a station's feed tag for a county outside the Metroplex marks the story as that county's news (filters.other_metro_tags)"
+ },
+ {
+  "title": "Fort Worth film premieres at Sundance",
+  "body": "A film made in Fort Worth will premiere at the Sundance Film Festival in January.",
+  "category": "culture",
+  "scope": "local",
+  "mode": "search",
+  "not_topics": [
+   "sundance-square"
+  ],
+  "not_beat_topics": [
+   "sundance-square",
+   "skyline",
+   "downtown",
+   "skyline-night"
+  ],
+  "lesson": "Dec 21 (morning review): a probe of Sundance headlines found \"Fort Worth film premieres at Sundance\" planned as Sundance Square, the downtown skyline and the night skyline: \"Sundance\" without \"Square\" or \"Plaza\", beside a film, a festival, a premiere or the Institute, is the film festival in Park City, Utah, and a film there takes its own picture or none (library.sundance_festival)"
+ },
+ {
+  "title": "Best Fort Worth-area neighborhoods and homes for 2026 Christmas lights",
+  "body": "From Clark Griswold-worthy displays to quiet streets, here are the neighborhoods in Fort Worth to see holiday lights.",
+  "category": "culture",
+  "scope": "local",
+  "mode": "beat",
+  "library_topics": [
+   "christmas"
+  ],
+  "month": 12,
+  "not_photos": [
+   "assets/photos/christmas/big-christmas-present-21881450133-jpg.jpg"
+  ],
+  "lesson": "Dec 21 (morning review): the library's only Christmas file, a lit gift-box decoration on a square in Warsaw in front of a palace, was drafted for three Fort Worth stories and was right for none (render 702 homes in lights, 999 restaurants open on Christmas Day, 1098 a charity's stockings); it now carries only_when gift phrases and goes only with a story about gifts"
  }
 ]

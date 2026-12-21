@@ -622,8 +622,25 @@ _OUTDOOR_GAME_RE = re.compile(r"\b(?:stadium series|winter classic|heritage clas
                               r"outdoor (?:nhl|hockey) (?:game|matchup|showdown)s?)\b", re.I)
 
 
+# Dec 21 (review): a Sundance probe found "Fort Worth film premieres at Sundance" planned as Sundance Square, with the downtown
+# skyline and the night skyline after it: "Sundance" without "Square" or "Plaza", beside a film, a festival, a premiere or the
+# Institute, is the film festival in Park City, Utah, not the plaza downtown (a story that names Sundance Square is downtown's)
+_SUNDANCE_ALONE_RE = re.compile(r"\bsundance\b(?!\s+(?:square|plaza))")
+_SUNDANCE_PLAZA_RE = re.compile(r"\bsundance (?:square|plaza)\b")
+_FILM_CONTEXT_RE = re.compile(r"\b(?:films?|filmmakers?|filmmaking|festival|premieres?|premiered|premiering|documentar(?:y|ies)|"
+                              r"directors?|directorial|institute|redford|park city|screenings?|screened|lineup|movies?)\b")
+
+
+def sundance_festival(text: str) -> bool:
+    """The Sundance Film Festival (or its Institute), never Sundance Square."""
+    low = (text or "").lower()
+    return bool(_SUNDANCE_ALONE_RE.search(low) and not _SUNDANCE_PLAZA_RE.search(low) and _FILM_CONTEXT_RE.search(low))
+
+
 def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
+    if topic == "sundance-square" and sundance_festival(low):
+        return True                  # the Sundance Film Festival is not Sundance Square (Dec 21 review)
     if topic in ("stars-ice", "aac") and _OUTDOOR_GAME_RE.search(text or ""):
         return True                  # an outdoor game is not the arena (render 925)
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):
@@ -848,6 +865,11 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # downtown skyline over a parking lot: homes take a picture of homes or none; a headline that names downtown, Sundance
         # Square or the skyline keeps that view
         out = [t for t in out if t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
+    if sundance_festival(whole):
+        # Dec 21 (review): a film at the Sundance Film Festival takes its own picture or none: not Sundance Square, and no city
+        # view unless the headline names it (the category's skyline and downtown came after the plaza)
+        out = [t for t in out if t != "sundance-square" and (t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES
+                                                              or any(w in head for w in _CITY_VIEW_WORDS.get(t, ())))]
     out = [t for t in out if t not in NON_DFW_SKYLINES]
     if category in ("crime", "breaking", "traffic"):
         # Nov 30, render 398: CBS News Texas's "Fort Worth narcotics officer facing drug charges in Parker County" drew the downtown
