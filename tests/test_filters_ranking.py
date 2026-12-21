@@ -1280,6 +1280,43 @@ def test_render_1081_a_preview_read_after_its_game_began_is_overtaken(settings, 
     assert not any("a preview of" in why for _, why in dropped), dropped
 
 
+def test_render_1085_a_preview_skip_does_not_hold_the_result_rewritten_at_its_address(settings, tmp_path):
+    """Dec 20, render 1085: NBC 5 rewrote AP's preview "Cowboys, Rams seek skid-snapping win late in seasons rife with
+    disappointment" (skipped by the session at 5:22, after kickoff) into AP's game story, "Dallas Cowboys eliminated from
+    playoff race after loss to Los Angeles Rams", at the same address: the same story id, and the skip held the result back."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import skip_outgrown
+
+    preview = "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment"
+    result = "Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams"
+    assert skip_outgrown(preview, result)
+    assert not skip_outgrown(preview, preview)                    # the preview itself stays skipped
+    assert not skip_outgrown(preview, "Cowboys, Rams both seek a skid-snapping win late in seasons rife with disappointment")
+    assert not skip_outgrown("Man shot during altercation in east Fort Worth", "Man dies after shooting in east Fort Worth")
+    assert not skip_outgrown("", result)
+
+    now = datetime(2026, 12, 21, 0, 47, tzinfo=timezone.utc)
+    state = State(tmp_path / "s.json")
+    state.mark_skipped("5f35ff8505291cf3", "a preview of today's Cowboys-Rams game, which kicked off at 3:25 pm: the result is "
+                       "the story", datetime(2026, 12, 20, 23, 22, tzinfo=timezone.utc), title=preview)
+    url = "https://www.nbcdfw.com/news/sports/cowboys-rams-both-seek-a-skid-snapping-win-late-in-seasons-rife-with-disappointment/4120257/"
+    summary = ("Blake Corum rushed for 150 yards and a touchdown, Matthew Stafford threw scoring passes to Kyren Williams and Konata "
+               "Mumpfield in the second half, and the Los Angeles Rams eliminated the Dallas Cowboys from playoff contention with a "
+               "30-23 victory Sunday.")
+    story = Story(id="5f35ff8505291cf3", source="NBC 5 DFW", source_kind="rss", title=result, summary=summary, url=url,
+                  published=datetime(2026, 12, 20, 22, 35, 55, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not any("skipped by the reviewing session" in why for _, why in dropped), dropped
+    assert not state.skipped("5f35ff8505291cf3", result) and state.skipped("5f35ff8505291cf3")
+    # the page as it read when it was skipped stays skipped
+    old = Story(id="5f35ff8505291cf3", source="NBC 5 DFW", source_kind="rss", title=preview, url=url,
+                summary="When the Cowboys (5-8) visit SoFi Stadium on Sunday, they will try to end a three-game skid.",
+                published=datetime(2026, 12, 20, 22, 35, 55, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([old], settings, state, now)
+    assert not kept and dropped[0][1] == "skipped by the reviewing session", (kept, dropped)
+
+
 def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
     """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
     cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the

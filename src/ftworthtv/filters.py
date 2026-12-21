@@ -6925,7 +6925,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         return next((t for t in titles if t != story.title and key in watch_title(t) and shared_subject(watch_title(t), mine, key)),
                     None)
     for story in stories:
-        if state.skipped(story.id):
+        if state.skipped(story.id, story.title):         # a preview rewritten into its result is another story (render 1085)
             dropped.append((story, "skipped by the reviewing session"))
             continue
         if shopping_guide(story.title, story.url):
@@ -7824,3 +7824,18 @@ def preview_game_begun(title: str, summary: str, published, now_local) -> str:
                                             second=0, microsecond=0)
             return name.capitalize() if now_local + timedelta(minutes=PREVIEW_LEAD_MINUTES) >= kickoff else ""
     return ""
+
+
+def skip_outgrown(skipped_title: str, title: str) -> bool:
+    """Dec 20, render 1085: NBC 5 ran AP's preview "Cowboys, Rams seek skid-snapping win late in seasons rife with
+    disappointment" at 4:35 pm; the session skipped it at 5:22 (the 3:25 kickoff had passed, render 1081 rule), and after
+    the game the station rewrote the same page (the same address, so the same story id) into AP's game story, "Dallas Cowboys
+    eliminated from playoff race after loss to Los Angeles Rams": the skip of the preview held back the result, the one story
+    that skip had said to wait for. A skip is of the story as it read then: when the headline it was skipped under was a
+    game preview and the headline the page carries now reads as the result, it is another story at the same address, and
+    the skip does not hold it. Any other change of headline (a column retitled, a crash story updated) keeps the skip."""
+    old, new = (skipped_title or "").strip(), (title or "").strip()
+    if not old or not new or old == new:
+        return False
+    was_preview = bool(_PREVIEW_INTENT_RE.search(old) or _GAME_PREVIEW_RE.search(old)) and not _reads_as_result(old)
+    return was_preview and _reads_as_result(new)

@@ -325,10 +325,10 @@ def record_posted(run_dir: Path, settings: Settings, posted: dict[str, dict], sk
         else:
             state.mark_skipped(story_id, reason, datetime.now(timezone.utc), title=titles.get(story_id, ""))
     for sid, title, reason in cap_held(Path(run_dir)):
-        if not state.has(sid) and sid not in posted and not state.skipped(sid):
+        if not state.has(sid) and sid not in posted and not state.skipped(sid, title):
             state.defer(sid, title, reason, datetime.now(timezone.utc))      # tomorrow's render may still take it
     for sid, title, reason in writer_failed(Path(run_dir)):
-        if not state.has(sid) and sid not in posted and not state.skipped(sid):
+        if not state.has(sid) and sid not in posted and not state.skipped(sid, title):
             state.mark_tried(sid, title, reason, tried_at)     # the next runs give its slot to another story
     for folder in sorted(p for p in Path(run_dir).iterdir() if p.is_dir()):
         draft = load_draft(folder)

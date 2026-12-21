@@ -69,8 +69,17 @@ class State:
     def has(self, story_id: str) -> bool:
         return story_id in self.data["posted"]
 
-    def skipped(self, story_id: str) -> bool:
-        return story_id in self.data.get("skipped", {})
+    def skipped(self, story_id: str, title: str = "") -> bool:
+        """A story the reviewing session chose not to post. Given the headline the story carries now, a skip of the game
+        preview that once stood at the same address does not hold the result it was rewritten into (render 1085)."""
+        entry = (self.data.get("skipped", {}) or {}).get(story_id)
+        if entry is None:
+            return False
+        if title and isinstance(entry, dict) and entry.get("title"):
+            from .filters import skip_outgrown
+            if skip_outgrown(entry["title"], title):
+                return False
+        return True
 
     def mark_skipped(self, story_id: str, reason: str, when: datetime, title: str = "") -> None:
         """A story the reviewing session chose not to post (a Dallas park amenity, a column): it must not be drafted again,
