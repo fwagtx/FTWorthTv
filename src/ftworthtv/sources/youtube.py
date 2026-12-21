@@ -215,6 +215,14 @@ def names_our_place(title: str, desc: str = "") -> bool:
             _REGIONAL_EVENT_RE.search(text) or _REGIONAL_ORG_RE.search(text) or names_one_business(text) or \
             names_one_business(low_desc):
         return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
+    # Dec 21, render 1100: WFAA's "Mosque threats spark security concerns in North Texas" ("The North Texas Islamic Council
+    # says it will call on the community to encourage safety and religious freedom.") was drafted as a link post: the council
+    # was answering the Milwaukee mosque shooting and the vandalism of a Plano mosque. A description whose speaker is an
+    # organization named for the region is that organization's story, somewhere in a 13-county region; like a North Texas
+    # nonprofit in the title (render 1091), it is ours only when the description puts it on our side
+    if _REGIONAL_ORG_RE.search(low_desc) and not _OUR_REGIONAL_ORG_RE.search(low_desc) \
+            and not any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS):
+        return False
     # Dec 6, render 580: FOX 4's "Severe storms cause damage in North Texas, but some events go on" ("... some events being
     # postponed. But a holiday tradition in Denton went on."): a regional title whose description sets the story in other
     # cities and never on our side is those cities' news

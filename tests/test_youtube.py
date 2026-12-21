@@ -467,3 +467,25 @@ def test_render_1091_a_north_texas_nonprofit_is_ours_only_when_the_description_s
     assert names_our_place("north texas weather: storms possible thursday", "")
     assert not names_our_place("The Dallas Foundation awards nearly $2.7 million to North Texas nonprofits")
 
+
+
+def test_render_1100_a_regional_councils_statement_is_ours_only_when_the_description_says_so():
+    """Dec 21, render 1100: WFAA's "Mosque threats spark security concerns in North Texas" ("The North Texas Islamic Council says
+    it will call on the community to encourage safety and religious freedom."), the council's answer to the Milwaukee mosque
+    shooting and the vandalism of a Plano mosque, was drafted as a link post: the region in the title and a regional
+    organization as the description's speaker name no place on our side."""
+    from ftworthtv.sources.youtube import names_our_place, wanted_title
+    wfaa = {"name": "WFAA", "title_must_name_place": True}
+    title = "Mosque threats spark security concerns in North Texas"
+    desc = "The North Texas Islamic Council says it will call on the community to encourage safety and religious freedom."
+    assert not names_our_place(title.lower(), desc)
+    assert not wanted_title(wfaa, title, {}, desc)
+    assert not names_our_place("water restrictions tighten across north texas",
+                               "The North Texas Municipal Water District moved to stage 2 on Monday.")
+    # the council at a Fort Worth mosque, or one of Fort Worth's own regional organizations: ours
+    assert names_our_place(title.lower(), "The North Texas Islamic Council met at a mosque in east Fort Worth on Sunday.")
+    assert names_our_place("pets need homes before christmas in north texas",
+                           "The Humane Society of North Texas has more than 200 animals waiting for families.")
+    # a description with no organization stays as it was: the region's weather, a title naming our side
+    assert names_our_place("north texas weather: storms possible thursday", "Rain moves in after midnight.")
+    assert names_our_place("fort worth council approves budget", "The North Texas Tollway Authority was not part of the vote.")
