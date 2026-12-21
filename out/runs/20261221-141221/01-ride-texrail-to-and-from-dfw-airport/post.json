@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=oEWkQGIqO0M",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Ride TEXRail to and from DFW Airport",
+    "caption": "WATCH: Ride TEXRail to and from DFW Airport\n\nFlying out of DFW Airport?\n\nVideo: Trinity Metro on YouTube",
+    "first_comment": "Source: Trinity Metro on YouTube https://www.youtube.com/watch?v=oEWkQGIqO0M\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "69f0d30ac4e58ec2",
+    "source": "Trinity Metro",
+    "source_kind": "video",
+    "title": "Ride TEXRail to and from DFW Airport",
+    "summary": "Flying out of DFW Airport? Skip the traffic and airport parking with Trinity Metro TEXRail. 🚆✈️",
+    "url": "https://www.youtube.com/watch?v=oEWkQGIqO0M",
+    "published": "2026-12-21T19:44:29+00:00",
+    "category_hint": "traffic",
+    "image_url": "https://i4.ytimg.com/vi/oEWkQGIqO0M/hqdefault.jpg",
+    "image_credit": "Video: Trinity Metro",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "oEWkQGIqO0M",
+      "channel": "Trinity Metro",
+      "handle": "@TrinityMetro",
+      "views": 0,
+      "feed_title": "Trinity Metro",
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.906
+  }
+}
