@@ -14520,3 +14520,35 @@ def test_render_1118_one_person_from_another_metro_is_that_metros_story_whatever
     kept, dropped = filter_stories([story], settings, state, now)
     reasons = [r for _, r in dropped]
     assert not kept and reasons and reasons[0].startswith("another metro's local story"), reasons
+
+
+def test_render_1118_a_weekly_restaurant_news_roundup_is_a_column_not_one_story(settings):
+    """Dec 21, render 1118: CultureMap's "Fort Worth restaurant news brims over with cheery breakfast bounty" ("This Christmas-week
+    roundup of Fort Worth restaurant news ...") was held only for a picture retry: a column of a dozen restaurants' items has no
+    one subject a picture could show."""
+    from ftworthtv.filters import filter_stories, restaurant_news_roundup
+    from ftworthtv.state import State
+    title = "Fort Worth restaurant news brims over with cheery breakfast bounty"
+    summary = ("This Christmas-week roundup of Fort Worth restaurant news is a cheerful chapter with new openings, relocations, "
+               "and oodles of breakfast news to start your day. There's also news of pizza, burgers, and bubble tea.")
+    url = "https://fortworth.culturemap.com/news/restaurants-bars/restaurant-news-december-21/"
+    assert restaurant_news_roundup(title)
+    assert restaurant_news_roundup("Cheery breakfasts abound", summary)
+    assert restaurant_news_roundup("Breakfast bounty", "", url)
+    assert restaurant_news_roundup("Dallas restaurant news serves up a holiday feast of openings")
+    for t, s, u in (("Joe T. Garcia's opens a second location in Fort Worth", "The restaurant news came Monday.", ""),
+                    ("Big restaurant news: Joe T. Garcia's opens a second location", "", ""),
+                    ("Fort Worth restaurant closes after 40 years", "", ""),
+                    ("Fort Worth restaurant newsletter launches", "", ""),
+                    ("Dallas restaurant owner shot outside his business", "", "https://www.fox4news.com/news/dallas-restaurant-owner")):
+        assert not restaurant_news_roundup(t, s, u), t
+    now = datetime(2026, 12, 21, 22, 15, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="0b52fcfe4ace878a", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=summary, url=url,
+                  published=datetime(2026, 12, 21, 21, 25, 8, tzinfo=timezone.utc),
+                  extra={"feed_title": "CultureMap Fort Worth", "national": False,
+                         "feed_tags": ["Fort Worth", "Texas", "Local", "News", "Restaurants + Bars", "News"]})
+    kept, dropped = filter_stories([story], settings, state, now)
+    reasons = [r for _, r in dropped]
+    assert not kept and reasons and reasons[0].startswith("a weekly roundup of restaurant news"), reasons

@@ -1872,6 +1872,28 @@ def roundup_column(title: str, url: str = "") -> bool:
     return bool(_COLUMN_ROUNDUP_RE.search(title or "")) or (bool(url) and roundup_column_link(url))
 
 
+# Dec 21, render 1118: CultureMap's "Fort Worth restaurant news brims over with cheery breakfast bounty" ("This Christmas-week
+# roundup of Fort Worth restaurant news is a cheerful chapter with new openings, relocations, and oodles of breakfast news to start
+# your day. There's also news of pizza, burgers, and bubble tea.") was held only for a picture retry. The weekly restaurant-news
+# roundup is a column of a dozen items with no one subject a picture could show, and its copy is the column's cheer. One
+# restaurant's news under its own headline ("Joe T. Garcia's opens a second location") stays
+_RESTAURANT_NEWS = r"(?:restaurant|dining)(?:\s+(?:and|&)\s+bar)? news\b"
+_RESTAURANT_ROUNDUP_TITLE_RE = re.compile(r"^(?:(?:this|last) week['’]s\s+|the latest\s+)?(?:fort worth|dallas|dfw|dallas-fort worth|"
+                                          r"north texas|tarrant county|arlington|denton|frisco|plano|mckinney|houston|austin|"
+                                          r"san antonio|texas)\s+" + _RESTAURANT_NEWS, re.I)
+_RESTAURANT_ROUNDUP_SUMMARY_RE = re.compile(r"\b(?:roundup|round-up|rundown) of (?:[\w.'’&-]+\s+){0,4}?" + _RESTAURANT_NEWS, re.I)
+_RESTAURANT_ROUNDUP_SLUG_RE = re.compile(r"(?:^|/)restaurant-news-(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*-\d{1,2}"
+                                         r"(?:[-/]|$)", re.I)
+
+
+def restaurant_news_roundup(title: str, summary: str = "", url: str = "") -> bool:
+    """CultureMap's weekly 'Fort Worth restaurant news brims over with ...' ('This Christmas-week roundup of Fort Worth restaurant
+    news ...', '.../restaurant-news-december-21/'): a column of many restaurants' items, not one story (render 1118)."""
+    if _RESTAURANT_ROUNDUP_TITLE_RE.search(title or "") or _RESTAURANT_ROUNDUP_SUMMARY_RE.search(summary or ""):
+        return True
+    return bool(_RESTAURANT_ROUNDUP_SLUG_RE.search(urlsplit(url or "").path))
+
+
 # Dec 8, render 659: WFAA's "North Texas mascots up for multiple honors in 2026 Mascot Awards. Here's how to vote." was drafted
 # as a sports text card whose caption ended "Fans can vote online through Dec. 20." and could not say whose mascots Biscuit the
 # Bulldog and Buzzy the Hornet are: a call to vote in an awards contest or a station's poll is the contest's promotion, not
@@ -7502,6 +7524,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and roundup_column(story.title):
             dropped.append((story, "a roundup column (winners and losers, takeaways), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and restaurant_news_roundup(story.title, story.summary or "", story.url or ""):
+            dropped.append((story, "a weekly roundup of restaurant news (a column of many items), not one story"))   # render 1118
             continue
         if story.source_kind in ("rss", "video") and contest_vote_call(story.title, story.summary or ""):
             dropped.append((story, "a call to vote in a contest, not news"))   # render 659
