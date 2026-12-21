@@ -1,0 +1,73 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-195443/01-jpmorgan-ceo-bullish-on-fort-worth-texas-with-gr/post.jpg",
+    "credit": "Photo: Bob Francis | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/20/jpmorgan-ceo-bullish-on-fort-worth-texas-with-growing-presence/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-195443/01-jpmorgan-ceo-bullish-on-fort-worth-texas-with-gr/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
+    "caption": "Even with new state leadership, Jamie Dimon sees Texas remaining at the forefront of the bank’s investment. Jamie Dimon, the longtime CEO of New York-based JPMorganChase, is bullish on North Texas, and the bank is continuing to commit resources to growing its presence here.\n\nDuring a visit to the area on Dec. 17, Dimon reflected on the changes to the bank’s Texas presence since he joined the financial institution 20 years ago. “I think Texas has been a great place to do business,” he said.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/20/jpmorgan-ceo-bullish-on-fort-worth-texas-with-growing-presence/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0bb6e734fb7a0c3c",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
+    "summary": "Even with new state leadership, Jamie Dimon sees Texas remaining at the forefront of the bank’s investment. Jamie Dimon, the longtime CEO of New York-based JPMorganChase, is bullish on North Texas, and the bank is continuing to commit resources to growing its presence here. During a visit to the area on Dec. 17, Dimon reflected on the changes to the bank’s Texas presence since he joined the financial institution 20 years ago. “I think Texas has been a great place to do business,” he said. He expects it to stay that way even with new political leadership taking over next year. “I hope they’ll continue it and be thoughtful and rational about what you’re trying to build here,” Dimon said. That commitment to the state and to Fort Worth ranges from raising the bank’s profile with plans to become the anchor tenant occupying the top three floors of the Crescent Offices West in Fort Worth…",
+    "url": "https://fortworthreport.org/2026/12/20/jpmorgan-ceo-bullish-on-fort-worth-texas-with-growing-presence/",
+    "published": "2026-12-21T01:16:08+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20261217_115227-1-scaled.jpg?fit=2560%2C1920&ssl=1",
+    "image_credit": "Photo: Bob Francis | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "News",
+        "banking & finance"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Jamie Dimon, CEO of JPMorganChase, speaks to reporters during a visit to North Texas on Dec. 17, 2026. (Bob Francis | Fort Worth Report)",
+      "page_credit": "Bob Francis | Fort Worth Report",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/Jamie-Dimon-and-James-Litinsky-%40-MP-Materials-12172026-1-scaled.jpg?fit=2560%2C1697&ssl=1",
+          "caption": "Jamie Dimon, CEO of JPMorganChase, center, and James Litinsky, CEO of MP Materials, right, tour MP Materials magnet production at its Independence facility in Fort Worth on Dec. 17, 2026. (Courtesy | MP Materials)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20261217_115227-1-scaled.jpg?fit=2560%2C1920&ssl=1",
+          "caption": "Jamie Dimon, CEO of JPMorganChase, speaks to reporters during a visit to North Texas on Dec. 17, 2026. (Bob Francis | Fort Worth Report)"
+        }
+      ],
+      "later_photo": true
+    },
+    "category": "business",
+    "relevance": 3,
+    "score": 1.2684
+  }
+}
