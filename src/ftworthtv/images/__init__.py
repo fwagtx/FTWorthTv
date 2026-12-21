@@ -389,6 +389,10 @@ def take_later_photo(story: Story, category: str) -> bool:
 _CITY_VIEW_QUERY_RE = re.compile(r"\b(?:skyline|downtown)\b", re.I)
 
 
+# a food story that names barbecue may take the food desk's default "Texas barbecue plate" search; any other food story may not
+_BARBECUE_RE = re.compile(r"\b(?:barbe?cues?|bbq|brisket|smokehouses?|smoked meats?|pitmasters?|burnt ends)\b", re.I)
+
+
 def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path, exclude_photos: set[str] | None = None) -> ImageAsset | None:
     """A real licensed/public photo when possible. In `plain` style a story without a photo returns None (-> link post);
     in `headline` style the branded placeholder card is used instead."""
@@ -623,6 +627,14 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                     # Dec 15, render 910: nor a stadium: the sports default ("football stadium Texas") found an aerial of
                     # Texas Stadium, torn down in 2010, for NBC 5's story on a 17-year-old golfer's death. A team, a venue
                     # or a sport the headline names has its own search (writer.TOPIC_IMAGE_QUERIES) or library topic
+                    queries, labels = [], []
+                if copy.category == "food" and copy.image_query == DEFAULT_IMAGE_QUERIES.get("food") and \
+                        not _BARBECUE_RE.search(low_text):
+                    # Dec 21, render 1102: the Fort Worth Report's "Made in Tarrant: Colleyville bakery rises to the occasion
+                    # making bread, creating community" (GrainRoot Sourdough Breads and Pastry, whose own photos were courtesy
+                    # photos) found "Barbecue from Terry Black's", a brisket tray at another restaurant, through the food
+                    # desk's default search: a bakery, a restaurant or a dish takes its own picture or none, and the barbecue
+                    # plate stands only for barbecue
                     queries, labels = [], []
                 from .library import city_view_misfit
                 if copy.category == "politics" and _CITY_VIEW_QUERY_RE.search(copy.image_query or "") and \

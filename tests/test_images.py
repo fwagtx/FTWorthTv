@@ -1280,3 +1280,50 @@ def test_render_1101_a_prize_scam_takes_no_lottery_ticket():
         assert "lottery" not in topics_for(scam, "business", "local", title=scam), scam
     for game in ("Powerball jackpot climbs to $1.2 billion", "Fort Worth woman wins $1 million Texas Lottery scratch-off prize"):
         assert "lottery" in topics_for(game, "business", "texas", title=game), game
+
+
+def test_render_1102_a_bakery_takes_no_barbecue_plate(settings, tmp_path, monkeypatch):
+    """Dec 21, render 1102: the Fort Worth Report's "Made in Tarrant: Colleyville bakery rises to the occasion making bread,
+    creating community" (GrainRoot Sourdough Breads and Pastry; the Report's photos were the bakery's courtesy photos) was
+    drafted for 8:06 am with "Barbecue from Terry Black's", a brisket tray at another restaurant, found by the food desk's default
+    search ("Texas barbecue plate"). A bakery, a restaurant or a dish takes its own picture or none: the barbecue plate stands only
+    for a story that names barbecue."""
+    from datetime import datetime, timezone
+
+    import ftworthtv.images as images
+    from ftworthtv.images import _BARBECUE_RE
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, write_copy
+    for bbq in ("Fort Worth barbecue joint lands on Texas Monthly's top 50", "Goldee's BBQ brisket", "a new smokehouse opens",
+                "Arlington pitmaster wins", "burnt ends and smoked meats"):
+        assert _BARBECUE_RE.search(bbq), bbq
+    for other in ("Colleyville bakery rises to the occasion making bread", "Tex-Mex restaurant opens in Keller",
+                  "Fort Worth taco truck", "a new coffee shop on Magnolia"):
+        assert not _BARBECUE_RE.search(other), other
+
+    searches = []
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: searches.append(a) or None)
+    settings.offline = False
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    now = datetime(2026, 12, 21, 13, 52, tzinfo=timezone.utc)
+
+    def plan(title, summary):
+        story = Story(id="food", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                      url="https://fortworthreport.org/2026/12/21/x/", published=datetime(2026, 12, 21, 13, 30, tzinfo=timezone.utc),
+                      category_hint="food", extra={"scope": "local", "feed_title": "Fort Worth Report"})
+        story.category = "food"
+        copy, writer = write_copy(story, settings, now)
+        copy = copy.model_copy(update={"category": "food", "image_query": DEFAULT_IMAGE_QUERIES["food"]})
+        searches.clear()
+        images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+        return [str(q) for call in searches for q in (call[0] if isinstance(call[0], list) else [call[0]])]
+
+    bakery = plan("Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community",
+                  "GrainRoot began operating at local farmers markets in 2023. Radu Cornea previously baked bread for friends and "
+                  "family. The hobby garnered attention — and demand. So the native of Romania decided to start GrainRoot Sourdough "
+                  "Breads and Pastry, a bakery based in Colleyville.")
+    assert not any("barbecue" in q.lower() for q in bakery), bakery
+    # a barbecue story keeps the food desk's default search
+    brisket = plan("New barbecue spot opens in north Fort Worth", "The smokehouse serves brisket, ribs and sausage six days a week.")
+    assert any("barbecue plate" in q.lower() for q in brisket), brisket
