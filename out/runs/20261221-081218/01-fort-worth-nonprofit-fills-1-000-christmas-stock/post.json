@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=kcFuJhG9whE",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth nonprofit fills 1,000 Christmas stockings",
+    "caption": "WATCH: Fort Worth nonprofit fills 1,000 Christmas stockings\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=kcFuJhG9whE\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "86efc218dcedda0a",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Fort Worth nonprofit fills 1,000 Christmas stockings",
+    "summary": "In honor of her late brother, Rachel Phillips and the Thomas Effect are spreading holiday cheer across Fort Worth, filling 1,000 Christmas stockings with essentials and small comforts for people experiencing homelessness and others working to rebuild their lives.",
+    "url": "https://www.youtube.com/watch?v=kcFuJhG9whE",
+    "published": "2026-12-21T04:44:35+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/kcFuJhG9whE/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "kcFuJhG9whE",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 230,
+      "feed_title": "CBS Texas",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2508
+  }
+}
