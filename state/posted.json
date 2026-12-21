@@ -685,11 +685,6 @@
       "reason": "daily cap for community reached",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
-    "54bf3d1d68cdad25": {
-      "at": "2026-12-19T04:13:54.809070+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
-    },
     "5e3f9bdd898c3e41": {
       "at": "2026-12-21T02:15:42.417492+00:00",
       "reason": "daily cap for crime reached",
@@ -8483,6 +8478,11 @@
       "reason": "daily-fantasy picks and lineups: a betting column, not news",
       "title": "NFL DFS, Thanksgiving Day: Top daily Fantasy picks, lineups for Bears-Lions, Cowboys-Eagles, Chiefs-Bills"
     },
+    "23772d57b64093a6": {
+      "at": "2026-12-21T04:30:39.497016+00:00",
+      "reason": "a day late: Saturday night's Miami-Texas Tech result (in the feed since 1:23 am Sunday, re-dated 12:27 pm) would go out at 6:30 Monday morni",
+      "title": "Miami rallies from brink, stuns Texas Tech in 2OT to reach CFP quarterfinals"
+    },
     "23a2a43fc0e5bee9": {
       "at": "2026-12-01T18:14:55.116388+00:00",
       "reason": "a sponsored article by the Kimbell Art Museum (membership and gift-shop pitch): an ad, not news",
@@ -8745,6 +8745,11 @@
       "at": "2026-12-01T13:20:23.227095+00:00",
       "reason": "photo: a U.S. Army photo of school buses at an Army post's school for a Paschal High teen's shoe-donation nonprofit (no picture of her or th",
       "title": "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
+    },
+    "3b4668c19613c01f": {
+      "at": "2026-12-21T04:30:39.496994+00:00",
+      "reason": "photo does not show the subject: the movie beat's 4DX motion seats in a cinema in Tønsberg, Norway stand in for the film the headline names ",
+      "title": "‘Avengers: Doomsday’: All The Box Office Records Broken & Milestones"
     },
     "3b57cab7205a1e86": {
       "at": "2026-12-01T01:13:56.291211+00:00",
@@ -10739,6 +10744,11 @@
       "at": "2026-12-21T03:43:33.068377+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
+    },
+    "98984a0ffd82f47e": {
+      "at": "2026-12-21T04:13:54.390850+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "'Coach's decision': Cowboys WR Pickens benched for opening series of loss"
     },
     "b11eb7a128d69626": {
       "at": "2026-12-20T13:13:52.497590+00:00",
