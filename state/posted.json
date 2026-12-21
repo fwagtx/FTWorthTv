@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 3
+    "2026-12-21": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -349,8 +349,9 @@
       "weather": 2
     },
     "2026-12-21": {
+      "crime": 1,
       "politics": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -518,7 +519,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 3
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -688,8 +689,8 @@
       "local": 9
     },
     "2026-12-21": {
-      "dfw": 1,
-      "local": 1,
+      "dfw": 2,
+      "local": 2,
       "texas": 1
     }
   },
@@ -726,7 +727,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T07:26:00-06:00",
+  "last_post_at": "2026-12-21T08:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3093,6 +3094,19 @@
       "title": "Drawn out of his seat, Fort Worth’s Marc Veasey leaves Congress calling for fair maps in all 50 states",
       "url": "https://feeds.texastribune.org/link/16799/17572311/marc-veasey-exit-interview-congress-texas-redistricting-fort-worth"
     },
+    "5e3f9bdd898c3e41": {
+      "at": "2026-12-21T08:56:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "478586617",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3250776014782742768",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "18-year-old man shot, killed in Dallas, police say",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/18-year-old-man-shot-killed-dallas-police/287-34d6af5d-bb9f-47f4-91ea-5292f35f5c42"
+    },
     "5e77cdaf8ea31f66": {
       "at": "2026-11-28T08:10:00-06:00",
       "category": "sports",
@@ -5375,6 +5389,19 @@
       "source": "The Texas Tribune",
       "title": "Texas Sports Academy, tied to AI-driven Alpha School, is Texas’ biggest voucher recipient so far",
       "url": "https://feeds.texastribune.org/link/16799/17537271/texas-school-vouchers-alpha-sports-academy-ai"
+    },
+    "a94aba74a72b25b5": {
+      "at": "2026-12-21T08:31:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "478586165",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8870810510202876630",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th",
+      "url": "https://www.nbcdfw.com/news/local/southlake-cousins-antarctic-ice-marathon-finish-tied-7th/4120319/"
     },
     "a96e38fc159d7791": {
       "at": "2026-12-18T07:17:00-06:00",
@@ -10766,7 +10793,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 577,
+  "total_posts": 579,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T12:42:28.733378+00:00",
@@ -10813,6 +10840,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "BLUE SKY BANK NAMES BOK FINANCIAL VETERAN DAVID JETER CHIEF EXECUTIVE OFFICER"
     },
+    "6d47dc3f1c3e9167": {
+      "at": "2026-12-21T13:52:51.542623+00:00",
+      "reason": "retry: photo does not fit: \"Barbecue from Terry Black's\" (a brisket tray at another restaurant) stood in for a Colleyville sourdough bakery;",
+      "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community"
+    },
     "7f2f721555c867bb": {
       "at": "2026-12-21T02:44:13.315869+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10838,6 +10870,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
+    "a1fb16aa38e2fa8e": {
+      "at": "2026-12-21T13:52:51.542623+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Why did this North Texas hospital suddenly close? Here's what we know"
+    },
     "c2cf91c96a869090": {
       "at": "2026-12-20T14:48:15.038492+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10847,6 +10884,11 @@
       "at": "2026-12-21T12:12:24.288497+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "db7d646d3f89efaf": {
+      "at": "2026-12-21T13:52:51.542623+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texans losing millions annually from prize & lottery scams, analysis shows"
     },
     "ee7d895a2e5d1ea8": {
       "at": "2026-12-21T01:13:23.295283+00:00",
