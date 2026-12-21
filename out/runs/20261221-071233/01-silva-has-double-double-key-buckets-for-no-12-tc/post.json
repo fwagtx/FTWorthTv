@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-071233/01-silva-has-double-double-key-buckets-for-no-12-tc/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-071233/01-silva-has-double-double-key-buckets-for-no-12-tc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Silva has double-double, key buckets for No. 12 TCU women in win over Cincinnati",
+    "caption": "The Horned Frogs are off to another strong season after a historic 2025-26 with Notre Dame transfer Olivia Miles, who moved on to the WNBA. Clara Silva had 22 points, 12 rebounds and a couple of key baskets in the fourth quarter to spark No. 12 TCU’s 71-64 victory over Cincinnati on Sunday in the Big 12 opener for both teams.\n\nTCU never trailed and led by double digits for most of the game until Cincinnati went on an 8-0 run to get within 59-57 with 5 1/2 minutes left in the fourth quarter. Silva scored twice in the paint in the next couple of minutes, and the Horned Frogs pushed the lead to 67-59 near the two-minute mark.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaab/clara-silva-has-a-double-double-key-buckets-for-no-12-tcu-women-in-win-over-cincinnati/4120398/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "09023cf2606f0679",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Silva has double-double, key buckets for No. 12 TCU women in win over Cincinnati",
+    "summary": "The Horned Frogs are off to another strong season after a historic 2025-26 with Notre Dame transfer Olivia Miles, who moved on to the WNBA. Clara Silva had 22 points, 12 rebounds and a couple of key baskets in the fourth quarter to spark No. 12 TCU’s 71-64 victory over Cincinnati on Sunday in the Big 12 opener for both teams. TCU never trailed and led by double digits for most of the game until Cincinnati went on an 8-0 run to get within 59-57 with 5 1/2 minutes left in the fourth quarter. Silva scored twice in the paint in the next couple of minutes, and the Horned Frogs pushed the lead to 67-59 near the two-minute mark. TCU finished off the win with four free throws in the final 11 seconds, extending the nation’s best homecourt winning streak to 54 games. Clara Bielefeld added 11 points off the bench for TCU (14-1). Caliyah DeVillasee scored 20 points, and Joya Crawford had 12 for…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaab/clara-silva-has-a-double-double-key-buckets-for-no-12-tcu-women-in-win-over-cincinnati/4120398/",
+    "published": "2026-12-21T12:42:56+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/2026-12-06T214751Z_54243192_MT1USATODAY30533208_RTRMADP_3_NCAA-WOMENS-BASKETBALL-TEXAS-CHRISTIAN-AT-TEXAS.jpg?quality=85&strip=all&fit=6000,4000",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 1.4183
+  }
+}
