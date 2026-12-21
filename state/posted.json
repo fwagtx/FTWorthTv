@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 13
+    "2026-12-20": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -341,7 +341,7 @@
     "2026-12-20": {
       "business": 2,
       "community": 2,
-      "crime": 2,
+      "crime": 3,
       "politics": 1,
       "sports": 3,
       "traffic": 1,
@@ -508,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 1
     }
   },
@@ -676,7 +676,7 @@
     },
     "2026-12-20": {
       "dfw": 5,
-      "local": 8
+      "local": 9
     }
   },
   "deferred": {
@@ -712,7 +712,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T20:16:00-06:00",
+  "last_post_at": "2026-12-20T21:57:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7535,6 +7535,20 @@
       "title": "Cowboys name Tyler Smith 2026 Walter Payton NFL Man of the Year club nominee",
       "url": "https://www.wfaa.com/article/sports/nfl/cowboys/tyler-smith-dallas-cowboys-walter-payton-man-of-year-nominee/287-f5e81b6e-2b6d-476b-bf6a-69551941aafe"
     },
+    "f728e23df5d5f822": {
+      "at": "2026-12-20T21:57:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Police are investigating a shooting in Fort Worth on Sunday afternoon that left one person injured.",
+      "mode": "photo",
+      "post_id": "477860342",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8795982740683079663",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Fort Worth shooting leaves one injured after door knock, police say",
+      "url": "https://www.cbsnews.com/texas/news/fort-worth-shooting-one-injured-door-knock-12-20-26/"
+    },
     "f74674fca617e1e0": {
       "at": "2026-11-30T09:40:00-06:00",
       "category": "sports",
@@ -10679,7 +10693,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 573,
+  "total_posts": 574,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T02:53:56.474876+00:00",
@@ -10711,11 +10725,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
     },
-    "61fcdd35dfa02878": {
-      "at": "2026-12-20T03:17:27.332315+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Regional semiconductor development hub provides update to Council of Governments"
-    },
     "7f2f721555c867bb": {
       "at": "2026-12-21T02:44:13.315869+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10727,14 +10736,9 @@
       "title": "North Texas SWAT team spent hours getting barricaded person out of Mansfield home"
     },
     "825034f847c13d6f": {
-      "at": "2026-12-21T01:43:50.162263+00:00",
+      "at": "2026-12-21T03:43:33.068377+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
-    },
-    "ad0ac7fb31ba0b90": {
-      "at": "2026-12-20T03:43:30.451678+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth mission helps families in need make Christmas special"
     },
     "b11eb7a128d69626": {
       "at": "2026-12-20T13:13:52.497590+00:00",
@@ -10747,7 +10751,7 @@
       "title": "Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the conversation"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-21T01:43:50.162263+00:00",
+      "at": "2026-12-21T03:43:33.068377+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
