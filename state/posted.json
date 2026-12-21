@@ -698,6 +698,11 @@
     }
   },
   "deferred": {
+    "0ab23617b893dad0": {
+      "at": "2026-12-21T23:18:01.927388+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
+    },
     "1482f13297ff48c6": {
       "at": "2026-12-21T04:44:57.617871+00:00",
       "reason": "daily cap for crime reached",
@@ -732,6 +737,11 @@
       "at": "2026-12-21T22:43:58.484683+00:00",
       "reason": "daily cap for politics reached",
       "title": "Houston considers new regulations for data centers, including noise and water protections"
+    },
+    "f9d03288afca149e": {
+      "at": "2026-12-21T23:18:01.927360+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Gov. Abbott sets special election for North Texas House seat after Democratic winner ruled ineligible"
     },
     "fcde3a6cbfd456f5": {
       "at": "2026-12-21T21:49:01.922982+00:00",
@@ -11008,7 +11018,7 @@
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
     },
     "5e0284aa9d2e746c": {
-      "at": "2026-12-21T21:14:32.656188+00:00",
+      "at": "2026-12-21T23:12:21.925849+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas GSP Rescue makes a difference for dogs in need: 11 Days of Giving"
     },
