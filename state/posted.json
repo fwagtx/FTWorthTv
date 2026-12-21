@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 11
+    "2026-12-20": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -343,7 +343,7 @@
       "community": 2,
       "crime": 2,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "traffic": 1,
       "weather": 2
     }
@@ -508,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 1
     }
   },
@@ -676,7 +676,7 @@
     },
     "2026-12-20": {
       "dfw": 5,
-      "local": 6
+      "local": 7
     }
   },
   "deferred": {
@@ -722,7 +722,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T19:26:00-06:00",
+  "last_post_at": "2026-12-20T19:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3087,6 +3087,19 @@
       "source": "The Texas Tribune",
       "title": "With new majority, Dems on Texas board could revisit divisive social studies, reading changes",
       "url": "https://feeds.texastribune.org/link/16799/17546585/texas-state-board-education-new-democrats-majority"
+    },
+    "5f35ff8505291cf3": {
+      "at": "2026-12-20T19:51:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "477739885",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6914978129781607252",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Dallas Cowboys eliminated from playoff race after loss to Los Angeles Rams",
+      "url": "https://www.nbcdfw.com/news/sports/cowboys-rams-both-seek-a-skid-snapping-win-late-in-seasons-rife-with-disappointment/4120257/"
     },
     "5f40f81e37fd1fc4": {
       "at": "2026-11-26T21:22:00-06:00",
@@ -8495,6 +8508,11 @@
       "reason": "Variety's Xbox-buys-Methodical-Games story (a national gaming business item) with a Sony PlayStation DualSense controller as its photo: a ri",
       "title": "Xbox Acquires Methodical Games to Develop New ‘Halo’ Game; Halo Studios to Continue Work on Current Titles"
     },
+    "27aca86ff1c3c18e": {
+      "at": "2026-12-21T01:10:50.409970+00:00",
+      "reason": "same crash already posted at 9:59 am (CBS: Arlington crash kills 3 people, injures 2 others); the repeat check read 'crash' but not 'crashes",
+      "title": "3 dead after pickup truck crashes into tree, catches fire in Arlington"
+    },
     "27eed7346bbeff6a": {
       "at": "2026-11-28T12:16:29.762210+00:00",
       "reason": "WFAA's full interview video on the FWPD pursuit-policy changes: the same news as last night's 6:49 pm pursuit-policy post",
@@ -8968,6 +8986,11 @@
       "at": "2026-12-16T18:58:27.708994+00:00",
       "reason": "same news already posted: Third DWI-related arrest leads to murder charge in Fort Worth (Dec 14), NBC 5's video of the same crash",
       "title": "Fort Worth driver killed in suspected drunk driving crash"
+    },
+    "5718291752667e8f": {
+      "at": "2026-12-21T01:10:50.409987+00:00",
+      "reason": "same Avenue H shooting already posted at 7:01 pm (FOX 4: Man dead after two men pull guns during east Fort Worth altercation); 'pull guns' w",
+      "title": "Argument between two men ends in fatal Fort Worth shooting"
     },
     "57aab8ca367891f5": {
       "at": "2026-11-21T12:49:26.226495+00:00",
@@ -10637,11 +10660,11 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 571,
+  "total_posts": 572,
   "tried": {
     "0e7c498b5c88415c": {
-      "at": "2026-12-20T23:12:23.801731+00:00",
-      "reason": "retry: the card showed The Shops at Chestnut Hill, a mall in Massachusetts (Commons, under entity:the shops), not Piattello or The Shops at ",
+      "at": "2026-12-21T01:03:42.558237+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
     },
     "17bb55b91651781f": {
@@ -10650,7 +10673,7 @@
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
     "231ec7228de4cc4f": {
-      "at": "2026-12-20T23:12:23.801731+00:00",
+      "at": "2026-12-21T01:03:42.558237+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
     },
@@ -10720,7 +10743,7 @@
       "title": "‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’"
     },
     "fd575e4f34d2441a": {
-      "at": "2026-12-20T23:12:23.801731+00:00",
+      "at": "2026-12-21T01:03:42.558237+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tesla gets $40M grant for semiconductor research, fabrication learning facility"
     }
