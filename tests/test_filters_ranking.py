@@ -1317,6 +1317,27 @@ def test_render_1085_a_preview_skip_does_not_hold_the_result_rewritten_at_its_ad
     assert not kept and dropped[0][1] == "skipped by the reviewing session", (kept, dropped)
 
 
+def test_render_1087_one_crash_and_one_deadly_argument_told_again_are_repeats():
+    """Dec 20, render 1087: NBC 5's "3 dead after pickup truck crashes into tree, catches fire in Arlington" came ten hours
+    after CBS's "Arlington crash kills 3 people, injures 2 others, police say" went out ("crashes" was not read as a crash),
+    and NBC 5's "Argument between two men ends in fatal Fort Worth shooting" 40 minutes after FOX 4's "Man dead after two men
+    pull guns during east Fort Worth altercation, police say" ("pull guns" was no kind of incident): both were drafted as new."""
+    from ftworthtv.filters import same_count_incident, same_fatal_incident
+    crash = "3 dead after pickup truck crashes into tree, catches fire in Arlington"
+    posted_crash = "Arlington crash kills 3 people, injures 2 others, police say"
+    assert same_count_incident(crash, "", posted_crash) and same_fatal_incident(crash, "", posted_crash)
+    assert not same_count_incident(crash, "", "Arlington crash kills 2 people, police say")            # another toll
+    assert not same_count_incident(crash, "", "Fort Worth crash kills 3 people, police say")           # another city
+    assert same_count_incident("2 hurt in Fort Worth shootings", "", "Fort Worth shooting leaves 2 hurt")
+    argument = "Argument between two men ends in fatal Fort Worth shooting"
+    posted = "Man dead after two men pull guns during east Fort Worth altercation, police say"
+    assert same_fatal_incident(argument, "", posted)
+    assert not same_fatal_incident("Man arrested after argument ends in fatal Fort Worth shooting", "", posted)   # an arrest is news
+    assert not same_fatal_incident("Argument between two men ends in fatal Arlington shooting", "", posted)      # another city
+    assert not same_fatal_incident("Two men pull guns during argument at Fort Worth gas station", "", posted)      # nobody died
+    assert not same_fatal_incident("Man dies in Fort Worth crash", "", posted)                                   # another kind
+
+
 def test_render_791_a_second_victim_hurt_in_the_same_shooting_is_not_a_newer_fact():
     """Dec 12, render 791: CBS's "Teen killed, another wounded after shooting in Fort Worth, police say" waited behind the crime
     cap after WFAA's write-up of the same Hardy Street shooting went out at 11:25 am; "another" read as a newer fact, so the

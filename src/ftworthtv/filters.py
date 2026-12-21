@@ -4905,13 +4905,18 @@ _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "bu
                     "willow park", "granbury", "springtown", "decatur", "celina", "forney", "university park", "highland park")
 # Dec 13, render 815: FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth" was a
 # fire to the incident kinds and no shooting: opening or returning fire is a shooting, and a fire only when nobody did
-_INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(?:open|return)(?:s|ed|ing)? fire)\b", re.I)),
+# Dec 20, render 1087: NBC 5's "Argument between two men ends in fatal Fort Worth shooting" was drafted 40 minutes after FOX 4's
+# "Man dead after two men pull guns during east Fort Worth altercation, police say" went out: one Avenue H shooting, and "pull
+# guns" was no kind of incident, so the deadly-incident match never joined them. Guns pulled are a shooting; and NBC 5's "3 dead
+# after pickup truck crashes into tree ..." was no crash ("crashes"): a kind is read in its other forms too
+_INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(?:open|return)(?:s|ed|ing)? fire|"
+                                           r"pull(?:s|ed|ing)? (?:out )?(?:a |their |his |her )?guns?|guns? drawn)\b", re.I)),
                    # Dec 9, render 680: CBS Texas's YouTube "Deadly fight with "cutting instrument" reported at Fort Worth bar"
                    # was drafted for 7:17 am after FOX 4's "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"
                    # went out at 6:27: police words for a blade are a stabbing too
                    ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stab wounds?|cutting instrument|sharp(?:-edged)? weapon|"
                                            r"knife attack)\b", re.I)),
-                   ("crash", re.compile(r"\b(?:crash|wreck|collision|hit-and-run)\b", re.I)),
+                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b", re.I)),
                    ("fire", re.compile(r"\b(?<!open )(?<!opens )(?<!opened )(?<!opening )(?<!return )(?<!returns )(?<!returned )"
                                        r"(?<!returning )(?:fire|blaze)\b", re.I)))
 
@@ -5453,7 +5458,10 @@ _COUNT_WORDS = {"two": "2", "three": "3", "four": "4", "five": "5", "six": "6", 
 _VICTIM_COUNT_RE = re.compile(r"\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people\s+|men\s+|women\s+|teens?\s+|"
                               r"children\s+|kids\s+|victims\s+|adults\s+)?(?:injured|hurt|dead|killed|wounded|hospitalized|shot|stabbed|"
                               r"people|men|women|teens|victims)\b", re.I)
-_COUNT_INCIDENT_RE = re.compile(r"\b(shooting|shot|stabbing|stabbed|crash|wreck|collision|fire)\b", re.I)
+# Dec 20, render 1087: NBC 5's "3 dead after pickup truck crashes into tree, catches fire in Arlington" was drafted ten hours after
+# CBS's "Arlington crash kills 3 people, injures 2 others, police say" went out (9:59 am): one Timberlake Drive crash, the same
+# three dead, but "crashes" was not "crash", so the two headlines shared no kind of incident. A kind is read in any of its forms
+_COUNT_INCIDENT_RE = re.compile(r"\b(shootings?|shot|stabbings?|stabbed|crash(?:es|ed)?|wrecks?|wrecked|collisions?|fires?)\b", re.I)
 _COUNT_CITIES = ("fort worth", "arlington", "keller", "mansfield", "grapevine", "euless", "bedford", "hurst", "haltom city", "north richland hills",
                  "burleson", "weatherford", "dallas", "denton", "irving", "garland", "plano")
 
@@ -5462,7 +5470,8 @@ def same_count_incident(title: str, summary: str, posted_title: str) -> bool:
     def facts(t: str):
         low = (t or "").lower()
         counts = {_COUNT_WORDS.get(m.lower(), m) for m in _VICTIM_COUNT_RE.findall(low)}
-        kinds = {"shooting" if k in ("shot", "shooting") else "stabbing" if k.startswith("stab") else "crash" if k in ("crash", "wreck", "collision")
+        kinds = {"shooting" if k == "shot" or k.startswith("shooting") else "stabbing" if k.startswith("stab")
+                 else "crash" if k.startswith(("crash", "wreck", "collision")) else "fire" if k.startswith("fire")
                  else k for k in (m.lower() for m in _COUNT_INCIDENT_RE.findall(low))}
         return counts, kinds, {c for c in _COUNT_CITIES if c in low}
     ca, ka, pa = facts(title)
