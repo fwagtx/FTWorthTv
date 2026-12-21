@@ -1392,5 +1392,20 @@
   "fallback": [
    "streaming"
   ]
+ },
+ {
+  "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother",
+  "body": "In honor of her late brother, Rachel Phillips and the Thomas Effect are spreading holiday cheer across Fort Worth. Over the weekend, they filled 1,000 Christmas stockings with snacks, hygiene products, and pet essentials.",
+  "category": "community",
+  "scope": "local",
+  "mode": "beat",
+  "not_beat_topics": [
+   "christmas",
+   "skyline",
+   "downtown",
+   "sundance-square",
+   "skyline-night"
+  ],
+  "lesson": "Dec 21, render 1098: CBS News Texas's story of the Thomas Effect filling 1,000 stockings for people experiencing homelessness was drafted with the library's only Christmas file, a lit gift-box decoration on a square in Warsaw (Thomas Quine, CC BY 2.0), the third Fort Worth story it stood in for: a nonprofit or charity at work, people in need or without a home, and stockings, gift bags or care packages being filled are a holiday deed (library._HOLIDAY_DEED_RE), and a decoration is no picture of one"
  }
 ]

@@ -356,9 +356,18 @@ def phrase_in(phrase: str, hay: str) -> bool:
 
 # Nov 26, render 267: NBC 5's "North Texas volunteers prepare 7,000 Thanksgiving meals for neighbors in need" drew a family
 # carving a turkey at home: the holiday table is the greeting's picture, never a stand-in for people doing something that day
+# Dec 21, render 1098: CBS News Texas's "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late
+# brother" (the Thomas Effect's stockings for people experiencing homelessness) drew the library's lit gift-box decoration on
+# a square in Warsaw: a nonprofit or a charity at work, people in need or without a home, and stockings, gift bags or care
+# packages being filled are a deed too, and a holiday decoration is no picture of it
 _HOLIDAY_DEED_RE = re.compile(r"\b(?:volunteers?|meals?|dinners?|serve[sd]?|serving|deliver\w*|donat\w*|giveaways?|food drives?|"
                               r"food banks?|food pantr(?:y|ies)|hands? out|handed out|handing out|feed(?:s|ing)?|turkey trot|race|runners|"
-                              r"parade|shelters?|toy drive|coat drive)\b", re.I)
+                              r"parade|shelters?|toy drive|coat drive|"
+                              r"nonprofits?|non-profits?|charit(?:y|ies|able)|homeless\w*|in need|less fortunate|care packages?|"
+                              r"gift bags?|blessing bags?|angel trees?|adopt-a-family|toys for tots|"
+                              r"(?:gift|sock|blanket|stocking|clothing|book) drives?|"
+                              r"(?:fill|fills|filled|filling|stuff|stuffs|stuffed|stuffing|pack|packs|packed|packing) "
+                              r"(?:[\w,]+ ){0,3}stockings?)\b", re.I)
 
 
 # Nov 26, render 277: "Goo Goo Dolls' Halftime Show at the Chiefs vs. Bills Thanksgiving Game" drew a plate of turkey and

@@ -1173,3 +1173,48 @@ def test_render_1096_a_named_work_takes_its_own_picture_its_stage_or_none(settin
         copy = copy.model_copy(update={"category": "culture"})
         asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / f"s{i}.json"), tmp_path / f"w{i}")
         assert asset is None or asset.provider != "library", (title, asset.provider, asset.subject, asset.photo_id)
+
+
+def test_render_1098_a_charitys_holiday_deed_takes_no_holiday_decoration(settings, tmp_path, monkeypatch):
+    """Dec 21, render 1098: CBS News Texas's "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late
+    brother" (the Thomas Effect's stockings for people experiencing homelessness) was drafted for 7:16 am with the library's
+    only Christmas file, a lit gift-box decoration on a square in Warsaw: the third Fort Worth story it stood in for (Dec 9,
+    homes in lights; Dec 18, restaurants open on Christmas Day). A nonprofit or a charity at work, people in need or without a
+    home, and stockings, gift bags or care packages being filled are a deed, and a holiday decoration is no picture of it."""
+    from datetime import datetime, timezone
+
+    import ftworthtv.images as images
+    from ftworthtv.images.library import topic_excluded, topics_for
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother"
+    lead = ("In honor of her late brother, Rachel Phillips and the Thomas Effect are spreading holiday cheer across Fort Worth. "
+            "Over the weekend, they filled 1,000 Christmas stockings with snacks, hygiene products, and pet essentials.")
+    for deed in (title, "Church volunteers stuff 500 Christmas stockings for foster kids",
+                 "Fort Worth mission helps families in need make Christmas special",
+                 "Operation Care helps Dallas homeless neighbors, families in need in the spirit of Christmas",
+                 "Arlington charity packs 300 care packages before Christmas",
+                 "Angel Tree gifts reach children of incarcerated parents by Christmas"):
+        assert topic_excluded("christmas", deed), deed
+        assert "christmas" not in topics_for(deed, "community", "local", title=deed), deed
+    assert topics_for(f"{title} {lead}", "community", "local", title=title) == []
+    # Christmas itself, and a story with no deed in it, keep the holiday's picture
+    for holiday in ("Fort Worth lights its Christmas tree in Sundance Square", "Could AI ruin Santa for kids this Christmas?",
+                    "Hang your Christmas stockings early this year", "Christmas lights display returns to Fort Worth Botanic Garden"):
+        assert not topic_excluded("christmas", holiday), holiday
+    assert "christmas" in topics_for("Could AI ruin Santa for kids this Christmas?", "other", "national",
+                                     title="Could AI ruin Santa for kids this Christmas?")
+
+    # the draft itself: no library decoration (a community story takes no text card, so it waits for a picture)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    story = Story(id="stockings", source="CBS News Texas", source_kind="rss", title=title, summary=lead,
+                  url="https://www.cbsnews.com/texas/news/fort-worth-nonprofit-fills-1000-christmas-stockings/",
+                  published=datetime(2026, 12, 21, 5, 0, tzinfo=timezone.utc), category_hint="community", extra={"scope": "local"})
+    story.category = "community"
+    copy, writer = write_copy(story, settings, datetime(2026, 12, 21, 12, 12, tzinfo=timezone.utc))
+    copy = copy.model_copy(update={"category": "community"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is None or asset.provider != "library", (asset.provider, asset.subject, asset.photo_id)
