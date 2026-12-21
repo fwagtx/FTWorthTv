@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=X5q92XF7Lw4",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Holiday travel and weather impacts as storms head for North Texas",
+    "caption": "WATCH: Holiday travel and weather impacts as storms head for North Texas\n\nA big upper-level low-pressure system will impact North Texas on Tuesday.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=X5q92XF7Lw4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6c197bc18fd45d1a",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Holiday travel and weather impacts as storms head for North Texas",
+    "summary": "A big upper-level low-pressure system will impact North Texas on Tuesday.",
+    "url": "https://www.youtube.com/watch?v=X5q92XF7Lw4",
+    "published": "2026-12-21T22:28:15+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/X5q92XF7Lw4/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "X5q92XF7Lw4",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 59,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8248
+  }
+}
