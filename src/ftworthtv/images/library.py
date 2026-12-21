@@ -631,6 +631,12 @@ _FILM_CONTEXT_RE = re.compile(r"\b(?:films?|filmmakers?|filmmaking|festival|prem
                               r"directors?|directorial|institute|redford|park city|screenings?|screened|lineup|movies?)\b")
 
 
+# Dec 21, render 1101: NBC 5's (the Dallas Morning News's) "Texans losing millions annually from prize & lottery scams, analysis
+# shows" was drafted with the library's "Filling lottery ticket" (a hand marking a Finnish Lotto slip): a scam that promises a
+# prize, a sweepstakes win or a jackpot is fraud, and a real ticket being played is no picture of it
+_SCAM_RE = re.compile(r"\b(?:scams?|scammers?|scammed|fraud\w*|swindl\w*|con artists?|phishing|impostors?|imposters?)\b")
+
+
 def sundance_festival(text: str) -> bool:
     """The Sundance Film Festival (or its Institute), never Sundance Square."""
     low = (text or "").lower()
@@ -641,6 +647,8 @@ def topic_excluded(topic: str, text: str) -> bool:
     low = (text or "").lower()
     if topic == "sundance-square" and sundance_festival(low):
         return True                  # the Sundance Film Festival is not Sundance Square (Dec 21 review)
+    if topic == "lottery" and _SCAM_RE.search(low):
+        return True                  # a scam that promises a prize is fraud, not a ticket being played (render 1101)
     if topic in ("stars-ice", "aac") and _OUTDOOR_GAME_RE.search(text or ""):
         return True                  # an outdoor game is not the arena (render 925)
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):

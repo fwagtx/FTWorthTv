@@ -980,6 +980,28 @@ def sentence_terms(text: str) -> set[str]:
     return out
 
 
+
+# Dec 21, render 1101: NBC 5's dek "Kaleb Bryan and Giovanni Ganzalez trained for months and finished the Antarctic Ice Marathon
+# in 4:17, tying for seventh place." opened the caption of "Southlake cousins finish as fastest American men at Antarctic Ice
+# Marathon, tied for 7th", and its lede, "Two cousins from South Lake are among the fastest American men to finish ... in 4
+# hours, 17 minutes and tying for seventh place.", went second: a race's finishing time or placing said a second time is the
+# article repeating itself, as a sentence term is, and the sentence that names more of the headline takes the dek's place
+_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+             "tenth": 10}
+_PLACING_RE = re.compile(r"(?<!in the )\b(?:(\d{1,3})(?:st|nd|rd|th)|(" + "|".join(_ORDINALS) + r"))\s+place\b", re.I)
+_RACE_CLOCK_RE = re.compile(r"\b(?:in|of|clocked|time of)\s+(\d{1,2}):(\d{2})(?::\d{2})?\b(?!\s*[ap]\.?\s?m\b)", re.I)
+_RACE_HOURS_RE = re.compile(r"\b(\d{1,2}) hours?,? (?:and )?(\d{1,2}) minutes?\b", re.I)
+
+
+def race_result_terms(text: str) -> set[str]:
+    """A race's placings and finishing times, as "place 7" or "time 4:17" ("in 4:17" and "in 4 hours, 17 minutes" are one)."""
+    out: set[str] = set()
+    for num, word in _PLACING_RE.findall(text or ""):
+        out.add(f"place {int(num) if num else _ORDINALS[word.lower()]}")
+    for h, m in _RACE_CLOCK_RE.findall(text or "") + _RACE_HOURS_RE.findall(text or ""):
+        out.add(f"time {int(h)}:{int(m):02d}")
+    return out
+
 # a sentence about "the funds" or "the plan" that never says which (Dec 5, render 558), and one that leans on the sentence
 # before it: a pronoun for someone named earlier, or a conjunction carrying on from it
 _VAGUE_THING_OPENER_RE = re.compile(r"^(?:The|These|Those|This|That) (?:[a-z]+ )?(?:funds?|money|funding|dollars|grants?|plans?|"
@@ -1816,11 +1838,11 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
-        terms = sentence_terms(part)
+        terms = sentence_terms(part) | race_result_terms(part)
         day_dek = _dek_with_its_day(out, part, raw_first)       # the dek again, with its day: it takes the dek's place (render 831)
         if not day_dek and (any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out)   # og:description often repeats the first paragraph
                 or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)
-                or terms and any(terms & sentence_terms(prev) for prev in out)):    # "seven years of probation" again (render 708)
+                or terms and any(terms & (sentence_terms(prev) | race_result_terms(prev)) for prev in out)):    # "seven years of probation" again (render 708)
             # ("$7 million" a second time is the nut graf repeating itself) ... unless what repeats is a dek that never names
             # what the headline is about: Dec 5, render 557, the Fort Worth Report's dek "... the plan is currently valued at
             # $80 million, according to the city." kept the caption and its lede, "An $80 million flood mitigation and
@@ -2844,6 +2866,18 @@ def headline_spelling(text: str, title: str) -> str:
                 return f"{first} {last}"
             return m.group(0)
         text = re.sub(r"\b([A-Z][a-z]+)\s+" + re.escape(last) + r"\b", fix, text)
+    return joined_place(text, title)
+
+
+# Dec 21, render 1101: NBC 5's "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th" had
+# "Two cousins from South Lake are among the fastest American men ..." in its lead: a place the headline writes as one word
+# (Southlake, Westlake, Northlake) that the lead splits in two keeps the headline's spelling
+def joined_place(text: str, title: str) -> str:
+    for word in set(re.findall(r"\b[A-Z][a-z]{6,}\b", title or "")):
+        for i in range(3, len(word) - 2):
+            split = re.compile(r"\b" + re.escape(word[:i]) + r"\s+" + re.escape(word[i:].capitalize()) + r"\b(?!\s+[A-Z])")
+            if split.search(text or "") and not split.search(title):
+                text = split.sub(word, text)
     return text
 
 

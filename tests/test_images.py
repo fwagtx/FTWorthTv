@@ -1265,3 +1265,18 @@ def test_dec21_review_sundance_alone_is_the_film_festival_and_the_warsaw_gift_bo
                  "Last-minute holiday gift ideas as Christmas nears"):
         got = pick(root, ["christmas"], text=text, month=12)
         assert got is not None, text                 # a story about gifts still has a picture of one
+
+
+def test_render_1101_a_prize_scam_takes_no_lottery_ticket():
+    """Dec 21, render 1101: NBC 5's (the Dallas Morning News's) "Texans losing millions annually from prize & lottery scams,
+    analysis shows" was drafted with the library's "Filling lottery ticket" (a hand marking a Finnish Lotto slip): a scam that
+    promises a prize is fraud, and a real ticket being played is no picture of it. A jackpot or a winner keeps the ticket."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    title = "Texans losing millions annually from prize & lottery scams, analysis shows"
+    lead = "Since 2022, Texans have reported over $100M in losses, FTC data shows, as AI-fueled fraud grows more sophisticated."
+    assert topic_excluded("lottery", f"{title} {lead}")
+    assert topics_for(f"{title} {lead}", "business", "texas", title=title) == []
+    for scam in ("Fake lottery winners scammed out of $40K, Arlington police say", "Sweepstakes fraud ring targets Tarrant seniors"):
+        assert "lottery" not in topics_for(scam, "business", "local", title=scam), scam
+    for game in ("Powerball jackpot climbs to $1.2 billion", "Fort Worth woman wins $1 million Texas Lottery scratch-off prize"):
+        assert "lottery" in topics_for(game, "business", "texas", title=game), game

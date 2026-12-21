@@ -6490,7 +6490,12 @@ _NOT_CRIME_RE = re.compile(r"\bcardiac arrests?\b|\bheart attacks?\b"
                            # pups a second chance" was filed as crime for "police" alone (a tie with "nonprofit", which crime wins)
                            # and held back by the crime cap: a police dog or horse is an animal and its handlers' story (its
                            # training, adoption or retirement), crime only when a crime word says so
-                           r"|\bpolice (?:k-?9s?|dogs?|horses?|canines?)\b", re.I)
+                           r"|\bpolice (?:k-?9s?|dogs?|horses?|canines?)\b"
+                           # Dec 21, render 1101: NBC 5's "Southlake cousins finish as fastest American men at Antarctic Ice
+                           # Marathon, tied for 7th" was filed as crime for a runner's "we all wanted to do the most extreme
+                           # marathon": wanting something is no "wanted" poster (wanted for, in, on or by a crime still is)
+                           r"|\bwanted\s+(?:to|it|this|that|them|him|her|me|us|you|everyone|everything|something|nothing|more|"
+                           r"a|an|the|some|our|their|his|my|your|its|out|back)\b", re.I)
 # ("Texas Bar Foundation" is lawyers, not a bar: Nov 22 a young lawyers' grant was filed as food; "Grand Theft Auto VI" is a
 # game, and its "theft" filed The Verge's GTA headlines as crime, which no national moment may be; "there's a new sheriff in
 # town" is an idiom: Dec 1, render 454, MLB.com's Rangers introduction of Shota Imanaga)
@@ -6791,6 +6796,22 @@ def death_on_crime_desk(story: Story) -> bool:
     return bool(outlet_sections(story) & _CRIME_SECTIONS) and bool(_DESK_DEATH_RE.search(story.title or ""))
 
 
+# Dec 21, render 1101: NBC 5's "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th" was
+# filed as crime for a quote's "wanted to", and its video, "Southlake cousins conquer Antarctic marathon after just 3 years of
+# running", as weather for "the icy challenge": a marathon, a triathlon or a fun run that someone runs, finishes or wins is a
+# race, and races are sports ("a marathon meeting", "a movie marathon" or a charity's dance marathon are not)
+_RACE_TITLE_RE = re.compile(r"(?<!dance )(?<!movie )(?<!tv )(?<!netflix )(?<!binge )(?<!film )\b(?:(?:half[- ]|ultra[- ]?)?marathons?|"
+                            r"triathlons?|ironman|fun runs?|turkey trots?)\b", re.I)
+_RACE_DEED_RE = re.compile(r"\b(?:runs?|running|ran|runners?|finish(?:es|ed|ing)?|finishers?|conquers?|conquered|completes?|"
+                           r"completed|wins?|won|winners?|places?|placed|tied|ties|tying|fastest|qualif(?:y|ies|ied|ying)|races?|"
+                           r"raced|racing|medals?|record)\b", re.I)
+
+
+def race_title(title: str | None) -> bool:
+    """A race someone runs, finishes or wins: "cousins finish Antarctic Ice Marathon", "runners fill the Cowtown Marathon"."""
+    return bool(title and _RACE_TITLE_RE.search(title) and _RACE_DEED_RE.search(_RACE_TITLE_RE.sub(" ", title)))
+
+
 def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
@@ -6824,7 +6845,7 @@ def infer_category(story: Story) -> str:
     if _SHOW_RE.search(story.title or "") and not _GAME_RESULT_RE.search(story.title or ""):
         return "events"                     # Dec 3, render 480: "TJPW is bringing Japanese women's pro wrestling action back to
                                             # North Texas" went to a sports text card: a wrestling show is a show, with a picture
-    if _game(story.title):
+    if _game(story.title) or race_title(story.title):
         return "sports"                     # a final score is a game, whichever sport the keywords miss (and so are a game's
                                             # highlights, render 784; a wrestling show's "X vs. Y highlights" stayed a show above)
     if meeting_notice(story.title) and story.category_hint != "sports":

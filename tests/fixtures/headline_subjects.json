@@ -1448,5 +1448,16 @@
    "assets/photos/christmas/big-christmas-present-21881450133-jpg.jpg"
   ],
   "lesson": "Dec 21 (morning review): the library's only Christmas file, a lit gift-box decoration on a square in Warsaw in front of a palace, was drafted for three Fort Worth stories and was right for none (render 702 homes in lights, 999 restaurants open on Christmas Day, 1098 a charity's stockings); it now carries only_when gift phrases and goes only with a story about gifts"
+ },
+ {
+  "title": "Texans losing millions annually from prize & lottery scams, analysis shows",
+  "body": "Since 2022, Texans have reported over $100M in losses, FTC data shows, as AI-fueled fraud grows more sophisticated.",
+  "category": "business",
+  "scope": "texas",
+  "mode": "beat",
+  "not_beat_topics": [
+   "lottery"
+  ],
+  "lesson": "Dec 21, render 1101: NBC 5's (the Dallas Morning News's) prize and lottery scams story was drafted with the library's \"Filling lottery ticket\" (Santeri Viinamäki, CC BY-SA 4.0), a hand marking a Finnish Lotto slip: a scam that promises a prize is fraud, and a real ticket being played is no picture of it (library._SCAM_RE through topic_excluded)"
  }
 ]

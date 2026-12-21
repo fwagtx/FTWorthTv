@@ -144,3 +144,56 @@ def test_a_sentence_that_restates_the_one_before_is_dropped():
                     "The courses will remain available to students.")
     assert not _similar("Police arrested the man Saturday night near Camp Bowie.", "The man was released Sunday after posting bond.")
     assert len(_sentences(a + " " + b)) == 1
+
+
+def test_render_1101_a_race_finish_is_sports_said_once_and_spelled_as_the_headline(settings):
+    """Dec 21, render 1101: NBC 5's "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th"
+    was filed as crime for a runner's "we all wanted to do the most extreme marathon" (its video, "Southlake cousins conquer
+    Antarctic marathon after just 3 years of running", went to weather for "the icy challenge"), and its caption opened on the
+    page's dek ("... finished the Antarctic Ice Marathon in 4:17, tying for seventh place.") with the lede saying the time and
+    the place again, as "Two cousins from South Lake ...". A race someone runs, finishes or wins is sports; wanting something
+    is no "wanted" poster; a race's time or placing said twice is a repeat; a place the headline writes as one word keeps it."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import infer_category, race_title
+    from ftworthtv.models import Story
+    from ftworthtv.writer import joined_place, race_result_terms, write_copy
+    title = "Southlake cousins finish as fastest American men at Antarctic Ice Marathon, tied for 7th"
+    summary = ("Kaleb Bryan and Giovanni Ganzalez trained for months and finished the Antarctic Ice Marathon in 4:17, tying for "
+               "seventh place. Two cousins from South Lake are among the fastest American men to finish the Runbuk's Antarctic "
+               "Ice Marathon, after completing the 26.2-mile race in 4 hours, 17 minutes and tying for seventh place. Kaleb Bryan "
+               "and Giovanni Ganzalez have only been running for about three years, but their shared passion for challenging "
+               "themselves led them to take on one of the most extreme marathon experiences imaginable. For the cousins, the "
+               "challenge was about more than running. It was about pushing their limits and taking on an unforgettable experience "
+               "together. \u201cEveryone there gives, goes all in, in everything that they do. So we were all there to run a marathon, "
+               "but we all wanted to do the most extreme marathon. We all wanted it to go all in on this experience,\u201d Bryan said.")
+    story = Story(id="ice", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/local/southlake-cousins-antarctic-ice-marathon-finish-tied-7th/4120319/",
+                  published=datetime(2026, 12, 21, 4, 4, tzinfo=timezone.utc), extra={"scope": "local"})
+    assert infer_category(story) == "sports"
+    video = Story(id="v", source="NBC 5 DFW", source_kind="youtube",
+                  title="Southlake cousins conquer Antarctic marathon after just 3 years of running",
+                  summary="NBC 5's Jala Washington shares how the cousins prepared for the icy challenge and what inspired them.",
+                  url="https://www.youtube.com/watch?v=66lO9-YH2xg", published=datetime(2026, 12, 21, 5, 5, tzinfo=timezone.utc))
+    assert infer_category(video) == "sports"
+    for other in ("Council approves budget after marathon meeting", "UTA Dance Marathon raises $300K for Cook Children's",
+                  "Cowtown Marathon road closures: what to know", "Netflix movie marathon record set by Fort Worth fan"):
+        assert not race_title(other), other
+    assert race_title("Runners fill downtown for the Cowtown Marathon")
+    # "wanted" by the police is still a crime word
+    wanted = Story(id="w", source="NBC 5 DFW", source_kind="rss", title="Fort Worth police search for man in east side robbery",
+                   summary="The suspect is wanted for aggravated robbery and is considered armed.", url="https://www.nbcdfw.com/x/1/",
+                   published=datetime(2026, 12, 21, 4, 4, tzinfo=timezone.utc))
+    assert infer_category(wanted) == "crime"
+
+    assert race_result_terms("finished in 4:17, tying for seventh place.") == {"time 4:17", "place 7"}
+    assert race_result_terms("completing the race in 4 hours, 17 minutes and tying for seventh place") == {"time 4:17", "place 7"}
+    assert race_result_terms("The doors open at 4:17 p.m. In the first place, nobody asked.") == set()
+    assert joined_place("Two cousins from South Lake are among", title) == "Two cousins from Southlake are among"
+    assert joined_place("near South Lake Worth", "Southlake man wins") == "near South Lake Worth"
+
+    story.category = "sports"
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 21, 14, 10, tzinfo=timezone.utc))
+    assert not copy.skip, copy.skip_reason
+    assert copy.caption.startswith("Two cousins from Southlake are among the fastest American men"), copy.caption
+    assert "South Lake" not in copy.caption and copy.caption.count("seventh place") == 1, copy.caption
