@@ -986,3 +986,52 @@ def test_render_1041_a_local_breaking_video_whose_share_is_spent_goes_out_as_a_t
     assert "lights" not in drafts
     assert any(s.id == "lights" and r.startswith("video share used") for s, r in report.skipped) or \
         any(s.id == "lights" for s, r in report.dropped)
+
+
+def test_render_1096_a_game_result_a_day_late_is_not_queued(settings, tmp_path):
+    """Dec 20, render 1096: ESPN's "Miami rallies from brink, stuns Texas Tech in 2OT to reach CFP quarterfinals" (Saturday
+    night's game, in the feed since 1:23 am Sunday and re-dated 12:27 pm) waited all Sunday behind the day's DFW/Texas share,
+    and the 10:13 pm render queued it for 6:30 Monday morning, 33 hours after the final whistle. Its lead names no day for the
+    two-days-back check to read: a game's result going out more than sixteen hours after the feed carried it is a day late."""
+    import json as _json
+    from datetime import datetime, timezone
+
+    from PIL import Image
+
+    from ftworthtv.filters import RESULT_FRESH_HOURS, game_result, late_result
+    from ftworthtv.session import build_manifest
+    title = "Miami rallies from brink, stuns Texas Tech in 2OT to reach CFP quarterfinals"
+    lead = ("With a 3.3% chance to win in the final minute of regulation, Miami rallied behind Darian Mensah to beat Texas Tech "
+            "35-33 and set up a CFP quarterfinal with Utah.")
+    fed = datetime(2026, 12, 20, 18, 27, 3, tzinfo=timezone.utc)                  # 12:27 pm Sunday, the feed's date
+    assert RESULT_FRESH_HOURS == 16 and game_result(title, lead)
+    assert late_result(title, lead, fed, datetime(2026, 12, 21, 12, 30, tzinfo=timezone.utc))      # 6:30 am Monday
+    assert not late_result(title, lead, fed, datetime(2026, 12, 21, 4, 27, tzinfo=timezone.utc))   # 10:27 pm Sunday
+    # Sunday night's game queued for Monday's first slot is the next morning's news
+    snf = "Cowboys beat Eagles 27-24 on Sunday Night Football"
+    assert not late_result(snf, "Dallas beat Philadelphia 27-24.", datetime(2026, 12, 21, 4, 35, tzinfo=timezone.utc),
+                           datetime(2026, 12, 21, 12, 30, tzinfo=timezone.utc))
+    # news of its own under a score, a preview, or a story with no score is no game's result
+    assert not game_result("Source: Cowboys' Pickens benched for 1st series for disciplinary reasons", "Pickens was benched in the 31-17 loss.")
+    assert not game_result("Texas Tech's Joey McGuire discusses playoff rematch, quarterback change", "McGuire spoke Monday.")
+    assert not late_result(title, lead, None, datetime(2026, 12, 21, 12, 30, tzinfo=timezone.utc))
+
+    run_dir = tmp_path / "out" / "runs" / "20261220-221354"
+    folder = run_dir / "01-miami-rallies-from-brink"
+    folder.mkdir(parents=True)
+    Image.new("RGB", (108, 135), "white").save(folder / "post.jpg")
+    _json.dump({"story": {"id": "23772d57b64093a6", "source": "ESPN College Football", "source_kind": "rss", "title": title,
+                          "summary": lead, "url": "https://www.espn.com/college-football/story/_/id/50835070/x",
+                          "published": fed.isoformat(), "category_hint": "sports", "extra": {"scope": "texas"}},
+                "copy": {"category": "sports", "headline": title, "caption": lead, "first_comment": "Source: ESPN"},
+                "writer": "template", "mode": "photo",
+                "image": {"path": "post.jpg", "credit": "Card: FWD", "license": "", "provider": "card"}},
+               (folder / "post.json").open("w", encoding="utf-8"))
+    late = datetime(2026, 12, 21, 4, 45, tzinfo=timezone.utc)                     # 10:45 pm Sunday: the next slot is 6:30 Monday
+    row = [r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=late) if not r.get("skip")][0]
+    assert row["at"].startswith("2026-12-21T06:30"), row["at"]
+    assert any("a day late" in p for p in row["problems"]), row["problems"]
+    early = datetime(2026, 12, 21, 4, 0, tzinfo=timezone.utc)                     # 10:00 pm Sunday: it goes out that night
+    row = [r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=early) if not r.get("skip")][0]
+    assert row["at"].startswith("2026-12-20T22:"), row["at"]
+    assert not any("a day late" in p for p in row["problems"]), row["problems"]

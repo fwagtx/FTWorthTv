@@ -3683,6 +3683,30 @@ _FOOTBALL_RE = re.compile(r"\b(?:[Ff]ootball|CFP|NFL|[Tt]ouchdowns?|[Qq]uarterba
 _FOOTBALL_PATHS = ("/college-football/", "/nfl/", "/ncaaf/", "/football/", "/ncaa-football/")
 
 
+# Dec 20, render 1096: ESPN's "Miami rallies from brink, stuns Texas Tech in 2OT to reach CFP quarterfinals" (Saturday night's
+# game: the feed carried it from 1:23 am Sunday and re-dated it 12:27 pm) waited all Sunday behind the day's DFW/Texas share, and
+# the 10:13 pm render queued it for 6:30 Monday morning, 33 hours after the final whistle. Its lead names no day, so the check
+# for a result dated two days back (stale_result) had nothing to read: a game's result is the night's and the next morning's
+# news, and one going out more than sixteen hours after the feed carried it is a day late
+RESULT_FRESH_HOURS = 16
+
+
+def game_result(title: str, summary: str) -> bool:
+    """The story is a game's result: its headline or its lead gives the final score, and its headline is no news of its own (a
+    firing, a benching, a preview)."""
+    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or ""):
+        return False
+    if _GAME_PREVIEW_RE.search(title or "") and not _reads_as_result(title):
+        return False
+    return bool(_final_scores(title) or result_sentence(summary))
+
+
+def late_result(title: str, summary: str, published: datetime | None, at: datetime) -> bool:
+    """A game's result going out more than RESULT_FRESH_HOURS after the feed carried it (render 1096)."""
+    return published is not None and published.tzinfo is not None and game_result(title, summary) and \
+        (at - published).total_seconds() > RESULT_FRESH_HOURS * 3600
+
+
 def football_story(text: str, url: str = "") -> bool:
     """A football story: its words ("College Football Playoff", "Rose Bowl", "touchdown") or its address ("/college-football/",
     "/nfl/", "/ncaaf/") say so."""

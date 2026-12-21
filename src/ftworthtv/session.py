@@ -234,6 +234,13 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
                                draft.story.published.astimezone(at.tzinfo) if draft.story.published else None)
         if window:
             problems.append(f"its time window has passed by {at:%H:%M}: {window}")
+        if (draft.copy.category or "") == "sports" and published_local is not None:
+            # Dec 20, render 1096: Saturday night's Miami-Texas Tech result, held all Sunday by the DFW/Texas share, queued for
+            # 6:30 Monday morning (filters.late_result)
+            from .filters import RESULT_FRESH_HOURS, late_result
+            if late_result(draft.story.title, draft.story.summary or "", draft.story.published, at):
+                problems.append(f"a game's result the feeds carried since {published_local:%A %H:%M} goes out {at:%A %H:%M}, "
+                                f"more than {RESULT_FRESH_HOURS} hours later: a day late")
         im = draft.image
         rows.append({
             "folder": str(folder), "story_id": draft.story.id, "headline": draft.copy.headline, "title": draft.story.title,
