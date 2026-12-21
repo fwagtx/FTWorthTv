@@ -1093,6 +1093,11 @@ _COLUMN_ROUNDUP_RE = re.compile(
                          # frustration and angst": fans' feelings about a season are a feature, not news
                          r"\b(?:super ?)?fans (?:share|sound off|vent|voice|air|express|weigh in|speak out|unload|lament)\b|"
                          r"\breactions? to (?:the )?[\w'’ .-]{0,40}?(?:win|loss|victory|defeat|collapse|comeback|meltdown|upset)\b|"
+                         # Dec 21, render 1106: CBS Sports' "Reseeding the College Football Playoff bracket: Miami unseats Texas as
+                         # No. 5 seed entering quarterfinals", a writer's own reseeding of the field that reads as a real change of
+                         # seeds. A headline that opens on the writer's reseeding or re-ranking is that exercise; news of a format
+                         # that reseeds teams ("CFP to adopt reseeding after the first round") stays
+                         r"^\s*re-?(?:seeding|ranking)\b|\b(?:we|i) re-?(?:seeded|ranked)\b|"
                          r"\b(?:winners and losers|takeaways|overreactions|what we learned|things we learned|observations from|"
                          r"instant analysis|hot takes?|mailbag|studs and duds|stock up,? stock down|"
                          r"grades for (?:every|each|all) (?:team|player|game)|week \d+ grades)\b|"   # Nov 22: CBS's "NFL Week 11 grades for every team"

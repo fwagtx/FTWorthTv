@@ -14173,3 +14173,32 @@ def test_render_1105_an_agency_psa_or_a_promotion_video_is_no_news(settings):
     assert "public-service message" in reasons.get("c9e9d0e97cb67e4e", ""), dropped
     assert "promotion video" in reasons.get("88d2837d8439abf6", ""), dropped
     assert not kept
+
+
+def test_render_1106_a_writers_reseeding_of_the_bracket_is_no_news(settings):
+    """Dec 21, render 1106: CBS Sports' "Reseeding the College Football Playoff bracket: Miami unseats Texas as No. 5 seed
+    entering quarterfinals" was drafted as a Texas sports text card: a writer's own reseeding of the field, whose headline reads
+    as a real change of seeds and whose caption retold first-round results from two days before. News of a format that reseeds
+    teams stays."""
+    from ftworthtv.filters import filter_stories, roundup_column
+    from ftworthtv.state import State
+    title = "Reseeding the College Football Playoff bracket: Miami unseats Texas as No. 5 seed entering quarterfinals"
+    assert roundup_column(title)
+    assert roundup_column("Re-ranking the 12 College Football Playoff teams after the first round")
+    assert roundup_column("Bowl season so far: We reseeded the CFP quarterfinals and Texas drops")
+    assert not roundup_column("College Football Playoff to adopt reseeding after the first round in 2027")
+    assert not roundup_column("CFP committee explains why it won't reseed the bracket")
+
+    now = datetime(2026, 12, 21, 15, 42, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="aa7f56acce896c53", source="CBS Sports", source_kind="rss", title=title,
+                  summary=("Georgia commands the top spot while four rested contenders look to reverse a brutal 1-7 quarterfinal "
+                           "record for teams coming off a first-round bye. Miami built a lead, watched it evaporate, then came back "
+                           "improbably to knock off Texas Tech in double overtime. Then there was Texas, which walloped Boise State "
+                           "44-18."),
+                  url="https://www.cbssports.com/college-football/news/college-football-playoff-bracket-reseeding-2026-field-quarterfinals/",
+                  published=datetime(2026, 12, 21, 15, 23, tzinfo=timezone.utc), category_hint="sports",
+                  extra={"national": True, "scope": "texas"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and any("roundup column" in r for _, r in dropped), dropped
