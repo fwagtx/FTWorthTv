@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 11
+    "2026-12-21": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -354,7 +354,7 @@
       "politics": 3,
       "sports": 3,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -522,7 +522,7 @@
     },
     "2026-12-21": {
       "rss": 10,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -692,7 +692,7 @@
       "local": 9
     },
     "2026-12-21": {
-      "dfw": 2,
+      "dfw": 3,
       "local": 6,
       "texas": 3
     }
@@ -728,6 +728,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man shot, killed during argument outside Fort Worth home, police say"
     },
+    "d4df76c5fc721478": {
+      "at": "2026-12-21T22:43:58.484683+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Houston considers new regulations for data centers, including noise and water protections"
+    },
     "fcde3a6cbfd456f5": {
       "at": "2026-12-21T21:49:01.922982+00:00",
       "reason": "daily cap for politics reached",
@@ -735,7 +740,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T16:51:00-06:00",
+  "last_post_at": "2026-12-21T17:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3621,6 +3626,19 @@
       "source": "WFAA",
       "title": "Man accused of forcing flight diversion to DFW Airport by urinating in plane indicted on federal charges",
       "url": "https://www.wfaa.com/article/news/crime/man-accused-forcing-flight-diversion-to-dfw-airport-indicted-federal-charges/287-10480148-e533-4e15-aead-25791ac6cd0b"
+    },
+    "6c197bc18fd45d1a": {
+      "at": "2026-12-21T17:16:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "479457060",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8281368549873660943",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS Texas",
+      "title": "Holiday travel and weather impacts as storms head for North Texas",
+      "url": "https://www.youtube.com/watch?v=X5q92XF7Lw4"
     },
     "6d2d58fe4d075786": {
       "at": "2026-11-30T13:50:00-06:00",
@@ -10937,7 +10955,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 585,
+  "total_posts": 586,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -10959,11 +10977,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother"
     },
-    "17bb55b91651781f": {
-      "at": "2026-12-20T22:42:32.387175+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
-    },
     "231ec7228de4cc4f": {
       "at": "2026-12-21T12:42:28.733378+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -10980,7 +10993,7 @@
       "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
     "3b580ba2c886aa52": {
-      "at": "2026-12-21T20:43:07.872725+00:00",
+      "at": "2026-12-21T22:42:33.907746+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "An afternoon of mahjong funds diabetes research"
     },
