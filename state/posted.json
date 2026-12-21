@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 2
+    "2026-12-21": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -350,6 +350,7 @@
     },
     "2026-12-21": {
       "politics": 1,
+      "sports": 1,
       "weather": 1
     }
   },
@@ -517,7 +518,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 2
+      "rss": 3
     }
   },
   "daily_by_scope": {
@@ -688,6 +689,7 @@
     },
     "2026-12-21": {
       "dfw": 1,
+      "local": 1,
       "texas": 1
     }
   },
@@ -724,7 +726,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T06:54:00-06:00",
+  "last_post_at": "2026-12-21T07:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -947,6 +949,19 @@
       "source": "WFAA Sports",
       "title": "Stanford rallies past SMU 35-34 on Davis Warren’s late TD pass",
       "url": "https://www.wfaa.com/article/syndication/associatedpress/stanford-rallies-past-smu-35-34-on-davis-warrens-late-td-pass/616-9a829136-ebe1-499a-a2cd-1ae0c5a40c65"
+    },
+    "09023cf2606f0679": {
+      "at": "2026-12-21T07:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "478513425",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4486413567825002176",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Silva has double-double, key buckets for No. 12 TCU women in win over Cincinnati",
+      "url": "https://www.nbcdfw.com/news/sports/ncaab/clara-silva-has-a-double-double-key-buckets-for-no-12-tcu-women-in-win-over-cincinnati/4120398/"
     },
     "09336b1894e0481c": {
       "at": "2026-12-16T10:39:00-06:00",
@@ -10086,6 +10101,11 @@
       "reason": "another city's government: former Dallas mayors' views on the City of Dallas's $3.2 billion Mavericks arena and City Hall deal, from a polit",
       "title": "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development deal"
     },
+    "b95eaa2ca49df4d0": {
+      "at": "2026-12-21T13:17:48.933353+00:00",
+      "reason": "not clearly Fort Worth news: WFAA's video of the North Texas Islamic Council's call for mosque security after the Milwaukee shooting and a P",
+      "title": "Mosque threats spark security concerns in North Texas"
+    },
     "b98c1d6d1df9865f": {
       "at": "2026-12-19T22:45:31.305805+00:00",
       "reason": "a history feature (Ted Williams managing the Rangers in their 1972 inaugural season, told from the middle of the 20th century), not news",
@@ -10746,7 +10766,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 576,
+  "total_posts": 577,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-21T12:42:28.733378+00:00",
@@ -10778,10 +10798,20 @@
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
+    "4443b29260ddb823": {
+      "at": "2026-12-21T13:12:33.321387+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Q&A: How KXAN investigations could shape Texas' 2027 legislative session"
+    },
     "54bf3d1d68cdad25": {
       "at": "2026-12-20T15:47:19.033564+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Juvenile taken to hospital after being hit by car, Dallas police say"
+    },
+    "6a0b43965b972fec": {
+      "at": "2026-12-21T13:12:33.321387+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "BLUE SKY BANK NAMES BOK FINANCIAL VETERAN DAVID JETER CHIEF EXECUTIVE OFFICER"
     },
     "7f2f721555c867bb": {
       "at": "2026-12-21T02:44:13.315869+00:00",
@@ -10807,11 +10837,6 @@
       "at": "2026-12-21T12:42:28.733378+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
-    },
-    "b11eb7a128d69626": {
-      "at": "2026-12-20T13:13:52.497590+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "State of Texas: 'I want to work in a collaborative fashion' Vikki Goodwin outlines priorities, potential Senate power struggle"
     },
     "c2cf91c96a869090": {
       "at": "2026-12-20T14:48:15.038492+00:00",
