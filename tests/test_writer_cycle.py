@@ -14552,3 +14552,36 @@ def test_render_1118_a_weekly_restaurant_news_roundup_is_a_column_not_one_story(
     kept, dropped = filter_stories([story], settings, state, now)
     reasons = [r for _, r in dropped]
     assert not kept and reasons and reasons[0].startswith("a weekly roundup of restaurant news"), reasons
+
+
+def test_render_1120_a_city_named_as_the_actor_with_its_council_in_the_lead_is_that_citys_government(settings):
+    """Dec 21, render 1120: KHOU's "Houston considers new regulations for data centers, including noise and water protections"
+    ("Houston City Council is considering new regulations ...") was held only by the day's politics cap, so it would have come
+    back the next morning: the headline names the city as its actor and no office, and the lead names the council."""
+    from ftworthtv.filters import filter_stories, other_metro_local
+    from ftworthtv.state import State
+    title = "Houston considers new regulations for data centers, including noise and water protections"
+    summary = ("Houston City Council is considering new regulations for large data centers that would address noise, water "
+               "consumption and transparency.")
+    assert not other_metro_local(title)
+    assert other_metro_local(title, summary)
+    assert other_metro_local("San Antonio weighs a ban on plastic bags",
+                             "SAN ANTONIO — The San Antonio City Council will vote Thursday on a ban.")
+    assert other_metro_local("Austin Mayor Pro Tem announces resignation, run for Texas Senate")
+    for t, s in (("Houston considers new regulations for data centers", "Austin City Council is considering rules too."),
+                 ("Texas considers new regulations for data centers", "Houston City Council is considering new rules."),
+                 ("Fort Worth and Houston weigh data center rules", "Houston City Council is considering new rules."),
+                 ("Houston considers new regulations for data centers", "State lawmakers want new rules for data centers.")):
+        assert not other_metro_local(t, s), (t, s)
+    now = datetime(2026, 12, 21, 22, 45, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="b0e1a2c3d4e5f601", source="KHOU 11 Houston", source_kind="rss", title=title, summary=summary,
+                  url="https://www.khou.com/article/news/nation-world/houston-data-center-rules-noise-water-use/"
+                      "285-318bdd5a-5aca-45fe-a1c5-4ac2fa529954",
+                  published=datetime(2026, 12, 21, 22, 36, 26, tzinfo=timezone.utc),
+                  extra={"feed_title": "KHOU RSS Feed: local", "national": False,
+                         "feed_tags": ["nation-world", "news", "texas", "local"]})
+    kept, dropped = filter_stories([story], settings, state, now)
+    reasons = [r for _, r in dropped]
+    assert not kept and reasons == ["another city's government"], reasons

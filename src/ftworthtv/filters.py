@@ -2846,12 +2846,30 @@ def incident_in_far_metro(title: str, summary: str = "") -> bool:
     return bool(m and m.group(1).strip() in _FAR_METROS)
 
 
-def other_metro_local(title: str) -> bool:
-    """'Austin Mayor Pro Tem announces resignation, run for Texas Senate': another city's government is that city's news."""
+# Dec 21, render 1120: KHOU's "Houston considers new regulations for data centers, including noise and water protections"
+# ("Houston City Council is considering new regulations for large data centers that would address noise, water consumption and
+# transparency.") was held only by the day's politics cap, and the cap's deferral would have drafted it the next morning. The
+# headline makes the city its actor and names no office, so the civic words were only in the lead: a lead that opens on the
+# headline's city's council, mayor or city leaders is that city's government too
+_METRO_LEAD_GOVERNMENT_RE = re.compile(
+    r"^(?:[a-z .'-]{2,40}(?:,\s*(?:texas|tx))?\s*(?:—|–|--|-)\s*)?(?:the\s+)?(" + "|".join(re.escape(m) for m in OTHER_METROS) + r")"
+    r"(?:['’]s)?\s+(?:city council|city hall|mayor|city leaders|city officials|city manager|council members?|city commission|"
+    r"city staff)\b", re.I)
+
+
+def other_metro_local(title: str, summary: str = "") -> bool:
+    """'Austin Mayor Pro Tem announces resignation, run for Texas Senate': another city's government is that city's news. So is
+    'Houston considers new regulations for data centers' when its lead opens on 'Houston City Council' (render 1120)."""
     low = (title or "").lower()
     if any(w in low for w in ("fort worth", "tarrant", "dfw", "north texas", "arlington", "keller", "southlake", "mansfield")):
         return False
-    return bool(_CIVIC_RE.search(low)) and any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in OTHER_METROS)
+    named = [m for m in OTHER_METROS if re.search(r"\b" + re.escape(m) + r"\b", low)]
+    if not named:
+        return False
+    if _CIVIC_RE.search(low):
+        return True
+    lead = _METRO_LEAD_GOVERNMENT_RE.search((summary or "").strip()[:300])
+    return bool(lead and lead.group(1).lower() in named)
 
 
 _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest headlines\b|\bnews roundup\b|\bweekly roundup\b|\bmorning briefing\b|"
@@ -7846,7 +7864,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if tier[0] == "texas" and other_region(story.title) and not statewide(story):
                 dropped.append((story, "another region's story"))              # fall foliage in South Central Texas is KENS 5's weather blog
                 continue
-            if tier[0] == "texas" and other_metro_local(story.title) and not statewide(story):
+            if tier[0] == "texas" and other_metro_local(story.title, story.summary or "") and not statewide(story):
                 dropped.append((story, "another city's government"))             # Austin's mayor pro tem is Austin's news
                 continue
             if (tier[0] == "dfw" and another_dfw_citys_government(story.title)) or \
