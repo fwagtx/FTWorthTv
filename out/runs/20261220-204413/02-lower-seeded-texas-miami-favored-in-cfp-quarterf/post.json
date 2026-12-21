@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-21T03:09:13.315869+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-204413/02-lower-seeded-texas-miami-favored-in-cfp-quarterf/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-204413/02-lower-seeded-texas-miami-favored-in-cfp-quarterf/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Lower-seeded Texas, Miami favored in CFP quarterfinal games",
+    "caption": "Georgia and Notre Dame are favored in CFP quarterfinals along with lower-seeded Texas and Miami, which won first-round matchups Saturday. Georgia and Notre Dame opened as double-digit chalk, while oddsmakers made Texas and Miami small favorites as the College Football Playoff heads toward the quarterfinals.\n\nGeorgia opened as a 17.5-point favorite over BYU in the Chick-fil-A Peach Bowl, the second-largest line for a second-round game or later in CFP history ( Alabama -20.5 vs. Notre Dame 2020), according to ESPN Research. The Bulldogs sport the nation's second-ranked defense and No. 12 offense and will be playing close to home in Atlanta.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50838316/georgia-notre-dame-texas-miami-favored-cfp-quarters\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "34f8b98f80457ade",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "Lower-seeded Texas, Miami favored in CFP quarterfinal games",
+    "summary": "Georgia and Notre Dame are favored in CFP quarterfinals along with lower-seeded Texas and Miami, which won first-round matchups Saturday. Georgia and Notre Dame opened as double-digit chalk, while oddsmakers made Texas and Miami small favorites as the College Football Playoff heads toward the quarterfinals. Georgia opened as a 17.5-point favorite over BYU in the Chick-fil-A Peach Bowl, the second-largest line for a second-round game or later in CFP history ( Alabama -20.5 vs. Notre Dame 2020), according to ESPN Research. The Bulldogs sport the nation's second-ranked defense and No. 12 offense and will be playing close to home in Atlanta. The Fighting Irish are 10.5-point favorites over Iowa in the Goodyear Cotton Bowl Classic. If the line holds, it will be Notre Dame's 11th game this season as a double-digit favorite. Both teams are ranked in the top three in defense, but unlike the…",
+    "url": "https://www.espn.com/college-football/story/_/id/50838316/georgia-notre-dame-texas-miami-favored-cfp-quarters",
+    "published": "2026-12-20T18:27:03+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.3175
+  }
+}

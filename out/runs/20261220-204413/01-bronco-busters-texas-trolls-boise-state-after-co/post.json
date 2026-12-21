@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-204413/01-bronco-busters-texas-trolls-boise-state-after-co/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-204413/01-bronco-busters-texas-trolls-boise-state-after-co/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "'Bronco busters': Texas trolls Boise State after College Football Playoff win",
+    "caption": "The Longhorns deployed some alliteration to the visiting Broncos after a 44-18 win. Sometimes, the best postgame jabs are the simplest.\n\nTexas took such a mantra to heart after its win over Boise State in Austin. The Longhorns punched their ticket to the Rose Bowl and College Football Playoff quarterfinal round in assertive fashion Saturday, racing out to a 24-point halftime lead before eventually closing out a 44-18 victory.",
+    "first_comment": "Source: ESPN Top Headlines https://www.espn.com/college-football/story/_/id/50833337/texas-boise-state-caption-college-football-playoff-troll\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "46e9613fe08ba536",
+    "source": "ESPN Top Headlines",
+    "source_kind": "rss",
+    "title": "'Bronco busters': Texas trolls Boise State after College Football Playoff win",
+    "summary": "The Longhorns deployed some alliteration to the visiting Broncos after a 44-18 win. Sometimes, the best postgame jabs are the simplest. Texas took such a mantra to heart after its win over Boise State in Austin. The Longhorns punched their ticket to the Rose Bowl and College Football Playoff quarterfinal round in assertive fashion Saturday, racing out to a 24-point halftime lead before eventually closing out a 44-18 victory. Wide receiver Ryan Wingo was dominant in Texas' triumph, catching seven passes for 105 yards and three touchdowns. After the game, the Longhorns sent Boise State home with a simple but effective troll, taking the form of a final score graphic caption on X. \"Bronco busters,\" Texas' social media admin wrote, adding an emoji that represents the school's customary \"hook 'em\" gesture for good measure. It was the latest in a string of postgame trolls from the winners of…",
+    "url": "https://www.espn.com/college-football/story/_/id/50833337/texas-boise-state-caption-college-football-playoff-troll",
+    "published": "2026-12-20T23:58:26+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN Top Headlines",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.45,
+    "extra": {
+      "feed_title": "www.espn.com - TOP",
+      "national": true,
+      "feed_tags": [],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.558
+  }
+}
