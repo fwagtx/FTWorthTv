@@ -1361,5 +1361,36 @@
    "The Shops at Chestnut Hill October 2026.jpg"
   ],
   "lesson": "Dec 20, render 1081: the Fort Worth Report's Piattello move searched 'Shops' (The Shops at Clearfork cut at 'at') and drew a mall in Chestnut Hill, Massachusetts: a lone 'Shops' names no place, and a business that moves is one place, so a file naming somewhere the story never names is another location"
+ },
+ {
+  "title": "‘Avengers: Doomsday’: All The Box Office Records Broken & Milestones",
+  "body": "A list of all the records Disney/Marvel's 'Avengers: Doomsday' broke at the box office and other milestones. Disney/Marvel Studio’s Avengers: Doomsday was bound to break records.",
+  "category": "culture",
+  "scope": "national",
+  "mode": "beat",
+  "not_beat_topics": [
+   "movies",
+   "streaming",
+   "skyline",
+   "skyline-night",
+   "downtown",
+   "sundance-square"
+  ],
+  "lesson": "Dec 20, render 1096: Deadline's box-office records list for 'Avengers: Doomsday' was drafted with the movie beat's one file, 4DX motion seats in a cinema in Tønsberg, Norway (Wolfmann, CC BY-SA 4.0), the fourth time those seats stood in for a named film or series (Nov 23, Nov 28, Dec 11): a headline that names a work takes the work's own picture, its stage, or none, never the library's theater seats, TV remote, turntable or festival crowd, nor the city view or holiday decoration that comes next"
+ },
+ {
+  "title": "Netflix’s ‘Saturn Return,’ Starring Rachel Brosnahan, Charles Melton and Will Poulter, Lands Sundance Closing Night Slot",
+  "body": "The Netflix film will close the festival.",
+  "category": "other",
+  "scope": "national",
+  "mode": "institution",
+  "not_beat_topics": [
+   "streaming",
+   "movies"
+  ],
+  "lesson": "Dec 20, render 1096: Netflix named in the headline plans as an institution whose fallback is the library's TV remote (the plan keeps it: a Netflix story with no work named takes it); for a film or series the headline names, the distributor's stand-in is no picture of the work, and images.plan_image drops it in every mode",
+  "fallback": [
+   "streaming"
+  ]
  }
 ]

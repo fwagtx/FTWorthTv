@@ -1113,3 +1113,63 @@ def test_render_1089_a_later_photo_must_be_the_outlets_own_and_show_the_headline
     own = story("Jamie Dimon, CEO of JPMorganChase, speaks to reporters. (Bob Francis | Fort Worth Report)")
     own.extra.update(page_caption="Jamie Dimon tours the plant. (Bob Francis | Fort Worth Report)", page_credit="Bob Francis | Fort Worth Report")
     assert not take_later_photo(own, "business") and own.image_url == "https://fortworthreport.org/lead.jpg"
+
+
+def test_render_1096_a_named_work_takes_its_own_picture_its_stage_or_none(settings, tmp_path, monkeypatch):
+    """Dec 20, render 1096: Deadline's "'Avengers: Doomsday': All The Box Office Records Broken & Milestones" was drafted with
+    the movie beat's one file, 4DX motion seats in a cinema in Tønsberg, Norway, the fourth time those seats stood in for a
+    named film or series (Nov 23 "'Lil Kev'", Nov 28 "'Sunrise On The Reaping'", Dec 11 "'From'"). A headline that names a
+    work takes the work's own picture, its stage, or none: never the theater seats, the TV remote, the turntable or the
+    festival crowd, and never the city view or holiday decoration that comes next."""
+    from datetime import datetime, timezone
+
+    import ftworthtv.images as images
+    from ftworthtv.images.library import WORK_STAND_INS, names_a_work, topics_for
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    avengers = "‘Avengers: Doomsday’: All The Box Office Records Broken & Milestones"
+    for work in (avengers, "‘From’ Wraps Filming For Fifth & Final Season",
+                 "'Lil Kev' Ends Up Behind Bars In Season 2 Trailer For Kevin Hart Animated Series",
+                 "Experience the Nativity like never before ‘Mystery of Magi’s Gold’ in FW this weekend",
+                 "Netflix’s ‘Saturn Return’ to close Sundance", "How ‘A Charlie Brown Christmas’ Became the Best-Selling Jazz Album of All Time"):
+        assert names_a_work(work), work
+    for remark in ("'Bronco busters': Texas trolls Boise State after College Football Playoff win",
+                   "'Coach's decision': Cowboys WR Pickens benched for opening series of loss",
+                   "‘It wrote itself’: How a Fort Worth dog and a child found a home in each other",
+                   "Avengers sequel breaks box office records", "Fort Worth's 'reload' rather than rebuild"):
+        assert not names_a_work(remark), remark
+    lead = "A list of all the records Disney/Marvel's 'Avengers: Doomsday' broke at the box office and other milestones."
+    for category, scope in (("culture", "national"), ("other", "national"), ("other", "local"), ("events", "local")):
+        assert topics_for(f"{avengers} {lead}", category, scope, title=avengers) == [], (category, scope)
+    for title in ("Netflix’s ‘Saturn Return’ to close Sundance", "‘Chad Powers’ Renewed for Third and Final Season by Hulu",
+                  "Alan Jackson’s ‘Last Show’ Live Album Makes Top 10 Debut",
+                  "Chase Infiniti, Denée Benton to Lead ‘Natasha, Pierre & The Great Comet’ Benefit Concert (Exclusive)",
+                  "How ‘A Charlie Brown Christmas’ Became the Best-Selling Jazz Album of All Time",
+                  "'Crazy In Love' at Super Bowl LXI? Beyoncé could join Jay-Z at halftime"):
+        got = topics_for(title, "other", "local", title=title)
+        assert not set(got) & (WORK_STAND_INS | {"skyline", "downtown", "sundance-square", "skyline-night", "christmas", "nfl"}), (title, got)
+    # its stage stays, and a view the headline names
+    assert "bass-hall" in topics_for("'The Nutcracker' returns to Bass Hall", "events", "local", title="'The Nutcracker' returns to Bass Hall")
+    elf = "Sundance Square hosts free 'Elf' movie night on the plaza"
+    got = topics_for(elf, "events", "local", title=elf)
+    assert "sundance-square" in got and "movies" not in got, got
+    # with no work named, the beats are what they were: a theater story takes the theater, a Netflix story the TV
+    assert "movies" in topics_for("Movie theaters see record holiday crowds", "other", "national", title="Movie theaters see record holiday crowds")
+    assert "streaming" in topics_for("Netflix raises prices again", "business", "national", title="Netflix raises prices again")
+
+    # the draft itself: no library stand-in and no web search, so no picture (culture takes no text card)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    # (Netflix's headline plans as an institution, whose fallback is the library's TV remote: dropped in plan_image too)
+    saturn = "Netflix’s ‘Saturn Return,’ Starring Rachel Brosnahan, Charles Melton and Will Poulter, Lands Sundance Closing Night Slot"
+    for i, (title, summary) in enumerate(((avengers, lead), (saturn, "The Netflix film will close the festival."))):
+        story = Story(id=f"w{i}", source="Deadline", source_kind="rss", title=title, summary=summary,
+                      url=f"https://deadline.com/2026/12/w{i}/", published=datetime(2026, 12, 21, 3, 0, tzinfo=timezone.utc),
+                      category_hint="culture", extra={"scope": "national"})
+        story.category = "culture"
+        copy, writer = write_copy(story, settings, datetime(2026, 12, 21, 4, 13, tzinfo=timezone.utc))
+        copy = copy.model_copy(update={"category": "culture"})
+        asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / f"s{i}.json"), tmp_path / f"w{i}")
+        assert asset is None or asset.provider != "library", (title, asset.provider, asset.subject, asset.photo_id)

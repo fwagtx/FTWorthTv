@@ -527,6 +527,11 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             lib_topics = []
         else:
             lib_topics = topics_for(story.text(), copy.category, scope, title=story.title)
+        from .library import WORK_STAND_INS, names_a_work
+        if names_a_work(story.title):
+            # Dec 20, render 1096: a named film, series or album takes its own picture, its stage or none; the library's theater
+            # seats, TV remote or turntable never stand in, whichever mode reached them (Netflix's own topic is the TV remote)
+            lib_topics = [t for t in lib_topics if t not in WORK_STAND_INS]
         from .library import STAGE_TOPICS, drop_stadiums_off_the_field
         lib_topics = drop_stadiums_off_the_field(lib_topics, f"{story.title} {story.summary or ''}")
         from .subject import death_story

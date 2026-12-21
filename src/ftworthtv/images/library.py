@@ -663,6 +663,28 @@ def quoted_work(title: str | None) -> bool:
     return any(len((a or b).split()) >= 2 for a, b in _QUOTED_RE.findall(title or ""))
 
 
+# Dec 20, render 1096: Deadline's "'Avengers: Doomsday': All The Box Office Records Broken & Milestones" was drafted with the
+# movie beat's one file, 4DX motion seats in a cinema in Tønsberg, Norway (Wolfmann, CC BY-SA 4.0), the fourth time those seats
+# stood in for a named film or series (Nov 23 "'Lil Kev'", Nov 28 "'Sunrise On The Reaping'", Dec 11 "'From'"): each time one
+# trigger word was fixed, and the next title came through another. The library's screen and music beats (theater seats, a TV
+# remote, records on a turntable, a festival crowd) show no film, series, album or show: a headline that names a work takes
+# the work's own picture, its stage, or none
+WORK_STAND_INS = {"movies", "streaming", "music", "concert"}
+_TITLE_WORD_RE = re.compile(r"[^\W_][\w'’&+.-]*")
+
+
+def names_a_work(title: str | None) -> bool:
+    """The headline quotes a work's title, written as a title: "'Avengers: Doomsday'", "'From'", "'Mystery of Magi's Gold'".
+    A quoted remark is written in lower case ("'Bronco busters'", "'Coach's decision'", "'It wrote itself'")."""
+    from .subject import _QUOTED_RE
+    for a, b in _QUOTED_RE.findall(title or ""):
+        words = _TITLE_WORD_RE.findall(a or b)
+        if words and (words[0][:1].isupper() or words[0][:1].isdigit()) and \
+                all(w[:1].isupper() or w[:1].isdigit() or len(w) <= 3 for w in words):
+            return True
+    return False
+
+
 def headline_elsewhere(title: str | None) -> bool:
     """'... its impact on Arlington': the headline names another city and neither Fort Worth nor Tarrant County (render 629),
     one of Tarrant County's other cities included ('Grapevine education program sues city ...', render 952)."""
@@ -712,12 +734,17 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     ours = ("fort worth" in low or "tarrant" in low) and not headline_elsewhere(title)
     elsewhere = not ours and (any(c in low for c in OTHER_CITIES) or scope in ("texas", "national") or headline_elsewhere(title))
     whole = f"{title or ''} {text or ''}"                      # original case: another venue's name is read from capitals
+    work = names_a_work(title)                                 # a named film, series or album takes no screen or music stand-in
+    screen_work = False                                        # ... and the headline is about one (render 1096)
     out: list[str] = []
     for phrases, topic in TOPIC_RULES:
         # Dec 13, render 839: "near the northeast corner of Bonds Ranch Road and U.S. Highway 281" is the address of a housing
         # site, not what the story is about: outside a crash, a crime, breaking news or the weather, a road is the subject
         # only when the headline names it
         hay = head if topic in TITLE_ONLY or (topic == "highway" and category not in ROAD_BODY_CATEGORIES) else low
+        if work and topic in WORK_STAND_INS:
+            screen_work = screen_work or any(phrase_in(p, hay) for p in phrases)
+            continue
         if (any(phrase_in(p, hay) for p in phrases) and topic not in out and not (elsewhere and topic in FORT_WORTH_ONLY) and venue_fits(topic, whole, title)
                 and not topic_excluded(topic, whole) and not landmark_only(phrases, hay)
                 and not (topic == "capitol" and capitol_for_city_body(title, whole))):
@@ -746,6 +773,13 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # costs North Texas homeowners are weighing before deciding to move" drew the downtown Fort Worth skyline: our skyline
         # stands in only for a story about our city, never for a feature about people anywhere in the region
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if screen_work:
+        # Dec 20, render 1096: with the theater seats gone, a film the headline names would fall to the category's city view. A
+        # film, a series, an album or a show takes its stage (Bass Hall, Dickies Arena, a stadium) or no library picture: no
+        # city view unless the headline names it (a screening in Sundance Square), and no holiday decoration, police car,
+        # football game or highway that a word of its headline reached
+        stages = STAGE_TOPICS | STADIUM_TOPICS | set(VENUE_NAMES)
+        out = [t for t in out if t in stages or any(w in head for w in _CITY_VIEW_WORDS.get(t, ()))]
     if category in ("culture", "events") and quoted_work(title):
         # Dec 10, render 721: the Business Press's "Experience the Nativity like never before 'Mystery of Magi's Gold' in FW this
         # weekend" (a show at McDavid Studio) was drafted with Bass Hall, and without it would have had the downtown skyline: a
