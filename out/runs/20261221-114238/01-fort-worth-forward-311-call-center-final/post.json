@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=kOn6PE_1IVo",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth Forward - 311 Call Center FINAL",
+    "caption": "WATCH: Fort Worth Forward - 311 Call Center FINAL\n\nVideo: City of Fort Worth on YouTube",
+    "first_comment": "Source: City of Fort Worth on YouTube https://www.youtube.com/watch?v=kOn6PE_1IVo\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ed145873f03ca930",
+    "source": "City of Fort Worth",
+    "source_kind": "video",
+    "title": "Fort Worth Forward - 311 Call Center FINAL",
+    "summary": "",
+    "url": "https://www.youtube.com/watch?v=kOn6PE_1IVo",
+    "published": "2026-12-21T17:10:55+00:00",
+    "category_hint": "community",
+    "image_url": "https://i4.ytimg.com/vi/kOn6PE_1IVo/hqdefault.jpg",
+    "image_credit": "Video: City of Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.9,
+    "extra": {
+      "video_id": "kOn6PE_1IVo",
+      "channel": "City of Fort Worth",
+      "handle": "@CityofFortWorth",
+      "views": 1,
+      "feed_title": "City of Fort Worth",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.9049
+  }
+}
