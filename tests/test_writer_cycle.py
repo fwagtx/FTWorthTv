@@ -14400,3 +14400,27 @@ def test_render_1113_a_deadly_incident_held_by_the_cap_is_still_the_one_posted_a
     assert not report.drafts
     assert any(s.id == "1482f13297ff48c6" and r.startswith("same news already posted: Man dead after two men pull guns")
                for s, r in report.skipped), (report.skipped, report.dropped)
+
+
+def test_render_1114_a_segment_titled_with_a_students_name_and_school_is_no_news(settings):
+    """Dec 21, render 1114: WFAA's YouTube "Na'Colby Roland - South Grand Prairie High School" (no description; the thumbnail a
+    student in the studio under a sponsor's logo) was drafted as a link post for 1:56 pm: a station's athlete- or
+    student-of-the-week segment titled only with who and where says nothing happened, and in Grand Prairie at that."""
+    from ftworthtv.filters import filter_stories, name_and_school_title
+    from ftworthtv.state import State
+    for t in ("Na'Colby Roland - South Grand Prairie High School", "Jane Doe | Keller Central High School",
+              "D'Andre Smith Jr. - Arlington Martin HS", "Mary-Kate O'Brien: Nolan Catholic High School",
+              "Jaylen McKnight – Fort Worth Paschal High School", "Ava Garcia - Fort Worth ISD"):
+        assert name_and_school_title(t), t
+    for t in ("South Grand Prairie High School band wins state title", "Fort Worth ISD board approves budget",
+              "Keller Central beats Southlake Carroll - Texas High School Football", "Na'Colby Roland signs with TCU",
+              "Student shot near Arlington High School", "Friday Night Football: Aledo vs. Denton Ryan - Aledo High School"):
+        assert not name_and_school_title(t), t
+    now = datetime(2026, 12, 21, 19, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="ce0734c53c1942ca", source="WFAA", source_kind="video", title="Na'Colby Roland - South Grand Prairie High School",
+                  summary="", url="https://www.youtube.com/watch?v=wakdUWWC6YU",
+                  published=datetime(2026, 12, 21, 18, 30, tzinfo=timezone.utc), extra={"scope": "dfw", "channel": "WFAA"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "student's name and school" in dict((s.id, r) for s, r in dropped).get("ce0734c53c1942ca", ""), dropped

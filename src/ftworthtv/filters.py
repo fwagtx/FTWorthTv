@@ -1359,6 +1359,21 @@ def title_sentence(title: str, summary: str) -> str:
     return f"{t} {(m.group(1) if m else s)[:240]}"
 
 
+# Dec 21, render 1114: WFAA's YouTube "Na'Colby Roland - South Grand Prairie High School" (no description; the thumbnail a
+# student in the studio under a sponsor's logo) was drafted as a link post: a series segment (an athlete or student of the
+# week) titled only with who and where says nothing happened, and the page cannot show the clip
+_NAME_WORD = r"(?:[A-Z][a-z]*(?:['’][A-Z]?[a-z]+)?|[A-Z]\.|Mc[A-Z][a-z]+|O['’][A-Z][a-z]+)(?:-[A-Z][a-z]+)?"
+_SCHOOL_TAIL = (r"(?:High School|HS|H\.S\.|Middle School|Junior High|Elementary(?: School)?|Academy|Preparatory|Prep|"
+                r"Collegiate|ISD|Early College High School)")
+_NAME_AND_SCHOOL_RE = re.compile(rf"^\s*{_NAME_WORD}(?:\s+{_NAME_WORD}){{1,3}}(?:,?\s+(?:Jr\.?|Sr\.?|II|III|IV))?\s*"
+                                 rf"[-–—|:,]\s*(?:[A-Z][\w.'’&-]*\s+){{0,5}}{_SCHOOL_TAIL}\s*$")
+
+
+def name_and_school_title(title: str) -> bool:
+    """'Na'Colby Roland - South Grand Prairie High School': a segment titled only with a student's name and school (render 1114)."""
+    return bool(_NAME_AND_SCHOOL_RE.search(title or ""))
+
+
 def highlight_reel(title: str) -> bool:
     """'George Pickens' Best Plays from 102-yard game | Week 11 Highlights': a team channel's highlight reel is a link
     to a clip, not Fort Worth news, and the sports cap carried two of them to the next morning (Nov 22)."""
@@ -7361,6 +7376,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if atwin:
                 dropped.append((story, f"a video of an annual address already posted: {atwin[:60]}"))
                 continue
+        if story.source_kind == "video" and name_and_school_title(story.title):
+            dropped.append((story, "a segment titled only with a student's name and school (an athlete or student of the "
+                                   "week): a video is shared as a link, and its title says nothing happened"))   # render 1114
+            continue
         if story.source_kind == "video" and station_novelty_video(story.title, story.summary or ""):
             dropped.append((story, "a station's novelty short (about itself or a look-alike): a video is shared as a link, and "
                                    "this is not news"))   # render 1111
