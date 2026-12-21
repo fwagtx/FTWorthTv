@@ -705,11 +705,6 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting"
     },
-    "bb872c8550c6c05c": {
-      "at": "2026-12-19T02:43:22.251481+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police investigating motive in Thursday homicide"
-    },
     "ee7d895a2e5d1ea8": {
       "at": "2026-12-19T21:14:06.494912+00:00",
       "reason": "daily cap for community reached",
@@ -8659,6 +8654,11 @@
       "reason": "not Fort Worth news: a national critics' roundup of a Marvel film ('What The Critics Are Saying'), captioned in Deadline's verdict ('tough r",
       "title": "‘Avengers: Doomsday’: What The Critics Are Saying About Marvel’s Multiverse Return"
     },
+    "34f8b98f80457ade": {
+      "at": "2026-12-21T02:54:56.123683+00:00",
+      "reason": "a betting-lines story (opening point spreads, oddsmakers), mostly about Georgia, Notre Dame, BYU and Miami: not Fort Worth news (betting rul",
+      "title": "Lower-seeded Texas, Miami favored in CFP quarterfinal games"
+    },
     "3506623a6a4fe310": {
       "at": "2026-11-24T19:47:10.058386+00:00",
       "reason": "CBS Sports' Texas A&M season analysis ('a cautionary tale', 'the collapse has been stunning', 'hapless Arkansas'), with Kyle Field standing ",
@@ -8880,6 +8880,11 @@
       "at": "2026-12-01T17:44:42.287855+00:00",
       "reason": "a promo for the zoo's ticketed fundraiser (Beastro), not news",
       "title": "Fort Worth Zoo's Beastro 2026 🎺"
+    },
+    "46e9613fe08ba536": {
+      "at": "2026-12-21T02:54:56.123658+00:00",
+      "reason": "the Texas–Boise State game already went out on Dec 19 at 7:51 pm; this postgame troll's lead restates the 44-18 win (the same-game check loo",
+      "title": "'Bronco busters': Texas trolls Boise State after College Football Playoff win"
     },
     "46f8cef6930ac723": {
       "at": "2026-12-16T22:46:04.820476+00:00",
@@ -10677,7 +10682,7 @@
   "total_posts": 573,
   "tried": {
     "0e7c498b5c88415c": {
-      "at": "2026-12-21T01:03:42.558237+00:00",
+      "at": "2026-12-21T02:53:56.474876+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
     },
@@ -10687,7 +10692,7 @@
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
     },
     "231ec7228de4cc4f": {
-      "at": "2026-12-21T01:03:42.558237+00:00",
+      "at": "2026-12-21T02:53:56.474876+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
     },
@@ -10697,7 +10702,7 @@
       "title": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
     },
     "3432264c15399099": {
-      "at": "2026-12-21T00:47:33.432793+00:00",
+      "at": "2026-12-21T02:44:13.315869+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
@@ -10710,6 +10715,11 @@
       "at": "2026-12-20T03:17:27.332315+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Regional semiconductor development hub provides update to Council of Governments"
+    },
+    "7f2f721555c867bb": {
+      "at": "2026-12-21T02:44:13.315869+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Castellanos' improbable journey ends in heartbreak as Texas Tech falls in 2OT"
     },
     "7f49a42d921cbcb1": {
       "at": "2026-12-20T15:15:52.029750+00:00",
@@ -10747,7 +10757,7 @@
       "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     },
     "fd575e4f34d2441a": {
-      "at": "2026-12-21T01:03:42.558237+00:00",
+      "at": "2026-12-21T02:53:56.474876+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tesla gets $40M grant for semiconductor research, fabrication learning facility"
     }
