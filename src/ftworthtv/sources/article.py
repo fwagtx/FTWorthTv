@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 from datetime import timezone
 import re
+from html import unescape as _unescape
 from urllib.parse import urljoin
 
 from dateutil import parser as dtparse
@@ -56,7 +57,11 @@ _BYLINE_PAREN_RE = re.compile(r"\(\s*" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and|
 # Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by the Houston Chronicle.", and the credit
 # line took the source list ("The Texas Tribune and documents obtained by the Houston Chro") for the credit. "Source images:"
 # lists what a collage was made from, never who made it; a caption that opens on a byline sentence names its maker
-_CREDIT_RE = re.compile(r"(?<!source )(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|courtesy(?: of)?|credit:)\s*([^()|<\n/]{3,60})",
+# Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence" captioned its lead
+# "... (Courtesy | MP Materials)": the "|" after "Courtesy" ended the credit before it began, the lead's caption gave none, and the
+# credit line was read from the next caption on the page ("Bob Francis | Fort Worth Report"), another photo's photographer.
+# "Courtesy | X" is X's photo
+_CREDIT_RE = re.compile(r"(?<!source )(?:(?:photo|image|picture)s?\s*(?:by|:|credit:?)|courtesy(?: of)?(?:\s*\|)?|credit:)\s*([^()|<\n/]{3,60})",
                         re.I)
 _BYLINE_OPENING_RE = re.compile(r"^\s*(" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and| &) " + _BYLINE_NAME + r")*"
                                 r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,60}?)\s*\.(?=\s|$)")
@@ -123,6 +128,28 @@ def photo_credit(html: str, meta: dict[str, str]) -> str:
     return _once(m.group(1).strip(" .,-")[:80]) if m else ""
 
 
+# Dec 20, render 1089: the same story led with MP Materials' photo of Jamie Dimon touring its magnet plant and, further down,
+# showed the Report's own photo of him speaking to reporters, "(Bob Francis | Fort Worth Report)". Only the lead was read, and
+# the story waited for a picture its page already had. Every captioned photo on the page is listed, in page order.
+_FIGURE_RE = re.compile(r"<figure\b[^>]*>(.*?)</figure>", re.I | re.S)
+_ORIG_FILE_RE = re.compile(r"\bdata-orig-file=[\"']([^\"']+)[\"']", re.I)
+
+
+def page_figures(html: str, base_url: str = "") -> list[dict[str, str]]:
+    """The page's captioned photos in page order: [{"image": url, "caption": text}]. A figure with no caption or no picture
+    (a donation banner, a newsletter box) is left out; a WordPress figure's full-size file is taken over its thumbnail."""
+    out: list[dict[str, str]] = []
+    for block in _FIGURE_RE.findall(html or ""):
+        cap = _FIGCAPTION_RE.search(block)
+        caption = strip_html(cap.group(1)).strip() if cap else ""
+        orig = _ORIG_FILE_RE.search(block)
+        srcs = [s for s in _IMG_RE.findall(block) if not s.lower().startswith("data:")]
+        src = orig.group(1) if orig else (srcs[0] if srcs else "")
+        if caption and src:
+            out.append({"image": urljoin(base_url, _unescape(src)), "caption": caption[:1200]})   # a long caption keeps its closing credit
+    return out
+
+
 def parse_article(html: str, base_url: str) -> dict:
     meta: dict[str, str] = {}
     for tag in _META_RE.findall(html):
@@ -182,6 +209,7 @@ def parse_article(html: str, base_url: str) -> dict:
         "image": image,
         "credit": photo_credit(html, meta),
         "caption": next((strip_html(c).strip()[:240] for c in _FIGCAPTION_RE.findall(html)[:1]), ""),
+        "figures": page_figures(html, base_url),
         "published": published,
     }
 

@@ -1038,3 +1038,78 @@ def test_render_1029_an_airport_search_does_not_take_the_commuter_train(settings
         title="TEXRail DFW Airport Terminal B Nov 2019 2", width=4000, height=2667)
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[train]]))
     assert providers.find_photo("DFW Airport terminal", settings, story_text=story, fallback=False) is None
+
+
+_DIMON_PAGE = (
+    '<html><head><meta property="og:image" content="https://i0.wp.com/fortworthreport.org/u/Dimon-MP-scaled.jpg?fit=2560%2C1697&amp;ssl=1">'
+    '</head><body><article>'
+    '<figure class="post-thumbnail"><img src="https://i0.wp.com/fortworthreport.org/u/Dimon-MP-scaled.jpg?fit=1200%2C795&amp;ssl=1" '
+    'data-orig-file="https://i0.wp.com/fortworthreport.org/u/Dimon-MP-scaled.jpg?fit=2560%2C1697&amp;ssl=1">'
+    '<figcaption><span>Jamie Dimon, CEO of JPMorganChase, center, and James Litinsky, CEO of MP Materials, right, tour MP Materials '
+    'magnet production at its Independence facility in Fort Worth on Dec. 17, 2026. (Courtesy | MP Materials) </span></figcaption></figure>'
+    '<p>Jamie Dimon, the longtime CEO of New York-based JPMorganChase, is bullish on North Texas, and the bank is continuing to commit '
+    'resources to growing its presence here.</p>'
+    '<figure class="wp-block-image"><a href="https://fortworthreport.org/?form=NewsMatch2026">'
+    '<img src="https://i0.wp.com/fortworthreport.org/u/FW-Report-6.png?resize=1200%2C400&#038;ssl=1"></a></figure>'
+    '<figure class="alignleft size-large"><img data-orig-file="https://i0.wp.com/fortworthreport.org/u/20261217_115227-1-scaled.jpg?fit=2560%2C1920&amp;ssl=1" '
+    'src="https://i0.wp.com/fortworthreport.org/u/20261217_115227-1.jpg?resize=1024%2C768&#038;ssl=1">'
+    '<figcaption>Jamie Dimon, CEO of JPMorganChase, speaks to reporters during a visit to North Texas on Dec. 17, 2026. '
+    '(Bob Francis | Fort Worth Report)</figcaption></figure></article></body></html>')
+
+
+def test_render_1089_the_pages_own_later_photo_of_the_subject_stands_in_for_a_courtesy_lead(monkeypatch):
+    """Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence" led with
+    MP Materials' photo, "(Courtesy | MP Materials)", and showed its own photo of Jamie Dimon speaking to reporters further
+    down the page, "(Bob Francis | Fort Worth Report)": the story waited for a picture its page already had, and the lead's
+    credit line was read from the later photo's caption."""
+    from ftworthtv.images import named_credit, take_later_photo, third_party_photo
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    figs = article.page_figures(_DIMON_PAGE, "https://fortworthreport.org/x/")
+    assert [f["image"] for f in figs] == [          # every captioned photo, full size; the donation banner has no caption
+        "https://i0.wp.com/fortworthreport.org/u/Dimon-MP-scaled.jpg?fit=2560%2C1697&ssl=1",
+        "https://i0.wp.com/fortworthreport.org/u/20261217_115227-1-scaled.jpg?fit=2560%2C1920&ssl=1"]
+    info = article.parse_article(_DIMON_PAGE, "https://fortworthreport.org/x/")
+    assert info["credit"] == "MP Materials"         # the lead's own credit, never the next caption's photographer
+    assert info["figures"] == figs
+    monkeypatch.setattr(article, "fetch_article", lambda url: info)
+    s = Story(id="0bb6e734fb7a0c3c", source="Fort Worth Report", source_kind="rss",
+              title="JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
+              summary="Jamie Dimon, the longtime CEO of New York-based JPMorganChase, is bullish on North Texas.",
+              url="https://fortworthreport.org/x/", image_url="https://i0.wp.com/fortworthreport.org/u/Dimon-MP-scaled.jpg",
+              image_policy="source_image", image_license="cc-by-nd")
+    assert take_later_photo(s, "business")
+    assert s.image_url == "https://i0.wp.com/fortworthreport.org/u/20261217_115227-1-scaled.jpg?fit=2560%2C1920&ssl=1"
+    assert s.extra["page_credit"] == "Bob Francis | Fort Worth Report" and s.image_credit == "Photo: Bob Francis | Fort Worth Report"
+    assert not third_party_photo(s) and named_credit(s)
+    assert not take_later_photo(s, "business")      # the photo taken is the outlet's own: nothing more to swap
+
+
+def test_render_1089_a_later_photo_must_be_the_outlets_own_and_show_the_headlines_subject():
+    from ftworthtv.images import own_later_photo, take_later_photo
+    from ftworthtv.models import Story
+    lead = ("Jamie Dimon, CEO of JPMorganChase, center, and James Litinsky, CEO of MP Materials, right, tour MP Materials magnet "
+            "production at its Independence facility in Fort Worth on Dec. 17, 2026. (Courtesy | MP Materials)")
+
+    def story(*captions):
+        s = Story(id="j", source="Fort Worth Report", source_kind="rss", title="JPMorgan CEO bullish on Fort Worth, Texas with growing presence",
+                  summary="", url="https://fortworthreport.org/j/", image_url="https://fortworthreport.org/lead.jpg", image_policy="source_image")
+        s.extra.update(page_caption=lead[:240], page_credit="MP Materials",
+                       page_figures=[{"image": "https://fortworthreport.org/lead.jpg", "caption": lead}] +
+                                    [{"image": f"https://fortworthreport.org/{i}.jpg", "caption": c} for i, c in enumerate(captions)])
+        return s
+
+    assert own_later_photo(story("Jamie Dimon, CEO of JPMorganChase, speaks to reporters. (Bob Francis | Fort Worth Report)"),
+                           "JPMorgan CEO")["image"] == "https://fortworthreport.org/0.jpg"
+    for caption in ("Crescent Offices West rises in the Cultural District. (Bob Francis | Fort Worth Report)",   # not the subject
+                    "Jamie Dimon, CEO of JPMorganChase, speaks in Dallas. (Courtesy | JPMorganChase)",          # not the outlet's
+                    "Jamie Dimon, CEO of JPMorganChase, speaks in Dallas. (Yfat Yossifor | KERA)",             # another newsroom's
+                    "Jamie Dimon, CEO of JPMorganChase, speaks in Dallas. (Fort Worth Report)",               # no photographer named
+                    "Jamie Dimon, CEO of JPMorganChase, at the bank's 2024 meeting. (AP | Fort Worth Report)"):  # a wire photo
+        assert own_later_photo(story(caption), "JPMorgan CEO") is None, caption
+    assert own_later_photo(story("Jamie Dimon, CEO of JPMorganChase. (Bob Francis | Fort Worth Report)"), "") is None   # no subject
+    # the lead itself is never its own stand-in, and a lead the outlet can share is kept
+    assert own_later_photo(story(), "JPMorgan CEO") is None
+    own = story("Jamie Dimon, CEO of JPMorganChase, speaks to reporters. (Bob Francis | Fort Worth Report)")
+    own.extra.update(page_caption="Jamie Dimon tours the plant. (Bob Francis | Fort Worth Report)", page_credit="Bob Francis | Fort Worth Report")
+    assert not take_later_photo(own, "business") and own.image_url == "https://fortworthreport.org/lead.jpg"

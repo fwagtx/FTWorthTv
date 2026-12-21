@@ -98,7 +98,13 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # Dec 7, render 634: the Fort Worth Report's "Collaborative business environment fueled Hispanic chamber's growth"
                  # was filed as politics for the mayor pro tem quoted at the luncheon: a chamber of commerce and the contracts its
                  # small businesses won are business news
-                 "chamber of commerce", "small business", "small businesses"],
+                 "chamber of commerce", "small business", "small businesses",
+                 # Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence"
+                 # (the bank's Texas headcount and its new Fort Worth offices) named no business word in its first 900
+                 # characters and was filed as culture for the "Cultural District" its offices will be in: a company's chief
+                 # executive and a bank are the business desk's words (a food bank's, a blood bank's and a riverbank are not:
+                 # _NOT_BANK_RE reads them away for this desk alone)
+                 "ceo", "ceos", "chief executive", "bank", "banks", "banking", "banker", "bankers"],
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
                  "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",
@@ -6353,6 +6359,12 @@ _NOT_EVENTS_RE = re.compile(r"\bfair(?=\s+(?:maps?|districts?|redistricting|line
                             r"just|honest|accurate|reasonable))\b)|\bfair(?=\s*\?)|"
                             r"\b(?:free and|not|isn't|wasn't|be|unfair and|it's|that's|is it|was it|it is|that is|is that) fair\b",
                             re.I)
+# Dec 20, render 1089 (see CATEGORY_KEYWORDS["business"]): a food bank, a blood bank, a diaper bank and a riverbank are no bank,
+# and the West Bank is a place: read away for the business desk alone, so "Tarrant Area Food Bank" stays the community's
+_NOT_BANK_RE = re.compile(r"\b(?:(?:food|blood|diaper|milk|clothing|clothes|toy|book|seed|sperm|tissue|eye|cord blood|river|"
+                          r"creek|west|left|right|east|south|north|outer|piggy|memory|data|power) banks?|riverbanks?|"
+                          r"banks? of (?:the |a |an )?(?:[A-Z]\w+ )*(?:river|creek|lake|trinity|brazos|pond|canal|bayou)\b)",
+                          re.I)
 # Dec 9, render 702: NBC 5's "Walmart distribution center proposal raises concerns among Fort Worth neighbors" (a 164-acre
 # rezoning) was filed as traffic for "Residents worry about traffic": in a land-use story, neighbors' worry that a project
 # will bring traffic is the project's news, never a crash or a closure (and never a traffic text card)
@@ -6762,6 +6774,8 @@ def infer_category(story: Story) -> str:
             continue
         # fair maps are no fair (render 985): the adjective is read away for the events desk alone
         t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)
+        if cat == "business":                  # a food bank is no bank (render 1089)
+            t, tt = _NOT_BANK_RE.sub(" ", t), _NOT_BANK_RE.sub(" ", tt)
         hits = sum(1 for w in words if _has_word(w, t))
         # title hits count double
         hits += sum(1 for w in words if _has_word(w, tt))

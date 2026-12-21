@@ -1232,6 +1232,24 @@ def test_render_1080_an_announced_weekday_that_has_passed_is_gone(settings, tmp_
     assert not any("has passed" in why for _, why in dropped), dropped
 
 
+def test_render_1089_a_banks_chief_is_business_and_a_food_bank_is_no_bank():
+    """Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence" was filed
+    as culture for the "Cultural District" its offices will be in: no business word came in its first 900 characters."""
+    dimon = ("Jamie Dimon, the longtime CEO of New York-based JPMorganChase, is bullish on North Texas, and the bank is continuing to "
+             "commit resources to growing its presence here. He expects it to stay that way even with new political leadership "
+             "taking over next year. That commitment ranges from raising the bank's profile with plans to become the anchor tenant "
+             "occupying the top three floors of the Crescent Offices West in Fort Worth Cultural District to growing its branch count.")
+    assert infer_category(_story("JPMorgan CEO bullish on Fort Worth, Texas with growing presence", dimon)) == "business"
+    # a food bank, a blood bank and a riverbank are no bank
+    for title, summary in (("Tarrant Area Food Bank receives $5.75 million donation",
+                            "The Tarrant Area Food Bank received a $5.75 million donation to feed families across 13 counties."),
+                           ("Carter BloodCare asks donors to give before the holidays",
+                            "The blood bank says its supply is low heading into Christmas week, when donations drop."),
+                           ("Volunteers clear trash along the Trinity River",
+                            "Dozens of volunteers cleared trash from the banks of the Trinity River near Panther Island.")):
+        assert infer_category(_story(title, summary)) != "business", title
+
+
 def test_render_1081_a_preview_read_after_its_game_began_is_overtaken(settings, tmp_path):
     """Dec 20, render 1081: NBC 5's (AP) "Cowboys, Rams seek skid-snapping win late in seasons rife with disappointment" came
     through the feed at 4:35 pm that Sunday and was drafted for 5:51, with the 3:25 kickoff two and a half hours gone."""

@@ -302,16 +302,87 @@ def third_party_photo(story: Story) -> bool:
     to take. The page's first figure caption and credit are read once and kept on the story."""
     if "page_caption" not in story.extra:
         caption = credit = ""
+        figures: list = []
         if story.url:
             try:
                 from ..sources.article import fetch_article
                 info = fetch_article(story.url) or {}
                 caption, credit = info.get("caption", "") or "", info.get("credit", "") or ""
+                figures = list(info.get("figures") or [])
             except Exception as exc:                                     # the page is unreachable: judge by what we have
                 log.info("could not read the page credit for %s: %s", story.url, exc)
         story.extra["page_caption"], story.extra["page_credit"] = caption, credit
+        story.extra["page_figures"] = figures
     text = f"{story.extra.get('page_caption') or ''} {story.extra.get('page_credit') or ''}"
     return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story) or newsroom_credit(story))
+
+
+# Dec 20, render 1089: the Fort Worth Report's "JPMorgan CEO bullish on Fort Worth, Texas with growing presence" led with
+# MP Materials' photo of Jamie Dimon touring its magnet plant, "(Courtesy | MP Materials)", not the Report's to share, and the
+# story waited two hours for a picture while its page showed, further down, the Report's own photo of him speaking to
+# reporters, "(Bob Francis | Fort Worth Report)". When the lead photo cannot be used, a later photo on the same page that the
+# outlet's own photographer took, credited by name, and whose caption names the headline's subject is the story's picture.
+_PAREN_CREDIT_RE = re.compile(r"\(([^()]{3,80})\)\s*\.?\s*$")
+_SUBJECT_FILLER = frozenset("a an the of and or in on at to for with by from new".split())
+
+
+def caption_names(caption: str, subject: str) -> bool:
+    """Every word of the subject ("JPMorgan CEO") opens a word of the caption ("Jamie Dimon, CEO of JPMorganChase")."""
+    words = [w for w in re.findall(r"[A-Za-z0-9][\w'’-]*", subject or "") if w.lower() not in _SUBJECT_FILLER]
+    return bool(words) and all(re.search(rf"(?<![\w'’-]){re.escape(w)}", caption or "", re.I) for w in words)
+
+
+def own_later_photo(story: Story, subject: str) -> dict | None:
+    """A photo further down the story's page that the outlet's own photographer took, credited by name, whose caption names
+    the headline's subject: {"image", "caption", "credit"}, else None (render 1089)."""
+    if not subject:
+        return None
+    lead = re.sub(r"\s+", " ", story.extra.get("page_caption") or "").strip()[:120]
+    own = _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",))
+    for fig in story.extra.get("page_figures") or []:
+        caption = re.sub(r"\s+", " ", str((fig or {}).get("caption") or "")).strip()
+        image = str((fig or {}).get("image") or "")
+        if not caption or not image or (lead and caption[:120] == lead):
+            continue                                       # the lead photo itself
+        m = _CLOSING_CREDIT_RE.search(caption) or _PAREN_CREDIT_RE.search(caption)
+        credit = m.group(1).strip() if m else ""
+        if not credit or not any(o and o.lower() in credit.lower() for o in own):
+            continue                                       # not credited to the outlet's own photographer
+        if _THIRD_PARTY_RE.search(caption) or _WIRE_TAG_RE.search(caption):
+            continue
+        rest = _FELLOWSHIP_RE.sub(" ", credit)
+        for o in own:
+            rest = re.sub(re.escape(o), " ", rest, flags=re.I) if o else rest
+        rest = re.sub(r"\b(?:photo|photos|by|for|the|staff|credit|via)\b|[|/,:()\-–—]", " ", rest, flags=re.I)
+        if not re.search(r"\b[A-Z][a-z]+\b", rest) or _NEWSROOM_CREDIT_RE.search(rest) or _INSTITUTION_CREDIT_RE.search(rest):
+            continue                                       # no photographer named, or another newsroom's or an institution's
+        if not caption_names(caption[:m.start()], subject):
+            continue                                       # a photo of something else in the story
+        return {"image": image, "caption": caption, "credit": credit}
+    return None
+
+
+def lead_photo_unusable(story: Story) -> bool:
+    """The page's lead photo is not the outlet's to share (third_party_photo), names no photographer (named_credit), or shows a
+    place the story never names (other_place_photo)."""
+    return third_party_photo(story) or not named_credit(story) or bool(other_place_photo(story))
+
+
+def take_later_photo(story: Story, category: str) -> bool:
+    """When the lead photo cannot be used, take the page's own later photo of the headline's subject (own_later_photo): the
+    story's image, caption and credit become that photo's. True when one was taken."""
+    if story.official or not lead_photo_unusable(story):
+        return False
+    from .subject import plan_subject
+    later = own_later_photo(story, plan_subject(story.title, story.summary or "", category).primary or "")
+    if not later:
+        return False
+    log.info("lead photo cannot be used; the page's own later photo of the subject: %s", later["caption"][:80])
+    story.image_url = later["image"]
+    story.image_credit = f"Photo: {later['credit']}"
+    story.extra["page_caption"], story.extra["page_credit"] = later["caption"], later["credit"]
+    story.extra["later_photo"] = True
+    return True
 
 
 # a beat search for a view of a city ("Fort Worth skyline", "Fort Worth downtown street") rather than for anything in the story
@@ -361,6 +432,8 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 credit, license_, provider, source_url = story.image_credit or "Image: Ticketmaster", "ticketmaster", "ticketmaster", story.url
     elif story.image_policy == "source_image" and story.image_url and not settings.offline:
         crime_cfg = brand.get("crime", {}) or {}
+        if copy.category != "crime" and not story.official:
+            take_later_photo(story, copy.category)     # the lead is not ours to share: the page's own later photo (render 1089)
         if copy.category == "crime" and crime_cfg.get("mugshots", "official_releases_only") == "never":
             background = None
         elif not story.official and third_party_photo(story):
