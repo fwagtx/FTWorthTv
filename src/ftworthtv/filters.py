@@ -6210,7 +6210,17 @@ _PLACE_NAMESAKES = {
 
 # A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at
 # DALLAS_NEIGHBORHOODS); the Fort Worth keywords have no aliases.
-PLACE_ALIASES = {"dallas": DALLAS_NEIGHBORHOODS}
+# Dec 21, render 1121: FOX 4's "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
+# (lead: "Texas House District 93 is entirely within Tarrant County and includes parts of Fort Worth, Saginaw, and Haslet") was
+# filed as Texas news and held by the day's politics cap, where a local story may go one past its cap on a slow day; the page's
+# Nov 24 and Dec 4 posts on the same seat were filed as Texas news too. A legislative district that lies in Tarrant County is
+# Tarrant County: the Texas House districts 90 to 99 and 101, and Senate District 9, under the 2021 maps
+TARRANT_DISTRICTS = tuple(f"house district {n}" for n in (90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 101)) + ("senate district 9",)
+PLACE_ALIASES = {"dallas": DALLAS_NEIGHBORHOODS, "tarrant": TARRANT_DISTRICTS}
+# another state's legislature has its own District 93 ("Georgia House District 93 recount")
+_OTHER_STATE_DISTRICT_RE = re.compile(r"\b(?:" + "|".join(re.escape(s) for s in OTHER_STATES if s != "mexico") + r")(?:['’]s)?\s+"
+                                      r"(?:state\s+)?(?:house|senate)(?:\s+of\s+representatives)?\s+district\s+\d+\b", re.I)
+_PLACE_NAMESAKES.update({d: _OTHER_STATE_DISTRICT_RE for d in TARRANT_DISTRICTS})
 
 
 def _place_hit(kw: str, text: str) -> bool:

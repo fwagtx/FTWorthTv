@@ -14585,3 +14585,34 @@ def test_render_1120_a_city_named_as_the_actor_with_its_council_in_the_lead_is_t
     kept, dropped = filter_stories([story], settings, state, now)
     reasons = [r for _, r in dropped]
     assert not kept and reasons == ["another city's government"], reasons
+
+
+def test_render_1121_a_texas_house_district_in_tarrant_county_is_local(settings):
+    """Dec 21, render 1121: FOX 4's "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
+    (the district "is entirely within Tarrant County and includes parts of Fort Worth, Saginaw, and Haslet") was filed as Texas
+    news, so the day's politics cap held it where a local story may go one past its cap on a slow day."""
+    from ftworthtv.filters import _place_hit, TARRANT_DISTRICTS, filter_stories
+    from ftworthtv.state import State
+
+    def tarrant(t):
+        return any(_place_hit(d, t.lower()) for d in TARRANT_DISTRICTS)
+
+    title = "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
+    assert tarrant(title)
+    assert tarrant("Texas Senate District 9 runoff set for January")
+    for t in ("Texas House District 100 candidates debate in Dallas", "House District 930", "Senate District 90 seat",
+              "Georgia House District 93 recount", "Pennsylvania State House District 99 special election"):
+        assert not tarrant(t), t
+    now = datetime(2026, 12, 21, 23, 15, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="0ab23617b893dad0", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title,
+                  summary=("Texas Gov. Greg Abbott on announced a Feb. 2 special election to fill the vacancy in Texas House District "
+                           "93 after Democrat Ericka Lomick, who won the seat in November's election, was declared ineligible to "
+                           "serve due to a past felony conviction."),
+                  url="https://www.fox4news.com/news/gov-abbott-sets-special-election-texas-house-district-93-after-winner-ruled-"
+                      "ineligible",
+                  published=datetime(2026, 12, 21, 22, 52, 10, tzinfo=timezone.utc),
+                  extra={"feed_title": "FOX 4 News", "national": False, "feed_tags": []})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert [s.extra.get("scope") for s in kept] == ["local"], ([s.extra.get("scope") for s in kept], [r for _, r in dropped])
