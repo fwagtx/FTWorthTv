@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 8
+    "2026-12-20": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -345,7 +345,7 @@
       "politics": 1,
       "sports": 1,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -508,7 +508,8 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 7
+      "rss": 7,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -674,7 +675,7 @@
       "texas": 1
     },
     "2026-12-20": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 5
     }
   },
@@ -683,11 +684,6 @@
       "at": "2026-12-19T21:14:06.494899+00:00",
       "reason": "daily cap for community reached",
       "title": "Volunteers to lay more than 61,000 wreaths at DFW National Cemetery Saturday"
-    },
-    "47bdc75be3b694a0": {
-      "at": "2026-12-19T00:13:10.088146+00:00",
-      "reason": "daily cap for community reached",
-      "title": "How Texas’s Environmental Regulator Pushed Greg Abbott’s Political Crusade Against a Muslim Community"
     },
     "54bf3d1d68cdad25": {
       "at": "2026-12-19T04:13:54.809070+00:00",
@@ -714,20 +710,10 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting"
     },
-    "b1edc3278ef7b3ce": {
-      "at": "2026-12-19T00:13:10.088140+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Houston could be focus of ICE enforcement surge ahead of Christmas, Reuters reports"
-    },
     "bb872c8550c6c05c": {
       "at": "2026-12-19T02:43:22.251481+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas Police investigating motive in Thursday homicide"
-    },
-    "e1cfd7f8741544f2": {
-      "at": "2026-12-19T00:13:10.088144+00:00",
-      "reason": "daily cap for community reached",
-      "title": "'Daddy!': Texas girl surprised at school by military dad after more than a year apart"
     },
     "ee7d895a2e5d1ea8": {
       "at": "2026-12-19T21:14:06.494912+00:00",
@@ -736,7 +722,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T16:27:00-06:00",
+  "last_post_at": "2026-12-20T18:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3396,6 +3382,19 @@
       "source": "WFAA",
       "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage",
       "url": "https://www.wfaa.com/article/life/food/whataburger-dfw-airport-bun-shortage-no-buns-travel-shortage-rush/287-f85b455d-b968-4ab9-b070-14ed2fe3c3e8"
+    },
+    "69cb0fe5861dd498": {
+      "at": "2026-12-20T18:25:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "477696143",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-336055398060899201",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Storm system may bring showers, storms to North Texas Tuesday in 7 day forecast",
+      "url": "https://www.youtube.com/watch?v=V-QArM9svuM"
     },
     "69f045c2dbb42baf": {
       "at": "2026-12-06T06:33:00-06:00",
@@ -10611,7 +10610,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 568,
+  "total_posts": 569,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-20T23:12:23.801731+00:00",
@@ -10648,11 +10647,6 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas Gov.-elect Gina Hinojosa would 'absolutely' cooperate with extraditing federal agent to Minnesota"
     },
-    "7b2e271863867169": {
-      "at": "2026-12-20T00:13:15.314260+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years"
-    },
     "7f49a42d921cbcb1": {
       "at": "2026-12-20T15:15:52.029750+00:00",
       "reason": "no picture of the subject that we may use",
@@ -10662,11 +10656,6 @@
       "at": "2026-12-20T23:42:45.298176+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tarrant Area Food Bank receives $5.75 million donation"
-    },
-    "84393757569b117a": {
-      "at": "2026-12-20T00:13:15.314256+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas data centers to receive $6.6 billion in sales tax breaks over the next two years"
     },
     "ad0ac7fb31ba0b90": {
       "at": "2026-12-20T03:43:30.451678+00:00",
