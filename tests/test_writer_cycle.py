@@ -14131,3 +14131,45 @@ def test_render_1092_rules(settings, monkeypatch):
     assert same_game_told("Mavericks' bench carries Dallas past Suns", "The Mavericks beat the Suns 120-110 on Friday.",
                           "Mavericks beat Suns 120-110")
     assert same_game_told("Cowboys' playoff hopes end in Los Angeles", pickens_lead, loss)    # the game told again stays a repeat
+
+
+def test_render_1105_an_agency_psa_or_a_promotion_video_is_no_news(settings):
+    """Dec 21, render 1105: the City of Fort Worth's YouTube short "Stop Illegal Gunfire & Fireworks in Fort Worth" (no
+    description; "DO NOT CALL 911" over a drone shot) was drafted as a link post, and Trinity Metro's "Grapevine Christmas
+    Capital of Texas" ("Grapevine is magical any time of day, but the Christmas Capital of Texas truly comes to life after
+    dark.") as a text card. A video is shared as a link, and only news is worth one: an agency's safety slogan and a place's
+    promotion are not news. A request to help find someone, a footage story, a schedule and a parade lead stay."""
+    from ftworthtv.filters import filter_stories, promo_video, psa_video
+    from ftworthtv.state import State
+    for title in ("Stop Illegal Gunfire & Fireworks in Fort Worth", "Don't drink and drive this holiday", "PSA: Celebrate safely",
+                  "Be safe this New Year's Eve", "Remember to lock your car", "Never again: Fort Worth marks 10 years since the flood"):
+        assert psa_video(title), title
+    for title in ("Help us identify this suspect", "Stop sign cameras coming to Fort Worth",
+                  "Fort Worth police arrest man in fireworks shooting", "Remembering the victims of the Wedgwood shooting",
+                  "Never-before-seen footage of 1957 Fort Worth flood", "Know before you go: Stockyards parade route",
+                  "Learn about the new Panther Island canals", "Keep Fort Worth Beautiful wins national award"):
+        assert not psa_video(title), title
+    grapevine = ("Grapevine is magical any time of day, but the Christmas Capital of Texas truly comes to life after dark. ✨🎄")
+    assert promo_video("Grapevine Christmas Capital of Texas", grapevine)
+    assert promo_video("Holiday magic at the Fort Worth Botanic Garden", "Don't miss the lights, a must-see for families.")
+    assert not promo_video("TEXRail service changes for the holidays", "Trains will run on a Sunday schedule on Christmas Day.")
+    assert not promo_video("New TEXRail station opens in Grapevine", "Ride the train to the new station, which opens Monday.")
+    assert not promo_video("Trinity Metro holiday service schedule", "Plan your trip: buses run on a Sunday schedule Dec. 25.")
+    assert not promo_video("Fort Worth Stockyards Christmas parade", "The parade comes to life with lights and longhorns.")
+
+    now = datetime(2026, 12, 21, 15, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    psa = Story(id="c9e9d0e97cb67e4e", source="City of Fort Worth", source_kind="video", official=True,
+                title="Stop Illegal Gunfire & Fireworks in Fort Worth", summary="",
+                url="https://www.youtube.com/shorts/x1", published=datetime(2026, 12, 21, 14, 0, tzinfo=timezone.utc),
+                category_hint="community", extra={"scope": "local", "always_relevant": True})
+    promo = Story(id="88d2837d8439abf6", source="Trinity Metro", source_kind="video", official=True,
+                  title="Grapevine Christmas Capital of Texas", summary=grapevine,
+                  url="https://www.youtube.com/watch?v=x2", published=datetime(2026, 12, 21, 13, 0, tzinfo=timezone.utc),
+                  category_hint="traffic", extra={"scope": "local", "always_relevant": True})
+    kept, dropped = filter_stories([psa, promo], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert "public-service message" in reasons.get("c9e9d0e97cb67e4e", ""), dropped
+    assert "promotion video" in reasons.get("88d2837d8439abf6", ""), dropped
+    assert not kept

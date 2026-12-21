@@ -1185,6 +1185,49 @@ def company_hook_only(title: str) -> bool:
     return not _COMPANY_HOOK_LOCAL_RE.search(rest) and not _title_places(rest)
 
 
+# Dec 21, render 1105: the City of Fort Worth's YouTube short "Stop Illegal Gunfire & Fireworks in Fort Worth" (no description;
+# "DO NOT CALL 911" over a drone shot of rooftops) was drafted as a link post for 9:46 am, and Trinity Metro's "Grapevine Christmas
+# Capital of Texas" ("Grapevine is magical any time of day, but the Christmas Capital of Texas truly comes to life after dark.")
+# as a text card for 10:11. A video is shared as a link, and only news is worth one: an agency's public-service message (a
+# safety slogan told to the viewer) and a place's promotion are no news. A police channel asking for help to find someone is
+# news, and stays.
+_PSA_TITLE_RE = re.compile(r"^\s*(?:stop|don['’]?t|do not|never(?=\s)|remember to|be (?:safe|smart|aware|careful|prepared|ready)|"
+                           r"keep (?:your|you|kids|children|pets|yourself|safe|warm)|celebrate (?:safely|responsibly)|say no|please|"
+                           r"avoid|slow down|buckle up|drive (?:sober|safe|safely)|lock (?:your|up)|protect (?:your|yourself)|"
+                           r"watch out|look out|stay (?:safe|alert|warm|cool|off|home)|plan ahead|make sure)\b"
+                           r"(?!\s+(?:signs?|lights?|arms?|cameras?)\b)", re.I)
+_PSA_WORD_RE = re.compile(r"\b(?:PSA|public service announcement|safety tips?)\b", re.I)
+_HELP_FIND_RE = re.compile(r"\b(?:identify|locate|find|missing|wanted|suspects?|tips?)\b", re.I)
+
+
+def psa_video(title: str, summary: str = "") -> bool:
+    """An agency's public-service message: a safety slogan told to the viewer ("Stop Illegal Gunfire & Fireworks in Fort
+    Worth", "Don't drink and drive this holiday", "PSA: ...") rather than news of something that happened or will."""
+    t = title or ""
+    if _HELP_FIND_RE.search(t):
+        return False
+    return bool(_PSA_TITLE_RE.search(t) or _PSA_WORD_RE.search(t))
+
+
+# a visit's selling words: one is a lively lead ("the parade comes to life"), two or more are a promotion
+_PROMO_COPY_RE = re.compile(r"\b(?:is magical|so magical|truly magical|comes? to life|come alive|don['’]?t miss|plan your (?:visit|day)|"
+                            r"hop (?:on|aboard)|all aboard|ride with us|make (?:memories|a day of it)|"
+                            r"perfect (?:day|outing|getaway|gift|date)|bucket list|must-see|you won['’]t want to miss|"
+                            r"get in the (?:holiday|christmas) spirit|festive fun|holiday magic|christmas capital of texas)\b", re.I)
+_PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure|cancel(?:s|ed|led)?|delays?|delayed|detours?|"
+                            r"crash|fire|killed|dies|died|dead|arrest(?:s|ed)?|announces?|approves?|approved|votes?|"
+                            r"new (?:route|line|service|station|schedule|fares?)|service (?:change|alert|update)s?|schedules?|"
+                            r"record|first|returns?|after \d+)\b", re.I)
+
+
+def promo_video(title: str, summary: str = "") -> bool:
+    """A place's or a service's promotion ("Grapevine Christmas Capital of Texas": "Grapevine is magical any time of day ...
+    truly comes to life after dark"): its words sell a visit, and its headline reports nothing."""
+    text = f"{title or ''} {(summary or '')[:400]}"
+    sold = {m.group(0).lower() for m in _PROMO_COPY_RE.finditer(text)}
+    return len(sold) >= 2 and not _PROMO_NEWS_RE.search(title or "")
+
+
 def other_city_business(title: str) -> bool:
     """'Popular Irving-based Dominican restaurant to close its doors': one business opening, closing or moving in another
     city is that city's news (Dec 12, render 781)."""
@@ -7204,6 +7247,14 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and other_city_business(story.title):
             dropped.append((story, "one business opening or closing in another city, not Fort Worth or regional news"))
+            continue
+        if story.source_kind == "video" and story.official and psa_video(story.title, story.summary or ""):
+            dropped.append((story, "an agency's public-service message video: a video is shared as a link, and this is not "
+                                   "news"))   # render 1105
+            continue
+        if story.source_kind == "video" and promo_video(story.title, story.summary or ""):
+            dropped.append((story, "a promotion video (it sells a visit or a ride): a video is shared as a link, and this is "
+                                   "not news"))   # render 1105
             continue
         if story.source_kind == "video" and company_hook_only(story.title):
             dropped.append((story, "a national story whose only North Texas tie is a company: a video is shared as a link, and "
