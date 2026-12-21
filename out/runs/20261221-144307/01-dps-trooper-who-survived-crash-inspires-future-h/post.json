@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=mrx5E5uFhso",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "DPS trooper who survived crash inspires future healthcare workers in Grand Prairie",
+    "caption": "WATCH: DPS trooper who survived crash inspires future healthcare workers in Grand Prairie\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=mrx5E5uFhso\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "320e1505f1649011",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "DPS trooper who survived crash inspires future healthcare workers in Grand Prairie | NBCDFW",
+    "summary": "Watch a state trooper who survived a horrific crash share a message that inspires future healthcare workers. NBC 5's Alanna Quillen explains.",
+    "url": "https://www.youtube.com/watch?v=mrx5E5uFhso",
+    "published": "2026-12-21T19:31:52+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/mrx5E5uFhso/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "mrx5E5uFhso",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 94,
+      "feed_title": "NBC 5 DFW",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5544
+  }
+}
