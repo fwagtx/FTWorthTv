@@ -14616,3 +14616,62 @@ def test_render_1121_a_texas_house_district_in_tarrant_county_is_local(settings)
                   extra={"feed_title": "FOX 4 News", "national": False, "feed_tags": []})
     kept, dropped = filter_stories([story], settings, state, now)
     assert [s.extra.get("scope") for s in kept] == ["local"], ([s.extra.get("scope") for s in kept], [r for _, r in dropped])
+
+
+def test_render_1122_a_bill_headline_is_politics_and_its_speaker_is_introduced(settings):
+    """Dec 21, render 1122: the Fort Worth Report's "Could bill put high-speed rail back on track? One proposal excludes Fort
+    Worth, Arlington" was filed as traffic, past the day's three politics posts, and its caption quoted '“High-speed rail will
+    transform Texas for the better,” Bucy, who represents parts of Austin and Williamson County, said ...' after the sentence
+    naming state Rep. John H. Bucy III was too long to keep. FOX 4's House District 93 lead read "Texas Gov. Greg Abbott on
+    announced a Feb. 2 special election ..." (the station dropped "Monday")."""
+    from ftworthtv.filters import infer_category, state_legislation
+    from ftworthtv.writer import drop_stray_on, introduce_speakers, write_copy
+    title = "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington"
+    summary = ("A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects. "
+               "High-speed rail projects in Texas may speed up under a new bill intended to help revitalize the push for fast "
+               "passenger trains across the state. House Bill 270 , filed in November by state Rep. John H. Bucy III, D-Austin, "
+               "seeks to connect Dallas, Waco, Austin and San Antonio through a high-speed rail route that would run parallel to "
+               "Interstate 35, the state’s busiest highway. “High-speed rail will transform Texas for the better,” Bucy, who "
+               "represents parts of Austin and Williamson County, said in a statement posted online. “My bill, HB 270, would "
+               "connect Dallas, Waco, Austin, and San Antonio. We can bring our cities closer together and give Texans more "
+               "choices about where they live, work, and build their future.” As Tarrant County lawmakers prepare to kick off "
+               "the Texas…")
+    story = Story(id="4885ee6828bef2fb", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/21/could-bill-put-high-speed-rail-back-on-track-one-proposal-excludes-"
+                      "fort-worth-arlington/",
+                  published=datetime(2026, 12, 21, 22, 30, tzinfo=timezone.utc),
+                  extra={"scope": "local", "social_tag": "@FortWorthReport", "feed_tags": []})
+    assert infer_category(story) == "politics"
+    for t in ("Could Bill Belichick coach TCU next season?", "Can bill collectors call you at work? What to know",
+              "Why your electric bill is higher this winter",
+              "Cowboys legend Michael Irvin offers to pitch in 'personal money' to hire away Bill Belichick"):
+        assert not state_legislation(t), t
+    assert state_legislation("Would a bill ban new toll roads? What it means for Tarrant drivers")
+
+    story.category = "politics"
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 21, 23, 43, tzinfo=timezone.utc), force_template=True)
+    assert "” Bucy, who" not in copy.caption, copy.caption
+    assert "Bucy III" in copy.caption, copy.caption
+    quote = ("“High-speed rail will transform Texas for the better,” Bucy, who represents parts of Austin and Williamson County, "
+             "said in a statement posted online.")
+    assert introduce_speakers(quote, summary) == (
+        "“High-speed rail will transform Texas for the better,” state Rep. John H. Bucy III, who represents parts of Austin and "
+        "Williamson County, said in a statement posted online.")
+    assert introduce_speakers("The bill is new. Bucy, who represents parts of Austin, said the route matters.", summary) == (
+        "The bill is new. State Rep. John H. Bucy III, who represents parts of Austin, said the route matters.")
+
+    lead = ("Texas Gov. Greg Abbott on announced a Feb. 2 special election to fill the vacancy in Texas House District 93 after "
+            "Democrat Ericka Lomick, who won the seat in November's election, was declared ineligible to serve due to a past "
+            "felony conviction.")
+    assert drop_stray_on(lead).startswith("Texas Gov. Greg Abbott announced a Feb. 2 special election to fill the vacancy")
+    for keep in ("The actor was back on set a day early.", "Cities depend on approved budgets.",
+                 "Forecasters keep an eye on named storms.", "Crews on scene said the fire was out."):
+        assert drop_stray_on(keep) == keep, keep
+    hd93 = Story(id="0ab23617b893dad0", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                 title="Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible", summary=lead,
+                 url="https://www.fox4news.com/news/gov-abbott-sets-special-election-texas-house-district-93-after-winner-ruled-"
+                     "ineligible",
+                 published=datetime(2026, 12, 21, 22, 52, 10, tzinfo=timezone.utc), category="politics",
+                 extra={"scope": "local", "feed_tags": []})
+    copy, _ = write_copy(hd93, settings, datetime(2026, 12, 21, 23, 43, tzinfo=timezone.utc), force_template=True)
+    assert copy.caption.startswith("Texas Gov. Greg Abbott announced a Feb. 2 special election"), copy.caption

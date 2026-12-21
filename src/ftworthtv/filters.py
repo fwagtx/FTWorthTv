@@ -3493,10 +3493,18 @@ _STATE_LAW_RE = re.compile(r"\btexas " + _LAW_NOUN + r"|\b(?:new|proposed) (?:st
                            r"\bpre-?fil(?:es?|ed|ing)\b|\btexas legislative sessions?\b", re.I)
 
 
+# Dec 21, render 1122: the Fort Worth Report's "Could bill put high-speed rail back on track? One proposal excludes Fort Worth,
+# Arlington" (House Bill 270, filed for the 90th Legislature) was filed as traffic and drafted past the day's three politics
+# posts. A headline's bare "bill" after a modal or a question word is the Legislature's ("Could bill put ...", "Would a bill
+# ban ..."); read as written, so "Could Bill Belichick ..." stays a man, and "bill collectors" stay debt
+_HEADLINE_BILL_RE = re.compile(r"\b(?:[Cc]ould|[Ww]ould|[Cc]an|[Ww]ill|[Mm]ight|[Ss]hould|[Hh]ow|[Ww]hy|[Ww]hat) (?:a |the |new |this |one )?"
+                               r"bills?\b(?! (?:collectors?|collection|payments?|pay|paying|due|of (?:rights|sale|lading))\b)")
+
+
 def state_legislation(title: str) -> bool:
     """A Texas bill or a new state law in the headline, set in no other metro: the Legislature's news, for the whole state."""
     low = (title or "").lower()
-    if not _STATE_LAW_RE.search(low):
+    if not (_STATE_LAW_RE.search(low) or _HEADLINE_BILL_RE.search(title or "")):
         return False
     low = re.sub(r"\b(?:in|to|from|at) austin\b", " ", low)       # the Capitol, not the city's own news
     return not any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in OTHER_METROS + OTHER_METRO_AGENCIES)

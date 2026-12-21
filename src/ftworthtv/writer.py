@@ -2954,9 +2954,13 @@ def restate_relative_day(caption: str, text: str, now: datetime, tz) -> str:
     return re.sub(r"\bnext week\b", "today", caption, flags=re.I)
 
 
-# a quote's attribution: the closing quote, then a bare capitalized surname and the verb ('...that work," Wilson said.')
-_BARE_SAID_RE = re.compile(r"(?:[,.!?…]\s?[\"”’]\s+|(?:^|[.!?]\s+))([A-Z][a-z]+(?:-[A-Z][a-z]+)?) (?:said|says|told|added|noted|"
-                           r"explained|responded|replied|wrote|posted)\b")
+# a quote's attribution: the closing quote, then a bare capitalized surname and the verb ('...that work," Wilson said.'). Dec 21,
+# render 1122: the Fort Worth Report's high-speed rail caption kept '“High-speed rail will transform Texas for the better,” Bucy,
+# who represents parts of Austin and Williamson County, said in a statement posted online.' after the sentence naming "state
+# Rep. John H. Bucy III, D-Austin" was too long to keep: a clause about the speaker may stand between the surname and the verb
+_SPEAKER_CLAUSE = r"(?:, (?:who|whose|a|an|the) [^,.;\"“”]{2,90},)?"
+_BARE_SAID_RE = re.compile(r"(?:[,.!?…]\s?[\"”’]\s+|(?:^|[.!?]\s+))([A-Z][a-z]+(?:-[A-Z][a-z]+)?)" + _SPEAKER_CLAUSE +
+                           r" (?:said|says|told|added|noted|explained|responded|replied|wrote|posted)\b")
 # Nov 25: CBS News Texas's SpaceX caption kept "Musk responded by saying, ..." after the sentence naming "CEO Elon Musk" was cut
 _ROLE_TITLE = r"(?:Superintendent|Mayor|Police Chief|Fire Chief|Chief|Coach|Trustee|Commissioner|Councilmember|Council member|" \
               r"President|Sen\.|Senator|Rep\.|Representative|Gov\.|Governor|Judge|Sheriff|Officer|Sgt\.|Lt\.|Dr\.|Pastor|Principal)"
@@ -2976,13 +2980,34 @@ def introduce_speakers(caption: str, text: str) -> str:
         if any(f.group(1) not in _NOT_FIRST_NAMES
                for f in re.finditer(r"\b([A-Z][a-z]+)(?: [A-Z]\.)? " + re.escape(surname) + r"\b", out[:m.start(1)])):
             continue                                            # already introduced earlier in the caption
-        for f in re.finditer(r"\b((?:" + _ROLE_TITLE + r"\s+)?([A-Z][a-z]+)(?: [A-Z]\.)? " + re.escape(surname) + r")\b", text or ""):
+        # the first reference whole: "state Rep. John H. Bucy III", not "Rep. John H. Bucy" (render 1122)
+        for f in re.finditer(r"\b((?:(?:(?:state|former) )?" + _ROLE_TITLE + r"\s+)?([A-Z][a-z]+)(?: [A-Z]\.)? " + re.escape(surname)
+                             + r"\b(?: (?:Jr\.|Sr\.|II|III|IV)(?!\w))?)", text or ""):
             if f.group(2) in _NOT_FIRST_NAMES:
                 continue
-            out = out[:m.start(1)] + f.group(1) + out[m.end(1):]
+            full = f.group(1)
+            if full[:1].islower() and re.search(r"(?:^|[.!?]\s+)$", out[:m.start(1)]):
+                full = full[:1].upper() + full[1:]              # "State Rep. ..." when it opens a sentence
+            out = out[:m.start(1)] + full + out[m.end(1):]
             break
         break                                                   # one speaker per caption: the offsets above moved
     return out
+
+
+# Dec 21, render 1122: FOX 4's lead "Texas Gov. Greg Abbott on announced a Feb. 2 special election ..." lost its weekday at the
+# station (its next paragraph: "Abbott issued a proclamation on Monday"), and the caption kept the stray "on". An "on" between
+# a name and an announcing verb that goes straight on to its object is a dropped day; "on set a day early", "on approved
+# budgets" and "on named storms" are not
+_STRAY_ON_RE = re.compile(r"(?<=[A-Za-z.]) on (?=(?:announced|said|issued|signed|filed|confirmed|unveiled|declared|ordered|released|"
+                          r"launched|revealed|reported|named|approved|told|shared|posted|sent|ruled|denied|rejected|granted|"
+                          r"dismissed|sentenced|charged|arrested|identified|canceled|cancelled|postponed|awarded|appointed|"
+                          r"nominated|endorsed|introduced|vetoed|proclaimed|scheduled) (?:a|an|the|that|his|her|their|its|plans?|"
+                          r"new)\b)")
+
+
+def drop_stray_on(caption: str) -> str:
+    """"Abbott on announced a special election" -> "Abbott announced a special election": the day the source dropped."""
+    return _STRAY_ON_RE.sub(" ", caption or "")
 
 
 # the person a speaker talked to, by surname alone: Dec 6, render 590, CBS News Texas's Mattie Parker interview was captioned
@@ -3622,6 +3647,7 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out = finalize(copy, story, settings)
     out.caption = headline_spelling(out.caption, story.title or "")
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
+    out.caption = drop_stray_on(out.caption)
     out.caption = introduce_speakers(out.caption, story.summary or "")
     out.caption = introduce_listeners(out.caption, story.summary or "")
     kept = drop_unintroduced_speakers(out.caption, story.summary or "", story.title or "")
