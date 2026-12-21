@@ -32,7 +32,7 @@
     "2026-12-17": 20,
     "2026-12-18": 17,
     "2026-12-19": 17,
-    "2026-12-20": 9
+    "2026-12-20": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -341,7 +341,7 @@
     "2026-12-20": {
       "business": 1,
       "community": 2,
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
       "sports": 1,
       "traffic": 1,
@@ -508,7 +508,7 @@
     },
     "2026-12-20": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -676,7 +676,7 @@
     },
     "2026-12-20": {
       "dfw": 4,
-      "local": 5
+      "local": 6
     }
   },
   "deferred": {
@@ -722,7 +722,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-20T18:25:00-06:00",
+  "last_post_at": "2026-12-20T19:01:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3007,6 +3007,20 @@
       "source": "KVUE Austin",
       "title": "Texas could make it much harder for teachers who abuse students to avoid prison time",
       "url": "https://www.kvue.com/article/news/politics/texas-bill-teachers-abuse-students-avoid-prison-time/500-34d887b2-9450-432b-add0-1bfaa1f05970"
+    },
+    "5cb82641b9fd938b": {
+      "at": "2026-12-20T19:01:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "A man died Sunday afternoon after being shot during an altercation with another man in east Fort Worth, police said.",
+      "mode": "photo",
+      "post_id": "477724861",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4669156950405827708",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Man dead after two men pull guns during east Fort Worth altercation, police say",
+      "url": "https://www.fox4news.com/news/man-dead-after-two-men-pull-guns-during-east-fort-worth-altercation-police-say"
     },
     "5d3e30a308b09013": {
       "at": "2026-12-07T11:28:00-06:00",
@@ -10610,7 +10624,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 569,
+  "total_posts": 570,
   "tried": {
     "0e7c498b5c88415c": {
       "at": "2026-12-20T23:12:23.801731+00:00",
@@ -10627,8 +10641,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
     },
+    "285542c3f2e60c89": {
+      "at": "2026-12-21T00:47:33.432793+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
+    },
     "3432264c15399099": {
-      "at": "2026-12-20T22:42:32.387175+00:00",
+      "at": "2026-12-21T00:47:33.432793+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
@@ -10641,11 +10660,6 @@
       "at": "2026-12-20T03:17:27.332315+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Regional semiconductor development hub provides update to Council of Governments"
-    },
-    "69890c095b5153cb": {
-      "at": "2026-12-20T00:46:08.163538+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Texas Gov.-elect Gina Hinojosa would 'absolutely' cooperate with extraditing federal agent to Minnesota"
     },
     "7f49a42d921cbcb1": {
       "at": "2026-12-20T15:15:52.029750+00:00",
