@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-184230/01-man-dead-after-two-men-pull-guns-during-east-for/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261220-184230/01-man-dead-after-two-men-pull-guns-during-east-for/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Man dead after two men pull guns during east Fort Worth altercation, police say",
+    "caption": "A man died Sunday afternoon after being shot during an altercation with another man in east Fort Worth, police said. Fort Worth officers were dispatched to a shooting in the 4300 block of Avenue H at about 3 p.m. Dec. 20, according to the Fort Worth Police Department.\n\nInitial information indicates two adult men who knew each other were involved in a verbal altercation outside a residence. At some point, one man produced a gun.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/man-dead-after-two-men-pull-guns-during-east-fort-worth-altercation-police-say\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5cb82641b9fd938b",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Man dead after two men pull guns during east Fort Worth altercation, police say",
+    "summary": "A man died Sunday afternoon after being shot during an altercation with another man in east Fort Worth, police said. A man died Sunday afternoon after being shot during an altercation with another man in east Fort Worth, police said. Fort Worth officers were dispatched to a shooting in the 4300 block of Avenue H at about 3 p.m. Dec. 20, according to the Fort Worth Police Department. Initial information indicates two adult men who knew each other were involved in a verbal altercation outside a residence. At some point, one man produced a gun. The other man also pulled out a gun and shot the first man at least once, police said. First responders attempted lifesaving measures, but the victim was pronounced dead at the scene at about 3:30 p.m. The shooter remained at the scene, and Fort Worth police homicide detectives are investigating the circumstances surrounding the shooting. Police…",
+    "url": "https://www.fox4news.com/news/man-dead-after-two-men-pull-guns-during-east-fort-worth-altercation-police-say",
+    "published": "2026-12-20T23:57:35+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2024/06/Fort-Worth-Police-generic-Fort-Worth-PD-FWPD-logo.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.9171
+  }
+}
