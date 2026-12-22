@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 16
+    "2026-12-21": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -351,7 +351,7 @@
     "2026-12-21": {
       "business": 1,
       "community": 2,
-      "crime": 2,
+      "crime": 3,
       "culture": 1,
       "politics": 4,
       "sports": 3,
@@ -523,7 +523,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -695,7 +695,7 @@
     },
     "2026-12-21": {
       "dfw": 3,
-      "local": 10,
+      "local": 11,
       "texas": 3
     }
   },
@@ -772,7 +772,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T19:36:00-06:00",
+  "last_post_at": "2026-12-21T20:01:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7495,6 +7495,19 @@
       "title": "Texas Tech's Joey McGuire discusses playoff rematch, quarterback change and college football's calendar",
       "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/texas-tech-joey-mcguire-cfp-wfaa-interview/287-50af6d2c-11ad-4c16-8055-63d013172498"
     },
+    "e963c79dc4f06798": {
+      "at": "2026-12-21T20:01:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479627305",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7293069564848748838",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Man arrested after allegedly shooting at 2 boys in Richland Hills",
+      "url": "https://www.fox4news.com/news/man-arrested-after-allegedly-shooting-2-boys-richland-hills"
+    },
     "e990b14aca6b8ec7": {
       "at": "2026-12-10T17:56:00-06:00",
       "category": "politics",
@@ -9082,6 +9095,11 @@
       "at": "2026-11-26T14:45:15.724599+00:00",
       "reason": "a weekly events column (Out and About in Arlington) whose photo was 'Alice out and about in Nairobi', found by searching the column's name",
       "title": "Out and About in Arlington: Christmas spirit gobbles up Thanksgiving festivities"
+    },
+    "3f09a3f3d19bed1f": {
+      "at": "2026-12-22T01:20:09.180476+00:00",
+      "reason": "filed as breaking news for its lead's Milwaukee active shooter, a fact from another state (filters.breaking_elsewhere now files it as other,",
+      "title": "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric"
     },
     "3fbb4fb362d620c1": {
       "at": "2026-11-25T19:14:49.572864+00:00",
@@ -11047,7 +11065,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 590,
+  "total_posts": 591,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11073,11 +11091,6 @@
       "at": "2026-12-21T12:42:28.733378+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
-    },
-    "285542c3f2e60c89": {
-      "at": "2026-12-21T00:47:33.432793+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Rams eliminate Cowboys from playoff race with 30-23 victory led by Blake Corum, Matthew Stafford"
     },
     "3432264c15399099": {
       "at": "2026-12-21T04:43:43.890123+00:00",
@@ -11105,7 +11118,7 @@
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
     },
     "5e0284aa9d2e746c": {
-      "at": "2026-12-21T23:12:21.925849+00:00",
+      "at": "2026-12-22T01:12:41.459211+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "How Texas GSP Rescue makes a difference for dogs in need: 11 Days of Giving"
     },
@@ -11173,11 +11186,6 @@
       "at": "2026-12-21T16:13:00.269201+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texans losing millions annually from prize & lottery scams, analysis shows"
-    },
-    "ee7d895a2e5d1ea8": {
-      "at": "2026-12-21T01:13:23.295283+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Home for the holidays: Eight North Texas shelters seek short-term pet fosters"
     },
     "f299da377502433a": {
       "at": "2026-12-21T23:42:57.382110+00:00",
