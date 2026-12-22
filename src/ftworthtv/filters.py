@@ -2036,6 +2036,25 @@ _OWN_SHOW_KINDS = (r"(?:video\s+|weekly\s+|daily\s+|streaming\s+|digital\s+)?(?:
                    r"series|show|newsletter|newscast)\b")
 
 
+# Dec 22, render 1152: The Texas Tribune's "TribCast: Assessing Gov. Greg Abbott's legacy" ("the TribCast crew looks back at the
+# key moments that defined Abbott's run leading the state") waited on the day's Texas share as politics news: an episode of an
+# outlet's podcast is its reporters talking the news over, as a column is (this one a look back at the legacy the page posted the
+# day before). A story about a podcast (a host sued, a show cancelled, a guest's remarks) is news, and names no crew or episode
+_PODCAST_SHOW = r"(?:TribCast|(?:[A-Z][\w.'’&-]*\s+){0,3}[Pp]odcast)"
+_PODCAST_TITLE_RE = re.compile(r"^\s*" + _PODCAST_SHOW + r"\s*[:|]\s|[|(]\s*" + _PODCAST_SHOW +
+                               r"(?:\s+(?:episode|ep\.?)\s*\d*)?\s*\)?\s*$")
+_PODCAST_DEK_RE = re.compile(r"\b[Tt]he\s+(?:TribCast|[A-Z][\w.'’&-]*(?:\s+[A-Z][\w.'’&-]*){0,2}\s+[Pp]odcast)\s+"
+                             r"(?:crew|team|hosts?|panel)\b|"
+                             r"\b(?:[Oo]n|[Ii]n)\s+(?:this|today['’]s|this\s+week['’]s|the\s+latest)\s+episode\s+of\b|"
+                             r"\b[Ll]isten\s+to\s+(?:the|this|our)\s+(?:full\s+)?(?:episode|podcast)\b")
+
+
+def podcast_episode(title: str, summary: str) -> bool:
+    """'TribCast: Assessing Gov. Greg Abbott's legacy' ('the TribCast crew looks back ...'): an episode of an outlet's podcast,
+    its reporters talking the news over (render 1152)."""
+    return bool(_PODCAST_TITLE_RE.search(title or "") or _PODCAST_DEK_RE.search(summary or ""))
+
+
 def own_show_promotion(source: str, summary: str) -> bool:
     """'A new CBS News Texas video podcast explores ...': the outlet's lead is the pitch for its own new show (render 932)."""
     name = (source or "").strip()
@@ -7542,6 +7561,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and own_show_promotion(story.source, story.summary or ""):
             dropped.append((story, "an outlet's pitch for its own new podcast or show: its promotion, not news"))   # render 932
+            continue
+        if podcast_episode(story.title, story.summary or ""):
+            dropped.append((story, "an episode of an outlet's podcast: its reporters talking the news over, as a column is"))  # 1152
             continue
         if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
             dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782

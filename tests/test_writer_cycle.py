@@ -15096,3 +15096,39 @@ def test_render_1151_a_hotel_in_the_stockyards_takes_its_own_picture_or_none(set
     assert not any("stockyards" in str(q).lower() for qs in searched for q in qs), searched   # nor a search for the district
     # no picture of the hotel: a culture story takes no text card, so the pipeline holds it as "no picture of the subject"
     assert (asset is None or asset.provider == "card") and "culture" not in TEXT_CARD_CATEGORIES, asset
+
+
+def test_render_1152_an_outlets_podcast_episode_is_talk_not_news(settings, now):
+    """Dec 22, render 1152. The Texas Tribune's "TribCast: Assessing Gov. Greg Abbott's legacy" ("As we prepare for a transition
+    at the Governor's Mansion, the TribCast crew looks back at the key moments that defined Abbott's run leading the state.")
+    waited on the day's Texas share as politics news, a day after the page posted NBC 5's look at what Abbott leaves behind: an
+    episode of an outlet's podcast is its reporters talking the news over, as a column is. A story about a podcast is news."""
+    from ftworthtv.filters import filter_stories, podcast_episode
+    from ftworthtv.state import State
+    title = "TribCast: Assessing Gov. Greg Abbott’s legacy"
+    dek = ("As we prepare for a transition at the Governor’s Mansion, the TribCast crew looks back at the key moments that defined "
+           "Abbott’s run leading the state.")
+    assert podcast_episode(title, dek) and podcast_episode(title, "") and podcast_episode("Abbott's legacy, assessed", dek)
+    for t, s in (("The Ticket Podcast: Cowboys' coaching search heats up", ""),
+                 ("Cowboys' coaching search heats up | Ticket Podcast", ""), ("Stars trade deadline primer (podcast)", ""),
+                 ("Abbott's legacy, assessed", "In this episode of the Texas Standard podcast, reporters look back."),
+                 ("Abbott's legacy, assessed", "The KERA News podcast team looks back at the governor's 11 years.")):
+        assert podcast_episode(t, s), t
+    for t, s in (("Forecast: Rain returns Tuesday across North Texas", "The forecast calls for rain."),
+                 ("Broadcast: Cowboys vs. Eagles on FOX 4", ""),
+                 ("Podcast host sued by former co-host in Dallas", "The host of a popular Dallas podcast was sued Tuesday."),
+                 ("Joe Rogan says he regrets podcast comments about Texas", "The podcast host said Monday he regrets the remarks."),
+                 ("Tim Dunn says Republicans should work with Democrats on affordability",
+                  "The Midland billionaire told a podcast that Republicans should not obstruct Democrats on some issues."),
+                 ("Abbott spent 30 years building power in Texas. Here's what he leaves behind", "Abbott leaves office in January."),
+                 ("Listen: Fort Worth council debates budget", "Listen to this story. The council met Tuesday."),
+                 ("Newscast crew helps rescue driver from flooded car", "The WFAA newscast crew stopped to help.")):
+        assert not podcast_episode(t, s), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="eabe788127406f12", source="The Texas Tribune", source_kind="rss", title=title, summary=dek,
+                  url="https://feeds.texastribune.org/link/16799/17575211/tribcast-greg-abbott-legacy",
+                  published=now - timedelta(hours=1))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("eabe788127406f12", "").startswith("an episode of an outlet's podcast"), why
+    assert not kept
