@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 5
+    "2026-12-22": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -361,10 +361,11 @@
     },
     "2026-12-22": {
       "community": 1,
-      "crime": 1,
+      "crime": 2,
       "politics": 1,
       "sports": 1,
-      "traffic": 1
+      "traffic": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -535,7 +536,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 4,
+      "rss": 6,
       "video": 1
     }
   },
@@ -711,7 +712,7 @@
       "texas": 3
     },
     "2026-12-22": {
-      "dfw": 2,
+      "dfw": 4,
       "local": 3
     }
   },
@@ -828,7 +829,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T07:45:00-06:00",
+  "last_post_at": "2026-12-22T08:35:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3914,6 +3915,20 @@
       "title": "Dallas police investigate possibly stolen truck driven into Fish Trap Lake",
       "url": "https://www.fox4news.com/news/dallas-police-investigate-possibly-stolen-truck-driven-fish-trap-lake"
     },
+    "704024b99bb7d526": {
+      "at": "2026-12-22T08:10:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "lead": "North Texas will swing from warm, windy weather and evening thunderstorms on Tuesday to a sharp holiday chill on Wednesday.",
+      "mode": "photo",
+      "post_id": "480387739",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8192581890909683719",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: Storms and strong cold front to bring holiday chill",
+      "url": "https://www.fox4news.com/weather/dallas-weather-storms-strong-cold-front-bring-holiday-chill"
+    },
     "713d1254c04d9f99": {
       "at": "2026-11-23T10:58:00-06:00",
       "category": "sports",
@@ -5278,6 +5293,19 @@
       "source": "CBS News Texas",
       "title": "North Texas Muslims voice safety concerns after deadly Milwaukee mosque shooting",
       "url": "https://www.cbsnews.com/texas/news/north-texas-muslim-community-safety-concerns-mosque-shooting-fires-december-2026/"
+    },
+    "9b1257aa36341301": {
+      "at": "2026-12-22T08:35:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480387800",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3491909717453093811",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Lake Dallas police ask public to avoid Denton Katy Trail area after human remains found",
+      "url": "https://www.wfaa.com/article/news/crime/lake-dallas-human-remains-denton-katy-trail-investigation/287-7bce5bae-42bf-436a-b4a2-be2bef410741"
     },
     "9b488baa436c569b": {
       "at": "2026-11-30T11:20:00-06:00",
@@ -11216,17 +11244,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 597,
+  "total_posts": 599,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth restaurant news brims over with cheery breakfast bounty"
-    },
-    "0e7c498b5c88415c": {
-      "at": "2026-12-21T12:42:28.733378+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "More seating, new dishes: Piattello finds new home at The Shops at Clearfork"
     },
     "1455371b82f1700f": {
       "at": "2026-12-21T14:12:18.300951+00:00",
@@ -11242,11 +11265,6 @@
       "at": "2026-12-22T12:12:36.238178+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
-    },
-    "231ec7228de4cc4f": {
-      "at": "2026-12-21T12:42:28.733378+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
     },
     "3b580ba2c886aa52": {
       "at": "2026-12-22T00:43:21.295094+00:00",
