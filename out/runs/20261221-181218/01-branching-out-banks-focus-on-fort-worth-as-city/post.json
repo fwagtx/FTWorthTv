@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-181218/01-branching-out-banks-focus-on-fort-worth-as-city/post.jpg",
+    "credit": "Photo: Bob Francis | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/21/branching-out-banks-focus-on-fort-worth-as-citys-profile-increases/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-181218/01-branching-out-banks-focus-on-fort-worth-as-city/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Branching out: Banks focus on Fort Worth as city’s profile increases",
+    "caption": "Banks add branches, services and prominent locations to grow Fort Worth market share. After years of banks slowly cutting back on their number of branches as the focus of business moved online, brick-and-mortar locations are making a comeback.\n\nIn the first quarter of 2026, bank branch networks grew nationally, marking the first back-to-back quarterly expansion since 2010. Now, with new banks entering the Fort Worth market and looking to establish a presence, branches are becoming more common here as well.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/21/branching-out-banks-focus-on-fort-worth-as-citys-profile-increases/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d02095557b635bfc",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Branching out: Banks focus on Fort Worth as city’s profile increases",
+    "summary": "Banks add branches, services and prominent locations to grow Fort Worth market share. If you thought you were seeing more bank branches under construction across North Texas, you weren’t wrong. After years of banks slowly cutting back on their number of branches as the focus of business moved online, brick-and-mortar locations are making a comeback. In the first quarter of 2026, bank branch networks grew nationally, marking the first back-to-back quarterly expansion since 2010. Now, with new banks entering the Fort Worth market and looking to establish a presence, branches are becoming more common here as well. “I passed a new bank under construction the other day and I thought, ‘Did I know this bank was here?’” said Eddie Broussard, president of Fort Worth and West Texas markets for UMB Bank. “Everybody wants to be in Fort Worth these days.” Now, as the 10th most populous city in the…",
+    "url": "https://fortworthreport.org/2026/12/21/branching-out-banks-focus-on-fort-worth-as-citys-profile-increases/",
+    "published": "2026-12-21T23:52:46+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/20261221_152920-300x225.jpg",
+    "image_credit": "Photo: Bob Francis | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "#Lead"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "A Fifth Third Bank branch is pictured on Bryant Irvin Road in Fort Worth. (Bob Francis | Fort Worth Report)",
+      "page_credit": "Bob Francis | Fort Worth Report",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20261221_152920-scaled.jpg?fit=2560%2C1920&ssl=1",
+          "caption": "A Fifth Third Bank branch is pictured on Bryant Irvin Road in Fort Worth. (Bob Francis | Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 1.0401
+  }
+}
