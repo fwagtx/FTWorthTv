@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-221404/01-the-2006-rose-bowl-through-the-eyes-of-current-l/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-221404/01-the-2006-rose-bowl-through-the-eyes-of-current-l/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "The 2006 Rose Bowl through the eyes of current Longhorns",
+    "caption": "With another impressive campaign under head coach Steve Sarkisian, the Longhorns are back in the Rose Bowl.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/sports-general/horns-report/the-2006-rose-bowl-through-the-eyes-of-current-longhorns/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "88088d4fd985497b",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "The 2006 Rose Bowl through the eyes of current Longhorns",
+    "summary": "With another impressive campaign under head coach Steve Sarkisian, the Longhorns are back in the Rose Bowl.",
+    "url": "https://www.kxan.com/sports-general/horns-report/the-2006-rose-bowl-through-the-eyes-of-current-longhorns/",
+    "published": "2026-12-22T04:08:24+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2023/06/AP060104012749.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Horns Report",
+        "Austin",
+        "Local",
+        "Local Sports",
+        "Sports",
+        "Texas",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8062
+  }
+}
