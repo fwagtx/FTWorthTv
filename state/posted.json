@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 13
+    "2026-12-22": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -364,7 +364,7 @@
       "crime": 3,
       "culture": 1,
       "politics": 3,
-      "sports": 1,
+      "sports": 2,
       "traffic": 1,
       "weather": 1
     }
@@ -537,7 +537,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 12,
+      "rss": 13,
       "video": 1
     }
   },
@@ -715,7 +715,7 @@
     "2026-12-22": {
       "dfw": 4,
       "local": 6,
-      "texas": 3
+      "texas": 4
     }
   },
   "deferred": {
@@ -876,7 +876,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T11:30:00-06:00",
+  "last_post_at": "2026-12-22T11:55:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2142,6 +2142,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Texas House District 93 winner remains unknown amid eligibility dispute",
       "url": "https://www.fox4news.com/news/texas-house-district-93-winner-remains-unknown-amid-eligibility-dispute"
+    },
+    "327f7f4e7cca538c": {
+      "at": "2026-12-22T11:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480893112",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9004263282459914251",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "CBS Sports",
+      "title": "Texas A&M WR Mario Craver to enter transfer portal: Dynamic pass-catcher will be one of top players on market",
+      "url": "https://www.cbssports.com/college-football/news/texas-a-m-wr-mario-craver-transfer-portal/"
     },
     "3282cc998628bea8": {
       "at": "2026-12-22T11:05:00-06:00",
@@ -11405,7 +11418,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 605,
+  "total_posts": 606,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11486,11 +11499,6 @@
       "at": "2026-12-22T15:42:27.942060+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "As Texas tightens THC restrictions, medical cannabis provider expands access to patients"
-    },
-    "7f2f721555c867bb": {
-      "at": "2026-12-21T17:12:59.574246+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Castellanos' improbable journey ends in heartbreak as Texas Tech falls in 2OT"
     },
     "8be765e25149e760": {
       "at": "2026-12-22T16:12:24.971041+00:00",
