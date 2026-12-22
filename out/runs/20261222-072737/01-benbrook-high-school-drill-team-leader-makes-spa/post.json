@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-072737/01-benbrook-high-school-drill-team-leader-makes-spa/post.jpg",
+    "credit": "Photo: Brian Hayes for the Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/22/benbrook-high-school-drill-team-leader-makes-space-for-everyone-on-and-off-the-field/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-072737/01-benbrook-high-school-drill-team-leader-makes-spa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Benbrook High School drill team leader makes ‘space for everyone’ on and off the field",
+    "caption": "Laila Marie Myles, a senior at Benbrook High School, was named to the Junior Achievement of the Chisholm Trail’s 18 Under 18. Laila Marie Myles has performed more dances than she can remember, but one from her sophomore year stays with her.\n\nThe routine, set to “Let Me Think About It,” mixed pom, hip-hop and jazz on the field with her Benbrook High School drill team.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/22/benbrook-high-school-drill-team-leader-makes-space-for-everyone-on-and-off-the-field/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Benbrook, TX"
+  },
+  "story": {
+    "id": "b9a07cfa4dc2b5fe",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Benbrook High School drill team leader makes ‘space for everyone’ on and off the field",
+    "summary": "Laila Marie Myles, a senior at Benbrook High School, was named to the Junior Achievement of the Chisholm Trail’s 18 Under 18. Laila Marie Myles has performed more dances than she can remember, but one from her sophomore year stays with her. The routine, set to “Let Me Think About It,” mixed pom, hip-hop and jazz on the field with her Benbrook High School drill team. “It was the coolest mix that we’ve ever had, and I still think about that dance to this day,” Laila said. Now 18, she is the senior lieutenant of the Emerald Line Drill Team, a role that has her thinking about more than just her own steps — and earned her a spot on Junior Achievement of the Chisholm Trail’s 18 Under 18. “Creating a space for everyone is very important, and I guess just kind of considering people outside of yourself is just something I would say is very important,” Laila said. Junior Achievement’s 18 Under…",
+    "url": "https://fortworthreport.org/2026/12/22/benbrook-high-school-drill-team-leader-makes-space-for-everyone-on-and-off-the-field/",
+    "published": "2026-12-22T13:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/26113_BH_18u18_Laila8-300x199.jpg",
+    "image_credit": "Photo: Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "18 Under 18 2026-27"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "Laila Marie Myles, photographed at Artistry Elite Dance on Nov. 3, 2026, in Fort Worth, is a senior at Benbrook High School. She serves as senior lieutenant for the Emerald Line Drill Team while competing in high-level dance programs and ba",
+      "page_credit": "",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/26113_BH_18u18_Laila8.jpg?fit=2560%2C1699&ssl=1",
+          "caption": "Laila Marie Myles, photographed at Artistry Elite Dance on Nov. 3, 2026, in Fort Worth, is a senior at Benbrook High School. She serves as senior lieutenant for the Emerald Line Drill Team while competing in high-level dance programs and balancing dual credit coursework. (Brian Hayes for the Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 1.2673
+  }
+}

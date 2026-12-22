@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T14:17:37.820731+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-072737/03-uk-cinema-chain-vue-mulls-2b-sale-after-2026-box/post.jpg",
+    "credit": "Photo: Collectivedrawing via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lausanne,_Basilique_Notre-Dame_du_Valentin_(vue_ouest).jpg",
+    "photo_id": "commons-205226282",
+    "subject": "entity:vue"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-072737/03-uk-cinema-chain-vue-mulls-2b-sale-after-2026-box/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce",
+    "caption": "Vue, Europe’s biggest cinema operator, is currently courting sale interest after films like Avengers: Doomsday and The Odyssey buoyed box office takings. The UK-based company appointed bankers at Rothschild to explore a sale or floatation earlier this year, and it is understood that a deadline for bids passed last week.",
+    "first_comment": "Source: Deadline https://deadline.com/2026/12/vue-cinema-mulls-sale-amid-box-office-bounce-1237256359/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5f3427ff6f9f689c",
+    "source": "Deadline",
+    "source_kind": "rss",
+    "title": "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce",
+    "summary": "Vue, Europe's biggest cinema operator, is courting sale interest after films like 'Avengers: Doomsday' and 'The Odyssey' buoyed box office takings. Vue , Europe’s biggest cinema operator, is currently courting sale interest after films like Avengers: Doomsday and The Odyssey buoyed box office takings. The UK-based company appointed bankers at Rothschild to explore a sale or floatation earlier this year, and it is understood that a deadline for bids passed last week.",
+    "url": "https://deadline.com/2026/12/vue-cinema-mulls-sale-amid-box-office-bounce-1237256359/",
+    "published": "2026-12-22T10:35:46+00:00",
+    "category_hint": null,
+    "image_url": "https://deadline.com/wp-content/uploads/2026/11/james-marsden-cyclops-x-men-avengers-doomsday.jpg",
+    "image_credit": "Photo: Deadline",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Deadline",
+      "national": true,
+      "feed_tags": [
+        "News",
+        "Avengers: Doomsday",
+        "The Odyssey",
+        "Tim Richards",
+        "Vue"
+      ],
+      "scope": "national",
+      "national_term": "box office"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2694
+  }
+}
