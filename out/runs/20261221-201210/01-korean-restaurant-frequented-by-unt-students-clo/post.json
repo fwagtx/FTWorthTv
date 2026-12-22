@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-201210/01-korean-restaurant-frequented-by-unt-students-clo/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_North_Texas_September_2015_05_(Crumley_Hall).jpg",
+    "photo_id": "lib-university-of-north-texas-september-2015-05-crumley-hall-jpg",
+    "subject": "beat:unt"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-201210/01-korean-restaurant-frequented-by-unt-students-clo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Korean restaurant frequented by UNT students closes",
+    "caption": "The restaurant posted about the news on their social media page, saying that the popular eatery is permanently closed. A restaurant frequented by University of North Texas students has permanently closed, with a new concept set to open in the space.\n\nThe Taste in Denton announced its closure on the restaurant's Facebook page, saying that after 10 years of running the business it would be taking a step back. \"But after 10 years of running The Taste, we've decided it's time to step back and take a break. The Taste is permanently closed.\"",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/denton-county/korean-restaurant-frequented-unt-students-closes/287-dd252909-1548-4172-bf6d-a7a2221b3971\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas barbecue plate",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b6d8c233089fbf93",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Korean restaurant frequented by UNT students closes",
+    "summary": "The restaurant posted about the news on their social media page, saying that the popular eatery is permanently closed. DALLAS — A restaurant frequented by University of North Texas students has permanently closed, with a new concept set to open in the space. The Taste in Denton announced its closure on the restaurant's Facebook page, saying that after 10 years of running the business it would be taking a step back. \"We'd hoped to stay involved as the new owner took over the space,\" the post said. \"But after 10 years of running The Taste, we've decided it's time to step back and take a break. The Taste is permanently closed.\" The post went on to thank Denton neighbors and \"all the UNT students\" who had made the restaurant a part of their lives. \"We'll miss seeing your familiar faces,\" the post said. \"Thank you for making us feel at home in Denton.\" The post said that while The Taste is…",
+    "url": "https://www.wfaa.com/article/news/local/denton-county/korean-restaurant-frequented-unt-students-closes/287-dd252909-1548-4172-bf6d-a7a2221b3971",
+    "published": "2026-12-22T02:09:55+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e37cc8bc-cfb2-40a1-828a-1e310dfed361/20250306T040454/e37cc8bc-cfb2-40a1-828a-1e310dfed361_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "denton-county",
+        "news",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.1552
+  }
+}

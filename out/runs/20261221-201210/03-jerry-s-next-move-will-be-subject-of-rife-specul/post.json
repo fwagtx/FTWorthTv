@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T03:02:10.962511+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-201210/03-jerry-s-next-move-will-be-subject-of-rife-specul/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-201210/03-jerry-s-next-move-will-be-subject-of-rife-specul/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again",
+    "caption": "Cowboys head coach Brian Schottenheimer has yet to win an NFC game outside of the East Division; the Cowboys’ NFC Championship drought continues. The only other time Jerry Jones had three consecutive losing seasons in 37 years as owner and general manager of the Dallas Cowboys, he responded by hiring two-time Super Bowl winner Bill Parcells.\n\nSince Jones has said Brian Schottenheimer will finish his second year as coach of the Cowboys, any talk of the next move is nothing more than speculation.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/jerry-jones-next-move-will-be-the-subject-of-rampant-speculation-as-cowboys-miss-playoffs-again/4120507/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0fa503d144d4e505",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again",
+    "summary": "Cowboys head coach Brian Schottenheimer has yet to win an NFC game outside of the East Division; the Cowboys’ NFC Championship drought continues. The only other time Jerry Jones had three consecutive losing seasons in 37 years as owner and general manager of the Dallas Cowboys, he responded by hiring two-time Super Bowl winner Bill Parcells. Since Jones has said Brian Schottenheimer will finish his second year as coach of the Cowboys, any talk of the next move is nothing more than speculation. There will be plenty of it, and Bill Belichick, the North Carolina coach who won six Super Bowls with the New England Patriots, already is part of it. Schottenheimer got a one-week reprieve from questions about his future because the Cowboys were on their bye. Those questions returned after a 30-23 loss to the Los Angeles Rams on Sunday. The third straight defeat guaranteed a second sub-.500…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/jerry-jones-next-move-will-be-the-subject-of-rampant-speculation-as-cowboys-miss-playoffs-again/4120507/",
+    "published": "2026-12-21T17:51:31+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2024/01/AP24015045470688-e1705287161407.jpg?quality=85&strip=all&fit=5590,3144",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.4605
+  }
+}
