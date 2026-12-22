@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-104237/01-jerry-jones-drops-telling-hint-about-brian-schot/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-104237/01-jerry-jones-drops-telling-hint-about-brian-schot/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach",
+    "caption": "Jerry Jones' latest comments raise questions about Brian Schottenheimer's Cowboys future and hint at Dallas' potential plans for its next head coach. Dallas Cowboys coach Brian Schottenheimer has been under fire all season.\n\nDallas star has fallen far short of expectations and sits at just 5-9. The Cowboys have been eliminated from the playoffs for the third consecutive season — and second under Schottenheimer himself.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/dallas-cowboys-coach-jerry-jones-brian-schottenheimers/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "aa726aa002ecf809",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach",
+    "summary": "Jerry Jones' latest comments raise questions about Brian Schottenheimer's Cowboys future and hint at Dallas' potential plans for its next head coach. Dallas Cowboys coach Brian Schottenheimer has been under fire all season. Dallas star has fallen far short of expectations and sits at just 5-9. The Cowboys have been eliminated from the playoffs for the third consecutive season — and second under Schottenheimer himself. There has been speculation about his job security for weeks on end, and while Cowboys owner Jerry Jones has committed to keeping Schottenheimer for the remainder of this season, he hasn't exactly put a stop to the questions about whether Schottenheimer will be around for the long term. In fact, based on Jones' comments during a Tuesday morning radio interview, it appears that he may have already made the decision to move on at the end of 2026. \"Let's just put it like…",
+    "url": "https://www.cbssports.com/nfl/news/dallas-cowboys-coach-jerry-jones-brian-schottenheimers/",
+    "published": "2026-12-22T16:14:51+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/22/ca0b42bc-eeda-40ab-a907-82d19fda223d/jerry-jones.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6221
+  }
+}
