@@ -760,6 +760,11 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect with discolored nose wanted for armed robbery of Plano jewelry store"
     },
+    "7bf4c836c0c90daf": {
+      "at": "2026-12-22T04:15:56.117005+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Texas man charged in ATM robbery after shooting involving Dallas ISD officer"
+    },
     "825034f847c13d6f": {
       "at": "2026-12-20T04:45:34.568441+00:00",
       "reason": "daily cap for community reached",
@@ -9909,6 +9914,11 @@
       "reason": "the City of Arlington's Spanish version of its tree-recycling notice (Dec 26 - Jan 14); the page posts in English",
       "title": "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene"
     },
+    "88088d4fd985497b": {
+      "at": "2026-12-22T04:15:56.116095+00:00",
+      "reason": "a history feature, not news: KXAN's Horns Report on today's Longhorns remembering the 2006 Rose Bowl (an Austin team's 20-year-old game), on",
+      "title": "The 2006 Rose Bowl through the eyes of current Longhorns"
+    },
     "88d2837d8439abf6": {
       "at": "2026-12-21T15:20:17.183569+00:00",
       "reason": "a Trinity Metro promotion of a Christmas visit to Grapevine (\"is magical\", \"comes to life after dark\"): reads like an ad, not news, and a ba",
@@ -11230,13 +11240,18 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cooper Flagg turns 20: Mavericks' star sits near top of almost every NBA teenage record"
     },
+    "b6fb30805050b9f2": {
+      "at": "2026-12-22T04:14:04.626685+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
+    },
     "cc72736d7a9ecb61": {
       "at": "2026-12-21T18:12:34.203640+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-22T02:12:10.962511+00:00",
+      "at": "2026-12-22T04:14:04.626685+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
