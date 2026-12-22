@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=kcHOfj8xRbg",
+  "scheduled_at": "2026-12-22T13:02:36.238178+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD",
+    "caption": "WATCH: Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD\n\nFort Worth ISD has six schools on the state's list, more than any other district in North Texas.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=kcHOfj8xRbg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4ac80a6002dc076a",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD",
+    "summary": "Fort Worth ISD has six schools on the state's list, more than any other district in North Texas.",
+    "url": "https://www.youtube.com/watch?v=kcHOfj8xRbg",
+    "published": "2026-12-22T05:37:50+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/kcHOfj8xRbg/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "kcHOfj8xRbg",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 434,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 0.4828
+  }
+}
