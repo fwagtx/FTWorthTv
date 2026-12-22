@@ -14906,3 +14906,87 @@ def test_render_1135_a_months_old_arrest_is_dated_in_the_caption(settings):
                                 dek) == ""
     # a scheduled date is no arrest
     assert arrest_date_sentence("Tony Dila is set to appear in court Sept. 29 on the charge.", published, dek) == ""
+
+
+def test_render_1137_a_court_elsewhere_takes_no_tarrant_county_courthouse(settings, tmp_path, monkeypatch):
+    """Dec 22, render 1137: WFAA's "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly
+    targeted by predator" (a Cooke County girl's suit, "filed in California ... in the Northern District of California where
+    both companies are headquartered") was drafted for 9:50 am with the library's Tarrant County Courthouse: the story names
+    neither Fort Worth nor another Texas city, so the render 1031 rule let it through. A case filed or heard in another state,
+    before a federal district court other than Fort Worth's, another county's court or an appeals court takes no Tarrant
+    County courthouse; a story that names a Tarrant County or Fort Worth court still does. Held back by hand for a re-render."""
+    from ftworthtv import images
+    from ftworthtv.images.library import court_elsewhere
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.state import State
+    title = "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
+    body = ("The suit filed on behalf of the 14-year-old victim and her mother accuses the companies of prioritizing financial gain "
+            "over child welfare. COOKE COUNTY, Texas — A lawsuit has been filed in California against Roblox and Snapchat on behalf "
+            "of a 14-year-old North Texas girl, accusing the companies of being responsible for creating breeding grounds for "
+            "predators. The suit, filed by Dolman Law Group in the Northern District of California where both companies are "
+            "headquartered, accuses both Roblox, a large online gaming service, and Snapchat, a social media platform, of "
+            "prioritizing financial gain over the safety of children.")
+    assert court_elsewhere(f"{title} {body}") == "Northern District of California"
+    for text, court in (("A lawsuit has been filed in California against the app maker.", "California"),
+                        ("A Cooke County judge ordered a new trial.", "Cooke County"),
+                        ("The Bexar County jury deliberated for two days.", "Bexar County"),
+                        ("The case was moved to the Eastern District of Texas.", "Eastern District of Texas"),
+                        ("A Fort Worth company was sued Friday in a Florida federal court.", "Florida"),
+                        ("A New York jury found the founder guilty.", "New York jury"),
+                        ("The Texas Supreme Court heard arguments Tuesday.", "Supreme Court"),
+                        ("The 5th U.S. Circuit Court of Appeals upheld the ruling.", "5th U.S. Circuit")):
+        assert court_elsewhere(text) == court, text
+    for text in ("A Tarrant County jury found him guilty Tuesday.",
+                 "The suit, filed in Tarrant County district court, names the city.",
+                 "He was sentenced in federal court in Fort Worth; a California judge had issued the warrant.",
+                 "The case is in the Northern District of Texas.",
+                 "The family moved from California to Keller in 2019.", ""):
+        assert not court_elsewhere(text), text
+
+    def asked_for(t, summary, scope, category="other", query=""):
+        asked = []
+        monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+        monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+        story = Story(id="cebe6fcd82a0c39a", source="WFAA", source_kind="rss", title=t, summary=summary,
+                      url="https://www.wfaa.com/article/news/local/child-exploitation-lawsuit-filed-against-roblox-snapchat-north-"
+                          "texas-girl-targeted-by-predator/287-75bbd6f7-ffac-4abe-af41-99d1a3bf2007",
+                      category=category, extra={"scope": scope})
+        copy = PostCopy(category=category, headline=t, caption=summary or t, image_query=query)
+        images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / f"s{len(t)}.json"),
+                          tmp_path / f"w{len(t)}")
+        return [x for topics in asked for x in topics]
+
+    assert "courthouse" not in asked_for(title, body, "dfw")
+    # Tarrant County's own courthouse, and a story whose court is in another state as well as Tarrant County's, keep it
+    home = "The Tarrant County Courthouse in Fort Worth will close at noon on Christmas Eve, and a California judge has no say."
+    assert not court_elsewhere(home)
+    assert "courthouse" in asked_for("Tarrant County Courthouse closes early for holiday", home, "local", category="community",
+                                     query="Tarrant County Courthouse")
+
+
+def test_render_1137_a_party_label_after_a_lawmakers_name_is_closed_up(settings):
+    """Dec 22, render 1137: WFAA's "New Texas bill would expand state medical marijuana program to allow cannabis flower" named
+    "State Rep. Joe Moody, D- El Paso," and the caption carried the slip; it was fixed by hand before the post went out. A party
+    label after a lawmaker's name closes up."""
+    now = datetime(2026, 12, 22, 13, 13, tzinfo=timezone.utc)
+    summary = ("Doctors could use their discretion to prescribe medical cannabis under the new bill, instead of relying on a list "
+               "of qualifying conditions. DALLAS — Under a new bill filed in Texas Legislature , doctors would be allowed to "
+               "prescribe medical-grade cannabis flower to patients for wider range of reasons across the state. If passed in 2027, "
+               "the bill would mark several firsts for the medical marijuana program in the state, called the Texas Compassionate "
+               "Use Program (TCUP). State Rep. Joe Moody, D- El Paso, filed House Bill 1542 on Dec. 18. The bill would essentially "
+               "overhaul the TCUP, which has provided low-THC cannabis to patients with limited conditions since 2015.")
+    s = Story(id="f3917a7ab1851fe5", source="WFAA", source_kind="rss",
+              title="New Texas bill would expand state medical marijuana program to allow cannabis flower", summary=summary,
+              url="https://www.wfaa.com/article/news/local/texas/new-texas-bill-hb-1542-expand-state-medical-marijuana-program-"
+                  "tcup-cannabis-flower/287-331e56ce-a222-4c09-908a-f389c2244175",
+              published=datetime(2026, 12, 22, 13, 8, 22, tzinfo=timezone.utc), extra={"scope": "texas"})
+    copy = template_copy(s, settings, now)
+    assert not copy.skip, copy.skip_reason
+    assert "State Rep. Joe Moody, D-El Paso, filed House Bill 1542 on Dec. 18." in copy.caption, copy.caption
+    assert "D- " not in copy.caption
+    closed = " ".join(_sentences("Lawmakers filed two bills Monday. State Sen. Jane Roe, R- Fort Worth, wrote the second one, which "
+                                 "would cap the fees."))
+    assert "Jane Roe, R-Fort Worth, wrote" in closed, closed
+    # a grade or a list is no party label
+    assert "A- and B+" in " ".join(_sentences("The district reported grades Monday. Students with A- and B+ averages qualify "
+                                              "for the program."))

@@ -1820,6 +1820,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # (an ellipsis keeps its three dots)
     parts = [re.sub(r"(?<![.\s])\.\.(?!\.)", ".", p) for p in parts]
     parts = [_POINTED_ASIDE_RE.sub("", p) for p in parts]    # "— including this south Fort Worth parish" (render 720)
+    parts = [_PARTY_LABEL_RE.sub(r"\1-", p) for p in parts]  # "Joe Moody, D- El Paso," -> "D-El Paso" (render 1137)
     # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens
     # with the same sentence: FOX 4's "The driver responsible for a fatal crash in Arlington ... this week. ARLINGTON, Texas -
     # The driver responsible for a fatal crash ..." (Dec 5, render 541) is the lede, said twice
@@ -2273,6 +2274,10 @@ def _adds_nothing(part: str, prev: str) -> bool:
 _POINTED_ASIDE_RE = re.compile(r"\s+[—–]\s+(?:including|like|such as|among them|along with)\s+(?:this|these)\b"
                                r"(?!\s+(?:year|years|week|weekend|month|season|morning|afternoon|evening|night|fall|spring|summer|"
                                r"winter|time|past|coming|holiday)\b)(?!['’]s)[^.!?—–]*?(?:\s+[—–](?=\s)|(?=[.!?][\"”’)]*$))")
+# Dec 22, render 1137: WFAA's "New Texas bill would expand state medical marijuana program to allow cannabis flower" named
+# "State Rep. Joe Moody, D- El Paso," and the caption carried the slip, fixed by hand before it went out. A party label after
+# a lawmaker's name closes up: ", D- El Paso," -> ", D-El Paso,"
+_PARTY_LABEL_RE = re.compile(r"(?<=, )([DRI])-\s+(?=[A-Z][a-z])")
 _PHRASE_OPENER_RE = re.compile(r"(?:and|but|or|nor|so|yet|in|on|at|after|before|for|with|without|to|from|of|by|during|near|since|"
                                r"until|over|under|as|amid|against|about|following|including|into|onto|through|across|who|whom|"
                                r"whose|which|that|where|when|while|because|although|though|if|unless|whether|than|according|"

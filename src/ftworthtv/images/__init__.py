@@ -213,7 +213,7 @@ def newsroom_credit(story: Story) -> str:
     """The page credits another newsroom or a station ("Yfat Yossifor | KERA", "Fort Worth Star-Telegram Collection"): its
     name, else "". The credit line and the caption's closing (credit) and "Credit:" line are read, never the caption's own
     words."""
-    caption = (story.extra.get("page_caption") or "").strip()
+    caption = full_caption(story)                      # a long caption's closing credit too (render 1137)
     credits = [story.extra.get("page_credit") or ""]
     source_list = _SOURCE_LIST_RE.search(caption)
     if source_list:                                    # what a collage was made from (render 986)
@@ -243,12 +243,35 @@ def newsroom_credit(story: Story) -> str:
 _FELLOWSHIP_RE = re.compile(r"\b(?:CatchLight(?:\s+Local)?|Report\s+for\s+America)\b", re.I)
 
 
+# Dec 22, render 1137: the Fort Worth Report's "Benbrook High School drill team leader makes 'space for everyone' on and off
+# the field" led with its own photo of Laila Marie Myles at her dance studio, the 287-character caption closing "(Brian Hayes
+# for the Fort Worth Report)". The page reader keeps the lead caption's first 240 characters (page_caption), so the credit was
+# cut off, the photo counted as uncredited, and the card fell back to the library's Dell City ISD school bus. The page's
+# figures keep each caption whole (1,200 characters): the lead caption's credit is read from its figure.
+def full_caption(story: Story) -> str:
+    """The page's lead caption whole: the page figure whose caption is page_caption at full length, else page_caption."""
+    caption = " ".join((story.extra.get("page_caption") or "").split())
+    if not caption:
+        return ""
+    for fig in story.extra.get("page_figures") or []:
+        text = " ".join(str(fig.get("caption") or "").split()) if isinstance(fig, dict) else ""
+        if len(text) > len(caption) and text.startswith(caption[:200]):
+            return text
+    return caption
+
+
+def closing_credit(story: Story) -> str:
+    """The credit the lead caption closes with, read from the whole caption ("Brian Hayes for the Fort Worth Report", or a
+    closing "Credit: ..." line), whoever it names; else ""."""
+    caption = full_caption(story)
+    closing = _CLOSING_CREDIT_RE.search(caption) or re.search(r"\(([^()]{3,80})\)\s*$", caption)
+    return closing.group(1).strip() if closing else ""
+
+
 def caption_credit(story: Story) -> str:
     """The credit a page closes its caption with ("(Maria Crane | Fort Worth Report/CatchLight Local/Report for America)", or
     a closing "Credit: ..." line), when it names the outlet itself; else ""."""
-    caption = (story.extra.get("page_caption") or "").strip()
-    closing = _CLOSING_CREDIT_RE.search(caption) or re.search(r"\(([^()]{3,80})\)\s*$", caption)
-    credit = closing.group(1).strip() if closing else ""
+    credit = closing_credit(story)
     own = _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",))
     return credit if credit and any(o and o.lower() in credit.lower() for o in own) else ""
 
@@ -313,7 +336,8 @@ def third_party_photo(story: Story) -> bool:
                 log.info("could not read the page credit for %s: %s", story.url, exc)
         story.extra["page_caption"], story.extra["page_credit"] = caption, credit
         story.extra["page_figures"] = figures
-    text = f"{story.extra.get('page_caption') or ''} {story.extra.get('page_credit') or ''}"
+    # the caption's first 240 characters, the credit line, and the closing credit of a longer caption (render 1137)
+    text = f"{story.extra.get('page_caption') or ''} {story.extra.get('page_credit') or ''} {closing_credit(story)}"
     return bool(_THIRD_PARTY_RE.search(text) or _WIRE_TAG_RE.search(text) or institution_credit(story) or newsroom_credit(story))
 
 
@@ -536,6 +560,10 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             # Dec 20, render 1096: a named film, series or album takes its own picture, its stage or none; the library's theater
             # seats, TV remote or turntable never stand in, whichever mode reached them (Netflix's own topic is the TV remote)
             lib_topics = [t for t in lib_topics if t not in WORK_STAND_INS]
+        from .library import court_elsewhere
+        if "courthouse" in lib_topics and court_elsewhere(f"{story.title} {story.summary or ''}"):
+            # Dec 22, render 1137: a suit filed in California is not Tarrant County's case, whichever mode reached the courthouse
+            lib_topics = [t for t in lib_topics if t != "courthouse"]
         from .library import STAGE_TOPICS, drop_stadiums_off_the_field
         lib_topics = drop_stadiums_off_the_field(lib_topics, f"{story.title} {story.summary or ''}")
         from .subject import death_story

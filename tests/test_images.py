@@ -1327,3 +1327,59 @@ def test_render_1102_a_bakery_takes_no_barbecue_plate(settings, tmp_path, monkey
     # a barbecue story keeps the food desk's default search
     brisket = plan("New barbecue spot opens in north Fort Worth", "The smokehouse serves brisket, ribs and sausage six days a week.")
     assert any("barbecue plate" in q.lower() for q in brisket), brisket
+
+
+def test_render_1137_a_long_captions_closing_credit_is_read_from_its_figure(settings, now, tmp_path, monkeypatch):
+    """Dec 22, render 1137: the Fort Worth Report's "Benbrook High School drill team leader makes 'space for everyone' on and off
+    the field" led with its own photo of Laila Marie Myles at her dance studio, the 287-character caption closing "(Brian Hayes
+    for the Fort Worth Report)". The page reader keeps the lead caption's first 240 characters, so the credit was cut off, the
+    photo counted as uncredited, and the card fell back to the library's Dell City ISD school bus. Held back by hand for a
+    re-render. The lead caption's credit is read from the page figure that carries the caption whole."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images import (caption_credit, closing_credit, full_caption, named_credit, newsroom_credit, photo_credit_line,
+                                  third_party_photo)
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    whole = ("Laila Marie Myles, photographed at Artistry Elite Dance on Nov. 3, 2026, in Fort Worth, is a senior at Benbrook High "
+             "School. She serves as senior lieutenant for the Emerald Line Drill Team while competing in high-level dance programs "
+             "and balancing dual credit coursework. (Brian Hayes for the Fort Worth Report)")
+    lead = "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/26113_BH_18u18_Laila8.jpg?fit=2560%2C1699&ssl=1"
+    story = Story(id="b9a07cfa4dc2b5fe", source="Fort Worth Report", source_kind="rss",
+                  title="Benbrook High School drill team leader makes ‘space for everyone’ on and off the field",
+                  summary="Laila Marie Myles, a senior at Benbrook High School, was named to the Junior Achievement of the Chisholm "
+                          "Trail’s 18 Under 18. Laila Marie Myles has performed more dances than she can remember, but one from her "
+                          "sophomore year stays with her. The routine, set to “Let Me Think About It,” mixed pom, hip-hop and jazz "
+                          "on the field with her Benbrook High School drill team.",
+                  url="https://fortworthreport.org/2026/12/22/benbrook-high-school-drill-team-leader-makes-space-for-everyone-on-"
+                      "and-off-the-field/",
+                  published=now, image_url="https://fortworthreport.org/wp-content/uploads/2026/12/26113_BH_18u18_Laila8-300x199.jpg",
+                  image_credit="Photo: Fort Worth Report", image_license="cc-by-nd", image_policy="source_image",
+                  extra={"feed_title": "Fort Worth Report", "scope": "local", "social_tag": "@FortWorthReport",
+                         "page_caption": whole[:240], "page_credit": "", "page_figures": [{"image": lead, "caption": whole}]})
+    assert full_caption(story) == whole and closing_credit(story) == "Brian Hayes for the Fort Worth Report"
+    assert named_credit(story) and not third_party_photo(story)
+    assert photo_credit_line(story) == caption_credit(story) == "Brian Hayes for the Fort Worth Report"
+    photo = tmp_path / "laila.jpg"
+    Image.new("RGB", (900, 600), (200, 200, 200)).save(photo)
+    downloads, searches = [], []
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: downloads.append(url) or photo)
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: searches.append(a) or None)
+    settings.offline = False
+    copy, writer = write_copy(story, settings, now)
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset.provider == "source" and downloads and not searches
+    assert asset.credit == "Photo: Brian Hayes for the Fort Worth Report (CC BY-ND)"
+
+    def cut(closing, figure=None):
+        text = whole.rsplit(" (", 1)[0] + f" ({closing})"
+        s = Story(id="x", source="Fort Worth Report", source_kind="rss", title="x", summary="", url="", published=now)
+        s.extra.update(page_caption=text[:240], page_credit="", page_figures=[{"image": lead, "caption": figure or text}])
+        return s
+    # a long caption's closing courtesy or partner credit counts the same as a short one's
+    assert third_party_photo(cut("Courtesy of Artistry Elite Dance")) and not named_credit(cut("Courtesy of Artistry Elite Dance"))
+    assert newsroom_credit(cut("Yfat Yossifor | KERA")) == "KERA" and third_party_photo(cut("Yfat Yossifor | KERA"))
+    # another figure's caption is another photo's credit
+    other = cut("Brian Hayes for the Fort Worth Report", figure="A crowd at the plaza. (Brian Hayes for the Fort Worth Report)")
+    assert full_caption(other) == other.extra["page_caption"] and not named_credit(other)

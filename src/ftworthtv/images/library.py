@@ -760,6 +760,50 @@ def story_elsewhere(title: str | None, summary: str, scope: str) -> bool:
         (scope in ("texas", "national") or any(c in low for c in OTHER_CITIES))
 
 
+# Dec 22, render 1137: WFAA's "Child exploitation lawsuit filed against Roblox, Snapchat" (a Cooke County girl's suit, "filed in
+# California ... in the Northern District of California where both companies are headquartered") was drafted for 9:50 am with
+# the library's Tarrant County Courthouse: the story names neither Fort Worth nor another Texas city, so story_elsewhere let the
+# courthouse through. A case filed or heard in another state, before a federal district court other than Fort Worth's, another
+# county's court or an appeals court is that court's story, and Tarrant County's courthouse never stands in for it.
+_US_STATES = ("Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|"
+              "Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|"
+              "Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|"
+              "Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Utah|Vermont|Virginia|Washington|West Virginia|"
+              "Wisconsin|Wyoming")
+_COURT_WORDS = r"(?:court|courthouse|judge|jury|grand jury)"
+_COURT_ELSEWHERE_RES = (
+    # a federal district other than Fort Worth's: "the Northern District of California", "the Eastern District of Texas"
+    re.compile(rf"\b(?P<district>(?:(?:Northern|Southern|Eastern|Western|Middle|Central)\s+)?District\s+of\s+(?:{_US_STATES}|Columbia)"
+               r"|(?:Southern|Eastern|Western)\s+District\s+of\s+Texas)\b"),
+    # a suit filed or a case heard in another state: "filed in California", "sued Friday in a Florida federal court"
+    re.compile(rf"\b(?:filed|sued|heard|brought|pending|tried|sentenced|convicted|indicted|charged)\b[^.;:]{{0,40}}?\bin\s+"
+               rf"(?:(?:a|an|the)\s+)?(?P<state>{_US_STATES})\b"),
+    # another state's court, judge or jury: "a California judge", "a New York federal jury"
+    re.compile(rf"\b(?P<court>(?:{_US_STATES})\s+(?:(?:federal|state|superior|district|circuit|supreme|appeals)\s+)?{_COURT_WORDS})\b"),
+    # another county's court: "a Cooke County judge", "the Bexar County jury" (Tarrant County's own, never)
+    re.compile(rf"\b(?P<county>(?!(?:Tarrant|The|A|An|And|But|In|At|By|On|Of|For|From|To|With|That|This|Former|Then)\b)"
+               rf"[A-Z][a-z]+(?:\s[A-Z][a-z]+)?\s+County)\s+"
+               rf"(?:(?:district|criminal|civil|probate|family|juvenile)\s+)?{_COURT_WORDS}\b"),
+    # an appeals court that sits elsewhere: the U.S. or Texas Supreme Court, the Fifth Circuit, the Court of Criminal Appeals
+    re.compile(r"\b(?P<appeals>Supreme\s+Court|(?:Fifth|5th)\s+(?:U\.S\.\s+)?Circuit|Court\s+of\s+Criminal\s+Appeals)\b"),
+)
+_HOME_COURT_RE = re.compile(rf"\bTarrant\s+County\s+(?:(?:district|criminal|civil|probate|family|juvenile)\s+)?{_COURT_WORDS}\b"
+                            r"|\bNorthern\s+District\s+of\s+Texas\b|\bcourt(?:house)?\s+in\s+Fort\s+Worth\b", re.I)
+
+
+def court_elsewhere(text: str) -> str:
+    """The court a story's case is in when it is not Tarrant County's ("Northern District of California", "California",
+    "Cooke County", "Supreme Court"), unless the story names a Tarrant County or Fort Worth court too; else "" (render 1137)."""
+    text = " ".join((text or "").split())
+    if not text or _HOME_COURT_RE.search(text):
+        return ""
+    for rx in _COURT_ELSEWHERE_RES:
+        m = rx.search(text)
+        if m:
+            return next(g for g in m.groups() if g)
+    return ""
+
+
 def capitol_for_city_body(title: str | None, text: str) -> bool:
     """True when the Capitol would stand in for a city's government (render 749)."""
     return title is not None and bool(_CITY_BODY_RE.search(text or "")) and not _LEGISLATURE_RE.search(title)
