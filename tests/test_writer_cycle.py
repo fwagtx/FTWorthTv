@@ -15132,3 +15132,50 @@ def test_render_1152_an_outlets_podcast_episode_is_talk_not_news(settings, now):
     why = {s.id: r for s, r in dropped}
     assert why.get("eabe788127406f12", "").startswith("an episode of an outlet's podcast"), why
     assert not kept
+
+
+def test_render_1153_a_wide_alert_leads_with_tarrant_and_its_own_forecast(settings):
+    """Dec 22, render 1153. NWS Fort Worth's Wind Advisory for 42 counties (3 AM to 3 PM Wednesday) was drafted as a weather text
+    card whose caption read out all 42 counties, Tarrant 17th, and then the Service's stock definition ("A Wind Advisory means
+    that sustained winds of at least 20 to 30 mph are expected."), not the forecast the alert carries ("Northwest winds 20 to 25
+    mph with gusts up to 40 mph expected."). A long list leads with Tarrant, as the card's headline does, and the alert's own
+    WHAT and IMPACTS come before its stock instruction; a warning without those bullets keeps its instruction."""
+    from ftworthtv.writer import alert_area, alert_what, template_copy
+    now = datetime(2026, 12, 22, 19, 42, tzinfo=timezone.utc)
+    area = ("Montague; Cooke; Grayson; Fannin; Lamar; Young; Jack; Wise; Denton; Collin; Hunt; Delta; Hopkins; Stephens; Palo "
+            "Pinto; Parker; Tarrant; Dallas; Rockwall; Kaufman; Van Zandt; Rains; Eastland; Erath; Hood; Somervell; Johnson; Ellis; "
+            "Comanche; Mills; Hamilton; Bosque; Hill; Navarro; Lampasas; Coryell; Bell; McLennan; Falls; Limestone; Milam; Robertson")
+    headline = "Wind Advisory issued December 22 at 1:15PM CST until December 23 at 3:00PM CST by NWS Fort Worth TX"
+    desc = ("* WHAT...Northwest winds 20 to 25 mph with gusts up to 40 mph\nexpected.\n\n* WHERE...Most of North and Central Texas\n\n"
+            "* WHEN...From 3 AM to 3 PM CST Wednesday.\n\n* IMPACTS...Unsecured outdoor items may be blown around in the wind.\n"
+            "Driving on area roadways may become difficult, especially for\nhigh-profile vehicles. Small tree limbs could break and "
+            "cause\ndamage.")
+    instruction = ("A Wind Advisory means that sustained winds of at least 20 to 30 mph\nare expected. Winds this strong can make "
+                   "driving difficult,\nespecially for high profile vehicles.")
+    story = Story(id="e7aab8710b6cd99a", source="National Weather Service Fort Worth", source_kind="nws_alert",
+                  title=f"Wind Advisory: {area}", summary=f"{headline}. {desc}",
+                  url="https://forecast.weather.gov/MapClick.php?zoneid=TXZ118", published=now - timedelta(minutes=27),
+                  category="weather", extra={"severity": "Moderate", "event": "Wind Advisory", "area": area,
+                                             "ends": "2026-12-23T15:00:00-06:00", "instruction": instruction})
+    copy = template_copy(story, settings, now)
+    assert copy.caption.startswith("The National Weather Service has issued a Wind Advisory for Tarrant and 41 other North Texas "
+                                   "counties"), copy.caption
+    assert "Northwest winds 20 to 25 mph with gusts up to 40 mph expected." in copy.caption, copy.caption
+    assert "Unsecured outdoor items may be blown around in the wind." in copy.caption, copy.caption
+    assert "Montague, Cooke" not in copy.caption and "means that sustained winds" not in copy.caption, copy.caption
+    assert alert_area(area, short=True) == "Tarrant and 41 other North Texas counties"
+    assert alert_area("Tarrant; Parker; Johnson", short=True) == "Tarrant, Parker and Johnson counties"   # a short list is read out
+    # a warning without WHAT/IMPACTS bullets, or one in capitals, keeps its instruction's first sentence
+    assert alert_what("Severe Thunderstorm Warning. At 405 PM CDT, a severe thunderstorm was located near Benbrook. "
+                      "HAZARD...60 mph wind gusts.") == []
+    assert alert_what("X. * WHAT...HEAVY SNOW EXPECTED.\n\n* IMPACTS...TRAVEL COULD BE VERY DIFFICULT.") == []
+    assert alert_what("Heat Advisory. * WHAT...Heat index values up to 108 expected.\n\n* WHERE...Tarrant County.") == \
+        ["Heat index values up to 108 expected."]
+    warning = Story(id="w1", source="National Weather Service Fort Worth", source_kind="nws_alert",
+                    title="Severe Thunderstorm Warning: Tarrant, TX",
+                    summary="Severe Thunderstorm Warning issued by NWS Fort Worth TX. HAZARD...60 mph wind gusts.",
+                    url="https://forecast.weather.gov/MapClick.php?zoneid=TXZ118", published=now, category="weather",
+                    extra={"event": "Severe Thunderstorm Warning", "area": "Tarrant, TX", "ends": "2026-12-22T14:30:00-06:00",
+                           "instruction": "For your protection move to an interior room on the lowest floor of a building."})
+    wcopy = template_copy(warning, settings, now)
+    assert "For your protection move to an interior room" in wcopy.caption, wcopy.caption

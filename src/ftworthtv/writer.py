@@ -2520,9 +2520,17 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         parts.append(f"Video: {channel} on YouTube")
         return parts
     if kind == "nws_alert":
+        # Dec 22, render 1153: the Wind Advisory for 42 counties read out all 42 (Tarrant 17th) and then the Service's stock
+        # definition ("A Wind Advisory means that sustained winds of at least 20 to 30 mph are expected."), not the forecast it
+        # carries ("Northwest winds 20 to 25 mph with gusts up to 40 mph expected."): a long list leads with Tarrant as the
+        # headline does, and the alert's own WHAT and IMPACTS come before its stock instruction (alert_what)
         until = alert_when(story.summary or "", x.get("ends"), now, settings.tz)
+        lead = f"The National Weather Service has issued a {x.get('event', 'weather alert')} for {alert_area(x.get('area', ''), short=True)}{until}."
+        what = alert_what(story.summary or "")
+        if what:
+            return [lead, " ".join(what)]
         instr = _first_sentence(x.get("instruction", "")) if x.get("instruction") else ""
-        return [f"The National Weather Service has issued a {x.get('event', 'weather alert')} for {alert_area(x.get('area', ''))}{until}.", instr]
+        return [lead, instr]
     if kind == "culture":
         return [_tidy(story.title) if not story.title.rstrip().endswith(("🐂", "🏃", "🇲🇽", "⛳", "✊🏾", "🎆", "🥵", "🐸", "🎡", "💀🌼", "🎃", "🎬", "🎄", "🦃", "🥶")) else story.title.strip()]
     if kind == "nws_forecast":
@@ -3110,6 +3118,28 @@ def alert_image_query(event: str) -> str:
     if any(w in low for w in ("fire", "red flag")):
         return "dry grass field Texas"
     return "storm clouds Texas"
+
+
+_ALERT_BULLET_END = r"(?=\n\s*\n|\n?\s*\*\s*[A-Z][A-Z ]+\.\.\.|$)"
+_ALERT_WHAT_RE = re.compile(r"\*\s*WHAT\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
+_ALERT_IMPACTS_RE = re.compile(r"\*\s*IMPACTS?\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
+
+
+def alert_what(summary: str) -> list[str]:
+    """The alert's own forecast and its first impact, from its "* WHAT..." and "* IMPACTS..." bullets ("Northwest winds 20 to
+    25 mph with gusts up to 40 mph expected.", "Unsecured outdoor items may be blown around in the wind."); [] for a product
+    without them (a warning's "HAZARD..." text) or one in capitals, which keeps its instruction (render 1153)."""
+    out = []
+    for rx in (_ALERT_WHAT_RE, _ALERT_IMPACTS_RE):
+        m = rx.search(summary or "")
+        text = collapse_ws(m.group(1)) if m else ""
+        if not text or text.isupper():
+            continue
+        first = (_split_sentences(text) or [text])[0].strip()
+        if len(first) > 200:
+            continue
+        out.append(first if first.endswith((".", "!", "?")) else first + ".")
+    return out if out and _ALERT_WHAT_RE.search(summary or "") else []
 
 
 def alert_area(area: str, short: bool = False) -> str:
