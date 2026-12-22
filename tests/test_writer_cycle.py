@@ -14861,3 +14861,48 @@ def test_render_1134_an_editors_note_takes_no_lead_and_a_lede_that_restates_the_
     plain = ("Fort Worth ISD trustees voted to close four schools. Fort Worth ISD trustees voted Tuesday night to close four "
              "elementary schools at the end of the school year. The district cited falling enrollment.")
     assert "Tuesday night" in " ".join(_sentences(plain))
+
+
+def test_render_1135_a_months_old_arrest_is_dated_in_the_caption(settings):
+    """Dec 22, render 1135: WFAA's "Plano man faces attempted capital murder charge after allegedly beating, choking, and
+    tackling a neighbor" was published that morning, but its third sentence said the suspect "was arrested Sept. 29, 2026". The
+    350-character lede ahead of it used up the lead window, so the caption was the dek alone and told a twelve-week-old arrest
+    as if it were the night's. A caption about an arrest made more than a week before the story carries the sentence that
+    dates it; a recent arrest, or a caption that already dates it, is left alone."""
+    from ftworthtv.writer import arrest_date_sentence
+    now = datetime(2026, 12, 22, 12, 12, tzinfo=timezone.utc)
+    summary = ("The suspect is accused by police of attacking an elderly neighbor while allegedly trying to secure a fraudulent "
+               "loan worth $180,000. PLANO, Texas — A Plano man is facing an attempted capital murder charge after police say he "
+               "bound, beat and repeatedly tried to suffocate an elderly neighbor inside her townhome before chasing her into the "
+               "parking lot and slamming her head into the ground, all while allegedly attempting to fraudulently take out a "
+               "$180,000 mortgage loan in her name. Tony Imedi Dila, 52, was arrested Sept. 29, 2026, following the attack at a "
+               "townhome complex on East Park Boulevard, according to an arrest affidavit from the Plano Police Department. Police "
+               "say Dila used a pretext to get inside the victim's home — he had visited her the day before under the guise of "
+               "asking about a missing Amazon package and then arranged to return the following afternoon, telling her he needed…")
+    s = Story(id="ed3a8e3a52dea248", source="WFAA", source_kind="rss",
+              title="Plano man faces attempted capital murder charge after allegedly beating, choking, and tackling a neighbor",
+              summary=summary, url="https://www.wfaa.com/article/news/crime/plano-arrest-capital-murder-charge-collin-county-jail/"
+                                   "287-828c5e61-6bc6-4272-937a-61cc3bfa6904",
+              published=datetime(2026, 12, 22, 11, 27, 18, tzinfo=timezone.utc), category_hint="crime",
+              extra={"scope": "dfw"})
+    copy = template_copy(s, settings, now)
+    assert not copy.skip, copy.skip_reason
+    assert copy.caption == (
+        "The suspect is accused by police of attacking an elderly neighbor while allegedly trying to secure a fraudulent loan "
+        "worth $180,000. Tony Imedi Dila, 52, was arrested Sept. 29, 2026, following the attack at a townhome complex on East "
+        "Park Boulevard, according to an arrest affidavit from the Plano Police Department."), copy.caption
+    published = datetime(2026, 12, 22, 11, 27, tzinfo=timezone.utc)
+    dek = ["The suspect is accused by police of attacking an elderly neighbor."]
+    # an arrest days old needs no date; nor does a caption that already gives it
+    assert arrest_date_sentence("Tony Dila, 52, was arrested Dec. 19 after the attack.", published, dek) == ""
+    assert arrest_date_sentence("Tony Dila, 52, was arrested Sept. 29 after the attack.", published,
+                                ["Police said Dila was arrested Sept. 29 after the attack."]) == ""
+    # no year: the last Sept. 29 before the story; a pronoun cannot open a caption's sentence
+    assert arrest_date_sentence("Tony Dila, 52, was arrested Sept. 29 after the attack.", published, dek) == \
+        "Tony Dila, 52, was arrested Sept. 29 after the attack."
+    assert arrest_date_sentence("He was arrested Sept. 29 after the attack.", published, dek) == ""
+    # "arrested Dec. 30" in a Jan. 5 story is last year's, five days earlier
+    assert arrest_date_sentence("Tony Dila was arrested Dec. 30 after the attack.", datetime(2027, 1, 5, tzinfo=timezone.utc),
+                                dek) == ""
+    # a scheduled date is no arrest
+    assert arrest_date_sentence("Tony Dila is set to appear in court Sept. 29 on the charge.", published, dek) == ""

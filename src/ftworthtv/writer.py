@@ -2443,6 +2443,51 @@ def promised_list(title: str, summary: str, max_items: int = 8) -> tuple[list[st
     return lines, cut
 
 
+# Dec 22, render 1135: WFAA's "Plano man faces attempted capital murder charge after allegedly beating, choking, and tackling
+# a neighbor" (published that morning) said in its third sentence that "Tony Imedi Dila, 52, was arrested Sept. 29, 2026"; the
+# 350-character lede ahead of it filled the lead window, and the caption, the dek alone, told a twelve-week-old arrest as if it
+# were the night's. A caption about an arrest made more than ARREST_DATE_DAYS before the story carries the sentence that dates it
+ARREST_DATE_DAYS = 7
+_ARREST_DATED_RE = re.compile(r"\b(?:was|were|had been)\s+(?:arrested|booked|jailed|taken into custody|charged|indicted)\s+"
+                              r"(?:on\s+)?(?P<mon>Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(?P<day>\d{1,2})"
+                              r"(?:st|nd|rd|th)?\b(?:,?\s+(?P<year>(?:19|20)\d\d)\b)?")
+
+
+def arrest_date_sentence(text: str, published: datetime | None, kept: list[str]) -> str:
+    """The source sentence that dates an arrest made more than ARREST_DATE_DAYS before the story was published, when the
+    caption's sentences (`kept`) do not already date it; "" otherwise. Only the first six sentences are read, and only a
+    sentence that opens on a name (never "He was arrested ...") can join a caption."""
+    if isinstance(published, str):
+        try:
+            published = dtparse.isoparse(published)
+        except ValueError:
+            return ""
+    if not published or not text:
+        return ""
+    for s in _split_sentences(_DATELINE_RE.sub("", collapse_ws(text)))[:6]:
+        m = _ARREST_DATED_RE.search(s)
+        if not m:
+            continue
+        month = "jan feb mar apr may jun jul aug sep oct nov dec".split().index(m.group("mon").lower()[:3]) + 1
+        year = int(m.group("year") or published.year)
+        try:
+            day = datetime(year, month, int(m.group("day"))).date()
+        except ValueError:
+            return ""
+        if not m.group("year") and day > published.date():
+            day = day.replace(year=year - 1)                  # "arrested Dec. 30" in a Jan. 5 story is last year's
+        if (published.date() - day).days <= ARREST_DATE_DAYS:
+            return ""
+        if any(_ARREST_DATED_RE.search(k) or re.search(rf"\b{m.group('mon')}[a-z]*\.?\s+{m.group('day')}\b", k) for k in kept):
+            return ""
+        s = s.strip()
+        if (s in kept or len(s) < 25 or len(s) > 260 or _PRONOUN_OPENER_RE.match(s) or not s[:1].isupper()
+                or not s.endswith((".", '"', "”"))):
+            return ""
+        return s
+    return ""
+
+
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
     """One or two plain sentences, the way the Dallas Texas TV page writes: 'Kid Cudi joins Kanye at AT&T',
     'Things got heated between Cowboys and 49ers fans at Texas Live during the game. Arlington police responded to the scene. 🚨'"""
@@ -2515,6 +2560,9 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
             # repeat of a Thursday "temperatures climb into the mid-60s" that is no longer there
             rest = " ".join(drop_spent_day(_split_sentences(collapse_ws(story.summary or "")), local))
             sents = _sentences(rest, title=story.title) if rest.strip() else []
+    dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
+    if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
+        sents = sents[:3] + [dated]
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:
