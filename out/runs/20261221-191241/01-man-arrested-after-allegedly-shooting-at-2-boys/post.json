@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-191241/01-man-arrested-after-allegedly-shooting-at-2-boys/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-191241/01-man-arrested-after-allegedly-shooting-at-2-boys/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Man arrested after allegedly shooting at 2 boys in Richland Hills",
+    "caption": "A man is in custody after police say he opened fire on two juveniles following a verbal confrontation Sunday evening in Richland Hills. Investigators later determined the shooting occurred in the 7600 block of Deborah Lane.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/man-arrested-after-allegedly-shooting-2-boys-richland-hills\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e963c79dc4f06798",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Man arrested after allegedly shooting at 2 boys in Richland Hills",
+    "summary": "A man is in custody after police say he opened fire on two juveniles following a verbal confrontation Sunday evening in Richland Hills. RICHLAND HILLS, Texas - A man is in custody after police say he opened fire on two juveniles following a verbal confrontation Sunday evening in Richland Hills. The Richland Hills Police Department said officers responded to a reported shooting around 7:34 p.m. on Sunday, Dec. 20, at a gas station in the 7400 block of Baker Boulevard, where they found two boys who were not injured. Investigators later determined the shooting occurred in the 7600 block of Deborah Lane. According to Richland Hills police, the boys were walking along Deborah Lane when they encountered two men outside a home. A verbal confrontation followed, and one of the men allegedly fired at the boys. A bullet struck one of the boys’ pant legs, but neither was injured. The boys went to…",
+    "url": "https://www.fox4news.com/news/man-arrested-after-allegedly-shooting-2-boys-richland-hills",
+    "published": "2026-12-22T01:02:35+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/richland-hills-scaled.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.9807
+  }
+}

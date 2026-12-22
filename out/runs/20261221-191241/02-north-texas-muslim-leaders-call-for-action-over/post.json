@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T01:37:41.459211+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-191241/02-north-texas-muslim-leaders-call-for-action-over/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-191241/02-north-texas-muslim-leaders-call-for-action-over/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric",
+    "caption": "Protection and security are affecting prayer and fellowship for the approximately 139,000 followers of the Islamic faith throughout the DFW region, officials said Monday. \"We have received five credible threats across North Texas,\" said Mujeeb Kazi with the North Texas Islamic Council.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-muslim-leaders-call-for-action-threats-vandalism-anti-muslim-rhetoric-12-21-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3f09a3f3d19bed1f",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric",
+    "summary": "Protection and security are affecting prayer and fellowship for the approximately 139,000 followers of the Islamic faith throughout the DFW region, officials said Monday. Protection and security are affecting prayer and fellowship for the approximately 139,000 followers of the Islamic faith throughout the DFW region, officials said Monday. \"We have received five credible threats across North Texas,\" said Mujeeb Kazi with the North Texas Islamic Council. The North Texas Islamic Council spoke on Monday about a wave of anti-Muslim acts, from the fire that burned mosques in South Texas to reports of vandalism in Plano after an active shooter targeted a mosque in Milwaukee, Wisconsin . Mosques in Fort Worth and West Dallas were threatened, Kazi said. \"We consider this to be an organized effort to create fear among Muslims,\" Kazi said. The concern for safety and security is real. \"I have…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-muslim-leaders-call-for-action-threats-vandalism-anti-muslim-rhetoric-12-21-26/",
+    "published": "2026-12-22T00:48:49+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/21/6785b6bf-6d13-4aa5-a336-cf041c9ca931/thumbnail/1024x576/3f53cd5010c7a8783b0ccac0c12093a2/snapshot-49.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 0.5328
+  }
+}
