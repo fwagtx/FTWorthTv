@@ -1,0 +1,78 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-162011/01-fort-worth-texas-house-election-set-for-feb-2-af/post.jpg",
+    "credit": "Photo: Cecilia Lenzen | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/22/fort-worth-texas-house-election-set-for-feb-2-after-democratic-winner-ruled-ineligible/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-162011/01-fort-worth-texas-house-election-set-for-feb-2-af/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible",
+    "caption": "Republican Alan Blaylock and Democrat Gwenn Burud are the only candidates so far. The filing period ends Dec. 30.\n\nNorth Fort Worth’s Texas House seat is set to return to voters Feb. 2 after the Democrat elected in the November midterms was deemed ineligible to take office because of her past felony convictions. Candidates have until 5 p.m. Dec. 30 to file for a place on the special election ballot, according to a Monday afternoon proclamation from outgoing Gov. Greg Abbott setting the election.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/22/fort-worth-texas-house-election-set-for-feb-2-after-democratic-winner-ruled-ineligible/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0cf54ded4bc6ed86",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible",
+    "summary": "Republican Alan Blaylock and Democrat Gwenn Burud are the only candidates so far. The filing period ends Dec. 30. North Fort Worth’s Texas House seat is set to return to voters Feb. 2 after the Democrat elected in the November midterms was deemed ineligible to take office because of her past felony convictions. Candidates have until 5 p.m. Dec. 30 to file for a place on the special election ballot, according to a Monday afternoon proclamation from outgoing Gov. Greg Abbott setting the election. Early voting will take place Jan. 20-29. The now-vacant Texas House District 93 seat will be the only race on the ballot for Tarrant County voters. There will not be a primary, meaning any number of candidates from each political party may appear on the ballot. If no candidate wins more than 50% of votes in February, the race will go to a runoff election. As of Tuesday, two candidates had…",
+    "url": "https://fortworthreport.org/2026/12/22/fort-worth-texas-house-election-set-for-feb-2-after-democratic-winner-ruled-ineligible/",
+    "published": "2026-12-22T21:30:04+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/0131-SD9Election-MC-01-300x200.jpg",
+    "image_credit": "Photo: Cecilia Lenzen | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "#Lead",
+        "Election Central",
+        "Texas Legislature"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "cap_fill": true,
+      "page_caption": "Voting signage in front of the Keller Town Hall on Nov. 4, 2025. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": "Cecilia Lenzen | Fort Worth Report",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/0131-SD9Election-MC-01.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "Voting signage in front of the Keller Town Hall on Nov. 4, 2025. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2024/12/IMG_6297-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Fort Worth City Council member Alan Blaylock addresses event attendees at a District 10 transportation workshop Dec. 12, 2024. (Cecilia Lenzen | Fort Worth Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260131_Shawzen-Election-Day-6.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Gwenn Burud, former Texas Senate District 9 candidate in 2018 and 2022, hugs Democrat Taylor Rehmet at his election night watch party Jan. 31, 2026, in Fort Worth. Burud said she felt like a proud mom seeing Rehmet take the lead. (Christine Vo | Fort Worth Report) Credit: Christine Vo/ Fort Worth Report"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 3,
+    "score": 1.7057
+  }
+}
