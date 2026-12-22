@@ -2637,13 +2637,21 @@ def column_intro(summary: str) -> bool:
 _NEWSROOM_VOICE_RE = re.compile(
     r"\bfull disclosure\b|\bwe(?:['’]d| had)(?: already)?(?: had)? (?:a |the |our )?(?:story|stories|column|piece|article|"
     r"obituary|headline|take|recap)s? (?:prepared|written|drafted|ready|lined up|filed)\b", re.I)
+# Dec 21, render 1124: ESPN's running "Bowl MVPs: Texas State's Torrance Burgess Jr. mashes WMU for 4 TDs in Potato Bowl" opened
+# "Our college football experts will pick MVPs from all 37 non-playoff bowl games. ... We'll pick MVPs from each of the 37 bowl
+# games ...", and the caption carried both lines: the outlet's own panel making its picks is a picks column, and on our page
+# that "our" and "we" would be ours. A station's "our crews" or "our meteorologists" covering the news stay news
+_PANEL_VOICE_RE = re.compile(
+    r"\bour (?:[\w-]+ ){0,3}(?:experts|analysts|insiders|panel|panelists|columnists|editors)\b|"
+    r"\bwe['’]ll (?:pick|predict|rank|grade|name|select|choose)\b", re.I)
 
 
 def newsroom_voice(summary: str) -> bool:
     """'Full disclosure: We had a story prepared about Miami losing ...': the writer's own newsroom in the lead's first three
-    sentences, outside quotation marks, which is a column's voice (Dec 20, render 1056)."""
-    lead = " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip())[:3])
-    return bool(_NEWSROOM_VOICE_RE.search(_QUOTED_SPAN_RE.sub(" ", lead)))
+    sentences, outside quotation marks, which is a column's voice (Dec 20, render 1056); so is the outlet's own panel making its
+    picks: 'Our college football experts will pick MVPs ...', "We'll pick MVPs from each of the 37 bowl games" (render 1124)."""
+    lead = _QUOTED_SPAN_RE.sub(" ", " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip())[:3]))
+    return bool(_NEWSROOM_VOICE_RE.search(lead) or _PANEL_VOICE_RE.search(lead))
 
 
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
@@ -7716,7 +7724,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and newsroom_voice(story.summary or ""):
             dropped.append((story, "a column: the writer speaks of the writer's own newsroom (\"full disclosure\", \"we had a story "
-                                   "prepared\"), which would read as the page's own"))   # render 1056
+                                   "prepared\", \"our experts will pick\"), which would read as the page's own"))   # renders 1056, 1124
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917

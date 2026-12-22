@@ -14725,3 +14725,35 @@ def test_render_1123_a_teaser_dek_does_not_push_out_the_lede_it_promised(setting
     assert copy.caption.startswith(lede), copy.caption
     assert copy.caption.count("December 2025") == 1, copy.caption
     assert "Filings indicate" not in copy.caption, copy.caption
+
+
+def test_render_1124_the_outlets_own_panel_making_its_picks_is_a_column(settings):
+    """Dec 21, render 1124: ESPN's running "Bowl MVPs: Texas State's Torrance Burgess Jr. mashes WMU for 4 TDs in Potato Bowl" was
+    drafted as a Texas sports text card whose caption read "Our college football experts will pick MVPs from all 37 non-playoff
+    bowl games. We'll pick MVPs from each of the 37 bowl games from Dec. 12 to Jan. 2.": the outlet's panel making its picks, in
+    a "we" that would read as the page's own. A station's crews and meteorologists covering the news, and a quoted "we", stay."""
+    from ftworthtv.filters import filter_stories, newsroom_voice
+    from ftworthtv.state import State
+    lead = ("Our college football experts will pick MVPs from all 37 non-playoff bowl games. The 2026 bowl season -- non-playoff "
+            "edition -- is here, and ESPN's college football experts are highlighting the best performances from every game. "
+            "We'll pick MVPs from each of the 37 bowl games from Dec. 12 to Jan. 2. These expert picks don't necessarily align "
+            "with the official bowl MVP, though.")
+    assert newsroom_voice(lead)
+    assert newsroom_voice("The playoff field is set. Our NFL analysts break down every first-round matchup.")
+    assert newsroom_voice("Bowl season is here. We'll rank all 41 games from must-watch to skippable.")
+    for news in ("Our crews were at the scene as firefighters worked to put out the flames in east Fort Worth.",
+                 "Our meteorologists are tracking a line of storms moving toward Tarrant County tonight.",
+                 '"Our coaches will pick the starter this week," TCU coach Sonny Dykes said Monday.',
+                 "Experts say the Fort Worth housing market will cool in 2027.",
+                 "Analysts expect the Rangers to add pitching before spring training."):
+        assert not newsroom_voice(news), news
+
+    now = datetime(2026, 12, 22, 0, 24, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="2077d7fa34b5171a", source="ESPN Top Headlines", source_kind="rss",
+               title="Bowl MVPs: Texas State's Torrance Burgess Jr. mashes WMU for 4 TDs in Potato Bowl", summary=lead,
+               url="https://www.espn.com/college-football/story/_/id/50755816/2026-bowls-mvps-every-game",
+               published=datetime(2026, 12, 21, 23, 0, tzinfo=timezone.utc), category_hint="sports",
+               extra={"feed_title": "www.espn.com - TOP", "national": True, "feed_tags": [], "scope": "texas"})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a column: the writer speaks of the writer's own newsroom"), dropped
