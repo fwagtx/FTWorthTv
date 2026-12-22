@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 15
+    "2026-12-22": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -360,7 +360,7 @@
       "weather": 2
     },
     "2026-12-22": {
-      "community": 3,
+      "community": 4,
       "crime": 3,
       "culture": 1,
       "politics": 3,
@@ -538,7 +538,7 @@
     },
     "2026-12-22": {
       "nws_alert": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 1
     }
   },
@@ -715,7 +715,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 7,
+      "local": 8,
       "texas": 4
     }
   },
@@ -912,7 +912,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T14:20:00-06:00",
+  "last_post_at": "2026-12-22T16:42:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7157,6 +7157,20 @@
       "title": "Fiery crash in Arlington after driver allegedly flees from police, officials say",
       "url": "https://www.cbsnews.com/texas/news/fiery-crash-in-arlington-after-driver-allegedly-flees-from-police-officials-say/"
     },
+    "d212dbacbc4bb6de": {
+      "at": "2026-12-22T16:42:00-06:00",
+      "category": "community",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "481380623",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-80840766919982735",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "2027 New Year's Day Closings and Service Schedules in Arlington",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/2027-New-Years-Day-Closings-and-Service-Schedules-in-Arlington"
+    },
     "d272c0da5d5627ea": {
       "at": "2026-12-14T12:56:00-06:00",
       "category": "community",
@@ -11487,7 +11501,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 607,
+  "total_posts": 608,
   "tried": {
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
@@ -11595,7 +11609,7 @@
       "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
     },
     "c70884e2d073583a": {
-      "at": "2026-12-22T20:06:38.569162+00:00",
+      "at": "2026-12-22T22:28:35.584612+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
