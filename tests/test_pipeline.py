@@ -1151,3 +1151,66 @@ def test_render_1156_a_ceremony_its_page_lead_names_is_the_one_posted(settings, 
     why = {s.id: r for s, r in report.skipped}
     assert not report.drafts, why
     assert why["fwr1"].startswith("same news already posted: City Dedicates Public Art"), why
+
+
+def test_render_1162_an_election_called_for_a_seat_told_again_is_the_one_posted(settings, now, monkeypatch):
+    """Dec 22, render 1162: the Fort Worth Report's "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled
+    ineligible" (Gov. Abbott's Monday proclamation) was drafted the next afternoon, though FOX 4's "Gov. Abbott sets special
+    election for Texas House District 93 after winner ruled ineligible" had gone out at 6:21 pm Monday: the headlines share few
+    words, the Report's names no district, and its feed dek ("Republican Alan Blaylock and Democrat Gwenn Burud are the only
+    candidates so far.") names no election; the page's lead names District 93."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_election_call
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    posted = "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
+    title = "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
+    lead_text = ("Republican Alan Blaylock and Democrat Gwenn Burud are the only candidates so far. The filing period ends Dec. 30. "
+                 "North Fort Worth’s Texas House seat is set to return to voters Feb. 2 after the Democrat elected in the November "
+                 "midterms was deemed ineligible to take office because of her past felony convictions. Candidates have until 5 "
+                 "p.m. Dec. 30 to file for a place on the special election ballot, according to a Monday afternoon proclamation "
+                 "from outgoing Gov. Greg Abbott setting the election. Early voting will take place Jan. 20-29. The now-vacant Texas "
+                 "House District 93 seat will be the only race on the ballot for Tarrant County voters.")
+    assert same_election_call(title, lead_text, posted)
+    # another outlet's headline with no district, for the same reason, is the same call too
+    assert same_election_call("Gov. Abbott sets special election for North Texas House seat after Democratic winner ruled "
+                              "ineligible", lead_text, posted)
+    # another district, another chamber, a ruling with no election called, another reason: not the same
+    assert not same_election_call(title, lead_text.replace("District 93", "District 94"), posted)
+    assert not same_election_call("Abbott sets special election for Senate District 9 seat", "", posted)
+    assert not same_election_call("Democrat who won Texas House District 93 ruled ineligible to serve over past felony "
+                                  "conviction", lead_text, posted)
+    assert not same_election_call("Arlington sets special election for council seat after member resigns", "",
+                                  "Gov. Abbott sets special election for North Texas House seat after Democratic winner ruled "
+                                  "ineligible")
+    assert same_election_call("Special election called for congressional seat after Rep. dies", "",
+                              "Governor sets special election for Congress seat after death of congressman")
+    # end to end: FOX 4's post the evening before holds the Report's story once its page names the district
+    state = State(settings.state_path)
+    fox = Story(id="0ab23617b893dad0", source="FOX 4 Dallas-Fort Worth", source_kind="rss", published=now - timedelta(hours=23),
+                url="https://www.fox4news.com/news/gov-abbott-sets-special-election-texas-house-district-93-after-winner-ruled-"
+                    "ineligible", title=posted, summary="Gov. Greg Abbott set a special election.", extra={"scope": "local"})
+    at = now - timedelta(hours=22)
+    state.record(PostDraft(story=fox, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="0cf54ded4bc6ed86", source="Fort Worth Report", source_kind="rss", published=now - timedelta(hours=1),
+                  url="https://fortworthreport.org/2026/12/22/fort-worth-texas-house-election-set-for-feb-2-after-democratic-"
+                      "winner-ruled-ineligible/", title=title,
+                  summary="Republican Alan Blaylock and Democrat Gwenn Burud are the only candidates so far. The filing period "
+                          "ends Dec. 30.", extra={"scope": "local"})
+
+    def lead(s, min_len=160):
+        s.summary = lead_text
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts, why
+    assert why["0cf54ded4bc6ed86"].startswith("same news already posted: Gov. Abbott sets special election"), why
+

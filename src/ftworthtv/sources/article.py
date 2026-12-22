@@ -52,8 +52,14 @@ _BYLINE_TAIL2_RE = re.compile(r"([A-Z][\w.'’-]+ [A-Z][\w.'’-]+" + _NAME_SUFF
 # only, the two-word rule then took the last name alone, and the post credited "Marissa Greene" only. Every name in a
 # parenthesized credit list is the credit ("A, B | Outlet", "A and B for Outlet", "A & B / Outlet").
 _BYLINE_NAME = r"[A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}"
+# Dec 22, render 1162: the Fort Worth Report's "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled
+# ineligible" led with Maria Crane's photo of voting signs, "(Maria Crane | Fort Worth Report/CatchLight Local/Report for
+# America)": the "/" after the outlet ended the parenthesis rule's match, and the credit was read from the next caption on the
+# page ("(Cecilia Lenzen | Fort Worth Report)", the reporter's own photo of a candidate). An outlet's credit may carry its
+# fellowships after a "/", and a lead caption that closes on a "(Name | Outlet ...)" credit is never credited from another
 _BYLINE_PAREN_RE = re.compile(r"\(\s*" + _BYLINE_NAME + r"(?:(?:,(?: and)?| and| &) " + _BYLINE_NAME + r")*"
-                              r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,40}?\s*\)\s*\.?$")
+                              r" (?:for|/|\|) (?:The )?[A-Z][\w&.'’ -]{3,40}?(?:\s*/\s*[A-Z][\w&.'’ -]{2,40}?)*\s*\)\s*\.?$")
+_PAREN_CREDIT_RE = re.compile(r"\(([^()]{3,60}\|[^()]{2,90})\)\s*\.?$")
 # Dec 18, render 986: the Texas Tribune's "Dan Patrick pushed to take power away from Texas universities. His efforts may
 # endure." (co-published with the Houston Chronicle and ProPublica) captioned its lead collage "Emily Scherer for The Texas
 # Tribune and ProPublica. Source images: The Texas Tribune and documents obtained by the Houston Chronicle.", and the credit
@@ -123,6 +129,9 @@ def photo_credit(html: str, meta: dict[str, str]) -> str:
         opening = _BYLINE_OPENING_RE.search(text)
         if opening:                                                # a collage's caption opens on its maker (render 986)
             return _once(opening.group(1).strip(" .,-")[:80])
+        paren = _PAREN_CREDIT_RE.search(text)
+        if paren:                                                  # the lead's own "(... | ...)" credit, however it is written:
+            return _once(paren.group(1).strip(" .,-")[:120])     # never another photo's (render 1162)
         if 0 < len(text) <= 60 and ("/" in text or " by " in text.lower()):
             return _once(text.strip(" .,-"))
     alt = meta.get("og:image:alt") or meta.get("twitter:image:alt") or ""

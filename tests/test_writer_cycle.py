@@ -15327,3 +15327,22 @@ def test_render_1161_a_model_number_and_a_split_compound_name_the_headlines_subj
     assert "F-35" in copy.caption, copy.caption
     assert caption_problems(copy, story, writer="template") == [], copy.caption
 
+
+def test_render_1162_the_lead_photo_keeps_its_own_credit():
+    """Dec 22, render 1162: the Fort Worth Report's lead photo was captioned "(Maria Crane | Fort Worth Report/CatchLight
+    Local/Report for America)"; the "/" after the outlet ended the parenthesis rule, and the card credited the next caption's
+    photographer ("Cecilia Lenzen | Fort Worth Report", the reporter's photo of a candidate further down)."""
+    from ftworthtv.sources.article import photo_credit
+    html = ('<figure class="post-thumbnail"><img src="a.jpg"/><figcaption><span>Voting signage in front of the Keller Town Hall '
+            'on Nov. 4, 2025. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)</span></figcaption></figure>'
+            '<p>Text.</p><figure class="wp-block-image"><img src="b.jpg"/><figcaption class="wp-element-caption">Fort Worth '
+            'City Council member Alan Blaylock addresses event attendees at a District 10 transportation workshop Dec. 12, '
+            '2024. (Cecilia Lenzen | Fort Worth Report)</figcaption></figure>')
+    assert photo_credit(html, {}) == "Maria Crane | Fort Worth Report/CatchLight Local/Report for America"
+    # a lead caption whose credit no name rule reads still keeps its own, never the next photo's
+    odd = html.replace("(Maria Crane | Fort Worth Report/CatchLight Local/Report for America)", "(maria crane | FWR staff)")
+    assert photo_credit(odd, {}) == "maria crane | FWR staff"
+    # one caption, one credit: unchanged
+    assert photo_credit('<figure><figcaption>Fans cheer. (Cecilia Lenzen | Fort Worth Report)</figcaption></figure>', {}) \
+        == "Cecilia Lenzen | Fort Worth Report"
+

@@ -4552,6 +4552,46 @@ def _title_cased(title: str) -> bool:
     return bool(words) and sum(w[0].isupper() for w in words) / len(words) >= 0.8
 
 
+# Dec 22, render 1162: the Fort Worth Report's "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled
+# ineligible" (Gov. Abbott's Monday proclamation, with the two candidates so far) was drafted the next afternoon, though FOX 4's
+# "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible" had gone out at 6:21 pm Monday:
+# the headlines share few words, and the Report's names no district. An election called for a seat is one piece of news, however
+# it is told: the same chamber, and the posted headline's district in the new story's headline or lead (or, when the posted
+# headline names none, the same reason for the vacancy)
+_ELECTION_CALL_RE = re.compile(r"\b(?:sets?|setting|calls?|called|calling|schedules?|scheduled|orders?|ordered)\b[^.;:]{0,40}?"
+                               r"\belections?\b|\belections?\b[^.;:]{0,40}?\b(?:set|called|scheduled|ordered)\s+for\b", re.I)
+_CHAMBER_RE = re.compile(r"\b(house|senate|congress(?:ional)?|council|school board|commissioners? court)\b", re.I)
+_DISTRICT_NO_RE = re.compile(r"\b(?:district|HD|SD|CD|place)\s*(\d{1,3})\b", re.I)
+_VACANCY_RE = re.compile(r"\b(ineligib\w*|resign\w*|di(?:es|ed)|death|dead|vacan\w*|recall\w*|expel\w*|removed)\b", re.I)
+
+
+def _vacancy_reasons(text: str) -> set[str]:
+    """'ruled ineligible' -> {'ineligible'}, 'dies' and 'death of' -> {'death'}."""
+    out = set()
+    for m in _VACANCY_RE.findall(text or ""):
+        m = m.lower()
+        out.add("death" if m in ("dies", "died", "death", "dead") else m[:6])
+    return out
+
+
+def same_election_call(title: str, summary: str, posted_title: str) -> bool:
+    """'Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible' after 'Gov. Abbott sets special
+    election for Texas House District 93 after winner ruled ineligible': the same election called for the same seat (render
+    1162)."""
+    if not (_ELECTION_CALL_RE.search(title or "") and _ELECTION_CALL_RE.search(posted_title or "")):
+        return False
+    def chambers(text: str) -> set[str]:
+        return {"congress" if m.lower().startswith("congress") else "commissioners court" if m.lower().startswith("commissioner")
+                else m.lower() for m in _CHAMBER_RE.findall(text or "")}
+    mine = chambers(title)
+    if not mine or not mine & chambers(posted_title):
+        return False
+    posted_districts = set(_DISTRICT_NO_RE.findall(posted_title or ""))
+    if posted_districts:
+        return bool(posted_districts & set(_DISTRICT_NO_RE.findall(f"{title or ''} {(summary or '')[:900]}")))
+    return bool(_vacancy_reasons(title) & _vacancy_reasons(posted_title)) and not set(_DISTRICT_NO_RE.findall(title or ""))
+
+
 def same_ruling(title: str, posted_title: str) -> bool:
     """Two headlines that report one court ruling: both name a court and the same kind of ruling, and two names of one in
     sentence case are in the other. A ruling "again" is a new one, and so is one by a court of another level."""
