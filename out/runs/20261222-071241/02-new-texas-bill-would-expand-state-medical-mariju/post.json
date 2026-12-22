@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T13:37:41.829074+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-071241/02-new-texas-bill-would-expand-state-medical-mariju/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_06.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "subject": "beat:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-071241/02-new-texas-bill-would-expand-state-medical-mariju/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "New Texas bill would expand state medical marijuana program to allow cannabis flower",
+    "caption": "Doctors could use their discretion to prescribe medical cannabis under the new bill, instead of relying on a list of qualifying conditions. Under a new bill filed in Texas Legislature, doctors would be allowed to prescribe medical-grade cannabis flower to patients for wider range of reasons across the state.\n\nIf passed in 2027, the bill would mark several firsts for the medical marijuana program in the state, called the Texas Compassionate Use Program (TCUP). State Rep. Joe Moody, D- El Paso, filed House Bill 1542 on Dec. 18.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/texas/new-texas-bill-hb-1542-expand-state-medical-marijuana-program-tcup-cannabis-flower/287-331e56ce-a222-4c09-908a-f389c2244175\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f3917a7ab1851fe5",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "New Texas bill would expand state medical marijuana program to allow cannabis flower, full doctor discretion for first time",
+    "summary": "Doctors could use their discretion to prescribe medical cannabis under the new bill, instead of relying on a list of qualifying conditions. DALLAS — Under a new bill filed in Texas Legislature , doctors would be allowed to prescribe medical-grade cannabis flower to patients for wider range of reasons across the state. If passed in 2027, the bill would mark several firsts for the medical marijuana program in the state, called the Texas Compassionate Use Program (TCUP). State Rep. Joe Moody, D- El Paso, filed House Bill 1542 on Dec. 18. The bill would essentially overhaul the TCUP, which has provided low-THC cannabis to patients with limited conditions since 2015. In years since, incremental expansions to the program have included more qualifying conditions, more potent products and vaporizers. The program previously only allowed edible products. Flower has never been part of TCUP.…",
+    "url": "https://www.wfaa.com/article/news/local/texas/new-texas-bill-hb-1542-expand-state-medical-marijuana-program-tcup-cannabis-flower/287-331e56ce-a222-4c09-908a-f389c2244175",
+    "published": "2026-12-22T13:08:22+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/f2142ba1-da53-479f-8c2b-66e068dfcd60/f2142ba1-da53-479f-8c2b-66e068dfcd60_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "texas",
+        "news",
+        "health",
+        "local",
+        "politics",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.8781
+  }
+}
