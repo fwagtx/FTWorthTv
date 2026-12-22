@@ -646,6 +646,14 @@ def _split_sentences(text: str) -> list[str]:
 
 # "Here's what their plans could mean for taxpayers.": a teaser for the article, not a sentence of news (Nov 23, Texas Tribune)
 _TEASER_RE = re.compile(r"\s*(?:here[’']s|here is|here are|this is|find out|learn|read on|keep reading|see)\s+(?:what|how|why|who|where|when|the|a)\b", re.I)
+# Dec 21, render 1123: the Fort Worth Report's dek "SGS Supper Club purchased the historic Fort Worth Stockyards venue in
+# December 2025. Filings indicate what the investment company envisions." promised what the filings show and never said it;
+# the lede that does ("Taylor Sheridan’s investment company is planning $5 million in renovations ... according to
+# preliminary project filings.") then went as its repeat, and the caption told the purchase twice and never the plan. A
+# sentence whose whole news is that something shows what, how or why is a teaser: the sentence that says it carries the caption
+_PROMISE_RE = re.compile(r"[A-Z][\w'’-]*(?: [\w'’-]+){0,3} (?:indicate[sd]?|show(?:s|ed)?|reveal(?:s|ed)?|detail(?:s|ed)?|"
+                         r"outline[sd]?|explain(?:s|ed)?|hint(?:s|ed)? at|shed(?:s)? light on) (?:what|how|why|where|who|whom|which)\b"
+                         r"[^,;:\"“”()]{0,80}\.$")
 # "Watch Titans rookie Carnell Tate score ...", "Check out the play here": a sentence that points at a clip
 # Dec 15, render 910: NBC 5's "Hear from coaches and friends honoring his kindness, focus, and work ethic." opened the caption
 # of a photo card: the coaches and friends speak in the station's video, which the card does not carry
@@ -1677,9 +1685,21 @@ def _dek_said_again(out: list[str], raw_first: str) -> bool:
     home safely." ahead of "A 55-year-old man ... at a Mansfield home" and "... his wife, who managed to leave safely"."""
     if len(out) < 3 or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first:
         return False
-    dek = _content_stems(out[0]) - _LIGHT_STEMS
-    later = [_content_stems(s) for s in out[1:]]
+    dek = _act_stems(out[0]) - _LIGHT_STEMS
+    later = [_act_stems(s) for s in out[1:]]
     return len(dek) >= 2 and dek <= set().union(*later) and any(len(dek & s) >= 2 for s in later)
+
+
+# Dec 21, render 1123: the Fort Worth Report's dek "SGS Supper Club purchased the historic Fort Worth Stockyards venue in
+# December 2025." came ahead of "SGS Supper Club — owned by Sheridan, David Glasser and Dan Schryer — bought the 113-year-old
+# theater in December 2025 with plans of ...": the same sale in another verb, and the caption told it twice. A purchase is
+# one act whichever word tells it
+_SAME_ACT_STEMS = {"bought": "purchas", "buy": "purchas", "buys": "purchas", "buying": "purchas", "purchase": "purchas",
+                   "acquir": "purchas", "acquire": "purchas", "acquisition": "purchas"}
+
+
+def _act_stems(text: str) -> set[str]:
+    return {_SAME_ACT_STEMS.get(s, s) for s in _content_stems(text)}
 
 
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
@@ -1742,7 +1762,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = [p for p in parts if not re.match(r"[•·▪]\s*[^.!?]{0,60}\b(?:shop|store|sale|deals?|savings|% off|subscribe|"
                                               r"newsletter|tickets)\b", p, re.I)]   # "• MLB Shop: Cyber Monday Starts Now ..."
     parts = [re.sub(r"^[•·▪]\s*", "", p) for p in parts]
-    parts = [p for p in parts if not _CLIP_LEAD_RE.match(p) and not _TEASER_RE.match(p)]
+    parts = [p for p in parts if not _CLIP_LEAD_RE.match(p) and not _TEASER_RE.match(p) and not _PROMISE_RE.fullmatch(p)]
     parts = [p[0].upper() + p[1:] if _MID_SENTENCE_RE.match(p) else p for p in parts]    # never "IPhone" or "EBay"
     for part in parts:                                        # a sentence that opens a quote keeps going until it closes it
         if merged and (merged[-1].count('"') % 2 == 1 or merged[-1].count("“") != merged[-1].count("”")):

@@ -14675,3 +14675,53 @@ def test_render_1122_a_bill_headline_is_politics_and_its_speaker_is_introduced(s
                  extra={"scope": "local", "feed_tags": []})
     copy, _ = write_copy(hd93, settings, datetime(2026, 12, 21, 23, 43, tzinfo=timezone.utc), force_template=True)
     assert copy.caption.startswith("Texas Gov. Greg Abbott announced a Feb. 2 special election"), copy.caption
+
+
+def test_render_1123_a_teaser_dek_does_not_push_out_the_lede_it_promised(settings):
+    """Dec 21, render 1123: the Fort Worth Report's dek "SGS Supper Club purchased the historic Fort Worth Stockyards venue in
+    December 2025. Filings indicate what the investment company envisions." kept the caption of "Here’s a glimpse of Taylor
+    Sheridan’s plan for Isis Theater"; the lede that says what the filings show ($5 million in renovations) went as a repeat of
+    the teaser, and the caption told the purchase twice ("purchased ... in December 2025", "bought ... in December 2025")."""
+    from ftworthtv.writer import _PROMISE_RE, _dek_said_again, write_copy
+    title = "Here’s a glimpse of Taylor Sheridan’s plan for Isis Theater"
+    summary = ("SGS Supper Club purchased the historic Fort Worth Stockyards venue in December 2025. Filings indicate what the "
+               "investment company envisions. Taylor Sheridan’s investment company is planning $5 million in renovations that "
+               "minimally alter the exterior of the historic Isis Theater in the Fort Worth Stockyards, according to preliminary "
+               "project filings. SGS Supper Club — owned by Sheridan, David Glasser and Dan Schryer — bought the 113-year-old "
+               "theater in December 2025 with plans of transforming the venue into a 1920s-inspired Texas supper club. The company "
+               "hopes to replace non-original subway tile on the venue’s facade with new chevron-design tile. Alterations also "
+               "include replacing non-original metal poster boxes on the front facade with wooden poster boxes and enclosing the "
+               "door opening on the south facing side of the building, according to a Dec. 15 application filed with Fort "
+               "Worth’s…")
+    lede = ("Taylor Sheridan’s investment company is planning $5 million in renovations that minimally alter the exterior of the "
+            "historic Isis Theater in the Fort Worth Stockyards, according to preliminary project filings.")
+    picked = _sentences(summary, title=title)
+    assert picked[0] == lede, picked
+    assert not any("Filings indicate" in s or s.startswith("SGS Supper Club purchased") for s in picked), picked
+
+    for teaser in ("Filings indicate what the investment company envisions.", "Court records detail how the scheme worked.",
+                   "New data shows who is moving to Fort Worth.", "Police explained why the road was closed."):
+        assert _PROMISE_RE.fullmatch(teaser), teaser
+    for fact in ("Records show what was found in the car: two guns and cash.",
+                 "The filings show what the company plans, including a rooftop bar.",
+                 "Video shows the moment the truck hit the pole, police said.",
+                 "Preliminary project filings with the city indicate what the company plans.",
+                 "The council voted 7-2 to approve the plan."):
+        assert not _PROMISE_RE.fullmatch(fact), fact
+
+    raw_first = "sgs supper club purchased the historic fort worth stockyards venue in december 2025"
+    owners = ("SGS Supper Club — owned by Sheridan, David Glasser and Dan Schryer — bought the 113-year-old theater in December "
+              "2025 with plans of transforming the venue into a 1920s-inspired Texas supper club.")
+    assert _dek_said_again(["SGS Supper Club purchased the historic Fort Worth Stockyards venue in December 2025.", lede, owners],
+                           raw_first)
+    assert not _dek_said_again(["SGS Supper Club sold the historic Fort Worth Stockyards venue in December 2025.", lede, owners],
+                               "sgs supper club sold the historic fort worth stockyards venue in december 2025")
+
+    story = Story(id="a575fe64fff445e5", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/21/heres-a-glimpse-of-taylor-sheridans-plan-for-isis-theater/",
+                  published=datetime(2026, 12, 21, 23, 0, tzinfo=timezone.utc), category="culture",
+                  extra={"scope": "local", "social_tag": "@FortWorthReport", "feed_tags": []})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 22, 0, 12, tzinfo=timezone.utc), force_template=True)
+    assert copy.caption.startswith(lede), copy.caption
+    assert copy.caption.count("December 2025") == 1, copy.caption
+    assert "Filings indicate" not in copy.caption, copy.caption
