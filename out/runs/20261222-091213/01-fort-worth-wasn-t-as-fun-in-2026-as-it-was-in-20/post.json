@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-091213/01-fort-worth-wasn-t-as-fun-in-2026-as-it-was-in-20/post.jpg",
+    "credit": "Photo: Nicolas Henderson via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
+    "photo_id": "lib-downtown-fort-worth-in-2015-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-091213/01-fort-worth-wasn-t-as-fun-in-2026-as-it-was-in-20/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Fort Worth wasn't as fun in 2026 as it was in 2025, report says",
+    "caption": "Fort Worth may still know how to have a good time, but apparently 2026 wasn't quite as much fun as last year. The city has slipped to No. 59 on WalletHub's ranking of the most fun cities in America for the year, down four spots from its No. 55 place in 2025.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/city-life/fun-cities-fort-worth-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b781091740ba1401",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth wasn't as fun in 2026 as it was in 2025, report says",
+    "summary": "Fort Worth may still know how to have a good time, but apparently 2026 wasn't quite as much fun as last year. The city has slipped to No. 59 on WalletHub's ranking of the most fun cities in America for the year, down four spots from its No. 55 place in 2025 .",
+    "url": "https://fortworth.culturemap.com/news/city-life/fun-cities-fort-worth-2026/",
+    "published": "2026-12-22T15:00:02+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "City Life"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.0989
+  }
+}

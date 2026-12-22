@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T15:37:13.174252+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-091213/02-make-a-long-lasting-impact-this-holiday-season-b/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2025/December/Make-a-Long-Lasting-Impact-This-Holiday-Season-by-Recycling",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-091213/02-make-a-long-lasting-impact-this-holiday-season-b/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Make a Long-Lasting Impact This Holiday Season by Recycling",
+    "caption": "The holiday season brings enormous joy; it also generates a lot of waste. From packaging materials to decorations, from trees to electronics, the trash can pile up quickly.\n\nThe good news… most holiday waste can be reused or recycled with a few simple steps.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2025/December/Make-a-Long-Lasting-Impact-This-Holiday-Season-by-Recycling\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "roast turkey Thanksgiving food",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "2fe070de3689b563",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Make a Long-Lasting Impact This Holiday Season by Recycling",
+    "summary": "Stay informed with this twice-weekly e-newsletter sent right to your inbox. The holiday season brings enormous joy; it also generates a lot of waste. In the United States, trash volume increases approximately 25% between Thanksgiving and New Year’s Day! From packaging materials to decorations, from trees to electronics, the trash can pile up quickly. The good news… most holiday waste can be reused or recycled with a few simple steps. Arlington's Recycling and Sustainability Programs. By following these simple tips, you will make a lasting impact this holiday season.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2025/December/Make-a-Long-Lasting-Impact-This-Holiday-Season-by-Recycling",
+    "published": "2026-12-22T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2025/12/articles-holiday-recycling-tips-12-18-2025.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2025/12/articles-holiday-recycling-tips-12-18-2025.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 1,
+    "score": 0.6561
+  }
+}
