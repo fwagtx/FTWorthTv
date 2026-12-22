@@ -825,6 +825,11 @@
       "reason": "daily cap for crime reached",
       "title": "Texas man charged in ATM robbery after shooting involving Dallas ISD officer"
     },
+    "838ea875a6df5c60": {
+      "at": "2026-12-22T22:27:41.922486+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Police, Flock agree to extension to keep Texas cameras running"
+    },
     "96981536d685d325": {
       "at": "2026-12-22T16:47:42.281068+00:00",
       "reason": "daily cap for community reached",
@@ -844,6 +849,11 @@
       "at": "2026-12-22T00:16:28.678084+00:00",
       "reason": "daily cap for politics reached",
       "title": "Husband and wife Democrats campaigned together for local office and won in GOP-dominant North Texas county"
+    },
+    "bd72fefa5342f664": {
+      "at": "2026-12-22T22:27:41.922506+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "14-year-old girl killed by her mother's ex-boyfriend in North Texas"
     },
     "c3af321548042776": {
       "at": "2026-12-21T22:15:34.726473+00:00",
@@ -8906,6 +8916,11 @@
       "reason": "a founder's pitch for his own platform, sent in as a release (KELLER, Texas. dateline; reads like an ad), pictured with the Keller Recreatio",
       "title": "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole"
     },
+    "0cf54ded4bc6ed86": {
+      "at": "2026-12-22T22:27:41.921226+00:00",
+      "reason": "same news already posted: FOX 4's 'Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible' went out at ",
+      "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
+    },
     "0d2375f9243ca9af": {
       "at": "2026-11-26T14:16:03.077089+00:00",
       "reason": "another DFW city's cold case: FOX 4's Trackdown appeal for a Dallas shooting from earlier this year, not Fort Worth news",
@@ -11519,6 +11534,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "How Texas GSP Rescue makes a difference for dogs in need: 11 Days of Giving"
     },
+    "6a0d3ad7916b6e39": {
+      "at": "2026-12-22T22:20:11.888730+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Ready to soar: F-35 flyover at Armed Forces Bowl game in Fort Worth"
+    },
     "6bfe6e7a2c04f61b": {
       "at": "2026-12-22T15:42:27.942060+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11540,7 +11560,7 @@
       "title": "As Texas tightens THC restrictions, medical cannabis provider expands access to patients"
     },
     "8be765e25149e760": {
-      "at": "2026-12-22T20:06:38.569162+00:00",
+      "at": "2026-12-22T22:20:11.888730+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
     },
@@ -11570,7 +11590,7 @@
       "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
     },
     "c2200abf4d2e5203": {
-      "at": "2026-12-22T20:06:38.569162+00:00",
+      "at": "2026-12-22T22:20:11.888730+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
     },
@@ -11585,7 +11605,7 @@
       "title": "Faith on a deadline: Grand Prairie church searching for new home after property put up for sale"
     },
     "cebe6fcd82a0c39a": {
-      "at": "2026-12-22T20:06:38.569162+00:00",
+      "at": "2026-12-22T22:20:11.888730+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
@@ -11595,7 +11615,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-22T20:06:38.569162+00:00",
+      "at": "2026-12-22T22:20:11.888730+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
