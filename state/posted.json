@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 2
+    "2026-12-22": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -360,7 +360,10 @@
       "weather": 2
     },
     "2026-12-22": {
+      "community": 1,
+      "crime": 1,
       "politics": 1,
+      "sports": 1,
       "traffic": 1
     }
   },
@@ -532,7 +535,8 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 2
+      "rss": 4,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -707,7 +711,8 @@
       "texas": 3
     },
     "2026-12-22": {
-      "local": 2
+      "dfw": 2,
+      "local": 3
     }
   },
   "deferred": {
@@ -823,7 +828,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T06:30:00-06:00",
+  "last_post_at": "2026-12-22T07:45:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2752,6 +2757,19 @@
       "source": "WFAA Sports",
       "title": "Dallas PULSE unveils new mascot DJ Tempo ahead of 2027 season",
       "url": "https://www.wfaa.com/article/sports/local-sports/dallas-pulse-mascot-dj-tempo/287-071c268e-0f68-4128-a578-e62c5dd2dbd5"
+    },
+    "4ac80a6002dc076a": {
+      "at": "2026-12-22T07:45:00-06:00",
+      "category": "community",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "480343015",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7282855151433986409",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD",
+      "url": "https://www.youtube.com/watch?v=kcHOfj8xRbg"
     },
     "4c1530b7d0efa658": {
       "at": "2026-12-09T12:55:00-06:00",
@@ -7091,6 +7109,19 @@
       "title": "Arlington pastor found guilty in real estate fraud case",
       "url": "https://www.nbcdfw.com/news/local/north-texas-pastor-found-guilty-in-real-estate-fraud-case/4109007/"
     },
+    "d75c119af731b075": {
+      "at": "2026-12-22T07:20:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480342923",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3047764735035160101",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "The voice behind it: Brad Sham’s 1,000-game journey",
+      "url": "https://www.wfaa.com/article/sports/nfl/cowboys/the-voice-behind-it-brad-shams-1000-game-journey/287-d79a9042-11fe-4ca5-a02b-0c8a614e1b29"
+    },
     "d81a6ef7a93a246f": {
       "at": "2026-12-15T12:43:00-06:00",
       "category": "community",
@@ -7755,6 +7786,19 @@
       "source": "CultureMap Fort Worth",
       "title": "Fort Worth reveals date for Convention Center arena implosion",
       "url": "https://fortworth.culturemap.com/news/city-life/convention-center-implosion-january-17/"
+    },
+    "ed3a8e3a52dea248": {
+      "at": "2026-12-22T06:55:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480342874",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6834973694970645560",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Plano man faces attempted capital murder charge after allegedly beating, choking, and tackling a neighbor",
+      "url": "https://www.wfaa.com/article/news/crime/plano-arrest-capital-murder-charge-collin-county-jail/287-828c5e61-6bc6-4272-937a-61cc3bfa6904"
     },
     "ed400a365e2a1b5e": {
       "at": "2026-12-11T11:54:00-06:00",
@@ -11172,7 +11216,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 594,
+  "total_posts": 597,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11193,6 +11237,11 @@
       "at": "2026-12-21T14:12:18.300951+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother"
+    },
+    "21e75a2ffc3f29c5": {
+      "at": "2026-12-22T12:12:36.238178+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
     },
     "231ec7228de4cc4f": {
       "at": "2026-12-21T12:42:28.733378+00:00",
@@ -11279,6 +11328,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
     },
+    "ca2a3ede6f5b099f": {
+      "at": "2026-12-22T12:12:36.238178+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Faith on a deadline: Grand Prairie church searching for new home after property put up for sale"
+    },
     "cc72736d7a9ecb61": {
       "at": "2026-12-21T18:12:34.203640+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11288,6 +11342,11 @@
       "at": "2026-12-22T04:14:04.626685+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
+    },
+    "culture-stockyards-christmas-2026-3": {
+      "at": "2026-12-22T12:12:36.238178+00:00",
+      "reason": "no picture of the moment that we may use",
+      "title": "Christmas in the Stockyards 🎄"
     },
     "db7d646d3f89efaf": {
       "at": "2026-12-21T16:13:00.269201+00:00",
