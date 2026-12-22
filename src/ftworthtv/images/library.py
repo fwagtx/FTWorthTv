@@ -298,6 +298,8 @@ ROAD_BODY_CATEGORIES = ("traffic", "breaking", "crime", "weather")
 
 # a phrase that names something else carrying the same word: Baylor University Medical Center and Baylor Scott & White are
 # Dallas hospitals, not the Waco campus (Nov 22: a transplant lawsuit against the hospital drew McLane Stadium)
+CAMPUS_SPEECH = ("campus speech", "campus free speech", "free speech on campus", "speech on campus", "campus protest",
+                 "protests on campus", "campus expression", "expressive activit", "traditional public forum")
 TOPIC_EXCLUDE = {"baylor": ("medical center", "scott & white", "scott and white", "baylor health", "baylor hospital", "baylor all saints",
                             "baylor medical", "baylor college of medicine", "baylor scott"),
                  "texas-am": ("texas a&m-commerce", "texas a&m university-commerce", "a&m-commerce", "a&m commerce"),
@@ -306,9 +308,13 @@ TOPIC_EXCLUDE = {"baylor": ("medical center", "scott & white", "scott and white"
                  # the UNT campus in Denton (Avenue C dorms): the health science campus in Fort Worth is another place
                  "unt": ("unt health", "health science center", "unthsc", "hsc fort worth", "texas college of osteopathic medicine",
                          "unt system college of law", "unt dallas"),
-                 # and a K-12 school bus is no picture of a university, college or medical school
-                 "school-bus": ("university", "college", "health science", "medical school", "graduate students", "unt health"),
-                 "schools": ("university", "college", "health science", "medical school", "graduate students", "unt health")}
+                 # and a K-12 school bus is no picture of a university, college or medical school; nor of a fight over speech on
+                 # campus (Dec 22, render 1141: KXAN's "Texas bill could rollback campus speech rules challenged by students",
+                 # about the public universities' outdoor areas, drew Dell City ISD's bus)
+                 "school-bus": ("university", "college", "health science", "medical school", "graduate students", "unt health")
+                 + CAMPUS_SPEECH,
+                 "schools": ("university", "college", "health science", "medical school", "graduate students", "unt health")
+                 + CAMPUS_SPEECH}
 
 
 _HOLIDAY_AS_TIME_RE = re.compile(r"\b(?:ahead of|before|after|over|during|for) (?:the )?(?:thanksgiving|christmas)\b|"

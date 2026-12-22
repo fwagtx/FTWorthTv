@@ -1483,5 +1483,17 @@
    "school-bus"
   ],
   "lesson": "Dec 21, render 1128: WFAA's Denton restaurant closing was drafted with UNT's Crumley Hall (Michael Barera, CC BY-SA 4.0) because its customers are UNT students: a campus, team or town named only as who frequents a place is the customers, not the place, and a restaurant takes a campus only when its headline puts it there"
+ },
+ {
+  "title": "Texas bill could rollback campus speech rules challenged by students",
+  "body": "The bill would define all campus \"common outdoor areas\" as \"traditional public forums.\"",
+  "category": "politics",
+  "mode": "beat",
+  "scope": "texas",
+  "not_beat_topics": [
+   "school-bus",
+   "schools"
+  ],
+  "lesson": "Dec 22 (render 1141): KXAN's story on a bill to roll back the speech rules students challenged at the state's public universities drew the library's \"Dell City ISD school bus\" through the word students: a fight over speech on campus is a university story, and a K-12 bus is no picture of it; a Texas bill takes the Capitol"
  }
 ]

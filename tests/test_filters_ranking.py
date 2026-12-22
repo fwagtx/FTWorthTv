@@ -2074,3 +2074,15 @@ def test_render_1132_an_old_game_told_as_memories_is_a_history_feature(settings)
                extra={"feed_title": "KXAN Austin", "national": False, "feed_tags": ["Horns Report", "Austin", "Local", "Local Sports"]})
     kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a history feature (a game from years ago told as memories)"), dropped
+
+
+def test_render_1141_a_weeks_slate_of_games_is_a_listing_not_a_story():
+    """Dec 22, render 1141: NBC 5's "Who is playing in NFL Week 16? Here's the full schedule" (the league's five days of games,
+    "a Christmas Day tripleheader") was drafted as a sports text card: a week's slate is a listing, like the TV schedule."""
+    from ftworthtv.filters import game_notes
+    for title in ("Who is playing in NFL Week 16? Here's the full schedule", "NFL Week 16 schedule: Christmas tripleheader set",
+                  "College football bowl season: here's the full TV schedule", "Who's playing in the NFL on Christmas Day?"):
+        assert game_notes(title), title
+    for title in ("Cowboys rally past Eagles in Week 16", "Rangers release 2027 schedule", "Who's playing at Dickies Arena this weekend",
+                  "Here's the full schedule for Fort Worth's Christmas parade", "Fort Worth ISD changes its bell schedule"):
+        assert not game_notes(title), title

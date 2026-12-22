@@ -926,7 +926,14 @@ _GAME_NOTES_RE = re.compile(r"^(?:(?:post|pre)-?game|game|weekly|match|series|we
                            # Nov 24: WFAA's "How to watch the NFL's Thanksgiving Day games", a day after the schedule post;
                            # Dec 6, render 581: WFAA's "SEC Championship: How to watch Texas vs. Georgia, ticket info" was
                            # drafted the morning after the game, once its result had gone out: a label before the colon
-                           r"(?:^|:\s*)how to (?:watch|stream|listen)\b|\bwhere to (?:watch|stream)\b|\bwhat channel\b|\btv schedule\b", re.I)
+                           r"(?:^|:\s*)how to (?:watch|stream|listen)\b|\bwhere to (?:watch|stream)\b|\bwhat channel\b|\btv schedule\b|"
+                           # Dec 22, render 1141: NBC 5's "Who is playing in NFL Week 16? Here's the full schedule" (the league's
+                           # five days of games, "a Christmas Day tripleheader") was drafted as a sports text card: a week's
+                           # slate is a listing to look things up in, like the TV schedule
+                           r"^who(?:'s|’s| is| are) playing in (?:the )?(?:nfl|nba|mlb|nhl|mls|wnba|ncaa|college|bowl|week)\b|"
+                           r"\b(?:nfl|nba|mlb|nhl|mls|wnba|ncaa|bowl|playoffs?|week \d+)\b.*\bhere(?:'s|’s| is) the "
+                           r"(?:full |complete |entire )?(?:tv )?schedule\b|"
+                           r"\bweek \d+ (?:schedule|slate)\b", re.I)
 # Dec 7, render 611: The Hollywood Reporter's "Watch the Golden Globes Nominations Livestream" (a page to bookmark and
 # "livestream the announcement right here") was drafted as a culture post with a photo of two guests at last year's
 # ceremony: a title that offers a live stream to watch is a viewing guide, like "how to watch", and its point is a stream
@@ -7558,7 +7565,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a gambling pitch that names no Texas place, not news"))
             continue
         if game_notes(story.title):
-            dropped.append((story, "a team's game notes or quotes sheet, not a story"))
+            dropped.append((story, "a team's game notes, quotes sheet or schedule listing, not a story"))
             continue
         if story.source_kind == "rss" and stream_guide(story.title):
             dropped.append((story, "a page that offers a live stream to watch: its point is a stream we cannot show"))
