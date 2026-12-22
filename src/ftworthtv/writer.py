@@ -1702,6 +1702,41 @@ def _act_stems(text: str) -> set[str]:
     return {_SAME_ACT_STEMS.get(s, s) for s in _content_stems(text)}
 
 
+# Dec 21, render 1133: WFAA's "The voice behind it: Brad Sham’s 1,000-game journey" was captioned "As Brad Sham approaches his
+# 1,000th game as the voice of the Dallas Cowboys, he reflects on a storied career filled with iconic calls. In Super Bowl
+# XXVII, Troy Aikman connected with Michael Irvin not once but twice for touchdowns in the second quarter. On that picture-
+# perfect day in Pasadena, California, Irvin’s routes and Aikman’s ball placement made it look easy. So did the voice
+# describing it.": after the news, the feature's flashback (a game in January 1993, told as a scene) took the caption. Once
+# the caption has its news, a sentence that opens on a day ten or more years ago ("In Super Bowl XXVII", "In 1993", "Back in
+# 2006", "On that picture-perfect day") ends it: what follows is the feature's scene, not the news
+_FLASHBACK_OPEN_RE = re.compile(
+    r"^(?:Back in|In|On|During|Throughout)\s+(?:(?:the\s+)?(?:spring|summer|fall|autumn|winter|early|late|mid-?)\s*(?:of\s+)?)?"
+    r"(?P<year>(?:19|20)\d\d)\b(?!\s*(?:percent|%|-\d))|"
+    r"^(?:In|During|At|After|Before)\s+Super Bowl\s+(?P<sb>[IVXL]+)\b|"
+    r"^(?:On|In|During)\s+that\s+(?:[\w-]+\s+){0,2}?(?:day|night|afternoon|evening|morning|Sunday|Saturday|game|season)\b")
+_ROMAN = {"I": 1, "V": 5, "X": 10, "L": 50}
+
+
+def _roman(numeral: str) -> int:
+    values = [_ROMAN[c] for c in numeral.upper()]
+    return sum(-v if i + 1 < len(values) and v < values[i + 1] else v for i, v in enumerate(values))
+
+
+def flashback_opener(sentence: str, year_now: int | None = None) -> bool:
+    """'In Super Bowl XXVII, Troy Aikman connected with Michael Irvin ...', 'In 1993, ...', 'Back in 2006, ...', 'On that
+    picture-perfect day in Pasadena, ...': a sentence that opens a scene ten or more years old (render 1133). A recent year
+    ('In 2025, voters approved ...') and a day still to come ('On that day, roads will close') are not."""
+    m = _FLASHBACK_OPEN_RE.match(sentence or "")
+    if not m:
+        return False
+    year_now = year_now or datetime.now().year
+    if m.group("year"):
+        return int(m.group("year")) <= year_now - 10
+    if m.group("sb"):
+        return _roman(m.group("sb")) <= (year_now - 1966) - 10     # Super Bowl LX was played in February 2026
+    return not re.search(r"\b(?:will|would|is|are|plans?|set to)\b", sentence)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1791,6 +1826,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             if not head:
                 continue
             part = head.group(1)
+        if out and flashback_opener(part):
+            break                                             # "In Super Bowl XXVII, Troy Aikman connected ...": the feature's flashback (render 1133)
         if _SCENE_IMPERATIVE_RE.match(part):
             continue                                          # "Follow the aromas into the bakery, and sunlight pours over ...": a feature's scene-setting
         if not out and _UNIDENTIFIED_NOTE_RE.match(part):
@@ -2693,6 +2730,24 @@ _OPEN_QUOTE_SPACE_RE = re.compile(r"“[ \t]+(?=\S)")
 _CLOSE_QUOTE_SPACE_RE = re.compile(r"(?<=\S)[ \t]+”")
 
 
+# Dec 21, render 1133: NBC 5's headline "‘The backbone to our family': Loved ones remember victims of Arlington crash" went on
+# the card as typed, a curly quote closed by a straight one. A quote the outlet opened with a curly ‘ closes with ’: the
+# first straight mark after it that ends a word (never one inside a word, "can't") is its close. A headline typed straight
+# throughout keeps its straight marks
+_CURLY_OPEN_RE = re.compile(r"(?:^|(?<=[\s(\[—–-]))‘(?=\S)")
+_SINGLE_CLOSE_RE = re.compile(r"’|(?<=\S)'(?!\w)")
+
+
+def pair_single_quotes(text: str) -> str:
+    """'‘The backbone to our family': Loved ones ...' -> '‘The backbone to our family’: Loved ones ...' (render 1133)."""
+    text = text or ""
+    for m in list(_CURLY_OPEN_RE.finditer(text)):
+        close = _SINGLE_CLOSE_RE.search(text, m.end())
+        if close and close.group(0) == "'":
+            text = text[:close.start()] + "’" + text[close.end():]
+    return text
+
+
 def close_quote_spaces(text: str) -> str:
     """'present “ Frida ,” a' -> 'present “Frida ,” a' (the comma's own space goes elsewhere); '“ Avengers ”' -> '“Avengers”'."""
     return _CLOSE_QUOTE_SPACE_RE.sub("”", _OPEN_QUOTE_SPACE_RE.sub("“", text))
@@ -2739,13 +2794,13 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
         first_comment = first_comment.replace(f"Source: {story.source} ", f"Source: {story.source} {tag} ", 1) if f"Source: {story.source} " in first_comment else f"{tag}\n" + first_comment
     if "{photo_credit}" not in first_comment:
         first_comment += "\n{photo_credit}"
-    headline = close_quote_spaces(headline_marks(copy.headline)).strip().rstrip(".")
+    headline = pair_single_quotes(close_quote_spaces(headline_marks(copy.headline))).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
     headline = drop_headline_teaser(clean_headline_tags(headline))
     headline = smart_headline(headline, 120) if len(headline) > 120 else headline
     return copy.model_copy(update={"caption": caption, "hashtags": tags, "first_comment": first_comment,
-                                   "headline": headline or smart_headline(story.title, 110)})
+                                   "headline": headline or pair_single_quotes(smart_headline(story.title, 110))})
 
 
 # Nov 27, render 303: MLB.com's "RHP Jiménez continues comeback story, agrees to Minors deal with Rangers (source)" went on the

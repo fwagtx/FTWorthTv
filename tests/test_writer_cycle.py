@@ -14781,3 +14781,46 @@ def test_render_1128_a_city_after_in_is_where_not_a_surname():
     assert _full_name_later(first, rest, "Tillie Burgin keeps Mission Arlington's toy store open") == 0
     assert _full_name_later("Toys went out to families in Burgin and Grand Prairie.", rest,
                             "Tillie Burgin keeps Mission Arlington's toy store open") is None
+
+
+def test_render_1133_a_features_flashback_ends_the_caption():
+    """Dec 21, render 1133: WFAA's "The voice behind it: Brad Sham’s 1,000-game journey" was captioned with its dek and then the
+    feature's flashback, a scene from Super Bowl XXVII (January 1993): "In Super Bowl XXVII, Troy Aikman connected with Michael
+    Irvin ... On that picture-perfect day in Pasadena, California, ... made it look easy. So did the voice describing it." Once
+    the caption has its news, a sentence that opens a scene ten or more years old ends it."""
+    from ftworthtv.writer import flashback_opener
+    title = "The voice behind it: Brad Sham’s 1,000-game journey"
+    summary = ("As Brad Sham approaches his 1,000th game as the voice of the Dallas Cowboys, he reflects on a storied career filled "
+               "with iconic calls. In Super Bowl XXVII, Troy Aikman connected with Michael Irvin not once but twice for touchdowns in "
+               "the second quarter. On that picture-perfect day in Pasadena, California, Irvin’s routes and Aikman’s ball placement "
+               "made it look easy. So did the voice describing it. “Aikman under center, wing-left. Seven-step drop.” For almost five "
+               "decades, Brad Sham has been part of the Dallas Cowboys Radio Network.")
+    assert _sentences(summary, title=title) == [
+        "As Brad Sham approaches his 1,000th game as the voice of the Dallas Cowboys, he reflects on a storied career filled with "
+        "iconic calls."]
+    for s in ("In Super Bowl XXVII, Troy Aikman connected with Michael Irvin.", "In 1993, the Cowboys won their third title.",
+              "Back in 2006, Texas beat USC for the title.", "In the summer of 1994, the players went on strike.",
+              "On that picture-perfect day in Pasadena, Irvin made it look easy."):
+        assert flashback_opener(s, 2026), s
+    for s in ("In 2025, voters approved the bond that pays for it.",          # a recent year is the story's context
+              "In Super Bowl LVIII, the Chiefs beat the 49ers.",              # three seasons ago
+              "On that day, roads downtown will close at 6 p.m.",             # a day still to come
+              "In 1993 percent terms, nothing changed.",
+              "The bridge opened in 1993 and closed Monday."):
+        assert not flashback_opener(s, 2026), s
+    # a flashback is cut only after the news: a story that opens on its old day is the history filter's to judge
+    assert _sentences("In 1993, the Cowboys won the Super Bowl in Pasadena. The team honored the roster Monday.")[0].startswith("In 1993")
+
+
+def test_render_1133_a_curly_quote_closes_curly_on_the_card():
+    """Dec 21, render 1133: NBC 5's "‘The backbone to our family': Loved ones remember victims of Arlington crash" went on the
+    card as typed, a curly quote closed by a straight one."""
+    from ftworthtv.writer import pair_single_quotes
+    assert pair_single_quotes("‘The backbone to our family': Loved ones remember victims of Arlington crash") == \
+        "‘The backbone to our family’: Loved ones remember victims of Arlington crash"
+    assert pair_single_quotes("Dallas Cowboys fan dies after ‘altercation' during 49ers game") == \
+        "Dallas Cowboys fan dies after ‘altercation’ during 49ers game"
+    assert pair_single_quotes("‘We can't stop': players speak") == "‘We can't stop’: players speak"     # the word's own mark stays
+    assert pair_single_quotes("'Home Alone' house for sale") == "'Home Alone' house for sale"           # straight throughout
+    assert pair_single_quotes("Marvel Studios ‘ Avengers: Doomsday' trailer") == "Marvel Studios ‘ Avengers: Doomsday' trailer"
+    assert pair_single_quotes("‘Home Alone’ house") == "‘Home Alone’ house"
