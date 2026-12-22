@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-084231/01-who-is-playing-in-nfl-week-16-here-s-the-full-sc/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-084231/01-who-is-playing-in-nfl-week-16-here-s-the-full-sc/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Who is playing in NFL Week 16? Here's the full schedule",
+    "caption": "A Christmas Day tripleheader, a recent Super Bowl rematch and more matchups with playoff implications highlight the NFL's five-day Week 16 schedule. The NFL is gifting football fans five straight days of games in Week 16.\n\nTeams have already started punching their tickets to the postseason, and the upcoming slate features plenty of matchups with playoff implications. Christmas Day features a star-studded tripleheader to go up against the NBA's traditional holiday schedule.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/nfl/nfl-week-16-schedule-games-matchups-times-tv-2026/4120442/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5d3111e8da7e4dff",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Who is playing in NFL Week 16? Here's the full schedule",
+    "summary": "A Christmas Day tripleheader, a recent Super Bowl rematch and more matchups with playoff implications highlight the NFL's five-day Week 16 schedule. The NFL is gifting football fans five straight days of games in Week 16. Teams have already started punching their tickets to the postseason, and the upcoming slate features plenty of matchups with playoff implications. What's in store for Week 16? Here's the full schedule ahead: The week opens with the Philadelphia Eagles (4-10) hosting the Houston Texans (5-9) on Christmas Eve. Christmas Day features a star-studded tripleheader to go up against the NBA's traditional holiday schedule . The NFL's Christmas kicks off with the Chicago Bears (11-3) hosting the rival Green Bay Packers (8-6) before the Buffalo Bills (12-2) visit the Denver Broncos (11-3) in a rematch of last season's AFC divisional round. The Seattle Seahawks (9-5) and Los…",
+    "url": "https://www.nbcdfw.com/news/sports/nfl/nfl-week-16-schedule-games-matchups-times-tv-2026/4120442/",
+    "published": "2026-12-22T14:16:46+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/web-261221-caleb-mahomes-allen.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8993
+  }
+}
