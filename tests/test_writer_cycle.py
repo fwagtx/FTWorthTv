@@ -15250,3 +15250,48 @@ def test_render_1155_a_ceremony_written_up_days_later_is_a_repeat_and_an_alert_c
                      summary="Wind Advisory issued by NWS Fort Worth TX. * WHAT...Winds 20 to 25 mph.", url=alert.url,
                      published=alert.published, category="weather", extra=dict(alert.extra))
     assert template_copy(no_where, settings, now).headline.startswith("Wind Advisory for Tarrant and 41 other counties")
+
+
+def test_render_1160_a_crash_survivor_years_on_is_his_story_and_an_outlets_column_is_a_column(settings):
+    """Dec 22, render 1160: NBC 5's "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds"
+    was filed as traffic for "crash" and drafted as a traffic text card, and its caption opened twice in a row on "Steven Hayes
+    survived a"; Fort Worth Weekly's "When Ya Gotta Go", its "Last Call" nightlife column about women's restrooms, was drafted
+    as culture news with the library's downtown skyline."""
+    from ftworthtv.filters import filter_stories, infer_category, outlet_column, survivor_story
+    from ftworthtv.state import State
+    from ftworthtv.writer import same_opening
+    now = datetime(2026, 12, 22, 21, 43, tzinfo=timezone.utc)
+    title = "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds"
+    summary = ("Steven Hayes survived a deadly tanker crash in North Richland Hills and is now advocating for greater emotional "
+               "support for trauma survivors. Steven Hayes survived a fiery North Texas crash that left him with permanent burn "
+               "scars, the loss of a limb and one functioning vocal cord. Five years later, he wants people to understand the "
+               "wounds they cannot see. On Dec. 22, 2021, Hayes was on his way to Fort Worth for work when his truck was struck "
+               "on Loop 820 in North Richland Hills.")
+    story = Story(id="af19affe31c1636b", source="NBC 5 DFW", source_kind="rss", title=title,
+                  url="https://www.nbcdfw.com/news/local/five-years-after-fiery-loop-820-crash-survivor-opens-up-about-the-"
+                      "wounds-no-one-can-see/4121085/", summary=summary, published=now - timedelta(minutes=18),
+                  extra={"scope": "local", "feed_tags": ["post"]})
+    assert survivor_story(title) and infer_category(story) == "community"
+    # news of its own after the comma is still news, and a comma without a years-after clause is no survivor's story
+    assert not survivor_story("Two years after crash, survivor sues trucking company")
+    assert not survivor_story("Plane crash, survivor count rises")
+    # the caption opens once, on the article's own lede
+    caps = _sentences(summary, title=title)
+    assert caps[0].startswith("Steven Hayes survived a fiery North Texas crash"), caps
+    assert sum(c.startswith("Steven Hayes survived") for c in caps) == 1, caps
+    assert same_opening("Steven Hayes survived a deadly crash.", "Steven Hayes survived a fiery crash.")
+    assert not same_opening("Fort Worth police say a man was shot.", "Fort Worth police are looking for the shooter.")
+    # the Weekly's "Last Call" is its nightlife column; another outlet's "Last Call" tag is not
+    assert outlet_column("Fort Worth Weekly", ["Last Call", "817", "arlington"])
+    assert not outlet_column("KXAN Austin", ["Last Call"]) and not outlet_column("Fort Worth Weekly", ["Metro", "817"])
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    weekly = Story(id="84cbde64796cca17", source="Fort Worth Weekly", source_kind="rss", title="When Ya Gotta Go",
+                   url="https://www.fwweekly.com/2026/12/22/when-ya-gotta-go/", published=now - timedelta(minutes=8),
+                   summary=("It’s night out on the town. Inevitably after wining and dining, nature will call, but the bathroom "
+                            "experience outside of the comforts of your own home can be problematic, particularly when it comes "
+                            "to one sacred space: the women’s restroom. Because let’s face it, not all bathrooms are created "
+                            "equal."), category_hint="culture",
+                   extra={"scope": "local", "feed_tags": ["Last Call", "817", "arlington", "bar", "fort worth", "life", "local"]})
+    kept, dropped = filter_stories([weekly], settings, state, now)
+    assert not kept and dropped[0][1].startswith("an outlet's column"), dropped

@@ -2608,6 +2608,20 @@ def opinion_section(tags) -> bool:
     return any(str(t or "").strip().lower() in _OPINION_TAGS for t in (tags or ()))
 
 
+# Dec 22, render 1160: Fort Worth Weekly's "When Ya Gotta Go" ("It's night out on the town ... not all bathrooms are created
+# equal": a night out's women's restrooms) was drafted as local culture news with the library's downtown skyline. The Weekly
+# files it under "Last Call", its nightlife column, as it files its food column under "Ate Day8 a Week": an outlet's named
+# column is a column whatever its headline says. The names are the outlet's own (another outlet's "last call" tag may be a
+# story about bar hours)
+_OUTLET_COLUMNS = {"fort worth weekly": {"last call", "ate day8 a week"}}
+
+
+def outlet_column(source: str, tags) -> bool:
+    """The feed files the item under one of the outlet's own named columns (the Weekly's "Last Call")."""
+    columns = _OUTLET_COLUMNS.get((source or "").strip().lower())
+    return bool(columns) and any(str(t or "").strip().lower() in columns for t in (tags or ()))
+
+
 # Dec 9, render 698: the Fort Worth Report runs organizations' announcements word for word and files them under "Press Release"
 # after the section ("Arts & Culture", "Press Release"): the Fort Worth Symphony Orchestra's "surpasses $4 million artistic
 # excellence campaign goal" ("FORT WORTH, Texas (Dec. 9, 2026) — The Fort Worth Symphony Orchestra (FWSO) has surpassed ...") is
@@ -6903,11 +6917,20 @@ _SURVIVOR_NEWS_RE = re.compile(r"\b(?:dies|died|dead|death|killed|kills|charged|
                                r"shootings?|stabbed|injured|hospitali[sz]ed|missing|fires?|blaze|explosion)\b", re.I)
 
 
+# Dec 22, render 1160: NBC 5's "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds" (Steven
+# Hayes, burned in a December 2021 tanker crash on Loop 820 in North Richland Hills) was filed as traffic for "crash" and
+# drafted as a traffic text card: the survivor came after a comma ("crash, survivor opens up"), which the survivor rule did not
+# read. After a years-after clause, an incident, a comma and "survivor" are a survivor's story too
+_AFTER_SURVIVOR_RE = re.compile(r"\b(?:crash(?:es)?|wrecks?|collisions?|shootings?|fires?|blaze|tornado(?:es)?|explosions?|"
+                                r"attacks?|stabbings?)\s*,\s*(?:a\s+|the\s+|one\s+)?survivors?\b", re.I)
+
+
 def survivor_story(title: str | None) -> bool:
     """'State trooper who survived horrific crash inspires future healthcare workers': the person is the story and the
-    crash their history (render 1000). Not when the rest of the headline is news of its own."""
+    crash their history (render 1000); 'Five years after a fiery crash, survivor opens up' too (render 1160). Not when the
+    rest of the headline is news of its own."""
     t = title or ""
-    m = _SURVIVOR_RE.search(t)
+    m = _SURVIVOR_RE.search(t) or (_AFTER_SURVIVOR_RE.search(t) if aftermath_story(t) else None)
     if not m:
         return False
     return not _SURVIVOR_NEWS_RE.search(f"{t[:m.start()]} {t[m.end():]}")
@@ -7973,6 +7996,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and opinion_section(story.extra.get("feed_tags")):
             dropped.append((story, "an opinion piece (the feed files it under Opinion), not news"))
+            continue
+        if story.source_kind == "rss" and outlet_column(story.source, story.extra.get("feed_tags")):
+            dropped.append((story, "an outlet's column (the feed files it under the column's name), not news"))   # render 1160
             continue
         if story.source_kind == "rss" and not story.official and release_section(story.extra.get("feed_tags")):
             dropped.append((story, "a press release (the feed files it under Press Release), not news"))

@@ -1783,6 +1783,20 @@ def lede_restates_dek(dek: str, lede: str) -> bool:
     return not any(set(re.findall(r"[a-z0-9]+", m.lower())) - known for m in marks)
 
 
+# Dec 22, render 1160: NBC 5's dek "Steven Hayes survived a deadly tanker crash in North Richland Hills and is now advocating
+# for greater emotional support for trauma survivors." opened the caption of "Five years after a fiery North Texas crash,
+# survivor opens up about his invisible wounds", and the article's lede came right after it on the same four words ("Steven
+# Hayes survived a fiery North Texas crash that left him with permanent burn scars, ..."): two sentences in a row that open the
+# same way read as a stutter, and each said something of its own, so neither restatement rule saw it. The lede is the
+# article's own sentence and the story carries on from it: the dek goes
+def same_opening(dek: str, lede: str, n: int = 4) -> bool:
+    """'Steven Hayes survived a deadly tanker crash ...' then 'Steven Hayes survived a fiery North Texas crash ...': the two
+    sentences open on the same n words (render 1160)."""
+    a = re.findall(r"[a-z0-9’']+", (dek or "").lower())[:n]
+    b = re.findall(r"[a-z0-9’']+", (lede or "").lower())[:n]
+    return len(a) == n and a == b
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -2050,6 +2064,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         out.pop(0)
     elif len(out) >= 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and lede_restates_dek(out[0], out[1]):
         out.pop(1)                                    # "High-speed rail projects in Texas may speed up ..." (render 1134)
+    elif len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and same_opening(out[0], out[1]):
+        out.pop(0)                                    # "Steven Hayes survived a ..." twice in a row (render 1160)
     out = out[:max_n]
 
     def _backref(s: str) -> bool:
