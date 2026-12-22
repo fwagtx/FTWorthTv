@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 14
+    "2026-12-22": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -366,7 +366,7 @@
       "politics": 3,
       "sports": 2,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -537,6 +537,7 @@
       "video": 2
     },
     "2026-12-22": {
+      "nws_alert": 1,
       "rss": 13,
       "video": 1
     }
@@ -714,7 +715,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 6,
+      "local": 7,
       "texas": 4
     }
   },
@@ -733,6 +734,11 @@
       "at": "2026-12-21T04:44:57.617871+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot during argument outside Fort Worth home, police say"
+    },
+    "1c2868cdd6e3302e": {
+      "at": "2026-12-22T20:11:40.649332+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Hutchins shooting suspect killed teen months after Dallas SWAT hostage standoff"
     },
     "21e75a2ffc3f29c5": {
       "at": "2026-12-22T15:43:27.379649+00:00",
@@ -891,7 +897,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T11:55:00-06:00",
+  "last_post_at": "2026-12-22T14:20:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7748,6 +7754,19 @@
       "title": "Unplanned air pollution events in the state decreased by half. How did North Texas fare?",
       "url": "https://fortworthreport.org/2026/12/14/unplanned-air-pollution-events-in-the-state-decrease-by-half-how-did-north-texas-fare/"
     },
+    "e7aab8710b6cd99a": {
+      "at": "2026-12-22T14:20:00-06:00",
+      "category": "weather",
+      "kind": "nws_alert",
+      "mode": "photo",
+      "post_id": "481172950",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7702651597082020445",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Wind Advisory: Montague; Cooke; Grayson; Fannin; Lamar; Young; Jack; Wise; Denton; Collin; Hunt; Delta; Hopkins; Stephens; Palo Pinto; Parke",
+      "url": "https://forecast.weather.gov/MapClick.php?zoneid=TXZ118"
+    },
     "e897535d5f4bf657": {
       "at": "2026-12-06T14:26:00-06:00",
       "category": "sports",
@@ -11182,6 +11201,11 @@
       "reason": "an Austin watch party (KXAN things-to-do), with Kyle Field standing in for a theater event",
       "title": "State Theatre to host free Texas vs. Texas A&M rivalry watch party"
     },
+    "e2bf83143d8174f9": {
+      "at": "2026-12-22T20:11:40.648529+00:00",
+      "reason": "same ceremony already posted: the city's \"City Dedicates Public Art, 'Touched by Time,' in Downtown Arlington\" went out Dec 18 at 4:20 pm; t",
+      "title": "Time is up for Arlington 150th observances as sculpture marks new era for city"
+    },
     "e374d49c3348520f": {
       "at": "2026-12-06T17:15:45.214295+00:00",
       "reason": "a team's all-time list (MLB.com, the best native Texans to play for the Rangers): a history feature, not news, and the caption is its windup",
@@ -11433,7 +11457,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 606,
+  "total_posts": 607,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11511,7 +11535,7 @@
       "title": "As Texas tightens THC restrictions, medical cannabis provider expands access to patients"
     },
     "8be765e25149e760": {
-      "at": "2026-12-22T16:12:24.971041+00:00",
+      "at": "2026-12-22T20:06:38.569162+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
     },
@@ -11546,12 +11570,12 @@
       "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
     },
     "c2200abf4d2e5203": {
-      "at": "2026-12-22T15:12:13.174252+00:00",
+      "at": "2026-12-22T20:06:38.569162+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
     },
     "c70884e2d073583a": {
-      "at": "2026-12-22T17:42:43.016893+00:00",
+      "at": "2026-12-22T20:06:38.569162+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
@@ -11561,7 +11585,7 @@
       "title": "Faith on a deadline: Grand Prairie church searching for new home after property put up for sale"
     },
     "cebe6fcd82a0c39a": {
-      "at": "2026-12-22T15:24:57.439863+00:00",
+      "at": "2026-12-22T20:06:38.569162+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
@@ -11571,7 +11595,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-22T18:12:22.789122+00:00",
+      "at": "2026-12-22T20:06:38.569162+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
