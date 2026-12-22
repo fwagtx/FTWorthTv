@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 8
+    "2026-12-22": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -360,7 +360,7 @@
       "weather": 2
     },
     "2026-12-22": {
-      "community": 1,
+      "community": 2,
       "crime": 2,
       "politics": 2,
       "sports": 1,
@@ -536,7 +536,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -713,7 +713,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -818,6 +818,11 @@
       "reason": "daily cap for politics reached",
       "title": "Houston considers new regulations for data centers, including noise and water protections"
     },
+    "e3e5da250f84f2d3": {
+      "at": "2026-12-22T13:33:01.252104+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspect wanted for restraining employee at gunpoint before stealing cash, gold from Plano business, police say"
+    },
     "f13ee30a03cf1c0f": {
       "at": "2026-12-22T00:44:15.706154+00:00",
       "reason": "daily cap for crime reached",
@@ -835,7 +840,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T09:25:00-06:00",
+  "last_post_at": "2026-12-22T09:50:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6158,6 +6163,19 @@
       "title": "Dallas Cowboys fan dies after ‘altercation' during 49ers game: Arlington Police",
       "url": "https://www.nbcdfw.com/news/sports/blue-star/dallas-cowboys-fan-dies-after-fight-during-49ers-game-arlington-police/4108895/"
     },
+    "b9a07cfa4dc2b5fe": {
+      "at": "2026-12-22T09:50:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480467783",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7962575315159594342",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Benbrook High School drill team leader makes ‘space for everyone’ on and off the field",
+      "url": "https://fortworthreport.org/2026/12/22/benbrook-high-school-drill-team-leader-makes-space-for-everyone-on-and-off-the-field/"
+    },
     "b9fc814365bdbc61": {
       "at": "2026-11-24T12:20:00-06:00",
       "category": "traffic",
@@ -9607,6 +9625,11 @@
       "at": "2026-11-24T12:21:45.940128+00:00",
       "reason": "City of Arlington's People Library (Dec. 5): captioned only with the city's promotional blurb, no time and no place, eleven days out; rule a"
     },
+    "5f3427ff6f9f689c": {
+      "at": "2026-12-22T13:33:01.250923+00:00",
+      "reason": "not Fort Worth or regional news: a UK cinema chain's possible sale (and the card showed a Lausanne church whose file name says 'vue ouest')",
+      "title": "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce"
+    },
     "5f35ff8505291cf3": {
       "at": "2026-12-20T23:22:14.324817+00:00",
       "reason": "a preview of today's Cowboys-Rams game, which kicked off at 3:25 pm: drafted for 5:51 it would go out mid-game; the result is the story (ren",
@@ -10790,6 +10813,11 @@
       "reason": "a recap of the week (the story so far): the AP's \"A long, strange week for Texas Tech QB Thomas Castellanos\" (\"What a week it was ...\") rete",
       "title": "A long, strange week for Texas Tech QB Thomas Castellanos leads him to Miami for CFP game"
     },
+    "cbfdcb770a56e3b1": {
+      "at": "2026-12-22T13:33:01.250893+00:00",
+      "reason": "WFAA's feed re-dated a 12-day-old AP recap: the lead puts the 3-0 shutout on Wednesday (Dec 9), and the page posted this game on Dec 10 (NBC",
+      "title": "Jake Oettinger has NHL-best 6th shutout in Stars' 3-0 win over Maple Leafs"
+    },
     "cc8450be858adb46": {
       "at": "2026-11-29T12:45:26.597747+00:00",
       "reason": "NBC 5's Small Business Saturday video for Sunday morning: the shopping day has passed, and 'North Texas shops' is not clearly Fort Worth (no",
@@ -11263,7 +11291,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 600,
+  "total_posts": 601,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11379,6 +11407,11 @@
       "at": "2026-12-21T18:12:34.203640+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
+    },
+    "cebe6fcd82a0c39a": {
+      "at": "2026-12-22T13:27:37.820731+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
     "culture-stockyards-christmas-2026-2": {
       "at": "2026-12-22T04:14:04.626685+00:00",
