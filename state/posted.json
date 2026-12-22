@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 14
+    "2026-12-21": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -349,6 +349,7 @@
       "weather": 2
     },
     "2026-12-21": {
+      "business": 1,
       "community": 2,
       "crime": 2,
       "politics": 4,
@@ -521,7 +522,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -693,7 +694,7 @@
     },
     "2026-12-21": {
       "dfw": 3,
-      "local": 8,
+      "local": 9,
       "texas": 3
     }
   },
@@ -707,6 +708,11 @@
       "at": "2026-12-21T04:44:57.617871+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot during argument outside Fort Worth home, police say"
+    },
+    "4885ee6828bef2fb": {
+      "at": "2026-12-22T00:16:28.678055+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington"
     },
     "49b20914f5b32745": {
       "at": "2026-12-21T21:49:01.923010+00:00",
@@ -727,6 +733,11 @@
       "at": "2026-12-21T23:53:45.608808+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas police officer arrested on family violence charge"
+    },
+    "b6716b3362f3b3fd": {
+      "at": "2026-12-22T00:16:28.678084+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Husband and wife Democrats campaigned together for local office and won in GOP-dominant North Texas county"
     },
     "c3af321548042776": {
       "at": "2026-12-21T22:15:34.726473+00:00",
@@ -755,7 +766,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T18:46:00-06:00",
+  "last_post_at": "2026-12-21T19:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6775,6 +6786,20 @@
       "title": "Happy Thanksgiving Fort Worth 🦃",
       "url": ""
     },
+    "d02095557b635bfc": {
+      "at": "2026-12-21T19:11:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "lead": "Banks add branches, services and prominent locations to grow Fort Worth market share.",
+      "mode": "photo",
+      "post_id": "479566728",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8392409205418866799",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Branching out: Banks focus on Fort Worth as city’s profile increases",
+      "url": "https://fortworthreport.org/2026/12/21/branching-out-banks-focus-on-fort-worth-as-citys-profile-increases/"
+    },
     "d0b011e58bd1b908": {
       "at": "2026-11-26T12:20:00-06:00",
       "category": "sports",
@@ -10998,7 +11023,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 588,
+  "total_posts": 589,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11066,7 +11091,7 @@
       "title": "BLUE SKY BANK NAMES BOK FINANCIAL VETERAN DAVID JETER CHIEF EXECUTIVE OFFICER"
     },
     "6d47dc3f1c3e9167": {
-      "at": "2026-12-21T22:13:02.132899+00:00",
+      "at": "2026-12-22T00:12:18.580534+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community"
     },
@@ -11096,7 +11121,7 @@
       "title": "Medical City Fort Worth to Expand Emergency Care Access in Edgecliff Village"
     },
     "a1fb16aa38e2fa8e": {
-      "at": "2026-12-21T22:13:02.132899+00:00",
+      "at": "2026-12-22T00:12:18.580534+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Why did this North Texas hospital suddenly close? Here's what we know"
     },
@@ -11111,7 +11136,7 @@
       "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-21T22:13:02.132899+00:00",
+      "at": "2026-12-22T00:12:18.580534+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
