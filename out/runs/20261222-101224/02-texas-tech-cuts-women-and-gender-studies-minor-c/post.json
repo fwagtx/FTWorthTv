@@ -1,0 +1,75 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T16:37:24.971041+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-101224/02-texas-tech-cuts-women-and-gender-studies-minor-c/post.jpg",
+    "credit": "Photo: Jacob Lujan for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-101224/02-texas-tech-cuts-women-and-gender-studies-minor-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Texas Tech cuts women and gender studies minor, certificates",
+    "caption": "Texas Tech is eliminating its women’s and gender studies minor, concentration and graduate certificate, giving students already pursuing those credentials until 2032 to finish. The move comes months after system Chancellor Brandon Creighton and regents ordered the system’s five institutions to phase out academic programs centered on sexual orientation and gender identity.\n\nColleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "680e46ce031d140e",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Texas Tech cuts women and gender studies minor, certificates",
+    "summary": "Colleges across Texas are eliminating or reducing such programs in the wake of the state’s ban on DEI at public universities. Texas Tech is eliminating its women’s and gender studies minor, concentration and graduate certificate, giving students already pursuing those credentials until 2032 to finish. The move comes months after system Chancellor Brandon Creighton and regents ordered the system’s five institutions to phase out academic programs centered on sexual orientation and gender identity . Officials at the Lubbock university notified students and faculty Friday, citing system requirements without specifying what those requirements were. Texas Tech spokesperson Allison Hirth said Monday administrators are working with program leaders to determine which courses and advising support students will need to finish. No faculty or staff positions will be eliminated because of the…",
+    "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies",
+    "published": "2026-12-21T23:25:59+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20250930-Texas-Tech-File-45.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Higher Education",
+        "Attorney General's Office",
+        "Brandon Creighton",
+        "Gina Hinojosa",
+        "Ken Paxton",
+        "Nathan Johnson",
+        "Texas colleges",
+        "texas higher education",
+        "Texas Legislature",
+        "Texas Tech University",
+        "Texas Tech University System"
+      ],
+      "social_tag": "@TexasTribune",
+      "scope": "texas",
+      "page_caption": "A Texas Tech Women and Gender Studies meeting room on campus in Lubbock on Oct. 1, 2025. Jacob Lujan for The Texas Tribune",
+      "page_credit": "Jacob Lujan for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20250930-Texas-Tech-File-45.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "A Texas Tech Women and Gender Studies meeting room on campus in Lubbock on Oct. 1, 2025. Jacob Lujan for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0817
+  }
+}
