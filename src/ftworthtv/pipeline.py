@@ -52,6 +52,7 @@ class RunReport:
 # a story from a feed whose dates are its build time, whose article page is older than the window or carries no date
 UNDATED_TOO_OLD = "older than the window by the article page's own date (the feed's dates are its build time)"
 STALE_RESULT_LEAD = "a game result two or more days old: the article's lead dates the game (render 1138)"
+REDATED_TOO_OLD = "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)"
 
 
 def drop_contradicted_forecasts(kept: list[Story], settings: Settings, now: datetime) -> tuple[list[Story], list[tuple[Story, str]]]:
@@ -363,11 +364,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 # had posted from NBC 5 on Dec 10. The check for a result dated two days back runs again on the lead
                 report.skipped.append((story, STALE_RESULT_LEAD))
                 continue
-            if undated:
-                # the feed stamps every item with its build time: the article page's date decides (Nov 28, NBC 5)
+            if undated or story.extra.get("feed_redated"):
+                # the feed stamps every item with its build time (Nov 28, NBC 5), or a wire story with its last edit (Dec 22,
+                # render 1139, WFAA's AP copy): the article page's date decides
                 window = float(settings.since_hours or 14)
                 if story.published is None or story.age_hours(now) > window:
-                    report.skipped.append((story, UNDATED_TOO_OLD))
+                    report.skipped.append((story, UNDATED_TOO_OLD if undated else REDATED_TOO_OLD))
                     continue
             if cat == "other":
                 from .filters import infer_category

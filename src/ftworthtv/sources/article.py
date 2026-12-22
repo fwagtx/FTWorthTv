@@ -20,6 +20,8 @@ from ..textutil import strip_html, truncate
 log = logging.getLogger(__name__)
 
 _META_RE = re.compile(r"<meta\s+[^>]*>", re.I)
+US_ZONES = {"EST": -5 * 3600, "EDT": -4 * 3600, "CST": -6 * 3600, "CDT": -5 * 3600, "MST": -7 * 3600, "MDT": -6 * 3600,
+            "PST": -8 * 3600, "PDT": -7 * 3600}
 _ATTR_RE = re.compile(r'([a-zA-Z:_-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')')
 _IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"'][^>]*>", re.I)
 # Dec 7, render 635: "<p[^>]*>" also opened on an SVG icon's <path ...> (and <picture>, <param>, <pre>), so The Verge's
@@ -187,10 +189,12 @@ def parse_article(html: str, base_url: str) -> dict:
     paragraphs = [p for p in paragraphs if len(p) > 40 and not _SITE_NOTICE_RE.search(p)]
     paragraphs = list(dict.fromkeys(paragraphs))   # a dek set twice (one for phones, one for desktops) is said once
     published = None
-    for key in ("article:published_time", "og:updated_time", "date", "dc.date", "pubdate"):
+    # Dec 22, render 1139: WFAA's pages carry "og:article:published_time" (and the JSON-LD "datePublished" as "8:14 PM CST
+    # December 20, 2026", whose zone dateutil does not know without being told)
+    for key in ("article:published_time", "og:article:published_time", "og:updated_time", "date", "dc.date", "pubdate"):
         if meta.get(key):
             try:
-                published = dtparse.parse(meta[key])
+                published = dtparse.parse(meta[key], tzinfos=US_ZONES)
                 break
             except (ValueError, OverflowError):
                 continue
@@ -199,7 +203,7 @@ def parse_article(html: str, base_url: str) -> dict:
         m = re.search(r'"datePublished"\s*:\s*"([^"]{8,40})"', html)
         if m:
             try:
-                published = dtparse.parse(m.group(1))
+                published = dtparse.parse(m.group(1), tzinfos=US_ZONES)
             except (ValueError, OverflowError):
                 published = None
     return {
@@ -272,6 +276,19 @@ _PAGE_CHROME_RE = re.compile(r"(?:\b[A-Z][a-z]+(?: [A-Z][a-z]+)? )?\bMore Storie
                              r"(?:\s+(?:Post a Comment|Share on Tumblr|Print this article)\b)*", re.S)
 
 
+REDATED_AFTER_HOURS = 6.0       # a wire story's page dated this much before the feed's date was edited, not published, then
+_WIRE_DATELINE_RE = re.compile(r"\((?:AP|The Associated Press)\)\s*[—–-]")
+
+
+def wire_story(story: Story, page_text: str = "") -> bool:
+    """An Associated Press story an outlet runs as it comes (WFAA's "syndication" / "associatedpress" tags, or the
+    "WINNIPEG, Manitoba (AP) —" dateline): the outlet's feed may carry the wire's re-sends as new dates."""
+    tags = {str(t).strip().lower() for t in (story.extra.get("feed_tags") or [])}
+    if tags & {"associatedpress", "associated press", "ap"}:
+        return True
+    return bool(_WIRE_DATELINE_RE.search(f"{story.summary or ''} {page_text or ''}"))
+
+
 def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
@@ -287,6 +304,14 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if undated and info.get("published") and story.published is None:
         pub = info["published"]                     # the feed's dates were its build time: the page's own date counts
         story.published = pub if pub.tzinfo else pub.replace(tzinfo=timezone.utc)
+    elif info.get("published") and story.published and wire_story(story, info.get("summary", "")):
+        pub = info["published"] if info["published"].tzinfo else info["published"].replace(tzinfo=timezone.utc)
+        if (story.published - pub).total_seconds() > REDATED_AFTER_HOURS * 3600:
+            # Dec 22, renders 1138-1139: WFAA's feed dates an AP story by its last edit. "Stars' Mikko Rantanen goes on
+            # injured reserve after taking a puck to the left hand" came at 7:21 am on Tuesday; its page says it was
+            # published at 8:14 pm on Sunday ("dateModified": 7:21 AM). The page's own date is the story's
+            story.extra["feed_redated"] = story.published.isoformat()
+            story.published = pub
     if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
         log.info("article text does not match the story (%s); keeping the feed summary", story.title[:50])
         return story

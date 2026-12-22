@@ -489,3 +489,15 @@ def test_render_1100_a_regional_councils_statement_is_ours_only_when_the_descrip
     # a description with no organization stays as it was: the region's weather, a title naming our side
     assert names_our_place("north texas weather: storms possible thursday", "Rain moves in after midnight.")
     assert names_our_place("fort worth council approves budget", "The North Texas Tollway Authority was not part of the vote.")
+
+
+def test_render_1139_a_video_set_in_grand_prairie_alone_needs_our_side_in_its_description():
+    """Dec 22, render 1139: CBS Texas's "Grand Prairie church praying for a Christmas miracle" ("Joy to the world may be a
+    heavy lift this Christmas for Pastor Julius Bamibe.") was drafted as a link post: Grand Prairie spans Dallas, Tarrant and
+    Ellis counties, most of it in Dallas County. Set there alone, a video is ours only when its description says so."""
+    from ftworthtv.sources.youtube import names_our_place
+    title = "Grand Prairie church praying for a Christmas miracle"
+    assert not names_our_place(title, "Joy to the world may be a heavy lift this Christmas for Pastor Julius Bamibe.")
+    assert names_our_place(title, "The church near the Arlington city line serves families from Tarrant County.")
+    assert names_our_place("Arlington and Grand Prairie police search for a driver after a chase", "")
+    assert names_our_place("Fort Worth church praying for a Christmas miracle", "")

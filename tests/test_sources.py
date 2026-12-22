@@ -2448,3 +2448,51 @@ def test_render_958_another_version_waits_for_the_one_held_for_a_retry(settings,
     report = run(settings, now=held_at + timedelta(minutes=40), stories=[wfaa], publisher_name="dryrun")
     assert any(s.id == "wfaa" and r.startswith("the same news as a draft held for a retry") for s, r in report.skipped), \
         (report.skipped, report.dropped)
+
+
+def test_render_1139_a_wire_story_the_feed_dated_by_its_last_edit_takes_its_pages_date(monkeypatch):
+    """Dec 22, render 1139: WFAA's feed carried the AP's "Stars' Mikko Rantanen goes on injured reserve after taking a puck
+    to the left hand" at 7:21 am Tuesday, its last edit; its page says it was published at 8:14 pm Sunday ("og:article:
+    published_time" 02:14 UTC Monday, the JSON-LD "datePublished": "8:14 PM CST December 20, 2026"). An AP story takes its
+    page's date when the feed's is hours later; a local newsroom's update keeps the feed's."""
+    from datetime import datetime, timezone, timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.sources import article
+    from ftworthtv import pipeline, session
+    html = ('<html><head><meta property="og:title" content="Stars\' Mikko Rantanen goes on injured reserve"/>'
+            '<meta property="og:article:published_time" content="2026-12-21T02:14:06Z"/></head><body></body></html>')
+    assert article.parse_article(html, "https://www.wfaa.com/a")["published"] == datetime(2026, 12, 21, 2, 14, 6, tzinfo=timezone.utc)
+    ld = '<html><head></head><body><script>{"datePublished":"8:14 PM CST December 20, 2026"}</script></body></html>'
+    assert article.parse_article(ld, "https://www.wfaa.com/b")["published"] == datetime(2026, 12, 21, 2, 14, tzinfo=timezone.utc)
+
+    feed_date = datetime(2026, 12, 22, 13, 21, 32, tzinfo=timezone.utc)
+    page_date = datetime(2026, 12, 21, 2, 14, 6, tzinfo=timezone.utc)
+    title = "Stars' Mikko Rantanen goes on injured reserve after taking a puck to the left hand"
+    lead = ("WINNIPEG, Manitoba (AP) — Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on "
+            "injured reserve. Rantanen took a puck to the left hand off a stick from teammate Wyatt Johnston on Saturday night.")
+
+    def page(published):
+        return lambda url: {"title": title, "description": "Mikko Rantanen could be out long term.", "summary": lead,
+                            "published": published}
+
+    def story(tags=("stars", "syndication", "associatedpress", "sports", "nhl")):
+        return Story(id="r", source="WFAA Sports", source_kind="rss", url="https://www.wfaa.com/article/sports/nhl/stars/r/616-1",
+                     title=title, published=feed_date, extra={"feed_tags": list(tags), "scope": "dfw"},
+                     summary="Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on injured "
+                             "reserve. Rantanen took a puck to the left hand off a stick from...")
+
+    monkeypatch.setattr(article, "fetch_article", page(page_date))
+    s = article.enrich_summary(story())
+    assert s.published == page_date and s.extra.get("feed_redated") == feed_date.isoformat()
+    # the AP dateline alone marks the wire story
+    s = article.enrich_summary(story(tags=("sports",)))
+    assert s.published == page_date
+    # a local newsroom's story the feed dates by its update keeps the feed's date
+    monkeypatch.setattr(article, "fetch_article", lambda url: {**page(page_date)(url), "summary": lead.replace(" (AP) —", " —")})
+    s = article.enrich_summary(story(tags=("sports",)))
+    assert s.published == feed_date and not s.extra.get("feed_redated")
+    # a wire story edited within hours of going up keeps the feed's date
+    monkeypatch.setattr(article, "fetch_article", page(feed_date - timedelta(hours=2)))
+    s = article.enrich_summary(story())
+    assert s.published == feed_date and not s.extra.get("feed_redated")
+    assert pipeline.REDATED_TOO_OLD in session.WRITER_RETRY_REASONS

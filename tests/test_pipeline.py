@@ -1073,3 +1073,40 @@ def test_render_1138_a_result_the_article_lead_dates_days_back_is_skipped(settin
     monkeypatch.setattr(article, "enrich_summary", lead_on("Wednesday"))
     report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
     assert {s.id: r for s, r in report.skipped}.get("wfaa1") != STALE_RESULT_LEAD
+
+
+def test_render_1139_a_wire_story_its_page_dates_days_back_is_skipped(settings, now, monkeypatch):
+    """Dec 22, render 1139: WFAA's feed dated the AP's "Stars' Mikko Rantanen goes on injured reserve after taking a puck to
+    the left hand" 7:21 am Tuesday, its last edit; the page was published 8:14 pm Sunday, before the Stars' rematch at
+    Winnipeg it says the coach spoke ahead of. The article page's date decides, and the window is the render's."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import REDATED_TOO_OLD
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Stars' Mikko Rantanen goes on injured reserve after taking a puck to the left hand"
+    lead = ("WINNIPEG, Manitoba (AP) — Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on "
+            "injured reserve. Rantanen took a puck to the left hand off a stick from teammate Wyatt Johnston at Winnipeg. "
+            "Coach Glen Gulutzan said the injury is worse than a week on injured reserve.")
+
+    def story():
+        return Story(id="wfaa2", source="WFAA Sports", source_kind="rss", title=title,
+                     summary="Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on injured "
+                             "reserve. Rantanen took a puck to the left hand off a stick from...",
+                     url="https://www.wfaa.com/article/sports/nhl/stars/stars-mikko-rantanen-injured-reserve/616-2",
+                     published=now - timedelta(minutes=30), extra={"scope": "dfw", "feed_tags": ["syndication", "associatedpress"]})
+
+    def page(age):
+        return lambda url: {"title": title, "description": "Mikko Rantanen could be out long term.", "summary": lead,
+                            "published": now - age}
+
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    settings.offline = False
+    settings.since_hours = 14                       # the cycles' render window
+    monkeypatch.setattr(article, "fetch_article", page(timedelta(hours=35)))
+    report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts and why.get("wfaa2") == REDATED_TOO_OLD, why
+    monkeypatch.setattr(article, "fetch_article", page(timedelta(hours=3)))
+    report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
+    assert {s.id: r for s, r in report.skipped}.get("wfaa2") != REDATED_TOO_OLD

@@ -276,6 +276,7 @@ def cap_held(run_dir: Path) -> list[tuple[str, str, str]]:
 # 717 and 718 and was searched for again on Commons and Openverse every half hour: a moment with no picture waits like a story
 WRITER_RETRY_REASONS = ("no picture of the subject that we may use", "no summary to post: the feed gave only a headline",
                         "older than the window by the article page's own date (the feed's dates are its build time)",
+                        "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
                         "no picture of the moment that we may use")
 
 

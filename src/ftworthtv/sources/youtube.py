@@ -55,6 +55,7 @@ PLACE_WORDS = ("fort worth", "ft. worth", "ft worth", "tarrant", "tcu", "arlingt
                "white settlement", "saginaw", "crowley", "azle", "colleyville", "watauga", "forest hill", "river oaks", "lake worth",
                "aledo", "roanoke", "trophy club", "westlake", "dfw", "dallas-fort worth", "dallas/fort worth", "north texas",
                "metroplex", "cowtown", "panther island", "stockyards", "alliance airport", "dickies arena", "globe life", "at&t stadium")
+EDGE_PLACES = ("grand prairie",)   # a city on the county line, most of it in Dallas County (render 1139)
 # a station's video must name our side of the Metroplex or the region as a whole: "Dallas", "Denton" or "Texas" alone is
 # not enough (a crash into a Dallas home or a Dallas ISD vote is not Fort Worth news, however good the video)
 _CHANNEL_SUFFIX = re.compile(r"\s*[|–-]\s*(?:[^|–-]*\b(?:nbc|nbcdfw|nbc5|fox|fox4|wfaa|cbs|cbstexas|cbsnewstexas|kera|news|dfw|weather update)\b[^|–-]*)$", re.I)
@@ -204,7 +205,15 @@ def names_our_place(title: str, desc: str = "") -> bool:
     ... to North Texas nonprofits") does not become ours because it also says North Texas, and "a North Texas woman" is
     ours only when the description says she is from our side."""
     text = place_text(title).lower()
-    if any(p in text for p in PLACE_WORDS if p not in REGIONAL_WORDS) or _OUR_REGIONAL_ORG_RE.search(text):
+    ours = [p for p in PLACE_WORDS if p not in REGIONAL_WORDS and p in text]
+    if ours and all(p in EDGE_PLACES for p in ours):
+        # Dec 22, render 1139: CBS Texas's "Grand Prairie church praying for a Christmas miracle" (Fairview Baptist Church's
+        # building, where Comforter Christian Center International worships, put up for sale) was drafted as a link post.
+        # Grand Prairie spans Dallas, Tarrant and Ellis counties, most of it in Dallas County: a video set there alone is
+        # ours only when its description puts the story on our side
+        low_desc = (desc or "").lower()
+        return any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS and p not in EDGE_PLACES)
+    if ours or _OUR_REGIONAL_ORG_RE.search(text):
         return True
     if not any(p in text for p in REGIONAL_WORDS):
         return False
