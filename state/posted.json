@@ -33,7 +33,8 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 18
+    "2026-12-21": 18,
+    "2026-12-22": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -357,6 +358,10 @@
       "sports": 3,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-22": {
+      "politics": 1,
+      "traffic": 1
     }
   },
   "daily_by_kind": {
@@ -525,6 +530,9 @@
     "2026-12-21": {
       "rss": 16,
       "video": 2
+    },
+    "2026-12-22": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -697,6 +705,9 @@
       "dfw": 3,
       "local": 12,
       "texas": 3
+    },
+    "2026-12-22": {
+      "local": 2
     }
   },
   "deferred": {
@@ -765,11 +776,6 @@
       "reason": "daily cap for crime reached",
       "title": "Texas man charged in ATM robbery after shooting involving Dallas ISD officer"
     },
-    "825034f847c13d6f": {
-      "at": "2026-12-20T04:45:34.568441+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Tarrant Area Food Bank receives $5.75 million donation"
-    },
     "ab7e4f68278c94e7": {
       "at": "2026-12-21T23:53:45.608808+00:00",
       "reason": "daily cap for crime reached",
@@ -789,6 +795,11 @@
       "at": "2026-12-21T04:44:57.617895+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man shot, killed during argument outside Fort Worth home, police say"
+    },
+    "ca2a3ede6f5b099f": {
+      "at": "2026-12-22T05:03:42.180273+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Faith on a deadline: Grand Prairie church praying for a Christmas miracle"
     },
     "d4df76c5fc721478": {
       "at": "2026-12-21T22:43:58.484683+00:00",
@@ -812,7 +823,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T20:51:00-06:00",
+  "last_post_at": "2026-12-22T06:30:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2701,6 +2712,21 @@
       "title": "WANTED: Ezequiel Montemayor",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
     },
+    "4885ee6828bef2fb": {
+      "at": "2026-12-22T06:30:00-06:00",
+      "category": "politics",
+      "fill": "cap",
+      "kind": "rss",
+      "lead": "A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects.",
+      "mode": "photo",
+      "post_id": "479814724",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3899676936522649177",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington",
+      "url": "https://fortworthreport.org/2026/12/21/could-bill-put-high-speed-rail-back-on-track-one-proposal-excludes-fort-worth-arlington/"
+    },
     "4a957d22615b7e02": {
       "at": "2026-11-24T07:37:00-06:00",
       "category": "crime",
@@ -3038,6 +3064,19 @@
       "source": "NBC 5 DFW",
       "title": "Tarrant Area Food Bank to host holiday food distribution at Globe Life Field",
       "url": "https://www.nbcdfw.com/news/local/tarrant-area-food-bank-holiday-food-distribution-globe-life-field/4112755/"
+    },
+    "5672f7e32812d871": {
+      "at": "2026-12-22T06:00:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479814675",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8115991766195585465",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "‘The backbone to our family': Loved ones remember victims of Arlington crash",
+      "url": "https://www.nbcdfw.com/news/local/the-backbone-to-our-family-loved-ones-remember-victims-of-arlington-crash/4120673/"
     },
     "56865477238e9092": {
       "at": "2026-11-20T08:59:00-06:00",
@@ -11133,7 +11172,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 592,
+  "total_posts": 594,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11159,11 +11198,6 @@
       "at": "2026-12-21T12:42:28.733378+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys receiver George Pickens benched for first series against Rams, team says"
-    },
-    "3432264c15399099": {
-      "at": "2026-12-21T04:43:43.890123+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Arlington's National Medal of Honor Museum accepts world's most beautiful museum award in Paris"
     },
     "3b580ba2c886aa52": {
       "at": "2026-12-22T00:43:21.295094+00:00",
@@ -11267,7 +11301,6 @@
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "lib-corsicana-september-2017-24-h-e-b-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-downtown-fort-worth-jpg",
@@ -11346,7 +11379,8 @@
     "commons-193999286",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
-    "commons-155924038"
+    "commons-155924038",
+    "lib-2026-05-26-texas-state-capitol-11-jpg"
   ],
   "version": 1
 }
