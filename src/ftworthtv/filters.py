@@ -2629,6 +2629,26 @@ def speculation_headline(title: str) -> bool:
     return bool(_SPECULATION_HEADLINE_RE.search(title or ""))
 
 
+# Dec 22, render 1146: CBS Sports' "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach" was
+# drafted as a sports text card whose caption said Jones' comments "raise questions about Brian Schottenheimer's Cowboys future
+# and hint at Dallas' potential plans for its next head coach" and never said what Jones said: the piece reads his Tuesday radio
+# interview as a decision already made ("it appears that he may have already made the decision") and argues with him ("Jones
+# is, naturally, somewhat off base here"). A headline that says somebody dropped a hint, or calls a hint telling, cryptic or
+# subtle, is the writer's reading of somebody's words: the words are the news, and a station's report of them stays. A straight
+# "hints at" ("Jones hints at a coaching change"), "a hint of winter" and the clues police find are not this
+_HINT_READING_RE = re.compile(
+    r"\b(?:drops?|dropped|dropping)\s+(?:(?:a|an|another|some|more|the|his|her|their|its)\s+)?(?:[\w’'-]+\s+){0,2}?hints?\b"
+    r"(?!\s+of\b)|"
+    r"\b(?:telling|cryptic|subtle|not-so-subtle|ominous|revealing|intriguing|major|big|huge|massive|strong|clear)\s+hints?\b"
+    r"(?!\s+of\b)", re.I)
+
+
+def hint_reading(title: str) -> bool:
+    """'Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach': the writer's reading of somebody's
+    words, not the words (render 1146)."""
+    return bool(_HINT_READING_RE.search(title or ""))
+
+
 def first_person_headline(title: str) -> bool:
     """'I requested Flock photos of my car ...', 'My favorite albums of 2026': the writer's own first person, which the page's
     card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
@@ -7870,6 +7890,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if not story.official and speculation_headline(story.title):
             dropped.append((story, "speculation, not news: the headline is about what people will guess"))   # render 1128
+            continue
+        if not story.official and hint_reading(story.title):
+            dropped.append((story, "a writer's reading of somebody's words (\"drops telling hint\"), not news: what was said is the "
+                                   "story"))   # render 1146
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917

@@ -2119,3 +2119,33 @@ def test_render_1142_a_page_filed_under_last_december_is_old_whatever_its_feed_s
     kept, dropped = filter_stories([story("new", "https://www.arlingtontx.gov/News-Articles/2026/November/Holiday-Recycling-Drop-Off")],
                                    settings, state, now)
     assert not any("address" in why for _, why in dropped)
+
+
+def test_render_1146_a_headline_that_reads_a_hint_into_somebodys_words_is_not_news(settings):
+    """Dec 22, render 1146: CBS Sports' "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach" was
+    drafted as a sports text card whose caption said Jones' comments "raise questions" and "hint at Dallas' potential plans" and
+    never said what he said; the piece argues with him ("Jones is, naturally, somewhat off base here"). A headline that says
+    somebody dropped a hint, or calls one telling or cryptic, is the writer's reading; the words themselves stay news."""
+    from ftworthtv.filters import hint_reading
+    for title in ("Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach",
+                  "Jerry Jones drops another hint on Cowboys coaching search",
+                  "Dirk Nowitzki dropped a major hint about his Mavericks role",
+                  "Bruce Bochy's cryptic hint about the Rangers' rotation",
+                  "Cowboys owner drops hints about offseason plans"):
+        assert hint_reading(title), title
+    for title in ("Jerry Jones hints at coaching change: 'We certainly didn't anticipate' it",
+                  "Jerry Jones says Cowboys did not anticipate a change after Schottenheimer's second year",
+                  "Temperatures drop as a hint of winter arrives in North Texas",
+                  "First hint of winter weather could bring sleet to Fort Worth",
+                  "Fort Worth police find new clues in 1999 cold case",
+                  "Rangers drop opener, but Bochy hints at lineup changes"):
+        assert not hint_reading(title), title
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = _render_1128_story(
+        "aa726aa002ecf809", "CBS Sports", "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach",
+        "Jerry Jones' latest comments raise questions about Brian Schottenheimer's Cowboys future and hint at Dallas' potential "
+        "plans for its next head coach. Dallas Cowboys coach Brian Schottenheimer has been under fire all season.",
+        "https://www.cbssports.com/nfl/news/dallas-cowboys-coach-jerry-jones-brian-schottenheimers/", "local", [],
+        "CBS Sports Headlines", "2026-12-22T16:14:51+00:00")
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), datetime(2026, 12, 22, 16, 42, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1].startswith("a writer's reading of somebody's words"), dropped
