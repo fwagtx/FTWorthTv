@@ -2496,3 +2496,52 @@ def test_render_1139_a_wire_story_the_feed_dated_by_its_last_edit_takes_its_page
     s = article.enrich_summary(story())
     assert s.published == feed_date and not s.extra.get("feed_redated")
     assert pipeline.REDATED_TOO_OLD in session.WRITER_RETRY_REASONS
+
+
+def test_render_1143_a_page_unedited_since_the_night_before_is_a_resend_not_news(monkeypatch):
+    """Dec 22, render 1143: ESPN's feed carried the AP's "Texas State drops 65 points on Western Michigan in Potato Bowl rout"
+    at 8:47 am Tuesday and it was drafted for 10:40 am as a text card; the page says "datePublished" and "dateModified"
+    5:31 pm Monday (the dateline "BOISE, Idaho --", printed without "(AP)"). A page last edited hours before the date the feed
+    gives it was re-sent, not updated: its own date counts, and the result was a day late by 10:40."""
+    from datetime import datetime, timezone, timedelta
+    from ftworthtv.filters import late_result
+    from ftworthtv.models import Story
+    from ftworthtv.sources import article
+    ld = ('<html><head></head><body><script>{"datePublished":"2026-12-21T23:31:18Z","dateModified":"2026-12-21T23:31:18Z"}'
+          '</script></body></html>')
+    info = article.parse_article(ld, "https://www.espn.com/a")
+    assert info["published"] == info["modified"] == datetime(2026, 12, 21, 23, 31, 18, tzinfo=timezone.utc)
+    meta = '<html><head><meta property="article:modified_time" content="2026-12-22T09:00:00-06:00"/></head><body></body></html>'
+    assert article.parse_article(meta, "https://x/b")["modified"] == datetime(2026, 12, 22, 15, 0, tzinfo=timezone.utc)
+
+    feed_date = datetime(2026, 12, 22, 14, 47, 11, tzinfo=timezone.utc)
+    page_date = datetime(2026, 12, 21, 23, 31, 18, tzinfo=timezone.utc)
+    title = "Texas State drops 65 points on Western Michigan in Potato Bowl rout"
+    lead = ("BOISE, Idaho -- Torrance Burgess Jr. ran for 174 yards and four touchdowns, Brad Jackson accounted for 272 yards and "
+            "two scores, and Texas State rolled to a 65-17 victory over Western Michigan on Monday in the Famous Idaho Potato "
+            "Bowl at Albertsons Stadium. Texas State (8-5) moves to 4-0 in bowl games.")
+
+    def page(modified):
+        return lambda url: {"title": title, "description": "Texas State rolled to a 65-17 victory over Western Michigan on "
+                            "Monday in the Famous Idaho Potato Bowl at Albertsons Stadium.", "summary": lead,
+                            "published": page_date, "modified": modified}
+
+    def story():
+        return Story(id="t", source="ESPN College Football", source_kind="rss", title=title, published=feed_date,
+                     url="https://www.espn.com/college-football/story/_/id/50852413/texas-state-drops-65-points-wmu-potato-bowl-rout",
+                     summary="Texas State rolled to a 65-17 victory over Western Michigan on Monday in the Famous Idaho Potato "
+                             "Bowl at Albertsons Stadium.", extra={"scope": "texas"})
+
+    monkeypatch.setattr(article, "fetch_article", page(page_date))
+    s = article.enrich_summary(story())
+    assert s.published == page_date and s.extra.get("feed_redated") == feed_date.isoformat()
+    assert late_result(s.title, s.summary, s.published, datetime(2026, 12, 22, 16, 40, tzinfo=timezone.utc))
+    # a page edited within hours of the feed's date carried an update: the feed's date stands
+    monkeypatch.setattr(article, "fetch_article", page(feed_date - timedelta(hours=1)))
+    s = article.enrich_summary(story())
+    assert s.published == feed_date and not s.extra.get("feed_redated")
+    # no record of an edit, or a page time with no zone, tells nothing
+    monkeypatch.setattr(article, "fetch_article", page(None))
+    assert article.enrich_summary(story()).published == feed_date
+    monkeypatch.setattr(article, "fetch_article", page(page_date.replace(tzinfo=None)))
+    assert article.enrich_summary(story()).published == feed_date

@@ -6,7 +6,7 @@ Twitter meta tags first, then the first real image inside the article body.
 from __future__ import annotations
 
 import logging
-from datetime import timezone
+from datetime import datetime, timezone
 import re
 from html import unescape as _unescape
 from urllib.parse import urljoin
@@ -206,6 +206,22 @@ def parse_article(html: str, base_url: str) -> dict:
                 published = dtparse.parse(m.group(1), tzinfos=US_ZONES)
             except (ValueError, OverflowError):
                 published = None
+    # Dec 22, render 1143: the page's own record of its last edit, to tell a feed's re-send from an update (unedited_resend)
+    modified = None
+    for key in ("article:modified_time", "og:article:modified_time", "og:updated_time"):
+        if meta.get(key):
+            try:
+                modified = dtparse.parse(meta[key], tzinfos=US_ZONES)
+                break
+            except (ValueError, OverflowError):
+                continue
+    if modified is None:
+        m = re.search(r'"dateModified"\s*:\s*"([^"]{8,40})"', html)
+        if m:
+            try:
+                modified = dtparse.parse(m.group(1), tzinfos=US_ZONES)
+            except (ValueError, OverflowError):
+                modified = None
     return {
         "title": strip_html(meta.get("og:title") or ""),
         "description": strip_html(meta.get("og:description") or meta.get("description") or ""),
@@ -215,6 +231,7 @@ def parse_article(html: str, base_url: str) -> dict:
         "caption": next((strip_html(c).strip()[:240] for c in _FIGCAPTION_RE.findall(html)[:1]), ""),
         "figures": page_figures(html, base_url),
         "published": published,
+        "modified": modified,
     }
 
 
@@ -289,6 +306,17 @@ def wire_story(story: Story, page_text: str = "") -> bool:
     return bool(_WIRE_DATELINE_RE.search(f"{story.summary or ''} {page_text or ''}"))
 
 
+def unedited_resend(info: dict, feed_date: datetime | None) -> bool:
+    """The page's own record says it was last edited more than REDATED_AFTER_HOURS before the date the feed gives it: the feed
+    re-sent the story, it did not carry an update. Dec 22, render 1143: ESPN's feed carried the AP's "Texas State drops 65
+    points on Western Michigan in Potato Bowl rout" at 8:47 am Tuesday; the page says "datePublished" and "dateModified"
+    5:31 pm Monday, under the dateline "BOISE, Idaho --", which ESPN prints without "(AP)"."""
+    mod, pub = info.get("modified"), info.get("published")
+    if mod is None or pub is None or feed_date is None or mod.tzinfo is None or pub.tzinfo is None:
+        return False                                # a page time with no zone could be hours off: the feed's date stands
+    return (feed_date - mod).total_seconds() > REDATED_AFTER_HOURS * 3600
+
+
 def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
@@ -304,7 +332,8 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if undated and info.get("published") and story.published is None:
         pub = info["published"]                     # the feed's dates were its build time: the page's own date counts
         story.published = pub if pub.tzinfo else pub.replace(tzinfo=timezone.utc)
-    elif info.get("published") and story.published and wire_story(story, info.get("summary", "")):
+    elif info.get("published") and story.published and (wire_story(story, info.get("summary", ""))
+                                                         or unedited_resend(info, story.published)):
         pub = info["published"] if info["published"].tzinfo else info["published"].replace(tzinfo=timezone.utc)
         if (story.published - pub).total_seconds() > REDATED_AFTER_HOURS * 3600:
             # Dec 22, renders 1138-1139: WFAA's feed dates an AP story by its last edit. "Stars' Mikko Rantanen goes on
