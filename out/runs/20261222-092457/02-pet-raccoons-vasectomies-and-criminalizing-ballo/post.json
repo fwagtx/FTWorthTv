@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T15:49:57.439863+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-092457/02-pet-raccoons-vasectomies-and-criminalizing-ballo/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_09.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-092457/02-pet-raccoons-vasectomies-and-criminalizing-ballo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Some of the unusual bills Texas lawmakers are proposing for 2027",
+    "caption": "A vasectomy in exchange for reduced jail time. Even a potential criminal penalty for releasing a balloon.\n\nThose are among the more controversial ideas Texas lawmakers have put forward ahead of the 2027 legislative session, when thousands of bills are expected to be considered.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/politics/texas-bills-2027-proposals/287-ec73e7b3-a9e0-4e05-b1a4-fd1f2468e853\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "49b20914f5b32745",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027",
+    "summary": "A look at some of the more unusual proposals filed ahead of the 2027 Texas lege, including bills involving pets, child support, firearms and advertising. TEXAS, USA — A pet raccoon. A vasectomy in exchange for reduced jail time. Even a potential criminal penalty for releasing a balloon. Those are among the more controversial ideas Texas lawmakers have put forward ahead of the 2027 legislative session, when thousands of bills are expected to be considered. While many proposals focus on major issues such as education, health care, immigration and taxes, others address some much more specific — and eyebrow-raising — subjects. **Note: the TikTok videos below cover many more proposed bills not mentioned in this article.** Have you ever wanted a raccoon as a pet? One Texas lawmaker is proposing a way to make that possible. House Bill 1090, filed by state Rep. Joe Moody, D-El Paso, would…",
+    "url": "https://www.khou.com/article/news/politics/texas-bills-2027-proposals/287-ec73e7b3-a9e0-4e05-b1a4-fd1f2468e853",
+    "published": "2026-12-21T16:37:22+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KHOU/images/fdc8d15b-0b5f-4207-9d95-c5e3e2bc6141/20261104T230713/fdc8d15b-0b5f-4207-9d95-c5e3e2bc6141_750x422.jpg",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "politics",
+        "news",
+        "texas",
+        "local",
+        "home"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.0415
+  }
+}
