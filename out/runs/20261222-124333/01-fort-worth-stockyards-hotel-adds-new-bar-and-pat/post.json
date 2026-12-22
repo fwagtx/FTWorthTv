@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-124333/01-fort-worth-stockyards-hotel-adds-new-bar-and-pat/post.jpg",
+    "credit": "Photo: Daniel Lobo via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cowboy_-_Fort_Worth_Stockyards.jpg",
+    "photo_id": "lib-cowboy-fort-worth-stockyards-jpg",
+    "subject": "topic:stockyards"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-124333/01-fort-worth-stockyards-hotel-adds-new-bar-and-pat/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation",
+    "caption": "A major hotel in the historic Fort Worth Stockyards is getting a $10 million-plus makeover: The Hyatt Place Fort Worth Historic Stockyards, at 132 E. Exchange Ave., will undergo a phased renovation beginning in December.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/travel/hyatt-place-stockyards-hotel-renovation/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2fd45a79342e0dad",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation",
+    "summary": "A major hotel in the historic Fort Worth Stockyards is getting a $10 million-plus makeover: The Hyatt Place Fort Worth Historic Stockyards , at 132 E. Exchange Ave., will undergo a phased renovation beginning in December, including refreshed guestrooms, redesigned public spaces, and - most exciting of all - a new bar and a couple of patios.",
+    "url": "https://fortworth.culturemap.com/news/travel/hyatt-place-stockyards-hotel-renovation/",
+    "published": "2026-12-22T18:14:32+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Travel",
+        "News",
+        "Restaurants + Bars"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 4,
+    "score": 1.4681
+  }
+}
