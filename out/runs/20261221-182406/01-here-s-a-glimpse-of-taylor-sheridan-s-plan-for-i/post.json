@@ -1,0 +1,68 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-182406/01-here-s-a-glimpse-of-taylor-sheridan-s-plan-for-i/post.jpg",
+    "credit": "Photo: Cristian ArguetaSoto | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/21/heres-a-glimpse-of-taylor-sheridans-plan-for-isis-theater/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261221-182406/01-here-s-a-glimpse-of-taylor-sheridan-s-plan-for-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Here’s a glimpse of Taylor Sheridan’s plan for Isis Theater",
+    "caption": "Taylor Sheridan’s investment company is planning $5 million in renovations that minimally alter the exterior of the historic Isis Theater in the Fort Worth Stockyards, according to preliminary project filings. SGS Supper Club — owned by Sheridan, David Glasser and Dan Schryer — bought the 113-year-old theater in December 2025 with plans of transforming the venue into a 1920s-inspired Texas supper club.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/21/heres-a-glimpse-of-taylor-sheridans-plan-for-isis-theater/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a575fe64fff445e5",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Here’s a glimpse of Taylor Sheridan’s plan for Isis Theater",
+    "summary": "SGS Supper Club purchased the historic Fort Worth Stockyards venue in December 2025. Filings indicate what the investment company envisions. Taylor Sheridan’s investment company is planning $5 million in renovations that minimally alter the exterior of the historic Isis Theater in the Fort Worth Stockyards, according to preliminary project filings. SGS Supper Club — owned by Sheridan, David Glasser and Dan Schryer — bought the 113-year-old theater in December 2025 with plans of transforming the venue into a 1920s-inspired Texas supper club. The company hopes to replace non-original subway tile on the venue’s facade with new chevron-design tile. Alterations also include replacing non-original metal poster boxes on the front facade with wooden poster boxes and enclosing the door opening on the south facing side of the building, according to a Dec. 15 application filed with Fort Worth’s…",
+    "url": "https://fortworthreport.org/2026/12/21/heres-a-glimpse-of-taylor-sheridans-plan-for-isis-theater/",
+    "published": "2026-12-21T23:48:26+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/CAS_Isis_Theater-4-scaled-1-300x200.jpg",
+    "image_credit": "Photo: Cristian ArguetaSoto | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Arts & Culture",
+        "Business",
+        "Fort Worth Stockyards"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_caption": "The Isis Theater closed its doors in November 2023. Taylor Sheridan and his business partners acquired the historic Fort Worth Stockyards venue in 2025. (Cristian ArguetaSoto | Fort Worth Report)",
+      "page_credit": "Cristian ArguetaSoto | Fort Worth Report",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/CAS_Isis_Theater-4-scaled-1.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "The Isis Theater closed its doors in November 2023. Taylor Sheridan and his business partners acquired the historic Fort Worth Stockyards venue in 2025. (Cristian ArguetaSoto | Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.2604
+  }
+}
