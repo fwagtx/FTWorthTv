@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 15
+    "2026-12-21": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -352,6 +352,7 @@
       "business": 1,
       "community": 2,
       "crime": 2,
+      "culture": 1,
       "politics": 4,
       "sports": 3,
       "traffic": 1,
@@ -522,7 +523,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -694,7 +695,7 @@
     },
     "2026-12-21": {
       "dfw": 3,
-      "local": 9,
+      "local": 10,
       "texas": 3
     }
   },
@@ -766,7 +767,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T19:11:00-06:00",
+  "last_post_at": "2026-12-21T19:36:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5461,6 +5462,19 @@
       "title": "17-year-old killed in Fort Worth in shooting following an argument. Police searching for suspect",
       "url": "https://www.wfaa.com/article/news/crime/17-year-old-killed-fort-worth-shooting-fatal/287-4429aca4-ea51-401e-8d3d-6d28cf7e4d0e"
     },
+    "a575fe64fff445e5": {
+      "at": "2026-12-21T19:36:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479576201",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8253957319513194220",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Here’s a glimpse of Taylor Sheridan’s plan for Isis Theater",
+      "url": "https://fortworthreport.org/2026/12/21/heres-a-glimpse-of-taylor-sheridans-plan-for-isis-theater/"
+    },
     "a60f79b2d2fef8d9": {
       "at": "2026-12-13T07:20:00-06:00",
       "category": "sports",
@@ -8726,6 +8740,11 @@
       "reason": "photo does not fit: a Dell City ISD school bus for an Arlington ISD leadership conference",
       "title": "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership conference"
     },
+    "2077d7fa34b5171a": {
+      "at": "2026-12-22T00:27:12.611281+00:00",
+      "reason": "ESPN's running bowl-MVP picks column (\"Our college football experts will pick MVPs from all 37 non-playoff bowl games\", \"We'll pick MVPs\"): ",
+      "title": "Bowl MVPs: Texas State's Torrance Burgess Jr. mashes WMU for 4 TDs in Potato Bowl"
+    },
     "20e2cea9bcff75fb": {
       "at": "2026-12-15T00:17:31.174693+00:00",
       "reason": "photo does not fit: the library's downtown Fort Worth skyline stood in for NTTA's new customer service store on South Hulen Street; the arti",
@@ -11023,7 +11042,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 589,
+  "total_posts": 590,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
