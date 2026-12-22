@@ -2042,3 +2042,35 @@ def test_render_1128_another_dfw_citys_restaurant_closing_is_that_citys_news(set
     assert "tcu" not in topics_for("Burger joint popular with TCU fans closes", "food", "local", title="Burger joint popular with TCU fans closes")
     hall = "UNT opens new dining hall for students on Denton campus"
     assert "unt" in topics_for(hall, "food", "dfw", title=hall)
+
+
+def test_render_1132_an_old_game_told_as_memories_is_a_history_feature(settings):
+    """Dec 21, render 1132: KXAN's "The 2006 Rose Bowl through the eyes of current Longhorns" (today's players remembering a game
+    from twenty years ago) was drafted as a Texas sports text card for 10:27 pm: the history rule reads dated days ("On July 30,
+    1973"), and this headline names its game by its year. Told as memories, an old game is a history feature; a reunion, an
+    honor, a question, a new finding or a program named by its year ("2018 bond projects") keeps the news."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import old_year_memories
+    now = datetime(2026, 12, 22, 4, 14, tzinfo=timezone.utc)
+    for title in ("The 2006 Rose Bowl through the eyes of current Longhorns",
+                  "1994 strike: Rangers fans remember the season that never ended",
+                  "The 2011 Rangers, as told by the players who were there",
+                  "2005 Longhorns relive the drive that beat USC"):
+        assert old_year_memories(title, now), title
+    for title in ("2006 Rose Bowl champions reunite before Texas returns to Pasadena",      # a reunion
+                  "2006 Rose Bowl team to be honored at halftime",                         # an honor
+                  "The 2006 Rose Bowl: do today's Longhorns remember it?",                 # a question
+                  "2018 bond projects finally done, city says, as residents remember the delays",
+                  "The 2021 storm: Fort Worth residents remember the freeze",              # five years: not history yet
+                  "Texas returns to the Rose Bowl for the first time since 2006"):
+        assert not old_year_memories(title, now), title
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = Story(id="88088d4fd985497b", source="KXAN Austin", source_kind="rss",
+               title="The 2006 Rose Bowl through the eyes of current Longhorns",
+               summary="With another impressive campaign under head coach Steve Sarkisian, the Longhorns are back in the Rose Bowl.",
+               url="https://www.kxan.com/sports-general/horns-report/the-2006-rose-bowl-through-the-eyes-of-current-longhorns/",
+               published=datetime(2026, 12, 22, 4, 8, 24, tzinfo=timezone.utc),
+               extra={"feed_title": "KXAN Austin", "national": False, "feed_tags": ["Horns Report", "Austin", "Local", "Local Sports"]})
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a history feature (a game from years ago told as memories)"), dropped

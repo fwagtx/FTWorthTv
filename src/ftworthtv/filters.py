@@ -1718,6 +1718,33 @@ def history_feature(title: str, summary: str = "", now: datetime | None = None) 
     return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", text))
 
 
+# Dec 21, render 1132: KXAN's "The 2006 Rose Bowl through the eyes of current Longhorns" (Horns Report: today's players remember
+# watching Texas beat USC as children; the summary, "With another impressive campaign under head coach Steve Sarkisian, the
+# Longhorns are back in the Rose Bowl.") was drafted as a Texas sports text card for 10:27 pm. The history rule (render 769)
+# reads a story's dated day ("On July 30, 1973", "In 1973, ..."), and this headline names its game by its year instead: a
+# headline that opens on a game, a season, a team or an event of ten or more years ago ("The 2006 Rose Bowl", "the 1994 strike",
+# "2011 Rangers") and tells it as memories (through someone's eyes, remembered, relived, an oral history) is a history feature
+# however the outlet ties it to this season. A new finding, a question, or today in the headline (an anniversary, a reunion,
+# an honor, a death) keeps it, and so does a year that only names a program ("2018 bond projects finally done")
+_OLD_YEAR_SUBJECT_RE = re.compile(r"^\W*(?:the\s+)?((?:19|20)\d\d)(?:-\d\d)?\s+(?:(?-i:[A-Z][\w.'’&-]*)|"
+                                  r"(?-i:[a-z][\w'’-]*)(?:\s+(?-i:[a-z][\w'’-]*))?\s*:)", re.I)   # "1994 strike: ..." too
+_MEMORY_FRAME_RE = re.compile(r"\b(?:through (?:the|their|his|her|our|my) eyes(?: of)?|remember(?:s|ed|ing)?|memories|"
+                              r"recall(?:s|ed|ing)?|reliv(?:e|es|ed|ing)|revisit(?:s|ed|ing)?|look(?:s|ing)? back|"
+                              r"oral history|where are they now|as told by|nostalgi[ac]\w*)\b", re.I)
+
+
+def old_year_memories(title: str, now: datetime | None = None) -> bool:
+    """'The 2006 Rose Bowl through the eyes of current Longhorns': a headline that opens on a game, season or event ten or
+    more years old, told as memories, with no question, new finding or today in it (render 1132)."""
+    t = title or ""
+    m = _OLD_YEAR_SUBJECT_RE.search(t)
+    if not m or int(m.group(1)) > (now or datetime.now()).year - 10:
+        return False
+    if "?" in t or _NEW_FINDING_RE.search(t) or not _MEMORY_FRAME_RE.search(t):
+        return False
+    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", t))
+
+
 # Dec 19, render 1040: MLB.com's "When the great Ted Williams managed Rangers in their inaugural season" (the team site's Rangers
 # News feed: "Ted Williams is practically synonymous with baseball in America in the middle of the 20th century. He was a 19-year
 # MLB veteran whose Hall of Fame career was interrupted by military service in World War II ...") was drafted as a DFW sports
@@ -7658,6 +7685,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and history_feature(story.title, story.summary or "", now):
             dropped.append((story, "a history feature (a story told from a day decades ago), not news"))   # render 769
+            continue
+        if story.source_kind in ("rss", "video") and old_year_memories(story.title, now):
+            dropped.append((story, "a history feature (a game from years ago told as memories), not news"))   # render 1132
             continue
         if story.source_kind in ("rss", "video") and then_story(story.title, story.summary or ""):
             dropped.append((story, "a history feature (a headline that tells a finished story), not news"))   # render 1040
