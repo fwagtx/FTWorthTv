@@ -719,6 +719,11 @@
     }
   },
   "deferred": {
+    "02452d813e32bf4f": {
+      "at": "2026-12-22T16:47:42.281061+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Texas A&M Forest Service offering $130K in grants for community tree-planting projects"
+    },
     "0ab23617b893dad0": {
       "at": "2026-12-21T23:18:01.927388+00:00",
       "reason": "daily cap for politics reached",
@@ -804,6 +809,11 @@
       "reason": "daily cap for crime reached",
       "title": "Texas man charged in ATM robbery after shooting involving Dallas ISD officer"
     },
+    "96981536d685d325": {
+      "at": "2026-12-22T16:47:42.281068+00:00",
+      "reason": "daily cap for community reached",
+      "title": "How have Texas families spent school vouchers?"
+    },
     "9d480a5679ebf8cd": {
       "at": "2026-12-22T13:17:44.179528+00:00",
       "reason": "daily cap for crime reached",
@@ -838,6 +848,11 @@
       "at": "2026-12-21T22:43:58.484683+00:00",
       "reason": "daily cap for politics reached",
       "title": "Houston considers new regulations for data centers, including noise and water protections"
+    },
+    "e2bf83143d8174f9": {
+      "at": "2026-12-22T16:47:42.281022+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Time is up for Arlington 150th observances as sculpture marks new era for city"
     },
     "e3e5da250f84f2d3": {
       "at": "2026-12-22T13:33:01.252104+00:00",
@@ -11506,6 +11521,11 @@
       "at": "2026-12-22T02:42:27.826499+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas senator files AI marriage ban before OpenAI agents plan wedding"
+    },
+    "aa726aa002ecf809": {
+      "at": "2026-12-22T16:42:37.184839+00:00",
+      "reason": "retry: CBS Sports' reading of Jerry Jones' radio comments (\"drops telling hint\"), not what he said; filters.hint_reading now drops it, and a",
+      "title": "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach"
     },
     "b528cb8290ad130e": {
       "at": "2026-12-21T18:43:06.696507+00:00",
