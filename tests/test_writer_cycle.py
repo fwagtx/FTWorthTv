@@ -14990,3 +14990,27 @@ def test_render_1137_a_party_label_after_a_lawmakers_name_is_closed_up(settings)
     # a grade or a list is no party label
     assert "A- and B+" in " ".join(_sentences("The district reported grades Monday. Students with A- and B+ averages qualify "
                                               "for the program."))
+
+
+def test_render_1138_a_full_name_opening_two_sentences_takes_the_articles_short_name():
+    """Dec 22, render 1138: the Fort Worth Report's Benbrook drill team caption opened with the photo's line and then the
+    article's lead, both with "Laila Marie Myles": the second takes the short name the article quotes her by ("Laila said");
+    with no such short name, or for a place or a department, the caption stays as it is."""
+    from ftworthtv.writer import quoted_short_name, second_reference
+    text = ("Laila Marie Myles, a senior at Benbrook High School, was named to the Junior Achievement of the Chisholm Trail’s 18 "
+            "Under 18. Laila Marie Myles has performed more dances than she can remember, but one from her sophomore year stays "
+            "with her. “It was the coolest mix that we’ve ever had,” Laila said.")
+    cap = ("Laila Marie Myles, a senior at Benbrook High School, was named to the Junior Achievement of the Chisholm Trail’s 18 "
+           "Under 18. Laila Marie Myles has performed more dances than she can remember, but one from her sophomore year stays "
+           "with her.\n\nThe routine mixed pom, hip-hop and jazz on the field with her Benbrook High School drill team.")
+    assert second_reference(cap, text) == cap.replace("Laila Marie Myles has performed", "Laila has performed")
+    assert second_reference(cap, text.replace("Laila said", "she said")) == cap          # the article gives no short name
+    assert quoted_short_name("Cory Wilson", "Superintendent Cory Wilson said it matters. “We need it,” Wilson said.") == "Wilson"
+    assert quoted_short_name("Cory Wilson", "Superintendent Cory Wilson said it matters.") == ""
+    assert quoted_short_name("Jane Doe", "“It is time,” said Jane Doe, the director.") == ""
+    assert second_reference("Mattie Parker spoke Monday. Mattie Parker said the vote matters.",
+                            "“It matters,” Parker said.") == "Mattie Parker spoke Monday. Parker said the vote matters."
+    fw = "Fort Worth police said a man was shot. Fort Worth police said he died."
+    assert second_reference(fw, "Worth said") == fw
+    assert second_reference("Laila Marie Myles won. The team cheered. Laila Marie Myles smiled.", text) == \
+        "Laila Marie Myles won. The team cheered. Laila Marie Myles smiled."            # not two sentences in a row

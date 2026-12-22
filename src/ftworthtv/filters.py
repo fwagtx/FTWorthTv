@@ -506,6 +506,14 @@ def awards_trade(title: str) -> bool:
 # the business of making entertainment is the trades' beat, not a national moment: Nov 24, Variety's "Netflix Closes $380
 # Million Acquisition of Radford Studio Center" (a Studio City soundstage lot) went to a draft with a TV remote control
 _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{0,40}\b(?:acquisition|purchase|sale|buyout)\b|"
+                                # Dec 22, render 1138: Deadline's "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office
+                                # Bounce" (Europe's biggest cinema operator weighing bids; Variety's "... Vue Considers $1.92
+                                # Billion Bid as Box Office Surges" made two outlets) passed as a moment on "box office" and
+                                # drew a Swiss basilica: a company weighing, exploring or courting its own sale, a bid, a
+                                # takeover or a float is the trades' business beat, as a closed acquisition is
+                                r"\b(?:mulls?|mulling|weighs?|weighing|explores?|exploring|considers?|considering|courting|"
+                                r"fielding|entertains?|entertaining|puts? itself up for)\b.{0,40}?"
+                                r"\b(?:sale|bids?|buyers?|takeover|buyout|acquisition offers?|float(?:ation)?|ipo|listing|merger)\b|"
                                 r"\bstudio (?:center|lot|campus|complex)\b|\bsoundstages?\b|\b(?:first-look|overall|production|"
                                 r"distribution|licensing|rights|output|carriage) (?:deal|pact|agreement)\b|\bbox office (?:preview|tracking)\b|"
                                 # Nov 24, Deadline: "'Inter Alia' Starring Rosamund Pike Sells Out; ... – Broadway Box Office"

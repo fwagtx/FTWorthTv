@@ -3178,6 +3178,47 @@ def introduce_speakers(caption: str, text: str) -> str:
     return out
 
 
+# Dec 22, render 1138: the Fort Worth Report's Benbrook drill team story opened its caption with the photo's line ("Laila Marie
+# Myles, a senior at Benbrook High School, was named to ... 18 Under 18.") and went on with the article's lead ("Laila Marie Myles
+# has performed more dances than she can remember, ..."): the full name twice in two sentences. A sentence that opens with the
+# full name the sentence before it opened with takes the short name the article itself gives the person when quoting them
+# ("Laila said"); with no such short name in the article the full name stays
+_OPENING_NAME_RE = re.compile(r"(?:[A-Z][a-z]+|[A-Z]\.)(?: (?:[A-Z][a-z]+(?:-[A-Z][a-z]+)?|[A-Z]\.)){1,3}(?=[ ,’'])")
+_SENTENCE_START_RE = re.compile(r"(?:^|(?<=[.!?])[”\"’)]?\s+)(?=[A-Z])")
+_SPEAKS = r"(?:said|says|told|added|explained|recalled|wrote|noted)"
+
+
+def second_reference(caption: str, text: str) -> str:
+    """'Laila Marie Myles, a senior ... was named ... Laila Marie Myles has performed ...' -> '... Laila has performed ...': a
+    person's full name opening two sentences in a row becomes, the second time, the short name the article quotes them by."""
+    out = caption or ""
+    previous = ""
+    for start in [m.end() for m in _SENTENCE_START_RE.finditer(out)]:
+        m = _OPENING_NAME_RE.match(out, start)
+        name = m.group(0) if m else ""
+        if name and name == previous and not any(w in _NOT_FIRST_NAMES for w in name.split()):
+            short = quoted_short_name(name, text)
+            if short:
+                return out[:start] + short + out[start + len(name):]     # one name per caption: the offsets moved
+        previous = name
+    return out
+
+
+def quoted_short_name(name: str, text: str) -> str:
+    """The part of a full name the article quotes the person by on its own ("Laila said", "said Myles"): the surname first,
+    then the given name; "" when the article only ever gives the whole name."""
+    words = name.split()
+    for i in reversed(range(len(words))):
+        part = words[i]
+        if part.endswith(".") or len(part) < 2:
+            continue
+        before = rf"(?<!{re.escape(words[i - 1])} )" if i > 0 else ""
+        after = rf"(?! {re.escape(words[i + 1])})" if i + 1 < len(words) else ""
+        if re.search(rf"{before}\b{re.escape(part)} {_SPEAKS}\b|\b{_SPEAKS} {re.escape(part)}\b{after}(?![ -][A-Z])", text or ""):
+            return part
+    return ""
+
+
 # Dec 21, render 1122: FOX 4's lead "Texas Gov. Greg Abbott on announced a Feb. 2 special election ..." lost its weekday at the
 # station (its next paragraph: "Abbott issued a proclamation on Monday"), and the caption kept the stray "on". An "on" between
 # a name and an announcing verb that goes straight on to its object is a dropped day; "on set a day early", "on approved
@@ -3833,6 +3874,7 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
     out.caption = drop_stray_on(out.caption)
     out.caption = introduce_speakers(out.caption, story.summary or "")
+    out.caption = second_reference(out.caption, story.summary or "")     # render 1138
     out.caption = introduce_listeners(out.caption, story.summary or "")
     kept = drop_unintroduced_speakers(out.caption, story.summary or "", story.title or "")
     if kept != (out.caption or ""):

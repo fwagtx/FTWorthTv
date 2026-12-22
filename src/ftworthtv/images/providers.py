@@ -954,6 +954,30 @@ def homonym_photo(titled: str, query: str, story_text: str) -> bool:
     return False
 
 
+# Dec 22, render 1138: Deadline's "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce" searched the chain's name and
+# drew Commons' "Lausanne, Basilique Notre-Dame du Valentin (vue ouest).jpg", a Swiss basilica: the file's "vue" is French for
+# "view", in lower case in a title that capitalizes its names. A one-word name the story spells with a capital is not in a file
+# whose title has that word only in lower case among capitalized names ("apple" on a fruit tree is not Apple)
+def lower_case_word(raw_title: str, word: str, story_text: str) -> bool:
+    """The file has the one-word name `word` only as a lower-case word while its title capitalizes other words, and the story
+    spells `word` as a name, with a capital (render 1138)."""
+    w = (word or "").strip()
+    raw = unquote(raw_title or "").replace("_", " ")
+    if not w or " " in w or not re.search(r"[A-Z]", raw):
+        return False
+    hits = re.findall(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", raw, re.I)
+    if not hits or any(h != h.lower() for h in hits):
+        return False
+    return bool(re.search(rf"(?<![A-Za-z])(?:{re.escape(w[:1].upper() + w[1:].lower())}|{re.escape(w.upper())})(?![A-Za-z])",
+                          story_text or ""))
+
+
+def common_word_only(raw_title: str, alts: str, plain: str, story_text: str) -> bool:
+    """Every spelling of a required name ("vue", "hippo|hippopotamus") that the file has is only a lower-case word there."""
+    present = [a for a in (alts or "").split("|") if a and f" {a} " in plain]
+    return bool(present) and all(lower_case_word(raw_title, a, story_text) for a in present)
+
+
 # Nov 26, render 286: KXAN's "Texas football grateful ahead of Texas A&M game" drew "Texas A&M Women's Volleyball at White House
 # 2026": another sport, the opponent, and a visit to the White House the story never mentions
 _SPORT_NAMES = ("football", "basketball", "baseball", "softball", "volleyball", "soccer", "hockey", "golf", "tennis", "swimming",
@@ -1366,6 +1390,9 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # Dec 4, render 507: Natchitoches, Louisiana's riverbank lights for Fort Worth's
             if require and not all(any(f" {alt} " in plain for alt in w.split("|")) for w in require):
                 continue                                      # the subject, whole and in order, in the file name or its title ("hippo|hippopotamus")
+            if require and story_text and any(common_word_only(cand.source_url.rsplit("/", 1)[-1] + " " + (cand.title or ""), w,
+                                                               plain, story_text) for w in require):
+                continue                                      # "(vue ouest)", French for "west view", is not Vue the cinema chain (render 1138)
             if require and any(all(vantage_only(plain, alt) for alt in w.split("|") if f" {alt} " in plain) for w in require):
                 continue                                      # "... seen from Reunion Tower": the view from the subject, not the subject
             if require and len(require[0].split()) > 1 and \

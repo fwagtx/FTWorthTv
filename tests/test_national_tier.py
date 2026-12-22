@@ -760,3 +760,19 @@ def test_render_1099_a_fire_that_closes_a_business_and_a_stations_county_tag(set
     story.extra = {"feed_tags": ["local"]}
     kept, dropped = filter_stories([story], settings, state, now)
     assert [k.id for k in kept] == ["h"]
+
+
+def test_render_1138_a_company_weighing_its_own_sale_is_trade_news():
+    """Dec 22, render 1138: Deadline's "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce" (Variety's "... Vue
+    Considers $1.92 Billion Bid ..." made two outlets) passed as a moment on "box office": a company weighing, exploring or
+    courting its own sale, a bid or a float is the trades' business beat, as a closed acquisition is."""
+    from ftworthtv.filters import industry_trade
+    for t in ("UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce",
+              "European Movie Theater Chain Vue Considers $1.92 Billion Bid as Box Office Surges",
+              "Paramount explores sale of BET", "Lionsgate weighing bids for its studio arm",
+              "A24 courting buyers ahead of possible IPO"):
+        assert industry_trade(t), t
+    for t in ("'Avatar: Fire and Ash' tops box office with $150 million opening", "Court blocks sale of TikTok",
+              "Taylor Swift weighs in on Eras Tour film's box office", "Disney considers live-action Moana sequel",
+              "Cowboys considering trading for star pass rusher", "Netflix price hike: Standard plan rises to $19.99"):
+        assert not industry_trade(t), t

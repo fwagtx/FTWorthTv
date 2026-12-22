@@ -1383,3 +1383,32 @@ def test_render_1137_a_long_captions_closing_credit_is_read_from_its_figure(sett
     # another figure's caption is another photo's credit
     other = cut("Brian Hayes for the Fort Worth Report", figure="A crowd at the plaza. (Brian Hayes for the Fort Worth Report)")
     assert full_caption(other) == other.extra["page_caption"] and not named_credit(other)
+
+
+def test_render_1138_a_lower_case_word_in_a_file_title_is_not_the_name(settings):
+    """Dec 22, render 1138: Deadline's "UK Cinema Chain Vue Mulls $2B Sale ..." searched the chain's name and drew Commons'
+    "Lausanne, Basilique Notre-Dame du Valentin (vue ouest).jpg", a Swiss basilica: the file's "vue" is French for "view", in
+    lower case in a title that capitalizes its names. The name the story spells with a capital must be a name in the file too."""
+    from ftworthtv.images.providers import PhotoCandidate, common_word_only, find_photo, lower_case_word
+    import ftworthtv.images.providers as prov
+    story = "Vue, Europe's biggest cinema operator, is courting sale interest after a box office bounce."
+    basilica = PhotoCandidate(id="a", provider="wikimedia", url="u", credit="c", license="cc-by-4.0",
+                              source_url="https://commons.wikimedia.org/wiki/File:Lausanne,_Basilique_Notre-Dame_du_Valentin_(vue_ouest).jpg",
+                              title="Lausanne, Basilique Notre-Dame du Valentin (vue ouest)")
+    cinema = PhotoCandidate(id="b", provider="wikimedia", url="u", credit="c", license="cc-by-sa-4.0",
+                            source_url="https://commons.wikimedia.org/wiki/File:Vue_cinema,_Leicester_Square.jpg",
+                            title="Vue cinema, Leicester Square")
+    orig = prov._search_each
+    try:
+        prov._search_each = lambda *a, **k: iter([[basilica, cinema]])
+        got = find_photo([("Vue", (), ("vue",))], settings, fallback=False, story_text=story)
+    finally:
+        prov._search_each = orig
+    assert got is not None and got.id == "b"
+    assert lower_case_word("Lausanne,_Basilique_Notre-Dame_du_Valentin_(vue_ouest).jpg", "vue", story)
+    assert not lower_case_word("Vue_cinema,_Leicester_Square.jpg", "vue", story)
+    assert not lower_case_word("vue cinema leicester square.jpg", "vue", story)          # a title with no capitals says nothing
+    assert not lower_case_word("Lausanne (vue ouest).jpg", "vue", "The view from the hill over Lausanne.")   # no name in the story
+    assert lower_case_word("Fresh apple on a tree, Fort Worth.jpg", "apple", "Apple opens its first Fort Worth store.")
+    assert not common_word_only("Hippopotamus at San Antonio Zoo.jpg", "hippo|hippopotamus", " hippopotamus at san antonio zoo jpg ",
+                                "A hippopotamus was born at the zoo.")

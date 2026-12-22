@@ -51,6 +51,7 @@ class RunReport:
 
 # a story from a feed whose dates are its build time, whose article page is older than the window or carries no date
 UNDATED_TOO_OLD = "older than the window by the article page's own date (the feed's dates are its build time)"
+STALE_RESULT_LEAD = "a game result two or more days old: the article's lead dates the game (render 1138)"
 
 
 def drop_contradicted_forecasts(kept: list[Story], settings: Settings, now: datetime) -> tuple[list[Story], list[tuple[Story, str]]]:
@@ -352,6 +353,15 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 # Dec 5, render 548: CBS Sports' Kalshi piece on the Cowboys' playoff odds passed the filter on its one-line
                 # feed teaser; the lead the page gave carried "Kalshi promo code CBSSPORTS55" and a $55 sign-up bonus
                 report.skipped.append((story, "sports betting picks or promo, not news"))
+                continue
+            from .filters import game_result, stale_result
+            if cat == "sports" and game_result(story.title, story.summary or "") and \
+                    stale_result(story.title, story.summary or "", now.astimezone(settings.tz)):
+                # Dec 22, render 1138: WFAA's (AP) "Jake Oettinger has NHL-best 6th shutout in Stars' 3-0 win over Maple Leafs"
+                # passed the filter on its feed teaser, cut at "... beat the Toronto Maple Leafs 3-0 on...", and the lead the page
+                # gave put the game on "Wednesday night": a recap the feed re-dated thirteen days after the game, which the page
+                # had posted from NBC 5 on Dec 10. The check for a result dated two days back runs again on the lead
+                report.skipped.append((story, STALE_RESULT_LEAD))
                 continue
             if undated:
                 # the feed stamps every item with its build time: the article page's date decides (Nov 28, NBC 5)

@@ -1035,3 +1035,41 @@ def test_render_1096_a_game_result_a_day_late_is_not_queued(settings, tmp_path):
     row = [r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=early) if not r.get("skip")][0]
     assert row["at"].startswith("2026-12-20T22:"), row["at"]
     assert not any("a day late" in p for p in row["problems"]), row["problems"]
+
+
+def test_render_1138_a_result_the_article_lead_dates_days_back_is_skipped(settings, now, monkeypatch):
+    """Dec 22, render 1138: WFAA's (AP) "Jake Oettinger has NHL-best 6th shutout in Stars' 3-0 win over Maple Leafs" passed the
+    filter on its feed teaser, cut at "... beat the Toronto Maple Leafs 3-0 on...", and the lead the page gave put the game on
+    "Wednesday night", thirteen days back: the feed had re-dated the recap. The check for a result dated two days back runs
+    again on the lead (the fixture's now is a Thursday: Monday is three days back, Wednesday the night before)."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import STALE_RESULT_LEAD
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Jake Oettinger has NHL-best 6th shutout in Stars' 3-0 win over Maple Leafs"
+    teaser = ("Jake Oettinger stopped 29 shots for his NHL-leading sixth shutout of the season, his career high, and the Dallas "
+              "Stars beat the Toronto Maple Leafs 3-0 on...")
+
+    def story():
+        return Story(id="wfaa1", source="WFAA Sports", source_kind="rss", title=title, summary=teaser,
+                     url="https://www.wfaa.com/article/sports/nhl/stars/jake-oettinger-shutout-stars-maple-leafs/616-1",
+                     published=now - timedelta(minutes=30), extra={"scope": "dfw"})
+
+    def lead_on(day):
+        def lead(s, min_len=160):
+            s.summary = (f"DALLAS (AP) — Jake Oettinger stopped 30 shots for his NHL-leading sixth shutout of the season, his career "
+                         f"high, and the Dallas Stars beat the Toronto Maple Leafs 3-0 on {day} night. Tyler Seguin, Nils Lundqvist "
+                         f"and Jason Robertson scored.")
+            return s
+        return lead
+
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    settings.offline = False
+    monkeypatch.setattr(article, "enrich_summary", lead_on("Monday"))
+    report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts and why.get("wfaa1") == STALE_RESULT_LEAD, why
+    monkeypatch.setattr(article, "enrich_summary", lead_on("Wednesday"))
+    report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
+    assert {s.id: r for s, r in report.skipped}.get("wfaa1") != STALE_RESULT_LEAD
