@@ -753,6 +753,11 @@
       "reason": "daily cap for politics reached",
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
     },
+    "5991fb75fe1e016e": {
+      "at": "2026-12-22T14:13:58.036112+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man shot by Dallas ISD officer during robbery of armored truck employee faces federal charges, authorities say"
+    },
     "5e0284aa9d2e746c": {
       "at": "2026-12-22T02:43:36.564223+00:00",
       "reason": "daily cap for community reached",
@@ -11313,18 +11318,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "European Movie Theater Chain Vue Considers $1.92 Billion Bid as Box Office Surges"
     },
-    "1455371b82f1700f": {
-      "at": "2026-12-21T14:12:18.300951+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Abbott spent 30 years building power in Texas. Here's what he leaves behind"
-    },
-    "1481b17e421706c2": {
-      "at": "2026-12-21T14:12:18.300951+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth nonprofit fills 1,000 Christmas stockings in honor of founder's late brother"
-    },
     "21e75a2ffc3f29c5": {
-      "at": "2026-12-22T12:12:36.238178+00:00",
+      "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
     },
@@ -11347,6 +11342,11 @@
       "at": "2026-12-21T20:43:07.872725+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
+    },
+    "55d0d0a710741f61": {
+      "at": "2026-12-22T14:12:33.709910+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Tuition Grant Program Expanding To Make College Affordable for More Tarleton State Students"
     },
     "5e0284aa9d2e746c": {
       "at": "2026-12-22T01:12:41.459211+00:00",
@@ -11377,6 +11377,11 @@
       "at": "2026-12-21T17:12:59.574246+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Castellanos' improbable journey ends in heartbreak as Texas Tech falls in 2OT"
+    },
+    "8be765e25149e760": {
+      "at": "2026-12-22T14:12:33.709910+00:00",
+      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
+      "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
     },
     "98984a0ffd82f47e": {
       "at": "2026-12-21T21:14:32.656188+00:00",
@@ -11414,7 +11419,7 @@
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
     "ca2a3ede6f5b099f": {
-      "at": "2026-12-22T12:12:36.238178+00:00",
+      "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Faith on a deadline: Grand Prairie church searching for new home after property put up for sale"
     },
@@ -11434,7 +11439,7 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-22T12:12:36.238178+00:00",
+      "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
@@ -11449,7 +11454,7 @@
       "title": "Something Good: Twin sisters who defied medical odds graduate with honors from TWU"
     },
     "f299da377502433a": {
-      "at": "2026-12-22T03:43:20.136797+00:00",
+      "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Order early': North Texas bakery owners warn as tamale demand soars for the holidays"
     }
