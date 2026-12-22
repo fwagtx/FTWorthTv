@@ -1468,5 +1468,20 @@
   "mode": "search",
   "happened": true,
   "lesson": "Dec 21, render 1113: CBS News Texas's Starship scrub was drafted with \"Sunset in the Rocket Garden at SpaceX Starbase\" (Steve Jurvetson, CC BY 2.0), retired Starship prototypes on display: a leak that halts a countdown, a launch, a scrub or a test flight is a happening, a picture of that rocket that day or none, like another plane for an emergency landing (subject._LAUNCH_EVENT_RE with filters.space_launch_title)"
+ },
+ {
+  "title": "Korean restaurant frequented by UNT students closes",
+  "body": "A restaurant frequented by University of North Texas students has permanently closed. The Taste in Denton announced its closure on the restaurant's Facebook page. The post went on to thank Denton neighbors and \"all the UNT students\".",
+  "category": "food",
+  "scope": "dfw",
+  "mode": "beat",
+  "not_topics": [
+   "unt"
+  ],
+  "not_beat_topics": [
+   "unt",
+   "school-bus"
+  ],
+  "lesson": "Dec 21, render 1128: WFAA's Denton restaurant closing was drafted with UNT's Crumley Hall (Michael Barera, CC BY-SA 4.0) because its customers are UNT students: a campus, team or town named only as who frequents a place is the customers, not the place, and a restaurant takes a campus only when its headline puts it there"
  }
 ]

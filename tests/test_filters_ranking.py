@@ -1955,3 +1955,90 @@ def test_render_1126_an_emergency_another_state_had_is_not_breaking_news_here():
     # a city's name alone is no state: Kansas City is no Kansas
     kc = story(title, summary.replace("Milwaukee, Wisconsin .", "Kansas City on Friday."))
     assert not breaking_elsewhere(kc)
+
+
+def _render_1128_story(sid, source, title, summary, url, scope, feed_tags, feed_title, published):
+    from datetime import datetime, timezone
+    return Story(id=sid, source=source, source_kind="rss", title=title, summary=summary, url=url,
+                 published=datetime.fromisoformat(published).astimezone(timezone.utc),
+                 extra={"feed_title": feed_title, "national": False, "feed_tags": feed_tags, "scope": scope})
+
+
+def test_render_1128_a_charitys_free_toy_store_is_community_not_business():
+    """Dec 21, render 1128: FOX 4's "Mission Arlington runs free toy store for families ahead of Christmas" was filed as business
+    for "store": a charity's free store gives the toys away, like a toy drive. A store that sells toys stays business."""
+    st = Story(id="3179efbb89fcc270", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+               title="Mission Arlington runs free toy store for families ahead of Christmas",
+               summary="A North Texas charity is offering free toys to families in Arlington and Grand Prairie with just a few days "
+                       "left before Christmas. Mission Arlington has been operating its free Christmas Store since December 12.",
+               url="https://www.fox4news.com/news/mission-arlington-opens-free-toy-store-families-ahead-christmas")
+    assert infer_category(st) == "community"
+    shop = Story(id="x1", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                 title="New toy store opens at Hulen Mall with holiday sales",
+                 summary="The retailer's new Fort Worth store opened Saturday with discounts on board games and dolls.",
+                 url="https://example.com/a")
+    assert infer_category(shop) == "business"
+
+
+def test_render_1128_a_headline_about_speculation_is_not_news(settings):
+    """Dec 21, render 1128: NBC 5's "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again" (whether
+    Jones fires his coach; "any talk of the next move is nothing more than speculation") was drafted as sports news. A headline
+    that announces speculation or rumors is about the guessing; one that reports a denial or a decision is news."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import speculation_headline
+    for title in ("Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again",
+                  "Speculation swirls around Schottenheimer's future after Cowboys' loss",
+                  "Rumors fly as Rangers weigh trade for All-Star closer",
+                  "Cowboys coach the subject of rampant speculation after third straight loss"):
+        assert speculation_headline(title), title
+    for title in ("Jerry Jones shuts down speculation, says Schottenheimer will return in 2027",
+                  "Cowboys eliminated from playoff race with 30-23 loss to Rams",
+                  "Police dismiss rumors of a second shooter at Hulen Mall"):
+        assert not speculation_headline(title), title
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = _render_1128_story(
+        "0fa503d144d4e505", "NBC 5 DFW", "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again",
+        "Cowboys head coach Brian Schottenheimer has yet to win an NFC game outside of the East Division. Since Jones has said "
+        "Brian Schottenheimer will finish his second year as coach of the Cowboys, any talk of the next move is nothing more than "
+        "speculation.",
+        "https://www.nbcdfw.com/news/sports/blue-star/jerry-jones-next-move-will-be-the-subject-of-rampant-speculation-as-cowboys-"
+        "miss-playoffs-again/4120507/", "local", ["post"], "NBC 5 Dallas-Fort Worth", "2026-12-21T17:51:31+00:00")
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), datetime(2026, 12, 22, 2, 12, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1].startswith("speculation, not news"), dropped
+
+
+def test_render_1128_another_dfw_citys_restaurant_closing_is_that_citys_news(settings):
+    """Dec 21, render 1128: WFAA's "Korean restaurant frequented by UNT students closes" (The Taste, in Denton) was drafted as DFW
+    food news with UNT's Crumley Hall: one restaurant's opening or closing in another DFW city is that city's news, and its
+    customers' campus is not the restaurant. Ours stay, and so does a restaurant from elsewhere opening here."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_citys_restaurant
+    from ftworthtv.images.library import topics_for
+    title = "Korean restaurant frequented by UNT students closes"
+    summary = ("The restaurant posted about the news on their social media page, saying that the popular eatery is permanently "
+               "closed. DALLAS — A restaurant frequented by University of North Texas students has permanently closed, with a new "
+               "concept set to open in the space. The Taste in Denton announced its closure on the restaurant's Facebook page, "
+               "saying that after 10 years of running the business it would be taking a step back. The post went on to thank "
+               "Denton neighbors and \"all the UNT students\" who had made the restaurant a part of their lives.")
+    assert another_citys_restaurant(title, summary)
+    assert another_citys_restaurant("Beloved Plano bakery closes after 30 years", "")
+    assert not another_citys_restaurant("Beloved Fort Worth bakery closes after 30 years", "")
+    assert not another_citys_restaurant("Korean restaurant frequented by TCU students closes",
+                                        summary.replace("Denton", "Fort Worth").replace("University of North Texas", "TCU"))
+    assert not another_citys_restaurant("Popular Dallas taqueria opens second location",
+                                        "The taqueria's new location in Fort Worth's Near Southside opens Friday.")
+    assert not another_citys_restaurant("Denton approves new budget", "The Denton City Council approved the budget Tuesday.")
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    st = _render_1128_story(
+        "b6d8c233089fbf93", "WFAA", title, summary,
+        "https://www.wfaa.com/article/news/local/denton-county/korean-restaurant-frequented-unt-students-closes/287-dd252909-1548-"
+        "4172-bf6d-a7a2221b3971", "dfw", ["denton-county", "news", "local"], "WFAA RSS Feed: local", "2026-12-22T02:09:55+00:00")
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), datetime(2026, 12, 22, 2, 12, tzinfo=timezone.utc))
+    assert not kept and dropped[0][1] == "another city's restaurant news", dropped
+
+    # the picture: the customers' campus is not the restaurant; a campus's own dining hall is on the campus
+    assert "unt" not in topics_for(f"{title} {summary}", "food", "dfw", title=title)
+    assert "tcu" not in topics_for("Burger joint popular with TCU fans closes", "food", "local", title="Burger joint popular with TCU fans closes")
+    hall = "UNT opens new dining hall for students on Denton campus"
+    assert "unt" in topics_for(hall, "food", "dfw", title=hall)

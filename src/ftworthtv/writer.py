@@ -2109,8 +2109,13 @@ _NOT_A_GIVEN_NAME = frozenset("""mayor coach judge gov governor sen senator rep 
     texas dallas fort worth north south east west arlington tarrant county city state the new san los las el
     airport airports terminal terminals stadium arena center centre park lake river creek university college school academy
     hospital church street avenue road highway freeway parkway bridge district mall market plaza square station field hall
-    library museum zoo club company store restaurant downtown uptown midtown""".split())
+    library museum zoo club company store restaurant downtown uptown midtown mission ministries ministry foundation""".split())
 _NAME_WORD_RE = re.compile(r"[A-Z][a-z]+(?:-[A-Z][a-z]+)*")
+# Dec 21, render 1128: FOX 4's dek "A North Texas charity is offering free toys to families in Arlington and Grand Prairie ..."
+# went second, behind "Mission Arlington has been operating its free Christmas Store since December 12.", as if "Arlington"
+# were the surname of a "Mission Arlington" the headline names in full; the caption introduced the charity after naming it,
+# like a second one. A word after "in", "near", "across" or "throughout" is where something is, never who
+_PLACE_PREPOSITIONS = frozenset({"in", "near", "across", "throughout", "around", "outside"})
 
 
 def _full_name_later(first: str, rest: list[str], title: str) -> int | None:
@@ -2124,6 +2129,8 @@ def _full_name_later(first: str, rest: list[str], title: str) -> int | None:
             continue
         if (i > 0 and _NAME_WORD_RE.fullmatch(toks[i - 1])) or (i + 1 < len(toks) and _NAME_WORD_RE.fullmatch(toks[i + 1])):
             continue
+        if i > 0 and toks[i - 1].lower() in _PLACE_PREPOSITIONS:
+            continue                                                    # "families in Arlington" (render 1128)
         for m in re.finditer(rf"\b([A-Z][a-z]+) {re.escape(w)}\b", title or ""):
             full = m.group(0)
             if m.group(1).lower() in _NOT_A_GIVEN_NAME or full in first:

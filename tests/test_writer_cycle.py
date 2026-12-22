@@ -14757,3 +14757,27 @@ def test_render_1124_the_outlets_own_panel_making_its_picks_is_a_column(settings
                extra={"feed_title": "www.espn.com - TOP", "national": True, "feed_tags": [], "scope": "texas"})
     kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a column: the writer speaks of the writer's own newsroom"), dropped
+
+
+def test_render_1128_a_city_after_in_is_where_not_a_surname():
+    """Dec 21, render 1128: FOX 4's "Mission Arlington runs free toy store for families ahead of Christmas" was captioned "Mission
+    Arlington has been operating its free Christmas Store since December 12. A North Texas charity is offering free toys to
+    families in Arlington and Grand Prairie ...", as if the dek's "Arlington" were the surname of a "Mission Arlington" the
+    headline names in full: the charity was named, then introduced like a second one. A word after "in" is where, not who."""
+    title = "Mission Arlington runs free toy store for families ahead of Christmas"
+    summary = ("A North Texas charity is offering free toys to families in Arlington and Grand Prairie with just a few days left "
+               "before Christmas. ARLINGTON, Texas - A North Texas charity is offering free toys to families in Arlington and Grand "
+               "Prairie with just a few days left before Christmas. Mission Arlington has been operating its free Christmas Store "
+               "since December 12. The store offers children's toys for all ages to residents of Arlington and Grand Prairie. "
+               "Residents must show proof of residence and proof of children to be eligible to shop at the store. With Christmas "
+               "only a few days away, the store is entering one of its busiest periods.")
+    picked = _sentences(summary, title=title)
+    assert picked[0].startswith("A North Texas charity is offering free toys"), picked
+    assert picked[1].startswith("Mission Arlington has been operating"), picked
+    # a surname the dek gives alone still brings the sentence that names the person in full to the front
+    from ftworthtv.writer import _full_name_later
+    first = "Burgin said the store will stay open through Tuesday."
+    rest = ["Tillie Burgin, the founder of Mission Arlington, said demand is up.", "Families lined up early."]
+    assert _full_name_later(first, rest, "Tillie Burgin keeps Mission Arlington's toy store open") == 0
+    assert _full_name_later("Toys went out to families in Burgin and Grand Prairie.", rest,
+                            "Tillie Burgin keeps Mission Arlington's toy store open") is None

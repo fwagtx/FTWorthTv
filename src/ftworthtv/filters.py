@@ -2546,6 +2546,23 @@ _FIRST_PERSON_HEADLINE_RE = re.compile(r"^(?:I(?:'m|’m|'ve|’ve|'d|’d|'ll|�
 _QUOTE_ATTRIBUTED_RE = re.compile(r",\s*(?:\w+\s+){0,4}(?:says|said|tells|told|recalls)\b", re.I)
 
 
+# Dec 21, render 1128: NBC 5's "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again" (whether
+# Jerry Jones fires his coach, and whether Bill Belichick is next: "any talk of the next move is nothing more than speculation")
+# was drafted as sports news on a text card. A headline that announces speculation, rumors or chatter is about what people will
+# guess, not what happened, and on the page it would spread the guessing; the news it trails (the playoffs missed) went out the
+# day it happened
+_SPECULATION_HEADLINE_RE = re.compile(r"\b(?:(?:subject|object|source|center|centre|focus) of (?:\w+ ){0,2}?(?:speculation|rumou?rs?|"
+                                      r"conjecture)|speculation (?:surrounds|surrounding|swirls|swirling|mounts|mounting|grows|"
+                                      r"growing|builds|abounds|intensifies|heats up|runs (?:wild|rampant)|is rampant|is rife)|"
+                                      r"rumou?rs? (?:swirl|swirling|fly|flying|mount|mounting|abound|persist)|"
+                                      r"(?:rampant|rife|wild|endless|idle) speculation)\b", re.I)
+
+
+def speculation_headline(title: str) -> bool:
+    """'Jerry's next move will be subject of rife speculation': the headline is about people guessing (render 1128)."""
+    return bool(_SPECULATION_HEADLINE_RE.search(title or ""))
+
+
 def first_person_headline(title: str) -> bool:
     """'I requested Flock photos of my car ...', 'My favorite albums of 2026': the writer's own first person, which the page's
     card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
@@ -2797,6 +2814,35 @@ def another_citys_community_feature(title: str) -> bool:
         return False
     # a Dallas neighborhood's church food drive is Dallas's too (render 1077)
     return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS)
+
+
+# Dec 21, render 1128: WFAA's "Korean restaurant frequented by UNT students closes" (lead: "The Taste in Denton announced its
+# closure ...", filed under /local/denton-county/) was drafted as DFW food news: the headline names no city, and the place is
+# a Denton restaurant. One restaurant's opening or closing in another DFW city is that city's food news; the headline names the
+# city, or the lead sets the place there ("The Taste in Denton") and never names one of ours
+_EATERY_RE = re.compile(r"\b(?:restaurants?|eater(?:y|ies)|caf(?:e|é)s?|bakery|bakeries|diners?|bars?|pubs?|breweries|brewery|"
+                        r"taquerias?|pizzerias?|steakhouses?|bistros?|coffee shops?|food trucks?|food halls?|barbecue joints?|"
+                        r"bbq joints?|burger joints?|donut shops?|doughnut shops?)\b")
+_OPENS_CLOSES_RE = re.compile(r"\b(?:clos(?:e|es|ed|ing|ure|ures)|shutter(?:s|ed|ing)?|shuts? (?:down|its doors)|(?:re)?open(?:s|ed|ing)?|"
+                              r"relocat(?:e|es|ed|ing)|debut(?:s|ed)?|calls? it quits|last day|final day)\b")
+
+
+def another_citys_restaurant(title: str, summary: str = "") -> bool:
+    """A DFW outlet's story about one restaurant (a bar, a bakery, a cafe) opening or closing in another DFW city: the
+    headline names that city, or the lead sets the place there ("The Taste in Denton") and names none of ours."""
+    t = _plain(title)
+    if not (_EATERY_RE.search(t) and _OPENS_CLOSES_RE.search(t)):
+        return False
+    if any(re.search(r"\b" + re.escape(w) + r"\b", t) for w in _OUR_TITLE_PLACES + _TARRANT_PLACES):
+        return False
+    lead = _plain((summary or "")[:600])
+    if any(re.search(r"\b" + re.escape(w) + r"\b", lead) for w in _TARRANT_PLACES):
+        return False                                    # a Dallas taqueria's new location in Fort Worth is ours
+    elsewhere = tuple(dict.fromkeys(_NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS))
+    if any(re.search(r"\b" + re.escape(m) + r"\b", t) for m in elsewhere):
+        return True
+    return bool(re.search(r"\b(?:in|on|at) (?:downtown |uptown |old town |north |south |east |west )?(?:" +
+                          "|".join(re.escape(m) for m in elsewhere) + r")\b", lead))
 
 
 # Dec 7, render 618: WFAA's copy of the Dallas Business Journal's "Mavericks arena deal may bring downtown retail revival — as well
@@ -6853,7 +6899,10 @@ _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giv
                                # the community's, whoever hands them out
                                r"(?:present|gift|bike|bicycle|coat|jacket|blanket|grocery) giveaways?|"
                                r"(?:gives?|giving|gave|hands?|handing|handed) (?:out|away) (?:\w+ ){0,3}?(?:presents|gifts|toys|coats|"
-                               r"jackets|blankets|bikes|bicycles|backpacks|turkeys|groceries|school supplies|shoes))\b", re.I)
+                               r"jackets|blankets|bikes|bicycles|backpacks|turkeys|groceries|school supplies|shoes)|"
+                               # Dec 21, render 1128: FOX 4's "Mission Arlington runs free toy store for families ahead of
+                               # Christmas" was filed as business for "store": a charity's free store gives the toys away
+                               r"free (?:\w+ ){0,2}?(?:toy|christmas|holiday|gift|clothing|coat) (?:store|shop|closet)s?)\b", re.I)
 
 
 _SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:show|event|card)s?|lucha libre|wrestlemania|"
@@ -7746,6 +7795,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "a column: the writer speaks of the writer's own newsroom (\"full disclosure\", \"we had a story "
                                    "prepared\", \"our experts will pick\"), which would read as the page's own"))   # renders 1056, 1124
             continue
+        if not story.official and speculation_headline(story.title):
+            dropped.append((story, "speculation, not news: the headline is about what people will guess"))   # render 1128
+            continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917
             continue
@@ -7965,6 +8017,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 continue
             if tier[0] in ("texas", "dfw") and another_citys_downtown_business(story.title, story.summary or ""):
                 dropped.append((story, "another city's downtown business story"))   # downtown Dallas's shops and rents (render 618)
+                continue
+            if tier[0] == "dfw" and cat in ("food", "business", "community", "other") and \
+                    another_citys_restaurant(story.title, story.summary or ""):
+                dropped.append((story, "another city's restaurant news"))   # a Denton restaurant's closing (render 1128)
                 continue
             story.extra["scope"] = tier[0]
             story.weight *= tier[1]

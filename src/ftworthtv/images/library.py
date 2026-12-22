@@ -449,6 +449,18 @@ _DINING_SUBJECT_RE = re.compile(r"\b(?:restaurants?|eater(?:y|ies)|diners?|dine|
                                 r"bakery|bakeries|steakhouses?|bistros?|takeout|take-out|food trucks?|chefs?|"
                                 r"(?:pop-up|cocktail|wine|sports|dive|rooftop|piano|tiki|holiday|christmas) bars?|bar crawls?|"
                                 r"(?:eat|eats|eating) out|where to (?:eat|dine|drink))\b", re.I)
+# Dec 21, render 1128: WFAA's "Korean restaurant frequented by UNT students closes" (The Taste, in Denton) was drafted with UNT's
+# Crumley Hall: a campus, a team or a town named only as who goes somewhere ("frequented by UNT students", "popular with TCU
+# fans", "a favorite of Fort Worth families") is the place's customers, and its picture is not the place
+_PATRONS_RE = re.compile(r"\b(?:frequented|visited|loved|beloved|adored|favou?red|patronized|popular|(?:a )?(?:favou?rite|hit|staple|"
+                         r"hangout|go-to))\s+(?:by|with|among|of)\s+(?:(?:many|local|hungry|loyal|generations of|thousands of|the)\s+)*"
+                         r"(?:[\w.&'’-]+\s+){0,3}?(?:students|fans|families|locals|residents|alumni|alums|faculty|staff|workers|"
+                         r"employees|patrons|customers|diners|regulars|crowds|kids|athletes|players|neighbors|commuters|visitors|"
+                         r"tourists)\b", re.I)
+# ... and a restaurant, a bar or a meal out takes a campus or a school only when its headline, past who eats there, names it
+# ("UNT opens new dining hall"): the campus is where the customers study, not where the restaurant is
+CAMPUS_TOPICS = {"tcu", "tcu-football", "uta", "uta-sports", "unt", "unt-football", "smu", "smu-football", "baylor", "texas-tech",
+                 "ut-austin", "ut-football", "texas-am", "schools", "school-bus", "keller-isd", "northwest-isd"}
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -760,6 +772,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     low = " " + _NOT_WEATHER_RE.sub(" ", (text or "").lower()) + " "
     head = " " + _NOT_WEATHER_RE.sub(" ", (title if title is not None else text or "").lower()) + " "
     low, head = NOT_ARLINGTON_TX_RE.sub(" ", low), NOT_ARLINGTON_TX_RE.sub(" ", head)   # Arlington Heights is Fort Worth's (render 1034)
+    low, head = _PATRONS_RE.sub(" ", low), _PATRONS_RE.sub(" ", head)   # "frequented by UNT students" (render 1128)
     # Nov 25: KHOU's "Texas pharmacy recalls medications nationwide" (a Tomball pharmacy) was drafted with the downtown Fort Worth
     # skyline. A statewide or national story that never names Fort Worth or Tarrant County gets no Fort Worth landmark either.
     # Dec 7, render 629: the Fort Worth Report's "A look back at the 1994 MLB work stoppage and its impact on Arlington" drew the
@@ -846,6 +859,8 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # headline that names downtown, Sundance Square or the skyline keeps that view, as for an animal)
         out = [t for t in out if t != "christmas" and (t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES
                                                        or any(w in head for w in _CITY_VIEW_WORDS.get(t, ())))]
+        # Dec 21, render 1128: nor its customers' campus ("frequented by UNT students" drew UNT's Crumley Hall)
+        out = [t for t in out if t not in CAMPUS_TOPICS or any(phrase_in(p, head) for ps, tp in TOPIC_RULES if tp == t for p in ps)]
     if title and _ANIMAL_SUBJECT_RE.search(title):
         # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" drew the downtown skyline over a
         # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance
