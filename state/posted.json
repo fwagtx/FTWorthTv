@@ -33,7 +33,7 @@
     "2026-12-18": 17,
     "2026-12-19": 17,
     "2026-12-20": 14,
-    "2026-12-21": 17
+    "2026-12-21": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -350,7 +350,7 @@
     },
     "2026-12-21": {
       "business": 1,
-      "community": 2,
+      "community": 3,
       "crime": 3,
       "culture": 1,
       "politics": 4,
@@ -523,7 +523,7 @@
       "video": 1
     },
     "2026-12-21": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -695,7 +695,7 @@
     },
     "2026-12-21": {
       "dfw": 3,
-      "local": 11,
+      "local": 12,
       "texas": 3
     }
   },
@@ -777,7 +777,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-21T20:01:00-06:00",
+  "last_post_at": "2026-12-21T20:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2017,6 +2017,19 @@
       "source": "The Texas Tribune",
       "title": "The GOP attacked his masculinity. James Talarico won over young Texas men anyway.",
       "url": "https://feeds.texastribune.org/link/16799/17543496/texas-us-senate-james-talarico-young-men-voters-masculinity-paxton"
+    },
+    "3179efbb89fcc270": {
+      "at": "2026-12-21T20:51:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "479675352",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3364895632019798477",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Mission Arlington runs free toy store for families ahead of Christmas",
+      "url": "https://www.fox4news.com/news/mission-arlington-opens-free-toy-store-families-ahead-christmas"
     },
     "32125dcf35433cb5": {
       "at": "2026-11-24T17:59:00-06:00",
@@ -8606,6 +8619,11 @@
       "reason": "the Friday-night Arlington shooting posted Saturday at 6:30 am, again with no new development (no arrest or name); a second text card would ",
       "title": "Memorial grows as Arlington police work to find out who killed 15-year-old in shooting"
     },
+    "0fa503d144d4e505": {
+      "at": "2026-12-22T02:16:58.904753+00:00",
+      "reason": "speculation, not news: NBC 5's piece on what Jerry Jones might do next ('any talk of the next move is nothing more than speculation'), a day",
+      "title": "Jerry's next move will be subject of rife speculation; Cowboys miss playoffs again"
+    },
     "0fb60fc93b18e807": {
       "at": "2026-12-09T14:45:06.461355+00:00",
       "reason": "another city's government: NBC 5's 'Dallas taxpayers could be on hook for nearly $2B under Mavs arena deal' is what the City of Dallas's are",
@@ -10375,6 +10393,11 @@
       "reason": "today's forecast already went out at 6:29 (CBS's sunny, windy Wednesday ahead of a cold front); WFAA's video tells it again as a link",
       "title": "DFW Weather: Windy conditions today, with a cold front heading into town"
     },
+    "b6d8c233089fbf93": {
+      "at": "2026-12-22T02:16:58.904697+00:00",
+      "reason": "another DFW city's restaurant news: The Taste, a Korean restaurant in Denton, closing (WFAA), not Fort Worth's; and its picture was UNT's Cr",
+      "title": "Korean restaurant frequented by UNT students closes"
+    },
     "b6e32dd61760ce70": {
       "at": "2026-12-05T12:52:13.505403+00:00",
       "reason": "not Fort Worth or regional news: a 2024 smuggling crash in Del Rio on the border, a Western District of Texas case",
@@ -11070,7 +11093,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 591,
+  "total_posts": 592,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11183,7 +11206,7 @@
       "title": "Balcom Agency Chosen by Lena Pope for Brand & Digital Initiatives"
     },
     "culture-stockyards-christmas-2026-2": {
-      "at": "2026-12-22T00:12:18.580534+00:00",
+      "at": "2026-12-22T02:12:10.962511+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "The Stockyards in December is a whole vibe"
     },
@@ -11204,7 +11227,6 @@
     }
   },
   "used_photos": [
-    "lib-thanksgiving-turkey-on-platter-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-corsicana-september-2017-24-h-e-b-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -11283,7 +11305,8 @@
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "commons-193999286",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "lib-2026-05-26-texas-state-capitol-01-jpg"
+    "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "commons-155924038"
   ],
   "version": 1
 }
