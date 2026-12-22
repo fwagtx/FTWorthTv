@@ -1819,6 +1819,9 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # Dec 7, render 640: KVUE's dek ended "... a nontolled highway. . AUSTIN, Texas — ...", and the caption carried "highway.."
     # (an ellipsis keeps its three dots)
     parts = [re.sub(r"(?<![.\s])\.\.(?!\.)", ".", p) for p in parts]
+    # Dec 22, render 1147: CBS Sports' "Craver's representatives confirmed his plans to transfer to CBS Sports' Matt Zenitz and
+    # Chris Hummer,." (the page's own slip) came into the caption as "Hummer,.": a comma before the sentence's end goes
+    parts = [re.sub(r",+\s*([.!?])(?![.\d])", r"\1", p) for p in parts]
     parts = [_POINTED_ASIDE_RE.sub("", p) for p in parts]    # "— including this south Fort Worth parish" (render 720)
     parts = [_PARTY_LABEL_RE.sub(r"\1-", p) for p in parts]  # "Joe Moody, D- El Paso," -> "D-El Paso" (render 1137)
     # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens

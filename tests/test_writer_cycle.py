@@ -15014,3 +15014,26 @@ def test_render_1138_a_full_name_opening_two_sentences_takes_the_articles_short_
     assert second_reference(fw, "Worth said") == fw
     assert second_reference("Laila Marie Myles won. The team cheered. Laila Marie Myles smiled.", text) == \
         "Laila Marie Myles won. The team cheered. Laila Marie Myles smiled."            # not two sentences in a row
+
+
+def test_render_1147_a_comma_left_before_the_full_stop_goes(settings, now):
+    """Dec 22, render 1147: CBS Sports' Craver story read "Craver's representatives confirmed his plans to transfer to CBS
+    Sports' Matt Zenitz and Chris Hummer,." on the page itself, and the caption carried "Hummer,." to our page. A comma right
+    before a sentence's end goes; a comma inside a number or before an ellipsis is not this."""
+    summary = ("Craver was a breakout star in 2025, but Texas A&M struggled to get him the ball in 2026. Texas A&M wide receiver "
+               "Mario Craver is entering the transfer portal, where he will be one of the most coveted players on the market. "
+               "Craver's representatives confirmed his plans to transfer to CBS Sports' Matt Zenitz and Chris Hummer,. Craver will "
+               "hit the portal with two years of eligibility remaining. Craver was a breakout star for the Aggies in 2025 after "
+               "transferring in from Mississippi State , catching 59 passes for 917 yards and four touchdowns to help Texas A&M "
+               "reach the College Football Playoff.")
+    story = Story(id="327f7f4e7cca538c", source="CBS Sports", source_kind="rss",
+                  title="Texas A&M WR Mario Craver to enter transfer portal: Dynamic pass-catcher will be one of top players on market",
+                  summary=summary, url="https://www.cbssports.com/college-football/news/texas-a-m-wr-mario-craver-transfer-portal/",
+                  published=now - timedelta(minutes=10), category_hint="sports", extra={"scope": "texas"})
+    caption = template_copy(story, settings, now).caption
+    assert "Chris Hummer." in caption and ",." not in caption, caption
+    assert "Mississippi State, catching 59 passes" in caption, caption
+    assert _sentences("The city paid $1,250,000 for the land, officials said.", max_n=1) == \
+        ["The city paid $1,250,000 for the land, officials said."]
+    trailing = _sentences("Fans chanted his name, ... and then the lights went out at the stadium, police said.", max_n=1)
+    assert trailing and "name,..." in trailing[0].replace(" ", ""), trailing        # the ellipsis keeps its dots and its comma
