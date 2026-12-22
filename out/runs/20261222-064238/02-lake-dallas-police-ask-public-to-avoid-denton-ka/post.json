@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T13:07:38.521656+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-064238/02-lake-dallas-police-ask-public-to-avoid-denton-ka/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-064238/02-lake-dallas-police-ask-public-to-avoid-denton-ka/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Lake Dallas police ask public to avoid Denton Katy Trail area after human remains found",
+    "caption": "Lake Dallas police launched a criminal investigation after an anonymous Crime Stoppers tip led officers to the area north of Swisher Road. A criminal investigation is underway in Lake Dallas after police discovered apparent human remains near the Denton Katy Trail on Monday.\n\nAfter searching the area, police located the apparent remains and opened a criminal investigation in coordination with the Tarrant County Medical Examiner.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/lake-dallas-human-remains-denton-katy-trail-investigation/287-7bce5bae-42bf-436a-b4a2-be2bef410741\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9b1257aa36341301",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Lake Dallas police ask public to avoid Denton Katy Trail area after human remains found",
+    "summary": "Lake Dallas police launched a criminal investigation after an anonymous Crime Stoppers tip led officers to the area north of Swisher Road. LAKE DALLAS, Texas — A criminal investigation is underway in Lake Dallas after police discovered apparent human remains near the Denton Katy Trail on Monday. According to the Lake Dallas Police Department, officers received an anonymous tip from Denton County Crime Stoppers regarding possible human remains located north of Swisher Road. After searching the area, police located the apparent remains and opened a criminal investigation in coordination with the Tarrant County Medical Examiner. Authorities said the Anthropology Division of the Medical Examiner's Office is scheduled to be on scene Tuesday morning to continue the investigation. Police are asking the public to avoid the area if possible, noting that it remains an active crime scene. Anyone…",
+    "url": "https://www.wfaa.com/article/news/crime/lake-dallas-human-remains-denton-katy-trail-investigation/287-7bce5bae-42bf-436a-b4a2-be2bef410741",
+    "published": "2026-12-22T11:30:27+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/abe9f45f-360a-4052-800b-1e503008a6d6/20250312T030222/abe9f45f-360a-4052-800b-1e503008a6d6_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "crime",
+        "news",
+        "denton-county",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7397
+  }
+}
