@@ -826,6 +826,10 @@ def _named_by_surname(following: str, part: str, kept: list[str], title: str = "
             continue                                  # the caption or the headline already says who that is
         if re.match(rf"{re.escape(last)}(?:['’]s)?\s+[a-z]", following or ""):
             return True
+        # Dec 21, render 1134: "“High-speed rail will transform Texas for the better,” Bucy, who represents parts of Austin
+        # ..., said": the speaker of an opening quote, by surname alone, is that same person
+        if re.match(rf"[“\"][^”\"]{{3,400}}[”\"],?\s+{re.escape(last)}\b(?:,|\s+(?:said|says|told|wrote|added))", following or ""):
+            return True
     return False
 
 
@@ -1737,6 +1741,48 @@ def flashback_opener(sentence: str, year_now: int | None = None) -> bool:
     return not re.search(r"\b(?:will|would|is|are|plans?|set to)\b", sentence)
 
 
+# Dec 21, render 1134: the Fort Worth Report's "Could bill put high-speed rail back on track? One proposal excludes Fort Worth,
+# Arlington" was captioned "A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail
+# projects. High-speed rail projects in Texas may speed up under a new bill intended to help revitalize the push for fast
+# passenger trains across the state.": the dek, then the article's lede saying it again in vaguer words, while the sentence
+# that says which bill and where its route runs ("House Bill 270, filed in November by state Rep. John H. Bucy III, D-Austin,
+# seeks to connect Dallas, Waco, Austin and San Antonio ...") never came: the editor's note between dek and lede (two
+# sentences, 245 characters) had used up the lead window. An editor's note, and the link line after it, take no room in the
+# lead; and a lede that shares a run of the dek's words ("high-speed rail projects") and names nothing the dek does not (no
+# name, no number) is the dek said again: it goes, and the next sentence follows the dek
+_EDITORS_NOTE_RE = re.compile(r"^Editor[’']s note\s*:", re.I)
+
+
+def _drop_editors_note(text: str) -> str:
+    parts = _split_sentences(text)
+    for i, p in enumerate(parts):
+        if _EDITORS_NOTE_RE.match(p):
+            gone = [p] + ([parts[i + 1]] if i + 1 < len(parts) and is_boilerplate(parts[i + 1]) else [])
+            for g in gone:
+                text = text.replace(g, " ", 1)
+            return collapse_ws(text)
+    return text
+
+
+def _shared_content_run(a: str, b: str, n: int = 4, content: int = 3) -> bool:
+    """b repeats a run of n words of a, `content` of them content words: "high-speed rail projects"."""
+    wa, wb = re.findall(r"[a-z0-9']+", (a or "").lower()), re.findall(r"[a-z0-9']+", (b or "").lower())
+    grams = {tuple(wa[i:i + n]) for i in range(len(wa) - n + 1)}
+    return any(g in grams and sum(1 for w in g if len(w) > 2 and w not in _SIM_STOP) >= content
+               for g in (tuple(wb[i:i + n]) for i in range(len(wb) - n + 1)))
+
+
+def lede_restates_dek(dek: str, lede: str) -> bool:
+    """'High-speed rail projects in Texas may speed up under a new bill ...' after 'A proposed law filed for the 90th Texas
+    Legislature could use state money to advance high-speed rail projects.': a run of the dek's words, and no name or number
+    the dek does not have (render 1134)."""
+    if not _shared_content_run(dek, lede):
+        return False
+    known = set(re.findall(r"[a-z0-9]+", (dek or "").lower()))
+    marks = re.findall(r"\b[A-Z][\w’'-]*|\d[\d,.]*", lede or "")[1:]         # its own first word is capitalized anyway
+    return not any(set(re.findall(r"[a-z0-9]+", m.lower())) - known for m in marks)
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1759,6 +1805,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     raw_first = re.sub(r"\W+", " ", (_split_sentences(text) or [""])[0]).strip().lower()    # the feed's dek, when it has one
     text = _story_start(_SCRIPT_CUT_RE.sub(" ", text), limit)
     text = _POSITION_CAPTION_RE.sub("", text)
+    text = _drop_editors_note(text)                    # the note is the outlet's, not the story's (render 1134)
     cut_short = len(text) > lead
     if cut_short:
         text = text[:lead]
@@ -1997,6 +2044,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # never saw it. A dek every content word of which the sentences kept after it say again adds nothing: it goes
     elif _dek_said_again(out, raw_first):
         out.pop(0)
+    elif len(out) >= 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and lede_restates_dek(out[0], out[1]):
+        out.pop(1)                                    # "High-speed rail projects in Texas may speed up ..." (render 1134)
     out = out[:max_n]
 
     def _backref(s: str) -> bool:

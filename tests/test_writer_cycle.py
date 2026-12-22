@@ -14650,8 +14650,9 @@ def test_render_1122_a_bill_headline_is_politics_and_its_speaker_is_introduced(s
 
     story.category = "politics"
     copy, _ = write_copy(story, settings, datetime(2026, 12, 21, 23, 43, tzinfo=timezone.utc), force_template=True)
-    assert "” Bucy, who" not in copy.caption, copy.caption
     assert "Bucy III" in copy.caption, copy.caption
+    # since render 1134 the House Bill 270 sentence stays and names him in full first; the quote then calls him by surname
+    assert "” Bucy, who" not in copy.caption or copy.caption.index("Bucy III") < copy.caption.index("” Bucy, who"), copy.caption
     quote = ("“High-speed rail will transform Texas for the better,” Bucy, who represents parts of Austin and Williamson County, "
              "said in a statement posted online.")
     assert introduce_speakers(quote, summary) == (
@@ -14824,3 +14825,39 @@ def test_render_1133_a_curly_quote_closes_curly_on_the_card():
     assert pair_single_quotes("'Home Alone' house for sale") == "'Home Alone' house for sale"           # straight throughout
     assert pair_single_quotes("Marvel Studios ‘ Avengers: Doomsday' trailer") == "Marvel Studios ‘ Avengers: Doomsday' trailer"
     assert pair_single_quotes("‘Home Alone’ house") == "‘Home Alone’ house"
+
+
+def test_render_1134_an_editors_note_takes_no_lead_and_a_lede_that_restates_the_dek_goes():
+    """Dec 21, render 1134: the Fort Worth Report's "Could bill put high-speed rail back on track? One proposal excludes Fort
+    Worth, Arlington" was captioned with its dek and then the article's lede saying it again in vaguer words; the sentence
+    that says which bill and where its route runs (House Bill 270, Dallas to San Antonio along I-35: why Fort Worth and
+    Arlington are left out) fell past the lead window, which the editor's note between them had used up. The sponsor's quote
+    that names him by surname alone stays only with the sentence that names him in full."""
+    from ftworthtv.writer import lede_restates_dek
+    title = "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington"
+    summary = ("A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects. "
+               "Editor’s note: As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth "
+               "Report journalists are breaking down the topics and bills that could impact Tarrant County. Click here for more "
+               "legislative coverage. High-speed rail projects in Texas may speed up under a new bill intended to help revitalize "
+               "the push for fast passenger trains across the state. House Bill 270 , filed in November by state Rep. John H. Bucy "
+               "III, D-Austin, seeks to connect Dallas, Waco, Austin and San Antonio through a high-speed rail route that would run "
+               "parallel to Interstate 35, the state’s busiest highway. “High-speed rail will transform Texas for the better,” "
+               "Bucy, who represents parts of Austin and Williamson County, said in a statement posted online. “My bill…")
+    picked = _sentences(summary, title=title)
+    assert picked == [
+        "A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects.",
+        "House Bill 270, filed in November by state Rep. John H. Bucy III, D-Austin, seeks to connect Dallas, Waco, Austin and "
+        "San Antonio through a high-speed rail route that would run parallel to Interstate 35, the state’s busiest highway.",
+        "“High-speed rail will transform Texas for the better,” Bucy, who represents parts of Austin and Williamson County, said "
+        "in a statement posted online."], picked
+    dek = "A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects."
+    assert lede_restates_dek(dek, "High-speed rail projects in Texas may speed up under a new bill intended to help revitalize "
+                                  "the push for fast passenger trains across the state.")
+    # a lede that names someone or something new, or a number, is news of its own
+    assert not lede_restates_dek(dek, "High-speed rail projects in Texas may speed up under House Bill 270, filed in November.")
+    assert not lede_restates_dek(dek, "High-speed rail projects would get $500 million under the proposal.")
+    assert not lede_restates_dek(dek, "Lawmakers return to Austin on Jan. 12, when the session opens.")      # no run of the dek
+    # without its editor's note, a story keeps the sentences it had
+    plain = ("Fort Worth ISD trustees voted to close four schools. Fort Worth ISD trustees voted Tuesday night to close four "
+             "elementary schools at the end of the school year. The district cited falling enrollment.")
+    assert "Tuesday night" in " ".join(_sentences(plain))
