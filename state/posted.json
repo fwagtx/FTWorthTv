@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 11
+    "2026-12-22": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -360,8 +360,8 @@
       "weather": 2
     },
     "2026-12-22": {
-      "community": 2,
-      "crime": 2,
+      "community": 3,
+      "crime": 3,
       "culture": 1,
       "politics": 3,
       "sports": 1,
@@ -537,7 +537,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 10,
+      "rss": 12,
       "video": 1
     }
   },
@@ -714,8 +714,8 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 5,
-      "texas": 2
+      "local": 6,
+      "texas": 3
     }
   },
   "deferred": {
@@ -763,6 +763,11 @@
       "at": "2026-12-21T21:49:01.923010+00:00",
       "reason": "daily cap for politics reached",
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027"
+    },
+    "55d0d0a710741f61": {
+      "at": "2026-12-22T16:15:05.750277+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Tuition Grant Program Expanding To Make College Affordable for More Tarleton State Students"
     },
     "5991fb75fe1e016e": {
       "at": "2026-12-22T14:13:58.036112+00:00",
@@ -856,7 +861,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T10:40:00-06:00",
+  "last_post_at": "2026-12-22T11:30:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2122,6 +2127,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Texas House District 93 winner remains unknown amid eligibility dispute",
       "url": "https://www.fox4news.com/news/texas-house-district-93-winner-remains-unknown-amid-eligibility-dispute"
+    },
+    "3282cc998628bea8": {
+      "at": "2026-12-22T11:05:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480772059",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5351233936842863697",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth shooting suspect charged with murder after deadly Hatcher Street fight",
+      "url": "https://www.fox4news.com/news/fort-worth-shooting-suspect-charged-murder-after-deadly-hatcher-street-fight"
     },
     "328a2eee2802057b": {
       "at": "2026-12-01T09:22:00-06:00",
@@ -3653,6 +3671,19 @@
       "source": "Fort Worth Police Department",
       "title": "WANTED: Ronnie Trammell",
       "url": "https://police.fortworthtexas.gov/Crime-Public-Info/most-wanted"
+    },
+    "680e46ce031d140e": {
+      "at": "2026-12-22T11:30:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480772149",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6782143993799227077",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Texas Tech cuts women and gender studies minor, certificates",
+      "url": "https://feeds.texastribune.org/link/16799/17574661/texas-tech-cuts-women-gender-studies"
     },
     "6843261487741799": {
       "at": "2026-11-26T08:23:00-06:00",
@@ -11359,7 +11390,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 603,
+  "total_posts": 605,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11447,9 +11478,14 @@
       "title": "Castellanos' improbable journey ends in heartbreak as Texas Tech falls in 2OT"
     },
     "8be765e25149e760": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
+      "at": "2026-12-22T16:12:24.971041+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
+    },
+    "96981536d685d325": {
+      "at": "2026-12-22T16:12:24.971041+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Where is Texas school voucher money being spent?"
     },
     "98984a0ffd82f47e": {
       "at": "2026-12-21T21:14:32.656188+00:00",
@@ -11512,14 +11548,9 @@
       "title": "The Stockyards in December is a whole vibe"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
+      "at": "2026-12-22T16:12:24.971041+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
-    },
-    "db7d646d3f89efaf": {
-      "at": "2026-12-21T16:13:00.269201+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texans losing millions annually from prize & lottery scams, analysis shows"
     },
     "e48843ff42aa9bf0": {
       "at": "2026-12-22T15:42:27.942060+00:00",
@@ -11535,6 +11566,11 @@
       "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "'Order early': North Texas bakery owners warn as tamale demand soars for the holidays"
+    },
+    "f818976d7456688d": {
+      "at": "2026-12-22T16:12:24.971041+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "With ‘Avengers: Doomsday,’ Disney Launches Tie-Ins Across 10 Video Games — the ‘Largest Theatrical Gaming Initiative’ in Marvel History"
     }
   },
   "used_photos": [
