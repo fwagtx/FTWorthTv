@@ -730,6 +730,11 @@
       "reason": "daily cap for politics reached",
       "title": "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
     },
+    "0cf54ded4bc6ed86": {
+      "at": "2026-12-22T21:51:10.515459+00:00",
+      "reason": "daily cap for politics reached",
+      "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
+    },
     "1482f13297ff48c6": {
       "at": "2026-12-21T04:44:57.617871+00:00",
       "reason": "daily cap for crime reached",
@@ -10198,6 +10203,11 @@
       "reason": "a national outlet's poll of anonymous NFL scouts on a hypothetical (if Manning goes pro): a feature's survey, not news",
       "title": "Poll: NFL scouts split on Manning as first-rounder if Texas QB opts to go pro"
     },
+    "84cbde64796cca17": {
+      "at": "2026-12-22T21:51:10.514257+00:00",
+      "reason": "a column, not news: Fort Worth Weekly files 'When Ya Gotta Go' under 'Last Call', its nightlife column (a night out's women's restrooms), an",
+      "title": "When Ya Gotta Go"
+    },
     "85589bec68efd430": {
       "at": "2026-12-07T21:18:56.924575+00:00",
       "reason": "not Fort Worth news: a trade outlet's piece on Netflix's box office and the 45-day theatrical window; the photo is a TV remote, not Ted Sara",
@@ -10653,6 +10663,11 @@
       "at": "2026-11-25T20:46:14.167062+00:00",
       "reason": "Fort Worth Report's 'The Dish: Acquolina ...': drafted with a British Museum enamel dish for the column name 'Dish'; the page's own photo is",
       "title": "The Dish: Acquolina brings Italian fare to the slopes of Camp Bowie District"
+    },
+    "af19affe31c1636b": {
+      "at": "2026-12-22T21:51:10.514228+00:00",
+      "reason": "a crash survivor's story five years on (Steven Hayes, Loop 820 in North Richland Hills), filed as traffic for 'crash' and drafted as a traff",
+      "title": "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds"
     },
     "af61dab16bc164e4": {
       "at": "2026-11-28T13:47:01.905314+00:00",
@@ -11459,11 +11474,6 @@
   },
   "total_posts": 607,
   "tried": {
-    "0b52fcfe4ace878a": {
-      "at": "2026-12-21T21:43:17.035997+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth restaurant news brims over with cheery breakfast bounty"
-    },
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11538,11 +11548,6 @@
       "at": "2026-12-22T16:12:24.971041+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Where is Texas school voucher money being spent?"
-    },
-    "98984a0ffd82f47e": {
-      "at": "2026-12-21T21:14:32.656188+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'Coach's decision': Cowboys WR Pickens benched for opening series of loss"
     },
     "a1fb16aa38e2fa8e": {
       "at": "2026-12-22T02:42:27.826499+00:00",
