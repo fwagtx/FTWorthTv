@@ -187,13 +187,31 @@ def caption_problems(copy: PostCopy, story: Story, *, min_ratio: float = 0.6, wr
     return problems
 
 
+# Dec 22, render 1161: the Fort Worth Report's "Ready to soar: F-35 flyover at Armed Forces Bowl game in Fort Worth" was skipped
+# as off its subject, with a caption that named both ("Four Fort Worth-assembled F-35 Lightning II fighter jets will fly over the
+# TCU campus. The roar of F-35 Lightning II fighter jets will fill the sky over Fort Worth Wednesday afternoon."): a name with a
+# number in it ("F-35", "I-35W", "B-52") was no word to the check, and "fly over" is the headline's "flyover" in two words
+_MARK_RE = re.compile(r"\b[a-z]{1,4}-?\d{1,4}[a-z]?\b")
+
+
+def _marks(text: str) -> set[str]:
+    """Names with a number in them: 'f-35', 'i-35w', 'b-52'."""
+    return {m.replace("-", "") for m in _MARK_RE.findall(_norm(text))}
+
+
 def off_subject(caption: str, headline: str) -> str:
     """Dec 2, render 465: the caption of WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
     was only "Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).": a caption that shares no word with its headline
-    tells some other part of the story, and the reader never learns what happened."""
+    tells some other part of the story, and the reader never learns what happened. A name with a number in it ("F-35") is a
+    word, and two words that make one of the headline's ("fly over", "flyover") name it too (render 1161)."""
     title = {_stem(w) for w in _words(headline)}
     body = {_stem(w) for w in _words(caption)}
     if len(title) >= 2 and body and not (title & body):
+        if _marks(headline) & _marks(caption):
+            return ""
+        raw = re.findall(r"[a-z]+", _norm(caption))
+        if title & {_stem(a + b) for a, b in zip(raw, raw[1:])}:
+            return ""
         return "the caption never names what the headline is about"
     return ""
 

@@ -15295,3 +15295,35 @@ def test_render_1160_a_crash_survivor_years_on_is_his_story_and_an_outlets_colum
                    extra={"scope": "local", "feed_tags": ["Last Call", "817", "arlington", "bar", "fort worth", "life", "local"]})
     kept, dropped = filter_stories([weekly], settings, state, now)
     assert not kept and dropped[0][1].startswith("an outlet's column"), dropped
+
+
+def test_render_1161_a_model_number_and_a_split_compound_name_the_headlines_subject(settings):
+    """Dec 22, render 1161: the Fort Worth Report's "Ready to soar: F-35 flyover at Armed Forces Bowl game in Fort Worth" was
+    skipped as off its subject, though its caption named the jets and the flyover: a name with a number in it ("F-35") was no
+    word to the check, and "fly over" is the headline's "flyover" in two words."""
+    from ftworthtv.checks import caption_problems, off_subject
+    headline = "Ready to soar: F-35 flyover at Armed Forces Bowl game in Fort Worth"
+    caption = ("Four Fort Worth-assembled F-35 Lightning II fighter jets will fly over the TCU campus. The roar of F-35 Lightning "
+               "II fighter jets will fill the sky over Fort Worth Wednesday afternoon.")
+    assert off_subject(caption, headline) == ""
+    assert off_subject(caption.replace("F-35 ", ""), headline) == ""          # "fly over" alone names the flyover
+    assert off_subject("The roar of fighter jets will fill the sky over Fort Worth Wednesday afternoon.", headline)
+    # a caption about some other part of the story is still caught, whatever numbers the headline has
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")
+    assert off_subject("Police said the pickup's driver was taken to a hospital.", "I-35W lanes reopen in north Fort Worth")
+    assert not off_subject("Crews reopened two lanes of I-35W near Basswood Boulevard.", "I-35W lanes reopen in north Fort Worth")
+    # end to end: the Report's lead makes a caption the checks pass
+    now = datetime(2026, 12, 22, 22, 13, tzinfo=timezone.utc)
+    summary = ("Four Fort Worth-assembled F-35 Lightning II fighter jets will fly over the TCU campus. The roar of F-35 Lightning "
+               "II fighter jets will fill the sky over Fort Worth Wednesday afternoon. Four of the Fort Worth-assembled defensive "
+               "aircraft are scheduled for a flyover before the start of the Lockheed Martin Armed Forces Bowl game between the "
+               "Air Force Falcons and the University of Texas at San Antonio Roadrunners. The game, sponsored by Lockheed Martin "
+               "Corp., starts at 4:30 p.m. at Amon G. Carter Stadium, 2850 Stadium Drive, on the TCU campus.")
+    story = Story(id="6a0d3ad7916b6e39", source="Fort Worth Report", source_kind="rss", title=headline,
+                  url="https://fortworthreport.org/2026/12/22/ready-to-soar-f-35-flyover-at-armed-forces-bowl-game-in-fort-worth/",
+                  summary=summary, published=now - timedelta(minutes=24), category_hint="business", extra={"scope": "local"})
+    copy = template_copy(story, settings, now)
+    assert "F-35" in copy.caption, copy.caption
+    assert caption_problems(copy, story, writer="template") == [], copy.caption
+
