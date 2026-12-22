@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=JYXckHtXUoE",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Worker hospitalized after Bedford trench rescue",
+    "caption": "WATCH: Worker hospitalized after Bedford trench rescue\n\nFirefighters rushed to an excavation site along Airport Freeway to get him out.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=JYXckHtXUoE\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Bedford, TX"
+  },
+  "story": {
+    "id": "832386e1a978011b",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Worker hospitalized after Bedford trench rescue",
+    "summary": "Firefighters rushed to an excavation site along Airport Freeway to get him out.",
+    "url": "https://www.youtube.com/watch?v=JYXckHtXUoE",
+    "published": "2026-12-22T22:15:47+00:00",
+    "category_hint": null,
+    "image_url": "https://i3.ytimg.com/vi/JYXckHtXUoE/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "JYXckHtXUoE",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 18,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 1.263
+  }
+}
