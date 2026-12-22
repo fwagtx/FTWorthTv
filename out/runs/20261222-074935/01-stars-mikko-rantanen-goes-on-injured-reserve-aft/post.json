@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-074935/01-stars-mikko-rantanen-goes-on-injured-reserve-aft/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-074935/01-stars-mikko-rantanen-goes-on-injured-reserve-aft/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Stars' Mikko Rantanen goes on injured reserve after taking a puck to the left hand",
+    "caption": "Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on injured reserve. Rantanen took a puck to the left hand off a stick from teammate Wyatt Johnston on Saturday night at Winnipeg.\n\nGoing on IR only rules him out for a week, but coach Glen Gulutzan said before the back-to-back rematch against the Jets on Sunday that the 30-year-old's injury is worse than that.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nhl/stars/stars-mikko-rantanen-goes-on-injured-reserve-after-taking-a-puck-to-the-left-hand/616-049b7de3-958a-42ed-9fc8-a726b9902515\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0482f33abbb1a4bf",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Stars' Mikko Rantanen goes on injured reserve after taking a puck to the left hand",
+    "summary": "Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on injured reserve. Rantanen took a puck to the left hand off a stick from... WINNIPEG, Manitoba(AP) — Mikko Rantanen could be out long term after the Dallas Stars put the Finnish forward on injured reserve. Rantanen took a puck to the left hand off a stick from teammate Wyatt Johnston on Saturday night at Winnipeg . Going on IR only rules him out for a week, but coach Glen Gulutzan said before the back-to-back rematch against the Jets on Sunday that the 30-year-old's injury is worse than that. “It's going to be pretty serious,\" Gulutzan said. “Yeah, he’s going to be out for a little bit of time.” The same thing is also expected to be the case for center Tyler Seguin, who along with Rantanen are the latest Stars players to go down with injuries. Also out are forwards Matt Duchene and Radek Faksa and…",
+    "url": "https://www.wfaa.com/article/sports/nhl/stars/stars-mikko-rantanen-goes-on-injured-reserve-after-taking-a-puck-to-the-left-hand/616-049b7de3-958a-42ed-9fc8-a726b9902515",
+    "published": "2026-12-22T13:21:32+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/09209850-2cf5-47d1-8d5c-064292ece7e6/20261221T021520/09209850-2cf5-47d1-8d5c-064292ece7e6_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "stars",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "nhl"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0296
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=PFjB13L-xh4",
+  "scheduled_at": "2026-12-22T14:14:35.582979+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Grand Prairie church praying for a Christmas miracle",
+    "caption": "WATCH: Grand Prairie church praying for a Christmas miracle\n\nJoy to the world may be a heavy lift this Christmas for Pastor Julius Bamibe.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=PFjB13L-xh4\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f08ba46ecf8cd7f2",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Grand Prairie church praying for a Christmas miracle",
+    "summary": "Joy to the world may be a heavy lift this Christmas for Pastor Julius Bamibe.",
+    "url": "https://www.youtube.com/watch?v=PFjB13L-xh4",
+    "published": "2026-12-22T04:13:40+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/PFjB13L-xh4/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "PFjB13L-xh4",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 4029,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.2098
+  }
+}
