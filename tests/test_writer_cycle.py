@@ -15140,7 +15140,8 @@ def test_render_1153_a_wide_alert_leads_with_tarrant_and_its_own_forecast(settin
     that sustained winds of at least 20 to 30 mph are expected."), not the forecast the alert carries ("Northwest winds 20 to 25
     mph with gusts up to 40 mph expected."). A long list leads with Tarrant, as the card's headline does, and the alert's own
     WHAT and IMPACTS come before its stock instruction; a warning without those bullets keeps its instruction."""
-    from ftworthtv.writer import alert_area, alert_what, template_copy
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.writer import alert_area, alert_caption_area, alert_what, template_copy
     now = datetime(2026, 12, 22, 19, 42, tzinfo=timezone.utc)
     area = ("Montague; Cooke; Grayson; Fannin; Lamar; Young; Jack; Wise; Denton; Collin; Hunt; Delta; Hopkins; Stephens; Palo "
             "Pinto; Parker; Tarrant; Dallas; Rockwall; Kaufman; Van Zandt; Rains; Eastland; Erath; Hood; Somervell; Johnson; Ellis; "
@@ -15158,8 +15159,15 @@ def test_render_1153_a_wide_alert_leads_with_tarrant_and_its_own_forecast(settin
                   category="weather", extra={"severity": "Moderate", "event": "Wind Advisory", "area": area,
                                              "ends": "2026-12-23T15:00:00-06:00", "instruction": instruction})
     copy = template_copy(story, settings, now)
-    assert copy.caption.startswith("The National Weather Service has issued a Wind Advisory for Tarrant and 41 other North Texas "
-                                   "counties"), copy.caption
+    assert copy.caption.startswith("The National Weather Service has issued a Wind Advisory for Tarrant County and most of North "
+                                   "and Central Texas"), copy.caption
+    # render 1154: "Tarrant and 41 other North Texas counties" was held by the source check ("number not in the source: 41"):
+    # the count is ours, so the caption names the alert's own WHERE, and every number it prints is the alert's
+    assert caption_problems(copy, story, writer="template") == [], caption_problems(copy, story, writer="template")
+    assert alert_caption_area(area, "X. * WHAT...Winds.\n\n* IMPACTS...Wind.") == "Tarrant and other North Texas counties"
+    assert alert_caption_area(area, "X. * WHERE...Parker, Tarrant and Dallas counties.\n\n") == \
+        "Tarrant and other North Texas counties"                       # a WHERE that names Tarrant itself is not repeated
+    assert alert_caption_area("Tarrant; Parker", "") == "Tarrant and Parker counties"
     assert "Northwest winds 20 to 25 mph with gusts up to 40 mph expected." in copy.caption, copy.caption
     assert "Unsecured outdoor items may be blown around in the wind." in copy.caption, copy.caption
     assert "Montague, Cooke" not in copy.caption and "means that sustained winds" not in copy.caption, copy.caption

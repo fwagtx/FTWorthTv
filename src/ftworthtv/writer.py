@@ -2523,9 +2523,12 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         # Dec 22, render 1153: the Wind Advisory for 42 counties read out all 42 (Tarrant 17th) and then the Service's stock
         # definition ("A Wind Advisory means that sustained winds of at least 20 to 30 mph are expected."), not the forecast it
         # carries ("Northwest winds 20 to 25 mph with gusts up to 40 mph expected."): a long list leads with Tarrant as the
-        # headline does, and the alert's own WHAT and IMPACTS come before its stock instruction (alert_what)
+        # headline does, and the alert's own WHAT and IMPACTS come before its stock instruction (alert_what). The count the
+        # headline gives ("41 other counties") is ours, not the alert's, and the source check holds it (render 1154): the
+        # caption names the alert's own WHERE ("Tarrant County and most of North and Central Texas", alert_caption_area)
         until = alert_when(story.summary or "", x.get("ends"), now, settings.tz)
-        lead = f"The National Weather Service has issued a {x.get('event', 'weather alert')} for {alert_area(x.get('area', ''), short=True)}{until}."
+        lead = (f"The National Weather Service has issued a {x.get('event', 'weather alert')} for "
+                f"{alert_caption_area(x.get('area', ''), story.summary or '')}{until}.")
         what = alert_what(story.summary or "")
         if what:
             return [lead, " ".join(what)]
@@ -3123,6 +3126,28 @@ def alert_image_query(event: str) -> str:
 _ALERT_BULLET_END = r"(?=\n\s*\n|\n?\s*\*\s*[A-Z][A-Z ]+\.\.\.|$)"
 _ALERT_WHAT_RE = re.compile(r"\*\s*WHAT\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
 _ALERT_IMPACTS_RE = re.compile(r"\*\s*IMPACTS?\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
+
+
+_ALERT_WHERE_RE = re.compile(r"\*\s*WHERE\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
+_WHERE_LOWER_FIRST = {"Most", "Much", "Portions", "Parts", "All", "Areas", "Large", "Several", "Many", "Some"}
+
+
+def alert_caption_area(area: str, summary: str) -> str:
+    """Where a caption says the alert is: a short list read out ("Tarrant, Parker and Johnson counties"); a long one as Tarrant
+    and the alert's own WHERE ("Tarrant County and most of North and Central Texas"), or "Tarrant and other North Texas
+    counties" without one. No count of ours: the source check holds a number the alert does not print (render 1154)."""
+    parts = [a.strip() for a in (area or "").split(";") if a.strip()]
+    if len(parts) <= 4:
+        return alert_area(area)
+    lead = "Tarrant" if "Tarrant" in parts else parts[0]
+    m = _ALERT_WHERE_RE.search(summary or "")
+    where = collapse_ws(m.group(1)).rstrip(" .") if m else ""
+    if where and not where.isupper() and len(where) <= 90 and not re.search(rf"\b{re.escape(lead)}\b", where):
+        first, _, rest = where.partition(" ")
+        if first in _WHERE_LOWER_FIRST:
+            where = f"{first.lower()} {rest}".strip()
+        return f"{lead} County and {where}"
+    return f"{lead} and other North Texas counties"
 
 
 def alert_what(summary: str) -> list[str]:
