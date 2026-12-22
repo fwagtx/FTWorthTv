@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 7
+    "2026-12-22": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -362,7 +362,7 @@
     "2026-12-22": {
       "community": 1,
       "crime": 2,
-      "politics": 1,
+      "politics": 2,
       "sports": 1,
       "traffic": 1,
       "weather": 1
@@ -536,7 +536,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 6,
+      "rss": 7,
       "video": 1
     }
   },
@@ -713,7 +713,8 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 3
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -782,6 +783,11 @@
       "reason": "daily cap for crime reached",
       "title": "Texas man charged in ATM robbery after shooting involving Dallas ISD officer"
     },
+    "9d480a5679ebf8cd": {
+      "at": "2026-12-22T13:17:44.179528+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "A necklace inscribed with 'Trust God' could help identify a man found dead in Texas in 2001"
+    },
     "ab7e4f68278c94e7": {
       "at": "2026-12-21T23:53:45.608808+00:00",
       "reason": "daily cap for crime reached",
@@ -829,7 +835,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T08:35:00-06:00",
+  "last_post_at": "2026-12-22T09:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7933,6 +7939,19 @@
       "title": "'She was loved': Family searching for answers after Fort Worth woman killed in Arkansas",
       "url": "https://www.fox4news.com/news/fort-worth-woman-killed-in-arkansas-update"
     },
+    "f3917a7ab1851fe5": {
+      "at": "2026-12-22T09:25:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480441737",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8325809448094183616",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA",
+      "title": "New Texas bill would expand state medical marijuana program to allow cannabis flower, full doctor discretion for first time",
+      "url": "https://www.wfaa.com/article/news/local/texas/new-texas-bill-hb-1542-expand-state-medical-marijuana-program-tcup-cannabis-flower/287-331e56ce-a222-4c09-908a-f389c2244175"
+    },
     "f4d58265dc9192ae": {
       "at": "2026-12-14T18:12:00-06:00",
       "category": "politics",
@@ -11244,12 +11263,17 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 599,
+  "total_posts": 600,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth restaurant news brims over with cheery breakfast bounty"
+    },
+    "0b6c671346587755": {
+      "at": "2026-12-22T13:12:41.829074+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "European Movie Theater Chain Vue Considers $1.92 Billion Bid as Box Office Surges"
     },
     "1455371b82f1700f": {
       "at": "2026-12-21T14:12:18.300951+00:00",
@@ -11342,7 +11366,7 @@
       "title": "Cooper Flagg turns 20: Mavericks' star sits near top of almost every NBA teenage record"
     },
     "b6fb30805050b9f2": {
-      "at": "2026-12-22T04:14:04.626685+00:00",
+      "at": "2026-12-22T13:12:41.829074+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
     },
@@ -11378,7 +11402,6 @@
     }
   },
   "used_photos": [
-    "lib-corsicana-september-2017-24-h-e-b-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
@@ -11457,7 +11480,8 @@
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "commons-155924038",
-    "lib-2026-05-26-texas-state-capitol-11-jpg"
+    "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "lib-2026-05-26-texas-state-capitol-06-jpg"
   ],
   "version": 1
 }
