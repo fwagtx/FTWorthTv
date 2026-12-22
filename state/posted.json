@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 16
+    "2026-12-22": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -360,6 +360,7 @@
       "weather": 2
     },
     "2026-12-22": {
+      "breaking": 1,
       "community": 4,
       "crime": 3,
       "culture": 1,
@@ -539,7 +540,7 @@
     "2026-12-22": {
       "nws_alert": 1,
       "rss": 14,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -715,7 +716,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 8,
+      "local": 9,
       "texas": 4
     }
   },
@@ -912,7 +913,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T16:42:00-06:00",
+  "last_post_at": "2026-12-22T17:07:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4628,6 +4629,19 @@
       "source": "WFAA",
       "title": "Fort Worth police ask for help identifying porch pirate, warn about package thefts",
       "url": "https://www.wfaa.com/article/news/crime/fort-worth-police-ask-for-help-identifying-porch-pirate-warn-about-package-thefts/287-c5e5a76e-61c0-44f7-a1b4-24d00c9bc353"
+    },
+    "832386e1a978011b": {
+      "at": "2026-12-22T17:07:00-06:00",
+      "category": "breaking",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "481398667",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1727001263232761605",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Worker hospitalized after Bedford trench rescue",
+      "url": "https://www.youtube.com/watch?v=JYXckHtXUoE"
     },
     "8323e9fbb9252e26": {
       "at": "2026-12-15T17:55:00-06:00",
@@ -11501,7 +11515,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 608,
+  "total_posts": 609,
   "tried": {
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
@@ -11514,7 +11528,7 @@
       "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
     },
     "2fd45a79342e0dad": {
-      "at": "2026-12-22T20:42:37.553439+00:00",
+      "at": "2026-12-22T22:42:37.987212+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation"
     },
