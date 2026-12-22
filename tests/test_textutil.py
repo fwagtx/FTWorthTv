@@ -30,3 +30,25 @@ def test_relative_day_and_time():
 def test_clean_hashtag():
     assert clean_hashtag(" fort worth! ") == "#fortworth"
     assert clean_hashtag("#FortWorth") == "#FortWorth"
+
+
+def test_render_1142_a_card_headline_never_stops_on_a_stub():
+    """Dec 22, render 1142: KHOU's "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills
+    Texas lawmakers are proposing for 2027" went on the card as "Pet raccoons, vasectomies and criminalizing balloon releases:
+    Some". A list of examples before the colon gives way to the clause after it, and a cut never ends on a word that needs
+    what follows it or leaves a stub after a colon."""
+    from ftworthtv.textutil import smart_headline
+    assert smart_headline("Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas "
+                          "lawmakers are proposing for 2027", 110) == "Some of the unusual bills Texas lawmakers are proposing for 2027"
+    assert smart_headline("Late-night calls, crash courses and care packages: How MLB teams planned for not being able to talk "
+                          "to players during lockout", 110) == "How MLB teams planned for not being able to talk to players during lockout"
+    assert smart_headline("'It could have been so much worse': Mother, four children escape house fire on far south side days "
+                          "before Christmas", 110) == "'It could have been so much worse'"
+    assert smart_headline("Kevin Jonas Serenaded Wife Danielle on Their Anniversary During Jonas Brothers Gig: ‘Seventeen Years "
+                          "and an Eternity Together’", 110) == "Kevin Jonas Serenaded Wife Danielle on Their Anniversary During Jonas Brothers Gig"
+    # a sentence that holds a list keeps its subject: the quote after its colon is not the headline
+    assert smart_headline("‘The Voice’ Finalist Kyle Davis Talks Tears for Fears, Jackson Browne and Coach Kelly Clarkson: ‘I "
+                          "Can’t Say Enough Good Things About Her’", 110) \
+        == "‘The Voice’ Finalist Kyle Davis Talks Tears for Fears, Jackson Browne and Coach Kelly Clarkson"
+    for title in ("Fort Worth opens new park", "Texas bill could rollback campus speech rules challenged by students"):
+        assert smart_headline(title, 110) == title

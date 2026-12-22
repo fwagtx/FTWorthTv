@@ -1024,6 +1024,30 @@ _GRADES_RE = re.compile(r"\bgrades\s*:|\breport cards?\b", re.I)          # CBS'
                                                                           # A-F grades or report card are education news
 
 
+# Dec 22, render 1142: the City of Arlington's feed dated "Make a Long-Lasting Impact This Holiday Season by Recycling" noon
+# Tuesday, Dec 22, 2026, but the page's address files it under News-Articles/2025/December, where the city's articles of last
+# December live (this season's are under 2026/November and 2026/December): a feed can re-date an old page, and the address
+# keeps the month it was written
+_ADDRESS_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                   "november", "december")
+_ADDRESS_MONTH_RE = re.compile(r"/(20\d\d)/(0?[1-9]|1[0-2]|" + "|".join(_ADDRESS_MONTHS) + r")(?=/)", re.I)
+ADDRESS_GRACE_DAYS = 62
+
+
+def old_address(url: str, dated: datetime | None) -> str:
+    """'December 2025' when a page's address files it under a month that ended more than two months before the date its
+    feed gives it; '' otherwise (no month in the address, or a page that is as new as its feed says)."""
+    m = _ADDRESS_MONTH_RE.search(urlsplit(url or "").path)
+    if not m or dated is None:
+        return ""
+    year, month = int(m.group(1)), m.group(2).lower()
+    month = int(month) if month.isdigit() else _ADDRESS_MONTHS.index(month) + 1
+    month_end = datetime(year + (month == 12), month % 12 + 1, 1, tzinfo=dated.tzinfo)
+    if (dated - month_end).days <= ADDRESS_GRACE_DAYS:
+        return ""
+    return f"{_ADDRESS_MONTHS[month - 1].capitalize()} {year}"
+
+
 def game_notes(title: str) -> bool:
     """'Postgame Notes - vs. Utah', 'Notes & Quotes', 'Box Score', 'Weekly Release': a team's stat sheet for a game the page
     has already posted (Nov 22: TCU's postgame notes came an hour after the recap and opened "TEAM NOTES TCU has now scored
@@ -7809,6 +7833,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if stale_closure(story, now):
             dropped.append((story, f"a road closure reported over {CLOSURE_MAX_AGE_HOURS:.0f} hours ago: the road has likely reopened"))
+            continue
+        filed = old_address(story.url, story.published or now)
+        if filed:
+            dropped.append((story, f"an old page the feed re-dated: its address files it under {filed}"))
             continue
         term = blocked(story, blocklist)
         if term:

@@ -98,15 +98,47 @@ def clean_hashtag(tag: str) -> str:
 CLAUSE_BREAKS = (": ", " — ", " – ", ", ", "; ", " after ", " as ", " at ", " in ", " of ", " for ", " with ", " to ", " and ")
 
 
+# Dec 22, render 1142: KHOU's "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas
+# lawmakers are proposing for 2027" went on the card as "Pet raccoons, vasectomies and criminalizing balloon releases: Some":
+# the last break before the limit (" of ") cut the clause after the colon down to its first word. A cut never ends on a word
+# that needs what follows it ("Some", "the", "of") or leaves a stub of fewer than three words after a colon or a dash; and when
+# the part before the colon only lists examples ("A, B and C: ..."), the clause after it is the headline
+_DANGLING_WORDS = frozenset(("a", "an", "the", "some", "many", "most", "one", "all", "each", "every", "several",
+                             "of", "to", "for", "and", "or", "but", "nor", "with", "from", "by", "on", "in", "at", "as", "into",
+                             "how", "why", "what", "who", "when", "where", "which", "that", "this", "these", "those", "his",
+                             "her", "their", "its", "our", "your", "is", "are", "was", "were", "be", "will", "here's", "here’s"))
+_LIST_SPLIT_RE = re.compile(r",\s*|\s+(?:and|or)\s+", re.I)
+
+
+def _list_teaser(head: str) -> bool:
+    """'Pet raccoons, vasectomies and criminalizing balloon releases': three or more short items and nothing else, not a
+    sentence that holds a list ("Kyle Davis Talks Tears for Fears, Jackson Browne and Coach Kelly Clarkson")."""
+    parts = [p for p in _LIST_SPLIT_RE.split(head) if p.strip()]
+    return len(parts) >= 3 and all(len(p.split()) <= 4 for p in parts)
+
+
+def _dangles(cut: str) -> bool:
+    words = cut.rstrip(" ,;:–—").split()
+    if not words or words[-1].lower().strip("'\"‘’“”") in _DANGLING_WORDS:
+        return True
+    for sep in (": ", " — ", " – "):
+        if sep in cut and len(cut.rsplit(sep, 1)[1].split()) < 3:
+            return True
+    return False
+
+
 def smart_headline(title: str, limit: int = 60, min_len: int = 28) -> str:
     """Trim a long title at a clause boundary so the card headline reads as a complete thought."""
     title = collapse_ws(title)
     if len(title) <= limit:
         return title
+    head, sep, tail = title.partition(": ")
+    if sep and _list_teaser(head) and min_len <= len(tail) <= limit and tail[0] not in "'\"‘“":
+        return tail[0].upper() + tail[1:]
     best = ""
     for sep in CLAUSE_BREAKS:
         idx = title.rfind(sep, 0, limit + 1)
-        if idx >= min_len and idx > len(best):
+        if idx >= min_len and idx > len(best) and not _dangles(title[:idx]):
             best = title[:idx]
     if best:
         return best.rstrip(" ,;:–—")

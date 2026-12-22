@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from ftworthtv.examples import example_stories
 from ftworthtv.filters import blocked, filter_stories, infer_category, relevance_score
 from ftworthtv.models import Story
@@ -2086,3 +2087,35 @@ def test_render_1141_a_weeks_slate_of_games_is_a_listing_not_a_story():
     for title in ("Cowboys rally past Eagles in Week 16", "Rangers release 2027 schedule", "Who's playing at Dickies Arena this weekend",
                   "Here's the full schedule for Fort Worth's Christmas parade", "Fort Worth ISD changes its bell schedule"):
         assert not game_notes(title), title
+
+
+def test_render_1142_a_page_filed_under_last_december_is_old_whatever_its_feed_says(settings, now):
+    """Dec 22, render 1142: the City of Arlington's feed dated "Make a Long-Lasting Impact This Holiday Season by Recycling"
+    noon Tuesday, Dec 22, 2026, but its address files it under News-Articles/2025/December, with last December's articles:
+    the feed re-dated an old page, and the address keeps the month it was written."""
+    from datetime import timedelta
+    from ftworthtv.filters import old_address
+    from ftworthtv.state import State
+    dated = datetime(2026, 12, 22, 18, 0, tzinfo=timezone.utc)
+    old = "https://www.arlingtontx.gov/News-Articles/2025/December/Make-a-Long-Lasting-Impact-This-Holiday-Season-by-Recycling"
+    assert old_address(old, dated) == "December 2025"
+    assert old_address("https://example.com/2024/05/old-page/", dated) == "May 2024"
+    for url in ("https://www.arlingtontx.gov/News-Articles/2026/December/Tee-Up-for-Toys-Arlington-Golf",
+                "https://www.arlingtontx.gov/News-Articles/2026/November/Holiday-Cooking-and-Potluck-Food-Safety-Tips",
+                "https://fortworthreport.org/2026/12/21/could-bill-put-high-speed-rail-back-on-track/",
+                "https://fortworthreport.org/2026/10/23/a-page-two-months-old/",
+                "https://www.nbcdfw.com/news/local/arlington-crash/4120673/", ""):
+        assert old_address(url, dated) == "", url
+    assert old_address(old, None) == ""
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    def story(sid, url):
+        return Story(id=sid, source="City of Arlington", source_kind="rss", title="Arlington opens a holiday recycling drop-off at the Landfill",
+                     summary="Arlington residents can drop off holiday boxes and lights at the city's recycling center through January.",
+                     url=url, published=now - timedelta(hours=1), category_hint="community", extra={"scope": "local"})
+    kept, dropped = filter_stories([story("old", "https://www.arlingtontx.gov/News-Articles/2025/November/Holiday-Recycling-Drop-Off")],
+                                   settings, state, now)
+    assert not kept and dropped[0][1] == "an old page the feed re-dated: its address files it under November 2025"
+    kept, dropped = filter_stories([story("new", "https://www.arlingtontx.gov/News-Articles/2026/November/Holiday-Recycling-Drop-Off")],
+                                   settings, state, now)
+    assert not any("address" in why for _, why in dropped)
