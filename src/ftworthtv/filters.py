@@ -7116,6 +7116,25 @@ def race_title(title: str | None) -> bool:
     return bool(title and _RACE_TITLE_RE.search(title) and _RACE_DEED_RE.search(_RACE_TITLE_RE.sub(" ", title)))
 
 
+# Dec 21, render 1126: CBS Texas's "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric"
+# (the North Texas Islamic Council's news conference on threats to mosques in Fort Worth and West Dallas) was filed as breaking
+# news for its lead's "after an active shooter targeted a mosque in Milwaukee, Wisconsin", a fact from another state, and was
+# drafted for 8:26 pm as a breaking-news text card. An emergency the text sets only in another state, when the headline names
+# none, is what the story recalls, not what it reports
+_SET_IN_OTHER_STATE_RE = re.compile(r"\b(?i:in|near|outside|across|at)\s+(?:[\w.'’&-]+\s+){0,4}?(?:[A-Z][\w.'’-]*,\s+)?(?:" +
+                                    "|".join(re.escape(st.title()) for st in OTHER_STATES) + r")\b(?! City)")
+
+
+def breaking_elsewhere(story: Story) -> bool:
+    """Every emergency word the text names sits in a sentence set in another state ("after an active shooter targeted a mosque
+    in Milwaukee, Wisconsin"), and the headline names none: a background fact, not breaking news here (render 1126)."""
+    words = CATEGORY_KEYWORDS["breaking"]
+    if any(_has_word(w, story.title or "") for w in words) or fire_incident(story.title):
+        return False
+    hit = [s for s in re.split(r"(?<=[.!?])\s+", story.summary or "") if any(_has_word(w, s) for w in words)]
+    return bool(hit) and all(_SET_IN_OTHER_STATE_RE.search(s) for s in hit)
+
+
 def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
@@ -7179,10 +7198,11 @@ def infer_category(story: Story) -> str:
     # another region's story is breaking news only when its headline says so: Nov 23, KVUE's "Mexico demands SpaceX clean up
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))
+    elsewhere = breaking_elsewhere(story)       # "after an active shooter targeted a mosque in Milwaukee, Wisconsin" (render 1126)
     best, best_hits = None, 0
     scores: dict[str, int] = {}
     for cat, words in CATEGORY_KEYWORDS.items():
-        if cat == "breaking" and (aftermath or (title_only_breaking and not any(_has_word(w, title) for w in words))):
+        if cat == "breaking" and (aftermath or elsewhere or (title_only_breaking and not any(_has_word(w, title) for w in words))):
             continue
         # fair maps are no fair (render 985): the adjective is read away for the events desk alone
         t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)

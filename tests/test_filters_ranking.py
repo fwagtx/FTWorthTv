@@ -1916,3 +1916,42 @@ def test_render_926_a_stations_holiday_shopping_segment_is_a_shopping_guide(sett
                   extra={"video_id": "jNjJ7YiKFCA", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw"})
     kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
     assert not kept and dropped and dropped[0][1] == "shopping guide, not news", dropped
+
+
+def test_render_1126_an_emergency_another_state_had_is_not_breaking_news_here():
+    """Dec 21, render 1126: CBS Texas's "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim
+    rhetoric" (the North Texas Islamic Council's news conference on threats to mosques in Fort Worth and West Dallas) was filed
+    as breaking news for its lead's "after an active shooter targeted a mosque in Milwaukee, Wisconsin", a fact from another
+    state, and drafted for 8:26 pm as a breaking-news text card."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import breaking_elsewhere, infer_category
+    from ftworthtv.models import Story
+    summary = ("Protection and security are affecting prayer and fellowship for the approximately 139,000 followers of the Islamic "
+               "faith throughout the DFW region, officials said Monday. \"We have received five credible threats across North "
+               "Texas,\" said Mujeeb Kazi with the North Texas Islamic Council. The North Texas Islamic Council spoke on Monday "
+               "about a wave of anti-Muslim acts, from the fire that burned mosques in South Texas to reports of vandalism in Plano "
+               "after an active shooter targeted a mosque in Milwaukee, Wisconsin . Mosques in Fort Worth and West Dallas were "
+               "threatened, Kazi said. \"We consider this to be an organized effort to create fear among Muslims,\" Kazi said.")
+
+    def story(title: str, text: str) -> Story:
+        return Story(id="3f09a3f3d19bed1f", source="CBS News Texas", source_kind="rss", title=title, summary=text,
+                     url="https://www.cbsnews.com/texas/news/north-texas-muslim-leaders-call-for-action-threats-vandalism-anti-"
+                         "muslim-rhetoric-12-21-26/",
+                     published=datetime(2026, 12, 22, 0, 48, 49, tzinfo=timezone.utc),
+                     extra={"feed_title": "Home - CBS Texas", "national": False, "scope": "dfw",
+                            "feed_tags": ["Local News", "Syndicated Local"]})
+    title = "North Texas Muslim leaders call for action over threats, vandalism, anti-Muslim rhetoric"
+    cbs = story(title, summary)
+    assert breaking_elsewhere(cbs)
+    assert infer_category(cbs) == "other"
+    # an emergency the lead sets here is still breaking news, and so is one the headline names
+    here = story(title, summary.replace("Plano after an active shooter targeted a mosque in Milwaukee, Wisconsin .",
+                                        "Plano. An active shooter was reported at a mosque in Fort Worth on Monday."))
+    assert not breaking_elsewhere(here) and infer_category(here) == "breaking"
+    both = story(title, summary + " A Fort Worth mosque was placed on lockdown Monday afternoon.")
+    assert not breaking_elsewhere(both)
+    named = story("Active shooter targets mosque in Milwaukee, Wisconsin", summary)
+    assert not breaking_elsewhere(named)
+    # a city's name alone is no state: Kansas City is no Kansas
+    kc = story(title, summary.replace("Milwaukee, Wisconsin .", "Kansas City on Friday."))
+    assert not breaking_elsewhere(kc)
