@@ -1071,6 +1071,12 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
         subjects = [n for n in subjects if not describes_person(n, title)]
+    from .library import district_name, district_stands_in
+    if district_stands_in(title):
+        # Dec 22, render 1151: "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation" took the district for
+        # its subject and drew the library's Stockyards rider: a hotel, a store or a restaurant there is the story, and the
+        # district only says where it stands (library.DISTRICT_TOPICS). Its own picture or none
+        subjects = [n for n in subjects if not district_name(n)]
     reaction = reaction_clause(title)
     if reaction:
         head = title[: len(title) - len(reaction)].lower()

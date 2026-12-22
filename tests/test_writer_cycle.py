@@ -15037,3 +15037,62 @@ def test_render_1147_a_comma_left_before_the_full_stop_goes(settings, now):
         ["The city paid $1,250,000 for the land, officials said."]
     trailing = _sentences("Fans chanted his name, ... and then the lights went out at the stadium, police said.", max_n=1)
     assert trailing and "name,..." in trailing[0].replace(" ", ""), trailing        # the ellipsis keeps its dots and its comma
+
+
+def test_render_1151_a_hotel_in_the_stockyards_takes_its_own_picture_or_none(settings, tmp_path, monkeypatch):
+    """Dec 22, render 1151. CultureMap's "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation" (the Hyatt
+    Place Fort Worth Historic Stockyards at 132 E. Exchange Ave.) was drafted for 12:56 pm with the library's "Cowboy - Fort
+    Worth Stockyards" (Daniel Lobo, CC BY 2.0): a rider crossing North Main Street at Exchange Avenue, another business's valet
+    stand behind him. The planner took "Fort Worth Stockyards" for the headline's subject. A hotel, a store or a restaurant in
+    the Stockyards is the story and the district only says where it stands: its own picture or none. A hotel is a building
+    and its guests, as a store is (render 873). Stories about the district itself keep its pictures."""
+    from ftworthtv import images
+    from ftworthtv.images.library import (DISTRICT_TOPICS, GENERIC_CITY_TOPICS, _FACILITY_SUBJECT_RE, building_story,
+                                          city_view_misfit, district_stands_in, topics_for)
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    from ftworthtv.models import PostCopy, PostDraft
+    from ftworthtv.pipeline import TEXT_CARD_CATEGORIES
+    from ftworthtv.state import State
+    title = "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation"
+    summary = ("A major hotel in the historic Fort Worth Stockyards is getting a $10 million-plus makeover: The Hyatt Place Fort "
+               "Worth Historic Stockyards , at 132 E. Exchange Ave., will undergo a phased renovation beginning in December, "
+               "including refreshed guestrooms, redesigned public spaces, and - most exciting of all - a new bar and a couple of "
+               "patios.")
+    for t in (title, "Landmark Commission approves 9 waivers for new Stockyards boutique hotel",
+              "Fort Worth hotel reopens nearly three years after massive explosion", "Historic motel on Jacksboro Highway sold"):
+        assert _FACILITY_SUBJECT_RE.search(t) and building_story(t), t
+    for t in ("Musume restaurant reopens 3 years after hotel blast in downtown Fort Worth", "Arlington hotel fire displaces guests",
+              "DEA seizes 160 pounds of meth in Arlington hotel bust"):
+        assert not _FACILITY_SUBJECT_RE.search(t), t                # a hotel named for what happened there is the happening's
+    for t in ("The Stockyards in December is a whole vibe", "Fort Worth Stockyards cattle drive returns for the holidays",
+              "Stockyards Championship Rodeo adds New Year's Eve show"):
+        assert not building_story(t), t
+        assert "stockyards" in plan_subject(t, "", "culture").entity_topics, t     # the district's own stories keep its pictures
+    landmark = "Landmark Commission approves 9 waivers for new Stockyards boutique hotel"
+    assert building_story(landmark) and not district_stands_in(landmark)   # a city board's case is the district's (render 1034)
+    assert "stockyards" in topics_for(landmark.lower(), "business", "local", title=landmark)
+    assert district_stands_in(title)
+    plan = plan_subject(title, summary, "culture")
+    assert plan.mode == "beat" and "stockyards" not in plan.entity_topics, (plan.mode, plan.entity_topics)
+    assert not set(topics_for(f"{title} {summary}".lower(), "culture", "local", title=title)) & (DISTRICT_TOPICS | GENERIC_CITY_TOPICS)
+    assert city_view_misfit(title, "culture")
+    ok, why = subject_fits(title, summary, "culture", "topic:stockyards")
+    assert not ok, why                                            # the publish-time check holds the drafted card as well
+    for t in ("New western wear store opens in the Fort Worth Stockyards", "Stockyards steakhouse adds rooftop bar"):
+        # a store or a restaurant there takes no district stand-in either, as a named subject or as a word of the story
+        assert "stockyards" not in plan_subject(t, "", "culture").entity_topics, t
+        assert "stockyards" not in topics_for(t.lower(), "culture", "local", title=t), t
+    story = Story(id="2fd45a79342e0dad", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworth.culturemap.com/news/travel/hyatt-place-stockyards-hotel-renovation/",
+                  published=datetime(2026, 12, 22, 18, 14, 32, tzinfo=timezone.utc), category="culture",
+                  extra={"scope": "local", "feed_tags": ["Fort Worth", "Texas", "Local", "News", "Travel", "Restaurants + Bars"]})
+    asked, searched = [], []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: searched.append(list(queries)) or None)
+    monkeypatch.setattr("ftworthtv.images.library.pick", lambda root, topics, **k: asked.append(list(topics)) or None)
+    copy = PostCopy(category="culture", headline=title, caption=summary, image_query="Fort Worth Stockyards")
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert not any(set(ts) & (DISTRICT_TOPICS | GENERIC_CITY_TOPICS) for ts in asked), asked
+    assert not any("stockyards" in str(q).lower() for qs in searched for q in qs), searched   # nor a search for the district
+    # no picture of the hotel: a culture story takes no text card, so the pipeline holds it as "no picture of the subject"
+    assert (asset is None or asset.provider == "card") and "culture" not in TEXT_CARD_CATEGORIES, asset

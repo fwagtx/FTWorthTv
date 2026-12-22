@@ -434,7 +434,14 @@ _FACILITY_SUBJECT_RE = re.compile(r"\b(?:librar(?:y|ies)|museums?|hospitals?|(?:
                                   # center is a building and the people in it, as a library is, and takes its own picture or none.
                                   # "In store for" is a forecast's idiom, not a shop
                                   r"(?<!\bin )stores?|(?:book|drug|super)stores?|storefronts?|shops?|malls?|"
-                                  r"customer service (?:centers?|locations?|offices?))\b", re.I)
+                                  r"customer service (?:centers?|locations?|offices?)|"
+                                  # Dec 22, render 1151: CultureMap's "Fort Worth Stockyards hotel adds new bar and patios in
+                                  # $10M renovation" (the Hyatt Place on East Exchange Avenue) drew the library's Stockyards
+                                  # rider: a hotel or a motel is a building and its guests, as a store is, and takes its own
+                                  # picture or none. A hotel named for what happened there ("3 years after hotel blast", "hotel
+                                  # fire", "hotel bust") is the happening's, not the building's (render 999's Musume reopening)
+                                  r"hotels?(?!\s+(?:blasts?|explosions?|fires?|shootings?|stabbings?|busts?|raids?|standoffs?|"
+                                  r"attacks?|collapses?|robber(?:y|ies)))|motels?)\b", re.I)
 # Dec 18, render 993: the City of Fort Worth's "Fort Worth 311 now offers customer service in Spanish via text" (residents
 # texting 817311 in Spanish to reach the 311 contact center's Customer Care team) was drafted with the library's "Downtown Fort
 # Worth in 2015", the skyline over a parking lot: a city service (311, a hotline, a contact or call center, a text line, a city
@@ -455,6 +462,36 @@ _DINING_SUBJECT_RE = re.compile(r"\b(?:restaurants?|eater(?:y|ies)|diners?|dine|
                                 r"bakery|bakeries|steakhouses?|bistros?|takeout|take-out|food trucks?|chefs?|"
                                 r"(?:pop-up|cocktail|wine|sports|dive|rooftop|piano|tiki|holiday|christmas) bars?|bar crawls?|"
                                 r"(?:eat|eats|eating) out|where to (?:eat|dine|drink))\b", re.I)
+# Dec 22, render 1151: CultureMap's "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation" (the Hyatt Place
+# Fort Worth Historic Stockyards, 132 E. Exchange Ave.) was drafted with the library's "Cowboy - Fort Worth Stockyards", a rider
+# crossing North Main Street at Exchange Avenue with another business's valet stand behind him: the planner took "Fort Worth
+# Stockyards" for the headline's subject. A hotel, a store, a shop, a museum or a restaurant there is the story, and the
+# district is where it stands. The library's Stockyards files are the district's street life and other businesses (the rider,
+# the Stock Yards arch, River Ranch, Giddy Up Glamour's and Rios Interiors' storefronts), which stand in for it as a city view
+# does: its own picture or none, whichever way the district was reached (a named subject or a word of the story)
+DISTRICT_TOPICS = {"stockyards"}
+_DISTRICT_NAME_RE = re.compile(r"\bstock ?yards\b", re.I)
+
+
+def building_story(title: str | None) -> bool:
+    """'Fort Worth Stockyards hotel adds new bar ...', '... bookstore opens in the Stockyards': a headline about a building or a
+    business and the people in it (a hotel, a store, a museum, a restaurant)."""
+    t = title or ""
+    return bool(_FACILITY_SUBJECT_RE.search(t) or _DINING_SUBJECT_RE.search(t))
+
+
+def district_name(name: str | None) -> bool:
+    """'Fort Worth Stockyards', 'Stockyards Station', 'Stockyards Hotel': a name that places its building in the district."""
+    return bool(_DISTRICT_NAME_RE.search(name or ""))
+
+
+def district_stands_in(title: str | None) -> bool:
+    """The district's pictures would stand in for the building or business the headline is about. A city board's case about
+    a building there ("Landmark Commission approves 9 waivers for new Stockyards boutique hotel") is the district's own
+    business: its design standards are what the board rules on, and the hotel does not stand yet (render 1034 keeps it)."""
+    return building_story(title) and not _CITY_BOARD_RE.search(title or "")
+
+
 # Dec 21, render 1128: WFAA's "Korean restaurant frequented by UNT students closes" (The Taste, in Denton) was drafted with UNT's
 # Crumley Hall: a campus, a team or a town named only as who goes somewhere ("frequented by UNT students", "popular with TCU
 # fans", "a favorite of Fort Worth families") is the place's customers, and its picture is not the place
@@ -898,6 +935,10 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # Nov 30, render 407: the City of Fort Worth's "Library nets award for boosting accessibility" drew the downtown skyline:
         # a story about a building and the people in it (a library, a museum, a shelter) takes that place or no picture
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    if district_stands_in(title):
+        # Dec 22, render 1151: nor a district's street life: a hotel, a store or a restaurant in the Stockyards is not the rider
+        # at Main and Exchange, the arch or another shop's storefront (DISTRICT_TOPICS)
+        out = [t for t in out if t not in DISTRICT_TOPICS]
     if title and _SERVICE_SUBJECT_RE.search(title):
         # Dec 18, render 993: the City of Fort Worth's "Fort Worth 311 now offers customer service in Spanish via text" drew the
         # downtown skyline over a parking lot: a city service (311, a hotline, a contact center, a city app) takes its own
