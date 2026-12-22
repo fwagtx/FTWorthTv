@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-154248/01-five-years-after-a-fiery-north-texas-crash-survi/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-154248/01-five-years-after-a-fiery-north-texas-crash-survi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds",
+    "caption": "Steven Hayes survived a deadly tanker crash in North Richland Hills and is now advocating for greater emotional support for trauma survivors. Steven Hayes survived a fiery North Texas crash that left him with permanent burn scars, the loss of a limb and one functioning vocal cord.\n\nFive years later, he wants people to understand the wounds they cannot see. On Dec. 22, 2021, Hayes was on his way to Fort Worth for work when his truck was struck on Loop 820 in North Richland Hills.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/five-years-after-fiery-loop-820-crash-survivor-opens-up-about-the-wounds-no-one-can-see/4121085/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic",
+    "location": "North Richland Hills, TX"
+  },
+  "story": {
+    "id": "af19affe31c1636b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Five years after a fiery North Texas crash, survivor opens up about his invisible wounds",
+    "summary": "Steven Hayes survived a deadly tanker crash in North Richland Hills and is now advocating for greater emotional support for trauma survivors. Steven Hayes survived a fiery North Texas crash that left him with permanent burn scars, the loss of a limb and one functioning vocal cord. Five years later, he wants people to understand the wounds they cannot see. On Dec. 22, 2021, Hayes was on his way to Fort Worth for work when his truck was struck on Loop 820 in North Richland Hills. The crash killed another truck driver and nearly claimed Hayes' life. He remembers getting out of his truck and running before an explosion engulfed him in flames. He dropped to the ground and rolled in the dirt in an attempt to extinguish the fire. Hayes credits a stranger who came to his rescue with saving his life, though he still does not know the man's identity. He was airlifted to a hospital in critical…",
+    "url": "https://www.nbcdfw.com/news/local/five-years-after-fiery-loop-820-crash-survivor-opens-up-about-the-wounds-no-one-can-see/4121085/",
+    "published": "2026-12-22T21:25:43+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-79.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local"
+    },
+    "category": "traffic",
+    "relevance": 3,
+    "score": 1.4077
+  }
+}

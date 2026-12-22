@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-22T22:07:48.039581+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-154248/02-when-ya-gotta-go/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-154248/02-when-ya-gotta-go/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "When Ya Gotta Go",
+    "caption": "It’s night out on the town. Inevitably after wining and dining, nature will call, but the bathroom experience outside of the comforts of your own home can be problematic, particularly when it comes to one sacred space: the women’s restroom.\n\nBecause let’s face it, not all bathrooms are created equal.",
+    "first_comment": "Source: Fort Worth Weekly https://www.fwweekly.com/2026/12/22/when-ya-gotta-go/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "84cbde64796cca17",
+    "source": "Fort Worth Weekly",
+    "source_kind": "rss",
+    "title": "When Ya Gotta Go",
+    "summary": "It’s night out on the town. Inevitably after wining and dining, nature will call, but the bathroom experience outside of the comforts of your own home can be problematic, particularly when it comes to one sacred space: the women’s restroom. Because let’s face it, not all bathrooms are created equal. Cleanliness should be seen as…",
+    "url": "https://www.fwweekly.com/2026/12/22/when-ya-gotta-go/",
+    "published": "2026-12-22T21:35:45+00:00",
+    "category_hint": "culture",
+    "image_url": "https://www.fwweekly.com/wp-content/uploads/2026/12/second-rodeo4.jpg",
+    "image_credit": "Photo: Fort Worth Weekly",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "Fort Worth Weekly",
+      "national": false,
+      "feed_tags": [
+        "Last Call",
+        "817",
+        "arlington",
+        "bar",
+        "fort worth",
+        "life",
+        "local"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 0,
+    "score": 0.6906
+  }
+}
