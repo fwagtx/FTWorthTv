@@ -4294,6 +4294,49 @@ def same_ceremony(title: str, posted_title: str) -> bool:
     return bool(names(title) & names(posted_title))
 
 
+# Dec 22, render 1155: the Fort Worth Report's (Arlington Report's) "Time is up for Arlington 150th observances as sculpture
+# marks new era for city", a write-up of the city's Dec. 18 dedication ("On Dec. 18, the city held a dedication ceremony for
+# 'Touched by Time,' an art sculpture honoring its 150th anniversary"), was drafted four days after the city's own "City
+# Dedicates Public Art, 'Touched by Time,' in Downtown Arlington" went out (Dec 18, 4:20 pm): its headline names no ceremony,
+# and the 48-hour twin check had passed. A posted ceremony headline that names its work in quotes is the same ceremony when a
+# later story's headline or lead names that work and a ceremony; a later headline with news of its own (the work vandalized,
+# moved, removed, a lawsuit over it) is not a repeat
+_QUOTED_NAME_RE = re.compile(r"[\"“‘']([A-Z][^\"“”‘’']{3,60}?)[,.]?[\"”’'](?=[\s,.;:!?)]|$)")
+_CEREMONY_NEWS_RE = re.compile(r"\b(?:vandal\w*|damag\w*|stolen|theft|remov\w*|relocat\w*|mov(?:e|es|ed|ing)|demoli\w*|"
+                               r"lawsuit|sues?|sued|fires?|burn\w*|crash\w*|collaps\w*|arrest\w*|clos(?:e|es|ed|ing|ure)|"
+                               r"protest\w*|complain\w*|petition\w*|controvers\w*|costs?|delay\w*|broken|repair\w*)\b", re.I)
+CEREMONY_RETOLD_HOURS = 7 * 24
+
+
+def _flat_words(text: str) -> str:
+    return " ".join(re.sub(r"[\"“”‘’',.:;!?()]", " ", text or "").lower().split())
+
+
+_NAME_SMALL_WORDS = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with", "from", "into"}
+
+
+def _work_name(text: str) -> bool:
+    """'Touched by Time' is a work's name; '‘We are going to make this happen’' is a quotation: two words or more, every
+    word but the small ones capitalized."""
+    words = re.findall(r"[A-Za-z0-9][\w'’-]*", text or "")
+    big = [w for w in words if w.lower() not in _NAME_SMALL_WORDS]
+    return len(words) >= 2 and bool(big) and all(w[0].isupper() or w[0].isdigit() for w in big)
+
+
+def ceremony_told_again(title: str, summary: str, posted_title: str) -> bool:
+    """A later write-up of a posted ceremony: the posted headline reports a dedication, unveiling, groundbreaking or opening
+    and names its work in quotes ('Touched by Time'), and the new story's headline or lead names that work and a ceremony
+    (render 1155). A later headline with news of its own (vandalized, moved, a lawsuit) is not a repeat."""
+    if not _CEREMONY_RE.search(posted_title or "") or _CEREMONY_NEWS_RE.search(title or ""):
+        return False
+    names = [_flat_words(n) for n in _QUOTED_NAME_RE.findall(posted_title or "") if _work_name(n)]
+    if not names:
+        return False
+    lead = f"{title or ''} {(summary or '')[:700]}"
+    flat = f" {_flat_words(lead)} "
+    return bool(_CEREMONY_RE.search(lead)) and any(f" {n} " in flat for n in names)
+
+
 # Dec 18, render 1018: CBS News Texas's "Unruly Delta passenger indicted after urinating in galley on flight diverted to DFW,
 # feds say" was held for the next day's crime cap after WFAA's "Man accused of forcing flight diversion to DFW Airport by
 # urinating in plane indicted on federal charges" went out at 8:27 pm, and same_story did not call them one story: one outlet's
@@ -7825,6 +7868,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_ruling(x, y))                 # one court ruling, two outlets (render 1020)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
+            continue
+        twin = state.recent_title_like(story.title, now, hours=CEREMONY_RETOLD_HOURS,
+                                       match=lambda x, y: ceremony_told_again(x, story.summary or "", y))
+        if twin:
+            dropped.append((story, f"a ceremony already posted, written up again later: {twin[:60]}"))   # render 1155
             continue
         led = state.recent_lead_like(story.title, now, hours=48, match=same_story)
         if led:                                   # render 1056: a post's caption led with this headline's news

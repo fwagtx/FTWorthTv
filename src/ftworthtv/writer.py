@@ -2719,7 +2719,13 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         if story.extra.get("instruction"):
             lines.append(truncate(story.extra["instruction"], 220))
         lines += ["Stay safe out there, Fort Worth 💜", cta]
-        headline = truncate(f"{story.extra.get('event', 'Weather alert')} for {alert_area(story.extra.get('area', ''), short=True)}{until}", 110, "")
+        # render 1155: the card's "Tarrant and 41 other North Texas counties" took in Waco, Temple and Killeen: the card names
+        # the alert's own WHERE as its caption does, else counts the counties without naming a region
+        event, area = story.extra.get('event', 'Weather alert'), story.extra.get('area', '')
+        headline = f"{event} for {alert_caption_area(area, story.summary or '', count=True)}{until}"
+        if len(headline) > 110:
+            headline = f"{event} for {alert_area(area, short=True)}{until}"
+        headline = truncate(headline, 110, "")
         first_comment = f"Source: National Weather Service {story.url}\n{{photo_credit}}"
         image_query = alert_image_query(story.extra.get("event", ""))
     elif kind == "nws_forecast":
@@ -3132,10 +3138,11 @@ _ALERT_WHERE_RE = re.compile(r"\*\s*WHERE\.\.\.(.+?)" + _ALERT_BULLET_END, re.S)
 _WHERE_LOWER_FIRST = {"Most", "Much", "Portions", "Parts", "All", "Areas", "Large", "Several", "Many", "Some"}
 
 
-def alert_caption_area(area: str, summary: str) -> str:
+def alert_caption_area(area: str, summary: str, count: bool = False) -> str:
     """Where a caption says the alert is: a short list read out ("Tarrant, Parker and Johnson counties"); a long one as Tarrant
-    and the alert's own WHERE ("Tarrant County and most of North and Central Texas"), or "Tarrant and other North Texas
-    counties" without one. No count of ours: the source check holds a number the alert does not print (render 1154)."""
+    and the alert's own WHERE ("Tarrant County and most of North and Central Texas"), or "Tarrant and other counties"
+    without one (a long list can reach Central Texas, render 1155). No count of ours in a caption: the source check holds a
+    number the alert does not print (render 1154); the card's headline (`count`) may say "Tarrant and 41 other counties"."""
     parts = [a.strip() for a in (area or "").split(";") if a.strip()]
     if len(parts) <= 4:
         return alert_area(area)
@@ -3147,7 +3154,7 @@ def alert_caption_area(area: str, summary: str) -> str:
         if first in _WHERE_LOWER_FIRST:
             where = f"{first.lower()} {rest}".strip()
         return f"{lead} County and {where}"
-    return f"{lead} and other North Texas counties"
+    return f"{lead} and {len(parts) - 1} other counties" if count else f"{lead} and other counties"
 
 
 def alert_what(summary: str) -> list[str]:
@@ -3174,7 +3181,7 @@ def alert_area(area: str, short: bool = False) -> str:
         return "Tarrant County"
     if short and len(parts) > 4:
         lead = "Tarrant" if "Tarrant" in parts else parts[0]
-        return f"{lead} and {len(parts) - 1} other North Texas counties"
+        return f"{lead} and {len(parts) - 1} other counties"   # render 1155: a list can reach Central Texas
     if len(parts) == 1:
         one = parts[0]
         return one if "," in one or one.lower().endswith(("county", "counties")) else f"{one} County"

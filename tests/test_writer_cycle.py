@@ -823,7 +823,7 @@ def test_render_161_rules(settings):
     assert alert_when("", "2026-11-24T09:00:00-06:00", monday, settings.tz) == " until 9:00 AM tomorrow"
     assert alert_when("", "2026-11-23T21:00:00-06:00", monday, settings.tz) == " until 9:00 PM"
     area = "Montague; Cooke; Young; Jack; Wise; Denton; Stephens; Palo Pinto; Parker; Tarrant; Eastland"
-    assert alert_area(area, short=True) == "Tarrant and 10 other North Texas counties"
+    assert alert_area(area, short=True) == "Tarrant and 10 other counties"        # render 1155: no region claim
     assert alert_area("Tarrant; Johnson") == "Tarrant and Johnson counties"
     assert alert_area("Tarrant") == "Tarrant County" and alert_area("Tarrant, TX") == "Tarrant, TX"
     assert not radar_fits("Freeze Warning") and not radar_fits("Heat Advisory") and not radar_fits("Wind Advisory")
@@ -15164,14 +15164,14 @@ def test_render_1153_a_wide_alert_leads_with_tarrant_and_its_own_forecast(settin
     # render 1154: "Tarrant and 41 other North Texas counties" was held by the source check ("number not in the source: 41"):
     # the count is ours, so the caption names the alert's own WHERE, and every number it prints is the alert's
     assert caption_problems(copy, story, writer="template") == [], caption_problems(copy, story, writer="template")
-    assert alert_caption_area(area, "X. * WHAT...Winds.\n\n* IMPACTS...Wind.") == "Tarrant and other North Texas counties"
+    assert alert_caption_area(area, "X. * WHAT...Winds.\n\n* IMPACTS...Wind.") == "Tarrant and other counties"
     assert alert_caption_area(area, "X. * WHERE...Parker, Tarrant and Dallas counties.\n\n") == \
-        "Tarrant and other North Texas counties"                       # a WHERE that names Tarrant itself is not repeated
+        "Tarrant and other counties"                                   # a WHERE that names Tarrant itself is not repeated
     assert alert_caption_area("Tarrant; Parker", "") == "Tarrant and Parker counties"
     assert "Northwest winds 20 to 25 mph with gusts up to 40 mph expected." in copy.caption, copy.caption
     assert "Unsecured outdoor items may be blown around in the wind." in copy.caption, copy.caption
     assert "Montague, Cooke" not in copy.caption and "means that sustained winds" not in copy.caption, copy.caption
-    assert alert_area(area, short=True) == "Tarrant and 41 other North Texas counties"
+    assert alert_area(area, short=True) == "Tarrant and 41 other counties"
     assert alert_area("Tarrant; Parker; Johnson", short=True) == "Tarrant, Parker and Johnson counties"   # a short list is read out
     # a warning without WHAT/IMPACTS bullets, or one in capitals, keeps its instruction's first sentence
     assert alert_what("Severe Thunderstorm Warning. At 405 PM CDT, a severe thunderstorm was located near Benbrook. "
@@ -15187,3 +15187,66 @@ def test_render_1153_a_wide_alert_leads_with_tarrant_and_its_own_forecast(settin
                            "instruction": "For your protection move to an interior room on the lowest floor of a building."})
     wcopy = template_copy(warning, settings, now)
     assert "For your protection move to an interior room" in wcopy.caption, wcopy.caption
+
+
+def test_render_1155_a_ceremony_written_up_days_later_is_a_repeat_and_an_alert_card_names_its_where(settings):
+    """Dec 22, render 1155: the Arlington Report's "Time is up for Arlington 150th observances as sculpture marks new era for
+    city", a write-up of the Dec. 18 dedication of "Touched by Time", was drafted four days after the city's own "City Dedicates
+    Public Art, 'Touched by Time,' in Downtown Arlington" went out: its headline named no ceremony and the 48-hour twin check had
+    passed. And the Wind Advisory's card read "Tarrant and 41 other North Texas counties" for a list that reaches Waco, Temple
+    and Killeen."""
+    from ftworthtv.filters import ceremony_told_again, filter_stories
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 22, 19, 57, tzinfo=timezone.utc)
+    posted = "City Dedicates Public Art, 'Touched by Time,' in Downtown Arlington"
+    title = "Time is up for Arlington 150th observances as sculpture marks new era for city"
+    summary = ("The installation ceremony, which caps the city’s yearlong celebration, shines light on Arlington’s founding and "
+               "its ‘place in the universe.’ Arlington installed a new centerpiece sculpture downtown as time wound down on the "
+               "city’s yearlong celebrations of a milestone birthday. On Dec. 18, the city held a dedication ceremony for “Touched "
+               "by Time,” an art sculpture honoring its 150th anniversary. The structure, which resembles a sundial, is nestled in "
+               "the lawn of Levitt Pavilion, on the west side of City Hall.")
+    assert ceremony_told_again(title, summary, posted)
+    # the announcement ("to Dedicate") is no ceremony yet; another work, or later news about this one, is not a repeat
+    assert not ceremony_told_again(title, summary, "City to Dedicate 'Touched by Time' Sculpture Downtown on Dec. 18, 2026")
+    assert not ceremony_told_again(title, summary.replace("Touched by Time", "Arc of Light"), posted)
+    assert not ceremony_told_again("'Touched by Time' sculpture vandalized in downtown Arlington",
+                                   "The sculpture, dedicated Dec. 18, was found damaged Monday.", posted)
+    # a quotation in a ceremony headline is not a work's name
+    assert not ceremony_told_again("Historic Southside urban village: what comes next",
+                                   "At the groundbreaking, a speaker said “We are going to make this happen.”",
+                                   "‘We are going to make this happen’: Historic Southside marks urban village groundbreaking")
+    # end to end: the city's post four days back drops the Report's write-up
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    city = Story(id="arl1", source="City of Arlington", source_kind="rss", title=posted, url="https://example.com/arl1",
+                 summary="The City of Arlington dedicated its new public art piece.", published=now - timedelta(hours=95),
+                 category_hint="community", extra={"scope": "local"})
+    at = datetime(2026, 12, 18, 22, 20, tzinfo=timezone.utc)
+    state.record(PostDraft(story=city, copy=PostCopy(category="community", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    story = Story(id="e2bf83143d8174f9", source="Fort Worth Report", source_kind="rss", title=title,
+                  url="https://fortworthreport.org/2026/12/22/time-is-up-for-arlington-150th-observances-as-sculpture-marks-new-"
+                      "era-for-city/", summary=summary, published=now - timedelta(hours=4), category_hint="community",
+                  extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and dropped[0][1].startswith("a ceremony already posted"), dropped
+    # the Wind Advisory's card names the alert's own WHERE; without one it counts, and never calls the list North Texas
+    area = ("Montague; Cooke; Grayson; Fannin; Lamar; Young; Jack; Wise; Denton; Collin; Hunt; Delta; Hopkins; Stephens; Palo "
+            "Pinto; Parker; Tarrant; Dallas; Rockwall; Kaufman; Van Zandt; Rains; Eastland; Erath; Hood; Somervell; Johnson; Ellis; "
+            "Comanche; Mills; Hamilton; Bosque; Hill; Navarro; Lampasas; Coryell; Bell; McLennan; Falls; Limestone; Milam; Robertson")
+    desc = ("* WHAT...Northwest winds 20 to 25 mph with gusts up to 40 mph\nexpected.\n\n* WHERE...Most of North and Central Texas\n\n"
+            "* WHEN...From 3 AM to 3 PM CST Wednesday.\n\n* IMPACTS...Unsecured outdoor items may be blown around in the wind.")
+    alert = Story(id="e7aab8710b6cd99a", source="National Weather Service Fort Worth", source_kind="nws_alert",
+                  title=f"Wind Advisory: {area}", summary=f"Wind Advisory issued December 22 by NWS Fort Worth TX. {desc}",
+                  url="https://forecast.weather.gov/MapClick.php?zoneid=TXZ118", published=now - timedelta(minutes=40),
+                  category="weather", extra={"severity": "Moderate", "event": "Wind Advisory", "area": area,
+                                             "ends": "2026-12-23T15:00:00-06:00", "instruction": "A Wind Advisory means winds."})
+    copy = template_copy(alert, settings, now)
+    assert copy.headline.startswith("Wind Advisory for Tarrant County and most of North and Central Texas"), copy.headline
+    assert "North Texas counties" not in copy.headline and len(copy.headline) <= 110
+    no_where = Story(id="w2", source=alert.source, source_kind="nws_alert", title=alert.title,
+                     summary="Wind Advisory issued by NWS Fort Worth TX. * WHAT...Winds 20 to 25 mph.", url=alert.url,
+                     published=alert.published, category="weather", extra=dict(alert.extra))
+    assert template_copy(no_where, settings, now).headline.startswith("Wind Advisory for Tarrant and 41 other counties")
