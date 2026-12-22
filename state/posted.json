@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 9
+    "2026-12-22": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -362,6 +362,7 @@
     "2026-12-22": {
       "community": 2,
       "crime": 2,
+      "culture": 1,
       "politics": 2,
       "sports": 1,
       "traffic": 1,
@@ -536,7 +537,7 @@
       "video": 2
     },
     "2026-12-22": {
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -713,7 +714,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -845,7 +846,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T09:50:00-06:00",
+  "last_post_at": "2026-12-22T10:15:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6102,6 +6103,19 @@
       "title": "Grandson of Ruth Carter Stevenson blazed his own path to volunteerism",
       "url": "https://fortworthreport.org/2026/12/20/grandson-of-ruth-carter-stevenson-blazed-his-own-path-to-volunteerism/"
     },
+    "b781091740ba1401": {
+      "at": "2026-12-22T10:15:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "480656226",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1302431823716136384",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CultureMap Fort Worth",
+      "title": "Fort Worth wasn't as fun in 2026 as it was in 2025, report says",
+      "url": "https://fortworth.culturemap.com/news/city-life/fun-cities-fort-worth-2026/"
+    },
     "b7d958555f9a76c9": {
       "at": "2026-11-19T16:05:00+00:00",
       "category": "culture",
@@ -9137,6 +9151,11 @@
       "at": "2026-11-22T12:47:08.192076+00:00",
       "reason": "CBS Texas video of a cold front due Saturday night: stale by Sunday morning, and WFAA's 7-day forecast video is scheduled at 6:55"
     },
+    "2fe070de3689b563": {
+      "at": "2026-12-22T15:23:19.777635+00:00",
+      "reason": "City of Arlington's \"Make a Long-Lasting Impact This Holiday Season by Recycling\": a tips public-service piece, not news, and an old page: i",
+      "title": "Make a Long-Lasting Impact This Holiday Season by Recycling"
+    },
     "3196531f860a4098": {
       "at": "2026-12-16T17:20:07.397294+00:00",
       "reason": "a film composers guild naming its awards nominees (Taylor Swift among them): awards-season trade news, not a national moment or Fort Worth n",
@@ -11311,7 +11330,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 601,
+  "total_posts": 602,
   "tried": {
     "0b52fcfe4ace878a": {
       "at": "2026-12-21T21:43:17.035997+00:00",
@@ -11423,6 +11442,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show"
     },
+    "c2200abf4d2e5203": {
+      "at": "2026-12-22T15:12:13.174252+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
+    },
     "c70884e2d073583a": {
       "at": "2026-12-22T13:49:35.582979+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11463,6 +11487,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Something Good: Twin sisters who defied medical odds graduate with honors from TWU"
     },
+    "ef6aaef0a6661c9a": {
+      "at": "2026-12-22T15:12:13.174252+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time"
+    },
     "f299da377502433a": {
       "at": "2026-12-22T14:12:33.709910+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -11470,7 +11499,6 @@
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -11549,7 +11577,8 @@
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "commons-155924038",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
-    "lib-2026-05-26-texas-state-capitol-06-jpg"
+    "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "lib-downtown-fort-worth-in-2015-jpg"
   ],
   "version": 1
 }
