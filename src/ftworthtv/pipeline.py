@@ -432,13 +432,16 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # WFAA's "Shota Imanaga agrees to a $51 million, 3-year contract with the Texas Rangers, AP source says" came 48
             # hours and 24 minutes after ESPN's "Sources: Left-hander Imanaga, Rangers agree to 3-year contract" went out
             # Dec 8, render 675: an owner's backing of his coach, said again within the week, is the backing we posted
-            from .filters import same_backing
+            # Dec 22, render 1156: the Arlington Report's write-up of the "Touched by Time" dedication passed the filter on its
+            # feed dek, which names neither the work nor the ceremony; the lead the page gave names both
+            from .filters import ceremony_told_again, same_backing
             twin = twin or state.recent_title_like(story.title, now, hours=24 * 7,
                                                    match=lambda x, y: same_hire(x, story.summary or "", y)
                                                    or same_signing(x, story.summary or "", y)
                                                    or same_release(x, story.summary or "", y)
                                                    or same_honor(x, story.summary or "", y)
-                                                   or same_backing(x, y))
+                                                   or same_backing(x, y)
+                                                   or ceremony_told_again(x, story.summary or "", y))
             # Dec 8, render 650: another city's new coach introduced ten days after his hire went out is that hire again
             from .filters import same_introduced_hire
             twin = twin or state.recent_title_like(story.title, now, hours=INTRODUCED_HIRE_HOURS,

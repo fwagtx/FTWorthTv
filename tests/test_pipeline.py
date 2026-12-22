@@ -1110,3 +1110,44 @@ def test_render_1139_a_wire_story_its_page_dates_days_back_is_skipped(settings, 
     monkeypatch.setattr(article, "fetch_article", page(timedelta(hours=3)))
     report = run(settings, now=now, stories=[story()], publisher_name="dryrun")
     assert {s.id: r for s, r in report.skipped}.get("wfaa2") != REDATED_TOO_OLD
+
+
+def test_render_1156_a_ceremony_its_page_lead_names_is_the_one_posted(settings, now, monkeypatch):
+    """Dec 22, render 1156: the Arlington Report's "Time is up for Arlington 150th observances as sculpture marks new era for
+    city" passed the filter on its feed dek ("The installation ceremony, which caps the city's yearlong celebration, shines light
+    on Arlington's founding..."), which names neither the work nor its dedication; the lead the page gave names both ("On Dec.
+    18, the city held a dedication ceremony for 'Touched by Time'"), four days after the city's own post of that dedication."""
+    from datetime import timedelta
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    state = State(settings.state_path)
+    city = Story(id="arl1", source="City of Arlington", source_kind="rss", url="https://example.com/arl1",
+                 published=now - timedelta(hours=96), title="City Dedicates Public Art, 'Touched by Time,' in Downtown Arlington",
+                 summary="The City of Arlington dedicated its new public art piece.", extra={"scope": "local"})
+    at = now - timedelta(hours=94)
+    state.record(PostDraft(story=city, copy=PostCopy(category="community", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="fwr1", source="Fort Worth Report", source_kind="rss", published=now - timedelta(hours=4),
+                  url="https://fortworthreport.org/2026/12/22/time-is-up-for-arlington-150th-observances-as-sculpture-marks-new-"
+                      "era-for-city/",
+                  title="Time is up for Arlington 150th observances as sculpture marks new era for city",
+                  summary="The installation ceremony, which caps the city’s yearlong celebration, shines light on Arlington’s "
+                          "founding.", category_hint="community", extra={"scope": "local"})
+
+    def lead(s, min_len=160):
+        s.summary = ("The installation ceremony, which caps the city’s yearlong celebration, shines light on Arlington’s founding "
+                     "and its ‘place in the universe.’ Arlington installed a new centerpiece sculpture downtown as time wound down "
+                     "on the city’s yearlong celebrations of a milestone birthday. On Dec. 18, the city held a dedication ceremony "
+                     "for “Touched by Time,” an art sculpture honoring its 150th anniversary.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts, why
+    assert why["fwr1"].startswith("same news already posted: City Dedicates Public Art"), why
