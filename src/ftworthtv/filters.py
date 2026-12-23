@@ -7285,6 +7285,26 @@ def space_launch_title(title: str) -> bool:
     return bool(_SPACE_LAUNCH_TITLE_RE.search(title or ""))
 
 
+# Dec 23, render 1187: FOX 4's "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights"
+# ("... as a North Texas Wind Advisory and U.S. storms threaten flight delays") was filed as weather for the advisory and the
+# storms, and held behind FOX 4's 7:41 freeze forecast as the outlet's second forecast of the morning. The crowds are the story;
+# the weather is what may slow them, in the clause after "as". The page's travel stories (Thanksgiving's 3.1 million travelers,
+# the smooth start to the rush) went out as community; a headline whose own clause names the weather ("Holiday travel and weather
+# impacts as storms head for North Texas", "Storms delay holiday travelers at DFW Airport") stays weather
+_TRAVEL_CROWD_RE = re.compile(r"\b(?:passengers|travel(?:l)?ers|holiday travel|travel (?:day|rush|season|period|crowds?)|"
+                              r"busiest (?:travel )?days?|security lines?|tsa)\b", re.I)
+_TRAILING_CLAUSE_RE = re.compile(r"\s(?:as|amid|while|despite|with)\s.*$", re.I)
+
+
+def travel_title(title: str) -> bool:
+    """A headline about the crowds travelling (passengers, travelers, the busiest travel day) whose main clause names no
+    weather: the storms that may slow them are its circumstance (render 1187)."""
+    head = _TRAILING_CLAUSE_RE.sub("", title or "")
+    names_weather = any(_has_word(w, head) or _has_word(w + "s", head) or _has_word(w + "es", head)
+                        for w in CATEGORY_KEYWORDS["weather"])     # "Storms delay holiday travelers" names it
+    return bool(_TRAVEL_CROWD_RE.search(head)) and not names_weather
+
+
 # Dec 14, render 865: CBS Texas's follow-up "Left in a cooler in the freezing cold, 9 newborn North Texas puppies are now getting
 # a second chance" named the cold in its headline, so it stayed weather and was drafted for 2:25 pm with the frost beat's picture
 # (frosted trees over a pond in Hannover). What the animals were left in or lived through ("in the freezing cold", "survive
@@ -7609,6 +7629,8 @@ def infer_category(story: Story) -> str:
         best = "other"                      # the reservoirs' story, not the forecast's (render 1028)
     if best == "weather" and _SPACE_LAUNCH_TITLE_RE.search(story.title or ""):
         best = "other"                      # a launch the weather may hold up is the rocket's story (render 1112)
+    if best == "weather" and travel_title(story.title):
+        best = "community"                  # the airport's crowds, whatever may slow them (render 1187)
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     elif best == "sports" and team_named_in_transit(story, text):

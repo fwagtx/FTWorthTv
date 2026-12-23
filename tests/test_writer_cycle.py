@@ -15706,3 +15706,29 @@ def test_render_1185_a_file_that_shows_the_weather_stands_only_for_that_weather(
     assert got and "transmission-towers-and-lines-with-snow-in-east-texas-jpg.jpg" not in got
     # a weather topic's own files were chosen by the story's weather words
     assert pick(root, ["ice"], month=1, rng=random.Random(1), text="ice storm warning for tarrant county") is not None
+
+
+def test_render_1187_the_airports_crowds_are_the_travel_story_not_the_forecast(settings):
+    """Dec 23, render 1187: FOX 4's "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten
+    flights" ("... as a North Texas Wind Advisory and U.S. storms threaten flight delays") was filed as weather and held behind
+    FOX 4's 7:41 freeze forecast as the outlet's second forecast of the morning. The crowds are the story; the weather is what
+    may slow them, in the clause after "as"."""
+    from ftworthtv.filters import infer_category, travel_title
+
+    def cat(title, summary):
+        return infer_category(Story(id="t", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=summary,
+                                    url="https://www.fox4news.com/news/x", extra={"scope": "local"}))
+    title = "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights"
+    assert cat(title, "DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North Texas "
+                      "Wind Advisory and U.S. storms threaten flight delays.") == "community"
+    assert cat(title, "Dallas Fort Worth International Airport is seeing massive crowds on Wednesday for what officials expect "
+                      "to be the single busiest travel day of the holiday season. Winter storm activity is causing flight delays "
+                      "across the eastern and central parts of the United States.") == "community"
+    # a headline whose own clause names the weather stays weather
+    windy = "Storms and gusty winds are expected across North Texas, with a Wind Advisory in effect."
+    for t in ("Holiday travel and weather impacts as storms head for North Texas", "Storms delay holiday travelers at DFW Airport",
+              "Tornadoes ground flights as holiday travelers wait at DFW Airport", "Freezing rain snarls holiday travel at DFW Airport"):
+        assert not travel_title(t), t
+        assert cat(t, windy) == "weather", t
+    # the rule only refiles a weather story: a travel story the words already file elsewhere keeps its desk
+    assert cat("DFW gas prices drop below $3 ahead of Thanksgiving travel rush", "Gas prices fell this week.") != "weather"
