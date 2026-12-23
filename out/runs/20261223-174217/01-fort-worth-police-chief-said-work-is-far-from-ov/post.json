@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=u62w6cgmQp8",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth police chief said work is far from over",
+    "caption": "WATCH: Fort Worth police chief said work is far from over\n\nDespite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027.\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=u62w6cgmQp8\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b4207f8e6948698a",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "Fort Worth police chief said work is far from over",
+    "summary": "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027.",
+    "url": "https://www.youtube.com/watch?v=u62w6cgmQp8",
+    "published": "2026-12-23T23:19:58+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/u62w6cgmQp8/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "u62w6cgmQp8",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 7,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7963
+  }
+}
