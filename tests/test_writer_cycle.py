@@ -15867,3 +15867,31 @@ def test_render_1199_a_shelter_for_people_never_searches_for_dogs():
     for title in ("Fort Worth animal shelter waives adoption fees this weekend", "Shelter waives fees as kennels fill up",
                   "Humane Society shelter takes in 40 dogs from hoarding case", "Library nets award for boosting accessibility"):
         assert not PEOPLE_SHELTER_RE.search(title), title
+
+
+def test_render_1200_a_things_to_do_guide_video_is_a_promotion(settings):
+    """Dec 23, render 1200: Visit Fort Worth's YouTube "January in Fort Worth Things to Do" (the tourism bureau's monthly guide,
+    posted with no description) was drafted as a link post for 2:46 pm: a calendar of picks that sells a visit, not news. The
+    promotion rule read selling words in the description, and there were none."""
+    from ftworthtv.filters import filter_stories, promo_video
+    from ftworthtv.state import State
+    for title in ("January in Fort Worth Things to Do", "December in Fort Worth - Things to Do",
+                  "November in Fort Worth - Things to Do", "Things to do in DFW this weekend",
+                  "Fun things to do in Fort Worth over the holidays"):
+        assert promo_video(title, ""), title
+    # a guide that reports news is news, and the channels' other news stays
+    for title in ("Things to do this weekend as Fort Worth Stock Show returns",
+                  "Fort Worth Christmas parade canceled; what's open and other things to do downtown",
+                  "Warming shelters open in North Texas ahead of Christmas Eve freeze",
+                  "Severe storms video shows hail in North Texas and deadly tornado | NBCDFW"):
+        assert not promo_video(title, ""), title
+    assert promo_video("Ride TEXRail to and from DFW Airport", "")                     # render 1115 still holds
+    now = datetime(2026, 12, 23, 20, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="e929fe8d51c76440", source="Visit Fort Worth", source_kind="video", official=True,
+                  title="January in Fort Worth Things to Do", summary="", url="https://www.youtube.com/watch?v=JK_QmHSNwMU",
+                  published=datetime(2026, 12, 23, 20, 0, tzinfo=timezone.utc), category_hint="culture",
+                  extra={"scope": "local", "always_relevant": True, "channel": "Visit Fort Worth"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("e929fe8d51c76440", ""), dropped

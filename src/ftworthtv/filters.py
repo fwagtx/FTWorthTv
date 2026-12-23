@@ -1288,6 +1288,11 @@ _PROMO_COPY_RE = re.compile(r"\b(?:is magical|so magical|truly magical|comes? to
 # Lights") sells the ride by its title alone
 _RIDE_PROMO_TITLE_RE = re.compile(r"^\W*(?:ride|take|hop on|catch)\s+(?:the\s+)?(?:TEXRail|TRE|Trinity Railway Express|Trinity Metro|"
                                   r"DART|the bus|the train|ZIPZONE|the Molly|Molly the Trolley|TEXRail and TRE)\b", re.I)
+# Dec 23, render 1200: Visit Fort Worth's "January in Fort Worth Things to Do" (the tourism bureau's monthly guide video, posted
+# with no description) was drafted as a link post. A guide to things to do is a calendar of picks that sells a visit by its title
+# alone, as "Ride TEXRail to ..." sells the ride; the channel's "December", "November", "October" and "September in Fort Worth -
+# Things to Do" are the same video, and a station's weekend picks segment is a listing too
+_GUIDE_TITLE_RE = re.compile(r"\bthings to do\b", re.I)
 _PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure|cancel(?:s|ed|led)?|delays?|delayed|detours?|"
                             r"crash|fire|killed|dies|died|dead|arrest(?:s|ed)?|announces?|approves?|approved|votes?|"
                             r"new (?:route|line|service|station|schedule|fares?)|service (?:change|alert|update)s?|schedules?|"
@@ -1301,6 +1306,8 @@ def promo_video(title: str, summary: str = "") -> bool:
         return False
     if _RIDE_PROMO_TITLE_RE.search(title or ""):
         return True                         # "Ride TEXRail to and from DFW Airport" (render 1115)
+    if _GUIDE_TITLE_RE.search(title or ""):
+        return True                         # "January in Fort Worth Things to Do" (render 1200)
     text = f"{title or ''} {(summary or '')[:400]}"
     sold = {m.group(0).lower() for m in _PROMO_COPY_RE.finditer(text)}
     return len(sold) >= 2
