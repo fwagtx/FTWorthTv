@@ -7712,12 +7712,46 @@ _PLANNED_CLOSURE_RE = re.compile(r"\b(?:will (?:be )?clos\w*|to close|closing|fo
                                  r"overnight closures?|nightly)\b", re.I)
 
 
+# Dec 23, render 1203: WFAA's "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?" (held
+# for the next day by the community cap) and CBS News Texas's "What's open and closed in North Texas" were dropped as a road
+# closed four hours ago that "has likely reopened", and the Texas Tribune's "... previously blocked Texas immigration law" before
+# them (render 985): any "closed" or "blocked" in a headline read as a road's. A closure that reopens is a road's (a named
+# highway, street, lane, ramp or bridge, or a traffic feed's item); a guide to what is open on a holiday, a store, a school or a
+# law is no road, and its hours are news all day
+_ROAD_DESIGNATION_RE = re.compile(r"\bI-?\s?\d{2,3}[A-Z]?\b|\b(?:US|U\.S\.|SH|FM|RM|Highway|Hwy\.?|Loop|Spur|State Highway)\s?-?\s?"
+                                  r"\d{1,4}[A-Z]?\b|\b\d{2,3}[A-Z]? (?:ramp|exit|tollway|toll road)\b|"
+                                  r"\b[A-Z][\w'’.-]+ (?:Drive|Dr\.|Rd\.|St\.|Ave\.|Blvd\.|Pkwy\.|Ln\.|Fwy\.|Hwy\.)(?=\W|$)")
+_ROAD_WORD_RE = re.compile(r"\b(?:highways?|freeways?|tollway|toll road|turnpike|expressway|interchange|overpass|underpass|"
+                           r"bridges?|(?:exit|entrance|on|off)[- ]ramps?|ramps?|lanes?|mainlanes|roads?|roadway|streets?|"
+                           r"avenue|boulevard|parkway|intersections?|frontage road|service road|access road|traffic|"
+                           r"railroad crossing)\b", re.I)
+# a charity's "drive" is no road ("Toy Drive closed early after record donations")
+_DRIVE_NOT_ROAD_RE = re.compile(r"\b(?:food|toy|blood|coat|book|clothing|donation|fundraising|supply|diaper|sock|blanket|gift|"
+                                r"charity|membership|registration) drives?\b", re.I)
+_HOURS_GUIDE_RE = re.compile(r"\bopen (?:and|or|&|/) closed\b|\bclosed (?:and|or|&|/) open\b|\bwhat['’]?s (?:open|closed)\b|"
+                             r"\b(?:open|closed) (?:on|for|over|during|this) (?:christmas|xmas|thanksgiving|new year['’]?s|"
+                             r"easter|memorial day|labor day|july 4(?:th)?|the fourth|independence day|juneteenth|mlk day|"
+                             r"martin luther king|presidents['’]? day|veterans day|the holidays?|holiday)\b|"
+                             r"\bholiday hours\b", re.I)
+
+
+def names_road(title: str, category_hint: str | None = None) -> bool:
+    """The headline is a road's: a highway by its number, a named street, a lane, ramp or bridge, or a traffic feed's item."""
+    if category_hint == "traffic":
+        return True
+    t = _DRIVE_NOT_ROAD_RE.sub(" ", title or "")
+    return bool(_ROAD_DESIGNATION_RE.search(t) or _ROAD_WORD_RE.search(t))
+
+
 def stale_closure(story: Story, now: datetime) -> bool:
     """A road reported closed or blocked hours ago, with no planned duration: by the time the post goes out it has reopened."""
     if story.source_kind not in ("rss", "video") or story.published is None:
         return False
-    if not _LIVE_CLOSURE_RE.search(story.title or "") or _PLANNED_CLOSURE_RE.search(story.text()):
+    title = story.title or ""
+    if not _LIVE_CLOSURE_RE.search(title) or _PLANNED_CLOSURE_RE.search(story.text()):
         return False
+    if _HOURS_GUIDE_RE.search(title) or not names_road(title, story.category_hint):
+        return False                    # what is open on Christmas Eve, a store, a school, a law: no road (render 1203)
     return story.age_hours(now) > CLOSURE_MAX_AGE_HOURS
 
 

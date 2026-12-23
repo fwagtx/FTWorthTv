@@ -15895,3 +15895,49 @@ def test_render_1200_a_things_to_do_guide_video_is_a_promotion(settings):
                   extra={"scope": "local", "always_relevant": True, "channel": "Visit Fort Worth"})
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("e929fe8d51c76440", ""), dropped
+
+
+def test_render_1203_a_holiday_hours_guide_is_no_road_closure(settings):
+    """Dec 23, render 1203: WFAA's "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?"
+    (17:39 UTC; held for the next day by the community cap) was dropped at 21:42 UTC as "a road closure reported over 4 hours
+    ago: the road has likely reopened", with CBS News Texas's "What's open and closed in North Texas" and, at render 985, the
+    Texas Tribune's "... previously blocked Texas immigration law": any "closed" or "blocked" in a headline read as a road's."""
+    from ftworthtv.filters import filter_stories, names_road, stale_closure
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 23, 21, 42, tzinfo=timezone.utc)
+    hours_ago = datetime(2026, 12, 23, 17, 0, tzinfo=timezone.utc)
+
+    def story(title, summary="", hint=None, source="WFAA"):
+        return Story(id=title[:16], source=source, source_kind="rss", title=title, summary=summary, url="https://example.com/x",
+                     published=hours_ago, category_hint=hint)
+    for title in ("Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?",
+                  "Need to handle last-minute Christmas shopping? What's open and closed in North Texas.",
+                  "Democrats in Congress seek answers on deportations tied to previously blocked Texas immigration law",
+                  "Is Wall Street closed on Christmas Eve? Here's what to know",
+                  "Fort Worth ISD schools closed Friday due to ice",
+                  "Toy Drive closed early after record donations",
+                  "Fort Worth Zoo closed as temperatures drop"):
+        assert not stale_closure(story(title), now), title
+    # a road reported closed hours ago has reopened by the time the post goes out (render 295), named any way a road is
+    for title in ("183A ramp to SH 45 blocked after semi overturns",
+                  "Motorcyclist seriously injured in south Austin crash, road closed",
+                  "Northbound I-35 closed in Denton due to 'hazard' damaging tires, police say",
+                  "Loop 820 lanes blocked after crash in east Fort Worth",
+                  "University Drive closed after water main break",
+                  "Main St. closed after building fire downtown",
+                  "Traffic backed up on Highway 287 after 18-wheeler rollover"):
+        assert stale_closure(story(title), now), title
+    assert stale_closure(story("Crews respond to overturned truck, closed for cleanup", hint="traffic"), now)   # a traffic feed
+    assert not names_road("Annual Coat Drive closed for the season") and names_road("Hulen St. closed")
+    # the cap-held guide stays a candidate for its second day
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    wfaa = Story(id="0bc8205d2fb656f1", source="WFAA", source_kind="rss",
+                 title="Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?",
+                 summary="Here's a look at which stores, restaurants and offices are open and which are closed on Christmas Eve "
+                         "and Christmas Day in North Texas.",
+                 url="https://www.wfaa.com/article/news/local/christmas-2026-whats-open-closed/287-0bc8205d",
+                 published=datetime(2026, 12, 23, 17, 39, 9, tzinfo=timezone.utc))
+    state.defer(wfaa.id, wfaa.title, "daily cap for community reached", datetime(2026, 12, 23, 18, 20, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([wfaa], settings, state, now)
+    assert not any("road closure" in r for _, r in dropped), dropped
