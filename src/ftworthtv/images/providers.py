@@ -407,6 +407,25 @@ _FIELD_PATCH_WORDS = frozenset({"pumpkin", "cotton", "oil", "berry", "strawberry
                                 "dirt", "briar", "bramble", "weed", "clover", "cactus", "sun", "bald", "pecan", "peach"})
 
 
+# Dec 22, render 1173: "ChatGPT" (for NBC 5's Fort Worth cold case) found "Strawberries denoised by ChatGPT, lightened with
+# GIMP.jpg", a bowl of strawberries: a file an AI made, cleaned up or reworked is a work of that tool, never a photograph of it or
+# of anything in the news, whatever the file is called
+_AI_MADE_RE = re.compile(r"\b(?:generated|created|made|denoised|de-noised|upscaled|up-scaled|enhanced|edited|processed|drawn|painted|"
+                         r"rendered|illustrated|restored|colou?ri[sz]ed|retouched|imagined|designed|synthesi[sz]ed|inpainted|"
+                         r"outpainted|expanded|animated|recreated|reimagined)\s+(?:by|with|using|via|in|through)\s+(?:an?\s+)?"
+                         r"(?:ai\b|a\.i\.|artificial intelligence|chat ?gpt|gpt\b|gpt-?\d|openai|dall[- ·]?e|midjourney|"
+                         r"stable ?diffusion|sdxl|adobe firefly|firefly|gemini|copilot|bing image creator|image creator|imagen|"
+                         r"sora|flux|leonardo|ideogram|grok|nano banana|neural network|machine learning|deep learning)|"
+                         r"\bai[- ](?:generated|created|made|enhanced|upscaled|edited|art|artwork|image|images|picture|"
+                         r"illustration|rendering|render|photo|portrait)\b|\bgenerative ai\b|\bstable ?diffusion\b|"
+                         r"\bmidjourney\b|\bdall[- ·]?e\b", re.I)
+
+
+def ai_made(title: str) -> bool:
+    """'Strawberries denoised by ChatGPT', 'AI-generated portrait', 'made with Midjourney': an AI's work (render 1173)."""
+    return bool(_AI_MADE_RE.search(title or ""))
+
+
 def emblem_file(title: str) -> bool:
     """A file whose name says it is a patch, badge, insignia or coat of arms."""
     for m in _EMBLEM_RE.finditer(title or ""):
@@ -429,6 +448,8 @@ def not_a_photo(cand: "PhotoCandidate") -> bool:
         return True                                           # "China in Zahlen und Graphiken": a maker of maps and charts (render 988)
     if emblem_file(f"{name} {cand.title or ''}"):
         return True                                           # an organisation's patch or badge (render 536)
+    if ai_made(f"{unquote(name)} {cand.title or ''} {cand.alt or ''}"):
+        return True                                           # an AI's work: "Strawberries denoised by ChatGPT" (render 1173)
     if _PROMO_TITLE_RE.search(f"{name} {cand.title or ''}"):
         return True                                           # a post's graphic: "Lessons from Warren Buffett" (render 566)
     if _WIKI_FILE_RE.search(f"{unquote(name)} {cand.title or ''}"):

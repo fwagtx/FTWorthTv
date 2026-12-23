@@ -24,6 +24,26 @@ log = logging.getLogger(__name__)
 RAW = "https://raw.githubusercontent.com/{repo}/{branch}/{path}"
 
 
+# Dec 22, render 1173: the Weather Service's Special Weather Statement for a line of strong storms crossing Tarrant County "until
+# 9:15 PM" was rendered at 9:12 pm and queued for 9:25 pm, behind the 25-minute spacing: an alert goes out while it still has
+# time to run (a quarter hour at least), or not at all
+ALERT_MIN_LEFT = timedelta(minutes=15)
+
+
+def alert_over(story, at: datetime) -> str | None:
+    """The problem line for a weather alert that ends before (or within 15 minutes of) the time its post goes out."""
+    if story.source_kind != "nws_alert" or not (story.extra or {}).get("ends"):
+        return None
+    try:
+        ends = datetime.fromisoformat(str(story.extra["ends"]).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if ends.tzinfo is None or ends - at >= ALERT_MIN_LEFT:
+        return None
+    ends_local = ends.astimezone(at.tzinfo) if at.tzinfo else ends
+    return f"the alert ends at {ends_local:%H:%M}, too close to or before its {at:%H:%M} slot: it would be over when it goes out"
+
+
 def raw_url(repo: str, branch: str, run_dir: Path, path: Path | None, root: Path) -> str | None:
     """Public URL of a file in the run folder as committed on the renders branch (the branch holds out/runs/<run>/...)."""
     if not path or not Path(path).exists():
@@ -234,6 +254,9 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
                                draft.story.published.astimezone(at.tzinfo) if draft.story.published else None)
         if window:
             problems.append(f"its time window has passed by {at:%H:%M}: {window}")
+        over = alert_over(draft.story, at)
+        if over:
+            problems.append(over)
         if (draft.copy.category or "") == "sports" and published_local is not None:
             # Dec 20, render 1096: Saturday night's Miami-Texas Tech result, held all Sunday by the DFW/Texas share, queued for
             # 6:30 Monday morning (filters.late_result)

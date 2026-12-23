@@ -1320,6 +1320,26 @@ def responder_agency(name: str) -> bool:
     return bool(_RESPONDER_RE.search(name or "") or re.search(r"\bICE\b", name or ""))
 
 
+# Dec 22, render 1173: NBC 5's "ChatGPT search gives Fort Worth woman new hope in brother's cold case" (a 1992 murder that Fort
+# Worth's cold case unit is looking at again) searched "ChatGPT" and drew "Strawberries denoised by ChatGPT", a bowl of
+# strawberries; a picture of ChatGPT would have been no better. An app, a chatbot or a website in a crime or breaking story is how
+# someone found, sold, posted or did something, never the happening: the story is planned as if its headline did not name it
+# (the happening's own picture, the library's police beat checked for the agency, or a text card). A business story about the
+# company itself ("OpenAI opens a Fort Worth office") still searches for it.
+ONLINE_TOOL_NAMES = frozenset("""chatgpt|chat gpt|openai|gpt|gpt-4|gpt-5|google gemini|gemini ai|copilot|microsoft copilot|grok|alexa|
+    siri|google|google maps|google search|google earth|facebook|facebook marketplace|facebook live|marketplace|instagram|
+    instagram live|tiktok|tiktok live|snapchat|youtube|twitter|reddit|nextdoor|craigslist|offerup|zelle|venmo|cash app|cashapp|
+    paypal|whatsapp|telegram|discord|roblox|fortnite|minecraft|uber|uber eats|lyft|doordash|grubhub|airbnb|vrbo|life360|find my|
+    find my iphone|airtag|airtags|apple airtag|ring doorbell|ring camera|zillow|linkedin|tinder|bumble|hinge|grindr|onlyfans|
+    twitch|kick|threads|bluesky|signal|amazon alexa""".replace("\n", "|").split("|"))
+ONLINE_TOOL_NAMES = frozenset(" ".join(n.split()).lower() for n in ONLINE_TOOL_NAMES if n.strip())
+
+
+def online_tool(name: str) -> bool:
+    """'ChatGPT', 'Facebook Marketplace', 'TikTok', 'Zelle': an app, a chatbot or a website (render 1173)."""
+    return " ".join((name or "").lower().split()) in ONLINE_TOOL_NAMES
+
+
 # Nov 24: "board of education", "Texas Dems" and "Texas Cyber Command" read as people (a three-year photo bar and no other-city
 # check), and a Georgia county's board of education building went on a Texas State Board of Education story
 ORG_WORDS = ("isd", "inc", "llc", "corp", "company", "university", "college", "school", "district", "department", "police", "county",
@@ -2115,6 +2135,17 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
             plan.primary = plan.entities[0] if plan.entities else None
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"
+    if category in ("crime", "breaking"):
+        tools = [e for e in plan.entities if online_tool(e)]
+        if tools:
+            # Dec 22, render 1173: "ChatGPT search gives Fort Worth woman new hope in brother's cold case" drew a bowl of
+            # strawberries through "ChatGPT": the app is how she found an old report, and the story is the cold case
+            plan.entities = [e for e in plan.entities if e not in tools]
+            plan.entity_topics = [t for t in plan.entity_topics if not online_tool(t.replace("-", " "))]
+            if plan.primary in tools:
+                plan.primary = plan.entities[0] if plan.entities else None
+            if plan.mode in ("search", "entity") and not plan.search_names and not plan.entity_topics:
+                plan.mode = "institution" if plan.fallback_topics else "beat"
     where = [e for e in plan.entities if not _is_place(e) and only_where(e, title, plan.entities)]
     if where:
         # Dec 20, render 1075: "... museum award in Paris" searched "Paris" once the museum had no picture (only_where)

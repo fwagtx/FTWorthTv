@@ -1412,3 +1412,22 @@ def test_render_1138_a_lower_case_word_in_a_file_title_is_not_the_name(settings)
     assert lower_case_word("Fresh apple on a tree, Fort Worth.jpg", "apple", "Apple opens its first Fort Worth store.")
     assert not common_word_only("Hippopotamus at San Antonio Zoo.jpg", "hippo|hippopotamus", " hippopotamus at san antonio zoo jpg ",
                                 "A hippopotamus was born at the zoo.")
+
+
+def test_render_1173_an_alert_that_ends_before_its_slot_is_not_queued():
+    """Dec 22, render 1173: the Weather Service's Special Weather Statement for a line of storms "until 9:15 PM" was rendered at
+    9:12 pm and queued for 9:25 pm behind the spacing: an alert goes out with a quarter hour left to run, or not at all."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.session import alert_over
+    tz = timezone(timedelta(hours=-6))
+    st = Story(id="a", source="National Weather Service Fort Worth", source_kind="nws_alert", url="https://example.com/a",
+               title="Special Weather Statement: Denton; Collin; Tarrant; Dallas", summary="",
+               published=datetime(2026, 12, 23, 2, 43, tzinfo=timezone.utc), extra={"ends": "2026-12-22T21:15:00-06:00"})
+    assert "21:15" in (alert_over(st, datetime(2026, 12, 22, 21, 25, tzinfo=tz)) or "")     # over before it goes out
+    assert alert_over(st, datetime(2026, 12, 22, 21, 5, tzinfo=tz))                         # ten minutes left: too close
+    assert alert_over(st, datetime(2026, 12, 22, 20, 55, tzinfo=tz)) is None                # twenty minutes left
+    rss = Story(id="b", source="NBC 5 DFW", source_kind="rss", url="https://example.com/b", title="Storms tonight", summary="",
+                published=datetime(2026, 12, 23, 2, 43, tzinfo=timezone.utc), extra={"ends": "2026-12-22T21:15:00-06:00"})
+    assert alert_over(rss, datetime(2026, 12, 22, 21, 25, tzinfo=tz)) is None               # only the Weather Service's alerts
+

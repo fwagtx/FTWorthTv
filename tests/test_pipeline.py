@@ -550,6 +550,8 @@ def test_the_caption_is_read_at_the_time_it_goes_out(settings, now):
     data = json.loads((folder / "post.json").read_text())
     data["copy"]["caption"] = ("Rain is quickly moving in from the west and will become widespread during the morning commute. "
                                "It's a First Alert Weather Day due to disruptive heavy rain and some thunderstorms throughout Thursday.")
+    if (data.get("story") or {}).get("extra", {}).get("ends"):
+        data["story"]["extra"]["ends"] = "2026-12-03T19:30:00-06:00"   # the example alert runs into the evening it is posted on
     (folder / "post.json").write_text(json.dumps(data))
     early, late = _dt(2026, 12, 3, 13, 30, tzinfo=_tz.utc), _dt(2026, 12, 3, 15, 41, tzinfo=_tz.utc)     # 7:30 and 9:41 am Central
 

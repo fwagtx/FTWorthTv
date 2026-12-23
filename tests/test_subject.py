@@ -906,3 +906,32 @@ def test_render_974_a_shopping_center_named_like_a_station_is_never_the_depot():
             if label == "entity:cleburne station"]
     assert all(RETAIL_SITE_WORDS not in words for words in kept)
 
+
+def test_render_1173_an_app_in_a_crime_story_is_how_it_happened_never_the_picture():
+    """Dec 22, render 1173: NBC 5's "ChatGPT search gives Fort Worth woman new hope in brother's cold case" (a 1992 murder Fort
+    Worth's cold case unit is looking at again) searched "ChatGPT" and drew "Strawberries denoised by ChatGPT", a bowl of
+    strawberries. An app, a chatbot or a website in a crime or breaking story is how someone found or did something: never searched,
+    and the story is planned as if its headline did not name it. A file an AI made or reworked is never a photograph."""
+    from ftworthtv.images.providers import PhotoCandidate, ai_made, not_a_photo
+    from ftworthtv.images.subject import online_tool, provider_queries
+    title = "ChatGPT search gives Fort Worth woman new hope in brother's cold case"
+    body = ("Shon Battles says a ChatGPT search revealed a Crime Stoppers report with details she never knew. Police are now taking a "
+            "second look at the case.")
+    plan = plan_subject(title, body, "crime")
+    assert "ChatGPT" not in plan.entities and plan.primary != "ChatGPT" and plan.mode == "beat"
+    assert not any(label == "entity:chatgpt" for _, label in provider_queries(plan, title, "crime", people_allowed=True, city="Fort Worth"))
+    robbery = plan_subject("Man arrested after Facebook Marketplace robbery in Arlington", "", "crime")
+    assert "Facebook Marketplace" not in robbery.search_names
+    assert online_tool("ChatGPT") and online_tool("Facebook  Marketplace") and online_tool("TikTok") and not online_tool("Fort Worth")
+    assert not online_tool("Smuggling Ring") and not online_tool("Ring of Honor")
+
+    def cand(name):
+        return PhotoCandidate(id="x", url="https://upload.wikimedia.org/x.jpg", credit="Alexis Jazz", license="CC0", provider="wikimedia",
+                              source_url="https://commons.wikimedia.org/wiki/File:" + name.replace(" ", "_"), title=name)
+    assert not_a_photo(cand("Strawberries denoised by ChatGPT, lightened with GIMP.jpg"))
+    assert ai_made("AI-generated portrait of a cowboy.jpg") and ai_made("Fort Worth skyline made with Midjourney.png")
+    assert ai_made("Courthouse upscaled using Stable Diffusion.jpg")
+    for ok in ("Sam Altman at TechCrunch Disrupt 2019.jpg", "Made in Tarrant bakery bread.jpg", "Hand made by artisans in Fort Worth.jpg",
+               "Stockyards photo edited in Lightroom.jpg", "Created in 1920 courthouse.jpg"):
+        assert not ai_made(ok), ok
+
