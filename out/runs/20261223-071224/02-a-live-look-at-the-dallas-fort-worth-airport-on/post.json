@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=P3Q84bTc3kk",
+  "scheduled_at": "2026-12-23T13:37:24.833396+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year",
+    "caption": "WATCH: A live look at the Dallas-Fort Worth airport on one of the busiest days of the year\n\nVideo: WFAA on YouTube",
+    "first_comment": "Source: WFAA on YouTube https://www.youtube.com/watch?v=P3Q84bTc3kk\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ba158db753001913",
+    "source": "WFAA",
+    "source_kind": "video",
+    "title": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year",
+    "summary": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year. So far, travel is running smoothly.",
+    "url": "https://www.youtube.com/watch?v=P3Q84bTc3kk",
+    "published": "2026-12-23T12:50:08+00:00",
+    "category_hint": null,
+    "image_url": "https://i1.ytimg.com/vi/P3Q84bTc3kk/hqdefault.jpg",
+    "image_credit": "Video: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "P3Q84bTc3kk",
+      "channel": "WFAA",
+      "handle": "@WFAA8",
+      "views": 6,
+      "feed_title": "WFAA",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5973
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-071224/01-stars-scoring-leader-jason-robertson-leaves-game/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-071224/01-stars-scoring-leader-jason-robertson-leaves-game/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+    "caption": "Dallas Stars scoring leader Jason Robertson left Tuesday night’s game against Calgary late in the first period with a lower-body injury. Stars coach Glen Gulutzan said Robertson, who leads Dallas with 19 goals and 45 points, took a hit and will be evaluated on Wednesday.\n\nRobertson's final shift came about four minutes after he scored, giving Dallas a 2-0 lead. “We just have to see what the extent is.”",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nhl/stars/stars-scoring-leader-jason-robertson-leaves-game-vs-calgary-with-lower-body-injury/616-d9573b7d-49cf-4103-878b-f39726e72b67\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "83a0577e1287650b",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+    "summary": "Dallas Stars scoring leader Jason Robertson left Tuesday night’s game against Calgary late in the first period with a lower-body injury. Robertson leads Dallas... DALLAS(AP) — Dallas Stars scoring leader Jason Robertson left Tuesday night's 5-2 win over Calgary late in the first period with a lower-body injury. Stars coach Glen Gulutzan said Robertson, who leads Dallas with 19 goals and 45 points, took a hit and will be evaluated on Wednesday. Robertson's final shift came about four minutes after he scored, giving Dallas a 2-0 lead. “There's something there,” Gulutzan said. “We just have to see what the extent is.” The 27-year-old winger hasn’t missed a game since January 2022, playing in 410 consecutive regular-season games. The goal extended his current point streak to nine games, with five goals and 12 points. Against Calgary, Dallas dressed 11 forwards and seven defensemen, with…",
+    "url": "https://www.wfaa.com/article/sports/nhl/stars/stars-scoring-leader-jason-robertson-leaves-game-vs-calgary-with-lower-body-injury/616-d9573b7d-49cf-4103-878b-f39726e72b67",
+    "published": "2026-12-23T02:38:46+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/d75a3985-5f9c-4cb5-9d77-53e5a5df03d9/20261223T043011/d75a3985-5f9c-4cb5-9d77-53e5a5df03d9_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "stars",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "nhl"
+      ],
+      "scope": "dfw",
+      "feed_redated": "2026-12-23T12:52:27+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0458
+  }
+}
