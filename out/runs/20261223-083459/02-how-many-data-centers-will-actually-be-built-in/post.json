@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T14:59:59.417433+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-083459/02-how-many-data-centers-will-actually-be-built-in/post.jpg",
+    "credit": "Photo: Mxmls via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cattle_Grazing_Beneath_Transmission_Lines,_East_Texas.jpg",
+    "photo_id": "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
+    "subject": "beat:power"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-083459/02-how-many-data-centers-will-actually-be-built-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "How many data centers will actually be built in Texas? Grid officials are still trying to find out",
+    "caption": "State grid operators need an accurate estimate to determine where to put new transmission infrastructure and understand if enough power is available to supply the grid. The numbers also matter to communities concerned about water, noise and air emissions from power generation.",
+    "first_comment": "Source: Fort Worth Business Press https://fortworthbusiness.com/featured/how-many-data-centers-will-actually-be-built-in-texas-grid-officials-are-still-trying-to-find-out/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ef04af0698e176af",
+    "source": "Fort Worth Business Press",
+    "source_kind": "rss",
+    "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+    "summary": "by Emily Foxhall and Paul Cobler, The Texas Tribune December 23, 2026. An enormous number of data center projects seeking to connect to the Texas electric grid has community members, power company leaders and state regulatory officials eager to know the answer to one question: How many of these projects are actually going to get built? State grid operators need an accurate estimate to determine where to put new transmission infrastructure and understand if enough power is available to supply the grid. The numbers also matter to communities concerned about water, noise and air emissions from power generation. Officials with the Electric Reliability Council of Texas said at the latest public meeting with regulators that they now aim to know by October how much power a first batch of data centers would be allowed to draw from the Texas grid. That puts ERCOT six months behind a previous…",
+    "url": "https://fortworthbusiness.com/featured/how-many-data-centers-will-actually-be-built-in-texas-grid-officials-are-still-trying-to-find-out/",
+    "published": "2026-12-23T12:44:19+00:00",
+    "category_hint": "business",
+    "image_url": null,
+    "image_credit": "Photo: Fort Worth Business Press",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "The Business Press",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Featured"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-23T12:44:19+00:00"
+    },
+    "category": "business",
+    "relevance": 0,
+    "score": 0.3232
+  }
+}

@@ -1,0 +1,1 @@
+State grid operators need an accurate estimate to determine where to put new transmission infrastructure and understand if enough power is available to supply the grid. The numbers also matter to communities concerned about water, noise and air emissions from power generation.
