@@ -2554,14 +2554,29 @@ _RESULT_DAY_RE = re.compile(rf"\b{_RESULT_WORD}\b[^.!?]{{0,80}}?\b(?:on |last )?
                             rf"\b({'|'.join(_WEEKDAYS)})(?: night| afternoon)?(?:'s|’s)\s+[^.!?]{{0,30}}?\b{_RESULT_WORD}\b", re.I)
 
 
+# Dec 23, render 1184: the AP's "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry" dated its game "on
+# Tuesday night" and went on: "Flagg, coming off his 48-point masterpiece in a 128-107 win against Chicago on Saturday, shot 9
+# for 17 ...". The Saturday win is the game before, and the recap of last night's game was dropped as four days old, from NBC
+# 5's feed and from WFAA's page. The first dated result is the game the headline reports; one a team or player is coming off
+# is the game before
+_PREVIOUS_GAME_RE = re.compile(r"\b(?:coming off|coming out of|fresh off|on the heels of)\b[^.!?;]{0,80}$", re.I)
+
+
 def stale_result(title: str, summary: str, now_local) -> bool:
     """A game result dated two or more days back: Nov 23 (a Monday), NBC 5's "No. 11 Texas Tech moves closer to another Big 12
     title game with win at Baylor" said "after Tech's 20-10 win over Baylor on Saturday". The next game's day ("visits Texas
-    Tech on Thursday") has no result word beside it and does not count."""
-    for m in _RESULT_DAY_RE.finditer(f"{title or ''}. {summary or ''}"):
+    Tech on Thursday") has no result word beside it and does not count, and only the first dated result dates the game: a
+    lead that puts the win "on Tuesday night" and recalls Saturday's game further on reports Tuesday's (render 1184)."""
+    text = f"{title or ''}. {summary or ''}"
+    for m in _RESULT_DAY_RE.finditer(text):
+        if _PREVIOUS_GAME_RE.search(text[max(0, m.start() - 100):m.start()]):
+            continue                              # "coming off his 48-point masterpiece in a 128-107 win ... on Saturday"
+        at = m.start(1) if m.group(1) else m.start(2)
+        before = text[max(0, at - 40):at]
+        if m.group(1) and _FUTURE_DAY_RE.search(before) and not re.search(r"\b(?:past|last)\s+$", before):
+            continue                              # "won the opener and will play again on Saturday" dates the next game
         day = (m.group(1) or m.group(2)).lower()
-        if (now_local.weekday() - _WEEKDAYS.index(day)) % 7 >= 2:
-            return True
+        return (now_local.weekday() - _WEEKDAYS.index(day)) % 7 >= 2
     # the headline reports the result and the lead dates the game with no result word beside the day (Nov 30, render 396)
     return old_game_recap(title, summary, now_local, now_local, days=2)
 
@@ -8550,6 +8565,8 @@ def old_game_recap(title: str, summary: str, published_local, now_local, days: i
     for m in _WEEKDAY_RE.finditer(text[:600]):
         if _FUTURE_DAY_RE.search(text[max(0, m.start() - 40):m.start()]):
             continue
+        if _PREVIOUS_GAME_RE.search(text[max(0, m.start() - 100):m.start()]):
+            continue                            # the game it is "coming off" is the one before (render 1184)
         when = incident_date(text[m.start():], published_local)
         return when is not None and (now_local.date() - when).days >= days
     return False

@@ -1853,6 +1853,26 @@ def _result_lede_with_score(part: str, out: list[str], title: str) -> bool:
     return bool(title and _RESULT_RE.search(title) and _SCORE_RE.search(part) and not any(_SCORE_RE.search(s) for s in out))
 
 
+# Dec 23, render 1185: WFAA's feed gave the AP's lede cut before its closing clause, its semicolon turned into a comma:
+# "Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday, Zaccharie Risacher
+# scored 20." (the AP: "... his 20th birthday; Zaccharie Risacher scored 20, and the Dallas Mavericks beat the undermanned
+# Golden State Warriors missing Stephen Curry 128-118 on Tuesday night."). The caption carried the splice, which runs a
+# second player's line into the first and never says whom he scored for. A sentence that ends on a second player's stat line
+# after a comma ends before it; a list that goes on ("..., Risacher scored 20 and the Mavericks beat ...") is whole
+_STAT_VERB = r"(?:had|scored|added|threw|ran|rushed|caught|made|kicked|hit|stopped|saved|finished with|chipped in|totaled)"
+_SPLICED_STAT_RE = re.compile(
+    rf"^(?P<head>(?:[A-Z][\w'’.-]*\s+){{1,4}}{_STAT_VERB}\s+\d+\b[^;]*?),\s+(?:[A-Z][\w'’.-]*\s+){{1,3}}{_STAT_VERB}\s+\d+"
+    r"(?:\s+(?:points?|rebounds?|assists?|yards?|goals?|saves?|touchdowns?|strikeouts?|hits?|runs?|tackles?|sacks?))?\s*[.!]?\s*$")
+
+
+def cut_spliced_stat_line(sentence: str) -> str:
+    """'Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday, Zaccharie
+    Risacher scored 20.' -> 'Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th
+    birthday.'"""
+    m = _SPLICED_STAT_RE.match(sentence or "")
+    return m.group("head").rstrip(" ,") + "." if m else sentence
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1892,6 +1912,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     # Dec 22, render 1147: CBS Sports' "Craver's representatives confirmed his plans to transfer to CBS Sports' Matt Zenitz and
     # Chris Hummer,." (the page's own slip) came into the caption as "Hummer,.": a comma before the sentence's end goes
     parts = [re.sub(r",+\s*([.!?])(?![.\d])", r"\1", p) for p in parts]
+    parts = [cut_spliced_stat_line(p) for p in parts]        # "... his 20th birthday, Zaccharie Risacher scored 20." (render 1185)
     parts = [_POINTED_ASIDE_RE.sub("", p) for p in parts]    # "— including this south Fort Worth parish" (render 720)
     parts = [_PARTY_LABEL_RE.sub(r"\1-", p) for p in parts]  # "Joe Moody, D- El Paso," -> "D-El Paso" (render 1137)
     # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens
@@ -3010,7 +3031,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     headline = pair_single_quotes(close_quote_spaces(headline_marks(strip_invisible(copy.headline)))).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
-    headline = drop_headline_teaser(clean_headline_tags(headline))
+    headline = compound_verbs(drop_headline_teaser(clean_headline_tags(headline)))
     headline = smart_headline(headline, 120) if len(headline) > 120 else headline
     return copy.model_copy(update={"caption": caption, "hashtags": tags, "first_comment": first_comment,
                                    "headline": headline or pair_single_quotes(smart_headline(story.title, 110))})
@@ -3021,6 +3042,25 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
 _HEADLINE_TAG_RE = re.compile(r"\s*\((?:source|sources|report|reports|per report|per source|per sources|official|video|photos?|"
                               r"watch|update|updated|developing)\)\s*$", re.I)
 _POSITION_ABBR = {"RHP": "Right-hander", "LHP": "Left-hander"}
+
+
+# Dec 23, render 1185: KXAN's "Texas bill could rollback campus speech rules challenged by students" went on the card with the
+# noun where the verb goes: after "could", "would", "will" ..., "rollback" is "roll back" (and "shutdown", "setup", "pickup")
+_COMPOUND_VERBS = {"rollback": "roll back", "shutdown": "shut down", "setup": "set up", "pickup": "pick up", "breakup": "break up",
+                   "backup": "back up", "workout": "work out", "layoff": "lay off", "lockdown": "lock down", "cleanup": "clean up",
+                   "payback": "pay back", "takeover": "take over", "handout": "hand out", "sellout": "sell out", "shutoff": "shut off",
+                   "buyout": "buy out", "pullback": "pull back", "crackdown": "crack down", "lookup": "look up", "login": "log in"}
+_COMPOUND_VERB_RE = re.compile(r"\b((?:could|would|will|should|may|might|must|can|cannot|can't|won't|wouldn't|couldn't|"
+                               r"shouldn't|didn't|doesn't|don't)\s+)(" + "|".join(_COMPOUND_VERBS) + r")\b", re.I)
+
+
+def compound_verbs(headline: str) -> str:
+    """'Texas bill could rollback campus speech rules' -> 'Texas bill could roll back campus speech rules'; the noun stays a
+    noun elsewhere ('Rollback of campus speech rules')."""
+    def fix(m: re.Match) -> str:
+        verb = _COMPOUND_VERBS[m.group(2).lower()]
+        return m.group(1) + (verb.title() if m.group(2)[0].isupper() else verb)    # "Will Shutdown" -> "Will Shut Down"
+    return _COMPOUND_VERB_RE.sub(fix, headline or "")
 
 
 def clean_headline_tags(headline: str) -> str:

@@ -1116,6 +1116,33 @@ def in_season(entry: dict, month: int) -> bool:
     return month not in _OFF_SEASON.get(season_of(entry), ())
 
 
+# Dec 23, render 1185: the Fort Worth Business Press's (Texas Tribune) "How many data centers will actually be built in Texas?
+# Grid officials are still trying to find out" drew "Transmission towers and lines with snow in East Texas" from the power
+# topic, the morning the page had posted a hard-freeze forecast: towers under snow tell of a winter storm on the grid (the
+# February 2021 blackout), which the story does not. A file whose title shows the weather (snow and ice, a storm or a flood,
+# frost) stands only for a story that names that weather; a weather topic's own files (ice, storm, frost ...) were chosen by
+# the story's weather words
+_FILE_WEATHER = (
+    (re.compile(r"\b(?:snow\w*|sleet|blizzards?|ice[- ]storms?|icy|iced|icicles?|freezing rain|wintry|winter storms?)\b", re.I),
+     re.compile(r"\b(?:snow\w*|sleet|blizzards?|ice[- ]storms?|icy|freezing (?:rain|drizzle)|wintry|winter (?:storms?|weather|blast)|"
+                r"arctic)\b", re.I)),
+    (re.compile(r"\b(?:storms?|stormy|thunderstorms?|supercells?|tornado(?:es|s)?|hail(?:storms?)?|floods?|flooded|flooding|"
+                r"floodwaters?|hurricanes?)\b", re.I),
+     re.compile(r"\b(?:storms?|stormy|thunderstorms?|supercells?|tornado(?:es|s)?|hail(?:storms?|stones?)?(?!\s+mary)|floods?|flooded|"
+                r"flooding|floodwaters?|hurricanes?|severe weather)\b", re.I)),
+    (re.compile(r"\bfrost(?:ed|y)?\b(?!\s+bank)", re.I),
+     re.compile(r"\b(?:frost(?:ed|y)?\b(?!\s+bank)|freeze\b|freezing\b|wind chills?\b|sub-freezing\b)", re.I)),
+)
+WEATHER_LIBRARY_TOPICS = {"ice", "storm", "frost", "rain", "clouds", "heat", "sunshine"}
+
+
+def weather_mismatch(title: str, text: str) -> bool:
+    """Does a file's title show weather (snow, a storm, frost) that the story does not name? 'Transmission towers and lines
+    with snow in East Texas' for a story on data centers' demand for power: yes. A floodplain is a place, not a flood."""
+    shown = re.sub(r"[_]+", " ", title or "")
+    return any(file_rx.search(shown) and not story_rx.search(text or "") for file_rx, story_rx in _FILE_WEATHER)
+
+
 def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recently_used=None, rng: random.Random | None = None,
          text: str | None = None, month: int | None = None, title_words: str | None = None,
          last_seen=None) -> LibraryPhoto | None:
@@ -1142,6 +1169,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
                 and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
+                and not (topic not in WEATHER_LIBRARY_TOPICS and weather_mismatch(e.get("title", ""), low))
                 and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]

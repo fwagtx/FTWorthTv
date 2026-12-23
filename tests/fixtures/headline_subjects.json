@@ -1554,5 +1554,19 @@
    "Santa"
   ],
   "lesson": "Dec 23 (render 1184): CBS News Texas's Santa story drew a store's saxophone-playing Santa figure through 'Santa Claus': a character a person plays is never the picture (played_role); the man's own picture or none"
+ },
+ {
+  "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out",
+  "body": "State grid operators need an accurate estimate to determine where to put new transmission infrastructure and understand if enough power is available to supply the grid.",
+  "category": "business",
+  "mode": "beat",
+  "library_topics": [
+   "power"
+  ],
+  "month": 12,
+  "not_photos": [
+   "assets/photos/power/transmission-towers-and-lines-with-snow-in-east-texas-jpg.jpg"
+  ],
+  "lesson": "Dec 23 (render 1185): the Fort Worth Business Press's data-centers story drew 'Transmission towers and lines with snow in East Texas' from the power topic: a file whose title shows the weather stands only for a story that names that weather (library.weather_mismatch)"
  }
 ]

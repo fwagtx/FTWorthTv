@@ -15632,3 +15632,77 @@ def test_render_1175_an_outlets_video_naming_the_person_its_posted_article_named
     reasons = {s.id: r for s, r in dropped}
     assert reasons.get("b2YcUSCzCFY", "").startswith("a video of a story already posted"), reasons
     assert not reasons.get("other", "").startswith("a video of a story already posted"), reasons
+
+
+def test_render_1184_the_first_dated_result_dates_the_game_and_the_game_before_is_not_it():
+    """Dec 23, render 1184: the AP's Mavericks-Warriors recap put the win "on Tuesday night" and recalled "his 48-point
+    masterpiece in a 128-107 win against Chicago on Saturday" further on; the recap of last night's game was dropped as four
+    days old. The first dated result is the game; one a player is coming off is the game before."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import old_game_recap, stale_result
+    wed = datetime(2026, 12, 23, 8, 14, tzinfo=ZoneInfo("America/Chicago"))
+    title = "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry"
+    lead = ("Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday; Zaccharie "
+            "Risacher scored 20, and the Dallas Mavericks beat the undermanned Golden State Warriors missing Stephen Curry 128-118 "
+            "on Tuesday night. Flagg, coming off his 48-point masterpiece in a 128-107 win against Chicago on Saturday, shot 9 "
+            "for 17, and the star's three 3-pointers matched his most this season.")
+    assert not stale_result(title, lead, wed)
+    undated = ("Cooper Flagg had 29 points as the Mavericks beat the Warriors. Flagg, coming off his 48-point masterpiece in a "
+               "128-107 win against Chicago on Saturday, shot 9 for 17.")
+    assert not stale_result("Mavericks beat Warriors 128-118", undated, wed)
+    assert not old_game_recap("Mavericks beat Warriors 128-118", undated, wed, wed, days=2)
+    # a day the lead looks ahead to dates nothing; "this past Saturday" is past
+    mon = datetime(2026, 12, 21, 9, tzinfo=ZoneInfo("America/Chicago"))
+    assert not stale_result("Texas wins opener", "Texas won the opener and will play again on Saturday.", mon)
+    assert stale_result("TCU beats Baylor", "TCU beat Baylor 30-20 this past Saturday.", mon)
+    # the rule it refines still holds: a lead whose first dated result is old is an old game
+    assert stale_result("No. 11 Texas Tech moves closer to another Big 12 title game with win at Baylor",
+                        "The Red Raiders are a win away after Tech's 20-10 win over Baylor on Saturday.", mon.replace(day=23))
+
+
+def test_render_1185_a_spliced_stat_line_ends_the_sentence_before_it():
+    """Dec 23, render 1185: WFAA's feed cut the AP's lede before its closing clause and made its semicolon a comma; the
+    caption ran a second player's line into Flagg's and never said whom he scored for."""
+    from ftworthtv.writer import _sentences, cut_spliced_stat_line
+    feed = ("Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday, Zaccharie "
+            "Risacher scored 20.")
+    assert cut_spliced_stat_line(feed) == ("Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating "
+                                           "his 20th birthday.")
+    assert _sentences(feed, title="Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry") == [
+        "Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday."]
+    whole = "Cooper Flagg had 29 points, Zaccharie Risacher scored 20 and the Mavericks beat the Warriors 128-118 on Tuesday night."
+    assert cut_spliced_stat_line(whole) == whole
+    assert cut_spliced_stat_line("The Stars beat the Flames 4-2, and Jason Robertson scored twice.") == \
+        "The Stars beat the Flames 4-2, and Jason Robertson scored twice."
+
+
+def test_render_1185_a_modal_takes_the_verb_not_the_noun():
+    """Dec 23, render 1185: KXAN's "Texas bill could rollback campus speech rules challenged by students" went on the card
+    as written."""
+    from ftworthtv.writer import compound_verbs
+    assert compound_verbs("Texas bill could rollback campus speech rules challenged by students") == \
+        "Texas bill could roll back campus speech rules challenged by students"
+    assert compound_verbs("City Will Shutdown Pools For The Winter") == "City Will Shut Down Pools For The Winter"
+    assert compound_verbs("Rollback of campus speech rules draws fire") == "Rollback of campus speech rules draws fire"
+    assert compound_verbs("Government shutdown could hit DFW airports") == "Government shutdown could hit DFW airports"
+
+
+def test_render_1185_a_file_that_shows_the_weather_stands_only_for_that_weather():
+    """Dec 23, render 1185: the Fort Worth Business Press's data-centers story drew transmission towers under snow from the
+    power topic, the morning the page had posted a hard-freeze forecast."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick, weather_mismatch
+    snow = "File:Transmission towers and lines with snow in East Texas.jpg"
+    assert weather_mismatch(snow, "how many data centers will actually be built in texas? grid officials are still trying")
+    assert not weather_mismatch(snow, "ercot says the grid is ready for the winter storm")
+    assert not weather_mismatch("File:Trinity River Floodplain with the Dallas skyline July 2024.jpg", "dallas council vote")
+    assert not weather_mismatch("File:ATTCenter.jpg", "spurs host the knicks at frost bank center")
+    root = Path(__file__).resolve().parents[1]
+    text = ("How many data centers will actually be built in Texas? Grid officials are still trying to find out. State grid "
+            "operators need an accurate estimate to determine where to put new transmission infrastructure.")
+    got = {pick(root, ["power"], month=12, rng=random.Random(seed), text=text).path.name for seed in range(25)}
+    assert got and "transmission-towers-and-lines-with-snow-in-east-texas-jpg.jpg" not in got
+    # a weather topic's own files were chosen by the story's weather words
+    assert pick(root, ["ice"], month=1, rng=random.Random(1), text="ice storm warning for tarrant county") is not None
