@@ -15826,3 +15826,44 @@ def test_render_1195_an_unlabeled_series_note_and_its_sponsor_are_the_outlets_an
                "for more legislative coverage. House Bill 270, filed in November by state Rep. John H. Bucy III, D-Austin, "
                "seeks to connect Dallas, Waco, Austin and San Antonio through a high-speed rail route.")
     assert not any("journalists" in s or "Click here" in s for s in _sentences(labeled))
+
+
+def test_render_1199_a_shelter_for_people_never_searches_for_dogs():
+    """Dec 23, render 1199: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather" (beds
+    for people on the night of a hard freeze) searched "dogs at animal shelter": render 414's rule for pets read every shelter in
+    a headline as a kennel, and every rescue as an animal's. A shelter for people, or an order to shelter in place, searches for
+    nothing (neither a kennel nor the weather desk's skyline); a human rescue searches for no dogs; animals still do."""
+    from ftworthtv.models import Story
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, PEOPLE_SHELTER_RE, topic_image_query
+
+    def query(title: str, summary: str = "", category: str = "weather") -> str:
+        story = Story(id="s", source="City of Fort Worth", source_kind="rss", url="https://x", title=title, summary=summary,
+                      category=category)
+        return topic_image_query(story, DEFAULT_IMAGE_QUERIES[category])
+
+    people = ("City prepared to provide emergency overflow shelter in cold weather",
+              "Fort Worth prepared to provide emergency overflow shelter as cold settles in",
+              "Presbyterian Night Shelter adds 100 beds ahead of the freeze",
+              "Arlington Life Shelter opens its doors early as temperatures drop",
+              "Homeless shelter at capacity as temperatures drop",
+              "SafeHaven family shelter expands in Tarrant County",
+              "Red Cross opens shelter at Arlington recreation center after apartment fire",
+              "Residents told to shelter in place as crews respond to a fire at Weatherford Aerospace",
+              "Union Gospel Mission shelter needs coats and blankets")
+    for title in people:
+        assert PEOPLE_SHELTER_RE.search(title), title
+        for category in ("weather", "community", "breaking"):
+            assert query(title, category=category) == "", (title, category)
+    # a rescue is a person's unless an animal is named (both were saved drafts that searched for dogs)
+    for title in ("Dallas firefighters rescue woman trapped in manhole, officials say", "Worker hospitalized after Bedford trench rescue",
+                  "Firefighters honored for rescue at Fort Worth apartment complex"):
+        assert "dog" not in query(title, category="community").lower(), title
+    # the pets keep render 414's search, and a shelter nothing marks as one for people stays an animal shelter
+    assert query("Where to help Tarrant area pets this holiday season", "Arlington Animal Services' drive runs through Jan. 15.",
+                 category="community") == "dogs at animal shelter"
+    for title in ("Fort Worth animal shelter waives adoption fees this weekend", "Shelter waives fees as kennels fill up before Christmas",
+                  "Rescue group takes in 30 dogs from hoarding case", "Firefighters rescue family's pets from house fire"):
+        assert query(title, category="community") == "dogs at animal shelter", title
+    for title in ("Fort Worth animal shelter waives adoption fees this weekend", "Shelter waives fees as kennels fill up",
+                  "Humane Society shelter takes in 40 dogs from hoarding case", "Library nets award for boosting accessibility"):
+        assert not PEOPLE_SHELTER_RE.search(title), title

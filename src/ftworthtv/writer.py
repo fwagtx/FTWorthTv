@@ -2798,6 +2798,21 @@ def beat_key_in(key: str, text: str) -> bool:
     return re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?:s|es)?(?![a-z0-9])", text) is not None
 
 
+# Dec 23, render 1199: the City of Fort Worth's "City prepared to provide emergency overflow shelter in cold weather" (beds for
+# people on the night of a hard freeze) searched "dogs at animal shelter": render 414's rule for pets read every shelter in a
+# headline as a kennel, and every rescue as an animal's (the saved drafts had Dallas firefighters pulling a woman from a manhole
+# and a Bedford trench rescue searching for dogs too). An emergency, overflow, warming, homeless, night, family or women's
+# shelter houses people, a charity that runs one (the Red Cross, Union Gospel Mission) says so, and "shelter in place" is an
+# order, not a building: such a story searches for nothing, since neither a kennel nor the skyline (render 870) stands in for
+# the people in it. A rescue is an animal's only beside an animal word; a shelter nothing marks as one for people is still an
+# animal shelter.
+PEOPLE_SHELTER_RE = re.compile(
+    r"\b(?:emergency|overflow|warming|cold[- ]weather|inclement[- ]weather|winter|freeze|homeless|night|life|family|families|"
+    r"women[’']?s|men[’']?s|domestic[- ]violence|youth|teen|veterans?[’']?|storm|tornado|severe[- ]weather|hurricane|evacuation)"
+    r"\s+shelters?\b|\bshelter(?:ing|s|ed)?[- ]in[- ]place\b|\bshelter beds?\b|\bhomeless(?:ness)?\b|\bunhoused\b|"
+    r"\b(?:red cross|salvation army|union gospel mission|warming cent(?:er|re)s?)\b", re.I)
+
+
 def topic_image_query(story: Story, default: str) -> str:
     """A search phrase for the story's beat. A holiday named as a date ('Gas prices drop ahead of Thanksgiving') is not
     the subject (Nov 22: the gas story searched 'Thanksgiving dinner table' and found strangers at a family table), and a
@@ -2809,7 +2824,9 @@ def topic_image_query(story: Story, default: str) -> str:
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
         # "Arlington Animal Services" in the lead) and found the Arlington Public Library: a story about animals or a building
         # searches for them, never for the city it is in
-        if re.search(r"\b(?:pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt\w*|rescues?|shelters?)\b", story.title or "", re.I):
+        if PEOPLE_SHELTER_RE.search(story.title or ""):
+            return ""                     # Dec 23, render 1199: beds for people are no kennel, and no skyline stands in
+        if re.search(r"\b(?:pets?|dogs?|cats?|pupp(?:y|ies)|kittens?|animals?|adopt\w*|shelters?)\b", story.title or "", re.I):
             return "dogs at animal shelter"
         return default if default not in ("Fort Worth skyline",) else ""
     category = story.category or story.category_hint or "other"
