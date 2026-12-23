@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-064309/01-dfw-airport-sees-261-000-passengers-on-busiest-h/post.jpg",
+    "credit": "Photo: Sammi Brie via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:DFW_Airport_gate_C35.jpg",
+    "photo_id": "commons-196661203",
+    "subject": "entity:dfw airport"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-064309/01-dfw-airport-sees-261-000-passengers-on-busiest-h/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights",
+    "caption": "DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North Texas Wind Advisory and U.S. storms threaten flight delays. Dallas Fort Worth International Airport is seeing massive crowds on Wednesday for what officials expect to be the single busiest travel day of the holiday season.\n\nTwo days ahead of Christmas, long security lines formed early Wednesday morning at DFW Airport. While most flights at DFW were running on time early Wednesday morning, arrival and departure boards already showed some delays.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/dfw-airport-sees-261000-passengers-busiest-holiday-travel-day-storms-threaten-flights\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "DFW Airport terminal",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3c1804a3c05a9501",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights",
+    "summary": "DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North Texas Wind Advisory and U.S. storms threaten flight delays. DALLAS - Dallas Fort Worth International Airport is seeing massive crowds on Wednesday for what officials expect to be the single busiest travel day of the holiday season. Two days ahead of Christmas, long security lines formed early Wednesday morning at DFW Airport. While most flights at DFW were running on time early Wednesday morning, arrival and departure boards already showed some delays. Winter storm activity is causing flight delays across the eastern and central parts of the United States. Airport officials warn that schedule disruptions could grow at DFW as the day continues. The National Weather Service issued a Wind Advisory for most of North and Central Texas through 3 p.m. Wednesday. A cold front is bringing gusty…",
+    "url": "https://www.fox4news.com/news/dfw-airport-sees-261000-passengers-busiest-holiday-travel-day-storms-threaten-flights",
+    "published": "2026-12-23T11:54:23+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/dan-air-travel-update-5am-kdfweme002_04_54_10_mpg_00.05.07.52.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.0924
+  }
+}
