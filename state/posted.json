@@ -816,11 +816,6 @@
       "reason": "daily cap for community reached",
       "title": "How Texas GSP Rescue makes a difference for dogs in need: 11 Days of Giving"
     },
-    "5e3f9bdd898c3e41": {
-      "at": "2026-12-21T02:15:42.417492+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "18-year-old man shot, killed in Dallas, police say"
-    },
     "631afe3417bb9e2c": {
       "at": "2026-12-23T02:13:22.255077+00:00",
       "reason": "daily cap for crime reached",
@@ -920,6 +915,11 @@
       "at": "2026-12-22T18:58:39.189590+00:00",
       "reason": "daily cap for politics reached",
       "title": "Mattie Parker expains why now is the time to pass the torch at Fort Worth City Hall | NBC DFW"
+    },
+    "dfd1c5fc05b7ade6": {
+      "at": "2026-12-23T02:44:49.227462+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill"
     },
     "e2bf83143d8174f9": {
       "at": "2026-12-22T16:47:42.281022+00:00",
@@ -11587,7 +11587,7 @@
       "title": "Legacy of Rudy's Chicken lives on as grandchildren bring a new restaurant to Dallas"
     },
     "2fd45a79342e0dad": {
-      "at": "2026-12-23T00:43:10.390403+00:00",
+      "at": "2026-12-23T02:42:44.990998+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation"
     },
@@ -11616,11 +11616,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Xbox is down, stopping users from signing in and playing games"
     },
-    "6d47dc3f1c3e9167": {
-      "at": "2026-12-22T02:42:27.826499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Made in Tarrant: Colleyville bakery rises to the occasion making bread, creating community"
-    },
     "7c9447dde87e1f03": {
       "at": "2026-12-22T15:42:27.942060+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11635,16 +11630,6 @@
       "at": "2026-12-22T16:12:24.971041+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Where is Texas school voucher money being spent?"
-    },
-    "a1fb16aa38e2fa8e": {
-      "at": "2026-12-22T02:42:27.826499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Why did this North Texas hospital suddenly close? Here's what we know"
-    },
-    "a455a78f19264b1c": {
-      "at": "2026-12-22T02:42:27.826499+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Texas senator files AI marriage ban before OpenAI agents plan wedding"
     },
     "aa726aa002ecf809": {
       "at": "2026-12-22T16:42:37.184839+00:00",
@@ -11662,7 +11647,7 @@
       "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
     },
     "c70884e2d073583a": {
-      "at": "2026-12-23T00:43:10.390403+00:00",
+      "at": "2026-12-23T02:42:44.990998+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
