@@ -392,11 +392,19 @@ def lead_photo_unusable(story: Story) -> bool:
     return third_party_photo(story) or not named_credit(story) or bool(other_place_photo(story))
 
 
+# Dec 23, render 1205: with the sheriff's booking photo read as the sheriff's, the Report's "Former Fort Worth councilman Cary
+# Moon arrested on second DWI charge" would have taken the page's later photo, "Heritage Homeowners Association President Brian
+# Black, second from right, announces ... Legal task force members Kyle Carney, Alicia Ortiz and Cary Moon stand alongside him."
+# (a news conference a week before): four people on a DWI arrest card. A story about something that happened takes a picture of
+# that happening or none (subject.happened); a later photo on its page is another day's, a stand-in like the building
 def take_later_photo(story: Story, category: str) -> bool:
     """When the lead photo cannot be used, take the page's own later photo of the headline's subject (own_later_photo): the
     story's image, caption and credit become that photo's. True when one was taken."""
     if story.official or not lead_photo_unusable(story):
         return False
+    from .subject import happened
+    if happened(story.title or "", story.source_kind):
+        return False                       # an arrest, a crash, a fire: a picture of it or none (render 1205)
     from .subject import plan_subject
     later = own_later_photo(story, plan_subject(story.title, story.summary or "", category).primary or "")
     if not later:

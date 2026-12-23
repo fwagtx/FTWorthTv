@@ -1293,6 +1293,11 @@ _RIDE_PROMO_TITLE_RE = re.compile(r"^\W*(?:ride|take|hop on|catch)\s+(?:the\s+)?
 # alone, as "Ride TEXRail to ..." sells the ride; the channel's "December", "November", "October" and "September in Fort Worth -
 # Things to Do" are the same video, and a station's weekend picks segment is a listing too
 _GUIDE_TITLE_RE = re.compile(r"\bthings to do\b", re.I)
+# Dec 23, render 1205: Trinity Metro's "Enjoy the Holiday Lights with Trinity Metro" ("The stars at night aren't the only thing
+# big and bright this time of year", 87 views) was drafted as a link post: a video whose title invites the viewer to enjoy,
+# experience, discover or explore something is the channel's advertisement, as "Ride TEXRail to ..." is. A news video says
+# what happened ("See the damage ..." shows it, and stays)
+_INVITATION_TITLE_RE = re.compile(r"^\W*(?:enjoy|experience|discover|explore)\b", re.I)
 _PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure|cancel(?:s|ed|led)?|delays?|delayed|detours?|"
                             r"crash|fire|killed|dies|died|dead|arrest(?:s|ed)?|announces?|approves?|approved|votes?|"
                             r"new (?:route|line|service|station|schedule|fares?)|service (?:change|alert|update)s?|schedules?|"
@@ -1308,6 +1313,8 @@ def promo_video(title: str, summary: str = "") -> bool:
         return True                         # "Ride TEXRail to and from DFW Airport" (render 1115)
     if _GUIDE_TITLE_RE.search(title or ""):
         return True                         # "January in Fort Worth Things to Do" (render 1200)
+    if _INVITATION_TITLE_RE.search(title or ""):
+        return True                         # "Enjoy the Holiday Lights with Trinity Metro" (render 1205)
     text = f"{title or ''} {(summary or '')[:400]}"
     sold = {m.group(0).lower() for m in _PROMO_COPY_RE.finditer(text)}
     return len(sold) >= 2

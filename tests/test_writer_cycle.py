@@ -15997,3 +15997,59 @@ def test_render_1204_two_outlets_christmas_eve_hours_guides_are_one_story(settin
     report = run(settings, now=datetime(2026, 12, 23, 18, 30, tzinfo=timezone.utc), stories=[wfaa, cbs], publisher_name="dryrun")
     assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
     assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped
+
+
+def test_render_1205_a_sheriffs_booking_photo_is_the_sheriffs_and_an_arrest_takes_no_later_photo(settings):
+    """Dec 23, render 1205: the Fort Worth Report's Cary Moon DWI story led with the sheriff's booking photo, its caption closing
+    "(Tarrant County Sheriff's Office)"; the credit was read from the next caption on the page, and the card went out credited
+    "Matthew Sgroi | Fort Worth Report (CC BY-ND)". Read right, the lead is the sheriff's, and the page's later photo (Moon
+    among four people at a news conference a week before) is no picture of an arrest. And Trinity Metro's "Enjoy the Holiday
+    Lights with Trinity Metro" was drafted as a link post: an invitation is an advertisement."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import promo_video
+    from ftworthtv.images import lead_photo_unusable, own_later_photo, take_later_photo, third_party_photo
+    from ftworthtv.models import Story
+    from ftworthtv.sources.article import photo_credit
+    lead_cap = "Cary Moon, in Tarrant County Sheriff's booking photo, Dec. 12, 2026 (Tarrant County Sheriff's Office)"
+    later_cap = ("Heritage Homeowners Association President Brian Black, second from right, announces the association’s decision "
+                 "to voluntarily dismiss two lawsuits against Keller ISD during a Dec. 15, 2026, news conference at the Heritage "
+                 "Clubhouse in north Fort Worth. Legal task force members Kyle Carney, Alicia Ortiz and Cary Moon stand alongside "
+                 "him. (Matthew Sgroi | Fort Worth Report)")
+    html = ('<figure class="post-thumbnail"><img src="https://fortworthreport.org/wp-content/uploads/2026/12/CaryMoon-'
+            'TarrantCountyJail-BookingPhoto-Dec122026.jpg" /><figcaption><span>Cary Moon, in Tarrant County Sheriff&#8217;s booking '
+            'photo, Dec. 12, 2026 (Tarrant County Sheriff&#8217;s Office)</span></figcaption></figure><p>Moon served on the council '
+            'between 2015 and 2022.</p><figure class="wp-block-image"><img src="https://fortworthreport.org/wp-content/uploads/2026/'
+            f'12/IMG_2118-1024x768.jpg" /><figcaption class="wp-element-caption">{later_cap}</figcaption></figure>')
+    assert photo_credit(html, {}) == "Tarrant County Sheriff’s Office"
+    # a lead that closes on a note says nothing of its maker: no credit, and never the next photo's
+    filed = html.replace("Tarrant County Sheriff&#8217;s Office)</span>", "File photo)</span>")
+    assert photo_credit(filed, {}) == ""
+    # a photographer's credit in the lead's closing parenthesis reads as before (render 1162), or as the card showed it
+    # (render 1138 took "Brian Hayes for the Fort Worth Report" from the caption when the page reader found none)
+    assert photo_credit("<figure><figcaption>Voters line up at a polling place on Nov. 4, 2025. (Maria Crane | Fort Worth "
+                        "Report/CatchLight Local/Report for America)</figcaption></figure>", {}).startswith("Maria Crane | Fort Worth Report")
+    assert photo_credit("<figure><figcaption>Laila Marie Myles at her dance studio. (Brian Hayes for the Fort Worth Report)"
+                        "</figcaption></figure>", {}) == "Brian Hayes for the Fort Worth Report"
+    story = Story(id="fac241f1d237f1d7", source="Fort Worth Report", source_kind="rss",
+                  title="Former Fort Worth councilman Cary Moon arrested on second DWI charge",
+                  summary="Former Fort Worth City Council member Cary Moon was arrested Dec. 12 and charged with driving while "
+                          "intoxicated, but he told the Fort Worth Report he was parked on private property and not driving at the time.",
+                  url="https://fortworthreport.org/2026/12/23/former-fort-worth-councilman-cary-moon-arrested-on-second-dwi-charge/",
+                  published=datetime(2026, 12, 23, 22, 40, 34, tzinfo=timezone.utc),
+                  image_url="https://fortworthreport.org/wp-content/uploads/2026/12/CaryMoon-TarrantCountyJail-BookingPhoto-Dec122026.jpg",
+                  extra={"page_caption": lead_cap, "page_credit": photo_credit(html, {}), "scope": "local", "page_figures": [
+                      {"image": "https://fortworthreport.org/wp-content/uploads/2026/12/CaryMoon-TarrantCountyJail-BookingPhoto-"
+                                "Dec122026.jpg", "caption": lead_cap},
+                      {"image": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_2118-scaled.jpg", "caption": later_cap}]})
+    assert third_party_photo(story) and lead_photo_unusable(story)
+    from ftworthtv.images.subject import plan_subject
+    assert plan_subject(story.title, story.summary, "crime").primary == "Cary Moon"               # never "Former Fort Worth"
+    assert own_later_photo(story, "Cary Moon")["credit"] == "Matthew Sgroi | Fort Worth Report"   # the page has one ...
+    assert not take_later_photo(story, "crime")                                                    # ... and an arrest takes none
+    assert story.image_url.endswith("BookingPhoto-Dec122026.jpg") and not story.extra.get("later_photo")
+    # an agency's invitation to enjoy something with it is its advertisement; a news video that shows what happened is not
+    assert promo_video("Enjoy the Holiday Lights with Trinity Metro",
+                       "The stars at night aren't the only thing big and bright this time of year🌟")
+    assert promo_video("Experience the magic of Christmas at the Stockyards") and promo_video("Discover Fort Worth this winter")
+    assert not promo_video("See the damage after hail hits North Texas")
+    assert not promo_video("Trinity Metro extends holiday lights service after crowds")

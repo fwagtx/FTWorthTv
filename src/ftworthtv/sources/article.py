@@ -114,10 +114,26 @@ def _once(name: str) -> str:
     return _REPEAT_RE.sub(r"\1", name.strip())
 
 
+# Dec 23, render 1205: the Fort Worth Report's "Former Fort Worth councilman Cary Moon arrested on second DWI charge" led with
+# the sheriff's booking photo, captioned "Cary Moon, in Tarrant County Sheriff's booking photo, Dec. 12, 2026 (Tarrant County
+# Sheriff's Office)". No credit rule read an office's name in parentheses, so the credit was read from the next caption on the
+# page ("(Matthew Sgroi | Fort Worth Report)", the Report's photo of a news conference a week earlier) and the card went out as
+# the Report's own photo under its licence. A lead caption that closes on a parenthesis has said who made its photo: the
+# parenthesis is the credit when it names a maker (an office, an agency, a courtesy), and the credit is unknown when it does
+# not ("(File photo)"). Another photo's credit never is
+_PAREN_TAIL_RE = re.compile(r"\(([^()]{2,90})\)\s*\.?\s*$")
+_PAREN_NOTE_RE = re.compile(r"^(?:file(?:\s+(?:photo|image|art))?|photo illustration|illustration|graphic|rendering|screenshot|"
+                            r"screen ?grab|video still|left|right|cent(?:er|re)|top|bottom|middle|above|below|inset|pictured|"
+                            r"front|back|from left|from right|left to right|l-r|\d{4})$", re.I)
+_PAREN_MAKER_RE = re.compile(r"[|/]|\b(?i:for|by|courtesy|handout|provided|credit)\b|\b(?:Office|Department|Police|Sheriff|"
+                             r"County|City|ISD|District|University|College|Hospital|Agency|Bureau|Commission|Authority|Inc|LLC|"
+                             r"Corp|Company|Foundation|Museum|Zoo)\b")
+
+
 def photo_credit(html: str, meta: dict[str, str]) -> str:
     """Who took the page's lead photo, from the first figure caption ("Photo by Jane Doe / Fort Worth Report"), the
     image alt text, or a "(Courtesy ...)" tail. Empty when the page does not say."""
-    for cap in _FIGCAPTION_RE.findall(html)[:3]:
+    for i, cap in enumerate(_FIGCAPTION_RE.findall(html)[:3]):
         text = strip_html(cap).strip()
         m = _CREDIT_RE.search(text)
         if m:
@@ -134,6 +150,10 @@ def photo_credit(html: str, meta: dict[str, str]) -> str:
             return _once(paren.group(1).strip(" .,-")[:120])     # never another photo's (render 1162)
         if 0 < len(text) <= 60 and ("/" in text or " by " in text.lower()):
             return _once(text.strip(" .,-"))
+        closing = _PAREN_TAIL_RE.search(text) if i == 0 else None
+        if closing:                                                # the lead's own word on who made it (render 1205)
+            inner = closing.group(1).strip(" .,-")
+            return _once(inner[:120]) if _PAREN_MAKER_RE.search(inner) and not _PAREN_NOTE_RE.match(inner) else ""
     alt = meta.get("og:image:alt") or meta.get("twitter:image:alt") or ""
     m = _CREDIT_RE.search(strip_html(alt))
     return _once(m.group(1).strip(" .,-")[:80]) if m else ""

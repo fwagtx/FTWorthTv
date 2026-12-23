@@ -1576,5 +1576,18 @@
   "mode": "entity",
   "first_topic": "dfw-airport",
   "lesson": "Dec 23 (renders 1187-1188): FOX 4's airport crowds story was first held as a second forecast (filters.travel_title now files it as community), then went without a picture: the dfw-airport topic held no file since its rail stations moved to transit; Chew's Terminal D (CC BY 4.0) is now in the library"
+ },
+ {
+  "title": "Former Fort Worth councilman Cary Moon arrested on second DWI charge",
+  "body": "Former Fort Worth City Council member Cary Moon was arrested Dec. 12 and charged with driving while intoxicated, but he told the Fort Worth Report he was parked on private property and not driving at the time.",
+  "category": "crime",
+  "mode": "search",
+  "search": [
+   "Cary Moon"
+  ],
+  "not_search": [
+   "Former Fort Worth"
+  ],
+  "lesson": "Dec 23 (render 1205): the headline's opening capital made \"Former Fort Worth\" the subject; \"former\" says what the subject was, and the subject is the person"
  }
 ]

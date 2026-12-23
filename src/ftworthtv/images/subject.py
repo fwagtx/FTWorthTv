@@ -68,6 +68,10 @@ PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "nort
           "west virginia", "new hampshire", "mexico", "canada") + OTHER_CITIES
 # capitalised words that start headlines without naming anything
 STOP = {"out and about",   # Nov 26: the Arlington Report's "Out and About in Arlington:" column found "Alice out and about in Nairobi"
+        # Dec 23, render 1205: the Fort Worth Report's "Former Fort Worth councilman Cary Moon arrested on second DWI charge"
+        # planned its photo around "Former Fort Worth": the headline's capital opened the name. "Former" says what the subject
+        # was; the subject is Cary Moon
+        "former",
         # Dec 3, render 485: the Title Case "Be the Host with the Most this Holiday Season" searched "Holiday Season" and found a
         # U.S. Navy safety stand-down: a season is never a photo subject
         "holiday", "holidays", "holiday season", "the holiday season", "holiday seasons", "season", "festive season",
