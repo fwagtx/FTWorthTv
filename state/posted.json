@@ -34,7 +34,8 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 19
+    "2026-12-22": 19,
+    "2026-12-23": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -368,6 +369,9 @@
       "sports": 2,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-23": {
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -541,6 +545,9 @@
       "nws_alert": 1,
       "rss": 15,
       "video": 3
+    },
+    "2026-12-23": {
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -718,6 +725,9 @@
       "dfw": 4,
       "local": 11,
       "texas": 4
+    },
+    "2026-12-23": {
+      "local": 1
     }
   },
   "deferred": {
@@ -745,11 +755,6 @@
       "at": "2026-12-23T00:43:53.159650+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth woman renews search for justice in brother's 1992 murder | NBC DFW"
-    },
-    "1482f13297ff48c6": {
-      "at": "2026-12-21T04:44:57.617871+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man fatally shot during argument outside Fort Worth home, police say"
     },
     "1c2868cdd6e3302e": {
       "at": "2026-12-22T20:11:40.649332+00:00",
@@ -891,11 +896,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas police investigate deadly shooting of 18-year-old on Pluto Street"
     },
-    "c934a2e5a1c0894d": {
-      "at": "2026-12-21T04:44:57.617895+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man shot, killed during argument outside Fort Worth home, police say"
-    },
     "ca2a3ede6f5b099f": {
       "at": "2026-12-22T05:03:42.180273+00:00",
       "reason": "daily cap for community reached",
@@ -953,7 +953,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T22:00:00-06:00",
+  "last_post_at": "2026-12-23T07:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4511,6 +4511,19 @@
       "source": "Fort Worth Report",
       "title": "How did Tarrant-tapped reservoirs hold up after a drought-stricken year?",
       "url": "https://fortworthreport.org/2026/12/19/how-did-tarrant-tapped-reservoirs-hold-up-after-a-drought-stricken-year/"
+    },
+    "7e41713604a7b292": {
+      "at": "2026-12-23T07:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482272397",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2401122539330159717",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (men's basketball)",
+      "title": "Hot Shooting Leads to 99-79 Win over Huskies",
+      "url": "https://gofrogs.com/news/2026/12/22/mens-basketball-hot-shooting-leads-to-99-79-win-over-huskies"
     },
     "7efd96df60758948": {
       "at": "2026-12-11T06:54:00-06:00",
@@ -10335,6 +10348,11 @@
       "reason": "a schedule-release teaser: KXAN Austin's caption only says the SEC unveiled its 2027 schedules and names none of Texas's games, so the post ",
       "title": "Full 2027 Texas football schedule released"
     },
+    "875bbc202b67ae97": {
+      "at": "2026-12-23T12:22:08.707294+00:00",
+      "reason": "the Texas Tribune's note about its own data tool (our Texas Public Schools Explorer), with a school bus standing in: it sells the product an",
+      "title": "New college, career prep data has been added to our Texas Public Schools Explorer"
+    },
     "878bac06c65c6e48": {
       "at": "2026-12-01T16:46:24.344076+00:00",
       "reason": "the City of Arlington's Spanish version of its tree-recycling notice (Dec 26 - Jan 14); the page posts in English",
@@ -10369,6 +10387,11 @@
       "at": "2026-12-09T12:17:17.941009+00:00",
       "reason": "the Fort Worth Business Press's own awards event sold through its own shop ('Join us as we celebrate ...', 'Tickets available'): an ad, not ",
       "title": "2027 Business Press Advocates for Healthcare"
+    },
+    "8bbae2f7b0a5ae7e": {
+      "at": "2026-12-23T12:22:08.707312+00:00",
+      "reason": "the picture is the library's Finnish Lotto play slip for a Texas Lottery scratch-ticket win in Henderson County (now: a scratch-off takes no",
+      "title": "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize"
     },
     "8cedca155f3625e2": {
       "at": "2026-11-27T16:45:53.617708+00:00",
@@ -11594,7 +11617,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 611,
+  "total_posts": 612,
   "tried": {
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
@@ -11687,7 +11710,7 @@
       "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-23T04:13:50.072658+00:00",
+      "at": "2026-12-23T12:12:36.055279+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
