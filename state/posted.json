@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 4
+    "2026-12-23": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -371,9 +371,10 @@
       "weather": 2
     },
     "2026-12-23": {
-      "community": 1,
+      "community": 2,
+      "crime": 1,
       "events": 1,
-      "sports": 1,
+      "sports": 2,
       "weather": 1
     }
   },
@@ -550,7 +551,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 4
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -730,8 +731,8 @@
       "texas": 4
     },
     "2026-12-23": {
-      "dfw": 2,
-      "local": 2
+      "dfw": 4,
+      "local": 3
     }
   },
   "deferred": {
@@ -957,7 +958,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T08:31:00-06:00",
+  "last_post_at": "2026-12-23T09:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5608,6 +5609,20 @@
       "title": "Texas faces record school enrollment decline as North Texas districts adapt",
       "url": "https://www.nbcdfw.com/news/local/texas-faces-record-school-enrollment-decline-as-north-texas-districts-adapt/4118750/"
     },
+    "9e13e27322a32302": {
+      "at": "2026-12-23T09:46:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Renovation of a north Fort Worth house began in memory of the homeowner’s late wife.",
+      "mode": "photo",
+      "post_id": "482385955",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5764871475698839908",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth resident receives approval for major backyard reno after pushback from neighbors",
+      "url": "https://fortworthreport.org/2026/12/22/fort-worth-resident-receives-approval-for-major-backyard-reno-after-pushback-from-neighbors/"
+    },
     "9e162c1750326578": {
       "at": "2026-11-21T08:00:00-06:00",
       "category": "community",
@@ -6749,6 +6764,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Burleson police investigate possible road rage in deadly Thanksgiving crash",
       "url": "https://www.fox4news.com/news/burleson-police-investigate-possible-road-rage-deadly-thanksgiving-crash"
+    },
+    "c33ab822cdd687ea": {
+      "at": "2026-12-23T08:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482385802",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4280402621660088561",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "KHOU 11 Houston",
+      "title": "City of Plano and Dallas Stars haven’t talked since exclusive negotiating window closed in November",
+      "url": "https://www.khou.com/article/news/politics/inside-politics/texas-politics/plano-mayor-muns-dallas-stars/287-9082dc3b-cc06-4b4c-9918-16a4aa723bb2"
     },
     "c367b724c78830bb": {
       "at": "2026-12-04T10:05:27-06:00",
@@ -8328,6 +8356,20 @@
       "source": "WFAA Sports",
       "title": "Cowboys name Tyler Smith 2026 Walter Payton NFL Man of the Year club nominee",
       "url": "https://www.wfaa.com/article/sports/nfl/cowboys/tyler-smith-dallas-cowboys-walter-payton-man-of-year-nominee/287-f5e81b6e-2b6d-476b-bf6a-69551941aafe"
+    },
+    "f71ba2f5b784f6f1": {
+      "at": "2026-12-23T09:21:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Dallas police are asking for help finding the suspects who allegedly stole toys donated for 1,700 children.",
+      "mode": "photo",
+      "post_id": "482385879",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3312301929008481832",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids",
+      "url": "https://www.cbsnews.com/texas/news/grinches-steal-toys-meant-for-1700-kids-dallas-police-say-suspects-wanted/"
     },
     "f728e23df5d5f822": {
       "at": "2026-12-20T21:57:00-06:00",
@@ -11662,7 +11704,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 615,
+  "total_posts": 618,
   "tried": {
     "21e75a2ffc3f29c5": {
       "at": "2026-12-22T14:12:33.709910+00:00",
@@ -11791,7 +11833,6 @@
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-h-e-b-grocery-54860188918-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
@@ -11870,7 +11911,8 @@
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
-    "commons-50973487"
+    "commons-50973487",
+    "lib-american-airlines-center-interior-2026-jpg"
   ],
   "version": 1
 }
