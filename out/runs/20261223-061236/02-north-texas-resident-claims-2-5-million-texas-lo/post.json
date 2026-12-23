@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T12:37:36.055279+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-061236/02-north-texas-resident-claims-2-5-million-texas-lo/post.jpg",
+    "credit": "Photo: Santeri Viinamäki via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Filling_lottery_ticket_20180215.jpg",
+    "photo_id": "lib-filling-lottery-ticket-20180215-jpg",
+    "subject": "topic:lottery"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-061236/02-north-texas-resident-claims-2-5-million-texas-lo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize",
+    "caption": "The anonymous winner from Trinidad claimed the second of four available top prizes in the Lucky 7 Multiplier game. A Trinidad, Texas, resident has claimed a $2.5 million top prize from a Texas Lottery scratch ticket.\n\nThe winner bought the ticket at Lucky Stop on South Tool Drive in Tool. The winner chose to remain anonymous.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/lottery/trinidad-lottery-winner-scratch-ticket-tool-lucky-stop/287-a40b2b2f-96be-4026-9858-66a90d6dc010\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "8bbae2f7b0a5ae7e",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize",
+    "summary": "The anonymous winner from Trinidad claimed the second of four available top prizes in the Lucky 7 Multiplier game. TRINIDAD, Texas — A Trinidad, Texas, resident has claimed a $2.5 million top prize from a Texas Lottery scratch ticket. The winner bought the ticket at Lucky Stop on South Tool Drive in Tool. The winner chose to remain anonymous. The ticket was part of the Lucky 7 Multiplier scratch ticket game. It marks the second of four available $2.5 million top prizes claimed in that game. The game offers more than $179.7 million in total prizes, with overall odds of winning any prize at one in 3.26, including break-even prizes. Lucky Stop, the Tool retailer that sold the winning ticket, may be eligible for a $10,000 bonus under the Texas Lottery's Retailer Bonus Program.",
+    "url": "https://www.wfaa.com/article/news/lottery/trinidad-lottery-winner-scratch-ticket-tool-lucky-stop/287-a40b2b2f-96be-4026-9858-66a90d6dc010",
+    "published": "2026-12-23T11:21:55+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/fa14f78f-21ca-4c03-92fd-37637a589627/fa14f78f-21ca-4c03-92fd-37637a589627_750x422.jpeg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "lottery",
+        "news",
+        "local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.5782
+  }
+}
