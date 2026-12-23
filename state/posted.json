@@ -905,6 +905,11 @@
       "reason": "daily cap for community reached",
       "title": "Fort Worth resident receives approval for major backyard reno after pushback from neighbors"
     },
+    "aaec3543860285a5": {
+      "at": "2026-12-23T22:55:05.583080+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Thieves steal hundreds of Christmas gifts meant for Dallas children in need"
+    },
     "ab7e4f68278c94e7": {
       "at": "2026-12-21T23:53:45.608808+00:00",
       "reason": "daily cap for crime reached",
@@ -930,11 +935,6 @@
       "reason": "daily cap for community reached",
       "title": "2027 New Year's Day Closings and Service Schedules in Arlington"
     },
-    "d4df76c5fc721478": {
-      "at": "2026-12-21T22:43:58.484683+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Houston considers new regulations for data centers, including noise and water protections"
-    },
     "d546abf17a8e03de": {
       "at": "2026-12-23T14:33:54.056154+00:00",
       "reason": "daily cap for crime reached",
@@ -959,6 +959,11 @@
       "at": "2026-12-22T16:47:42.281022+00:00",
       "reason": "daily cap for community reached",
       "title": "Time is up for Arlington 150th observances as sculpture marks new era for city"
+    },
+    "e394a9e4306571c3": {
+      "at": "2026-12-23T22:55:05.583108+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Christmas travel rush brings flight delays to North Texas airports"
     },
     "e3e5da250f84f2d3": {
       "at": "2026-12-22T13:33:01.252104+00:00",
@@ -11104,6 +11109,11 @@
       "reason": "CBS Sports' Oklahoma State coach Eric Morris contract extension: the Oklahoma State Cowboys, not Dallas; held by the photo check with a Dall",
       "title": "Oklahoma State rewards Eric Morris with contract extension after Cowboys' dramatic turnaround"
     },
+    "b1f728fda5d86386": {
+      "at": "2026-12-23T22:55:05.582278+00:00",
+      "reason": "a transit agency's promotional clip (\"Enjoy the Holiday Lights with Trinity Metro\"), not news: filters.promo_video now drops invitation titl",
+      "title": "Enjoy the Holiday Lights with Trinity Metro"
+    },
     "b2820d52d45c93a2": {
       "at": "2026-11-24T14:21:45.460742+00:00",
       "reason": "NBC 5's 'Perfect offense, tolerable defense give Cowboys something to build on; will they?': a Blue Star column ending in a rhetorical quest"
@@ -11891,7 +11901,7 @@
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
     },
     "17c0c7fc28f8230e": {
-      "at": "2026-12-23T20:42:50.324439+00:00",
+      "at": "2026-12-23T22:42:52.439299+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet people who think like you do!"
     },
