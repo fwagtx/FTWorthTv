@@ -11787,6 +11787,11 @@
   },
   "total_posts": 623,
   "tried": {
+    "17c0c7fc28f8230e": {
+      "at": "2026-12-23T14:44:09.854468+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Meet people who think like you do!"
+    },
     "25d4442de91c6886": {
       "at": "2026-12-23T02:12:42.026361+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11801,11 +11806,6 @@
       "at": "2026-12-22T15:42:27.942060+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Xbox Live Reports ‘Major Outage’ Preventing Users From Signing In"
-    },
-    "44189caa176cacca": {
-      "at": "2026-12-22T14:42:31.141006+00:00",
-      "reason": "retry: the card showed a K-12 school bus (Dell City ISD) for a bill on speech at the public universities; campus speech stories no longer ta",
-      "title": "Texas bill could rollback campus speech rules challenged by students"
     },
     "55d0d0a710741f61": {
       "at": "2026-12-23T13:42:53.337476+00:00",
