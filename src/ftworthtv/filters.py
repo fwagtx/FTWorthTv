@@ -4407,7 +4407,7 @@ def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     shared = len(ka & kb)
     if not (shared >= 4 and shared / min(len(ka), len(kb)) >= threshold):
         return False
-    if two_cities(a0, b0) or different_ages(a0, b0):
+    if two_cities(a0, b0) or different_ages(a0, b0) or different_sums(a0, b0):
         return False
     return not preview_and_result(a0, b0)
 
@@ -4462,6 +4462,32 @@ def different_ages(a: str, b: str) -> bool:
     in Lancaster)? A follow-up that names the victim's age beside the suspect's still meets the first story."""
     aa, ab = headline_ages(a), headline_ages(b)
     return bool(aa and ab and not (aa & ab))
+
+
+# Dec 23, render 1179: KXAN's "Austin resident claims $1M scratch ticket prize" was dropped as another outlet's version of
+# WFAA's "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize", skipped an hour before: the same
+# stock words for two winners. Two headlines that each name a sum, and no sum within a tenth of one in the other (outlets
+# round: "$1.2 billion" and "$1.19 billion" are one budget), are two stories: two prizes, two deals, two fines
+_SUM_RE = re.compile(r"\$\s?(\d+(?:[.,]\d+)*)\s*(thousand|million|billion|trillion|k|m|b)?\b", re.I)
+_SUM_SCALE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9, "trillion": 1e12}
+
+
+def headline_sums(title: str) -> list[float]:
+    """The sums a headline names, in dollars: '$1M' is 1,000,000, '$2.5 million' 2,500,000, '$1,500' 1,500."""
+    out = []
+    for m in _SUM_RE.finditer(title or ""):
+        try:
+            value = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        out.append(value * _SUM_SCALE.get((m.group(2) or "").lower(), 1))
+    return out
+
+
+def different_sums(a: str, b: str) -> bool:
+    """Do two headlines each name a sum, and none close to one in the other ($1M against $2.5 million), render 1179?"""
+    sa, sb = headline_sums(a), headline_sums(b)
+    return bool(sa and sb) and not any(abs(x - y) <= 0.1 * max(x, y) for x in sa for y in sb)
 
 
 # Dec 8, render 676: WFAA's "Juvenile arrested, charged in November fatal shooting of 29-year-old woman in South Dallas, police

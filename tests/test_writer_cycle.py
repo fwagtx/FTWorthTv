@@ -14363,6 +14363,63 @@ def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_
     assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
 
 
+def test_render_1179_a_results_lede_with_its_score_runs_long_and_a_repeated_superlative_goes(settings):
+    """Dec 23, render 1179: NBC 5's (the AP's) Stars-Flames story lost its 245-character lede to the length limit, and the
+    caption told the goals and the saves without the 5-2 score, the opponent or the night; FOX 4's DFW Airport story called
+    Wednesday the busiest travel day in its dek and again in its lede. KXAN's Austin lottery winner was dropped as the
+    story of WFAA's North Texas winner: two prizes, two stories."""
+    from ftworthtv.filters import different_sums, same_story
+    from ftworthtv.models import Story
+    from ftworthtv.writer import lede_repeats_superlative, write_copy
+
+    now = datetime(2026, 12, 23, 12, 43, tzinfo=timezone.utc)
+    stars = Story(id="e37087e195006aea", source="NBC 5 DFW", source_kind="rss", category="sports",
+                  url="https://www.nbcdfw.com/news/sports/stars-central/jason-robertson-injured/4121193/",
+                  title="Jason Robertson injured as Dallas Stars beat Flames ahead of Christmas break",
+                  summary="Robertson scored his team-leading 19th goal before leaving with a lower-body injury, adding to the "
+                          "Stars’ growing injury concerns. Jason Robertson scored his team-high 19th goal for Dallas but left "
+                          "late in the first period with a lower-body injury before the Stars beat the Calgary Flames 5-2 on "
+                          "Tuesday night in the final game for both teams before the NHL’s Christmas break. Wyatt Johnston had "
+                          "a goal and an assist, and Joel Kiviranta, Jamie Benn and Oskar Back also scored for the Stars. Jake "
+                          "Oettinger stopped 23 shots for his 19th win, second in the NHL to the 20 for Minnesota’s Jesper "
+                          "Wallstedt.",
+                  published=datetime(2026, 12, 23, 4, 36, tzinfo=timezone.utc))
+    copy, _ = write_copy(stars, settings, now, force_template=True)
+    assert not copy.skip
+    assert copy.caption.startswith("Jason Robertson scored his team-high 19th goal for Dallas"), copy.caption
+    assert "beat the Calgary Flames 5-2 on Tuesday night" in copy.caption, copy.caption
+    assert "team-leading 19th goal" not in copy.caption, copy.caption          # the dek it says again in fuller words goes
+
+    airport = Story(id="3c1804a3c05a9501", source="FOX 4 Dallas-Fort Worth", source_kind="rss", category="weather",
+                    url="https://www.fox4news.com/news/dfw-airport-sees-261000-passengers-busiest-holiday-travel-day",
+                    title="DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights",
+                    summary="DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North "
+                            "Texas Wind Advisory and U.S. storms threaten flight delays. DALLAS - Dallas Fort Worth "
+                            "International Airport is seeing massive crowds on Wednesday for what officials expect to be the "
+                            "single busiest travel day of the holiday season. Two days ahead of Christmas, long security lines "
+                            "formed early Wednesday morning at DFW Airport. While most flights at DFW were running on time "
+                            "early Wednesday morning, arrival and departure boards already showed some delays.",
+                    published=datetime(2026, 12, 23, 11, 54, tzinfo=timezone.utc))
+    copy, _ = write_copy(airport, settings, now, force_template=True)
+    assert not copy.skip and copy.caption.startswith("DFW Airport expects 261,000 passengers"), copy.caption
+    assert "single busiest travel day" not in copy.caption, copy.caption
+    assert "long security lines formed early Wednesday morning" in copy.caption, copy.caption
+
+    assert lede_repeats_superlative("DFW Airport expects its busiest day ever.", "Sunday will be the busiest day of the year.")
+    assert not lede_repeats_superlative("The coldest night of the season is on the way.",
+                                        "Tonight will be the coldest night of the season, with lows near 15.")
+    assert not lede_repeats_superlative("Shoppers packed the mall.", "It was the busiest day of the season.")
+
+    assert different_sums("Austin resident claims $1M scratch ticket prize",
+                          "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize")
+    assert not same_story("Austin resident claims $1M scratch ticket prize",
+                          "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize")
+    assert not different_sums("Fort Worth council approves $1.2 billion budget", "Council OKs $1.19 billion Fort Worth budget")
+    assert not different_sums("Fort Worth council approves budget", "Council OKs $1.19 billion Fort Worth budget")
+    assert same_story("Fort Worth City Council approves $1.2 billion budget for 2027",
+                      "Fort Worth City Council approves $1.19 billion budget for next year")
+
+
 def test_render_1178_an_outlets_note_about_its_own_data_tool_is_no_news(settings):
     """Dec 23, render 1178: the Texas Tribune's "New college, career prep data has been added to our Texas Public Schools
     Explorer" was drafted with a school bus: an outlet's note that its own data explorer, database, tracker, newsletter or app

@@ -1797,6 +1797,35 @@ def same_opening(dek: str, lede: str, n: int = 4) -> bool:
     return len(a) == n and a == b
 
 
+# Dec 23, render 1179: FOX 4's dek "DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a
+# North Texas Wind Advisory and U.S. storms threaten flight delays." came ahead of its lede "Dallas Fort Worth International
+# Airport is seeing massive crowds on Wednesday for what officials expect to be the single busiest travel day of the holiday
+# season.": the airport's full name got past the restatement rules, and the caption called Wednesday the busiest travel day
+# twice. A lede that gives the dek's day (night, week, season) the same superlative again, with no number the dek lacks, goes
+_SUPERLATIVE_SPAN_RE = re.compile(
+    r"\b(busiest|biggest|largest|heaviest|highest|lowest|coldest|hottest|warmest|wettest|driest|snowiest|windiest|deadliest|"
+    r"worst)\s+(?:[\w'’-]+\s+){0,3}?(day|night|weekend|week|month|season|year)\b", re.I)
+
+
+def lede_repeats_superlative(dek: str, lede: str) -> bool:
+    """'... its busiest holiday travel day Wednesday ...' then '... the single busiest travel day of the holiday season.'
+    (render 1179): the same superlative for the same span, and no number the dek does not have."""
+    spans = lambda s: {(m.group(1).lower(), m.group(2).lower()) for m in _SUPERLATIVE_SPAN_RE.finditer(s or "")}
+    if not spans(dek) & spans(lede):
+        return False
+    return not set(re.findall(r"\d[\d,.]*\d|\d", lede or "")) - set(re.findall(r"\d[\d,.]*\d|\d", dek or ""))
+
+
+# Dec 23, render 1179: NBC 5's (the AP's) "Jason Robertson injured as Dallas Stars beat Flames ahead of Christmas break" lost
+# its lede to the length limit ("Jason Robertson scored his team-high 19th goal for Dallas but left late in the first period
+# with a lower-body injury before the Stars beat the Calgary Flames 5-2 on Tuesday night in the final game for both teams
+# before the NHL’s Christmas break.", 245 characters and no clause to cut), and the caption told the goals and the saves
+# without the score, the opponent or the night. A result's sentence that carries the score no kept sentence has yet runs long
+def _result_lede_with_score(part: str, out: list[str], title: str) -> bool:
+    from .filters import _RESULT_RE, _SCORE_RE
+    return bool(title and _RESULT_RE.search(title) and _SCORE_RE.search(part) and not any(_SCORE_RE.search(s) for s in out))
+
+
 def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
     page can belong to another item, so only the first `lead` characters are considered)."""
@@ -1939,6 +1968,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 cap = limit + 40      # Dec 11, render 774: "State regulators requesting ..." before "The request comes after ..."
             elif len(part) <= limit + 40 and not trimmed and _attributes_dek(out, part, raw_first):
                 cap = limit + 40      # Dec 20, render 1086: the dek's claim again, "according to a source"
+            elif len(part) <= limit + 40 and not trimmed and _result_lede_with_score(part, out, title):
+                cap = limit + 40      # Dec 23, render 1179: the result's lede, with the 5-2 score, the opponent and the night
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if out and last_kept == k - 1 and _SHORT_DENIAL_RE.match(part):
@@ -2066,6 +2097,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
         out.pop(1)                                    # "High-speed rail projects in Texas may speed up ..." (render 1134)
     elif len(out) >= 3 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and same_opening(out[0], out[1]):
         out.pop(0)                                    # "Steven Hayes survived a ..." twice in a row (render 1160)
+    elif len(out) >= 2 and re.sub(r"\W+", " ", out[0]).strip().lower() == raw_first and lede_repeats_superlative(out[0], out[1]):
+        out.pop(1)                                    # "the single busiest travel day" after "its busiest ... day" (render 1179)
     out = out[:max_n]
 
     def _backref(s: str) -> bool:
