@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=xlrL2BwSi1I",
+  "scheduled_at": "2026-12-23T23:07:52.439299+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Enjoy the Holiday Lights with Trinity Metro",
+    "caption": "WATCH: Enjoy the Holiday Lights with Trinity Metro\n\nThe stars at night aren't the only thing big and bright this time of year\n\nVideo: Trinity Metro on YouTube",
+    "first_comment": "Source: Trinity Metro on YouTube https://www.youtube.com/watch?v=xlrL2BwSi1I\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b1f728fda5d86386",
+    "source": "Trinity Metro",
+    "source_kind": "video",
+    "title": "Enjoy the Holiday Lights with Trinity Metro",
+    "summary": "The stars at night aren't the only thing big and bright this time of year🌟",
+    "url": "https://www.youtube.com/watch?v=xlrL2BwSi1I",
+    "published": "2026-12-23T22:00:23+00:00",
+    "category_hint": "traffic",
+    "image_url": "https://i1.ytimg.com/vi/xlrL2BwSi1I/hqdefault.jpg",
+    "image_credit": "Video: Trinity Metro",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "xlrL2BwSi1I",
+      "channel": "Trinity Metro",
+      "handle": "@TrinityMetro",
+      "views": 87,
+      "feed_title": "Trinity Metro",
+      "scope": "local"
+    },
+    "category": "events",
+    "relevance": 0,
+    "score": 0.674
+  }
+}
