@@ -1514,6 +1514,28 @@ def _dek_with_its_day(out: list[str], part: str, raw_first: str) -> bool:
                    for prev in out[1:])
 
 
+# Dec 23, render 1181: WFAA's dek "Dallas Stars scoring leader Jason Robertson left Tuesday night’s game against Calgary late in
+# the first period with a lower-body injury." opened the caption of "Stars scoring leader Jason Robertson leaves game vs.
+# Calgary with lower-body injury", and the AP lede that says it again with the result ("... left Tuesday night's 5-2 win over
+# Calgary late in the first period ...") went as its repeat: the post never said the Stars won. The dek again, with the score
+# it leaves out, takes the dek's place, as the dek with its day does (render 831)
+def _dek_with_its_score(out: list[str], part: str, raw_first: str) -> bool:
+    """`part` says seven of the dek's own words in a row again, gives a score ("5-2") the dek does not, names everyone the
+    dek names, can open a caption, and repeats none of the other sentences kept."""
+    from .filters import _SCORE_RE
+    if not out or re.sub(r"\W+", " ", out[0]).strip().lower() != raw_first or "…" in part or "..." in part:
+        return False
+    if not _SCORE_RE.search(part) or _SCORE_RE.search(out[0]) or not shared_run(_plain_words(out[0]), _plain_words(part)):
+        return False
+    if not _word_set(out[0], names_only=True) <= _word_set(part):
+        return False
+    if (_LEANING_OPENER_RE.match(part) or _PRONOUN_OPENER_RE.match(part) or _DEFINITE_OPENER_RE.match(part)
+            or _BACKREF_OPENER_RE.match(part) or _ITEMS_OPENER_RE.match(part) or _ADDITIVE_OPENER_RE.match(part)
+            or _DANGLING_RE.search(part)):
+        return False
+    return not any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out[1:])
+
+
 # Dec 13, render 815: CBS News Texas's dek "Don Huffines was appointed by Governor Greg Abbott over the summer and was sworn in
 # on August 1. He lost to Sarah Eckhardt during the November election." opened the caption of "Eckhardt, Huffines butt heads
 # over rule changes that save Texans money, but cost billions in state revenues", ahead of the lede that says what the headline
@@ -1639,6 +1661,11 @@ _NEXT_BEAT_RE = re.compile(r"^(?:the\s+(?:other|second|first)\b|another\b|(?:he|
 # needs the other and the scene to be understood, and neither says the news. Both go. One speaker's quotes in a row ("“We’re
 # thrilled,” Parker said. “This is a big day,” she said.") are not an exchange, and a quote with more after its attribution
 # ("..., Parker said during a news conference Friday.") is not a bare line
+# Dec 23, render 1181: WFAA's (the AP's) Robertson story ended its caption on "“We just have to see what the extent is.”": the
+# sentence before it in the article, "“There's something there,” Gulutzan said.", was too short to keep, and the quote went on
+# without anyone saying it, after a sentence about Robertson's last shift. A sentence that is one quotation and nothing else
+# is kept only right after the sentence before it in the article, the one that says who speaks
+_BARE_QUOTE_RE = re.compile(r"^[“\"][^“”\"]{3,}[”\"]$")
 _SAID_VERB = r"(?:said|says|asked|asks|replied|replies|answered|added|shouted|joked|quipped|told reporters)"
 _QUOTED_LINE_RE = re.compile(r"^[“\"][^“”\"]{1,200}[”\"]\s+(?:" + _SAID_VERB + r"\s+(?P<who1>[^.!?“”\"]{2,80})"
                              r"|(?P<who2>[^.!?“”\"]{2,80}?)\s+" + _SAID_VERB + r")\.$")
@@ -1986,13 +2013,16 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue
         if len(part) < 25 or len(part) > cap or not part.endswith((".", "!", "?", '"', "”", "’", ")")) or len(part.split()) < 6:
             continue
+        if _BARE_QUOTE_RE.match(part) and last_kept != k - 1:
+            continue                                          # "“We just have to see ...”" with its speaker gone (render 1181)
         if _PROMO_SENTENCE_RE.search(part):
             continue                                          # "The ultimate feel-good show ... presented by PNC Bank" (Nov 24)
         if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         terms = sentence_terms(part) | race_result_terms(part)
-        day_dek = _dek_with_its_day(out, part, raw_first)       # the dek again, with its day: it takes the dek's place (render 831)
+        day_dek = _dek_with_its_day(out, part, raw_first) or _dek_with_its_score(out, part, raw_first)   # the dek again, with
+        # its day (render 831) or its score (render 1181): it takes the dek's place
         if not day_dek and (any(_similar(part, prev) or shared_run(prev, part) or _adds_nothing(part, prev) for prev in out)   # og:description often repeats the first paragraph
                 or money and any(money & {x.lower().replace(" ", "") for x in _MONEY_RE.findall(prev)} for prev in out)
                 or terms and any(terms & (sentence_terms(prev) | race_result_terms(prev)) for prev in out)):    # "seven years of probation" again (render 708)
@@ -2919,6 +2949,18 @@ def pair_single_quotes(text: str) -> str:
     return text
 
 
+# Dec 23, render 1181: CBS News Texas's summary typed "Dallas police​ are asking for help ..." with a zero-width space after
+# "police", and the caption carried it: unseen on the page, it splits the word for search and shows as a box in some apps.
+# Zero-width spaces, word joiners, byte-order marks and soft hyphens go from the caption and the headline (a zero-width
+# joiner stays: it holds an emoji together)
+_INVISIBLE_RE = re.compile("[\u200b\u2060\ufeff\u00ad]")
+
+
+def strip_invisible(text: str) -> str:
+    """'Dallas police\u200b are' -> 'Dallas police are' (render 1181)."""
+    return _INVISIBLE_RE.sub("", text or "")
+
+
 def close_quote_spaces(text: str) -> str:
     """'present “ Frida ,” a' -> 'present “Frida ,” a' (the comma's own space goes elsewhere); '“ Avengers ”' -> '“Avengers”'."""
     return _CLOSE_QUOTE_SPACE_RE.sub("”", _OPEN_QUOTE_SPACE_RE.sub("“", text))
@@ -2926,7 +2968,7 @@ def close_quote_spaces(text: str) -> str:
 
 def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
     cap_cfg = settings.brand.get("caption", {}) or {}
-    caption = close_quote_spaces(URL_RE.sub("", copy.caption))
+    caption = close_quote_spaces(URL_RE.sub("", strip_invisible(copy.caption)))
     caption = name_the_womens_team(caption, copy.headline or story.title, story.source, story.url)
     caption = HASHTAG_RE.sub("", caption)
     caption = re.sub(r"[ \t]+\n", "\n", caption)
@@ -2965,7 +3007,7 @@ def finalize(copy: PostCopy, story: Story, settings: Settings) -> PostCopy:
         first_comment = first_comment.replace(f"Source: {story.source} ", f"Source: {story.source} {tag} ", 1) if f"Source: {story.source} " in first_comment else f"{tag}\n" + first_comment
     if "{photo_credit}" not in first_comment:
         first_comment += "\n{photo_credit}"
-    headline = pair_single_quotes(close_quote_spaces(headline_marks(copy.headline))).strip().rstrip(".")
+    headline = pair_single_quotes(close_quote_spaces(headline_marks(strip_invisible(copy.headline)))).strip().rstrip(".")
     if story.source_kind in ("rss", "video") and not story.official:
         headline = strip_section_label(headline)
     headline = drop_headline_teaser(clean_headline_tags(headline))

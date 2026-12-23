@@ -14363,6 +14363,62 @@ def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_
     assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
 
 
+def test_render_1181_the_dek_again_with_its_score_a_quote_with_no_speaker_and_a_live_look(settings):
+    """Dec 23, render 1181: WFAA's (the AP's) Robertson story opened on its dek, which leaves out the result, and the AP lede
+    that gives it ("... left Tuesday night's 5-2 win over Calgary ...") went as its repeat; the caption ended on a quote whose
+    speaker's sentence was too short to keep. CBS News Texas's toy-theft caption carried a zero-width space. WFAA's YouTube
+    "A live look at the Dallas-Fort Worth airport ..." was drafted as a link post: a live camera's shot, not a report."""
+    from ftworthtv.filters import filter_stories, live_look
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+
+    now = datetime(2026, 12, 23, 13, 12, tzinfo=timezone.utc)
+    stars = Story(id="83a0577e1287650b", source="WFAA Sports", source_kind="rss", category="sports",
+                  url="https://www.wfaa.com/article/sports/nhl/stars/stars-scoring-leader-jason-robertson-leaves-game/616-d9573b7d",
+                  title="Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+                  summary="Dallas Stars scoring leader Jason Robertson left Tuesday night’s game against Calgary late in the first "
+                          "period with a lower-body injury. Robertson leads Dallas... DALLAS(AP) — Dallas Stars scoring leader "
+                          "Jason Robertson left Tuesday night's 5-2 win over Calgary late in the first period with a lower-body "
+                          "injury. Stars coach Glen Gulutzan said Robertson, who leads Dallas with 19 goals and 45 points, took a "
+                          "hit and will be evaluated on Wednesday. Robertson's final shift came about four minutes after he "
+                          "scored, giving Dallas a 2-0 lead. “There's something there,” Gulutzan said. “We just have to see what "
+                          "the extent is.” The 27-year-old winger hasn’t missed a game since January 2022, playing in 410 "
+                          "consecutive regular-season games.",
+                  published=datetime(2026, 12, 23, 4, 40, tzinfo=timezone.utc))
+    copy, _ = write_copy(stars, settings, now, force_template=True)
+    assert not copy.skip
+    assert copy.caption.startswith("Dallas Stars scoring leader Jason Robertson left Tuesday night's 5-2 win over Calgary"), copy.caption
+    assert "game against Calgary" not in copy.caption, copy.caption
+    assert "We just have to see what the extent is" not in copy.caption, copy.caption
+
+    toys = Story(id="f71ba2f5b784f6f1", source="CBS News Texas", source_kind="rss", category="crime",
+                 url="https://www.cbsnews.com/texas/news/grinches-steal-toys-meant-for-1700-kids-dallas-police-say-suspects-wanted/",
+                 title="Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids",
+                 summary="Dallas police\u200b are asking for help finding the suspects who allegedly stole toys donated for 1,700 "
+                         "children. Just before 7 p.m. Tuesday, police were called to a burglary at Dallas International Church "
+                         "on 2nd Avenue. Police said the suspects unlawfully entered a warehouse and stole the \"significant\" "
+                         "donation of toys intended for approximately 1,700 children.",
+                 published=datetime(2026, 12, 23, 4, 51, tzinfo=timezone.utc))
+    copy, _ = write_copy(toys, settings, now, force_template=True)
+    assert "\u200b" not in copy.caption and copy.caption.startswith("Dallas police are asking"), repr(copy.caption)
+
+    assert live_look("A live look at the Dallas-Fort Worth airport on one of the busiest days of the year")
+    for t in ("A live look at the fire burning in downtown Fort Worth", "Live look: storm damage in Arlington",
+              "A live look at the scene of a deadly crash on I-35W", "Live music returns to Sundance Square",
+              "LIVE: Fort Worth City Council meeting", "DFW Airport sees 261,000 passengers on busiest holiday travel day"):
+        assert not live_look(t), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    look = Story(id="ba158db753001913", source="WFAA", source_kind="video",
+                 title="A live look at the Dallas-Fort Worth airport on one of the busiest days of the year",
+                 summary="A live look at the Dallas-Fort Worth airport on one of the busiest days of the year. So far, travel is "
+                         "running smoothly.",
+                 url="https://www.youtube.com/watch?v=P3Q84bTc3kk",
+                 published=datetime(2026, 12, 23, 12, 50, tzinfo=timezone.utc), extra={"scope": "local"})
+    kept, dropped = filter_stories([look], settings, state, now)
+    assert not kept and "live camera" in dict((s.id, r) for s, r in dropped).get("ba158db753001913", ""), dropped
+
+
 def test_render_1179_a_results_lede_with_its_score_runs_long_and_a_repeated_superlative_goes(settings):
     """Dec 23, render 1179: NBC 5's (the AP's) Stars-Flames story lost its 245-character lede to the length limit, and the
     caption told the goals and the saves without the 5-2 score, the opponent or the night; FOX 4's DFW Airport story called

@@ -950,6 +950,26 @@ def stream_guide(title: str) -> bool:
     return bool(_STREAM_GUIDE_RE.search(t) and _WATCH_OFFER_RE.search(t))
 
 
+# Dec 23, render 1181: WFAA's YouTube "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year"
+# ("So far, travel is running smoothly.") was drafted as a link post for 9:21 am: a live camera's look at a place is a shot to
+# watch, not a report, and by the time it posts it is a recording of a quiet morning (FOX 4's article on the same crowds
+# carries the news as an original post). A live look at something happening (a fire, a crash, storm damage) is the event's
+# own picture and stays
+_LIVE_LOOK_RE = re.compile(r"^[\"'‘“]?(?:(?:a|an)\s+)?live\s+(?:look|shot|view|cam(?:era)?|picture)s?\b"
+                           r"(?:\s*[:|—–-]|\s+(?:at|of|inside|from|over)\b)", re.I)
+_LIVE_LOOK_EVENT_RE = re.compile(r"\b(?:storms?|tornado(?:es)?|flood(?:s|ing|ed)?|hail|damage[ds]?|snow|ice|icy|wildfires?|"
+                                 r"rescue[ds]?|standoff|chase|protests?|parade|launch(?:es)?)\b", re.I)
+
+
+def live_look(title: str) -> bool:
+    """'A live look at the Dallas-Fort Worth airport on one of the busiest days of the year' (render 1181): a live camera's
+    shot of a place. 'A live look at the fire burning in downtown Fort Worth' and 'Live look: storm damage in Arlington'
+    show something happening and stay"""
+    from .images.subject import happened
+    t = title or ""
+    return bool(_LIVE_LOOK_RE.search(t)) and not happened(t) and not _LIVE_LOOK_EVENT_RE.search(t)
+
+
 # Dec 10, render 729: NBC 5's "Coming Up: TCU to officially introduce Jason Eck as new head football coach" (lead: "The live
 # press conference will appear in the player above when it begins. TCU is set to officially introduce ...") was drafted for
 # 2:26 pm as a sports text card, an hour after TCU's own "Tune In" post (1:17 pm) and NBC's stream of the introduction (1:42
@@ -7829,6 +7849,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and stream_guide(story.title):
             dropped.append((story, "a page that offers a live stream to watch: its point is a stream we cannot show"))
+            continue
+        if story.source_kind in ("rss", "video") and live_look(story.title):
+            dropped.append((story, "a live camera's look at a place: a shot to watch, not a report"))   # render 1181
             continue
         if story.source_kind in ("rss", "video") and retail_promotion(story.title):
             dropped.append((story, "a store's promotion (reads like an ad)"))
