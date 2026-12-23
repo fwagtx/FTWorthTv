@@ -1,0 +1,64 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-072152/01-city-of-plano-and-dallas-stars-haven-t-talked-si/post.jpg",
+    "credit": "Photo: BullDawg2021 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:American_Airlines_Center_Interior_2026.jpg",
+    "photo_id": "lib-american-airlines-center-interior-2026-jpg",
+    "subject": "topic:stars-ice"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-072152/01-city-of-plano-and-dallas-stars-haven-t-talked-si/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "City of Plano and Dallas Stars haven’t talked since exclusive negotiating window closed in November",
+    "caption": "After Plano voters rejected funding options for a proposed arena, the Plano mayor says Stars’ final location rests with the NHL team. The city of Plano and the Dallas Stars built a solid relationship while negotiating the team’s possible move north.\n\nPlano Mayor John Muns says they even built some friendships over the last two years. But that doesn’t mean the two sides are still talking.",
+    "first_comment": "Source: KHOU 11 Houston https://www.khou.com/article/news/politics/inside-politics/texas-politics/plano-mayor-muns-dallas-stars/287-9082dc3b-cc06-4b4c-9918-16a4aa723bb2\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c33ab822cdd687ea",
+    "source": "KHOU 11 Houston",
+    "source_kind": "rss",
+    "title": "City of Plano and Dallas Stars haven’t talked since exclusive negotiating window closed in November",
+    "summary": "After Plano voters rejected funding options for a proposed arena, the Plano mayor says Stars’ final location rests with the NHL team. PLANO, Texas — The city of Plano and the Dallas Stars built a solid relationship while negotiating the team’s possible move north. Plano Mayor John Muns says they even built some friendships over the last two years. But that doesn’t mean the two sides are still talking. They haven’t said a word to each other since the team’s exclusive negotiating window with the city closed on Nov. 30. “We have kind of taken a break and we haven’t had any discussions with that. But I’ll say this, when you talk about the tools in our toolbox that we can use for financing developments, everyone really has the same tools. Every city does,” Mayor Muns told us on Inside Texas Politics. “It’s really up to the Stars. And we are always, you know, open for business. So, we’re…",
+    "url": "https://www.khou.com/article/news/politics/inside-politics/texas-politics/plano-mayor-muns-dallas-stars/287-9082dc3b-cc06-4b4c-9918-16a4aa723bb2",
+    "published": "2026-12-23T13:16:08+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e3bfaadb-32ae-4d37-bce6-28a4f47b5a17/20261223T131246/e3bfaadb-32ae-4d37-bce6-28a4f47b5a17_750x422.jpg",
+    "image_credit": "Photo: KHOU 11 Houston",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.54,
+    "extra": {
+      "feed_title": "KHOU RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "texas-politics",
+        "news",
+        "community",
+        "sports",
+        "stars",
+        "nhl",
+        "local",
+        "politics",
+        "inside-politics"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8061
+  }
+}

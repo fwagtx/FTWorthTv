@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T13:46:52.739611+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-072152/02-dallas-police-seek-suspects-after-grinches-alleg/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-072152/02-dallas-police-seek-suspects-after-grinches-alleg/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids",
+    "caption": "Dallas police are asking for help finding the suspects who allegedly stole toys donated for 1,700 children. Just before 7 p.m. Tuesday, police were called to a burglary at Dallas International Church on 2nd Avenue.\n\nPolice said the suspects unlawfully entered a warehouse and stole the \"significant\" donation of toys intended for approximately 1,700 children. \"While the monetary value of the stolen items may be significant, the true loss is much greater,\" Dallas police said in a statement.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/grinches-steal-toys-meant-for-1700-kids-dallas-police-say-suspects-wanted/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f71ba2f5b784f6f1",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids",
+    "summary": "Dallas police​ are asking for help finding the suspects who allegedly stole toys donated for 1,700 children. Dallas police are asking for help finding the suspects who allegedly stole toys donated for almost 2,000 children. Just before 7 p.m. Tuesday, police were called to a burglary at Dallas International Church on 2nd Avenue. Police said the suspects unlawfully entered a warehouse and stole the \"significant\" donation of toys intended for approximately 1,700 children. \"While the monetary value of the stolen items may be significant, the true loss is much greater,\" Dallas police said in a statement. \"These toys were meant to bring joy, excitement, and a little extra happiness to children who were looking forward to receiving them. Unfortunately, someone decided to take that opportunity away from them.\" \"It is heartbreaking that an act of theft has potentially impacted so many innocent…",
+    "url": "https://www.cbsnews.com/texas/news/grinches-steal-toys-meant-for-1700-kids-dallas-police-say-suspects-wanted/",
+    "published": "2026-12-23T04:51:46+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/06/01/b306dea4-7755-426c-a665-25caf3857c45/thumbnail/1024x576/dfa55f1208275b1693dd4c4bba55c846/screenshot-2026-05-31-222422.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Crime",
+        "Syndicated Local"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2785
+  }
+}
