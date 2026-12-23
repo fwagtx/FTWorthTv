@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 7
+    "2026-12-23": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -374,7 +374,7 @@
       "community": 2,
       "crime": 1,
       "events": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -551,7 +551,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -731,7 +731,7 @@
       "texas": 4
     },
     "2026-12-23": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 3
     }
   },
@@ -958,7 +958,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T09:46:00-06:00",
+  "last_post_at": "2026-12-23T10:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4754,6 +4754,19 @@
       "source": "Fort Worth Report",
       "title": "Texas Health expands capacity for burn care with opening of dedicated unit",
       "url": "https://fortworthreport.org/2026/12/15/texas-health-expands-capacity-for-burn-care-with-opening-of-dedicated-unit/"
+    },
+    "83a0577e1287650b": {
+      "at": "2026-12-23T10:11:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482427696",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1676920977813452388",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+      "url": "https://www.wfaa.com/article/sports/nhl/stars/stars-scoring-leader-jason-robertson-leaves-game-vs-calgary-with-lower-body-injury/616-d9573b7d-49cf-4103-878b-f39726e72b67"
     },
     "83ad354dab700578": {
       "at": "2026-11-21T07:35:00-06:00",
@@ -11704,7 +11717,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 618,
+  "total_posts": 619,
   "tried": {
     "21e75a2ffc3f29c5": {
       "at": "2026-12-22T14:12:33.709910+00:00",
@@ -11732,7 +11745,7 @@
       "title": "Texas bill could rollback campus speech rules challenged by students"
     },
     "55d0d0a710741f61": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
+      "at": "2026-12-23T13:42:53.337476+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tuition Grant Program Expanding To Make College Affordable for More Tarleton State Students"
     },
