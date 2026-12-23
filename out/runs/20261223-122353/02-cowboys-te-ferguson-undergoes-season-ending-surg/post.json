@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T18:48:53.264470+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-122353/02-cowboys-te-ferguson-undergoes-season-ending-surg/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-122353/02-cowboys-te-ferguson-undergoes-season-ending-surg/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys TE Ferguson undergoes season-ending surgery, sources say",
+    "caption": "Cowboys tight end Jake Ferguson had clean-up surgery on his left knee Wednesday, ending his season, according to sources. Ferguson suffered partially torn medial collateral and posterior cruciate ligaments on Nov. 8 vs. the Indianapolis Colts but was close to returning to the game action.\n\nHe practiced last week and was listed as questionable for the game against the Los Angeles Rams before being inactive.",
+    "first_comment": "Source: ESPN NFL https://www.espn.com/nfl/story/_/id/50867378/sources-cowboys-te-jake-ferguson-season-ending-surgery\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c892d647b9da5f1a",
+    "source": "ESPN NFL",
+    "source_kind": "rss",
+    "title": "Cowboys TE Ferguson undergoes season-ending surgery, sources say",
+    "summary": "Cowboys tight end Jake Ferguson had clean-up surgery on his left knee Wednesday, ending his season, according to sources. FRISCO, Texas -- Dallas Cowboys tight end Jake Ferguson had clean-up surgery on his left knee Wednesday, ending his season, according to sources. Ferguson suffered partially torn medial collateral and posterior cruciate ligaments on Nov. 8 vs. the Indianapolis Colts but was close to returning to the game action. He practiced last week and was listed as questionable for the game against the Los Angeles Rams before being inactive. With surgery needed in the offseason and the Cowboys eliminated from playoff contention, the decision was made to have the surgery now. Ferguson caught 19 passes for 136 yards and four touchdowns in nine games on the season. The games played were a career low as he had missed just four games in his first four seasons. Second-year cornerback…",
+    "url": "https://www.espn.com/nfl/story/_/id/50867378/sources-cowboys-te-jake-ferguson-season-ending-surgery",
+    "published": "2026-12-23T17:12:21+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN NFL",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "www.espn.com - NFL",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-12-23T16:56:30+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8005
+  }
+}
