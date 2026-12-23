@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T03:37:28.801527+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-211228/02-chatgpt-search-gives-fort-worth-woman-new-hope-i/post.jpg",
+    "credit": "Photo: Alexis Jazz via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Strawberries_denoised_by_ChatGPT,_lightened_with_GIMP.jpg",
+    "photo_id": "commons-202781768",
+    "subject": "entity:chatgpt"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-211228/02-chatgpt-search-gives-fort-worth-woman-new-hope-i/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "ChatGPT search gives Fort Worth woman new hope in brother's cold case",
+    "caption": "Shon Battles says a ChatGPT search revealed a Crime Stoppers report with details she never knew. Police are now taking a second look at the case.\n\nMore than three decades after her brother was murdered, a Fort Worth woman has renewed hope for justice as police take another look at his unsolved murder. Shon Battles' brother, Harold “Sweet Pea” Moblin, was found murdered near Garden Lane in Fort Worth on Dec. 21, 1992.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/chatgpt-search-gives-fort-worth-woman-new-hope-in-brothers-cold-case/4121134/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e97cef4022ed4e61",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "ChatGPT search gives Fort Worth woman new hope in brother's cold case",
+    "summary": "Shon Battles says a ChatGPT search revealed a Crime Stoppers report with details she never knew. Police are now taking a second look at the case. More than three decades after her brother was murdered, a Fort Worth woman has renewed hope for justice as police take another look at his unsolved murder. Shon Battles' brother, Harold “Sweet Pea” Moblin, was found murdered near Garden Lane in Fort Worth on Dec. 21, 1992. For Battles, the holiday season has never been the same. “My brother was brutally murdered December the 21st, 1992, and it kind of like interrupted Christmas,” said Battles. But this holiday season, she's turning her grief into action. During a ChatGPT search three weeks ago, Battles came across archival NBC 5 footage of a Crime Stoppers report seeking information about her brother's murder. The video revealed information she had never known: Her brother was last seen…",
+    "url": "https://www.nbcdfw.com/news/local/chatgpt-search-gives-fort-worth-woman-new-hope-in-brothers-cold-case/4121134/",
+    "published": "2026-12-22T23:41:44+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/Harold-Moblin.png?fit=981,552&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "cap_fill": "pace"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7664
+  }
+}
