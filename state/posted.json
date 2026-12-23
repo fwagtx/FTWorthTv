@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 17
+    "2026-12-23": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -373,7 +373,7 @@
     "2026-12-23": {
       "business": 1,
       "community": 3,
-      "crime": 2,
+      "crime": 3,
       "events": 1,
       "other": 1,
       "politics": 2,
@@ -554,7 +554,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 17
+      "rss": 18
     }
   },
   "daily_by_scope": {
@@ -735,7 +735,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 9,
+      "local": 10,
       "texas": 1
     }
   },
@@ -1002,7 +1002,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T14:21:00-06:00",
+  "last_post_at": "2026-12-23T17:09:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8733,6 +8733,19 @@
       "title": "Texas prepares for emotional rivalry showdown at Texas A&M as postseason stakes rise",
       "url": "https://www.kxan.com/sports-general/horns-report/texas-prepares-for-emotional-rivalry-showdown-at-texas-am-as-postseason-stakes-rise/"
     },
+    "fac241f1d237f1d7": {
+      "at": "2026-12-23T17:09:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "483325544",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7762155012896671214",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Former Fort Worth councilman Cary Moon arrested on second DWI charge",
+      "url": "https://fortworthreport.org/2026/12/23/former-fort-worth-councilman-cary-moon-arrested-on-second-dwi-charge/"
+    },
     "faf13dc46e3d7a55": {
       "at": "2026-11-24T09:42:00-06:00",
       "category": "other",
@@ -11893,7 +11906,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 628,
+  "total_posts": 629,
   "tried": {
     "0fc7bf767e25d77d": {
       "at": "2026-12-23T22:12:34.965962+00:00",
@@ -11921,7 +11934,7 @@
       "title": "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights"
     },
     "55d0d0a710741f61": {
-      "at": "2026-12-23T15:42:24.350225+00:00",
+      "at": "2026-12-23T22:55:56.833913+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tuition Grant Program Expanding To Make College Affordable for More Tarleton State Students"
     },
