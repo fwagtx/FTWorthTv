@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-134232/01-city-prepared-to-provide-emergency-overflow-shel/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-134232/01-city-prepared-to-provide-emergency-overflow-shel/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "City prepared to provide emergency overflow shelter in cold weather",
+    "caption": "The response program activates when temperatures reach certain thresholds and regular emergency shelters are at capacity.",
+    "first_comment": "Source: City of Fort Worth https://www.fortworthtexas.gov/news/2026/12/City-prepared-to-provide-emergency-overflow-shelter-in-cold-weather\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "dogs at animal shelter",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "99fb86aa5f89717c",
+    "source": "City of Fort Worth",
+    "source_kind": "rss",
+    "title": "City prepared to provide emergency overflow shelter in cold weather",
+    "summary": "The response program activates when temperatures reach certain thresholds and regular emergency shelters are at capacity.",
+    "url": "https://www.fortworthtexas.gov/news/2026/12/City-prepared-to-provide-emergency-overflow-shelter-in-cold-weather",
+    "published": "2026-12-23T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": null,
+    "image_credit": "Photo: City of Fort Worth",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.8,
+    "extra": {
+      "listing_image": "https://www.fortworthtexas.gov/files/assets/public/v/1/news/images/city-news-cold-wx.png",
+      "generic_image": true,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "weather",
+    "relevance": 0,
+    "score": 0.788
+  }
+}

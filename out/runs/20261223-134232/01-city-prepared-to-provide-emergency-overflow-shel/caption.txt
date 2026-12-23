@@ -1,0 +1,1 @@
+The response program activates when temperatures reach certain thresholds and regular emergency shelters are at capacity.
