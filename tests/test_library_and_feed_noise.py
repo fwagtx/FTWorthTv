@@ -368,3 +368,23 @@ def test_the_old_city_hall_photo_stands_only_for_the_old_building():
                  "council weighs offers for 1000 throckmorton"):
         got = pick(root, ["city-hall"], text=text, month=5, rng=random.Random(0))
         assert got is not None and str(got.path.relative_to(root)) == old, text
+
+
+def test_render_1188_an_air_travel_story_has_an_airport_picture():
+    """Dec 23, render 1188: FOX 4's "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten
+    flights" went out of the run without a picture: since its rail stations moved to transit (Nov 25) the dfw-airport topic
+    held no file, and the search found no verified one. The terminal the Dec 19 holiday-getaways card used is in the library."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick, topics_for
+    root = Path(__file__).resolve().parents[1]
+    title = "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights"
+    body = ("DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North Texas Wind Advisory "
+            "and U.S. storms threaten flight delays.")
+    topics = topics_for(f"{title} {body}", "community", "local", title=title)
+    assert topics[0] == "dfw-airport"
+    for seed in range(10):
+        got = pick(root, topics[:1], rng=random.Random(seed), text=f"{title} {body}", month=12)
+        assert got is not None and got.topic == "dfw-airport", got
+        assert not any(w in got.path.name.lower() for w in ("station", "texrail", "dart", "train")), got.path
+        assert got.credit.startswith("Photo: ") and "CC BY" in got.credit, got.credit

@@ -1568,5 +1568,13 @@
    "assets/photos/power/transmission-towers-and-lines-with-snow-in-east-texas-jpg.jpg"
   ],
   "lesson": "Dec 23 (render 1185): the Fort Worth Business Press's data-centers story drew 'Transmission towers and lines with snow in East Texas' from the power topic: a file whose title shows the weather stands only for a story that names that weather (library.weather_mismatch)"
+ },
+ {
+  "title": "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights",
+  "body": "DFW Airport expects 261,000 passengers on its busiest holiday travel day Wednesday as a North Texas Wind Advisory and U.S. storms threaten flight delays.",
+  "category": "community",
+  "mode": "entity",
+  "first_topic": "dfw-airport",
+  "lesson": "Dec 23 (renders 1187-1188): FOX 4's airport crowds story was first held as a second forecast (filters.travel_title now files it as community), then went without a picture: the dfw-airport topic held no file since its rail stations moved to transit; Chew's Terminal D (CC BY 4.0) is now in the library"
  }
 ]
