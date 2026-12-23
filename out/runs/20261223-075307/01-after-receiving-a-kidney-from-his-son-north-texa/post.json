@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-075307/01-after-receiving-a-kidney-from-his-son-north-texa/post.jpg",
+    "credit": "Photo: Hegde Neha via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Claus_3.jpg",
+    "photo_id": "commons-146212669",
+    "subject": "entity:santa claus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-075307/01-after-receiving-a-kidney-from-his-son-north-texa/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy",
+    "caption": "His son's lifesaving gift gave him a reason to give back. A North Texas man who received a life-saving kidney transplant from his son is giving back this Christmas by dressing up as Santa Claus and spreading holiday cheer, including at the Fort Worth hospital where he was given a second chance at life.\n\nDressed in his red suit, with his belt fastened and a hearty \"Ho, ho, ho! Merry Christmas,\" Ray Lewis looks every bit the part of Santa Claus. \"Everybody smiles when they see Santa,\" Lewis said.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/kidney-transplant-santa-claus-christmas-cheer-december-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f2af16a8ad30bc5c",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy",
+    "summary": "His son's lifesaving gift gave him a reason to give back. A North Texas man who received a life-saving kidney transplant from his son is giving back this Christmas by dressing up as Santa Claus and spreading holiday cheer, including at the Fort Worth hospital where he was given a second chance at life. Dressed in his red suit, with his belt fastened and a hearty \"Ho, ho, ho! Merry Christmas,\" Ray Lewis looks every bit the part of Santa Claus. \"Everybody smiles when they see Santa,\" Lewis said. For Lewis, those smiles mean a little more these days. It wasn't long ago that his own future looked uncertain. After years of struggling with kidney problems, Lewis eventually had both kidneys removed. His health deteriorated, leaving him dependent on dialysis and facing a difficult reality. \"I could have lasted another year or two, maybe three if I was lucky,\" Lewis said. \"Anybody who's been…",
+    "url": "https://www.cbsnews.com/texas/news/kidney-transplant-santa-claus-christmas-cheer-december-2026/",
+    "published": "2026-12-23T13:49:59+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/22/e9e5389b-26e5-4975-85d3-617036c54d0e/thumbnail/1024x576/a65524d8b3794adedc2917558d9854f4/bo2.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-22T17:36:00-06:00"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.5545
+  }
+}
