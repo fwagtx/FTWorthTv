@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-23T13:18:17.911340+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-065317/02-lights-all-night-music-festival-returns-to-fair/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fair_Park_August_2016_25_(Creative_Arts).jpg",
+    "photo_id": "commons-50973487",
+    "subject": "entity:fair park"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-065317/02-lights-all-night-music-festival-returns-to-fair/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "'Lights All Night' music festival returns to Fair Park with headliner Tiësto this New Year's Eve",
+    "caption": "One of the nation's largest New Year's Eve music festivals is returning to Fair Park for the first time in more than a decade. Organizers also announced that Grammy Award-winning DJ and producer Tiësto will headline the event.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/entertainment/lights-all-night-music-festival-dallas-tiesto/287-52e5d196-34ff-4745-ba46-57ef06dc5b38\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "concert crowd lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "451fb12605b87c87",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "'Lights All Night' music festival returns to Fair Park with headliner Tiësto this New Year's Eve",
+    "summary": "Park leaders said the festival is part of an ongoing effort to bring more concerts, festivals, family-friendly attractions and special events to the 277-acre campus. DALLAS — One of the nation's largest New Year's Eve music festivals is returning to Fair Park for the first time in more than a decade. Dallas Park and Recreation announced that Lights All Night will take place Dec. 30 and 31 at the historic Dallas venue, marking the festival's return to Fair Park for the first time since 2012. Organizers also announced that Grammy Award-winning DJ and producer Tiësto will headline the event. The full event lineup includes Subtronics, Avello, Sidequest, Artifakts, Mindset, and more. You can view the full lineup and purchase tickets at lightsallnight.com. Park leaders said the festival is part of an ongoing effort to bring more concerts, festivals, family-friendly attractions and special…",
+    "url": "https://www.wfaa.com/article/entertainment/lights-all-night-music-festival-dallas-tiesto/287-52e5d196-34ff-4745-ba46-57ef06dc5b38",
+    "published": "2026-12-23T12:16:02+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/83b26ec5-ed63-4b18-866a-468760d3ae49/83b26ec5-ed63-4b18-866a-468760d3ae49_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "entertainment",
+        "local",
+        "news"
+      ],
+      "scope": "dfw"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 1.0008
+  }
+}
