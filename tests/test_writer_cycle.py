@@ -15768,3 +15768,61 @@ def test_render_1193_a_ranked_list_of_the_years_stories_is_a_look_back(settings,
                   published=now - timedelta(hours=1), extra={"scope": "local"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1195_an_unlabeled_series_note_and_its_sponsor_are_the_outlets_and_the_lede_that_spells_out_initials_stays():
+    """Dec 23, render 1195: the Fort Worth Report's "Amid property appraisal freeze, Tarrant County seeks guidance from Texas
+    Legislature" came with its legislative series note unlabeled (render 1134's had "Editor's note:" ahead of it), and the
+    caption opened with the newsroom telling what its journalists are doing and the outlet's sponsor: "... Fort Worth Report
+    journalists are breaking down the topics and bills that could impact Tarrant County. The Fort Worth Report's Texas
+    legislative coverage is supported by Kelly Hart." Its lede, 235 characters with no clause to cut, went to the length
+    limit, and the caption then called the district by its initials alone ("But in 2024, TAD broke ranks ...")."""
+    from ftworthtv.writer import is_boilerplate, spells_out_initials
+    title = "Amid property appraisal freeze, Tarrant County seeks guidance from Texas Legislature"
+    lede = ("As the Tarrant Appraisal District prepares to reappraise homes next year for the first time since 2024, officials "
+            "across the county are hopeful that Texas lawmakers will clarify and codify how frequently appraisals should be "
+            "conducted.")
+    summary = ("As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth Report "
+               "journalists are breaking down the topics and bills that could impact Tarrant County. Click here for more "
+               "legislative coverage. The Fort Worth Report’s Texas legislative coverage is supported by Kelly Hart . " + lede +
+               " Annual appraisals are the norm for most county appraisal districts in Texas. But in 2024, TAD broke ranks — "
+               "freezing property values for 2025, limiting residential appraisals to once every two years and requiring “clear "
+               "and convincing evidence” to justify increasing a home’s value by more than 5% from the year before. The "
+               "biennial appraisal…")
+    picked = _sentences(summary, title=title)
+    assert picked[0] == lede, picked
+    assert "Annual appraisals are the norm for most county appraisal districts in Texas." in picked
+    for words in ("journalists", "Kelly Hart", "supported by", "Click here"):
+        assert words not in " ".join(picked), (words, picked)
+    # the newsroom at work and its sponsor, by name or "our"; a city's staff, a bill's backers, health coverage are the news
+    for line in ("Fort Worth Report journalists are breaking down the topics and bills that could impact Tarrant County.",
+                 "KERA News reporters are tracking the bills that could affect North Texas.",
+                 "Our journalists are examining every bill filed for the session.",
+                 "The Fort Worth Report’s Texas legislative coverage is supported by Kelly Hart.",
+                 "The Texas Tribune's coverage of the Legislature is made possible by a grant from the foundation.",
+                 "This story is supported in part by a grant from the Knight Foundation."):
+        assert is_boilerplate(line), line
+    for line in ("The bill is supported by Democrats and Republicans.",
+                 "Medicaid coverage is funded by the state and federal government.",
+                 "“Our staff are examining the data,” the chief said.",
+                 "Fort Worth Report journalists won three awards at the ceremony Friday.",
+                 "The Fort Worth Report’s analysis found that rents rose 8% this year.",
+                 "This project is funded by a federal grant and will open in March."):
+        assert not is_boilerplate(line), line
+    # the initials: spelled out in the lede, used alone after it; none when the headline or the lede itself gives them
+    assert spells_out_initials(lede, ["But in 2024, TAD broke ranks."], title) == "TAD"
+    assert spells_out_initials("Riders on Dallas Area Rapid Transit trains face delays this week, the agency said Tuesday.",
+                               ["DART said the work ends Friday."]) == "DART"
+    assert spells_out_initials("Fans packed the University of Texas at Arlington's arena on Saturday night.",
+                               ["UTA won 70-61."]) == "UTA"
+    assert not spells_out_initials(lede, ["But in 2024, TAD broke ranks."], "TAD freezes values again")
+    assert not spells_out_initials("The Tarrant Appraisal District (TAD) will reappraise homes next year.",
+                                   ["But in 2024, TAD broke ranks."])
+    assert not spells_out_initials(lede, ["The district will mail notices in April."], title)
+    # the labeled note of render 1134 still goes, with its link line
+    labeled = ("A proposed law filed for the 90th Texas Legislature could use state money to advance high-speed rail projects. "
+               "Editor’s note: As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort "
+               "Worth Report journalists are breaking down the topics and bills that could impact Tarrant County. Click here "
+               "for more legislative coverage. House Bill 270, filed in November by state Rep. John H. Bucy III, D-Austin, "
+               "seeks to connect Dallas, Waco, Austin and San Antonio through a high-speed rail route.")
+    assert not any("journalists" in s or "Click here" in s for s in _sentences(labeled))

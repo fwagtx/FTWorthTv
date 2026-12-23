@@ -490,7 +490,28 @@ def is_boilerplate(text: str) -> bool:
     low = (text or "").lower().replace("\u2019", "'").replace("\u2018", "'")
     return (any(w in low for w in BOILERPLATE) or bool(_LEARN_MORE_CTA_RE.search(low)) or bool(_NEWSROOM_AT_WORK_RE.search(low))
             or bool(_MENU_RUN_RE.search(low)) or bool(_BYLINE_SENTENCE_RE.match(text or ""))
-            or bool(_MORE_TO_COME_RE.search((text or "").strip())))
+            or bool(_MORE_TO_COME_RE.search((text or "").strip()))
+            or bool(_COVERAGE_NOTE_RE.search(low)) or bool(_SPONSOR_LINE_RE.search(low)))
+
+
+# Dec 23, render 1195: the Fort Worth Report's "Amid property appraisal freeze, Tarrant County seeks guidance from Texas
+# Legislature" came with its series note unlabeled (no "Editor's note:" ahead of it, as render 1134's had), and the caption
+# opened "As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth Report journalists
+# are breaking down the topics and bills that could impact Tarrant County. The Fort Worth Report's Texas legislative coverage
+# is supported by Kelly Hart.": the newsroom telling what its journalists are doing, and its sponsor, which on our page reads
+# as our own underwriting. Only a sentence that names the outlet's (or "our") journalists, reporters or newsroom at that work,
+# or the outlet's coverage and who pays for it: a city's "staff are examining the data", a bill "supported by Democrats" and
+# "Medicaid coverage is funded by the state" are the news
+_COVERAGE_NOTE_RE = re.compile(
+    r"\b(?:(?:the\s+)?(?:fort worth|arlington)\s+report|(?:the\s+)?texas\s+tribune|kera(?:\s+news)?|(?:the\s+)?star-telegram|"
+    r"our)(?:'s)?\s+(?:journalists|reporters|newsroom|reporting team|news team|staff writers|writers|editors)\s+"
+    r"(?:are|is|will be|have been|has been|will)\s+(?:breaking down|examining|exploring|covering|tracking|looking (?:at|into)|"
+    r"digging into|explaining|answering|following|reporting on|highlighting|profiling|unpacking|diving into|taking a (?:closer )?look)\b")
+_SPONSOR_LINE_RE = re.compile(
+    r"^\W*(?:(?:the\s+)?(?:fort worth report|arlington report|texas tribune|kera(?:\s+news)?|star-telegram)'s\s+[^.!?]{0,60}?\b"
+    r"(?:coverage|reporting|journalism|series|desk|newsletter)(?:\s+(?:of|on|about)\s+[^.!?]{1,40}?)?"
+    r"|this\s+(?:story|coverage|reporting|series|article))\s+"
+    r"(?:is|are|was)\s+(?:(?:generously|partially|partly)\s+)?(?:supported|funded|underwritten|made possible)\s+(?:in part\s+)?by\b")
 
 
 # Dec 20, render 1063: CBS News Texas's dek "Investigators have promised to share more information." opened the Arlington crash
@@ -1781,10 +1802,16 @@ _EDITORS_NOTE_RE = re.compile(r"^Editor[’']s note\s*:", re.I)
 
 
 def _drop_editors_note(text: str) -> str:
+    """The editor's note and the outlet's lines right after it (its link line, its sponsor) take no room in the lead; so does
+    a series note that comes without its label (render 1195)."""
     parts = _split_sentences(text)
     for i, p in enumerate(parts):
-        if _EDITORS_NOTE_RE.match(p):
-            gone = [p] + ([parts[i + 1]] if i + 1 < len(parts) and is_boilerplate(parts[i + 1]) else [])
+        if _EDITORS_NOTE_RE.match(p) or _COVERAGE_NOTE_RE.search(p.lower().replace("\u2019", "'")):
+            gone = [p]
+            for q in parts[i + 1:i + 4]:
+                if not is_boilerplate(q):
+                    break
+                gone.append(q)
             for g in gone:
                 text = text.replace(g, " ", 1)
             return collapse_ws(text)
@@ -1851,6 +1878,32 @@ def lede_repeats_superlative(dek: str, lede: str) -> bool:
 def _result_lede_with_score(part: str, out: list[str], title: str) -> bool:
     from .filters import _RESULT_RE, _SCORE_RE
     return bool(title and _RESULT_RE.search(title) and _SCORE_RE.search(part) and not any(_SCORE_RE.search(s) for s in out))
+
+
+# Dec 23, render 1195: the Fort Worth Report's lede "As the Tarrant Appraisal District prepares to reappraise homes next year
+# for the first time since 2024, officials across the county are hopeful that Texas lawmakers will clarify and codify how
+# frequently appraisals should be conducted." (235 characters, no clause to cut) went to the length limit, and the caption
+# went on "But in 2024, TAD broke ranks ...": initials that nothing in the post spells out. The lede that names in full what
+# the sentences after it call by its initials runs long
+_INITIALS_RE = re.compile(r"\b[A-Z]{2,6}\b")
+_NAME_RUN_RE = re.compile(r"\b[A-Z][\w’'-]*(?:\s+(?:(?:of|and|for|the|at|on|&)\s+)?[A-Z][\w’'-]*)+")
+
+
+def spells_out_initials(part: str, later: list[str], title: str = "") -> str:
+    """The initials a later sentence uses that `part` spells out in full ("Tarrant Appraisal District" for "TAD"), when
+    neither the headline nor `part` gives them."""
+    have = set(_INITIALS_RE.findall(f"{title} {part}"))
+    wanted = {a for s in later for a in _INITIALS_RE.findall(s or "")} - have
+    if not wanted:
+        return ""
+    for m in _NAME_RUN_RE.finditer(part or ""):
+        words = [w for w in m.group(0).split() if w[:1].isupper()]
+        for i in range(len(words)):
+            for j in range(i + 2, len(words) + 1):
+                initials = "".join(w[0] for w in words[i:j]).upper()
+                if initials in wanted:
+                    return initials
+    return ""
 
 
 # Dec 23, render 1185: WFAA's feed gave the AP's lede cut before its closing clause, its semicolon turned into a comma:
@@ -2018,6 +2071,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
                 cap = limit + 40      # Dec 20, render 1086: the dek's claim again, "according to a source"
             elif len(part) <= limit + 40 and not trimmed and _result_lede_with_score(part, out, title):
                 cap = limit + 40      # Dec 23, render 1179: the result's lede, with the 5-2 score, the opponent and the night
+            elif not out and len(part) <= limit + 40 and not trimmed and spells_out_initials(part, merged[k + 1:k + 4], title):
+                cap = limit + 40      # Dec 23, render 1195: "the Tarrant Appraisal District", which the caption then calls TAD
             else:                     # the story's only where and when, and the cut kept the tour's name without them
                 part = trimmed or part
         if out and last_kept == k - 1 and _SHORT_DENIAL_RE.match(part):
