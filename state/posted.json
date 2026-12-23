@@ -766,6 +766,11 @@
       "reason": "daily cap for crime reached",
       "title": "Hutchins shooting suspect killed teen months after Dallas SWAT hostage standoff"
     },
+    "1dd8a9deccb439ef": {
+      "at": "2026-12-23T14:33:54.056184+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Victim's family \"thankful\" for resolution after man sentenced to life in prison for 1994 murder of Irving woman"
+    },
     "21e75a2ffc3f29c5": {
       "at": "2026-12-22T15:43:27.379649+00:00",
       "reason": "daily cap for politics reached",
@@ -915,6 +920,11 @@
       "at": "2026-12-21T22:43:58.484683+00:00",
       "reason": "daily cap for politics reached",
       "title": "Houston considers new regulations for data centers, including noise and water protections"
+    },
+    "d546abf17a8e03de": {
+      "at": "2026-12-23T14:33:54.056154+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas"
     },
     "d7b263ddfb21e3b5": {
       "at": "2026-12-22T18:58:39.189590+00:00",
@@ -11733,11 +11743,6 @@
   },
   "total_posts": 620,
   "tried": {
-    "21e75a2ffc3f29c5": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
-    },
     "25d4442de91c6886": {
       "at": "2026-12-23T02:12:42.026361+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11808,18 +11813,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
-    "ca2a3ede6f5b099f": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Faith on a deadline: Grand Prairie church searching for new home after property put up for sale"
-    },
     "cebe6fcd82a0c39a": {
       "at": "2026-12-22T22:20:11.888730+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-23T12:12:36.055279+00:00",
+      "at": "2026-12-23T14:14:18.436894+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
@@ -11832,6 +11832,11 @@
       "at": "2026-12-23T12:43:09.995090+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A bowel disease often kills babies. This is life for a Texas toddler who survived."
+    },
+    "d8114e24787f5ee6": {
+      "at": "2026-12-23T14:14:18.436894+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Memorial Hermann opens Texas’ first OB monitoring center, giving labor and delivery teams a second set of eyes"
     },
     "e48843ff42aa9bf0": {
       "at": "2026-12-22T15:42:27.942060+00:00",
@@ -11847,11 +11852,6 @@
       "at": "2026-12-22T15:12:13.174252+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "SpaceX Starship blasts off on a test flight redo, booster returns to pad this time"
-    },
-    "f299da377502433a": {
-      "at": "2026-12-22T14:12:33.709910+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "'Order early': North Texas bakery owners warn as tamale demand soars for the holidays"
     },
     "f2af16a8ad30bc5c": {
       "at": "2026-12-23T13:53:07.111064+00:00",
