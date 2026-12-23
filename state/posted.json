@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 13
+    "2026-12-23": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -372,7 +372,7 @@
     },
     "2026-12-23": {
       "business": 1,
-      "community": 2,
+      "community": 3,
       "crime": 2,
       "events": 1,
       "other": 1,
@@ -554,7 +554,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 13
+      "rss": 14
     }
   },
   "daily_by_scope": {
@@ -735,7 +735,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 5,
+      "local": 6,
       "texas": 1
     }
   },
@@ -972,7 +972,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T12:41:00-06:00",
+  "last_post_at": "2026-12-23T13:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2602,6 +2602,19 @@
       "source": "KXAN Austin",
       "title": "Texas Railroad Commission's lone Democrat Jon Rosenthal outlines plans for change",
       "url": "https://www.kxan.com/state-of-texas/newsmaker-interviews/texas-railroad-commissions-lone-democrat-jon-rosenthal-outlines-plans-for-change/"
+    },
+    "3c1804a3c05a9501": {
+      "at": "2026-12-23T13:06:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482742606",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5882169876449771001",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "DFW Airport sees 261,000 passengers on busiest holiday travel day as storms threaten flights",
+      "url": "https://www.fox4news.com/news/dfw-airport-sees-261000-passengers-busiest-holiday-travel-day-storms-threaten-flights"
     },
     "3c2f9c18ba932baa": {
       "at": "2026-12-19T21:06:00-06:00",
@@ -11799,10 +11812,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 624,
+  "total_posts": 625,
   "tried": {
     "17c0c7fc28f8230e": {
-      "at": "2026-12-23T14:44:09.854468+00:00",
+      "at": "2026-12-23T16:42:52.856983+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet people who think like you do!"
     },
@@ -11835,11 +11848,6 @@
       "at": "2026-12-23T02:12:42.026361+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
-    },
-    "aa726aa002ecf809": {
-      "at": "2026-12-22T16:42:37.184839+00:00",
-      "reason": "retry: CBS Sports' reading of Jerry Jones' radio comments (\"drops telling hint\"), not what he said; filters.hint_reading now drops it, and a",
-      "title": "Jerry Jones drops telling hint about Brian Schottenheimer's future as Cowboys coach"
     },
     "ba158db753001913": {
       "at": "2026-12-23T13:12:24.833396+00:00",
@@ -11893,7 +11901,6 @@
     }
   },
   "used_photos": [
-    "lib-downtown-fort-worth-jpg",
     "lib-toyota-stadium-photo-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
@@ -11972,7 +11979,8 @@
     "lib-american-airlines-center-interior-2026-jpg",
     "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
-    "lib-mac200010-jpg"
+    "lib-mac200010-jpg",
+    "lib-terminal-d-near-d15-at-dfw-airport-2024-jpg"
   ],
   "version": 1
 }
