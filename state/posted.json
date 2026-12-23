@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 9
+    "2026-12-23": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -371,10 +371,12 @@
       "weather": 2
     },
     "2026-12-23": {
+      "business": 1,
       "community": 2,
       "crime": 2,
       "events": 1,
-      "sports": 3,
+      "politics": 1,
+      "sports": 4,
       "weather": 1
     }
   },
@@ -551,7 +553,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 9
+      "rss": 12
     }
   },
   "daily_by_scope": {
@@ -731,8 +733,9 @@
       "texas": 4
     },
     "2026-12-23": {
-      "dfw": 6,
-      "local": 3
+      "dfw": 7,
+      "local": 4,
+      "texas": 1
     }
   },
   "deferred": {
@@ -968,7 +971,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T11:01:00-06:00",
+  "last_post_at": "2026-12-23T12:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2857,6 +2860,20 @@
       "source": "WFAA",
       "title": "One person killed in Fort Worth crash, police say",
       "url": "https://www.wfaa.com/article/news/local/one-person-killed-in-fort-worth-crash-police-say/287-01c0d47e-ad03-4748-81e4-65c59cc2c61a"
+    },
+    "44189caa176cacca": {
+      "at": "2026-12-23T12:16:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "The bill would define all campus \"common outdoor areas\" as \"traditional public forums.\"",
+      "mode": "photo",
+      "post_id": "482507976",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8577577425439313531",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KXAN Austin",
+      "title": "Texas bill could rollback campus speech rules challenged by students",
+      "url": "https://www.kxan.com/news/texas-politics/texas-bill-could-rollback-campus-speech-rules-challenged-by-students/"
     },
     "451fb12605b87c87": {
       "at": "2026-12-23T08:06:00-06:00",
@@ -7673,6 +7690,20 @@
       "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill",
       "url": "https://fortworthreport.org/2026/12/22/tarrant-nonprofit-provides-peace-of-mind-financial-support-for-terminally-ill/"
     },
+    "dfedd88ec9a75c5e": {
+      "at": "2026-12-23T11:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday.",
+      "mode": "photo",
+      "post_id": "482507025",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2233583680371507627",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry",
+      "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-29-points-to-lead-mavericks-past-warriors-without-curry/616-7fc4b5d2-4848-48f0-9d2d-7fc02220e954"
+    },
     "dff411160952d543": {
       "at": "2026-11-30T14:20:00-06:00",
       "category": "sports",
@@ -8274,6 +8305,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: Rain heading to North Texas on Thursday after mild, windy Wednesday",
       "url": "https://www.fox4news.com/weather/dallas-weather-rain-heading-north-texas-thursday-after-mild-windy-wednesday"
+    },
+    "ef04af0698e176af": {
+      "at": "2026-12-23T11:51:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482507541",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3317691770256114123",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Business Press",
+      "title": "How many data centers will actually be built in Texas? Grid officials are still trying to find out.",
+      "url": "https://fortworthbusiness.com/featured/how-many-data-centers-will-actually-be-built-in-texas-grid-officials-are-still-trying-to-find-out/"
     },
     "ef77ffcd145c5f13": {
       "at": "2026-12-09T10:45:00-06:00",
@@ -11741,7 +11785,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 620,
+  "total_posts": 623,
   "tried": {
     "25d4442de91c6886": {
       "at": "2026-12-23T02:12:42.026361+00:00",
@@ -11829,7 +11873,7 @@
       "title": "Hurst mall’s first-ever tattoo shop to open right after Christmas"
     },
     "d5274b2d699e69c5": {
-      "at": "2026-12-23T12:43:09.995090+00:00",
+      "at": "2026-12-23T14:34:59.417433+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "A bowel disease often kills babies. This is life for a Texas toddler who survived."
     },
@@ -11865,8 +11909,6 @@
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-06-jpg",
-    "lib-h-e-b-grocery-54860188918-jpg",
     "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-toyota-stadium-photo-jpg",
@@ -11944,7 +11986,9 @@
     "lib-downtown-fort-worth-in-2015-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "commons-50973487",
-    "lib-american-airlines-center-interior-2026-jpg"
+    "lib-american-airlines-center-interior-2026-jpg",
+    "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
+    "lib-2026-05-26-texas-state-capitol-01-jpg"
   ],
   "version": 1
 }
