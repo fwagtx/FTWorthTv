@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-181251/01-fort-worth-man-dead-after-early-morning-hit-and/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-181251/01-fort-worth-man-dead-after-early-morning-hit-and/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Fort Worth man dead after early morning hit-and-run",
+    "caption": "Fort Worth Police are searching for the driver of a vehicle that hit and killed a pedestrian early Tuesday morning.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth on YouTube https://www.youtube.com/watch?v=KuOuUCRsQDo\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0b5340d0e0eb146d",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "video",
+    "title": "Fort Worth man dead after early morning hit-and-run",
+    "summary": "Fort Worth Police are searching for the driver of a vehicle that hit and killed a pedestrian early Tuesday morning. FOX 4's Dionne Anglin has more.",
+    "url": "https://www.youtube.com/watch?v=KuOuUCRsQDo",
+    "published": "2026-12-22T23:42:39+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/KuOuUCRsQDo/hqdefault.jpg",
+    "image_credit": "Video: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "KuOuUCRsQDo",
+      "channel": "FOX 4 Dallas-Fort Worth",
+      "handle": "@fox4news",
+      "views": 226,
+      "feed_title": "FOX 4 Dallas-Fort Worth",
+      "scope": "local",
+      "text_card": true
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7843
+  }
+}
