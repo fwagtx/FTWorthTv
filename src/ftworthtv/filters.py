@@ -1298,6 +1298,15 @@ _GUIDE_TITLE_RE = re.compile(r"\bthings to do\b", re.I)
 # experience, discover or explore something is the channel's advertisement, as "Ride TEXRail to ..." is. A news video says
 # what happened ("See the damage ..." shows it, and stays)
 _INVITATION_TITLE_RE = re.compile(r"^\W*(?:enjoy|experience|discover|explore)\b", re.I)
+# Dec 23, render 1207: WFAA's YouTube "A look inside the new expansion at the National Cowgirl Museum and Hall of Fame in Fort
+# Worth" ("The National Cowgirl Museum and Hall of Fame had a $19 million expansion bringing new exhibits and experiences for
+# everyone") was drafted as a link post six weeks after the expansion opened (the museum's own news is dated Nov. 11): the
+# station's holiday-outing segment, which its article calls "This holiday, enjoy the history of Cowgirls at the National Cowgirl
+# Museum". A tour of a place reports nothing unless its title or its first sentence says what makes it news today; "First look
+# inside Fort Worth's Sandman Signature Hotel ahead of reopening after explosion" (Nov 25) does
+_TOUR_TITLE_RE = re.compile(r"\blook\s+inside\b|\binside\s+look\b|\bpeek\s+inside\b|\bstep\s+inside\b|\bsneak\s+peek\b", re.I)
+_TOUR_NEWS_RE = re.compile(r"\b(?:re)?open(?:s|ed|ing)?\b|\bunveil(?:s|ed|ing)?\b|\bdebut(?:s|ed)?\b|\bahead of\b|"
+                           r"\b(?:today|tonight|this morning|this week)\b", re.I)
 _PROMO_NEWS_RE = re.compile(r"\b(?:opens?|opening|closes?|closing|closed|closure|cancel(?:s|ed|led)?|delays?|delayed|detours?|"
                             r"crash|fire|killed|dies|died|dead|arrest(?:s|ed)?|announces?|approves?|approved|votes?|"
                             r"new (?:route|line|service|station|schedule|fares?)|service (?:change|alert|update)s?|schedules?|"
@@ -1315,6 +1324,10 @@ def promo_video(title: str, summary: str = "") -> bool:
         return True                         # "January in Fort Worth Things to Do" (render 1200)
     if _INVITATION_TITLE_RE.search(title or ""):
         return True                         # "Enjoy the Holiday Lights with Trinity Metro" (render 1205)
+    if _TOUR_TITLE_RE.search(title or ""):
+        first = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0][:300]
+        if not (_PROMO_NEWS_RE.search(first) or _TOUR_NEWS_RE.search(f"{title} {first}")):
+            return True                     # "A look inside the new expansion at the National Cowgirl Museum" (render 1207)
     text = f"{title or ''} {(summary or '')[:400]}"
     sold = {m.group(0).lower() for m in _PROMO_COPY_RE.finditer(text)}
     return len(sold) >= 2

@@ -16053,3 +16053,20 @@ def test_render_1205_a_sheriffs_booking_photo_is_the_sheriffs_and_an_arrest_take
     assert promo_video("Experience the magic of Christmas at the Stockyards") and promo_video("Discover Fort Worth this winter")
     assert not promo_video("See the damage after hail hits North Texas")
     assert not promo_video("Trinity Metro extends holiday lights service after crowds")
+
+
+def test_render_1207_a_stations_tour_of_a_place_is_no_news_unless_it_says_why_today():
+    """Dec 23, render 1207: WFAA's YouTube "A look inside the new expansion at the National Cowgirl Museum and Hall of Fame in
+    Fort Worth" was drafted as a link post six weeks after the expansion opened: the station's holiday-outing segment. A tour
+    reports nothing unless its title or first sentence says what makes it news today."""
+    from ftworthtv.filters import promo_video
+    assert promo_video("A look inside the new expansion at the National Cowgirl Museum and Hall of Fame in Fort Worth",
+                       "The National Cowgirl Museum and Hall of Fame had a $19 million expansion bringing new exhibits and "
+                       "experiences for everyone.")
+    assert promo_video("A look inside the Rhode Island factory that creates the White House ornament")
+    assert promo_video("Sneak peek at the new rooftop bar in Sundance Square", "The bar has views of downtown.")
+    # a tour on the day that makes it news stays
+    assert not promo_video("First look inside Fort Worth's Sandman Signature Hotel ahead of reopening after explosion")
+    assert not promo_video("A look inside the new Fort Worth City Hall", "The new City Hall opens to the public Monday.")
+    assert not promo_video("A look inside the jail where two inmates died this month")
+    assert not promo_video("Take a look inside Dickies Arena as crews prepare for tonight's rodeo")
