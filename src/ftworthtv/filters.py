@@ -6604,7 +6604,7 @@ def _plain(title: str) -> str:
 
 _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )arrests?|charged with|accused of|indicted|pleads? guilty|found guilty|"
                              r"charged in(?=.{0,60}\b(?:scam|fraud|scheme|murder|killing|death|shooting|stabbing|robbery|attack|case|theft|"
-                             r"heist|assault|kidnapping|crash)\b)|"
+                             r"heist|assault|kidnapping|crash|ring|smuggling|trafficking|conspiracy)\b)|"
                              r"wanted|murder|homicide|shooting|stabbing|robbery|burglar\w*|ponzi|fraud|assault|kidnapp\w*|manhunt|suspect|"
                              # Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort
                              # Worth middle school" was filed as community and drew the downtown skyline
@@ -6616,6 +6616,13 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              # is someone's past, and "traffic" itself stays traffic)
                              r"traffickers?|(?:for|in|of) (?:[\w-]+ ){0,2}trafficking|trafficking (?:charges?|ring|case|conviction|sting|"
                              r"operation|bust|investigation|scheme|conspiracy|network)|"
+                             # Dec 22, render 1170: FOX 4's "Dallas man charged in human smuggling ring that transported migrants in car
+                             # trunks" was filed as other and dropped as "another city's community feature": smuggling people, drugs or
+                             # guns is crime, as trafficking is (a film called "Smugglers" is neither: the word needs its cargo or its ring)
+                             r"(?:human|people|migrant|immigrant|alien|drug|gun|weapons?|firearms?|cash|cigarette)[- ]smuggl\w*|"
+                             r"smuggl(?:e|es|ed|ing)\s+(?:\w+\s+){0,2}?(?:migrants|immigrants|people|drugs|guns|weapons|firearms|fentanyl|"
+                             r"meth|cocaine|marijuana|narcotics)|smuggling (?:charges?|ring|case|conviction|sting|operation|bust|scheme|"
+                             r"conspiracy|network)|"
                              r"(?<!spent )(?<!served )(?<!spending )(?<!serving )(?:\d+|life) (?:years? )?(?:in (?:federal |state )?prison|"
                              r"behind bars)|"
                              # Dec 9, render 682: FOX 4's "Texas man gets 20 years for 2025 Fort Worth crash that killed two

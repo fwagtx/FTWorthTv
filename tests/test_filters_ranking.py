@@ -2149,3 +2149,17 @@ def test_render_1146_a_headline_that_reads_a_hint_into_somebodys_words_is_not_ne
         "CBS Sports Headlines", "2026-12-22T16:14:51+00:00")
     kept, dropped = filter_stories([st], settings, State(settings.state_path), datetime(2026, 12, 22, 16, 42, tzinfo=timezone.utc))
     assert not kept and dropped[0][1].startswith("a writer's reading of somebody's words"), dropped
+
+
+def test_render_1170_smuggling_people_or_drugs_is_crime_not_a_community_feature():
+    """Dec 22, render 1170: FOX 4's "Dallas man charged in human smuggling ring that transported migrants in car trunks" was
+    filed as other ("charged in" counted only before a named crime, and smuggling was no crime word) and dropped as "another
+    city's community feature": smuggling people, drugs or guns is crime, as trafficking is, so the story is DFW crime news and
+    meets the day's DFW share and crime rules like any other. A film or a place called "Smugglers" stays what it is."""
+    assert infer_category(_story("Dallas man charged in human smuggling ring that transported migrants in car trunks")) == "crime"
+    assert infer_category(_story("Two charged in drug smuggling operation at DFW Airport")) == "crime"
+    assert infer_category(_story("Man accused of smuggling fentanyl through Fort Worth")) == "crime"
+    assert infer_category(_story("Border Patrol: man caught smuggling 12 migrants in tractor-trailer near Laredo")) == "crime"
+    assert infer_category(_story("Arlington man charged in gun trafficking ring")) == "crime"
+    assert infer_category(_story("Smugglers Notch ski resort opens for the season")) != "crime"
+
