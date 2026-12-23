@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-081418/01-cooper-flagg-has-29-points-to-lead-mavericks-pas/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-081418/01-cooper-flagg-has-29-points-to-lead-mavericks-pas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry",
+    "caption": "Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday, Zaccharie Risacher scored 20.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-29-points-to-lead-mavericks-past-warriors-without-curry/616-7fc4b5d2-4848-48f0-9d2d-7fc02220e954\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dfedd88ec9a75c5e",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Cooper Flagg has 29 points to lead Mavericks past Warriors without Curry",
+    "summary": "Cooper Flagg had 29 points, seven rebounds and seven assists a day after celebrating his 20th birthday, Zaccharie Risacher scored 20.",
+    "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-has-29-points-to-lead-mavericks-past-warriors-without-curry/616-7fc4b5d2-4848-48f0-9d2d-7fc02220e954",
+    "published": "2026-12-23T12:52:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/02e42862-7d4c-4124-9c2a-96fe0c602fbb/20261223T063015/02e42862-7d4c-4124-9c2a-96fe0c602fbb_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "mavericks",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "nba"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8065
+  }
+}
