@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 1
+    "2026-12-23": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -371,7 +371,10 @@
       "weather": 2
     },
     "2026-12-23": {
-      "sports": 1
+      "community": 1,
+      "events": 1,
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -547,7 +550,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 1
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -727,7 +730,8 @@
       "texas": 4
     },
     "2026-12-23": {
-      "local": 1
+      "dfw": 2,
+      "local": 2
     }
   },
   "deferred": {
@@ -953,7 +957,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T07:16:00-06:00",
+  "last_post_at": "2026-12-23T08:31:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1777,6 +1781,20 @@
       "source": "WFAA Sports",
       "title": "Capitals surge to a fifth straight win, beating the Stars 3-1 behind Protas and Ovechkin",
       "url": "https://www.wfaa.com/article/sports/nhl/stars/capitals-surge-to-a-fifth-straight-win-beating-the-stars-3-1-behind-protas-and-ovechkin/616-69e9aa04-371d-402e-a2a2-d42d90d1dd51"
+    },
+    "1e05b7307f8d2a32": {
+      "at": "2026-12-23T07:41:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "lead": "NTX faces a Wind Advisory with gusts up to 40 mph today followed by an area-wide hard freeze Thursday morning.",
+      "mode": "photo",
+      "post_id": "482336499",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8108422498777676589",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas Weather: Weather brings hard freeze, gusty North Texas winds ahead of Christmas Day warmup",
+      "url": "https://www.fox4news.com/weather/dallas-weather-weather-brings-hard-freeze-gusty-north-texas-winds-ahead-christmas-day-warmup"
     },
     "1e9622bb525e0df0": {
       "at": "2026-11-22T12:19:00-06:00",
@@ -2828,6 +2846,19 @@
       "source": "WFAA",
       "title": "One person killed in Fort Worth crash, police say",
       "url": "https://www.wfaa.com/article/news/local/one-person-killed-in-fort-worth-crash-police-say/287-01c0d47e-ad03-4748-81e4-65c59cc2c61a"
+    },
+    "451fb12605b87c87": {
+      "at": "2026-12-23T08:06:00-06:00",
+      "category": "events",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482336557",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2779624047868231319",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "'Lights All Night' music festival returns to Fair Park with headliner Tiësto this New Year's Eve",
+      "url": "https://www.wfaa.com/article/entertainment/lights-all-night-music-festival-dallas-tiesto/287-52e5d196-34ff-4745-ba46-57ef06dc5b38"
     },
     "4674400665feac13": {
       "at": "2026-11-19T21:16:00-06:00",
@@ -7563,6 +7594,20 @@
       "title": "Dallas County Sheriff signs controversial agreement with ICE",
       "url": "https://www.kvue.com/article/news/local/dallas-county-sheriff-signs-controversial-agreement-with-ice/287-9ae23847-2fef-4bb0-bd9a-78cf5978ab15"
     },
+    "dfd1c5fc05b7ade6": {
+      "at": "2026-12-23T08:31:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "lead": "Every case that comes across Nicole Herlin’s desk is different.",
+      "mode": "photo",
+      "post_id": "482336630",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7528298378280779812",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill",
+      "url": "https://fortworthreport.org/2026/12/22/tarrant-nonprofit-provides-peace-of-mind-financial-support-for-terminally-ill/"
+    },
     "dff411160952d543": {
       "at": "2026-11-30T14:20:00-06:00",
       "category": "sports",
@@ -11617,7 +11662,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 612,
+  "total_posts": 615,
   "tried": {
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
@@ -11751,7 +11796,6 @@
     }
   },
   "used_photos": [
-    "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-h-e-b-grocery-54860188918-jpg",
@@ -11830,7 +11874,8 @@
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
-    "lib-2026-05-26-texas-state-capitol-09-jpg"
+    "lib-2026-05-26-texas-state-capitol-09-jpg",
+    "commons-50973487"
   ],
   "version": 1
 }
