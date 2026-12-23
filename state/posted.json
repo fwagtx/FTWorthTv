@@ -34,7 +34,7 @@
     "2026-12-19": 17,
     "2026-12-20": 14,
     "2026-12-21": 18,
-    "2026-12-22": 18
+    "2026-12-22": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -362,7 +362,7 @@
     "2026-12-22": {
       "breaking": 1,
       "community": 4,
-      "crime": 4,
+      "crime": 5,
       "culture": 1,
       "politics": 3,
       "sports": 2,
@@ -539,7 +539,7 @@
     },
     "2026-12-22": {
       "nws_alert": 1,
-      "rss": 14,
+      "rss": 15,
       "video": 3
     }
   },
@@ -716,7 +716,7 @@
     },
     "2026-12-22": {
       "dfw": 4,
-      "local": 10,
+      "local": 11,
       "texas": 4
     }
   },
@@ -953,7 +953,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-22T18:26:00-06:00",
+  "last_post_at": "2026-12-22T22:00:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7916,6 +7916,21 @@
       "title": "Man arrested after allegedly shooting at 2 boys in Richland Hills",
       "url": "https://www.fox4news.com/news/man-arrested-after-allegedly-shooting-2-boys-richland-hills"
     },
+    "e97cef4022ed4e61": {
+      "at": "2026-12-22T22:00:00-06:00",
+      "category": "crime",
+      "fill": "pace",
+      "kind": "rss",
+      "lead": "Shon Battles says a ChatGPT search revealed a Crime Stoppers report with details she never knew.",
+      "mode": "photo",
+      "post_id": "481684005",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6268117654434133598",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "ChatGPT search gives Fort Worth woman new hope in brother's cold case",
+      "url": "https://www.nbcdfw.com/news/local/chatgpt-search-gives-fort-worth-woman-new-hope-in-brothers-cold-case/4121134/"
+    },
     "e990b14aca6b8ec7": {
       "at": "2026-12-10T17:56:00-06:00",
       "category": "politics",
@@ -11159,6 +11174,11 @@
       "reason": "photo is a dance recital at the Mermaid Film Academy in Kolkata, not the Film Academy behind the Oscars; the caption is a mid-article line t",
       "title": "YouTube’s $415 Million Oscars Deal Revealed as Film Academy Discloses New Financials"
     },
+    "d2c327faeca31188": {
+      "at": "2026-12-23T03:30:34.376387+00:00",
+      "reason": "its headline forecasts storms 'Tuesday' and it would have gone out at 9:35 pm that Tuesday, after the line of storms had crossed Tarrant Cou",
+      "title": "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day"
+    },
     "d2d3034b39c761e2": {
       "at": "2026-11-26T14:16:03.077109+00:00",
       "reason": "an evergreen history explainer (CBS Detroit's story of the 1934 Lions move), not news",
@@ -11574,7 +11594,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 610,
+  "total_posts": 611,
   "tried": {
     "0b6c671346587755": {
       "at": "2026-12-22T13:12:41.829074+00:00",
@@ -11677,7 +11697,7 @@
       "title": "Christmas in the Stockyards 🎄"
     },
     "d11566c21343c434": {
-      "at": "2026-12-23T01:12:27.362611+00:00",
+      "at": "2026-12-23T03:21:51.880131+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hurst mall’s first-ever tattoo shop to open right after Christmas"
     },
