@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-101229/01-ut-arlington-researcher-awarded-1-05m-to-study-c/post.jpg",
+    "credit": "Photo: 猫のおもちゃ via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:MAC200010.jpg",
+    "photo_id": "lib-mac200010-jpg",
+    "subject": "topic:uta"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-101229/01-ut-arlington-researcher-awarded-1-05m-to-study-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "UT Arlington researcher awarded $1.05M to study childhood brain cancer",
+    "caption": "A researcher at the University of Texas at Arlington has received a $1.05 million grant to study one of the most common forms of brain cancer, using artificial intelligence to help identify potential new treatments.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/ut-arlington-researcher-awarded-1-05m-to-study-childhood-brain-cancer/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "5b87d82e914c9681",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "UT Arlington researcher awarded $1.05M to study childhood brain cancer",
+    "summary": "A researcher at the University of Texas at Arlington has received a $1.05 million grant to study one of the most common forms of brain cancer, using artificial intelligence to help identify potential new treatments.",
+    "url": "https://www.kxan.com/news/texas/ut-arlington-researcher-awarded-1-05m-to-study-childhood-brain-cancer/",
+    "published": "2026-12-23T16:12:01+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2024/01/GettyImages-1421296435.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "News",
+        "Science",
+        "Simple Health",
+        "Top Stories"
+      ],
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 4,
+    "score": 0.6744
+  }
+}
