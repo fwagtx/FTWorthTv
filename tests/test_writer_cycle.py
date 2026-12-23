@@ -15389,3 +15389,51 @@ def test_render_1174_a_forecast_headline_for_the_day_it_goes_out_is_spent_from_9
     assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
     assert any(s.id == "cbs-fawd-tuesday" and "forecast headline for Tuesday" in r for s, r in report.skipped), \
         (report.skipped, report.dropped)
+
+
+def test_render_1175_an_outlets_video_naming_the_person_its_posted_article_named_is_that_story(settings):
+    """Dec 22, render 1175: NBC 5's YouTube "Fort Worth woman renews search for justice in brother's 1992 murder" ("Shon Battles
+    hopes newly discovered information ... NBC 5's Shannon Miller spoke to her about the cold case.") came two hours after NBC
+    5's "ChatGPT search gives Fort Worth woman new hope in brother's cold case" was scheduled with the lead "Shon Battles says a
+    ChatGPT search revealed a Crime Stoppers report ...". The titles share no subject and no topic phrase; the outlet's video
+    names in full the person its own article's lead named, and is that story again."""
+    from ftworthtv.filters import filter_stories, full_names, own_video_of_post
+    from ftworthtv.state import State
+    posted_title = "ChatGPT search gives Fort Worth woman new hope in brother's cold case"
+    lead = "Shon Battles says a ChatGPT search revealed a Crime Stoppers report with details she never knew."
+    title = "Fort Worth woman renews search for justice in brother's 1992 murder | NBC DFW"
+    desc = ("Shon Battles hopes newly discovered information and advances in forensic technology will help solve her brother’s "
+            "decades-old murder. NBC 5’s Shannon Miller spoke to her about the cold case.\n\n----\n\nVisit the NBC DFW channel")
+    # people named in full: a station's own reporter and what only looks like a name are not people in the story
+    assert full_names(f"{title}. {desc}") == {"shon battles"}
+    assert full_names(lead) == {"shon battles"}
+    assert full_names("Mayor Mattie Parker and Gov. Greg Abbott") == {"mattie parker", "greg abbott"}
+    assert full_names("WFAA's Jason Whitely reports from Garden Lane for Crime Stoppers") == set()
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 22, 21, 42, tzinfo=tz)                               # Tuesday, 9:42 pm Central
+    info = {"at": "2026-12-22T22:00:00-06:00", "title": posted_title, "lead": lead, "category": "crime", "scope": "local",
+            "kind": "rss", "source": "NBC 5 DFW"}
+
+    def video(sid, title, summary, source="NBC 5 DFW", channel="NBC DFW"):
+        return Story(id=sid, source=source, source_kind="video", title=title, summary=summary,
+                     url=f"https://www.youtube.com/watch?v={sid}", published=now - timedelta(hours=2), image_policy="none",
+                     weight=0.7, extra={"video_id": sid, "channel": channel, "feed_title": channel})
+    same = video("b2YcUSCzCFY", title, desc)
+    other_person = video("other", "Fort Worth woman marks 30 years of feeding neighbors | NBC DFW",
+                         "Linda Harper has cooked Christmas dinner for her neighbors since 1996.")
+    other_outlet = video("wfaa", "Sister hopes for answers in 1992 Fort Worth murder", "Shon Battles spoke to WFAA.",
+                         source="WFAA", channel="WFAA")
+    assert own_video_of_post(same, info)
+    assert not own_video_of_post(other_person, info)
+    assert not own_video_of_post(other_outlet, info)           # another outlet's version is for the other repeat checks
+    assert not own_video_of_post(same, {**info, "lead": "Police are taking a second look at the case."})
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"e97cef4022ed4e61": info}}
+    state.save()
+    kept, dropped = filter_stories([same, other_person], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons.get("b2YcUSCzCFY", "").startswith("a video of a story already posted"), reasons
+    assert not reasons.get("other", "").startswith("a video of a story already posted"), reasons

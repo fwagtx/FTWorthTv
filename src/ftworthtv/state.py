@@ -211,6 +211,24 @@ class State:
                 return info.get("title", "")
         return None
 
+    def recent_post(self, now: datetime, hours: int = 48, match=None) -> str | None:
+        """The title of a post from the last `hours` whose stored entry (its title, kept `lead` and `source`) `match(entry)`
+        accepts, else None (Dec 22, render 1175)."""
+        if match is None:
+            return None
+        for info in self.data.get("posted", {}).values():
+            if not isinstance(info, dict):
+                continue
+            try:
+                at = datetime.fromisoformat(info.get("at", ""))
+            except Exception:
+                continue
+            if at.tzinfo is None:
+                at = at.replace(tzinfo=timezone.utc)
+            if abs((now - at).total_seconds()) <= hours * 3600 and match(info):
+                return info.get("title", "")
+        return None
+
     def posts_on_kind(self, day: str, kind: str) -> int:
         return int(self.data.get("daily_by_kind", {}).get(day, {}).get(kind, 0))
 

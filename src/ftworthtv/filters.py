@@ -5014,6 +5014,41 @@ def same_people(title: str, summary: str, posted_title: str) -> bool:
     return len(people & words(title) & words(posted_title)) >= 2
 
 
+# Dec 22, render 1175: NBC 5's YouTube "Fort Worth woman renews search for justice in brother's 1992 murder" ("Shon Battles hopes
+# newly discovered information and advances in forensic technology will help solve her brother's decades-old murder. NBC 5's
+# Shannon Miller spoke to her about the cold case.") came two hours after NBC 5's "ChatGPT search gives Fort Worth woman new hope
+# in brother's cold case" was scheduled, its lead "Shon Battles says a ChatGPT search revealed a Crime Stoppers report ...". The
+# two titles share no subject and no topic phrase, but the outlet's video names in full the person its own article's lead named
+_BYLINE_NAME_RE = re.compile(r"\b(?:NBC\s*5|NBC\s*DFW|WFAA|FOX\s*4|CBS(?:\s+News)?(?:\s+Texas)?|KERA|Telemundo(?:\s*\d+)?|KXAS|"
+                             r"KDFW|KTVT|KXAN|KVUE|KHOU|KENS)['’]s?\s+(?:own\s+)?(?:(?:reporter|anchor|meteorologist|"
+                             r"correspondent)\s+)?[A-Z][a-z]+\s+[A-Z][a-z'’-]+")
+_NOT_A_NAME_WORD = frozenset("""crime stoppers cold case unit news channel live breaking first alert weather storm team center health
+    medical hospital airport street road avenue lane drive boulevard park lake river creek trail""".split())
+
+
+def full_names(text: str) -> set[str]:
+    """The people a text names in full, given name and surname ("Shon Battles" gives "shon battles"), leaving out a station's
+    own reporter ("NBC 5's Shannon Miller spoke to her") and what only looks like a name ("Crime Stoppers", "Garden Lane")."""
+    clean = _BYLINE_NAME_RE.sub(" ", text or "").replace("’", "'")
+    out = set()
+    for m in re.finditer(rf"(?={_GIVEN_SURNAME_RE.pattern})", clean):     # overlapping: "Mayor Mattie Parker" names Mattie Parker
+        given, surname = m.group(1).lower(), m.group(2).lower()
+        if given in _NOT_GIVEN_NAME or surname in _NOT_GIVEN_NAME or surname in TEAM_NICKNAMES or len(surname) < 3 \
+                or given in _NOT_A_NAME_WORD or surname in _NOT_A_NAME_WORD:
+            continue
+        out.add(f"{given} {surname}")
+    return out
+
+
+def own_video_of_post(story, info: dict) -> bool:
+    """`story` is an outlet's video naming in full a person whom the posted entry `info` (that outlet's own article: its title
+    and kept lead) named: the outlet's video of the story we posted (render 1175)."""
+    if story.source_kind != "video" or not info.get("source") or info.get("source") != story.source:
+        return False
+    posted = full_names(f"{info.get('title') or ''}. {info.get('lead') or ''}")
+    return bool(posted and full_names(f"{story.title}. {(story.summary or '')[:300]}") & posted)
+
+
 # Dec 3, render 478: WFAA's article "North Texas mother shares how an officer's mentorship program helps troubled teens turn their
 # lives around" was drafted while WFAA's video of the same interview, "Arlington mother said her son's life has improved thanks to
 # a local youth program", waited for its 10:06 slot: an outlet's article and its video of one story share few headline words, but
@@ -7789,6 +7824,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                             or same_topic_phrase(sentence, y))
             if vtwin:
                 dropped.append((story, f"a video of a story already posted: {vtwin[:60]}"))
+                continue
+            own = state.recent_post(now, hours=48, match=lambda info: own_video_of_post(story, info))
+            if own:                    # Dec 22, render 1175: NBC 5's video of its own cold-case story, naming Shon Battles
+                dropped.append((story, f"a video of a story already posted: {own[:60]} (the outlet's own, naming the same person)"))
                 continue
             # Dec 21, render 1110: the City put up "State of the City 2026" eleven days after WFAA's "Fort Worth Mayor Mattie
             # Parker will deliver her last state of the city speech" went out. A place's annual address is one event a year: a
