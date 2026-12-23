@@ -2205,6 +2205,26 @@ def own_reporting_story(title: str, source: str = "") -> bool:
                 re.search(rf"\b(?:year|best|top \d+) (?:in|of) {pat}\b", t, re.I))
 
 
+# Dec 23, render 1178: the Texas Tribune's "New college, career prep data has been added to our Texas Public Schools Explorer"
+# was drafted with a school bus: an outlet's note that its own data explorer, database, tracker, newsletter or app has
+# something new sells the product, and "our" on our page would claim it as ours. A story that says what the data shows
+# ("Fort Worth ISD's readiness scores fell, state data shows") names what it found and stays
+_OWN_PRODUCT_RE = re.compile(
+    r"\bour\s+(?:[\w'’&.-]+\s+){0,5}?(?:explorers?|databases?|data\s?tools?|trackers?|dashboards?|calculators?|look-?ups?|"
+    r"newsletters?|podcasts?|apps?|quiz(?:zes)?|interactive\s+(?:maps?|tools?|guides?))\b", re.I)
+
+
+def own_product_story(title: str) -> bool:
+    """'New college, career prep data has been added to our Texas Public Schools Explorer': an outlet's note about its own data
+    tool, newsletter or app (render 1178). 'Our' inside a quote is somebody speaking and stays."""
+    t = title or ""
+    for m in _OWN_PRODUCT_RE.finditer(t):
+        before = t[:m.start()]
+        if before.count('"') % 2 == 0 and before.count("“") <= before.count("”"):
+            return True
+    return False
+
+
 def all_time_list(title: str, summary: str = "") -> bool:
     """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history', 'Rangers' Top 5 second
     basemen': a ranked list of a team's past is a history feature. A record set today ('TCU's best start in program history')
@@ -7934,6 +7954,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and own_reporting_story(story.title, story.source):
             dropped.append((story, "an outlet's piece about its own reporting (it sells the outlet; the news is in the stories it "
                                    "points to)"))   # render 1112
+            continue
+        if story.source_kind in ("rss", "video") and own_product_story(story.title):
+            dropped.append((story, "an outlet's note about its own data tool, newsletter or app (it sells the product, and "
+                                   "'our' on our page would claim it as ours), not news"))   # render 1178
             continue
         if story.source_kind in ("rss", "video") and all_time_list(story.title, story.summary or ""):
             dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587

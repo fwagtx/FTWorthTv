@@ -14363,6 +14363,37 @@ def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_
     assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
 
 
+def test_render_1178_an_outlets_note_about_its_own_data_tool_is_no_news(settings):
+    """Dec 23, render 1178: the Texas Tribune's "New college, career prep data has been added to our Texas Public Schools
+    Explorer" was drafted with a school bus: an outlet's note that its own data explorer, database, tracker, newsletter or app
+    has something new sells the product, and "our" on our page would claim it as ours. What the data shows stays, and so
+    does "our" inside somebody's quote."""
+    from ftworthtv.filters import filter_stories, own_product_story
+    from ftworthtv.state import State
+
+    for t in ("New college, career prep data has been added to our Texas Public Schools Explorer",
+              "Search our database of Texas school ratings", "Sign up for our weekly newsletter",
+              "Check our interactive map of holiday lights in Tarrant County", "Listen to our podcast on the session"):
+        assert own_product_story(t), t
+    for t in ('"Download our app," Fort Worth police tell drivers', '"Protect our water," residents tell council',
+              "Our Lady of Victory school to close", "Fort Worth ISD readiness scores fell, state data shows",
+              "Grapevine man builds app to track Christmas lights", "Tour the new Fort Worth library",
+              "Four Arlington schools to close", "Fort Worth police launch app for reporting crimes"):
+        assert not own_product_story(t), t
+
+    now = datetime(2026, 12, 23, 12, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    tool = Story(id="875bbc202b67ae97", source="The Texas Tribune", source_kind="rss",
+                 title="New college, career prep data has been added to our Texas Public Schools Explorer",
+                 summary="Career, College and Military Readiness figures have been updated for all districts and high schools. "
+                         "Student and teacher data, charter finance, and more were updated too.",
+                 url="https://feeds.texastribune.org/link/16799/7720311/",
+                 published=datetime(2026, 12, 23, 11, 0, tzinfo=timezone.utc), extra={"scope": "texas"})
+    kept, dropped = filter_stories([tool], settings, state, now)
+    assert not kept and "its own data tool" in dict((s.id, r) for s, r in dropped).get("875bbc202b67ae97", ""), dropped
+
+
 def test_render_1113_a_deadly_incident_held_by_the_cap_is_still_the_one_posted_and_a_launch_is_a_happening(settings):
     """Dec 21, render 1113: WFAA's "Man fatally shot during argument outside Fort Worth home, police say" came out three hours
     after FOX 4's "Man dead after two men pull guns during east Fort Worth altercation, police say" went out (Dec 20, 7:01 pm),

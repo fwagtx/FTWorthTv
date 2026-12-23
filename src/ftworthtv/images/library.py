@@ -690,6 +690,10 @@ _FILM_CONTEXT_RE = re.compile(r"\b(?:films?|filmmakers?|filmmaking|festival|prem
 # shows" was drafted with the library's "Filling lottery ticket" (a hand marking a Finnish Lotto slip): a scam that promises a
 # prize, a sweepstakes win or a jackpot is fraud, and a real ticket being played is no picture of it
 _SCAM_RE = re.compile(r"\b(?:scams?|scammers?|scammed|fraud\w*|swindl\w*|con artists?|phishing|impostors?|imposters?)\b")
+# Dec 23, render 1178: WFAA's "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize" was drafted with the
+# same picture, the library's only lottery one: a scratch-off is an instant ticket scratched at the counter, and a draw game's
+# play slip being marked (another country's, its Finnish print readable on the card) is no picture of it
+_SCRATCH_RE = re.compile(r"\bscratch(?:-?offs?|ers?|\s+(?:tickets?|games?|cards?|offs?))\b|\binstant[- ](?:tickets?|games?)\b")
 
 
 def sundance_festival(text: str) -> bool:
@@ -704,6 +708,8 @@ def topic_excluded(topic: str, text: str) -> bool:
         return True                  # the Sundance Film Festival is not Sundance Square (Dec 21 review)
     if topic == "lottery" and _SCAM_RE.search(low):
         return True                  # a scam that promises a prize is fraud, not a ticket being played (render 1101)
+    if topic == "lottery" and _SCRATCH_RE.search(low):
+        return True                  # a scratch-off is no draw game's play slip being marked (render 1178)
     if topic in ("stars-ice", "aac") and _OUTDOOR_GAME_RE.search(text or ""):
         return True                  # an outdoor game is not the arena (render 925)
     if topic in ("school-bus", "schools") and _PERSON_PROFILE_RE.search(text or "") and not _BUS_RE.search(text or ""):

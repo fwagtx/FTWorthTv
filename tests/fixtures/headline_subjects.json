@@ -1522,5 +1522,25 @@
    "ChatGPT"
   ],
   "lesson": "Dec 22 (render 1173): NBC 5's cold case drew 'Strawberries denoised by ChatGPT' through the app the sister used to find an old Crime Stoppers report: an app, a chatbot or a website in a crime or breaking story is how it happened, never the picture; the happening's own picture, the police beat checked for the agency, or a text card"
+ },
+ {
+  "title": "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize",
+  "body": "The anonymous winner from Trinidad claimed the second of four available top prizes in the Lucky 7 Multiplier game.",
+  "category": "other",
+  "scope": "dfw",
+  "mode": "search",
+  "search": [
+   "Texas Lottery"
+  ],
+  "not_topics": [
+   "lottery"
+  ],
+  "not_fallback": [
+   "lottery"
+  ],
+  "not_beat_topics": [
+   "lottery"
+  ],
+  "lesson": "Dec 23, render 1178: WFAA's Texas Lottery scratch ticket winner was drafted with the library's \"Filling lottery ticket\" (Santeri Viinamäki, CC BY-SA 4.0), a hand marking a Finnish Lotto play slip: a scratch-off is an instant ticket scratched at the counter, and a draw game's play slip is no picture of it (library._SCRATCH_RE through topic_excluded)"
  }
 ]

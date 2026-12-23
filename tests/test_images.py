@@ -1278,8 +1278,30 @@ def test_render_1101_a_prize_scam_takes_no_lottery_ticket():
     assert topics_for(f"{title} {lead}", "business", "texas", title=title) == []
     for scam in ("Fake lottery winners scammed out of $40K, Arlington police say", "Sweepstakes fraud ring targets Tarrant seniors"):
         assert "lottery" not in topics_for(scam, "business", "local", title=scam), scam
-    for game in ("Powerball jackpot climbs to $1.2 billion", "Fort Worth woman wins $1 million Texas Lottery scratch-off prize"):
+    for game in ("Powerball jackpot climbs to $1.2 billion", "Fort Worth woman wins $1 million Lotto Texas jackpot"):
         assert "lottery" in topics_for(game, "business", "texas", title=game), game
+
+
+def test_render_1178_a_scratch_off_takes_no_draw_games_play_slip():
+    """Dec 23, render 1178: WFAA's "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize" was drafted
+    with the library's only lottery picture, a hand marking a Finnish Lotto play slip: a scratch-off is an instant ticket
+    scratched at the counter, and a draw game's slip (another country's, its Finnish print readable on the card) is no
+    picture of it. The story searches for the Texas Lottery instead; a draw game's jackpot or winner keeps the slip."""
+    from ftworthtv.images.library import topic_excluded, topics_for
+    from ftworthtv.images.subject import plan_subject
+    title = "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize"
+    lead = ("The anonymous winner from Trinidad claimed the second of four available top prizes in the Lucky 7 Multiplier "
+            "game. A Trinidad, Texas, resident has claimed a $2.5 million top prize from a Texas Lottery scratch ticket.")
+    assert topic_excluded("lottery", f"{title} {lead}")
+    assert "lottery" not in topics_for(f"{title} {lead}", "other", "dfw", title=title)
+    plan = plan_subject(title, lead, "other")
+    assert "lottery" not in plan.entity_topics and "lottery" not in plan.fallback_topics, plan
+    for scratch in ("Fort Worth woman wins $1 million Texas Lottery scratch-off prize", "Arlington man's $5 scratcher pays $3 million",
+                    "Keller couple claims top prize in instant game", "Scratch off ticket bought in Hurst wins $1 million"):
+        assert "lottery" not in topics_for(scratch, "other", "local", title=scratch), scratch
+    for game in ("Powerball jackpot climbs to $1.2 billion", "Mega Millions winning ticket sold in Arlington",
+                 "Lotto Texas jackpot hits $50 million", "Fort Worth woman wins $1 million Lotto Texas jackpot"):
+        assert "lottery" in topics_for(game, "other", "texas", title=game), game
 
 
 def test_render_1102_a_bakery_takes_no_barbecue_plate(settings, tmp_path, monkeypatch):
