@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-212151/01-hail-damaging-winds-storms-possible-in-north-tex/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261222-212151/01-hail-damaging-winds-storms-possible-in-north-tex/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day",
+    "caption": "Most of the storms will be to our east by about 11 p.m. Tuesday night. A cold front will drape across the region Tuesday night, colliding with enough moisture and instability for strong to severe storms to develop.\n\nThe Storm Prediction Center has already highlighted a chance for severe weather; the area that is expected to see scattered severe storms is to the north of the metroplex. Damaging winds and hail are the main threats, but there is a lower-end tornado threat.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-fawd-storms-12-22-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d2c327faeca31188",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day",
+    "summary": "Most of the storms will be to our east by about 11 p.m. Tuesday night. Tuesday is a First Alert Weather Day due to the threat of strong to severe storms. A cold front will drape across the region Tuesday night, colliding with enough moisture and instability for strong to severe storms to develop. The Storm Prediction Center has already highlighted a chance for severe weather; the area that is expected to see scattered severe storms is to the north of the metroplex. Damaging winds and hail are the main threats, but there is a lower-end tornado threat. A severe thunderstorm warning is issued for Collin, Dallas, Fannin, Grayson, Hunt, Lamar and Rockwall counties until 10:15 p.m. Most of the storms will move east into the Ark-La-Tex area by about 11 p.m. Tuesday night. Behind this front, gusty winds and cooler air move in. Highs Tuesday will be in the mid-70s, then fall into the mid-40s on…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-fawd-storms-12-22-2026/",
+    "published": "2026-12-23T03:06:22+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/22/10096194-ffaa-4c9e-aec7-cdad64e51571/thumbnail/1024x576/bdfbe3cea3794ef4d42590fe60193437/img-3549.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Weather",
+        "First Alert Weather"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9962
+  }
+}
