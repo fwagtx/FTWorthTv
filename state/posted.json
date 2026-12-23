@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 12
+    "2026-12-23": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -375,6 +375,7 @@
       "community": 2,
       "crime": 2,
       "events": 1,
+      "other": 1,
       "politics": 1,
       "sports": 4,
       "weather": 1
@@ -553,7 +554,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 12
+      "rss": 13
     }
   },
   "daily_by_scope": {
@@ -734,7 +735,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -971,7 +972,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T12:16:00-06:00",
+  "last_post_at": "2026-12-23T12:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3488,6 +3489,19 @@
       "source": "City of Arlington",
       "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks"
+    },
+    "5b87d82e914c9681": {
+      "at": "2026-12-23T12:41:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482687892",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5457391892662826058",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "KXAN Austin",
+      "title": "UT Arlington researcher awarded $1.05M to study childhood brain cancer",
+      "url": "https://www.kxan.com/news/texas/ut-arlington-researcher-awarded-1-05m-to-study-childhood-brain-cancer/"
     },
     "5cb4a2f6f91bce4b": {
       "at": "2026-12-12T18:00:00-06:00",
@@ -11785,7 +11799,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 623,
+  "total_posts": 624,
   "tried": {
     "17c0c7fc28f8230e": {
       "at": "2026-12-23T14:44:09.854468+00:00",
@@ -11822,11 +11836,6 @@
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
     },
-    "96981536d685d325": {
-      "at": "2026-12-22T16:12:24.971041+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Where is Texas school voucher money being spent?"
-    },
     "aa726aa002ecf809": {
       "at": "2026-12-22T16:42:37.184839+00:00",
       "reason": "retry: CBS Sports' reading of Jerry Jones' radio comments (\"drops telling hint\"), not what he said; filters.hint_reading now drops it, and a",
@@ -11853,7 +11862,7 @@
       "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-23T14:14:18.436894+00:00",
+      "at": "2026-12-23T16:12:29.512007+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
@@ -11881,15 +11890,9 @@
       "at": "2026-12-23T13:53:07.111064+00:00",
       "reason": "retry: the card showed a store's saxophone-playing Santa figure (Commons, 'Santa Claus') for a story about Ray Lewis, the North Texas man wh",
       "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
-    },
-    "f818976d7456688d": {
-      "at": "2026-12-22T16:12:24.971041+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "With ‘Avengers: Doomsday,’ Disney Launches Tie-Ins Across 10 Video Games — the ‘Largest Theatrical Gaming Initiative’ in Marvel History"
     }
   },
   "used_photos": [
-    "lib-fort-worth-convention-center-24823160844-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-toyota-stadium-photo-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
@@ -11968,7 +11971,8 @@
     "commons-50973487",
     "lib-american-airlines-center-interior-2026-jpg",
     "lib-cattle-grazing-beneath-transmission-lines-east-texas-jpg",
-    "lib-2026-05-26-texas-state-capitol-01-jpg"
+    "lib-2026-05-26-texas-state-capitol-01-jpg",
+    "lib-mac200010-jpg"
   ],
   "version": 1
 }
