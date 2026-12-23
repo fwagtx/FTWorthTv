@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 18
+    "2026-12-23": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -373,7 +373,7 @@
     "2026-12-23": {
       "business": 1,
       "community": 3,
-      "crime": 3,
+      "crime": 4,
       "events": 1,
       "other": 1,
       "politics": 2,
@@ -554,7 +554,8 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 18
+      "rss": 18,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -735,7 +736,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 10,
+      "local": 11,
       "texas": 1
     }
   },
@@ -749,11 +750,6 @@
       "at": "2026-12-23T02:13:22.255084+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man accused of attacking Dallas dog \"Scooby\" with machete-type weapon arrested in Garland, police say"
-    },
-    "0ab23617b893dad0": {
-      "at": "2026-12-21T23:18:01.927388+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Gov. Abbott sets special election for Texas House District 93 after winner ruled ineligible"
     },
     "0bc8205d2fb656f1": {
       "at": "2026-12-23T18:20:47.021280+00:00",
@@ -990,11 +986,6 @@
       "reason": "daily cap for community reached",
       "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
     },
-    "f9d03288afca149e": {
-      "at": "2026-12-21T23:18:01.927360+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Gov. Abbott sets special election for North Texas House seat after Democratic winner ruled ineligible"
-    },
     "fe410dd292e9df52": {
       "at": "2026-12-23T22:20:31.253458+00:00",
       "reason": "daily cap for crime reached",
@@ -1002,7 +993,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T17:09:00-06:00",
+  "last_post_at": "2026-12-23T17:55:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6330,6 +6321,19 @@
       "source": "Fort Worth Report",
       "title": "Arlington residents ring in holiday spirit with tree lighting at Levitt Pavilion",
       "url": "https://fortworthreport.org/2026/12/03/arlington-residents-ring-in-holiday-spirit-with-tree-lighting-at-levitt-pavilion/"
+    },
+    "b4207f8e6948698a": {
+      "at": "2026-12-23T17:55:00-06:00",
+      "category": "crime",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "483385195",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8185789749211579360",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth police chief said work is far from over",
+      "url": "https://www.youtube.com/watch?v=u62w6cgmQp8"
     },
     "b437712d96d893e6": {
       "at": "2026-11-22T06:55:00-06:00",
@@ -11911,7 +11915,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 629,
+  "total_posts": 630,
   "tried": {
     "0fc7bf767e25d77d": {
       "at": "2026-12-23T22:12:34.965962+00:00",
