@@ -15732,3 +15732,39 @@ def test_render_1187_the_airports_crowds_are_the_travel_story_not_the_forecast(s
         assert cat(t, windy) == "weather", t
     # the rule only refiles a weather story: a travel story the words already file elsewhere keeps its desk
     assert cat("DFW gas prices drop below $3 ahead of Thanksgiving travel rush", "Gas prices fell this week.") != "weather"
+
+
+def test_render_1193_a_ranked_list_of_the_years_stories_is_a_look_back(settings, now):
+    """Dec 23, render 1193: CultureMap's "The 10 top Fort Worth arts stories that took center stage in 2026" ("Editor's note: As
+    we look back at the most-read arts stories of 2026 ...") passed both year-end rules, which wanted the rank right before its
+    noun ("top stories of 2026") or a verb like "defined" right after it, and reached the writer every run, whose caption check
+    skipped it each time ("the caption never names what the headline is about")."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    title = "The 10 top Fort Worth arts stories that took center stage in 2026"
+    lead = ("Editor's note: As we look back at the most-read arts stories of 2026, we see Fort Worth readers tuned in to everything "
+            "from larger-than-life LEGO sculptures to long-lost literary treasures. An Arlington museum earned global recognition and "
+            "a giant golden boot celebrated the World Cup, while big news from the city's ballet, theater, opera, and symphony "
+            "scenes earned applause.")
+    assert year_lookback(title) and year_lookback(title, lead)
+    assert year_lookback("Fort Worth's arts year: LEGO sculptures, a golden boot and more", lead)     # the lead alone says so
+    for t in ("Top 10 Fort Worth food stories of 2026", "The biggest North Texas sports moments of 2026",
+              "Most-read Fort Worth Report stories in 2026",
+              "A Year to Remember: Five Stories That Defined Arlington in 2026",       # the writer's roundups go before the writer
+              "12 moments that shaped Fort Worth in 2026"):
+        assert year_lookback(t), t
+    # a list of what is to come, a story about stories, the day's photos and a guide to the weekend stay
+    for t in ("The 10 biggest Fort Worth stories to watch in 2027", "Top stories coming in 2027: what to watch at the Legislature",
+              "Top Fort Worth official says 2026 budget stories were overblown", "Top events at the Stock Show this year",
+              "Biggest events in Fort Worth this year draw record crowds", "The best photos from the Stock Show parade",
+              "Best photos from Friday's Parade of Lights", "Top 5 storylines to watch in Cowboys-Eagles",
+              "Developer plans five stories of apartments near Sundance Square", "TCU caps its best season in years with a bowl bid"):
+        assert not year_lookback(t), t
+    assert not year_lookback("5 notable events this weekend in Fort Worth", "The biggest parade this year rolls Saturday.")
+    assert not year_lookback("Fort Worth ISD names new superintendent",
+                             "Looking back at the deadly storms of 2026, officials said the district is ready.")
+    story = Story(id="cm1193", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=lead,
+                  url="https://fortworth.culturemap.com/news/arts/most-popular-arts-stories-2026/",
+                  published=now - timedelta(hours=1), extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped

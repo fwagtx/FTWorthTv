@@ -1650,15 +1650,42 @@ _COUNTED_EVENTS_RE = re.compile(
 _YEAR_SCOPE_RE = re.compile(r"\b(?:this year|throughout (?:the year|20\d\d)|(?:this |the )?past year|over the (?:past|last) (?:year|12 months))\b",
                             re.I)
 _COMING_UP_RE = re.compile(r"\b(?:this weekend|next week|to attend|happening|upcoming|coming up|to see|to catch|tonight)\b", re.I)
+# Dec 23, render 1193: CultureMap's "The 10 top Fort Worth arts stories that took center stage in 2026" ("Editor's note: As we
+# look back at the most-read arts stories of 2026, we see Fort Worth readers tuned in to everything from larger-than-life LEGO
+# sculptures to long-lost literary treasures ...") passed this rule and the writer's year-end roundup (render 1003), which wanted
+# the rank right before its noun ("top stories of 2026") or a verb like "defined" right after it, and reached the writer every
+# run, whose caption check skipped it each time. A headline that opens on a ranked list of the year's stories and names their
+# beat or city between the rank and the noun ("top Fort Worth arts stories", "biggest North Texas sports moments") is the same
+# look back, and so is a lead that looks back at the year's most-read or top stories. A list of what is to come is not
+_RANKED_YEAR_LIST_RE = re.compile(
+    r"^\W*(?:the\s+)?(?:(?:\d{1,2}|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|twenty-five|fifty)\s+)?"
+    r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy|unforgettable)\s+(?:\d{1,2}\s+)?"
+    r"(?:[\w'’&.-]+\s+){0,4}?(?:stories|photos|pictures|images|moments|events|headlines)\b"
+    r"[^.:;!?]{0,60}?\b(?:of|in|from|during)\s+(?:the\s+year\b|20\d\d\b)", re.I)
+_FORWARD_LIST_RE = re.compile(r"\b(?:to watch|to expect|ahead|upcoming|coming|next year|preview|predictions?|will)\b", re.I)
+_LOOKBACK_LEAD_RE = re.compile(
+    r"\blook(?:ing|s|ed)?\s+back\s+(?:at|on)\s+(?:the\s+|our\s+)?(?:\d{1,2}\s+)?"
+    r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy)\s+"
+    r"(?:[\w'’&.-]+\s+){0,3}?(?:stories|photos|pictures|images|moments|events|headlines)\s+(?:of|in|from)\s+(?:the\s+year|20\d\d)\b",
+    re.I)
 
 
 def year_lookback(title: str, summary: str = "") -> bool:
     """'Five noteworthy events through a Tarrant County lens', '2026 in photos', 'The top stories of the year': an outlet's look
     back at its year is a retrospective, not news. A counted list ('Five noteworthy events') counts when its lead speaks of the
     year gone by ('throughout 2026', 'this year'); a guide to what is coming ('5 notable events this weekend') and 'Five things
-    to know about the bond' do not."""
+    to know about the bond' do not. 'The 10 top Fort Worth arts stories that took center stage in 2026', a lead that says "as we
+    look back at the most-read arts stories of 2026", and the writer's year-end roundups ('Five Stories That Defined Arlington in
+    2026') count too, and are dropped before they take a writer's slot (render 1193)."""
     t = title or ""
     if _YEAR_LOOKBACK_TITLE_RE.search(t):
+        return True
+    if _RANKED_YEAR_LIST_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
+        return True
+    if _LOOKBACK_LEAD_RE.search((summary or "")[:300]):
+        return True
+    from .writer import year_roundup
+    if year_roundup(t):
         return True
     return bool(_COUNTED_EVENTS_RE.search(t) and not _COMING_UP_RE.search(t)
                 and _YEAR_SCOPE_RE.search(f"{t} {(summary or '')[:300]}"))
