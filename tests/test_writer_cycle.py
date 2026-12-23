@@ -15941,3 +15941,59 @@ def test_render_1203_a_holiday_hours_guide_is_no_road_closure(settings):
     state.defer(wfaa.id, wfaa.title, "daily cap for community reached", datetime(2026, 12, 23, 18, 20, tzinfo=timezone.utc))
     kept, dropped = filter_stories([wfaa], settings, state, now)
     assert not any("road closure" in r for _, r in dropped), dropped
+
+
+def test_render_1204_two_outlets_christmas_eve_hours_guides_are_one_story(settings):
+    """Dec 23, render 1204: WFAA's and CBS News Texas's guides to what is open on Christmas Eve were both held for the next day
+    by the community cap, and no repeat check knew them for one story: the page would have posted the second after the first."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import filter_stories, holidays_named, same_hours_guide
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    wfaa_t = "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?"
+    cbs_t = "Need to handle last-minute Christmas shopping? What's open and closed in North Texas."
+    assert holidays_named(wfaa_t) == {"christmas"} == holidays_named(cbs_t)
+    assert same_hours_guide(cbs_t, wfaa_t) and same_hours_guide(wfaa_t, cbs_t)
+    assert same_hours_guide("Holiday hours: What's open in Fort Worth this week", wfaa_t)               # names no holiday
+    assert not same_hours_guide("What's open and closed on New Year's Day 2027 in North Texas", wfaa_t)  # another holiday
+    assert not same_hours_guide("2026 Christmas Closings and Service Schedules in Arlington", wfaa_t)    # a city's own notice
+    assert not same_hours_guide("Christmas Eve forecast: cold and dry across North Texas", wfaa_t)
+    assert holidays_named("Trash pickup moves to Jan. 2 after New Year's Day") == {"new year"}
+    assert holidays_named("Thieves steal toys meant for 1,700 kids") == set()
+    wfaa = Story(id="0bc8205d2fb656f1", source="WFAA", source_kind="rss", title=wfaa_t,
+                 summary="Many grocery stores and restaurants will close early on Christmas Eve. Post offices and banks are closed "
+                         "on Christmas Day, and most pharmacies keep shorter hours.",
+                 url="https://www.wfaa.com/article/news/local/christmas-2026-whats-open-closed/287-0bc8205d",
+                 published=datetime(2026, 12, 23, 17, 39, 9, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    cbs = Story(id="1112798489f091bc", source="CBS News Texas", source_kind="rss", title=cbs_t,
+                summary="Most retailers close early on Christmas Eve and stay closed on Christmas Day. Some drugstores and gas "
+                        "stations stay open around the clock, and a few restaurants serve Christmas dinner.",
+                url="https://www.cbsnews.com/texas/news/whats-open-closed-christmas-north-texas/",
+                published=datetime(2026, 12, 23, 17, 16, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    # the first guide went out on Christmas Eve morning: the second outlet's, held by the same cap, is its repeat
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"][wfaa.id] = {"at": "2026-12-24T07:00:00-06:00", "category": "community", "scope": "dfw", "kind": "rss",
+                                     "source": "WFAA", "title": wfaa_t}
+    state.defer(cbs.id, cbs_t, "daily cap for community reached", datetime(2026, 12, 23, 22, 14, tzinfo=timezone.utc))
+    state.save()
+    kept, dropped = filter_stories([cbs], settings, State(settings.state_path), datetime(2026, 12, 24, 13, 30, tzinfo=timezone.utc))
+    assert not kept and any(x is cbs and r.startswith("same story already posted (another outlet or format): Christmas 2026")
+                            for x, r in dropped), dropped
+    # a guide the session skipped takes the other outlet's with it, as any skipped story does
+    state = State(settings.state_path)
+    state.data["posted"] = {}
+    state.mark_skipped(wfaa.id, "a guide whose picture showed another city", datetime(2026, 12, 24, 12, 20, tzinfo=timezone.utc),
+                       title=wfaa_t)
+    kept, dropped = filter_stories([cbs], settings, state, datetime(2026, 12, 24, 13, 30, tzinfo=timezone.utc))
+    assert not kept and any(x is cbs and r.startswith("another outlet's version of a story the session skipped: Christmas 2026")
+                            for x, r in dropped), dropped
+    # ... and two outlets' guides in one run are one draft
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"], state.data["skipped"] = {}, {}, {}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=datetime(2026, 12, 23, 18, 30, tzinfo=timezone.utc), stories=[wfaa, cbs], publisher_name="dryrun")
+    assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
+    assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped

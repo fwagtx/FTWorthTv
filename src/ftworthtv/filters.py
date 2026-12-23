@@ -7756,6 +7756,40 @@ def stale_closure(story: Story, now: datetime) -> bool:
     return story.age_hours(now) > CLOSURE_MAX_AGE_HOURS
 
 
+# Dec 23, render 1204: WFAA's "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?" and CBS
+# News Texas's "Need to handle last-minute Christmas shopping? What's open and closed in North Texas." were both held for
+# Christmas Eve by the community cap: two outlets' lists of the same stores and offices, and no repeat check knew them for one
+# story, so the page would have posted the second after the first. Two guides to what is open over the same holiday are one
+# story; a guide that names no holiday is any holiday's. A city's own closings notice ("2026 Christmas Closings and Service
+# Schedules in Arlington") is its services' schedule, not a guide, and stays its own post
+_OPEN_GUIDE_RE = re.compile(r"\bopen (?:and|or|&|/) closed\b|\bclosed (?:and|or|&|/) open\b|\bwhat['’]?s (?:open|closed)\b|"
+                            r"\bholiday hours\b", re.I)
+_HOLIDAY_KEYS = (("christmas", re.compile(r"\bchristmas|\bxmas\b|\bdec(?:ember|\.)? 2[45]\b", re.I)),
+                 ("new year", re.compile(r"\bnew year['’]?s?\b|\bjan(?:uary|\.)? 1(?:st)?\b(?![\d,])", re.I)),
+                 ("thanksgiving", re.compile(r"\bthanksgiving\b", re.I)),
+                 ("easter", re.compile(r"\beaster\b", re.I)),
+                 ("memorial day", re.compile(r"\bmemorial day\b", re.I)),
+                 ("labor day", re.compile(r"\blabor day\b", re.I)),
+                 ("july 4", re.compile(r"\bjuly 4(?:th)?\b|\bfourth of july\b|\bindependence day\b", re.I)),
+                 ("juneteenth", re.compile(r"\bjuneteenth\b", re.I)),
+                 ("mlk day", re.compile(r"\bmlk\b|\bmartin luther king\b", re.I)),
+                 ("presidents day", re.compile(r"\bpresidents['’]? day\b", re.I)),
+                 ("veterans day", re.compile(r"\bveterans['’]? day\b", re.I)))
+
+
+def holidays_named(text: str) -> set[str]:
+    """The holidays a headline names: {"christmas"} for "Christmas Eve and Dec. 25"."""
+    return {key for key, rx in _HOLIDAY_KEYS if rx.search(text or "")}
+
+
+def same_hours_guide(title: str, other_title: str) -> bool:
+    """Two guides to what is open and closed over the same holiday, from two outlets (render 1204)."""
+    if not (_OPEN_GUIDE_RE.search(title or "") and _OPEN_GUIDE_RE.search(other_title or "")):
+        return False
+    mine, theirs = holidays_named(title), holidays_named(other_title)
+    return not mine or not theirs or bool(mine & theirs)
+
+
 def is_fresh(story: Story, now: datetime, max_age_hours: float) -> bool:
     if story.source_kind in ("nws_alert", "nws_forecast", "event", "event_roundup", "wanted", "arrest_log", "culture", "submission"):
         return True
@@ -8153,7 +8187,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
                                        or same_store_news(x, story.summary or "", y)
-                                       or same_ruling(x, y))                 # one court ruling, two outlets (render 1020)
+                                       or same_ruling(x, y)                  # one court ruling, two outlets (render 1020)
+                                       or same_hours_guide(x, y))            # two outlets' Christmas Eve guides (render 1204)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
@@ -8195,7 +8230,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, f"a team's arena project the page has posted {VENUE_SAGA_POSTS} times in two days: {saga[:60]}"))
             continue
         # Nov 24: WFAA's "Texas A&M names Dr. John Thornton as Interim Athletic Director", a day after the session skipped ESPN's
-        stwin = next((t for t in skipped_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)), None)
+        stwin = next((t for t in skipped_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)
+                      or same_hours_guide(story.title, t)), None)
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))
             continue
