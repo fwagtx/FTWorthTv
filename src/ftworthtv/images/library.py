@@ -502,8 +502,8 @@ _PATRONS_RE = re.compile(r"\b(?:frequented|visited|loved|beloved|adored|favou?re
                          r"tourists)\b", re.I)
 # ... and a restaurant, a bar or a meal out takes a campus or a school only when its headline, past who eats there, names it
 # ("UNT opens new dining hall"): the campus is where the customers study, not where the restaurant is
-CAMPUS_TOPICS = {"tcu", "tcu-football", "uta", "uta-sports", "unt", "unt-football", "smu", "smu-football", "baylor", "texas-tech",
-                 "ut-austin", "ut-football", "texas-am", "schools", "school-bus", "keller-isd", "northwest-isd"}
+CUSTOMER_CAMPUS_TOPICS = {"tcu", "tcu-football", "uta", "uta-sports", "unt", "unt-football", "smu", "smu-football", "baylor", "texas-tech",
+                          "ut-austin", "ut-football", "texas-am", "schools", "school-bus", "keller-isd", "northwest-isd"}
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -957,7 +957,7 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         out = [t for t in out if t != "christmas" and (t not in GENERIC_CITY_TOPICS | OTHER_CITY_SKYLINES
                                                        or any(w in head for w in _CITY_VIEW_WORDS.get(t, ())))]
         # Dec 21, render 1128: nor its customers' campus ("frequented by UNT students" drew UNT's Crumley Hall)
-        out = [t for t in out if t not in CAMPUS_TOPICS or any(phrase_in(p, head) for ps, tp in TOPIC_RULES if tp == t for p in ps)]
+        out = [t for t in out if t not in CUSTOMER_CAMPUS_TOPICS or any(phrase_in(p, head) for ps, tp in TOPIC_RULES if tp == t for p in ps)]
     if title and _ANIMAL_SUBJECT_RE.search(title):
         # Dec 16, render 949: NBC 5's "Forget reindeer. Fort Worth has bison for the holidays" drew the downtown skyline over a
         # parking lot: an animal the headline names takes that animal or no picture; a headline that names downtown, Sundance

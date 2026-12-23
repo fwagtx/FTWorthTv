@@ -1765,7 +1765,7 @@ _MONTH_DAY = (r"(?:jan(?:uary|\.)?|feb(?:ruary|\.)?|mar(?:ch|\.)?|apr(?:il|\.)?|
 _OLD_DAY_RE = re.compile(r"\b" + _MONTH_DAY + r",?\s+((?:1[89]|20)\d\d)\b|(?:^|[.!?]\s+)in\s+(?:the\s+(?:spring|summer|fall|"
                          r"autumn|winter)\s+of\s+)?((?:1[89]|20)\d\d),", re.I)
 _YEAR_RE = re.compile(r"\b((?:1[89]|20)\d\d)\b")
-_QUOTED_RE = re.compile(r"“[^”]{0,600}”|\"[^\"]{0,600}\"")
+_HISTORY_QUOTE_RE = re.compile(r"“[^”]{0,600}”|\"[^\"]{0,600}\"")
 _TODAY_HOOK_RE = re.compile(
     r"\b(?:today|tonight|yesterday|tomorrow|this (?:week|weekend|morning|afternoon|evening|month|season|year|spring|summer|"
     r"fall|winter)|last (?:week|night|weekend|month)|next (?:week|month|season|year)|(?:mon|tues|wednes|thurs|fri|satur|sun)"
@@ -1808,7 +1808,7 @@ def history_feature(title: str, summary: str = "", now: datetime | None = None) 
     text = f"{t} {s}"
     if any(int(y) >= year_now - 1 for y in _YEAR_RE.findall(text)):
         return False
-    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", text))
+    return not _TODAY_HOOK_RE.search(_HISTORY_QUOTE_RE.sub(" ", text))
 
 
 # Dec 21, render 1132: KXAN's "The 2006 Rose Bowl through the eyes of current Longhorns" (Horns Report: today's players remember
@@ -1835,7 +1835,7 @@ def old_year_memories(title: str, now: datetime | None = None) -> bool:
         return False
     if "?" in t or _NEW_FINDING_RE.search(t) or not _MEMORY_FRAME_RE.search(t):
         return False
-    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", t))
+    return not _TODAY_HOOK_RE.search(_HISTORY_QUOTE_RE.sub(" ", t))
 
 
 # Dec 19, render 1040: MLB.com's "When the great Ted Williams managed Rangers in their inaugural season" (the team site's Rangers
@@ -1869,7 +1869,7 @@ def then_story(title: str, summary: str = "") -> bool:
         return False
     if not (_WHEN_THEN_RE.search(t) or _OLD_FIRST_SEASON_RE.search(t)):
         return False
-    return not _TODAY_HOOK_RE.search(_QUOTED_RE.sub(" ", f"{t} {summary or ''}"))
+    return not _TODAY_HOOK_RE.search(_HISTORY_QUOTE_RE.sub(" ", f"{t} {summary or ''}"))
 
 
 # Dec 11, render 770: WFAA's YouTube "DFW Weather: Chilly and breezy start to the weekend is ahead" was drafted as a link post
@@ -4127,7 +4127,7 @@ def same_game(a: str, b: str) -> bool:
     return len(units) >= 2
 
 
-_WEEKDAY_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
+_GAME_WEEKDAY_RE = re.compile(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b")
 
 
 def result_sentence(summary: str) -> str:
@@ -4224,7 +4224,7 @@ def game_told_hours(title: str, summary: str, url: str, posted_title: str, poste
 
 def game_weekday(summary: str) -> str:
     """The weekday the lead's score sentence puts the game on ("... Friday night"), in lower case, or ""."""
-    m = _WEEKDAY_RE.search(result_sentence(summary))
+    m = _GAME_WEEKDAY_RE.search(result_sentence(summary))
     return m.group(1).lower() if m else ""
 
 
@@ -4853,8 +4853,8 @@ _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
 _GUNFIRE_RE = re.compile(r"\b(?:shots? (?:were |was |being )?fired|fired (?:shots?|rounds?|at|into|upon|on|a gun|a weapon)|"
                          r"gunfire|opened fire|fire[sd]? (?:upon|on) )", re.I)
-_ROLE_RE = re.compile(r"\b(?:coach|coordinator|manager|president|chief|director|ceo|superintendent|chancellor|principal|commissioner|"
-                      r"chair(?:man|woman)?|pastor|executive|officer|athletic director|ad|gm|head coach|staff|employee)\b", re.I)
+_PERSONNEL_ROLE_RE = re.compile(r"\b(?:coach|coordinator|manager|president|chief|director|ceo|superintendent|chancellor|principal|commissioner|"
+                                r"chair(?:man|woman)?|pastor|executive|officer|athletic director|ad|gm|head coach|staff|employee)\b", re.I)
 _HIRE_RE = re.compile(r"\b(?:names?|named|hires?|hired|tabs?|promotes?|promoted|picks?|selects?|introduces?|interim|replacement|successor)\b", re.I)
 _FULL_NAME_RE = re.compile(r"\b([A-Z][a-z]+(?:\s[A-Z][a-z]+){1,2})\b")
 
@@ -4891,7 +4891,7 @@ def same_personnel_news(title: str, summary: str, posted_title: str) -> bool:
     if _HIRE_RE.search(title or "") and not _HIRE_RE.search(posted_title or ""):
         return False
     text = _GUNFIRE_RE.sub(" ", f"{title or ''} {(summary or '')[:500]}")
-    if not _PERSONNEL_RE.search(text) or not (_ROLE_RE.search(text) or _ROLE_RE.search(posted)):
+    if not _PERSONNEL_RE.search(text) or not (_PERSONNEL_ROLE_RE.search(text) or _PERSONNEL_ROLE_RE.search(posted)):
         return False                     # Nov 22: "catches fire in Fort Worth" was read as the firing of a "Fort Worth"
     from .images.subject import _is_place, looks_like_person
     names = [n for n in _FULL_NAME_RE.findall(posted) if looks_like_person(n) and not _is_place(n)]
@@ -5995,9 +5995,9 @@ _FURTHER_ARREST_RE = re.compile(r"\b(?:second|2nd|third|3rd|another|other|more|a
                                 r"(?:suspects?|arrests?|m[ae]n|wom[ae]n|teens?|teenagers?|juveniles?|people|persons?)\b", re.I)
 _COURT_STAGE_RE = re.compile(r"\b(?:indict(?:s|ed|ment)?|convict(?:s|ed|ion)?|sentenc(?:e|ed|es|ing)|pleads?|pleaded|guilty|"
                              r"trial|verdict|jury)\b", re.I)
-_VICTIM_COUNT_RE = re.compile(r"\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons|men|women|teens|"
-                              r"teenagers|victims|adults|children|kids|students|others)\b", re.I)
-_COUNT_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+_VICTIM_NUMBER_RE = re.compile(r"(?<![\d,])\b(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|persons|men|women|teens|"
+                               r"teenagers|victims|adults|children|kids|students|others)\b", re.I)
+_VICTIM_NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 
 
 def _victim_count(title: str) -> int | None:
@@ -6006,11 +6006,12 @@ def _victim_count(title: str) -> int | None:
         return 2
     if re.search(r"\btriple\b", title or "", re.I):
         return 3
-    m = _VICTIM_COUNT_RE.search(title or "")
+    # "3 injured", "1 dead", "Two killed" (same_count_incident's reading), else "2 students", "three others"; a number either way
+    m = _VICTIM_COUNT_RE.search(title or "") or _VICTIM_NUMBER_RE.search(title or "")
     if not m:
         return None
     word = m.group(1).lower()
-    return int(word) if word.isdigit() else _COUNT_WORDS.get(word)
+    return int(word) if word.isdigit() else _VICTIM_NUMBER_WORDS.get(word)
 
 
 def same_small_city_arrest(title: str, summary: str, posted_title: str) -> bool:

@@ -3248,8 +3248,8 @@ def salvage_day_cut(text: str, min_words: int = 8) -> str:
 # Nov 26, render 279: AP's lead spelled "Mavrick Bourque" under WFAA's headline "Mavrik Bourque", and the caption took the
 # lead's spelling: a person the headline names keeps the headline's spelling
 _NAME_PAIR_RE = re.compile(r"\b([A-Z][a-z]{3,}(?:[-'’][A-Z]?[a-z]+)?)\s+([A-Z][a-z]+(?:[-'’][A-Z]?[a-z]+)?)\b")
-_NOT_FIRST_NAMES = {"north", "south", "east", "west", "fort", "lake", "grand", "saint", "port", "new", "upper", "lower", "great",
-                    "texas", "dallas", "tarrant", "county", "city", "state", "police", "fire", "the", "this", "that", "with", "from"}
+_PLACE_FIRST_WORDS = {"north", "south", "east", "west", "fort", "lake", "grand", "saint", "port", "new", "upper", "lower", "great",
+                      "texas", "dallas", "tarrant", "county", "city", "state", "police", "fire", "the", "this", "that", "with", "from"}
 
 
 def _near_spelling(a: str, b: str) -> bool:
@@ -3264,7 +3264,7 @@ def headline_spelling(text: str, title: str) -> str:
     if not text or not title:
         return text
     for first, last in _NAME_PAIR_RE.findall(title):
-        if first.lower() in _NOT_FIRST_NAMES:
+        if first.lower() in _PLACE_FIRST_WORDS:
             continue
 
         def fix(m: re.Match, first: str = first, last: str = last) -> str:
