@@ -333,7 +333,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             continue
         from .writer import cut_off
         undated = bool(story.extra.get("feed_date_unreliable"))
-        if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "") or undated):
+        from .sources.article import dek_misses_headline
+        if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "") or undated
+                                                                                           or dek_misses_headline(story.title, story.summary or "")):
+            # Dec 23, render 1183: a feed summary that says under a third of the headline's words is an older version's dek
             from .sources.article import enrich_summary
             enrich_summary(story)      # the feed gave a teaser (short, or cut off with "..."): read the article lead
             from .filters import adviser_qa, sponsored
@@ -686,7 +689,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 report.skipped.append((story, f"a forecast headline for {day}, the day it would go out, rendered after 9 pm"))
                 continue
         from .writer import drop_stale_weekdays, passed_window, shift_stale_month
-        undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
+        try:
+            first_published = datetime.fromisoformat(str(story.extra.get("page_published"))) if story.extra.get("page_published") else None
+        except ValueError:
+            first_published = None
+        undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz), first_published)   # render 1183
         undated = shift_stale_month(undated, now.astimezone(settings.tz),
                                     story.published.astimezone(settings.tz) if story.published else None)
         from .writer import drop_passed_commute

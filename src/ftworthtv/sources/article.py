@@ -326,12 +326,29 @@ def unedited_resend(info: dict, feed_date: datetime | None) -> bool:
     return (feed_date - mod).total_seconds() > REDATED_AFTER_HOURS * 3600
 
 
+# Dec 23, render 1183: WFAA's feed kept the dek of its Dec 16 story ("Scooby, a 3-year-old Belgian Malinois, required 23
+# stitches to his face after the attack from a suspect who slashed him while standing on the other side of a fence.") under the
+# page's updated headline "Dallas police arrest man who allegedly slashed dog's face with machete": 164 characters passed as a
+# full summary, the page was never read, and the caption never said anyone had been arrested. A summary that says under a
+# third of the headline's words is an older version's dek: the page is read, and its lead takes the dek's place when the
+# lead tells the headline and the dek does not
+def dek_misses_headline(title: str, summary: str) -> bool:
+    """'Scooby, a 3-year-old Belgian Malinois, required 23 stitches ...' under 'Dallas police arrest man who allegedly slashed
+    dog's face with machete' (2 of the headline's 9 words) -> True (render 1183)."""
+    t = _words(title)
+    if len(t) < 4 or not (summary or "").strip():
+        return False
+    return len(t & _words(summary)) < max(2, len(t) // 3)
+
+
 def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
     from ..writer import cut_off
     undated = bool(story.extra.get("feed_date_unreliable"))
-    if ((len(story.summary or "") >= min_len and not cut_off(story.summary or "")) and not undated) or not story.url:
+    stale = dek_misses_headline(story.title, story.summary or "")     # an older version's dek (render 1183)
+    if ((len(story.summary or "") >= min_len and not cut_off(story.summary or "")) and not undated and not stale) \
+            or not story.url:
         return story                                # a 165-character teaser ending in "..." is still a teaser
     try:
         info = fetch_article(story.url)
@@ -353,6 +370,12 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
     if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
         log.info("article text does not match the story (%s); keeping the feed summary", story.title[:50])
         return story
+    if info.get("published"):
+        # Dec 23, render 1183: the page's own first date. WFAA's dog-attack story was first published on Dec. 16 and updated
+        # with the arrest on Dec. 22; its "... on Saturday" meant Dec. 12, and posted on Dec. 23 it reads as Dec. 19
+        # (writer.drop_stale_weekdays)
+        first = info["published"] if info["published"].tzinfo else info["published"].replace(tzinfo=timezone.utc)
+        story.extra["page_published"] = first.isoformat()
     from ..writer import PLAYER_PLACEHOLDER_RE
     body = PLAYER_PLACEHOLDER_RE.sub(" ", _PAGE_CHROME_RE.sub(" ", info.get("summary", "") or ""))   # WFAA's player placeholder (Dec 2)
     body = re.sub(r"\s{2,}", " ", body).strip()
@@ -365,6 +388,11 @@ def enrich_summary(story: Story, min_len: int = 160) -> Story:
         # Dec 3, render 473: the Fort Worth Business Press page's description was its lead cut at 160 characters, mid-word
         # ("... to host a large-scale holi"); the full stop added below made "holi." a sentence and the caption kept it while
         # the whole sentence, one line later, was dropped as its repeat: a cut copy of the lead is not a dek
+        description = ""
+    if stale and description and body and _alnum(description)[:120] == _alnum(story.summary or "")[:120] \
+            and not dek_misses_headline(story.title, body[:400]):
+        # the feed's summary was the older version's dek and the page still carries it; the page's lead tells the headline
+        # (render 1183). A dek of its own beside the lead ("Reed suffered multiple unconfirmed injuries ...", Nov 28) stays
         description = ""
     if description and body and not re.search(r"[.!?…\"'”’)]$", description):
         # Nov 28, render 330: CBS Sports' dek "Reed suffered multiple unconfirmed injuries at WWE Crown Jewel on Nov. 7" ran

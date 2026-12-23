@@ -3507,11 +3507,20 @@ _MONTH_NUM = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul":
 _DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
 
-def drop_stale_weekdays(caption: str, now_local: datetime) -> str:
-    """The caption without a past weekday that its own date shows may be six or more days back."""
+# Dec 23, render 1183: WFAA's "Dallas police arrest man who allegedly slashed dog's face with machete" was first published on
+# Dec. 16 and updated with the arrest on Dec. 22; its older lines kept "said Roy Espinoza of the injuries to his dog Scooby on
+# Saturday", which meant Dec. 12 and, posted on Dec. 23, reads as Dec. 19. When the article page was first published six or
+# more days back, a bare weekday may belong to its first week: every one goes ("Tuesday, Dec. 22" keeps its date)
+def drop_stale_weekdays(caption: str, now_local: datetime, first_published: datetime | None = None) -> str:
+    """The caption without a past weekday that its own date shows may be six or more days back, and without any bare weekday
+    when the article page itself was first published six or more days back (render 1183)."""
     from datetime import date
     text = caption or ""
     stale = set()
+    if first_published is not None:
+        first = first_published if first_published.tzinfo else first_published.replace(tzinfo=now_local.tzinfo)
+        if (now_local.date() - first.astimezone(now_local.tzinfo).date()).days >= 6:
+            stale.update(_DAY_NAMES)
     ends = [0] + [m.end() for m in _SENT_END_RE.finditer(text)] + [len(text)]
     for m in _CAPTION_DATE_RE.finditer(text):
         sent = text[max(e for e in ends if e <= m.start()):min(e for e in ends if e > m.start())]

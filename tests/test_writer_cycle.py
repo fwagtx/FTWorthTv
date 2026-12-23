@@ -14363,6 +14363,57 @@ def test_render_1112_a_launch_held_by_weather_is_no_forecast_and_an_outlets_own_
     assert not kept and "its own reporting" in dict((s.id, r) for s, r in dropped).get("4443b29260ddb823", ""), dropped
 
 
+def test_render_1183_an_older_versions_dek_reads_the_page_and_its_old_weekdays_go(settings, monkeypatch):
+    """Dec 23, render 1183: WFAA's feed kept its Dec. 16 dek ("Scooby, a 3-year-old Belgian Malinois, required 23 stitches ...")
+    under the updated headline "Dallas police arrest man who allegedly slashed dog's face with machete": at 164 characters it
+    passed as a full summary, and the caption never said anyone had been arrested. The page's lead now takes its place, and the
+    page's own first date (Dec. 16) takes the older lines' "on Saturday" (Dec. 12, read as Dec. 19) out."""
+    from ftworthtv.sources import article
+    from ftworthtv.sources.article import dek_misses_headline, enrich_summary
+    from ftworthtv.writer import drop_stale_weekdays, write_copy
+
+    title = "Dallas police arrest man who allegedly slashed dog's face with machete"
+    dek = ("Scooby, a 3-year-old Belgian Malinois, required 23 stitches to his face after the attack from a suspect who slashed "
+           "him while standing on the other side of a fence.")
+    assert dek_misses_headline(title, dek)
+    for t, s in (("Stars scoring leader Jason Robertson leaves game vs. Calgary with lower-body injury",
+                  "Dallas Stars scoring leader Jason Robertson left Tuesday night’s game against Calgary late in the first period "
+                  "with a lower-body injury."),
+                 ("Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids",
+                  "Dallas police are asking for help finding the suspects who allegedly stole toys donated for 1,700 children."),
+                 ("Fort Worth resident receives approval for major backyard reno after pushback from neighbors",
+                  "Renovation of a north Fort Worth house began in memory of the homeowner’s late wife. It received city approval "
+                  "despite neighbor pushback."),
+                 ("Shooting", "Police are investigating.")):
+        assert not dek_misses_headline(t, s), t
+
+    body = ("DALLAS — Dallas Police announced they've arrested the man accused of slashing a dog with a machete. Police said they "
+            "arrested 39-year-old Juan Torrez Tuesday, Dec. 22 and charged him with Cruelty to Non-Livestock/Torture, a third-degree "
+            "felony and Failure to Comply Sex Offender Duty to Register, a third-degree felony. A 3-year-old Belgian Malinois named "
+            "Scooby is recovering with 23 stitches to his face following the attack. \"Really honest, I was shocked,\" said Roy "
+            "Espinoza of the injuries to his dog Scooby on Saturday. The energetic dog that usually greets him at their corner lot "
+            "fence when he comes home was found in a far corner of the yard covered in blood.")
+    monkeypatch.setattr(article, "fetch_article", lambda url: {"title": title, "description": dek, "summary": body,
+                                                               "published": datetime(2026, 12, 17, 4, 16, tzinfo=timezone.utc)})
+    dog = Story(id="4ebc8af5fbff38d0", source="WFAA", source_kind="rss", category="crime", title=title, summary=dek,
+                url="https://www.wfaa.com/article/news/crime/dallas-police-search-for-suspect-who-slashed-dogs-face-with-machete/287-62a",
+                published=datetime(2026, 12, 23, 2, 58, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    enrich_summary(dog)
+    assert dog.summary.startswith("DALLAS — Dallas Police announced they've arrested") and "Scooby, a 3-year-old" not in dog.summary
+    assert dog.extra["page_published"].startswith("2026-12-17")
+
+    now = datetime(2026, 12, 23, 13, 43, tzinfo=timezone.utc)
+    copy, _ = write_copy(dog, settings, now, force_template=True)
+    assert copy.caption.startswith("Dallas Police announced they've arrested the man accused of slashing a dog with a machete."), \
+        copy.caption
+    assert "on Saturday" in copy.caption, copy.caption
+    caption = drop_stale_weekdays(copy.caption, now.astimezone(settings.tz), datetime.fromisoformat(dog.extra["page_published"]))
+    assert "Saturday" not in caption and "Tuesday, Dec. 22" in caption and "his dog Scooby." in caption, caption
+    assert drop_stale_weekdays(copy.caption, now.astimezone(settings.tz)) == copy.caption          # no page date: as before
+    fresh = datetime(2026, 12, 22, 20, 0, tzinfo=timezone.utc)                                       # first published yesterday
+    assert drop_stale_weekdays(copy.caption, now.astimezone(settings.tz), fresh) == copy.caption
+
+
 def test_render_1181_the_dek_again_with_its_score_a_quote_with_no_speaker_and_a_live_look(settings):
     """Dec 23, render 1181: WFAA's (the AP's) Robertson story opened on its dek, which leaves out the result, and the AP lede
     that gives it ("... left Tuesday night's 5-2 win over Calgary ...") went as its repeat; the caption ended on a quote whose
