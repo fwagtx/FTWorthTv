@@ -1,0 +1,71 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-165556/01-former-fort-worth-councilman-cary-moon-arrested/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-165556/01-former-fort-worth-councilman-cary-moon-arrested/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Former Fort Worth councilman Cary Moon arrested on second DWI charge",
+    "caption": "Former Fort Worth City Council member Cary Moon was arrested Dec. 12 and charged with driving while intoxicated, but he told the Fort Worth Report he was parked on private property and not driving at the time. Moon said he was parked in his truck with the engine running when Hurst police approached him outside a bar.\n\n“I’ve just got to let the process play out,” Moon said Wednesday. He speculated that would take several months.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/23/former-fort-worth-councilman-cary-moon-arrested-on-second-dwi-charge/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Burleson, TX"
+  },
+  "story": {
+    "id": "fac241f1d237f1d7",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Former Fort Worth councilman Cary Moon arrested on second DWI charge",
+    "summary": "Moon said he was parked in his truck with the engine running when Hurst police approached him outside a bar. Former Fort Worth City Council member Cary Moon was arrested Dec. 12 and charged with driving while intoxicated, but he told the Fort Worth Report he was parked on private property and not driving at the time. “I’ve just got to let the process play out,” Moon said Wednesday. He speculated that would take several months. Hurst police made the arrest, Moon said. He was booked into the Tarrant County jail at 12:51 p.m. Dec. 12, made $1,500 bond and was released at 6:25 p.m. the same day, the Tarrant County Sheriff’s Office said. This is Moon’s second DWI charge in six years. In 2020, Burleson police arrested Moon on suspicion of driving while intoxicated, a charge to which he pleaded no contest in 2021. However, he spent 45 nights in jail in 2023 for violating his probation…",
+    "url": "https://fortworthreport.org/2026/12/23/former-fort-worth-councilman-cary-moon-arrested-on-second-dwi-charge/",
+    "published": "2026-12-23T22:40:34+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/CaryMoon-TarrantCountyJail-BookingPhoto-Dec122026-300x180.jpg",
+    "image_credit": "Photo: Tarrant County Sheriff's Office / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-23T22:40:34+00:00",
+      "page_caption": "Cary Moon, in Tarrant County Sheriff's booking photo, Dec. 12, 2026 (Tarrant County Sheriff's Office)",
+      "page_credit": "Tarrant County Sheriff's Office",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/CaryMoon-TarrantCountyJail-BookingPhoto-Dec122026.jpg?fit=2500%2C1500&ssl=1",
+          "caption": "Cary Moon, in Tarrant County Sheriff's booking photo, Dec. 12, 2026 (Tarrant County Sheriff's Office)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_2118-scaled.jpg?fit=2560%2C1920&ssl=1",
+          "caption": "Heritage Homeowners Association President Brian Black, second from right, announces the association’s decision to voluntarily dismiss two lawsuits against Keller ISD during a Dec. 15, 2026, news conference at the Heritage Clubhouse in north Fort Worth. Legal task force members Kyle Carney, Alicia Ortiz and Cary Moon stand alongside him. (Matthew Sgroi | Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "crime",
+    "relevance": 5,
+    "score": 1.7038
+  }
+}
