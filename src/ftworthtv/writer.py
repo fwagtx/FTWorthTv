@@ -3710,6 +3710,35 @@ def spent_day_sentence(caption: str, at_local: datetime) -> str:
     return next((s for s in sents if s not in kept), "")
 
 
+# Dec 22, render 1174: CBS's "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day" was
+# rendered at 9:21 pm that Tuesday and queued for 9:35, after the line of storms had crossed Tarrant County (the Weather
+# Service's statement for it ran until 9:15). The card shows the headline, and from 9 pm on a headline that forecasts the day
+# it goes out on is spent, whatever the caption kept about tonight
+SPENT_HEADLINE_HOUR = 21
+_FORECAST_HEADLINE_RE = re.compile(r"\b(?:possible|expected|likely|chances?|threats?|risks?|forecast|could|may|will|weather day|"
+                                   r"on the way|ahead|coming|returns?|arrives?|moves? in|in store|outlook|to bring|brings?)\b", re.I)
+_LATER_THAN_TODAY_RE = re.compile(r"\b(?:tonight|overnight|evening|night|tomorrow|weekend|this week|next week|holiday)\b|"
+                                  r"\blate\s+(?:today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.I)
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def spent_day_headline(title: str, at_local: datetime) -> str:
+    """The day a forecast headline names ("... storms possible in North Texas Tuesday ...") when that is the day the post
+    goes out and it goes out at 9 pm or later, or "". A headline that looks to tonight, late in the day or another day
+    ("Tuesday night", "late Tuesday", "freeze arrives Wednesday after Tuesday's storms") stays, and so does a report of the
+    day ("Tuesday's storms leave ...", no forecast word)."""
+    if at_local.hour < SPENT_HEADLINE_HOUR:
+        return ""
+    text = collapse_ws(title or "")
+    if _LATER_THAN_TODAY_RE.search(text) or not _FORECAST_HEADLINE_RE.search(text):
+        return ""
+    today = at_local.strftime("%A").lower()
+    if any(re.search(rf"\b{d}\b", text, re.I) for d in _WEEKDAYS if d != today):
+        return ""
+    m = re.search(rf"\b(today|{today})\b", text, re.I)
+    return m.group(1) if m else ""
+
+
 _WEATHER_PRODUCT_RE =re.compile(r"\b(?:watch|warning|advisory|alert|weather day)\b", re.I)
 
 

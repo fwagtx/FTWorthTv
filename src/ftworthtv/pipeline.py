@@ -680,6 +680,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if morning:                # Dec 14, render 866: "Monday in North Texas is off to a chilly, windy start" at 2:43 pm
                 report.skipped.append((story, f"a forecast written for this morning, going out after noon: {morning[:80]}"))
                 continue
+            from .writer import spent_day_headline
+            day = spent_day_headline(copy.headline or story.title, now.astimezone(settings.tz))
+            if day:                    # Dec 22, render 1174: "... storms possible in North Texas Tuesday ..." at 9:21 pm Tuesday
+                report.skipped.append((story, f"a forecast headline for {day}, the day it would go out, rendered after 9 pm"))
+                continue
         from .writer import drop_stale_weekdays, passed_window, shift_stale_month
         undated = drop_stale_weekdays(copy.caption or "", now.astimezone(settings.tz))
         undated = shift_stale_month(undated, now.astimezone(settings.tz),

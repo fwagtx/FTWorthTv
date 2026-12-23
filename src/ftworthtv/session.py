@@ -241,10 +241,14 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
             problems.append(f"it looks ahead to a time of day that is over by {at:%H:%M}: {stale[:90]}")
         if (draft.copy.category or "") == "weather":
             # Dec 10, render 741: "On Thursday, North Texans can expect it to be sunny ..." going out that Thursday evening
-            from .writer import spent_day_sentence
+            from .writer import spent_day_headline, spent_day_sentence
             spent = spent_day_sentence(draft.copy.caption or "", at)
             if spent:
                 problems.append(f"it forecasts a day that is spent by {at:%H:%M}: {spent[:90]}")
+            # Dec 22, render 1174: "... storms possible in North Texas Tuesday ..." queued for 9:35 pm that Tuesday
+            day = spent_day_headline(draft.copy.headline or draft.story.title, at)
+            if day:
+                problems.append(f"its headline forecasts {day}, the day it goes out, and goes out at {at:%H:%M}: the day is spent")
             # Dec 14, render 866: a morning forecast ("Monday in North Texas is off to a chilly, windy start") queued for 2:57 pm
             from .writer import spent_morning_start
             morning = spent_morning_start(draft.copy.caption or "", at)

@@ -15346,3 +15346,46 @@ def test_render_1162_the_lead_photo_keeps_its_own_credit():
     assert photo_credit('<figure><figcaption>Fans cheer. (Cecilia Lenzen | Fort Worth Report)</figcaption></figure>', {}) \
         == "Cecilia Lenzen | Fort Worth Report"
 
+
+
+def test_render_1174_a_forecast_headline_for_the_day_it_goes_out_is_spent_from_9_pm(settings):
+    """Dec 22, render 1174: CBS's "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day"
+    was rendered at 9:21 pm that Tuesday and queued for 9:35, after the line of storms had crossed Tarrant County. The text
+    card shows nothing but the headline: from 9 pm on, a forecast headline for the day it goes out on is spent. Tonight's,
+    tomorrow's and a report of the day stay."""
+    import inspect
+    from zoneinfo import ZoneInfo
+    from ftworthtv import session
+    from ftworthtv.pipeline import run
+    from ftworthtv.writer import SPENT_HEADLINE_HOUR, spent_day_headline
+    tz = ZoneInfo("America/Chicago")
+
+    def at(h, m=0, day=22):                                                      # Dec 22, 2026 is a Tuesday
+        return datetime(2026, 12, day, h, m, tzinfo=tz)
+    title = "Hail, damaging winds, storms possible in North Texas Tuesday for First Alert Weather Day"
+    assert SPENT_HEADLINE_HOUR == 21
+    assert spent_day_headline(title, at(21, 35)) == "Tuesday"
+    assert spent_day_headline(title, at(21, 0)) == "Tuesday"
+    assert spent_day_headline(title, at(20, 55)) == ""                            # the storms were still to come
+    assert spent_day_headline(title, at(21, 35, day=21)) == ""                    # Monday night: tomorrow's forecast
+    assert spent_day_headline("First Alert Weather Day: storms expected today", at(22)) == "today"
+    for kept in ("Storms possible Tuesday night in North Texas", "Strong storms possible late Tuesday",
+                 "Freeze arrives Wednesday after Tuesday's storms", "Tuesday's storms leave thousands without power",
+                 "Wind advisory Wednesday as colder air moves in", "Storms tonight, then a freeze for Christmas Eve"):
+        assert spent_day_headline(kept, at(21, 35)) == "", kept
+    # the queue reads the headline at the time the post goes out, and the render at the time it is drafted
+    assert "spent_day_headline(" in inspect.getsource(session)
+
+    now = datetime(2026, 12, 23, 3, 21, tzinfo=timezone.utc)                      # Tuesday, 9:21 pm Central
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    summary = ("Most of the storms will be to our east by about 11 p.m. Tuesday night. A cold front will drape across the "
+               "region Tuesday night, colliding with enough moisture and instability for strong to severe storms to develop. "
+               "The Storm Prediction Center has already highlighted a chance for severe weather; the area that is expected to "
+               "see scattered severe storms is to the north of the metroplex.")
+    stories = [Story(id="cbs-fawd-tuesday", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                     url="https://www.cbsnews.com/texas/news/north-texas-fawd-storms-12-22-2026/",
+                     published=now - timedelta(minutes=15), extra={"feed_title": "Home - CBS Texas", "scope": "dfw"})]
+    report = run(settings, now=now, stories=stories, publisher_name="dryrun")
+    assert not report.drafts, [(d.story.title, d.copy.category) for d in report.drafts]
+    assert any(s.id == "cbs-fawd-tuesday" and "forecast headline for Tuesday" in r for s, r in report.skipped), \
+        (report.skipped, report.dropped)
