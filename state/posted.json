@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 14
+    "2026-12-23": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -376,8 +376,8 @@
       "crime": 2,
       "events": 1,
       "other": 1,
-      "politics": 1,
-      "sports": 4,
+      "politics": 2,
+      "sports": 5,
       "weather": 1
     }
   },
@@ -554,7 +554,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 14
+      "rss": 16
     }
   },
   "daily_by_scope": {
@@ -735,7 +735,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 6,
+      "local": 8,
       "texas": 1
     }
   },
@@ -977,7 +977,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T13:06:00-06:00",
+  "last_post_at": "2026-12-23T13:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3391,6 +3391,19 @@
       "source": "Fort Worth Report",
       "title": "Fort Worth ISD students sat down with district leaders. Here’s what they had to say",
       "url": "https://fortworthreport.org/2026/12/01/fort-worth-isd-students-sat-down-with-district-leaders-heres-what-they-had-to-say/"
+    },
+    "56cb802eea1df274": {
+      "at": "2026-12-23T13:31:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "482917890",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4943304094773364748",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Amid property appraisal freeze, Tarrant County seeks guidance from Texas Legislature",
+      "url": "https://fortworthreport.org/2026/12/23/amid-property-appraisal-freeze-tarrant-county-seeks-guidance-from-texas-legislature/"
     },
     "56d20f77fb24ee87": {
       "at": "2026-11-28T09:25:00-06:00",
@@ -7096,6 +7109,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "White Castle vending machine debuts at Dallas Love Field ahead of first Texas location",
       "url": "https://www.fox4news.com/news/white-castle-vending-machine-debuts-dallas-love-field-ahead-first-texas-location"
+    },
+    "c892d647b9da5f1a": {
+      "at": "2026-12-23T13:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Cowboys tight end Jake Ferguson had clean-up surgery on his left knee Wednesday, ending his season, according to sources.",
+      "mode": "photo",
+      "post_id": "482918293",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4984589661426661689",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN NFL",
+      "title": "Cowboys TE Ferguson undergoes season-ending surgery, sources say",
+      "url": "https://www.espn.com/nfl/story/_/id/50867378/sources-cowboys-te-jake-ferguson-season-ending-surgery"
     },
     "c8bd6f14a64a728b": {
       "at": "2026-12-09T06:52:00-06:00",
@@ -11817,7 +11844,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 625,
+  "total_posts": 627,
   "tried": {
     "17c0c7fc28f8230e": {
       "at": "2026-12-23T16:42:52.856983+00:00",
