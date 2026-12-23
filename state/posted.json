@@ -765,6 +765,11 @@
       "reason": "daily cap for politics reached",
       "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
     },
+    "1112798489f091bc": {
+      "at": "2026-12-23T22:20:31.253469+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Need to handle last-minute Christmas shopping? What's open and closed in North Texas."
+    },
     "1415db93f6dbe02a": {
       "at": "2026-12-23T00:43:53.159650+00:00",
       "reason": "daily cap for crime reached",
@@ -800,6 +805,11 @@
       "reason": "daily cap for politics reached",
       "title": "Texas bill could rollback campus speech rules challenged by students"
     },
+    "4776b08d4239a7c5": {
+      "at": "2026-12-23T22:20:31.253467+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Tip from relatives led police to Dallas dog attack suspect, report says"
+    },
     "4885ee6828bef2fb": {
       "at": "2026-12-22T00:16:28.678055+00:00",
       "reason": "daily cap for politics reached",
@@ -829,6 +839,11 @@
       "at": "2026-12-22T14:13:58.036112+00:00",
       "reason": "daily cap for crime reached",
       "title": "Man shot by Dallas ISD officer during robbery of armored truck employee faces federal charges, authorities say"
+    },
+    "5d0cef7fff73dd15": {
+      "at": "2026-12-23T22:20:31.253463+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Tip from family member leads to arrest in Dallas dog attack"
     },
     "5e0284aa9d2e746c": {
       "at": "2026-12-22T02:43:36.564223+00:00",
@@ -905,11 +920,6 @@
       "reason": "daily cap for crime reached",
       "title": "14-year-old girl killed by her mother's ex-boyfriend in North Texas"
     },
-    "c3af321548042776": {
-      "at": "2026-12-21T22:15:34.726473+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police investigate deadly shooting of 18-year-old on Pluto Street"
-    },
     "ca2a3ede6f5b099f": {
       "at": "2026-12-22T05:03:42.180273+00:00",
       "reason": "daily cap for community reached",
@@ -940,6 +950,11 @@
       "reason": "daily cap for community reached",
       "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill"
     },
+    "e08585caee15c72f": {
+      "at": "2026-12-23T22:20:31.253433+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Decorations inside Dallas' viral Preston Hollow 'Christmas House' smashed, police investigating"
+    },
     "e2bf83143d8174f9": {
       "at": "2026-12-22T16:47:42.281022+00:00",
       "reason": "daily cap for community reached",
@@ -955,15 +970,30 @@
       "reason": "daily cap for crime reached",
       "title": "ChatGPT search gives Fort Worth woman new hope in brother's cold case"
     },
+    "efedaff0c79590f1": {
+      "at": "2026-12-23T22:20:31.253454+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Plano police find missing 64-year-old man last seen walking away from home"
+    },
     "f13ee30a03cf1c0f": {
       "at": "2026-12-22T00:44:15.706154+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas man faces federal charges after reportedly robbing armored vehicle, aiming weapon at officer"
     },
+    "f2af16a8ad30bc5c": {
+      "at": "2026-12-23T22:20:31.253475+00:00",
+      "reason": "daily cap for community reached",
+      "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
+    },
     "f9d03288afca149e": {
       "at": "2026-12-21T23:18:01.927360+00:00",
       "reason": "daily cap for politics reached",
       "title": "Gov. Abbott sets special election for North Texas House seat after Democratic winner ruled ineligible"
+    },
+    "fe410dd292e9df52": {
+      "at": "2026-12-23T22:20:31.253458+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Irving police seek suspect in indecent assault of shopper at local store"
     }
   },
   "flags": {},
@@ -11855,6 +11885,11 @@
   },
   "total_posts": 628,
   "tried": {
+    "0fc7bf767e25d77d": {
+      "at": "2026-12-23T22:12:34.965962+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas diaper drive brings hope to domestic violence survivors"
+    },
     "17c0c7fc28f8230e": {
       "at": "2026-12-23T20:42:50.324439+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -11890,6 +11925,11 @@
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
     },
+    "8f6bf9f0402bba99": {
+      "at": "2026-12-23T22:12:34.965962+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "RealPage to move HQ to Frisco"
+    },
     "ba158db753001913": {
       "at": "2026-12-23T13:12:24.833396+00:00",
       "reason": "retry: a live camera's look at DFW Airport ('So far, travel is running smoothly'), a shot to watch and not a report; FOX 4's article carries",
@@ -11905,13 +11945,8 @@
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
-    "cebe6fcd82a0c39a": {
-      "at": "2026-12-22T22:20:11.888730+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Child exploitation lawsuit filed against Roblox, Snapchat after North Texas girl reportedly targeted by predator"
-    },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-23T20:12:43.519217+00:00",
+      "at": "2026-12-23T22:12:34.965962+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
