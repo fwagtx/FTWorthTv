@@ -935,3 +935,25 @@ def test_render_1173_an_app_in_a_crime_story_is_how_it_happened_never_the_pictur
                "Stockyards photo edited in Lightroom.jpg", "Created in 1920 courthouse.jpg"):
         assert not ai_made(ok), ok
 
+
+
+def test_render_1184_a_character_someone_plays_is_never_the_picture():
+    """Dec 23, render 1184: CBS News Texas's "After receiving a kidney from his son, North Texas man becomes Santa to give back
+    the gift of joy" searched "Santa Claus" and drew a store's saxophone-playing Santa figure from Commons."""
+    from ftworthtv.images.subject import played_role, plan_subject, provider_queries
+    title = "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
+    body = ("A North Texas man who received a life-saving kidney transplant from his son is giving back this Christmas by "
+            "dressing up as Santa Claus and spreading holiday cheer, including at the Fort Worth hospital.")
+    assert played_role("Santa", title, body) and played_role("Santa Claus", "", body)
+    assert played_role("Grinch", "Arlington officer dresses as the Grinch to hand out candy canes")
+    assert played_role("Santa Claus", "Fort Worth firefighter plays Santa Claus for kids at Cook Children's")
+    assert played_role("Santa", "Meet the Santa impersonator who has worked Fort Worth malls for 30 years")
+    assert not played_role("Santa", "Santa visits the Fort Worth Zoo on Saturday")
+    assert not played_role("Santa", "Photos with Santa return to Sundance Square")
+    assert not played_role("Santa Claus", "Where to see Santa Claus in Fort Worth this weekend")
+    assert not played_role("Ray Lewis", title, body)
+    plan = plan_subject(title, body, "community")
+    assert plan.private and not plan.search_names and not plan.entity_topics and not plan.fallback_topics
+    assert provider_queries(plan, title, "community") == []
+    for visit in ("Fort Worth families line up for photos with Santa at Sundance Square", "Where to see Santa in Fort Worth this weekend"):
+        assert "Santa" in plan_subject(visit, "", "events").search_names, visit      # a visit from Santa keeps its Santa

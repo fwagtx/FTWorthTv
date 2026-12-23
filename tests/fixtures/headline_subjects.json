@@ -1542,5 +1542,17 @@
    "lottery"
   ],
   "lesson": "Dec 23, render 1178: WFAA's Texas Lottery scratch ticket winner was drafted with the library's \"Filling lottery ticket\" (Santeri Viinamäki, CC BY-SA 4.0), a hand marking a Finnish Lotto play slip: a scratch-off is an instant ticket scratched at the counter, and a draw game's play slip is no picture of it (library._SCRATCH_RE through topic_excluded)"
+ },
+ {
+  "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy",
+  "body": "His son's lifesaving gift gave him a reason to give back. A North Texas man who received a life-saving kidney transplant from his son is giving back this Christmas by dressing up as Santa Claus and spreading holiday cheer, including at the Fort Worth hospital where he was given a second chance at life.",
+  "category": "community",
+  "scope": "dfw",
+  "mode": "search",
+  "not_search": [
+   "Santa Claus",
+   "Santa"
+  ],
+  "lesson": "Dec 23 (render 1184): CBS News Texas's Santa story drew a store's saxophone-playing Santa figure through 'Santa Claus': a character a person plays is never the picture (played_role); the man's own picture or none"
  }
 ]

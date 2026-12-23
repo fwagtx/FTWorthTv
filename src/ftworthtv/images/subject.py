@@ -1061,8 +1061,39 @@ def only_where(name: str, title: str, names: list[str]) -> bool:
     return False
 
 
+# Dec 23, render 1184: CBS News Texas's "After receiving a kidney from his son, North Texas man becomes Santa to give back the
+# gift of joy" searched "Santa Claus" (the body's "dressing up as Santa Claus") and drew a store's saxophone-playing Santa
+# figure from Commons: the story is the man in the suit, and a picture of any other Santa does not show him. A character
+# a person plays (Santa, Mrs. Claus, the Grinch, the Easter Bunny) is never the picture: the person's own picture or none,
+# as for a private person, and no beat either (the hospital he visits is not him). "Santa visits the Fort Worth Zoo" and
+# "Photos with Santa return" keep their Santa
+ROLE_NAMES = ("santa", "santa claus", "mrs. claus", "mrs claus", "st. nick", "saint nick", "father christmas", "grinch",
+              "the grinch", "easter bunny", "the easter bunny", "krampus")
+_ROLE_VERB_RE = (r"\b(?:becom(?:e|es|ing)|became|turn(?:s|ed|ing)?\s+into|transform(?:s|ed|ing)?\s+into|"
+                 r"dress(?:es|ed|ing)?(?:\s+up)?\s+as|suit(?:s|ed|ing)?\s+up\s+as|play(?:s|ed|ing)?|portray(?:s|ed|ing)?|"
+                 r"pos(?:e|es|ed|ing)\s+as|serv(?:e|es|ed|ing)\s+as|work(?:s|ed|ing)?\s+as|volunteer(?:s|ed|ing)?\s+as|"
+                 r"appear(?:s|ed|ing)?\s+as)\s+(?:a\s+|the\s+)?")
+
+
+def played_role(name: str, title: str, body: str = "") -> bool:
+    """'North Texas man becomes Santa' (render 1184), 'dressing up as Santa Claus', 'plays the Grinch', 'a Santa impersonator':
+    a character a person plays, never the story's picture."""
+    low = re.sub(r"^the\s+", "", (name or "").lower().strip())
+    if low not in ROLE_NAMES and f"the {low}" not in ROLE_NAMES:
+        return False
+    spelled = r"\.?\s+".join(re.escape(w.rstrip(".")) for w in low.split())
+    text = f"{title or ''} {body or ''}"
+    return bool(re.search(_ROLE_VERB_RE + spelled + r"\b", text, re.I)
+                or re.search(r"\b" + spelled + r"\s+(?:impersonator|actor|performer|portrayer)s?\b", text, re.I))
+
+
 def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     found = entities(title, body)
+    roles = [n for n in found if played_role(n, title, body)]
+    if roles:
+        found = [n for n in found if n not in roles]          # the man in the Santa suit, never Santa (render 1184)
+        if not any(not _is_place(n) for n in found):
+            return SubjectPlan(primary=None, entities=[], mode="search", private=True)   # his own picture or none
     kin = [n for n in found if private_person(n, title)]
     if kin and not any(n not in kin and not _is_place(n) for n in found):
         return SubjectPlan(primary=kin[0], entities=kin, mode="search", private=True)   # no beat, no search (render 680)
