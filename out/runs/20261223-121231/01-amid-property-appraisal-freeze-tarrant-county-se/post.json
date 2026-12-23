@@ -1,0 +1,82 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-121231/01-amid-property-appraisal-freeze-tarrant-county-se/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/23/amid-property-appraisal-freeze-tarrant-county-seeks-guidance-from-texas-legislature/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261223-121231/01-amid-property-appraisal-freeze-tarrant-county-se/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Amid property appraisal freeze, Tarrant County seeks guidance from Texas Legislature",
+    "caption": "As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth Report journalists are breaking down the topics and bills that could impact Tarrant County. The Fort Worth Report’s Texas legislative coverage is supported by Kelly Hart.\n\nAnnual appraisals are the norm for most county appraisal districts in Texas.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/23/amid-property-appraisal-freeze-tarrant-county-seeks-guidance-from-texas-legislature/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "56cb802eea1df274",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Amid property appraisal freeze, Tarrant County seeks guidance from Texas Legislature",
+    "summary": "As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth Report journalists are breaking down the topics and bills that could impact Tarrant County. Click here for more legislative coverage. The Fort Worth Report’s Texas legislative coverage is supported by Kelly Hart . As the Tarrant Appraisal District prepares to reappraise homes next year for the first time since 2024, officials across the county are hopeful that Texas lawmakers will clarify and codify how frequently appraisals should be conducted. Annual appraisals are the norm for most county appraisal districts in Texas. But in 2024, TAD broke ranks — freezing property values for 2025, limiting residential appraisals to once every two years and requiring “clear and convincing evidence” to justify increasing a home’s value by more than 5% from the year before. The biennial appraisal…",
+    "url": "https://fortworthreport.org/2026/12/23/amid-property-appraisal-freeze-tarrant-county-seeks-guidance-from-texas-legislature/",
+    "published": "2026-12-23T18:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/1117-MC-TAD-20-300x200.jpg",
+    "image_credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "#Lead",
+        "Arlington",
+        "Texas Legislature"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-23T18:00:00+00:00",
+      "page_caption": "The Tarrant Appraisal District board of directors meets Nov. 17, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)",
+      "page_credit": "Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/1117-MC-TAD-20.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "The Tarrant Appraisal District board of directors meets Nov. 17, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/1117-MC-TAD-10.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Joe Don Bobbitt, Tarrant Appraisal District’s executive director and chief appraiser, speaks during a TAD meeting Nov. 17, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/0811-FWBudget-25.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "City Manager Jay Chapa speaks during a media roundtable about his proposed budget for the 2027 fiscal year Aug. 11, 2026 in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/20260811_Lopez-DataCenters-10.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Fort Worth City Council member Michael Crain, left, listens to speakers during a city council meeting Aug. 11, 2026. (Christine Vo | Fort Worth Report) Credit: (Christine Vo | Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.6671
+  }
+}
