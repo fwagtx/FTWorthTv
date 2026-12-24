@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T19:37:09.671089+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-131209/02-emily-in-paris-stars-tease-serious-closure-in-fi/post.jpg",
+    "credit": "Photo: Matti Blume via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Stars_of_the_Year_2026,_Hanover_(20260914-P1097763).jpg",
+    "photo_id": "commons-205348855",
+    "subject": "entity:stars"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-131209/02-emily-in-paris-stars-tease-serious-closure-in-fi/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "‘Emily in Paris’ Stars Tease “Serious Closure” in Final Season: “I Cried When I Read the Ending”",
+    "caption": "When Emily in Paris first debuted more than six years ago, a number of French media outlets were not pleased with creator Darren Star ‘s frothy, Gen Z American in Paris rom-com. But now Netflix has released the sixth and final season of what’s become a hit series for the streamer, allowing Lily Collins ‘ Emily and her French friends and colleagues to end their story on their own terms.",
+    "first_comment": "Source: The Hollywood Reporter https://www.hollywoodreporter.com/tv/tv-news/emily-in-paris-end-darren-star-lucas-bravo-minnie-driver-1236783695/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "53ea896792ba275f",
+    "source": "The Hollywood Reporter",
+    "source_kind": "rss",
+    "title": "‘Emily in Paris’ Stars Tease “Serious Closure” in Final Season: “I Cried When I Read the Ending”",
+    "summary": "When Emily in Paris first debuted more than six years ago, a number of French media outlets were not pleased with creator Darren Star ‘s frothy, Gen Z American in Paris rom-com. But now Netflix has released the sixth and final season of what’s become a hit series for the streamer, allowing Lily Collins ‘ Emily and her French friends and colleagues to end their story on their own terms. Despite an initial resistance, the French seem to have warmed to the show, with President Emmanuel Macron saying he would “fight hard” to keep the series filming in his country and awarding Star the Chevalier de la Légion d’Honneur (Knight of the Legion of Honor), the highest civilian honor France recognizes. Related Stories TV The New 'Harry Potter' Trio Prepares to Stupefy Us All TV 'Maxton Hall' Stars Break Down the Finale's Big Takedown and Debate Why Mortimer Hated Ruby. “The French people were…",
+    "url": "https://www.hollywoodreporter.com/tv/tv-news/emily-in-paris-end-darren-star-lucas-bravo-minnie-driver-1236783695/",
+    "published": "2026-12-24T18:45:38+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: The Hollywood Reporter",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Hollywood Reporter",
+      "national": true,
+      "feed_tags": [
+        "TV",
+        "TV News",
+        "Darren Star",
+        "Emily in Paris",
+        "Events",
+        "international",
+        "Lily Collins",
+        "Lucas Bravo",
+        "Minnie Driver",
+        "Red Carpet"
+      ],
+      "scope": "national",
+      "national_term": "final season",
+      "page_published": "2026-12-24T18:45:38+00:00"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.3563
+  }
+}
