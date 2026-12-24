@@ -204,10 +204,13 @@ _ANY_RANGERS_RE = re.compile(r"\brangers?\b", re.I)
 def without_other_rangers(text: str, context: str = "") -> str:
     """The text with every Rangers that is not the Texas Rangers taken out, for the place and team checks. `context` (the
     rest of the story: its headline, summary and link) tells a high school's Rangers from the ballclub."""
+    from .images.subject import lawmen_rangers
     out = _OTHER_RANGERS_RE.sub(" ", text or "")
     ctx = f"{text or ''} {context or ''}"
     if _SCHOOL_SPORTS_RE.search(ctx) and not _BALLCLUB_RE.search(ctx):
         out = _ANY_RANGERS_RE.sub(" ", out)
+    elif lawmen_rangers(ctx):
+        out = _ANY_RANGERS_RE.sub(" ", out)     # "requested a Texas Rangers review" of a jail death: DPS's investigators (render 1227)
     return out
 
 
@@ -1134,6 +1137,12 @@ _COLUMN_ROUNDUP_RE = re.compile(
                          r"\b(?:best|worst|coolest|ugliest|sharpest|favorite)\s+(?:[\w'-]+\s+){0,2}uniforms\b|\btop\s+(?:\d+\s+)?uniforms\b|"
                          r"\buniforms of (?:college football |the nfl |the nba |the )?week\b|"
                          r"\bwhat each (?:nfl |nba |college )?team is wearing\b|"
+                         # Dec 24, render 1227: CBS Sports' "College Football Playoff Christmas wish list: What all eight teams
+                         # need most to win a national title", retried every two hours for a picture: a league's or a field's wish
+                         # lists are a writer's list of what each team should want, as every "wish list" headline on file is
+                         # (power rankings, picks columns). A hospital's patients' Christmas wish lists name no league or team
+                         r"\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|college football|cfp|playoffs?|league|teams)\b[^.]{0,60}?\bwish ?lists?\b|"
+                         r"\bwish ?lists?\b[^.]{0,40}?\b(?:nfl|nba|mlb|nhl|nwsl|mls|wnba|teams|league)\b|"
                          # Nov 26, render 264: the Arlington Report's weekly "Out and About in Arlington: ..." events column
                          r"^out and about\b|^weekend worthy\b|"
                          # Dec 9, render 692: the City of Arlington's weekly "Free & Fun Events in Arlington: December 10 - 16,
@@ -2743,7 +2752,9 @@ def opinion_section(tags) -> bool:
 # files it under "Last Call", its nightlife column, as it files its food column under "Ate Day8 a Week": an outlet's named
 # column is a column whatever its headline says. The names are the outlet's own (another outlet's "last call" tag may be a
 # story about bar hours)
-_OUTLET_COLUMNS = {"fort worth weekly": {"last call", "ate day8 a week"}}
+# Dec 24, render 1227: the Weekly's "Sports Rush: A Role For Bowls" ("I say that because it has historically been the case"), its
+# sports column, filed under "Blotch", "sports" and "Sports Rush", reached the writer, which skipped its caption
+_OUTLET_COLUMNS = {"fort worth weekly": {"last call", "ate day8 a week", "sports rush"}}
 
 
 def outlet_column(source: str, tags) -> bool:
@@ -3183,6 +3194,12 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         r"\band more (?!than\b)(?:[\w'’-]+\s+){0,3}(?:stories|headlines)\b|"
                         r"\band more (?!than\b)(?:[\w'’-]+\s+){0,2}news(?:\s+(?:from|of|out of|this)\b|\s*$)|"
                         r"\b(?:most[- ](?:popular|read|viewed)|popular|trending|top-read) (?:stories|headlines|articles)\b|"
+                        # Dec 24, render 1227: Texas Monthly's "11 Stories Texas Monthly Readers Loved in 2026" (the magazine's
+                        # own list of its most-read stories, retried every two hours for a picture) passed: the stories its
+                        # readers loved, read or shared most are its digest too, however the list is worded
+                        r"\b(?:stories|articles|reads|pieces|headlines)\s+(?:that\s+)?(?:[\w'’&.-]+\s+){0,3}?(?:readers|you|subscribers)\s+"
+                        r"(?:most\s+)?(?:loved|read|liked|clicked(?: on)?|shared|devoured|enjoyed|couldn['’]t (?:stop reading|put down))\b|"
+                        r"\breaders['’]?\s+(?:favorite|top)\s+(?:stories|articles|reads)\b|\breader favorites\b|"
                         # Nov 30, render 409: CBS Sports' "TCU football coaching search 2026: Candidates, hot board, names to watch
                         # from Horned Frogs experts", after the page posted the search's real news at 9:40 and 12:50: a list of
                         # who might be hired is a board, not news

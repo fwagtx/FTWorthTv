@@ -16463,3 +16463,110 @@ def test_render_1226_a_structure_that_collapsed_is_breaking_news_and_another_met
     years = story("c3", "Fort Worth hotel reopens three years after parking garage collapse", "The hotel reopened Wednesday.",
                   "https://www.cbsnews.com/texas/news/fort-worth-hotel-reopens/")
     assert infer_category(years) != "breaking"           # the collapse is the story's history (render 772)
+
+
+def test_render_1227_the_texas_rangers_who_review_a_jail_death_are_lawmen_not_the_ballclub(settings):
+    """Dec 24, render 1227: KHOU's "25-year-old woman dies after medical emergency at Polk County Jail" ("Polk County Sheriff
+    Lyons has requested a Texas Rangers review after Madison Danielle Berry died following a medical emergency at the county
+    jail") was kept as DFW crime: the Rangers read as the ballclub, a DFW name. The Texas Rangers who review a death in custody
+    or a police shooting are the state police's investigators, never the team, and the picture search never looks for the team."""
+    from ftworthtv.filters import filter_stories, infer_category
+    from ftworthtv.images.subject import lawmen_rangers, plan_subject
+    from ftworthtv.state import State
+    for t in ("Polk County Sheriff Lyons has requested a Texas Rangers review after Madison Danielle Berry died",
+              "Texas Rangers investigating after Fort Worth police shoot man during traffic stop",
+              "Tarrant County inmate dies after being found unresponsive; Texas Rangers to review",
+              "The Texas Rangers are investigating the shooting, DPS said",
+              "The sheriff's office asked the Texas Rangers to investigate",
+              "A Texas Rangers investigation found the officer acted within policy",
+              "The Texas Ranger Division is handling the case",
+              "DPS's Texas Rangers took over the cold case in Hood County"):
+        assert lawmen_rangers(t), t
+    for t in ("Texas Rangers sign veteran reliever to one-year deal",
+              "Texas Rangers review: grading every move of the offseason",
+              "Corey Seager, Texas Rangers agree to restructure deal",
+              "Texas Rangers to review pitching options after Eovaldi injury",
+              "Texas Rangers are taking over Globe Life Field for a spring training preview"):
+        assert not lawmen_rangers(t), t
+    now = datetime(2026, 12, 24, 15, 43, tzinfo=timezone.utc)
+
+    def story(i, title, summary, source="KHOU 11 Houston", url="https://www.khou.com/article/news/local/x/502-1"):
+        return Story(id=i, source=source, source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(hours=1, minutes=43))
+    polk = story("2d2624b0c87b19f8", "25-year-old woman dies after medical emergency at Polk County Jail",
+                 "Polk County Sheriff Lyons has requested a Texas Rangers review after Madison Danielle Berry died following a "
+                 "medical emergency at the county jail.",
+                 url="https://www.khou.com/article/news/local/25-year-old-woman-dies-after-medical-emergency-polk-county-jail/"
+                     "502-f0fda33f-631f-42e4-96c5-3aa184d2debc")
+    kept, dropped = filter_stories([polk], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("not local enough"), dropped
+    # a Fort Worth police shooting the Rangers investigate is still Fort Worth crime, pictured as the police, never the team
+    title = "Texas Rangers investigating after Fort Worth police shoot man during traffic stop"
+    body = "The Texas Rangers are investigating after a Fort Worth police officer shot a man during a traffic stop late Wednesday, police said."
+    here = story("t2", title, body, source="NBC 5 DFW", url="https://www.nbcdfw.com/news/local/fort-worth-police-shooting/4121999/")
+    kept, dropped = filter_stories([here], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["t2"] and infer_category(kept[0]) == "crime", dropped
+    plan = plan_subject(title, body, "crime")
+    assert plan.primary == "Fort Worth police" and "Texas Rangers" not in plan.entities + plan.search_names, plan
+    inmate = plan_subject("Tarrant County inmate dies after being found unresponsive; Texas Rangers to review",
+                          "The Tarrant County Sheriff's Office said the inmate was found unresponsive in a cell Tuesday.", "crime")
+    assert inmate.primary == "Tarrant County" and inmate.mode == "institution" and "Texas Rangers" not in inmate.search_names
+    # the ballclub's own story is the ballclub's, and stays Fort Worth-area sports
+    club_title = "Texas Rangers sign veteran reliever to one-year deal"
+    club_body = "The Rangers added bullpen depth on Wednesday, agreeing to a one-year deal with a veteran right-hander."
+    club = plan_subject(club_title, club_body, "sports")
+    assert club.mode == "search" and "Texas Rangers" in club.search_names
+    team = story("t3", club_title, club_body, source="CBS Sports",
+                 url="https://www.cbssports.com/mlb/news/texas-rangers-sign-veteran-reliever/")
+    kept, dropped = filter_stories([team], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["t3"] and kept[0].extra.get("scope") == "local", dropped
+
+
+def test_render_1227_readers_favorites_a_leagues_wish_list_and_the_weeklys_sports_column_are_not_news(settings):
+    """Dec 24, render 1227: three pieces that were no news reached the writer, which held them for a picture or a caption: Texas
+    Monthly's "11 Stories Texas Monthly Readers Loved in 2026" (the magazine's own most-read list), CBS Sports' "College Football
+    Playoff Christmas wish list: What all eight teams need most to win a national title" (a writer's list) and Fort Worth Weekly's
+    "Sports Rush: A Role For Bowls" (its sports column, "I say that because...")."""
+    from ftworthtv.filters import digest_title, filter_stories, outlet_column, roundup_column
+    from ftworthtv.state import State
+    for t in ("11 Stories Texas Monthly Readers Loved in 2026", "The 10 stories our readers read most this year",
+              "Readers' favorite stories of 2026", "25 articles you couldn't stop reading in 2026",
+              "Fort Worth Report reader favorites of 2026"):
+        assert digest_title(t), t
+    for t in ("Fort Worth author's new book collects stories readers sent in", "Storytellers you loved: a festival returns",
+              "Arlington library hosts stories for readers", "Tower with more than 40 stories readers will see from I-30"):
+        assert not digest_title(t), t
+    for t in ("College Football Playoff Christmas wish list: What all eight teams need most to win a national title",
+              "NBA Power Rankings: The holiday wish list for each of the 30 teams",
+              "NWSL holiday wish list: What the league should be hoping to find under the tree"):
+        assert roundup_column(t), t
+    for t in ("Cook Children's patients share their Christmas wish lists with Santa",
+              "Tarrant Area Food Bank shares its holiday wish list", "Fort Worth ISD's wish list for the 2027 Legislature"):
+        assert not roundup_column(t), t
+    tags = ["Blotch", "sports", "Sports Rush", "AFA", "Air Force Academy", "Amon Carter Stadium", "bowl games", "CFP", "football",
+            "Lockheed Martin Armed Forces Bowl", "tcu", "UTSA"]
+    assert outlet_column("Fort Worth Weekly", tags) and not outlet_column("Fort Worth Weekly", ["Blotch", "news", "tcu"])
+    now = datetime(2026, 12, 24, 15, 43, tzinfo=timezone.utc)
+    monthly = Story(id="eefbcc03ede58f81", source="Texas Monthly", source_kind="rss",
+                    title="11 Stories Texas Monthly Readers Loved in 2026",
+                    url="https://www.texasmonthly.com/the-stand-up-desk/texas-monthly-reader-favorites-2026/",
+                    summary="From a Hill Country barbecue feud to a Houston murder mystery, these were the stories you read most.",
+                    published=now - timedelta(hours=3, minutes=43))
+    wish = Story(id="086b0c38018b9a53", source="CBS Sports", source_kind="rss",
+                 title="College Football Playoff Christmas wish list: What all eight teams need most to win a national title",
+                 url="https://www.cbssports.com/college-football/news/college-football-playoff-teams-christmas-wish-list/",
+                 summary="Each of the eight remaining teams has one thing it needs most.", category_hint="sports",
+                 published=now - timedelta(hours=1, minutes=20))
+    weekly = Story(id="796b9ac546dec8c5", source="Fort Worth Weekly", source_kind="rss", title="Sports Rush: A Role For Bowls",
+                   url="https://www.fwweekly.com/2026/12/24/sports-rush-a-role-for-bowls/", category_hint="culture",
+                   summary=("A neutral-site football game played after the end of the fall semester, especially one that "
+                            "includes a pregame military flyover, feels like a big deal. I say that because it has historically "
+                            "been the case. Bowl games have been the currency of success for college football's largest "
+                            "classification."),
+                   published=now - timedelta(minutes=44), extra={"scope": "local", "feed_tags": tags})
+    kept, dropped = filter_stories([monthly, wish, weekly], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert not kept, kept
+    assert why["eefbcc03ede58f81"] == "a digest, not a story", why
+    assert why["086b0c38018b9a53"].startswith("a roundup column"), why
+    assert why["796b9ac546dec8c5"].startswith("an outlet's column"), why

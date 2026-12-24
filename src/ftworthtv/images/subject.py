@@ -2116,10 +2116,56 @@ def awards_entry(entity: str, title: str) -> bool:
     return re.sub(r"^the\s+", "", (entity or "").strip().lower()) in _COUNTRIES
 
 
+# Dec 24, render 1227: KHOU's "25-year-old woman dies after medical emergency at Polk County Jail" ("Polk County Sheriff Lyons
+# has requested a Texas Rangers review after Madison Danielle Berry died following a medical emergency at the county jail", in
+# Polk County, northeast of Houston) passed as DFW crime news on "Texas Rangers", held only by the day's crime cap, and the
+# subject plan of "Texas Rangers investigating Fort Worth police shooting" put the ballclub first. The Rangers who review a death
+# in a jail, investigate a shooting by officers or take over a case are the state police's investigators (the Texas Ranger
+# Division of DPS), never the ballclub, unless the story is about baseball
+_LAWMEN_RANGERS_RE = re.compile(
+    r"\btexas rangers?\s+(?:reviews?|investigations?|probes?|division|unit|investigators?|special agents?|agents?|lieutenant|"
+    r"sergeant|captain|company|cold case unit|public integrity unit)\s+(?:of|into|in|found|determined|showed|concluded|said|"
+    r"says|is|was|will|after|on|for|and|are|were|has|have|had)\b"
+    r"|\b(?:a|an)\s+texas rangers?\s+(?:reviews?|investigations?|probes?|investigators?|special agents?|agents?)\b"
+    r"|\btexas ranger division\b"
+    r"|\b(?:requested|requests?|requesting|asked|asks|asking|called in|calls in|calling in|notified|notify|contacted|invited|"
+    r"brought in|bring in)\s+(?:in\s+)?(?:a\s+|an\s+|the\s+)?texas rangers?\b"
+    r"|\btexas rangers?\s+(?:(?:are|is|were|was|will|would|have|has|had)\s+(?:also\s+)?(?:been\s+)?(?:now\s+)?)?(?:to\s+)?"
+    r"(?:investigat(?:e|es|ed|ing)|review(?:s|ed|ing)?|called|asked|lead(?:s|ing)?|led|handl(?:e|es|ed|ing)|"
+    r"tak(?:e|es|ing) over|took over|looking into|look into|assist(?:s|ed|ing)?|interview(?:s|ed|ing)?)\b"
+    r"|\b(?:dps|department of public safety)(?:['’]s)?\s+(?:texas\s+)?rangers?\b"
+    r"|\btexas rangers?,?\s+(?:a|the)\s+(?:division|arm|unit|branch)\s+of\b", re.I)
+_BASEBALL_RE = re.compile(
+    r"\b(?:mlb|baseball|globe life|spring training|world series|al west|american league|minor leagues?|farm system|bochy|"
+    r"pitchers?|pitching|outfielders?|infielders?|catchers?|shortstops?|relievers?|bullpen|innings?|home runs?|homers?|rbis?|"
+    r"ballpark|ballclub|opening day|postseason|left-hander|right-hander|lhp|rhp|free agents?|batting|hitters?|slugger|"
+    r"offseason|roster)\b", re.I)
+
+
+def lawmen_rangers(text: str | None) -> bool:
+    """'requested a Texas Rangers review', 'the Texas Rangers are investigating', 'the Texas Ranger Division': the state police's
+    investigators, when nothing in the story is about baseball."""
+    t = text or ""
+    return bool(_LAWMEN_RANGERS_RE.search(t)) and not _BASEBALL_RE.search(t)
+
+
+_RANGERS_NAME_RE = re.compile(r"(?:the\s+)?(?:texas\s+)?rangers?", re.I)
+
+
 def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan":
     """The subject plan, without a team's stadium for a story that is not a game (a blood drive, a toy drive, a job fair held
     there): Nov 23, the Cowboys and Carter BloodCare blood drive went out with an empty June 2020 AT&T Stadium."""
     plan = _plan_subject(title, body, category)
+    if lawmen_rangers(f"{title} {body}"):
+        lawmen = [e for e in plan.entities if _RANGERS_NAME_RE.fullmatch(e.strip())]
+        if lawmen or plan.primary and _RANGERS_NAME_RE.fullmatch(plan.primary.strip()):
+            # the Texas Rangers reviewing a death in custody: the state police's investigators, never the ballclub (render 1227)
+            plan.entities = [e for e in plan.entities if e not in lawmen]
+            plan.entity_topics = [t for t in plan.entity_topics if t not in ("globe-life-field", "texas-rangers", "rangers")]
+            if plan.primary and _RANGERS_NAME_RE.fullmatch(plan.primary.strip()):
+                plan.primary = plan.entities[0] if plan.entities else None
+            if plan.mode in ("search", "entity") and not plan.search_names:
+                plan.mode = "institution" if plan.entities else "beat"
     fields = [e for e in plan.entities if agency_field(e)]
     if fields:                                         # "Juvenile Justice": a department's field finds strangers, never the story
         plan.entities = [e for e in plan.entities if e not in fields]

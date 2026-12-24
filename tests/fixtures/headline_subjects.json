@@ -1589,5 +1589,38 @@
    "Former Fort Worth"
   ],
   "lesson": "Dec 23 (render 1205): the headline's opening capital made \"Former Fort Worth\" the subject; \"former\" says what the subject was, and the subject is the person"
+ },
+ {
+  "title": "Tarrant County inmate dies after being found unresponsive; Texas Rangers to review",
+  "body": "The Tarrant County Sheriff's Office said the inmate was found unresponsive in a cell Tuesday.",
+  "category": "crime",
+  "mode": "institution",
+  "not_search": [
+   "Texas Rangers"
+  ],
+  "lesson": "Dec 24 (render 1227): KHOU's Polk County Jail death (\"the sheriff has requested a Texas Rangers review\") read the Rangers as the ballclub; the Texas Rangers who review a death in custody or a police shooting are DPS's investigators (subject.lawmen_rangers), never searched for a picture: the ballclub's photo is not theirs"
+ },
+ {
+  "title": "Texas Rangers investigating after Fort Worth police shoot man during traffic stop",
+  "body": "The Texas Rangers are investigating after a Fort Worth police officer shot a man during a traffic stop late Wednesday, police said.",
+  "category": "crime",
+  "mode": "institution",
+  "search": [
+   "Fort Worth police"
+  ],
+  "not_search": [
+   "Texas Rangers"
+  ],
+  "lesson": "Dec 24 (render 1227): KHOU's Polk County Jail death (\"the sheriff has requested a Texas Rangers review\") read the Rangers as the ballclub; the Texas Rangers who review a death in custody or a police shooting are DPS's investigators (subject.lawmen_rangers), never searched for a picture: the ballclub's photo is not theirs"
+ },
+ {
+  "title": "Texas Rangers sign veteran reliever to one-year deal",
+  "body": "The Rangers added bullpen depth on Wednesday, agreeing to a one-year deal with a veteran right-hander.",
+  "category": "sports",
+  "mode": "search",
+  "search": [
+   "Texas Rangers"
+  ],
+  "lesson": "Dec 24 (render 1227): the ballclub's own story still searches the team; only the lawmen's are left out"
  }
 ]
