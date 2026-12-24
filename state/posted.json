@@ -758,11 +758,6 @@
     }
   },
   "deferred": {
-    "02452d813e32bf4f": {
-      "at": "2026-12-22T16:47:42.281061+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Texas A&M Forest Service offering $130K in grants for community tree-planting projects"
-    },
     "097d4ac5c961aea5": {
       "at": "2026-12-23T02:13:22.255084+00:00",
       "reason": "daily cap for crime reached",
@@ -868,11 +863,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Police, Flock agree to extension to keep Texas cameras running"
     },
-    "96981536d685d325": {
-      "at": "2026-12-22T16:47:42.281068+00:00",
-      "reason": "daily cap for community reached",
-      "title": "How have Texas families spent school vouchers?"
-    },
     "99aa4914beb9cd8f": {
       "at": "2026-12-23T02:13:22.255075+00:00",
       "reason": "daily cap for crime reached",
@@ -932,11 +922,6 @@
       "at": "2026-12-23T22:20:31.253433+00:00",
       "reason": "daily cap for crime reached",
       "title": "Decorations inside Dallas' viral Preston Hollow 'Christmas House' smashed, police investigating"
-    },
-    "e2bf83143d8174f9": {
-      "at": "2026-12-22T16:47:42.281022+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Time is up for Arlington 150th observances as sculpture marks new era for city"
     },
     "e394a9e4306571c3": {
       "at": "2026-12-23T22:55:05.583108+00:00",
@@ -12123,6 +12108,11 @@
       "at": "2026-12-24T15:42:43.641316+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samsung to expand Austin site with $3.3M Texas grant"
+    },
+    "cd13f96986934baf": {
+      "at": "2026-12-24T17:12:55.638974+00:00",
+      "reason": "retry: the card showed the Dell City ISD school bus because the story says Ayden had graduated from high school; a teen's recovery takes his",
+      "title": "North Texas teen home for Christmas after surviving car surfing stunt"
     },
     "cfe52e4e2b0338f5": {
       "at": "2026-12-24T16:43:00.771846+00:00",
