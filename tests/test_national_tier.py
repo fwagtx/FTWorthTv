@@ -776,3 +776,35 @@ def test_render_1138_a_company_weighing_its_own_sale_is_trade_news():
               "Taylor Swift weighs in on Eras Tour film's box office", "Disney considers live-action Moana sequel",
               "Cowboys considering trading for star pass rusher", "Netflix price hike: Standard plan rises to $19.99"):
         assert not industry_trade(t), t
+
+
+def test_render_1223_a_songs_music_video_is_the_labels_release(settings, now):
+    """Dec 24, render 1223: Billboard's "Watch Travis Scott & 'Grand Theft Auto VI' Star Manni L. Perez Take Over Vice City for
+    the Heist of a Lifetime in 'Burn This Sh– Down' Video" took the national slot on "grand theft auto vi" and was drafted for
+    10:36 am with Scott's photo from the 2025 college football final."""
+    from ftworthtv.filters import music_video_premiere
+    title = ("Watch Travis Scott & ‘Grand Theft Auto VI’ Star Manni L. Perez Take Over Vice City for the Heist of a Lifetime in "
+             "‘Burn This Sh– Down’ Video")
+    lead = ("Travis Scott recruits 'Grand Theft Auto VI' star Manni L. Perez for the \"Burn This Sh-- Down\" music video. With "
+            "Travis Scott’s “Burn This Sh– Down” providing the soundtrack to one of Grand Theft Auto VI’ s seminal missions ...")
+    assert music_video_premiere(title, lead)
+    for t, s in (("Taylor Swift Shares Video for ‘The Fate of Ophelia’", "The pop star's new single."),
+                 ("Bad Bunny Drops Music Video for New Single", ""),
+                 ("Watch Billie Eilish’s Lyric Video for ‘Birds of a Feather’", ""),
+                 ("Beyoncé Unveils ‘Bodyguard’ Visualizer", "From her country album.")):
+        assert music_video_premiere(t, s), t
+    for t, s in (("Travis Scott’s ‘Burn This Sh– Down’ Video Pulled After Backlash", lead),          # the video made news
+                 ("Taylor Swift’s ‘Fate of Ophelia’ Video Breaks YouTube Record", "The singer's video."),
+                 ("Video shows Travis Scott leaving Houston courthouse", "The rapper appeared in court."),
+                 ("New video shows moments before plane crash", "The NTSB released footage."),
+                 ("Fort Worth’s Leon Bridges Shares Video for ‘Peaceful Place’", "The singer's new single."),   # ours
+                 ("Randy Newman’s Latest Song Is About Taylor Swift", "The songwriter's new single."),
+                 ("‘GTA 6’ Trailer 3 Arrives Ahead of Launch", "Rockstar's soundtrack is full of hits."),     # the teaser rule's
+                 ("Cowboys’ ‘Hard Knocks’ video shows locker room", "")):                                     # no song
+        assert not music_video_premiere(t, s), t
+    story = Story(id="bb", source="Billboard", source_kind="rss", title=title, summary=lead,
+                  url=("https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-"
+                       "shit-down-video-1236412661/"),
+                  published=now - timedelta(hours=1), extra={"national": True})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dict((s.id, r) for s, r in dropped)["bb"] == "a song's music video: the label's release, not news"

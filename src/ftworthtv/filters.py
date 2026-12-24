@@ -3337,6 +3337,35 @@ def tie_in_product(title: str, summary: str = "") -> bool:
     return bool(_TIE_IN_RE.search(title or "") or _TIE_IN_RE.search((summary or "")[:500]))
 
 
+# Dec 24, render 1223: Billboard's "Watch Travis Scott & 'Grand Theft Auto VI' Star Manni L. Perez Take Over Vice City for the
+# Heist of a Lifetime in 'Burn This Sh– Down' Video" passed as a national moment on the watchlist's "grand theft auto vi" (two
+# outlets carried the game that night) and was drafted for 10:36 am with Scott's photo from the 2025 college football final: a
+# song's video is the label's release, as a trailer is the studio's (`_TEASER_RE`), and this one's title carried a dashed-out
+# expletive. A video that made news (pulled, banned, sued over, a views record) is still news, and an artist from Tarrant
+# County keeps the local tiers
+_MUSIC_VIDEO_RE = re.compile(
+    r"\b(?:music|lyric) videos?\b|\bvisuali[sz]ers?\b|"
+    r"['‘\"“][^'’\"”]{1,80}['’\"”]\s+(?:music\s+)?videos?\b|"
+    r"\bvideos?\s+(?:for|to)\s+['‘\"“]", re.I)
+_MUSIC_CONTEXT_RE = re.compile(r"\b(?:music|songs?|singles?|albums?|rappers?|singers?|soundtracks?|hip-hop|r&b|lyrics?|"
+                               r"pop stars?|country stars?|feat\.|ft\.)", re.I)
+_VIDEO_NEWS_RE = re.compile(r"\b(?:pulled|banned|bans|removed|taken down|sued|sues|suing|lawsuits?|backlash|controvers\w*|"
+                            r"record[- ]breaking|(?:breaks?|broke|sets?|shatters?|shattered) (?:\w+ ){0,2}records?|"
+                            r"most[- ]viewed|(?:million|billion) views|arrest\w*|charged|dies|died|death|killed)\b", re.I)
+
+
+def music_video_premiere(title: str, summary: str = "") -> bool:
+    """'Watch X ... in "Song" Video', 'X shares video for "Song"', 'X drops music video': a song's video, the label's release,
+    unless the headline says the video made news; an artist or a place from Tarrant County in the headline keeps the story."""
+    t = title or ""
+    if not _MUSIC_VIDEO_RE.search(t) or _VIDEO_NEWS_RE.search(t):
+        return False
+    if not _MUSIC_CONTEXT_RE.search(f"{t} {(summary or '')[:400]}"):
+        return False
+    low = t.lower()
+    return not any(p in low for p in _TARRANT_PLACES)
+
+
 # Dec 2, render 466: the Texas Tribune's feed carried "Texas Democrats want to rewrite school rules, but some may not come soon
 # enough for Austin" from its partner newsroom ("Austin Current is a nonprofit local news organization supported by The Texas
 # Tribune, reporting on Austin government, education and community"): a partner newsroom's story is that city's local news
@@ -8129,6 +8158,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.extra.get("national") and _TEASER_RE.search(story.title or ""):
             # Nov 27, render 302: IGN's "New Avengers: Doomsday Teaser Shows Steve Rogers in Latveria ..."
             dropped.append((story, "a studio's teaser or trailer: promotion, not news"))
+            continue
+        if story.extra.get("national") and music_video_premiere(story.title, story.summary or ""):
+            # Dec 24, render 1223: Billboard's Travis Scott video for GTA VI's "Burn This Sh– Down"
+            dropped.append((story, "a song's music video: the label's release, not news"))
             continue
         if story.extra.get("national") and national_feature(story.title, story.url, story.summary or ""):
             # Nov 24: CBS Sports' "Why the Cowboys and Lions always play on Thanksgiving Day" passed on the Cowboys' name
