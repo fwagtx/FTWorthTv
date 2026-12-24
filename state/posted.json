@@ -35,7 +35,8 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 20
+    "2026-12-23": 20,
+    "2026-12-24": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -379,6 +380,9 @@
       "politics": 2,
       "sports": 5,
       "weather": 2
+    },
+    "2026-12-24": {
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -556,6 +560,9 @@
     "2026-12-23": {
       "rss": 19,
       "video": 1
+    },
+    "2026-12-24": {
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -738,6 +745,9 @@
       "dfw": 7,
       "local": 12,
       "texas": 1
+    },
+    "2026-12-24": {
+      "dfw": 1
     }
   },
   "deferred": {
@@ -901,11 +911,6 @@
       "reason": "daily cap for community reached",
       "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
     },
-    "ca2a3ede6f5b099f": {
-      "at": "2026-12-22T05:03:42.180273+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Faith on a deadline: Grand Prairie church praying for a Christmas miracle"
-    },
     "cf9ad8499dd89e19": {
       "at": "2026-12-24T01:49:09.098059+00:00",
       "reason": "daily cap for crime reached",
@@ -988,7 +993,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T20:27:00-06:00",
+  "last_post_at": "2026-12-24T06:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8003,6 +8008,20 @@
       "title": "Adult, teen hospitalized after White Settlement shooting, authorities say",
       "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/"
     },
+    "e3d71f5299bae820": {
+      "at": "2026-12-24T06:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Flagg is averaging more than 32 points per game in December.",
+      "mode": "photo",
+      "post_id": "484115704",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=807497032809140168",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Flagg's 39 points, career-high 15 assists help Mavs escape with win over Kings",
+      "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flaggs-39-points-career-high-15-assists-help-mavericks-escape-with-win-over-kings/4121538/"
+    },
     "e4aff03671357cfc": {
       "at": "2026-11-21T18:20:00-06:00",
       "category": "politics",
@@ -11932,10 +11951,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 631,
+  "total_posts": 632,
   "tried": {
     "0fc7bf767e25d77d": {
-      "at": "2026-12-23T22:12:34.965962+00:00",
+      "at": "2026-12-24T12:12:35.188270+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
     },
@@ -11954,6 +11973,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Tuition Grant Program Expanding To Make College Affordable for More Tarleton State Students"
     },
+    "7b8dce1af2f44420": {
+      "at": "2026-12-24T12:12:35.188270+00:00",
+      "reason": "retry: the lead photo is The Examination's (\"Johnathan Johnson for The Examination\"), another newsroom's photo the Tribune's terms do not co",
+      "title": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it sponsored."
+    },
     "8f6bf9f0402bba99": {
       "at": "2026-12-23T22:12:34.965962+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11965,7 +11989,7 @@
       "title": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-24T02:13:38.603119+00:00",
+      "at": "2026-12-24T12:12:35.188270+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
