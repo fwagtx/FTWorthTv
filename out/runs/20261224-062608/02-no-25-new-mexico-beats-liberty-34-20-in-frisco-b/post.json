@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T12:51:08.382470+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-062608/02-no-25-new-mexico-beats-liberty-34-20-in-frisco-b/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-062608/02-no-25-new-mexico-beats-liberty-34-20-in-frisco-b/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for school-record 12th victory",
+    "caption": "Kiefer Sibley ran for a career-high 162 yards, highlighted by a 43-yard touchdown run, and No. 25 New Mexico reached a school-record 12 victories.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/syndication/associatedpress/no-25-new-mexico-beats-liberty-34-20-in-frisco-bowl-for-school-record-12th-victory/616-2289d242-e7e6-4de9-b3f3-0a3c30b6a5db\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "27aac0f2e66c5bb1",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for school-record 12th victory",
+    "summary": "Kiefer Sibley ran for a career-high 162 yards, highlighted by a 43-yard touchdown run, and No. 25 New Mexico reached a school-record 12 victories.",
+    "url": "https://www.wfaa.com/article/syndication/associatedpress/no-25-new-mexico-beats-liberty-34-20-in-frisco-bowl-for-school-record-12th-victory/616-2289d242-e7e6-4de9-b3f3-0a3c30b6a5db",
+    "published": "2026-12-24T06:06:23+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/c9ac86e9-3916-4674-b47d-db050ae43f97/20261224T070008/c9ac86e9-3916-4674-b47d-db050ae43f97_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "associatedpress",
+        "syndication",
+        "ncaaf",
+        "sports",
+        "ncaa",
+        "football"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5913
+  }
+}
