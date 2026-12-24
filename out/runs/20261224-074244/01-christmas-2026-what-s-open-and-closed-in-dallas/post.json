@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-074244/01-christmas-2026-what-s-open-and-closed-in-dallas/post.jpg",
+    "credit": "Photo: DerekAyala27 via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
+    "photo_id": "lib-downtown-fort-worth-jpg",
+    "subject": "beat:skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-074244/01-christmas-2026-what-s-open-and-closed-in-dallas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?",
+    "caption": "Many big retailers are closed Christmas Day. Select stores will open with limited hours for last-minute essentials.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/life/holidays/christmas-2026-is-heb-walmart-target-starbucks-open/287-be975f07-345a-4250-8575-03993ff40ce5\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0bc8205d2fb656f1",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?",
+    "summary": "Many big retailers are closed Christmas Day. Select stores will open with limited hours for last-minute essentials. Here's a full list.",
+    "url": "https://www.wfaa.com/article/life/holidays/christmas-2026-is-heb-walmart-target-starbucks-open/287-be975f07-345a-4250-8575-03993ff40ce5",
+    "published": "2026-12-23T17:39:08+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KHOU/images/ade320e0-5674-4070-97cf-6311e2c962dc/20260131T235635/ade320e0-5674-4070-97cf-6311e2c962dc_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "holidays",
+        "life",
+        "local",
+        "news"
+      ],
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.0887
+  }
+}

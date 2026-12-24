@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T14:07:44.985644+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-074244/02-watch-travis-scott-grand-theft-auto-vi-star-mann/post.jpg",
+    "credit": "Photo: Bobak Ha'Eri via Wikimedia Commons (CC BY 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2025-0120_Cole_Gahagan_Michael_Rubin_Travis_Scott.jpg",
+    "photo_id": "commons-158511979",
+    "subject": "entity:travis scott"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-074244/02-watch-travis-scott-grand-theft-auto-vi-star-mann/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Watch Travis Scott & ‘Grand Theft Auto VI’ Star Manni L. Perez Take Over Vice City for the Heist",
+    "caption": "Travis Scott recruits 'Grand Theft Auto VI' star Manni L. Perez for the \"Burn This Sh-- Down\" music video. Taking inspiration from the GTA VI campaign, La Flame temporarily replaces the game’s other protagonist, Jason, as Scott and Perez head to Miami to stage the heist of a lifetime.",
+    "first_comment": "Source: Billboard https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "06184d168dfc9171",
+    "source": "Billboard",
+    "source_kind": "rss",
+    "title": "Watch Travis Scott & ‘Grand Theft Auto VI’ Star Manni L. Perez Take Over Vice City for the Heist of a Lifetime in ‘Burn This Sh– Down’ Video",
+    "summary": "Travis Scott recruits 'Grand Theft Auto VI' star Manni L. Perez for the \"Burn This Sh-- Down\" music video. With Travis Scott’s “Burn This Sh– Down” providing the soundtrack to one of Grand Theft Auto VI’ s seminal missions, it’s only right he recruited GTA VI star and protagonist Lucia, who is played by actress Manni L. Perez, for the Vice City -inspired music video. Taking inspiration from the GTA VI campaign, La Flame temporarily replaces the game’s other protagonist, Jason, as Scott and Perez head to Miami to stage the heist of a lifetime. The duo put together a crew and get to work; money’s getting cleaned, bags of drugs are moved and weapons are acquired before it’s showtime. The crew sticks up and robs another enterprise, swiping their safe clean of cash and Perez remains as badass as her Lucia character from GTA while calling the shots and threatening workers at gunpoint. Perez…",
+    "url": "https://www.billboard.com/music/rb-hip-hop/travis-scott-grand-theft-auto-vi-manni-l-perez-lucia-burn-this-shit-down-video-1236412661/",
+    "published": "2026-12-24T00:23:53+00:00",
+    "category_hint": null,
+    "image_url": null,
+    "image_credit": "Photo: Billboard",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Billboard",
+      "national": true,
+      "feed_tags": [
+        "Music",
+        "R&B/Hip-Hop",
+        "genre hiphop",
+        "Music News"
+      ],
+      "scope": "national",
+      "national_term": "grand theft auto vi",
+      "page_published": "2026-12-24T00:23:53+00:00"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.0805
+  }
+}
