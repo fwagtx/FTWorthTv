@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-114219/01-taylor-sheridan-ella-langley-lead-fort-worth-s-2/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-114219/01-taylor-sheridan-ella-langley-lead-fort-worth-s-2/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories",
+    "caption": "Taylor Sheridan's expanding North Texas productions and Ella Langley's Fort Worth-shot music video made headlines. World Cup news added a global spectacle.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/top-news-stories-langley-sheridan/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "08946f7384a724f3",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories",
+    "summary": "Editor's note: Fort Worth had a starring role in 2026. Taylor Sheridan's expanding North Texas productions and Ella Langley's Fort Worth-shot music video made headlines, while guides to Mayfest, Main St. Arts Festival, and the Stock Show & Rodeo helped readers plan their fun. World Cup news added a global spectacle.",
+    "url": "https://fortworth.culturemap.com/news/entertainment/top-news-stories-langley-sheridan/",
+    "published": "2026-12-24T17:30:03+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Entertainment"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1537
+  }
+}
