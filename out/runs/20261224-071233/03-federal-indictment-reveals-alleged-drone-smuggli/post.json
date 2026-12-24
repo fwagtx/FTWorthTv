@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T14:02:33.862647+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-071233/03-federal-indictment-reveals-alleged-drone-smuggli/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-071233/03-federal-indictment-reveals-alleged-drone-smuggli/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Federal indictment reveals alleged drone smuggling operation at Fort Worth prison",
+    "caption": "Investigators say drones are increasingly used to drop drugs and cellphones onto prison grounds. A new federal indictment has revealed an alleged conspiracy to use drones to smuggle drugs and cellphones into the Federal Medical Center in Fort Worth.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/federal-indictment-reveals-alleged-drone-smuggling-operation-at-fort-worth-prison/4121447/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "dce7a0e9703d4b5c",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Federal indictment reveals alleged drone smuggling operation at Fort Worth prison",
+    "summary": "Investigators say drones are increasingly used to drop drugs and cellphones onto prison grounds. Here’s what a new indictment alleges in Fort Worth. A new federal indictment has revealed an alleged conspiracy to use drones to smuggle drugs and cellphones into the Federal Medical Center in Fort Worth, highlighting what federal investigators say is a growing threat to prisons. Federal investigators said criminals are increasingly using drones to drop contraband, including methamphetamine, THC and cellphones, onto federal prison grounds. “This is a big problem, and in some of these facilities, they just don't have the technology to detect it,” said Ryan Raybould, U.S. attorney for the Northern District of Texas. A federally led investigative team seized a drone in November 2025 that had been wrapped in duct tape to conceal its lights. According to the indictment, Francisco Casas Jr.…",
+    "url": "https://www.nbcdfw.com/news/local/federal-indictment-reveals-alleged-drone-smuggling-operation-at-fort-worth-prison/4121447/",
+    "published": "2026-12-23T23:25:10+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/split-2-diagonal-1200x675-9-6.jpg?quality=85&strip=all&fit=1200,675",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-23T17:25:10-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2033
+  }
+}

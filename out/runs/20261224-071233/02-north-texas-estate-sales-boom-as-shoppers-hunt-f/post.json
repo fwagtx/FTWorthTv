@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=mfmhEjY29_I",
+  "scheduled_at": "2026-12-24T13:37:33.862647+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "North Texas estate sales boom as shoppers hunt for bargains and profits",
+    "caption": "WATCH: North Texas estate sales boom as shoppers hunt for bargains and profits\n\nWhile homes are sitting on the market longer, demand for what’s inside is growing.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=mfmhEjY29_I\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "ce6593c5dd8f30f5",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "North Texas estate sales boom as shoppers hunt for bargains and profits | NBCDFW",
+    "summary": "While homes are sitting on the market longer, demand for what’s inside is growing. Downsizing baby boomers are fueling the estate sale business, creating opportunities for bargain hunters and resellers looking to supplement their income.",
+    "url": "https://www.youtube.com/watch?v=mfmhEjY29_I",
+    "published": "2026-12-24T04:20:02+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/mfmhEjY29_I/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "mfmhEjY29_I",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 419,
+      "feed_title": "NBC 5 DFW",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1901
+  }
+}
