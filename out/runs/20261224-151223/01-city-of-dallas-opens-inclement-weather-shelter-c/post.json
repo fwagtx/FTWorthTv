@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-151223/01-city-of-dallas-opens-inclement-weather-shelter-c/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-151223/01-city-of-dallas-opens-inclement-weather-shelter-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall",
+    "caption": "Temperatures expected to dip below freezing for the second night in a row.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/city-of-dallas-opens-inclement-weather-shelter-christmas-eve-as-temperatures-fall/287-283c7ee6-88a9-4c9a-bc46-d70901e7bd27\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f6da855f42169ad6",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall",
+    "summary": "Temperatures expected to dip below freezing for the second night in a row.",
+    "url": "https://www.wfaa.com/article/news/local/city-of-dallas-opens-inclement-weather-shelter-christmas-eve-as-temperatures-fall/287-283c7ee6-88a9-4c9a-bc46-d70901e7bd27",
+    "published": "2026-12-24T21:02:49+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/ea4587d4-ca0e-4987-92cf-9376446df442/20261007T124956/ea4587d4-ca0e-4987-92cf-9376446df442_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "weather",
+        "news"
+      ],
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.1516
+  }
+}
