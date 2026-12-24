@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 10
+    "2026-12-24": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -387,6 +387,7 @@
       "other": 1,
       "politics": 1,
       "sports": 3,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -567,7 +568,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 9,
+      "rss": 10,
       "video": 1
     }
   },
@@ -754,7 +755,7 @@
     },
     "2026-12-24": {
       "dfw": 4,
-      "local": 5,
+      "local": 6,
       "texas": 1
     }
   },
@@ -849,11 +850,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas man charged in human smuggling ring that transported migrants in car trunks"
     },
-    "6d7e55003fb9a8e2": {
-      "at": "2026-12-22T18:58:39.189582+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Mattie Parker shares what the next mayor of Fort Worth needs to know | NBC DFW"
-    },
     "7ad46d480072c3d9": {
       "at": "2026-12-24T02:15:31.425154+00:00",
       "reason": "daily cap for crime reached",
@@ -899,20 +895,10 @@
       "reason": "daily cap for crime reached",
       "title": "North Texas woman charged with 1987 murder of newborn found in Virginia 7-Eleven dumpster"
     },
-    "d212dbacbc4bb6de": {
-      "at": "2026-12-22T18:58:39.189587+00:00",
-      "reason": "daily cap for community reached",
-      "title": "2027 New Year's Day Closings and Service Schedules in Arlington"
-    },
     "d546abf17a8e03de": {
       "at": "2026-12-23T14:33:54.056154+00:00",
       "reason": "daily cap for crime reached",
       "title": "Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas"
-    },
-    "d7b263ddfb21e3b5": {
-      "at": "2026-12-22T18:58:39.189590+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Mattie Parker expains why now is the time to pass the torch at Fort Worth City Hall | NBC DFW"
     },
     "dce7a0e9703d4b5c": {
       "at": "2026-12-24T00:51:20.543606+00:00",
@@ -966,7 +952,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T12:46:00-06:00",
+  "last_post_at": "2026-12-24T13:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6848,6 +6834,20 @@
       "title": "A sunny, windy Wednesday for North Texas is in store",
       "url": "https://www.cbsnews.com/texas/news/dfw-weather-forecast-texas-12-16-2026/"
     },
+    "bfb868c9781970e4": {
+      "at": "2026-12-24T13:26:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "lead": "The garbage truck driver followed standard procedure and dumped the burning trash onto the shoulder of the highway.",
+      "mode": "photo",
+      "post_id": "484679620",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9018488973742551382",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Trash catches fire inside garbage truck on US 287 in Arlington",
+      "url": "https://www.wfaa.com/article/news/local/trash-catches-fire-inside-garbage-truck-on-us-287-in-arlington/287-4e498c50-8367-411f-88c6-2576d8d20229"
+    },
     "bfc5a66e60a50835": {
       "at": "2026-12-24T12:46:00-06:00",
       "category": "other",
@@ -10252,6 +10252,11 @@
       "at": "2026-11-23T14:55:31.754763+00:00",
       "reason": "Variety's Tyson Fury schizophrenia story: Netflix is where the documentary airs, not a national moment, and the photo was a TV remote; rules"
     },
+    "53ea896792ba275f": {
+      "at": "2026-12-24T19:18:19.995258+00:00",
+      "reason": "a cast interview promoting a show's final season, not news; the card showed a Hanover trailer-awards photo for 'Stars' (the cast)",
+      "title": "‘Emily in Paris’ Stars Tease “Serious Closure” in Final Season: “I Cried When I Read the Ending”"
+    },
     "5411778b4793d143": {
       "at": "2026-12-16T16:48:28.132503+00:00",
       "reason": "a station's holiday-shopping segment (two Dallas groups on giving with your shopping): a shopping guide, not Fort Worth news",
@@ -12080,7 +12085,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 641,
+  "total_posts": 642,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12101,6 +12106,11 @@
       "at": "2026-12-24T00:42:37.074630+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet people who think like you do!"
+    },
+    "18f01c9efbe351d5": {
+      "at": "2026-12-24T19:12:09.671089+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Tiny Santa hats, priceless gifts: Texas Children’s newborns bring holiday cheer"
     },
     "1bdcde2ba27339c1": {
       "at": "2026-12-24T13:42:44.985644+00:00",
@@ -12158,8 +12168,8 @@
       "title": "Samsung to expand Austin site with $3.3M Texas grant"
     },
     "cd13f96986934baf": {
-      "at": "2026-12-24T17:12:55.638974+00:00",
-      "reason": "retry: the card showed the Dell City ISD school bus because the story says Ayden had graduated from high school; a teen's recovery takes his",
+      "at": "2026-12-24T19:12:09.671089+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "North Texas teen home for Christmas after surviving car surfing stunt"
     },
     "cfe52e4e2b0338f5": {
