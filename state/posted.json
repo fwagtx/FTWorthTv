@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 12
+    "2026-12-24": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -386,7 +386,7 @@
       "crime": 3,
       "other": 1,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "traffic": 1,
       "weather": 1
     }
@@ -568,7 +568,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 11,
+      "rss": 12,
       "video": 1
     }
   },
@@ -755,7 +755,7 @@
     },
     "2026-12-24": {
       "dfw": 4,
-      "local": 7,
+      "local": 8,
       "texas": 1
     }
   },
@@ -947,7 +947,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T13:57:00-06:00",
+  "last_post_at": "2026-12-24T15:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7754,6 +7754,19 @@
       "title": "Esa Lindell and Tyler Myers get 1st goals as Stars score season high in 8-4 win over Blues",
       "url": "https://www.wfaa.com/article/syndication/associatedpress/esa-lindell-and-tyler-myers-get-1st-goals-as-stars-score-season-high-in-8-4-win-over-blues/616-8f19b9bd-ae94-4263-bec8-1acaf2ec7757"
     },
+    "da713513d0c56e82": {
+      "at": "2026-12-24T15:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484841120",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4668517942219983866",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN Top Headlines",
+      "title": "Cowboys' Jones laments 'bum rap' about spending on coaches, wants incentive plan",
+      "url": "https://www.espn.com/nfl/story/_/id/50874641/cowboys-jerry-jones-laments-bum-rap-coach-spending"
+    },
     "daac81ea454fb0a3": {
       "at": "2026-12-02T07:59:00-06:00",
       "category": "community",
@@ -12099,7 +12112,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 643,
+  "total_posts": 644,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12132,7 +12145,7 @@
       "title": "Kevin Feige Reveals ‘Avengers: Secret Wars’ Is “The End Of Our Multiverse Saga”"
     },
     "2aebffa0ba1b0f62": {
-      "at": "2026-12-24T16:43:00.771846+00:00",
+      "at": "2026-12-24T21:42:33.701695+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Sources: Kinne, candidate for Ole Miss OC, gets deal to remain Texas State HC"
     },
@@ -12172,12 +12185,12 @@
       "title": "Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants"
     },
     "c1033f3c49c616f1": {
-      "at": "2026-12-24T16:43:00.771846+00:00",
+      "at": "2026-12-24T21:42:33.701695+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c2734d042ad840c4": {
-      "at": "2026-12-24T19:44:08.468075+00:00",
+      "at": "2026-12-24T21:42:33.701695+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samsung to expand Austin site with $3.3M Texas grant"
     },
@@ -12187,7 +12200,7 @@
       "title": "North Texas teen home for Christmas after surviving car surfing stunt"
     },
     "cfe52e4e2b0338f5": {
-      "at": "2026-12-24T16:43:00.771846+00:00",
+      "at": "2026-12-24T21:42:33.701695+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Cowboys' Lamb vents about NFL fines: 'If you don't want me here just say dat'"
     },
