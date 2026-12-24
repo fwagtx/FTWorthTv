@@ -2163,3 +2163,46 @@ def test_render_1170_smuggling_people_or_drugs_is_crime_not_a_community_feature(
     assert infer_category(_story("Arlington man charged in gun trafficking ring")) == "crime"
     assert infer_category(_story("Smugglers Notch ski resort opens for the season")) != "crime"
 
+
+
+def test_render_1236_the_metroplex_suburbs_the_stations_cover_are_dfw(settings, tmp_path):
+    """Dec 24, render 1236: NBC 5's "Coppell's beloved Santa on Havencrest Lane prepares to hang up his red suit" was dropped as
+    "not local enough (relevance 0 < 2)", and so were 16 more DFW-station headlines over the day's renders (a Carrollton
+    recycling plant fire, Richardson and Little Elm shootings, Mesquite police arrests): the DFW tier named a dozen suburbs and
+    left out the rest of the Metroplex. They count now; the ones that are also surnames or words (Garland, Mesquite, McKinney,
+    Richardson) count only as places, and their councils and community features are still those cities' own news."""
+    from datetime import datetime, timezone
+
+    dfw = settings.relevance["dfw_keywords"]
+    for title in ("2-alarm fire engulfs Carrollton recycling facility", "Coppell's beloved Santa on Havencrest Lane prepares to hang up his red suit",
+                  "13-year-old girl shot during gun cleaning ‘incident': Little Elm PD", "Flower Mound council approves new apartment complex",
+                  "Rockwall County deputies investigate deadly crash", "Lewisville Lake drowning victim identified",
+                  "Farmers Branch police seek driver in hit-and-run", "Waxahachie man charged after standoff",
+                  "2 juveniles arrested by Mesquite police after chase, officials say",
+                  "Richardson police charge 19-year-old man with shooting, killing woman", "Crash closes lanes in Garland, Texas",
+                  "McKinney ISD trustees approve new calendar"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    # a surname, a decoration, smoke and the other states' towns stay out
+    for title in ("Merrick Garland testifies before House committee", "How to hang Christmas garland without damaging your walls",
+                  "Colts bench Anthony Richardson for Sunday's game", "Mesquite-smoked brisket recipe for the holidays",
+                  "McKinney-Vento funding helps homeless students", "Carrollton, Georgia man arrested in Houston",
+                  "Lewisville, N.C. woman wins lottery"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Coppell is not local news
+    assert relevance_score(_story("Coppell's beloved Santa on Havencrest Lane prepares to hang up his red suit"), settings.relevance["keywords"]) == 0
+
+    now = datetime(2026, 12, 24, 20, 12, tzinfo=timezone.utc)
+
+    def run(title: str, source: str = "WFAA", lead: str = ""):
+        s = Story(id=str(abs(hash(title))), source=source, source_kind="rss", title=title, summary=lead,
+                  url="https://www.wfaa.com/article/news/local/" + str(abs(hash(title))) + "/", published=now)
+        return filter_stories([s], settings, State(tmp_path / f"{s.id}.json"), now)
+
+    kept, dropped = run("2 juveniles arrested by Mesquite police after chase, officials say")
+    assert [s.category for s in kept] == ["crime"] and kept[0].extra.get("scope") == "dfw", dropped
+    kept, dropped = run("Coppell's beloved Santa on Havencrest Lane prepares to hang up his red suit", source="NBC 5 DFW")
+    assert not kept and dropped[0][1] == "another city's community feature"
+    kept, dropped = run("Flower Mound council approves new apartment complex")
+    assert not kept and dropped[0][1] == "another city's government"
+    kept, dropped = run("Rowlett appoints new fire chief after search delay")
+    assert not kept and dropped[0][1] == "another city's government"

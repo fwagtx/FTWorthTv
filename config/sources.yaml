@@ -558,7 +558,12 @@ relevance:
   exclude_categories: []
   # stories that are not about Fort Worth / Tarrant County but are DFW-wide or Texas-wide (the Dallas page posts these
   # daily: new Texas bills, H-E-B, gas prices, outages, Cowboys). Two keyword hits keep a story at a lower weight.
+  # (Dec 24, render 1236: the Metroplex suburbs the stations cover were missing, so a Carrollton two-alarm fire, Richardson and
+  # Little Elm shootings and a Coppell feature scored "not local enough"; Garland, Mesquite, McKinney and Richardson are also
+  # surnames or words and count only as places, e.g. "Garland police", "in Mesquite" (AMBIGUOUS_PLACES in filters.py))
   dfw_keywords: [dallas, dfw, "north texas", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
+                 coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
+                 duncanville, waxahachie, garland, mesquite, mckinney, richardson,
                  cowboys, "dak prescott", "jerry jones", rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
                  "at&t stadium", "globe life", "american airlines center", "dfw airport", "texas motor speedway"]
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)

@@ -1205,7 +1205,9 @@ _CIVIC_NAMING_RE = re.compile(r"\b(?:streets?|roads?|avenues?|parks?|schools?|pl
                               r"\b(?:dedicated|renamed|named after|named for)\b|\b(?:dedicat\w+|renam\w+)\b[^.]{0,40}"
                               r"\b(?:streets?|roads?|parks?|schools?|plazas?|library|bridges?)\b", re.I)
 _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irving", "mckinney", "denton", "richardson", "mesquite",
-                       "carrollton", "lewisville", "allen", "rowlett", "desoto", "duncanville", "cedar hill", "lancaster", "addison")
+                       "carrollton", "lewisville", "allen", "rowlett", "desoto", "duncanville", "cedar hill", "lancaster", "addison",
+                       # the suburbs the DFW tier scores since render 1236: their councils and features are theirs too
+                       "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie")
 # Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
 # 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
 # "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
@@ -6873,7 +6875,10 @@ def _stem(word: str) -> str:
 
 # Texas places that are also people's names: Nov 24, ESPN's "Cardinals fire DC Rallis; Austin takes over on interim basis" (a
 # coach named Austin) counted as a Texas story. These need a place's context to count.
-AMBIGUOUS_PLACES = ("austin", "tyler", "irving", "allen", "sherman", "temple", "marshall", "denton", "kyle", "victoria")
+AMBIGUOUS_PLACES = ("austin", "tyler", "irving", "allen", "sherman", "temple", "marshall", "denton", "kyle", "victoria",
+                    # DFW suburbs that are surnames or words: Merrick Garland, Christmas garland, mesquite smoke, Anthony
+                    # Richardson, the McKinney-Vento Act (render 1236)
+                    "garland", "mesquite", "mckinney", "richardson")
 _PLACE_CONTEXT_FMT = (r"(?:\b(?:in|at|near|from|of|to|outside|around|across)\s+{p}\b|\b{p}(?:'s|’s)?\s+(?:police|fire|isd|city|area|"
                       r"council|mayor|energy|fc|metro|market|airport|county|residents|school|schools|police department|-based)\b|"
                       r"\b{p},?\s+(?:texas|tx)\b|\b{p}-area\b|\b{p}-based\b)")
@@ -6901,6 +6906,10 @@ _PLACE_NAMESAKES = {
     "forest hill": re.compile(r"\bforest hill,?\s+(?:md\b\.?|maryland\b|la\.|louisiana\b|ontario\b|toronto\b|london\b)", re.I),
     "richland hills": re.compile(r"\bnorth richland hills\b", re.I),
     "pleasant grove": re.compile(r"\bpleasant grove,?\s+(?:utah\b|ut\b|ala\b\.?|alabama\b)", re.I),
+    # (render 1236) the Carrollton in Georgia and Kentucky, the Lewisville in North Carolina and Arkansas
+    "carrollton": re.compile(r"\bcarrollton,?\s+(?:ga\b\.?|georgia\b|ky\b\.?|kentucky\b|mo\b\.?|missouri\b|ohio\b|"
+                             r"va\b\.?|virginia\b|ill\b\.?|illinois\b|ala\b\.?|alabama\b|miss\b\.?|mississippi\b)", re.I),
+    "lewisville": re.compile(r"\blewisville,?\s+(?:n\.\s?c\.|nc\b|north carolina\b|ark\b\.?|arkansas\b)", re.I),
 }
 
 # A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at
