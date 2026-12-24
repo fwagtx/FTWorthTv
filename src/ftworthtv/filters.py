@@ -3618,6 +3618,12 @@ _BIG_FIRE_RE = re.compile(r"\b(?:\d-alarm|two-alarm|three-alarm|four-alarm|five-
                           r"evacuat\w*|wildfire|grass fire|brush fire|acres)\b", re.I)
 
 
+# Dec 24, render 1243: CBS News Texas' "3 children hospitalized after Christmas Eve house fire in Kaufman County, officials say"
+# reached the session an hour after the rule held NBC 5's and WFAA's tellings of the same Forney fire: the counties the DFW tier
+# scores (render 1242) are other cities' ground, as their towns are: every DFW county but Tarrant
+_OTHER_DFW_COUNTY_NAMES = tuple(sorted(f"{c.replace('-', ' ')} county" for c in DFW_COUNTIES if c != "tarrant"))
+
+
 def another_citys_house_fire(title: str) -> bool:
     """'Dallas family escapes devastating Thanksgiving Day fire': one home's fire in another DFW city, with no one killed, is that
     city's news (Nov 27, render 301; the Forney fires of Nov 30 and Dec 24 with people airlifted too, renders 419 and 1242); a
@@ -3625,7 +3631,7 @@ def another_citys_house_fire(title: str) -> bool:
     low = (title or "").lower()
     if any(w in low for w in TARRANT_SIDE_WORDS) or not fire_incident(title):
         return False
-    places = set(OTHER_METROS) | set(_NON_TARRANT_PLACES)
+    places = set(OTHER_METROS) | set(_NON_TARRANT_PLACES) | set(_OTHER_DFW_COUNTY_NAMES)
     if not any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in places):
         return False
     if _BIG_FIRE_RE.search(title or ""):

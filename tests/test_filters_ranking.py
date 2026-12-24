@@ -2289,3 +2289,29 @@ def test_render_1242_the_suburbs_south_and_east_of_dallas_are_dfw(settings, tmp_
     # their councils stay those cities' own news
     kept, dropped = run("Forney city council approves new water rates")
     assert not kept and dropped[0][1] == "another city's government", dropped
+
+
+def test_render_1243_a_house_fire_named_by_its_county_is_another_citys(settings, tmp_path):
+    """Dec 24, render 1243: CBS News Texas' "3 children hospitalized after Christmas Eve house fire in Kaufman County, officials
+    say" reached the session an hour after the house-fire rule held NBC 5's and WFAA's tellings of the same Forney fire: the rule
+    knew the towns of the DFW tier and not its counties. One home's fire with no one killed in Kaufman, Collin or Ellis County is
+    that county's news, as in Forney; a death or a multi-alarm stays regional, and Tarrant County is ours."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_citys_house_fire
+
+    assert another_citys_house_fire("3 children hospitalized after Christmas Eve house fire in Kaufman County, officials say")
+    assert another_citys_house_fire("Collin County family loses home in Christmas morning fire")
+    assert another_citys_house_fire("Ellis County house fire displaces family of five")
+    assert not another_citys_house_fire("Woman dies in Kaufman County house fire")
+    assert not another_citys_house_fire("2-alarm fire destroys Collin County home")
+    assert not another_citys_house_fire("Tarrant County house fire leaves family homeless")
+
+    now = datetime(2026, 12, 24, 23, 43, tzinfo=timezone.utc)
+    s = Story(id="eb8f997b2f723a01", source="CBS News Texas", source_kind="rss",
+              title="3 children hospitalized after Christmas Eve house fire in Kaufman County, officials say",
+              summary=("Three children have been hospitalized after a Christmas Eve house fire in Kaufman County, officials said. "
+                       "Forney firefighters were called to the 3000 block of Marble Falls Drive Thursday afternoon."),
+              url="https://www.cbsnews.com/texas/news/three-hospitalized-christmas-eve-house-fire-kaufman-county-12-24-26/",
+              published=now)
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped[0][1] == "another city's house fire", dropped
