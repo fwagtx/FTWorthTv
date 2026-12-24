@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 13
+    "2026-12-24": 14
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -388,7 +388,7 @@
       "politics": 2,
       "sports": 4,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -569,7 +569,7 @@
     },
     "2026-12-24": {
       "rss": 12,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -754,7 +754,7 @@
       "texas": 1
     },
     "2026-12-24": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 8,
       "texas": 1
     }
@@ -810,6 +810,11 @@
       "reason": "daily cap for crime reached",
       "title": "Tip from relatives led police to Dallas dog attack suspect, report says"
     },
+    "49c9f7f2bc275148": {
+      "at": "2026-12-24T22:46:08.403541+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "'He was trying to kill me': Dallas 7-Eleven attack victim says suspect should face federal hate crime charges"
+    },
     "4ad756d2c778538a": {
       "at": "2026-12-23T02:13:22.255086+00:00",
       "reason": "daily cap for crime reached",
@@ -850,11 +855,6 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police arrest 2 after off-duty officer assaulted"
     },
-    "838ea875a6df5c60": {
-      "at": "2026-12-22T22:27:41.922486+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police, Flock agree to extension to keep Texas cameras running"
-    },
     "99aa4914beb9cd8f": {
       "at": "2026-12-23T02:13:22.255075+00:00",
       "reason": "daily cap for crime reached",
@@ -869,11 +869,6 @@
       "at": "2026-12-23T22:55:05.583080+00:00",
       "reason": "daily cap for crime reached",
       "title": "Thieves steal hundreds of Christmas gifts meant for Dallas children in need"
-    },
-    "bd72fefa5342f664": {
-      "at": "2026-12-22T22:27:41.922506+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "14-year-old girl killed by her mother's ex-boyfriend in North Texas"
     },
     "bdd590a18c9b84c1": {
       "at": "2026-12-24T01:24:48.227091+00:00",
@@ -942,7 +937,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T15:56:00-06:00",
+  "last_post_at": "2026-12-24T17:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4243,6 +4238,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas police investigate possibly stolen truck driven into Fish Trap Lake",
       "url": "https://www.fox4news.com/news/dallas-police-investigate-possibly-stolen-truck-driven-fish-trap-lake"
+    },
+    "6fe6daf7c543bdb0": {
+      "at": "2026-12-24T17:21:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "lead": "NBC 5 Forecast: A breezy and warmer Christmas for North Texas",
+      "mode": "link",
+      "post_id": "484900862",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4963102590356638632",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "NBC 5 Forecast: A breezy and warmer Christmas for North Texas | NBC DFW",
+      "url": "https://www.youtube.com/watch?v=eIH813SqjaE"
     },
     "704024b99bb7d526": {
       "at": "2026-12-22T08:10:00-06:00",
@@ -10828,6 +10837,11 @@
       "reason": "a Trinity Metro promotion of a Christmas visit to Grapevine (\"is magical\", \"comes to life after dark\"): reads like an ad, not news, and a ba",
       "title": "Grapevine Christmas Capital of Texas"
     },
+    "890d8c95b7520224": {
+      "at": "2026-12-24T22:46:08.402840+00:00",
+      "reason": "same news already posted: Eck Tabs Grubb, Nowinsky to Lead Offense and Defense (TCU Athletics, 12:21 pm)",
+      "title": "TCU hires former Alabama offensive coordinator Ryan Grubb, picks Spence Nowinsky to run defense"
+    },
     "89643f55099f5400": {
       "at": "2026-12-16T14:51:34.769000+00:00",
       "reason": "a timeline (the story so far) of Thomas Castellanos's eligibility fight, posted Dec 15 at render 901 ('Court ruling could sideline Texas Tec",
@@ -12112,7 +12126,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 644,
+  "total_posts": 645,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12120,12 +12134,12 @@
       "title": "College Football Playoff Christmas wish list: What all eight teams need most to win a national title"
     },
     "0e28caa6c6ada445": {
-      "at": "2026-12-24T20:42:33.759763+00:00",
+      "at": "2026-12-24T22:42:23.957072+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery"
     },
     "0fc7bf767e25d77d": {
-      "at": "2026-12-24T20:42:33.759763+00:00",
+      "at": "2026-12-24T22:42:23.957072+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
     },
@@ -12170,7 +12184,7 @@
       "title": "Did you know about these different 'Capitals' of Texas?"
     },
     "a1659340cd59f992": {
-      "at": "2026-12-24T20:42:33.759763+00:00",
+      "at": "2026-12-24T22:42:23.957072+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
     },
