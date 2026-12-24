@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 1
+    "2026-12-24": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -382,7 +382,9 @@
       "weather": 2
     },
     "2026-12-24": {
-      "sports": 1
+      "crime": 1,
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -562,7 +564,8 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 1
+      "rss": 3,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -747,7 +750,8 @@
       "texas": 1
     },
     "2026-12-24": {
-      "dfw": 1
+      "dfw": 3,
+      "local": 1
     }
   },
   "deferred": {
@@ -993,7 +997,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T06:26:00-06:00",
+  "last_post_at": "2026-12-24T07:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2027,6 +2031,19 @@
       "source": "WFAA",
       "title": "Fort Worth woman convicted of running dark web methamphetamine operation gets 200 months in prison",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-woman-convicted-of-running-dark-web-methamphetamine-operation-gets-200-months-in-prison/287-d5389917-e0bf-4cc9-832a-02929beb94be"
+    },
+    "27aac0f2e66c5bb1": {
+      "at": "2026-12-24T07:16:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484128738",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1344734404642489565",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for school-record 12th victory",
+      "url": "https://www.wfaa.com/article/syndication/associatedpress/no-25-new-mexico-beats-liberty-34-20-in-frisco-bowl-for-school-record-12th-victory/616-2289d242-e7e6-4de9-b3f3-0a3c30b6a5db"
     },
     "27abbded202278b8": {
       "at": "2026-11-29T17:18:00-06:00",
@@ -3537,6 +3554,19 @@
       "source": "City of Arlington",
       "title": "Loews Hotels & Arlington Parks Plant Trees at Two City Parks",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Loews-Hotels-Arlington-Parks-Plant-Trees-at-Two-City-Parks"
+    },
+    "5b6c4d3992fd6264": {
+      "at": "2026-12-24T07:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484128807",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3707633762310307845",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight",
+      "url": "https://www.fox4news.com/news/trackdown-thief-nabs-pricey-christmas-tree-from-home-depot-broad-daylight"
     },
     "5b87d82e914c9681": {
       "at": "2026-12-23T12:41:00-06:00",
@@ -8820,6 +8850,20 @@
       "title": "1 man killed, 2 people injured in Fort Worth shooting",
       "url": "https://www.youtube.com/watch?v=59gcbsQXYNU"
     },
+    "fb8f294090d1402a": {
+      "at": "2026-12-24T06:51:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "lead": "DFW Weather: IT'S COLD!",
+      "mode": "link",
+      "post_id": "484128703",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2686901931838124989",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: IT'S COLD! Here's how warm it will get this Christmas Eve",
+      "url": "https://www.youtube.com/watch?v=vcO_UsfRZ8g"
+    },
     "fc5868dcc02c4cbe": {
       "at": "2026-12-19T16:56:00-06:00",
       "category": "breaking",
@@ -11951,7 +11995,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 632,
+  "total_posts": 635,
   "tried": {
     "0fc7bf767e25d77d": {
       "at": "2026-12-24T12:12:35.188270+00:00",
