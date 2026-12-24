@@ -7281,6 +7281,29 @@ def fire_incident(title: str | None) -> bool:
     return bool(_FIRE_TITLE_RE.search(t)) and not _FIRE_NOT_INCIDENT_RE.search(t)
 
 
+# Dec 24, render 1226: CBS News Texas's (AP) "3 killed, 3 injured in Texas after warehouse under construction collapses" (a
+# warehouse near Laredo, on the Mexican border) was "other" on its feed line and crime on its lead ("killing three people", "the
+# Webb County Sheriff's Office said"), so the day's crime cap held it. A building, a roof, a crane or a trench that collapses is
+# an accident that happened: breaking news, as a fire is, and in another metro it meets the other-metro rule as a fire there
+# does. Talks, a deal, a market, a team or a player that collapses is not (no structure is named); "home", "house", "stage" and
+# "floor" stay out ("home team collapses", "late-stage collapse", "House floor"), and so does Wall Street
+_STRUCTURE = (r"(?:buildings?|warehouses?|roofs?|ceilings?|parking garages?|garages?|bridges?|overpass(?:es)?|cranes?|"
+              r"scaffold(?:ing|s)?|(?:retaining )?walls?(?!\s+street)|balcon(?:y|ies)|structures?|trench(?:es)?|towers?|"
+              r"apartments?|bleachers|decks?|tunnels?|mines?|grain bins?|silos?|billboards?|carports?|awnings?|dams?|levees?)")
+_COLLAPSE_VERB = r"(?:collapses?|collapsed|collapsing|caves? in|caved in|cave-ins?|gives? way|gave way)"
+_COLLAPSE_TITLE_RE = re.compile(
+    r"\b" + _STRUCTURE + r"(?:\s+(?:under construction|under renovation|being built|being demolished))?\s+" + _COLLAPSE_VERB + r"\b"
+    r"|\b(?:collapses?|collapsed|cave-ins?)\s+(?:at|of|on)\s+(?:an?\s+|the\s+)?"
+    r"(?:(?!(?:deal|talks|plans?|bids?|negotiations|sale|merger|project|proposal|agreement)\b)[\w'.-]+\s+){0,3}?"
+    r"(?:construction sites?|job ?sites?|work ?sites?|" + _STRUCTURE + r")\b", re.I)
+
+
+def structural_collapse(title: str | None) -> bool:
+    """A structure that collapsed: "warehouse under construction collapses", "trench collapse", "collapse at a Fort Worth
+    construction site". Not a collapse of talks, a market or a team."""
+    return bool(_COLLAPSE_TITLE_RE.search(title or ""))
+
+
 # Dec 11, render 772: WFAA's "Fort Worth hotel reopens nearly three years after massive explosion" (the Sandman Hotel, January
 # 2024) was filed as breaking news for "explosion" and drafted as a text card: an incident a year or years back is the story's
 # history, and a reopening, a rebuild or an anniversary "after" it is today's news, never breaking news (or a text
@@ -7797,6 +7820,8 @@ def infer_category(story: Story) -> str:
     aftermath = aftermath_story(story.title)    # "reopens nearly three years after massive explosion" (render 772)
     if fire_incident(story.title) and story.category_hint != "sports" and not aftermath:
         return "breaking"                   # "Home workshop sparks early morning fire on Thanksgiving in Fort Worth"
+    if structural_collapse(story.title) and story.category_hint != "sports" and not aftermath:
+        return "breaking"                   # "3 killed, 3 injured in Texas after warehouse under construction collapses" (render 1226)
     from .images.subject import light_show
     if light_show(story.title):
         return "events"                     # Nov 26, render 288: "Christmas lights bring families to Texas Motor Speedway" was

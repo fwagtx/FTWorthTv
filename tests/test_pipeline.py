@@ -636,6 +636,40 @@ def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(se
     assert any(s.id == "khou1" and r == "other-metro crime, not statewide" for s, r in report.skipped)
 
 
+def test_render_1226_another_metros_story_its_lead_makes_a_crime_is_dropped_before_the_crime_cap_holds_it(settings, now, monkeypatch):
+    """Dec 24, render 1226: CBS News Texas's (AP) Laredo warehouse collapse passed the filter as "other" on its feed line and
+    became crime on its lead, when the day's crime posts were used up: it was held as "daily cap for crime reached", which keeps
+    a story for the next day's render. Another metro's crime is dropped for good; the other-metro rule is asked first."""
+    from datetime import timedelta
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.sources.article as article
+    settings.brand.setdefault("content_mix", {})["caps_per_day"] = {"crime": 2}
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    for i in range(2):                                                   # the day's two crime posts, one from Dallas
+        c = Story(id=f"c{i}", source="FOX 4 Dallas-Fort Worth", source_kind="rss", url=f"https://www.fox4news.com/news/c{i}",
+                  title=("Fort Worth man arrested in deadly shooting", "Dallas man charged in robbery")[i], summary="",
+                  published=now - timedelta(hours=4), category_hint="crime")
+        state.record(PostDraft(story=c, copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""), writer="template"),
+                     PublishResult(ok=True, publisher="dryrun", post_id=str(i)), now - timedelta(hours=4), day)
+    state.save()
+    story = Story(id="khou2", source="KHOU 11 Houston", source_kind="rss", url="https://www.khou.com/article/news/local/y/285-2",
+                  published=now - timedelta(hours=1), title="Texas family pleads for answers months after son's disappearance",
+                  summary="A Texas family is asking the public for help.")
+
+    def lead(s, min_len=160):
+        s.summary = ("HOUSTON — Police say the 19-year-old was shot and killed after leaving a party in southeast Houston in June, and "
+                     "no one has been arrested. His mother is asking anyone with information to call Crime Stoppers.")
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = [r for s, r in report.skipped if s.id == "khou2"]
+    assert not report.drafts and why == ["other-metro crime, not statewide"], why
+
+
 def test_render_690_a_story_its_lead_makes_weather_meets_the_weather_holds(settings, now, monkeypatch):
     """Dec 9, render 690: CBS News Texas's "North Texas to warm slightly over the next few days as wind picks up" read as
     "other" on its title and teaser, became weather on its article lead, and was drafted 4 h 50 min after WFAA's weather video

@@ -378,18 +378,21 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if cat == "other":
                 from .filters import infer_category
                 story.category = cat = infer_category(story)
-                # Nov 24: NBC 5's "Affidavit: Dallas mother ambushed on her birthday by brother-in-law, nephew" named no crime
-                # in its teaser; the lead ("shot and killed", "a murder charge") does, and the day's crime posts were used up
-                if cap_reached(cat):
-                    report.skipped.append((story, f"daily cap for {cat} reached"))
-                    continue
                 # Dec 3, render 479: KHOU's Supreme Court story passed the filter as "other" on its feed teaser and became crime
                 # on its lead ("gun violence"): a Texas-wide story the lead makes a crime, a crash or a fire meets the same rule
-                # as one whose teaser did
+                # as one whose teaser did. Dec 24, render 1226: asked before the day's cap, which once came first: CBS News
+                # Texas's (AP) "3 killed, 3 injured in Texas after warehouse under construction collapses" (near Laredo) became
+                # crime on its lead and was held as "daily cap for crime reached", which keeps a story for the next day's
+                # render; another metro's crime is dropped for good, cap or no cap
                 from .filters import statewide
                 if story.extra.get("scope") == "texas" and cat in ("crime", "traffic", "food", "events", "breaking") \
                         and not statewide(story):
                     report.skipped.append((story, f"other-metro {cat}, not statewide"))
+                    continue
+                # Nov 24: NBC 5's "Affidavit: Dallas mother ambushed on her birthday by brother-in-law, nephew" named no crime
+                # in its teaser; the lead ("shot and killed", "a murder charge") does, and the day's crime posts were used up
+                if cap_reached(cat):
+                    report.skipped.append((story, f"daily cap for {cat} reached"))
                     continue
         from .filters import unnamed_place
         which = unnamed_place(story.title, story.summary or "") if story.source_kind in ("rss", "video") else ""

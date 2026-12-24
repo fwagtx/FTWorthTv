@@ -16408,3 +16408,58 @@ def test_render_1225_rules():
     assert not foreign_place_photo(hk, "HK antiques dealers on Hollywood Road ride out the slump")
     assert not foreign_place_photo("File:Heckler & Koch HK416 rifle.jpg", "Fort Worth police add rifles to patrol cars")
     assert not foreign_place_photo("File:Hollywood Sign (Zuschnitt).jpg", f"{title} {body}")
+
+
+def test_render_1226_a_structure_that_collapsed_is_breaking_news_and_another_metros_is_dropped(settings, now):
+    """Dec 24, render 1226: CBS News Texas's (AP) "3 killed, 3 injured in Texas after warehouse under construction collapses" (a
+    warehouse near Laredo) was "other" on its feed line, so the filter kept it as Texas news, and crime on its lead, so the day's
+    crime cap held it for the next day's render. A building, a roof, a crane or a trench that collapses is breaking news, as a
+    fire is, and another metro's is dropped as another metro's fire is."""
+    from ftworthtv.filters import filter_stories, infer_category, structural_collapse
+    from ftworthtv.state import State
+    for t in ("3 killed, 3 injured in Texas after warehouse under construction collapses",
+              "Warehouse collapse near Laredo kills 3, injures 2",
+              "3 dead, 2 injured in warehouse collapse north of Laredo",
+              "Search and rescue efforts underway after warehouse collapse in Laredo",
+              "Parking garage collapses in downtown Fort Worth",
+              "Worker hurt in trench collapse in Bedford",
+              "Roof caves in at Arlington church after storm",
+              "Crews respond to collapse at a Fort Worth construction site",
+              "Crane collapses onto apartment building in Dallas",
+              "Collapse of a parking garage in Dallas injures 4",
+              "Dam gives way after heavy rain near Weatherford"):
+        assert structural_collapse(t), t
+    for t in ("NFL Week 15 Sunday winners and losers: Panthers' offense erupts, Browns collapse",
+              "No. 8 Texas Tech's collapse prevents a 2nd straight Big 12 title, but playoff spot likely awaits",
+              "ASU skipped safety procedures in hockey player Mayich's collapse, review says",
+              "Talks collapse over downtown arena deal",
+              "Collapse of the deal for the Fort Worth tower",
+              "Wall Street collapses as tech stocks slide",
+              "Home team collapses late in loss to Rangers",
+              "Bullpen collapses as Rangers fall to Astros",
+              "Housing market collapse fears grow in Austin"):
+        assert not structural_collapse(t), t
+
+    def story(i, title, summary, url):
+        return Story(id=i, source="CBS News Texas", source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=20))
+    laredo = story("607461cef98fde42", "3 killed, 3 injured in Texas after warehouse under construction collapses",
+                   "The collapse happened near Laredo, on the border with Mexico, shortly before 11 a.m. on Wednesday.",
+                   "https://www.cbsnews.com/texas/news/3-killed-3-injured-in-texas-after-warehouse-under-construction-collapses/")
+    assert infer_category(laredo) == "breaking"
+    laredo.summary = ("A warehouse under construction in Texas collapsed on Wednesday, killing three people and injuring three "
+                      "others, authorities said. The collapse happened near Laredo, on the border with Mexico, shortly before 11 "
+                      "a.m., the Webb County Sheriff's Office said in a news release.")
+    assert infer_category(laredo) == "breaking"         # its lead once made it crime, and the crime cap held it
+    laredo.summary = "The collapse happened near Laredo, on the border with Mexico, shortly before 11 a.m. on Wednesday."
+    kept, dropped = filter_stories([laredo], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "other-metro breaking, not statewide"
+    here = story("c2", "Parking garage under construction collapses in downtown Fort Worth, 2 workers hurt",
+                 "Two workers were taken to a hospital after part of a parking garage under construction collapsed in downtown Fort "
+                 "Worth on Wednesday morning, the Fort Worth Fire Department said.",
+                 "https://www.cbsnews.com/texas/news/fort-worth-parking-garage-collapse/")
+    kept, dropped = filter_stories([here], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["c2"] and infer_category(kept[0]) == "breaking", dropped
+    years = story("c3", "Fort Worth hotel reopens three years after parking garage collapse", "The hotel reopened Wednesday.",
+                  "https://www.cbsnews.com/texas/news/fort-worth-hotel-reopens/")
+    assert infer_category(years) != "breaking"           # the collapse is the story's history (render 772)
