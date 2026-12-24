@@ -5218,10 +5218,30 @@ def interview_again(title: str, summary: str, posted_title: str) -> bool:
     if not (_LONG_CUT_RE.search(title or "") or _LONG_CUT_RE.search(posted_title or "")):
         return False
     text = f"{title or ''}. {(summary or '')[:300]}"
+    return bool(_persons(text) & _persons(posted_title or "")) or bool(_place_offices(text) & _place_offices(posted_title or ""))
 
-    def people(t: str) -> set[str]:                  # "Richland Hills" and "Grand Prairie" read as names: places are no one
-        return {n for n in full_names(t) if not any(n in p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES)}
-    return bool(people(text) & people(posted_title or "")) or bool(_place_offices(text) & _place_offices(posted_title or ""))
+
+def _persons(text: str) -> set[str]:
+    """The full names a text gives ("eddie garcia"), places that read as names left out ("Richland Hills", "Grand Prairie")."""
+    return {n for n in full_names(text) if not any(n in p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES)}
+
+
+# Dec 23, render 1211: WFAA's article "Violent crime falls in Fort Worth as police shift focus to human trafficking" ("“One victim
+# is too many; one life is too many,” Police Chief Eddie Garcia said.") came an hour after WFAA's video of the same interview,
+# "Fort Worth police chief said work is far from over" ("Despite drops in violent crime, Fort Worth police chief Eddie Garcia said
+# there's still work to be done in 2027."), went out at 5:55 pm, and only the day's crime cap held it for the next morning: the
+# two headlines share one word, and the post kept no line naming Garcia. One outlet's article and video that name the same person
+# and share a topic phrase besides that name ("violent crime") are one report
+def same_outlet_report(title: str, summary: str, posted_title: str, posted_summary: str) -> bool:
+    """A story's headline and lead and the outlet's posted headline and summary name the same person in full and share a
+    two-word topic phrase other than the name (the caller checks the outlet and the kinds), render 1211."""
+    new = f"{title or ''}. {(summary or '')[:300]}"
+    old = f"{posted_title or ''}. {(posted_summary or '')[:300]}"
+    people = _persons(new) & _persons(old)
+    if not people:
+        return False
+    name_words = {w for n in people for w in n.split()}
+    return any(not set(p.split()) & name_words for p in _topic_phrases(new) & _topic_phrases(old))
 
 
 # Dec 3, render 478: WFAA's article "North Texas mother shares how an officer's mentorship program helps troubled teens turn their
@@ -6820,6 +6840,11 @@ _TITLE_CRIME_RE = re.compile(r"\b(?:convicted|sentenced|arrested|(?<!cardiac )ar
                              # Dec 1, render 433: WFAA's "North Texas grandmother speaks out after grandson robbed of phone near Fort
                              # Worth middle school" was filed as community and drew the downtown skyline
                              r"robbed|stolen|stole(?! the show)|stealing(?! the show)|(?<!grand )thefts?(?! auto)|carjack\w*|shoplift\w*|"
+                             # Dec 23, render 1211: FOX 4's YouTube "Trackdown: Thief nabs pricey Christmas tree from Fort Worth
+                             # Home Depot in broad daylight" (no description) was filed as community for its Christmas tree, while
+                             # FOX 4's article of the same theft was crime: a thief, or a porch pirate, is a theft ("The Book
+                             # Thief" and a work's title in quotes stay)
+                             r"(?<!book )(?<![\"“'‘])thie(?:f|ves)(?![\"”]|['’](?!s\b))|porch[- ]pirat\w*|"
                              r"solicit\w* (?:a |an )?(?:minor|child|teen|\d{1,2}-year-old|sex|prostitution)|solicitation of a minor|"
                              r"set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*|"
                              # Dec 4, render 527: KVUE's "Corpus Christi man gets 24 years in prison for meth trafficking tied to Texas

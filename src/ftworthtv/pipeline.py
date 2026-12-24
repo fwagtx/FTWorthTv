@@ -531,7 +531,9 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if not twin:
                 # Dec 3, render 478: WFAA's article on the youth mentorship program drafted while WFAA's video of the same
                 # interview waited for its 10:06 slot: one outlet's article and video of a story are one post
-                from .filters import same_outlet_story
+                # (Dec 23, render 1211: or that name the same person and a topic besides, read in the post's kept summary
+                # line, for two days: WFAA's article on its police chief interview, held by the crime cap for the next morning)
+                from .filters import same_outlet_report, same_outlet_story
                 for info in (state.data.get("posted", {}) or {}).values():
                     if not isinstance(info, dict) or info.get("source") != story.source or info.get("kind") in (None, story.source_kind):
                         continue
@@ -539,13 +541,19 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         at = datetime.fromisoformat(info.get("at", ""))
                     except Exception:
                         continue
-                    if at.tzinfo and abs((now - at).total_seconds()) <= 24 * 3600 and \
-                            same_outlet_story(story.title, story.summary or "", info.get("title", "")):
+                    age = abs((now - at).total_seconds()) if at.tzinfo else None
+                    if age is None:
+                        continue
+                    if (age <= 24 * 3600 and same_outlet_story(story.title, story.summary or "", info.get("title", ""))) or \
+                            (age <= 48 * 3600 and same_outlet_report(story.title, story.summary or "", info.get("title", ""),
+                                                                    info.get("summary") or info.get("lead") or "")):
                         twin = info.get("title", "")
                         break
                 twin = twin or next((d.story.title for d in drafts if d.story.source == story.source
                                      and d.story.source_kind != story.source_kind
-                                     and same_outlet_story(story.title, story.summary or "", d.story.title)), None)
+                                     and (same_outlet_story(story.title, story.summary or "", d.story.title)
+                                          or same_outlet_report(story.title, story.summary or "", d.story.title,
+                                                                d.story.summary or ""))), None)
             if not twin:
                 # Dec 5, render 542: the Texas Tribune's report of the House District 93 ruling ("North Texas House seat" in its
                 # headline, the district in its link) was drafted the morning after FOX 4's report of it went out: one decision

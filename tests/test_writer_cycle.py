@@ -16122,3 +16122,68 @@ def test_render_1210_an_extended_interview_is_the_posted_interview_again(setting
     reasons = {s.id: r for s, r in dropped}
     assert reasons.get("Ws-FRjRnH_g", "").startswith("a video of a story already posted"), reasons
     assert not reasons.get("other", "").startswith("a video of a story already posted"), reasons
+
+
+def test_render_1211_an_outlets_article_of_its_posted_video_is_that_post_again(settings):
+    """Dec 23, render 1211: WFAA's article "Violent crime falls in Fort Worth as police shift focus to human trafficking" came an
+    hour after WFAA's video of the same interview, "Fort Worth police chief said work is far from over", went out at 5:55 pm,
+    and only the day's crime cap held it for the next morning: the headlines share one word and the link post's record kept no
+    line naming Eddie Garcia. A link post now keeps its summary line, and one outlet's article and video that name the same
+    person and share a topic phrase besides the name are one report. FOX 4's video of a Christmas tree theft, with no
+    description, was filed as community while its article was crime: a thief is a theft."""
+    from datetime import timedelta
+    from ftworthtv.filters import infer_category, same_outlet_report
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State, posted_lead, posted_summary
+    posted_title = "Fort Worth police chief said work is far from over"
+    said = "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027."
+    cap = f"WATCH: {posted_title}\n\n{said}\n\nVideo: WFAA on YouTube\n\nhttps://www.youtube.com/watch?v=u62w6cgmQp8"
+    # a link post's summary line is the paragraph after its headline; a card's caption has a lead of its own instead
+    assert posted_lead(cap, posted_title) == "" and posted_summary(cap, posted_title) == said
+    assert posted_summary(f"WATCH: {posted_title}\n\nVideo: WFAA on YouTube\n\nhttps://www.youtube.com/watch?v=u", posted_title) == ""
+    assert posted_summary("DFW Airport expects 4.8 million holiday travelers.\n\nWhile many North Texans are preparing to "
+                          "celebrate at home, others are trading traditions.", "North Texas families trade Christmas traditions") == ""
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    video = Story(id="b4207f8e6948698a", source="WFAA", source_kind="video", title=posted_title, summary=said,
+                  url="https://www.youtube.com/watch?v=u62w6cgmQp8", published=datetime(2026, 12, 23, 22, 30, tzinfo=timezone.utc),
+                  extra={"scope": "local"})
+    state.record(PostDraft(story=video, copy=PostCopy(category="crime", headline=posted_title, caption=cap, first_comment=""),
+                           writer="template", mode="link"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="483385195"), datetime(2026, 12, 23, 23, 55, tzinfo=timezone.utc),
+                 "2026-12-23")
+    assert state.data["posted"]["b4207f8e6948698a"]["summary"] == said
+    assert "lead" not in state.data["posted"]["b4207f8e6948698a"]
+    state.save()
+
+    article = "Violent crime falls in Fort Worth as police shift focus to human trafficking"
+    quote = "“One victim is too many; one life is too many,” Police Chief Eddie Garcia said."
+    assert same_outlet_report(article, quote, posted_title, said)
+    assert not same_outlet_report(article, quote, posted_title, "")                      # the headline alone names no one
+    assert not same_outlet_report("Fort Worth police investigate deadly shooting on East Lancaster Avenue",   # the chief at
+                                  "Police Chief Eddie Garcia said officers found a man shot in a parking lot.",  # another scene
+                                  posted_title, said)
+    assert not same_outlet_report("Violent crime falls in Fort Worth, mayor says",        # another person on the same topic
+                                  "Mayor Mattie Parker said violent crime fell this year.", posted_title, said)
+
+    # the next morning, with the crime cap open again, the article is the 5:55 pm post again
+    now = datetime(2026, 12, 24, 12, 12, tzinfo=timezone.utc)
+    story = Story(id="10210702d061d6d9", source="WFAA", source_kind="rss", title=article, summary=quote,
+                  url="https://www.wfaa.com/article/news/local/tarrant-county/violent-crime-falls-in-fort-worth-as-police-shift-"
+                      "focus-to-human-trafficking/287-f63d9947-ae15-4378-b551-263a7cd25d82",
+                  published=now - timedelta(hours=11, minutes=12), always_relevant=True)
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(s.id == story.id and why.startswith(f"same news already posted: {posted_title[:40]}")
+               for s, why in report.skipped), report.skipped
+
+    def cat(title):
+        return infer_category(Story(id="x", title=title, url="https://www.youtube.com/watch?v=_Tl6VFplZ18",
+                                    source="FOX 4 Dallas-Fort Worth", source_kind="video", summary=""))
+    assert cat("Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight") == "crime"
+    assert cat("Porch pirates caught on camera stealing packages in Keller") == "crime"
+    assert cat("Thief’s getaway car found in Haltom City") == "crime"
+    assert cat("'The Book Thief' author visits Fort Worth library") != "crime"
+    assert cat("Casa Mañana stages “Thief” this weekend") != "crime"

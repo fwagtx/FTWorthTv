@@ -14,6 +14,7 @@ from .models import PostDraft, PublishResult
 # readers when that is a short line of its own (a dek: twenty words at most), so a later headline that tells that line's news
 # is the same story. A long lede shares too many stock words to say so, and a link post's "WATCH: <headline>" is the headline
 POSTED_LEAD_MAX_WORDS = 20
+POSTED_SUMMARY_MAX_CHARS = 300   # a link post's summary line, as its record keeps it (render 1211)
 
 
 def posted_lead(caption: str, title: str) -> str:
@@ -30,6 +31,23 @@ def posted_lead(caption: str, title: str) -> str:
     if not lead or norm(lead) == norm(title) or not 4 <= len(lead.split()) <= POSTED_LEAD_MAX_WORDS:
         return ""
     return lead
+
+def posted_summary(caption: str, title: str) -> str:
+    """A link post's summary line: the paragraph after its "WATCH: <headline>" first line (the source's description, as the
+    caption carried it), when the caption opens on the headline and that paragraph is no credit line or link, else "" (Dec 23,
+    render 1211: the record of WFAA's "Fort Worth police chief said work is far from over" kept no line naming Eddie Garcia)."""
+    import re
+    paras = [p.strip() for p in re.split(r"\n\s*\n", (caption or "").strip()) if p.strip()]
+    if len(paras) < 2:
+        return ""
+    first = re.sub(r"^(?:WATCH|LISTEN|VIDEO|BREAKING|UPDATE|LIVE)\s*:\s*", "", paras[0], flags=re.I)
+
+    def norm(t: str) -> str:
+        return re.sub(r"\W+", " ", t or "").strip().lower()
+    if norm(first) != norm(title) or re.match(r"(?:https?://|(?:video|photo|source|credit|read more|more)\b)", paras[1], re.I):
+        return ""
+    return paras[1][:POSTED_SUMMARY_MAX_CHARS]
+
 
 PRUNE_DAYS = 45
 MAX_USED_PHOTOS = 80
@@ -277,6 +295,7 @@ class State:
     def record(self, draft: PostDraft, result: PublishResult, when: datetime, day: str) -> None:
         story = draft.story
         lead = posted_lead(draft.copy.caption, story.title)        # the caption's own first line (render 1056)
+        summary = "" if lead else posted_summary(draft.copy.caption, story.title)   # a link post's summary line (render 1211)
         self.data["posted"][story.id] = {
             "at": when.isoformat(),
             "title": story.title[:140],
@@ -292,6 +311,7 @@ class State:
             # a quiet page's post past its category's cap ("cap"), or a day behind its pace's ("pace", not one of the quiet two)
             **({"fill": "pace" if story.extra.get("cap_fill") == "pace" else "cap"} if story.extra.get("cap_fill") else {}),
             **({"lead": lead} if lead else {}),
+            **({"summary": summary} if summary else {}),
         }
         prev = self.last_post_at
         if prev is None or when > prev:               # a session records several posts in any order: keep the latest time
