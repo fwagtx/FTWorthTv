@@ -16570,3 +16570,24 @@ def test_render_1227_readers_favorites_a_leagues_wish_list_and_the_weeklys_sport
     assert why["eefbcc03ede58f81"] == "a digest, not a story", why
     assert why["086b0c38018b9a53"].startswith("a roundup column"), why
     assert why["796b9ac546dec8c5"].startswith("an outlet's column"), why
+
+
+def test_render_1228_a_list_of_things_did_you_know_about_is_trivia_not_news(settings):
+    """Dec 24, render 1228: KXAN's "Did you know about these different 'Capitals' of Texas?" (the towns that call themselves a
+    capital of something), a headline-only feed item, was held every two hours for a summary it would never get: a list of
+    things to know about is trivia, not news."""
+    from ftworthtv.filters import evergreen_explainer, filter_stories
+    from ftworthtv.state import State
+    for t in ("Did you know about these different 'Capitals' of Texas?", "Do you know these Fort Worth landmarks?",
+              "Did you know these 5 Texas towns?"):
+        assert evergreen_explainer(t), t
+    for t in ("Did you know Fort Worth's water rates are going up? Council votes Tuesday",
+              "Did you know? Fort Worth's new library opens Saturday", "Police: Did you know the man in this photo?"):
+        assert not evergreen_explainer(t), t
+    now = datetime(2026, 12, 24, 16, 13, tzinfo=timezone.utc)
+    kxan = Story(id="9b726bd4a1bbe84f", source="KXAN Austin", source_kind="rss",
+                 title="Did you know about these different 'Capitals' of Texas?",
+                 url="https://www.kxan.com/news/texas/did-you-know-about-these-different-capitals-of-texas/", summary="",
+                 published=now - timedelta(hours=2, minutes=58))
+    kept, dropped = filter_stories([kxan], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("an evergreen explainer"), dropped

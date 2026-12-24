@@ -2207,7 +2207,11 @@ _EVERGREEN_RE = re.compile(r"[?:.]\s*(?:the|its|a brief|a short) history\b|^(?:t
                            # Nov 28, render 331: NBC 5's "Holiday stress adding up? North Texas experts share tips to protect
                            # your mental health" drafted as community news with the skyline: advice is a service piece
                            r"\b(?:experts?|doctors?|therapists?|counselors?|pros?) (?:share|offer|give)s? (?:\w+ )?(?:tips|advice|ways)\b|"
-                           r"\btips (?:to|for) (?:protect|manage|cope|beat|handle|avoid|stay|keep|save|survive)\b", re.I)
+                           r"\btips (?:to|for) (?:protect|manage|cope|beat|handle|avoid|stay|keep|save|survive)\b|"
+                           # Dec 24, render 1228: KXAN's "Did you know about these different 'Capitals' of Texas?" (the towns that
+                           # call themselves a capital of something), retried every two hours for a summary: a list of things to
+                           # know about is trivia, not news. A question about one thing ("Did you know the rates went up?") stays
+                           r"^\W*(?:did|do) you know (?:about )?these\b", re.I)
 
 
 # Dec 10, render 730: MLB.com's "A history of the Rangers' home ballparks" ("Since the Senators became the Rangers and moved down
