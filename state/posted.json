@@ -770,11 +770,6 @@
       "reason": "daily cap for community reached",
       "title": "Christmas 2026: What's open and closed in Dallas-Fort Worth on Christmas Eve and Dec. 25?"
     },
-    "0cf54ded4bc6ed86": {
-      "at": "2026-12-22T21:51:10.515459+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
-    },
     "10210702d061d6d9": {
       "at": "2026-12-24T01:24:48.227050+00:00",
       "reason": "daily cap for crime reached",
@@ -12019,6 +12014,11 @@
       "reason": "same incident already posted at 6:33 am (2 teens arrested, victims injured after Arlington attempted robbery and shooting): WFAA's write-up ",
       "title": "Teens charged in Arlington parking lot robbery, police say"
     },
+    "f3854d518f61dc79": {
+      "at": "2026-12-24T22:17:04.941233+00:00",
+      "reason": "same news already posted: Hand recount of Texas House race finds Republican won by five votes (Tribune, 8:31 am)",
+      "title": "Texas House race decided by 5 votes, but Democrat disputes recount results"
+    },
     "f3f9e13556e49fad": {
       "at": "2026-12-06T14:18:14.825806+00:00",
       "reason": "a viewing guide for Saturday's SEC Championship drafted the morning after the game; Texas's 34-17 loss to Georgia went out at 6:58",
@@ -12164,11 +12164,6 @@
       "reason": "retry: the lead photo is The Examination's (\"Johnathan Johnson for The Examination\"), another newsroom's photo the Tribune's terms do not co",
       "title": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it sponsored."
     },
-    "8f6bf9f0402bba99": {
-      "at": "2026-12-23T22:12:34.965962+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "RealPage to move HQ to Frisco"
-    },
     "9b726bd4a1bbe84f": {
       "at": "2026-12-24T15:42:43.641316+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -12205,7 +12200,7 @@
       "title": "Cowboys' Lamb vents about NFL fines: 'If you don't want me here just say dat'"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-24T20:12:37.044692+00:00",
+      "at": "2026-12-24T22:12:27.328127+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
