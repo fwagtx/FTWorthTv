@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 8
+    "2026-12-24": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -385,7 +385,7 @@
       "community": 1,
       "crime": 3,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "weather": 1
     }
   },
@@ -566,7 +566,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -753,7 +753,7 @@
     },
     "2026-12-24": {
       "dfw": 4,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -787,6 +787,11 @@
       "at": "2026-12-23T00:43:53.159650+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth woman renews search for justice in brother's 1992 murder | NBC DFW"
+    },
+    "1bfd3ded678cec88": {
+      "at": "2026-12-24T17:46:45.958939+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced"
     },
     "1c2868cdd6e3302e": {
       "at": "2026-12-22T20:11:40.649332+00:00",
@@ -960,7 +965,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T10:11:00-06:00",
+  "last_post_at": "2026-12-24T12:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7803,6 +7808,19 @@
       "title": "ERCOT releases audit results of hundreds of data center projects",
       "url": "https://www.kvue.com/article/news/community/data-centers/ercot-to-release-results-audit-hundreds-data-center-projects-texas/269-8a332d76-3df1-471d-91ee-b14fdb04451a"
     },
+    "ddb0780276ff5635": {
+      "at": "2026-12-24T12:21:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484566575",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1553774441012413104",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense",
+      "url": "https://gofrogs.com/news/2026/12/24/football-eck-tabs-grubb-nowinsky-to-lead-offense-and-defense"
+    },
     "deced30e7f1a95c9": {
       "at": "2026-12-03T08:26:00-06:00",
       "category": "politics",
@@ -9381,6 +9399,11 @@
       "at": "2026-12-01T14:19:20.154767+00:00",
       "reason": "same news already posted: each signing in the roundup went out (Imanaga Nov 29 9:50 am, Raley Nov 29 11:09 am, Mullins Nov 30 2:20 pm)",
       "title": "Texas Rangers finalize deals with LHP Shota Imanaga and OFs Cedric Mullins and Luke Raley"
+    },
+    "08946f7384a724f3": {
+      "at": "2026-12-24T17:46:45.958338+00:00",
+      "reason": "CultureMap's year-end list of its own 2026 entertainment stories (a look back at the year, not news), filed as sports for the Stock Show and",
+      "title": "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories"
     },
     "08ed8ec803cc8ebf": {
       "at": "2026-12-07T16:15:38.036837+00:00",
@@ -12032,7 +12055,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 639,
+  "total_posts": 640,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12105,7 +12128,7 @@
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c2734d042ad840c4": {
-      "at": "2026-12-24T15:42:43.641316+00:00",
+      "at": "2026-12-24T17:42:19.241562+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samsung to expand Austin site with $3.3M Texas grant"
     },
