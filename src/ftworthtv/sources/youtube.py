@@ -50,6 +50,19 @@ def live_stream_label(title: str) -> bool:
     return bool(_LIVE_LABEL_RE.search(title or ""))
 
 
+# Dec 23, render 1213: WFAA's YouTube "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan" led
+# its headline with a search label naming a city the story is not about; a link post would have read "WATCH: Dallas Texas News
+# Now: ...". A "<place> News Now:" label is the channel's, and the headline is what follows it
+_SEARCH_LABEL_RE = re.compile(r"^(?:[A-Z][A-Za-z.'’&-]*\s+){1,3}News\s+Now\s*[:|–—-]\s+")
+
+
+def strip_search_label(title: str) -> str:
+    """'Dallas Texas News Now: Fort Worth Police Chief ...' gives 'Fort Worth Police Chief ...' (render 1213); a title that
+    would be left with too little stays whole."""
+    m = _SEARCH_LABEL_RE.match(title or "")
+    return title[m.end():] if m and len(title[m.end():].split()) >= 4 else (title or "")
+
+
 PLACE_WORDS = ("fort worth", "ft. worth", "ft worth", "tarrant", "tcu", "arlington", "keller", "southlake", "mansfield", "grand prairie",
                "burleson", "haslet", "north richland hills", "hurst", "euless", "bedford", "grapevine", "weatherford", "benbrook",
                "white settlement", "saginaw", "crowley", "azle", "colleyville", "watauga", "forest hill", "river oaks", "lake worth",
@@ -495,7 +508,7 @@ def parse_feed(cfg: dict, content: bytes | str, now: datetime, global_cfg: dict 
     stories: list[Story] = []
     for entry in root.findall("a:entry", NS):
         vid = (entry.findtext("yt:videoId", default="", namespaces=NS) or "").strip()
-        title = collapse_ws(entry.findtext("a:title", default="", namespaces=NS) or "")
+        title = strip_search_label(collapse_ws(entry.findtext("a:title", default="", namespaces=NS) or ""))   # render 1213
         group = entry.find("media:group", NS)
         desc = description_lead(group.findtext("media:description", default="", namespaces=NS) or "") if group is not None else ""
         if not vid or not title or not wanted_title(cfg, title, global_cfg, desc):

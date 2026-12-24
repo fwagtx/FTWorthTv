@@ -5186,11 +5186,53 @@ def full_names(text: str) -> set[str]:
 
 def own_video_of_post(story, info: dict) -> bool:
     """`story` is an outlet's video naming in full a person whom the posted entry `info` (that outlet's own article: its title
-    and kept lead) named: the outlet's video of the story we posted (render 1175)."""
+    and kept lead) named: the outlet's video of the story we posted (render 1175). Or it names the same official, in full and
+    by the same office, on the same subject as the outlet's post, read with the post's kept summary line (render 1213)."""
     if story.source_kind != "video" or not info.get("source") or info.get("source") != story.source:
         return False
+    text = f"{story.title}. {(story.summary or '')[:300]}"
     posted = full_names(f"{info.get('title') or ''}. {info.get('lead') or ''}")
-    return bool(posted and full_names(f"{story.title}. {(story.summary or '')[:300]}") & posted)
+    if posted and full_names(text) & posted:
+        return True
+    return same_official_subject(text, f"{info.get('title') or ''}. {info.get('summary') or info.get('lead') or ''}",
+                                 story.source)
+
+
+# Dec 23, render 1213: WFAA's YouTube "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan" came
+# two hours after its "Fort Worth police chief said work is far from over" ("Despite drops in violent crime, Fort Worth police
+# chief Eddie Garcia said there's still work to be done in 2027.") went out at 5:55 pm: a third cut of the one interview, which
+# only the day's crime cap held, for the next morning's render to take fresh. It is no longer cut than the post (render 1210's
+# rule), the post's headline names nobody (render 1175's) and the headlines share no topic phrase. The outlet's video naming
+# the same official in full and by the same office of the same place, on the same subject (two words in common besides the
+# name, the place, the office and the outlet: "crime", "2027", one of them other than the beat's own words, which any two of the
+# chief's stories share: "violent crime" alone is no subject), within two days, is the story we posted
+_BEAT_WORDS = {"crime", "crimes", "criminal", "violent", "violence", "officer", "officers", "arrest", "arrests", "arrested",
+               "shooting", "shootings", "shot", "safety", "public", "investigation", "investigators", "case", "cases", "deputy",
+               "deputies", "jail", "homicide", "homicides", "murder", "murders", "suspect", "suspects", "patrol", "calls"}
+_SUBJECT_STOP = {"there", "here", "still", "done", "despite", "been", "being", "were", "they", "than", "then", "also", "more",
+                 "most", "some", "such", "much", "many", "very", "even", "only", "told", "tells", "according", "which", "while",
+                 "during", "since", "until", "under", "those", "these", "each", "every", "other", "another", "says", "said",
+                 "talks", "talk", "speaks", "spoke", "sits", "down", "outlines", "discusses", "explains", "shares", "watch"}
+
+
+def _subject_words(text: str) -> set[str]:
+    low = (text or "").lower().replace("’", "'")
+    words = {w.removesuffix("'s") for w in re.findall(r"[a-z][a-z'-]{3,}|(?<![\d$])(?:19|20)\d\d(?!\d)", low)}
+    return words - _GENERIC_PHRASE_WORDS - _LEAD_STOP - _SUBJECT_STOP
+
+
+def same_official_subject(text: str, posted_text: str, outlet: str = "") -> bool:
+    """Both texts name the same official in full and by the same office of the same place ("Fort Worth police chief", "Eddie
+    Garcia") and share two subject words besides the name, the place, the office and the outlet's own, one of them other than
+    the beat's words (render 1213)."""
+    people = _persons(text) & _persons(posted_text)
+    offices = _place_offices(text) & _place_offices(posted_text)
+    if not people or not offices:
+        return False
+    skip = {w for n in people for w in n.split()} | {w for place, office in offices for w in f"{place} {office}".split()} \
+        | set(re.findall(r"[a-z]+", (outlet or "").lower()))
+    shared = (_subject_words(text) & _subject_words(posted_text)) - skip
+    return len(shared) >= 2 and bool(shared - _BEAT_WORDS)
 
 
 # Dec 23, render 1210: WFAA's YouTube "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for

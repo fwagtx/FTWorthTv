@@ -16223,3 +16223,67 @@ def test_render_1212_a_named_shows_crew_talking_the_news_over_is_a_talk_show(set
     cowboys = next(ch for ch in yt["channels"] if ch["name"] == "Dallas Cowboys")
     assert not wanted_title(cowboys, title, yt, desc)
     assert wanted_title(cowboys, "Cowboys vs. Commanders Highlights | Week 17", yt, "")
+
+
+def test_render_1213_the_outlets_next_cut_of_an_officials_interview_is_that_post_again(settings):
+    """Dec 23, render 1213: WFAA's YouTube "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan"
+    came two hours after its "Fort Worth police chief said work is far from over" went out at 5:55 pm, a third cut of the one
+    interview that only the day's crime cap held for the next morning: it is no longer cut, the post's headline names nobody
+    and the headlines share no topic phrase. The outlet's video naming the same official in full and by the same office of the
+    same place, on the same subject, within two days is the story posted. The title's search label ("Dallas Texas News Now:")
+    is the channel's, and the headline is what follows it."""
+    from ftworthtv.filters import filter_stories, own_video_of_post, same_official_subject
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.sources.youtube import parse_feed, strip_search_label
+    from ftworthtv.state import State
+    label = "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan"
+    headline = "Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan"
+    assert strip_search_label(label) == headline
+    assert strip_search_label("WFAA News Now: Fort Worth ISD board votes on next year's budget") == \
+        "Fort Worth ISD board votes on next year's budget"
+    for t in ("Fort Worth ISD now requires uniforms at every campus", "Dallas Texas News Now: Big storm",
+              "Good news for Fort Worth drivers: I-35W lanes reopen", headline):
+        assert strip_search_label(t) == t, t
+
+    now = datetime(2026, 12, 24, 12, 12, tzinfo=timezone.utc)
+    feed = ('<?xml version="1.0" encoding="UTF-8"?><feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" '
+            'xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom"><entry>'
+            f'<yt:videoId>uQegqyjskmE</yt:videoId><title>{label}</title><published>2026-12-24T01:45:09+00:00</published>'
+            '<media:group><media:description></media:description></media:group></entry></feed>')
+    wfaa = {"name": "WFAA", "title_must_name_place": True, "id": "UCBu0KdNokE4MqdkacvH37_A", "handle": "@WFAA8", "weight": 0.7}
+    clip, = parse_feed(wfaa, feed, now, {"max_age_hours": 14})
+    assert clip.title == headline and clip.source == "WFAA" and clip.source_kind == "video"
+
+    posted_title = "Fort Worth police chief said work is far from over"
+    said = "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027."
+    posted = f"{posted_title}. {said}"
+    assert same_official_subject(headline, posted, "WFAA")
+    for t in ("Fort Worth Police Chief Eddie Garcia: officer shot during traffic stop expected to survive",   # another story
+              "Fort Worth Police Chief Eddie Garcia speaks after arrest in violent crime spree",   # the beat's own words alone
+              "Fort Worth Police Chief Eddie Garcia asks council for 2027 budget increase",        # one word in common
+              "Fort Worth Mayor Mattie Parker on the 2027 crime plan"):                            # another official
+        assert not same_official_subject(t, posted, "WFAA"), t
+    assert not same_official_subject(headline, "Despite drops in violent crime, Eddie Garcia said there's still work to be "
+                                                "done in 2027.", "WFAA")                         # the post names no office
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    video = Story(id="b4207f8e6948698a", source="WFAA", source_kind="video", title=posted_title, summary=said,
+                  url="https://www.youtube.com/watch?v=u62w6cgmQp8", published=datetime(2026, 12, 23, 22, 30, tzinfo=timezone.utc),
+                  extra={"scope": "local"})
+    cap = f"WATCH: {posted_title}\n\n{said}\n\nVideo: WFAA on YouTube\n\nhttps://www.youtube.com/watch?v=u62w6cgmQp8"
+    state.record(PostDraft(story=video, copy=PostCopy(category="crime", headline=posted_title, caption=cap, first_comment=""),
+                           writer="template", mode="link"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="483385195"), datetime(2026, 12, 23, 23, 55, tzinfo=timezone.utc),
+                 "2026-12-23")
+    state.save()
+    info = state.data["posted"]["b4207f8e6948698a"]
+    assert own_video_of_post(clip, info)
+    assert not own_video_of_post(clip, {**info, "source": "FOX 4 Dallas-Fort Worth"})          # another outlet's post
+    assert not own_video_of_post(clip, {k: v for k, v in info.items() if k != "summary"})      # its headline names nobody
+
+    # the next morning, with the crime cap open again, the clip is the 5:55 pm post again
+    kept, dropped = filter_stories([clip], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get(clip.id) == f"a video of a story already posted: {posted_title} (the outlet's own, naming the same person)", why
+    assert not kept
