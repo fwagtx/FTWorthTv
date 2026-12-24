@@ -728,8 +728,11 @@ def unquote_titles(title: str) -> str:
     return _QUOTED_TITLE_RE.sub(" ", title or "")
 
 
+# (Dec 24, render 1242: WFAA's "Forney fire sends 3 children to hospitals" read as "no one hurt": people sent or taken to a
+# hospital were hurt)
 _CASUALTY_RE = re.compile(r"\b(?:killed|kills|dead|dies|died|death|deaths|deadly|fatal(?:ly)?|injur\w*|hurt|hospitali[sz]ed|"
-                          r"critical condition|airlifted|wounded|shot|stabbed|missing|trapped|rescued)\b", re.I)
+                          r"critical condition|critically|life-threatening|(?:severely |badly )burned|airlifted|wounded|shot|"
+                          r"stabbed|missing|trapped|rescued|to (?:a |the |an )?(?:area |local |nearby )?hospitals?)\b", re.I)
 
 
 # words any state's story carries: they count toward the Texas tier only next to a Texas word (Texas, a Texas city, team or company)
@@ -1207,7 +1210,9 @@ _CIVIC_NAMING_RE = re.compile(r"\b(?:streets?|roads?|avenues?|parks?|schools?|pl
 _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irving", "mckinney", "denton", "richardson", "mesquite",
                        "carrollton", "lewisville", "allen", "rowlett", "desoto", "duncanville", "cedar hill", "lancaster", "addison",
                        # the suburbs the DFW tier scores since render 1236: their councils and features are theirs too
-                       "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie")
+                       "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie",
+                       # and since render 1242, the suburbs south and east of Dallas and in Collin County
+                       "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina")
 # Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
 # 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
 # "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
@@ -3615,7 +3620,8 @@ _BIG_FIRE_RE = re.compile(r"\b(?:\d-alarm|two-alarm|three-alarm|four-alarm|five-
 
 def another_citys_house_fire(title: str) -> bool:
     """'Dallas family escapes devastating Thanksgiving Day fire': one home's fire in another DFW city, with no one killed, is that
-    city's news (Nov 27, render 301); a death, a multi-alarm or a wildfire stays regional news."""
+    city's news (Nov 27, render 301; the Forney fires of Nov 30 and Dec 24 with people airlifted too, renders 419 and 1242); a
+    death, a multi-alarm or a wildfire stays regional news."""
     low = (title or "").lower()
     if any(w in low for w in TARRANT_SIDE_WORDS) or not fire_incident(title):
         return False
@@ -6943,9 +6949,17 @@ def _stem(word: str) -> str:
 AMBIGUOUS_PLACES = ("austin", "tyler", "irving", "allen", "sherman", "temple", "marshall", "denton", "kyle", "victoria",
                     # DFW suburbs that are surnames or words: Merrick Garland, Christmas garland, mesquite smoke, Anthony
                     # Richardson, the McKinney-Vento Act (render 1236)
-                    "garland", "mesquite", "mckinney", "richardson")
+                    "garland", "mesquite", "mckinney", "richardson",
+                    # Burt Lancaster and Lancaster, Pa.; Hernando de Soto and DeSoto County, Miss.; Addison Rae and Addison, Ill.;
+                    # the singer Celina and Celina, Ohio (render 1242)
+                    "lancaster", "desoto", "addison", "celina")
+# Dec 24, render 1242: "20-year-old Lancaster woman shot, killed by 20-year-old man" and "Lancaster man charged with murder after
+# girlfriend killed" named the town only as where the people live, and a high school by its town ("Allen HS football coach"):
+# "<town> man", "<town> woman" and "<town> HS" are the town (a home, a family or a student may be a surname's or a university's)
 _PLACE_CONTEXT_FMT = (r"(?:\b(?:in|at|near|from|of|to|outside|around|across)\s+{p}\b|\b{p}(?:'s|’s)?\s+(?:police|fire|isd|city|area|"
-                      r"council|mayor|energy|fc|metro|market|airport|county|residents|school|schools|police department|-based)\b|"
+                      r"council|mayor|energy|fc|metro|market|airport|county|residents|school|schools|police department|-based|"
+                      r"high school|hs)\b|\b{p}\s+(?:man|woman|men|women|teen|teenager|boy|girl|mother|father|mom|dad|resident|"
+                      r"homeowner|homeowners)\b|"
                       r"\b{p},?\s+(?:texas|tx)\b|\b{p}-area\b|\b{p}-based\b)")
 
 
@@ -6975,6 +6989,16 @@ _PLACE_NAMESAKES = {
     "carrollton": re.compile(r"\bcarrollton,?\s+(?:ga\b\.?|georgia\b|ky\b\.?|kentucky\b|mo\b\.?|missouri\b|ohio\b|"
                              r"va\b\.?|virginia\b|ill\b\.?|illinois\b|ala\b\.?|alabama\b|miss\b\.?|mississippi\b)", re.I),
     "lewisville": re.compile(r"\blewisville,?\s+(?:n\.\s?c\.|nc\b|north carolina\b|ark\b\.?|arkansas\b)", re.I),
+    # (render 1242) the other states' Lancaster, DeSoto, Allen, Addison, Midlothian and Ellis County: Texas has no Lancaster,
+    # DeSoto or Allen County
+    "lancaster": re.compile(r"\blancaster(?:\s+county\b|,?\s+(?:pa\b\.?|penn\w*\b|calif\w*\b|ca\b|ohio\b|s\.\s?c\.|"
+                            r"south carolina\b|neb\w*\b|n\.\s?h\.|new hampshire\b|england\b|uk\b))", re.I),
+    "desoto": re.compile(r"\bdesoto(?:\s+(?:county|parish)\b|,?\s+(?:miss\w*\b|ms\b|fla\w*\b|la\.|louisiana\b|mo\b\.?|kan\w*\b))", re.I),
+    "allen": re.compile(r"\ballen(?:\s+county\b|,?\s+(?:okla\w*\b|ok\b|ky\b\.?|kentucky\b|kan\w*\b|ind\w*\b|ohio\b))", re.I),
+    "addison": re.compile(r"\baddison(?:\s+rae\b|,?\s+(?:ill\w*\b|il\b|vt\b\.?|vermont\b|ala\w*\b|mich\w*\b))", re.I),
+    "midlothian": re.compile(r"\bmidlothian,?\s+(?:va\b\.?|virginia\b|ill\w*\b|il\b|scotland\b|edinburgh\b)", re.I),
+    "ellis county": re.compile(r"\bellis county,?\s+(?:kan\w*\b|ks\b|okla\w*\b|ok\b)", re.I),
+    "celina": re.compile(r"\bcelina,?\s+(?:ohio\b|oh\b|tenn\w*\b|tn\b)", re.I),
 }
 
 # A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at

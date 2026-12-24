@@ -2236,3 +2236,56 @@ def test_render_1238_another_citys_shelter_is_its_own_service(settings, tmp_path
                  published=datetime(2026, 12, 24, 21, 2, 49, tzinfo=timezone.utc))
     kept, dropped = filter_stories([wfaa], settings, State(tmp_path / "s.json"), now)
     assert not kept and dropped[0][1] == "another city's government", dropped
+
+
+def test_render_1242_the_suburbs_south_and_east_of_dallas_are_dfw(settings, tmp_path):
+    """Dec 24, render 1242: NBC 5's "Two teens and a child airlifted after Christmas Eve house fire in Forney" was dropped as "not
+    local enough (relevance 0 < 2)", and so were WFAA's and CBS News Texas' versions ("3 children hospitalized after Christmas Eve
+    house fire in Kaufman County"), as Lancaster shootings, an Allen HS coach, a Celina ISD sentencing and a Collin County House
+    seat had been over the week's renders: the DFW tier left out the suburbs south and east of Dallas and in Collin County. They
+    count now; Lancaster, DeSoto, Addison, Allen and Celina are also names or other states' towns and count only as places, and
+    "<town> man", "<town> woman" and "<town> HS" name the town."""
+    from datetime import datetime, timezone
+
+    dfw = settings.relevance["dfw_keywords"]
+    for title in ("Two teens and a child airlifted after Christmas Eve house fire in Forney", "Forney fire sends 3 children to hospitals",
+                  "3 children hospitalized after Christmas Eve house fire in Kaufman County, officials say",
+                  "20-year-old Lancaster woman shot, killed by 20-year-old man",
+                  "Lancaster man charged with murder after girlfriend killed during argument: affidavit",
+                  "Allen HS football coach serves jail time for April DWI arrest just hours after state title win, officials say",
+                  "Former Celina ISD bus monitor sentenced to life in prison, police say",
+                  "Democrat vows to contest election after losing state House seat in Collin County by 5 votes",
+                  "Wylie police investigate deadly crash on Highway 78", "Cedar Hill woman killed in crash", "DeSoto police search for gunman",
+                  "Crash closes lanes in Addison", "Ellis County deputies arrest suspect", "Midlothian ISD approves bond election"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    # a name, a namesake town in another state, a surname's family or home, a university's student stay out
+    for title in ("Justin Timberlake says he experienced abuse as a toddler", "Burt Lancaster classic returns to theaters",
+                  "Lancaster, Pennsylvania man arrested in Houston", "Lancaster County, Pa. Amish community mourns",
+                  "DeSoto County, Mississippi deputies arrest man", "Allen County, Indiana man charged", "Addison Rae announces tour",
+                  "Midlothian, Virginia man wins lottery", "Ellis County, Kansas wind farm approved", "Celina, Ohio plant closes",
+                  "Temple student wins award", "Christmas garland home ideas"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Forney is not local news
+    assert relevance_score(_story("Forney fire sends 3 children to hospitals"), settings.relevance["keywords"]) == 0
+
+    now = datetime(2026, 12, 24, 23, 12, tzinfo=timezone.utc)
+
+    def run(title: str, source: str = "NBC 5 DFW", lead: str = ""):
+        s = Story(id=str(abs(hash(title))), source=source, source_kind="rss", title=title, summary=lead,
+                  url="https://www.nbcdfw.com/news/local/" + str(abs(hash(title))) + "/", published=now)
+        return filter_stories([s], settings, State(tmp_path / f"{s.id}.json"), now)
+
+    # the fire is DFW news now, and one home's fire in another DFW city with no one killed is still that city's news (Nov 27,
+    # render 301; Nov 30, render 419's airlifted Forney woman), whatever the injuries; "sent to hospitals" is no "no one hurt"
+    for title in ("Two teens and a child airlifted after Christmas Eve house fire in Forney", "Forney fire sends 3 children to hospitals"):
+        kept, dropped = run(title, lead="Three children were taken to hospitals after a house fire in Forney on Christmas Eve.")
+        assert not kept and dropped[0][1] == "another city's house fire", (title, dropped)
+    kept, dropped = run("Dallas family escapes devastating Christmas Eve fire")
+    assert not kept and dropped[0][1] == "another city's minor incident: no one hurt", dropped
+    # a Lancaster murder charge is DFW crime news
+    kept, dropped = run("Lancaster man charged with murder after girlfriend killed during argument: affidavit",
+                        lead="Lancaster police say the man shot his girlfriend during an argument at their apartment.")
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+    # their councils stay those cities' own news
+    kept, dropped = run("Forney city council approves new water rates")
+    assert not kept and dropped[0][1] == "another city's government", dropped

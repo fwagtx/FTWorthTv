@@ -561,9 +561,15 @@ relevance:
   # (Dec 24, render 1236: the Metroplex suburbs the stations cover were missing, so a Carrollton two-alarm fire, Richardson and
   # Little Elm shootings and a Coppell feature scored "not local enough"; Garland, Mesquite, McKinney and Richardson are also
   # surnames or words and count only as places, e.g. "Garland police", "in Mesquite" (AMBIGUOUS_PLACES in filters.py))
+  # (Dec 24, render 1242: a Christmas Eve house fire in Forney that sent three children to hospitals, told by NBC 5, WFAA and
+  # CBS News Texas, scored "not local enough", as Lancaster shootings, an Allen HS coach, a Celina ISD sentencing and a Collin
+  # County House seat had: the suburbs south and east of Dallas and in Collin County were missing. Lancaster, DeSoto, Addison,
+  # Allen and Celina are also names or other states' towns and count only as places: "Lancaster man", "Celina ISD", "in Allen")
   dfw_keywords: [dallas, dfw, "north texas", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
                  coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
                  duncanville, waxahachie, garland, mesquite, mckinney, richardson,
+                 forney, "kaufman county", "collin county", "ellis county", lancaster, desoto, "cedar hill", "glenn heights", seagoville,
+                 midlothian, wylie, "royse city", allen, addison, celina,
                  cowboys, "dak prescott", "jerry jones", rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
                  "at&t stadium", "globe life", "american airlines center", "dfw airport", "texas motor speedway"]
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)
