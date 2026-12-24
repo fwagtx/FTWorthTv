@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-111255/01-north-texas-teen-home-for-christmas-after-surviv/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dell_City_ISD_school_bus.jpg",
+    "photo_id": "lib-dell-city-isd-school-bus-jpg",
+    "subject": "beat:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-111255/01-north-texas-teen-home-for-christmas-after-surviv/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "North Texas teen home for Christmas after surviving car surfing stunt",
+    "caption": "After a July 2025 car surfing injury and months of rehab, Ayden is finally home for Christmas. His family hopes other teens learn from it.\n\nThis Christmas, April Whitehead is celebrating something she once feared might never happen: having her son home for the holidays. On July 14, 2025, her son Ayden was 18 and had recently graduated from high school when he was injured while car surfing, a dangerous stunt that involves riding on the outside of a moving vehicle.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/north-texas-teen-warns-of-car-surfing-after-surviving-accident/4121647/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cd13f96986934baf",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "North Texas teen home for Christmas after surviving car surfing stunt",
+    "summary": "After a July 2025 car surfing injury and months of rehab, Ayden is finally home for Christmas. His family hopes other teens learn from it. This Christmas, April Whitehead is celebrating something she once feared might never happen: having her son home for the holidays. On July 14, 2025, her son Ayden was 18 and had recently graduated from high school when he was injured while car surfing, a dangerous stunt that involves riding on the outside of a moving vehicle. He was thrown from the car and landed on the back of his head. “The first week, I was told three different times that he is probably never gonna wake up,” Whitehead said. Ayden was placed on life support and in a medically induced coma. After more than a month in a Fort Worth hospital, Whitehead arranged for her son to be medically transported to TIRR Memorial Hermann in Houston for specialized rehabilitation. Dr. Christopher…",
+    "url": "https://www.nbcdfw.com/news/local/north-texas-teen-warns-of-car-surfing-after-surviving-accident/4121647/",
+    "published": "2026-12-24T16:19:51+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/Auden.png?fit=734,413&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-24T10:19:51-06:00"
+    },
+    "category": "community",
+    "relevance": 2,
+    "score": 0.6907
+  }
+}
