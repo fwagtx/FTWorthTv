@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 9
+    "2026-12-24": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -384,6 +384,7 @@
     "2026-12-24": {
       "community": 1,
       "crime": 3,
+      "other": 1,
       "politics": 1,
       "sports": 3,
       "weather": 1
@@ -566,7 +567,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -753,7 +754,7 @@
     },
     "2026-12-24": {
       "dfw": 4,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -965,7 +966,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T12:21:00-06:00",
+  "last_post_at": "2026-12-24T12:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6847,6 +6848,20 @@
       "title": "A sunny, windy Wednesday for North Texas is in store",
       "url": "https://www.cbsnews.com/texas/news/dfw-weather-forecast-texas-12-16-2026/"
     },
+    "bfc5a66e60a50835": {
+      "at": "2026-12-24T12:46:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "lead": "Tarrant resident Steve Kavli has volunteered to play St. Nick for children as well as adults with dementia.",
+      "mode": "photo",
+      "post_id": "484611336",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8442880404388137275",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Dementia took some of his hobbies. Playing Santa Claus isn’t one of them",
+      "url": "https://fortworthreport.org/2026/12/24/dementia-took-some-of-his-hobbies-playing-santa-claus-isnt-one-of-them/"
+    },
     "bfea22fed0c5972a": {
       "at": "2026-12-08T08:32:00-06:00",
       "category": "politics",
@@ -10152,6 +10167,11 @@
       "reason": "photo problem: Commons' 'Supreme court of Canada in summer' (the Supreme Court of Canada in Ottawa) stood in for the U.S. Supreme Court",
       "title": "Supreme Court turns away cases over Texas, Louisiana laws requiring Ten Commandments in public schools"
     },
+    "4b306f26e74a6920": {
+      "at": "2026-12-24T18:22:27.779928+00:00",
+      "reason": "a day-old wire story: A&M's Benedict hire broke Wed noon (ESPN's copy too old by its page date); NBC 5 re-ran AP's copy Thu",
+      "title": "Benedict leaving UConn to become Texas A&M AD, pending the Board of Regents OK"
+    },
     "4b3b71d28f047ca1": {
       "at": "2026-12-11T18:23:51.442868+00:00",
       "reason": "not Fort Worth or regional news: an MGM+ series shot in Nova Scotia wrapping filming (trade production news); the photo was a stand-in (4DX ",
@@ -11000,6 +11020,11 @@
       "at": "2026-11-25T22:16:10.048890+00:00",
       "reason": "Billboard's Macy's parade postponement: drafted with the Macy's Herald Square store building, not the parade, and the caption said 'has offi",
       "title": "Hold Your Turkeys! Macy’s 100th Thanksgiving Day Parade Has Been Postponed: Here’s the New Date"
+    },
+    "99da982e69e3b8ac": {
+      "at": "2026-12-24T18:22:27.779908+00:00",
+      "reason": "a repeat: WFAA's fifth cut of its Fort Worth violent-crime/2027 story, after its police chief video went out Dec 23 5:55 pm",
+      "title": "Violent crime down in Fort Worth: A look at the latest stats"
     },
     "9a0527d68a7f9aae": {
       "at": "2026-12-02T13:46:10.448999+00:00",
@@ -12055,7 +12080,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 640,
+  "total_posts": 641,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12143,7 +12168,7 @@
       "title": "Cowboys' Lamb vents about NFL fines: 'If you don't want me here just say dat'"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-24T16:12:30.849210+00:00",
+      "at": "2026-12-24T18:12:54.692922+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
