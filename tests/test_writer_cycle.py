@@ -16372,3 +16372,39 @@ def test_render_1221_the_chief_named_by_his_department_is_the_posted_official(se
     why = {s.id: r for s, r in dropped}
     assert why.get(clip.id) == f"a video of a story already posted: {posted_title} (the outlet's own, naming the same person)", why
     assert not kept
+
+
+def test_render_1225_rules():
+    """Dec 24, render 1225: Variety's "'Avengers: Doomsday' and 'Dune: Part Three' Push India's Record Box Office Year Even
+    Higher as Multiplex Execs Bet on Hollywood Growth" passed as a moment on "avengers" (the market's numbers sat mid-headline,
+    where the box-office rule never looked) and drew "HK SW Sheung Wan 荷李活道 190 Hollywood Road Hollywood Building n Possession
+    Street May 2025 R12S 01.jpg", a street corner in Hong Kong, as its picture of "Hollywood"."""
+    from ftworthtv.filters import industry_trade
+    from ftworthtv.images.providers import foreign_place_photo
+    title = ("‘Avengers: Doomsday’ and ‘Dune: Part Three’ Push India’s Record Box Office Year Even Higher as Multiplex Execs Bet "
+             "on Hollywood Growth: ‘The Fandom for Franchises Has Gone to Another Level’")
+    body = ("PVR Inox and Cinepolis India execs on record box office, rising admissions, Hollywood's growing share and the outlook "
+            "for 2027.")
+    url = "https://variety.com/2026/film/box-office/avengers-doomsday-india-record-box-office-year-higher-1236984187/"
+    # a foreign market's box office is the trades' numbers wherever the headline names it
+    assert industry_trade(title, url, body)
+    assert industry_trade("Korea Box Office: ‘Avengers: Doomsday’ Captures 75% Market Share Ahead of ‘Dune: Part Three’")
+    assert industry_trade("‘Avengers: Doomsday’ Shatters U.K., Ireland Box Office Records as ‘Dune: Part Three’ Hits Franchise High")
+    assert industry_trade("‘Avengers: Doomsday’ Has Already Crossed $101M At Overseas Box Office")
+    assert industry_trade("'Zootopia 2' Becomes Biggest Hollywood Film Ever at Chinese Box Office")
+    assert industry_trade("Japan's 2026 box office hits a record as anime dominates")
+    # a film's own result at home, the global milestone and a foreign film at the U.S. box office stay the moment
+    assert not industry_trade("‘Wicked: For Good’ tops box office with $150 million opening")
+    assert not industry_trade("'Avatar: Fire and Ash' crosses $1 billion at global box office")
+    assert not industry_trade("Avengers: Doomsday Defies Negative Reviews With Biggest Opening Weekend in Domestic Box Office "
+                              "History at $365 Million")
+    assert not industry_trade("Japanese anime 'Demon Slayer' tops North American box office")
+    assert not industry_trade("Bass Performance Hall box office reopens after the holiday break")
+    # Hong Kong's own uploads name it "HK": a file set there is Hong Kong's, unless the story is; a model number is not a place
+    hk = "File:HK SW Sheung Wan 荷李活道 190 Hollywood Road Hollywood Building n Possession Street May 2025 R12S 01.jpg"
+    assert foreign_place_photo(hk, f"{title} {body}")
+    assert foreign_place_photo("File:HK_Central_Queen's_Road_Central_night_2024.jpg", "Hollywood studios bet on growth")
+    assert not foreign_place_photo(hk, "Hong Kong's Hollywood Road antiques dealers ride out the slump")
+    assert not foreign_place_photo(hk, "HK antiques dealers on Hollywood Road ride out the slump")
+    assert not foreign_place_photo("File:Heckler & Koch HK416 rifle.jpg", "Fort Worth police add rifles to patrol cars")
+    assert not foreign_place_photo("File:Hollywood Sign (Zuschnitt).jpg", f"{title} {body}")

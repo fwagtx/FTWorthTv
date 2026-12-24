@@ -567,7 +567,19 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 r"\bbox[- ]office\b.{0,60}\b(?:forecasts?|projections?|predictions?|outlook)\b|"
                                 r"\b(?:forecasts?|projections?|predictions?|outlook)\b.{0,40}\bbox[- ]office\b|"
                                 r"\bbox[- ]office (?:to|will|could|should|is expected to) (?:slip|dip|fall|drop|decline|shrink|rise|grow|"
-                                r"climb|reach|hit|top|exceed|surpass|rebound|recover)\b",
+                                r"climb|reach|hit|top|exceed|surpass|rebound|recover)\b|"
+                                # Dec 24, render 1225: Variety's "'Avengers: Doomsday' and 'Dune: Part Three' Push India's Record Box
+                                # Office Year Even Higher as Multiplex Execs Bet on Hollywood Growth" (PVR Inox's and Cinepolis
+                                # India's executives on admissions, premium formats and discount Tuesdays) passed as a moment on
+                                # "avengers" and drew a street corner on Hollywood Road in Hong Kong: a foreign market's box office
+                                # (its year, its record, a film's gross there) is the trades' numbers wherever the headline names
+                                # it, not only at its start ("Korea Box Office: ...", "... Shatters U.K., Ireland Box Office
+                                # Records"); the U.S. and global box office stay the moment
+                                r"\b(?:china|chinese|india|indian|japan|japanese|south korea|korea|korean|u\.k\.|uk|britain|british|"
+                                r"ireland|irish|france|french|germany|german|italy|italian|spain|spanish|mexico|mexican|brazil|"
+                                r"brazilian|australia|australian|russia|russian|hong kong|taiwan|european|asian|latin american|"
+                                r"overseas|foreign)(?:['’]s)?\s+(?:(?:record(?:-breaking)?|biggest|best|annual|yearly|full-year|"
+                                r"year-end|opening|\d{4})\s+){0,2}box[- ]office\b",
                                 re.I)
 # Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in
 # 2027" (Wizards of the Coast's licensing deal with Lucasfilm for a run of Star Wars card sets) passed as a moment on "star wars"

@@ -1107,9 +1107,15 @@ def foreign_place_photo(titled: str, story_text: str) -> bool:
     """A web file whose name or title sets it in a country, or another US state, the story never names. Both are read with
     their accents folded: Dec 15, render 900, "Kraków 2026 Lockheed Martin F-35 Lightning II (1)" (three F-35s over an air
     show on the Vistula) went to NBC 5's story on Lockheed's office lease in Fort Worth, because "kraków" is not "krakow"."""
-    low = _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", fold(titled)))
-    story = fold(story_text)
+    low = _HK_RE.sub("hong kong", _SPECIES_NAMED_FOR_A_COUNTRY_RE.sub(" ", re.sub(r"[_\s]+", " ", fold(titled))))
+    story = _HK_RE.sub("hong kong", fold(story_text))
     return any(m.group(1) not in story for m in _COUNTRY_RE.finditer(low))
+
+
+# Dec 24, render 1225: "HK SW Sheung Wan 荷李活道 190 Hollywood Road Hollywood Building n Possession Street May 2025 R12S 01.jpg"
+# (a street corner in Hong Kong's Sheung Wan) went to Variety's story on India's box office as its picture of "Hollywood": Hong
+# Kong's own uploads name it "HK", never "Hong Kong", and a file set in Hong Kong is Hong Kong's. A model number ("HK416") is not
+_HK_RE = re.compile(r"(?<![a-z0-9])hk(?![a-z0-9])")
 
 
 # Dec 4, render 507: the beat search "Christmas lights downtown" found "Natchitoches Christmas Lights of 2021 01.jpg" (the
