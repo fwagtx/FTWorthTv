@@ -1,0 +1,65 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-084227/01-avengers-doomsday-and-dune-part-three-push-india/post.jpg",
+    "credit": "Photo: Suwm HorC POONZ via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_%E8%8D%B7%E6%9D%8E%E6%B4%BB%E9%81%93_190_Hollywood_Road_Hollywood_Building_n_Possession_Street_May_2025_R12S_01.jpg",
+    "photo_id": "commons-164853142",
+    "subject": "entity:hollywood"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-084227/01-avengers-doomsday-and-dune-part-three-push-india/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "‘Avengers: Doomsday’ and ‘Dune: Part Three’ Push India’s Record Box Office Year Even Higher",
+    "caption": "PVR Inox and Cinepolis India execs on record box office, rising admissions, Hollywood's growing share and the outlook for 2027. PVR Inox's Kamal Gianchandani and Cinepolis India's Ashish Misra discuss rising admissions, premium formats, discount Tuesdays and the prospects for 2027.",
+    "first_comment": "Source: Variety https://variety.com/2026/film/box-office/avengers-doomsday-india-record-box-office-year-higher-1236984187/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "75f10a12c84e893c",
+    "source": "Variety",
+    "source_kind": "rss",
+    "title": "‘Avengers: Doomsday’ and ‘Dune: Part Three’ Push India’s Record Box Office Year Even Higher as Multiplex Execs Bet on Hollywood Growth: ‘The Fandom for Franchises Has Gone to Another Level’",
+    "summary": "PVR Inox and Cinepolis India execs on record box office, rising admissions, Hollywood's growing share and the outlook for 2027. PVR Inox's Kamal Gianchandani and Cinepolis India's Ashish Misra discuss rising admissions, premium formats, discount Tuesdays and the prospects for 2027. India’s biggest box office year on record has been built on fuller cinemas as well as costlier tickets, according to executives at multiplex chains PVR Inox and Cinepolis India, who also see Hollywood taking a larger slice of the market.",
+    "url": "https://variety.com/2026/film/box-office/avengers-doomsday-india-record-box-office-year-higher-1236984187/",
+    "published": "2026-12-24T09:56:33+00:00",
+    "category_hint": null,
+    "image_url": "https://variety.com/wp-content/uploads/2026/12/MCDAVDO_WD020_308844-e1797975136834.jpg",
+    "image_credit": "Photo: Variety",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "Variety",
+      "national": true,
+      "feed_tags": [
+        "Asia",
+        "Box Office",
+        "Global",
+        "News",
+        "Avengers: Doomsday",
+        "Cinepolis",
+        "Dune: Part Three",
+        "PVR Inox"
+      ],
+      "scope": "national",
+      "national_term": "avengers",
+      "page_published": "2026-12-24T09:56:33+00:00"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.2487
+  }
+}
