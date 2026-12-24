@@ -16070,3 +16070,55 @@ def test_render_1207_a_stations_tour_of_a_place_is_no_news_unless_it_says_why_to
     assert not promo_video("A look inside the new Fort Worth City Hall", "The new City Hall opens to the public Monday.")
     assert not promo_video("A look inside the jail where two inmates died this month")
     assert not promo_video("Take a look inside Dickies Arena as crews prepare for tonight's rodeo")
+
+
+def test_render_1210_an_extended_interview_is_the_posted_interview_again(settings):
+    """Dec 23, render 1210: WFAA's YouTube "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for
+    2027" came an hour after its "Fort Worth police chief said work is far from over" went out at 5:55 pm, and only the day's
+    crime cap held it: the next morning's render would have shared the same interview again. The titles share no topic phrase
+    and the link post kept no lead; the longer cut names the same office of the same place, and is that interview again."""
+    from ftworthtv.filters import _place_offices, filter_stories, interview_again
+    from ftworthtv.state import State
+    posted = "Fort Worth police chief said work is far from over"
+    title = "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for 2027"
+    desc = ("Police Chief Eddie Garcia outlines crime trends and his priorities for 2027 as Fort Worth sees a sharp increase in "
+            "human trafficking cases.")
+    assert interview_again(title, desc, posted)
+    # Nov 28, render 327: the same chief by name; and the other way round, the short clip after a posted full interview
+    assert interview_again("Full interview: Fort Worth Police Chief Eddie Garcia discusses changes to FWPD's pursuit policy", "",
+                           "Chief Eddie Garcia explains the new pursuit rules")
+    assert interview_again(posted, "", "Full interview: Fort Worth's police chief on 2026 crime numbers")
+    assert interview_again("Raw video of the news conference: Tarrant County Sheriff on jail deaths", "",
+                           "Tarrant County sheriff says two inmates died this month")
+    # no longer cut, another place, another office: other stories
+    assert not interview_again("Fort Worth police chief honors officers at holiday ceremony", "", posted)
+    assert not interview_again("Extended interview | Arlington police chief on holiday safety", "", posted)
+    assert not interview_again("Full interview: Fort Worth mayor on the 2027 budget", "", posted)
+    assert not interview_again("Full interview: Tarrant County sheriff on jail staffing", "", posted)
+    assert not interview_again("Extended interview | Richland Hills police chief on the new station", "",
+                               "North Richland Hills police chief retires after 30 years")
+    assert _place_offices("Fort Worth ISD superintendent and Fort Worth chief of police") == {
+        ("fort worth", "superintendent"), ("fort worth", "police chief")}
+    assert _place_offices("Extended Interview: Tarrant Co. Sheriff Bill Waybourn talks change in Texas leadership") == {
+        ("tarrant", "sheriff")}                                   # NBC 5's abbreviation (render 971)
+
+    tz = timezone(timedelta(hours=-6))
+    now = datetime(2026, 12, 24, 6, 12, tzinfo=tz)                                # the next morning, 6:12 am Central
+    info = {"at": "2026-12-23T17:55:00-06:00", "title": posted, "category": "crime", "scope": "local", "kind": "video",
+            "mode": "link", "source": "WFAA", "url": "https://www.youtube.com/watch?v=u62w6cgmQp8"}
+
+    def video(sid, title, summary):
+        return Story(id=sid, source="WFAA", source_kind="video", title=title, summary=summary,
+                     url=f"https://www.youtube.com/watch?v={sid}", published=now - timedelta(hours=10), image_policy="none",
+                     weight=0.7, extra={"video_id": sid, "channel": "WFAA", "feed_title": "WFAA"})
+    extended = video("Ws-FRjRnH_g", title, desc)
+    other = video("other", "Fort Worth firefighters deliver toys to children at Cook Children's",
+                  "Fort Worth Fire Department crews delivered toys to patients at Cook Children's Medical Center on Tuesday.")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data = {"posted": {"b4207f8e6948698a": info}}
+    state.save()
+    kept, dropped = filter_stories([extended, other], settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons.get("Ws-FRjRnH_g", "").startswith("a video of a story already posted"), reasons
+    assert not reasons.get("other", "").startswith("a video of a story already posted"), reasons

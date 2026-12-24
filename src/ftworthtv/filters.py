@@ -5184,6 +5184,46 @@ def own_video_of_post(story, info: dict) -> bool:
     return bool(posted and full_names(f"{story.title}. {(story.summary or '')[:300]}") & posted)
 
 
+# Dec 23, render 1210: WFAA's YouTube "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for
+# 2027" ("Police Chief Eddie Garcia outlines crime trends and his priorities for 2027 ...") came an hour after its "Fort Worth
+# police chief said work is far from over" went out at 5:55 pm, and only the day's crime cap held it, for the next morning's
+# render to take fresh. The titles share no topic phrase ("police chief" is generic) and a link post keeps no lead naming Eddie
+# Garcia. A longer cut of an interview, news conference or speech ("Extended interview", "Full interview", "Raw video of the news
+# conference") and a story posted in the last two days are one interview when they name the same person: the same full name, or
+# the same office of the same place ("Fort Worth police chief", "Tarrant County sheriff")
+_LONG_CUT_RE = re.compile(r"\b(?:extended|full|raw|uncut|unedited|complete|entire)\s+(?:video\s+(?:of\s+)?(?:the\s+|his\s+|her\s+)?)?"
+                          r"(?:interview|conversation|sit-?down|q ?& ?a|news conference|press conference|briefing|remarks|speech)\b",
+                          re.I)
+_INTERVIEW_OFFICE_RE = re.compile(r"\b(police chief|chief of police|fire chief|sheriff|mayor|city manager|county judge|"
+                                  r"district attorney|superintendent)\b", re.I)
+
+
+def _place_offices(text: str) -> set[tuple[str, str]]:
+    """('fort worth', 'police chief') for "Fort Worth Police Chief", "Fort Worth's police chief" or "Fort Worth chief of police"."""
+    low = (text or "").lower().replace("’", "'")
+    out = set()
+    for m in _INTERVIEW_OFFICE_RE.finditer(low):
+        before = low[max(0, m.start() - 40):m.start()]
+        office = "police chief" if m.group(1) == "chief of police" else m.group(1)
+        places = {place for place in _TARRANT_PLACES + _NON_TARRANT_PLACES
+                  if re.search(rf"\b{re.escape(place)}(?:'s)?(?:\s+(?:county|co\.|isd))?\s*$", before)}   # "Tarrant Co. Sheriff"
+        places -= {p for p in places if any(q != p and q.endswith(f" {p}") for q in places)}   # North Richland Hills, not Richland Hills
+        out |= {(place, office) for place in places}
+    return out
+
+
+def interview_again(title: str, summary: str, posted_title: str) -> bool:
+    """One of the two is a longer cut of an interview ("Extended interview | Fort Worth Police Chief talks ...") and both name
+    the same person, by full name or by the same office of the same place (render 1210)."""
+    if not (_LONG_CUT_RE.search(title or "") or _LONG_CUT_RE.search(posted_title or "")):
+        return False
+    text = f"{title or ''}. {(summary or '')[:300]}"
+
+    def people(t: str) -> set[str]:                  # "Richland Hills" and "Grand Prairie" read as names: places are no one
+        return {n for n in full_names(t) if not any(n in p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES)}
+    return bool(people(text) & people(posted_title or "")) or bool(_place_offices(text) & _place_offices(posted_title or ""))
+
+
 # Dec 3, render 478: WFAA's article "North Texas mother shares how an officer's mentorship program helps troubled teens turn their
 # lives around" was drafted while WFAA's video of the same interview, "Arlington mother said her son's life has improved thanks to
 # a local youth program", waited for its 10:06 slot: an outlet's article and its video of one story share few headline words, but
@@ -8050,7 +8090,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             sentence = title_sentence(story.title, story.summary or "")      # a title cut mid-sentence (render 1059)
             vtwin = state.recent_title_like(story.title, now, hours=48,
                                             match=lambda x, y: same_subjects(f"{x}. {(story.summary or '')[:300]}", y)
-                                            or same_topic_phrase(sentence, y))
+                                            or same_topic_phrase(sentence, y)
+                                            or interview_again(x, story.summary or "", y))   # an extended cut (render 1210)
             if vtwin:
                 dropped.append((story, f"a video of a story already posted: {vtwin[:60]}"))
                 continue
