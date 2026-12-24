@@ -35,7 +35,7 @@
     "2026-12-20": 14,
     "2026-12-21": 18,
     "2026-12-22": 19,
-    "2026-12-23": 19
+    "2026-12-23": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -373,7 +373,7 @@
     "2026-12-23": {
       "business": 1,
       "community": 3,
-      "crime": 4,
+      "crime": 5,
       "events": 1,
       "other": 1,
       "politics": 2,
@@ -554,7 +554,7 @@
       "video": 3
     },
     "2026-12-23": {
-      "rss": 18,
+      "rss": 19,
       "video": 1
     }
   },
@@ -736,7 +736,7 @@
     },
     "2026-12-23": {
       "dfw": 7,
-      "local": 11,
+      "local": 12,
       "texas": 1
     }
   },
@@ -881,6 +881,11 @@
       "reason": "daily cap for crime reached",
       "title": "Suspect with discolored nose wanted for armed robbery of Plano jewelry store"
     },
+    "7ad46d480072c3d9": {
+      "at": "2026-12-24T02:15:31.425154+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan"
+    },
     "7bf4c836c0c90daf": {
       "at": "2026-12-22T04:15:56.117005+00:00",
       "reason": "daily cap for crime reached",
@@ -1013,7 +1018,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-23T17:55:00-06:00",
+  "last_post_at": "2026-12-23T20:27:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4601,6 +4606,20 @@
       "source": "Fort Worth Report",
       "title": "Eck-citement builds in Fort Worth as TCU plans cheaper football tickets, $200M endowment",
       "url": "https://fortworthreport.org/2026/12/11/eck-citement-builds-in-fort-worth-as-tcu-plans-cheaper-football-tickets-200m-endowment/"
+    },
+    "7c7d00fbc72cbab7": {
+      "at": "2026-12-23T20:27:00-06:00",
+      "category": "crime",
+      "fill": "cap",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "483537505",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-820932706389440452",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth police arrest 2 after off-duty officer assaulted",
+      "url": "https://www.fox4news.com/news/fort-worth-police-arrest-2-after-off-duty-officer-assaulted"
     },
     "7cb36b95e7142cef": {
       "at": "2026-11-27T06:22:00-06:00",
@@ -11943,7 +11962,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 630,
+  "total_posts": 631,
   "tried": {
     "0fc7bf767e25d77d": {
       "at": "2026-12-23T22:12:34.965962+00:00",
@@ -11954,11 +11973,6 @@
       "at": "2026-12-24T00:42:37.074630+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet people who think like you do!"
-    },
-    "25d4442de91c6886": {
-      "at": "2026-12-23T02:12:42.026361+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Legacy of Rudy's Chicken lives on as grandchildren bring a new restaurant to Dallas"
     },
     "2fd45a79342e0dad": {
       "at": "2026-12-23T04:43:32.549319+00:00",
@@ -11980,11 +11994,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "Ready to soar: F-35 flyover at Armed Forces Bowl game in Fort Worth"
     },
-    "8be765e25149e760": {
-      "at": "2026-12-23T02:12:42.026361+00:00",
-      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-      "title": "Cooper Flagg gets his first career triple-double at age 19 and impresses even LeBron James"
-    },
     "8f6bf9f0402bba99": {
       "at": "2026-12-23T22:12:34.965962+00:00",
       "reason": "no picture of the subject that we may use",
@@ -11995,18 +12004,13 @@
       "reason": "retry: a live camera's look at DFW Airport ('So far, travel is running smoothly'), a shot to watch and not a report; FOX 4's article carries",
       "title": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year"
     },
-    "c2200abf4d2e5203": {
-      "at": "2026-12-23T02:12:42.026361+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Waymo's Dallas service area grows to 85 square miles; see what's included now"
-    },
     "c70884e2d073583a": {
       "at": "2026-12-23T02:42:44.990998+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Great Women of Texas Spotlight: Ekua Anyanful, CEO of EA Wealth Management"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-24T00:12:18.497082+00:00",
+      "at": "2026-12-24T02:13:38.603119+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
