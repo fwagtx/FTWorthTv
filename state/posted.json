@@ -786,6 +786,11 @@
       "reason": "daily cap for politics reached",
       "title": "Senate adjourns leaving vacancy on federal bench in Texas for new Democratic majority"
     },
+    "252fa8aec64c272c": {
+      "at": "2026-12-24T00:51:20.543608+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for 2027"
+    },
     "378a272f796e9abc": {
       "at": "2026-12-22T02:43:36.564184+00:00",
       "reason": "daily cap for crime reached",
@@ -805,11 +810,6 @@
       "at": "2026-12-23T22:20:31.253467+00:00",
       "reason": "daily cap for crime reached",
       "title": "Tip from relatives led police to Dallas dog attack suspect, report says"
-    },
-    "4885ee6828bef2fb": {
-      "at": "2026-12-22T00:16:28.678055+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Could bill put high-speed rail back on track? One proposal excludes Fort Worth, Arlington"
     },
     "48aaa7ea4802adf1": {
       "at": "2026-12-22T01:44:00.485145+00:00",
@@ -916,11 +916,6 @@
       "reason": "daily cap for crime reached",
       "title": "Thieves steal hundreds of Christmas gifts meant for Dallas children in need"
     },
-    "b6716b3362f3b3fd": {
-      "at": "2026-12-22T00:16:28.678084+00:00",
-      "reason": "daily cap for politics reached",
-      "title": "Husband and wife Democrats campaigned together for local office and won in GOP-dominant North Texas county"
-    },
     "bd72fefa5342f664": {
       "at": "2026-12-22T22:27:41.922506+00:00",
       "reason": "daily cap for crime reached",
@@ -945,6 +940,11 @@
       "at": "2026-12-22T18:58:39.189590+00:00",
       "reason": "daily cap for politics reached",
       "title": "Mattie Parker expains why now is the time to pass the torch at Fort Worth City Hall | NBC DFW"
+    },
+    "dce7a0e9703d4b5c": {
+      "at": "2026-12-24T00:51:20.543606+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Federal indictment reveals alleged drone smuggling operation at Fort Worth prison"
     },
     "dfd1c5fc05b7ade6": {
       "at": "2026-12-23T02:44:49.227462+00:00",
@@ -980,11 +980,6 @@
       "at": "2026-12-23T22:20:31.253454+00:00",
       "reason": "daily cap for crime reached",
       "title": "Plano police find missing 64-year-old man last seen walking away from home"
-    },
-    "f13ee30a03cf1c0f": {
-      "at": "2026-12-22T00:44:15.706154+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas man faces federal charges after reportedly robbing armored vehicle, aiming weapon at officer"
     },
     "f2af16a8ad30bc5c": {
       "at": "2026-12-23T22:20:31.253475+00:00",
@@ -11928,7 +11923,7 @@
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
     },
     "17c0c7fc28f8230e": {
-      "at": "2026-12-23T22:42:52.439299+00:00",
+      "at": "2026-12-24T00:42:37.074630+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Meet people who think like you do!"
     },
