@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 11
+    "2026-12-24": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -385,7 +385,7 @@
       "community": 1,
       "crime": 3,
       "other": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "traffic": 1,
       "weather": 1
@@ -568,7 +568,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 10,
+      "rss": 11,
       "video": 1
     }
   },
@@ -755,7 +755,7 @@
     },
     "2026-12-24": {
       "dfw": 4,
-      "local": 6,
+      "local": 7,
       "texas": 1
     }
   },
@@ -952,7 +952,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T13:26:00-06:00",
+  "last_post_at": "2026-12-24T13:57:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3030,6 +3030,20 @@
       "summary": "Fort Worth ISD has six schools on the state's list, more than any other district in North Texas.",
       "title": "Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD",
       "url": "https://www.youtube.com/watch?v=kcHOfj8xRbg"
+    },
+    "4c0f2cda2c50a8cf": {
+      "at": "2026-12-24T13:57:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "Newly elected Democratic DA said she will appoint an independent prosecutor to handle two meeting-disruption cases.",
+      "mode": "photo",
+      "post_id": "484717277",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5173578744910924616",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Commissioners court attendees hope to see criminal charges dismissed under new Tarrant County DA",
+      "url": "https://fortworthreport.org/2026/12/24/commissioners-court-attendees-hope-to-see-criminal-charges-dismissed-under-new-tarrant-county-da/"
     },
     "4c1530b7d0efa658": {
       "at": "2026-12-09T12:55:00-06:00",
@@ -12085,7 +12099,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 642,
+  "total_posts": 643,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12163,7 +12177,7 @@
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
     "c2734d042ad840c4": {
-      "at": "2026-12-24T17:42:19.241562+00:00",
+      "at": "2026-12-24T19:44:08.468075+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Samsung to expand Austin site with $3.3M Texas grant"
     },
