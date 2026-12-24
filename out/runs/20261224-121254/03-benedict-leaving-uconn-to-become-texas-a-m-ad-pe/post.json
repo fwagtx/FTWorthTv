@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T19:02:54.692922+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-121254/03-benedict-leaving-uconn-to-become-texas-a-m-ad-pe/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-121254/03-benedict-leaving-uconn-to-become-texas-a-m-ad-pe/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Benedict leaving UConn to become Texas A&M AD, pending the Board of Regents OK",
+    "caption": "A&M is coming off a disappointing football season. The University of Michigan recruited A&M’s former AD but dropped plans to hire him after he signed an agreement to join the school.\n\nTexas A&M University has agreed to hire David Benedict as its new athletic director pending approval of the board of regents, the school announced on Wednesday.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/david-benedict-to-leave-uconn-to-become-texas-am-athletic-director-pending-board-of-regents-ok/4121580/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4b306f26e74a6920",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Benedict leaving UConn to become Texas A&M AD, pending the Board of Regents OK",
+    "summary": "A&M is coming off a disappointing football season. The University of Michigan recruited A&M’s former AD but dropped plans to hire him after he signed an agreement to join the school. Texas A&M University has agreed to hire David Benedict as its new athletic director pending approval of the board of regents, the school announced on Wednesday. Benedict heads to College Station, Texas, after nearly 11 years as AD at the University of Connecticut, where he oversaw the Huskies’ return to the Big East and the football program’s successful transition as an FBS independent. He succeeds Trev Alberts, who stepped down last month after signing a memorandum of understanding to take over as Michigan’s athletic director. The hiring fell through when Michigan changed course by abruptly announcing it was terminating the agreement. Benedict is tasked with bringing stability to a high-profile SEC school…",
+    "url": "https://www.nbcdfw.com/news/sports/david-benedict-to-leave-uconn-to-become-texas-am-athletic-director-pending-board-of-regents-ok/4121580/",
+    "published": "2026-12-24T13:01:50+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2019/09/David-Benedict.jpg?quality=85&strip=all&fit=1200,673",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas",
+      "page_published": "2026-12-24T07:01:50-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5192
+  }
+}
