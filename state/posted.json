@@ -761,6 +761,11 @@
       "reason": "daily cap for politics reached",
       "title": "Fort Worth Texas House election set for Feb. 2 after Democratic winner ruled ineligible"
     },
+    "10210702d061d6d9": {
+      "at": "2026-12-24T01:24:48.227050+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Violent crime falls in Fort Worth as police shift focus to human trafficking"
+    },
     "1112798489f091bc": {
       "at": "2026-12-23T22:20:31.253469+00:00",
       "reason": "daily cap for community reached",
@@ -920,6 +925,11 @@
       "at": "2026-12-22T22:27:41.922506+00:00",
       "reason": "daily cap for crime reached",
       "title": "14-year-old girl killed by her mother's ex-boyfriend in North Texas"
+    },
+    "bdd590a18c9b84c1": {
+      "at": "2026-12-24T01:24:48.227091+00:00",
+      "reason": "daily cap for community reached",
+      "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
     },
     "ca2a3ede6f5b099f": {
       "at": "2026-12-22T05:03:42.180273+00:00",
@@ -3041,6 +3051,7 @@
       "publisher": "metricool-session",
       "scope": "local",
       "source": "WFAA",
+      "summary": "Fort Worth ISD has six schools on the state's list, more than any other district in North Texas.",
       "title": "Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD",
       "url": "https://www.youtube.com/watch?v=kcHOfj8xRbg"
     },
@@ -4841,6 +4852,7 @@
       "publisher": "metricool-session",
       "scope": "local",
       "source": "WFAA",
+      "summary": "Firefighters rushed to an excavation site along Airport Freeway to get him out.",
       "title": "Worker hospitalized after Bedford trench rescue",
       "url": "https://www.youtube.com/watch?v=JYXckHtXUoE"
     },
@@ -6332,6 +6344,7 @@
       "publisher": "metricool-session",
       "scope": "local",
       "source": "WFAA",
+      "summary": "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027.",
       "title": "Fort Worth police chief said work is far from over",
       "url": "https://www.youtube.com/watch?v=u62w6cgmQp8"
     },
