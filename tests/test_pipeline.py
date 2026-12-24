@@ -1250,3 +1250,57 @@ def test_render_1162_an_election_called_for_a_seat_told_again_is_the_one_posted(
     assert not report.drafts, why
     assert why["0cf54ded4bc6ed86"].startswith("same news already posted: Gov. Abbott sets special election"), why
 
+
+
+def test_render_1240_a_race_won_by_the_same_margin_told_again_is_the_one_posted(settings, now, monkeypatch):
+    """Dec 24, render 1240: KXAN's "Texas House race decided by 5 votes, but Democrat disputes recount results" was drafted for
+    4:26 pm, though the Texas Tribune's "Hand recount of Texas House race finds Republican won by five votes" had gone out at
+    8:31 am, its caption already saying the Democrat's challenge loomed: the headlines share five of nine content words, under
+    same_story's share, and neither names the district. One race in one chamber, decided by one margin, is one story; a new step
+    in the fight (a contest filed, a court's ruling) is new news."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_story, same_vote_margin, vote_margins
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    posted = "Hand recount of Texas House race finds Republican won by five votes"
+    title = "Texas House race decided by 5 votes, but Democrat disputes recount results"
+    dek = ("A recount narrowed Republican Keresa Richardson's lead over Brittany Black from seven votes to five. Black alleges "
+           "problems with the recount and says she's nearly certain she'll contest the results.")
+    assert not same_story(title, posted)                  # the miss: five of nine words
+    assert vote_margins(posted) == vote_margins(title) == {5}
+    assert vote_margins("a 12-vote margin") == {12} and vote_margins("won by seventeen votes") == {17}
+    assert same_vote_margin(title, dek, posted)
+    # another margin, another chamber, another city, another district, or a new step: not the same
+    assert not same_vote_margin("Texas House race decided by 7 votes", "", posted)
+    assert not same_vote_margin("Texas Senate race decided by five votes", "", posted)
+    assert not same_vote_margin("Arlington council race decided by five votes", "", posted)
+    assert not same_vote_margin("Keller mayor race decided by two votes after recount", "", "Southlake mayor wins race by two votes")
+    assert not same_vote_margin("Texas House District 61 race decided by five votes", "",
+                                "Texas House District 62 recount: Republican won by five votes")
+    assert not same_vote_margin("Democrat files contest in Texas House race decided by five votes", "", posted)
+    assert not same_vote_margin("Judge rules in Texas House race decided by five votes", "", posted)
+    assert not same_vote_margin("Democrat disputes Texas House recount results", dek, posted)   # no margin named: no match
+    # the same race told with its district, or a city race told twice, is the same
+    assert same_vote_margin("Texas House District 61 race decided by five votes", "",
+                            "Texas House District 61 recount: Republican won by five votes")
+    assert same_vote_margin("Keller mayor race decided by two votes after recount", "", "Keller mayor wins race by two votes")
+    # end to end: the Tribune's post that morning holds KXAN's story
+    state = State(settings.state_path)
+    tribune = Story(id="9a1c2e7d40b5f613", source="The Texas Tribune", source_kind="rss", published=now - timedelta(hours=20),
+                    url="https://feeds.texastribune.org/link/16799/17576267/texas-house-district-61-keresa-richardson-brittany-"
+                        "black-recount", title=posted, summary="A hand recount found Keresa Richardson won by five votes.",
+                    extra={"scope": "texas"})
+    at = now - timedelta(hours=8)
+    state.record(PostDraft(story=tribune, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="f3854d518f61dc79", source="KXAN Austin", source_kind="rss", published=now - timedelta(minutes=25),
+                  url="https://www.kxan.com/news/texas-politics/texas-house-race-decided-by-5-votes-but-democrat-disputes-"
+                      "recount-results/", title=title, summary=dek, extra={"scope": "texas"})
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["f3854d518f61dc79"].startswith("same news already posted: Hand recount of Texas House race"), why

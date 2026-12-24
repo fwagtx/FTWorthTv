@@ -443,7 +443,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # feed dek, which names neither the work nor the ceremony; the lead the page gave names both
             # Dec 22, render 1162: an election called for a seat, told again the next day by another outlet, its district only in
             # the page's lead
-            from .filters import ceremony_told_again, same_backing, same_election_call
+            # Dec 24, render 1240: a House race won by five votes, told again that afternoon by another outlet, no district named
+            from .filters import ceremony_told_again, same_backing, same_election_call, same_vote_margin
             twin = twin or state.recent_title_like(story.title, now, hours=24 * 7,
                                                    match=lambda x, y: same_hire(x, story.summary or "", y)
                                                    or same_signing(x, story.summary or "", y)
@@ -451,7 +452,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                                    or same_honor(x, story.summary or "", y)
                                                    or same_backing(x, y)
                                                    or ceremony_told_again(x, story.summary or "", y)
-                                                   or same_election_call(x, story.summary or "", y))
+                                                   or same_election_call(x, story.summary or "", y)
+                                                   or same_vote_margin(x, story.summary or "", y))
             # Dec 8, render 650: another city's new coach introduced ten days after his hire went out is that hire again
             from .filters import same_introduced_hire
             twin = twin or state.recent_title_like(story.title, now, hours=INTRODUCED_HIRE_HOURS,

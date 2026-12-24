@@ -4832,6 +4832,51 @@ def same_election_call(title: str, summary: str, posted_title: str) -> bool:
     return bool(_vacancy_reasons(title) & _vacancy_reasons(posted_title)) and not set(_DISTRICT_NO_RE.findall(title or ""))
 
 
+# Dec 24, render 1240: KXAN's "Texas House race decided by 5 votes, but Democrat disputes recount results" was drafted for 4:26
+# pm, though the Texas Tribune's "Hand recount of Texas House race finds Republican won by five votes" had gone out at 8:31 am,
+# its caption already saying the Democrat's challenge loomed: the headlines share five of nine content words, under same_story's
+# share, and neither names the district. A race won by a handful of votes is one result, however it is told: two headlines about
+# a race in the same chamber (or both naming none, with three words in common) that give the same margin are one story. A new
+# step in the fight (a suit or contest filed, a court's ruling, the loser conceding, the winner sworn in) is new news
+_VOTE_COUNT = r"(\d{1,6}|" + "|".join(_AGE_WORDS) + r")"
+_VOTE_MARGIN_RE = re.compile(r"\b(?:by|of)\s+(?:just\s+|only\s+|a\s+mere\s+)?" + _VOTE_COUNT + r"\s+votes?\b|"
+                             r"\b" + _VOTE_COUNT + r"[- ]votes?\s+(?:margin|lead|edge|win|victory|difference)\b", re.I)
+_RACE_WORD_RE = re.compile(r"\b(?:races?|recounts?|runoffs?|elections?|seats?|contests?)\b", re.I)
+_RACE_STEP_RE = re.compile(r"\b(?:files?|filed|filing|sues?|sued|suing|lawsuits?|(?<!commissioners )court|judges?|"
+                           r"rul(?:es|ed|ing)|overturn\w*|conced(?:e|es|ed|ing)|sworn|swears?|new election|redo|appeal\w*)\b", re.I)
+
+
+def vote_margins(text: str) -> set[int]:
+    """'won by five votes' and 'decided by 5 votes' -> {5}; 'a 12-vote margin' -> {12}."""
+    out = set()
+    for m in _VOTE_MARGIN_RE.finditer(text or ""):
+        w = (m.group(1) or m.group(2)).lower()
+        out.add(int(w) if w.isdigit() else _AGE_WORDS[w])
+    return out
+
+
+def same_vote_margin(title: str, summary: str, posted_title: str) -> bool:
+    """'Texas House race decided by 5 votes, but Democrat disputes recount results' after 'Hand recount of Texas House race finds
+    Republican won by five votes': one race in one chamber, decided by one margin (render 1240)."""
+    if not (_RACE_WORD_RE.search(title or "") and _RACE_WORD_RE.search(posted_title or "")):
+        return False
+    if _RACE_STEP_RE.search(title or "") and not _RACE_STEP_RE.search(posted_title or ""):
+        return False
+    posted = vote_margins(posted_title)
+    if not posted or not posted & vote_margins(f"{title or ''} {(summary or '')[:600]}"):
+        return False
+    mine_d, theirs_d = set(_DISTRICT_NO_RE.findall(title or "")), set(_DISTRICT_NO_RE.findall(posted_title or ""))
+    if (mine_d and theirs_d and not mine_d & theirs_d) or two_cities(title or "", posted_title or ""):
+        return False
+
+    def chambers(text: str) -> set[str]:
+        return {"congress" if m.lower().startswith("congress") else "commissioners court" if m.lower().startswith("commissioner")
+                else m.lower() for m in _CHAMBER_RE.findall(text or "")}
+    mine, theirs = chambers(title), chambers(posted_title)
+    if mine or theirs:
+        return bool(mine & theirs)
+    return len(_headline_stems(title) & _headline_stems(posted_title)) >= 3
+
 def same_ruling(title: str, posted_title: str) -> bool:
     """Two headlines that report one court ruling: both name a court and the same kind of ruling, and two names of one in
     sentence case are in the other. A ruling "again" is a new one, and so is one by a court of another level."""
