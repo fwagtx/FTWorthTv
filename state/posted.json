@@ -796,6 +796,11 @@
       "reason": "daily cap for crime reached",
       "title": "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for 2027"
     },
+    "2d2624b0c87b19f8": {
+      "at": "2026-12-24T01:49:09.098079+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "25-year-old woman dies after medical emergency at Polk County Jail"
+    },
     "378a272f796e9abc": {
       "at": "2026-12-22T02:43:36.564184+00:00",
       "reason": "daily cap for crime reached",
@@ -815,11 +820,6 @@
       "at": "2026-12-23T22:20:31.253467+00:00",
       "reason": "daily cap for crime reached",
       "title": "Tip from relatives led police to Dallas dog attack suspect, report says"
-    },
-    "48aaa7ea4802adf1": {
-      "at": "2026-12-22T01:44:00.485145+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas County man accused of shooting ex-girlfriend, killing her 14-year-old daughter"
     },
     "4ad756d2c778538a": {
       "at": "2026-12-23T02:13:22.255086+00:00",
@@ -936,6 +936,11 @@
       "reason": "daily cap for community reached",
       "title": "Faith on a deadline: Grand Prairie church praying for a Christmas miracle"
     },
+    "cf9ad8499dd89e19": {
+      "at": "2026-12-24T01:49:09.098059+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas woman charged with 1987 murder of newborn found in Virginia 7-Eleven dumpster"
+    },
     "d212dbacbc4bb6de": {
       "at": "2026-12-22T18:58:39.189587+00:00",
       "reason": "daily cap for community reached",
@@ -985,6 +990,11 @@
       "at": "2026-12-23T00:43:53.159625+00:00",
       "reason": "daily cap for crime reached",
       "title": "ChatGPT search gives Fort Worth woman new hope in brother's cold case"
+    },
+    "e9e1f98d304d9fb4": {
+      "at": "2026-12-24T01:49:09.098071+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Family demands justice for 18-year-old killed in Dallas event hall shooting"
     },
     "efedaff0c79590f1": {
       "at": "2026-12-23T22:20:31.253454+00:00",
@@ -9860,6 +9870,11 @@
       "at": "2026-12-03T14:46:33.534852+00:00",
       "reason": "the same news as the Dec 2 post (CBS Sports: Jones says Schottenheimer will finish the season, no 2027 guarantee); ESPN's lead dates Jones's",
       "title": "Cowboys' Jones commits to Schottenheimer for rest of season, not beyond"
+    },
+    "3c704d45762bf24d": {
+      "at": "2026-12-24T01:49:09.097229+00:00",
+      "reason": "an episode of the Dallas Cowboys channel's Media Mash talk show (its crew breaking down the week's notes), not news; rule b57c55f6",
+      "title": "As the Season Hits the Final Stretch... | Media Mash"
     },
     "3cda4d850bbaabab": {
       "at": "2026-12-03T15:45:13.480174+00:00",
