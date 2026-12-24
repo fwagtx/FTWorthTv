@@ -16317,3 +16317,58 @@ def test_render_1219_a_stations_segment_label_is_not_the_headline(settings, now)
     story.category = "crime"
     copy = finalize(template_copy(story, settings, now), story, settings)
     assert copy.headline == "Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight", copy.headline
+
+
+def test_render_1221_the_chief_named_by_his_department_is_the_posted_official(settings):
+    """Dec 24, render 1221: WFAA's YouTube "Fort Worth police report a drop in violent crime, the city's chief says there is
+    more to do" was drafted for 8:06 am, the morning after its "Fort Worth police chief said work is far from over" ("Despite
+    drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027.") went out at 5:55
+    pm: a fourth cut of the one interview. It names the chief by the department its headline named, not by name, and says "a
+    drop" where the post said "drops"."""
+    from ftworthtv.filters import _place_offices, filter_stories, own_video_of_post, same_official_subject
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    title = "Fort Worth police report a drop in violent crime, the city's chief says there is more to do"
+    summary = ("Fort Worth police report a drop in violent crime; the city's chief says there is more to do to prevent other "
+               "types of crime.")
+    assert _place_offices(title) == {("fort worth", "police chief")}
+    assert _place_offices("North Richland Hills police say the department's chief will retire") == \
+        {("north richland hills", "police chief")}                                             # the longest name
+    assert _place_offices("Dallas police and Fort Worth police agree; its chief says") == {("fort worth", "police chief")}
+    assert _place_offices("The city's chief says crime fell") == set()                       # no department named before
+
+    posted_title = "Fort Worth police chief said work is far from over"
+    said = "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027."
+    posted = f"{posted_title}. {said}"
+    assert same_official_subject(f"{title}. {summary}", posted, "WFAA")
+    for t in ("Fort Worth police report a drop in officer applications, the city's chief says",   # one word in common
+              "Dallas police report a drop in violent crime, the city's chief says there is more to do",   # another city
+              "Fort Worth police report a drop in violent crime, the city's mayor says there is more to do",   # another office
+              "Fort Worth Police Chief Neil Noakes reports a drop in violent crime, says there is more to do",   # another chief
+              "Fort Worth police: the city's chief speaks after arrest in violent crime spree"):      # the beat's words alone
+        assert not same_official_subject(t, posted, "WFAA"), t
+    assert not same_official_subject(title, f"{posted_title}. Despite drops in violent crime, there's still work to be done.",
+                                     "WFAA")                                                   # nobody named on either side
+
+    now = datetime(2026, 12, 24, 12, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    video = Story(id="b4207f8e6948698a", source="WFAA", source_kind="video", title=posted_title, summary=said,
+                  url="https://www.youtube.com/watch?v=u62w6cgmQp8", published=datetime(2026, 12, 23, 22, 30, tzinfo=timezone.utc),
+                  extra={"scope": "local"})
+    cap = f"WATCH: {posted_title}\n\n{said}\n\nVideo: WFAA on YouTube\n\nhttps://www.youtube.com/watch?v=u62w6cgmQp8"
+    state.record(PostDraft(story=video, copy=PostCopy(category="crime", headline=posted_title, caption=cap, first_comment=""),
+                           writer="template", mode="link"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="483385195"), datetime(2026, 12, 23, 23, 55, tzinfo=timezone.utc),
+                 "2026-12-23")
+    state.save()
+    clip = Story(id="b0ff3b0d35f52500", source="WFAA", source_kind="video", title=title, summary=summary,
+                 url="https://www.youtube.com/watch?v=KuSE6vNj8Us", published=datetime(2026, 12, 24, 12, 31, 49, tzinfo=timezone.utc),
+                 extra={"scope": "local", "video_id": "KuSE6vNj8Us", "channel": "WFAA", "handle": "@WFAA8"})
+    info = state.data["posted"]["b4207f8e6948698a"]
+    assert own_video_of_post(clip, info)
+    assert not own_video_of_post(clip, {**info, "source": "NBC 5 Dallas-Fort Worth"})        # another outlet's post
+    kept, dropped = filter_stories([clip], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get(clip.id) == f"a video of a story already posted: {posted_title} (the outlet's own, naming the same person)", why
+    assert not kept

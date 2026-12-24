@@ -5221,18 +5221,32 @@ def _subject_words(text: str) -> set[str]:
     return words - _GENERIC_PHRASE_WORDS - _LEAD_STOP - _SUBJECT_STOP
 
 
+def _word_stem(word: str) -> str:
+    """A subject word without its plural "s": "drops" is "drop", "crimes" "crime" ("access", "news" stay)."""
+    return word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith(("ss", "us", "is")) else word
+
+
+# Dec 24, render 1221: WFAA's YouTube "Fort Worth police report a drop in violent crime, the city's chief says there is more to
+# do" came the morning after its "Fort Worth police chief said work is far from over" ("Despite drops in violent crime, Fort
+# Worth police chief Eddie Garcia said there's still work to be done in 2027.") went out at 5:55 pm, a fourth cut of the one
+# interview, drafted for 8:06 am. It names the chief by the department its headline named ("the city's chief") and not by
+# name, and says "a drop" where the post said "drops". One of the two naming the official only by the office (the other naming
+# nobody else) is the same official, and a word and its plural are one subject word
 def same_official_subject(text: str, posted_text: str, outlet: str = "") -> bool:
-    """Both texts name the same official in full and by the same office of the same place ("Fort Worth police chief", "Eddie
-    Garcia") and share two subject words besides the name, the place, the office and the outlet's own, one of them other than
-    the beat's words (render 1213)."""
-    people = _persons(text) & _persons(posted_text)
+    """Both texts name the same official by the same office of the same place ("Fort Worth police chief", "the city's chief"
+    after "Fort Worth police"), in full ("Eddie Garcia") or, in one of the two, by the office alone, and share two subject
+    words besides the name, the place, the office and the outlet's own, one of them other than the beat's words (renders 1213,
+    1221)."""
+    mine, theirs = _persons(text), _persons(posted_text)
+    people = mine & theirs
     offices = _place_offices(text) & _place_offices(posted_text)
-    if not people or not offices:
+    if not offices or not (people or bool(mine) != bool(theirs)):
         return False
-    skip = {w for n in people for w in n.split()} | {w for place, office in offices for w in f"{place} {office}".split()} \
+    skip = {w for n in mine | theirs for w in n.split()} | {w for place, office in offices for w in f"{place} {office}".split()} \
         | set(re.findall(r"[a-z]+", (outlet or "").lower()))
-    shared = (_subject_words(text) & _subject_words(posted_text)) - skip
-    return len(shared) >= 2 and bool(shared - _BEAT_WORDS)
+    stems = lambda words: {_word_stem(w) for w in words}                                     # noqa: E731
+    shared = (stems(_subject_words(text)) & stems(_subject_words(posted_text))) - stems(skip)
+    return len(shared) >= 2 and bool(shared - stems(_BEAT_WORDS))
 
 
 # Dec 23, render 1210: WFAA's YouTube "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for
@@ -5260,7 +5274,19 @@ def _place_offices(text: str) -> set[tuple[str, str]]:
                   if re.search(rf"\b{re.escape(place)}(?:'s)?(?:\s+(?:county|co\.|isd))?\s*$", before)}   # "Tarrant Co. Sheriff"
         places -= {p for p in places if any(q != p and q.endswith(f" {p}") for q in places)}   # North Richland Hills, not Richland Hills
         out |= {(place, office) for place in places}
+    for m in _CHIEF_BACKREF_RE.finditer(low):        # "Fort Worth police report ..., the city's chief says" (render 1221)
+        last = None
+        for place in _TARRANT_PLACES + _NON_TARRANT_PLACES:
+            for p in re.finditer(rf"\b{re.escape(place)}(?:'s)?\s+police\b", low[:m.start()]):
+                if last is None or p.end() > last[1] or (p.end() == last[1] and len(place) > len(last[0])):
+                    last = (place, p.end())       # the nearest department named, the longest name (North Richland Hills)
+        if last:
+            out.add((last[0], "police chief"))
     return out
+
+
+# the chief named by the department the text named before ("Fort Worth police report ..., the city's chief says")
+_CHIEF_BACKREF_RE = re.compile(r"\b(?:the\s+(?:city|town|department|agency)'s|its)\s+(?:police\s+)?chief\b")
 
 
 def interview_again(title: str, summary: str, posted_title: str) -> bool:
