@@ -501,3 +501,30 @@ def test_render_1139_a_video_set_in_grand_prairie_alone_needs_our_side_in_its_de
     assert names_our_place(title, "The church near the Arlington city line serves families from Tarrant County.")
     assert names_our_place("Arlington and Grand Prairie police search for a driver after a chase", "")
     assert names_our_place("Fort Worth church praying for a Christmas miracle", "")
+
+
+def test_render_1222_a_trade_booming_across_the_region_is_a_trend_feature():
+    """Dec 24, render 1222: NBC 5's "North Texas estate sales boom as shoppers hunt for bargains and profits" (downsizing baby
+    boomers fuel the estate-sale business; nothing on our side) was drafted as a link post: a video goes out only when it is
+    clearly Fort Worth news, and a trade booming across the region, told through its shoppers, is a trend feature."""
+    from ftworthtv.sources.youtube import regional_trend_feature, wanted_title
+    nbc = {"name": "NBC 5 DFW", "title_must_name_place": True}
+    title = "North Texas estate sales boom as shoppers hunt for bargains and profits | NBCDFW"
+    desc = ("While homes are sitting on the market longer, demand for what’s inside is growing. Downsizing baby boomers are "
+            "fueling the estate sale business, creating opportunities for bargain hunters and resellers looking to supplement "
+            "their income.")
+    assert regional_trend_feature(title, desc)
+    assert not wanted_title(nbc, title, {}, desc)
+    for t in ("Thrift shopping booms in North Texas as prices climb", "DFW resale market is booming",
+              "Holiday shoppers flock to North Texas outlet malls", "North Texas buyers scramble for last-minute deals"):
+        assert regional_trend_feature(t, ""), t
+    # the trend on our side is ours; news about the trade, a game, the weather and a loud boom are not trend features
+    assert not regional_trend_feature(title, "Estate sale companies in Fort Worth say they are busier than ever.")
+    assert not regional_trend_feature("Fort Worth estate sales boom as shoppers hunt for bargains", "")
+    for t in ("North Texas estate sale scams boom as shoppers hunt for bargains",
+              "Police warn North Texas shoppers looking for deals on Facebook Marketplace",
+              "North Texas stores close early as shoppers look for last-minute gifts",
+              "Loud boom heard across North Texas", "Thunder booms as storms roll across North Texas",
+              "Stars' power play booms in win over Blues", "North Texas weather: storms possible thursday"):
+        assert not regional_trend_feature(t, ""), t
+    assert wanted_title(nbc, "North Texas weather: storms possible thursday", {}, "")

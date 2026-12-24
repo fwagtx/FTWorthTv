@@ -436,6 +436,35 @@ def national_economy_angle(title: str, desc: str = "") -> bool:
     return not names_tarrant(text) and not any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS)
 
 
+# Dec 24, render 1222: NBC 5's "North Texas estate sales boom as shoppers hunt for bargains and profits" ("While homes are
+# sitting on the market longer, demand for what's inside is growing. Downsizing baby boomers are fueling the estate sale
+# business, creating opportunities for bargain hunters and resellers ...") was drafted as a link post on "North Texas": a trade
+# booming across the region, told through its shoppers, is a trend feature, as a business profile is (render 452), and a video
+# goes out only when it is clearly news. A trend the title or description puts on our side still gets in, and so does news
+# about the trade (a scam, an arrest, a closing), a game, the weather or a loud boom
+_TREND_RE = re.compile(
+    r"\b(?:sales?|business(?:es)?|market|industry|trade|demand|resale|thrift(?:ing)?|shopping|rentals?|tourism)\s+(?:is\s+|are\s+)?"
+    r"boom(?:s|ing|ed)?\b|"
+    r"\b(?:shoppers|buyers|customers|consumers|bargain hunters|resellers|collectors)\s+(?:hunt|hunting|look|looking|search|"
+    r"searching|scramble|scrambling|flock|flocking)\s+(?:for|to)\b", re.I)
+_NOT_TREND_RE = re.compile(
+    r"\b(?:scams?|fraud\w*|arrest\w*|charged|police|lawsuits?|sued|recalls?|clos(?:e|es|ed|ing|ings|ure|ures)|shut(?:s|ting)? down|"
+    r"bankrupt\w*|layoffs?|killed|dies|died|crash\w*|fires?|shooting|stolen|thefts?|warn(?:s|ing|ings)?|wins?|won|beats?|"
+    r"victory|game|season|storms?|thunder|hail|tornado\w*|sonic|explosions?|heard|rattl\w*)\b", re.I)
+
+
+def regional_trend_feature(title: str, desc: str = "") -> bool:
+    """'North Texas estate sales boom as shoppers hunt for bargains and profits': a trade booming across the region, told
+    through its shoppers, is a trend feature, not news (Dec 24, render 1222)."""
+    low = place_text(title).lower()
+    if not _TREND_RE.search(low) or names_tarrant(low):
+        return False
+    low_desc = (desc or "").lower()
+    if any(p in low_desc for p in PLACE_WORDS if p not in REGIONAL_WORDS):
+        return False                    # "... estate sale companies in Fort Worth are busier than ever" is ours
+    return not _NOT_TREND_RE.search(f"{low} {low_desc}")
+
+
 def meeting_recording(title: str) -> bool:
     """'Tarrant County Commissioners Court: December 8th, 2026.', 'Fort Worth City Council - 12/9/2026': a body's name and a
     date is the recording of its meeting (Dec 7, render 627)."""
@@ -473,6 +502,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # a show still to come and what to expect of it is its preview (render 782)
     if national_economy_angle(title, desc):
         return False                    # the Fed's rate decision told through a Dallas realtor is the nation's news (render 795)
+    if regional_trend_feature(title, desc):
+        return False                    # a trade booming across the region, told through its shoppers (render 1222)
     if cfg.get("title_must_name_place") and not names_our_place(low, desc):
         return False
     if cfg.get("title_must_name_tarrant") and not names_tarrant(low):
