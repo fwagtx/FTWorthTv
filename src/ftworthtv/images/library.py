@@ -604,6 +604,12 @@ _BUS_RE = re.compile(r"\b(?:bus|buses|busing|bussing|bus drivers?|school transpo
 # a headline about a school, its people or its buses; "district" alone stays out ("district attorney", "district judge")
 _SCHOOL_TITLE_RE = re.compile(r"\b(?:schools?|isds?|school districts?|students?|teachers?|educators?|principals?|superintendents?|"
                               r"campus(?:es)?|classrooms?|pupils?|kindergarten\w*|pre-?k|elementary|bus|buses|busing|bussing)\b", re.I)
+# Dec 24, render 1230: a headline about education in words _SCHOOL_TITLE_RE leaves out: a district by its initials (FWISD,
+# AISD), its trustees, enrollment, graduation, the state's tests and ratings, the education commissioner ("Largest enrollment
+# drop in Texas history, Morath says"). "Graduated" stays out: it tells of a person, not of a school
+_EDUCATION_TITLE_RE = re.compile(r"\b(?:[a-z]{1,5}isds?|trustees?|enrol(?:l)?(?:ment|ments|led|ling|s)?|graduation|diplomas?|staar|"
+                                 r"a-f|(?-i:TEA)|texas education agency|morath|test scores?|"
+                                 r"(?:\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth)[- ]grad(?:e|ers?)s?)\b", re.I)
 # Dec 8, render 652: WFAA's "Arlington ISD welcoming educational leaders from dozens of districts to educational leadership
 # conference" (three days of sessions for educators) drew a Dell City ISD school bus: a conference, a summit or a convention
 # is people gathered for it, and a district's bus or a school building is no picture of them. A headline about such a
@@ -1008,6 +1014,13 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
         # a Dell City ISD school bus because its body said the 1991 victim was stabbed "while walking near H. Grady Spruce High
         # School": a school named as the place something happened is where, not what. A crime, a crash or a fire takes the
         # school-bus or schools topic only when its headline is about a school, its students, its staff or its buses
+        out = [t for t in out if t not in ("school-bus", "schools")]
+    elif title and not (_SCHOOL_TITLE_RE.search(title) or _EDUCATION_TITLE_RE.search(title)):
+        # Dec 24, render 1230: NBC 5's "North Texas teen home for Christmas after surviving car surfing stunt" (a family's
+        # Christmas after their son's injury and 17 months of rehab) drew the Dell City ISD school bus, because its body said
+        # Ayden "had recently graduated from high school" when he was hurt. A school named as a stage of someone's life is
+        # when, not what, as a school named as the place of a crime is where. Any story takes the school-bus or schools topic
+        # only when its headline is about schools or education; one that never says so takes its own subject or no picture
         out = [t for t in out if t not in ("school-bus", "schools")]
     if gathering_title(title):
         out = [t for t in out if t not in SCHOOL_TOPICS]     # Dec 8, render 652: a conference of educators is not a school bus

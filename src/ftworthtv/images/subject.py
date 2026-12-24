@@ -1211,6 +1211,15 @@ def subject_fits(title: str, body: str, category: str, subject: str | None, kind
         return ok, "" if ok else f"topic {value!r} does not depict {plan.primary!r}"
     if kind == "beat":
         ok = plan.mode == "beat" or value in plan.fallback_topics
+        if ok and value in ("school-bus", "schools"):
+            # Dec 24, render 1230: NBC 5's car-surfing survivor home for Christmas passed here with the Dell City ISD school bus,
+            # because any beat photo passed a story with no named subject. A school beat must be one the story still calls for
+            # (library.topics_for: a headline about schools or education); either reading of its scope will do, as the picker
+            # used one of them
+            from .library import topics_for
+            text = f"{title} {body}".lower()
+            ok = any(value in topics_for(text, category, scope, title=title) for scope in ("local", "texas"))
+            return ok, "" if ok else f"a school photo ({value}) needs a headline about schools or education"
         return ok, "" if ok else f"a beat photo ({value}) cannot stand in for {plan.primary!r}"
     if kind == "own":
         return True, ""

@@ -16591,3 +16591,48 @@ def test_render_1228_a_list_of_things_did_you_know_about_is_trivia_not_news(sett
                  published=now - timedelta(hours=2, minutes=58))
     kept, dropped = filter_stories([kxan], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("an evergreen explainer"), dropped
+
+
+def test_render_1230_a_school_named_as_a_stage_of_someones_life_is_no_school_picture():
+    """Dec 24, render 1230: NBC 5's "North Texas teen home for Christmas after surviving car surfing stunt" (a family's
+    Christmas with their son home after a July 2025 car-surfing injury and months of rehab) was drafted with the Dell City ISD
+    school bus, because its body said Ayden "had recently graduated from high school" when he was hurt, and the pre-publish
+    check let it through because any beat photo passed a story with no named subject. A school named as a stage of someone's
+    life is when, not what, as a school named as the place of a crime is where (render 645): any story takes the school-bus
+    or schools topic only when its headline is about schools or education, and the check asks the same."""
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    t = "North Texas teen home for Christmas after surviving car surfing stunt"
+    body = ("After a July 2025 car surfing injury and months of rehab, Ayden is finally home for Christmas. His family hopes other "
+            "teens learn from it. This Christmas, April Whitehead is celebrating something she once feared might never happen: "
+            "having her son home for the holidays. On July 14, 2025, her son Ayden was 18 and had recently graduated from high "
+            "school when he was injured while car surfing, a dangerous stunt that involves riding on the outside of a moving vehicle.")
+    assert topics_for(f"{t} {body}".lower(), "community", "dfw", title=t) == []     # no school bus, and no skyline standing in
+    plan = plan_subject(t, body, "community")
+    assert not {"school-bus", "schools"} & set(plan.fallback_topics + plan.entity_topics), plan
+    ok, why = subject_fits(t, body, "community", "beat:school-bus")
+    assert not ok and "headline about schools" in why, why
+    # schools in passing elsewhere: a giveaway at schools, a teacher's long career, high school sweethearts
+    for title, text in (("Fort Worth nonprofit hands out 5,000 coats", "The coats went to families at 40 elementary schools."),
+                        ("Arlington woman turns 100", "She taught high school English for 40 years and her students still visit."),
+                        ("Keller couple celebrates 70 years of marriage", "The high school sweethearts met in Keller in 1954.")):
+        got = topics_for(f"{title} {text}".lower(), "community", "local", title=title)
+        assert not {"school-bus", "schools"} & set(got), (title, got)
+        assert not subject_fits(title, text, "community", "beat:school-bus")[0], title
+    # a headline about education keeps its beat, in words beyond the crime rule's list
+    for title, text, cat, scope in (
+            ("Largest enrollment drop in Texas history, Morath says", "Texas public schools enrolled fewer students.", "community", "texas"),
+            ("FWISD trustees approve $1.2B budget", "The Fort Worth ISD board voted Tuesday.", "politics", "local"),
+            ("Fort Worth trustees vote to close 18 campuses", "Fort Worth ISD trustees voted.", "community", "local"),
+            ("TEA releases A-F ratings for Tarrant County districts", "Fort Worth ISD schools improved.", "community", "local"),
+            ("AISD board weighs later start times", "Arlington ISD high school students would start later.", "community", "local"),
+            ("Graduation rates climb in Tarrant County", "Fort Worth ISD students graduated at higher rates.", "community", "local"),
+            ("Fort Worth ISD board votes to close 18 schools", "", "community", "local")):
+        got = topics_for(f"{title} {text}".lower(), cat, scope, title=title)
+        assert {"school-bus", "schools"} & set(got), (title, got)
+    assert subject_fits("Fort Worth ISD board votes to close 18 schools", "", "community", "beat:school-bus")[0]
+    assert subject_fits("Largest enrollment drop in Texas history, Morath says", "Texas public schools enrolled fewer students.",
+                        "community", "beat:school-bus")[0]
+    # "TEA" is the agency only in capitals: a tea shop is no education story
+    assert not {"school-bus", "schools"} & set(topics_for("Fort Worth tea shop opens near students' campus hangout".lower(),
+                                                          "food", "local", title="Fort Worth tea shop opens"))

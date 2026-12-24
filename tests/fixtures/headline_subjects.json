@@ -1622,5 +1622,24 @@
    "Texas Rangers"
   ],
   "lesson": "Dec 24 (render 1227): the ballclub's own story still searches the team; only the lawmen's are left out"
+ },
+ {
+  "title": "North Texas teen home for Christmas after surviving car surfing stunt",
+  "body": "After a July 2025 car surfing injury and months of rehab, Ayden is finally home for Christmas. His family hopes other teens learn from it. On July 14, 2025, her son Ayden was 18 and had recently graduated from high school when he was injured while car surfing.",
+  "category": "community",
+  "scope": "dfw",
+  "mode": "beat",
+  "not_fallback": [
+   "school-bus",
+   "schools"
+  ],
+  "not_beat_topics": [
+   "school-bus",
+   "schools",
+   "dallas-skyline",
+   "skyline",
+   "downtown"
+  ],
+  "lesson": "Dec 24 (render 1230): a school named as a stage of someone's life (he had graduated from high school) is when, not what; the school bus needs a headline about schools or education"
  }
 ]
