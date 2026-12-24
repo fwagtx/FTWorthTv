@@ -134,6 +134,13 @@ class State:
         so the next runs give its writer slot to another story and try it again later (pipeline.RETRY_HOURS)."""
         self.data.setdefault("tried", {})[story_id] = {"title": title[:140], "reason": reason[:140], "at": when.isoformat()}
 
+    def stale_copies(self) -> list[tuple[str, str]]:
+        """(story_id, title) of the stories the writer held as older than the window by their article page's own date, kept
+        while their retries last (TRIED_PRUNE_HOURS): another outlet's later copy of one tells news no fresher (render 1232)."""
+        return [(sid, str(info.get("title", ""))) for sid, info in (self.data.get("tried", {}) or {}).items()
+                if isinstance(info, dict) and info.get("title")
+                and str(info.get("reason", "")).startswith("older than the window by the article page's own date")]
+
     @property
     def last_post_at(self) -> datetime | None:
         raw = self.data.get("last_post_at")

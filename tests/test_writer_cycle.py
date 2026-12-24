@@ -16695,3 +16695,77 @@ def test_render_1231_a_headline_that_names_the_years_stories_is_a_look_back_and_
         assert infer_category(feature(t, s, (), "https://example.com/news/x/")) != "crime", t
     assert infer_category(feature("Man shot outside Fort Worth bar, police say", "Police said the man was shot in the lot.",
                                   (), "https://example.com/news/crime/x/")) == "crime"
+
+
+def test_render_1232_a_stations_video_of_the_same_trend_is_the_story_posted_and_a_wire_copy_is_as_old_as_its_first_report(
+        settings):
+    """Dec 24, render 1232: WFAA's YouTube "Violent crime down in Fort Worth: A look at the latest stats" ("Fort Worth officials
+    looking ahead to 2027 ...") was drafted for 1:11 pm, another telling of the year-end crime story whose "Fort Worth police
+    chief said work is far from over" went out at 5:55 pm the day before: it names nobody, not even by office. And NBC 5's (AP)
+    "Benedict leaving UConn to become Texas A&M AD, pending the Board of Regents OK", dated by NBC 5 that morning, was drafted
+    for 1:36 pm, a day after ESPN's "Texas A&M hiring UConn athletic director Benedict as new AD" broke and was held as older
+    than the window by its own page's date."""
+    from ftworthtv.filters import filter_stories, own_video_of_post, same_hire, same_place_trend
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.pipeline import REDATED_TOO_OLD
+    from ftworthtv.state import State
+    title = "Violent crime down in Fort Worth: A look at the latest stats"
+    summary = "Fort Worth officials looking ahead to 2027 and how to continue to fight crime in the community."
+    posted_title = "Fort Worth police chief said work is far from over"
+    said = "Despite drops in violent crime, Fort Worth police chief Eddie Garcia said there's still work to be done in 2027."
+    posted = f"{posted_title}. {said}"
+    assert same_place_trend(f"{title}. {summary}", posted, "WFAA")
+    # another city, the other direction, another measure, the same measure with no direction, and two outlets' everyday pairs
+    # (two house fires, two Stock Show stories, two forecasts) are no repeat
+    for t in ("Violent crime down in Dallas: A look at the latest stats. Dallas officials look ahead to 2027.",
+              "Violent crime up in Fort Worth this summer. Police say shootings rose.",
+              "Property crime down in Fort Worth. Thefts fell 10 percent.",
+              "Violent crime in Fort Worth: what to know about the 2027 plan. Officials will meet in January."):
+        assert not same_place_trend(t, posted, "WFAA"), t
+    for a, b in (("Fort Worth firefighters battle house fire. Crews found heavy smoke.",
+                  "Fort Worth firefighters rescue dog from house fire. The dog is OK."),
+                 ("Fort Worth Stock Show tickets on sale for 2027. The rodeo returns in January.",
+                  "Fort Worth Stock Show announces 2027 concert lineup."),
+                 ("Fort Worth forecast: temperatures drop tonight. Cold air arrives.",
+                  "Fort Worth weather: temperatures drop again Friday. A freeze watch is up.")):
+        assert not same_place_trend(a, b, "WFAA"), a
+
+    now = datetime(2026, 12, 24, 18, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    video = Story(id="b4207f8e6948698a", source="WFAA", source_kind="video", title=posted_title, summary=said,
+                  url="https://www.youtube.com/watch?v=u62w6cgmQp8", published=datetime(2026, 12, 23, 22, 30, tzinfo=timezone.utc),
+                  extra={"scope": "local"})
+    cap = f"WATCH: {posted_title}\n\n{said}\n\nVideo: WFAA on YouTube\n\nhttps://www.youtube.com/watch?v=u62w6cgmQp8"
+    state.record(PostDraft(story=video, copy=PostCopy(category="crime", headline=posted_title, caption=cap, first_comment=""),
+                           writer="template", mode="link"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="483385195"), datetime(2026, 12, 23, 23, 55, tzinfo=timezone.utc),
+                 "2026-12-23")
+    espn = "Texas A&M hiring UConn athletic director Benedict as new AD"
+    state.mark_tried("c1033f3c49c616f1", espn, REDATED_TOO_OLD, datetime(2026, 12, 24, 16, 43, tzinfo=timezone.utc))
+    state.mark_tried("t2", "Rangers sign reliever to one-year deal", "no picture of the subject that we may use",
+                     datetime(2026, 12, 24, 16, 43, tzinfo=timezone.utc))
+    state.save()
+    clip = Story(id="99da982e69e3b8ac", source="WFAA", source_kind="video", title=title, summary=summary,
+                 url="https://www.youtube.com/watch?v=_HcgfSV-mQk", published=datetime(2026, 12, 24, 17, 43, 45, tzinfo=timezone.utc),
+                 extra={"scope": "local", "video_id": "_HcgfSV-mQk", "channel": "WFAA", "handle": "@WFAA8"})
+    info = state.data["posted"]["b4207f8e6948698a"]
+    assert own_video_of_post(clip, info)
+    assert not own_video_of_post(clip, {**info, "source": "NBC 5 Dallas-Fort Worth"})        # another outlet's post
+
+    # the hire told from the person's side ("leaving UConn to become Texas A&M AD") is ESPN's hire
+    nbc_title = "Benedict leaving UConn to become Texas A&M AD, pending the Board of Regents OK"
+    lead = ("A&M is coming off a disappointing football season. Texas A&M University has agreed to hire David Benedict as its "
+            "new athletic director pending approval of the board of regents, the school announced on Wednesday.")
+    assert same_hire(nbc_title, lead, espn) and same_hire(espn, "", nbc_title)
+    assert not same_hire("Benedict wants Aggies to become SEC contenders", "", espn)   # no post named: no hire
+    nbc = Story(id="4b306f26e74a6920", source="NBC 5 DFW", source_kind="rss", title=nbc_title, summary=lead,
+                url="https://www.nbcdfw.com/news/sports/david-benedict-to-leave-uconn-to-become-texas-am-athletic-director-pending-"
+                    "board-of-regents-ok/4121580/",
+                published=datetime(2026, 12, 24, 13, 1, 50, tzinfo=timezone.utc), extra={"scope": "texas"})
+    kept, dropped = filter_stories([clip, nbc], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get(clip.id) == f"a video of a story already posted: {posted_title} (the outlet's own, naming the same person)", why
+    assert why.get(nbc.id, "").startswith("older than the window: another outlet's copy of this story is, by its own page's "
+                                          "date (Texas A&M hiring UConn"), why
+    assert State(settings.state_path).stale_copies() == [("c1033f3c49c616f1", espn)]       # a picture retry is no stale copy

@@ -5273,8 +5273,8 @@ def own_video_of_post(story, info: dict) -> bool:
     posted = full_names(f"{info.get('title') or ''}. {info.get('lead') or ''}")
     if posted and full_names(text) & posted:
         return True
-    return same_official_subject(text, f"{info.get('title') or ''}. {info.get('summary') or info.get('lead') or ''}",
-                                 story.source)
+    posted_text = f"{info.get('title') or ''}. {info.get('summary') or info.get('lead') or ''}"
+    return same_official_subject(text, posted_text, story.source) or same_place_trend(text, posted_text, story.source)
 
 
 # Dec 23, render 1213: WFAA's YouTube "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan" came
@@ -5326,6 +5326,45 @@ def same_official_subject(text: str, posted_text: str, outlet: str = "") -> bool
     stems = lambda words: {_word_stem(w) for w in words}                                     # noqa: E731
     shared = (stems(_subject_words(text)) & stems(_subject_words(posted_text))) - stems(skip)
     return len(shared) >= 2 and bool(shared - stems(_BEAT_WORDS))
+
+
+# Dec 24, render 1232: WFAA's YouTube "Violent crime down in Fort Worth: A look at the latest stats" ("Fort Worth officials
+# looking ahead to 2027 and how to continue to fight crime in the community.") was drafted for 1:11 pm, the sixth telling of the
+# year-end crime story whose "Fort Worth police chief said work is far from over" ("Despite drops in violent crime, Fort Worth
+# police chief Eddie Garcia said there's still work to be done in 2027.") went out at 5:55 pm the day before. It names nobody,
+# not even by office, so the rules that tie one cut to another by the person they name (renders 1175, 1213, 1221) had nothing
+# to go on. The outlet's video that names the same place and reports the same measure moving the same way (a two-word topic
+# besides the place's name, "violent crime", and "down" where the post said "drops"), within two days, is the story we posted.
+# The weather's measures are left out: a forecast's "temperatures drop" is a new story each day
+_TREND_DOWN_RE = re.compile(r"\b(?:down|drops?|dropp(?:ed|ing)|falls?|fell|falling|declin(?:es?|ed|ing)|decreas(?:es?|ed|ing)|"
+                            r"lower|dips?|dipped|plung(?:es?|ed)|plummet(?:s|ed)?|lowest)\b", re.I)
+_TREND_UP_RE = re.compile(r"\b(?:up|rises?|rising|rose|risen|increas(?:es?|ed|ing)|jumps?|jumped|climbs?|climbed|surg(?:es?|ed)|"
+                          r"spik(?:es?|ed)|soar(?:s|ed)?|highest|record high)\b", re.I)
+_WEATHER_TOPIC_WORDS = {"temperature", "temperatures", "forecast", "weather", "rain", "rainfall", "storm", "storms", "cold", "freeze",
+                        "freezing", "wind", "winds", "snow", "heat", "highs", "lows", "degrees", "humidity", "chill"}
+
+
+def _named_places(text: str) -> set[str]:
+    """The places a text names ("fort worth", "north richland hills"), a place inside a longer one left out."""
+    low = (text or "").lower().replace("’", "'")
+    found = {p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES if re.search(rf"\b{re.escape(p)}\b", low)}
+    return {p for p in found if not any(q != p and p in q for q in found)}
+
+
+def _trends(text: str) -> set[str]:
+    return ({"down"} if _TREND_DOWN_RE.search(text or "") else set()) | ({"up"} if _TREND_UP_RE.search(text or "") else set())
+
+
+def same_place_trend(text: str, posted_text: str, outlet: str = "") -> bool:
+    """Both texts name the same place and report the same measure moving the same way: a two-word topic phrase they share
+    that is not the place's name, the outlet's or the weather's ("violent crime"), and a word for the same direction ("down",
+    "drops"), render 1232."""
+    places = _named_places(text) & _named_places(posted_text)
+    if not places or not _trends(text) & _trends(posted_text):
+        return False
+    skip = {w for p in places for w in p.split()} | set(re.findall(r"[a-z]+", (outlet or "").lower())) | _WEATHER_TOPIC_WORDS
+    return any(not set(p.split()) & skip and not _TREND_DOWN_RE.search(p) and not _TREND_UP_RE.search(p)
+               for p in _topic_phrases(text) & _topic_phrases(posted_text))
 
 
 # Dec 23, render 1210: WFAA's YouTube "Extended interview | Fort Worth Police Chief talks 2026 crime stats and his plan for
@@ -5438,7 +5477,12 @@ _HIRING_RE = re.compile(r"\b(?:to hire|hires|hired|hiring|names|named|tabs|tabbe
                         # coach: New Mexico boss emerges as leading candidate" went out, with nothing announced in between: a
                         # candidate reported as the target and then as the pick is one pending hire
                         r"next coach|targets?|targeting|turns? to|leading candidate|top candidate|front-?runner|"
-                        r"near(?:s|ing)? (?:a )?deal|closing in on|zero(?:es|ing) in on|in talks with)\b", re.I)
+                        r"near(?:s|ing)? (?:a )?deal|closing in on|zero(?:es|ing) in on|in talks with|"
+                        # Dec 24, render 1232: NBC 5's (AP) "Benedict leaving UConn to become Texas A&M AD, pending the Board of
+                        # Regents OK" is ESPN's "Texas A&M hiring UConn athletic director Benedict as new AD" told from the
+                        # person's side: leaving one post to become another's AD, coach or president is the hire
+                        r"to become (?:the )?(?:[\w&.'’-]+\s+){0,4}?(?:ad|athletic director|(?:head )?coach|president|chancellor|"
+                        r"superintendent|city manager|general manager|ceo))\b", re.I)
 # the program's own announcement after the reports is news of its own for a home team (TCU naming its coach), not for another
 # city's program (Nov 30, render 399: Baylor's "Jeff Traylor named Baylor's coach" stayed out after its expected-hire report)
 _HIRE_OFFICIAL_RE = re.compile(r"\b(?:officially|it'?s official|formally|announc(?:es|ed|ing)|introduc(?:es|ed|ing)|introductory|"
@@ -8141,6 +8185,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
     venue_titles = state.recent_titles(now, hours=48)
     launch_titles = state.recent_titles(now, hours=24 * 30)
     skipped_titles = state.recent_skipped_titles(now, hours=72) if hasattr(state, "recent_skipped_titles") else []
+    stale_copies = state.stale_copies() if hasattr(state, "stale_copies") else []    # held as too old by its page (render 1232)
     rerun_titles = state.recent_titles(now, hours=RERUN_TWIN_HOURS) + (                  # a week of headlines (render 1116)
         state.recent_skipped_titles(now, hours=RERUN_TWIN_HOURS) if hasattr(state, "recent_skipped_titles") else [])
     watchlist = [w.lower() for w in (rel.get("watchlist", []) or [])]
@@ -8539,6 +8584,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             if story.source_kind in ("rss", "video") else None
         if rerun:                                     # a station's upload days after its article (render 1116)
             dropped.append((story, f"the same headline as one the page posted or skipped this week: {rerun[:60]}"))
+            continue
+        stale = next((t for sid, t in stale_copies if sid != story.id and (same_story(story.title, t)
+                      or same_hire(story.title, story.summary or "", t))), None) if story.source_kind == "rss" else None
+        if stale:                                          # the news is as old as its first report (render 1232)
+            dropped.append((story, f"older than the window: another outlet's copy of this story is, by its own page's date "
+                                   f"({stale[:60]})"))
             continue
         origin = first_copy_of(story, first_copy)          # a partner's re-run is as old as the first copy (render 954)
         if not is_fresh(origin, now, max_age) and not (state.deferred(story.id) and is_fresh(origin, now, DEFERRED_MAX_AGE_HOURS)):
