@@ -2206,3 +2206,33 @@ def test_render_1236_the_metroplex_suburbs_the_stations_cover_are_dfw(settings, 
     assert not kept and dropped[0][1] == "another city's government"
     kept, dropped = run("Rowlett appoints new fire chief after search delay")
     assert not kept and dropped[0][1] == "another city's government"
+
+
+def test_render_1238_another_citys_shelter_is_its_own_service(settings, tmp_path):
+    """Dec 24, render 1238: WFAA's "City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall" was drafted
+    as a DFW weather text card for 3:25 pm. Where and when Dallas takes people in from the cold is a service for Dallas's
+    residents, as its park's new splash pad is: another DFW city's (or county's) shelter, warming center, library, rec center or
+    pool opening or closing is that city's government. Fort Worth's own shelter and the region's warming centers stay."""
+    from datetime import datetime, timezone
+
+    from ftworthtv.filters import another_dfw_citys_government
+
+    for title in ("City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall",
+                  "Dallas opens warming centers as freeze arrives", "Dallas to open overnight warming stations Friday",
+                  "Denton County opens cold weather shelter", "Plano adds three splash pads", "Garland closes libraries for the holidays"):
+        assert another_dfw_citys_government(title), title
+    for title in ("City prepared to provide emergency overflow shelter in cold weather",      # the City of Fort Worth's, Dec 23
+                  "Fort Worth opens overflow shelter as cold settles in", "North Texas cities open warming centers",
+                  "Arlington opens warming center at library", "Dallas animal shelter at capacity, waives adoption fees",
+                  "Dallas police open investigation into shelter fire", "Dallas Stars open season at home",
+                  "Mavericks' Flagg opens up on rookie season"):
+        assert not another_dfw_citys_government(title), title
+
+    now = datetime(2026, 12, 24, 21, 12, tzinfo=timezone.utc)
+    wfaa = Story(id="f6da855f42169ad6", source="WFAA", source_kind="rss",
+                 title="City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall",
+                 summary="Temperatures expected to dip below freezing for the second night in a row.",
+                 url="https://www.wfaa.com/article/news/local/city-of-dallas-opens-inclement-weather-shelter-christmas-eve-as-temperatures-fall/287-283c7ee6-88a9-4c9a-bc46-d70901e7bd27",
+                 published=datetime(2026, 12, 24, 21, 2, 49, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([wfaa], settings, State(tmp_path / "s.json"), now)
+    assert not kept and dropped[0][1] == "another city's government", dropped

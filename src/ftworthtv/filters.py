@@ -3039,6 +3039,19 @@ _DISTRICT_ACTION_RE = re.compile(
     r"bond (?:elections?|packages?|proposals?|programs?)|superintendents?|start times?|enrollment)\b", re.I)
 
 
+# Dec 24, render 1238: WFAA's "City of Dallas opens inclement weather shelter Christmas Eve as temperatures fall" was drafted as a
+# DFW weather text card for 3:25 pm: where and when Dallas takes people in from the cold is a service for Dallas's residents, as
+# its park's new splash pad is. Another DFW city or county opening, activating, adding or closing a shelter, a warming or cooling
+# center, a library, a rec center or a pool is that city's government. Fort Worth's own shelter ("City prepared to provide
+# emergency overflow shelter in cold weather", Dec 23) and "North Texas cities open warming centers" stay
+_CITY_SERVICE = (r"(?:(?:inclement[- ]weather|cold[- ]weather|severe[- ]weather|extreme[- ]weather|emergency|overflow|overnight|"
+                 r"temporary|warming|cooling|homeless|winter|additional|extra|new|more|two|three|four|\d+)\s+)*"
+                 r"(?:shelters?|warming (?:centers?|stations?|sites?)|cooling (?:centers?|stations?|sites?)|"
+                 r"rec(?:reation)? centers?|(?:branch )?librar(?:y|ies)|pools?|aquatic centers?|splash pads?)")
+_CITY_OPENS_SERVICE_FMT = (r"\b(?:city of\s+)?(?:{places})(?:'s|’s)?\s+(?:(?:city|county)\s+)?(?:(?:to|will|plans? to)\s+)?"
+                           r"(?:opens?|opened|opening|activates?|activated|activating|reopens?|reopened|closes?|closed|closing|"
+                           r"adds?|added|adding)\s+(?:(?:an?|the|its|their)\s+)?" + _CITY_SERVICE + r"\b")
+
 def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bool:
     """A headline about another DFW city's officials, votes or ballot. `metroplex_only` limits it to the Metroplex cities, for
     a story scored as Texas news: the other metros' governments have their own check there, which spares statewide news."""
@@ -3052,6 +3065,8 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
         return True                       # "Dallas launches executive team ..." is City Hall staffing (render 767)
     if re.search(_CITY_LAND_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True                       # "Dallas could sell undeveloped Red Bird property" is the city as a landowner (render 971)
+    if re.search(_CITY_OPENS_SERVICE_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
+        return True                       # "City of Dallas opens inclement weather shelter" is Dallas's service (render 1238)
     if re.search(_OTHER_DISTRICT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low) \
             and _DISTRICT_ACTION_RE.search(low) \
             and not any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):
