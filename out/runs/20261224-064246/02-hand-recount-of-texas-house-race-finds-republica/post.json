@@ -1,0 +1,69 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T13:07:46.052801+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-064246/02-hand-recount-of-texas-house-race-finds-republica/post.jpg",
+    "credit": "Photo: Shelby Tauber for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17576267/texas-house-district-61-keresa-richardson-brittany-black-recount",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-064246/02-hand-recount-of-texas-house-race-finds-republica/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Hand recount of Texas House race finds Republican won by five votes",
+    "caption": "A hand recount in the race to represent Texas House District 61 found GOP incumbent Keresa Richardson won by five votes — but another challenge from Democrat Brittany Black looms over concerns of partisan bias. Black challenged the results of the Nov. 3 election after she finished seven votes behind Richardson, of McKinney.\n\nThe recount, which began Dec. 1, featured 10 teams of three counters inspecting each of the 94,365 hand-marked ballots that were cast in the race.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17576267/texas-house-district-61-keresa-richardson-brittany-black-recount\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b930a04079f9ef6c",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Hand recount of Texas House race finds Republican won by five votes",
+    "summary": "A hand recount in the race to represent Texas House District 61 found GOP incumbent Keresa Richardson won by five votes — but another challenge from Democrat Brittany Black looms over concerns of partisan bias. Black challenged the results of the Nov. 3 election after she finished seven votes behind Richardson, of McKinney. The recount, which began Dec. 1, featured 10 teams of three counters inspecting each of the 94,365 hand-marked ballots that were cast in the race. That review ended Tuesday, and confirmed Richardson won, Republican Collin County Judge Chris Hill said in a lengthy update Wednesday after initially announcing the results a day prior. “Every voter deserves to have his or her ballot counted with integrity and accuracy, and I’m extremely grateful for the professionalism and the integrity of the committee members who have made that possible,” Hill said. “They have worked…",
+    "url": "https://feeds.texastribune.org/link/16799/17576267/texas-house-district-61-keresa-richardson-brittany-black-recount",
+    "published": "2026-12-24T01:39:20+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/GOP-Runoff-for-Senate-North-Texas_ST-08-.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Shelby Tauber for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Politics",
+        "elections",
+        "Texas House of Representatives"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_published": "2026-12-24T01:39:20+00:00",
+      "page_caption": "State Rep. Keresa Richardson, seen at Texas Attorney General Ken Paxton’s runoff election night watch party in Plano on May 26, 2026, is keeping her House District 61 seat after a recount declared her the winner. Shelby Tauber for The Texas",
+      "page_credit": "Shelby Tauber for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/GOP-Runoff-for-Senate-North-Texas_ST-08-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "State Rep. Keresa Richardson, seen at Texas Attorney General Ken Paxton’s runoff election night watch party in Plano on May 26, 2026, is keeping her House District 61 seat after a recount declared her the winner. Shelby Tauber for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.2318
+  }
+}
