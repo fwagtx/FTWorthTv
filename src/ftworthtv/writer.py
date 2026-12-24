@@ -3196,8 +3196,14 @@ def team_headline(headline: str, story: Story) -> str:
     return truncate(f"{lead}: {headline}", 110, "")
 
 
+# Dec 24, render 1219: FOX 4's "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight" was
+# drafted with the station's crime-appeal segment in front of the headline. A station's franchise label ("Trackdown:") or its
+# claim to the story ("EXCLUSIVE:") is the outlet's page furniture: on our card it reads as our segment or our scoop
+_SEGMENT_LABEL_RE = re.compile(r"^(?:FOX 4(?:['’]s)?\s+)?(?:Trackdown|TRACKDOWN|EXCLUSIVE|Exclusive)\s*[:|–-]\s+(?=[A-Z0-9\"“‘'])")
+
+
 def strip_section_label(headline: str) -> str:
-    out = _LIVE_LABEL_RE.sub("", _SECTION_LABEL_RE.sub("", headline or ""))
+    out = _SEGMENT_LABEL_RE.sub("", _LIVE_LABEL_RE.sub("", _SECTION_LABEL_RE.sub("", headline or "")))
     return out if len(out.split()) >= 4 else headline
 
 

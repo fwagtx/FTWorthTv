@@ -227,11 +227,38 @@ def newsroom_credit(story: Story) -> str:
     if tail:
         credits.append(tail.group(1))
     text = " ".join(credits)
-    for own in _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",)):
+    owns = _OWN_NEWSROOMS.get((story.source or "").lower(), (story.source or "",))
+    for own in owns:
         if own:
             text = re.sub(re.escape(own), " ", text, flags=re.I)
     m = _NEWSROOM_CREDIT_RE.search(text)
-    return m.group(0) if m else ""
+    return m.group(0) if m else other_org_byline(credits, owns)
+
+
+# Dec 24, render 1219: the Texas Tribune's "A Texas teen's heart stopped after years of drinking Monster. The company fought his
+# lawsuit with research it sponsored." (an investigation by The Examination, co-published by the Tribune) led with The
+# Examination's portrait of Cody Bledsoe, credited on the page "Johnathan Johnson for The Examination", and the card said "Photo:
+# Johnathan Johnson for The Examination / The Texas Tribune": the list of newsrooms did not know The Examination. A photographer
+# "for" an organization made the photo for it: a byline credit "Name for <Org>" that names neither the outlet nor a fellowship
+# (Report for America) is that organization's photo, whichever newsroom it is; a credit shared with another one ("for The Texas
+# Tribune and ProPublica") is the other's too
+_ORG_NAME = r"(?:[Tt]he\s+[A-Z0-9][\w&.'’-]*|[A-Z][\w&.'’-]*)(?:\s+(?:[A-Z0-9][\w&.'’-]*|of|and|&))*"
+_FOR_ORG_RE = re.compile(r"\b[A-Z][\w.'’-]*,?\s+for\s+(" + _ORG_NAME + r"(?:\s*/\s*" + _ORG_NAME + r")*)")
+
+
+def other_org_byline(credits: list, owns: tuple = ()) -> str:
+    """The organization a byline credit says the photo was made for, when it is not the outlet: "Johnathan Johnson for The
+    Examination" -> "The Examination"; "Shelby Tauber for The Texas Tribune" on the Tribune, "Brian Hayes for the Fort Worth
+    Report" on the Report and the fellowships that place photographers (Report for America) -> ""."""
+    mine = [o.lower() for o in owns if o]
+    for credit in credits:
+        for m in _FOR_ORG_RE.finditer(_FELLOWSHIP_RE.sub(" ", credit or "")):
+            for part in re.split(r"\s+(?:and|&)\s+|\s*/\s*", m.group(1)):
+                org = part.strip(" .,;:|")
+                name = re.sub(r"^the\s+", "", org, flags=re.I).lower()
+                if len(name) >= 3 and name != "the" and not any(name.startswith(o) or o in name for o in mine):
+                    return org
+    return ""
 
 
 # Dec 11, render 773: the Report's "Arlington ISD renewed a district of innovation plan. What does that mean for schools?" led

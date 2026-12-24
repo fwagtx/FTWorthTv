@@ -1453,3 +1453,49 @@ def test_render_1173_an_alert_that_ends_before_its_slot_is_not_queued():
                 published=datetime(2026, 12, 23, 2, 43, tzinfo=timezone.utc), extra={"ends": "2026-12-22T21:15:00-06:00"})
     assert alert_over(rss, datetime(2026, 12, 22, 21, 25, tzinfo=tz)) is None               # only the Weather Service's alerts
 
+
+
+def test_render_1219_a_photographer_shooting_for_another_newsroom_makes_its_photo(monkeypatch):
+    """Dec 24, render 1219: the Texas Tribune's "A Texas teen's heart stopped after years of drinking Monster. The company fought
+    his lawsuit with research it sponsored." (an investigation by The Examination, co-published by the Tribune) was drafted for
+    6:51 am with the lead portrait of Cody Bledsoe, credited on the page "Johnathan Johnson for The Examination" and on our card
+    "Photo: Johnathan Johnson for The Examination / The Texas Tribune"; held back for a redraw. The Tribune's terms cover the
+    photos its own staff and freelancers make for it, and the list of newsrooms did not know The Examination."""
+    from ftworthtv.images import newsroom_credit, other_org_byline, third_party_photo
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    caption = ("Cody Bledsoe suffered a cardiac arrest at 18, leaving him with a brain injury that changed his life. "
+               "Johnathan Johnson for The Examination")
+    monkeypatch.setattr(article, "fetch_article",
+                        lambda url: {"caption": caption, "credit": "Johnathan Johnson for The Examination", "figures": []})
+    s = Story(id="7b8dce1af2f44420", source="The Texas Tribune", source_kind="rss",
+              title="A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it "
+                    "sponsored.", summary="",
+              url="https://feeds.texastribune.org/link/16799/17576397/texas-monster-energy-drink-2018-lawsuit-ruling",
+              image_url="https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261222-ENERGY-DRINKS-Examimation-"
+                        "REPUB-01-scaled.jpg", image_policy="source_image")
+    assert third_party_photo(s) and newsroom_credit(s) == "The Examination"
+
+    def credited(credit, source="The Texas Tribune", caption=""):
+        story = Story(id="x", source=source, source_kind="rss", title="x", summary="", url="")
+        story.extra["page_credit"], story.extra["page_caption"] = credit, caption
+        return newsroom_credit(story)
+    assert credited("Jane Doe for Inside Climate News") == "Inside Climate News"
+    assert credited("Jane Doe for The Texas Tribune and The Examination") == "The Examination"     # shared: the other's too
+    assert credited("Jane Doe, for The 19th") == "The 19th"
+    assert credited("", caption="Bledsoe at home in Arlington. (Johnathan Johnson for The Examination)") == "The Examination"
+    assert credited("Sergio Flores for The Texas Tribune", source="Fort Worth Report") == "Texas Tribune"   # the list, as before
+    # the outlet's own photographers and freelancers, its sister site, its Documenters and the fellowships that place them stay
+    for ours, source in (("Shelby Tauber for The Texas Tribune", "The Texas Tribune"),
+                         ("Camilo Diaz Jr. for The Texas Tribune", "The Texas Tribune"),
+                         ("Bob Daemmrich for The Texas Tribune/Report for America", "The Texas Tribune"),
+                         ("Brian Hayes for the Fort Worth Report", "Fort Worth Report"),
+                         ("Jane Doe for Fort Worth Report Documenters", "Fort Worth Report"),
+                         ("Mica Magday for the Arlington Report", "Fort Worth Report"),
+                         ("Maria Crane | Fort Worth Report/CatchLight Local/Report for America", "Fort Worth Report"),
+                         ("Nicole Lopez", "Fort Worth Report"), ("", "The Texas Tribune")):
+        assert not credited(ours, source=source), ours
+    # what a caption says someone did "for" a group is not who took the photo
+    assert not credited("", source="Fort Worth Report",
+                        caption="Dancers rehearse for the Emerald Line Drill Team show. (Brian Hayes for the Fort Worth Report)")
+    assert other_org_byline(["photo for illustration purposes"], ("Texas Tribune",)) == ""

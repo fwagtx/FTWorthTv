@@ -16287,3 +16287,33 @@ def test_render_1213_the_outlets_next_cut_of_an_officials_interview_is_that_post
     why = {s.id: r for s, r in dropped}
     assert why.get(clip.id) == f"a video of a story already posted: {posted_title} (the outlet's own, naming the same person)", why
     assert not kept
+
+
+def test_render_1219_a_stations_segment_label_is_not_the_headline(settings, now):
+    """Dec 24, render 1219: FOX 4's "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
+    (police looking for the woman who wheeled a $400 tree out of the White Settlement Road store) was drafted for 7:16 am with
+    the station's crime-appeal segment in front of the headline, on the card and in its alt text. A station's franchise label
+    ("Trackdown:") or its claim to the story ("EXCLUSIVE:") is the outlet's page furniture: on our card it is our segment or
+    our scoop."""
+    from ftworthtv.writer import finalize, strip_section_label
+    title = "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
+    assert strip_section_label(title) == "Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
+    assert strip_section_label("Trackdown: Armed men terrorize Dallas apartment residents") == \
+        "Armed men terrorize Dallas apartment residents"
+    assert strip_section_label("EXCLUSIVE: Missing Marine veteran Juan Merlos found dead in New Mexico, family says") == \
+        "Missing Marine veteran Juan Merlos found dead in New Mexico, family says"
+    assert strip_section_label("FOX 4's Trackdown: Help find the driver who hit a Fort Worth crossing guard") == \
+        "Help find the driver who hit a Fort Worth crossing guard"
+    for kept in ("Trackdown: Armed robbers",                                       # too short to stand alone
+                 "Trackdown of escaped inmate ends in Fort Worth motel",             # a word in the headline, no label
+                 "Exclusive club opens in Sundance Square",
+                 "Big Game Friday: North Crowley hopes to win 6A state championship"):
+        assert strip_section_label(kept) == kept, kept
+    story = Story(id="5b6c4d3992fd6264", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title,
+                  summary="Police in Fort Worth are looking for a suspect with no holiday spirit who stole an expensive Christmas "
+                          "tree from a local Home Depot.",
+                  url="https://www.fox4news.com/news/trackdown-thief-nabs-pricey-christmas-tree-from-home-depot-broad-daylight",
+                  published=now - timedelta(hours=12), extra={"scope": "local"})
+    story.category = "crime"
+    copy = finalize(template_copy(story, settings, now), story, settings)
+    assert copy.headline == "Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight", copy.headline
