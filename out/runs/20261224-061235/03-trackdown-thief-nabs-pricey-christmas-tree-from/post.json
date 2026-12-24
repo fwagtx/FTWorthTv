@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T13:02:35.188270+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/03-trackdown-thief-nabs-pricey-christmas-tree-from/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/03-trackdown-thief-nabs-pricey-christmas-tree-from/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight",
+    "caption": "Police in Fort Worth are looking for a suspect with no holiday spirit who stole an expensive Christmas tree from a local Home Depot. On Saturday, November 28, at around 4 p.m., an unknown woman entered a Fort Worth Home Depot and stole a $400 Christmas tree.\n\nThe woman can be seen on surveillance footage entering the store, located on White Settlement Road, with a child in her cart. She is seen shopping around the store before loading the tree into her cart and leaving without paying.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/trackdown-thief-nabs-pricey-christmas-tree-from-home-depot-broad-daylight\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "White Settlement, TX"
+  },
+  "story": {
+    "id": "5b6c4d3992fd6264",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight",
+    "summary": "Police in Fort Worth are looking for a suspect with no holiday spirit who stole an expensive Christmas tree from a local Home Depot. FORT WORTH, Texas - Police in Fort Worth are looking for a suspect with no holiday spirit who stole an expensive Christmas tree from a local Home Depot. On Saturday, November 28, at around 4 p.m., an unknown woman entered a Fort Worth Home Depot and stole a $400 Christmas tree. The woman can be seen on surveillance footage entering the store, located on White Settlement Road, with a child in her cart. She is seen shopping around the store before loading the tree into her cart and leaving without paying. After leaving, the woman leaves her cart away from a gray SUV, loads her child into the vehicle, then returns to the cart to grab the tree and drives off. Police are still looking for the suspect, and have not identified her. She is seen clearly on…",
+    "url": "https://www.fox4news.com/news/trackdown-thief-nabs-pricey-christmas-tree-from-home-depot-broad-daylight",
+    "published": "2026-12-23T23:30:55+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/p-shaun-trackdown-fw-xmas-tree-theft-5p_00.01.15.02.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-12-23T00:00:00+00:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2307
+  }
+}

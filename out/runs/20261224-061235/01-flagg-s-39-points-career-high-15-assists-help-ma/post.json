@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/01-flagg-s-39-points-career-high-15-assists-help-ma/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/01-flagg-s-39-points-career-high-15-assists-help-ma/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Flagg's 39 points, career-high 15 assists help Mavs escape with win over Kings",
+    "caption": "Flagg is averaging more than 32 points per game in December. He gets Christmas off, which may not happen again for a while if the Mavs keep winning.\n\nCooper Flagg put up 39 points, 15 assists and seven rebounds, and Caleb Martin had 26 points as the Dallas Mavericks defeated the Sacramento Kings 117-111. Flagg set a new career high in assists, surpassing back-to-back 13-assist efforts against the Nets on Dec. 16 and the 76ers on Dec. 17.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flaggs-39-points-career-high-15-assists-help-mavericks-escape-with-win-over-kings/4121538/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:American Airlines Center",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e3d71f5299bae820",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Flagg's 39 points, career-high 15 assists help Mavs escape with win over Kings",
+    "summary": "Flagg is averaging more than 32 points per game in December. He gets Christmas off, which may not happen again for a while if the Mavs keep winning. Cooper Flagg put up 39 points, 15 assists and seven rebounds, and Caleb Martin had 26 points as the Dallas Mavericks defeated the Sacramento Kings 117-111 on Wednesday. Flagg set a new career high in assists, surpassing back-to-back 13-assist efforts against the Nets on Dec. 16 and the 76ers on Dec. 17. He also recorded 30 or more points for the tenth time this season. All five players in Dallas’ starting lineup finished with double-figure scoring. Zaccharie Risacher and Morez Johnson Jr. each had 14, and Daniel Gafford added 12. Dallas jumped out to an 11-2 lead to open the game and led by as much as 14, but failed to fully capitalize on their lead with struggles at the free-throw line. The Mavs went to the line 38 times, but only managed…",
+    "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flaggs-39-points-career-high-15-assists-help-mavericks-escape-with-win-over-kings/4121538/",
+    "published": "2026-12-24T11:46:32+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/11/2026-01-07T053829Z_1214138223_MT1USATODAY27949008_RTRMADP_3_NBA-DALLAS-MAVERICKS-AT-SACRAMENTO-KINGS.jpg?quality=85&strip=all&fit=5314,3543",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-24T05:46:32-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0336
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-24T12:37:35.188270+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/02-a-texas-teen-s-heart-stopped-after-years-of-drin/post.jpg",
+    "credit": "Photo: Johnathan Johnson for The Examination / The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17576397/texas-monster-energy-drink-2018-lawsuit-ruling",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-061235/02-a-texas-teen-s-heart-stopped-after-years-of-drin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit",
+    "caption": "The energy drink giant used a shell company to fund a University of Texas study that found its drinks do not endanger the heart.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17576397/texas-monster-energy-drink-2018-lawsuit-ruling\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "7b8dce1af2f44420",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it sponsored.",
+    "summary": "The energy drink giant used a shell company to fund a University of Texas study that found its drinks do not endanger the heart. Most independent research says otherwise.",
+    "url": "https://feeds.texastribune.org/link/16799/17576397/texas-monster-energy-drink-2018-lawsuit-ruling",
+    "published": "2026-12-24T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261222-ENERGY-DRINKS-Examimation-REPUB-01-scaled.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Johnathan Johnson for The Examination / The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Uncategorized",
+        "Arlington"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_caption": "Cody Bledsoe suffered a cardiac arrest at 18, leaving him with a brain injury that changed his life. Johnathan Johnson for The Examination",
+      "page_credit": "Johnathan Johnson for The Examination",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261222-ENERGY-DRINKS-Examimation-REPUB-03.jpg?fit=480%2C287&ssl=1",
+          "caption": "Cody Bledsoe holds a can of Monster, the energy drink he first tried in seventh grade and came to consume several times a week by the time he was 18. Photo provided by Kathy Bledsoe"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261222-ENERGY-DRINKS-Examimation-REPUB-04.jpg?fit=1026%2C1026&ssl=1",
+          "caption": "Cody Bledsoe lies in a hospital bed alongside his friend Matt Timmons after suffering a cardiac arrest at age 18. Photo provided by Matt Timmons"
+        }
+      ]
+    },
+    "category": "business",
+    "relevance": 2,
+    "score": 0.5259
+  }
+}
