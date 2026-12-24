@@ -6998,10 +6998,20 @@ def blocklist_hit(term: str, text: str) -> bool:
     return bool(pat.search((text or "").lower()))
 
 
+# Dec 24, renders 1232-1233: the Fort Worth Report's "Commissioners court attendees hope to see criminal charges dismissed under
+# new Tarrant County DA" (two men charged with disrupting a commissioners court meeting, and the DA-elect's plan to appoint an
+# independent prosecutor) was dropped as a podcast: its lead names "Podcast host and activist EJ Carrion", one of the two men. A
+# person known by a podcast is no episode of one: "podcast" before host, creator, personality or producer is someone's line of
+# work. The episodes themselves stay the episode rule's (`podcast_episode`: a show's name before a colon, "the ... podcast hosts"
+# in the dek, "on this week's episode of")
+_PODCAST_ROLE_RE = re.compile(r"\bpodcasts?\s+(?:co-?)?(?:hosts?|creators?|personalit(?:y|ies)|producers?)\b", re.I)
+
+
 def blocked(story: Story, blocklist: list[str]) -> str | None:
     text = story.text()
     for term in blocklist or []:
-        if blocklist_hit(term, text):
+        seen = _PODCAST_ROLE_RE.sub(" ", text) if (term or "").strip().lower() == "podcast" else text
+        if blocklist_hit(term, seen):
             return term
     if life_dates_title(story.title) and len(story.title) < 90:
         return "obituary (name + life dates)"

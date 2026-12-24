@@ -16769,3 +16769,42 @@ def test_render_1232_a_stations_video_of_the_same_trend_is_the_story_posted_and_
     assert why.get(nbc.id, "").startswith("older than the window: another outlet's copy of this story is, by its own page's "
                                           "date (Texas A&M hiring UConn"), why
     assert State(settings.state_path).stale_copies() == [("c1033f3c49c616f1", espn)]       # a picture retry is no stale copy
+
+
+def test_render_1233_a_person_known_by_a_podcast_is_no_podcast(settings):
+    """Dec 24, renders 1232-1233: the Fort Worth Report's "Commissioners court attendees hope to see criminal charges dismissed
+    under new Tarrant County DA" was dropped as "blocklist: podcast": its lead names "Podcast host and activist EJ Carrion",
+    one of the two men charged with disrupting a commissioners court meeting."""
+    from ftworthtv.filters import blocked, filter_stories, podcast_episode
+    from ftworthtv.state import State
+    title = "Commissioners court attendees hope to see criminal charges dismissed under new Tarrant County DA"
+    lead = ("During the holiday season, the Fort Worth Report is following up on the stories you told us you appreciated the "
+            "most in 2026. As a new district attorney prepares to take office in January, two Tarrant County residents hope the "
+            "change in leadership will lead to the dismissal of their misdemeanor criminal charges for alleged disruption of a "
+            "public government meeting. Podcast host and activist EJ Carrion and former Texas House Rep. Lon Burnam both face "
+            "criminal charges after outgoing Republican County Judge Tim O’Hare had the two men removed from a contentious "
+            "commissioners court meeting earlier this year.")
+    now = datetime(2026, 12, 24, 18, 42, tzinfo=timezone.utc)
+    url = ("https://fortworthreport.org/2026/12/24/commissioners-court-attendees-hope-to-see-criminal-charges-dismissed-under-"
+           "new-tarrant-county-da/")
+    story = Story(id="4c0f2cda2c50a8cf", source="Fort Worth Report", source_kind="rss", title=title, summary=lead, url=url,
+                  published=datetime(2026, 12, 24, 18, 0, tzinfo=timezone.utc),
+                  extra={"feed_tags": ["Local Government", "Arlington"]})
+    assert blocked(story, ["podcast"]) is None
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == [story.id], dropped
+
+    def item(t, s):
+        return Story(id="p", source="Fort Worth Report", source_kind="rss", title=t, summary=s, url=url)
+    # a co-host, a creator and a podcast's producers are people too; an episode, a show's own pitch and a podcast in the news
+    # are still the blocklist's ("the podcast", "a podcast", "podcasts")
+    for s in ("The city's podcast co-host Jane Doe spoke at the meeting.", "Podcast creators Ann Lee and Bo Diaz filed suit.",
+              "A podcast personality and two podcast producers testified."):
+        assert blocked(item("Council hears from residents", s), ["podcast"]) is None, s
+    for t, s in (("Listen: the Fort Worth Report podcast on the DA race", ""),
+                 ("Council hears from residents", "On the podcast this week, our reporters talk about the DA race."),
+                 ("New podcasts from Tarrant County libraries", "The library launched two podcasts.")):
+        assert blocked(item(t, s), ["podcast"]) == "podcast", t
+    # an episode named for its show is still the episode rule's
+    assert podcast_episode("TribCast: Assessing Gov. Greg Abbott's legacy",
+                           "Podcast host Emily Ramshaw and the TribCast crew look back at Abbott's run.")
