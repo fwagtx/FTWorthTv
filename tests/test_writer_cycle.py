@@ -16187,3 +16187,39 @@ def test_render_1211_an_outlets_article_of_its_posted_video_is_that_post_again(s
     assert cat("Thief’s getaway car found in Haltom City") == "crime"
     assert cat("'The Book Thief' author visits Fort Worth library") != "crime"
     assert cat("Casa Mañana stages “Thief” this weekend") != "crime"
+
+
+def test_render_1212_a_named_shows_crew_talking_the_news_over_is_a_talk_show(settings, now):
+    """Dec 23, render 1212: the Dallas Cowboys' YouTube "As the Season Hits the Final Stretch... | Media Mash" ("The Media Mash
+    crew breaks down the latest news & notes of the Dallas Cowboys & more.") was drafted as a sports link post: the channel's
+    result words let "Final" through, and the podcast rule only knew shows named Podcast or TribCast. A named show whose crew,
+    hosts or panel talk the news over is a talk show's episode, and the Cowboys channel's Media Mash is skipped by name."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, podcast_episode
+    from ftworthtv.sources.youtube import wanted_title
+    from ftworthtv.state import State
+    title = "As the Season Hits the Final Stretch... | Media Mash"
+    desc = "The Media Mash crew breaks down the latest news & notes of the Dallas Cowboys & more."
+    assert podcast_episode(title, desc)
+    for t, s in (("Rangers' winter so far", "The Talkin' Rangers panel previews the moves still to come."),
+                 ("Mavs fall in Denver", "The Locked On Mavs hosts react to the loss and what's next."),
+                 ("Stars at the break", "The Stars Insider crew discusses the first half of the season.")):
+        assert podcast_episode(t, s), t
+    for t, s in (("Cowboys beat Commanders 31-17", "The Cowboys beat the Commanders on Sunday."),
+                 ("Old bridge comes down on I-30", "The TxDOT crew breaks down the old bridge deck overnight."),
+                 ("Firefighters rescue dog from pond", "The Fort Worth Fire Department crew pulled the dog from the water."),
+                 ("Newscast crew helps rescue driver from flooded car", "The WFAA newscast crew stopped to help.")):
+        assert not podcast_episode(t, s), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    story = Story(id="3c704d45762bf24d", source="Dallas Cowboys", source_kind="video", title=title, summary=desc,
+                  url="https://www.youtube.com/watch?v=SqJzjy1hl-0", published=now - timedelta(hours=1), category_hint="sports",
+                  image_policy="none", extra={"video_id": "SqJzjy1hl-0", "channel": "Dallas Cowboys"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    why = {s.id: r for s, r in dropped}
+    assert why.get("3c704d45762bf24d", "").startswith("an episode of an outlet's podcast or talk show"), why
+    assert not kept
+    # the channel skips its show by name, and its results still come through
+    yt = settings.sources["youtube"]
+    cowboys = next(ch for ch in yt["channels"] if ch["name"] == "Dallas Cowboys")
+    assert not wanted_title(cowboys, title, yt, desc)
+    assert wanted_title(cowboys, "Cowboys vs. Commanders Highlights | Week 17", yt, "")

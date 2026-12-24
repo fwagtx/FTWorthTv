@@ -2119,13 +2119,22 @@ _PODCAST_TITLE_RE = re.compile(r"^\s*" + _PODCAST_SHOW + r"\s*[:|]\s|[|(]\s*" + 
                                r"(?:\s+(?:episode|ep\.?)\s*\d*)?\s*\)?\s*$")
 _PODCAST_DEK_RE = re.compile(r"\b[Tt]he\s+(?:TribCast|[A-Z][\w.'’&-]*(?:\s+[A-Z][\w.'’&-]*){0,2}\s+[Pp]odcast)\s+"
                              r"(?:crew|team|hosts?|panel)\b|"
+                             # Dec 23, render 1212: the Dallas Cowboys' YouTube "As the Season Hits the Final Stretch... | Media
+                             # Mash" ("The Media Mash crew breaks down the latest news & notes of the Dallas Cowboys & more.") was
+                             # drafted as a sports link post: a named show whose crew, hosts or panel talk the news over is a
+                             # talk show's episode, a podcast on video (a fire crew that stopped to help talks no news over)
+                             r"\b[Tt]he\s+[A-Z][\w.'’&-]*(?:\s+[A-Z][\w.'’&-]*){0,3}\s+(?:crew|hosts?|panel|gang)\s+"
+                             r"(?:breaks?\s+down\s+(?:the\s+(?:latest|week|news|game|matchup|loss|win)|everything|what|how|why|it\s+all)|"
+                             r"discuss(?:es)?|debates?|reacts?\s+to|recaps?|weighs?\s+in|talks?\s+(?:about|through|over)|chats?|"
+                             r"looks?\s+(?:back|ahead)|previews?|dives?\s+into|goes?\s+over|gives?\s+(?:their|its)\s+takes?)\b|"
                              r"\b(?:[Oo]n|[Ii]n)\s+(?:this|today['’]s|this\s+week['’]s|the\s+latest)\s+episode\s+of\b|"
                              r"\b[Ll]isten\s+to\s+(?:the|this|our)\s+(?:full\s+)?(?:episode|podcast)\b")
 
 
 def podcast_episode(title: str, summary: str) -> bool:
     """'TribCast: Assessing Gov. Greg Abbott's legacy' ('the TribCast crew looks back ...'): an episode of an outlet's podcast,
-    its reporters talking the news over (render 1152)."""
+    its reporters talking the news over (render 1152), or of a named talk show ('The Media Mash crew breaks down the latest news
+    & notes', render 1212)."""
     return bool(_PODCAST_TITLE_RE.search(title or "") or _PODCAST_DEK_RE.search(summary or ""))
 
 
@@ -8002,7 +8011,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "an outlet's pitch for its own new podcast or show: its promotion, not news"))   # render 932
             continue
         if podcast_episode(story.title, story.summary or ""):
-            dropped.append((story, "an episode of an outlet's podcast: its reporters talking the news over, as a column is"))  # 1152
+            dropped.append((story, "an episode of an outlet's podcast or talk show: its hosts talking the news over, as a column "
+                                   "is"))   # renders 1152, 1212
             continue
         if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
             dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782
