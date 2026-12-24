@@ -1716,6 +1716,20 @@ _LOOKBACK_LEAD_RE = re.compile(
     r"(?:top|best|biggest|most[- ](?:read|popular|viewed)|defining|memorable|notable|noteworthy)\s+"
     r"(?:[\w'’&.-]+\s+){0,3}?(?:stories|photos|pictures|images|moments|events|headlines)\s+(?:of|in|from)\s+(?:the\s+year|20\d\d)\b",
     re.I)
+# Dec 24, render 1231: CultureMap's "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories" ("Editor's
+# note: Fort Worth had a starring role in 2026 ... guides to Mayfest, Main St. Arts Festival, and the Stock Show & Rodeo helped
+# readers plan their fun") passed this rule, which wanted a rank word before the noun or a lead that looks back, and was
+# drafted for 11:56 as a sports text card. A headline that names the year's stories ("Fort Worth's 2026 entertainment
+# stories", "the year's biggest stories", "2026's top headlines") is the same look back. A list of what is to come is not,
+# nor is a series or an event named "<year> Stories of ...", nor "2026 awards for stories on housing", whose stories are
+# the awards' subject, nor "last year's stories of survival", nor "official says 2026 budget stories were overblown": the
+# year's stories end the headline or lead into where they are from or what they did ("in Tarrant County", "that
+# defined"); "headlines" counts only after a rank word, since "Swift's 2026 tour headlines AT&T Stadium" is a verb
+_YEAR_STORIES_RE = re.compile(
+    r"\b(?:20\d\d(?:['’]s)?|(?:the|this)\s+year['’]s)\s+"
+    r"(?:(?!(?:for|of|on|about|in|with|from|to|and|by|at)\b)[\w&'’.-]+\s+){0,2}?"
+    r"(?:stories\b(?!\s+of\s+(?-i:[A-Z]))|(?:top|biggest|best|most[- ](?:read|popular|viewed))\s+headlines\b)"
+    r"(?=\s*(?:$|[:;,.!?—–-]|(?:in|from|of|at|across|around|on|that|we|you)\b))", re.I)
 
 
 def year_lookback(title: str, summary: str = "") -> bool:
@@ -1724,12 +1738,15 @@ def year_lookback(title: str, summary: str = "") -> bool:
     year gone by ('throughout 2026', 'this year'); a guide to what is coming ('5 notable events this weekend') and 'Five things
     to know about the bond' do not. 'The 10 top Fort Worth arts stories that took center stage in 2026', a lead that says "as we
     look back at the most-read arts stories of 2026", and the writer's year-end roundups ('Five Stories That Defined Arlington in
-    2026') count too, and are dropped before they take a writer's slot (render 1193)."""
+    2026') count too, and are dropped before they take a writer's slot (render 1193), as does a headline that names the
+    year's stories ('Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories', render 1231)."""
     t = title or ""
     if _YEAR_LOOKBACK_TITLE_RE.search(t):
         return True
     if _RANKED_YEAR_LIST_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
         return True
+    if _YEAR_STORIES_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
+        return True                         # "Fort Worth's 2026 entertainment stories" (render 1231)
     if _LOOKBACK_LEAD_RE.search((summary or "")[:300]):
         return True
     from .writer import year_roundup
@@ -7397,6 +7414,10 @@ _NOT_EVENTS_RE = re.compile(r"\bfair(?=\s+(?:maps?|districts?|redistricting|line
                             r"just|honest|accurate|reasonable))\b)|\bfair(?=\s*\?)|"
                             r"\b(?:free and|not|isn't|wasn't|be|unfair and|it's|that's|is it|was it|it is|that is|is that) fair\b",
                             re.I)
+# Dec 24, render 1231: CultureMap's lead "Ella Langley's Fort Worth-shot music video made headlines" scored a crime word: a
+# place or a word joined to "shot" by a hyphen ("Fort Worth-shot", "locally-shot", "a flu-shot clinic", "a long-shot bid")
+# says where something was filmed or what kind of shot it was, and nobody was shot: read away for the crime desk alone
+_HYPHEN_SHOT_RE = re.compile(r"(?<=[a-z0-9])-shot\b", re.I)
 # Dec 20, render 1089 (see CATEGORY_KEYWORDS["business"]): a food bank, a blood bank, a diaper bank and a riverbank are no bank,
 # and the West Bank is a place: read away for the business desk alone, so "Tarrant Area Food Bank" stays the community's
 _NOT_BANK_RE = re.compile(r"\b(?:(?:food|blood|diaper|milk|clothing|clothes|toy|book|seed|sperm|tissue|eye|cord blood|river|"
@@ -7772,6 +7793,22 @@ def responders_named_on_feature_desk(story: Story, text: str) -> bool:
         not _INCIDENT_WORDS_RE.search(words)
 
 
+# Dec 24, render 1231: CultureMap's "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories" (filed under
+# Entertainment; its lead: "guides to Mayfest, Main St. Arts Festival, and the Stock Show & Rodeo helped readers plan their fun.
+# World Cup news added a global spectacle") was filed as sports for the rodeo, the Stock Show and the World Cup of its lead,
+# and drafted as a sports text card, which only the hard-news desks and sports may take. A story the outlet filed under a
+# feature desk and never under sports, whose headline names no sport, team or game, is the feature desk's: the sports words
+# of its lead name what else went on. The next desk its words name takes it, or "other"
+def sports_named_on_feature_desk(story: Story) -> bool:
+    """A story the outlet filed under a feature desk (entertainment, arts, culture, life ...) and never under sports, whose
+    headline names no sport, team or game (render 1231)."""
+    sections = outlet_sections(story)
+    if not sections & _FEATURE_SECTIONS or any(_SPORTS_SECTION_RE.search(s) for s in sections):
+        return False
+    title = (story.title or "").lower()
+    return not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["sports"])
+
+
 # Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
 # (a 23-year-old who had just started full-time at Amazon; filed under news/crime, tagged "crime" in the feed) was filed as
 # "other": "killed" is no crime word, since a crash or a storm kills too, and the writer looked for a picture of the subject
@@ -7895,6 +7932,8 @@ def infer_category(story: Story) -> str:
         t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)
         if cat == "business":                  # a food bank is no bank (render 1089)
             t, tt = _NOT_BANK_RE.sub(" ", t), _NOT_BANK_RE.sub(" ", tt)
+        if cat == "crime":                     # a Fort Worth-shot music video was filmed here (render 1231)
+            t, tt = _HYPHEN_SHOT_RE.sub(" ", t), _HYPHEN_SHOT_RE.sub(" ", tt)
         hits = sum(1 for w in words if _has_word(w, t))
         # title hits count double
         hits += sum(1 for w in words if _has_word(w, tt))
@@ -7931,6 +7970,12 @@ def infer_category(story: Story) -> str:
         # a former player's wedding is a society item, and the team only says who (render 947): the next desk its words
         # name, or the feed's own, or "other"
         rest = [(cat, hits) for cat, hits in scores.items() if cat != "sports" and hits]
+        best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
+    elif best == "sports" and sports_named_on_feature_desk(story):
+        # an entertainment story whose lead names the Stock Show and the World Cup among the year's doings (render
+        # 1231): the next feature desk its words name, or "other"; a lead's words make no hard-news text card of it
+        rest = [(cat, hits) for cat, hits in scores.items()
+                if cat not in ("sports", "crime", "breaking", "traffic", "weather") and hits]
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)

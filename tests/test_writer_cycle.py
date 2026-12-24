@@ -16636,3 +16636,62 @@ def test_render_1230_a_school_named_as_a_stage_of_someones_life_is_no_school_pic
     # "TEA" is the agency only in capitals: a tea shop is no education story
     assert not {"school-bus", "schools"} & set(topics_for("Fort Worth tea shop opens near students' campus hangout".lower(),
                                                           "food", "local", title="Fort Worth tea shop opens"))
+
+
+def test_render_1231_a_headline_that_names_the_years_stories_is_a_look_back_and_a_feature_desk_story_takes_no_sports_card(
+        settings, now):
+    """Dec 24, render 1231: CultureMap's "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories" (filed
+    under Entertainment; "Editor's note: Fort Worth had a starring role in 2026 ...") passed the year-end rules, which wanted a
+    rank word before the noun or a lead that looks back, and was drafted for 11:56 as a sports text card: its lead's Stock Show,
+    rodeo and World Cup made it sports, and its "Fort Worth-shot music video" scored a crime word."""
+    from ftworthtv.filters import filter_stories, infer_category, sports_named_on_feature_desk, year_lookback
+    from ftworthtv.state import State
+    title = "Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories"
+    lead = ("Editor's note: Fort Worth had a starring role in 2026. Taylor Sheridan's expanding North Texas productions and Ella "
+            "Langley's Fort Worth-shot music video made headlines, while guides to Mayfest, Main St. Arts Festival, and the Stock "
+            "Show & Rodeo helped readers plan their fun. World Cup news added a global spectacle.")
+    assert year_lookback(title) and year_lookback(title, lead)
+    for t in ("The year's biggest stories in Tarrant County", "2026's most-read stories from the Fort Worth Report",
+              "Arlington's 2026 top headlines: a new stadium deal and a mayor's race"):
+        assert year_lookback(t), t
+    # what is to come, an event named for its stories, stories that won awards, a verb, a vigil, a building, and last year's
+    # stories that inspire today's news stay
+    for t in ("Fort Worth's 2027 stories to watch", "The 2027 stories coming to Fort Worth stages",
+              "Cook Children's 2026 Stories of Hope luncheon raises $1 million",
+              "Fort Worth Report wins 2026 awards for stories on housing", "Taylor Swift's 2026 tour headlines AT&T Stadium",
+              "Survivors share their stories at 2026 vigil", "Developer plans 2026 start on five-story tower",
+              "Last year's stories of survival inspire Tarrant County storm drill"):
+        assert not year_lookback(t), t
+    url = "https://fortworth.culturemap.com/news/entertainment/top-news-stories-langley-sheridan/"
+    story = Story(id="cm1231", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=lead, url=url,
+                  published=now - timedelta(hours=1),
+                  extra={"scope": "local", "feed_tags": ["Fort Worth", "Texas", "Local", "News", "Entertainment"]})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+    # filed under Entertainment, with no sport in its headline: the lead's Stock Show and World Cup make no sports story of it,
+    # and the next desk its words name is a feature desk, never a hard-news one
+    assert sports_named_on_feature_desk(story) and infer_category(story) == "events"
+
+    def feature(title, summary, tags=("Entertainment",), link=url, hint=None, source="CultureMap Fort Worth"):
+        return Story(id="f", source=source, source_kind="rss", title=title, summary=summary, url=link, category_hint=hint,
+                     extra={"feed_tags": list(tags)})
+    drama = feature("Taylor Sheridan's Fort Worth-shot drama wraps filming",
+                    "The production filmed at the Stockyards and at the Stock Show & Rodeo grounds this fall, and its stars "
+                    "cheered the World Cup.")
+    assert sports_named_on_feature_desk(drama) and infer_category(drama) == "culture"
+    # a headline that names the sport, a story the outlet also filed under sports, and a team's own announcement stay sports
+    rodeo = feature("Ella Langley's new video stars a Fort Worth rodeo", "The singer shot the video at Cowtown Coliseum.")
+    assert not sports_named_on_feature_desk(rodeo) and infer_category(rodeo) == "sports"
+    parties = feature("Fort Worth music venue books World Cup watch parties", "The venue will show every match.",
+                      ("Entertainment", "Sports"))
+    assert not sports_named_on_feature_desk(parties) and infer_category(parties) == "sports"
+    tcu = feature("Eck Tabs Grubb, Nowinsky to Lead Offense and Defense",
+                  "TCU's 2027 coaching staff is coming into view as head coach Jason Eck has announced coordinators.", (),
+                  "https://gofrogs.com/news/2026/12/24/football-eck-tabs-grubb-nowinsky/", "sports", "TCU Athletics")
+    assert not sports_named_on_feature_desk(tcu) and infer_category(tcu) == "sports"
+    # a word joined to "shot" by a hyphen is no crime word; a shooting stays the crime desk's
+    for t, s in (("Tarrant County offers free flu-shot clinics this weekend", "Residents can get one at three libraries."),
+                 ("Long-shot bid: Fort Worth council hopeful files to run", "The candidate filed Monday.")):
+        assert infer_category(feature(t, s, (), "https://example.com/news/x/")) != "crime", t
+    assert infer_category(feature("Man shot outside Fort Worth bar, police say", "Police said the man was shot in the lot.",
+                                  (), "https://example.com/news/crime/x/")) == "crime"
