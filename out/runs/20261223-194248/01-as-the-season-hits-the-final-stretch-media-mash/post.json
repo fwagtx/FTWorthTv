@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=SqJzjy1hl-0",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "As the Season Hits the Final Stretch",
+    "caption": "WATCH: As the Season Hits the Final Stretch...\n\nThe Media Mash crew breaks down the latest news & notes of the Dallas Cowboys & more.\n\nVideo: Dallas Cowboys on YouTube",
+    "first_comment": "Source: Dallas Cowboys on YouTube https://www.youtube.com/watch?v=SqJzjy1hl-0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3c704d45762bf24d",
+    "source": "Dallas Cowboys",
+    "source_kind": "video",
+    "title": "As the Season Hits the Final Stretch... | Media Mash",
+    "summary": "The Media Mash crew breaks down the latest news & notes of the Dallas Cowboys & more.",
+    "url": "https://www.youtube.com/watch?v=SqJzjy1hl-0",
+    "published": "2026-12-23T23:12:58+00:00",
+    "category_hint": "sports",
+    "image_url": "https://i4.ytimg.com/vi/SqJzjy1hl-0/hqdefault.jpg",
+    "image_credit": "Video: Dallas Cowboys",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "video_id": "SqJzjy1hl-0",
+      "channel": "Dallas Cowboys",
+      "handle": "@DallasCowboys",
+      "views": 158,
+      "feed_title": "Dallas Cowboys",
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5887
+  }
+}
