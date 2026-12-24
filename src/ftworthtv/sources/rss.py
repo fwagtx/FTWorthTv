@@ -93,9 +93,17 @@ def _entry_image(entry) -> str | None:
 _FEED_NOISE = re.compile(r"\s*(The post .{0,200}? appeared first on .{0,80}?(\.|$)|Continue reading\b.*$|Read more\b.*$|The article .{0,200}? appeared first on .{0,80}?(\.|$))", re.I)
 
 
+# Dec 24, render 1234: The Hollywood Reporter's feed carries the page's "Related Stories" box inside its description ("...
+# France recognizes. Related Stories TV The New 'Harry Potter' Trio Prepares to Stupefy Us All TV 'Maxton Hall' Stars Break
+# Down the Finale's Big Takedown ..."): other stories' headlines, read as this story's text (the photo search took "Stars"
+# for a name the text writes capitalised). The box and what follows it are cut; the lead before it is the caption's
+_RELATED_BOX = re.compile(r"\s*\bRelated (?:Stories|Articles|Content|Posts)\b.*$", re.S)
+
+
 def clean_feed_text(text: str) -> str:
     """WordPress feeds append 'The post X appeared first on Y.' and truncate with '[…]'; neither belongs in a caption."""
     text = _FEED_NOISE.sub("", text or "")
+    text = _RELATED_BOX.sub("", text)
     text = re.sub(r"\s*\[(…|\.\.\.|&hellip;)\]\s*", " … ", text)
     return collapse_ws(text)
 

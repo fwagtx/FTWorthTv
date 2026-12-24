@@ -16808,3 +16808,41 @@ def test_render_1233_a_person_known_by_a_podcast_is_no_podcast(settings):
     # an episode named for its show is still the episode rule's
     assert podcast_episode("TribCast: Assessing Gov. Greg Abbott's legacy",
                            "Podcast host Emily Ramshaw and the TribCast crew look back at Abbott's run.")
+
+
+def test_render_1234_a_shows_stars_are_its_cast_never_a_name():
+    """Dec 24, render 1234: The Hollywood Reporter's "'Emily in Paris' Stars Tease 'Serious Closure' in Final Season" searched
+    "Stars" and drew Commons' "Stars of the Year 2026, Hanover" (two men holding a trailer-industry award). The feed's
+    description carried the page's Related Stories box, whose "'Maxton Hall' Stars Break Down ..." made "Stars" read as a
+    name the text writes capitalised."""
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import SubjectPlan, entities, plan_subject, provider_queries
+    from ftworthtv.sources.rss import clean_feed_text
+    title = "‘Emily in Paris’ Stars Tease “Serious Closure” in Final Season: “I Cried When I Read the Ending”"
+    lead = ("When Emily in Paris first debuted more than six years ago, a number of French media outlets were not pleased with "
+            "creator Darren Star ‘s frothy, Gen Z American in Paris rom-com. But now Netflix has released the sixth and final "
+            "season of what’s become a hit series for the streamer.")
+    related = (" Related Stories TV The New 'Harry Potter' Trio Prepares to Stupefy Us All TV 'Maxton Hall' Stars Break Down the "
+               "Finale's Big Takedown and Debate Why Mortimer Hated Ruby. “The French people were…")
+    # the page's related-stories box is other stories' headlines, never this story's text
+    assert clean_feed_text(lead + related) == lead
+    assert clean_feed_text("We covered related stories all year. The end.") == "We covered related stories all year. The end."
+    # the word after a work's quoted title is its people, even where the text writes "Stars" capitalised elsewhere
+    for body in (lead, lead + related):
+        assert "Stars" not in entities(title, body), body
+        plan = plan_subject(title, body, "culture")
+        assert plan.primary is None and plan.search_names == [] and plan.mode == "beat", plan
+    assert topics_for(f"{title} {lead}", "culture", "national", title=title) == []       # no stand-in either: no picture
+    assert entities("‘Yellowstone’ Star Kevin Costner Returns for Spinoff",
+                    "Kevin Costner will return to the Paramount series.") == ["Kevin Costner"]
+    assert entities("‘Severance’ Creator Dan Erickson Talks Season 3", "Dan Erickson said the Apple TV series.") == ["Dan Erickson"]
+    # a hockey story keeps its team, and a sports story still searches the Dallas Stars by their full name
+    assert any("Stars" in e for e in entities("‘Embarrassing’ Stars fall to Blues in overtime",
+                                              "The Dallas Stars gave up two power-play goals in the NHL loss."))
+    game = "Stars beat Blues 4-2 behind Robertson hat trick"
+    sp = plan_subject(game, "The Dallas Stars beat the St. Louis Blues on Tuesday.", "sports")
+    assert [label for _, label in provider_queries(sp, game, "sports")][:1] == ["entity:dallas stars"]
+    # outside sports a bare "Stars", "Wings" or "Texans" is never searched on its own
+    for word in ("Stars", "Wings", "Texans"):
+        plan = SubjectPlan(primary=word, entities=[word], entity_topics=[], fallback_topics=[], mode="search", private=False)
+        assert provider_queries(plan, f"{word} Tease Final Season", "culture") == [], word

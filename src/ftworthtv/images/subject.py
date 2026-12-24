@@ -299,6 +299,14 @@ def death_story(title: str) -> bool:
 # was left to search: a ’ with a letter right after it is an apostrophe inside the title, never its end
 _QUOTED_RE = re.compile(r"[‘“\"]((?:[^’”\"]|’(?=[^\W\d_])){3,80})[’”\"]|(?<![\w])'([^']{3,80})'(?![\w])")
 
+# Dec 24, render 1234: The Hollywood Reporter's "‘Emily in Paris’ Stars Tease “Serious Closure” in Final Season" searched
+# "Stars" (the feed's dek also listed "'Maxton Hall' Stars Break Down the Finale") and drew Commons' "Stars of the Year 2026,
+# Hanover", two men holding a trailer-industry award. The word right after a work's quoted title that says who plays in it or
+# made it ("'Maxton Hall' Stars", "'Yellowstone' Cast", "'Severance' Creator") is the work's people, never a name of its own;
+# a name after it ("'Yellowstone' Star Kevin Costner") is still read. A hockey story keeps its team ("'Embarrassing' Stars")
+_CAST_AFTER_WORK_RE = re.compile(r"([’”\"'])\s+(?:co-?)?(?:stars?|cast(?:mates)?|creators?|showrunners?)\b", re.I)
+_HOCKEY_RE = re.compile(r"\b(?:nhl|hockey|goalie|goaltender|puck|power[- ]play|penalty kill|stanley cup)\b", re.I)
+
 
 # names that begin with a number word, which the run builder would otherwise strip as "Two Fort Worth men" (Nov 22:
 # "'Holiday in the Park' kicks off at Six Flags Over Texas" searched for "Flags Over Texas")
@@ -565,6 +573,8 @@ def entities(title: str, body: str = "") -> list[str]:
     if label:
         title = (title or "").split(":", 1)[1]          # "Made in Tarrant: ..." is the column's name, not the subject
     headline = title or ""
+    if not _HOCKEY_RE.search(f"{title or ''} {body or ''}"):
+        title = _CAST_AFTER_WORK_RE.sub(r"\1 |", title or "")   # "'Emily in Paris' Stars": the show's cast (render 1234)
     quoted = [(a or b).strip() for a, b in _QUOTED_RE.findall(title or "") if len((a or b).strip().split()) >= 2]
     if quoted:                       # "'Hunger Games: Sunrise on the Reaping' Slays $120M": the work's title is one subject,
         title = _QUOTED_RE.sub(" | ", title or "")     # never its words (Nov 22: "Sunrise" found a sunrise over a mosque)
@@ -1930,6 +1940,10 @@ def provider_queries(plan: SubjectPlan, title: str, category: str, *, people_all
             name = TEAM_FULL_NAMES[name.lower()]        # "Mavericks" -> "Dallas Mavericks", never OS X Mavericks
         elif category == "sports" and len(name.split()) == 1 and not name.isupper():
             continue                                   # "Clippers", "Timbers": a bare nickname finds hair clippers and lumber
+        elif len(name.split()) == 1 and name.lower() in ("stars", "wings", "texans"):
+            continue                                 # outside sports a bare "Stars", "Wings" or "Texans" is a show's cast,
+                                                       # chicken wings or the state's people: render 1234's "Stars" drew
+                                                       # "Stars of the Year 2026, Hanover", a trailer-industry award
         words = (" ".join(name.lower().split()),)      # the whole name, in order: "Ty Myers" is not "Ty Cobb at Fort Myers"
         brand_spelled = False
         if len(name.split()) == 1:
