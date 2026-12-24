@@ -1304,3 +1304,45 @@ def test_render_1240_a_race_won_by_the_same_margin_told_again_is_the_one_posted(
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not report.drafts, why
     assert why["f3854d518f61dc79"].startswith("same news already posted: Hand recount of Texas House race"), why
+
+
+def test_render_1241_a_team_that_tabs_its_coordinators_has_announced_the_hire(settings, now, monkeypatch):
+    """Dec 24, render 1241: TCU Athletics' own "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense" went out at 12:21 pm, and
+    CBS News Texas' "TCU hires former Alabama offensive coordinator Ryan Grubb, picks Spence Nowinsky to run defense" was drafted
+    for 4:56. "Tabs" was no word of an announcement, so the CBS story read as a home team's announcement after a report, which is
+    news of its own. A team that tabs or taps someone, with no source or report words, has made the hire."""
+    from datetime import timedelta
+    from ftworthtv.filters import official_hire, same_hire
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    posted = "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense"
+    title = "TCU hires former Alabama offensive coordinator Ryan Grubb, picks Spence Nowinsky to run defense"
+    report_dec19 = "Source: TCU finalizing deal to hire ex-Bama OC Grubb"
+    assert official_hire(posted) and official_hire("Texas Tech taps Smith as defensive coordinator")
+    assert not official_hire("Sources: TCU taps Eck as next coach") and not official_hire(report_dec19)
+    assert same_hire(title, "", posted)
+    # the announcement after a report is still news of its own (the 12:21 post itself, after Dec 19's report)
+    assert not same_hire(title, "", report_dec19) and not same_hire(posted, "", report_dec19)
+    # end to end: the 12:21 post holds the CBS story
+    state = State(settings.state_path)
+    tcu = Story(id="ddb0780276ff5635", source="TCU Athletics", source_kind="rss", published=now - timedelta(hours=5),
+                url="https://gofrogs.com/news/2026/12/24/football-eck-tabs-grubb-nowinsky-to-lead-offense-and-defense",
+                title=posted, summary="TCU head coach Jason Eck has named Ryan Grubb and Spence Nowinsky coordinators.",
+                extra={"scope": "local"})
+    at = now - timedelta(hours=4, minutes=20)
+    state.record(PostDraft(story=tcu, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="890d8c95b7520224", source="CBS News Texas", source_kind="rss", published=now - timedelta(minutes=25),
+                  url="https://www.cbsnews.com/texas/news/tcu-hires-former-alabama-offensive-coordinator-ryan-grubb-spence-"
+                      "nowinsky-defense/", title=title,
+                  summary=("TCU coach Jason Eck has hired former Alabama offensive coordinator Ryan Grubb for the same job with "
+                           "the Horned Frogs, while Spence Nowinsky is coming with Eck after serving as his defensive coordinator "
+                           "at New Mexico."), extra={"scope": "local"})
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["890d8c95b7520224"].startswith("same news already posted: Eck Tabs Grubb"), why

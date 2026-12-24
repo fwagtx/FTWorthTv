@@ -5547,8 +5547,12 @@ _HIRING_RE = re.compile(r"\b(?:to hire|hires|hired|hiring|names|named|tabs|tabbe
                         r"superintendent|city manager|general manager|ceo))\b", re.I)
 # the program's own announcement after the reports is news of its own for a home team (TCU naming its coach), not for another
 # city's program (Nov 30, render 399: Baylor's "Jeff Traylor named Baylor's coach" stayed out after its expected-hire report)
+# Dec 24, render 1241: TCU Athletics' own "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense" went out at 12:21 pm, and CBS
+# News Texas' "TCU hires former Alabama offensive coordinator Ryan Grubb, picks Spence Nowinsky to run defense" was drafted for
+# 4:56: "tabs" was no word of an announcement, so the CBS story read as the announcement after the post's report. A team that
+# tabs or taps someone, with no source or report words, has made the hire
 _HIRE_OFFICIAL_RE = re.compile(r"\b(?:officially|it'?s official|formally|announc(?:es|ed|ing)|introduc(?:es|ed|ing)|introductory|"
-                               r"unveil(?:s|ed|ing)|names|named|hires|hired)\b", re.I)
+                               r"unveil(?:s|ed|ing)|names|named|hires|hired|tabs|tabbed|taps|tapped)\b", re.I)
 _HIRE_REPORTED_RE = re.compile(r"\b(?:sources?|reports?|reported|reportedly|expected to|set to|to hire|hiring|finaliz\w+|near(?:s|ing)?|"
                                r"targets?|targeting|turns? to|candidates?|front-?runner|closing in|zero(?:es|ing) in|in talks|could|"
                                r"would|may|might|likely)\b", re.I)
@@ -5574,7 +5578,8 @@ def same_hire(title: str, summary: str, posted_title: str) -> bool:
 def _hire_orgs(text: str) -> set[str]:
     """The capitalized names in a hire headline: the team, the coach's school, the coach ("Baylor", "UTSA", "Traylor")."""
     return {w.lower() for w in re.findall(r"\b(?:[A-Z]{2,5}|[A-Z][a-z]{3,})\b", text or "")} - _NOT_SURNAMES - \
-        {"football", "basketball", "coach", "head", "after", "leading", "expected", "hire", "hires", "names", "with", "from"}
+        {"football", "basketball", "coach", "head", "after", "leading", "expected", "hire", "hires", "names", "with", "from",
+         "tabs", "taps", "tabbed", "tapped"}
 
 
 # Dec 8, render 650: WFAA's "New Baylor coach Jeff Traylor believes timing and situation were right after 7 years at UTSA" (his
