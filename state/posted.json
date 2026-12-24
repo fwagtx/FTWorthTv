@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 5
+    "2026-12-24": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -382,7 +382,7 @@
       "weather": 2
     },
     "2026-12-24": {
-      "crime": 1,
+      "crime": 3,
       "politics": 1,
       "sports": 2,
       "weather": 1
@@ -565,7 +565,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 4,
+      "rss": 6,
       "video": 1
     }
   },
@@ -751,8 +751,8 @@
       "texas": 1
     },
     "2026-12-24": {
-      "dfw": 3,
-      "local": 1,
+      "dfw": 4,
+      "local": 2,
       "texas": 1
     }
   },
@@ -892,11 +892,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas Police arrest man seen attacking dog with machete"
     },
-    "9d480a5679ebf8cd": {
-      "at": "2026-12-22T13:17:44.179528+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "A necklace inscribed with 'Trust God' could help identify a man found dead in Texas in 2001"
-    },
     "9e13e27322a32302": {
       "at": "2026-12-23T02:13:22.255102+00:00",
       "reason": "daily cap for community reached",
@@ -999,7 +994,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T08:31:00-06:00",
+  "last_post_at": "2026-12-24T09:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7801,6 +7796,20 @@
       "title": "City Improves Pedestrian Safety, Access in Entertainment District",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/November/City-Improves-Pedestrian-Safety-Access-in-Entertainment-District"
     },
+    "dce7a0e9703d4b5c": {
+      "at": "2026-12-24T09:46:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Investigators say drones are increasingly used to drop drugs and cellphones onto prison grounds.",
+      "mode": "photo",
+      "post_id": "484192154",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8351380159660145123",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Federal indictment reveals alleged drone smuggling operation at Fort Worth prison",
+      "url": "https://www.nbcdfw.com/news/local/federal-indictment-reveals-alleged-drone-smuggling-operation-at-fort-worth-prison/4121447/"
+    },
     "dd5ca51e53368188": {
       "at": "2026-12-11T15:50:00-06:00",
       "category": "other",
@@ -8091,6 +8100,19 @@
       "source": "WFAA Sports",
       "title": "AT&T Stadium to host 2027 Concacaf Gold Cup Final in Arlington",
       "url": "https://www.wfaa.com/article/sports/soccer/att-stadium-host-2027-concacaf-gold-cup-final/287-da3ade6e-466f-436e-a6ac-36bfa8631714"
+    },
+    "e4e9d51260998bc2": {
+      "at": "2026-12-24T08:56:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484192097",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8284557790753800670",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Dallas family seeks answers in fatal shooting of 18-year-old",
+      "url": "https://www.wfaa.com/article/news/crime/dallas-family-seeks-answers-in-fatal-shooting-of-18-year-old/287-5e4dea69-a6a1-4097-888e-520dd3a8c8bc"
     },
     "e4eccb6dd0b1dc74": {
       "at": "2026-12-01T06:55:00-06:00",
@@ -11561,6 +11583,11 @@
       "reason": "photo does not fit: a Mercury Colony Park station wagon (Commons), found by searching the bare word 'Colony' from The Colony, Texas; it show",
       "title": "White Castle in The Colony, Texas, breaks all-time sales record, even with a 60-Slider limit"
     },
+    "ce6593c5dd8f30f5": {
+      "at": "2026-12-24T13:18:14.850228+00:00",
+      "reason": "not Fort Worth news: NBC 5's YouTube \"North Texas estate sales boom as shoppers hunt for bargains and profits\" is a regional trend feature (",
+      "title": "North Texas estate sales boom as shoppers hunt for bargains and profits | NBCDFW"
+    },
     "ceb2b33902ce1afb": {
       "at": "2026-12-05T13:18:40.878501+00:00",
       "reason": "photo does not fit: a man freed from jail is something that happened, and empty jail cells at a former San Diego police headquarters stand i",
@@ -12015,7 +12042,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 636,
+  "total_posts": 638,
   "tried": {
     "0fc7bf767e25d77d": {
       "at": "2026-12-24T12:12:35.188270+00:00",
@@ -12052,11 +12079,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "RealPage to move HQ to Frisco"
     },
-    "ba158db753001913": {
-      "at": "2026-12-23T13:12:24.833396+00:00",
-      "reason": "retry: a live camera's look at DFW Airport ('So far, travel is running smoothly'), a shot to watch and not a report; FOX 4's article carries",
-      "title": "A live look at the Dallas-Fort Worth airport on one of the busiest days of the year"
-    },
     "culture-stockyards-christmas-2026-3": {
       "at": "2026-12-24T12:12:35.188270+00:00",
       "reason": "no picture of the moment that we may use",
@@ -12076,11 +12098,6 @@
       "at": "2026-12-23T14:14:18.436894+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Memorial Hermann opens Texas’ first OB monitoring center, giving labor and delivery teams a second set of eyes"
-    },
-    "ebfa4a2b570a8c86": {
-      "at": "2026-12-23T13:12:24.833396+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Fort Worth arts philanthropist remembered for generosity, love of knowledge"
     },
     "eefbcc03ede58f81": {
       "at": "2026-12-24T12:42:46.052801+00:00",
