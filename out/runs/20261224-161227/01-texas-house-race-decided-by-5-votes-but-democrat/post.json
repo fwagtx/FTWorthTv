@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-161227/01-texas-house-race-decided-by-5-votes-but-democrat/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_11.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-161227/01-texas-house-race-decided-by-5-votes-but-democrat/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Texas House race decided by 5 votes, but Democrat disputes recount results",
+    "caption": "A recount narrowed Republican Keresa Richardson's lead over Brittany Black from seven votes to five. Black alleges problems with the recount and says she's nearly certain she'll contest the results.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas-politics/texas-house-race-decided-by-5-votes-but-democrat-disputes-recount-results/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "f3854d518f61dc79",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "Texas House race decided by 5 votes, but Democrat disputes recount results",
+    "summary": "A recount narrowed Republican Keresa Richardson's lead over Brittany Black from seven votes to five. Black alleges problems with the recount and says she's nearly certain she'll contest the results.",
+    "url": "https://www.kxan.com/news/texas-politics/texas-house-race-decided-by-5-votes-but-democrat-disputes-recount-results/",
+    "published": "2026-12-24T21:49:56+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2025/08/689a3f055f96b7.59034409.jpeg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas Politics",
+        "News",
+        "Political News",
+        "Texas",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.553
+  }
+}
