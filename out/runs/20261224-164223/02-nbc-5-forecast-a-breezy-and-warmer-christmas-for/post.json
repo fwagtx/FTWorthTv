@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=eIH813SqjaE",
+  "scheduled_at": "2026-12-24T23:07:23.957072+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "NBC 5 Forecast: A breezy and warmer Christmas for North Texas",
+    "caption": "WATCH: NBC 5 Forecast: A breezy and warmer Christmas for North Texas\n\nExpect a clearing sky into Christmas morning.\n\nVideo: NBC 5 DFW on YouTube",
+    "first_comment": "Source: NBC 5 DFW on YouTube https://www.youtube.com/watch?v=eIH813SqjaE\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6fe6daf7c543bdb0",
+    "source": "NBC 5 DFW",
+    "source_kind": "video",
+    "title": "NBC 5 Forecast: A breezy and warmer Christmas for North Texas | NBC DFW",
+    "summary": "Expect a clearing sky into Christmas morning. Lows will range from the mid-20s to lower-30s. With a mostly sunny sky, highs will reach into upper-50s to lower-60s. NBC 5’s Kevan Smith has the latest forecast.",
+    "url": "https://www.youtube.com/watch?v=eIH813SqjaE",
+    "published": "2026-12-24T22:28:05+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/eIH813SqjaE/hqdefault.jpg",
+    "image_credit": "Video: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "eIH813SqjaE",
+      "channel": "NBC 5 DFW",
+      "handle": "@NBCDFW",
+      "views": 7,
+      "feed_title": "NBC 5 DFW",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8248
+  }
+}
