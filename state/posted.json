@@ -12059,8 +12059,13 @@
   },
   "total_posts": 639,
   "tried": {
+    "0e28caa6c6ada445": {
+      "at": "2026-12-24T14:12:18.598643+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery"
+    },
     "0fc7bf767e25d77d": {
-      "at": "2026-12-24T12:12:35.188270+00:00",
+      "at": "2026-12-24T14:12:18.598643+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
     },
@@ -12104,8 +12109,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Did you know about these different 'Capitals' of Texas?"
     },
+    "c0d6e2e7be58aae6": {
+      "at": "2026-12-24T14:12:18.598643+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants"
+    },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-24T12:12:35.188270+00:00",
+      "at": "2026-12-24T14:12:18.598643+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
@@ -12128,11 +12138,6 @@
       "at": "2026-12-24T12:42:46.052801+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "11 Stories Texas Monthly Readers Loved in 2026"
-    },
-    "f2af16a8ad30bc5c": {
-      "at": "2026-12-23T13:53:07.111064+00:00",
-      "reason": "retry: the card showed a store's saxophone-playing Santa figure (Commons, 'Santa Claus') for a story about Ray Lewis, the North Texas man wh",
-      "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
     }
   },
   "used_photos": [
