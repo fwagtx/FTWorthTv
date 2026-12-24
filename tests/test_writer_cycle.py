@@ -16846,3 +16846,19 @@ def test_render_1234_a_shows_stars_are_its_cast_never_a_name():
     for word in ("Stars", "Wings", "Texans"):
         plan = SubjectPlan(primary=word, entities=[word], entity_topics=[], fallback_topics=[], mode="search", private=False)
         assert provider_queries(plan, f"{word} Tease Final Season", "culture") == [], word
+
+
+def test_render_1234_a_short_name_in_capitals_is_a_word_the_caption_shares():
+    """Dec 24, render 1234: the Fort Worth Report's DA story was skipped as off its subject with the Report's own dek for a
+    caption: a word was four letters to the check, so the "DA" both name was no word."""
+    from ftworthtv.checks import off_subject
+    headline = "Commissioners court attendees hope to see criminal charges dismissed under new Tarrant County DA"
+    dek = "Newly elected Democratic DA said she will appoint an independent prosecutor to handle two meeting-disruption cases."
+    assert off_subject(dek, headline) == ""
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken") != ""   # render 465
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle.", "TCU beats Baylor behind late field goal") != ""
+    assert off_subject("The district will vote on a new superintendent.", "Fort Worth ISD board picks Garcia") != ""
+    assert off_subject("Fort Worth ISD trustees voted 7-2 on Tuesday.", "Fort Worth ISD board picks Garcia") == ""
+    # a headline set in capitals shares no stop word with its caption
+    assert off_subject("Brandon Montour scored for Seattle in the second period.", "THE STARS FALL TO THE KRAKEN") != ""

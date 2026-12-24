@@ -209,11 +209,25 @@ def off_subject(caption: str, headline: str) -> str:
     if len(title) >= 2 and body and not (title & body):
         if _marks(headline) & _marks(caption):
             return ""
+        if _acronyms(headline) & _acronyms(caption):
+            return ""
         raw = re.findall(r"[a-z]+", _norm(caption))
         if title & {_stem(a + b) for a, b in zip(raw, raw[1:])}:
             return ""
         return "the caption never names what the headline is about"
     return ""
+
+
+# Dec 24, render 1234: the Fort Worth Report's "Commissioners court attendees hope to see criminal charges dismissed under new
+# Tarrant County DA" was skipped as off its subject with the Report's own dek for a caption ("Newly elected Democratic DA said she
+# will appoint an independent prosecutor to handle two meeting-disruption cases."): a word is four letters to the check, so the
+# "DA" both name was no word. A short name in capitals ("DA", "ISD", "TCU", "ICE") that both write is the subject named
+_ACRONYM_RE = re.compile(r"\b[A-Z]{2,5}\b")
+
+
+def _acronyms(text: str) -> set[str]:
+    """Short names in capitals: 'DA', 'ISD', 'TCU' (never a stop word a headline set in capitals happens to have)."""
+    return {a for a in _ACRONYM_RE.findall(text or "") if a.lower() not in _STOP}
 
 
 _THE_TEAM_RE = re.compile(r"\bthe (?:team|club|franchise)\b", re.I)
