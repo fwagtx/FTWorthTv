@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 4
+    "2026-12-25": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -393,7 +393,7 @@
       "weather": 2
     },
     "2026-12-25": {
-      "crime": 2,
+      "crime": 3,
       "culture": 1,
       "weather": 1
     }
@@ -580,7 +580,7 @@
     },
     "2026-12-25": {
       "nws_forecast": 1,
-      "rss": 2,
+      "rss": 3,
       "video": 1
     }
   },
@@ -772,7 +772,7 @@
     },
     "2026-12-25": {
       "dfw": 2,
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -923,7 +923,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T08:31:00-06:00",
+  "last_post_at": "2026-12-25T09:17:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8153,6 +8153,20 @@
       "title": "Adult, teen hospitalized after White Settlement shooting, authorities say",
       "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/"
     },
+    "e3b00998bf2b5402": {
+      "at": "2026-12-25T09:17:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Fort Worth police are investigating a fatal shooting.",
+      "mode": "photo",
+      "post_id": "485628915",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7381784187968900969",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Fort Worth police investigating fatal shooting, authorities say",
+      "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-police-investigating-fatal-shooting-authorities-say/287-54d2739f-a1e6-45e0-89ef-98f245e61cb4"
+    },
     "e3d71f5299bae820": {
       "at": "2026-12-24T06:26:00-06:00",
       "category": "sports",
@@ -12202,7 +12216,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 651,
+  "total_posts": 652,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
