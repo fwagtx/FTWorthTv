@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 14
+    "2026-12-24": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -386,7 +386,7 @@
       "crime": 3,
       "other": 1,
       "politics": 2,
-      "sports": 4,
+      "sports": 5,
       "traffic": 1,
       "weather": 2
     }
@@ -568,7 +568,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -755,7 +755,7 @@
     },
     "2026-12-24": {
       "dfw": 5,
-      "local": 8,
+      "local": 9,
       "texas": 1
     }
   },
@@ -779,11 +779,6 @@
       "at": "2026-12-23T22:20:31.253469+00:00",
       "reason": "daily cap for community reached",
       "title": "Need to handle last-minute Christmas shopping? What's open and closed in North Texas."
-    },
-    "1415db93f6dbe02a": {
-      "at": "2026-12-23T00:43:53.159650+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth woman renews search for justice in brother's 1992 murder | NBC DFW"
     },
     "1bfd3ded678cec88": {
       "at": "2026-12-24T17:46:45.958939+00:00",
@@ -910,11 +905,6 @@
       "reason": "daily cap for crime reached",
       "title": "Dallas family seeks answers in fatal shooting of 18-year-old"
     },
-    "e97cef4022ed4e61": {
-      "at": "2026-12-23T00:43:53.159625+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "ChatGPT search gives Fort Worth woman new hope in brother's cold case"
-    },
     "e9e1f98d304d9fb4": {
       "at": "2026-12-24T01:49:09.098071+00:00",
       "reason": "daily cap for crime reached",
@@ -937,7 +927,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T17:21:00-06:00",
+  "last_post_at": "2026-12-24T18:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5194,6 +5184,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas Weather: First freeze warning of the season takes effect tonight across parts of North Texas",
       "url": "https://www.fox4news.com/weather/dallas-weather-first-freeze-warning-season-takes-effect-tonight-across-parts-north-texas"
+    },
+    "8c4b99e1459511b1": {
+      "at": "2026-12-24T18:56:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "484999786",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-581527077342395386",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Cowboys star CeeDee Lamb frustrated over what he calls constant NFL fines",
+      "url": "https://www.cbsnews.com/texas/news/cowboys-ceedee-lamb-frustation-nfl-fines-12-24-26/"
     },
     "8cbc0e5d93b42c22": {
       "at": "2026-12-14T15:22:00-06:00",
@@ -12131,7 +12134,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 645,
+  "total_posts": 646,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12139,19 +12142,14 @@
       "title": "College Football Playoff Christmas wish list: What all eight teams need most to win a national title"
     },
     "0e28caa6c6ada445": {
-      "at": "2026-12-24T22:42:23.957072+00:00",
+      "at": "2026-12-25T00:42:36.202098+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery"
     },
     "0fc7bf767e25d77d": {
-      "at": "2026-12-24T22:42:23.957072+00:00",
+      "at": "2026-12-25T00:42:36.202098+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas diaper drive brings hope to domestic violence survivors"
-    },
-    "17c0c7fc28f8230e": {
-      "at": "2026-12-24T00:42:37.074630+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Meet people who think like you do!"
     },
     "18f01c9efbe351d5": {
       "at": "2026-12-24T23:12:25.594367+00:00",
@@ -12167,6 +12165,11 @@
       "at": "2026-12-24T21:42:33.701695+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Sources: Kinne, candidate for Ole Miss OC, gets deal to remain Texas State HC"
+    },
+    "2b3b48e1f880d575": {
+      "at": "2026-12-25T00:42:36.202098+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texans replace more than 1,000 stolen gifts in just one day"
     },
     "75f10a12c84e893c": {
       "at": "2026-12-24T12:42:46.052801+00:00",
@@ -12184,7 +12187,7 @@
       "title": "Did you know about these different 'Capitals' of Texas?"
     },
     "a1659340cd59f992": {
-      "at": "2026-12-24T22:42:23.957072+00:00",
+      "at": "2026-12-25T00:42:36.202098+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
     },
