@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-25T12:48:59.453362+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-062359/02-he-was-trying-to-kill-me-dallas-7-eleven-attack/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-062359/02-he-was-trying-to-kill-me-dallas-7-eleven-attack/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "'He was trying to kill me': Dallas 7-Eleven attack victim says suspect should face federal hate crime charges",
+    "caption": "The victim of a November gas station assault in Dallas says the suspect, a corrections officer from New Mexico, should get much more serious charges than what he's currently facing.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/dallas-7-eleven-attack-roman-sanchez-sukhjinder-singh\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police lights street night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "49c9f7f2bc275148",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "'He was trying to kill me': Dallas 7-Eleven attack victim says suspect should face federal hate crime charges",
+    "summary": "The victim of a November gas station assault in Dallas says the suspect, a corrections officer from New Mexico, should get much more serious charges than what he's currently facing.",
+    "url": "https://www.fox4news.com/news/dallas-7-eleven-attack-roman-sanchez-sukhjinder-singh",
+    "published": "2026-12-24T22:04:47+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/singh.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1625
+  }
+}
