@@ -760,11 +760,6 @@
     }
   },
   "deferred": {
-    "097d4ac5c961aea5": {
-      "at": "2026-12-23T02:13:22.255084+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man accused of attacking Dallas dog \"Scooby\" with machete-type weapon arrested in Garland, police say"
-    },
     "0bc8205d2fb656f1": {
       "at": "2026-12-23T18:20:47.021280+00:00",
       "reason": "daily cap for community reached",
@@ -800,6 +795,11 @@
       "reason": "daily cap for crime reached",
       "title": "25-year-old woman dies after medical emergency at Polk County Jail"
     },
+    "332468baae6695ba": {
+      "at": "2026-12-25T02:16:35.046352+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Irving police shoot, kill armed man during Christmas Eve mental health call"
+    },
     "4776b08d4239a7c5": {
       "at": "2026-12-23T22:20:31.253467+00:00",
       "reason": "daily cap for crime reached",
@@ -809,16 +809,6 @@
       "at": "2026-12-24T22:46:08.403541+00:00",
       "reason": "daily cap for crime reached",
       "title": "'He was trying to kill me': Dallas 7-Eleven attack victim says suspect should face federal hate crime charges"
-    },
-    "4ad756d2c778538a": {
-      "at": "2026-12-23T02:13:22.255086+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police Department, Flock keeping 320 cameras active amid funding search"
-    },
-    "4ebc8af5fbff38d0": {
-      "at": "2026-12-23T02:13:22.255069+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas police arrest man who slashed Texas dog's face with machete"
     },
     "5b6c4d3992fd6264": {
       "at": "2026-12-24T00:13:33.191355+00:00",
@@ -835,11 +825,6 @@
       "reason": "daily cap for crime reached",
       "title": "3 killed, 3 injured in Texas after warehouse under construction collapses"
     },
-    "631afe3417bb9e2c": {
-      "at": "2026-12-23T02:13:22.255077+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas man charged in human smuggling ring that transported migrants in car trunks"
-    },
     "7ad46d480072c3d9": {
       "at": "2026-12-24T02:15:31.425154+00:00",
       "reason": "daily cap for crime reached",
@@ -849,16 +834,6 @@
       "at": "2026-12-24T00:13:33.191331+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police arrest 2 after off-duty officer assaulted"
-    },
-    "99aa4914beb9cd8f": {
-      "at": "2026-12-23T02:13:22.255075+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Police arrest man seen attacking dog with machete"
-    },
-    "9e13e27322a32302": {
-      "at": "2026-12-23T02:13:22.255102+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Fort Worth resident receives approval for major backyard reno after pushback from neighbors"
     },
     "aaec3543860285a5": {
       "at": "2026-12-23T22:55:05.583080+00:00",
@@ -12171,6 +12146,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "North Texans replace more than 1,000 stolen gifts in just one day"
     },
+    "402bace56201fb9e": {
+      "at": "2026-12-25T02:13:41.937438+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas father makes it home for Christmas after medical emergency left him stranded in China"
+    },
     "75f10a12c84e893c": {
       "at": "2026-12-24T12:42:46.052801+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12202,7 +12182,7 @@
       "title": "Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants"
     },
     "c1033f3c49c616f1": {
-      "at": "2026-12-24T21:42:33.701695+00:00",
+      "at": "2026-12-25T02:13:41.937438+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
@@ -12222,7 +12202,7 @@
       "title": "Cowboys' Lamb vents about NFL fines: 'If you don't want me here just say dat'"
     },
     "culture-stockyards-christmas-2026-3": {
-      "at": "2026-12-25T00:12:26.780339+00:00",
+      "at": "2026-12-25T02:13:41.937438+00:00",
       "reason": "no picture of the moment that we may use",
       "title": "Christmas in the Stockyards 🎄"
     },
