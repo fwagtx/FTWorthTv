@@ -3580,7 +3580,13 @@ _BLOTTER_RE = re.compile(r"\b(?:stable condition|no injuries|minor injuries|non-
                          # Nov 27, render 297: WFAA's "Man attempts to set fire to Dallas Family Dollar, DFR says" (put out quickly,
                          # no one hurt) was drafted a day later: an attempted arson at another city's store is that city's blotter
                          r"attempts? to set (?:a )?fire|set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*|vandal\w*|graffiti|"
-                         r"smash-and-grab|break-ins?|broke into|catalytic converters?|porch pirates?|package thie(?:f|ves))\b", re.I)
+                         r"smash-and-grab|break-ins?|broke into|catalytic converters?|porch pirates?|package thie(?:f|ves)|"
+                         # Dec 25, render 1279: FOX 4's "Off-duty police officer uses stun gun to break up Christmas Eve fight at
+                         # Dallas mall" (a brawl inside a NorthPark store, one man tased and detained, no charges filed) was held
+                         # only by the day's crime cap, to be drafted the next day: a fight in another city's store, no one
+                         # killed, is that city's blotter
+                         r"brawls?|fist ?fights?|fights? (?:breaks?|broke) out|"
+                         r"(?:break(?:s|ing)?|broke) up (?:an? |the )?(?:[\w'’-]+ ){0,3}?(?:fight|brawl)s?)\b", re.I)
 
 
 # Nov 25 (a Wednesday): WFAA's "North Texas man dead following shooting Sunday, Garland police say": another DFW city's shooting

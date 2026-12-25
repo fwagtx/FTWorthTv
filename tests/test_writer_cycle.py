@@ -17154,3 +17154,25 @@ def test_render_1278_a_cedar_hill_familys_estate_sale_is_cedar_hills(settings):
     kept, dropped = filter_stories([story], settings, State(settings.state_path),
                                    datetime(2026, 12, 25, 21, 42, 44, tzinfo=timezone.utc))
     assert not kept and [r for _, r in dropped] == ["another city's community feature"], dropped
+
+
+def test_render_1279_a_fight_in_another_citys_store_is_its_blotter(settings):
+    """Dec 25, render 1279: FOX 4's "Off-duty police officer uses stun gun to break up Christmas Eve fight at Dallas mall" (a
+    brawl inside a NorthPark store; one man tased, detained and taken to a hospital; no charges filed) was held only by the
+    day's crime cap, and a story only a cap held back is drafted the next day. A fight in another city's store with no one
+    killed is that city's police blotter, like a shooting there with no death and no arrest."""
+    from ftworthtv.filters import another_citys_blotter, filter_stories
+    from ftworthtv.state import State
+    title = "Off-duty police officer uses stun gun to break up Christmas Eve fight at Dallas mall"
+    assert another_citys_blotter(title)
+    assert another_citys_blotter("Brawl breaks out at Dallas restaurant, police say")
+    assert not another_citys_blotter("Fight breaks out at Arlington mall")                  # our side's
+    assert not another_citys_blotter("Man killed after fight breaks out at Dallas bar")     # a death is regional news
+    story = Story(id="cb3ce45fb259c7a3", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title,
+                  summary="A Christmas Eve brawl led to one person being tased at the NorthPark Center in Dallas.",
+                  url="https://www.fox4news.com/news/off-duty-police-officer-uses-stun-gun-break-up-christmas-eve-fight-dallas-mall",
+                  published=datetime(2026, 12, 25, 21, 30, 48, tzinfo=timezone.utc))
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path),
+                                   datetime(2026, 12, 25, 22, 12, 38, tzinfo=timezone.utc))
+    assert not kept and [r for _, r in dropped] == ["another city's police blotter"], dropped
