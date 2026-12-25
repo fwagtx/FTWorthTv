@@ -17120,3 +17120,37 @@ def test_render_1277_a_channels_tag_is_no_word_of_the_story(settings):
     kept, dropped = filter_stories([story], settings, state, now)
     reasons = [r for _, r in dropped]
     assert not kept and reasons and reasons[0].startswith("another outlet's version of a story the session skipped"), reasons
+
+
+def test_render_1278_a_cedar_hill_familys_estate_sale_is_cedar_hills(settings):
+    """Dec 25, render 1278: NBC 5's "North Texas estate sale draws hundreds, revealing a story of love, loss and healing" went to
+    the writer as DFW traffic news with the Dallas skyline: its page's dek ("After losing their only daughter in a 2022 car
+    crash, ...") filed it as traffic, and its lead put the sale at "a Cedar Hill couple"'s "sprawling Cedar Hill home", never
+    "in Cedar Hill", so no another-city check saw it. A crash dated to an earlier year is the family's past, and a household
+    named by its town sets the story in that town."""
+    from ftworthtv.filters import event_held_elsewhere, filter_stories, infer_category, past_crashes_away
+    from ftworthtv.state import State
+    title = "North Texas estate sale draws hundreds, revealing a story of love, loss and healing"
+    dek = ("After losing their only daughter in a 2022 car crash, Brad and Pamela Morris are learning to let go of their "
+           "belongings while keeping her memory alive.")
+    lead = ("A Cedar Hill couple is sharing the heartbreaking reason behind their decision to part with years of belongings "
+            "after losing their only daughter. From autographed jerseys to luxury handbags and designer furniture, a North "
+            "Texas estate sale attracted hundreds of shoppers looking for bargains and sparked curiosity online about the "
+            "family behind it. Videos showing items for sale inside a sprawling Cedar Hill home prompted questions about who "
+            "lived there and why they were selling seemingly everything.")
+    assert event_held_elsewhere(title, lead)
+    # a town that is also a surname or a word is no place by a household alone, and a lead on our side keeps the story
+    assert not event_held_elsewhere("Holiday lights draw crowds", "The Allen family home glows with 100,000 lights.")
+    assert not event_held_elsewhere("Couple's estate sale", "A Cedar Hill couple who moved to Fort Worth is selling it all.")
+    # an earlier year's crash is read away; this year's is the news
+    assert "crash" not in past_crashes_away("after a 2022 car crash, they", 2026)
+    assert "2026 crash" in past_crashes_away("a 2026 crash on I-35W", 2026)
+    story = Story(id="9d52e27b79341c1c", source="NBC 5 DFW", source_kind="rss", title=title, summary=f"{dek} {lead}",
+                  url="https://www.nbcdfw.com/news/local/north-texas-estate-sale-draws-hundreds-revealing-a-story-of-love-"
+                      "loss-and-healing/4121856/",
+                  published=datetime(2026, 12, 25, 21, 10, 33, tzinfo=timezone.utc))
+    assert infer_category(story) != "traffic"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path),
+                                   datetime(2026, 12, 25, 21, 42, 44, tzinfo=timezone.utc))
+    assert not kept and [r for _, r in dropped] == ["another city's community feature"], dropped

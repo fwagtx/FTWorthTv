@@ -6271,13 +6271,26 @@ _INSTITUTION_ELSEWHERE_RE = re.compile(r"\b(?i:" + "|".join(re.escape(c) for c i
                                        r"Cathedral|Parish|Mission|Food Bank|Food Pantry|Shelter|Zoo|Museum|Library|ISD)\b")
 
 
+# Dec 25, render 1278: NBC 5's "North Texas estate sale draws hundreds, revealing a story of love, loss and healing" ("A Cedar Hill
+# couple is sharing the heartbreaking reason behind their decision to part with years of belongings ... Videos showing items for
+# sale inside a sprawling Cedar Hill home ...") passed as DFW news: its lead puts the sale at a Cedar Hill couple's home, never "in
+# Cedar Hill". The household a story is about, named by its town ("a Cedar Hill couple", "a Rowlett family's home"), sets the story
+# in that town. A town that is also a surname or a word ("the Allen family", "an Irving home") is no place here
+@functools.lru_cache(maxsize=1)
+def _household_elsewhere_re() -> re.Pattern:
+    towns = sorted((c for c in _ELSEWHERE_CITIES if c not in AMBIGUOUS_PLACES), key=len, reverse=True)
+    return re.compile(r"(?<![\w])(?:" + "|".join(re.escape(c) for c in towns) + r")(?:-area)? "
+                      r"(?:couples?|famil(?:y|ies)|homes?|homeowners?|households?|residents?)\b")
+
+
 def event_held_elsewhere(title: str, summary: str = "") -> bool:
     """The headline and lead set the show in other cities and never in Tarrant County."""
     raw = unicodedata.normalize("NFKC", f"{title or ''} {(summary or '')[:700]}")
     text = _plain(raw)
     if any(re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", text) for p in _TARRANT_SIDE):
         return False
-    return bool(_IN_ELSEWHERE_RE.search(text) or _COMES_TO_ELSEWHERE_RE.search(text) or _INSTITUTION_ELSEWHERE_RE.search(raw))
+    return bool(_IN_ELSEWHERE_RE.search(text) or _COMES_TO_ELSEWHERE_RE.search(text) or _INSTITUTION_ELSEWHERE_RE.search(raw)
+                or _household_elsewhere_re().search(text))
 
 
 # Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who killed
@@ -8272,6 +8285,22 @@ def breaking_elsewhere(story: Story) -> bool:
     return bool(hit) and all(_SET_IN_OTHER_STATE_RE.search(s) for s in hit)
 
 
+# Dec 25, render 1278: NBC 5's "North Texas estate sale draws hundreds, revealing a story of love, loss and healing" was filed as
+# traffic for its page's dek ("After losing their only daughter in a 2022 car crash, Brad and Pamela Morris are learning to let go
+# of their belongings ...") and drafted with a traffic beat's skyline: a crash dated to an earlier year is the family's past, not
+# a road's news. Only the lead's words are read away; a headline that names the crash still counts
+_DATED_CRASH_RE = re.compile(r"\b((?:19|20)\d\d) (?:(?:car|vehicle|traffic|motorcycle|highway|head-on|fatal|deadly|drunk[- ]driving|"
+                             r"wrong-way) ){0,2}(?:crash(?:es)?|wrecks?|collisions?|accidents?)\b", re.I)
+
+
+_HEADLINE_CRASH_RE = re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|collisions?|accidents?)\b", re.I)
+
+
+def past_crashes_away(text: str, year: int) -> str:
+    """'... their only daughter in a 2022 car crash, ...' read in 2026 -> the crash is read away; 'a 2026 crash' stays."""
+    return _DATED_CRASH_RE.sub(lambda m: " " if int(m.group(1)) < year else m.group(0), text or "")
+
+
 def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
@@ -8331,6 +8360,8 @@ def infer_category(story: Story) -> str:
     text, title = _NOT_BUSINESS_RE.sub(" in ", text), _NOT_BUSINESS_RE.sub(" in ", title)
     text, title = _NOT_FOOD_RE.sub(" ", text), _NOT_FOOD_RE.sub(" ", title)   # a Tex-Mex sound is music (render 938)
     text = land_use_traffic(story.title, text)                 # neighbors' worry about a project's traffic (render 702)
+    if not _HEADLINE_CRASH_RE.search(story.title or ""):
+        text = past_crashes_away(text, (story.published or datetime.now()).year)   # a family's 2022 crash (render 1278)
     # Dec 10, render 733: NBC 5's (the AP's) "Grapevine's Mckenna Grace outgrows playing the younger version of other actors"
     # ("played the kid versions of other stars") was filed as sports for "stars" alone and became a sports text card. The Stars
     # are always written with a capital: a text that never capitalizes the word means celebrities or the sky
