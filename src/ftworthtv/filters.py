@@ -418,9 +418,17 @@ _GAMBLING_RE = re.compile(r"\b(wager(?:s|ed|ing)?|gambl(?:e|ing|ers?)|casinos?|s
 
 
 def gambling_advertorial(title: str, summary: str = "") -> bool:
-    """A gambling pitch that never names a Texas place. 'Texas lawmakers weigh casino gambling' names Texas and stays news."""
+    """A gambling pitch that never names a Texas place. 'Texas lawmakers weigh casino gambling' names Texas and stays news, and
+    so does "Irving residents petitioning to give voters a say in whether to allow gambling in their city" (render 1257)."""
     text = f"{title or ''} {summary or ''}"
-    return bool(_GAMBLING_RE.search(text)) and not any(w in _plain(text) for w in PLACE_WORDS + ("tarrant", "metroplex"))
+    if not _GAMBLING_RE.search(text):
+        return False
+    plain = _plain(text)
+    if any(w in plain for w in PLACE_WORDS + ("tarrant", "metroplex")):
+        return False
+    # Dec 25, render 1257: WFAA's Irving casino-ban petition ("Don't Vegas my Irving") was dropped as a gambling pitch that
+    # names no Texas place: a DFW city is a Texas place too, whole words only ("allen" is in "challenge")
+    return not any(re.search(r"\b" + re.escape(w) + r"\b", plain) for w in _TARRANT_PLACES + _NON_TARRANT_PLACES)
 
 
 # a magazine feature is not a national moment, even about a watchlist subject (Nov 23: Billboard's "'It's Not Just a Song on
@@ -3004,6 +3012,12 @@ _DFW_CIVIC_RE = re.compile(r"\b(?:mayors?|mayor pro tem|city council|council ?(?
 # lead made it statewide, and a city's leaders, council or voters as the headline's subject named no office the civic words
 # knew. Another DFW city's leaders deciding its ballot are that city's government, whichever tier its backdrop scores
 _CITY_BODY_SUBJECT_FMT = r"\b(?:{places})(?:'s|’s)?\s+(?:city\s+|town\s+)?(?:leaders|council|councilmembers|voters)\b"
+# Dec 25, render 1257: WFAA's "Irving residents petitioning to give voters a say in whether to allow gambling in their city" (a
+# petition to put a casino ban on Irving's May ballot) is Irving's ballot as much as its council's vote on one (render 749):
+# another DFW city's residents petitioning, or gathering signatures, are asking their own city hall or its voters
+_CITY_PETITION_FMT = (r"\b(?:{places})(?:'s|’s)?\s+(?:residents|neighbors|citizens|homeowners|voters)\s+(?:are\s+|launch\s+(?:an?\s+)?)?"
+                      r"(?:petition(?:s|ed|ing)?|gather(?:s|ed|ing)?\s+signatures|collect(?:s|ed|ing)?\s+signatures|"
+                      r"sign(?:s|ed|ing)?\s+(?:an?\s+)?petition)\b")
 
 # Dec 11, render 767: WFAA's "Dallas launches executive team to spearhead downtown sports district with Mavericks" (lead: "City
 # Manager Tolbert announced the creation of Dallas' NEXT Executive Delivery Team, who'll lead development of the downtown sports and
@@ -3070,6 +3084,8 @@ def another_dfw_citys_government(title: str, metroplex_only: bool = False) -> bo
     places = set(_NON_TARRANT_PLACES) if metroplex_only else set(OTHER_METROS) | set(_NON_TARRANT_PLACES)
     if re.search(_CITY_BODY_SUBJECT_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True
+    if re.search(_CITY_PETITION_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
+        return True                       # "Irving residents petitioning to give voters a say ..." (render 1257)
     if re.search(_CITY_SETS_UP_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
         return True                       # "Dallas launches executive team ..." is City Hall staffing (render 767)
     if re.search(_CITY_LAND_FMT.format(places="|".join(re.escape(p) for p in sorted(places))), low):
@@ -9307,12 +9323,33 @@ def past_forecast_day(caption: str, now_local) -> str:
     return m.group(1) if 1 <= back <= 3 else ""
 
 
+# Dec 25, render 1257: WFAA's "Little Elm victims want vandal identified after tires slashed days before Christmas" (cars
+# vandalized in the early hours of Dec. 22, published on Christmas Eve) was dropped on Christmas morning as "dated for a day
+# that has passed". There the holiday dates a deed already done, which stays news once the holiday has come; only a story set
+# ahead of the holiday (a pantry's need, a toy drive, the travel rush) goes stale with it. A crime, a death, a crash, a fire or
+# an injury the headline tells of is such a deed; a warning about one ("Police warn of package thefts ahead of Christmas") is
+# still set ahead of the day
+_HOLIDAY_DEED_RE = re.compile(r"\b(?:slash(?:ed|es|ing)?|vandal(?:s|ized|ised|ism)?|dies|injur(?:ed|ies|y)|destroy(?:ed|s)|"
+                              r"burn(?:ed|t)|hospitali[sz]ed)\b|"
+                              r"\b(?:to|in|after|by|from)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+)?fire\b", re.I)   # "loses home to fire"
+_HOLIDAY_WARNING_RE = re.compile(r"\b(?:warn(?:s|ed|ing|ings)?|tips?|how to|safety|prevent(?:s|ing)?|protect(?:s|ing)?|avoid|"
+                                 r"prepar(?:e|es|ing)|watch out|beware|remind(?:s|er|ers)?)\b", re.I)
+
+
+def holiday_dates_a_deed(title: str) -> bool:
+    """'... after tires slashed days before Christmas': the holiday says when a crime, a death, a crash, a fire or an injury
+    happened, and the story stays news once the holiday has come (render 1257); a warning about one does not."""
+    t = title or ""
+    return bool(_INCIDENT_WORDS_RE.search(t) or _HOLIDAY_DEED_RE.search(t) or fire_incident(t)) and \
+        not _HOLIDAY_WARNING_RE.search(t)
+
+
 def stale_dated_title(title: str, now_local) -> bool:
     """'Fort Worth forecast for Tuesday, November 17' on a Thursday is not news; a title dated before today is dropped.
     So is a headline set "ahead of" a holiday that has come: Nov 26, render 265, "Dallas food pantry sees increased need ahead
     of Thanksgiving" was drafted for Thanksgiving morning."""
     h = _AHEAD_OF_HOLIDAY_RE.search(title or "")
-    if h:
+    if h and not holiday_dates_a_deed(title):          # "tires slashed days before Christmas" dates the crime (render 1257)
         name, today = h.group(1).lower(), now_local.date()
         # the shared holiday table puts New Year's in the coming January; in January itself the holiday has just come
         when = today.replace(month=1, day=1) if name.startswith("new year") and today.month == 1 else _holiday_date(name, today.year)

@@ -2512,3 +2512,54 @@ def test_render_1255_heartwarming_feature_in_the_sports_feed_is_another_citys(se
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert not kept
     assert [r for _, r in dropped] in (["another city's community feature"], ["another city's arts or culture feature"]), dropped
+
+
+def test_render_1257_a_crime_days_before_christmas_and_another_citys_casino_petition(settings, tmp_path):
+    """Dec 25, render 1257: WFAA's "Little Elm victims want vandal identified after tires slashed days before Christmas" was
+    dropped on Christmas morning as "dated for a day that has passed" (the holiday dates the crime, not an event set ahead of
+    it), and its "Irving residents petitioning to give voters a say in whether to allow gambling in their city" as "a gambling
+    pitch that names no Texas place" (Irving is one). Both stay dropped, for the right reasons."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import another_dfw_citys_government, gambling_advertorial, holiday_dates_a_deed, stale_dated_title
+    tz = ZoneInfo("America/Chicago")
+    christmas = datetime(2026, 12, 25, 6, 42, tzinfo=tz)
+    vandal = "Little Elm victims want vandal identified after tires slashed days before Christmas"
+    assert holiday_dates_a_deed(vandal)
+    assert not stale_dated_title(vandal, christmas)
+    assert not stale_dated_title("Fort Worth woman killed in crash days before Christmas", christmas)
+    assert not stale_dated_title("Family loses home to fire days before Christmas", christmas)
+    # a story set ahead of the holiday, or a warning about one, still goes stale with it
+    assert stale_dated_title("Toy drive collects gifts ahead of Christmas", christmas)
+    assert stale_dated_title("Police warn of package thefts ahead of Christmas", christmas)
+    assert stale_dated_title("Fire department collects toys ahead of Christmas", christmas)
+    assert stale_dated_title("Dallas food pantry sees increased need ahead of Thanksgiving", datetime(2026, 11, 26, 9, tzinfo=tz))
+
+    petition = "Irving residents petitioning to give voters a say in whether to allow gambling in their city"
+    lead = ("The petition, launched under the slogan \"Don't Vegas my Irving,\" would place a proposed amendment on the May 2027 "
+            "ballot to ban casino gaming in Irving.")
+    assert not gambling_advertorial(petition, lead)
+    assert gambling_advertorial("Game Show Sets Have Found a Second Life on Interactive Live Streams",
+                                "Some streams let adults wager on the action and take the challenge")   # "allen" in "challenge"
+    assert another_dfw_citys_government(petition)
+    assert another_dfw_citys_government("Frisco homeowners gather signatures to stop data center")
+    assert not another_dfw_citys_government("Fort Worth residents petition to put streetlights on the ballot")
+    assert not another_dfw_citys_government("Grapevine residents petition for casino vote")
+    assert not another_dfw_citys_government("Irving residents mourn teen killed in crash")
+
+    now = datetime(2026, 12, 25, 12, 42, tzinfo=timezone.utc)
+    little_elm = Story(id="le", source="WFAA", source_kind="rss", title=vandal,
+                       summary="Neighbors come together to share video of suspect after multiple cars vandalized in the early "
+                               "morning hours of December 22.",
+                       url="https://www.wfaa.com/article/news/local/denton-county/little-elm-victims-want-vandal-identified-after-"
+                           "tires-slashed-days-before-christmas/287-a8a6101d-19d0-4ebe-bb10-add68beddde8",
+                       published=datetime(2026, 12, 25, 0, 33, tzinfo=timezone.utc),
+                       extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": ["denton-county", "news", "local", "crime"]})
+    irving = Story(id="irv", source="WFAA", source_kind="rss", title=petition, summary=lead,
+                   url="https://www.wfaa.com/article/news/local/dallas-county/irving-residents-petitioning-give-voters-say-in-"
+                       "whether-allow-gambling-city/287-add10494-badc-4590-98f8-3e81a507414f",
+                   published=datetime(2026, 12, 25, 7, 26, tzinfo=timezone.utc),     # (it ran Dec 23; fresh here for the rule)
+                   extra={"feed_title": "WFAA RSS Feed: local", "feed_tags": ["dallas-county", "news", "local"]})
+    kept, dropped = filter_stories([little_elm], settings, State(tmp_path / "le.json"), now)
+    assert not kept and [r for _, r in dropped] == ["another city's police blotter"], dropped
+    kept, dropped = filter_stories([irving], settings, State(tmp_path / "irv.json"), now)
+    assert not kept and [r for _, r in dropped] == ["another city's government"], dropped
