@@ -16887,3 +16887,52 @@ def test_render_1255_a_stations_own_crews_are_named(settings):
     assert station_voice('"Our crews worked all night," the fire chief said.', "WFAA") == \
         '"Our crews worked all night," the fire chief said.'
     assert station_voice("Fans cheered for our team at AT&T Stadium.", "WFAA") == "Fans cheered for our team at AT&T Stadium."
+
+
+def test_render_1261_a_headline_that_says_who_investigates_what_opens_a_caption_that_never_names_it(settings):
+    """Dec 25, render 1261: WFAA's "Fort Worth police investigating fatal shooting, authorities say" came with one sentence, "A
+    meeting between two men Thursday afternoon turned violent, according to police, who believe it was an isolated incident.",
+    and every run from Christmas Eve on held it ("the caption never names what the headline is about"): nothing in the caption
+    said anyone was shot, and the page is closed to us. The headline's own statement opens it, in a sentence of its own. A lead
+    that tells it ("... was fatally shot ...") names the headline's "fatal shooting": a word's irregular forms are the word."""
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.writer import investigation_sentence, write_copy
+    headline = "Fort Worth police investigating fatal shooting, authorities say"
+    assert off_subject("Police said a man was fatally shot Thursday afternoon after a meeting between two men turned violent.",
+                       headline) == ""
+    assert off_subject("A man was shot on the east side, police said.", "Man shooting suspect arrested in Haltom City") == ""
+    assert off_subject("The suspects fled in a stolen pickup.", "Police chase ends after suspects flee with pickup") == ""
+    assert off_subject("A meeting between two men Thursday afternoon turned violent, according to police, who believe it was "
+                       "an isolated incident.", headline)
+    assert investigation_sentence("Fort Worth police investigating fatal shooting, authorities say") == \
+        "Fort Worth police are investigating a fatal shooting."
+    assert investigation_sentence("Tarrant County Sheriff's Office investigating deadly crash near Azle") == \
+        "Tarrant County Sheriff's Office is investigating a deadly crash near Azle."
+    assert investigation_sentence("Arlington police investigate overnight shooting") == \
+        "Arlington police are investigating an overnight shooting."
+    assert investigation_sentence("Fort Worth police investigating fatal shooting in east Fort Worth, police say") == \
+        "Fort Worth police are investigating a fatal shooting in east Fort Worth."
+    # a headline of any other shape gives nothing to open with
+    for t in ("Fort Worth police investigating after man found dead in creek", "Police: Man shot during argument",
+              "Fort Worth police chief investigating claims", "Man shot as police investigating robbery",
+              "Man identified in fatal Fort Worth shooting that reportedly stemmed from argument"):
+        assert investigation_sentence(t) == "", t
+    now = datetime(2026, 12, 25, 15, 0, tzinfo=timezone.utc)
+    url = ("https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-police-investigating-fatal-shooting-authorities-say/"
+           "287-54d2739f-a1e6-45e0-89ef-98f245e61cb4")
+    lead = ("A meeting between two men Thursday afternoon turned violent, according to police, who believe it was an isolated "
+            "incident.")
+    st = Story(id="e3b00998bf2b5402", source="WFAA", source_kind="rss", title="Fort Worth police investigating fatal shooting, authorities say",
+               summary=lead, url=url, published=datetime(2026, 12, 25, 5, 1, 13, tzinfo=timezone.utc), category_hint="crime",
+               extra={"scope": "local"})
+    copy, writer = write_copy(st, settings, now)
+    assert not copy.skip, copy.skip_reason
+    assert copy.caption.startswith("Fort Worth police are investigating a fatal shooting. A meeting between two men"), copy.caption
+    assert caption_problems(copy, st, writer=writer) == []
+    # a lead that says what happened keeps its place: the headline's statement would only say it again
+    told = Story(id="t1261", source="WFAA", source_kind="rss", title="Fort Worth police investigating fatal shooting, authorities say",
+                 summary="Police said a man was fatally shot Thursday afternoon after a meeting between two men turned violent.",
+                 url=url + "-2", published=datetime(2026, 12, 25, 5, 1, 13, tzinfo=timezone.utc), category_hint="crime",
+                 extra={"scope": "local"})
+    copy, _ = write_copy(told, settings, now)
+    assert copy.caption.startswith("Police said a man was fatally shot"), copy.caption

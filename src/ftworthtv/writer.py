@@ -2672,6 +2672,33 @@ def station_voice(text: str, outlet: str) -> str:
                    for part in _QUOTE_SPLIT_RE.split(text))
 
 
+# Dec 25, render 1261: WFAA's "Fort Worth police investigating fatal shooting, authorities say" came with one sentence, "A meeting
+# between two men Thursday afternoon turned violent, according to police, who believe it was an isolated incident.", which never
+# says anyone was shot: every run from Christmas Eve on held its caption as off its subject (`checks.off_subject`), and the page
+# is closed to us. A headline that says who is investigating what is the news in a sentence of its own ("Fort Worth police are
+# investigating a fatal shooting."), and it opens a caption whose sentences never name it; any other headline adds nothing
+_INVESTIGATING_RE = re.compile(
+    r"^(?P<who>(?:[A-Z][\w.'’-]*\s+){0,4}(?i:police|sheriff['’]s office|deputies|firefighters|fire officials|officials|"
+    r"authorities|troopers|investigators))\s+(?:are\s+|is\s+)?investigat(?:ing|es?)\s+"
+    r"(?P<what>(?:(?:a|an|the)\s+)?(?:(?:fatal|deadly|overnight|early-morning|possible|suspicious|apparent|weekend)\s+){0,2}"
+    r"(?:shooting|stabbing|crash|fire|homicide|death|murder|hit-and-run|robbery|explosion|collision))"
+    r"(?P<where>\s+(?:in|on|at|near|outside|along)\s+[^,]{3,60}?)?"
+    r"(?:,\s*(?:authorities|police|officials)\s+say)?\s*$")
+
+
+def investigation_sentence(title: str) -> str:
+    """'Fort Worth police investigating fatal shooting, authorities say' -> 'Fort Worth police are investigating a fatal
+    shooting.'; '' for a headline of any other shape."""
+    m = _INVESTIGATING_RE.match(collapse_ws(title or ""))
+    if not m:
+        return ""
+    who, what, where = m.group("who"), m.group("what"), m.group("where") or ""
+    verb = "is" if re.search(r"office$", who, re.I) else "are"
+    if not re.match(r"(?:a|an|the)\s", what, re.I):
+        what = ("an " if what[0].lower() in "aeiou" else "a ") + what
+    return f"{who[0].upper()}{who[1:]} {verb} investigating {what}{where}."
+
+
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
     """One or two plain sentences, the way the Dallas Texas TV page writes: 'Kid Cudi joins Kanye at AT&T',
     'Things got heated between Cowboys and 49ers fans at Texas Live during the game. Arlington police responded to the scene. 🚨'"""
@@ -2758,6 +2785,11 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
     if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
         sents = sents[:3] + [dated]
+    opener = investigation_sentence(story.title or "") if sents and story.source_kind in ("rss", "video") else ""
+    if opener:                            # the lead never says what is investigated: the headline's statement opens (render 1261)
+        from .checks import off_subject
+        if off_subject(" ".join(sents), story.title or ""):
+            sents = [opener] + sents[:3]
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:

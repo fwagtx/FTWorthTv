@@ -199,20 +199,31 @@ def _marks(text: str) -> set[str]:
     return {m.replace("-", "") for m in _MARK_RE.findall(_norm(text))}
 
 
+# Dec 25, render 1261: "Police said a man was fatally shot Thursday afternoon ..." tells the "fatal shooting" of its headline, but
+# the stems the check compares are cut by suffix, so "shot" and "fatally" were other words to it. A word's irregular forms and its
+# adverb are the same word here
+_LEMMAS = {"shot": "shoot", "fatally": "fatal", "stole": "steal", "stolen": "steal", "fled": "flee"}
+
+
+def _lemma(w: str) -> str:
+    s = _stem(w)
+    return _LEMMAS.get(s, s)
+
+
 def off_subject(caption: str, headline: str) -> str:
     """Dec 2, render 465: the caption of WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
     was only "Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).": a caption that shares no word with its headline
     tells some other part of the story, and the reader never learns what happened. A name with a number in it ("F-35") is a
     word, and two words that make one of the headline's ("fly over", "flyover") name it too (render 1161)."""
-    title = {_stem(w) for w in _words(headline)}
-    body = {_stem(w) for w in _words(caption)}
+    title = {_lemma(w) for w in _words(headline)}
+    body = {_lemma(w) for w in _words(caption)}
     if len(title) >= 2 and body and not (title & body):
         if _marks(headline) & _marks(caption):
             return ""
         if _acronyms(headline) & _acronyms(caption):
             return ""
         raw = re.findall(r"[a-z]+", _norm(caption))
-        if title & {_stem(a + b) for a, b in zip(raw, raw[1:])}:
+        if title & {_lemma(a + b) for a, b in zip(raw, raw[1:])}:
             return ""
         return "the caption never names what the headline is about"
     return ""
