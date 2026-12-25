@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-25T13:02:31.612233+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-061231/03-irving-police-fatally-shoot-man-with-a-knife-dur/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-061231/03-irving-police-fatally-shoot-man-with-a-knife-dur/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says",
+    "caption": "Irving police fatally shot a man who was armed with a knife during a mental health-related call on Christmas Eve, the department said. Police were called to the 4500 block of N. O'Connor Road just after 3 p.m. Thursday for a mental health-related disturbance.\n\nIrving PD said an officer with the Crisis Response Unit also responded. During their investigation, officers found a man armed with a knife inside the home.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/irving-police-fatal-shooting-mental-health-call-christmas-eve-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a34d76c3ae4bc670",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says",
+    "summary": "Irving police fatally shot a man who was armed with a knife during a mental health-related call on Christmas Eve, the department said. Police were called to the 4500 block of N. O'Connor Road just after 3 p.m. Thursday for a mental health-related disturbance. Irving PD said an officer with the Crisis Response Unit also responded. During their investigation, officers found a man armed with a knife inside the home. Irving PD said the man was given verbal commands to drop the knife; however, he did not comply and kept moving towards the officers. An officer deployed a less-lethal weapon, the report states, but the man continued moving toward officers while armed with the knife. According to the report, the officers feared for their safety and fired their weapons, hitting the man. Officers provided medical aid until the Irving Fire Department arrived and took the man to the hospital, where…",
+    "url": "https://www.cbsnews.com/texas/news/irving-police-fatal-shooting-mental-health-call-christmas-eve-2026/",
+    "published": "2026-12-25T04:30:25+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2019/09/19/c184cba2-877b-4676-84b9-6d191eacbbf0/thumbnail/1024x576/ad684f4461f7b9a044cecb2c99e14305/irving.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-24T20:11:00-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.3055
+  }
+}
