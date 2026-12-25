@@ -16995,3 +16995,46 @@ def test_render_1264_one_killing_two_outlets_is_one_story_and_a_holiday_is_no_sh
                  PublishResult(ok=True, publisher="dryrun", post_id="i"), datetime(2026, 12, 25, 13, 16, tzinfo=timezone.utc), "2026-12-25")
     kept, dropped = filter_stories([story], settings, alone, now)
     assert not any("already posted" in r for _, r in dropped), dropped
+
+
+def test_render_1269_a_dek_that_says_legislative_is_about_a_headlines_legislation(settings):
+    """Dec 25, render 1269: the Fort Worth Report's "A Tarrant lawmaker's bill aims to target spinal birth defect through food
+    legislation" lost its dek ("State Rep. Salman Bhojani's proposal ahead of next year's legislative session would require the
+    fortification of masa with folic acid.") as a description about something else, so its summary was the page's body, which
+    opens on a mother's third pregnancy, and the caption told the anecdote and never the bill: the caption check stopped it.
+    "Legislation" and "legislative" are one word; so are a word's other derived forms, and a short root stays whole."""
+    from unittest import mock
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.sources import article as art
+    from ftworthtv.sources.rss import about_headline, parse_feed
+    from ftworthtv.textutil import derived_root
+    from ftworthtv.writer import write_copy
+    assert {derived_root(w) for w in ("legislation", "legislativ", "legislative", "legislator", "legislatur")} == {"legisl"}
+    assert derived_root("governor") == "govern" and derived_root("structur") == derived_root("structure") == "struct"
+    assert derived_root("election") == "election" and derived_root("station") == "station"
+    assert derived_root("question") == "question" and derived_root("billion") == "billion"
+    title = "A Tarrant lawmaker’s bill aims to target spinal birth defect through food legislation"
+    dek = ("State Rep. Salman Bhojani’s proposal ahead of next year’s legislative session would require the fortification of "
+           "masa with folic acid.")
+    anecdote = ("During Martha Lopez’s third pregnancy, her baby did not kick or move as much as her first two, but she wasn’t "
+                "overly concerned. Her first two children were boys, and she thought maybe the third was a baby girl. The "
+                "prenatal clinic gave her a piece of paper and told her to take note of when she felt the baby move. She doesn’t "
+                "remember making many marks.")
+    assert about_headline(title, dek)
+    assert off_subject(anecdote, title) and not off_subject(dek, title)
+    url = "https://fortworthreport.org/2026/12/25/a-tarrant-lawmakers-bill-aims-to-target-spinal-birth-defect-through-food-legislation/"
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Fort Worth Report</title>
+<item><title>{title}</title><link>{url}</link><pubDate>Fri, 25 Dec 2026 18:00:00 +0000</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+    cfg = next(c for c in settings.sources["rss"] if "fortworthreport.org/feed" in c.get("url", ""))
+    now = datetime(2026, 12, 25, 18, 13, tzinfo=timezone.utc)
+    [story] = parse_feed(cfg, feed, now)
+    assert story.summary == dek
+    page = {"summary": anecdote + " Bhojani’s bill would require masa makers to add folic acid.", "description": dek,
+            "credit": "McKinnon Rice | Fort Worth Report"}
+    with mock.patch.object(art, "fetch_article", lambda u: page):
+        art.enrich(story)
+    assert story.summary == dek
+    copy, writer = write_copy(story, settings, now, force_template=True)
+    assert "masa" in copy.caption and "Martha" not in copy.caption, copy.caption
+    assert not caption_problems(copy, story, writer=writer), copy.caption

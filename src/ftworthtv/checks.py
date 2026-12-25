@@ -15,6 +15,7 @@ import re
 from urllib.parse import urlparse
 
 from .models import PostCopy, PostDraft, Story
+from .textutil import derived_root
 
 log = logging.getLogger(__name__)
 
@@ -207,7 +208,9 @@ _LEMMAS = {"shot": "shoot", "fatally": "fatal", "stole": "steal", "stolen": "ste
 
 def _lemma(w: str) -> str:
     s = _stem(w)
-    return _LEMMAS.get(s, s)
+    s = _LEMMAS.get(s, s)
+    # Dec 25, render 1269: "legislation" and "legislative", "investigation" and "investigators" (textutil.derived_root)
+    return derived_root(s)
 
 
 def off_subject(caption: str, headline: str) -> str:

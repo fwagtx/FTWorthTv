@@ -10,7 +10,7 @@ import feedparser
 from .. import http
 from ..config import Settings
 from ..models import Story
-from ..textutil import collapse_ws, stable_id, strip_html, truncate
+from ..textutil import collapse_ws, derived_root, stable_id, strip_html, truncate
 
 log = logging.getLogger(__name__)
 _IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
@@ -128,7 +128,8 @@ def about_headline(title: str, text: str) -> bool:
     spelled = t | _words(" ".join(_TITLE_ALIASES[w] for w in t if w in _TITLE_ALIASES))
     # Nov 27, render 317: WFAA's "Fort Worth police tighten pursuit policy ..." lost "Nearly 1,000 police pursuits over five
     # years resulted in hundreds of crashes and 10 deaths." for "pursuit" against "pursuits": words are compared by their stems
-    shared = len({_stem(w) for w in spelled} & {_stem(w) for w in _words(text[:700])})
+    # Dec 25, render 1269: "legislation" in the headline is the dek's "legislative": a word's derived forms are the same word
+    shared = len({derived_root(_stem(w)) for w in spelled} & {derived_root(_stem(w)) for w in _words(text[:700])})
     # Nov 27, render 325: WFAA's "Arlington police investigating fatal apartment complex shooting, officials say" lost "Police say
     # the victim was found dead in the parking lot Friday evening.": a one-line dek words the headline its own way ("found dead"
     # for "fatal"), so a short description needs one shared word; the broken feed's long, repeated article still needs two

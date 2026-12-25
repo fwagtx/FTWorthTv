@@ -27,6 +27,24 @@ def strip_html(text: str | None) -> str:
     return collapse_ws(text)
 
 
+# Dec 25, render 1269: the Fort Worth Report's "A Tarrant lawmaker's bill aims to target spinal birth defect through food
+# legislation" lost its dek ("State Rep. Salman Bhojani's proposal ahead of next year's legislative session would require the
+# fortification of masa with folic acid.") as a description about something else, and its caption was then the article's opening
+# anecdote, which the caption check stopped: the stems the checks compare are cut by inflection only, so "legislation" and
+# "legislative" were two words. A word's derived forms (-ation, -ative, -ator, -ature, -ion, -ive, -or, -ure) share one root
+# when six letters or more are left; the stem may already have lost its final "e" ("legislativ", "structur")
+_DERIVED_RE = re.compile(r"(?:ation|ativ|ator|atur|ion|iv|or|ur)e?$")
+
+
+def derived_root(stem: str) -> str:
+    """One root for a word's derived forms, taken from its inflection stem: 'legislation', 'legislativ(e)', 'legislator' and
+    'legislatur(e)' -> 'legisl'; 'investigation', 'investigator' -> 'investig'; 'governor' -> 'govern'; 'structur(e)' ->
+    'struct'. With fewer than six letters left the stem stays whole ('election', 'education', 'station', 'question')."""
+    w = (stem or "").lower()
+    m = _DERIVED_RE.search(w)
+    return w[: m.start()] if m and m.start() >= 6 else w
+
+
 def collapse_ws(text: str) -> str:
     return _WS_RE.sub(" ", text or "").strip()
 
