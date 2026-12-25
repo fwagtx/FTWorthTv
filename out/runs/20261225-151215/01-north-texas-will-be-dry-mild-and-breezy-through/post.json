@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-151215/01-north-texas-will-be-dry-mild-and-breezy-through/post.jpg",
+    "credit": "Photo: Bob 123ehhdee via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Skyline_2025_(cropped).jpg",
+    "photo_id": "lib-fort-worth-skyline-2025-cropped-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-151215/01-north-texas-will-be-dry-mild-and-breezy-through/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas will be dry, mild and breezy through New Year's",
+    "caption": "North Texas will be dry, breezy and mild as we head through the weekend, next week and into the new year. Friday night will be mostly clear, breezy and chilly.\n\nOvernight lows will dip into the low 40s with a few wind chills in the 30s, but mainly above freezing. Saturday looks to be sunny and windy with mild temperatures.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/north-texas-will-be-dry-mild-and-breezy-through-the-new-year/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "06e427d31fff9c68",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "North Texas will be dry, mild and breezy through New Year's",
+    "summary": "Overnight lows will dip into the low 40s with a few wind chills in the 30s, but mainly above freezing. North Texas will be dry, breezy and mild as we head through the weekend, next week and into the new year. Friday night will be mostly clear, breezy and chilly. Overnight lows will dip into the low 40s with a few wind chills in the 30s, but mainly above freezing. Saturday looks to be sunny and windy with mild temperatures. Afternoon highs will climb into the upper-60s with driving south winds gusting over 30 mph. The fire danger will remain elevated. Sunday will be a little cooler, sunny and breezy. Morning lows will start in the 30s, but stay above freezing with afternoon highs in the low-60s. Next week will start with chilly mornings in the 30s, but the sun will warm the afternoons with highs in the upper-50s to low-60s. It will stay dry. Late next week will be partly cloudy and…",
+    "url": "https://www.cbsnews.com/texas/news/north-texas-will-be-dry-mild-and-breezy-through-the-new-year/",
+    "published": "2026-12-25T20:48:04+00:00",
+    "category_hint": null,
+    "image_url": "https://assets1.cbsnewsstatic.com/hub/i/r/2025/07/21/5630f036-9619-4594-b61d-c21dd6be11d4/thumbnail/1024x576/ad69b053adef564f17c6018d4f69dfe4/gettyimages-1338225376.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local",
+        "Weather"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-25T14:48:04-06:00"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.9797
+  }
+}
