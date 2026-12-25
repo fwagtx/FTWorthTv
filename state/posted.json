@@ -9923,6 +9923,11 @@
       "reason": "WFAA YouTube 'North Texas woman will return to the Macy's Thanksgiving Day Parade' names no town in its title or description: not clearly Fo",
       "title": "North Texas woman will return to the Macy's Thanksgiving Day Parade years after participating"
     },
+    "2e927f32245c6623": {
+      "at": "2026-12-25T15:17:42.851797+00:00",
+      "reason": "a station feature video that names no place nearer than North Texas: a video is shared as a link, and this is not clearly Fort Worth news",
+      "title": "North Texas Santa spreads holiday cheer after lifesaving transplant"
+    },
     "2f3abe3a9ae80538": {
       "at": "2026-11-22T12:47:08.192076+00:00",
       "reason": "CBS Texas video of a cold front due Saturday night: stale by Sunday morning, and WFAA's 7-day forecast video is scheduled at 6:55"
@@ -12218,11 +12223,6 @@
   },
   "total_posts": 652,
   "tried": {
-    "086b0c38018b9a53": {
-      "at": "2026-12-24T15:12:56.557441+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "College Football Playoff Christmas wish list: What all eight teams need most to win a national title"
-    },
     "0e28caa6c6ada445": {
       "at": "2026-12-25T02:42:38.751482+00:00",
       "reason": "no summary to post: the feed gave only a headline",
