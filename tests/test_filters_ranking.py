@@ -2409,3 +2409,65 @@ def test_render_1246_north_texas_answering_a_theft_off_our_side_is_that_citys(se
     assert infer_category(s) == "community"
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert not kept and dropped[0][1] == "another city's community feature", (kept, dropped)
+
+
+def test_render_1249_children_dying_after_a_skipped_house_fire_is_regional_news(settings, tmp_path):
+    """Dec 24, render 1249: the session skipped CBS News Texas' "3 children hospitalized after Christmas Eve house fire in Kaufman
+    County, officials say" as another city's house fire, no one killed. Two of the children died, and both tellings of it were
+    dropped: NBC 5's "Two children die after Christmas Eve house fire in Forney" as an old story ("on Christmas Eve" was read as
+    a death on a Christmas Day that had not come yet) and WFAA's "2 children dead ..." as another outlet's version of the skipped
+    story. A death is what makes another city's house fire regional news; "on Christmas Eve" is dated to the eve."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_citys_house_fire, death_since, holiday_not_yet
+
+    nbc_title = "Two children die after Christmas Eve house fire in Forney"
+    nbc_lead = ("Two children died after firefighters rescued three minors from a burning home in Forney on Christmas Eve, the "
+                "Kaufman County Fire Marshal’s Office said Thursday. Authorities received a 911 call at approximately 12:30 p.m. "
+                "reporting a fire inside a home in the 3100 block of Marble Falls Drive. Firefighters found three minors inside the "
+                "residence, rescued them and provided emergency medical care at the scene. All three were airlifted to area "
+                "hospitals, where two died from their injuries, officials said.")
+    for hour in (15, 21, 23):
+        assert not holiday_not_yet(nbc_title, nbc_lead, datetime(2026, 12, 24, hour, 16, tzinfo=timezone.utc))
+    assert not holiday_not_yet("Man killed after New Year's Eve party shooting", "", datetime(2026, 12, 31, 20, 0, tzinfo=timezone.utc))
+    # a death on the holiday itself, or the night before one that has not come, is still an old story brought back
+    assert holiday_not_yet("Man killed on Christmas in Dallas crash", "", datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
+    assert holiday_not_yet("Crash report details how Fort Worth CEO, two children were killed the night before Thanksgiving", "",
+                           datetime(2026, 11, 23, 15, 0, tzinfo=timezone.utc))
+    assert holiday_not_yet("Two killed on Christmas Eve in Grand Prairie crash", "", datetime(2026, 12, 20, 15, 0, tzinfo=timezone.utc))
+
+    skipped = "3 children hospitalized after Christmas Eve house fire in Kaufman County, officials say"
+    assert another_citys_house_fire(skipped)
+    assert not another_citys_house_fire(nbc_title)
+    assert not another_citys_house_fire("2 children dead after Christmas Eve house fire in Forney")
+    assert another_citys_house_fire("Forney family escapes house fire on Christmas Eve")
+    assert another_citys_house_fire("Forney soldier's family escapes Christmas Eve house fire")      # "die" is a word, not a stem
+    assert death_since("2 children dead after Christmas Eve house fire in Forney", skipped)
+    assert death_since(nbc_title, skipped)
+    assert not death_since("3 children airlifted after Christmas Eve house fire in Forney", skipped)
+    assert not death_since("Woman dies after Forney house fire", "Woman killed in Forney house fire")
+
+    now = datetime(2026, 12, 25, 2, 42, tzinfo=timezone.utc)
+    state = State(tmp_path / "state.json")
+    state.mark_skipped("eb8f997b2f723a01", "another city's house fire: one home in Forney (Kaufman County), no one killed",
+                       datetime(2026, 12, 24, 23, 44, tzinfo=timezone.utc), title=skipped)
+    nbc = Story(id="nbc-forney-1249", source="NBC 5 DFW", source_kind="rss", title=nbc_title, summary=nbc_lead,
+                url="https://www.nbcdfw.com/news/local/christmas-eve-fire-forney/4121703/",
+                published=datetime(2026, 12, 24, 21, 16, 33, tzinfo=timezone.utc))
+    wfaa = Story(id="wfaa-forney-1249", source="WFAA", source_kind="rss",
+                 title="2 children dead after Christmas Eve house fire in Forney",
+                 summary=("Three girls, ages 8, 11 and 14, were rescued from a burning home Thursday afternoon. Two later died "
+                          "from their injuries."),
+                 url="https://www.wfaa.com/article/news/local/forney-fire-sends-3-children-to-hospitals/287-51aa71ab-6c4c-440c-b70f-1e177bea4bf6",
+                 published=datetime(2026, 12, 25, 2, 20, 16, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([nbc, wfaa], settings, state, now)
+    reasons = {s.id: why for s, why in dropped}
+    assert not any("old story" in why or "session skipped" in why or "house fire" in why for why in reasons.values()), reasons
+    assert {s.id for s in kept} & {"nbc-forney-1249", "wfaa-forney-1249"}, reasons
+
+    # the hospitalized telling itself, from another outlet, is still the skipped story
+    abc = Story(id="other-forney-1249", source="FOX 4", source_kind="rss",
+                title="3 children airlifted after Christmas Eve house fire in Forney",
+                summary="Three children were airlifted to hospitals after a house fire in Forney on Thursday afternoon.",
+                url="https://www.fox4news.com/news/forney-house-fire-3-children-airlifted", published=now)
+    kept, dropped = filter_stories([abc], settings, state, now)
+    assert not kept and dropped, (kept, dropped)

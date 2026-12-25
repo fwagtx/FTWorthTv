@@ -2587,7 +2587,11 @@ def archive_replay(title: str) -> bool:
 _HOLIDAYS = r"thanksgiving|christmas|new year'?s|fourth of july|july 4(?:th)?|independence day|halloween|labor day|memorial day"
 # the event is dated to a holiday's eve, or to the holiday itself or after it; "days before Thanksgiving" is true today
 _HOLIDAY_EVE_RE = re.compile(rf"\b(?:the night before|the eve of)\s+({_HOLIDAYS})\b|\b({_HOLIDAYS})\s+eve\b", re.I)
-_HOLIDAY_ON_RE = re.compile(rf"\b(?:on|after|during|over|the day after)\s+({_HOLIDAYS})\b|\b({_HOLIDAYS})\s+(?:day|morning|night|weekend)\b", re.I)
+# Dec 24, render 1249: NBC 5's "Two children died after firefighters rescued three minors from a burning home in Forney on
+# Christmas Eve", dated that afternoon, was dropped as an old story: "on Christmas" was read without the "Eve" after it, as a
+# death on a Christmas Day that had not come yet. "On Christmas Eve" and "after New Year's Eve" are dated to the eve
+_HOLIDAY_ON_RE = re.compile(rf"\b(?:on|after|during|over|the day after)\s+({_HOLIDAYS})\b(?!\s+eve\b)|"
+                            rf"\b({_HOLIDAYS})\s+(?:day|morning|night|weekend)\b", re.I)
 _PAST_HARM_RE = re.compile(r"\b(?:were|was) (?:killed|shot|found|hurt|injured)\b|\b(?:killed|died|dies|stabbed|murdered|drowned|crashed)\b|"
                            r"\b(?:fatally shot|shot and killed|(?:man|woman|teen|boy|girl|person|people|officer|deputy|\d+) shot)\b", re.I)
 _DATED_PAST_RE = re.compile(r"\b(?:years? (?:ago|after|later|since)|anniversary|last year|a year after|since 20\d\d|in 20\d\d)\b", re.I)
@@ -3624,6 +3628,19 @@ _BIG_FIRE_RE = re.compile(r"\b(?:\d-alarm|two-alarm|three-alarm|four-alarm|five-
 _OTHER_DFW_COUNTY_NAMES = tuple(sorted(f"{c.replace('-', ' ')} county" for c in DFW_COUNTIES if c != "tarrant"))
 
 
+# Dec 24, render 1249: two of the three children the Forney fire sent to hospitals died, and NBC 5's "Two children die after
+# Christmas Eve house fire in Forney" still read as a fire with no one killed ("die" was not a death word). Three hours after the
+# session skipped CBS News Texas' "3 children hospitalized ..." as another city's house fire, WFAA's "2 children dead after
+# Christmas Eve house fire in Forney" was dropped as another outlet's version of the skipped story. A death the skipped telling
+# did not carry is the development that makes it regional news, not the same story again
+_DEATH_WORD_RE = re.compile(r"\b(?:dead|die|dies|died|dying|killed|kills|deadly|death|deaths|fatal|fatally|fatalities)\b", re.I)
+
+
+def death_since(title: str | None, earlier: str | None) -> bool:
+    """The headline reports a death that the earlier headline did not."""
+    return bool(_DEATH_WORD_RE.search(title or "")) and not _DEATH_WORD_RE.search(earlier or "")
+
+
 def another_citys_house_fire(title: str) -> bool:
     """'Dallas family escapes devastating Thanksgiving Day fire': one home's fire in another DFW city, with no one killed, is that
     city's news (Nov 27, render 301; the Forney fires of Nov 30 and Dec 24 with people airlifted too, renders 419 and 1242); a
@@ -3636,7 +3653,8 @@ def another_citys_house_fire(title: str) -> bool:
         return False
     if _BIG_FIRE_RE.search(title or ""):
         return False
-    return not any(w in low for w in ("dead", "dies", "died", "killed", "kills", "deadly", "death", "fatal"))
+    return not (any(w in low for w in ("dead", "dies", "died", "killed", "kills", "deadly", "death", "fatal"))
+                or _DEATH_WORD_RE.search(low))
 
 
 def another_citys_blotter(title: str) -> bool:
@@ -8739,8 +8757,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, f"a team's arena project the page has posted {VENUE_SAGA_POSTS} times in two days: {saga[:60]}"))
             continue
         # Nov 24: WFAA's "Texas A&M names Dr. John Thornton as Interim Athletic Director", a day after the session skipped ESPN's
-        stwin = next((t for t in skipped_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)
-                      or same_hours_guide(story.title, t)), None)
+        stwin = next((t for t in skipped_titles if (same_story(story.title, t) or same_event(story.title, story.summary or "", t)
+                                                    or same_hours_guide(story.title, t)) and not death_since(story.title, t)), None)
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))
             continue
