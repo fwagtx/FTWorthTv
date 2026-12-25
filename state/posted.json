@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 3
+    "2026-12-25": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -394,7 +394,8 @@
     },
     "2026-12-25": {
       "crime": 2,
-      "culture": 1
+      "culture": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -578,6 +579,7 @@
       "video": 2
     },
     "2026-12-25": {
+      "nws_forecast": 1,
       "rss": 2,
       "video": 1
     }
@@ -770,7 +772,7 @@
     },
     "2026-12-25": {
       "dfw": 2,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -931,7 +933,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T08:06:00-06:00",
+  "last_post_at": "2026-12-25T08:31:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9375,6 +9377,20 @@
       "title": "Fort Worth forecast for Sunday, December 20",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-25": {
+      "at": "2026-12-25T08:31:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "lead": "Sunny and a high of 62 in Fort Worth today.",
+      "mode": "photo",
+      "post_id": "485525825",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8439497028818977302",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Friday, December 25",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -12196,7 +12212,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 650,
+  "total_posts": 651,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12305,7 +12321,6 @@
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-downtown-fort-worth-in-2015-jpg",
     "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
     "lib-rain-on-a-blue-umbrella-jpg",
@@ -12384,7 +12399,8 @@
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-mac200010-jpg",
     "lib-terminal-d-near-d15-at-dfw-airport-2024-jpg",
-    "lib-downtown-fort-worth-jpg"
+    "lib-downtown-fort-worth-jpg",
+    "lib-amon-carter-museum-view-jpg"
   ],
   "version": 1
 }
