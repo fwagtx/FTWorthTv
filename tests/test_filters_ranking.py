@@ -2597,7 +2597,8 @@ def test_render_1260_news_about_betting_is_not_a_betting_promo(settings, tmp_pat
                  published=datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc),     # (it ran Dec 23; fresh here for the rule)
                  extra={"national": True})
     kept, dropped = filter_stories([espn], settings, State(tmp_path / "dk.json"), now)
-    assert not kept and dropped and all(r != "sports betting picks or promo, not news" for _, r in dropped), dropped
+    # (render 1267: and dropped as national, not as the gambling pitch its lead's "gambling related activities" read as)
+    assert not kept and [r for _, r in dropped] == ["national outlet, no watchlist or shared big-moment term"], dropped
     tribune = Story(id="tt", source="The Texas Tribune", source_kind="rss", title=bill, summary=bill_lead,
                     url="https://www.texastribune.org/2026/12/25/texas-sports-betting-bill-legislature/",
                     published=datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc))
@@ -2634,3 +2635,28 @@ def test_render_1263_a_feature_video_that_names_no_place_nearer_than_north_texas
                   extra={"video_id": "RWISjEQws74", "channel": "CBS Texas", "handle": "@CBSTexas"})
     kept, dropped = filter_stories([story], settings, State(tmp_path / "x.json"), now)
     assert not kept and dropped[0][1].startswith("a feature video that names no place nearer than North Texas"), dropped
+
+
+def test_render_1267_a_national_outlets_news_about_gambling_is_no_pitch_and_a_local_paid_post_still_is(settings, tmp_path):
+    """Dec 25, render 1267: with ESPN's feeds back, "DraftKings sued by California for offering daily fantasy sports contests"
+    passed betting_promo as news about betting (render 1260) and was then dropped as "a gambling pitch that names no Texas
+    place" on its lead's "unlawful bookmaking, pool setting, and other gambling related activities", the lawsuit's own words.
+    A national outlet's lawsuit, bill or ban goes on to the national rules; a local site's paid post that names no place is
+    still a pitch, a news word in its headline or not."""
+    now = datetime(2026, 12, 25, 17, 14, tzinfo=timezone.utc)
+    pub = datetime(2026, 12, 25, 16, 30, tzinfo=timezone.utc)
+    espn = Story(id="dk", source="ESPN MLB", source_kind="rss",
+                 title="DraftKings sued by California for offering daily fantasy sports contests",
+                 summary=("California attorney general Rob Bonta on Monday announced a lawsuit against DraftKings, accusing the "
+                          "company of offering daily fantasy sports contests, options that constitute \"unlawful bookmaking, "
+                          "pool setting, and other gambling related activities.\""), category_hint="sports",
+                 url="https://www.espn.com/nfl/story/_/id/50852123/california-sues-draftkings-offering-daily-fantasy-contests",
+                 published=pub, extra={"national": True})
+    kept, dropped = filter_stories([espn], settings, State(tmp_path / "dk.json"), now)
+    assert not kept and [r for _, r in dropped] == ["national outlet, no watchlist or shared big-moment term"], dropped
+    weekly = Story(id="fw", source="Fort Worth Weekly", source_kind="rss",
+                   title="Sweepstakes casinos banned in more states, so players are finding new ways to play",
+                   summary="Some sites still let adults wager on live dealers and slots games from home.",
+                   url="https://www.fwweekly.com/2026/12/25/sweepstakes-casinos-banned/", published=pub)
+    kept, dropped = filter_stories([weekly], settings, State(tmp_path / "fw.json"), now)
+    assert not kept and [r for _, r in dropped] == ["a gambling pitch that names no Texas place, not news"], dropped

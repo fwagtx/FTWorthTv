@@ -8675,7 +8675,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if twin_team:
             dropped.append((story, f"another team with our team's nickname ({twin_team})"))   # the Oklahoma State Cowboys
             continue
-        if not story.official and gambling_advertorial(story.title, story.summary or ""):
+        if not story.official and gambling_advertorial(story.title, story.summary or "") and \
+                not (story.extra.get("national") and betting_news(story.title, story.summary or "")):
+            # Dec 25, render 1267: ESPN's "DraftKings sued by California ..." passed betting_promo as news about betting
+            # (render 1260) and was dropped here as a pitch on its lead's "gambling related activities", the lawsuit's own
+            # words. A national outlet's lawsuit, bill or ban goes on to the national rules; a local site's paid post that
+            # names no place is still a pitch, news word or not
             dropped.append((story, "a gambling pitch that names no Texas place, not news"))
             continue
         if game_notes(story.title):
