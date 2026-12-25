@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 7
+    "2026-12-25": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -397,7 +397,7 @@
       "culture": 1,
       "politics": 1,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -582,7 +582,7 @@
     },
     "2026-12-25": {
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -773,7 +773,7 @@
       "texas": 1
     },
     "2026-12-25": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 4
     }
   },
@@ -925,7 +925,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T13:36:00-06:00",
+  "last_post_at": "2026-12-25T15:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1096,6 +1096,19 @@
       "source": "WFAA",
       "title": "Fort Worth bar owner gives away hundreds of presents to families",
       "url": "https://www.youtube.com/watch?v=JX5ZD_o3MUY"
+    },
+    "06e427d31fff9c68": {
+      "at": "2026-12-25T15:25:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486020115",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5410858349808825962",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "North Texas will be dry, mild and breezy through New Year's",
+      "url": "https://www.cbsnews.com/texas/news/north-texas-will-be-dry-mild-and-breezy-through-the-new-year/"
     },
     "072491db8a48d6bb": {
       "at": "2026-11-24T16:44:00-06:00",
@@ -12251,7 +12264,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 654,
+  "total_posts": 655,
   "tried": {
     "0e28caa6c6ada445": {
       "at": "2026-12-25T02:42:38.751482+00:00",
@@ -12282,6 +12295,11 @@
       "at": "2026-12-25T00:42:36.202098+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texans replace more than 1,000 stolen gifts in just one day"
+    },
+    "3cbef2a477be6dee": {
+      "at": "2026-12-25T21:12:15.327032+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "From downsizing to deal hunting: North Texas estate sales attract shoppers and resellers"
     },
     "402bace56201fb9e": {
       "at": "2026-12-25T14:42:44.958913+00:00",
@@ -12330,7 +12348,6 @@
     }
   },
   "used_photos": [
-    "lib-downtown-fort-worth-in-2015-jpg",
     "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
     "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
@@ -12409,7 +12426,8 @@
     "lib-mac200010-jpg",
     "lib-terminal-d-near-d15-at-dfw-airport-2024-jpg",
     "lib-downtown-fort-worth-jpg",
-    "lib-amon-carter-museum-view-jpg"
+    "lib-amon-carter-museum-view-jpg",
+    "lib-fort-worth-skyline-2025-cropped-jpg"
   ],
   "version": 1
 }
