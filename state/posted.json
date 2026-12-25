@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 1
+    "2026-12-25": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -393,7 +393,8 @@
       "weather": 2
     },
     "2026-12-25": {
-      "crime": 1
+      "crime": 2,
+      "culture": 1
     }
   },
   "daily_by_kind": {
@@ -577,7 +578,8 @@
       "video": 2
     },
     "2026-12-25": {
-      "rss": 1
+      "rss": 2,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -767,7 +769,8 @@
       "texas": 1
     },
     "2026-12-25": {
-      "dfw": 1
+      "dfw": 2,
+      "local": 1
     }
   },
   "deferred": {
@@ -928,7 +931,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T07:16:00-06:00",
+  "last_post_at": "2026-12-25T08:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2967,6 +2970,19 @@
       "title": "Pet raccoons, vasectomies and criminalizing balloon releases: Some of the unusual bills Texas lawmakers are proposing for 2027",
       "url": "https://www.khou.com/article/news/politics/texas-bills-2027-proposals/287-ec73e7b3-a9e0-4e05-b1a4-fd1f2468e853"
     },
+    "49c9f7f2bc275148": {
+      "at": "2026-12-25T08:06:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "485483536",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=14815844410933964",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "'He was trying to kill me': Dallas 7-Eleven attack victim says suspect should face federal hate crime charges",
+      "url": "https://www.fox4news.com/news/dallas-7-eleven-attack-roman-sanchez-sukhjinder-singh"
+    },
     "4a957d22615b7e02": {
       "at": "2026-11-24T07:37:00-06:00",
       "category": "crime",
@@ -3889,6 +3905,20 @@
       "source": "WFAA",
       "title": "Fort Worth firefighters battle large 2-story house fire",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-firefighters-battle-large-2-story-house-fire/287-cc073553-6915-4c39-8fb5-024cdc8d5fde"
+    },
+    "66a9a2e31535008e": {
+      "at": "2026-12-25T07:41:00-06:00",
+      "category": "culture",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "485483521",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9183893069658764906",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "summary": "One of WFAA's crews went straight to the Fort Worth Stockyards on Christmas Eve to see how its many visitors celebrate the holiday with a Western flair.",
+      "title": "Celebrating Christmas in the Stockyards",
+      "url": "https://www.youtube.com/watch?v=Oq5N8W5fbto"
     },
     "66abcc41ebcd03d1": {
       "at": "2026-12-13T18:56:00-06:00",
@@ -12166,7 +12196,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 648,
+  "total_posts": 650,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12209,7 +12239,7 @@
       "title": "North Texans replace more than 1,000 stolen gifts in just one day"
     },
     "402bace56201fb9e": {
-      "at": "2026-12-25T04:14:19.139819+00:00",
+      "at": "2026-12-25T12:23:59.453362+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Father reunites with family in North Texas for Christmas after being stranded in China"
     },
@@ -12244,7 +12274,7 @@
       "title": "Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants"
     },
     "c1033f3c49c616f1": {
-      "at": "2026-12-25T02:13:41.937438+00:00",
+      "at": "2026-12-25T12:23:59.453362+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
