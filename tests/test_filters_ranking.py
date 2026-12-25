@@ -2354,3 +2354,30 @@ def test_render_1244_stolen_gifts_that_donors_replaced_are_the_communitys(settin
                   url="https://www.fox4news.com/news/thieves-steal-bikes-toys-meant-1700-dallas-children-days-before-christmas",
                   published=now)
     assert infer_category(theft) == "crime"
+
+
+def test_render_1245_a_dallas_churchs_gifts_told_as_north_texans_are_dallass(settings, tmp_path):
+    """Dec 24, render 1245: NBC 5's "North Texans replace more than 1,000 stolen gifts in just one day" passed as Texas news on
+    "texans", and its lead put it at a Dallas church only by the church's name ("Dallas International Street Church has enough
+    gifts ..."), never "in Dallas". North Texans are the Metroplex's people, and a church, a shelter or a district named for
+    another city is that city's, unless the story is also on our side."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import event_held_elsewhere
+
+    lead = ("Dallas International Street Church has enough gifts for up to 2,500 children after North Texans rallied to replace "
+            "more than 1,000 stolen presents.")
+    assert event_held_elsewhere("North Texans replace more than 1,000 stolen gifts in just one day", lead)
+    assert event_held_elsewhere("Volunteers serve holiday meals", "Plano Community Church served 400 meals on Christmas Day.")
+    assert event_held_elsewhere("Zoo welcomes baby giraffe", "The Dallas Zoo welcomed a baby giraffe on Tuesday.")
+    assert not event_held_elsewhere("Cowboys give back", "Dallas Cowboys star visits church to hand out toys to families.")
+    assert not event_held_elsewhere("Toy giveaway draws hundreds",
+                                    "Dallas International Street Church partnered with a Fort Worth nonprofit for the giveaway.")
+    assert not event_held_elsewhere("Fort Worth church replaces stolen gifts", "Broadway Baptist Church restocked its shelves.")
+
+    now = datetime(2026, 12, 25, 0, 43, tzinfo=timezone.utc)
+    s = Story(id="2b3b48e1f880d575", source="NBC 5 DFW", source_kind="rss",
+              title="North Texans replace more than 1,000 stolen gifts in just one day", summary=lead,
+              url="https://www.nbcdfw.com/news/local/north-texans-replace-stolen-christmas-gifts/4121717/",
+              published=datetime(2026, 12, 24, 21, 53, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped[0][1] == "another city's community feature", (kept, dropped)

@@ -6072,12 +6072,22 @@ _COMES_TO_ELSEWHERE_RE = re.compile(r"\b(?:brings? (?:[\w'’-]+ ){0,3}to|comes?
                                     + "|".join(re.escape(c) for c in sorted(_ELSEWHERE_CITIES, key=len, reverse=True)) + r")\b")
 
 
+# Dec 24, render 1245: NBC 5's "North Texans replace more than 1,000 stolen gifts in just one day" ("Dallas International Street
+# Church has enough gifts for up to 2,500 children after North Texans rallied ...") passed as Texas news: its lead puts it at a
+# Dallas church by the church's own name, never "in Dallas". A church, a ministry, a shelter, a zoo or a district named for
+# another city is that city's (proper names only: "Dallas Cowboys star visits church" names no Dallas church)
+_INSTITUTION_ELSEWHERE_RE = re.compile(r"\b(?i:" + "|".join(re.escape(c) for c in sorted(_ELSEWHERE_CITIES, key=len, reverse=True))
+                                       + r")\s+(?:[A-Z][\w'’.&-]*\s+){0,3}?(?:Church|Ministry|Ministries|Mosque|Temple|Synagogue|"
+                                       r"Cathedral|Parish|Mission|Food Bank|Food Pantry|Shelter|Zoo|Museum|Library|ISD)\b")
+
+
 def event_held_elsewhere(title: str, summary: str = "") -> bool:
     """The headline and lead set the show in other cities and never in Tarrant County."""
-    text = _plain(f"{title or ''} {(summary or '')[:700]}")
+    raw = unicodedata.normalize("NFKC", f"{title or ''} {(summary or '')[:700]}")
+    text = _plain(raw)
     if any(re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", text) for p in _TARRANT_SIDE):
         return False
-    return bool(_IN_ELSEWHERE_RE.search(text) or _COMES_TO_ELSEWHERE_RE.search(text))
+    return bool(_IN_ELSEWHERE_RE.search(text) or _COMES_TO_ELSEWHERE_RE.search(text) or _INSTITUTION_ELSEWHERE_RE.search(raw))
 
 
 # Nov 30, render 397: CBS Texas's "Search ongoing for deadly Arlington shooting suspect" ("police continue to look for who killed

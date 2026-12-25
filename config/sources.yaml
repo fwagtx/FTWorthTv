@@ -565,7 +565,9 @@ relevance:
   # CBS News Texas, scored "not local enough", as Lancaster shootings, an Allen HS coach, a Celina ISD sentencing and a Collin
   # County House seat had: the suburbs south and east of Dallas and in Collin County were missing. Lancaster, DeSoto, Addison,
   # Allen and Celina are also names or other states' towns and count only as places: "Lancaster man", "Celina ISD", "in Allen")
-  dfw_keywords: [dallas, dfw, "north texas", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
+  # (Dec 24, render 1245: NBC 5's "North Texans replace more than 1,000 stolen gifts in just one day" scored as Texas news on
+  # "texans": North Texans are the Metroplex's people, as North Texas is its region)
+  dfw_keywords: [dallas, dfw, "north texas", "north texans", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
                  coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
                  duncanville, waxahachie, garland, mesquite, mckinney, richardson,
                  forney, "kaufman county", "collin county", "ellis county", lancaster, desoto, "cedar hill", "glenn heights", seagoville,
