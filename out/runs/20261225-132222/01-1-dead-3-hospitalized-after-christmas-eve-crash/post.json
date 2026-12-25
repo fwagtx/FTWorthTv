@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-132222/01-1-dead-3-hospitalized-after-christmas-eve-crash/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-132222/01-1-dead-3-hospitalized-after-christmas-eve-crash/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "1 dead, 3 hospitalized after Christmas Eve crash in Collin County",
+    "caption": "One person is dead and three others were hospitalized after a Christmas Eve crash in Collin County. A Ford F-250 failed to slow down and struck a Toyota Corolla stopped at a stop sign late Thursday.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/1-dead-3-hospitalized-after-christmas-eve-crash-in-collin-county-blue-ridge/287-02711421-7da4-43bb-b037-27be219ac541\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Texas highway traffic night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2dc7075ce4469abd",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "1 dead, 3 hospitalized after Christmas Eve crash in Collin County",
+    "summary": "A Ford F-250 failed to slow down and struck a Toyota Corolla stopped at a stop sign late Thursday. Here's what DPS says happened in the deadly wreck.",
+    "url": "https://www.wfaa.com/article/news/local/1-dead-3-hospitalized-after-christmas-eve-crash-in-collin-county-blue-ridge/287-02711421-7da4-43bb-b037-27be219ac541",
+    "published": "2026-12-25T18:47:05+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/ccd06688-20db-4e71-addc-91f6c0b83641/ccd06688-20db-4e71-addc-91f6c0b83641_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "local",
+        "news"
+      ],
+      "scope": "dfw"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9133
+  }
+}
