@@ -7718,7 +7718,10 @@ _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giv
 _THEFT_WORD_RE = re.compile(r"\b(?:stolen|stole|steals?|stealing|theft|thefts|thie(?:f|ves)|burglar(?:s|ized|y|ies)?|grinch(?:es)?)\b", re.I)
 _THEFT_ANSWER_RE = re.compile(r"\bstolen\b.{0,80}?\b(?:replaced|replenished|restocked)\b|"
                               r"\b(?:replac(?:e|es|ing)|replenish(?:es|ing)?|restock(?:s|ing)?)\s+(?:\w+\s+){0,5}?(?:stolen|taken)\b|"
+                              # Dec 24, render 1246: CBS Texas' "North Texas comes together to save Christmas after
+                              # donated toys stolen": the region, as its people, answers a theft
                               r"\b(?:communit(?:y|ies)|neighbors|neighbours|donors|strangers|residents|north texans|"
+                              r"north texas|dfw|the metroplex|fort worth|tarrant county|"
                               r"church(?:es)?|toys for tots)\s+(?:\w+\s+){0,2}?(?:donat(?:e|es|ed|ing)|rall(?:y|ies|ied)|"
                               r"steps? up|stepped up|comes? together|came together|replac(?:e|es|ed))\b", re.I)
 _THEFT_CASE_NEWS_RE = re.compile(r"\b(?:arrest\w*|charged|charges|accused|suspects?|indicted|sentenced|police (?:seek|search|"
@@ -7731,6 +7734,18 @@ def theft_answered(title: str | None) -> bool:
     carries the case itself ('Suspect arrested after toys stolen ... replaced') stays the crime desk's."""
     t = title or ""
     return bool(_THEFT_WORD_RE.search(t) and _THEFT_ANSWER_RE.search(t) and not _THEFT_CASE_NEWS_RE.search(t))
+
+
+def theft_answered_elsewhere(title: str | None, summary: str = "") -> bool:
+    """Dec 24, render 1246: CBS Texas' "North Texas comes together to save Christmas after donated toys stolen" ("North Texas
+    came together to overcome the disappointment that burglars left behind earlier this week when they stole toys meant for
+    1,700 children") never names the South Dallas church whose toys they were, so no place rule saw it as Dallas's, while FOX 4's,
+    NBC 5's and WFAA's tellings of the same gifts dropped as another city's community feature. A region's answer to a theft
+    that the headline and lead never put on our side is the theft's city's story: on our side, it is ours."""
+    if not theft_answered(title):
+        return False
+    text = _plain(f"{title or ''} {(summary or '')[:700]}")
+    return not any(re.search(r"(?<![\w])" + re.escape(p) + r"(?![\w])", text) for p in _TARRANT_SIDE)
 
 
 _SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:show|event|card)s?|lucha libre|wrestlemania|"
@@ -8970,7 +8985,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 dropped.append((story, "another city's government"))
                 continue
             if tier[0] == "dfw" and cat in ("community", "other", "culture") and \
-                    (another_citys_community_feature(story.title) or event_held_elsewhere(story.title, story.summary or "")):
+                    (another_citys_community_feature(story.title) or event_held_elsewhere(story.title, story.summary or "")
+                     or theft_answered_elsewhere(story.title, story.summary or "")):
                 # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736),
                 # and a "North Texas mosque" whose lead puts it in Allen and never on our side is Allen's (render 816)
                 dropped.append((story, "another city's arts or culture feature" if cat == "culture" else "another city's community feature"))

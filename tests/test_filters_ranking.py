@@ -2381,3 +2381,31 @@ def test_render_1245_a_dallas_churchs_gifts_told_as_north_texans_are_dallass(set
               published=datetime(2026, 12, 24, 21, 53, tzinfo=timezone.utc))
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert not kept and dropped[0][1] == "another city's community feature", (kept, dropped)
+
+
+def test_render_1246_north_texas_answering_a_theft_off_our_side_is_that_citys(settings, tmp_path):
+    """Dec 24, render 1246: CBS Texas' "North Texas comes together to save Christmas after donated toys stolen" was filed as
+    crime for "stolen" and kept as DFW news: its lead never names the South Dallas church whose toys were taken, while the other
+    outlets' tellings of the same gifts dropped as another city's community feature. It would have been carried into Christmas
+    Day, with a fresh video share and crime count, a day after the page posted the theft itself."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category, theft_answered, theft_answered_elsewhere
+
+    title = "North Texas comes together to save Christmas after donated toys stolen"
+    lead = ("North Texas came together to overcome the disappointment that burglars left behind earlier this week when they stole "
+            "toys meant for 1,700 children.")
+    assert theft_answered(title)
+    assert theft_answered("DFW rallies to replace bikes stolen from charity")
+    assert not theft_answered("North Texas police arrest suspects after toys stolen from church")
+    assert not theft_answered("Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas")
+    assert theft_answered_elsewhere(title, lead)
+    assert not theft_answered_elsewhere("Fort Worth comes together after toys stolen from church", "")
+    assert not theft_answered_elsewhere("North Texans replace stolen gifts", "Arlington's Mission Arlington restocked its shelves.")
+    assert not theft_answered_elsewhere("Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas", "")
+
+    now = datetime(2026, 12, 25, 12, 12, tzinfo=timezone.utc)
+    s = Story(id="998feb85458de88f", source="CBS Texas", source_kind="video", title=title, summary=lead,
+              url="https://www.youtube.com/watch?v=aiLX9veDWuI", published=datetime(2026, 12, 24, 23, 12, tzinfo=timezone.utc))
+    assert infer_category(s) == "community"
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped[0][1] == "another city's community feature", (kept, dropped)
