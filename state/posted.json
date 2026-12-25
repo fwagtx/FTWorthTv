@@ -36,7 +36,7 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 15
+    "2026-12-24": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -382,6 +382,7 @@
       "weather": 2
     },
     "2026-12-24": {
+      "breaking": 1,
       "community": 1,
       "crime": 3,
       "other": 1,
@@ -568,7 +569,7 @@
       "video": 1
     },
     "2026-12-24": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -754,7 +755,7 @@
       "texas": 1
     },
     "2026-12-24": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 9,
       "texas": 1
     }
@@ -865,11 +866,6 @@
       "reason": "daily cap for crime reached",
       "title": "Federal indictment reveals alleged drone smuggling operation at Fort Worth prison"
     },
-    "dfd1c5fc05b7ade6": {
-      "at": "2026-12-23T02:44:49.227462+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill"
-    },
     "e07c100bdbdf1549": {
       "at": "2026-12-25T02:44:24.006329+00:00",
       "reason": "daily cap for crime reached",
@@ -912,7 +908,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T18:56:00-06:00",
+  "last_post_at": "2026-12-24T21:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6639,6 +6635,19 @@
       "title": "Fort Worth firefighters contain Sunday house fire despite gusty winds, active wind advisory",
       "url": "https://www.fox4news.com/news/fort-worth-firefighters-contain-sunday-house-fire-despite-gusty-winds-active-wind-advisory"
     },
+    "bbaff0c7c50db9c1": {
+      "at": "2026-12-24T21:06:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "485091523",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2206313236385842563",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Two children die after Christmas Eve house fire in Forney",
+      "url": "https://www.nbcdfw.com/news/local/christmas-eve-fire-forney/4121703/"
+    },
     "bbf56cce11c0fb3b": {
       "at": "2026-12-15T09:23:00-06:00",
       "category": "crime",
@@ -12119,7 +12128,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 646,
+  "total_posts": 647,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12145,6 +12154,11 @@
       "at": "2026-12-24T13:42:44.985644+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kevin Feige Reveals ‘Avengers: Secret Wars’ Is “The End Of Our Multiverse Saga”"
+    },
+    "291f12860013d1f8": {
+      "at": "2026-12-25T02:52:50.139132+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "2 children dead after Christmas Eve house fire in Forney"
     },
     "2aebffa0ba1b0f62": {
       "at": "2026-12-24T21:42:33.701695+00:00",
