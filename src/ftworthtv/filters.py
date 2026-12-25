@@ -5121,6 +5121,64 @@ def same_event(title: str, summary: str, posted_title: str) -> bool:
     return all(f" {n} " in f" {lead} " for n in names)
 
 
+# Dec 25, render 1264: FOX 4's "Fort Worth shooting on Christmas Eve leaves man dead" ("Fort Worth police are investigating a
+# fatal Christmas Eve shooting in the 200 block of Heights Lane ...") is the killing WFAA's "Fort Worth police investigating
+# fatal shooting, authorities say" told at 9:17 ("A meeting between two men Thursday afternoon turned violent"); the two
+# headlines share one content word, under same_story's four, and only the Irving match (above) kept it off the page. Two
+# headlines from the same day that each tell one person killed in a shooting or a stabbing in the same city are one killing
+# when nothing tells them apart: no ages that differ, no second death, no other side of town, not the police as the shooters
+# in one only, not a stabbing against a shooting. An arrest, a charge, a name, a vigil or a family's words is news of its own
+SAME_KILLING_HOURS = 24
+_SHOOT_OR_STAB = r"(?:shoot(?:s|ing|ings)?|shot|stab(?:s|bing|bings|bed)?)"
+_KILLING_RE = re.compile(
+    rf"\b(?:fatal(?:ly)?|deadly)\s+(?:[\w'’-]+\s+){{0,2}}?{_SHOOT_OR_STAB}\b|"
+    rf"\b(?:shot|stabbed)\s+(?:and\s+)?(?:killed|dead|to death)\b|"
+    rf"\b(?:shooting|stabbing)\s+(?:[\w'’-]+\s+){{0,5}}?(?:leaves?|left|leaving)\s+(?:[\w-]+\s+){{0,2}}?dead\b|"
+    rf"\b(?:killed|dies|died|dead)\s+(?:[\w'’-]+\s+){{0,4}}?(?:in|after)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+){{0,3}}?"
+    rf"(?:shooting|stabbing)\b", re.I)
+_KILLING_NEWS_RE = re.compile(r"\b(?:arrest\w*|charg\w*|indict\w*|identif\w*|named?|names|sentenc\w*|convict\w*|guilty|plea\w*|"
+                              r"trial|verdict|vigils?|funerals?|memorials?|mourn\w*|honou?r\w*|remember\w*|rewards?|surrender\w*|"
+                              r"custody|booked|jail\w*|bond|bail|manhunt|wanted|sought|search\w*|famil(?:y|ies)|mother|father|"
+                              r"wife|husband|son|daughter|brother|sister|friends?|community|neighbors?|update)\b", re.I)
+_POLICE_SHOOTERS_RE = re.compile(r"\b(?:police|officers?|cops?|deput(?:y|ies)|troopers?|marshals?|agents?)\s+(?:fatally\s+)?"
+                                 r"(?:shoot\w*|shot)\b|\bofficer-involved\b|\bshot (?:and killed )?by (?:police|an? officer|"
+                                 r"officers|deput(?:y|ies)|a trooper)\b", re.I)
+_MORE_DEAD_RE = re.compile(r"\b(?:two|three|four|five|six|2|3|4|5|6|several|multiple)\s+(?:[\w-]+\s+){0,2}?(?:dead|killed|die|died|"
+                           r"people|men|women|victims|teens|children|kids|brothers|sisters)\b|\b(?:double|triple|mass)\b|"
+                           r"\bmurder-suicide\b", re.I)
+_TOWN_SIDES = ("north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "central", "downtown")
+
+
+def _town_sides(title: str, cities: set[str]) -> set[str]:
+    """'east Fort Worth', 'southeast Dallas': the side of a named city a headline puts its story on."""
+    low = (title or "").lower()
+    sides = "|".join(_TOWN_SIDES)
+    return {m.group(1) for c in cities for m in re.finditer(rf"\b({sides})\s+{re.escape(c)}\b", low)}
+
+
+def same_city_killing(title: str, summary: str, posted_title: str) -> bool:
+    """One fatal shooting or stabbing in one city, told by two outlets in other words (render 1264): both headlines (the new
+    one, or its first sentences) tell one person killed, they name the same city and only it, and nothing tells them apart."""
+    t, p = title or "", posted_title or ""
+    if not re.search(rf"\b(?:{_SHOOT_OR_STAB}|killed|dead|dies|died|homicide|murder\w*)\b", t, re.I):
+        return False
+    if not (_KILLING_RE.search(t) or _KILLING_RE.search(f"{t} {(summary or '')[:300]}")) or not _KILLING_RE.search(p):
+        return False
+    if _KILLING_NEWS_RE.search(t) or _KILLING_NEWS_RE.search(p):
+        return False                       # an arrest, a name, a vigil: the next story about the killing
+    ct, cp = _headline_cities(t), _headline_cities(p)
+    if not ct or ct != cp:
+        return False
+    if different_ages(t, p) or bool(_MORE_DEAD_RE.search(t)) != bool(_MORE_DEAD_RE.search(p)):
+        return False
+    if bool(_POLICE_SHOOTERS_RE.search(t)) != bool(_POLICE_SHOOTERS_RE.search(p)):
+        return False
+    if bool(re.search(r"\bstab", t, re.I)) != bool(re.search(r"\bstab", p, re.I)):
+        return False
+    st, sp = _town_sides(t, ct), _town_sides(p, cp)
+    return not (st and sp and not st & sp)
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -5230,10 +5288,22 @@ _STORE_WORDS = {"store", "stores", "location", "locations", "expansion", "expans
 _BROAD_PLACES = {"texas", "north texas", "dfw", "dallas-fort worth", "metroplex", "the metroplex", "u.s.", "america", "united states"}
 
 
+# Dec 25, render 1264: FOX 4's "Fort Worth shooting on Christmas Eve leaves man dead" was dropped as the story of "Irving police
+# fatally shoot man with a knife during mental health call on Christmas Eve, department says", posted at 7:16: the two-cities
+# check read "Eve" as a name both headlines carry, so Fort Worth and Irving were one place's news. A holiday is a date: no
+# business and no proper word two headlines share ("New Year's Eve" gave "year" and "eve", "Memorial Day" "memorial" and "day")
+_HOLIDAY_RE = re.compile(
+    r"\b(?:Christmas(?:\s+(?:Eve|Day))?|New\s+Year['’]?s(?:\s+(?:Eve|Day))?|Thanksgiving(?:\s+Day)?|Easter(?:\s+Sunday)?|"
+    r"Fourth\s+of\s+July|Independence\s+Day|Memorial\s+Day|Labor\s+Day|Veterans['’]?\s+Day|Juneteenth|Halloween|"
+    r"Valentine['’]?s\s+Day|Mother['’]?s\s+Day|Father['’]?s\s+Day|Black\s+Friday|Cyber\s+Monday|Small\s+Business\s+Saturday|"
+    r"Giving\s+Tuesday|(?:Martin\s+Luther\s+King(?:\s+Jr\.?)?|MLK)\s+Day|Presidents['’]?\s+Day|Columbus\s+Day|"
+    r"Indigenous\s+Peoples['’]?\s+Day|Cinco\s+de\s+Mayo)(?![\w'’])", re.I)
+
+
 def _brand_tokens(title: str) -> set[str]:
     """The capitalised words of a headline that are neither places nor headline verbs: the business it names ("h-e-b")."""
     from .images.subject import HEADLINE_VERBS, PLACES, STOP, _is_place
-    text = title or ""
+    text = _HOLIDAY_RE.sub(" ", title or "")                # "Christmas Eve" is a date, not a name (render 1264)
     for place in sorted(PLACES, key=len, reverse=True):  # "Fort Worth", "North Richland Hills": a place, not a business
         text = re.sub(r"(?<![\w])" + re.escape(place) + r"(?![\w])", " ", text, flags=re.I)
     out = set()
@@ -8816,6 +8886,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_hours_guide(x, y))            # two outlets' Christmas Eve guides (render 1204)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SAME_KILLING_HOURS,
+                                       match=lambda x, y: same_city_killing(x, story.summary or "", y))   # render 1264
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue
         twin = state.recent_title_like(story.title, now, hours=CEREMONY_RETOLD_HOURS,
                                        match=lambda x, y: ceremony_told_again(x, story.summary or "", y))

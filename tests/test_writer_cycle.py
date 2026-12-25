@@ -16936,3 +16936,62 @@ def test_render_1261_a_headline_that_says_who_investigates_what_opens_a_caption_
                  extra={"scope": "local"})
     copy, _ = write_copy(told, settings, now)
     assert copy.caption.startswith("Police said a man was fatally shot"), copy.caption
+
+
+def test_render_1264_one_killing_two_outlets_is_one_story_and_a_holiday_is_no_shared_name(settings):
+    """Dec 25, render 1264: FOX 4's "Fort Worth shooting on Christmas Eve leaves man dead" was dropped as the story of "Irving
+    police fatally shoot man with a knife during mental health call on Christmas Eve, department says" (posted 7:16): the
+    two-cities check read "Eve" as a name both headlines carry. It is the killing WFAA's "Fort Worth police investigating fatal
+    shooting, authorities say" told at 9:17, which shares one content word with it: one killing in one city, two outlets, and
+    nothing that tells them apart. A holiday is a date, not a name; an arrest, another side of town, the police as shooters,
+    a stabbing, a second death or another age is another story."""
+    from ftworthtv.filters import _brand_tokens, filter_stories, same_city_killing, same_story, two_cities
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    fox = "Fort Worth shooting on Christmas Eve leaves man dead"
+    lead = ("Fort Worth police are investigating a fatal Christmas Eve shooting in the 200 block of Heights Lane where a man was "
+            "shot and killed. The shooter remained at the scene and is cooperating with investigators.")
+    irving = "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says"
+    wfaa = "Fort Worth police investigating fatal shooting, authorities say"
+    assert _brand_tokens("New Year's Eve crash in Dallas") == set() and _brand_tokens("Memorial Day crash") == set()
+    assert _brand_tokens("H-E-B opens on Christmas Day in Fort Worth") == {"h-e-b"}
+    assert two_cities(fox, irving) and not same_story(fox, irving)
+    assert same_city_killing(fox, lead, wfaa) and not same_city_killing(fox, lead, irving)
+    assert same_city_killing("Woman fatally stabbed in Fort Worth home", "", "Fort Worth police investigating fatal stabbing")
+    assert same_city_killing("Man killed in east Fort Worth shooting", "", wfaa)
+    for new, posted in (("Man killed in east Fort Worth shooting", "Man killed in south Fort Worth shooting"),
+                        ("18-year-old killed in Fort Worth shooting", "20-year-old man shot and killed in Fort Worth"),
+                        (fox, "Fort Worth police fatally shoot man during traffic stop"),
+                        (fox, "2 killed in Fort Worth shooting, police say"),
+                        (fox, "Man arrested in fatal Fort Worth shooting"),
+                        ("Man arrested in fatal Fort Worth shooting", fox),
+                        ("Family mourns man killed in Fort Worth shooting", fox),
+                        (fox, "Arlington police investigating fatal shooting"),
+                        (fox, "Fort Worth police investigating fatal stabbing"),
+                        ("Fort Worth crash leaves man dead", wfaa),
+                        ("Fort Worth police investigating shooting", wfaa),
+                        ("Fort Worth, Arlington police investigate shooting that left man dead", wfaa)):
+        assert not same_city_killing(new, "", posted), (new, posted)
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    for sid, src, title, at, scope in (("a34d76c3ae4bc670", "CBS News Texas", irving, datetime(2026, 12, 25, 13, 16, tzinfo=timezone.utc), "dfw"),
+                                       ("e3b00998bf2b5402", "WFAA", wfaa, datetime(2026, 12, 25, 15, 17, tzinfo=timezone.utc), "local")):
+        s = Story(id=sid, source=src, source_kind="rss", title=title, summary="", url=f"https://example.com/{sid}",
+                  published=at - timedelta(hours=3), extra={"scope": scope})
+        state.record(PostDraft(story=s, copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""), writer="template"),
+                     PublishResult(ok=True, publisher="dryrun", post_id=sid), at, "2026-12-25")
+    story = Story(id="fox4-heights-lane", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=lead,
+                  url="https://www.fox4news.com/news/fort-worth-shooting-christmas-eve-leaves-man-dead",
+                  published=datetime(2026, 12, 25, 14, 44, tzinfo=timezone.utc))
+    now = datetime(2026, 12, 25, 15, 42, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): Fort Worth police"), dropped
+
+    alone = State(settings.state_path.parent / "irving-only.json")              # with the Irving post only, it is its own story
+    s = Story(id="a34d76c3ae4bc670", source="CBS News Texas", source_kind="rss", title=irving, summary="", url="https://example.com/i",
+              published=datetime(2026, 12, 25, 10, 16, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    alone.record(PostDraft(story=s, copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="i"), datetime(2026, 12, 25, 13, 16, tzinfo=timezone.utc), "2026-12-25")
+    kept, dropped = filter_stories([story], settings, alone, now)
+    assert not any("already posted" in r for _, r in dropped), dropped
