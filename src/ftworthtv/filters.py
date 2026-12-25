@@ -4705,10 +4705,27 @@ def _story_stem(word: str) -> str:
     return _STORY_WORD_FAMILIES.get(word) or _stem(word)
 
 
+def _without_channel_tag(title: str) -> str:
+    """'North Texas estate sales boom ... | NBCDFW' without its channel's tag; a tag in lower-case words is kept."""
+    title = title or ""
+    m = _TITLE_TAG_RE.search(title)
+    if m and all(w[:1].isupper() or w[:1].isdigit() or w == "&" for w in m.group(0).strip(" |").split()):
+        return title[:m.start()]
+    return title
+
+
 def same_story(a: str, b: str, threshold: float = 0.6) -> bool:
     """Two headlines about the same event (an outlet's and a station's): the shorter one's content words are mostly
-    contained in the other's, and at least four of them match. A game's preview and its result are two stories."""
+    contained in the other's, and at least four of them match. A game's preview and its result are two stories.
+    A channel's tag after a video's title ("... | NBCDFW") is no word of the story (render 1277)."""
     a0, b0 = a, b
+    # Dec 25, render 1277: NBC 5's article "From downsizing to deal hunting: North Texas estate sales attract shoppers and
+    # resellers" reached the writer a day after the session skipped NBC 5's video of the same trend feature, "North Texas
+    # estate sales boom as shoppers hunt for bargains and profits | NBCDFW": the channel's tag counted as a ninth word of the
+    # video's title, and five shared words of nine fell short of the share. The same-headline rule already cut the tag. Only a
+    # tag that reads as a name is cut ("| NBCDFW", "| Billboard News"): a station's add-on ("| Here's what we know", "| 1
+    # person detained") is the headline's own words
+    a, b = _without_channel_tag(a), _without_channel_tag(b)
     a, b = _digits_to_words(a), _digits_to_words(b)          # "3 years" and "three years" are the same words
     ka, kb = {_story_stem(w) for w in title_key(a)}, {_story_stem(w) for w in title_key(b)}
     if len(ka) < 3 or len(kb) < 3:

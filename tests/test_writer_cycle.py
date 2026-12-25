@@ -17085,3 +17085,38 @@ def test_render_1272_a_deadly_crash_in_another_dfw_county_is_regional_news(setti
                                    "Collin County. A Ford F-250 failed to slow down"), copy.caption
     assert "Here's what" not in copy.caption and not off_subject(copy.caption, title)
     assert not caption_problems(copy, kept[0], writer=writer), copy.caption
+
+
+def test_render_1277_a_channels_tag_is_no_word_of_the_story(settings):
+    """Dec 25, render 1277: NBC 5's article "From downsizing to deal hunting: North Texas estate sales attract shoppers and
+    resellers" reached the writer (held only for want of a picture, and retried every two hours) a day after the session
+    skipped NBC 5's video of the same trend feature, "North Texas estate sales boom as shoppers hunt for bargains and
+    profits | NBCDFW": the tag counted as a ninth word of the video's title, and five shared words of nine fell short."""
+    from ftworthtv.filters import filter_stories, same_story
+    from ftworthtv.state import State
+    video = "North Texas estate sales boom as shoppers hunt for bargains and profits | NBCDFW"
+    article = "From downsizing to deal hunting: North Texas estate sales attract shoppers and resellers"
+    assert same_story(article, video) and same_story(video, article)
+    # a station's add-on in lower-case words is the headline's own ("Here's what we know" keeps the plant-fire updates one
+    # story), and a tag two videos of one channel share is no evidence that they are one story
+    assert same_story("LyondellBasell issues afternoon update following massive Channelview plant fire | Here's what we know",
+                      "LyondellBasell plant fire is out. Here's what we know about the Channelview incident")
+    assert not same_story("Chxrry Performs ‘U, Me & My Ego’ for Billboard & Maybelline: Maybe We’re Next | Billboard",
+                          "Chxrry’s Look: Maybe We’re Next | Billboard")
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.mark_skipped("ce6593c5dd8f30f5", "not Fort Worth news: NBC 5's YouTube video is a regional trend feature",
+                       datetime(2026, 12, 24, 13, 18, 14, tzinfo=timezone.utc), title=video)
+    desc = ("It’s been a tough year for many people trying to sell their homes, as houses spend more time on the market. But "
+            "a longtime North Texas estate sale company says it’s a different story for the items inside. At a recent estate "
+            "sale in Cedar Hill, hundreds of shoppers from across North Texas showed up looking for opportunities to save "
+            "money, find one-of-a-kind treasures and even make a profit. It wasn’t Black Friday, but it certainly had Black "
+            "Friday vibes.")
+    story = Story(id="3cbef2a477be6dee", source="NBC 5 DFW", source_kind="rss", title=article, summary=desc,
+                  url="https://www.nbcdfw.com/news/local/from-downsizing-to-deal-hunting-north-texas-estate-sales-attract-"
+                      "shoppers-and-resellers/4121849/",
+                  published=datetime(2026, 12, 25, 20, 59, 57, tzinfo=timezone.utc))
+    now = datetime(2026, 12, 25, 21, 12, 15, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([story], settings, state, now)
+    reasons = [r for _, r in dropped]
+    assert not kept and reasons and reasons[0].startswith("another outlet's version of a story the session skipped"), reasons
