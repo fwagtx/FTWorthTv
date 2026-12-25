@@ -934,13 +934,39 @@ def other_teams_nickname(text: str, source: str = "", url: str = "") -> str:
     return ""
 
 
+# Dec 25, render 1260: ESPN's "DraftKings sued by California for offering daily fantasy sports contests" was dropped as a
+# betting promo on "daily fantasy". A lawsuit, a bill, a ban or a charge about betting is news about the business, as "Texas
+# sues Kalshi" is, and a Texas one ("Texas lawmakers file bill to legalize sports betting", its lead naming the sportsbooks it
+# would allow) has to reach the news rules. A headline that also names picks or odds, or a lead with a promo code or a bonus,
+# is still the betting desk's pitch
+_BETTING_NEWS_RE = re.compile(r"\b(?:sues|sued|suing|lawsuits?|indict(?:s|ed|ment)|charged (?:with|in|over|after|for)|"
+                              r"arrest(?:s|ed)|bans?|banned|banning|legali[sz](?:e|es|ed|ing|ation)|illegal|unlawful|"
+                              r"lawmakers|legislat(?:ure|ors?|ion|ive)|bills? (?:to|that|would)|files? (?:a )?bill|filed (?:a )?bill|"
+                              r"regulators?|attorneys? general|judge|ruling|fined|settle(?:s|d|ment)|cease[- ]and[- ]desist)\b", re.I)
+_BETTING_PICKS_RE = re.compile(r"\b(?:best bets?|picks?|odds|parlays?|player props?|predictions?|against the spread)\b", re.I)
+_BETTING_PITCH_RE = re.compile(r"\b(?:promo codes?|bonus codes?|bonus bets?|sign[- ]?up bonus(?:es)?|in bonus(?:es)?|"
+                               r"bonus of \$|\$\d[\d,]* (?:in )?bonus)", re.I)
+
+
+def betting_news(title: str, summary: str = "") -> bool:
+    """'DraftKings sued by California for offering daily fantasy sports contests', 'Texas lawmakers file bill to legalize
+    sports betting': a lawsuit, bill, ban or charge about betting, with no picks or odds in the headline and no promo code
+    or bonus in the lead."""
+    t = title or ""
+    return bool(_BETTING_NEWS_RE.search(t)) and not _BETTING_PICKS_RE.search(t) and \
+        not _BETTING_PITCH_RE.search(f"{t} {(summary or '')[:300]}")
+
+
 def betting_promo(title: str, summary: str = "", url: str = "") -> bool:
     """'Cowboys vs. Eagles odds, picks, best bets', 'Get almost $4,000 in bonuses from betting apps': a sportsbook pitch
     carries a team name, so the DFW tier would keep it; it is an ad, not news. So is anything filed under a sports site's
-    betting or prediction-market desk."""
+    betting or prediction-market desk. News about betting itself (a lawsuit, a bill, a ban) is not (render 1260)."""
     path = urlsplit(url or "").path.lower()
-    return bool(_BETTING_RE.search(title or "") or _BETTING_RE.search((summary or "")[:300])
-                or any(seg in path for seg in _BETTING_PATHS) or _betting_slug(path))
+    if any(seg in path for seg in _BETTING_PATHS) or _betting_slug(path):
+        return True
+    if betting_news(title, summary):
+        return False
+    return bool(_BETTING_RE.search(title or "") or _BETTING_RE.search((summary or "")[:300]))
 
 
 _GAME_NOTES_RE = re.compile(r"^(?:(?:post|pre)-?game|game|weekly|match|series|week \d+)\s+(?:notes|quotes|notebook|stats)\b|"

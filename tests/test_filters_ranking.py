@@ -2563,3 +2563,43 @@ def test_render_1257_a_crime_days_before_christmas_and_another_citys_casino_peti
     assert not kept and [r for _, r in dropped] == ["another city's police blotter"], dropped
     kept, dropped = filter_stories([irving], settings, State(tmp_path / "irv.json"), now)
     assert not kept and [r for _, r in dropped] == ["another city's government"], dropped
+
+
+def test_render_1260_news_about_betting_is_not_a_betting_promo(settings, tmp_path):
+    """Dec 25, render 1260: ESPN's "DraftKings sued by California for offering daily fantasy sports contests" (California's
+    attorney general announced the lawsuit) was dropped as "sports betting picks or promo" on "daily fantasy". A lawsuit,
+    bill, ban or charge about betting is news about the business: a national one is still dropped, as national, and a Texas
+    one (a bill whose lead names the sportsbooks it would allow) reaches the news rules. Picks, odds, a promo code, a bonus
+    or the betting desk's address still make it the desk's pitch."""
+    from ftworthtv.filters import betting_news, betting_promo
+    lawsuit = "DraftKings sued by California for offering daily fantasy sports contests"
+    lawsuit_lead = ("California attorney general Rob Bonta on Monday announced a lawsuit against DraftKings, accusing the "
+                    "company of offering daily fantasy sports contests, options that constitute \"unlawful bookmaking, pool "
+                    "setting, and other gambling related activities.\"")
+    bill = "Texas lawmakers file bill to legalize sports betting"
+    bill_lead = ("The proposal would let online sportsbooks such as DraftKings and FanDuel take bets in Texas, with betting "
+                 "apps licensed by the state, if voters approve a constitutional amendment.")
+    for t, s in ((lawsuit, lawsuit_lead), (bill, bill_lead), ("Paxton sues Kalshi, Polymarket over sports event contracts", ""),
+                 ("Judge blocks Texas ban on daily fantasy sports sites", ""), ("Texas Lottery Commission bans courier sportsbooks", "")):
+        assert betting_news(t, s), t
+        assert not betting_promo(t, s), t
+    # the desk's pitch stays a pitch, news word or not
+    assert betting_promo("Kalshi sued by Nevada regulators", "Kalshi customers can trade on the game with the best Kalshi promo "
+                         "code CBSSPORTS55, and receive a $55 bonus after $25 in trades.")
+    assert betting_promo("Arrested Development? NFL Week 16 odds, picks and best bets for every game")
+    assert betting_promo("Chargers charged up for Christmas: DraftKings daily fantasy lineup advice")    # "charged up" is no charge
+    assert betting_promo(bill, bill_lead, "https://www.cbssports.com/betting/news/texas-sports-betting-bill/")
+    assert betting_promo("Use FanDuel promo code to get $150 in bonus bets on Bills vs. Broncos, Rams vs. Seahawks, NFL Christmas Day")
+    assert betting_promo("Week 16 NFL picks, best bets from proven model: This 5-leg parlay returns nearly 30-1")
+    now = datetime(2026, 12, 25, 14, 12, tzinfo=timezone.utc)
+    espn = Story(id="dk", source="ESPN MLB", source_kind="rss", title=lawsuit, summary=lawsuit_lead, category_hint="sports",
+                 url="https://www.espn.com/nfl/story/_/id/50852123/california-sues-draftkings-offering-daily-fantasy-contests",
+                 published=datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc),     # (it ran Dec 23; fresh here for the rule)
+                 extra={"national": True})
+    kept, dropped = filter_stories([espn], settings, State(tmp_path / "dk.json"), now)
+    assert not kept and dropped and all(r != "sports betting picks or promo, not news" for _, r in dropped), dropped
+    tribune = Story(id="tt", source="The Texas Tribune", source_kind="rss", title=bill, summary=bill_lead,
+                    url="https://www.texastribune.org/2026/12/25/texas-sports-betting-bill-legislature/",
+                    published=datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([tribune], settings, State(tmp_path / "tt.json"), now)
+    assert all(r != "sports betting picks or promo, not news" for _, r in dropped), dropped
