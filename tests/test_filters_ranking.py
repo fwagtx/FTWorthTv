@@ -2471,3 +2471,44 @@ def test_render_1249_children_dying_after_a_skipped_house_fire_is_regional_news(
                 url="https://www.fox4news.com/news/forney-house-fire-3-children-airlifted", published=now)
     kept, dropped = filter_stories([abc], settings, state, now)
     assert not kept and dropped, (kept, dropped)
+
+
+def test_render_1255_heartwarming_feature_in_the_sports_feed_is_another_citys(settings, tmp_path):
+    """Dec 25, render 1255: WFAA's "Viral video helps San Antonio family find SMU tuba player who played for their son" (an SMU
+    band member's 'VeggieTales' song for a 9-year-old with autism, filed under /article/life/heartwarming/ and carried by the
+    station's sports feed, tagged "sports" and "ncaa" for the school) was drafted as a DFW sports text card. The link's own
+    desk makes it a feature, and a San Antonio family's story that only an SMU band member ties to the region is another
+    city's community feature."""
+    from ftworthtv.filters import another_citys_community_feature, feature_link_in_sports_feed, infer_category
+
+    title = "Viral video helps San Antonio family find SMU tuba player who played for their son"
+    lead = ("An SMU tuba player took a 'VeggieTales' request from Tony Crocker Jr., a 9-year-old with autism. The video took "
+            "off, and social media helped the family find him.")
+    url = ("https://www.wfaa.com/article/life/heartwarming/viral-video-helps-san-antonio-family-find-smu-tuba-player-who-"
+           "played-for-their-son/287-2b6406fe-b673-4843-9587-1008d1cef010")
+
+    def story(t=title, u=url):
+        return Story(id="7e1c901db345f580", source="WFAA Sports", source_kind="rss", title=t, summary=lead, url=u,
+                     published=datetime(2026, 12, 25, 5, 30, 51, tzinfo=timezone.utc), category_hint="sports",
+                     extra={"feed_title": "WFAA RSS Feed: sports", "feed_tags": ["heartwarming", "life", "smu", "sports", "ncaa"]})
+
+    s = story()
+    assert feature_link_in_sports_feed(s)
+    assert infer_category(s) not in ("sports", "crime", "breaking", "traffic", "weather")
+    # the sports desk's own link, or a headline that names the sport, stays sports
+    on_sports_desk = story(u="https://www.wfaa.com/article/sports/ncaa/smu/smu-band-tuba-player/287-1")
+    assert not feature_link_in_sports_feed(on_sports_desk) and infer_category(on_sports_desk) == "sports"
+    names_sport = story(t="SMU football player surprises San Antonio boy with autism")
+    assert not feature_link_in_sports_feed(names_sport) and infer_category(names_sport) == "sports"
+
+    assert another_citys_community_feature(title)
+    assert another_citys_community_feature("Houston family thanks strangers who found their lost dog")
+    # metros that are also first names or words stay out, and one of our places keeps a story ours
+    assert not another_citys_community_feature("Austin, 9, gets his Christmas wish from a neighbor's tuba")
+    assert not another_citys_community_feature("Tyler and his dad build a sleigh for the neighbors")
+    assert not another_citys_community_feature("Fort Worth family helps San Antonio boy find his tuba player")
+
+    now = datetime(2026, 12, 25, 12, 12, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept
+    assert [r for _, r in dropped] in (["another city's community feature"], ["another city's arts or culture feature"]), dropped

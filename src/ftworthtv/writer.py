@@ -2651,6 +2651,27 @@ def arrest_date_sentence(text: str, published: datetime | None, kept: list[str])
     return ""
 
 
+# Dec 25, render 1255: WFAA's YouTube video "Celebrating Christmas in the Stockyards" came with the description "One of our
+# crews went straight to the Fort Worth Stockyards on Christmas Eve to see how its many visitors celebrate the holiday with a
+# Western flair.", and the link post's caption carried it word for word: on our page, "our crews" would be ours. The station's
+# own people in its description are the station's, by name: "One of WFAA's crews went straight to the Fort Worth Stockyards".
+# A bare "our team" stays (a fan's team as often as the newsroom), and so does anything inside quotation marks, which someone
+# else said
+_STATION_STAFF_RE = re.compile(r"\b[Oo]ur ((?i:crews?|reporters?|photographers?|photojournalists?|meteorologists?|"
+                               r"journalists?|newsroom|cameras?|anchors?|storm chasers?|(?:weather|news|first alert) team))\b")
+_QUOTE_SPLIT_RE = re.compile(r"(“[^”]*”|\"[^\"]*\")")
+
+
+def station_voice(text: str, outlet: str) -> str:
+    """'One of our crews went to the Stockyards' -> "One of WFAA's crews went to the Stockyards"; 'Our meteorologists are
+    tracking ...' -> "WFAA's meteorologists are tracking ..." (render 1255); quoted words are left as said."""
+    if not text or not outlet:
+        return text or ""
+    return "".join(part if _QUOTE_SPLIT_RE.fullmatch(part) else
+                   _STATION_STAFF_RE.sub(lambda m: f"{outlet}'s {m.group(1)}", part)
+                   for part in _QUOTE_SPLIT_RE.split(text))
+
+
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
     """One or two plain sentences, the way the Dallas Texas TV page writes: 'Kid Cudi joins Kanye at AT&T',
     'Things got heated between Cowboys and 49ers fans at Texas Live during the game. Arlington police responded to the scene. 🚨'"""
@@ -2663,7 +2684,7 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         return [truncate(text, 400, "…"), f"📍 {x.get('where') or city}", f"🎥 {'Photo' if x.get('photo') else 'Video'}: {credit}"]
     if kind == "video":                      # a YouTube link post: WATCH line, the channel's own first sentence, the credit
         channel = x.get("channel") or story.source
-        lead = _first_sentence(story.summary or "", 200)
+        lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
         if x.get("text_card"):
             # a video whose link share is spent goes out as a text card (render 1041): the card carries the headline and
@@ -2957,7 +2978,7 @@ def template_copy(story: Story, settings: Settings, now: datetime) -> PostCopy:
         first_comment = f"🎥 {credit}\n{{photo_credit}}\nDM us your videos & photos 📲"
     elif kind == "video":
         channel = story.extra.get("channel") or story.source
-        lead = _first_sentence(story.summary or "", 200)
+        lead = station_voice(_first_sentence(story.summary or "", 200), channel)     # "our crews" are WFAA's (render 1255)
         title = video_title(full_video_title(story.title, story.summary or ""))      # a title the feed cut (render 1111)
         lines = [f"WATCH: {truncate(title, 140, '')}"] + ([lead] if lead and not _similar(title, lead) else []) + [f"Video: {channel} on YouTube"]
         if story.extra.get("text_card"):

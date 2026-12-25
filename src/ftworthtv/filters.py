@@ -3119,8 +3119,17 @@ def another_citys_community_feature(title: str) -> bool:
     low = (title or "").lower()
     if any(w in low for w in _OUR_TITLE_PLACES) or any(re.search(r"\b" + re.escape(w) + r"\b", low) for w in _TARRANT_PLACES):
         return False
-    # a Dallas neighborhood's church food drive is Dallas's too (render 1077)
-    return any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS)
+    # a Dallas neighborhood's church food drive is Dallas's too (render 1077), and a San Antonio family's, which only a DFW
+    # school's band member ties to the region, is San Antonio's (render 1255)
+    return any(re.search(r"\b" + re.escape(m) + r"\b", low)
+               for m in _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS + _OTHER_METRO_FEATURE_PLACES)
+
+
+# Dec 25, render 1255: WFAA's "Viral video helps San Antonio family find SMU tuba player who played for their son" passed as
+# a DFW community story for its "SMU". Another Texas metro the headline names makes the feature that city's, as a Dallas
+# suburb does; the metros that are also first names or common words ("Austin", "Tyler", "Bryan", "Temple", "Midland") stay
+# out, since "Austin, 9, gets his wish" names a boy
+_OTHER_METRO_FEATURE_PLACES = tuple(m for m in OTHER_METROS if m not in ("austin", "tyler", "bryan", "temple", "midland"))
 
 
 # Dec 21, render 1128: WFAA's "Korean restaurant frequented by UNT students closes" (lead: "The Taste in Denton announced its
@@ -8033,6 +8042,25 @@ def sports_named_on_feature_desk(story: Story) -> bool:
     return not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["sports"])
 
 
+# Dec 25, render 1255: WFAA's "Viral video helps San Antonio family find SMU tuba player who played for their son" (an SMU
+# band member who played a 'VeggieTales' request for a 9-year-old with autism) came through the station's sports feed, tagged
+# "sports" and "ncaa" for the school, and was drafted as a DFW sports text card; its own link files it under
+# /article/life/heartwarming/. The desk an outlet's own link names is the story's: a feature its sports feed carries for a
+# school's or a team's tag, whose headline names no sport, team or game, is not the sports desk's
+def feature_link_in_sports_feed(story: Story) -> bool:
+    """A story whose own link files it under a feature desk (WFAA's /article/life/heartwarming/) and never under sports, and
+    whose headline names no sport, team or game, whatever the feed carrying it tags it (render 1255)."""
+    try:
+        path = urlsplit(story.url or "").path.lower()
+    except ValueError:
+        return False
+    desks = {seg for seg in path.strip("/").split("/")[:-1] if seg}
+    if not desks & _FEATURE_SECTIONS or any(_SPORTS_SECTION_RE.search(s) for s in desks):
+        return False
+    title = (story.title or "").lower()
+    return not any(_has_word(w, title) for w in CATEGORY_KEYWORDS["sports"])
+
+
 # Dec 16, render 948: WFAA's "'It's senseless': Mother seeks justice after son killed outside Amazon warehouse near DFW Airport"
 # (a 23-year-old who had just started full-time at Amazon; filed under news/crime, tagged "crime" in the feed) was filed as
 # "other": "killed" is no crime word, since a crash or a storm kills too, and the writer looked for a picture of the subject
@@ -8214,6 +8242,12 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else ("community", 0)
     if best not in ("crime", "traffic", "breaking", "weather") and death_on_crime_desk(story):
         best, best_hits = "crime", max(best_hits, 1)    # a killing the outlet filed under crime is the crime desk's (render 948)
+    if story.category_hint == "sports" and feature_link_in_sports_feed(story):
+        # a heartwarming feature the sports feed carries for a school's tag (render 1255): the next feature desk its words
+        # name, or the community's; neither the feed's hint nor a word in its lead makes a hard-news text card of it
+        rest = [(cat, hits) for cat, hits in scores.items()
+                if cat not in ("sports", "crime", "breaking", "traffic", "weather") and hits]
+        return max(rest, key=lambda ch: ch[1])[0] if rest else "community"
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):

@@ -16862,3 +16862,28 @@ def test_render_1234_a_short_name_in_capitals_is_a_word_the_caption_shares():
     assert off_subject("Fort Worth ISD trustees voted 7-2 on Tuesday.", "Fort Worth ISD board picks Garcia") == ""
     # a headline set in capitals shares no stop word with its caption
     assert off_subject("Brandon Montour scored for Seattle in the second period.", "THE STARS FALL TO THE KRAKEN") != ""
+
+
+def test_render_1255_a_stations_own_crews_are_named(settings):
+    """Dec 25, render 1255: WFAA's video "Celebrating Christmas in the Stockyards" came with the description "One of our crews
+    went straight to the Fort Worth Stockyards on Christmas Eve ...", and the link post's caption carried "our crews" word for
+    word: on our page they would be ours. The station's people are the station's, by name; quoted words stay as said."""
+    from ftworthtv.writer import station_voice, write_copy
+    now = datetime(2026, 12, 25, 12, 12, tzinfo=timezone.utc)
+    st = Story(id="66a9a2e31535008e", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=Oq5N8W5fbto",
+               published=datetime(2026, 12, 25, 4, 44, 5, tzinfo=timezone.utc), title="Celebrating Christmas in the Stockyards",
+               summary=("One of our crews went straight to the Fort Worth Stockyards on Christmas Eve to see how its many "
+                        "visitors celebrate the holiday with a Western flair."),
+               extra={"video_id": "Oq5N8W5fbto", "channel": "WFAA", "handle": "@WFAA8"})
+    st.category = "culture"
+    for template in (True, False):
+        copy, _ = write_copy(st, settings, now, force_template=template)
+        assert "our crews" not in copy.caption.lower(), copy.caption
+        assert ("One of WFAA's crews went straight to the Fort Worth Stockyards on Christmas Eve to see how its many visitors "
+                "celebrate the holiday with a Western flair.") in copy.caption, copy.caption
+    assert station_voice("Our meteorologists are tracking storms.", "NBC 5") == "NBC 5's meteorologists are tracking storms."
+    assert station_voice("Our First Alert Team is tracking storms.", "NBC 5") == "NBC 5's First Alert Team is tracking storms."
+    assert station_voice("Our first alert team is tracking storms.", "NBC 5") == "NBC 5's first alert team is tracking storms."
+    assert station_voice('"Our crews worked all night," the fire chief said.', "WFAA") == \
+        '"Our crews worked all night," the fire chief said.'
+    assert station_voice("Fans cheered for our team at AT&T Stadium.", "WFAA") == "Fans cheered for our team at AT&T Stadium."
