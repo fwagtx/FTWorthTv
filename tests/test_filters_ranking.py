@@ -2315,3 +2315,42 @@ def test_render_1243_a_house_fire_named_by_its_county_is_another_citys(settings,
               published=now)
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert not kept and dropped[0][1] == "another city's house fire", dropped
+
+
+def test_render_1244_stolen_gifts_that_donors_replaced_are_the_communitys(settings, tmp_path):
+    """Dec 24, render 1244: FOX 4's "Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced" (Toys for Tots
+    trucked in donations) was held all afternoon by the crime cap for "stolen", to be carried into Christmas Day as a crime text
+    card. The theft went out the day before; the donors' answer to it is the community's story, and a Dallas church's is
+    Dallas's. A headline that carries the case itself (an arrest, a charge, a suspect) stays the crime desk's."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category, theft_answered
+
+    assert theft_answered("Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced")
+    assert theft_answered("Community donates nearly 3 times the toys stolen from church, saving Christmas for 1,700 kids")
+    assert theft_answered("Donors replace bikes stolen from Fort Worth nonprofit days before Christmas")
+    assert theft_answered("Neighbors rally after thieves steal Arlington family's Christmas decorations")
+    assert not theft_answered("Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas")
+    assert not theft_answered("Dallas police seek suspects after Grinches allegedly steal toys meant for 1,700 kids")
+    assert not theft_answered("Suspect arrested after toys stolen from church were replaced")
+    assert not theft_answered("Man stole donations from Fort Worth church, police say")
+    assert not theft_answered("Thief steals donated toys from Arlington charity")
+    assert not theft_answered("Thieves replaced VIN numbers on stolen trucks, police say")
+    assert not theft_answered("Texans rally to steal win over Eagles")
+    assert not theft_answered("Community mourns after deadly shooting in east Fort Worth")
+
+    now = datetime(2026, 12, 25, 0, 12, tzinfo=timezone.utc)
+    s = Story(id="1bfd3ded678cec88", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+              title="Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced",
+              summary=("North Texas Toys for Tots delivered truckloads of donations to the Dallas International Street Church to "
+                       "replace the massive pile of toys stolen from its warehouse just before a Christmas Eve giveaway."),
+              url="https://www.fox4news.com/news/christmas-miracle-christmas-gifts-stolen-from-south-dallas-church-replaced",
+              published=datetime(2026, 12, 24, 16, 59, tzinfo=timezone.utc))
+    assert infer_category(s) == "community"
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert not kept and dropped[0][1] == "another city's community feature", dropped
+    # the theft itself is still the crime desk's
+    theft = Story(id="d546abf17a8e03de", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Thieves steal bikes, toys meant for 1,700 Dallas children days before Christmas", summary="",
+                  url="https://www.fox4news.com/news/thieves-steal-bikes-toys-meant-1700-dallas-children-days-before-christmas",
+                  published=now)
+    assert infer_category(theft) == "crime"

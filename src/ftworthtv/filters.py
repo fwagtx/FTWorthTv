@@ -7700,6 +7700,29 @@ _CHARITY_DRIVE_RE = re.compile(r"\b(?:food (?:bank|pantry|distribution|drive|giv
                                r"free (?:\w+ ){0,2}?(?:toy|christmas|holiday|gift|clothing|coat) (?:store|shop|closet)s?)\b", re.I)
 
 
+# Dec 24, render 1244: FOX 4's "Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced" (Toys for Tots
+# trucked in donations) was held all afternoon as crime for "stolen", to be carried into Christmas Day as a crime text card: the
+# theft was told the day before (CBS, Dec 23), and gifts that donors replaced are the community's answer to it. Stolen goods
+# replaced, or donors, neighbors or a community giving after a theft, are the community's story, unless the headline also
+# carries the case's own news (an arrest, a charge, a suspect)
+_THEFT_WORD_RE = re.compile(r"\b(?:stolen|stole|steals?|stealing|theft|thefts|thie(?:f|ves)|burglar(?:s|ized|y|ies)?|grinch(?:es)?)\b", re.I)
+_THEFT_ANSWER_RE = re.compile(r"\bstolen\b.{0,80}?\b(?:replaced|replenished|restocked)\b|"
+                              r"\b(?:replac(?:e|es|ing)|replenish(?:es|ing)?|restock(?:s|ing)?)\s+(?:\w+\s+){0,5}?(?:stolen|taken)\b|"
+                              r"\b(?:communit(?:y|ies)|neighbors|neighbours|donors|strangers|residents|north texans|"
+                              r"church(?:es)?|toys for tots)\s+(?:\w+\s+){0,2}?(?:donat(?:e|es|ed|ing)|rall(?:y|ies|ied)|"
+                              r"steps? up|stepped up|comes? together|came together|replac(?:e|es|ed))\b", re.I)
+_THEFT_CASE_NEWS_RE = re.compile(r"\b(?:arrest\w*|charged|charges|accused|suspects?|indicted|sentenced|police (?:seek|search|"
+                                 r"look|ask))\b", re.I)
+
+
+def theft_answered(title: str | None) -> bool:
+    """'Hundreds of toys stolen from South Dallas church replaced', 'Community donates nearly 3 times the toys stolen from
+    church': the theft is the history and the donors' answer the news (render 1244), never a crime card. A headline that
+    carries the case itself ('Suspect arrested after toys stolen ... replaced') stays the crime desk's."""
+    t = title or ""
+    return bool(_THEFT_WORD_RE.search(t) and _THEFT_ANSWER_RE.search(t) and not _THEFT_CASE_NEWS_RE.search(t))
+
+
 _SHOW_RE = re.compile(r"\b(?:pro wrestling|professional wrestling|wrestling (?:show|event|card)s?|lucha libre|wrestlemania|"
                       r"survivor series|royal rumble|summerslam|smackdown|monday night raw|aew dynamite|monster jam|monster trucks?|"
                       r"globetrotters)\b", re.I)
@@ -8019,6 +8042,8 @@ def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
                                             # a shooting's survivor meeting the officers who saved her is not a crime (render 1000)
+    if theft_answered(story.title) and story.category_hint != "sports":
+        return "community"                  # stolen church toys that donors replaced are the community's answer (render 1244)
     if (_TITLE_CRIME_RE.search(story.title or "") or charged(story.title) or break_in(story.title)) and \
             story.category_hint != "sports":
         return "crime"                      # "Arlington pastor convicted for Ponzi scheme" is crime, whatever a channel's boilerplate says
