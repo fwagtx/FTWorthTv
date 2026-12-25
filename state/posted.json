@@ -783,11 +783,6 @@
       "reason": "daily cap for crime reached",
       "title": "Violent crime falls in Fort Worth as police shift focus to human trafficking"
     },
-    "1112798489f091bc": {
-      "at": "2026-12-23T22:20:31.253469+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Need to handle last-minute Christmas shopping? What's open and closed in North Texas."
-    },
     "1bfd3ded678cec88": {
       "at": "2026-12-24T17:46:45.958939+00:00",
       "reason": "daily cap for crime reached",
@@ -808,11 +803,6 @@
       "reason": "daily cap for crime reached",
       "title": "Irving police shoot, kill armed man during Christmas Eve mental health call"
     },
-    "4776b08d4239a7c5": {
-      "at": "2026-12-23T22:20:31.253467+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Tip from relatives led police to Dallas dog attack suspect, report says"
-    },
     "49c9f7f2bc275148": {
       "at": "2026-12-24T22:46:08.403541+00:00",
       "reason": "daily cap for crime reached",
@@ -822,11 +812,6 @@
       "at": "2026-12-24T00:13:33.191355+00:00",
       "reason": "daily cap for crime reached",
       "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
-    },
-    "5d0cef7fff73dd15": {
-      "at": "2026-12-23T22:20:31.253463+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Tip from family member leads to arrest in Dallas dog attack"
     },
     "607461cef98fde42": {
       "at": "2026-12-24T15:20:41.653765+00:00",
@@ -888,11 +873,6 @@
       "reason": "daily cap for crime reached",
       "title": "Irving police fatally shoot man while responding to mental health call on Christmas Eve"
     },
-    "e08585caee15c72f": {
-      "at": "2026-12-23T22:20:31.253433+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Decorations inside Dallas' viral Preston Hollow 'Christmas House' smashed, police investigating"
-    },
     "e394a9e4306571c3": {
       "at": "2026-12-23T22:55:05.583108+00:00",
       "reason": "daily cap for community reached",
@@ -912,21 +892,6 @@
       "at": "2026-12-24T01:49:09.098071+00:00",
       "reason": "daily cap for crime reached",
       "title": "Family demands justice for 18-year-old killed in Dallas event hall shooting"
-    },
-    "efedaff0c79590f1": {
-      "at": "2026-12-23T22:20:31.253454+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Plano police find missing 64-year-old man last seen walking away from home"
-    },
-    "f2af16a8ad30bc5c": {
-      "at": "2026-12-23T22:20:31.253475+00:00",
-      "reason": "daily cap for community reached",
-      "title": "After receiving a kidney from his son, North Texas man becomes Santa to give back the gift of joy"
-    },
-    "fe410dd292e9df52": {
-      "at": "2026-12-23T22:20:31.253458+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Irving police seek suspect in indecent assault of shopper at local store"
     }
   },
   "flags": {},
@@ -12301,6 +12266,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "North Texans replace more than 1,000 stolen gifts in just one day"
     },
+    "2c873a789f87a091": {
+      "at": "2026-12-25T22:42:49.813007+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Gov. Greg Abbott grants Christmas pardons to four Texans"
+    },
     "3cbef2a477be6dee": {
       "at": "2026-12-25T21:12:15.327032+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12316,8 +12286,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
     },
+    "a2a97bf2aef1c3ec": {
+      "at": "2026-12-25T22:42:49.813007+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "9 newborn puppies abandoned outside Texas animal shelter in freezing temperatures; Loki discharged from hospital"
+    },
     "b31c58ce5c2ace3a": {
-      "at": "2026-12-25T20:42:22.423451+00:00",
+      "at": "2026-12-25T22:42:49.813007+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "An invasive bug spreading across Texas could eventually impact your grocery bill"
     },
