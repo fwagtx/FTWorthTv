@@ -36,7 +36,8 @@
     "2026-12-21": 18,
     "2026-12-22": 19,
     "2026-12-23": 20,
-    "2026-12-24": 16
+    "2026-12-24": 16,
+    "2026-12-25": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -390,6 +391,9 @@
       "sports": 5,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-25": {
+      "crime": 1
     }
   },
   "daily_by_kind": {
@@ -571,6 +575,9 @@
     "2026-12-24": {
       "rss": 14,
       "video": 2
+    },
+    "2026-12-25": {
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -758,6 +765,9 @@
       "dfw": 6,
       "local": 9,
       "texas": 1
+    },
+    "2026-12-25": {
+      "dfw": 1
     }
   },
   "deferred": {
@@ -918,7 +928,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-24T21:06:00-06:00",
+  "last_post_at": "2026-12-25T07:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5953,6 +5963,19 @@
       "title": "Texas lawmakers file bills to repeal TEFA, change funding and start school after Labor Day",
       "url": "https://www.cbsnews.com/texas/news/texas-education-bills-12-2-2026/"
     },
+    "a34d76c3ae4bc670": {
+      "at": "2026-12-25T07:16:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "485472913",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1188227135037656643",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says",
+      "url": "https://www.cbsnews.com/texas/news/irving-police-fatal-shooting-mental-health-call-christmas-eve-2026/"
+    },
     "a3cd51ee12644717": {
       "at": "2026-11-30T12:50:00-06:00",
       "category": "sports",
@@ -10741,6 +10764,11 @@
       "reason": "photo does not fit: the search took \"LifeLine\" alone and drew Commons \"Lifeline of human\" (a roadside tree in India), not the Grand Prairie ",
       "title": "11 Days of Giving: How LifeLine for Families makes a difference in Grand Prairie"
     },
+    "7e1c901db345f580": {
+      "at": "2026-12-25T12:16:59.929975+00:00",
+      "reason": "not Fort Worth news: WFAA life/heartwarming feature (San Antonio family, SMU band tuba player) filed as sports by the sports feed (render 12",
+      "title": "Viral video helps San Antonio family find SMU tuba player who played for their son"
+    },
     "7f00bc5f1592627f": {
       "at": "2026-11-30T22:44:21.219247+00:00",
       "reason": "Billboard's Ella Langley chart record for 'Choosin' Texas': national music-chart news, not Fort Worth or regional news; it counted as Texas ",
@@ -12138,7 +12166,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 647,
+  "total_posts": 648,
   "tried": {
     "086b0c38018b9a53": {
       "at": "2026-12-24T15:12:56.557441+00:00",
@@ -12190,11 +12218,6 @@
       "reason": "no picture of the subject that we may use",
       "title": "‘Avengers: Doomsday’ and ‘Dune: Part Three’ Push India’s Record Box Office Year Even Higher as Multiplex Execs Bet on Hollywood Growth: ‘The"
     },
-    "7b8dce1af2f44420": {
-      "at": "2026-12-24T12:12:35.188270+00:00",
-      "reason": "retry: the lead photo is The Examination's (\"Johnathan Johnson for The Examination\"), another newsroom's photo the Tribune's terms do not co",
-      "title": "A Texas teen’s heart stopped after years of drinking Monster. The company fought his lawsuit with research it sponsored."
-    },
     "9b726bd4a1bbe84f": {
       "at": "2026-12-24T15:42:43.641316+00:00",
       "reason": "no summary to post: the feed gave only a headline",
@@ -12206,12 +12229,12 @@
       "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
     },
     "b31c58ce5c2ace3a": {
-      "at": "2026-12-25T03:44:24.876194+00:00",
+      "at": "2026-12-25T12:12:31.612233+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Tiny invasive insect found in 114 Texas counties threatens cattle’s food supply"
     },
     "b8f2d6856d866a7a": {
-      "at": "2026-12-25T03:15:47.296291+00:00",
+      "at": "2026-12-25T12:12:31.612233+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Haltom City family hoping for Christmas miracle after son seriously injured in skiing accident"
     },
