@@ -2603,3 +2603,34 @@ def test_render_1260_news_about_betting_is_not_a_betting_promo(settings, tmp_pat
                     published=datetime(2026, 12, 25, 13, 30, tzinfo=timezone.utc))
     kept, dropped = filter_stories([tribune], settings, State(tmp_path / "tt.json"), now)
     assert all(r != "sports betting picks or promo, not news" for _, r in dropped), dropped
+
+
+def test_render_1263_a_feature_video_that_names_no_place_nearer_than_north_texas_is_not_shared(settings, tmp_path):
+    """Dec 25, render 1263: CBS Texas's video "North Texas Santa spreads holiday cheer after lifesaving transplant" ("Two years
+    ago, Ray Lewis received the gift of life when his son donated a kidney to him.") was drafted as a link post: a feature that
+    names no place nearer than North Texas is not clearly Fort Worth news, and a video goes out only as a link. A feature that
+    names a DFW city or a venue stays, and so does regional news that is no feature (a forecast, a crash, a ceremony filed as
+    other news)."""
+    from ftworthtv.filters import filter_stories, region_only_feature_video
+    from ftworthtv.state import State
+    title = "North Texas Santa spreads holiday cheer after lifesaving transplant"
+    lead = ("Sometimes the greatest gifts are the ones you can’t wrap. ❤️🎁 Two years ago, Ray Lewis received the gift of life "
+            "when his son donated a kidney to him.")
+    assert region_only_feature_video(title, lead, "community")
+    assert region_only_feature_video("DFW family's holiday light display raises money for a cause", "", "events")
+    for t, cat in (("North Texans line up to receive free food from the Tarrant Area Food Bank", "community"),
+                   ("North Texas preschoolers donate food to Mission Arlington ahead of Thanksgiving", "community"),
+                   ("North Texas families pack AT&T Stadium for a holiday light show", "events"),
+                   ("New restaurants coming to TCU campus", "community"),
+                   ("Students who attend failing North Texas schools can transfer next year, including at Fort Worth ISD", "community"),
+                   ("Dallas-Fort Worth's oldest Santa returns to Grapevine Main Street", "culture"),
+                   ("DFW Weather: Seasonally cool temperatures for the rest of Christmas weekend", "weather"),
+                   ("Vietnam War veteran's long-lost Medal of Honor returned to son in North Texas ceremony", "other"),
+                   ("Holiday travel and weather impacts as storms head for North Texas", "weather")):
+        assert not region_only_feature_video(t, "", cat), t
+    now = datetime(2026, 12, 25, 15, 12, tzinfo=timezone.utc)
+    story = Story(id="2e927f32245c6623", source="CBS Texas", source_kind="video", title=title, summary=lead,
+                  url="https://www.youtube.com/watch?v=RWISjEQws74", published=datetime(2026, 12, 25, 15, 2, 34, tzinfo=timezone.utc),
+                  extra={"video_id": "RWISjEQws74", "channel": "CBS Texas", "handle": "@CBSTexas"})
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "x.json"), now)
+    assert not kept and dropped[0][1].startswith("a feature video that names no place nearer than North Texas"), dropped

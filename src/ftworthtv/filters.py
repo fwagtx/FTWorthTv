@@ -1497,6 +1497,28 @@ def station_novelty_video(title: str, summary: str = "") -> bool:
     return bool(_STATION_NOVELTY_RE.search(f"{title or ''} {(summary or '')[:400]}"))
 
 
+# Dec 25, render 1263: CBS Texas's video "North Texas Santa spreads holiday cheer after lifesaving transplant" ("Two years ago,
+# Ray Lewis received the gift of life when his son donated a kidney to him.") was drafted as a link post. A feature that names no
+# place nearer than "North Texas" may be anyone's, from Denton to Waxahachie, and a video goes out only as a link, so only one
+# that is clearly Fort Worth's is shared. A feature naming a DFW city or a venue stays, and a forecast, a crash, a storm or an
+# arrest is regional news, not a feature
+_REGION_ONLY_RE = re.compile(r"\b(?:north texas|north texans?|dfw|d-fw|dallas[- ]fort worth|the metroplex|metroplex)\b", re.I)
+_REGION_VENUES = ("dfw airport", "dfw international", "at&t stadium", "globe life", "six flags", "dickies arena", "stockyards",
+                  "texas motor speedway", "tcu", "texas live", "sundance square", "panther island", "alliance")
+_FEATURE_BEATS = ("community", "culture", "food", "events")
+
+
+def region_only_feature_video(title: str, summary: str = "", category: str = "") -> bool:
+    """A feature (community, culture, food, events) that names 'North Texas' or 'DFW' and no city, county or venue in it."""
+    if category not in _FEATURE_BEATS:
+        return False
+    text = f"{title or ''} {(summary or '')[:400]}"
+    if not _REGION_ONLY_RE.search(text):
+        return False
+    low = re.sub(r"dallas[- ]fort worth", " ", text.lower())
+    return not any(p in low for p in _TARRANT_PLACES + _NON_TARRANT_PLACES + DALLAS_NEIGHBORHOODS + _REGION_VENUES)
+
+
 def same_topic_phrase(text: str, posted_title: str) -> bool:
     """A video whose title shares a two-word topic phrase ("pursuit policy") with a story posted in the last two days, or
     names the same place's annual address ("State of the City") as that story (render 762)."""
@@ -9084,6 +9106,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 # a Dallas ministry's Thanksgiving dinner is Dallas's; so is a Dallas arts academy's search for a home (render 736),
                 # and a "North Texas mosque" whose lead puts it in Allen and never on our side is Allen's (render 816)
                 dropped.append((story, "another city's arts or culture feature" if cat == "culture" else "another city's community feature"))
+                continue
+            if tier[0] in ("dfw", "texas") and story.source_kind == "video" and \
+                    region_only_feature_video(story.title, story.summary or "", cat):
+                dropped.append((story, "a feature video that names no place nearer than North Texas: a video is shared as a link, "
+                                       "and only clear Fort Worth news is"))   # render 1263
                 continue
             if tier[0] == "texas" and cat in ("community", "other", "culture") and \
                     event_held_elsewhere(story.title, story.summary or "") and not statewide(story):
