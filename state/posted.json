@@ -835,6 +835,11 @@
       "reason": "daily cap for crime reached",
       "title": "Fort Worth police arrest 2 after off-duty officer assaulted"
     },
+    "a34d76c3ae4bc670": {
+      "at": "2026-12-25T02:44:24.006357+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says"
+    },
     "aaec3543860285a5": {
       "at": "2026-12-23T22:55:05.583080+00:00",
       "reason": "daily cap for crime reached",
@@ -864,6 +869,11 @@
       "at": "2026-12-23T02:44:49.227462+00:00",
       "reason": "daily cap for community reached",
       "title": "Tarrant nonprofit provides peace of mind, financial support for terminally ill"
+    },
+    "e07c100bdbdf1549": {
+      "at": "2026-12-25T02:44:24.006329+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Irving police fatally shoot man while responding to mental health call on Christmas Eve"
     },
     "e08585caee15c72f": {
       "at": "2026-12-23T22:20:31.253433+00:00",
@@ -12117,7 +12127,7 @@
       "title": "College Football Playoff Christmas wish list: What all eight teams need most to win a national title"
     },
     "0e28caa6c6ada445": {
-      "at": "2026-12-25T00:42:36.202098+00:00",
+      "at": "2026-12-25T02:42:38.751482+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery"
     },
@@ -12167,7 +12177,7 @@
       "title": "Did you know about these different 'Capitals' of Texas?"
     },
     "a1659340cd59f992": {
-      "at": "2026-12-25T00:42:36.202098+00:00",
+      "at": "2026-12-25T02:42:38.751482+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
     },
