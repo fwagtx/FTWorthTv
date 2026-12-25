@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-205250/01-two-children-die-after-christmas-eve-house-fire/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261224-205250/01-two-children-die-after-christmas-eve-house-fire/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "breaking",
+    "headline": "Two children die after Christmas Eve house fire in Forney",
+    "caption": "Two children died after firefighters rescued three minors from a burning home in Forney on Christmas Eve, the Kaufman County Fire Marshal's Office said Thursday. Authorities received a 911 call at approximately 12:30 p.m. reporting a fire inside a home in the 3100 block of Marble Falls Drive.\n\nThe caller reported being unable to breathe before the call was disconnected. When Forney firefighters arrived, they encountered a single-story brick home with visible flames and smoke.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/christmas-eve-fire-forney/4121703/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown night",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bbaff0c7c50db9c1",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Two children die after Christmas Eve house fire in Forney",
+    "summary": "Firefighters rescued three minors from the burning home and all three were airlifted to hospitals, where two died from their injuries, officials said. Two children died after firefighters rescued three minors from a burning home in Forney on Christmas Eve, the Kaufman County Fire Marshal's Office said Thursday. Authorities received a 911 call at approximately 12:30 p.m. reporting a fire inside a home in the 3100 block of Marble Falls Drive. The caller reported being unable to breathe before the call was disconnected. When Forney firefighters arrived, they encountered a single-story brick home with visible flames and smoke. Crews immediately began battling the fire from inside the home and searching for occupants. Firefighters found three minors inside the residence, rescued them and provided emergency medical care at the scene. All three were airlifted to area hospitals, where two died…",
+    "url": "https://www.nbcdfw.com/news/local/christmas-eve-fire-forney/4121703/",
+    "published": "2026-12-24T21:16:33+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-93.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-24T15:16:33-06:00"
+    },
+    "category": "breaking",
+    "relevance": 2,
+    "score": 0.7118
+  }
+}
