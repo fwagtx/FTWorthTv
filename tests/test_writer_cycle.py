@@ -17038,3 +17038,50 @@ def test_render_1269_a_dek_that_says_legislative_is_about_a_headlines_legislatio
     copy, writer = write_copy(story, settings, now, force_template=True)
     assert "masa" in copy.caption and "Martha" not in copy.caption, copy.caption
     assert not caption_problems(copy, story, writer=writer), copy.caption
+
+
+def test_render_1272_a_deadly_crash_in_another_dfw_county_is_regional_news(settings):
+    """Dec 25, render 1272: WFAA's "1 dead, 3 hospitalized after Christmas Eve crash in Collin County" was dropped as another
+    city's traffic, the rule for a closure on another city's roads: a crash that kills someone is regional news, like a deadly
+    house fire or a killing in another city's blotter. Its dek ("... Here's what DPS says happened in the deadly wreck.") was
+    then dropped as a description about something else ("deadly wreck" for "dead ... crash"), and its one plain sentence never
+    says anyone died, so the headline's own count opens the caption."""
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.filters import another_citys_traffic, filter_stories
+    from ftworthtv.sources.rss import about_headline, parse_feed
+    from ftworthtv.state import State
+    from ftworthtv.writer import casualty_sentence, write_copy
+    title = "1 dead, 3 hospitalized after Christmas Eve crash in Collin County"
+    assert not another_citys_traffic(title)
+    assert not another_citys_traffic("3 killed, 2 seriously injured in early morning North Texas crash")
+    assert another_citys_traffic("Northbound Dallas North Tollway to close overnight at Northwest Highway")   # still Dallas's
+    assert another_citys_traffic("Frisco triathletes honor two cyclists killed in crash")                     # Frisco's tribute
+    assert another_citys_traffic("Dallas North Tollway wrong-way crash victim receives college degree")
+    dek = ("A Ford F-250 failed to slow down and struck a Toyota Corolla stopped at a stop sign late Thursday. Here's what DPS "
+           "says happened in the deadly wreck.")
+    assert about_headline(title, dek)
+    assert not about_headline("Fort Worth Zoo welcomes baby giraffe", dek)
+    assert casualty_sentence(title) == ("One person is dead and three others were hospitalized after a Christmas Eve crash in "
+                                        "Collin County.")
+    assert casualty_sentence("3 killed, 2 seriously injured in early morning North Texas crash") == (
+        "Three people were killed and two others were seriously injured in an early morning North Texas crash.")
+    assert casualty_sentence("2 killed in separate crashes in Fort Worth") == "Two people were killed in separate crashes in Fort Worth."
+    assert casualty_sentence("1 killed in crash on I-35W, police say") == "One person was killed in a crash on I-35W."
+    assert casualty_sentence("1 dead in Dallas") == ""                       # no incident: nothing to restate
+    assert casualty_sentence("Fort Worth police investigating fatal shooting") == ""
+    url = ("https://www.wfaa.com/article/news/local/1-dead-3-hospitalized-after-christmas-eve-crash-in-collin-county-blue-ridge/"
+           "287-02711421-7da4-43bb-b037-27be219ac541")
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>WFAA</title>
+<item><title>{title}</title><link>{url}</link><pubDate>Fri, 25 Dec 2026 18:47:05 GMT</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+    cfg = next(c for c in settings.sources["rss"] if "wfaa.com/feeds/syndication/rss/news/local" in c.get("url", ""))
+    now = datetime(2026, 12, 25, 19, 13, tzinfo=timezone.utc)
+    [story] = parse_feed(cfg, feed, now)
+    assert story.summary == dek
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert kept and not dropped, dropped
+    copy, writer = write_copy(kept[0], settings, now, force_template=True)
+    assert copy.caption.startswith("One person is dead and three others were hospitalized after a Christmas Eve crash in "
+                                   "Collin County. A Ford F-250 failed to slow down"), copy.caption
+    assert "Here's what" not in copy.caption and not off_subject(copy.caption, title)
+    assert not caption_problems(copy, kept[0], writer=writer), copy.caption

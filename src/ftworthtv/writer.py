@@ -2699,6 +2699,54 @@ def investigation_sentence(title: str) -> str:
     return f"{who[0].upper()}{who[1:]} {verb} investigating {what}{where}."
 
 
+# Dec 25, render 1272: WFAA's "1 dead, 3 hospitalized after Christmas Eve crash in Collin County" came with one plain sentence,
+# "A Ford F-250 failed to slow down and struck a Toyota Corolla stopped at a stop sign late Thursday.", which never says that
+# anyone died or where, and the page is closed to us. A headline that counts the dead (and the hurt) after a crash, a fire or a
+# shooting is the news in a sentence of its own, in the headline's words ("One person is dead and three others were hospitalized
+# after a Christmas Eve crash in Collin County."), and it opens a caption whose sentences never name it, like an investigation's
+# headline (render 1261)
+_COUNT_WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+_COUNT = r"(?:\d{1,2}|" + "|".join(_COUNT_WORDS) + r")"
+_CASUALTY_RE = re.compile(
+    r"^(?P<dead>" + _COUNT + r")\s+(?:people\s+)?(?P<died>dead|killed)"
+    r"(?:,?\s+(?:and\s+)?(?P<hurt>" + _COUNT + r")\s+(?:others?\s+|people\s+)?"
+    r"(?P<how>(?:seriously\s+|critically\s+|badly\s+)?(?:injured|hurt|hospitalized)))?"
+    r"\s+(?P<prep>after|in)\s+(?P<what>[^,]{4,80}?)"
+    r"(?:,\s*(?:police|officials|authorities|deputies|troopers|DPS|firefighters|fire officials)\s+says?)?\s*$", re.I)
+_CASUALTY_INCIDENT_RE = re.compile(r"\b(?:crash(?:es)?|wrecks?|collisions?|rollover|fires?|blaze|shootings?|stabbings?|"
+                                   r"explosions?|hit-and-run)\b", re.I)
+_PLACE_PREP_RE = re.compile(r"\s(?:in|on|at|near|along|outside|off)\s")
+
+
+def _count(word: str) -> tuple[int, str]:
+    n = int(word) if word.isdigit() else _COUNT_WORDS.index(word.lower()) + 1
+    return n, (_COUNT_WORDS[n - 1] if 1 <= n <= len(_COUNT_WORDS) else str(n))
+
+
+def casualty_sentence(title: str) -> str:
+    """'1 dead, 3 hospitalized after Christmas Eve crash in Collin County' -> 'One person is dead and three others were
+    hospitalized after a Christmas Eve crash in Collin County.'; '' for a headline of any other shape."""
+    m = _CASUALTY_RE.match(collapse_ws(title or ""))
+    if not m or not _CASUALTY_INCIDENT_RE.search(m.group("what")):
+        return ""
+    n, dead = _count(m.group("dead"))
+    if n == 0:
+        return ""
+    if m.group("died").lower() == "killed":
+        out = f"{dead.capitalize()} {'person was' if n == 1 else 'people were'} killed"
+    else:
+        out = f"{dead.capitalize()} {'person is' if n == 1 else 'people are'} dead"
+    if m.group("hurt"):
+        h, hurt = _count(m.group("hurt"))
+        out += f" and {'one other person was' if h == 1 else hurt + ' others were'} {collapse_ws(m.group('how').lower())}"
+    what = m.group("what").strip()
+    head = _PLACE_PREP_RE.split(f" {what} ", maxsplit=1)[0].split()
+    if not (re.match(r"(?:a|an|the)\s", what, re.I) or "'s" in what or "’s" in what
+            or (head and head[-1].lower().endswith("s") and not head[-1].lower().endswith("ss"))):
+        what = ("an " if what[0].lower() in "aeiou" else "a ") + what
+    return f"{out} {m.group('prep').lower()} {what}."
+
+
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
     """One or two plain sentences, the way the Dallas Texas TV page writes: 'Kid Cudi joins Kanye at AT&T',
     'Things got heated between Cowboys and 49ers fans at Texas Live during the game. Arlington police responded to the scene. 🚨'"""
@@ -2785,8 +2833,10 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
     if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
         sents = sents[:3] + [dated]
-    opener = investigation_sentence(story.title or "") if sents and story.source_kind in ("rss", "video") else ""
-    if opener:                            # the lead never says what is investigated: the headline's statement opens (render 1261)
+    opener = (investigation_sentence(story.title or "") or casualty_sentence(story.title or "")) \
+        if sents and story.source_kind in ("rss", "video") else ""
+    if opener:                            # the lead never says what is investigated (render 1261) or who died (render 1272):
+                                          # the headline's statement opens
         from .checks import off_subject
         if off_subject(" ".join(sents), story.title or ""):
             sents = [opener] + sents[:3]

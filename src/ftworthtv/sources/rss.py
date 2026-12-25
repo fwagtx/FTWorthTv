@@ -114,6 +114,19 @@ _TITLE_ALIASES = {"uswnt": "united states women's national soccer team", "usmnt"
                   "isd": "school district", "tcu": "horned frogs", "uta": "arlington mavericks", "unt": "north mean green"}
 
 
+# Dec 25, render 1272: WFAA's "1 dead, 3 hospitalized after Christmas Eve crash in Collin County" lost its dek ("A Ford F-250
+# failed to slow down and struck a Toyota Corolla stopped at a stop sign late Thursday. Here's what DPS says happened in the
+# deadly wreck.") for sharing no word with it: a dek says "deadly wreck" for a headline's "dead ... crash"
+_SAME_SENSE = {"dead": "death", "deadly": "death", "die": "death", "dies": "death", "died": "death", "killed": "death",
+               "kills": "death", "fatal": "death", "fatally": "death", "deaths": "death", "fatalities": "death",
+               "wreck": "crash", "wrecks": "crash", "wrecked": "crash", "collision": "crash", "collisions": "crash",
+               "crashed": "crash", "crashes": "crash"}
+
+
+def _sense(word: str) -> str:
+    return derived_root(_stem(_SAME_SENSE.get(word, word)))
+
+
 def about_headline(title: str, text: str) -> bool:
     """Does a feed's description talk about its own headline? NBC 5's feed (Nov 23) carried one Sunday Night Football article
     under every item, so "Christmas in the Garden returns to Fort Worth Botanic Garden" was filed as sports news.
@@ -129,7 +142,8 @@ def about_headline(title: str, text: str) -> bool:
     # Nov 27, render 317: WFAA's "Fort Worth police tighten pursuit policy ..." lost "Nearly 1,000 police pursuits over five
     # years resulted in hundreds of crashes and 10 deaths." for "pursuit" against "pursuits": words are compared by their stems
     # Dec 25, render 1269: "legislation" in the headline is the dek's "legislative": a word's derived forms are the same word
-    shared = len({derived_root(_stem(w)) for w in spelled} & {derived_root(_stem(w)) for w in _words(text[:700])})
+    # (and a dek's "deadly wreck" is the headline's "dead ... crash", render 1272)
+    shared = len({_sense(w) for w in spelled} & {_sense(w) for w in _words(text[:700])})
     # Nov 27, render 325: WFAA's "Arlington police investigating fatal apartment complex shooting, officials say" lost "Police say
     # the victim was found dead in the parking lot Friday evening.": a one-line dek words the headline its own way ("found dead"
     # for "fatal"), so a short description needs one shared word; the broken feed's long, repeated article still needs two

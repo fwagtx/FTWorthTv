@@ -3750,10 +3750,22 @@ FORT_WORTH_SIDE_TRAFFIC = ("fort worth", "tarrant", "arlington", "grand prairie"
                            "trinity railway express", "trinity metro", "tex rail", "texrail")
 
 
+# Dec 25, render 1272: WFAA's "1 dead, 3 hospitalized after Christmas Eve crash in Collin County" (a Blue Ridge wreck DPS worked)
+# was dropped as another city's traffic, the rule for a closure on another city's roads. A crash that kills someone is regional
+# news, like a deadly house fire (the Forney fire, render 1249) or a killing in another city's blotter, and WFAA's "3 killed, 2
+# seriously injured in early morning North Texas crash" (render 1079) was Arlington's. A tribute to people a crash killed is still
+# the town's own story ("Frisco triathletes honor two cyclists killed in crash")
+_TRIBUTE_RE = re.compile(r"\b(?:honou?rs?|honou?red|honou?ring|remembers?|remembered|remembering|memorials?|vigils?|mourns?|"
+                         r"mourned|mourning|tributes?|anniversary)\b", re.I)
+
+
 def another_citys_traffic(title: str) -> bool:
     """'Northbound Dallas North Tollway to close overnight at Northwest Highway' (Nov 23): a closure on Dallas's own roads is
-    Dallas's traffic; a Fort Worth-side road or a road between the two cities (I-30, I-20, SH 360, SH 183, DFW Airport) stays."""
+    Dallas's traffic; a Fort Worth-side road or a road between the two cities (I-30, I-20, SH 360, SH 183, DFW Airport) stays,
+    and so does a crash that killed someone, unless the headline is a tribute (render 1272)."""
     low = (title or "").lower()
+    if _DEATH_WORD_RE.search(low) and not _TRIBUTE_RE.search(low):
+        return False
     return not any(w in low for w in FORT_WORTH_SIDE_TRAFFIC)
 
 
