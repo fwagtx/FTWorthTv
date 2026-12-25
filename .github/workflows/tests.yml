@@ -3,6 +3,9 @@ name: Tests
 on:
   push:
   pull_request:
+  # Dec 25, render 1261: a push whose newest commit is a "[skip ci]" state commit skips the code commits under it too;
+  # the tests can then be run on the branch by hand
+  workflow_dispatch:
 
 jobs:
   test:
