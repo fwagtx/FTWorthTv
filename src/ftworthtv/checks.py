@@ -213,6 +213,13 @@ def _lemma(w: str) -> str:
     return derived_root(s)
 
 
+# Dec 26, render 1310: the Fort Worth Report's "Walk for Peace got the nation's attention. This Buddhist nun saw it every step of
+# the way", captioned with its own dek ("Nun Ñāņikā Mi helped the monks with driving the bus, coordinating stays, food and
+# more."), was held as off its subject: the words compared are four letters or more, and the nun the headline is about has three.
+# A person the headline names in three letters, named in the caption too, is the headline's subject
+_PERSON_WORDS_3 = frozenset({"nun", "man", "men", "boy", "mom", "dad", "kid", "son", "cop", "vet"})
+
+
 def off_subject(caption: str, headline: str) -> str:
     """Dec 2, render 465: the caption of WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
     was only "Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).": a caption that shares no word with its headline
@@ -226,6 +233,8 @@ def off_subject(caption: str, headline: str) -> str:
         if _acronyms(headline) & _acronyms(caption):
             return ""
         raw = re.findall(r"[a-z]+", _norm(caption))
+        if _PERSON_WORDS_3 & set(re.findall(r"[a-z]+", _norm(headline))) & set(raw):
+            return ""                                   # "This Buddhist nun ..." / "Nun Ñāņikā Mi helped ..." (render 1310)
         if title & {_lemma(a + b) for a, b in zip(raw, raw[1:])}:
             return ""
         return "the caption never names what the headline is about"

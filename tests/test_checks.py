@@ -157,3 +157,23 @@ def test_render_655_a_date_in_a_sentence_that_names_next_year_is_that_years_date
     assert not weekday_mismatches("The '27 tour stops in Fort Worth on Thursday, Sept. 9.", published)
     assert not weekday_mismatches("The 2026-27 season resumes Friday, Jan. 8 at Dickies Arena.", published)   # Jan 8, 2027
     assert weekday_mismatches("The festival returns Thursday, March 12. Tickets for 2026 sold out.", published)  # another sentence's year
+
+
+def test_render_1310_a_caption_naming_the_headlines_three_letter_person_is_on_subject():
+    """Dec 26, render 1310: the Fort Worth Report's "Walk for Peace got the nation's attention. This Buddhist nun saw it every
+    step of the way", captioned with its own dek, was held as a caption that never names what the headline is about: the words
+    compared have four letters or more, and the nun has three. The person the headline names in three letters, named again in
+    the caption, is its subject; another person, or none, is not."""
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.models import PostCopy, Story
+    title = "Walk for Peace got the nation’s attention. This Buddhist nun saw it every step of the way"
+    dek = "Nun Ñāņikā Mi helped the monks with driving the bus, coordinating stays, food and more."
+    assert off_subject(dek, title) == ""
+    assert off_subject("A man helped the monks with driving the bus.", title)        # another person is not the nun
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")   # render 465 still held
+    story = Story(id="ae17ec62244ffc15", source="Fort Worth Report", source_kind="rss", title=title, summary=dek,
+                  url="https://fortworthreport.org/2026/12/26/walk-for-peace-got-the-nations-attention-this-buddhist-nun-saw-it-"
+                      "every-step-of-the-way/")
+    copy = PostCopy(category="other", headline=title, caption=dek, first_comment="")
+    assert caption_problems(copy, story, writer="template") == []
