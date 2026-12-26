@@ -298,7 +298,13 @@ _CIVIC_RE = re.compile(r"\b(mayor|mayor pro tem|city council|council ?(?:member|
 # DFW's "Holiday gifts that give back to North Texas nonprofits" and "Shop local in North Texas for one-of-a-kind gifts" had
 # been held back only by the day's video cap: a station's holiday-shopping segment is a shopping guide, whoever it features.
 # A gift drive, a toy drive or "a gift that gives back" (one person's kidney) is not
-_SHOPPING_RE = re.compile(r"\b(gift guide|gifts? of 20\d\d|best gifts|holiday gift(?!s? drives?\b)|black friday deals|deals? (?:on|for)|where to buy|shopping guide|"
+# (Dec 25, render 1287: WFAA's "Dallas deal for downtown Mavs arena will include millions in money sent from DART" was dropped as
+# a shopping guide for its "deal for". In news a deal is an agreement (an arena, a film, a trade), and the plural is still news in
+# "Such Deals on 'Case-by-Case Basis'", "Four potential deals for reigning champions" or "shoppers looking for deals on Facebook
+# Marketplace" (a police warning): deals are a shopping post only when a sale word comes before them or they open the headline)
+_SHOPPING_RE = re.compile(r"\b(gift guide|gifts? of 20\d\d|best gifts|holiday gift(?!s? drives?\b)|black friday deals|"
+                          r"(?:best|early|hottest|holiday|christmas|after-christmas|post-christmas|black friday|cyber monday|prime day|"
+                          r"today['’]s)\s+(?:[\w'’-]+\s+){0,2}?deals (?:on|for)|^deals (?:on|for)|where to buy|shopping guide|"
                           r"top \d+ (?:gifts|products)|stocking stuffers|gifts that give back|gift ideas|one-of-a-kind gifts?|"
                           r"last[- ]minute gift(?:s|ing)?(?!\s+drives?\b)|gifts? for (?:him|her|mom|dad|everyone)|"
                           r"how to (?:find|choose|pick|buy|shop for) (?:the )?(?:perfect |best |right |unique )?gifts?|"

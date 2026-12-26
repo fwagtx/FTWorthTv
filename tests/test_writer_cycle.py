@@ -17208,3 +17208,41 @@ def test_render_1283_license_plate_cameras_funding_is_policy_news(settings):
                                    datetime(2026, 12, 26, 0, 12, 7, tzinfo=timezone.utc))
     assert [s.id for s in kept] == ["2a8eadddbd4ba7a5"] and not dropped, dropped
     assert kept[0].category == "politics"
+
+
+def test_render_1287_a_deal_for_an_arena_is_an_agreement_never_a_shopping_guide(settings):
+    """Dec 25, render 1287: WFAA's "Dallas deal for downtown Mavs arena will include millions in money sent from DART" was dropped
+    as a shopping guide for its "deal for". In news a deal is an agreement; deals are a shopping post only beside a sale word."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import filter_stories, shopping_guide
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 26, 1, 42, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    title = "Dallas deal for downtown Mavs arena will include millions in money sent from DART"
+    s = Story(id="wfaa-mavs-arena", source="WFAA Sports", source_kind="rss", title=title, category_hint="sports", weight=0.8,
+              summary="The DART board chair said earlier this month that the downtown arena plans could also help revive a "
+                      "long-mothballed underground rail project.",
+              url="https://www.wfaa.com/article/news/community/transportation/dallas-deal-for-downtown-mavs-arena-will-include-"
+                  "millions-in-money-sent-from-dart/287-57b3f0b2-6877-45da-a00c-e14e09724c3f",
+              published=datetime(2026, 12, 26, 1, 11, 56, tzinfo=timezone.utc),
+              extra={"national": False, "feed_title": "WFAA RSS Feed: sports",          # the feed's own tags, as it gave them
+                     "feed_tags": ["transportation", "sports", "local-sports", "news", "community", "dallas-county", "local",
+                                   "mavericks", "nba"]})
+    kept, dropped = filter_stories([s], settings, State(settings.state_path), now)
+    assert not any(r == "shopping guide, not news" for _, r in dropped), dropped
+    assert [k.extra.get("scope") for k in kept] == ["dfw"], (kept, dropped)
+    # every headline the old "deals? on|for" ever caught but this one shopping guide was news: a film deal, the FCC's ownership
+    # vote, a trade column, a police warning; and agreements of every kind stay news
+    for t in ("Amazon Nearing International Deal For Jeremy Renner & Thunder Road Action-Thriller ‘12 Bullets’",
+              "FCC Votes to Eliminate Cap on TV Station Ownership in Local Markets to Evaluate Such Deals on ‘Case-by-Case Basis’",
+              "Knicks mock trade deadline: Four potential deals for reigning champions, including reunion with an old friend",
+              "Police warn North Texas shoppers looking for deals on Facebook Marketplace",
+              "City reaches deal for new Stock Show arena parking", "Rangers agree to deal for veteran reliever",
+              "Amazon inks deals for satellite launches", "Fort Worth council approves deals on downtown tower",
+              "MLB's biggest deals for free agents so far"):
+        assert not shopping_guide(t), t
+    for t in ("The Best Streaming Deals on Sling TV for College Football Playoffs and Beyond", "Deals on AirPods this weekend",
+              "Amazon's best deals on Echo devices", "Black Friday deals on TVs", "After-Christmas deals for shoppers at Target",
+              "Today's best deals for gamers", "Holiday deals on flights out of DFW"):
+        assert shopping_guide(t), t
