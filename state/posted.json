@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 10
+    "2026-12-25": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -396,7 +396,7 @@
       "community": 1,
       "crime": 3,
       "culture": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 1,
       "traffic": 1,
       "weather": 2
@@ -584,7 +584,7 @@
     },
     "2026-12-25": {
       "nws_forecast": 1,
-      "rss": 8,
+      "rss": 9,
       "video": 1
     }
   },
@@ -775,7 +775,7 @@
       "texas": 1
     },
     "2026-12-25": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 5
     }
   },
@@ -842,7 +842,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T20:04:00-06:00",
+  "last_post_at": "2026-12-25T20:29:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1981,6 +1981,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas man arrested on felony online solicitation charge after Prosper police track vehicle with drone",
       "url": "https://www.fox4news.com/news/dallas-man-arrested-felony-online-solicitation-charge-after-prosper-police-track-vehicle-drone"
+    },
+    "2a8eadddbd4ba7a5": {
+      "at": "2026-12-25T20:29:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486258306",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7654037712515022693",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Future of Flock cameras in North Texas could become clearer in 2027",
+      "url": "https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/"
     },
     "2c8b2a324496fa0e": {
       "at": "2026-12-16T12:21:00-06:00",
@@ -12212,7 +12225,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 657,
+  "total_posts": 658,
   "tried": {
     "0e28caa6c6ada445": {
       "at": "2026-12-25T02:42:38.751482+00:00",
@@ -12291,7 +12304,6 @@
     }
   },
   "used_photos": [
-    "openverse-59eb10cf-c1f8-4018-a705-3ec985265302",
     "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "commons-148694890",
@@ -12370,7 +12382,8 @@
     "lib-terminal-d-near-d15-at-dfw-airport-2024-jpg",
     "lib-downtown-fort-worth-jpg",
     "lib-amon-carter-museum-view-jpg",
-    "lib-fort-worth-skyline-2025-cropped-jpg"
+    "lib-fort-worth-skyline-2025-cropped-jpg",
+    "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg"
   ],
   "version": 1
 }
