@@ -127,6 +127,12 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     "apartments": ([], ["apartment construction Texas"]),
     "housing": ([], ["suburban houses Texas"]),
     "jail": (["Tarrant County Jail"], ["jail cell bars"]),
+    # Dec 25, render 1284: NBC 5's "Future of Flock cameras in North Texas could become clearer in 2027" (the cameras' state
+    # funding and oversight) had no picture: the station's own photos are not ours, and the library held no plate camera.
+    # The company's camera on its pole, or a US plate reader; never a UK ANPR gantry for a Texas story
+    "plate-camera": (["Flock Safety", "Automatic number-plate recognition in the United States",
+                      "Automatic number-plate recognition cameras"],
+                     ["Flock Safety camera", "Flock camera pole", "license plate reader camera", "automated license plate reader"]),
     # the national "big moments" beat: launches, finales, tours, holidays, jackpots
     "gaming": (["Gamepads", "DualSense", "DualShock 4", "Xbox Wireless Controller", "Nintendo Switch Pro Controller", "PlayStation 5 consoles",
                 "Xbox Series X and Series S"], ["gamepad controller hands", "DualSense controller", "Xbox controller"]),
