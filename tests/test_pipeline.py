@@ -1402,3 +1402,51 @@ def test_render_1296_a_coordinator_following_his_coach_is_a_hire_not_a_result(se
     assert not report.drafts, why
     assert why["b1bf18fe060bcb2e"] != STALE_RESULT_LEAD, why
     assert why["b1bf18fe060bcb2e"].startswith("same news already posted: Eck Tabs Grubb"), why
+
+
+def test_render_1303_a_coach_explaining_what_a_post_reported_is_that_news_again(settings, now, monkeypatch):
+    """Dec 26, render 1303: CBS Sports's "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really
+    happened" came 12 hours after ESPN's "Schottenheimer: Cowboys' scout team cards found, not game plan" went out. The headlines
+    share four words of the news's own (Schottenheimer, Cowboys, game, plan) but only half of the shorter one's, so it was no
+    twin: it was held only because the feed gave a headline alone, and with the article's lead it would have gone out. Someone
+    explaining, clarifying or addressing what a post reported is that news again; an explanation of something else is not."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_reaction, same_story
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really happened"
+    posted = "Schottenheimer: Cowboys' scout team cards found, not game plan"
+    assert not same_story(title, posted) and same_reaction(title, "", posted)
+    assert same_reaction("Schottenheimer addresses report Cowboys left game plan at New Mexico's facility", "", posted)
+    # the same coach explaining another matter, or the post itself being someone's response, is not this rule's
+    assert not same_reaction("Brian Schottenheimer explains decision to start Joe Milton against the Jaguars", "", posted)
+    assert not same_reaction(title, "", "Schottenheimer responds to report the Cowboys' game plan was found")
+    lead = ("Schottenheimer said what was found was not game plan-related ahead of the Cowboys (5-9) hosting the Jacksonville "
+            "Jaguars on Sunday night. Dallas checked with New Mexico's staff on what was found after this week's report "
+            "initially surfaced.")
+    state = State(settings.state_path)
+    espn = Story(id="97c589cd9fb8a954", source="ESPN Top Headlines", source_kind="rss", published=now - timedelta(hours=14),
+                 url="https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
+                 title=posted, summary="No, the Dallas Cowboys did not leave their game plan inside Ford Center after practice "
+                                       "Wednesday.", extra={"scope": "local"})
+    at = now - timedelta(hours=12)
+    state.record(PostDraft(story=espn, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="5b7a1acb1c07349c", source="CBS Sports", source_kind="rss", published=now - timedelta(hours=1),
+                  url="https://www.cbssports.com/nfl/news/cowboys-game-plan-vs-jaguars-compromised-brian-schottenheimer-"
+                      "explains-what-happened/", title=title, summary="", extra={"scope": "local"})
+
+    def read_lead(s, min_len=160):
+        s.summary = lead
+        return s
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    monkeypatch.setattr(article, "enrich_summary", read_lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["5b7a1acb1c07349c"].startswith("same news already posted: Schottenheimer: Cowboys' scout team"), why

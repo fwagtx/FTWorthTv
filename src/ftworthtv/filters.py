@@ -5974,10 +5974,16 @@ _ALL_TEAM_NAMES = sorted(TEAM_NICKNAMES | set(TEAM_ALIASES) | set(TEAM_ALIASES.v
 
 # Dec 2, render 469: CBS News Texas's "Immigration advocates criticize Dallas County sheriff's agreement with ICE" came the morning
 # after "Dallas County Sheriff signs controversial agreement with ICE" went out (Dec 1, 9:50 am): people reacting to the news a
-# post already told is the same news
+# post already told is the same news.
+# Dec 26, render 1303: CBS Sports's "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really
+# happened" came 12 hours after ESPN's "Schottenheimer: Cowboys' scout team cards found, not game plan" went out (Dec 25,
+# 9:10 pm). The headlines share four words of the news's own, but only half of the shorter one's, so it was no twin; it was held
+# only because CBS Sports's feed gave a headline alone, and with the article's lead it would have gone out. Someone explaining,
+# clarifying or addressing what a post already reported is that post's news again
 _REACTION_RE = re.compile(r"\b(?:criticiz(?:e|es|ed|ing)|slam(?:s|med)?|blast(?:s|ed)?|decr(?:y|ies|ied)|condemn(?:s|ed)?|"
                           r"prais(?:e|es|ed)|applaud(?:s|ed)?|react(?:s|ed|ion|ions)?|respond(?:s|ed)?|push(?:es|ed)? back|"
-                          r"weigh(?:s|ed)? in|rais(?:e|es|ed) concerns?|question(?:s|ed)?|sound(?:s|ed)? off)\b", re.I)
+                          r"weigh(?:s|ed)? in|rais(?:e|es|ed) concerns?|question(?:s|ed)?|sound(?:s|ed)? off|"
+                          r"explain(?:s|ed)|clarif(?:y|ies|ied)|address(?:es|ed))\b", re.I)
 _REACTION_STOP = {"with", "after", "over", "about", "from", "into", "their", "this", "that", "says", "said", "advocates", "leaders",
                   "residents", "critics", "officials", "parents", "community", "group", "groups"}
 
