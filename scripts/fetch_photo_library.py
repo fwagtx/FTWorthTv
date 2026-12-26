@@ -40,6 +40,10 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # Dec 3: the mayor's two biggest stories of the week (weighing a fourth term; not running) went unposted for want of
     # a verified photo of her
     "mattie-parker": (["Mattie Parker"], ["Mattie Parker", "Mayor Mattie Parker Fort Worth"]),
+    # Dec 25, render 1291: "Gov. Greg Abbott grants Christmas pardons to four Texans" went without a picture twice: the planner
+    # searched for him and none of the day's Commons or Openverse results passed, while Dec 21's search had found his NASA
+    # portrait among Commons' newest uploads. The governor is in the news every week; his portrait is filed once, by eye
+    "greg-abbott": (["Greg Abbott"], ["Greg Abbott", "Governor Greg Abbott"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
     "downtown": (["Downtown Fort Worth, Texas"], ["Downtown Fort Worth street"]),
     "sundance-square": (["Sundance Square (Fort Worth, Texas)"], ["Sundance Square Fort Worth"]),
