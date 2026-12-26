@@ -43,7 +43,7 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # Dec 25, render 1291: "Gov. Greg Abbott grants Christmas pardons to four Texans" went without a picture twice: the planner
     # searched for him and none of the day's Commons or Openverse results passed, while Dec 21's search had found his NASA
     # portrait among Commons' newest uploads. The governor is in the news every week; his portrait is filed once, by eye
-    "greg-abbott": (["Greg Abbott"], ["Greg Abbott", "Governor Greg Abbott"]),
+    "greg-abbott": (["File:Greg Abbott at NASA 2024 (3x4 cropped).jpg", "Greg Abbott"], ["Greg Abbott", "Governor Greg Abbott"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
     "downtown": (["Downtown Fort Worth, Texas"], ["Downtown Fort Worth street"]),
     "sundance-square": (["Sundance Square (Fort Worth, Texas)"], ["Sundance Square Fort Worth"]),
@@ -236,7 +236,9 @@ def main() -> None:
         # a night skyline is never a day's weather, and the skyline-night topic names no category
         subs = [p["title"].split(":", 1)[1] for p in pages if p.get("ns") == 14
                 and not re.search(r"\bnight\b", p["title"], re.I)][:10]
-        if depth > 0:
+        # a category with no file of its own is walked one level down: Dec 25, "Greg Abbott" holds five subcategories
+        # and no file, and the fetch found nothing while Commons' search was "too busy"
+        if depth > 0 or (depth == 0 and not files):
             for sub in subs:
                 try:
                     files += category_pages(sub, depth - 1)
@@ -298,7 +300,8 @@ def main() -> None:
             if kept >= per_topic:
                 break
             try:
-                pages = category_pages(cat, depth=1 if months else 0)
+                # "File:<title>" names one file the session has already looked at: no search, no category walk
+                pages = pages_for({"titles": cat}) if cat.startswith("File:") else category_pages(cat, depth=1 if months else 0)
             except Exception as exc:
                 print("category failed", cat, exc)
                 continue
