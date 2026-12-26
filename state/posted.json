@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 3
+    "2026-12-26": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -404,6 +404,7 @@
     },
     "2026-12-26": {
       "crime": 2,
+      "culture": 1,
       "weather": 1
     }
   },
@@ -593,7 +594,7 @@
       "video": 1
     },
     "2026-12-26": {
-      "rss": 2,
+      "rss": 3,
       "video": 1
     }
   },
@@ -789,7 +790,8 @@
       "texas": 1
     },
     "2026-12-26": {
-      "dfw": 3
+      "dfw": 3,
+      "local": 1
     }
   },
   "deferred": {
@@ -845,7 +847,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T07:16:00-06:00",
+  "last_post_at": "2026-12-26T09:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8222,6 +8224,20 @@
       "title": "Adult, teen hospitalized after White Settlement shooting, authorities say",
       "url": "https://www.cbsnews.com/texas/news/white-settlement-shooting-joy-drive-two-hospitalized-december-2026/"
     },
+    "e3413d4aed1fc53d": {
+      "at": "2026-12-26T09:25:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "lead": "Four local artists will collaborate with the Amon Carter Museum of American Art in 2027 as Carter Community Artists.",
+      "mode": "photo",
+      "post_id": "486886532",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3878138849920990095",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Introducing the 2027 Carter Community Artists at the Amon Carter Museum of American Art",
+      "url": "https://www.nbcdfw.com/entertainment/the-scene/meet-the-2027-carter-community-artists-at-amon-carter-museum/4119866/"
+    },
     "e3b00998bf2b5402": {
       "at": "2026-12-25T09:17:00-06:00",
       "category": "crime",
@@ -12295,10 +12311,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 663,
+  "total_posts": 664,
   "tried": {
     "0bf21e2e732e9188": {
-      "at": "2026-12-26T13:15:44.134556+00:00",
+      "at": "2026-12-26T15:12:23.424306+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas dad's holiday season disrupted after \"relatively uncommon\" cancer diagnosis"
     },
@@ -12317,6 +12333,16 @@
       "reason": "no picture of the subject that we may use",
       "title": "From downsizing to deal hunting: North Texas estate sales attract shoppers and resellers"
     },
+    "5b7a1acb1c07349c": {
+      "at": "2026-12-26T15:12:23.424306+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really happened"
+    },
+    "63e9e2323bc1622c": {
+      "at": "2026-12-26T15:12:23.424306+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
+    },
     "a2a97bf2aef1c3ec": {
       "at": "2026-12-26T02:56:51.603664+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12334,7 +12360,6 @@
     }
   },
   "used_photos": [
-    "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "commons-148694890",
     "lib-boerne-heb-02-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
@@ -12413,7 +12438,8 @@
     "lib-amon-carter-museum-view-jpg",
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
-    "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg"
+    "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg",
+    "commons-48208138"
   ],
   "version": 1
 }
