@@ -1492,3 +1492,61 @@ def test_render_1304_a_sky_only_forecast_on_the_weather_desk_is_weather(settings
     assert not report.drafts, why
     assert story.category == "weather"
     assert why.get("cbs1") == "a weather story already went out in the last six hours", why
+
+
+def test_render_1309_an_outlets_story_of_the_company_it_posted_is_that_news_again(settings, now, monkeypatch):
+    """Dec 26, render 1309: NBC 5's noon "Flock allows TX law enforcement agencies to use cams for free into '27" (its lead: "Flock
+    Safety says it will keep them running into 2027 ... The company announced Tuesday ...") was drafted fifteen hours after NBC
+    5's "Future of Flock cameras in North Texas could become clearer in 2027" went out, whose own lead was that extension. The
+    headlines share the company's name, cams (cameras) and '27 (2027), and the lead dates the news before our post: the outlet's
+    own story told again. News the lead dates after our post, or another company's, is not this rule's."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_outlet_subject
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Flock allows TX law enforcement agencies to use cams for free into '27"
+    posted = "Future of Flock cameras in North Texas could become clearer in 2027"
+    lead = ("The state has not paid $19m in promised Flock grants to cities and counties that use the surveillance cams, which "
+            "have faced a lot of scrutiny this year. Lawmakers are weighing restrictions on the technology. More than 300 Dallas "
+            "police cameras were at risk of going offline at the end of December. Flock Safety says it will keep them running "
+            "into 2027. Dallas is among the Texas law enforcement agencies getting an extension after outgoing Gov. Greg Abbott "
+            "paused state funding for Flock's license plate readers. The company announced Tuesday that agencies can keep their "
+            "cameras running through at least July 31. Dallas police struck a deal with Flock in late September to keep that "
+            "portion of the city's nearly 700-camera network running through the end of the year. Flock's offer comes as "
+            "Democratic Gov.-elect Gina Hinojosa, who called for the cameras to be taken down during her campaign\u2026")
+    assert same_outlet_subject(title, lead, posted)
+    # a company's other news, a place's cameras, and a headline in Title Case are not
+    assert not same_outlet_subject("Whataburger opens its first store in Brooklyn", "", "Fort Worth's Whataburger on Camp Bowie closes")
+    assert not same_outlet_subject(title, lead, "Dallas police add 50 cameras downtown in 2027")
+    assert not same_outlet_subject(title, lead, "Future Of Flock Cameras In North Texas Could Become Clearer In 2027")
+    state = State(settings.state_path)
+    nbc = Story(id="2a8eadddbd4ba7a5", source="NBC 5 DFW", source_kind="rss", published=now - timedelta(hours=24),
+                url="https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/",
+                title=posted, summary="Flock is extending free camera service to Texas law enforcement agencies following a pause "
+                                      "in state funding.", extra={"scope": "dfw"})
+    at = now - timedelta(hours=21)                     # Wednesday 8:30 pm; the new story's news is Tuesday's
+    state.record(PostDraft(story=nbc, copy=PostCopy(category="politics", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+
+    def story(lead_text: str) -> Story:
+        return Story(id="df9f6f15c69c1d67", source="NBC 5 DFW", source_kind="rss", published=now - timedelta(hours=1),
+                     url="https://www.nbcdfw.com/news/tech/sat-12-26-noon-flock-allows-tx-law-enforcement-agencies-to-use-cams-"
+                         "for-free-next-year-amid-state-funding-pause/4121644/",
+                     title=title, summary=lead_text,
+                     extra={"scope": "texas", "feed_title": "NBC 5 Dallas-Fort Worth", "feed_tags": ["post"]})
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    monkeypatch.setattr(article, "enrich_summary", lambda s, min_len=160: s)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story(lead)], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["df9f6f15c69c1d67"].startswith("same news already posted: Future of Flock cameras"), why
+    # an announcement the lead dates after our post is news of its own
+    report = run(settings, now=now, stories=[story(lead.replace("announced Tuesday", "announced Thursday"))],
+                 publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not why.get("df9f6f15c69c1d67", "").startswith("same news already posted"), why

@@ -501,6 +501,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
                 from .filters import incident_date, lead_day, same_dated_incident, same_fatal_incident as _sfi, same_people
+                from .filters import same_outlet_subject
                 published_local = (story.published or now).astimezone(settings.tz)
                 inc_day = incident_date(story.summary or "", published_local)
                 said_day = lead_day(story.summary or "", published_local)
@@ -525,6 +526,14 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     # "Jones said ... on Wednesday morning") the morning after CBS's Wednesday post of the same remarks: what the
                     # same two people said or did on our post's day or before it is the news we posted
                     if said_day and said_day <= posted_day and age <= 48 * 3600 and same_people(story.title, story.summary or "", posted_title):
+                        twin = posted_title
+                        break
+                    # Dec 26, render 1309: NBC 5's noon "Flock allows TX law enforcement agencies to use cams for free into '27"
+                    # ("The company announced Tuesday ...") fifteen hours after NBC 5's "Future of Flock cameras in North Texas
+                    # could become clearer in 2027" went out, whose lead was that extension: an outlet's story of the company its
+                    # posted story named, dated on or before our post, is the news we posted
+                    if said_day and said_day <= posted_day and age <= 48 * 3600 and info.get("source") == story.source and \
+                            same_outlet_subject(story.title, story.summary or "", posted_title):
                         twin = posted_title
                         break
                     # Dec 11, render 759: the AP's story of Jason Eck's introduction at TCU ("Eck said Thursday") the morning after

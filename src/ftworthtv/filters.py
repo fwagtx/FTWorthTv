@@ -5777,6 +5777,53 @@ def same_outlet_story(title: str, summary: str, posted_title: str) -> bool:
     return len(shared) >= 4 and len(shared) / len(posted) >= 0.5
 
 
+# Dec 26, render 1309: NBC 5's noon "Flock allows TX law enforcement agencies to use cams for free into '27" (its lead: "Flock
+# Safety says it will keep them running into 2027 ... The company announced Tuesday ...") was drafted fifteen hours after NBC 5's
+# "Future of Flock cameras in North Texas could become clearer in 2027" went out, whose own lead was that extension. The two
+# headlines share the company's name and two words of the news (cams are cameras, '27 is 2027), and the new lead dates its news
+# on or before our post: one outlet's story of one company's news, told again, is the news we posted
+_NAME_NOT_SUBJECT = frozenset("""texas tx north south east west central dfw metroplex county city state isd police sheriff fire
+    council board school schools university college airport district department court house senate legislature governor gov
+    mayor chief president january february march april may june july august september october november december monday tuesday
+    wednesday thursday friday saturday sunday christmas thanksgiving easter halloween new year eve day""".split())
+_SHORT_NEWS_WORDS = {"cams": "camera", "cam": "camera", "cops": "police", "feds": "federal"}
+
+
+def _company_names(title: str) -> set[str]:
+    """The words a sentence-case headline capitalizes after its first ("Future of Flock cameras in North Texas ..." gives
+    flock), less places, teams, offices, dates and holidays. A headline in Title Case names nothing this way."""
+    words = re.findall(r"[A-Za-z][A-Za-z'&-]*", (title or "").replace("’", "'"))
+    if sum(1 for w in words[1:] if w[0].islower() and len(w) > 3) < 2:
+        return set()
+    places = set(_TARRANT_PLACES + _NON_TARRANT_PLACES)
+    from .images.subject import TEAM_WORDS
+    out = set()
+    for w in words[1:]:
+        low = w.lower().removesuffix("'s")
+        if w[0].isupper() and len(low) > 2 and low not in _NAME_NOT_SUBJECT and low not in places \
+                and low not in TEAM_NICKNAMES and low not in TEAM_WORDS:
+            out.add(low)
+    return out
+
+
+def same_outlet_subject(title: str, summary: str, posted_title: str) -> bool:
+    """Two headlines name the same company or body (a word one of them capitalizes inside a sentence-case headline that is not a
+    person's, a place's, a team's or an office's) and share two more words of the news ("cams" for cameras, "'27" for 2027).
+    Whether it is the same news is for the caller to settle by the outlet and the day the new story's lead gives (render 1309)."""
+    def news_words(text: str) -> set[str]:
+        text = re.sub(r"(?<![\w'’])['’](\d\d)\b", r"20\1", text or "")
+        return {_SHORT_NEWS_WORDS.get(w, w) for w in _lead_words(text)}
+
+    def plain(text: str) -> set[str]:
+        return {w.lower().removesuffix("'s") for w in re.findall(r"[A-Za-z][A-Za-z'&-]*", (text or "").replace("’", "'"))}
+    people = named_people(f"{title or ''} {(summary or '')[:600]}") | named_people(posted_title or "")
+    names = {n for n in (_company_names(title) | _company_names(posted_title)) - people
+             if n in plain(title) and n in plain(posted_title)}
+    if not names:
+        return False
+    return len(news_words(title) & news_words(posted_title) - names - {_stem(n) for n in names}) >= 2
+
+
 # Nov 28, render 330: CBS Sports' "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights" came
 # twenty-five minutes after WFAA's "Baylor football expected to hire UTSA head coach" was scheduled: one hire, two wordings
 _HIRING_RE = re.compile(r"\b(?:to hire|hires|hired|hiring|names|named|tabs|tabbed|lands|landed|taps|tapped|set to hire|"
