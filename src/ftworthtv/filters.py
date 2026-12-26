@@ -8352,6 +8352,15 @@ def past_crashes_away(text: str, year: int) -> str:
     return _DATED_CRASH_RE.sub(lambda m: " " if int(m.group(1)) < year else m.group(0), text or "")
 
 
+# Dec 26, render 1304: CBS News Texas's "Sunshine, high clouds for the day after Christmas in North Texas" (its link
+# .../dallas-fort-worth-north-texas-weather-forecast-12-26-2026/, its feed tags "Local News" and "Weather") was filed as
+# community: the sky's conditions are no category word, the feed's text that render named no weather either, and "Christmas"
+# made it the holiday's story. As community it slipped past the six-hour hold on a second forecast and went looking for a
+# picture of the day after Christmas. A story whose words name no desk is the desk the outlet filed it under, when that is
+# the weather desk, before a holiday it names
+_WEATHER_SECTIONS = frozenset({"weather", "local-weather", "forecast"})
+
+
 def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
@@ -8497,6 +8506,8 @@ def infer_category(story: Story) -> str:
         return max(rest, key=lambda ch: ch[1])[0] if rest else "community"
     if story.category_hint and (best_hits == 0 or story.category_hint in ("weather", "events", "sports", "crime")):
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
+    if not best and outlet_sections(story) & _WEATHER_SECTIONS:
+        return "weather"                    # a forecast whose headline names only the sky, on the outlet's weather desk (render 1304)
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
         return "community"                  # "Happy Thanksgiving, Fort Worth": the holiday itself
     return best or story.category_hint or "other"

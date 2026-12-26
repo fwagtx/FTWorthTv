@@ -1450,3 +1450,45 @@ def test_render_1303_a_coach_explaining_what_a_post_reported_is_that_news_again(
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not report.drafts, why
     assert why["5b7a1acb1c07349c"].startswith("same news already posted: Schottenheimer: Cowboys' scout team"), why
+
+
+def test_render_1304_a_sky_only_forecast_on_the_weather_desk_is_weather(settings, now, monkeypatch):
+    """Dec 26, render 1304: CBS News Texas's "Sunshine, high clouds for the day after Christmas in North Texas" (feed tags "Local
+    News" and "Weather") was filed as community: the sky's conditions are no category word, the feed's text named no weather that
+    render, and "Christmas" made it the holiday's story, so it slipped past the six-hour hold on a second forecast and went
+    looking for a picture of the day after Christmas. A story whose words name no desk is the outlet's weather desk's, before
+    any holiday it names; words that name a desk still decide."""
+    from datetime import timedelta
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Sunshine, high clouds for the day after Christmas in North Texas"
+    url = "https://www.cbsnews.com/texas/news/dallas-fort-worth-north-texas-weather-forecast-12-26-2026/"
+
+    def story_with(tags, headline=title, summary=""):
+        return Story(id="cbs1", source="CBS News Texas", source_kind="rss", url=url, published=now - timedelta(minutes=30),
+                     title=headline, summary=summary, extra={"scope": "dfw", "feed_tags": tags})
+    assert infer_category(story_with(["Local News", "Weather"])) == "weather"
+    assert infer_category(story_with(["Local News"])) == "community"           # no desk named: the holiday's, as before
+    assert infer_category(story_with(["Weather"], "Fort Worth ISD cancels classes Friday")) == "community"   # words decide
+    # end to end: a forecast went out three hours ago, so the sky-only forecast waits its turn
+    day = now.astimezone(settings.tz).date().isoformat()
+    state = State(settings.state_path)
+    wfaa = Story(id="wfaa1", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=YQIFM1BGUkc",
+                 published=now - timedelta(hours=3, minutes=30), title="DFW Weather: Windy Saturday ahead of a cold front",
+                 summary="", extra={"scope": "dfw"})
+    state.record(PostDraft(story=wfaa, copy=PostCopy(category="weather", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), now - timedelta(hours=3, minutes=16), day)
+    state.save()
+    story = story_with(["Local News", "Weather"])
+    monkeypatch.setattr(article, "enrich_summary", lambda s, min_len=160: s)
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts, why
+    assert story.category == "weather"
+    assert why.get("cbs1") == "a weather story already went out in the last six hours", why
