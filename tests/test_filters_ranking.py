@@ -2725,3 +2725,30 @@ def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tm
               published=datetime(2026, 12, 26, 20, 30, tzinfo=timezone.utc))
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+
+
+def test_render_1319_a_traffic_stop_named_by_its_dfw_suburb_is_that_suburb(settings, tmp_path):
+    """Dec 26, render 1319: NBC 5's "Woman shot after threatening police during Decatur traffic stop, police say" was dropped as
+    "not local enough (relevance 1 < 2)" while CBS News Texas' account of the same shooting was DFW crime: Decatur counts only
+    as a place ("in Decatur", "Decatur police"), and the headline named the traffic stop by the town, with "in Decatur" in the
+    lead only. A traffic stop named by the DFW suburb it happened in is that suburb's; Merrick Garland's, Kyrie Irving's or
+    Josh Allen's is not, nor one in another state's Decatur or on a Decatur Street."""
+    from datetime import datetime, timezone
+    dfw = settings.relevance.get("dfw_keywords") or []
+    for title in ("Woman shot after threatening police during Decatur traffic stop, police say",
+                  "Garland traffic stop leads to drug arrest",
+                  "Mesquite traffic stops up 20 percent this year"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Merrick Garland traffic stop video", "Kyrie Irving traffic stop video surfaces",
+                  "Josh Allen traffic stop", "Decatur, Ga. traffic stop ends in arrest",
+                  "Traffic stop on Decatur Street ends in chase"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    now = datetime(2026, 12, 26, 23, 12, tzinfo=timezone.utc)
+    s = Story(id="nbc5-decatur-traffic-stop", source="NBC 5 DFW", source_kind="rss",
+              title="Woman shot after threatening police during Decatur traffic stop, police say",
+              summary="One person was shot during a traffic stop in Decatur early Saturday morning, according to the Decatur "
+                      "Police Department.",
+              url="https://www.nbcdfw.com/news/local/woman-shot-decatur-traffic-stop/",
+              published=datetime(2026, 12, 26, 22, 46, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped

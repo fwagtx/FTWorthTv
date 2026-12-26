@@ -7415,6 +7415,10 @@ _TOWN_ROLE_FMT = (r"(?<!anthony )(?<!merrick )(?<!judy )(?<!josh )(?<!grayson )(
                   r"assistant|head|music|band|choir|private|charter|substitute|special)\s+){{0,2}}"
                   r"(?:coach|coaches|teacher|teachers|pastor|priest|officer|officers|firefighter|firefighters|nurse|doctor|"
                   r"dentist|employee|employees|student|students|landlord|daycare worker|bus driver|business owner)\b")
+# Dec 26, render 1319: NBC 5's "Woman shot after threatening police during Decatur traffic stop, police say" scored "not local
+# enough" (relevance 1: "in Decatur" in the lead only) while CBS News Texas' account of the same shooting was DFW crime: a
+# traffic stop named by the suburb it happened in is that suburb's, as its police are. The same towns and first names as above
+_TOWN_EVENT_FMT = (r"(?<!anthony )(?<!merrick )(?<!judy )(?<!josh )(?<!grayson )(?<!kyrie )\b{p}\s+traffic\s+stops?\b")
 
 
 # Dec 4, render 522: Variety's "Ex-Sony, Amazon Production Exec Glenn Gainor's Producers365 Forges U.K. Alliance With
@@ -7485,7 +7489,10 @@ def _place_hit(kw: str, text: str) -> bool:
         return _has_word(kw, text)
     if re.search(_PLACE_CONTEXT_FMT.format(p=re.escape(kw)), text):
         return True
-    return kw in _TOWN_ROLE_TOWNS and bool(re.search(_TOWN_ROLE_FMT.format(p=re.escape(kw)), text))     # render 1318
+    if kw not in _TOWN_ROLE_TOWNS:
+        return False
+    return bool(re.search(_TOWN_ROLE_FMT.format(p=re.escape(kw)), text)                 # render 1318
+                or re.search(_TOWN_EVENT_FMT.format(p=re.escape(kw)), text))            # render 1319
 
 
 def relevance_score(story: Story, keywords: list[str]) -> int:
