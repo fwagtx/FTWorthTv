@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 9
+    "2026-12-25": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -397,6 +397,7 @@
       "crime": 3,
       "culture": 1,
       "politics": 1,
+      "sports": 1,
       "traffic": 1,
       "weather": 2
     }
@@ -583,7 +584,7 @@
     },
     "2026-12-25": {
       "nws_forecast": 1,
-      "rss": 7,
+      "rss": 8,
       "video": 1
     }
   },
@@ -774,7 +775,7 @@
       "texas": 1
     },
     "2026-12-25": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 5
     }
   },
@@ -783,11 +784,6 @@
       "at": "2026-12-24T17:46:45.958939+00:00",
       "reason": "daily cap for crime reached",
       "title": "Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced"
-    },
-    "2d2624b0c87b19f8": {
-      "at": "2026-12-24T01:49:09.098079+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "25-year-old woman dies after medical emergency at Polk County Jail"
     },
     "332468baae6695ba": {
       "at": "2026-12-25T02:16:35.046352+00:00",
@@ -829,11 +825,6 @@
       "reason": "daily cap for crime reached",
       "title": "Off-duty police officer uses stun gun to break up Christmas Eve fight at Dallas mall"
     },
-    "cf9ad8499dd89e19": {
-      "at": "2026-12-24T01:49:09.098059+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "North Texas woman charged with 1987 murder of newborn found in Virginia 7-Eleven dumpster"
-    },
     "e07c100bdbdf1549": {
       "at": "2026-12-25T02:44:24.006329+00:00",
       "reason": "daily cap for crime reached",
@@ -848,15 +839,10 @@
       "at": "2026-12-24T04:15:01.949491+00:00",
       "reason": "daily cap for crime reached",
       "title": "Dallas family seeks answers in fatal shooting of 18-year-old"
-    },
-    "e9e1f98d304d9fb4": {
-      "at": "2026-12-24T01:49:09.098071+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Family demands justice for 18-year-old killed in Dallas event hall shooting"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T17:26:00-06:00",
+  "last_post_at": "2026-12-25T20:04:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1014,6 +1000,19 @@
       "source": "NBC 5 DFW",
       "title": "Flagg has 24 points, 12 assists as Mavericks beat Nuggets in NBA Cup contest",
       "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-has-24-points-and-12-assists-as-mavericks-beat-nuggets-in-nba-cup-contest/4110620/"
+    },
+    "0590e21f0bbbd255": {
+      "at": "2026-12-25T20:04:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486245794",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5631459811185310636",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA Sports",
+      "title": "Dallas deal for downtown Mavs arena will include millions in money sent from DART",
+      "url": "https://www.wfaa.com/article/news/community/transportation/dallas-deal-for-downtown-mavs-arena-will-include-millions-in-money-sent-from-dart/287-57b3f0b2-6877-45da-a00c-e14e09724c3f"
     },
     "06806ce58453729e": {
       "at": "2026-12-14T08:35:00-06:00",
@@ -12213,7 +12212,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 656,
+  "total_posts": 657,
   "tried": {
     "0e28caa6c6ada445": {
       "at": "2026-12-25T02:42:38.751482+00:00",
