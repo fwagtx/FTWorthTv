@@ -4018,6 +4018,29 @@ def state_legislation(title: str) -> bool:
     return not any(re.search(r"\b" + re.escape(m) + r"\b", low) for m in OTHER_METROS + OTHER_METRO_AGENCIES)
 
 
+# Dec 25, render 1283: NBC 5's "Future of Flock cameras in North Texas could become clearer in 2027" (proposed legislation, the
+# state funding the governor halted in August, the privacy and oversight of the plate readers police use) was filed as crime
+# for "police" alone, one keyword against politics' one (Greg Abbott) and business's one (Flock's CEO), and dropped as
+# "another city's crime from in August" for Dallas's cameras and the month the money stopped. A headline about license plate
+# cameras whose headline or lead tells their funding, rules, contracts or oversight, and no crime in the headline (checked
+# before this), is the cities' and the state's policy: politics, never a crime card. "Flock" counts only as the company's
+# name, capitalized and with its cameras, so fans who flock to a game stay sports
+_PLATE_CAMERA_RE = re.compile(r"\bFlock(?:\s+Safety)?\s+(?i:cameras?|license[\s-]plate|plate[\s-]readers?|readers?|systems?|"
+                              r"network)\b|\bFlock\s+Safety\b|(?i:\b(?:automated\s+)?license[\s-]plate\s+(?:readers?|cameras?|"
+                              r"scanners?|recognition)\b|\bplate[\s-]readers?\b|\bALPRs?\b)")
+_CAMERA_POLICY_RE = re.compile(r"\b(?:legislat\w*|lawmakers?|bills?|laws?|fund(?:s|ed|ing)?|grants?|contracts?|councils?|"
+                               r"commissioners?|privacy|oversight|regulat\w*|polic(?:y|ies)|audits?|bans?|paused?|halt\w*|"
+                               r"votes?|voted|approv\w*|budgets?|misuse|civil liberties|ACLU|data)\b", re.I)
+
+
+def plate_camera_policy(title: str, summary: str) -> bool:
+    """License plate cameras' funding, rules or oversight ("Future of Flock cameras in North Texas could become clearer in
+    2027": proposed legislation, halted state funding), told in the headline or the lead: policy news (render 1283)."""
+    if not _PLATE_CAMERA_RE.search(title or ""):
+        return False
+    return bool(_CAMERA_POLICY_RE.search(f"{title or ''} {(summary or '')[:400]}"))
+
+
 def statewide(story) -> bool:
     """News the whole state follows: an Amber Alert, a manhunt, the grid. An agency's name counts only for a story no other
     metro claims, and a station's own investigation is that station's series."""
@@ -8320,6 +8343,8 @@ def infer_category(story: Story) -> str:
                                             # (and a bar's break-in, never food for "bar": render 846)
     if state_legislation(story.title):
         return "politics"                   # Dec 7, render 639: "Could Texas ban new toll roads? New bill aims ..." was traffic
+    if plate_camera_policy(story.title, story.summary or "") and story.category_hint != "sports":
+        return "politics"                   # Flock cameras' funding and oversight, never a crime card (render 1283)
     if _WORK_ABOUT_RE.search(story.title or "") or _BOX_OFFICE_RE.search(story.title or ""):
         return "culture"                    # a film about the JFK assassination takes its star's picture or none, never a crime card
     if violent_death(story.title, story.summary) and story.category_hint != "sports":

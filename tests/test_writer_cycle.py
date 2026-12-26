@@ -17176,3 +17176,35 @@ def test_render_1279_a_fight_in_another_citys_store_is_its_blotter(settings):
     kept, dropped = filter_stories([story], settings, State(settings.state_path),
                                    datetime(2026, 12, 25, 22, 12, 38, tzinfo=timezone.utc))
     assert not kept and [r for _, r in dropped] == ["another city's police blotter"], dropped
+
+
+def test_render_1283_license_plate_cameras_funding_is_policy_news(settings):
+    """Dec 25, render 1283: NBC 5's "Future of Flock cameras in North Texas could become clearer in 2027" (proposed
+    legislation, the state funding halted in August, privacy and oversight of the plate readers police use) was filed as
+    crime for "police" alone and dropped as "another city's crime from in August" for Dallas's cameras. License plate
+    cameras' funding, rules or oversight are policy news: politics, never a crime card."""
+    from ftworthtv.filters import filter_stories, infer_category, plate_camera_policy
+    from ftworthtv.state import State
+    title = "Future of Flock cameras in North Texas could become clearer in 2027"
+    summary = ("Proposed legislation could reshape how law enforcement agencies use automated license plate readers as concerns "
+               "over privacy, data sharing and funding persist. Thousands of automated license plate readers are used by law "
+               "enforcement agencies across Texas, but questions about their funding, oversight and access to collected data "
+               "could shape the future of the technology in 2027. Automated license plate readers have been used as an "
+               "investigative tool by North Texas law enforcement agencies for decades. Their future became uncertain in "
+               "August when Gov. Greg Abbott halted state funding for Flock cameras in Texas. In Dallas alone, the decision "
+               "put the future of more than 320 of the 680 Flock cameras in the city's network in question. In September, "
+               "Flock CEO Garrett Langley agreed to keep the cameras operating for 90 days. The Dallas Police Department said "
+               "that agreement has since been…")
+    assert plate_camera_policy(title, summary)
+    assert plate_camera_policy("Fort Worth council approves 100 more license plate readers", "")
+    assert not plate_camera_policy("Fans flock to AT&T Stadium for the Cowboys' Christmas game", "Funding for the stadium")
+    assert not plate_camera_policy("Flock camera helps Arlington police find missing girl", "Police said she was found safe.")
+    story = Story(id="2a8eadddbd4ba7a5", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary,
+                  url="https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/",
+                  published=datetime(2026, 12, 25, 23, 13, 2, tzinfo=timezone.utc))
+    assert infer_category(story) == "politics"
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path),
+                                   datetime(2026, 12, 26, 0, 12, 7, tzinfo=timezone.utc))
+    assert [s.id for s in kept] == ["2a8eadddbd4ba7a5"] and not dropped, dropped
+    assert kept[0].category == "politics"
