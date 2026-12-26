@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 5
+    "2026-12-26": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -406,6 +406,8 @@
       "crime": 2,
       "culture": 1,
       "other": 1,
+      "politics": 1,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -595,7 +597,7 @@
       "video": 1
     },
     "2026-12-26": {
-      "rss": 4,
+      "rss": 6,
       "video": 1
     }
   },
@@ -792,7 +794,7 @@
     },
     "2026-12-26": {
       "dfw": 3,
-      "local": 2
+      "local": 4
     }
   },
   "deferred": {
@@ -838,7 +840,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T13:50:00-06:00",
+  "last_post_at": "2026-12-26T14:50:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1820,6 +1822,19 @@
       "source": "ESPN College Football",
       "title": "Baylor QB Lagway to enter transfer portal; OC Spavital to Arkansas, sources say",
       "url": "https://www.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game"
+    },
+    "23ad3f9bb52a7712": {
+      "at": "2026-12-26T14:25:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "487253010",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1604315628288753831",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth waives land rules for new TEXRail Mistletoe Station",
+      "url": "https://fortworthreport.org/2026/12/26/fort-worth-waives-land-rules-for-new-texrail-mistletoe-station/"
     },
     "240e4247317b6fae": {
       "at": "2026-11-26T13:10:00-06:00",
@@ -4549,6 +4564,20 @@
       "source": "NBC 5 DFW",
       "title": "Man dead, another injured after altercation leads to shooting in Fort Worth",
       "url": "https://www.nbcdfw.com/news/local/man-dead-another-injured-after-altercation-leads-to-shooting-in-fort-worth/4109502/"
+    },
+    "78870e5403238b61": {
+      "at": "2026-12-26T14:50:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "The city’s civil rights office resolved 113 cases across employment, housing and public accommodation programs this year.",
+      "mode": "photo",
+      "post_id": "487253067",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6815316761305107539",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth secures more than $241K for people who filed civil rights complaints in 2026",
+      "url": "https://fortworthreport.org/2026/12/26/fort-worth-secures-more-than-241k-for-people-who-filed-civil-rights-complaints-in-2026/"
     },
     "78ae7f68e0951e73": {
       "at": "2026-12-15T20:26:00-06:00",
@@ -12321,7 +12350,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 665,
+  "total_posts": 667,
   "tried": {
     "0bf21e2e732e9188": {
       "at": "2026-12-26T19:12:27.091503+00:00",
@@ -12375,7 +12404,6 @@
     }
   },
   "used_photos": [
-    "commons-148694890",
     "lib-boerne-heb-02-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
@@ -12454,7 +12482,8 @@
     "lib-fort-worth-skyline-2025-cropped-jpg",
     "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
     "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg",
-    "commons-48208138"
+    "commons-48208138",
+    "lib-texrail-dfw-airport-terminal-b-nov-2019-2-jpg"
   ],
   "version": 1
 }
