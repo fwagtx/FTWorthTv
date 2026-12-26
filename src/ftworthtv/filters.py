@@ -6340,6 +6340,82 @@ def _incident_city(title: str) -> str | None:
                  if re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", low)), None)
 
 
+# Dec 26, render 1311: WFAA's "Fort Worth woman shot by Decatur police officer during traffic stop, department says" was drafted
+# for 1:25 pm with its feed's only sentence, "A 36-year-old Fort Worth woman, allegedly armed with a knife, is in critical
+# condition after being shot by a Decatur police officer on Highway 81." CBS News Texas's account of the same shooting, in the
+# same render, read "Police say she is now in stable condition with non-life-threatening injuries.": a hurt person's condition
+# is the hour a story was written, and the station's sentence was the morning's. A caption that tells a condition which another
+# account of the same incident says has since changed (now stable, later died) waits until the accounts agree. A death the
+# caption tells is not undone by another account's condition
+_CONDITION_RE = re.compile(r"\b(?:(critical|serious|grave|stable|fair|good)\s+condition|(non-?\s?life-threatening|life-threatening)\b)",
+                           re.I)
+_DIED_RE = re.compile(r"\b(?:(?:later|since|has|have|had|then)\s+died|died\s+(?:at|in)\s+(?:a|an|the)\s+(?:local\s+)?hospital|"
+                      r"succumbed|(?:was|were)\s+pronounced\s+dead)\b", re.I)
+_UPDATE_RE = re.compile(r"\b(?:now|later|since|updated?|upgraded|downgraded)\b", re.I)
+_HURT_PERSON_RE = re.compile(r"\b(?:wom[ae]n|m[ae]n|teens?|teenagers?|boys?|girls?|child(?:ren)?|toddlers?|infants?|bab(?:y|ies)|"
+                             r"officers?|deput(?:y|ies)|troopers?|drivers?|passengers?|pedestrians?|cyclists?|motorcyclists?|"
+                             r"students?|suspects?|victims?|firefighters?|residents?)\b", re.I)
+_PERSON_SINGULAR = {"women": "woman", "men": "man", "children": "child", "babies": "baby", "deputies": "deputy"}
+_SHOOT_RE = re.compile(r"\bshoots?\b", re.I)          # "Decatur police shoot, wound woman ...": the verb is a shooting too
+
+
+def _condition_class(text: str) -> str | None:
+    """'dead', 'grave' (critical, serious, life-threatening) or 'mild' (stable, fair, good, not life-threatening)."""
+    if _DIED_RE.search(text or ""):
+        return "dead"
+    m = _CONDITION_RE.search(text or "")
+    if not m:
+        return None
+    word = (m.group(1) or m.group(2) or "").lower()
+    if word.startswith("non"):
+        return "mild"
+    return "grave" if word in ("critical", "serious", "grave", "life-threatening") else "mild"
+
+
+def _later_condition(text: str) -> tuple[str, str] | None:
+    """(class, sentence) for a sentence that tells a condition as news since ("is now in stable condition", "later died")."""
+    for sentence in re.split(r"(?<=[.!?])\s+", text or ""):
+        if _UPDATE_RE.search(sentence) or _DIED_RE.search(sentence):
+            cls = _condition_class(sentence)
+            if cls:
+                return cls, sentence.strip()
+    return None
+
+
+def _hurt_incident(text: str) -> tuple[set[str], set[str], set[str]]:
+    """The places, incident kinds and people a text names."""
+    low = _plain(text)
+    places = {c for c in _INCIDENT_CITIES if re.search(r"(?<![\w])" + re.escape(c) + r"(?![\w])", low)}
+    kinds = {kind for kind, rx in _INCIDENT_KINDS if rx.search(text or "")} | ({"shooting"} if _SHOOT_RE.search(text or "") else set())
+    people = set()
+    for w in _HURT_PERSON_RE.findall(text or ""):
+        w = w.lower()
+        people.add(_PERSON_SINGULAR.get(w, w[:-1] if w.endswith("s") else w))
+    return places, kinds, people
+
+
+def changed_condition(caption: str, story: Story, others) -> str:
+    """'<outlet>: <sentence>' when another account of the same incident in the run says the hurt person's condition has since
+    changed from the one the caption tells (render 1311); '' when the accounts agree, the caption tells no condition or a
+    death, or the other story is another incident (another place, another kind of incident, other people)."""
+    told = _condition_class(caption)
+    if told in (None, "dead"):
+        return ""
+    places, kinds, people = _hurt_incident(f"{story.title}. {story.summary or ''} {caption}")
+    if not (places and kinds and people):
+        return ""
+    for other in others or ():
+        if other is story or other.id == story.id:
+            continue
+        later = _later_condition(other.summary or "") or _later_condition(other.title or "")
+        if not later or later[0] == told:
+            continue
+        o_places, o_kinds, o_people = _hurt_incident(f"{other.title}. {other.summary or ''}")
+        if places & o_places and kinds & o_kinds and people & o_people:
+            return f"{other.source}: {later[1]}"
+    return ""
+
+
 # Dec 3, render 480: WFAA's "TJPW is bringing Japanese women's pro wrestling action back to North Texas" played two nights in
 # Houston and one in Forney: "North Texas" in the headline is not Fort Worth. A show whose lead puts it in other cities and
 # never in Tarrant County is those cities' calendar.

@@ -1550,3 +1550,48 @@ def test_render_1309_an_outlets_story_of_the_company_it_posted_is_that_news_agai
                  publisher_name="dryrun")
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not why.get("df9f6f15c69c1d67", "").startswith("same news already posted"), why
+
+
+def test_render_1311_a_caption_whose_condition_another_account_has_since_changed_waits(settings, now, monkeypatch):
+    """Dec 26, render 1311: WFAA's "Fort Worth woman shot by Decatur police officer during traffic stop, department says" was
+    drafted with its feed's only sentence, "... is in critical condition after being shot by a Decatur police officer on Highway
+    81." CBS News Texas's account of the same shooting, in the same render, read "Police say she is now in stable condition with
+    non-life-threatening injuries.": the caption's condition was the morning's. It waits until the accounts agree; the same
+    condition, a condition with no update, another incident, or a death the caption tells does not."""
+    from datetime import timedelta
+    from dataclasses import replace
+    from ftworthtv.filters import changed_condition
+    from ftworthtv.models import Story
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    caption = ("A 36-year-old Fort Worth woman, allegedly armed with a knife, is in critical condition after being shot by a "
+               "Decatur police officer on Highway 81.")
+    wfaa = Story(id="7abd40f0e1973f7d", source="WFAA", source_kind="rss", published=now - timedelta(minutes=30),
+                 url="https://www.wfaa.com/article/news/crime/fort-worth-woman-shot-decatur-police-officer-during-traffic-stop/"
+                     "287-6df53865-b4bd-4413-8c94-e229c97ba8f2",
+                 title="Fort Worth woman shot by Decatur police officer during traffic stop, department says", summary=caption)
+    cbs = Story(id="0c5d0e4b9a1f2e37", source="CBS News Texas", source_kind="rss", published=now - timedelta(hours=1, minutes=30),
+                url="https://www.cbsnews.com/texas/news/decatur-police-shooting-incident-12-26-2026/",
+                title="Decatur police shoot, wound woman who reportedly wielded knife, department says",
+                summary="Police say she is now in stable condition with non-life-threatening injuries.")
+    assert changed_condition(caption, wfaa, [wfaa, cbs]).startswith("CBS News Texas: Police say she is now in stable condition")
+    died = replace(cbs, summary="Police say the woman later died at a hospital.")
+    assert changed_condition(caption, wfaa, [died]).startswith("CBS News Texas: Police say the woman later died")
+    assert changed_condition(caption, wfaa, [replace(cbs, summary="Police say she is now in critical condition.")]) == ""
+    assert changed_condition(caption, wfaa, [replace(cbs, summary="Police say she is in stable condition.")]) == ""
+    assert changed_condition(caption, wfaa, [replace(cbs, title="Arlington man shot outside bar, police say",
+                                                                    summary="He is now in stable condition.")]) == ""
+    assert changed_condition("A woman shot by a Decatur police officer has died, police say.", wfaa, [cbs]) == ""
+    assert changed_condition("A Decatur police officer shot a woman during a traffic stop.", wfaa, [cbs]) == ""
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    monkeypatch.setattr(article, "enrich_summary", lambda s, min_len=160: s)
+    settings.offline = False
+    report = run(settings, now=now, stories=[wfaa, cbs], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["7abd40f0e1973f7d"].startswith("another account of the incident says the condition has changed: CBS News Texas: "
+                                              "Police say she is now in stable condition"), why
+    # with no other account in the run, the station's story is not held for its condition
+    report = run(settings, now=now, stories=[wfaa], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not why.get("7abd40f0e1973f7d", "").startswith("another account"), why

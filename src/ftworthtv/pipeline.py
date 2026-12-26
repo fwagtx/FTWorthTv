@@ -742,6 +742,11 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
         if problems:
             report.skipped.append((story, "caption not supported by the source: " + problems[0]))
             continue
+        from .filters import changed_condition
+        changed = changed_condition(copy.caption or "", story, stories)
+        if changed:                    # Dec 26, render 1311: WFAA "is in critical condition"; CBS Texas "now in stable condition"
+            report.skipped.append((story, "another account of the incident says the condition has changed: " + changed[:160]))
+            continue
         draft = PostDraft(story=story, copy=copy, writer=writer)
         n = len(drafts) + 1
         workdir = run_dir / f"{n:02d}-{slugify(story.title)}"
