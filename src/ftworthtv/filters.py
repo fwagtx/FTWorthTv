@@ -1252,7 +1252,9 @@ _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irv
                        # the suburbs the DFW tier scores since render 1236: their councils and features are theirs too
                        "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie",
                        # and since render 1242, the suburbs south and east of Dallas and in Collin County
-                       "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina")
+                       "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina",
+                       # and since render 1315, Decatur, the Wise County seat in Fort Worth's metro division
+                       "decatur")
 # Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
 # 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
 # "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
@@ -7345,7 +7347,10 @@ AMBIGUOUS_PLACES = ("austin", "tyler", "irving", "allen", "sherman", "temple", "
                     "garland", "mesquite", "mckinney", "richardson",
                     # Burt Lancaster and Lancaster, Pa.; Hernando de Soto and DeSoto County, Miss.; Addison Rae and Addison, Ill.;
                     # the singer Celina and Celina, Ohio (render 1242)
-                    "lancaster", "desoto", "addison", "celina")
+                    "lancaster", "desoto", "addison", "celina",
+                    # Stephen Decatur's name on streets (Fort Worth's North Side has a Decatur Avenue) and the Decaturs of
+                    # Georgia, Illinois and Alabama (render 1315)
+                    "decatur")
 # Dec 24, render 1242: "20-year-old Lancaster woman shot, killed by 20-year-old man" and "Lancaster man charged with murder after
 # girlfriend killed" named the town only as where the people live, and a high school by its town ("Allen HS football coach"):
 # "<town> man", "<town> woman" and "<town> HS" are the town (a home, a family or a student may be a surname's or a university's)
@@ -7392,6 +7397,12 @@ _PLACE_NAMESAKES = {
     "midlothian": re.compile(r"\bmidlothian,?\s+(?:va\b\.?|virginia\b|ill\w*\b|il\b|scotland\b|edinburgh\b)", re.I),
     "ellis county": re.compile(r"\bellis county,?\s+(?:kan\w*\b|ks\b|okla\w*\b|ok\b)", re.I),
     "celina": re.compile(r"\bcelina,?\s+(?:ohio\b|oh\b|tenn\w*\b|tn\b)", re.I),
+    # (render 1315) the Decaturs of other states, their Decatur Counties (Texas has none) and the streets named Decatur; the
+    # Wise County of Virginia
+    "decatur": re.compile(r"\bdecatur(?:\s+(?:county|street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr)\b\.?|,?\s+(?:ga\b\.?|"
+                          r"georgia\b|ill\.|il\b|illinois\b|ala\.|alabama\b|ind\.|indiana\b|tenn\.|tn\b|tennessee\b|iowa\b|"
+                          r"kan\.|kansas\b|neb\.|nebraska\b|miss\.|mississippi\b|mich\.|michigan\b|ark\.|arkansas\b))", re.I),
+    "wise county": re.compile(r"\bwise county,?\s+(?:va\b\.?|virginia\b)", re.I),
 }
 
 # A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at

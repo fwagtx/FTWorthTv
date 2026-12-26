@@ -2660,3 +2660,34 @@ def test_render_1267_a_national_outlets_news_about_gambling_is_no_pitch_and_a_lo
                    url="https://www.fwweekly.com/2026/12/25/sweepstakes-casinos-banned/", published=pub)
     kept, dropped = filter_stories([weekly], settings, State(tmp_path / "fw.json"), now)
     assert not kept and [r for _, r in dropped] == ["a gambling pitch that names no Texas place, not news"], dropped
+
+
+def test_render_1315_decatur_the_wise_county_seat_is_dfw(settings, tmp_path):
+    """Dec 26, render 1315: CBS News Texas' "Decatur police shoot, wound woman who reportedly wielded knife, department says" was
+    dropped as "not local enough (relevance 0 < 2)" while WFAA's telling of the same shooting ("Fort Worth woman shot by Decatur
+    police officer during traffic stop, department says") was local news: the DFW tier knew the Metroplex suburbs and not Wise
+    County or its seat, Decatur, though both are in Fort Worth's own metro division. Decatur is also a Georgia, Illinois and
+    Alabama town, a county in five other states and a street (Fort Worth's North Side has a Decatur Avenue), so it counts only as a
+    place: "Decatur police", "in Decatur", "Decatur ISD", "Decatur, Texas"."""
+    from datetime import datetime, timezone
+
+    dfw = settings.relevance["dfw_keywords"]
+    for title in ("Decatur police shoot, wound woman who reportedly wielded knife, department says",
+                  "Wise County deputies arrest man after chase", "Crash closes US 287 in Decatur", "Decatur ISD approves new calendar",
+                  "Decatur man charged with murder", "Fire destroys barn near Decatur, Texas"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Decatur, Georgia police arrest suspect in Atlanta-area shooting", "Decatur, Ill. plant to close",
+                  "Decatur, Ala. police chief resigns", "Decatur County, Indiana man charged", "Stephen Decatur's sword sold at auction",
+                  "Crash at Decatur Avenue and Northeast 28th Street", "Wise County, Virginia coal mine reopens"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Decatur is not local news
+    assert relevance_score(_story("Decatur police shoot, wound woman who reportedly wielded knife, department says"),
+                           settings.relevance["keywords"]) == 0
+
+    now = datetime(2026, 12, 26, 21, 12, tzinfo=timezone.utc)
+    s = Story(id="0c5d0e4b9a1f2e37", source="CBS News Texas", source_kind="rss",
+              title="Decatur police shoot, wound woman who reportedly wielded knife, department says",
+              summary="Police say she is now in stable condition with non-life-threatening injuries.",
+              url="https://www.cbsnews.com/texas/news/decatur-police-shooting-incident-12-26-2026/", published=now)
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
