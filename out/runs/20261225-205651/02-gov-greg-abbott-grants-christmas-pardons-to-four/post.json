@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-26T03:21:51.603664+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-205651/02-gov-greg-abbott-grants-christmas-pardons-to-four/post.jpg",
+    "credit": "Photo: NASA Johnson Space Center / NASA-JSC/ROBERT MARKOWITZ via Wikimedia Commons (Public domain)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Greg_Abbott_at_NASA_2024_(3x4_cropped).jpg",
+    "photo_id": "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg",
+    "subject": "topic:greg-abbott"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-205651/02-gov-greg-abbott-grants-christmas-pardons-to-four/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Gov. Greg Abbott grants Christmas pardons to four Texans",
+    "caption": "Gov. Greg Abbott granted full pardons and restored the civil rights of four Texans on Christmas Eve following recommendations from the Texas Board of Pardons and Paroles. The pardons, announced Thursday, cover offenses dating from 1998 to 2015 in four Texas counties.\n\n“Christmas is a season of grace, redemption, and second chances,” Abbott said in a statement.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/gov-greg-abbott-grants-christmas-pardons-to-four-texans/4121870/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Christmas lights downtown",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2c873a789f87a091",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Gov. Greg Abbott grants Christmas pardons to four Texans",
+    "summary": "The four Texans received full pardons and restoration of their civil rights following recommendations from the Texas Board of Pardons and Paroles. Gov. Greg Abbott granted full pardons and restored the civil rights of four Texans on Christmas Eve following recommendations from the Texas Board of Pardons and Paroles. The pardons, announced Thursday, cover offenses dating from 1998 to 2015 in four Texas counties. “Christmas is a season of grace, redemption, and second chances,” Abbott said in a statement. “These four Texans have turned their lives around and shown the character and service to their communities that warrant a full pardon. I thank the Texas Board of Pardons and Paroles for their thorough review and their work to strengthen our criminal justice system and reduce recidivism across Texas.” According to the governor's office, the following four Texans received full pardons and…",
+    "url": "https://www.nbcdfw.com/news/local/gov-greg-abbott-grants-christmas-pardons-to-four-texans/4121870/",
+    "published": "2026-12-25T21:47:24+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/10/GettyImages-2268662566.jpg?quality=85&strip=all&fit=8256,5504",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas",
+      "page_published": "2026-12-25T15:47:24-06:00"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.4243
+  }
+}
