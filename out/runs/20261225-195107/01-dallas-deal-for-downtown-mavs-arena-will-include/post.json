@@ -1,0 +1,64 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-195107/01-dallas-deal-for-downtown-mavs-arena-will-include/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-195107/01-dallas-deal-for-downtown-mavs-arena-will-include/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Dallas deal for downtown Mavs arena will include millions in money sent from DART",
+    "caption": "The DART board chair said earlier this month that the downtown arena plans could also help revive a long-mothballed underground rail project.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/news/community/transportation/dallas-deal-for-downtown-mavs-arena-will-include-millions-in-money-sent-from-dart/287-57b3f0b2-6877-45da-a00c-e14e09724c3f\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0590e21f0bbbd255",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Dallas deal for downtown Mavs arena will include millions in money sent from DART",
+    "summary": "The DART board chair said earlier this month that the downtown arena plans could also help revive a long-mothballed underground rail project.",
+    "url": "https://www.wfaa.com/article/news/community/transportation/dallas-deal-for-downtown-mavs-arena-will-include-millions-in-money-sent-from-dart/287-57b3f0b2-6877-45da-a00c-e14e09724c3f",
+    "published": "2026-12-26T01:11:56+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/a1abbb71-b1df-423c-ac0f-2fa4bc70fb3c/20261114T023845/a1abbb71-b1df-423c-ac0f-2fa4bc70fb3c_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "transportation",
+        "sports",
+        "local-sports",
+        "news",
+        "community",
+        "dallas-county",
+        "local",
+        "mavericks",
+        "nba"
+      ],
+      "scope": "dfw"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8763
+  }
+}
