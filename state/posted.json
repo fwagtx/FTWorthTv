@@ -37,7 +37,8 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 13
+    "2026-12-25": 13,
+    "2026-12-26": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -400,6 +401,10 @@
       "sports": 2,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-26": {
+      "crime": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -585,6 +590,10 @@
     "2026-12-25": {
       "nws_forecast": 1,
       "rss": 11,
+      "video": 1
+    },
+    "2026-12-26": {
+      "rss": 1,
       "video": 1
     }
   },
@@ -778,6 +787,9 @@
       "dfw": 6,
       "local": 6,
       "texas": 1
+    },
+    "2026-12-26": {
+      "dfw": 2
     }
   },
   "deferred": {
@@ -833,7 +845,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T21:35:00-06:00",
+  "last_post_at": "2026-12-26T06:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2415,6 +2427,20 @@
       "source": "Fort Worth Report",
       "title": "More counties look to Tarrant agency for water as North Texas growth drives demand",
       "url": "https://fortworthreport.org/2026/11/22/more-counties-look-to-tarrant-agency-for-water-as-north-texas-growth-drives-demand/"
+    },
+    "36f4a4afc71c20b9": {
+      "at": "2026-12-26T06:26:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "486687094",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7448801631557235546",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS Texas",
+      "summary": "Saturday looks to be sunny and windy with mild temperatures.",
+      "title": "Sunny, windy days ahead for North Texas",
+      "url": "https://www.youtube.com/watch?v=Ohd2ZPdkyOY"
     },
     "36f8ff6de107cc16": {
       "at": "2026-12-03T09:41:00-06:00",
@@ -8011,6 +8037,19 @@
       "title": "Cooper Flagg leads Mavericks' rally to beat Suns, finish 4-0 in NBA Cup group play",
       "url": "https://www.wfaa.com/article/sports/nba/mavericks/cooper-flagg-leads-mavericks-rally-to-beat-suns-finish-4-0-in-nba-cup-group-play/616-d4bcb61f-da11-4740-a64a-7bfaece1b1a6"
     },
+    "e07c100bdbdf1549": {
+      "at": "2026-12-26T06:51:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486687108",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3686641280794641964",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "'He had so much potential' | Father mourns son killed by Irving police during mental health call, acknowledges son had knife",
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/irving-police-fatally-shoot-man-while-responding-to-mental-health-call-on-christmas-eve/287-ced609c4-fb3b-4ce5-9c1b-710edafb10a5"
+    },
     "e0aff0b85b3d5a0c": {
       "at": "2026-12-18T17:26:00-06:00",
       "category": "sports",
@@ -12243,7 +12282,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 660,
+  "total_posts": 662,
   "tried": {
     "2a8eadddbd4ba7a5": {
       "at": "2026-12-26T00:21:59.433380+00:00",
