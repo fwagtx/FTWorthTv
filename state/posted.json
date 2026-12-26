@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 4
+    "2026-12-26": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -405,6 +405,7 @@
     "2026-12-26": {
       "crime": 2,
       "culture": 1,
+      "other": 1,
       "weather": 1
     }
   },
@@ -594,7 +595,7 @@
       "video": 1
     },
     "2026-12-26": {
-      "rss": 3,
+      "rss": 4,
       "video": 1
     }
   },
@@ -791,7 +792,7 @@
     },
     "2026-12-26": {
       "dfw": 3,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -837,7 +838,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T09:25:00-06:00",
+  "last_post_at": "2026-12-26T13:50:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6306,6 +6307,20 @@
       "source": "CBS News Texas",
       "title": "Judge clears Texas Tech QB Thomas Castellanos to play in College Football Playoff at Miami",
       "url": "https://www.cbsnews.com/texas/news/ttexas-tech-thomas-castellanos-ncaa-eligibility-ruling-college-football-playoff-miami/"
+    },
+    "ae17ec62244ffc15": {
+      "at": "2026-12-26T13:50:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "lead": "Nun Ñāņikā Mi helped the monks with driving the bus, coordinating stays, food and more.",
+      "mode": "photo",
+      "post_id": "487183353",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3360930758816807182",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Walk for Peace got the nation’s attention. This Buddhist nun saw it every step of the way",
+      "url": "https://fortworthreport.org/2026/12/26/walk-for-peace-got-the-nations-attention-this-buddhist-nun-saw-it-every-step-of-the-way/"
     },
     "ae4f7d22f459ccdd": {
       "at": "2026-12-10T10:12:00-06:00",
@@ -12306,10 +12321,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 664,
+  "total_posts": 665,
   "tried": {
     "0bf21e2e732e9188": {
-      "at": "2026-12-26T17:12:21.809699+00:00",
+      "at": "2026-12-26T19:12:27.091503+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas dad's holiday season disrupted after \"relatively uncommon\" cancer diagnosis"
     },
@@ -12334,9 +12349,14 @@
       "title": "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really happened"
     },
     "63e9e2323bc1622c": {
-      "at": "2026-12-26T17:12:21.809699+00:00",
+      "at": "2026-12-26T19:12:27.091503+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
+    },
+    "7abd40f0e1973f7d": {
+      "at": "2026-12-26T19:12:27.091503+00:00",
+      "reason": "retry: caption says she is in critical condition; police now say stable, non-life-threatening (CBS Texas)",
+      "title": "Fort Worth woman shot by Decatur police officer during traffic stop, department says"
     },
     "84a470fc9b38942f": {
       "at": "2026-12-26T15:42:34.876537+00:00",
