@@ -1346,3 +1346,59 @@ def test_render_1241_a_team_that_tabs_its_coordinators_has_announced_the_hire(se
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not report.drafts, why
     assert why["890d8c95b7520224"].startswith("same news already posted: Eck Tabs Grubb"), why
+
+
+def test_render_1296_a_coordinator_following_his_coach_is_a_hire_not_a_result(settings, now, monkeypatch):
+    """Dec 25, render 1296: ESPN's "New Mexico DC Nowinsky to follow ex-Lobos coach Eck to TCU" was held as a game result two
+    days old: the fourth sentence of its lead gives the Frisco Bowl score ("Nowinsky was the interim coach who led the Lobos to
+    a 34-20 victory over Liberty in the Frisco Bowl on Wednesday"). A coach or coordinator following his head coach to a new
+    school, or joining a staff, is a hire, news of its own: the story is the hire TCU Athletics announced the day before, and
+    is held as that post, not as an old score (the fixture's now is a Thursday: Tuesday is two days back)."""
+    from datetime import timedelta
+    from ftworthtv.filters import game_result, same_game_told, staff_move
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.pipeline import STALE_RESULT_LEAD
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "New Mexico DC Nowinsky to follow ex-Lobos coach Eck to TCU"
+    lead = ("FORT WORTH, Texas -- Spence Nowinsky is coming with new TCU coach Jason Eck after serving as his defensive "
+            "coordinator at New Mexico. TCU also made official the hiring of former Alabama offensive coordinator Ryan Grubb. "
+            "Eck, who was introduced as coach two weeks ago, is replacing Sonny Dykes, who was fired after five seasons. "
+            "Nowinsky was the interim coach who led the Lobos to a 34-20 victory over Liberty in the Frisco Bowl on Tuesday.")
+    assert staff_move(title) and not game_result(title, lead)
+    assert staff_move("Texas Tech OC joins Eck's staff at TCU") and staff_move("Arlington Bowie coach to join Baylor staff")
+    # the bowl result we posted is another story
+    assert not same_game_told(title, lead, "No. 25 New Mexico beats Liberty 34-20 in Frisco Bowl for school-record 12th victory")
+    # a player who joins a club, or a win that follows a loss, is still the game's result
+    seager = "Seager joins exclusive club with 3-homer game in Rangers' 7-4 win"
+    assert not staff_move(seager) and game_result(seager, "Corey Seager hit three homers as Texas beat Houston 7-4.")
+    giants = "Win over Giants follows loss to Eagles for Cowboys, 30-20"
+    assert not staff_move(giants) and game_result(giants, "Dallas beat New York 30-20.")
+    # end to end: yesterday's 12:21 pm post of TCU's announcement holds the story
+    state = State(settings.state_path)
+    tcu = Story(id="ddb0780276ff5635", source="TCU Athletics", source_kind="rss", published=now - timedelta(hours=30),
+                url="https://gofrogs.com/news/2026/12/24/football-eck-tabs-grubb-nowinsky-to-lead-offense-and-defense",
+                title="Eck Tabs Grubb, Nowinsky to Lead Offense and Defense",
+                summary="TCU head coach Jason Eck has named Ryan Grubb and Spence Nowinsky coordinators.", extra={"scope": "local"})
+    at = now - timedelta(hours=29, minutes=9)                                     # 12:21 pm Wednesday
+    state.record(PostDraft(story=tcu, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="b1bf18fe060bcb2e", source="ESPN College Football", source_kind="rss", published=now - timedelta(hours=3),
+                  url="https://www.espn.com/college-football/story/_/id/50874948/tcu-hires-new-mexico-defensive-coordinator-"
+                      "spence-nowinsky", title=title,
+                  summary="Spence Nowinsky is coming with new TCU coach Jason Eck.", extra={"scope": "local"})
+
+    def read_lead(s, min_len=160):
+        s.summary = lead
+        return s
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    monkeypatch.setattr(article, "enrich_summary", read_lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["b1bf18fe060bcb2e"] != STALE_RESULT_LEAD, why
+    assert why["b1bf18fe060bcb2e"].startswith("same news already posted: Eck Tabs Grubb"), why

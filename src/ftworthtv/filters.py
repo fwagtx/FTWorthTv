@@ -4424,6 +4424,18 @@ _OFF_FIELD_RE = re.compile(r"\b(?:fires?|fired|firing|hires?|hired|names?|named|
                            # dropped as the loss already posted: a player benched or disciplined is news of its own, as a
                            # suspension or an ejection is
                            r"benched|benching|disciplin(?:e|ed|es|ary|ing))\b", re.I)
+# Dec 25, render 1296: ESPN's "New Mexico DC Nowinsky to follow ex-Lobos coach Eck to TCU" was held as a game result two days
+# old: the fourth sentence of its lead gives the Frisco Bowl score ("Nowinsky was the interim coach who led the Lobos to a
+# 34-20 victory over Liberty in the Frisco Bowl on Wednesday"). A coach or coordinator following his head coach to a new school,
+# or joining a staff, is a hire: news of its own, whatever game the lead recalls
+_STAFF_MOVE_RE = re.compile(r"\b(?:to follow|follows|to join|joins|joining|will join)\b", re.I)
+_STAFF_ROLE_RE = re.compile(r"\b(?:DC|OC|AD|(?i:coach(?:es)?|coordinators?|assistants?|staff(?:ers?)?|athletic director))\b")
+
+
+def staff_move(title: str) -> bool:
+    """A coach or a staff member following someone to a program, or joining its staff ("New Mexico DC Nowinsky to follow
+    ex-Lobos coach Eck to TCU"): a hire, not a game's result. "Seager joins elite club with 3-homer game" names no staff."""
+    return bool(_STAFF_MOVE_RE.search(title or "") and _STAFF_ROLE_RE.search(title or ""))
 
 
 def _reads_as_result(t: str) -> bool:
@@ -4437,7 +4449,7 @@ def same_game_told(title: str, summary: str, posted_title: str) -> bool:
     touts Texas Tech for top-8 CFP seed after taking Utah 'down to the wire'" told 50 minutes earlier: one game, one post.
     A firing or a signing the lead ties to a score is news of its own ("TCU fires Sonny Dykes ..."), and so is a preview
     whose lead recalls the last meeting ("Dallas Mavericks visit Phoenix Suns Friday in NBA Cup group stage")."""
-    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or ""):
+    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or "") or staff_move(title):
         return False
     if _GAME_PREVIEW_RE.search(title or "") and not _reads_as_result(title):
         return False
@@ -4467,8 +4479,8 @@ RESULT_FRESH_HOURS = 16
 
 def game_result(title: str, summary: str) -> bool:
     """The story is a game's result: its headline or its lead gives the final score, and its headline is no news of its own (a
-    firing, a benching, a preview)."""
-    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or ""):
+    firing, a benching, a preview, a coach following his boss to a new school)."""
+    if _OFF_FIELD_RE.search(title or "") or _PREVIEW_INTENT_RE.search(title or "") or staff_move(title):
         return False
     if _GAME_PREVIEW_RE.search(title or "") and not _reads_as_result(title):
         return False
