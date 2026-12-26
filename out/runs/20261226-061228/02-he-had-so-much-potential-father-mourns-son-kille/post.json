@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-26T12:37:28.074983+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-061228/02-he-had-so-much-potential-father-mourns-son-kille/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-061228/02-he-had-so-much-potential-father-mourns-son-kille/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "'He had so much potential' | Father mourns son killed by Irving police during mental health call",
+    "caption": "Police say Stirling Marks, 27, was armed with a knife and continued advancing toward officers despite verbal commands and the use of a less-lethal weapon.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/local/dallas-county/irving-police-fatally-shoot-man-while-responding-to-mental-health-call-on-christmas-eve/287-ced609c4-fb3b-4ce5-9c1b-710edafb10a5\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e07c100bdbdf1549",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "'He had so much potential' | Father mourns son killed by Irving police during mental health call, acknowledges son had knife",
+    "summary": "Police say Stirling Marks, 27, was armed with a knife and continued advancing toward officers despite verbal commands and the use of a less-lethal weapon.",
+    "url": "https://www.wfaa.com/article/news/local/dallas-county/irving-police-fatally-shoot-man-while-responding-to-mental-health-call-on-christmas-eve/287-ced609c4-fb3b-4ce5-9c1b-710edafb10a5",
+    "published": "2026-12-25T22:14:10+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/baad4352-b40f-4f2c-a179-dc8fd78c7179/20261225T221218/baad4352-b40f-4f2c-a179-dc8fd78c7179_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "dallas-county",
+        "news",
+        "local",
+        "crime"
+      ],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.1692
+  }
+}
