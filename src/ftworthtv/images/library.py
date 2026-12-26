@@ -21,6 +21,10 @@ TOPIC_RULES: list[tuple[tuple[str, ...], str]] = [
     # a person the session has looked at and filed under her name: Dec 3, render 474, every outlet's "Fort Worth Mayor Mattie
     # Parker won't run for reelection" went without a picture (no one is searched for unseen), and City Hall is not the mayor
     (("mattie parker",), "mattie-parker"),
+    # Dec 25, render 1291: "Gov. Greg Abbott grants Christmas pardons to four Texans" went without a picture twice: the search
+    # for him found no file that passed that night, while on Dec 21 it had found his NASA portrait. The governor is in the
+    # news every week; his portrait, looked at and filed under his name, is his picture (by his whole name, as the mayor's)
+    (("greg abbott",), "greg-abbott"),
     (("dickies arena",), "dickies-arena"),
     (("will rogers", "stock show"), "will-rogers"),
     (("at&t stadium", "cowboys"), "att-stadium"),

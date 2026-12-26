@@ -17284,3 +17284,33 @@ def test_render_1288_a_dek_that_names_the_place_otherwise_than_the_article_goes(
                                    "Wednesday."), copy.caption
     assert "Ford Field" not in copy.caption
     assert not caption_problems(copy, story, writer=writer), copy.caption
+
+
+def test_render_1291_the_governor_is_shown_by_his_own_portrait(settings, now):
+    """Dec 25, render 1291: NBC 5's "Gov. Greg Abbott grants Christmas pardons to four Texans" waited a second time with "no
+    picture of the subject that we may use": the search for him found no file that passed that night (Commons' search was "too
+    busy"), while on Dec 21 the same search had found his NASA portrait. The governor's portrait, looked at and filed in the
+    library under his whole name as the mayor's is, is now his picture; a surname alone is anyone's."""
+    from datetime import timedelta
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    title = "Gov. Greg Abbott grants Christmas pardons to four Texans"
+    body = "Texas Gov. Greg Abbott on Wednesday granted pardons to four Texans, his office announced."
+    plan = plan_subject(title, body, "politics")
+    assert plan.mode == "entity" and plan.entity_topics[0] == "greg-abbott" and "Gov Greg Abbott" not in plan.search_names
+    assert subject_fits(title, body, "politics", "topic:greg-abbott")[0]
+    # the surname the story gives in full reaches him; another Abbott, or a story that names him only in passing, does not
+    assert plan_subject("Abbott names new Tarrant County judge", "Gov. Greg Abbott appointed a judge on Friday.",
+                        "politics").entity_topics[:1] == ["greg-abbott"]
+    for t, b, c in (("Abbott Laboratories recalls baby formula", "Abbott Laboratories said Tuesday it is recalling formula.", "business"),
+                    ("Former Cowboys kicker Abbott retires", "Kicker Sam Abbott said Monday he is retiring.", "sports"),
+                    ("Texas House passes property tax relief bill", "Gov. Greg Abbott is expected to sign the bill.", "politics")):
+        assert "greg-abbott" not in plan_subject(t, b, c).entity_topics, t
+    story = Story(id="ga1", source="NBC 5 DFW", source_kind="rss", title=title, summary=body, url="https://example.com/pardons",
+                  published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "texas"})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == ["ga1"], report.skipped
+    assert report.drafts[0].image.photo_id == "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg"
+    assert "NASA" in report.drafts[0].image.credit and "Public domain" in report.drafts[0].image.credit

@@ -1675,13 +1675,32 @@
   "title": "Gov. Greg Abbott grants Christmas pardons to four Texans",
   "body": "Texas Gov. Greg Abbott on Wednesday granted pardons to four Texans, his office announced.",
   "category": "politics",
-  "mode": "search",
+  "mode": "entity",
   "search": [
    "Greg Abbott"
   ],
   "not_search": [
    "Gov Greg Abbott"
   ],
-  "lesson": "Dec 25 (render 1285): the office before a full name was searched with the name ('Gov Greg Abbott'), and no file is named that way; the person is searched by name (subject.drop_office)"
+  "lesson": "Dec 25 (render 1285): the office before a full name was searched with the name ('Gov Greg Abbott'), and no file is named that way; the person is searched by name (subject.drop_office); Dec 25 (render 1291): the search by name still found no file that passed that night (Commons' search was \"too busy\"), so the governor's NASA portrait, looked at and filed under his whole name, is now his picture",
+  "first_topic": "greg-abbott"
+ },
+ {
+  "title": "Abbott spent 30 years building power in Texas. Here's what he leaves behind",
+  "body": "Gov. Greg Abbott has spent three decades in statewide office.",
+  "category": "politics",
+  "mode": "entity",
+  "first_topic": "greg-abbott",
+  "lesson": "Dec 25 (render 1291): the surname in the headline is the governor when the story names him in full; his library portrait (NASA, public domain) is the one that ran with this story on Dec 21"
+ },
+ {
+  "title": "Abbott Laboratories recalls baby formula",
+  "body": "Abbott Laboratories said Tuesday it is recalling formula.",
+  "category": "business",
+  "mode": "search",
+  "not_topics": [
+   "greg-abbott"
+  ],
+  "lesson": "Dec 25 (render 1291): a person's library topic is his only by his whole name; another Abbott never draws the governor's portrait"
  }
 ]

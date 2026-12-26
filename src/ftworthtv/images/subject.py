@@ -26,6 +26,7 @@ ENTITY_TOPICS = {
     "texas-tech", "baylor", "smu", "unt", "keller-isd", "northwest-isd", "transit", "courthouse", "sundance-square", "stockyards",
     "kimbell", "modern", "bass-hall", "zoo", "botanic-garden", "water-gardens", "convention-center", "dfw-airport", "alliance",
     "trinity-river", "heb", "bucees", "whataburger", "capitol", "city-hall", "anthropic", "lottery", "mattie-parker",
+    "greg-abbott",
 }
 # an institution named in the headline may be shown by the beat photo that depicts it
 INSTITUTION_FALLBACK = {
@@ -151,7 +152,7 @@ _KNOWN: set[str] = {p for phrases, topic in TOPIC_RULES if topic in ENTITY_TOPIC
 # Parker for the Cowboys' defensive coordinator, Christian Parker: "Parker" sat inside the library's "mattie parker", so it
 # counted as a known subject, never took the full name the story gives (full_name) and reached her topic. A person's library
 # topic is hers only by her whole name; a surname alone is anyone's
-PERSON_TOPICS = {"mattie-parker"}
+PERSON_TOPICS = {"mattie-parker", "greg-abbott"}
 _KNOWN_PEOPLE: set[str] = {p.strip() for phrases, topic in TOPIC_RULES if topic in PERSON_TOPICS for p in phrases if p.strip()}
 
 
