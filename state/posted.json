@@ -37,7 +37,7 @@
     "2026-12-22": 19,
     "2026-12-23": 20,
     "2026-12-24": 16,
-    "2026-12-25": 11
+    "2026-12-25": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -396,8 +396,8 @@
       "community": 1,
       "crime": 3,
       "culture": 1,
-      "politics": 2,
-      "sports": 1,
+      "politics": 3,
+      "sports": 2,
       "traffic": 1,
       "weather": 2
     }
@@ -584,7 +584,7 @@
     },
     "2026-12-25": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 11,
       "video": 1
     }
   },
@@ -776,7 +776,8 @@
     },
     "2026-12-25": {
       "dfw": 6,
-      "local": 5
+      "local": 6,
+      "texas": 1
     }
   },
   "deferred": {
@@ -810,11 +811,6 @@
       "reason": "daily cap for crime reached",
       "title": "Man fatally shot by Irving police responding to Christmas Eve mental health call"
     },
-    "7ad46d480072c3d9": {
-      "at": "2026-12-24T02:15:31.425154+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Dallas Texas News Now: Fort Worth Police Chief Eddie Garcia outlines 2027 crime plan"
-    },
     "a34d76c3ae4bc670": {
       "at": "2026-12-25T02:44:24.006357+00:00",
       "reason": "daily cap for crime reached",
@@ -842,7 +838,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-25T20:29:00-06:00",
+  "last_post_at": "2026-12-25T21:35:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1994,6 +1990,19 @@
       "source": "NBC 5 DFW",
       "title": "Future of Flock cameras in North Texas could become clearer in 2027",
       "url": "https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/"
+    },
+    "2c873a789f87a091": {
+      "at": "2026-12-25T21:35:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486289015",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8679323889565545357",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "NBC 5 DFW",
+      "title": "Gov. Greg Abbott grants Christmas pardons to four Texans",
+      "url": "https://www.nbcdfw.com/news/local/gov-greg-abbott-grants-christmas-pardons-to-four-texans/4121870/"
     },
     "2c8b2a324496fa0e": {
       "at": "2026-12-16T12:21:00-06:00",
@@ -5594,6 +5603,20 @@
       "source": "City of Arlington",
       "title": "H-E-B to Anchor Major Mixed-Use Development in Arlington",
       "url": "https://www.arlingtontx.gov/News-Articles/2026/December/H-E-B-to-Anchor-Major-Mixed-Use-Development-in-Arlington"
+    },
+    "97c589cd9fb8a954": {
+      "at": "2026-12-25T21:10:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "No, the Dallas Cowboys did not leave their game plan inside Ford Center after practice Wednesday.",
+      "mode": "photo",
+      "post_id": "486288850",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3713027084158193080",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "ESPN Top Headlines",
+      "title": "Schottenheimer: Cowboys' scout team cards found, not game plan",
+      "url": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan"
     },
     "97d47a26bcd963e4": {
       "at": "2026-12-21T15:28:00-06:00",
@@ -12225,22 +12248,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 658,
+  "total_posts": 660,
   "tried": {
-    "0e28caa6c6ada445": {
-      "at": "2026-12-25T02:42:38.751482+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "A mother's disappearance, a son in China and a Texas DNA lab: How investigators solved a decades-old mystery"
-    },
     "18f01c9efbe351d5": {
       "at": "2026-12-25T03:15:47.296291+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Tiny Santa hats, priceless gifts: Texas Children’s newborns bring holiday cheer"
-    },
-    "291f12860013d1f8": {
-      "at": "2026-12-25T02:52:50.139132+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "2 children dead after Christmas Eve house fire in Forney"
     },
     "2a8eadddbd4ba7a5": {
       "at": "2026-12-26T00:21:59.433380+00:00",
@@ -12248,7 +12261,7 @@
       "title": "Future of Flock cameras in North Texas could become clearer in 2027"
     },
     "2c873a789f87a091": {
-      "at": "2026-12-26T00:42:34.410988+00:00",
+      "at": "2026-12-26T02:42:48.030178+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Gov. Greg Abbott grants Christmas pardons to four Texans"
     },
@@ -12262,18 +12275,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "Father reunites with family in North Texas for Christmas after being stranded in China"
     },
-    "a1659340cd59f992": {
-      "at": "2026-12-25T02:42:38.751482+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "DOJ to request Texas voter rolls, claims state 'severely expedited' registrations"
-    },
     "a2a97bf2aef1c3ec": {
-      "at": "2026-12-26T00:42:34.410988+00:00",
+      "at": "2026-12-26T02:56:51.603664+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "9 newborn puppies abandoned outside Texas animal shelter in freezing temperatures; Loki discharged from hospital"
     },
     "b31c58ce5c2ace3a": {
-      "at": "2026-12-26T00:42:34.410988+00:00",
+      "at": "2026-12-26T02:56:51.603664+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "An invasive bug spreading across Texas could eventually impact your grocery bill"
     },
@@ -12304,7 +12312,6 @@
     }
   },
   "used_photos": [
-    "lib-rain-on-a-blue-umbrella-jpg",
     "lib-clear-umbrella-rain-liverpool-unsplash-jpg",
     "commons-148694890",
     "lib-boerne-heb-02-jpg",
@@ -12383,7 +12390,8 @@
     "lib-downtown-fort-worth-jpg",
     "lib-amon-carter-museum-view-jpg",
     "lib-fort-worth-skyline-2025-cropped-jpg",
-    "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg"
+    "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
+    "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg"
   ],
   "version": 1
 }
