@@ -795,11 +795,6 @@
     }
   },
   "deferred": {
-    "1bfd3ded678cec88": {
-      "at": "2026-12-24T17:46:45.958939+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Christmas Miracle: Hundreds of toys stolen from South Dallas church replaced"
-    },
     "332468baae6695ba": {
       "at": "2026-12-25T02:16:35.046352+00:00",
       "reason": "daily cap for crime reached",
@@ -11995,6 +11990,11 @@
       "at": "2026-12-09T13:50:06.003203+00:00",
       "reason": "repeat: the Dec 4 post 'Applications for Texas' school voucher program open Dec. 8' already told this window; CBS's opening-day 'opens appli",
       "title": "Texas school choice program opens applications with new priorities for families seeking funding"
+    },
+    "df9f6f15c69c1d67": {
+      "at": "2026-12-26T18:22:33.165464+00:00",
+      "reason": "same news already posted: NBC 5's Future of Flock cameras in North Texas could become clearer in 2027 (Dec 25, 8:29 pm) led with this extens",
+      "title": "Flock allows TX law enforcement agencies to use cams for free into '27"
     },
     "dfdb9bca48bb6d01": {
       "at": "2026-11-27T21:16:35.575795+00:00",
