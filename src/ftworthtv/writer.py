@@ -1731,6 +1731,29 @@ _SHORT_DENIAL_RE = re.compile(
 _LIGHT_STEMS = {"got", "get", "gett", "out", "made", "make", "took", "take", "went", "came", "come", "put", "back", "off", "away"}
 
 
+# Dec 25, render 1288: ESPN's dek "Cowboys coach Brian Schottenheimer said the team left a packet of scout team cards inside
+# Ford Field, not their game plan, ..." came ahead of the article's "FRISCO, Texas -- No, the Dallas Cowboys did not leave their
+# game plan inside Ford Center after practice Wednesday.", and the article says Ford Center twice (the Cowboys' indoor practice
+# home, where the Frisco Bowl was played) and Ford Field (the Lions' stadium in Detroit) never: the caption named the place both
+# ways. The outlet's dek is a producer's summary and the article is the reporter's own: a dek that names a place the article
+# names otherwise ("Ford Field" against "Ford Center", "Globe Life Park" against "Globe Life Field") goes, and the article's
+# sentences carry the caption
+_PLACE_NAME_RE = re.compile(r"\b((?:[A-Z][\w&'’.-]*\s+){0,2}[A-Z][\w&'’.-]*)\s+(Stadium|Field|Center|Centre|Arena|Park|Ballpark|"
+                            r"Coliseum|Dome|Speedway|Pavilion|Amphitheater|Amphitheatre|Theater|Theatre|Hall|Complex|Fieldhouse)\b")
+
+
+def dek_misnames_place(dek: str, article: str) -> bool:
+    """The dek names a place ("Ford Field") that the article never names, while the article names the same place's other
+    kind ("Ford Center") (render 1288)."""
+    for m in _PLACE_NAME_RE.finditer(dek or ""):
+        head, kind = m.group(1).split()[-1], m.group(2)
+        if re.search(rf"\b{re.escape(head)}\s+{kind}\b", article or ""):
+            continue                                  # the article names it the same way
+        if any(o.group(1).split()[-1] == head and o.group(2) != kind for o in _PLACE_NAME_RE.finditer(article or "")):
+            return True
+    return False
+
+
 def _dek_said_again(out: list[str], raw_first: str) -> bool:
     """The caption's dek (the feed's first sentence) ahead of two or more sentences that between them say every content word
     of it again (a light verb such as "got out" aside), one of them two or more of its words: "The man's wife got out of the
@@ -1974,6 +1997,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     dek_dated = (len(parts) > 1 and bool(_DATELINE_RE.match(parts[1]))
                  and re.sub(r"\W+", " ", parts[0]).strip().lower() == raw_first
                  and not _similar(parts[0], _DATELINE_RE.sub("", parts[1])))
+    if dek_dated and dek_misnames_place(parts[0], " ".join(whole[1:])):
+        parts, dek_dated = parts[1:], False           # "inside Ford Field" in the dek, Ford Center in the article (render 1288)
     # a dateline after the dek opens the article's own first sentence: FOX 4's "... Tarrant counties. DALLAS - North Texas
     # faces a gloomy, chilly Tuesday ..." (Nov 24)
     parts = [_DATELINE_RE.sub("", p) for p in parts]

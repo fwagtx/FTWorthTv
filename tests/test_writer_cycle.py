@@ -17246,3 +17246,41 @@ def test_render_1287_a_deal_for_an_arena_is_an_agreement_never_a_shopping_guide(
               "Amazon's best deals on Echo devices", "Black Friday deals on TVs", "After-Christmas deals for shoppers at Target",
               "Today's best deals for gamers", "Holiday deals on flights out of DFW"):
         assert shopping_guide(t), t
+
+
+def test_render_1288_a_dek_that_names_the_place_otherwise_than_the_article_goes(settings):
+    """Dec 25, render 1288: ESPN's dek put the Cowboys' scout team cards "inside Ford Field" (the Lions' stadium); the article
+    after its dateline says Ford Center twice (the Cowboys' indoor practice home in Frisco) and Ford Field never, and the caption
+    named the place both ways. A dek that names a place the article names otherwise goes; the article's sentences carry it."""
+    from datetime import datetime, timezone
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.writer import dek_misnames_place, write_copy
+    dek = ("Cowboys coach Brian Schottenheimer said the team left a packet of scout team cards inside Ford Field, not their game "
+           "plan, as had been previously reported.")
+    article = ("FRISCO, Texas -- No, the Dallas Cowboys did not leave their game plan inside Ford Center after practice "
+               "Wednesday. After New Mexico beat Liberty in the Frisco Bowl, which was played at Ford Center, the Cowboys' indoor "
+               "practice home, it was reported by the Santa Fe New Mexican that members of the Lobos' staff found the Cowboys' "
+               "game plan for Sunday's game against the Jacksonville Jaguars prior to kickoff. When the story broke, the Cowboys "
+               "checked with the New Mexico staff about what was left behind.")
+    assert dek_misnames_place(dek, article)
+    assert dek_misnames_place("The Rangers will hold their FanFest at Globe Life Park on Saturday.",
+                              "ARLINGTON, Texas -- The Rangers' FanFest returns to Globe Life Field this weekend.")
+    assert not dek_misnames_place(dek.replace("Ford Field", "Ford Center"), article)        # the article's own name
+    assert not dek_misnames_place("The Cowboys host the Eagles at AT&T Stadium on Sunday.",
+                                  "ARLINGTON, Texas -- The Cowboys play at AT&T Stadium, then the Rangers at Globe Life Field.")
+    assert not dek_misnames_place("Fans packed Globe Life Park one last time.",               # the article names both
+                                  "ARLINGTON, Texas -- Globe Life Park closed when Globe Life Field opened next door.")
+    assert not dek_misnames_place("The concert moves to Dickies Arena.", "FORT WORTH, Texas -- Tickets go on sale Friday.")
+    assert not dek_misnames_place("The Cowboys once played at Texas Stadium.",
+                                  "HOUSTON -- Doctors at Texas Medical Center said the player is recovering.")
+    title = "Schottenheimer: Cowboys' scout team cards found, not game plan"
+    story = Story(id="espn-scout-cards", source="ESPN Top Headlines", source_kind="rss", title=title,
+                  summary=f"{dek} {article}", category_hint="sports", weight=0.5,
+                  url="https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
+                  published=datetime(2026, 12, 26, 1, 17, 56, tzinfo=timezone.utc), extra={"national": True})
+    story.category = "sports"
+    copy, writer = write_copy(story, settings, datetime(2026, 12, 26, 1, 51, tzinfo=timezone.utc), force_template=True)
+    assert copy.caption.startswith("No, the Dallas Cowboys did not leave their game plan inside Ford Center after practice "
+                                   "Wednesday."), copy.caption
+    assert "Ford Field" not in copy.caption
+    assert not caption_problems(copy, story, writer=writer), copy.caption
