@@ -957,3 +957,34 @@ def test_render_1184_a_character_someone_plays_is_never_the_picture():
     assert provider_queries(plan, title, "community") == []
     for visit in ("Fort Worth families line up for photos with Santa at Sundance Square", "Where to see Santa in Fort Worth this weekend"):
         assert "Santa" in plan_subject(visit, "", "events").search_names, visit      # a visit from Santa keeps its Santa
+
+
+def test_render_1285_an_office_before_a_full_name_is_the_job_never_the_name():
+    """Dec 25, render 1285: NBC 5's "Gov. Greg Abbott grants Christmas pardons to four Texans" searched "Gov Greg Abbott" all
+    evening, and a file must carry the searched name: Commons names its files "Greg Abbott ...", so no search could verify one."""
+    from ftworthtv.images.subject import drop_office, provider_queries
+    title = "Gov. Greg Abbott grants Christmas pardons to four Texans"
+    body = "Texas Gov. Greg Abbott on Wednesday granted pardons to four Texans, his office announced."
+    plan = plan_subject(title, body, "politics")
+    assert plan.search_names == ["Greg Abbott"] and plan.primary == "Greg Abbott"
+    required = [words for (query, _excluded, words), _label in provider_queries(plan, title, "politics", people_allowed=True)]
+    assert required and all(words == ("greg abbott",) for words in required)
+    # an office (and the place or rank before it) is dropped when a first name and a surname follow
+    for name, person in (("Texas Gov Greg Abbott", "Greg Abbott"), ("Governor Greg Abbott", "Greg Abbott"),
+                         ("Lt Gov Dan Patrick", "Dan Patrick"), ("U.S Sen Ted Cruz", "Ted Cruz"),
+                         ("Fort Worth Mayor Mattie Parker", "Mattie Parker"), ("Tarrant County Judge Tim O'Hare", "Tim O'Hare"),
+                         ("Attorney General Ken Paxton", "Ken Paxton"), ("Fort Worth Police Chief Eddie Garcia", "Eddie Garcia"),
+                         ("Mayor Pro Tem Carlos Flores", "Carlos Flores"), ("Former President Donald Trump", "Donald Trump"),
+                         ("Rep Craig Goldman", "Craig Goldman"), ("Dallas Mayor Eric Johnson", "Eric Johnson")):
+        assert drop_office(name) == person, name
+    # a brand, a road, an award, a rapper and a team's coach keep their whole name
+    for name in ("Dr Pepper", "Coach Outlet Store", "President George Bush Turnpike", "Governor Greg Abbott Award",
+                 "Chief Keef", "Cowboys Coach Brian Schottenheimer", "Mayor", "Gov"):
+        assert drop_office(name) == name, name
+    # a titled surname reads its first name from the story, with or without the title's period
+    abbott = "Texas Gov. Greg Abbott signed the bill Tuesday."
+    assert plan_subject("Gov. Abbott signs bill on THC", abbott, "politics").search_names[0] == "Greg Abbott"
+    assert plan_subject("Sen. Cruz blasts THC ban", "U.S. Sen. Ted Cruz said Monday.", "politics").search_names[0] == "Ted Cruz"
+    # the mayor's own library portrait still leads, and City Hall no longer follows her name (it never stands in for her)
+    mayor = plan_subject("Fort Worth Mayor Mattie Parker will deliver her last state of the city speech", "", "politics")
+    assert mayor.mode == "entity" and mayor.entity_topics == ["mattie-parker"] and mayor.search_names == ["Mattie Parker"]

@@ -1670,5 +1670,18 @@
    "plate-camera"
   ],
   "lesson": "Dec 25 (render 1284): something that happened to a camera takes a picture of it or none; the library's Edina camera is not that camera"
+ },
+ {
+  "title": "Gov. Greg Abbott grants Christmas pardons to four Texans",
+  "body": "Texas Gov. Greg Abbott on Wednesday granted pardons to four Texans, his office announced.",
+  "category": "politics",
+  "mode": "search",
+  "search": [
+   "Greg Abbott"
+  ],
+  "not_search": [
+   "Gov Greg Abbott"
+  ],
+  "lesson": "Dec 25 (render 1285): the office before a full name was searched with the name ('Gov Greg Abbott'), and no file is named that way; the person is searched by name (subject.drop_office)"
  }
 ]

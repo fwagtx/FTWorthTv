@@ -766,9 +766,49 @@ def entity_topics_for(names: list[str], category: str, title: str | None = None,
     return out
 
 
-_TITLED_RE = re.compile(r"^(?:U\.S\. )?(?:Sen\.|Senator|Rep\.|Representative|Gov\.|Governor|Lt\. Gov\.|Mayor|President|Judge|"
+# (Dec 25, render 1285: the headline's "Gov. Abbott" and "Sen. Cruz" reach here as "Gov Abbott" and "Sen Cruz", the entity
+# reader having dropped their periods, so the period is optional; "Dr" without one stays a brand, Dr Pepper)
+_TITLED_RE = re.compile(r"^(?:U\.?S\.? |Texas )?(?:Sen\.?|Senator|Rep\.?|Representative|Lt\.? Gov\.?|Gov\.?|Governor|Mayor|President|Judge|"
                         r"Commissioner|Councilmember|Councilwoman|Councilman|Chief|Coach|Dr\.|Sheriff|Superintendent|Pastor|Officer)\s+"
                         r"([A-Z][\w'’-]+)$")
+
+
+# Dec 25, render 1285: NBC 5's "Gov. Greg Abbott grants Christmas pardons to four Texans" searched "Gov Greg Abbott" (and
+# "commons:Gov Greg Abbott 2025") all evening, and a file must carry the searched name: Commons names its files "Greg Abbott
+# 2023", never "Gov Greg Abbott", so the governor's story waited for a picture that no search could verify. The same held for
+# "Fort Worth Mayor Mattie Parker", "Tarrant County Judge Tim O'Hare", "Attorney General Ken Paxton" and "Police Chief Eddie
+# Garcia". An office before a full name is the job, never part of the name: the person is searched by name. Only when what
+# comes before the office is a place or another word of the office ("Texas", "Lt.", "Former", "Police") and what follows is a
+# first name and a surname; "Dr" stays (Dr Pepper), and "Cowboys Coach ..." keeps its team
+_OFFICE_RE = re.compile(r"\b(?:Lt Gov|Lt\. Gov|Lieutenant Governor|Attorney General|District Attorney|Secretary of State|"
+                        r"Mayor Pro Tem|Council Member|Chief Justice|Gov|Governor|Sen|Senator|Rep|Representative|Mayor|"
+                        r"President|Judge|Commissioner|Councilmember|Councilwoman|Councilman|Chief|Coach|Sheriff|Superintendent|"
+                        r"Pastor|Officer|Speaker|Comptroller|Trustee|Constable)\.?\s+")
+_OFFICE_MODIFIERS = {"u.s", "u.s.", "us", "texas", "state", "former", "acting", "interim", "lt", "lt.", "lieutenant", "police",
+                     "fire", "head", "county", "house", "land", "agriculture", "criminal", "city", "deputy", "assistant", "vice",
+                     "chief", "then", "outgoing", "incoming", "newly", "elected"}
+
+
+_NOT_NAME_WORDS = {"turnpike", "tollway", "parkway", "freeway", "highway", "expressway", "boulevard", "road", "street", "avenue",
+                   "drive", "lane", "bridge", "trail", "outlet", "outlets", "award", "awards", "act", "bill", "law", "fund", "program",
+                   "day", "week", "month", "cup", "bowl", "trophy", "classic", "series", "prize", "plan", "report", "rule", "rules"}
+
+
+def drop_office(name: str) -> str:
+    """'Texas Gov Greg Abbott' -> 'Greg Abbott'; 'Fort Worth Mayor Mattie Parker' -> 'Mattie Parker'; 'Dr Pepper', 'Chief Keef'
+    and 'Cowboys Coach Brian Schottenheimer' as they are (render 1285)."""
+    for m in reversed(list(_OFFICE_RE.finditer(name or ""))):
+        rest = name[m.end():].strip()
+        if not rest or not rest[:1].isupper() or not looks_like_person(rest) or _is_place(rest) or \
+                any(w in COMMON_NOUNS or w in _NOT_NAME_WORDS for w in rest.lower().split()):
+            continue                     # "Coach Outlet Store" is a shop, "President George Bush Turnpike" a road
+        before = name[:m.start()].split()
+        while before and before[-1].lower() in _OFFICE_MODIFIERS:
+            before.pop()
+        if not before or _is_place(" ".join(before)) or all(w.lower() in _OFFICE_MODIFIERS for w in before):
+            return rest
+        return name
+    return name
 
 
 def resolve_titled(name: str, body: str) -> str | None:
@@ -1112,7 +1152,7 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     if kin and not any(n not in kin and not _is_place(n) for n in found):
         return SubjectPlan(primary=kin[0], entities=kin, mode="search", private=True)   # no beat, no search (render 680)
     names = [n for n in (resolve_titled(x, body) for x in found if x not in kin) if n]
-    names = [full_name(_strip_trailing_verb(n), body) for n in names]
+    names = [full_name(drop_office(_strip_trailing_verb(n)), body) for n in names]   # "Gov Greg Abbott" is Greg Abbott (render 1285)
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
         subjects = [n for n in subjects if not describes_person(n, title)]
