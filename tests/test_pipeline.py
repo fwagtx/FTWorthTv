@@ -1452,6 +1452,57 @@ def test_render_1303_a_coach_explaining_what_a_post_reported_is_that_news_again(
     assert why["5b7a1acb1c07349c"].startswith("same news already posted: Schottenheimer: Cowboys' scout team"), why
 
 
+def test_render_1317_a_headline_quoting_the_coach_who_cleared_the_air_is_the_posted_news(settings, now, monkeypatch):
+    """Dec 26, render 1317: WFAA's "Dallas Cowboys game plan vs. Jaguars not left behind at The Star, Schottenheimer says" came
+    19 hours after ESPN's "Schottenheimer: Cowboys' scout team cards found, not game plan" went out. Its headline names no
+    reaction, only who said it, so the render 1303 rule passed it; its lead says the coach "cleared the air about what was left
+    behind". A headline giving a named person's word over a lead saying that person cleared something up is the news of a post
+    that named the same person; an update in the same person's words, or anything "police say", is not."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_reaction, same_story
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    title = "Dallas Cowboys game plan vs. Jaguars not left behind at The Star, Schottenheimer says"
+    lead = ("Cowboys head coach Brian Schottenheimer cleared the air about what was left behind on a bench in the Ford Center "
+            "at The Star during the Frisco Bowl.")
+    posted = "Schottenheimer: Cowboys' scout team cards found, not game plan"
+    assert not same_story(title, posted) and same_reaction(title, lead, posted)
+    assert same_reaction("Schottenheimer clears the air on Cowboys game plan left at The Star", "", posted)
+    # the headline alone names no reaction; an update in the coach's words clears nothing up; another speaker, or "police say",
+    # is not the person the post named
+    assert not same_reaction(title, "", posted)
+    assert not same_reaction("Prescott ruled out for Sunday, Schottenheimer says",
+                             "Schottenheimer said Wednesday that Prescott will miss Sunday's game.",
+                             "Schottenheimer: Prescott questionable for Sunday")
+    assert not same_reaction("Cowboys game plan was not left behind, Jerry Jones says",
+                             "Jones cleared the air about what was left behind.", posted)
+    assert not same_reaction("Man killed in shooting at east Fort Worth apartment complex, police say",
+                             "Police responded to the reports of a shooting at the complex.",
+                             "Man killed in shooting at north Fort Worth apartment complex")
+    state = State(settings.state_path)
+    espn = Story(id="97c589cd9fb8a954", source="ESPN Top Headlines", source_kind="rss", published=now - timedelta(hours=21),
+                 url="https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
+                 title=posted, summary="No, the Dallas Cowboys did not leave their game plan inside Ford Center after practice "
+                                       "Wednesday.", extra={"scope": "local"})
+    at = now - timedelta(hours=19)
+    state.record(PostDraft(story=espn, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    story = Story(id="1f455f8be4703b0a", source="WFAA Sports", source_kind="rss", published=now - timedelta(minutes=20),
+                  url="https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-misplaced-game-prep-update/"
+                      "287-70f5d541-127e-43c0-913c-83a8f88030e3", title=title, summary=lead, extra={"scope": "local"})
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    monkeypatch.setattr(article, "enrich_summary", lambda s, min_len=160: s)
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why["1f455f8be4703b0a"].startswith("same news already posted: Schottenheimer: Cowboys' scout team"), why
+
+
 def test_render_1304_a_sky_only_forecast_on_the_weather_desk_is_weather(settings, now, monkeypatch):
     """Dec 26, render 1304: CBS News Texas's "Sunshine, high clouds for the day after Christmas in North Texas" (feed tags "Local
     News" and "Weather") was filed as community: the sky's conditions are no category word, the feed's text named no weather that

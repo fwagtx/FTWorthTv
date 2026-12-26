@@ -6032,7 +6032,8 @@ _ALL_TEAM_NAMES = sorted(TEAM_NICKNAMES | set(TEAM_ALIASES) | set(TEAM_ALIASES.v
 _REACTION_RE = re.compile(r"\b(?:criticiz(?:e|es|ed|ing)|slam(?:s|med)?|blast(?:s|ed)?|decr(?:y|ies|ied)|condemn(?:s|ed)?|"
                           r"prais(?:e|es|ed)|applaud(?:s|ed)?|react(?:s|ed|ion|ions)?|respond(?:s|ed)?|push(?:es|ed)? back|"
                           r"weigh(?:s|ed)? in|rais(?:e|es|ed) concerns?|question(?:s|ed)?|sound(?:s|ed)? off|"
-                          r"explain(?:s|ed)|clarif(?:y|ies|ied)|address(?:es|ed))\b", re.I)
+                          r"explain(?:s|ed)|clarif(?:y|ies|ied)|address(?:es|ed)|clear(?:s|ed)? the air|"
+                          r"set(?:s|ting)? the record straight)\b", re.I)
 _REACTION_STOP = {"with", "after", "over", "about", "from", "into", "their", "this", "that", "says", "said", "advocates", "leaders",
                   "residents", "critics", "officials", "parents", "community", "group", "groups"}
 
@@ -6071,10 +6072,52 @@ def _reaction_places() -> tuple[frozenset[str], re.Pattern[str]]:
     return _REACTION_PLACES
 
 
+# Dec 26, render 1317: WFAA's "Dallas Cowboys game plan vs. Jaguars not left behind at The Star, Schottenheimer says" came 19
+# hours after ESPN's "Schottenheimer: Cowboys' scout team cards found, not game plan" went out (Dec 25, 9:10 pm). Its headline
+# names no reaction, only who said it; its lead does ("Brian Schottenheimer cleared the air about what was left behind"). A
+# headline that gives a named person's word, over a lead saying that person cleared something up, is the news of a post that
+# named the same person. A lead that only says what the person said ("said Wednesday that ...") clears nothing up: an update
+# is new news, and so is anything "police say"
+_CLEAR_UP_RE = re.compile(r"\b(?:clear(?:s|ed|ing)? the air|set(?:s|ting)? the record straight|clarif(?:y|ies|ied|ying)|"
+                          r"explain(?:s|ed|ing)? what (?:really )?happened|(?:address(?:es|ed|ing)|respond(?:s|ed|ing) to) "
+                          r"(?:the |a |those |these )?(?:reports?|rumou?rs?|confusion|controversy|speculation|claims?))\b", re.I)
+_NAME = r"(?:[A-Z][\w'’.-]*\s+){0,2}[A-Z][\w'’-]+"
+_QUOTED_SPEAKER_RES = (re.compile(r",\s+(" + _NAME + r")\s+(?:says|said)\s*[.!?]?\s*$"),     # "..., Schottenheimer says"
+                       re.compile(r"^(" + _NAME + r")\s*:"),                                 # "Schottenheimer: ..."
+                       re.compile(r"^(" + _NAME + r")\s+(?:says|said)\b"))                  # "Schottenheimer says ..."
+_NOT_SPEAKERS = {"police", "officials", "official", "sources", "source", "report", "reports", "authorities", "deputies",
+                 "officers", "family", "families", "witnesses", "witness", "coach", "city", "county", "state", "records",
+                 "documents", "court", "prosecutors", "experts", "residents", "neighbors", "fans", "players", "team", "study",
+                 "data", "survey", "poll", "lawsuit", "affidavit", "fire", "department", "district"}
+
+
+def _quoted_speaker(title: str) -> str:
+    """The surname of the person a headline quotes ("..., Schottenheimer says" -> "schottenheimer"), else ''."""
+    t = (title or "").replace("’", "'").strip()
+    for rx in _QUOTED_SPEAKER_RES:
+        m = rx.search(t)
+        if m:
+            last = re.sub(r"'s?$", "", m.group(1).split()[-1]).lower()
+            if len(last) > 2 and last not in _NOT_SPEAKERS:
+                return last
+    return ""
+
+
+def _clears_up_quoted(title: str, summary: str, posted_title: str) -> bool:
+    """The headline gives a named person's word, the lead says that person cleared something up, and the post named them."""
+    if not _CLEAR_UP_RE.search((summary or "")[:400]):
+        return False
+    who = _quoted_speaker(title)
+    return bool(who) and re.search(r"\b" + re.escape(who) + r"\b", (posted_title or "").replace("’", "'").lower()) is not None
+
+
 def same_reaction(title: str, summary: str, posted_title: str) -> bool:
     """A reaction story ("advocates criticize ...") to news a post already told: three words of the posted headline are in
-    the new one, two of them the news's own rather than where it happened, and the two do not name different cities."""
-    if not _REACTION_RE.search(title or "") or _REACTION_RE.search(posted_title or ""):
+    the new one, two of them the news's own rather than where it happened, and the two do not name different cities. A
+    headline giving a named person's word whose lead says they cleared something up reacts too (render 1317)."""
+    if _REACTION_RE.search(posted_title or ""):
+        return False
+    if not (_REACTION_RE.search(title or "") or _clears_up_quoted(title, summary, posted_title)):
         return False
     places, cities = _reaction_places()
 
