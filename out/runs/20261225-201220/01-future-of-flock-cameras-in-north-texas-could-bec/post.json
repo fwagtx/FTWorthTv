@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-201220/01-future-of-flock-cameras-in-north-texas-could-bec/post.jpg",
+    "credit": "Photo: Tony Webster via Wikimedia Commons (CC BY 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Flock_Safety_License_Plate_Reader_in_Edina,_Minnesota_(55558698287).jpg",
+    "photo_id": "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
+    "subject": "topic:plate-camera"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261225-201220/01-future-of-flock-cameras-in-north-texas-could-bec/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Future of Flock cameras in North Texas could become clearer in 2027",
+    "caption": "Proposed legislation could reshape how law enforcement agencies use automated license plate readers as concerns over privacy, data sharing and funding persist. Thousands of automated license plate readers are used by law enforcement agencies across Texas, but questions about their funding, oversight and access to collected data could shape the future of the technology in 2027.\n\nAutomated license plate readers have been used as an investigative tool by North Texas law enforcement agencies for decades. Their future became uncertain in August when Gov. Greg Abbott halted state funding for Flock cameras in Texas.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2a8eadddbd4ba7a5",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Future of Flock cameras in North Texas could become clearer in 2027",
+    "summary": "Proposed legislation could reshape how law enforcement agencies use automated license plate readers as concerns over privacy, data sharing and funding persist. Thousands of automated license plate readers are used by law enforcement agencies across Texas, but questions about their funding, oversight and access to collected data could shape the future of the technology in 2027. Automated license plate readers have been used as an investigative tool by North Texas law enforcement agencies for decades. Their future became uncertain in August when Gov. Greg Abbott halted state funding for Flock cameras in Texas. In Dallas alone, the decision put the future of more than 320 of the 680 Flock cameras in the city's network in question. In September, Flock CEO Garrett Langley agreed to keep the cameras operating for 90 days. The Dallas Police Department said that agreement has since been…",
+    "url": "https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/4121906/",
+    "published": "2026-12-25T23:13:02+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/download-2026-12-25T171622.755.png?fit=960,540&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-25T17:13:02-06:00"
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.662
+  }
+}
