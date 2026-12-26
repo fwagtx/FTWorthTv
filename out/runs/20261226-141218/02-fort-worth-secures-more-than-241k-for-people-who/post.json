@@ -1,0 +1,68 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-26T20:37:18.649305+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-141218/02-fort-worth-secures-more-than-241k-for-people-who/post.jpg",
+    "credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/26/fort-worth-secures-more-than-241k-for-people-who-filed-civil-rights-complaints-in-2026/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-141218/02-fort-worth-secures-more-than-241k-for-people-who/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Fort Worth secures more than $241K for people who filed civil rights complaints in 2026",
+    "caption": "The city’s civil rights office resolved 113 cases across employment, housing and public accommodation programs this year. The civil rights office also secured more than $241,000 in monetary relief for individuals who filed civil rights complaints.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/26/fort-worth-secures-more-than-241k-for-people-who-filed-civil-rights-complaints-in-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "78870e5403238b61",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth secures more than $241K for people who filed civil rights complaints in 2026",
+    "summary": "The city’s civil rights office resolved 113 cases across employment, housing and public accommodation programs this year. In the past fiscal year, the city’s civil rights office resolved 113 cases across employment, housing and public accommodation programs. The civil rights office also secured more than $241,000 in monetary relief for individuals who filed civil rights complaints, as well as nonmonetary relief such as housing lease renewals and ensuring fair housing training for housing providers, said city staff members Maya Heard at a Mayor’s Committee on Persons with Disabilities meeting on Dec. 10. The Fort Worth Report Documenters program empowers people like you to help fill the gaps in reporting on Tarrant County public meetings. Find out how you can join here . The office received 903 inquiries regarding civil rights complaints in housing, employment and public accommodations.…",
+    "url": "https://fortworthreport.org/2026/12/26/fort-worth-secures-more-than-241k-for-people-who-filed-civil-rights-complaints-in-2026/",
+    "published": "2026-12-26T20:10:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/0811-FWBudget-03-300x200.jpg",
+    "image_credit": "Photo: Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Local Government",
+        "#Documenters"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-26T20:10:00+00:00",
+      "page_caption": "City Manager Jay Chapa presents the proposed budget for fiscal year 2027 during a work session meeting on Aug. 11, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth ",
+      "page_credit": "Maria Crane | Fort Worth Report/CatchLight Local/Report for America",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/0811-FWBudget-03.jpg?fit=2560%2C1708&ssl=1",
+          "caption": "City Manager Jay Chapa presents the proposed budget for fiscal year 2027 during a work session meeting on Aug. 11, 2026, in Fort Worth. (Maria Crane | Fort Worth Report/CatchLight Local/Report for America) Credit: (Maria Crane | Fort Worth Report/CatchLight Local/Report for America)"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 1.008
+  }
+}
