@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-091223/01-introducing-the-2027-carter-community-artists-at/post.jpg",
+    "credit": "Photo: Steven Watson via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amon_Carter_Museum_of_American_Art,_main_entrance.jpg",
+    "photo_id": "commons-48208138",
+    "subject": "entity:amon carter museum of american art"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261226-091223/01-introducing-the-2027-carter-community-artists-at/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Introducing the 2027 Carter Community Artists at the Amon Carter Museum of American Art",
+    "caption": "Four local artists will collaborate with the Amon Carter Museum of American Art in 2027 as Carter Community Artists. The Fort Worth museum announced the new class of this outreach program: Arthur Fields, Claire Kennedy, Joaquin Soto, and Jay Torres.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/entertainment/the-scene/meet-the-2027-carter-community-artists-at-amon-carter-museum/4119866/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e3413d4aed1fc53d",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Introducing the 2027 Carter Community Artists at the Amon Carter Museum of American Art",
+    "summary": "Four local artists will collaborate with the Amon Carter Museum of American Art in 2027 as Carter Community Artists. See who was selected. Four local artists will serve as the Amon Carter Museum of American Art’s 2027 Carter Community Artists. The Fort Worth museum announced the new class of this outreach program: Arthur Fields, Claire Kennedy, Joaquin Soto, and Jay Torres. The Carter Community Artist initiative was established in 2018 with the intention of working with and supporting local artists to develop opportunities for the North Texas community to connect with the Carter’s collection and artists in the region. Each year, the Carter welcomes four local artists to collaborate with the museum’s education team on developing and leading programs and experiences at the museum and throughout the community. Over the course of the year, the artists contribute their creative approaches…",
+    "url": "https://www.nbcdfw.com/entertainment/the-scene/meet-the-2027-carter-community-artists-at-amon-carter-museum/4119866/",
+    "published": "2026-12-26T15:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/2027_CCA_Joaquin-Soto_001.jpg?quality=85&strip=all&fit=3000,2000",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-26T09:00:00-06:00"
+    },
+    "category": "culture",
+    "relevance": 3,
+    "score": 1.0741
+  }
+}
