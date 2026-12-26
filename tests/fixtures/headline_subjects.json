@@ -1652,5 +1652,23 @@
    "Stars"
   ],
   "lesson": "Dec 24 (render 1234): the word after a show's quoted title is its cast, never a name: 'Stars' drew a Hanover trailer-industry award photo"
+ },
+ {
+  "title": "Future of Flock cameras in North Texas could become clearer in 2027",
+  "body": "Proposed legislation could reshape how law enforcement agencies use automated license plate readers, months after the governor halted state funding for the cameras amid privacy and oversight concerns.",
+  "category": "politics",
+  "mode": "entity",
+  "first_topic": "plate-camera",
+  "lesson": "Dec 25 (renders 1283-1284): NBC 5's Flock cameras story was first dropped as another city's crime (filters.plate_camera_policy now files it as politics), then waited for a picture: it searched for 'Future of Flock' and the library held no plate camera; Tony Webster's Flock Safety camera in Edina (CC BY 4.0) is now the plate-camera topic (subject.plate_camera_headline)"
+ },
+ {
+  "title": "Man arrested for smashing Flock camera",
+  "body": "",
+  "category": "other",
+  "mode": "search",
+  "not_topics": [
+   "plate-camera"
+  ],
+  "lesson": "Dec 25 (render 1284): something that happened to a camera takes a picture of it or none; the library's Edina camera is not that camera"
  }
 ]

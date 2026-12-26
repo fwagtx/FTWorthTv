@@ -4024,10 +4024,7 @@ def state_legislation(title: str) -> bool:
 # "another city's crime from in August" for Dallas's cameras and the month the money stopped. A headline about license plate
 # cameras whose headline or lead tells their funding, rules, contracts or oversight, and no crime in the headline (checked
 # before this), is the cities' and the state's policy: politics, never a crime card. "Flock" counts only as the company's
-# name, capitalized and with its cameras, so fans who flock to a game stay sports
-_PLATE_CAMERA_RE = re.compile(r"\bFlock(?:\s+Safety)?\s+(?i:cameras?|license[\s-]plate|plate[\s-]readers?|readers?|systems?|"
-                              r"network)\b|\bFlock\s+Safety\b|(?i:\b(?:automated\s+)?license[\s-]plate\s+(?:readers?|cameras?|"
-                              r"scanners?|recognition)\b|\bplate[\s-]readers?\b|\bALPRs?\b)")
+# name, capitalized and with its cameras, so fans who flock to a game stay sports (images.subject.PLATE_CAMERA_RE)
 _CAMERA_POLICY_RE = re.compile(r"\b(?:legislat\w*|lawmakers?|bills?|laws?|fund(?:s|ed|ing)?|grants?|contracts?|councils?|"
                                r"commissioners?|privacy|oversight|regulat\w*|polic(?:y|ies)|audits?|bans?|paused?|halt\w*|"
                                r"votes?|voted|approv\w*|budgets?|misuse|civil liberties|ACLU|data)\b", re.I)
@@ -4036,7 +4033,8 @@ _CAMERA_POLICY_RE = re.compile(r"\b(?:legislat\w*|lawmakers?|bills?|laws?|fund(?
 def plate_camera_policy(title: str, summary: str) -> bool:
     """License plate cameras' funding, rules or oversight ("Future of Flock cameras in North Texas could become clearer in
     2027": proposed legislation, halted state funding), told in the headline or the lead: policy news (render 1283)."""
-    if not _PLATE_CAMERA_RE.search(title or ""):
+    from .images.subject import PLATE_CAMERA_RE
+    if not PLATE_CAMERA_RE.search(title or ""):
         return False
     return bool(_CAMERA_POLICY_RE.search(f"{title or ''} {(summary or '')[:400]}"))
 

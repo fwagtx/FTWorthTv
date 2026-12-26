@@ -1855,6 +1855,24 @@ AIRCRAFT_WORDS = "aircraft|airplane|plane|jet|jetliner|airliner|boeing|airbus|em
 # "Flock" and drew Commons' "Mixed Flock Longspur Lark Bunting", birds feeding in the snow. A police technology company named with
 # an ordinary word is that word too (Flock Safety's plate cameras and a flock of birds or sheep, Ring's doorbells and a ring, Axon's
 # body cameras and a nerve cell's axon): the file must show the company's camera or device
+# Dec 25, renders 1283-1284: a headline about license plate cameras themselves ("Future of Flock cameras in North Texas could
+# become clearer in 2027": their state funding, rules and oversight) planned a search for "Future of Flock" and found nothing,
+# though the library holds Flock Safety's camera on its pole (topic plate-camera). The company's name counts only capitalized
+# and with its cameras, so fans who flock to a game and a flock of geese stay what they are (filters.plate_camera_policy too)
+PLATE_CAMERA_RE = re.compile(r"\bFlock(?:\s+Safety)?\s+(?i:cameras?|license[\s-]plate|plate[\s-]readers?|readers?|systems?|"
+                             r"network)\b|\bFlock\s+Safety\b|(?i:\b(?:automated\s+)?license[\s-]plate\s+(?:readers?|cameras?|"
+                             r"scanners?|recognition)\b|\bplate[\s-]readers?\b|\bALPRs?\b)")
+
+
+def plate_camera_headline(title: str, category: str) -> bool:
+    """The headline is about license plate cameras themselves, and the camera is its picture: never for a crime, a crash,
+    breaking news or a game, and never for something that happened ("Man arrested for smashing Flock camera"): the Edina
+    camera is not that camera, and a happening takes its own picture or none (render 1284)."""
+    if category in ("crime", "breaking", "traffic", "sports") or not PLATE_CAMERA_RE.search(title or ""):
+        return False
+    return not happened(title)
+
+
 POLICE_TECH_NAMES = {
     "flock": "safety|camera|cameras|license plate|license plates|plate reader|plate readers|alpr|lpr",
     "ring": "doorbell|doorbells|video doorbell|security camera|security cameras|camera|cameras|neighbors app",
@@ -2282,4 +2300,8 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         # Nov 26, render 282: "At AT&T Stadium, a Cowboys game-day job can open doors for people with disabilities": a search
         # for "AT&T Stadium" or "Cowboys" finds the field and the players, never the 50 people at the condiment stations
         plan.entities = [e for e in plan.entities if not venue_or_team(e)]   # the people named are left, or nothing: no photo
+    if plate_camera_headline(title, category):
+        # the cameras are the subject: the library's Flock Safety camera first, a search for its name after (render 1284)
+        plan.entity_topics = ["plate-camera"] + [t for t in plan.entity_topics if t != "plate-camera"]
+        plan.mode = "entity"
     return plan

@@ -1499,3 +1499,56 @@ def test_render_1219_a_photographer_shooting_for_another_newsroom_makes_its_phot
     assert not credited("", source="Fort Worth Report",
                         caption="Dancers rehearse for the Emerald Line Drill Team show. (Brian Hayes for the Fort Worth Report)")
     assert other_org_byline(["photo for illustration purposes"], ("Texas Tribune",)) == ""
+
+
+def test_render_1284_a_story_about_plate_cameras_takes_the_librarys_flock_camera(settings, tmp_path, monkeypatch):
+    """Dec 25, renders 1283-1284: NBC 5's "Future of Flock cameras in North Texas could become clearer in 2027" (proposed
+    legislation, the state funding the governor halted, the cameras' privacy and oversight) planned a search for "Future of
+    Flock", found nothing it could use (the station's own photos are not ours) and waited for a picture. Tony Webster's
+    Flock Safety camera on its pole in Edina, Minnesota (CC BY 4.0) is now the library's plate-camera topic. A headline
+    about the cameras themselves takes it; a crime, a game, fans who flock somewhere, or something that happened (an arrest
+    for smashing a camera, a girl found with one's help) does not."""
+    from datetime import datetime, timezone
+
+    import ftworthtv.images as images
+    from ftworthtv.images.library import pick
+    from ftworthtv.images.subject import plan_subject, plate_camera_headline
+    from ftworthtv.models import PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Future of Flock cameras in North Texas could become clearer in 2027"
+    lead = ("Proposed legislation could reshape how law enforcement agencies use automated license plate readers, months after "
+            "the governor halted state funding for the cameras amid privacy and oversight concerns.")
+    plan = plan_subject(title, lead, "politics")
+    assert plan.mode == "entity" and plan.entity_topics[:1] == ["plate-camera"], plan
+    for other in ("Fort Worth council approves 100 more license plate readers",
+                  "Texas lawmakers push to restrict or ban Flock cameras amid growing privacy concerns",
+                  "Denton ends its contract with Flock Safety"):
+        assert plate_camera_headline(other, "politics"), other
+        assert plan_subject(other, "", "politics").entity_topics[:1] == ["plate-camera"], other
+    for title_, category in (("Flock camera helps Arlington police find missing girl", "community"),
+                             ("Man arrested for smashing Flock camera", "other"),
+                             ("Flock cameras lead police to stolen truck in Keller", "crime"),
+                             ("Fans flock to AT&T Stadium for Cowboys' Christmas game", "sports"),
+                             ("Birds flock to Lake Worth as cold front arrives", "weather")):
+        assert not plate_camera_headline(title_, category), title_
+        assert "plate-camera" not in plan_subject(title_, "", category).entity_topics, title_
+    root = settings.root
+    got = pick(root, ["plate-camera"], text=f"{title} {lead}".lower(), month=12)
+    assert got is not None and "flock-safety-license-plate-reader" in got.path.name, got
+    assert got.credit == "Photo: Tony Webster via Wikimedia Commons (CC BY 4.0)", got.credit
+
+    # the draft itself: no provider search needed, the card carries the library's camera and its credit
+    monkeypatch.setattr(images, "find_photo", lambda *a, **k: None)
+    settings.offline = False
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False
+    story = Story(id="2a8eadddbd4ba7a5", source="NBC 5 DFW", source_kind="rss", title=title, summary=lead,
+                  url="https://www.nbcdfw.com/news/local/future-of-flock-cameras-in-north-texas-could-become-clearer-in-2027/",
+                  published=datetime(2026, 12, 25, 23, 0, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    story.category = "politics"
+    copy, writer = write_copy(story, settings, datetime(2026, 12, 26, 0, 22, tzinfo=timezone.utc))
+    copy = copy.model_copy(update={"category": "politics"})
+    asset = images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+    assert asset is not None and asset.provider == "library", asset
+    assert "flock-safety-license-plate-reader" in str(asset.photo_id), asset.photo_id
+    assert "Tony Webster" in (asset.credit or ""), asset.credit
