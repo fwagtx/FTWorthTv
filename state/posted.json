@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 2
+    "2026-12-26": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -403,7 +403,7 @@
       "weather": 2
     },
     "2026-12-26": {
-      "crime": 1,
+      "crime": 2,
       "weather": 1
     }
   },
@@ -593,7 +593,7 @@
       "video": 1
     },
     "2026-12-26": {
-      "rss": 1,
+      "rss": 2,
       "video": 1
     }
   },
@@ -789,7 +789,7 @@
       "texas": 1
     },
     "2026-12-26": {
-      "dfw": 2
+      "dfw": 3
     }
   },
   "deferred": {
@@ -845,7 +845,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T06:51:00-06:00",
+  "last_post_at": "2026-12-26T07:16:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4096,6 +4096,19 @@
       "source": "The Texas Tribune",
       "title": "Paxton drops suit against Dallas pediatrician over transgender care as he prepares to leave office",
       "url": "https://feeds.texastribune.org/link/16799/17536922/texas-ken-paxton-lawsuit-dropped-brett-cooper-transgender-care-sb-14"
+    },
+    "6afa0c1b720ba431": {
+      "at": "2026-12-26T07:16:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "486716606",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5003735846627556157",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Woman arrested in Dallas after allegedly stabbing 2",
+      "url": "https://www.fox4news.com/news/woman-arrested-dallas-after-allegedly-stabbing-2"
     },
     "6b520643b22ab070": {
       "at": "2026-12-17T11:53:00-06:00",
@@ -12282,7 +12295,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 662,
+  "total_posts": 663,
   "tried": {
     "2a8eadddbd4ba7a5": {
       "at": "2026-12-26T00:21:59.433380+00:00",
@@ -12318,11 +12331,6 @@
       "at": "2026-12-25T16:12:28.526637+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Haltom City family hoping for Christmas miracle after son seriously injured in skiing accident"
-    },
-    "c1033f3c49c616f1": {
-      "at": "2026-12-25T12:23:59.453362+00:00",
-      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
-      "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     }
   },
   "used_photos": [
