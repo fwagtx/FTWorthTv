@@ -779,11 +779,6 @@
     }
   },
   "deferred": {
-    "10210702d061d6d9": {
-      "at": "2026-12-24T01:24:48.227050+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Violent crime falls in Fort Worth as police shift focus to human trafficking"
-    },
     "1bfd3ded678cec88": {
       "at": "2026-12-24T17:46:45.958939+00:00",
       "reason": "daily cap for crime reached",
@@ -828,11 +823,6 @@
       "at": "2026-12-25T02:44:24.006357+00:00",
       "reason": "daily cap for crime reached",
       "title": "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says"
-    },
-    "bdd590a18c9b84c1": {
-      "at": "2026-12-24T01:24:48.227091+00:00",
-      "reason": "daily cap for community reached",
-      "title": "Trackdown: Thief nabs pricey Christmas tree from Fort Worth Home Depot in broad daylight"
     },
     "cb3ce45fb259c7a3": {
       "at": "2026-12-25T22:17:20.259139+00:00",
