@@ -7402,6 +7402,19 @@ _PLACE_CONTEXT_FMT = (r"(?:\b(?:in|at|near|from|of|to|outside|around|across)\s+{
                       r"high school|hs)\b|\b{p}\s+(?:man|woman|men|women|teen|teenager|boy|girl|mother|father|mom|dad|resident|"
                       r"homeowner|homeowners)\b|"
                       r"\b{p},?\s+(?:texas|tx)\b|\b{p}-area\b|\b{p}-based\b)")
+# Dec 26, render 1318: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them"
+# (NBC 5's telling: "... sexual assault investigation of Garland youth boxing coach") scored "not local enough": a coach, a teacher
+# or a pastor named by the suburb he works in is that suburb, as a man or a woman from it is. Only the DFW suburbs among the
+# names above: "Temple basketball coach" is Temple University's and "Marshall football coach" Marshall University's, not the
+# Texas towns', and Merrick Garland or a Christmas garland is never a coach or a teacher (nor, after their first names, are
+# Anthony Richardson, Josh or Grayson Allen and Kyrie Irving)
+_TOWN_ROLE_TOWNS = ("garland", "mesquite", "mckinney", "richardson", "lancaster", "desoto", "addison", "celina", "decatur",
+                    "irving", "allen", "denton")
+_TOWN_ROLE_FMT = (r"(?<!anthony )(?<!merrick )(?<!judy )(?<!josh )(?<!grayson )(?<!kyrie )\b{p}\s+(?:(?:youth|high|middle|elementary|school|boxing|football|basketball|baseball|softball|soccer|"
+                  r"volleyball|wrestling|track|swim|swimming|gym|dance|karate|cheer|church|daycare|day-care|former|ex-|"
+                  r"assistant|head|music|band|choir|private|charter|substitute|special)\s+){{0,2}}"
+                  r"(?:coach|coaches|teacher|teachers|pastor|priest|officer|officers|firefighter|firefighters|nurse|doctor|"
+                  r"dentist|employee|employees|student|students|landlord|daycare worker|bus driver|business owner)\b")
 
 
 # Dec 4, render 522: Variety's "Ex-Sony, Amazon Production Exec Glenn Gainor's Producers365 Forges U.K. Alliance With
@@ -7470,7 +7483,9 @@ def _place_hit(kw: str, text: str) -> bool:
         return bool(_ALLIANCE_PLACE_RE.search(text))
     if kw not in AMBIGUOUS_PLACES:
         return _has_word(kw, text)
-    return bool(re.search(_PLACE_CONTEXT_FMT.format(p=re.escape(kw)), text))
+    if re.search(_PLACE_CONTEXT_FMT.format(p=re.escape(kw)), text):
+        return True
+    return kw in _TOWN_ROLE_TOWNS and bool(re.search(_TOWN_ROLE_FMT.format(p=re.escape(kw)), text))     # render 1318
 
 
 def relevance_score(story: Story, keywords: list[str]) -> int:

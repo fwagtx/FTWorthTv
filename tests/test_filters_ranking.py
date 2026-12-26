@@ -2691,3 +2691,37 @@ def test_render_1315_decatur_the_wise_county_seat_is_dfw(settings, tmp_path):
               url="https://www.cbsnews.com/texas/news/decatur-police-shooting-incident-12-26-2026/", published=now)
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+
+
+def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tmp_path):
+    """Dec 26, render 1318: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
+    them" was dropped as "not local enough (relevance 0 < 2)": Garland is also Merrick Garland and a Christmas garland, so it
+    counted only after "in" or before "police", "man", "woman" and the like, and a coach named by his town did not count. A
+    coach, a teacher or a pastor named by the DFW suburb he works in is that suburb; a university's coach (Temple's, Marshall's)
+    is not a Texas town's, and Merrick Garland, a Christmas garland or Anthony Richardson is no suburb."""
+    from datetime import datetime, timezone
+    dfw = settings.relevance.get("dfw_keywords") or []
+    texas = settings.relevance.get("texas_keywords") or []
+    for title in ("Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them",
+                  "Affidavit reveals details about sexual assault investigation of Garland youth boxing coach",
+                  "Mesquite teacher arrested on charges of improper relationship with student",
+                  "Allen football coach resigns after 12 seasons",
+                  "McKinney youth pastor charged"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Merrick Garland criticizes Justice Department layoffs",
+                  "Judy Garland family home sold",
+                  "How to hang garland outside your home",
+                  "Anthony Richardson coach says starter decision coming",
+                  "Kyrie Irving coach says the guard's knee is improving"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    for title in ("Temple basketball coach fired after three seasons", "Marshall football coach leaves for Power Four job"):
+        assert relevance_score(_story(title), texas) == 0, title
+    now = datetime(2026, 12, 26, 22, 42, tzinfo=timezone.utc)
+    s = Story(id="5e1c0a3d7b9f2468", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+              title="Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them",
+              summary="A Garland youth boxing coach is accused of sexually abusing teenagers he trained, according to an arrest "
+                      "affidavit.",
+              url="https://www.fox4news.com/news/garland-boxing-coach-affidavit-sexual-abuse-teens",
+              published=datetime(2026, 12, 26, 20, 30, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
