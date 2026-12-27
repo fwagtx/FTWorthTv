@@ -2856,3 +2856,50 @@ def test_render_1330_an_incident_named_by_its_dfw_suburb_is_that_suburb(settings
               published=datetime(2026, 12, 27, 3, 1, tzinfo=timezone.utc), extra={"feed_tags": ["post"]})
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+
+
+def test_render_1331_two_outlets_marking_one_anniversary_are_one_story(settings, tmp_path):
+    """Dec 26, render 1331: NBC 5's "Five years after deadly Garland shooting, a mother still waits for justice" and WFAA's "Five
+    years later, Garland triple homicide suspect still at large" were both held by the day's crime cap for the next morning.
+    Their headlines share two content words, under same_story's four, so once one went out the other would have followed it
+    onto the page. Two headlines marking the same anniversary of a killing in the same city, within two days, are one story;
+    another anniversary, another city or another kind of case is not."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import _anniversary_years, same_anniversary
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    nbc = "Five years after deadly Garland shooting, a mother still waits for justice"
+    wfaa = "Five years later, Garland triple homicide suspect still at large"
+    fox = "Garland triple homicide suspect remains at large nearly 5 years after gas station shooting"
+    lead = ("Five years after three teenage boys were shot and killed inside a Garland convenience store, the suspected shooter "
+            "remains at large, and a mother is still waiting for justice.")
+    assert same_anniversary(nbc, lead, wfaa) and same_anniversary(wfaa, "", nbc) and same_anniversary(fox, "", nbc)
+    assert not same_anniversary("Four years after deadly Garland shooting, a family still waits for answers", "", wfaa)
+    assert not same_anniversary("Five years after deadly Mesquite shooting, a mother still waits for justice", "", wfaa)
+    assert not same_anniversary("Five years after deadly Garland crash, a family pushes for a traffic signal", "", nbc)
+    assert not same_anniversary("Five years after it opened, a Garland bakery doubles in size", "", nbc)
+    assert not same_anniversary("Garland triple homicide suspect still at large", "", nbc)        # no anniversary in it
+    assert _anniversary_years("She disappeared on Christmas Eve in 1999. Twenty-seven years later, she's still missing") == 27
+    assert _anniversary_years("A year after the crash") == 1 and _anniversary_years("fifth anniversary of the fire") == 5
+    assert _anniversary_years("Year after year, the parade returns") == 0
+    stories = {
+        "nbc": Story(id="nbc5-garland-five-years", source="NBC 5 DFW", source_kind="rss", title=nbc, summary=lead,
+                     url="https://www.nbcdfw.com/news/local/five-years-after-deadly-garland-shooting-a-mother-still-waits-for-"
+                         "justice/4122023/",
+                     published=datetime(2026, 12, 27, 3, 1, tzinfo=timezone.utc), extra={"feed_tags": ["post"]}),
+        "wfaa": Story(id="wfaa-garland-five-years", source="WFAA", source_kind="rss", title=wfaa, summary="",
+                      url="https://www.wfaa.com/article/news/local/dallas-county/years-later-garland-triple-homicide-suspect-"
+                          "still-at-large/287-a28bf5be-4ad3-40dd-9c79-f3383b701a49",
+                      published=datetime(2026, 12, 27, 3, 58, tzinfo=timezone.utc),
+                      extra={"feed_tags": ["dallas-county", "news", "local", "crime"]}),
+    }
+    posted_at = datetime(2026, 12, 27, 12, 30, tzinfo=timezone.utc)              # 6:30 am the next morning
+    day = posted_at.astimezone(settings.tz).date().isoformat()
+    for first, second in (("wfaa", "nbc"), ("nbc", "wfaa")):
+        fresh = State(tmp_path / f"fresh-{second}.json")
+        kept, dropped = filter_stories([stories[second]], settings, fresh, posted_at + timedelta(minutes=42))
+        assert len(kept) == 1 and kept[0].category == "crime", (second, dropped)       # alone, each account is news
+        state = State(tmp_path / f"state-{first}.json")
+        state.record(PostDraft(story=stories[first], copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""),
+                               writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="1"), posted_at, day)
+        kept, dropped = filter_stories([stories[second]], settings, state, posted_at + timedelta(minutes=42))
+        assert not kept and dropped[0][1].startswith("same story already posted"), (first, dropped)

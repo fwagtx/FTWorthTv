@@ -5371,6 +5371,72 @@ def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
                 or _shot_words(_SHOT_SCENE_RE, told) & _shot_words(_SHOT_SCENE_RE, p))
 
 
+# Dec 26, render 1331: NBC 5's "Five years after deadly Garland shooting, a mother still waits for justice" and WFAA's "Five
+# years later, Garland triple homicide suspect still at large" (both held by the day's crime cap, so due the next morning) are
+# one story: the fifth anniversary of a Garland store killing whose suspect is still sought. They share two content words,
+# under same_story's four, and same_city_killing rightly reads a mother's words or a manhunt as news of its own. Two headlines
+# that mark the same anniversary ("five years after", "5 years later", "fifth anniversary") of a killing, a death or a case in
+# the same city, within two days, are one story: the anniversary is the news, and the outlets tell it on the same day
+SAME_ANNIVERSARY_HOURS = 48
+_YEARS_UNITS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
+_YEARS_TEENS = {"ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+                "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_YEARS_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_YEARS_ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
+                   "ninth": 9, "tenth": 10, "twentieth": 20, "fiftieth": 50}
+# "Twenty-seven years later" is 27, not the "seven years later" inside it
+_YEARS_NUM = (rf"(?:{'|'.join(_YEARS_TENS)})(?:-(?:{'|'.join(_YEARS_UNITS)}))?|{'|'.join(_YEARS_TEENS)}|{'|'.join(_YEARS_UNITS)}|"
+              rf"an?|\d{{1,3}}")
+_ANNIVERSARY_RE = re.compile(
+    rf"\b({_YEARS_NUM})[- ]years?\s+(?:after|later|since|on|ago)\b|"
+    rf"\b({_YEARS_NUM})[- ]years?[- ]anniversary\b|"
+    rf"\b({'|'.join(_YEARS_ORDINALS)}|\d{{1,3}}(?:st|nd|rd|th))\s+anniversary\b", re.I)
+_ANNIVERSARY_CASE_RE = re.compile(r"\b(?:shoot\w*|shot|homicides?|murder\w*|kill\w*|slay\w*|slain|stabb\w*|deadly|deaths?|dead|"
+                                  r"died|missing|disappear\w*|cold case|unsolved|suspects?)\b", re.I)
+# what happened, when a headline says: a shooting's anniversary is not a crash's, whatever the city and the years
+_ANNIVERSARY_KINDS = (("violence", re.compile(r"\b(?:shoot\w*|shot|gunfire|gunman|homicides?|murder\w*|slay\w*|slain|stabb\w*|"
+                                              r"massacre|ambush\w*)\b", re.I)),
+                      ("crash", re.compile(r"\b(?:crash\w*|wreck\w*|collisions?|hit-and-run|pileups?)\b", re.I)),
+                      ("fire", re.compile(r"\b(?:fires?|blaze|explosions?|blast)\b", re.I)),
+                      ("missing", re.compile(r"\b(?:missing|disappear\w*|vanish\w*|abduct\w*|kidnap\w*)\b", re.I)),
+                      ("storm", re.compile(r"\b(?:tornado\w*|storms?|floods?|flooding)\b", re.I)))
+
+
+def _anniversary_years(text: str) -> int:
+    """5 for "Five years after ...", "5 years later", "five-year anniversary" or "fifth anniversary"; 0 when none is marked."""
+    m = _ANNIVERSARY_RE.search(text or "")
+    if not m:
+        return 0
+    word = (m.group(1) or m.group(2) or m.group(3) or "").lower()
+    if word.isdigit():
+        return int(word)
+    if word[:-2].isdigit():
+        return int(word[:-2])                                  # "5th anniversary"
+    if word in ("a", "an"):
+        return 1
+    tens, _, unit = word.partition("-")
+    if tens in _YEARS_TENS:
+        return _YEARS_TENS[tens] + _YEARS_UNITS.get(unit, 0)
+    return _YEARS_TEENS.get(word) or _YEARS_UNITS.get(word) or _YEARS_ORDINALS.get(word, 0)
+
+
+def same_anniversary(title: str, summary: str, posted_title: str) -> bool:
+    """Two outlets marking the same anniversary of one city's killing or case (render 1331): the same number of years in both
+    headlines, a killing, a death or a case in both, and the same city (the new story's first sentence may name it)."""
+    years = _anniversary_years(title)
+    if not years or years != _anniversary_years(posted_title):
+        return False
+    if not (_ANNIVERSARY_CASE_RE.search(title or "") and _ANNIVERSARY_CASE_RE.search(posted_title or "")):
+        return False
+    kt = {k for k, rx in _ANNIVERSARY_KINDS if rx.search(title or "")}
+    kp = {k for k, rx in _ANNIVERSARY_KINDS if rx.search(posted_title or "")}
+    if kt and kp and not kt & kp:
+        return False                       # five years after a shooting, five years after a crash: two cases
+    cp = _headline_cities(posted_title)
+    ct = _headline_cities(title) or _headline_cities(re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (summary or "").strip(), maxsplit=1)[0])
+    return bool(ct and cp and ct & cp)
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -9379,6 +9445,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=SAME_POLICE_SHOOTING_HOURS,
                                        match=lambda x, y: same_police_shooting(x, story.summary or "", y))   # render 1326
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SAME_ANNIVERSARY_HOURS,
+                                       match=lambda x, y: same_anniversary(x, story.summary or "", y))   # render 1331
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue
