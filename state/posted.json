@@ -38,7 +38,8 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 11
+    "2026-12-26": 11,
+    "2026-12-27": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -410,6 +411,10 @@
       "politics": 1,
       "traffic": 1,
       "weather": 2
+    },
+    "2026-12-27": {
+      "crime": 1,
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -600,6 +605,9 @@
     "2026-12-26": {
       "rss": 9,
       "video": 2
+    },
+    "2026-12-27": {
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -796,6 +804,9 @@
     "2026-12-26": {
       "dfw": 4,
       "local": 7
+    },
+    "2026-12-27": {
+      "dfw": 2
     }
   },
   "deferred": {
@@ -836,7 +847,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T21:04:00-06:00",
+  "last_post_at": "2026-12-27T06:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1726,6 +1737,19 @@
       "source": "Fort Worth Report",
       "title": "Tarrant County College removes 4 courses from core offerings starting fall 2028",
       "url": "https://fortworthreport.org/2026/11/22/tarrant-county-college-removes-4-courses-from-core-offerings-starting-fall-2028/"
+    },
+    "1e9febe1d996c0dc": {
+      "at": "2026-12-27T06:51:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "488100648",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1156682061072125048",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Five years after deadly Garland shooting, a mother still waits for justice",
+      "url": "https://www.nbcdfw.com/news/local/five-years-after-deadly-garland-shooting-a-mother-still-waits-for-justice/4122023/"
     },
     "1ef67f8ac8c557aa": {
       "at": "2026-12-14T09:00:00-06:00",
@@ -6255,6 +6279,19 @@
       "source": "WFAA",
       "title": "Big 12 Championship at AT&T Stadium",
       "url": "https://www.youtube.com/watch?v=59WZW2zD9i0"
+    },
+    "a8f9803183ca9d95": {
+      "at": "2026-12-27T06:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "488100613",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2082635722364597259",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Cooper Flagg's 41 points, 15 assists power Mavericks' comeback win over Suns",
+      "url": "https://www.cbsnews.com/texas/news/cooper-flagg-dallas-mavericks-phoenix-suns-comeback-win-december-2026/"
     },
     "a9091db50c1ea660": {
       "at": "2026-11-21T17:50:00-06:00",
@@ -12405,8 +12442,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 671,
+  "total_posts": 673,
   "tried": {
+    "0490734f876f3315": {
+      "at": "2026-12-27T12:12:53.078079+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Dallas Comedy Club workers picket, demand reinstatement of fired employees and union recognition"
+    },
     "05b212339f1a01cd": {
       "at": "2026-12-27T04:44:06.863929+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12416,6 +12458,11 @@
       "at": "2026-12-27T01:12:16.009853+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas dad's holiday season disrupted after \"relatively uncommon\" cancer diagnosis"
+    },
+    "1f483c54bb0f888e": {
+      "at": "2026-12-27T12:12:53.078079+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Five years later, Garland triple homicide suspect still at large"
     },
     "336f135aa6ddac67": {
       "at": "2026-12-27T03:44:19.841650+00:00",
@@ -12443,7 +12490,7 @@
       "title": "Sunshine, high clouds for the day after Christmas in North Texas"
     },
     "fc0441dc64d1a6ad": {
-      "at": "2026-12-27T03:13:29.261452+00:00",
+      "at": "2026-12-27T12:12:53.078079+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Family seeks woman who held Haltom City boy after New Mexico skiing accident"
     }
