@@ -7535,6 +7535,24 @@ _TOWN_ROLE_FMT = (r"(?<!anthony )(?<!merrick )(?<!judy )(?<!josh )(?<!grayson )(
 # enough" (relevance 1: "in Decatur" in the lead only) while CBS News Texas' account of the same shooting was DFW crime: a
 # traffic stop named by the suburb it happened in is that suburb's, as its police are. The same towns and first names as above
 _TOWN_EVENT_FMT = (r"(?<!anthony )(?<!merrick )(?<!judy )(?<!josh )(?<!grayson )(?<!kyrie )\b{p}\s+traffic\s+stops?\b")
+# Dec 26, render 1330: NBC 5's "Five years after deadly Garland shooting, a mother still waits for justice" ("... three teenage
+# boys were shot and killed inside a Garland convenience store") was dropped as "not local enough (relevance 0 < 2)" while
+# WFAA's account of the same killings was DFW crime: a shooting, a crash or a robbery named by the suburb it happened in is
+# that suburb's, and so is "a Garland convenience store", "an Irving apartment". Only where the town opens the headline or
+# follows an article, "deadly" or "after", none of which comes between a first name and its surname ("Darius Garland shooting
+# slump" and "Ray Allen shooting record" are a guard's jump shot), and no plural that is also a verb ("Allen fires 4 TD
+# passes" is the Bills quarterback); a store or a home only after "a" or "an", since "the Richardson home" may be a family's
+_TOWN_INCIDENT_FMT = (r"(?:^|\b(?:a|an|the|deadly|fatal|after|following|since|before|during|amid)\s+){p}\s+"
+                      r"(?:(?:triple|double|quadruple|mass|deadly|fatal|drive-by|road[- ]rage|hit-and-run|officer-involved|"
+                      r"murder-suicide|mall|outlets?|school|home|house|apartment|church|nightclub|bar|restaurant|store|"
+                      r"convenience\s+store|gas\s+station|freeway|highway|multi-vehicle|car|motorcycle|pedestrian)\s+){{0,2}}"
+                      r"(?:shootings?|stabbings?|homicides?|killings?|murders?|slayings?|murder-suicides?|crash|wreck|"
+                      r"collisions?|pileups?|standoffs?|robber(?:y|ies)|carjackings?|kidnappings?|abductions?|explosions?|"
+                      r"fire|blaze|rampage|chase|manhunts?)\b|"
+                      r"\ban?\s+{p}\s+(?:convenience\s+stores?|gas\s+stations?|stores?|homes?(?!\s+(?:d[eé]cor|runs?)\b)|residences?|"
+                      r"apartments?|apartment\s+complex(?:es)?|neighborhoods?|businesses|business|restaurants?|bars?|"
+                      r"nightclubs?|motels?|hotels?|churches|church|warehouses?|parking\s+lots?|intersections?|"
+                      r"shopping\s+centers?|daycares?)\b")
 
 
 # Dec 4, render 522: Variety's "Ex-Sony, Amazon Production Exec Glenn Gainor's Producers365 Forges U.K. Alliance With
@@ -7608,7 +7626,8 @@ def _place_hit(kw: str, text: str) -> bool:
     if kw not in _TOWN_ROLE_TOWNS:
         return False
     return bool(re.search(_TOWN_ROLE_FMT.format(p=re.escape(kw)), text)                 # render 1318
-                or re.search(_TOWN_EVENT_FMT.format(p=re.escape(kw)), text))            # render 1319
+                or re.search(_TOWN_EVENT_FMT.format(p=re.escape(kw)), text)             # render 1319
+                or re.search(_TOWN_INCIDENT_FMT.format(p=re.escape(kw)), text))         # render 1330
 
 
 # Dec 26, render 1325: WFAA's "Woman stabbed in forehead by another woman over DoorDash order, police say" ("Police say the the

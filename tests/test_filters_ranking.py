@@ -2815,3 +2815,44 @@ def test_render_1328_a_projected_draft_pick_is_a_player_not_a_projection(setting
                       published=datetime(2026, 12, 27, 2, 0, tzinfo=timezone.utc))
     kept, dropped = filter_stories([returning], settings, State(tmp_path / "a.json"), now)
     assert len(kept) == 1 and kept[0].category == "sports" and kept[0].extra.get("scope") == "local", dropped
+
+
+def test_render_1330_an_incident_named_by_its_dfw_suburb_is_that_suburb(settings, tmp_path):
+    """Dec 26, render 1330: NBC 5's "Five years after deadly Garland shooting, a mother still waits for justice" ("... three
+    teenage boys were shot and killed inside a Garland convenience store") was dropped as "not local enough (relevance 0 < 2)"
+    while WFAA's account of the same killings was DFW crime. A shooting, a crash or a robbery named by the DFW suburb it
+    happened in is that suburb's, and so is a store, a home or an apartment there; a player's shooting ("Darius Garland
+    shooting slump"), a Christmas garland at home and a family's home ("the Richardson home") are not."""
+    from datetime import datetime, timezone
+    dfw = settings.relevance.get("dfw_keywords") or []
+    for title in ("Five years after deadly Garland shooting, a mother still waits for justice",
+                  "Garland triple homicide suspect still at large",
+                  "Teen killed in a McKinney crash on Christmas night",
+                  "Fire damages an Irving apartment complex",
+                  "Families remember victims three years after Allen mall shooting",
+                  "Clerk hurt in robbery at a Richardson convenience store",
+                  "Man found dead inside a Mesquite home",
+                  "Police identify driver in fatal Denton crash"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Darius Garland shooting slump continues as Cavaliers fall",
+                  "Ray Allen shooting record falls to Curry",
+                  "Kyrie Irving shooting woes continue in loss",
+                  "Merrick Garland shooting investigation update",
+                  "Christmas garland home decor ideas for 2026",
+                  "Make a garland home decor craft with kids",
+                  "Police called to the Richardson home after dispute",
+                  "Josh Allen crash course in playoff football",
+                  "Allen fires 4 TD passes, Bills edge Bears, win AFC East",
+                  "Allen chases franchise record in finale",
+                  "Garland crashes the lane for a late layup"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    now = datetime(2026, 12, 27, 4, 14, tzinfo=timezone.utc)
+    s = Story(id="nbc5-garland-five-years", source="NBC 5 DFW", source_kind="rss",
+              title="Five years after deadly Garland shooting, a mother still waits for justice",
+              summary="Five years after three teenage boys were shot and killed inside a Garland convenience store, the "
+                      "suspected shooter remains at large, and a mother is still waiting for justice.",
+              url="https://www.nbcdfw.com/news/local/five-years-after-deadly-garland-shooting-a-mother-still-waits-for-justice/"
+                  "4122023/",
+              published=datetime(2026, 12, 27, 3, 1, tzinfo=timezone.utc), extra={"feed_tags": ["post"]})
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
