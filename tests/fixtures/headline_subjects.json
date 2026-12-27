@@ -1730,5 +1730,20 @@
   "mode": "beat",
   "weather_topics": [],
   "lesson": "Dec 27 (render 1337): FOX 4's drought story was drafted for 8:56 am with frosted ferns on a forest floor in Aachen, Germany, drawn through \"freezes\" late in the headline: the drought it names first is the story, and the library has no picture of one, so it goes out as a weather text card"
+ },
+ {
+  "title": "Fort Worth ISD mom advocates for students, public education amid state takeover",
+  "body": "A Fort Worth ISD parent's advocacy has caught the attention of the governor-elect, who pledged to end school takeovers.",
+  "category": "community",
+  "mode": "beat",
+  "not_fallback": [
+   "school-bus",
+   "schools"
+  ],
+  "not_beat_topics": [
+   "school-bus",
+   "schools"
+  ],
+  "lesson": "Dec 27 (render 1347): the Fort Worth Report's 52 Faces of Community profile of a Fort Worth ISD parent was drafted with the library's Dell City ISD school bus (a West Texas district's), the district read as its subject: a district's mom, dad or parent is a person, and her own photo (the Report's, further down the page) or none is the picture"
  }
 ]

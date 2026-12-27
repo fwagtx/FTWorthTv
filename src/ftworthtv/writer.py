@@ -480,7 +480,11 @@ BOILERPLATE = ("newsletter", "subscribe", "sign up", "inbox", "click here", "rea
                "financial supporters of the fort worth report",
                # Dec 16, render 925: Billboard's artist box, "Explore Riley Green See latest videos, charts and news", went
                # into the Riley Green caption as a sentence of the story
-               "latest videos, charts and news")
+               "latest videos, charts and news",
+               # Dec 27, render 1347: the Fort Worth Report's 52 Faces of Community note ends "At the end of the year, these
+               # rarely recognized heroes will gather for a luncheon.": its first two sentences went ("weekly series", "is
+               # sponsored by") and the third closed the caption of a parent's profile
+               "rarely recognized heroes", "52 faces of community is")
 
 
 def is_boilerplate(text: str) -> bool:
@@ -2960,7 +2964,10 @@ def topic_image_query(story: Story, default: str) -> str:
     beat search asks for things, not people."""
     from .images.library import (_DINING_SUBJECT_RE, _FACILITY_SUBJECT_RE, NOT_ARLINGTON_TX_RE, city_view_misfit,
                                   headline_elsewhere, topic_excluded)
-    text = story.text()
+    # Dec 27, render 1347: the 52 Faces note's "It is sponsored by Central Market and H-E-B ." gave a parent's profile the
+    # search "H-E-B grocery store": the outlet's sponsor line and series note are not the story, and name no beat
+    kept = [s for s in re.split(r"(?<=[.!?])\s+", story.summary or "") if s and not is_boilerplate(s)]
+    text = f"{story.title} {' '.join(kept)}".lower()
     if _FACILITY_SUBJECT_RE.search(story.title or ""):
         # Nov 30, render 414: "Where to help Tarrant area pets this holiday season" searched "Arlington Texas downtown" (for
         # "Arlington Animal Services" in the lead) and found the Arlington Public Library: a story about animals or a building

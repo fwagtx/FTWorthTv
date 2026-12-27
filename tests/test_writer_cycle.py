@@ -17500,3 +17500,76 @@ def test_render_1337_a_drought_is_the_story_never_the_freeze_it_names_later(sett
     assert weather_topics("hard freeze tonight as drought lingers")[0] == "frost"
     assert weather_topics("storms bring drought relief to north texas") == ["storm"]
     assert weather_topics("rain brings little relief from drought")[0] == "rain"
+
+
+def test_render_1347_rules():
+    """Dec 27, render 1347: the Fort Worth Report's "Fort Worth ISD mom advocates for students, public education amid state
+    takeover" (a 52 Faces of Community profile of a parent) took the district for its subject and drew the library's Dell
+    City ISD school bus; its lead was a courtesy photo of her and the Report's own photo of her ran further down the page.
+    The series note's last sentence ("these rarely recognized heroes will gather for a luncheon") closed the caption, and the
+    sponsor line ("It is sponsored by Central Market and H-E-B .") gave the beat search "H-E-B grocery store"."""
+    from ftworthtv.images import profile_subject, take_later_photo
+    from ftworthtv.images.library import topics_for
+    from ftworthtv.images.subject import describes_person, plan_subject
+    from ftworthtv.models import Story
+    from ftworthtv.writer import is_boilerplate, topic_image_query
+    title = "Fort Worth ISD mom advocates for students, public education amid state takeover"
+    note = ("52 Faces of Community is a Fort Worth Report weekly series spotlighting local unsung heroes. It is sponsored by "
+            "Central Market and H-E-B . At the end of the year, these rarely recognized heroes will gather for a luncheon.")
+    summary = ("Dana Reyes’s advocacy has caught the attention of Gov.-elect Gina Hinojosa, who pledged to end school takeovers. "
+               "Dana Reyes never meant to get so civically engaged. " + note +
+               " Today, she’s known among Fort Worth ISD parents as something of an activist.")
+    assert describes_person("Fort Worth ISD", title)
+    assert describes_person("Arlington ISD", "Arlington ISD dad pushes for later start times")
+    plan = plan_subject(title, summary, "community")
+    assert plan.primary is None and "school-bus" not in plan.fallback_topics
+    assert "school-bus" not in topics_for(f"{title} {summary}".lower(), "community", "local", title=title)
+    assert "school-bus" not in topics_for(title.lower(), "community", "local", title=title)   # without the series note too
+    board = plan_subject("Fort Worth ISD board votes to close schools", "The district voted Tuesday.", "community")
+    assert board.mode == "institution" and "school-bus" in board.fallback_topics            # a district acting keeps its bus
+    assert is_boilerplate("At the end of the year, these rarely recognized heroes will gather for a luncheon.")
+    assert not is_boilerplate("Dana Reyes never meant to get so civically engaged.")
+
+    def story(lead_caption, *captions):
+        s = Story(id="5f00", source="Fort Worth Report", source_kind="rss", title=title, summary=summary,
+                  url="https://fortworthreport.org/2026/12/27/x/", image_url="https://fortworthreport.org/lead.jpg",
+                  image_policy="source_image", image_license="cc-by-nd", category_hint="community")
+        s.extra.update(page_caption=lead_caption, page_credit="Dana Reyes",
+                       page_figures=[{"image": f"https://fortworthreport.org/{i}.jpg", "caption": c} for i, c in enumerate(captions)])
+        return s
+
+    later = ("Fort Worth resident Dana Reyes speaks at a Fort Worth City Council public comment meeting Oct. 14, 2025, at City "
+             "Hall. (Pat Lee | Fort Worth Report) Credit: Pat Lee")
+    s = story("Dana Reyes is a community organizer and FWISD parent. (Courtesy | Dana Reyes)", later)
+    assert profile_subject(s) == "Dana Reyes"
+    assert take_later_photo(s, "community")
+    assert s.image_url == "https://fortworthreport.org/0.jpg" and s.image_credit == "Photo: Pat Lee | Fort Worth Report"
+    # the person the lead names first must be the one the lead photo shows, and a later photo of someone else is no stand-in
+    assert profile_subject(story("A Fort Worth ISD classroom. (Courtesy | Fort Worth ISD)", later)) == ""
+    other = story("Dana Reyes is a community organizer and FWISD parent. (Courtesy | Dana Reyes)",
+                  "Gov.-elect Gina Hinojosa speaks in Austin. (Pat Lee | Fort Worth Report)")
+    assert not take_later_photo(other, "community")
+    # a headline that names its person, or one that is not about a person, takes no profile subject
+    named = story("Dana Reyes is a community organizer. (Courtesy | Dana Reyes)", later)
+    named.title = "Dana Reyes advocates for students amid state takeover"
+    assert profile_subject(named) == ""
+    storm = story("Dana Reyes clears a yard. (Courtesy | Dana Reyes)", later)
+    storm.title = "Fort Worth ISD to close schools Monday as ice storm nears"
+    assert profile_subject(storm) == ""
+    # the sponsor line names no beat for the search
+    assert topic_image_query(s, "Fort Worth skyline") != "H-E-B grocery store"
+    bare = story("Dana Reyes is a community organizer and FWISD parent. (Courtesy | Dana Reyes)", later)
+    bare.summary = summary.replace(note, "")
+    assert topic_image_query(s, "Fort Worth skyline") == topic_image_query(bare, "Fort Worth skyline")   # the note adds nothing
+    grocer = Story(id="h", source="Fort Worth Report", source_kind="rss", title="H-E-B to hire 500 workers in Tarrant County",
+                   summary="H-E-B says it will hire 500 workers.", url="https://x/h", category_hint="business")
+    assert topic_image_query(grocer, "Fort Worth skyline") == "H-E-B grocery store"           # the grocer's own story keeps it
+
+
+def test_render_1347_a_repeated_credit_field_after_the_captions_credit():
+    from ftworthtv.images import drop_repeated_credit
+    c = "Dana Reyes speaks at City Hall. (Pat Lee | Fort Worth Report) Credit: Pat Lee"
+    assert drop_repeated_credit(c) == "Dana Reyes speaks at City Hall. (Pat Lee | Fort Worth Report)"
+    other = "Dana Reyes speaks at City Hall. (Courtesy | Fort Worth ISD) Credit: Pat Lee"
+    assert drop_repeated_credit(other) == other           # a different credit is kept, and the photo is not the outlet's
+    assert drop_repeated_credit("No credit here.") == "No credit here."

@@ -1026,7 +1026,11 @@ def full_name(name: str, body: str) -> str:
 # and the district is only where she studies
 _DESCRIBES_PERSON = (r"(?:'s|’s)?\s+(?:teens?|teenagers?|students?|seniors?|juniors?|sophomores?|freshm[ae]n|grads?|graduates?|"
                      r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?|"
-                     r"veterans?)\b")    # "Army veteran receives keys ...": the veteran, never the Army (render 565)
+                     r"veterans?|"       # "Army veteran receives keys ...": the veteran, never the Army (render 565)
+                     # Dec 27, render 1347: the Fort Worth Report's "Fort Worth ISD mom advocates for students, public education
+                     # amid state takeover" (a 52 Faces of Community profile of a parent) took the district for its subject and
+                     # drew the library's Dell City ISD school bus: a district's mom, dad or parent is a person, never the district
+                     r"moms?|mothers?|dads?|fathers?|parents?|grandparents?|grandmothers?|grandfathers?)\b")
 
 
 def describes_person(name: str, title: str) -> bool:

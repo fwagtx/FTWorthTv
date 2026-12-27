@@ -383,6 +383,20 @@ def caption_names(caption: str, subject: str) -> bool:
     return bool(words) and all(re.search(rf"(?<![\w'’-]){re.escape(w)}", caption or "", re.I) for w in words)
 
 
+# Dec 27, render 1347: the Report's own photo of the parent its 52 Faces profile was about came captioned "... at City Hall.
+# (Drew Shaw | Fort Worth Report) Credit: Drew Shaw": the page's credit field repeats the photographer after the caption's own
+# credit, and the closing "Credit: Drew Shaw" read as the whole credit hid whose photo it was
+_REPEATED_CREDIT_RE = re.compile(r"(\([^()]{3,80}\))\s*\.?\s*(?:photo\s+)?credit:\s*([^()\n]{3,80})$", re.I)
+
+
+def drop_repeated_credit(caption: str) -> str:
+    """'... (Drew Shaw | Fort Worth Report) Credit: Drew Shaw' -> '... (Drew Shaw | Fort Worth Report)'; else unchanged."""
+    m = _REPEATED_CREDIT_RE.search(caption or "")
+    if m and m.group(2).strip().rstrip(".").lower() in m.group(1).lower():
+        return caption[:m.end(1)]
+    return caption
+
+
 def own_later_photo(story: Story, subject: str) -> dict | None:
     """A photo further down the story's page that the outlet's own photographer took, credited by name, whose caption names
     the headline's subject: {"image", "caption", "credit"}, else None (render 1089)."""
@@ -395,6 +409,7 @@ def own_later_photo(story: Story, subject: str) -> dict | None:
         image = str((fig or {}).get("image") or "")
         if not caption or not image or (lead and caption[:120] == lead):
             continue                                       # the lead photo itself
+        caption = drop_repeated_credit(caption)
         m = _CLOSING_CREDIT_RE.search(caption) or _PAREN_CREDIT_RE.search(caption)
         credit = m.group(1).strip() if m else ""
         if not credit or not any(o and o.lower() in credit.lower() for o in own):
@@ -424,6 +439,27 @@ def lead_photo_unusable(story: Story) -> bool:
 # Black, second from right, announces ... Legal task force members Kyle Carney, Alicia Ortiz and Cary Moon stand alongside him."
 # (a news conference a week before): four people on a DWI arrest card. A story about something that happened takes a picture of
 # that happening or none (subject.happened); a later photo on its page is another day's, a stand-in like the building
+def profile_subject(story: Story) -> str:
+    """Dec 27, render 1347: the Fort Worth Report's "Fort Worth ISD mom advocates for students, public education amid state
+    takeover" (a 52 Faces of Community profile) led with a courtesy photo of the parent and had the Report's own photo of her
+    further down; the headline names her only by role, so the later photo had no subject to match and the card fell to a
+    school bus. A profile whose headline names its person by role ("Fort Worth ISD mom", "this senior", "Army veteran") is
+    about the first person its lead names, when the lead photo's caption names that person too; else ""."""
+    from .library import _PERSON_PROFILE_RE
+    from .subject import describes_person, entities, looks_like_person
+    title, summary = story.title or "", story.summary or ""
+    named = entities(title, summary)
+    if any(looks_like_person(n) and n.lower() in title.lower() for n in named):
+        return ""                          # the headline names its person: plan_subject's primary is that person
+    if not (any(describes_person(n, title) for n in named) or _PERSON_PROFILE_RE.search(title)):
+        return ""
+    people = [n for n in entities(summary, "") if looks_like_person(n)]
+    if not people:
+        return ""
+    person = people[0]
+    return person if caption_names(story.extra.get("page_caption") or "", person) else ""
+
+
 def take_later_photo(story: Story, category: str) -> bool:
     """When the lead photo cannot be used, take the page's own later photo of the headline's subject (own_later_photo): the
     story's image, caption and credit become that photo's. True when one was taken."""
@@ -433,7 +469,7 @@ def take_later_photo(story: Story, category: str) -> bool:
     if happened(story.title or "", story.source_kind):
         return False                       # an arrest, a crash, a fire: a picture of it or none (render 1205)
     from .subject import plan_subject
-    later = own_later_photo(story, plan_subject(story.title, story.summary or "", category).primary or "")
+    later = own_later_photo(story, plan_subject(story.title, story.summary or "", category).primary or profile_subject(story))
     if not later:
         return False
     log.info("lead photo cannot be used; the page's own later photo of the subject: %s", later["caption"][:80])

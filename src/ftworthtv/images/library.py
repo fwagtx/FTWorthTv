@@ -393,8 +393,12 @@ _PERSON_PROFILE_RE = re.compile(r"\b(?:this|a|an|meet)\s+(?:[\w&'’.-]+\s+){0,4
                                 r"\b52 faces\b|\bfaces of community\b|\bunsung heroe?s?\b|"
                                 # Dec 1, render 431: "Fort Worth ISD teen starts nonprofit collecting used shoes ..."
                                 r"\b(?:teens?|teenagers?|students?|girl|boy|kids?|grads?|graduates?|scouts?|residents?|veterans?|"
-                                r"moms?|dads?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|founded|creates?|created|"
-                                r"launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|collected|donates?|donated)\b",
+                                r"moms?|dads?|mothers?|fathers?|parents?|grandm\w+|grandf\w+|woman|man)\s+(?:starts?|started|founds?|"
+                                r"founded|creates?|created|launch(?:es|ed)?|builds?|built|organiz(?:es|ed)|raises?|raised|collects?|"
+                                r"collected|donates?|donated|"
+                                # Dec 27, render 1347: "Fort Worth ISD mom advocates for students, public education amid state
+                                # takeover" (a parent's profile) drew a West Texas district's school bus
+                                r"advocat(?:es|ed|ing)|champions?|championed)\b",
                                 re.I)
 # Dec 17, render 975: the Business Press's "The Discipline Nobody Built: Keller Founder Assembles Business Development Whole" (a
 # Keller founder's pitch for his own business-development platform) searched "Keller Texas" for the town's name and drew the
