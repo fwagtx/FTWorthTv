@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-131221/01-fort-worth-isd-mom-advocates-for-students-public/post.jpg",
+    "credit": "Photo: WhisperToMe via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dell_City_ISD_school_bus.jpg",
+    "photo_id": "lib-dell-city-isd-school-bus-jpg",
+    "subject": "topic:school-bus"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-131221/01-fort-worth-isd-mom-advocates-for-students-public/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Fort Worth ISD mom advocates for students, public education amid state takeover",
+    "caption": "Sabrina Ball’s advocacy has caught the attention of Gov.-elect Gina Hinojosa, who pledged to end school takeovers. Sabrina Ball never meant to get so civically engaged.\n\nBut when the quality education she envisioned for her children demanded parental involvement, she found herself stepping up to be their advocate, while also helping other parents find ways to get involved. At the end of the year, these rarely recognized heroes will gather for a luncheon.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/27/fort-worth-isd-mom-advocates-for-students-public-education-amid-state-takeover/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "H-E-B grocery store",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "5f00d3ece78f6d1a",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Fort Worth ISD mom advocates for students, public education amid state takeover",
+    "summary": "Sabrina Ball’s advocacy has caught the attention of Gov.-elect Gina Hinojosa, who pledged to end school takeovers. Sabrina Ball never meant to get so civically engaged. But when the quality education she envisioned for her children demanded parental involvement, she found herself stepping up to be their advocate, while also helping other parents find ways to get involved. 52 Faces of Community is a Fort Worth Report weekly series spotlighting local unsung heroes. It is sponsored by Central Market and H-E-B . At the end of the year, these rarely recognized heroes will gather for a luncheon. Today, she’s known among Fort Worth ISD parents as something of an activist, although she sees herself as more of a community organizer. Over the past two decades, she has advocated for increased teacher pay and public school funding, demanded fiscal transparency in district budgeting , pushed back…",
+    "url": "https://fortworthreport.org/2026/12/27/fort-worth-isd-mom-advocates-for-students-public-education-amid-state-takeover/",
+    "published": "2026-12-27T19:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/Sabrina-Ball-52-Faces-300x225.jpg",
+    "image_credit": "Photo: Sabrina Ball / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "52 Faces of Community"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-27T19:00:00+00:00",
+      "page_caption": "Sabrina Ball is a community organizer and FWISD parent. (Courtesy | Sabrina Ball)",
+      "page_credit": "Sabrina Ball",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/101425-Public-comment-12.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Fort Worth resident Sabrina Ball speaks at a Fort Worth City Council public comment meeting Oct. 14, 2025, at City Hall. (Drew Shaw | Fort Worth Report) Credit: Drew Shaw"
+        }
+      ]
+    },
+    "category": "community",
+    "relevance": 4,
+    "score": 1.4237
+  }
+}
