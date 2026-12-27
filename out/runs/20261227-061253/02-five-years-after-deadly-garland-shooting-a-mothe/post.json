@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-27T12:37:53.078079+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-061253/02-five-years-after-deadly-garland-shooting-a-mothe/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-061253/02-five-years-after-deadly-garland-shooting-a-mothe/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Five years after deadly Garland shooting, a mother still waits for justice",
+    "caption": "A mother marks another holiday at her son’s graveside while the FBI continues searching for Abel Acosta, still at large after five years. Five years after three teenage boys were shot and killed inside a Garland convenience store, the suspected shooter remains at large, and a mother is still waiting for justice.\n\nThe day after Christmas marks a somber anniversary for the family of 14-year-old Xavier Gonzalez. Police said suspected shooter Abel Acosta, who is now 19, has eluded authorities for five years.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/five-years-after-deadly-garland-shooting-a-mother-still-waits-for-justice/4122023/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "1e9febe1d996c0dc",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Five years after deadly Garland shooting, a mother still waits for justice",
+    "summary": "A mother marks another holiday at her son’s graveside while the FBI continues searching for Abel Acosta, still at large after five years. Five years after three teenage boys were shot and killed inside a Garland convenience store, the suspected shooter remains at large, and a mother is still waiting for justice. The day after Christmas marks a somber anniversary for the family of 14-year-old Xavier Gonzalez. Police said suspected shooter Abel Acosta, who is now 19, has eluded authorities for five years. The reward for his arrest has grown to $70,000. For Xavier's mother, Lluneli Lopez, Christmas now means spending time at her son's graveside. \"I sit here and talk to him, be here with him,\" Lopez said. Every holiday ritual carries the weight of grief. \"It changed the whole family routine. Christmas, Thanksgiving, New Year’s. It’s not a holiday for us no more,\" Lopez said. \"I went to…",
+    "url": "https://www.nbcdfw.com/news/local/five-years-after-deadly-garland-shooting-a-mother-still-waits-for-justice/4122023/",
+    "published": "2026-12-27T03:01:02+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/garland-mother-at-grave.png?fit=734,413&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-26T21:01:02-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.2937
+  }
+}
