@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 9
+    "2026-12-26": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -404,7 +404,7 @@
     },
     "2026-12-26": {
       "community": 1,
-      "crime": 2,
+      "crime": 4,
       "culture": 1,
       "other": 1,
       "politics": 1,
@@ -598,7 +598,7 @@
       "video": 1
     },
     "2026-12-26": {
-      "rss": 7,
+      "rss": 9,
       "video": 2
     }
   },
@@ -795,7 +795,7 @@
     },
     "2026-12-26": {
       "dfw": 4,
-      "local": 5
+      "local": 7
     }
   },
   "deferred": {
@@ -846,7 +846,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T19:25:00-06:00",
+  "last_post_at": "2026-12-26T21:04:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4137,6 +4137,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Woman arrested in Dallas after allegedly stabbing 2",
       "url": "https://www.fox4news.com/news/woman-arrested-dallas-after-allegedly-stabbing-2"
+    },
+    "6b21c16160a7fb22": {
+      "at": "2026-12-26T21:04:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "487620596",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5824652261651430305",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Woman stabbed in forehead by another woman over DoorDash order, police say",
+      "url": "https://www.wfaa.com/article/news/local/tarrant-county/woman-stabbed-in-forehead-over-doordash-order-police/287-6ad84382-a13c-4fdc-b5e6-d80bebb8e6c0"
     },
     "6b520643b22ab070": {
       "at": "2026-12-17T11:53:00-06:00",
@@ -8385,6 +8398,19 @@
       "title": "Mavericks' five-game winning streak ends with loss to Celtics",
       "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/mavericks-five-game-winning-streak-ends-with-125-101-loss-to-celtics/4112288/"
     },
+    "e61c5b0f6f60ca4a": {
+      "at": "2026-12-26T20:39:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "487620431",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8531938167004808443",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "North Texas police officer shoots Fort Worth woman, claims she came at him with knife",
+      "url": "https://www.fox4news.com/news/north-texas-police-officer-shoots-fort-worth-woman-claims-she-came-him-knife"
+    },
     "e622293ca84cb536": {
       "at": "2026-11-24T10:32:00-06:00",
       "category": "crime",
@@ -12389,7 +12415,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 669,
+  "total_posts": 671,
   "tried": {
     "05b212339f1a01cd": {
       "at": "2026-12-27T00:42:24.012276+00:00",
