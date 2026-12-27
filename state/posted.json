@@ -799,6 +799,11 @@
     }
   },
   "deferred": {
+    "1e9febe1d996c0dc": {
+      "at": "2026-12-27T04:52:36.445430+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Five years after deadly Garland shooting, a mother still waits for justice"
+    },
     "1f483c54bb0f888e": {
       "at": "2026-12-27T04:21:49.259472+00:00",
       "reason": "daily cap for crime reached",
@@ -828,11 +833,6 @@
       "at": "2026-12-26T23:18:30.914356+00:00",
       "reason": "daily cap for crime reached",
       "title": "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them"
-    },
-    "e3b00998bf2b5402": {
-      "at": "2026-12-25T04:45:25.815384+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Fort Worth police investigating fatal shooting, authorities say"
     }
   },
   "flags": {},
@@ -12408,7 +12408,7 @@
   "total_posts": 671,
   "tried": {
     "05b212339f1a01cd": {
-      "at": "2026-12-27T02:46:05.883366+00:00",
+      "at": "2026-12-27T04:44:06.863929+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Al Biernat’s releases early renderings of downtown Fort Worth location"
     },
