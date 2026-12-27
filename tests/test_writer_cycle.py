@@ -16522,6 +16522,63 @@ def test_render_1227_the_texas_rangers_who_review_a_jail_death_are_lawmen_not_th
     assert [s.id for s in kept] == ["t3"] and kept[0].extra.get("scope") == "local", dropped
 
 
+def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
+    """Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
+    (a San Antonio suburb) scored local on "texas rangers" and became a Fort Worth crime text card: render 1227 took the lawmen
+    Rangers out of the DFW and Texas checks, not the local score. A police shooting the Rangers investigate elsewhere in Texas is
+    that city's crime; one in Fort Worth stays Fort Worth's, and the ballclub's own stories stay local."""
+    from ftworthtv.filters import filter_stories, local_relevance
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 27, 22, 42, tzinfo=timezone.utc)
+
+    def story(i, title, summary, source, url):
+        return Story(id=i, source=source, source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=6))
+    keywords = settings.relevance.get("keywords", [])
+    assert "texas rangers" in [str(k).lower() for k in keywords]
+    kens = story("5059a7b59a821bb8", "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch",
+                 "Fair Oaks Ranch police were involved in a shooting after a man allegedly produced a pickaxe while officers were "
+                 "responding to a family disturbance.", "KENS 5 San Antonio",
+                 "https://www.kens5.com/article/news/crime/texas-crime-san-antonio-shooting-police-man-pickaxe-fair-oaks-ranch/"
+                 "273-8e83ca06-52e1-4314-9216-c3d690545051")
+    assert local_relevance(kens, keywords) == 0
+    kept, dropped = filter_stories([kens], settings, State(settings.state_path), now)
+    assert not kept, kept
+    assert dropped[0][1].startswith("other-metro crime"), dropped
+    # the station's own link files the suburb under its metro; an agency's name does not make that statewide news
+    from ftworthtv.filters import other_metro_slug, statewide
+    assert other_metro_slug(kens) and not statewide(kens)
+    for title, url, source in (
+            ("Texas DPS trooper hurt in crash near Boerne", "https://www.ksat.com/news/local/2026/12/27/"
+             "texas-dps-trooper-hurt-in-crash-near-boerne-san-antonio/", "KSAT 12"),
+            ("Texas Rangers investigating deadly shooting involving deputies",
+             "https://www.khou.com/article/news/crime/houston-deputies-shooting-texas-rangers-investigating/285-1", "KHOU 11 Houston")):
+        assert other_metro_slug(story("x", title, "", source, url)), title
+    for title, url, source in (
+            # our place in the headline keeps it ours, whatever the slug says
+            ("Texas Rangers investigating after Fort Worth officer shoots man",
+             "https://www.kens5.com/article/news/crime/texas-rangers-san-antonio-fort-worth-officer-shooting/273-2", "KENS 5"),
+            # a station's statewide desk names no metro
+            ("Texas Rangers investigating jail death, DPS says",
+             "https://www.kxan.com/news/texas/texas-rangers-investigating-jail-death-dps-says/", "KXAN Austin"),
+            # an outlet that is not another metro's station is read by its words, not its link
+            ("Texas Rangers investigating deadly shooting involving deputies",
+             "https://www.texastribune.org/2026/12/27/houston-deputies-shooting-texas-rangers/", "The Texas Tribune")):
+        assert not other_metro_slug(story("y", title, "", source, url)), title
+    # the same words about a Fort Worth police shooting stay Fort Worth crime
+    here = story("fw", "Texas Rangers investigating after Fort Worth police shoot man with pickaxe",
+                 "Fort Worth police shot a man who came at officers with a pickaxe during a family disturbance call, police said.",
+                 "WFAA", "https://www.wfaa.com/article/news/crime/fort-worth-police-shooting-pickaxe/287-1")
+    kept, dropped = filter_stories([here], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["fw"] and kept[0].extra.get("scope") == "local", dropped
+    # the ballclub investigating its options is still the ballclub, local sports
+    club = story("club", "Texas Rangers looking into bullpen help after Garcia injury",
+                 "The Rangers are weighing free agent relievers as spring training nears, general manager Chris Young said.",
+                 "CBS Sports", "https://www.cbssports.com/mlb/news/texas-rangers-bullpen-help/")
+    kept, dropped = filter_stories([club], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["club"] and kept[0].extra.get("scope") == "local", dropped
+
+
 def test_render_1227_readers_favorites_a_leagues_wish_list_and_the_weeklys_sports_column_are_not_news(settings):
     """Dec 24, render 1227: three pieces that were no news reached the writer, which held them for a picture or a caption: Texas
     Monthly's "11 Stories Texas Monthly Readers Loved in 2026" (the magazine's own most-read list), CBS Sports' "College Football

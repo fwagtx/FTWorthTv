@@ -4128,7 +4128,27 @@ def statewide(story) -> bool:
     if any(w in text for w in _STATEWIDE_REACH):
         return True
     return any(w in text for w in STATEWIDE_WORDS) and not set_in_other_metro(story.title, story.summary or "") \
-        and not set_in_other_region(story.title, story.summary or "")
+        and not set_in_other_region(story.title, story.summary or "") and not other_metro_slug(story)
+
+
+# Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
+# (kens5.com/article/news/crime/texas-crime-san-antonio-shooting-police-man-pickaxe-fair-oaks-ranch/273-...) passed as statewide
+# crime on "Texas Rangers investigating": the headline names a suburb no list of ours knows, but the station's own link files it
+# under San Antonio, and an agency's name does not carry a story the station itself calls another metro's (render 305)
+def other_metro_slug(story) -> bool:
+    """An out-of-market station's link whose slug names another metro ('texas-crime-san-antonio-shooting-...') is that metro's
+    story, unless the headline or its first line names one of our places."""
+    src = f"{story.source or ''} {story.url or ''}".lower()
+    if not any(st in src for st in OTHER_METRO_STATIONS):
+        return False
+    lead = re.split(r"(?<=[.!?])\s+", (story.summary or "").strip(), maxsplit=1)[0]
+    if any(w in f"{story.title or ''} {lead}".lower() for w in _OUR_TITLE_PLACES):
+        return False
+    segments = [s for s in urlsplit(story.url or "").path.lower().split("/") if s.count("-") >= 3 and re.search(r"[a-z]{3}", s)]
+    if not segments:
+        return False
+    slug = f"-{max(segments, key=len)}-"
+    return any(f"-{m.replace(' ', '-')}-" in slug for m in OTHER_METROS if m not in ("dallas", "denton", "plano", "frisco", "mckinney"))
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "or", "with", "after", "as", "by", "is", "are", "was", "be",
@@ -7779,12 +7799,20 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
 # names of the books, shows and songs it quotes (the Texas tier already reads it that way). A station's or a city's headline
 # keeps its quotes: there they are mostly people's words ("Win or lose, we’re Cowboys") and its own city's things.
 def local_relevance(story: Story, keywords: list[str]) -> int:
-    """The local keyword score, with a national outlet's headline read without the titles it quotes."""
-    if story.extra.get("national"):
-        title = unquote_titles(story.title)
-        if title != story.title:
-            import dataclasses as _dc
-            return relevance_score(_dc.replace(story, title=title), keywords)
+    """The local keyword score, with a national outlet's headline read without the titles it quotes, and every story read
+    without the Rangers that are not the ballclub."""
+    import dataclasses as _dc
+    title = unquote_titles(story.title) if story.extra.get("national") else story.title
+    # Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
+    # (a San Antonio suburb) scored local on "texas rangers" and went to a Fort Worth crime text card: the Rangers who investigate
+    # a police shooting are the state police's investigators. Render 1227 took them out of the DFW and Texas checks only; the
+    # local score reads the story the same way now (the lawmen, a park's, a high school's and the Power Rangers taken out), so a
+    # police shooting elsewhere in Texas is that city's crime and the ballclub's own stories stay local
+    linked = f"{story.title} {story.summary or ''} {story.url or ''}"
+    title = without_other_rangers(title, linked)
+    summary = without_other_rangers(story.summary or "", linked)
+    if title != story.title or summary != (story.summary or ""):
+        return relevance_score(_dc.replace(story, title=title, summary=summary), keywords)
     return relevance_score(story, keywords)
 
 
