@@ -17467,3 +17467,36 @@ def test_render_1335_a_record_books_name_is_an_honor_never_the_picture():
     assert "Guinness World Record" not in plan.search_names, plan
     plan = plan_subject("Fort Worth Stockyards breaks Guinness World Record for longest cattle drive", "", "community")
     assert plan.primary == "Fort Worth Stockyards" and "stockyards" in plan.entity_topics, plan   # the holder keeps its picture
+
+
+def test_render_1337_a_drought_is_the_story_never_the_freeze_it_names_later(settings, tmp_path):
+    """Dec 27, render 1337: FOX 4's "Dallas weather: Worsening drought grips DFW ahead of brief freezes and warm start to 2027"
+    was drafted for 8:56 am with frosted ferns on a wet forest floor in Aachen, Germany, drawn through "freezes". The drought
+    the headline names first is the story, and the library has no picture of one: a weather text card, never a web search."""
+    from datetime import datetime, timezone
+    from ftworthtv import images
+    from ftworthtv.images.subject import subject_fits, weather_topics
+    from ftworthtv.models import PostCopy, PostDraft, Story
+    from ftworthtv.state import State
+    title = "Dallas weather: Worsening drought grips DFW ahead of brief freezes and warm start to 2027"
+    body = ("DALLAS - North Texas is poised to end 2026 with a significant rainfall deficit and worsening drought conditions, "
+            "though dry weather and unseasonably warm temperatures will dominate the forecast through the New Year's holiday.")
+    assert weather_topics(title.lower()) == []
+    ok, why = subject_fits(title, body, "weather", "beat:frost")
+    assert not ok and "does not show these conditions" in why
+    settings.brand.setdefault("card", {})["placeholder_when_no_photo"] = False      # the live setting
+    story = Story(id="dr", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=body,
+                  url="https://www.fox4news.com/weather/x", category="weather",
+                  published=datetime(2026, 12, 27, 13, 55, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    copy = PostCopy(category="weather", headline="Worsening drought grips DFW ahead of brief freezes and warm start to 2027",
+                    caption="North Texas is poised to end 2026 with a significant rainfall deficit.",
+                    image_query="Fort Worth skyline storm clouds")
+    image = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / "s.json"),
+                              tmp_path / "w")
+    assert image is None or image.provider not in ("library", "wikimedia", "openverse"), image
+    # weather the headline names before the drought keeps its picture; a rainfall deficit is a dry spell, not a rainy day
+    assert weather_topics("rainfall deficit grows across north texas") == []
+    assert weather_topics("tarrant county issues burn ban") == []
+    assert weather_topics("hard freeze tonight as drought lingers")[0] == "frost"
+    assert weather_topics("storms bring drought relief to north texas") == ["storm"]
+    assert weather_topics("rain brings little relief from drought")[0] == "rain"

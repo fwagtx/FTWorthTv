@@ -1288,6 +1288,11 @@ WEATHER_TOPICS = (
     # Nov 23: a Freeze Warning (frost, lows near 27) drew the February 2021 snowstorm: a dry freeze is not snow
     (("freeze", "freezing", "frost", "wind chill", "sub-freezing"), ["frost", "clouds", "skyline"]),
     (("heat advisory", "excessive heat", "triple digit", "100 degrees", "hot ", "heat"), ["heat", "skyline"]),
+    # Dec 27, render 1337: FOX 4's "Dallas weather: Worsening drought grips DFW ahead of brief freezes and warm start to 2027"
+    # drew frosted ferns on a wet German forest floor through "freezes": the drought the headline names first is the story,
+    # and the library has no picture of one (a cracked lakebed, a dry pasture): a text card, never green ferns or a blue sky.
+    # It comes before rain, so that a "rainfall deficit" is a dry spell and not a rainy day
+    (("drought", "burn ban", "rainfall deficit"), []),
     # Nov 24: "chance rain showers, high near 49" drew a supercell: showers are not a thunderstorm, and the library has no rain
     (("rain", "showers", "drizzle", "wet"), ["rain", "clouds", "skyline"]),
     # Nov 28, render 327: a Wind Advisory drew raindrops on an umbrella; wind has no picture in the library: a text card

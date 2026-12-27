@@ -116,6 +116,9 @@ def test_headline_lessons_fixture():
         if "weather_response" in row:              # what people do about the weather takes no weather picture (renders 870, 930)
             from ftworthtv.images.subject import weather_response
             assert weather_response(row["title"]) == row["weather_response"], (row["title"], row["lesson"])
+        if "weather_topics" in row:                # a weather story's picture follows the weather it names first (render 1337)
+            from ftworthtv.images.subject import weather_topics
+            assert weather_topics(row["title"].lower()) == row["weather_topics"], (row["title"], row["lesson"])
         if row.get("not_photos"):                  # a library file that must never stand for this story in that month
             import random
             from ftworthtv.images.library import pick
