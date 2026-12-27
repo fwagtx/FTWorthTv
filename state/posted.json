@@ -836,11 +836,6 @@
       "reason": "daily cap for crime reached",
       "title": "Decatur police shoot, wound woman who reportedly wielded knife, department says"
     },
-    "cb3ce45fb259c7a3": {
-      "at": "2026-12-25T22:17:20.259139+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Off-duty police officer uses stun gun to break up Christmas Eve fight at Dallas mall"
-    },
     "d06bd7a6840b7edd": {
       "at": "2026-12-27T21:46:22.202794+00:00",
       "reason": "daily cap for crime reached",
@@ -10648,6 +10643,11 @@
       "reason": "a director's interview reaction to a release date (IGN from Time), not a national moment or Fort Worth news",
       "title": "Denis Villeneuve Was 'Deeply Disappointed' by Disney's Decision to Release Avengers: Doomsday on the Same Day as Dune: Part Three"
     },
+    "5059a7b59a821bb8": {
+      "at": "2026-12-27T22:48:52.289520+00:00",
+      "reason": "KENS 5 Fair Oaks Ranch police shooting (San Antonio area): the Texas Rangers here are DPS investigators, not the ballclub; another region's ",
+      "title": "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
+    },
     "5141dc7617cadc0a": {
       "at": "2026-11-21T17:50:45.925537+00:00",
       "reason": "a crash on San Antonio's I-35 is San Antonio's news, not ours; the I-35 statewide exemption is gone"
@@ -12595,7 +12595,7 @@
       "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
     },
     "b26a65f8eb5758f5": {
-      "at": "2026-12-27T20:42:33.847309+00:00",
+      "at": "2026-12-27T22:42:35.888270+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Keller Police mourn officer who died following battle with cancer"
     },
