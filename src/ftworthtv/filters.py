@@ -5255,6 +5255,97 @@ def same_city_killing(title: str, summary: str, posted_title: str) -> bool:
     return not (st and sp and not st & sp)
 
 
+# Dec 26, render 1326: FOX 4's "North Texas police officer shoots Fort Worth woman, claims she came at him with knife" went out
+# at 8:39 pm while three accounts of the same Decatur traffic-stop shooting waited: CBS News Texas's "Decatur police shoot,
+# wound woman who reportedly wielded knife, department says" and NBC 5's "Woman shot after threatening police during Decatur
+# traffic stop, police say" (both held by the day's crime cap, so due the next morning) and WFAA's "Fort Worth woman shot by
+# Decatur police officer during traffic stop, department says" (held for a condition the police had since revised). The
+# headlines share two or three content words, under same_story's four, and FOX 4's never names Decatur. Two accounts within
+# two days of the police shooting someone are one shooting when they tell the same kind of person (a woman, a man, a teen),
+# the same outcome (wounded, or killed), no follow-up (a name, a charge, a family, a video, a lawsuit) and no two different
+# cities it happened in, and they share a detail: a city (where it happened or where she lived), an uncommon weapon (a knife,
+# a machete, a bat; not a gun, which most police shootings have) or the scene (a traffic stop, a mental health call, a
+# chase). The new account's first sentences may supply the city and the detail; the posted side is its headline
+SAME_POLICE_SHOOTING_HOURS = 48
+_POLICE_SHOT_RE = re.compile(
+    r"\bshot\s+(?:and\s+(?:killed|wounded)\s+)?by\s+(?:an?\s+|the\s+)?(?:[\w'’-]+\s+){0,3}?(?:police|officers?|cops?|deput(?:y|ies)|"
+    r"troopers?)\b|"
+    r"\bshot\s+(?:after|while|when|as)\s+(?:(?:she|he|they)\s+)?(?:[\w'’-]+\s+){0,2}?(?:threaten\w*|attack\w*|confront\w*|lung\w*|"
+    r"advanc\w*|charg(?:ed|ing)\s+(?:at|toward)|point\w*|swing\w*|assault\w*|fight\w*|struggl\w*|(?:shoot\w*|fir\w*)\s+at)\s+"
+    r"(?:[\w'’-]+\s+){0,3}?(?:police|officers?|cops?|deput(?:y|ies)|troopers?)\b", re.I)
+_SHOT_PERSON_RE = re.compile(r"\b(wom[ae]n|m[ae]n|teen(?:ager)?s?|boys?|girls?)\b", re.I)
+_SHOT_FATAL_RE = re.compile(r"\b(?:kill\w*|fatal\w*|dies|died|dead|deadly|death)\b", re.I)
+_SHOT_FOLLOWUP_RE = re.compile(r"\b(?:arrest\w*|charged|charges|indict\w*|identif\w*|named|names|sentenc\w*|convict\w*|guilty|"
+                               r"trial|verdict|vigils?|funerals?|memorials?|mourn\w*|famil(?:y|ies)|mother|father|wife|husband|"
+                               r"son|daughter|brother|sister|body[- ]?cam\w*|dash[- ]?cam\w*|footage|video|released?|leave|"
+                               r"cleared|grand jury|no[- ]bill\w*|lawsuit|sues?|sued|settle\w*|protest\w*|updated?)\b", re.I)
+_SHOT_WEAPON_RE = re.compile(r"\b(knife|knives|machete|sword|axe|ax|hatchet|hammer|(?:baseball\s+)?bat|crowbar|screwdriver|"
+                             r"scissors|box\s+cutter|razor|tire\s+iron|(?:bb|pellet|airsoft|replica|toy|fake)\s+(?:gun|rifle|pistol))\b",
+                             re.I)
+_SHOT_SCENE_RE = re.compile(r"\b(traffic stop|mental[- ]health (?:call|crisis)|welfare check|domestic (?:call|disturbance)|chase|"
+                            r"pursuit|standoff|carjacking|robbery|burglary)\b", re.I)
+_HOMETOWN_AFTER_RE = re.compile(r"\s*(?:-area\s+)?(?:wom[ae]n|m[ae]n|teen(?:ager)?s?|boys?|girls?|residents?|native|famil(?:y|ies)|"
+                                r"couple|mother|father|mom|dad)\b", re.I)
+_HOMETOWN_BEFORE_RE = re.compile(r"\b(?:of|from)\s+$", re.I)
+_REGION_POLICE_RE = re.compile(r"\b(?:north texas|north central texas|dfw|d-fw|metroplex|area|suburban|nearby)\s+"
+                               r"(?:police|officers?|cops?|deput(?:y|ies)|troopers?|sheriff'?s?)\b", re.I)
+_SHOT_NORMAL = {"women": "woman", "men": "man", "teens": "teen", "teenager": "teen", "teenagers": "teen", "boys": "boy",
+                "girls": "girl", "knives": "knife", "ax": "axe", "baseball bat": "bat", "pursuit": "chase",
+                "mental-health call": "mental health call", "mental-health crisis": "mental health call",
+                "mental health crisis": "mental health call"}
+
+
+def _shot_words(rx: re.Pattern, text: str) -> set[str]:
+    return {_SHOT_NORMAL.get(w, w) for w in (re.sub(r"\s+", " ", m.group(1).lower()) for m in rx.finditer(text or ""))}
+
+
+def police_shot(text: str) -> bool:
+    """'Decatur police shoot, wound woman', 'Fort Worth woman shot by Decatur police officer', 'Woman shot after threatening
+    police': a headline that tells the police shooting someone."""
+    return bool(_POLICE_SHOOTERS_RE.search(text or "") or _POLICE_SHOT_RE.search(text or ""))
+
+
+def _shot_city_roles(text: str) -> tuple[set[str], set[str]]:
+    """(where it happened, home towns) among the cities a police-shooting headline or lead names: "Fort Worth woman", "a driver
+    of Fort Worth" and "a man from Arlington" are home towns; "Decatur police", "in Decatur", "Decatur traffic stop" the scene."""
+    low = (text or "").lower()
+    scene, home = set(), set()
+    for c in _headline_cities(text):
+        for m in re.finditer(rf"\b{re.escape(c)}\b", low):
+            if _HOMETOWN_AFTER_RE.match(low[m.end():]) or _HOMETOWN_BEFORE_RE.search(low[max(0, m.start() - 8):m.start()]):
+                home.add(c)
+            else:
+                scene.add(c)
+    return scene, home
+
+
+def same_police_shooting(title: str, summary: str, posted_title: str) -> bool:
+    """One police shooting, two outlets (render 1326): both headlines tell the police shooting the same kind of person with
+    the same outcome and no follow-up, they put it in no two different cities, and they share where it happened, a home town,
+    an uncommon weapon or the scene (the new account's first sentences may supply those). "North Texas police officer shoots
+    Fort Worth woman" withholds the officer's city, so it is not "Fort Worth police shoot woman"."""
+    t, p = title or "", posted_title or ""
+    if not (police_shot(t) and police_shot(p)) or _SHOT_FOLLOWUP_RE.search(t) or _SHOT_FOLLOWUP_RE.search(p):
+        return False
+    who = _shot_words(_SHOT_PERSON_RE, t)
+    if not who or who != _shot_words(_SHOT_PERSON_RE, p):
+        return False
+    if bool(_SHOT_FATAL_RE.search(t)) != bool(_SHOT_FATAL_RE.search(p)):
+        return False
+    st, ht = _shot_city_roles(t)
+    sp, hp = _shot_city_roles(p)
+    if st and sp and not st & sp:
+        return False
+    if (st & hp and not sp and _REGION_POLICE_RE.search(p)) or (sp & ht and not st and _REGION_POLICE_RE.search(t)):
+        return False
+    lead = (summary or "")[:700]
+    sl, hl = _shot_city_roles(lead)
+    told = f"{t} {lead}"
+    return bool((st | sl) & sp or (ht | hl) & hp
+                or _shot_words(_SHOT_WEAPON_RE, told) & _shot_words(_SHOT_WEAPON_RE, p)
+                or _shot_words(_SHOT_SCENE_RE, told) & _shot_words(_SHOT_SCENE_RE, p))
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -9235,6 +9326,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_title_like(story.title, now, hours=SAME_KILLING_HOURS,
                                        match=lambda x, y: same_city_killing(x, story.summary or "", y))   # render 1264
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_title_like(story.title, now, hours=SAME_POLICE_SHOOTING_HOURS,
+                                       match=lambda x, y: same_police_shooting(x, story.summary or "", y))   # render 1326
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue

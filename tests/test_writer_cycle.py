@@ -17314,3 +17314,72 @@ def test_render_1291_the_governor_is_shown_by_his_own_portrait(settings, now):
     assert [d.story.id for d in report.drafts] == ["ga1"], report.skipped
     assert report.drafts[0].image.photo_id == "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg"
     assert "NASA" in report.drafts[0].image.credit and "Public domain" in report.drafts[0].image.credit
+
+
+def test_render_1326_one_police_shooting_four_outlets_is_one_story(settings):
+    """Dec 26, render 1326: FOX 4's "North Texas police officer shoots Fort Worth woman, claims she came at him with knife" went
+    out at 8:39 pm while CBS News Texas's "Decatur police shoot, wound woman who reportedly wielded knife, department says" and
+    NBC 5's "Woman shot after threatening police during Decatur traffic stop, police say" waited for the next day's crime cap
+    and WFAA's "Fort Worth woman shot by Decatur police officer during traffic stop, department says" for a retry: one Decatur
+    traffic-stop shooting, four outlets, headlines too far apart for same_story. Another kind of person, a death, a follow-up,
+    two cities, no shared detail but a gun, or "Fort Worth police" against "North Texas police ... Fort Worth woman" is another
+    story."""
+    from ftworthtv.filters import filter_stories, police_shot, same_police_shooting, same_story
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    fox = "North Texas police officer shoots Fort Worth woman, claims she came at him with knife"
+    fox_lead = ("A Fort Worth woman was shot by a police officer in Decatur on Saturday after authorities said she started acting "
+                "hostile during a traffic stop and came toward the officer with what appeared to be a knife.")
+    cbs = "Decatur police shoot, wound woman who reportedly wielded knife, department says"
+    cbs_lead = "Police say she is now in stable condition with non-life-threatening injuries."
+    nbc = "Woman shot after threatening police during Decatur traffic stop, police say"
+    nbc_lead = ("One person was shot during a traffic stop in Decatur early Saturday morning, according to the Decatur Police "
+                "Department. Decatur Police say they pulled over a driver along the 1300 block of South US Highway 81 at "
+                "approximately 2:42 a.m. on Saturday. The driver, a 36-year-old woman of Fort Worth, got out of her car and "
+                "started walking off during the traffic stop.")
+    wfaa = "Fort Worth woman shot by Decatur police officer during traffic stop, department says"
+    wfaa_lead = ("A 36-year-old Fort Worth woman, allegedly armed with a knife, is in critical condition after being shot by a "
+                 "Decatur police officer on Highway 81.")
+    irving = "Irving police fatally shoot man with a knife during mental health call on Christmas Eve, department says"
+    father = ("'He had so much potential' | Father mourns son killed by Irving police during mental health call, acknowledges "
+              "son had knife")
+    for title in (fox, cbs, nbc, wfaa, irving):
+        assert police_shot(title), title
+    assert not police_shot("Police investigating shooting in Decatur") and not police_shot(father)
+    for title in (cbs, nbc, wfaa):
+        assert not same_story(title, fox), title
+    assert same_police_shooting(cbs, cbs_lead, fox) and same_police_shooting(nbc, nbc_lead, fox)
+    assert same_police_shooting(wfaa, wfaa_lead, fox) and same_police_shooting(wfaa, "", fox)
+    assert same_police_shooting(fox, fox_lead, cbs) and same_police_shooting(nbc, "", cbs)
+    for new, lead, posted in ((cbs, cbs_lead, irving), (cbs, cbs_lead, father), (fox, fox_lead, irving),
+                              ("Arlington police shoot woman armed with knife", "", cbs),
+                              ("Fort Worth police shoot woman armed with knife", "", fox),
+                              ("Woman shot by Decatur police officer identified", "", fox),
+                              ("Bodycam video shows Decatur officer shoot woman who had knife", "", cbs),
+                              ("Woman dies after being shot by Decatur police officer", "", wfaa),
+                              ("Police shoot man during Decatur traffic stop", "", nbc),
+                              ("Officer shoots woman who pointed gun at him", "", "Police shoot woman armed with gun"),
+                              (cbs, cbs_lead, "Woman shot in Decatur, police investigating")):
+        assert not same_police_shooting(new, lead, posted), (new, posted)
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    at = datetime(2026, 12, 27, 2, 39, tzinfo=timezone.utc)
+    posted = Story(id="e61c5b0f6f60ca4a", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=fox_lead,
+                   url="https://www.fox4news.com/news/north-texas-police-officer-shoots-fort-worth-woman-claims-she-came-him-knife",
+                   published=at - timedelta(minutes=44), extra={"scope": "local"})
+    state.record(PostDraft(story=posted, copy=PostCopy(category="crime", headline="h", caption=fox_lead, first_comment=""),
+                           writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="487620431"), at, "2026-12-26")
+    waiting = [Story(id="a09ec52ee18df2aa", source="CBS News Texas", source_kind="rss", title=cbs, summary=cbs_lead,
+                     url="https://www.cbsnews.com/texas/news/decatur-police-shooting-incident-12-26-2026/",
+                     published=datetime(2026, 12, 26, 17, 47, tzinfo=timezone.utc)),
+               Story(id="218444796b6ff246", source="NBC 5 DFW", source_kind="rss", title=nbc, summary=nbc_lead,
+                     url="https://www.nbcdfw.com/news/local/woman-shot-after-threatening-police-during-decatur-traffic-stop-police-say/4121992/",
+                     published=datetime(2026, 12, 26, 22, 46, tzinfo=timezone.utc)),
+               Story(id="7abd40f0e1973f7d", source="WFAA", source_kind="rss", title=wfaa, summary=wfaa_lead,
+                     url="https://www.wfaa.com/article/news/crime/fort-worth-woman-shot-decatur-police-officer/287-1",
+                     published=datetime(2026, 12, 26, 18, 47, tzinfo=timezone.utc))]
+    now = datetime(2026, 12, 27, 12, 12, tzinfo=timezone.utc)          # the next morning's first render
+    kept, dropped = filter_stories(waiting, settings, state, now)
+    assert not kept, [s.title for s in kept]
+    assert all(r.startswith("same story already posted (another outlet or format): North Texas police officer") for _, r in dropped), dropped
