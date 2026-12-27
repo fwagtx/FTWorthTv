@@ -1646,3 +1646,34 @@ def test_render_1311_a_caption_whose_condition_another_account_has_since_changed
     report = run(settings, now=now, stories=[wfaa], publisher_name="dryrun")
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not why.get("7abd40f0e1973f7d", "").startswith("another account"), why
+
+
+def test_render_1333_a_teaser_that_passed_and_a_lead_that_names_sexual_assault_is_skipped(settings, now, monkeypatch):
+    """Dec 27, render 1333: the blocklist was asked of the feed's headline and teaser only. CBS News Texas's Dec 18 sentencing
+    story (render 999) passed on its teaser and its article lead said "aggravated sexual assault of a child"; the brand-safety
+    subjects are asked of the lead too. The filler and national-politics terms are not: a local lead that quotes a podcast or
+    mentions the president keeps its story."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    import ftworthtv.sources.article as article
+    cbs = Story(id="cbs1", source="CBS News Texas", source_kind="rss", url="https://www.cbsnews.com/texas/news/sentence-1/",
+                published=now - timedelta(hours=1), title="Tarrant County jury sentences man to life in prison",
+                summary="State records list two previous offenses.", always_relevant=True)
+    council = Story(id="fwr1", source="Fort Worth Report", source_kind="rss", url="https://fortworthreport.org/2026/12/27/budget/",
+                    published=now - timedelta(hours=1), title="Fort Worth council weighs how to replace lost federal grants",
+                    summary="Council members will take up the plan Tuesday.", always_relevant=True)
+    leads = {"cbs1": ("A Tarrant County jury has sentenced a registered sex offender to life in prison, prosecutors said. He was "
+                      "convicted this week of aggravated sexual assault of a child, according to the district attorney's office."),
+             "fwr1": ("Fort Worth council members will weigh how to replace federal grants the Trump administration cut this fall. "
+                      "The mayor, speaking on a local podcast last week, said the city would not raise the tax rate to do it.")}
+
+    def lead(s, min_len=160):
+        s.summary = leads[s.id]
+        return s
+    monkeypatch.setattr(article, "enrich_summary", lead)
+    settings.offline = False
+    report = run(settings, now=now, stories=[cbs, council], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert why.get("cbs1") == "blocklist: sexual assault (in the article's lead)", why
+    assert not any(s.id == "cbs1" for s in (d.story for d in report.drafts))
+    assert not why.get("fwr1", "").startswith("blocklist"), why

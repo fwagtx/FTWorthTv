@@ -2717,14 +2717,24 @@ def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tm
     for title in ("Temple basketball coach fired after three seasons", "Marshall football coach leaves for Power Four job"):
         assert relevance_score(_story(title), texas) == 0, title
     now = datetime(2026, 12, 26, 22, 42, tzinfo=timezone.utc)
+    # the suburb rule on a coach's story of the same shape (Dec 27, render 1333: FOX 4's own story is a brand-safety matter,
+    # its sexual abuse of teens a blocklist subject, and is dropped before the suburb is asked)
     s = Story(id="5e1c0a3d7b9f2468", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
-              title="Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them",
-              summary="A Garland youth boxing coach is accused of sexually abusing teenagers he trained, according to an arrest "
-                      "affidavit.",
-              url="https://www.fox4news.com/news/garland-boxing-coach-affidavit-sexual-abuse-teens",
+              title="Affidavit details claims that Garland boxing coach stole thousands from youth program",
+              summary="A Garland youth boxing coach is accused of taking thousands of dollars from the program he ran, according "
+                      "to an arrest affidavit.",
+              url="https://www.fox4news.com/news/garland-boxing-coach-affidavit-theft",
               published=datetime(2026, 12, 26, 20, 30, tzinfo=timezone.utc))
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+    fox4 = Story(id="d7d052c78ade6a19", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                 title="Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them",
+                 summary="A newly obtained arrest affidavit is now shedding light on allegations of sexual abuse going back five "
+                         "years involving a former coach at the Garland Police Boxing Gym.",
+                 url="https://www.fox4news.com/news/affidavit-claims-garland-boxing-coach-took-advantage-teens-trust-sexually-abuse-them",
+                 published=datetime(2026, 12, 26, 22, 13, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([fox4], settings, State(tmp_path / "state2.json"), now)
+    assert not kept and dropped[0][1] == "blocklist: sexual abuse", dropped
 
 
 def test_render_1319_a_traffic_stop_named_by_its_dfw_suburb_is_that_suburb(settings, tmp_path):
@@ -2903,3 +2913,31 @@ def test_render_1331_two_outlets_marking_one_anniversary_are_one_story(settings,
                                writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="1"), posted_at, day)
         kept, dropped = filter_stories([stories[second]], settings, state, posted_at + timedelta(minutes=42))
         assert not kept and dropped[0][1].startswith("same story already posted"), (first, dropped)
+
+
+def test_render_1333_the_blocklist_reaches_the_verb_forms_of_sexual_assault_and_abuse(settings):
+    # Dec 27, render 1333: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
+    # them" reached the writer, and Dec 18's "Fort Worth sex offender gets life in prison for sexually assaulting girl" was
+    # posted: a whole-word term reaches its plural, never its verb forms, so "sexual assault" missed both
+    terms = settings.relevance["blocklist"]              # the live list in config/sources.yaml
+    fox4 = "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them"
+    lead = ("A newly obtained arrest affidavit is now shedding light on allegations of sexual abuse going back five years "
+            "involving a former coach at the Garland Police Boxing Gym.")
+    assert blocked(_story(fox4, lead), terms) == "sexual abuse"
+    assert blocked(_story(fox4), terms) == "sexually abuse"
+    assert blocked(_story("Former youth boxing coach arrested", lead), terms) == "sexual abuse"
+    assert blocked(_story("Fort Worth sex offender gets life in prison for sexually assaulting girl, prosecutors say"),
+                   terms) == "sexually assaulting"
+    assert blocked(_story("North Texas man sentenced to life for sexually abusing multiple children"), terms) == "sexually abusing"
+    assert blocked(_story("Singer reveals he was sexually abused as a child"), terms) == "sexually abused"
+    assert blocked(_story("Man charged with indecency with a child after incident at restaurant"), terms) == \
+        "indecency with a child"
+    assert blocked(_story("Coach accused of molesting players"), terms) == "molesting"
+    assert blocked(_story("Man accused of raping woman in parking lot"), terms) == "raping"
+    # abuse that is not sexual, and words that only share letters, are no blocklist matter
+    assert blocked(_story("1-year-old boy found dead in backpack at Dallas park; 20-year-old man charged with abuse"), terms) is None
+    assert blocked(_story("Texas could make it much harder for teachers who abuse students to avoid prison time"), terms) is None
+    assert blocked(_story("Abused dogs rescued from Fort Worth home"), terms) is None
+    assert blocked(_story("Fort Worth adds sexual harassment training for city staff"), terms) is None
+    # every brand-safety term asked of the article's lead is a blocklist term as well
+    assert set(settings.relevance["lead_blocklist"]) <= set(terms)

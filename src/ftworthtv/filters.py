@@ -7806,6 +7806,17 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
     return None
 
 
+# Dec 27, render 1333: the blocklist is asked of the feed's headline and teaser, and the article's lead, read later when the
+# teaser is short, was never asked: CBS News Texas's Dec 18 sentencing story (render 999) passed on its teaser ("State records
+# list two previous child indecency offenses.") and its lead said "aggravated sexual assault of a child". The brand-safety
+# subjects (relevance.lead_blocklist: sexual violence, child abuse, suicide) are asked of the lead too; the filler and
+# national-politics terms are not, a lead that quotes a podcast or mentions the president is no reason to drop a local story
+def lead_blocked(story: Story, terms: list[str]) -> str | None:
+    """The brand-safety term the story's text carries once the article's lead has been read, if any."""
+    text = story.text()
+    return next((t for t in terms or [] if blocklist_hit(t, text)), None)
+
+
 _WORD_RE: dict[str, "re.Pattern[str]"] = {}
 
 

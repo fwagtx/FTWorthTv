@@ -519,10 +519,29 @@ relevance:
     - child sex
     - child sexual
     - sexual assault
+    # Dec 27, render 1333: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
+    # them" reached the writer: a whole-word term does not reach the verb forms, so "sexual assault" missed "sexually
+    # assaulting" (the Dec 18 sentencing post, render 999) and nothing named sexual abuse; the forms are their own terms
+    - sexually assault
+    - sexually assaulted
+    - sexually assaulting
+    - sexual abuse
+    - sex abuse
+    - sexually abuse
+    - sexually abused
+    - sexually abusing
+    - indecency with a child
+    - child indecency
+    - molest
+    - molested
+    - molesting
+    - molestation
+    - molester
     - child porn
     - child pornography
     - rape
     - raped
+    - raping
     - rapist
     - obituary
     - obituaries
@@ -553,6 +572,36 @@ relevance:
     - "kfaa"
     - "watch live:"
     - "listen:"
+  # the blocklist's brand-safety subjects are asked again of the article's lead, read when the feed gave only a teaser: Dec 18,
+  # render 999, CBS News Texas's teaser ("State records list two previous child indecency offenses.") passed, and the lead said
+  # "aggravated sexual assault of a child". Only these: the filler and national-politics terms above would drop local stories
+  # whose lead quotes a podcast or mentions the president
+  lead_blocklist:
+    - suicide
+    - child sex
+    - child sexual
+    - sexual assault
+    - sexually assault
+    - sexually assaulted
+    - sexually assaulting
+    - sexual abuse
+    - sex abuse
+    - sexually abuse
+    - sexually abused
+    - sexually abusing
+    - indecency with a child
+    - child indecency
+    - molest
+    - molested
+    - molesting
+    - molestation
+    - molester
+    - child porn
+    - child pornography
+    - rape
+    - raped
+    - raping
+    - rapist
   # the study showed "New Texas bill filed would..." posts are the reference page's best performers: state and local
   # politics stay in (cap 3/day); national partisan fights are kept out by the blocklist above
   exclude_categories: []

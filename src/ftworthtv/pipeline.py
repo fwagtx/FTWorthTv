@@ -343,6 +343,12 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             # Dec 23, render 1183: a feed summary that says under a third of the headline's words is an older version's dek
             from .sources.article import enrich_summary
             enrich_summary(story)      # the feed gave a teaser (short, or cut off with "..."): read the article lead
+            from .filters import lead_blocked
+            term = lead_blocked(story, settings.relevance.get("lead_blocklist", []))
+            if term:
+                # Dec 27, render 1333: the Dec 18 sentencing story passed on its teaser and its lead named the crime
+                report.skipped.append((story, f"blocklist: {term} (in the article's lead)"))
+                continue
             from .filters import adviser_qa, sponsored
             if sponsored(story.title, story.summary or ""):
                 # Dec 3, render 485: the Fort Worth Report's "Be the Host with the Most this Holiday Season" passed the filter
