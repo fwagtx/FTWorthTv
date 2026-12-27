@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 8
+    "2026-12-27": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -417,6 +417,7 @@
       "crime": 2,
       "politics": 1,
       "sports": 2,
+      "traffic": 1,
       "weather": 2
     }
   },
@@ -611,7 +612,7 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -810,7 +811,7 @@
       "local": 7
     },
     "2026-12-27": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 4
     }
   },
@@ -852,7 +853,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T13:38:00-06:00",
+  "last_post_at": "2026-12-27T14:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4671,6 +4672,19 @@
       "source": "Fort Worth Report",
       "title": "Beaming with pride: UTA West signs final structural piece at new Fort Worth campus",
       "url": "https://fortworthreport.org/2026/12/15/beaming-with-pride-uta-west-signs-final-structural-piece-at-new-fort-worth-campus/"
+    },
+    "78d1fc446988a593": {
+      "at": "2026-12-27T14:26:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "488747948",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8360602837726809439",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "Plano police: Pickup driver ran red light causing fatal crash after fleeing earlier hit-and-run",
+      "url": "https://www.wfaa.com/article/news/crime/plano-police-pickup-driver-ran-red-light-causing-fatal-crash-after-fleeing-earlier-hit-and-run/287-aad10517-6504-46f4-9889-687ca6af557b"
     },
     "78ead7b6e1e65d77": {
       "at": "2026-11-20T06:54:00-06:00",
@@ -12538,7 +12552,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 679,
+  "total_posts": 680,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
