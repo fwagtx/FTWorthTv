@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 5
+    "2026-12-27": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -414,7 +414,7 @@
     },
     "2026-12-27": {
       "crime": 2,
-      "sports": 1,
+      "sports": 2,
       "weather": 2
     }
   },
@@ -609,7 +609,7 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 4
+      "rss": 5
     }
   },
   "daily_by_scope": {
@@ -809,7 +809,7 @@
     },
     "2026-12-27": {
       "dfw": 4,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -850,7 +850,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T09:05:00-06:00",
+  "last_post_at": "2026-12-27T11:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8390,6 +8390,19 @@
       "title": "Fort Worth police investigating fatal shooting, authorities say",
       "url": "https://www.wfaa.com/article/news/local/tarrant-county/fort-worth-police-investigating-fatal-shooting-authorities-say/287-54d2739f-a1e6-45e0-89ef-98f245e61cb4"
     },
+    "e3c238f8a06d9816": {
+      "at": "2026-12-27T11:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "488485979",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-9218567974244038366",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics (women's basketball)",
+      "title": "Preview: at Iowa State",
+      "url": "https://gofrogs.com/news/2026/12/27/womens-basketball-preview-at-iowa-state"
+    },
     "e3d71f5299bae820": {
       "at": "2026-12-24T06:26:00-06:00",
       "category": "sports",
@@ -12496,7 +12509,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 676,
+  "total_posts": 677,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T16:12:40.014523+00:00",
