@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-141238/01-plano-police-pickup-driver-ran-red-light-causing/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-141238/01-plano-police-pickup-driver-ran-red-light-causing/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Plano police: Pickup driver ran red light causing fatal crash after fleeing earlier hit-and-run",
+    "caption": "One person is dead and another remains in critical condition this Sunday after a suspected drunk driver ran a red light at Parker and Alma, Plano police say.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/crime/plano-police-pickup-driver-ran-red-light-causing-fatal-crash-after-fleeing-earlier-hit-and-run/287-aad10517-6504-46f4-9889-687ca6af557b\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "78d1fc446988a593",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Plano police: Pickup driver ran red light causing fatal crash after fleeing earlier hit-and-run",
+    "summary": "One person is dead and another remains in critical condition this Sunday after a suspected drunk driver ran a red light at Parker and Alma, Plano police say.",
+    "url": "https://www.wfaa.com/article/news/crime/plano-police-pickup-driver-ran-red-light-causing-fatal-crash-after-fleeing-earlier-hit-and-run/287-aad10517-6504-46f4-9889-687ca6af557b",
+    "published": "2026-12-27T20:06:26+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/afd33b6c-8e32-4167-8825-9b675d1c0b7c/20250224T031842/afd33b6c-8e32-4167-8825-9b675d1c0b7c_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "crime",
+        "local",
+        "news"
+      ],
+      "scope": "dfw"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9659
+  }
+}
