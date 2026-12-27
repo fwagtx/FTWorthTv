@@ -38,7 +38,7 @@
     "2026-12-23": 20,
     "2026-12-24": 16,
     "2026-12-25": 13,
-    "2026-12-26": 8
+    "2026-12-26": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -409,7 +409,7 @@
       "other": 1,
       "politics": 1,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -599,7 +599,7 @@
     },
     "2026-12-26": {
       "rss": 7,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -794,7 +794,7 @@
       "texas": 1
     },
     "2026-12-26": {
-      "dfw": 3,
+      "dfw": 4,
       "local": 5
     }
   },
@@ -851,7 +851,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-26T15:15:00-06:00",
+  "last_post_at": "2026-12-26T19:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4774,6 +4774,20 @@
       "source": "TCU Athletics (men's basketball)",
       "title": "Hot Shooting Leads to 99-79 Win over Huskies",
       "url": "https://gofrogs.com/news/2026/12/22/mens-basketball-hot-shooting-leads-to-99-79-win-over-huskies"
+    },
+    "7ec842700d1bd701": {
+      "at": "2026-12-26T19:25:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "487558736",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2446895120424153105",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "summary": "North Texas experiences cooler temperatures after Christmas, with a chance of rain early 2027.",
+      "title": "North Texas weekend weather forecast for early 2027",
+      "url": "https://www.youtube.com/watch?v=2vkohRvJ3DY"
     },
     "7efd96df60758948": {
       "at": "2026-12-11T06:54:00-06:00",
@@ -12380,7 +12394,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 668,
+  "total_posts": 669,
   "tried": {
     "05b212339f1a01cd": {
       "at": "2026-12-27T00:42:24.012276+00:00",
@@ -12388,7 +12402,7 @@
       "title": "Al Biernat’s releases early renderings of downtown Fort Worth location"
     },
     "0bf21e2e732e9188": {
-      "at": "2026-12-26T23:12:19.283497+00:00",
+      "at": "2026-12-27T01:12:16.009853+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas dad's holiday season disrupted after \"relatively uncommon\" cancer diagnosis"
     },
@@ -12403,7 +12417,7 @@
       "title": "Cowboys' game plan vs. Jaguars compromised? Brian Schottenheimer explains what really happened"
     },
     "63e9e2323bc1622c": {
-      "at": "2026-12-26T23:12:19.283497+00:00",
+      "at": "2026-12-27T01:12:16.009853+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
     },
@@ -12426,6 +12440,11 @@
       "at": "2026-12-26T02:56:51.603664+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "An invasive bug spreading across Texas could eventually impact your grocery bill"
+    },
+    "fc0441dc64d1a6ad": {
+      "at": "2026-12-27T01:12:16.009853+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Family seeks woman who held Haltom City boy after New Mexico skiing accident"
     }
   },
   "used_photos": [
