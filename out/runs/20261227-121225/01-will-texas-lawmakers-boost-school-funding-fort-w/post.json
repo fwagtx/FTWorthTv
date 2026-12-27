@@ -1,0 +1,80 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-121225/01-will-texas-lawmakers-boost-school-funding-fort-w/post.jpg",
+    "credit": "Photo: Oleg Yunakov via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2026-05-26_-_Texas_State_Capitol_-_11.jpg",
+    "photo_id": "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "subject": "topic:capitol"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-121225/01-will-texas-lawmakers-boost-school-funding-fort-w/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Will Texas lawmakers boost school funding? Fort Worth-area superintendents hope so",
+    "caption": "Crowley and Eagle Mountain-Saginaw ISD leaders say a bigger per-student funding boost tied to inflation could end years of budget woes. Fort Worth-area superintendents are heading into the next session of the Texas Legislature expecting a funding boost.\n\nSchool leaders want per-student funding that keeps pace with inflation and is based on how many students districts enroll, not how many show up. Eagle Mountain-Saginaw ISD Superintendent Jerry Hollingsworth said he is cautiously optimistic.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/27/will-texas-lawmakers-boost-school-funding-fort-worth-area-superintendents-hope-so/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Crowley, TX"
+  },
+  "story": {
+    "id": "51dcf5731b66fac5",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Will Texas lawmakers boost school funding? Fort Worth-area superintendents hope so",
+    "summary": "Crowley and Eagle Mountain-Saginaw ISD leaders say a bigger per-student funding boost tied to inflation could end years of budget woes. Fort Worth-area superintendents are heading into the next session of the Texas Legislature expecting a funding boost. The size of that boost is the question lawmakers will answer when they return to Austin in January. School leaders want per-student funding that keeps pace with inflation and is based on how many students districts enroll, not how many show up. Eagle Mountain-Saginaw ISD Superintendent Jerry Hollingsworth said he is cautiously optimistic. “Everything we hear really points in the direction that we’re going to see some changes in these funding formulas,” Hollingsworth said. As Tarrant County lawmakers prepare to kick off the Texas legislative session Jan. 12, Fort Worth Report journalists are breaking down the topics and bills that could…",
+    "url": "https://fortworthreport.org/2026/12/27/will-texas-lawmakers-boost-school-funding-fort-worth-area-superintendents-hope-so/",
+    "published": "2026-12-27T18:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2025/03/IMG_4575-300x200.jpg",
+    "image_credit": "Photo: photo / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Education",
+        "#Lead",
+        "Crowley ISD",
+        "Eagle Mountain-Saginaw ISD",
+        "Fort Worth ISD",
+        "Texas Legislature"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-27T18:00:00+00:00",
+      "page_caption": "Eagle Mountain-Saginaw ISD Superintendent Jerry Hollingsworth chats with Chisholm Ridge Elementary students before reading a book. (Courtesy photo | Eagle Mountain-Saginaw ISD)",
+      "page_credit": "photo",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2025/03/IMG_4575-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Eagle Mountain-Saginaw ISD Superintendent Jerry Hollingsworth chats with Chisholm Ridge Elementary students before reading a book. (Courtesy photo | Eagle Mountain-Saginaw ISD)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/04/20260414_Various-FWISD-Board-Stories-8-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Board President Pete Geren talks during a Fort Worth ISD board of managers meeting April 14, 2026, at the District Service Center. (Christine Vo | Fort Worth Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2025/08/Goss-CrowleyISDBoaardMeeting-06-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Crowley ISD Superintendent Michael McFarland answers a board member’s question during a board meeting July 31, 2025, at the Crowley ISD Central Administration building. (Mary Abby Goss | Fort Worth Report)"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 4,
+    "score": 1.7399
+  }
+}
