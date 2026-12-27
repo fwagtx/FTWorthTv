@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 6
+    "2026-12-27": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -414,6 +414,7 @@
     },
     "2026-12-27": {
       "crime": 2,
+      "politics": 1,
       "sports": 2,
       "weather": 2
     }
@@ -609,7 +610,7 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -809,7 +810,7 @@
     },
     "2026-12-27": {
       "dfw": 4,
-      "local": 2
+      "local": 3
     }
   },
   "deferred": {
@@ -847,10 +848,15 @@
       "at": "2026-12-26T23:18:30.914356+00:00",
       "reason": "daily cap for crime reached",
       "title": "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse them"
+    },
+    "f82674df75047120": {
+      "at": "2026-12-27T18:14:08.437788+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Fight between brothers leads to late-night shooting at Grand Prairie apartment complex"
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T11:26:00-06:00",
+  "last_post_at": "2026-12-27T12:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3233,6 +3239,19 @@
       "source": "Arlington Police Department",
       "title": "WANTED: Mattea Ayuk",
       "url": "https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/Cash-for-Crooks/Wanted-Fugitives"
+    },
+    "51dcf5731b66fac5": {
+      "at": "2026-12-27T12:26:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "488570408",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8692389114511376399",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Will Texas lawmakers boost school funding? Fort Worth-area superintendents hope so",
+      "url": "https://fortworthreport.org/2026/12/27/will-texas-lawmakers-boost-school-funding-fort-worth-area-superintendents-hope-so/"
     },
     "51f2fa7067759fac": {
       "at": "2026-12-20T09:59:00-06:00",
@@ -12509,10 +12528,10 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 677,
+  "total_posts": 678,
   "tried": {
     "0490734f876f3315": {
-      "at": "2026-12-27T16:12:40.014523+00:00",
+      "at": "2026-12-27T18:12:25.039936+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas Comedy Club workers picket, demand reinstatement of fired employees and union recognition"
     },
@@ -12547,13 +12566,12 @@
       "title": "Fort Worth woman shot by Decatur police officer during traffic stop, department says"
     },
     "fc0441dc64d1a6ad": {
-      "at": "2026-12-27T16:12:40.014523+00:00",
+      "at": "2026-12-27T18:12:25.039936+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Family seeks woman who held Haltom City boy after New Mexico skiing accident"
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
@@ -12632,7 +12650,8 @@
     "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg",
     "commons-48208138",
     "lib-texrail-dfw-airport-terminal-b-nov-2019-2-jpg",
-    "sunshine-lib-downtown-fort-worth-jpg"
+    "sunshine-lib-downtown-fort-worth-jpg",
+    "lib-2026-05-26-texas-state-capitol-11-jpg"
   ],
   "version": 1
 }
