@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 2
+    "2026-12-27": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -414,7 +414,8 @@
     },
     "2026-12-27": {
       "crime": 1,
-      "sports": 1
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -607,6 +608,7 @@
       "video": 2
     },
     "2026-12-27": {
+      "nws_forecast": 1,
       "rss": 2
     }
   },
@@ -806,7 +808,8 @@
       "local": 7
     },
     "2026-12-27": {
-      "dfw": 2
+      "dfw": 2,
+      "local": 1
     }
   },
   "deferred": {
@@ -847,7 +850,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T06:51:00-06:00",
+  "last_post_at": "2026-12-27T07:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9601,6 +9604,20 @@
       "title": "Fort Worth forecast for Friday, December 25",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-27": {
+      "at": "2026-12-27T07:25:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "lead": "Sunny and a high of 58 in Fort Worth today.",
+      "mode": "photo",
+      "post_id": "488165717",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2286091718581335794",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Sunday, December 27",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -12447,7 +12464,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 673,
+  "total_posts": 674,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T12:12:53.078079+00:00",
@@ -12501,7 +12518,6 @@
     }
   },
   "used_photos": [
-    "lib-boerne-heb-02-jpg",
     "lib-2026-05-26-texas-state-capitol-01-jpg",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
@@ -12580,7 +12596,8 @@
     "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
     "lib-greg-abbott-at-nasa-2024-3x4-cropped-jpg",
     "commons-48208138",
-    "lib-texrail-dfw-airport-terminal-b-nov-2019-2-jpg"
+    "lib-texrail-dfw-airport-terminal-b-nov-2019-2-jpg",
+    "sunshine-lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
