@@ -1587,7 +1587,13 @@ def routine_presser(title: str) -> bool:
 
 
 _SCENARIO_RE = re.compile(r"\b(?:scenarios?|what needs to happen|how [\w .'&-]{1,30} can (?:reach|make|join|clinch|get|win)|path to|"
-                          r"playoff picture|bowl projections?|projected|projections?|bracketology|mock draft)\b|"
+                          # Dec 26, render 1328: ESPN's "Iowa OL Pieper, a projected 1st-round pick, DB Lutmer to return next
+                          # season" was dropped as a what-if piece. "A projected first-round pick" describes a player, and a TCU
+                          # player's return or draft declaration is news; "projected to land No. 18 pick" is still a projection
+                          r"playoff picture|bowl projections?|projected(?![ -]+(?:(?:first|1st|second|2nd|third|3rd|fourth|4th|"
+                          r"fifth|5th|sixth|6th|seventh|7th|early|late|mid)[- ]+round(?:ers?)?|(?:top|no\.?)[- ]?\d+(?:\s+overall)?"
+                          r"\s+(?:picks?|selections?)|(?:lottery|first[- ]overall)\s+picks?)\b)|projections?|bracketology|"
+                          r"mock draft)\b|"
                           # Nov 24, ESPN: "To stay alive in NFC East, Cowboys need first back-to-back wins in a year"
                           r"^to (?:stay alive|stay in|keep pace|keep up|make the playoffs|reach the playoffs|win the|clinch|catch)\b|"
                           r"\bneeds? (?:first|to win|to beat|to string|a win|wins|help|a run|a miracle)\b|"

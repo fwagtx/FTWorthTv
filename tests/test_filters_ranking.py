@@ -2787,3 +2787,31 @@ def test_render_1325_an_outlets_county_tag_places_the_story(settings, tmp_path):
     assert len(kept) == 1 and kept[0].extra.get("scope") == "local" and kept[0].category == "crime", dropped
     kept, dropped = filter_stories([story(["news", "local", "crime"])], settings, State(tmp_path / "b.json"), now)
     assert not kept and "not local enough" in dropped[0][1], dropped
+
+
+def test_render_1328_a_projected_draft_pick_is_a_player_not_a_projection(settings, tmp_path):
+    """Dec 26, render 1328: ESPN's "Iowa OL Pieper, a projected 1st-round pick, DB Lutmer to return next season" was dropped as
+    "a what-if sports piece (scenarios, projections)": the bare word "projected" made it one. A projected first-round pick is a
+    player, and late December is when TCU's and SMU's players announce that they return or declare for the draft. A projection
+    piece still reads as one: "projected to land", "projected draft order", "bowl projections"."""
+    from ftworthtv.filters import hypothetical_sports
+    assert not hypothetical_sports("Iowa OL Pieper, a projected 1st-round pick, DB Lutmer to return next season")
+    assert not hypothetical_sports("TCU's leading receiver, a projected second-round pick, returns for his senior season")
+    assert not hypothetical_sports("Projected first-rounder declares for NFL draft after Frogs' bowl win")
+    assert not hypothetical_sports("SMU's star, a projected top-10 pick, enters the NFL draft")
+    assert not hypothetical_sports("Projected No. 3 overall pick skips bowl game to prepare for the draft")
+    assert hypothetical_sports("Cowboys projected to land No. 18 pick after loss to Jaguars")
+    assert hypothetical_sports("Projected 2027 draft order: Where the Cowboys pick")
+    assert hypothetical_sports("Bowl projections: Where TCU lands after its final regular-season game")
+    assert hypothetical_sports("Projected picks for every Week 17 game")
+    assert hypothetical_sports("Projected starting lineups for Sunday's games")
+
+    now = datetime(2026, 12, 27, 3, 15, tzinfo=timezone.utc)
+    returning = Story(id="d1a2b3c4e5f60718", source="CBS News Texas", source_kind="rss",
+                      title="TCU's leading receiver, a projected second-round pick, returns for his senior season",
+                      summary="TCU's leading receiver said Saturday that he will return to Fort Worth for his senior season "
+                              "instead of entering the NFL draft.",
+                      url="https://www.cbsnews.com/texas/news/tcu-leading-receiver-returns-senior-season/",
+                      published=datetime(2026, 12, 27, 2, 0, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([returning], settings, State(tmp_path / "a.json"), now)
+    assert len(kept) == 1 and kept[0].category == "sports" and kept[0].extra.get("scope") == "local", dropped
