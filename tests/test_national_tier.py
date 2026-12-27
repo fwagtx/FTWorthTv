@@ -778,6 +778,40 @@ def test_render_1138_a_company_weighing_its_own_sale_is_trade_news():
         assert not industry_trade(t), t
 
 
+def test_render_1351_a_studios_tally_for_the_year_is_the_trades_numbers(settings, now):
+    """Dec 27, render 1351: The Hollywood Reporter's "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office" and
+    Deadline's "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office" passed as a moment on "box office"
+    and reached the writer, held only for want of a picture (a retry two hours on): a studio's tally for the year and a year's
+    global total are the trades' numbers, as a market's year is; a film's own record stays the moment."""
+    from ftworthtv.filters import industry_trade
+    thr_title = "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office"
+    deadline_title = "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office"
+    for t in (thr_title, deadline_title, "2026 Global Box Office Ends at $33.5 Billion, Up 6% on 2025",
+              "Universal Becomes Second Studio to Pass $4 Billion Worldwide This Year",
+              "2025's Domestic Box Office Finishes Flat as Studios Count the Year"):
+        assert industry_trade(t), t
+    for t in ("'Avengers: Doomsday' Crosses $1 Billion at the Global Box Office",
+              "'Wicked: For Good' tops box office with $150 million opening",
+              "Avengers: Doomsday breaks box office record with $300M opening",
+              "Disney's 'Zootopia 2' Becomes Highest-Grossing Animated Film of All Time",
+              "A24 becomes first studio to win best picture twice in a row",
+              "Fort Worth's first film studio opens in Alliance"):
+        assert not industry_trade(t), t
+    thr = Story(id="thr", source="The Hollywood Reporter", source_kind="rss", title=thr_title,
+                summary="The studio's 2026 slate, led by 'Avengers: Doomsday' and 'Zootopia 2', has grossed past $6 billion worldwide.",
+                url="https://www.hollywoodreporter.com/movies/movie-news/disney-grosses-6-billion-2026-global-box-office-1236786123/",
+                published=now - timedelta(minutes=20), extra={"national": True})
+    deadline = Story(id="deadline", source="Deadline", source_kind="rss", title=deadline_title,
+                     summary="Disney is the first studio this year to pass $6 billion at the worldwide box office.",
+                     url="https://deadline.com/2026/12/box-office-2026-walt-disney-1237258971/",
+                     published=now - timedelta(hours=5), extra={"national": True})
+    kept, dropped = filter_stories([thr, deadline], settings, State(settings.state_path), now)
+    assert not kept, kept
+    reasons = {s.id: r for s, r in dropped}
+    assert set(reasons) == {"thr", "deadline"}, reasons
+    assert all("trade" in r for r in reasons.values()), reasons
+
+
 def test_render_1223_a_songs_music_video_is_the_labels_release(settings, now):
     """Dec 24, render 1223: Billboard's "Watch Travis Scott & 'Grand Theft Auto VI' Star Manni L. Perez Take Over Vice City for
     the Heist of a Lifetime in 'Burn This Sh– Down' Video" took the national slot on "grand theft auto vi" and was drafted for

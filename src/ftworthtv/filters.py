@@ -596,7 +596,17 @@ _INDUSTRY_TRADE_RE = re.compile(r"\b(?:closes?|completes?|finalizes?|seals?)\b.{
                                 r"ireland|irish|france|french|germany|german|italy|italian|spain|spanish|mexico|mexican|brazil|"
                                 r"brazilian|australia|australian|russia|russian|hong kong|taiwan|european|asian|latin american|"
                                 r"overseas|foreign)(?:['’]s)?\s+(?:(?:record(?:-breaking)?|biggest|best|annual|yearly|full-year|"
-                                r"year-end|opening|\d{4})\s+){0,2}box[- ]office\b",
+                                r"year-end|opening|\d{4})\s+){0,2}box[- ]office\b|"
+                                # Dec 27, render 1351: The Hollywood Reporter's "Disney Becomes First Studio to Cross $6B at 2026
+                                # Global Box Office" (Deadline's "... First Studio In 2026 To Cross $6 Billion At Global Box
+                                # Office" made two outlets) passed as a moment on "box office" and reached the writer, held only
+                                # for want of a picture: a studio's tally for the year (its films' grosses added up) and a year's
+                                # global or domestic total are the trades' numbers, as a market's year is; a film's own record
+                                # ("crosses $1 billion at the global box office") stays the moment
+                                r"\b(?:first|only|second|third|fourth|fifth|another)\s+(?:hollywood\s+|major\s+)?studios?\b.{0,60}"
+                                r"(?:\bbox[- ]office\b|\$[\d.]+\s?(?:b|bn|billion)\b)|"
+                                r"\b(?:19|20)\d{2}(?:['’]s)?\s+(?:global|worldwide|domestic|international|north american)\s+"
+                                r"box[- ]office\b",
                                 re.I)
 # Dec 8, render 662: Variety's "Star Wars, Magic: The Gathering Set Multiyear Partnership, First Crossover Set to Be Released in
 # 2027" (Wizards of the Coast's licensing deal with Lucasfilm for a run of Star Wars card sets) passed as a moment on "star wars"
