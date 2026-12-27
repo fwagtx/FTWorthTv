@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-111231/01-preview-at-iowa-state/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-111231/01-preview-at-iowa-state/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU women's basketball preview: at Iowa State",
+    "caption": "Following 10 days off for the Christmas holiday, No. 10 TCU takes on one of the toughest opposing venues in college basketball with a visit to Hilton Coliseum on Wednesday to face Iowa State.",
+    "first_comment": "Source: TCU Athletics (women's basketball) https://gofrogs.com/news/2026/12/27/womens-basketball-preview-at-iowa-state\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e3c238f8a06d9816",
+    "source": "TCU Athletics (women's basketball)",
+    "source_kind": "rss",
+    "title": "Preview: at Iowa State",
+    "summary": "FORT WORTH – Following 10 days off for the Christmas holiday, No. 10 TCU takes on one of the toughest opposing venues in college basketball with a visit to Hilton Coliseum on Wednesday to face Iowa State.",
+    "url": "https://gofrogs.com/news/2026/12/27/womens-basketball-preview-at-iowa-state",
+    "published": "2026-12-27T16:50:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/26/LG.png",
+    "image_credit": "Photo: TCU Athletics (women's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Women's Basketball"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6284
+  }
+}
