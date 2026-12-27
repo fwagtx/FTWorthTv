@@ -1,0 +1,61 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-074233/01-world-records-broken-in-texas-during-2026/post.jpg",
+    "credit": "Photo: Yuet Man Lee via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Sam_Kee_Building%27s_Guinness_World_Record.jpg",
+    "photo_id": "commons-157602228",
+    "subject": "entity:guinness world"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-074233/01-world-records-broken-in-texas-during-2026/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "World records broken in Texas during 2026",
+    "caption": "Talk about a New Year’s resolution. As 2026 comes to a close, here’s a look at Guinness World Records made in Texas throughout the year.",
+    "first_comment": "Source: KXAN Austin https://www.kxan.com/news/texas/world-records-broken-in-texas-during-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0ab0963692eb4e40",
+    "source": "KXAN Austin",
+    "source_kind": "rss",
+    "title": "World records broken in Texas during 2026",
+    "summary": "Talk about a New Year’s resolution. As 2026 comes to a close, here’s a look at Guinness World Records made in Texas throughout the year.",
+    "url": "https://www.kxan.com/news/texas/world-records-broken-in-texas-during-2026/",
+    "published": "2026-12-27T13:30:05+00:00",
+    "category_hint": null,
+    "image_url": "https://www.kxan.com/wp-content/uploads/sites/40/2026/12/GettyImages-2270901833.jpg?w=900",
+    "image_credit": "Photo: KXAN Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KXAN Austin",
+      "national": false,
+      "feed_tags": [
+        "Texas",
+        "Austin",
+        "Central Texas",
+        "Local",
+        "News",
+        "Top Stories"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.4421
+  }
+}
