@@ -17383,3 +17383,39 @@ def test_render_1326_one_police_shooting_four_outlets_is_one_story(settings):
     kept, dropped = filter_stories(waiting, settings, state, now)
     assert not kept, [s.title for s in kept]
     assert all(r.startswith("same story already posted (another outlet or format): North Texas police officer") for _, r in dropped), dropped
+
+
+def test_render_1329_a_tv_shows_full_episode_listing_is_not_a_story(settings, tmp_path):
+    """Dec 26, render 1329: KXAN's "State of Texas: 'Dysfunctional' Congress leaves defense bill stalled" waited on a picture as
+    Texas politics news. The feed files it under the weekly show's "Full Episodes", and its only text is the show's airtime ("New
+    episodes of State of Texas are on KXAN or the KXAN+ app every Sunday at 8:30 a.m."): a program's listing has no story to
+    tell and its one sentence is the station's promotion. A news story filed under the show's name, or a lead that only
+    mentions an episode, is still news."""
+    from ftworthtv.filters import filter_stories, full_episode_listing
+    from ftworthtv.state import State
+    airtime = "New episodes of State of Texas are on KXAN or the KXAN+ app every Sunday at 8:30 a.m."
+    tags = ["State of Texas", "Full Episodes", "News", "Texas", "Texas Politics", "Top Stories"]
+    assert full_episode_listing(tags, airtime)
+    assert full_episode_listing(["State of Texas", "Texas Politics"], airtime)          # the airtime alone gives it away
+    assert full_episode_listing(["Full Episodes"], "Lawmakers return to Austin next month.")
+    assert not full_episode_listing(["State of Texas", "Texas Politics"],
+                                    "Texas lawmakers say the stalled defense bill holds money for Fort Worth's Lockheed "
+                                    "Martin plant.")
+    assert not full_episode_listing(["News"], "Episodes of violence are on the rise downtown, police say.")
+    assert not full_episode_listing(["News"], "Police said the man, who had a mental health episode, was checked on by "
+                                              "officers every week.")
+    assert not full_episode_listing(["Entertainment"], "The show's final season premieres Friday. New episodes stream "
+                                                       "weekly.")
+    assert not full_episode_listing(None, "")
+
+    now = datetime(2026, 12, 27, 3, 45, tzinfo=timezone.utc)
+
+    def story(story_tags, summary):
+        return Story(id="336f135aa6ddac67", source="KXAN Austin", source_kind="rss",
+                     title="State of Texas: 'Dysfunctional' Congress leaves defense bill stalled", summary=summary,
+                     url="https://www.kxan.com/state-of-texas/state-of-texas-dysfunctional-congress-leaves-defense-bill-"
+                         "stalled/",
+                     published=datetime(2026, 12, 27, 0, 0, tzinfo=timezone.utc), extra={"feed_tags": list(story_tags)})
+
+    kept, dropped = filter_stories([story(tags, airtime)], settings, State(tmp_path / "a.json"), now)
+    assert not kept and dropped[0][1].startswith("a TV show's full episode"), dropped

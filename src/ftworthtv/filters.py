@@ -2253,6 +2253,25 @@ def podcast_episode(title: str, summary: str) -> bool:
     return bool(_PODCAST_TITLE_RE.search(title or "") or _PODCAST_DEK_RE.search(summary or ""))
 
 
+# Dec 26, render 1329: KXAN's "State of Texas: 'Dysfunctional' Congress leaves defense bill stalled" waited on a picture as Texas
+# politics news. The feed files it under "Full Episodes" of the station's weekly politics show, and its only text is the show's
+# airtime ("New episodes of State of Texas are on KXAN or the KXAN+ app every Sunday at 8:30 a.m."): a full episode's listing has
+# no story to tell, and its one sentence is the station's promotion. A story the show broke is posted on its own, under news
+_FULL_EPISODE_TAGS = {"full episodes", "full episode", "full shows", "full show", "full broadcasts", "full broadcast",
+                      "full newscasts", "full newscast"}
+_AIRTIME_LEAD_RE = re.compile(r"\bepisodes?\b[^.!?]{0,80}?\b(?:every|each)\s+(?:mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|"
+                              r"saturdays?|sundays?|weekdays?|weekends?)\b", re.I)
+
+
+def full_episode_listing(tags, summary: str) -> bool:
+    """KXAN's 'State of Texas: ...' filed under Full Episodes, its only line the show's airtime (render 1329): a program's
+    listing, not a story."""
+    if any(str(t or "").strip().lower() in _FULL_EPISODE_TAGS for t in (tags or ())):
+        return True
+    lead = re.split(r"(?<=[.!?])\s+(?=[A-Z])", (summary or "").strip())[0]
+    return bool(_AIRTIME_LEAD_RE.search(lead))
+
+
 def own_show_promotion(source: str, summary: str) -> bool:
     """'A new CBS News Texas video podcast explores ...': the outlet's lead is the pitch for its own new show (render 932)."""
     name = (source or "").strip()
@@ -9047,6 +9066,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             dropped.append((story, "an episode of an outlet's podcast or talk show: its hosts talking the news over, as a column "
                                    "is"))   # renders 1152, 1212
             continue
+        if story.source_kind in ("rss", "video") and not story.official and full_episode_listing(story.extra.get("feed_tags"),
+                                                                                                 story.summary or ""):
+            dropped.append((story, "a TV show's full episode, listed with its airtime: the program's listing, not a story"))
+            continue                                                                                     # render 1329
         if story.source_kind in ("rss", "html") and not story.official and own_awards_ballot(story.title, story.summary or ""):
             dropped.append((story, "an outlet's call to vote in its own awards or readers' poll: its promotion, not news"))   # render 782
             continue
