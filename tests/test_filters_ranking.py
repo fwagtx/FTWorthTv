@@ -2752,3 +2752,38 @@ def test_render_1319_a_traffic_stop_named_by_its_dfw_suburb_is_that_suburb(setti
               published=datetime(2026, 12, 26, 22, 46, tzinfo=timezone.utc))
     kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
+
+
+def test_render_1325_an_outlets_county_tag_places_the_story(settings, tmp_path):
+    """Dec 26, render 1325: WFAA's "Woman stabbed in forehead by another woman over DoorDash order, police say" was dropped as
+    "not local enough (relevance 0 < 2)": neither the headline nor the feed's one sentence names a place, but the station's
+    feed tags the item "tarrant-county". An outlet's own county tag counts as its headline naming the county: Tarrant County's
+    is local, a Dallas or Collin County tag the DFW tier's, and a county outside the Metroplex (or no county tag) counts for
+    nothing."""
+    from ftworthtv.filters import tagged_counties
+    local = settings.relevance.get("keywords") or []
+    dfw = settings.relevance.get("dfw_keywords") or []
+
+    def story(tags):
+        return Story(id="6ad84382a13c4fdc", source="WFAA", source_kind="rss",
+                     title="Woman stabbed in forehead by another woman over DoorDash order, police say",
+                     summary="Police say the the victim asked the suspect for proof to pick up a DoorDash order, after which the "
+                             "suspect reportedly stabbed her with a sharp object from her car.",
+                     url="https://www.wfaa.com/article/news/local/tarrant-county/woman-stabbed-in-forehead-over-doordash-order-"
+                         "police/287-6ad84382-a13c-4fdc-b5e6-d80bebb8e6c0",
+                     published=datetime(2026, 12, 27, 1, 54, tzinfo=timezone.utc), extra={"feed_tags": list(tags)})
+
+    tagged = ["tarrant-county", "news", "local", "crime"]
+    assert tagged_counties(story(tagged)) == "tarrant county"
+    assert tagged_counties(story(["Tarrant County"])) == "tarrant county"
+    assert tagged_counties(story(["news", "local", "crime"])) == ""
+    assert relevance_score(story(tagged), local) == 2
+    assert relevance_score(story([]), local) == 0
+    assert relevance_score(story(["dallas-county"]), local) == 0 and relevance_score(story(["dallas-county"]), dfw) == 2
+    assert relevance_score(story(["collin-county"]), dfw) == 2
+    assert relevance_score(story(["harris-county"]), local) == 0 and relevance_score(story(["harris-county"]), dfw) == 0
+    now = datetime(2026, 12, 27, 2, 12, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([story(tagged)], settings, State(tmp_path / "a.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "local" and kept[0].category == "crime", dropped
+    kept, dropped = filter_stories([story(["news", "local", "crime"])], settings, State(tmp_path / "b.json"), now)
+    assert not kept and "not local enough" in dropped[0][1], dropped

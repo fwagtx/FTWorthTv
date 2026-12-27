@@ -575,6 +575,18 @@ _FRAGMENT_START_RE = re.compile(r"^(?:[,;:.)\]…–—-]|[a-z])")
 # a lowercase opening word that is not a brand written that way ("iPhone", "eBay")
 _MID_SENTENCE_RE = re.compile(r"^[a-z](?![a-z]*[A-Z])")
 
+# Dec 26, render 1325: WFAA's only sentence on the DoorDash stabbing read "Police say the the victim asked the suspect for proof
+# to pick up a DoorDash order, ..." (the station's slip), and the caption would have carried it. A short function word typed
+# twice is one word; "had had", "that that" and "is is" can be English ("what it is is a scam") and stay, and so does a pair whose
+# second word is a name's capitals ("at AT&T Stadium") or a run of three or more (a list's or a quote's)
+_DOUBLED_WORD_RE = re.compile(r"\b(the|a|an|of|and|to|for|with|from|at)((?:\s+\1\b)+)(?![&'’.-])", re.I)
+
+
+def _undouble(m: re.Match) -> str:
+    """'the the' -> 'the', 'The the' -> 'The'; 'at AT&T' and 'and and and' are left as they are."""
+    run = m.group(2).split()
+    return m.group(1) if len(run) == 1 and run[0].islower() else m.group(0)
+
 # Dec 11, render 771: WFAA's YouTube description "The list, found in a Bedford home, included both Republican and Democratic
 # parties, and the Department of Justice said in a press release." went into the caption as it was: the attribution that
 # closes a sentence never takes "and" ("..., the Department of Justice said in a press release.")
@@ -1991,6 +2003,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     parts = [cut_spliced_stat_line(p) for p in parts]        # "... his 20th birthday, Zaccharie Risacher scored 20." (render 1185)
     parts = [_POINTED_ASIDE_RE.sub("", p) for p in parts]    # "— including this south Fort Worth parish" (render 720)
     parts = [_PARTY_LABEL_RE.sub(r"\1-", p) for p in parts]  # "Joe Moody, D- El Paso," -> "D-El Paso" (render 1137)
+    parts = [_DOUBLED_WORD_RE.sub(_undouble, p) for p in parts]  # "Police say the the victim asked ..." (render 1325)
     # the first sentence is the outlet's dek when the article's own dateline comes right after it, unless the article opens
     # with the same sentence: FOX 4's "The driver responsible for a fatal crash in Arlington ... this week. ARLINGTON, Texas -
     # The driver responsible for a fatal crash ..." (Dec 5, render 541) is the lede, said twice

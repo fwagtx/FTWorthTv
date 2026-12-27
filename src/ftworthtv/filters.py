@@ -7495,14 +7495,32 @@ def _place_hit(kw: str, text: str) -> bool:
                 or re.search(_TOWN_EVENT_FMT.format(p=re.escape(kw)), text))            # render 1319
 
 
+# Dec 26, render 1325: WFAA's "Woman stabbed in forehead by another woman over DoorDash order, police say" ("Police say the the
+# victim asked the suspect for proof to pick up a DoorDash order, after which the suspect reportedly stabbed her ...") was
+# dropped as "not local enough (relevance 0 < 2)": neither the headline nor the feed's one sentence names a place, but the
+# station filed the item under Tarrant County (its feed tags it "tarrant-county"). An outlet's own county tag places the story
+# as surely as its headline would: Tarrant County is this page's beat, a Dallas, Collin or Kaufman County tag the DFW tier's
+# (where the other-city rules still read the headline), and a county outside the Metroplex is no keyword's at all
+# (other_metro_tags files an out-of-market station's as that county's news)
+def tagged_counties(story) -> str:
+    """'tarrant county' for a feed item tagged "tarrant-county" or "Tarrant County" (several joined by '; '), else ''."""
+    names = []
+    for t in (getattr(story, "extra", None) or {}).get("feed_tags") or []:
+        m = _COUNTY_TAG_RE.fullmatch(re.sub(r"\s+", "-", str(t).strip().lower()))
+        if m:
+            names.append(f"{m.group(1).replace('-', ' ')} county")
+    return "; ".join(names)
+
+
 def relevance_score(story: Story, keywords: list[str]) -> int:
     title = story.title.lower()
     summary = story.summary.lower()
+    tagged = tagged_counties(story)                          # the outlet's own county filing counts as its headline's (render 1325)
     score = 0
     for kw in keywords:
         kw = kw.lower()
         names = (kw,) + PLACE_ALIASES.get(kw, ())          # a Dallas neighborhood counts as "dallas" (render 1077)
-        if any(_place_hit(n, title) for n in names):
+        if any(_place_hit(n, title) for n in names) or (tagged and any(_place_hit(n, tagged) for n in names)):
             score += 2
         elif any(_place_hit(n, summary) for n in names):
             score += 1

@@ -197,3 +197,29 @@ def test_render_1101_a_race_finish_is_sports_said_once_and_spelled_as_the_headli
     assert not copy.skip, copy.skip_reason
     assert copy.caption.startswith("Two cousins from Southlake are among the fastest American men"), copy.caption
     assert "South Lake" not in copy.caption and copy.caption.count("seventh place") == 1, copy.caption
+
+
+def test_render_1325_a_function_word_typed_twice_is_one_word(settings):
+    """Dec 26, render 1325: WFAA's only sentence on the DoorDash stabbing read "Police say the the victim asked the suspect for
+    proof ...", and the caption would have carried the station's slip. A short function word typed twice is one word; "that
+    that" and "is is" can be English ("what it is is a scam") and stay."""
+    from datetime import datetime, timezone
+    from ftworthtv.models import Story
+    from ftworthtv.writer import _sentences
+    out = " ".join(_sentences("Police say the the victim asked the suspect for proof to pick up a DoorDash order."))
+    assert "the the" not in out and "Police say the victim asked" in out, out
+    assert "The victim" in " ".join(_sentences("The the victim was taken to a hospital in stable condition."))
+    kept = " ".join(_sentences("What it is is a scam, police said. They said that that car was stolen."))
+    assert "it is is a scam" in kept and "that that car" in kept, kept
+    assert "at AT&T Stadium" in " ".join(_sentences("The tour will include a stop at AT&T Stadium in Arlington on Monday."))
+    story = Story(id="6ad84382a13c4fdc", source="WFAA", source_kind="rss", category="crime",
+                  title="Woman stabbed in forehead by another woman over DoorDash order, police say",
+                  summary="Police say the the victim asked the suspect for proof to pick up a DoorDash order, after which the "
+                          "suspect reportedly stabbed her with a sharp object from her car.",
+                  url="https://www.wfaa.com/article/news/local/tarrant-county/woman-stabbed-in-forehead-over-doordash-order-"
+                      "police/287-6ad84382-a13c-4fdc-b5e6-d80bebb8e6c0",
+                  published=datetime(2026, 12, 27, 1, 54, tzinfo=timezone.utc),
+                  extra={"feed_tags": ["tarrant-county", "news", "local", "crime"], "scope": "local"})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 27, 2, 12, tzinfo=timezone.utc))
+    assert not copy.skip, copy.skip_reason
+    assert "the the" not in copy.caption.lower() and copy.caption.startswith("Police say the victim asked the suspect"), copy.caption
