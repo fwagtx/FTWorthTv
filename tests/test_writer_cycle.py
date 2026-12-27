@@ -17419,3 +17419,51 @@ def test_render_1329_a_tv_shows_full_episode_listing_is_not_a_story(settings, tm
 
     kept, dropped = filter_stories([story(tags, airtime)], settings, State(tmp_path / "a.json"), now)
     assert not kept and dropped[0][1].startswith("a TV show's full episode"), dropped
+
+
+def test_render_1335_a_lead_that_closes_the_year_and_looks_at_what_it_held_is_a_look_back(settings, now):
+    """Dec 27, render 1335: KXAN's "World records broken in Texas during 2026" ("Talk about a New Year's resolution. As 2026
+    comes to a close, here's a look at Guinness World Records made in Texas throughout the year.") passed the year-end rules,
+    which knew the headline's year-end words and a lead that looks back at the year's top stories, and was drafted for 7:56
+    with a framed Guinness certificate for a building in Vancouver."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    title = "World records broken in Texas during 2026"
+    lead = ("Talk about a New Year’s resolution. As 2026 comes to a close, here’s a look at Guinness World Records made in Texas "
+            "throughout the year.")
+    assert year_lookback(title, lead)
+    assert not year_lookback(title)                     # the headline alone could be news: the lead says it is a look back
+    for t, s in (("The year in North Texas weather", "As 2026 comes to an end, we look back at the storms that hit North Texas."),
+                 ("Fort Worth's moments", "As we close out 2026, take a look back at the moments that mattered."),
+                 ("Best of the year", "As the year draws to a close, here is a look at the best of 2026."),
+                 ("Texas records", "With the year winding down... As 2026 winds down, here's a quick look at records set during 2026.")):
+        assert year_lookback(t, s), (t, s)
+    # a look at what is coming, a report on the year's numbers, a plan the board will look at, and a reporting verb stay news
+    for t, s in (("New Texas laws taking effect Jan. 1", "As 2026 comes to a close, here is a look at the new laws that take effect Jan. 1."),
+                 ("What to expect in 2027", "As the year winds down, here’s a look at what to expect in 2027."),
+                 ("New Year's Eve in Fort Worth", "As 2026 draws to a close, here’s a look at New Year’s Eve events happening tonight."),
+                 ("Texas added jobs", "As 2026 winds down, a closer look at the jobs report shows Texas added 300,000 jobs this year."),
+                 ("Fort Worth ISD weighs closures", "As the year comes to a close, the board will look at a plan to close five schools."),
+                 ("Gas prices end the year lower", "As 2026 comes to a close, drivers pay less. AAA looked at prices across Texas in 2026."),
+                 ("Fort Worth homicides fell in 2026", "Homicides fell 20% this year. The chief looked at the numbers Monday.")):
+        assert not year_lookback(t, s), (t, s)
+    story = Story(id="kx1335", source="KXAN Austin", source_kind="rss", title=title, summary=lead,
+                  url="https://www.kxan.com/news/texas/world-records-broken-in-texas-during-2026/",
+                  published=now - timedelta(hours=1), extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1335_a_record_books_name_is_an_honor_never_the_picture():
+    """Dec 27, render 1335: the planner read "World" from the headline, the lead's "Guinness World Records" made it "Guinness
+    World", and the search drew a framed Guinness certificate for a Vancouver building. The record book's name is an honor, as
+    a hall of fame is: the record's holder or its attempt is the picture, or none."""
+    from ftworthtv.images.subject import plan_subject
+    lead = ("Talk about a New Year’s resolution. As 2026 comes to a close, here’s a look at Guinness World Records made in Texas "
+            "throughout the year.")
+    plan = plan_subject("World records broken in Texas during 2026", lead, "other")
+    assert not any("guinness" in n.lower() for n in plan.entities) and plan.primary is None, plan
+    plan = plan_subject("Arlington man sets Guinness World Record for most push-ups", "", "community")
+    assert "Guinness World Record" not in plan.search_names, plan
+    plan = plan_subject("Fort Worth Stockyards breaks Guinness World Record for longest cattle drive", "", "community")
+    assert plan.primary == "Fort Worth Stockyards" and "stockyards" in plan.entity_topics, plan   # the holder keeps its picture

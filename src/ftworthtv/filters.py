@@ -1807,6 +1807,39 @@ _YEAR_STORIES_RE = re.compile(
     r"(?:(?!(?:for|of|on|about|in|with|from|to|and|by|at)\b)[\w&'’.-]+\s+){0,2}?"
     r"(?:stories\b(?!\s+of\s+(?-i:[A-Z]))|(?:top|biggest|best|most[- ](?:read|popular|viewed))\s+headlines\b)"
     r"(?=\s*(?:$|[:;,.!?—–-]|(?:in|from|of|at|across|around|on|that|we|you)\b))", re.I)
+# Dec 27, render 1335: KXAN's "World records broken in Texas during 2026" ("Talk about a New Year's resolution. As 2026 comes
+# to a close, here's a look at Guinness World Records made in Texas throughout the year.") passed this rule, which knew the
+# year-end words of a headline and a lead that looks back at the year's top stories, and was drafted for 7:56 with a framed
+# Guinness certificate for a building in Vancouver. A lead that closes the year ("As 2026 comes to a close", "as the year winds
+# down", "as we close out 2026") and offers a look at what the year held ("here's a look at ... throughout the year", "a look
+# back at") is the same look back. A look at what is coming ("the new laws that take effect Jan. 1", "what to expect in 2027",
+# "New Year's Eve events happening tonight") is not
+_YEAR_CLOSE_RE = re.compile(
+    r"\b(?:as|with)\s+(?:(?:the|this)\s+year|20\d\d)\s+(?:comes?|came|draws?|drew|winds?|wound|nears?|neared)\s+"
+    r"(?:to\s+(?:a\s+)?(?:close|an?\s+end)|down|its\s+(?:close|end))\b|"
+    r"\bas\s+we\s+(?:close|wrap|ring)\s+out\s+(?:the\s+year|20\d\d)\b", re.I)
+_YEAR_LOOK_RE = re.compile(r"\b(?:a\s+(?:closer\s+|quick\s+|brief\s+)?look\s+(back\s+)?(?:at|on)|"
+                           r"(?:look(?:ing|s|ed)?|glance[sd]?)\s+(back)\s+(?:at|on))\b([^.!?]{0,160})", re.I)
+_PAST_YEAR_RE = re.compile(r"\b(?:throughout|during|over)\s+(?:the\s+(?:past\s+)?year|20\d\d)\b|\b(?:of|from)\s+(?:the\s+year|20\d\d)\b",
+                           re.I)   # the year's whole span: "a closer look at the jobs report ... this year" is the report
+_TAKES_EFFECT_RE = re.compile(r"\b(?:tak(?:e|es|ing)|go(?:es|ing)?\s+into|went\s+into)\s+effect\b|\bkick(?:s|ing)?\s+in\b|"
+                              r"\bnew\s+laws?\b|\bresolutions?\b", re.I)
+
+
+def year_close_look(title: str, summary: str = "") -> bool:
+    """'As 2026 comes to a close, here's a look at Guinness World Records made in Texas throughout the year': a lead that
+    closes the year and looks at what it held is a look back (render 1335). 'As 2026 winds down, here's a look at the new
+    laws that take effect Jan. 1' looks ahead and is news."""
+    lead = (summary or "")[:400]
+    if not _YEAR_CLOSE_RE.search(lead):
+        return False
+    look = _YEAR_LOOK_RE.search(lead)
+    if not look:
+        return False
+    back, clause = look.group(1) or look.group(2), look.group(3)   # "here's a look at ...", "we look back at ..."
+    if _FORWARD_LIST_RE.search(clause) or _COMING_UP_RE.search(clause) or _TAKES_EFFECT_RE.search(clause):
+        return False
+    return bool(back) or bool(_PAST_YEAR_RE.search(f"{clause} {title or ''}"))   # "a look back at" is the year gone by
 
 
 def year_lookback(title: str, summary: str = "") -> bool:
@@ -1826,6 +1859,8 @@ def year_lookback(title: str, summary: str = "") -> bool:
         return True                         # "Fort Worth's 2026 entertainment stories" (render 1231)
     if _LOOKBACK_LEAD_RE.search((summary or "")[:300]):
         return True
+    if year_close_look(t, summary):
+        return True                         # "As 2026 comes to a close, here's a look at ..." (render 1335)
     from .writer import year_roundup
     if year_roundup(t):
         return True

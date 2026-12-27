@@ -286,7 +286,10 @@ def private_person(name: str, title: str) -> bool:
 ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nominees", "finalist", "finalists"}
 
 
-HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll")
+# Dec 27, render 1335: KXAN's "World records broken in Texas during 2026" searched "Guinness World" (the lead's "Guinness World
+# Records") and drew a framed Guinness certificate for a building in Vancouver: the record book's name is an honor, as a hall
+# of fame is, and its pictures are other holders' certificates; the holder or the record's attempt is the picture
+HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll", "guinness world")
 _DEATH_RE = re.compile(r"\b(dies|died|dead at|passes away|passed away|obituary|remembered|mourns?|funeral|memorial service)\b", re.I)
 
 
@@ -1154,6 +1157,7 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         return SubjectPlan(primary=kin[0], entities=kin, mode="search", private=True)   # no beat, no search (render 680)
     names = [n for n in (resolve_titled(x, body) for x in found if x not in kin) if n]
     names = [full_name(drop_office(_strip_trailing_verb(n)), body) for n in names]   # "Gov Greg Abbott" is Greg Abbott (render 1285)
+    names = [n for n in names if not any(h in n.lower() for h in HONORS)]   # "World" read in full is "Guinness World" (render 1335)
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
         subjects = [n for n in subjects if not describes_person(n, title)]
