@@ -16628,6 +16628,7 @@ def test_render_1361_an_obituarys_portrait_names_who_the_person_was(settings, no
     """Dec 27, render 1361: with the age bar lifted, the search for "Martin Frost" took a CC BY-SA portrait of a young man of the
     same name for the former congressman's obituary. A file of any age is the person only when it also names who the headline
     says the person was (his office); the name alone is a stranger. An obituary that says no role keeps the age bar."""
+    import re
     import ftworthtv.images as images
     from PIL import Image
     from ftworthtv.images import providers
@@ -16653,8 +16654,10 @@ def test_render_1361_an_obituarys_portrait_names_who_the_person_was(settings, no
     monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
     settings.offline = False
 
+    searched = []
+
     def plan(found):
-        monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([list(found)]))
+        monkeypatch.setattr(providers, "_search_each", lambda q, s: (searched.append(q), iter([list(found)]))[1])
         story = Story(id="frost", source="WFAA", source_kind="rss", title=title,
                       summary="Current congressman Marc Veasey, who once worked under Frost, announced his passing on social media Sunday.",
                       url="https://www.wfaa.com/article/news/local/former-texas-congressman-dies/287-1", published=now - timedelta(minutes=30),
@@ -16665,6 +16668,8 @@ def test_render_1361_an_obituarys_portrait_names_who_the_person_was(settings, no
 
     assert plan([stranger]).photo_id != "openverse-stranger"            # the name alone is a stranger
     assert plan([stranger, official]).photo_id == "commons-official"   # a 2003 portrait that names his office is him
+    # render 1362: and no search for this year's photos of a man who left office in 2005
+    assert searched and not any(re.search(r"\b20\d\d$", q) for q in searched), searched
 
 
 def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
