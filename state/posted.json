@@ -833,6 +833,11 @@
       "reason": "daily cap for crime reached",
       "title": "Woman shot after threatening police during Decatur traffic stop, police say"
     },
+    "46e57a255cde89ef": {
+      "at": "2026-12-28T00:45:18.936748+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Sunny and cool Sunday in store for North Texas"
+    },
     "a09ec52ee18df2aa": {
       "at": "2026-12-26T21:43:19.219195+00:00",
       "reason": "daily cap for crime reached",
@@ -852,6 +857,11 @@
       "at": "2026-12-27T18:14:08.437788+00:00",
       "reason": "daily cap for crime reached",
       "title": "Fight between brothers leads to late-night shooting at Grand Prairie apartment complex"
+    },
+    "fec0dc760ab46817": {
+      "at": "2026-12-28T00:45:18.936725+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "Sunny and slightly cooler in North Texas for Sunday"
     }
   },
   "flags": {},
@@ -12624,8 +12634,13 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
     },
+    "7d16f3d840b4f004": {
+      "at": "2026-12-28T00:37:04.500749+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "North Texas Goodwill chapter now offering AI skills training"
+    },
     "b26a65f8eb5758f5": {
-      "at": "2026-12-27T22:42:35.888270+00:00",
+      "at": "2026-12-28T00:37:04.500749+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Keller Police mourn officer who died following battle with cancer"
     },
