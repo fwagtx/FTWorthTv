@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-191227/01-cowboys-star-ceedee-lamb-lets-his-frustration-kn/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-191227/01-cowboys-star-ceedee-lamb-lets-his-frustration-kn/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys star CeeDee Lamb lets his frustration known over what he calls constant NFL fines",
+    "caption": "A day after his post on X, CeeDee Lamb says he has been fined after all 14 games for issues from blocks to cleats, socks and celebrations. CeeDee Lamb is at wit's end over fines from the NFL, and the Dallas Cowboys receiver is frustrated enough to believe the league is picking on one of its biggest stars.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/cowboys-star-ceedee-lamb-lets-his-frustation-known-over-what-he-calls-constant-nfl-fines/4122077/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "231811108df574f1",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Cowboys star CeeDee Lamb lets his frustration known over what he calls constant NFL fines",
+    "summary": "A day after his post on X, CeeDee Lamb says he has been fined after all 14 games for issues from blocks to cleats, socks and celebrations. CeeDee Lamb is at wit's end over fines from the NFL, and the Dallas Cowboys receiver is frustrated enough to believe the league is picking on one of its biggest stars. “Sure,” Lamb said when asked that very question Thursday. Lamb met with reporters a day after posting on X that he has “literally” been fined after all 14 games for violations ranging from blocks that were deemed illegal, to problems with cleats and socks, to inappropriate celebrations. “If you don't want me here, just say dat,” the seventh-year player wrote in a post that has generated nearly 80,000 likes and about 2,500 comments. Dallas (5-9) is home against Jacksonville (10-4) on Sunday night. The league doesn't announce fines, although they often end up becoming public through…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-star-ceedee-lamb-lets-his-frustation-known-over-what-he-calls-constant-nfl-fines/4122077/",
+    "published": "2026-12-27T21:06:11+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/cee-dee-fines.png?fit=1280,720&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-27T15:06:11-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6535
+  }
+}
