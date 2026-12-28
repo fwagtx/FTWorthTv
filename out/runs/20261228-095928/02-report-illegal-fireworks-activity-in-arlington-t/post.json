@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-28T16:24:28.621859+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-095928/02-report-illegal-fireworks-activity-in-arlington-t/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Report-Illegal-Fireworks-Activity-in-Arlington-Through-City-Webpage",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-095928/02-report-illegal-fireworks-activity-in-arlington-t/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "events",
+    "headline": "Report Illegal Fireworks Activity in Arlington Through City Webpage",
+    "caption": "Every year, people across the country experience unnecessary death, injury and/or property damage because of fireworks. People who are caught using fireworks illegally in the City of Arlington may face a fine up to $2,000.\n\nThe City of Arlington has an online form, available at www.arlingtontx.gov/reportfireworks, where residents can provide information about fireworks activity to the Arlington Fire Department’s 9-1-1 Dispatch Center.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Report-Illegal-Fireworks-Activity-in-Arlington-Through-City-Webpage\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "f63b208b3495f769",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Report Illegal Fireworks Activity in Arlington Through City Webpage",
+    "summary": "As the New Year’s holiday approaches, we are reminding our residents and visitors that it is illegal to use fireworks in the City of Arlington. Every year, people across the country experience unnecessary death, injury and/or property damage because of fireworks. People who are caught using fireworks illegally in the City of Arlington may face a fine up to $2,000. We recognize that neighborhoods across the city will still be filled with bangs, booms and bright flashes of colorful light as people celebrate the start of 2027 with illegal fireworks in their yards or at nearby parks. The City of Arlington has an online form, available at www.arlingtontx.gov/reportfireworks , where residents can provide information about fireworks activity to the Arlington Fire Department’s 9-1-1 Dispatch Center while keeping phone lines open for emergencies. Residents may use this online reporting tool to…",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Report-Illegal-Fireworks-Activity-in-Arlington-Through-City-Webpage",
+    "published": "2026-12-28T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/2/news/articles-illegal-fireworks.jpg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/2/news/articles-illegal-fireworks.jpg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "events",
+    "relevance": 2,
+    "score": 0.891
+  }
+}
