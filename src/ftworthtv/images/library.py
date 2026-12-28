@@ -1189,6 +1189,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
         have = [e for e in lib if e.get("topic") == topic and photo_key(e.get("id") or "") not in used and (root / e["file"]).exists()
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
                 and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
+                and not (topic in STADIUM_TOPICS and event_file_mismatch(e.get("title", ""), low))   # render 1371
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
                 and not (topic not in WEATHER_LIBRARY_TOPICS and weather_mismatch(e.get("title", ""), low))
                 and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
@@ -1250,6 +1251,31 @@ _CLOSING_TEXT_RE = re.compile(r"\b(?:clos(?:e|es|ed|ing|ure|ures)|shut(?:s|ting)
 def closing_file(title: str) -> bool:
     """A library file whose title shows a closed, closing or abandoned place: only for a story about a closing."""
     return bool(_CLOSING_FILE_RE.search(re.sub(r"[_]+", " ", title or "")))
+
+
+# Dec 27, render 1371: NBC 5's "Brad Sham in elite company, calls 1,000th Dallas Cowboys game" (the Jaguars visit AT&T
+# Stadium, so the stadium may stand in) drew "2017 Cotton Bowl Classic AT&T Stadium": WISCONSIN painted in the end zone and
+# a college crowd in red. A stadium file taken at another event (a bowl game, a cup match, an outdoor hockey game) shows that
+# event, not the team's game night: it stands in only for a story that names the event, and the year in its title when it
+# has one (a 2017 bowl game is not this year's)
+_EVENT_FILE_RE = re.compile(r"\b((?:cotton|super|rose|orange|sugar|fiesta|peach|frisco|armed forces|first responder|lendingtree|"
+                            r"new mexico|independence|holiday|alamo|citrus|gator|sun|texas) bowl|bowl classic|leagues cup|"
+                            r"gold cup|world cup|club world cup|stadium series|winter classic|wrestlemania|final four|"
+                            r"all-star game|championship game|big 12 championship|sec championship)\b", re.I)
+_YEAR_RE = re.compile(r"\b(?:19|20)\d\d\b")
+
+
+def event_file_mismatch(title: str, text: str) -> bool:
+    """A stadium file taken at an event the story does not name, or at another year's edition of it (render 1371)."""
+    t = re.sub(r"[_\s]+", " ", (title or "").lower())
+    m = _EVENT_FILE_RE.search(t)
+    if not m:
+        return False
+    low = (text or "").lower()
+    if m.group(1) not in low:
+        return True                                    # the 2017 Cotton Bowl for a Cowboys home game
+    years = set(_YEAR_RE.findall(t))
+    return bool(years) and not years & set(_YEAR_RE.findall(low))
 
 
 def brand_mismatch(title: str, text: str) -> bool:

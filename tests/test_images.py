@@ -1010,6 +1010,28 @@ def test_render_1027_a_film_sets_street_is_not_the_character(settings, monkeypat
     assert providers.find_photo("Spider-Man", settings, story_text=story, fallback=False) is None
 
 
+def test_render_1371_a_stadium_file_taken_at_another_event_stands_in_only_for_that_event():
+    """Dec 27, render 1371: NBC 5's Brad Sham milestone story (the Jaguars visit AT&T Stadium, so the stadium may stand in) drew
+    the library's "2017 Cotton Bowl Classic AT&T Stadium", WISCONSIN painted in the end zone. A stadium file whose title names
+    an event shows that event: only a story that names it, and the year in the file's title, takes it."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import event_file_mismatch, pick
+    root = Path(__file__).resolve().parents[1]
+    cotton = "File:2017 Cotton Bowl Classic AT&T Stadium.jpg"
+    sham = ("Brad Sham in elite company, calls 1,000th Dallas Cowboys game. Sham, at 77 the voice of the Cowboys for 48 years, "
+            "will call his 1,000th NFL game when the Jaguars visit AT&T Stadium.")
+    assert event_file_mismatch(cotton, sham)
+    assert event_file_mismatch(cotton, "Texas and Ohio State meet in the 2027 Cotton Bowl Classic at AT&T Stadium")  # another year
+    assert not event_file_mismatch(cotton, "A look back at Wisconsin's win in the 2017 Cotton Bowl Classic")
+    assert not event_file_mismatch("File:Arlington June 2020 2 (AT&T Stadium).jpg", sham)          # the building itself
+    assert not event_file_mismatch("File:AT&T Stadium Inside (Dec 2025).jpg", sham)
+    assert event_file_mismatch("File:NRG Stadium, LEAGUES CUP 2024 TIGRES INTER MIAMI.jnp.jpg", "Texans host the Colts at NRG Stadium")
+    for seed in range(40):                                  # the stadium's own files still stand in for its home games
+        got = pick(root, ["att-stadium"], text=sham, month=12, rng=random.Random(seed))
+        assert got is not None and "cotton-bowl" not in str(got.path), got
+
+
 def test_render_1370_a_protest_photo_is_not_the_film_and_a_box_office_story_searches_its_own_film(settings, monkeypatch):
     """Dec 27, render 1370: IGN's "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind
     Spider-Man in Weekend 2 at the Box Office" found no picture of Doomsday, went on to search "Spider-Man" (the film it

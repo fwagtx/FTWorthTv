@@ -2941,3 +2941,43 @@ def test_render_1333_the_blocklist_reaches_the_verb_forms_of_sexual_assault_and_
     assert blocked(_story("Fort Worth adds sexual harassment training for city staff"), terms) is None
     # every brand-safety term asked of the article's lead is a blocklist term as well
     assert set(settings.relevance["lead_blocklist"]) <= set(terms)
+
+
+def test_render_1371_a_persons_milestone_told_again_days_later_is_a_repeat(settings, tmp_path):
+    """Dec 27, render 1371: NBC 5's "Brad Sham in elite company, calls 1,000th Dallas Cowboys game" (the Dallas Morning News's
+    preview: he "will call his 1,000th NFL game Sunday") was drafted as that game was ending, five days after WFAA Sports' "The
+    voice behind it: Brad Sham's 1,000-game journey" went out, and every repeat check looked back two days. The same person and
+    the same milestone number are one piece of news for two weeks; another person, another number or a team's count is not."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import MILESTONE_REPEAT_HOURS, _milestones, same_milestone
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    wfaa = "The voice behind it: Brad Sham's 1,000-game journey"
+    nbc = "Brad Sham in elite company, calls 1,000th Dallas Cowboys game"
+    lead = ("After 48 years as the Cowboys' voice, Brad Sham will call his 1,000th NFL game Sunday. See why it's so rare. On "
+            "Sunday, Brad Sham will reach a milestone he didn't think was possible.")
+    assert same_milestone(nbc, lead, wfaa) and same_milestone(wfaa, "", nbc)
+    assert _milestones(nbc) == {1000} and _milestones(wfaa) == {1000}
+    assert _milestones("Coach Dana Reyes reaches 500 career wins") == {500}
+    assert _milestones("Pat Lee earns 100th win as Stars coach") == {100}
+    assert _milestones("Rangers' 2026 games move to a new TV home") == set()           # a year is not a count
+    assert _milestones("Stars win 5th straight game") == set()                           # a streak, not a milestone
+    assert not same_milestone("Merrill Reese calls 1,000th Philadelphia Eagles game", "", wfaa)   # another person
+    assert not same_milestone("Brad Sham calls 1,100th Dallas Cowboys game", "", wfaa)           # another milestone
+    assert not same_milestone("Dallas Cowboys play their 1,000th game", "", wfaa)               # a team's count, no person
+    assert MILESTONE_REPEAT_HOURS >= 10 * 24
+    story = Story(id="nbc5-sham-1000th", source="NBC 5 DFW", source_kind="rss", title=nbc, summary=lead,
+                  url="https://www.nbcdfw.com/news/sports/brad-sham-in-elite-company-calls-1000th-dallas-cowboys-game/4122100/",
+                  published=datetime(2026, 12, 28, 3, 42, tzinfo=timezone.utc), extra={"feed_tags": ["post"]})
+    now = datetime(2026, 12, 28, 4, 12, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "fresh.json"), now)
+    assert len(kept) == 1, dropped                                                      # alone, the milestone is news
+    posted_at = now - timedelta(days=5, hours=15)                                        # Dec 22, 7:20 am
+    first = Story(id="wfaa-sham-journey", source="WFAA Sports", source_kind="rss", title=wfaa, summary="",
+                  url="https://www.wfaa.com/article/sports/nfl/cowboys/brad-sham-1000-game-journey/287-1",
+                  published=posted_at - timedelta(hours=2))
+    state = State(tmp_path / "state.json")
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"), PublishResult(ok=True, publisher="dryrun", post_id="1"), posted_at,
+                 posted_at.astimezone(settings.tz).date().isoformat())
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and dropped[0][1].startswith("a person's milestone already posted: The voice behind it"), dropped

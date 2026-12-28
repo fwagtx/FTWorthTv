@@ -5602,6 +5602,37 @@ def same_reelection_headline(title: str, posted_title: str) -> bool:
     return bool(_NOT_RUNNING_RE.search(title or "")) and same_reelection_news(title, "", posted_title)
 
 
+# Dec 27, render 1371: NBC 5's "Brad Sham in elite company, calls 1,000th Dallas Cowboys game" (its lead the Dallas Morning
+# News's preview: he "will call his 1,000th NFL game Sunday") was drafted as that game was ending, five days after WFAA
+# Sports' "The voice behind it: Brad Sham's 1,000-game journey" went out on Dec 22, and every repeat check looked back two
+# days. A person's milestone is one piece of news, told in the days before it and on the day: the same person and the same
+# number (an ordinal of 100 or more, or a count of games, wins and the like) is a repeat for two weeks
+_MILESTONE_RE = re.compile(r"\b(\d{1,2},\d{3}|\d{3,4})(?:st\b|nd\b|rd\b|th\b|-(?:game|win|goal|point|hit|start|appearance|"
+                           r"broadcast|call|yard|strikeout|save|homer|touchdown)s?\b| (?:career |nfl |nba |nhl |mlb |"
+                           r"regular-season |straight |consecutive )?(?:games|wins|victories|goals|points|hits|starts|"
+                           r"appearances|broadcasts|strikeouts|saves|home runs|touchdowns|yards)\b)", re.I)
+MILESTONE_REPEAT_HOURS = 14 * 24
+
+
+def _milestones(text: str) -> set[int]:
+    """The milestone numbers a headline counts: "1,000th", "1,000-game", "500 career wins" (100 and up, never a year)."""
+    out = set()
+    for m in _MILESTONE_RE.finditer(text or ""):
+        n = int(m.group(1).replace(",", ""))
+        if n >= 100 and not ("," not in m.group(1) and 1900 <= n <= 2099):
+            out.add(n)
+    return out
+
+
+def same_milestone(title: str, summary: str, posted_title: str) -> bool:
+    """The same person's same milestone told again (render 1371): both headlines count the same milestone number, and a
+    person the posted headline names in full is named in full in the new headline or its lead."""
+    if not _milestones(title) & _milestones(posted_title):
+        return False
+    posted = full_names(posted_title)
+    return bool(posted and posted & full_names(f"{title or ''}. {(summary or '')[:300]}"))
+
+
 # Dec 3, render 487: NBC 5's "H-E-B confirms expansion plans include North Arlington" went out at 1:20 pm while FOX 4's "H-E-B
 # to open its first store in Arlington" waited to be tried again: one business's new store in one city is one piece of news,
 # however each outlet words it
@@ -9597,6 +9628,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if state.has(story.id):
             dropped.append((story, "already posted"))
+            continue
+        twin = state.recent_title_like(story.title, now, hours=MILESTONE_REPEAT_HOURS,
+                                       match=lambda x, y: same_milestone(x, story.summary or "", y))
+        if twin:
+            dropped.append((story, f"a person's milestone already posted: {twin[:60]}"))   # render 1371
             continue
         twin = next((t for t in recent_titles if same_story(story.title, t) or same_event(story.title, story.summary or "", t)
                      or same_killing(story.title, story.summary or "", t)), None)       # one Dallas murder, four outlets (render 749)
