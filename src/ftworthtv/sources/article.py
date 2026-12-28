@@ -35,9 +35,12 @@ _NOT_STORY_RE = re.compile(r"<(figure|figcaption|aside|style|script|noscript)[^>
 # a site's own notices are not the story: Nov 25, the City of Fort Worth's "Work session ..." page closed with its newsletter
 # sign-up, its accessibility notice and the sign-up box's CSS, and the template caption ended "Accommodations are available
 # for residents who have accessibility requirements."
+# Dec 28, render 1383: the City of Arlington's release pages open their story block with the newsletter sign-up, "Stay informed
+# with this twice-weekly e-newsletter sent right to your inbox.", and it led the page's text ahead of the release's own lead
 _SITE_NOTICE_RE = re.compile(r"\b(?:get articles like this|subscribe to city news|accommodations are available|accessibility (?:requirements|"
                              r"accommodations)|request accommodations|solicitud de acomodaci|get email updates|get connected\. stay informed|"
-                             r"mailing/physical address)|\{[^{}]*:[^{}]*;", re.I)
+                             r"mailing/physical address|stay informed with (?:this|our)\b[^.]{0,60}?\bnewsletter|"
+                             r"(?:e-?)?newsletter sent (?:right |straight |directly )?to your inbox)|\{[^{}]*:[^{}]*;", re.I)
 _CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)\b[^>]*class=\"[^\"]*(?:caption|credit|photo-info|image-info)[^\"]*\"[^>]*>.*?</\1>", re.I | re.S)
 _BYLINE_TAIL_RE = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")   # "Michael Cavazos for The Texas Tribune", "(Cristian ArguetaSoto | Fort Worth Report)"
 # Dec 18, render 985: the Texas Tribune's "Drawn out of his seat, Fort Worth's Marc Veasey leaves Congress calling for fair maps
@@ -255,6 +258,7 @@ def parse_article(html: str, base_url: str) -> dict:
         "title": strip_html(meta.get("og:title") or ""),
         "description": strip_html(meta.get("og:description") or meta.get("description") or ""),
         "summary": truncate(" ".join(paragraphs), 900),
+        "text": " ".join(paragraphs)[:12000],         # the whole story, for finding where a feed's excerpt sits (render 1383)
         "image": image,
         "credit": photo_credit(html, meta),
         "caption": next((strip_html(c).strip()[:240] for c in _FIGCAPTION_RE.findall(html)[:1]), ""),
@@ -268,7 +272,10 @@ def parse_article(html: str, base_url: str) -> dict:
 # description, the release's third sentence ("The space will allow construction of a modern, destination library ..."), and the
 # caption opened on a space it never named: the 1.38 acres on Summit Avenue and the residents asked for ideas were in the two
 # sentences before it. A release's description is whichever sentence its editor picked; when it comes from further down the
-# page, the page's own lead goes first
+# page, the page's own lead goes first. Dec 28, render 1383: the City of Arlington's "Report Illegal Fireworks Activity in
+# Arlington Through City Webpage" came with its eleventh sentence, "Residents may also call the Arlington Fire Department's
+# non-emergency phone line ...", past the 900 characters of the page's summary, so it was never found there and the caption
+# was that one sentence, "also" and all, with nothing of the webpage. The excerpt is looked for in the whole story
 _WS_RE = re.compile(r"\s+")
 
 
@@ -304,7 +311,7 @@ def enrich(story: Story) -> Story:
         story.image_credit = f"Photo: {info['credit']}"
         if story.source.lower() not in info["credit"].lower():
             story.image_credit += f" / {story.source}"
-    if ((len(story.summary) < 120 or later_excerpt(story.summary, info.get("summary", "")))
+    if ((len(story.summary) < 120 or later_excerpt(story.summary, info.get("text") or info.get("summary", "")))
             and (info.get("summary") or info.get("description"))):
         story.summary = info.get("summary") or info["description"]
     if story.published is None and info.get("published"):

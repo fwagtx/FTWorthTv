@@ -1102,6 +1102,24 @@ def stale_meeting_recap(story: Story, now: datetime) -> bool:
 
 
 _FIRST_PERSON_RE = re.compile(r"^(?:I|I'm|I’m|I've|I’ve|I'd|I’d|My)\b")
+# Dec 28, render 1383: the City of Arlington's fireworks release speaks as the city: "As the New Year's holiday approaches, we are
+# reminding our residents and visitors that it is illegal to use fireworks ...", "We recognize that neighborhoods across the city
+# will still be filled with bangs ...", "Let's work together ...". On our page "we" and "our" are ours. A sentence whose writer
+# speaks as "we", "our" or "us" is the release's (or the newsroom's) own voice, never a line of our caption; words inside
+# quotation marks are someone else's and stay. "Our Lady of Guadalupe" and the other churches named "Our ..." are names, and so
+# is a capitalized "We" or "Our" inside a sentence (a fund or a show's title); "US" is the country
+_ISSUER_VOICE_RE = re.compile(r"\b(?:we|our|ours|ourselves|us|let['’]s)\b|^\W*(?:We|Let['’]s)\b|"
+                              r"^\W*Our\b(?! (?:Lady|Mother|Savior|Saviour|Redeemer|Father|Town)\b)")
+_QUOTED_RE = re.compile(r"“[^”]*”|\"[^\"]*\"")
+
+
+def issuer_voice(sentence: str) -> bool:
+    """Does the sentence's writer speak as "we", "our" or "us", outside quotation marks? (render 1383) A sentence whose
+    quotation opens or closes in another sentence is someone else's words in part, and is left alone."""
+    sentence = sentence or ""
+    if sentence.count('"') % 2 or sentence.count("“") != sentence.count("”"):
+        return False
+    return bool(_ISSUER_VOICE_RE.search(_QUOTED_RE.sub(" ", sentence).strip()))
 # Dec 9, render 685: CultureMap's "After decades of wearing its rompers and pajamas, it seems America has outgrown The Children's
 # Place." opened a store-closing caption: "it seems" is the writer's guess, never a fact, unless somebody is quoted saying it
 _WRITER_GUESS_RE = re.compile(r"\bit (?:seems|would seem|appears|looks like|sounds like)\b", re.I)
@@ -1145,8 +1163,14 @@ def _story_start(text: str, limit: int = 220) -> str:
 
 
 # a long sentence's trailing participle phrase is detail: ", kicking off Thanksgiving week and celebrating the annual ..."
+# Dec 28, render 1383: the City of Arlington's "The City of Arlington has an online form, available at
+# www.arlingtontx.gov/reportfireworks, where residents can provide information about fireworks activity to the Arlington Fire
+# Department's 9-1-1 Dispatch Center while keeping phone lines open for emergencies." (262 characters) was the release's news
+# and went whole for its length. What a sentence's "while keeping ..." (or "while allowing ...") adds is the benefit of the
+# main clause, and it trails it with or without a comma
 _TRAILING_PHRASE_RE = re.compile(r",\s+(?!according\b)(?:[a-z]{3,}ing|which|while|as well as|along with|tucked|located|nestled|"
-                                  r"housed|situated|perched|known for|famous for|who)\b")
+                                  r"housed|situated|perched|known for|famous for|who)\b|"
+                                  r"\s+while (?:keeping|allowing|freeing|maintaining|ensuring|preserving)\b")
 # Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas' longtime disaster chief as she confronts risks from
 # climate change" led with "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under
 # Gov.-elect Gina Hinojosa, who has made disaster preparedness a priority as she prepares to assume office and confront the
@@ -1999,6 +2023,16 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
     text = _story_start(_SCRIPT_CUT_RE.sub(" ", text), limit)
     text = _POSITION_CAPTION_RE.sub("", text)
     text = _drop_editors_note(text)                    # the note is the outlet's, not the story's (render 1134)
+    whole_text: list[str] = []
+    for p in _split_sentences(text):                   # a quotation that runs over two sentences is one ("We are aware ... our ...")
+        if whole_text and (whole_text[-1].count('"') % 2 == 1 or whole_text[-1].count("“") != whole_text[-1].count("”")):
+            whole_text[-1] = f"{whole_text[-1]} {p}"
+        else:
+            whole_text.append(p)
+    if any(issuer_voice(p) for p in whole_text):
+        # the release's own "we" goes before the lead is measured, or it takes the room of the sentences after it: Arlington's
+        # "we are reminding our residents ..." and "We recognize ..." filled the 650 characters before the webpage (render 1383)
+        text = " ".join(p for p in whole_text if not issuer_voice(p))
     cut_short = len(text) > lead
     if cut_short:
         text = text[:lead]
@@ -2084,6 +2118,8 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "... turned shooting in Dallas" under an Arlington headline (render 576)
         if _FIRST_PERSON_RE.match(part):
             continue                                          # "I typically start my mornings walking my dogs": a resident's essay, not news
+        if issuer_voice(part):
+            continue                                          # "we are reminding our residents ...": the city's own voice (render 1383)
         if _in_exchange(merged, k):
             continue                                          # "“Your hair,” Tran’s public relations agent said.": a scene's dialogue (render 834)
         if _WRITER_GUESS_RE.search(part) and not re.search(r"\b(?:said|says|according to|told|wrote|stated)\b", part):

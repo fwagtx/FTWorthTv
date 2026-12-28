@@ -18150,3 +18150,60 @@ def test_render_1378_the_governor_elect_is_shown_by_her_own_portrait(settings, n
     assert [d.story.id for d in report.drafts] == ["gh1"], report.skipped
     assert report.drafts[0].image.photo_id == "lib-lbj-foundation-dig14017-031-32144843083-jpg"
     assert "LBJ Library" in report.drafts[0].image.credit and "Public domain" in report.drafts[0].image.credit
+
+
+ARLINGTON_FIREWORKS_PAGE = """<html><head>
+<meta property="og:title" content="Report Illegal Fireworks Activity in Arlington Through City Webpage">
+<meta property="og:description" content="Residents may also call the Arlington Fire Department&#8217;s non-emergency phone line at 817-274-4444 to report fireworks activity.">
+</head><body><div class="article">
+<h1>Report Illegal Fireworks Activity in Arlington Through City Webpage</h1>
+<p>Stay informed with this twice-weekly e-newsletter sent right to your inbox.</p>
+<p>As the New Year&#8217;s holiday approaches, we are reminding our residents and visitors that it is illegal to use fireworks in the City of Arlington. Every year, people across the country experience unnecessary death, injury and/or property damage because of fireworks.</p>
+<p>People who are caught using fireworks illegally in the City of Arlington may face a fine up to $2,000.</p>
+<p>We recognize that neighborhoods across the city will still be filled with bangs, booms and bright flashes of colorful light as people celebrate the start of 2027 with illegal fireworks in their yards or at nearby parks.</p>
+<p>The City of Arlington has an online form, available at <a href="https://www.arlingtontx.gov/reportfireworks">www.arlingtontx.gov/reportfireworks</a> , where residents can provide information about fireworks activity to the Arlington Fire Department&#8217;s 9-1-1 Dispatch Center while keeping phone lines open for emergencies.</p>
+<p>Residents may use this online reporting tool to report illegal fireworks activity and ongoing loud noises starting at 7 p.m. Thursday, Dec. 31, 2026, through 3 a.m. Friday, Jan. 1, 2027. The form will only be available during this time frame.</p>
+<p>Residents may also call the Arlington Fire Department&#8217;s non-emergency phone line at 817-274-4444 to report fireworks activity at any time.</p>
+<p>Let's work together to ensure everyone has a safe and enjoyable start to 2027.</p>
+</div></body></html>"""
+
+
+def test_render_1383_rules(settings, now, monkeypatch):
+    """Dec 28, render 1383: the City of Arlington's "Report Illegal Fireworks Activity in Arlington Through City Webpage" came
+    with its eleventh sentence as the listing's teaser ("Residents may also call ..."), past the 900 characters of the page's
+    summary, and the caption was that one sentence, "also" and all, with nothing of the webpage. The teaser is looked for in the
+    whole page; the newsletter sign-up that opens the page is not the story; the city's own "we" and "our" are not ours; and the
+    262-character sentence that is the news keeps its main clause."""
+    from ftworthtv.sources import article
+    from ftworthtv.writer import issuer_voice, trim_trailing_phrase
+    url = "https://www.arlingtontx.gov/News-Articles/2026/December/Report-Illegal-Fireworks-Activity-in-Arlington-Through-City-Webpage"
+    teaser = "Residents may also call the Arlington Fire Department’s non-emergency phone line at 817-274-4444 to report fireworks activity."
+    monkeypatch.setattr(article, "fetch_article", lambda u: article.parse_article(ARLINGTON_FIREWORKS_PAGE, u))
+    info = article.parse_article(ARLINGTON_FIREWORKS_PAGE, url)
+    assert not info["summary"].startswith("Stay informed"), info["summary"][:80]
+    assert teaser[:60] not in info["summary"] and teaser[:60] in info["text"]
+    story = Story(id="f63b208b3495f769", source="City of Arlington", source_kind="rss",
+                  title="Report Illegal Fireworks Activity in Arlington Through City Webpage", summary=teaser, url=url,
+                  official=True, category_hint="community", extra={"scope": "local"}, published=now - timedelta(minutes=30))
+    article.enrich(story)
+    assert story.summary.startswith("As the New Year’s holiday approaches"), story.summary[:80]
+    copy = template_copy(story, settings, now)
+    assert "www.arlingtontx.gov/reportfireworks" in copy.caption, copy.caption
+    assert "may face a fine up to $2,000" in copy.caption, copy.caption
+    for words in ("we are reminding", "our residents", "We recognize", "Let's work", "may also call", "Stay informed"):
+        assert words not in copy.caption, (words, copy.caption)
+    news = ("The City of Arlington has an online form, available at www.arlingtontx.gov/reportfireworks, where residents can provide "
+            "information about fireworks activity to the Arlington Fire Department’s 9-1-1 Dispatch Center while keeping phone lines "
+            "open for emergencies.")
+    assert trim_trailing_phrase(news, 220).endswith("Arlington Fire Department’s 9-1-1 Dispatch Center."), trim_trailing_phrase(news, 220)
+    # the release's own voice: "we", "our", "us", "let's" outside quotation marks; quoted words and names stay
+    assert issuer_voice("As the holiday approaches, we are reminding our residents that fireworks are illegal.")
+    assert issuer_voice("Let's work together to ensure everyone has a safe and enjoyable start to 2027.")
+    assert issuer_voice("Our crews will be out all night.")
+    assert issuer_voice("Police asked us not to share the address.")
+    assert not issuer_voice("“We are working to restore power,” the utility’s spokesman said.")
+    assert not issuer_voice('"We will not stop," the chief said Monday.')
+    assert not issuer_voice("Parishioners gathered at Our Lady of Guadalupe Cathedral on Saturday.")
+    assert not issuer_voice("Our Lady of Guadalupe Cathedral will hold three Masses on Dec. 12.")
+    assert not issuer_voice("The US Department of Transportation awarded the grant on Tuesday.")
+    assert not issuer_voice("Residents may call the non-emergency line at 817-274-4444 at any time.")
