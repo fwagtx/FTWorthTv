@@ -48,6 +48,12 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # stranger's portrait (a young man of the same name); Commons' "Category:Martin Frost" is a German WWI illustrator's 55 battle
     # paintings, so his own portrait is looked for by name and office only, and checked by eye
     "martin-frost": ([], ["Martin Frost congressman", "Martin Frost official portrait", "Martin Frost Texas", "Martin Frost"]),
+    # Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas’ longtime disaster chief ..." searched the
+    # governor-elect and found only a 2024 convention photo of four lawmakers, three of whom the story never names; refused
+    # (companion rule), the story waits with no picture. She takes office in January and will lead statewide news every
+    # week, so her own portrait is looked for once and checked by eye
+    "gina-hinojosa": (["Gina Hinojosa"], ["Gina Hinojosa", "Gina Hinojosa Texas House", "Gina Hinojosa governor",
+                                          "Gina Hinojosa portrait"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
     "downtown": (["Downtown Fort Worth, Texas"], ["Downtown Fort Worth street"]),
     "sundance-square": (["Sundance Square (Fort Worth, Texas)"], ["Sundance Square Fort Worth"]),
