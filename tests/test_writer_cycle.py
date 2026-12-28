@@ -16643,7 +16643,7 @@ def test_render_1361_an_obituarys_portrait_names_who_the_person_was(settings, no
     monkeypatch.setenv("FTWTV_PHOTO_REVIEW", "session")
     still = tmp_path / "portrait.jpg"
     Image.new("RGB", (1600, 2000), (120, 120, 130)).save(still)
-    stranger = providers.PhotoCandidate(id="openverse-stranger", url="https://x/stranger.jpg", credit="Photo: Creaspace (CC BY-SA 4.0) via Wikimedia",
+    stranger = providers.PhotoCandidate(id="openverse-stranger", url="https://x/stranger.jpg", credit="Photo: a Commons uploader (CC BY-SA 4.0) via Wikimedia",
                                         license="openverse-cc", provider="openverse", title="Martin Frost",
                                         source_url="https://commons.wikimedia.org/wiki/Special:Redirect/page/116429011", width=4000, height=2600)
     official = providers.PhotoCandidate(id="commons-official", url="https://x/official.jpg",

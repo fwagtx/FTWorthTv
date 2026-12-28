@@ -101,6 +101,7 @@ WINDOW_OPENING_HOURS = 24 * 30   # an application or ticket window announced for
 FATAL_TWIN_HOURS = 18             # one deadly incident told by two outlets, hours apart (render 342), from the later story's own time
 SMALL_CITY_ARREST_HOURS = 24 * 4  # a small city's shooting arrest we posted, reported again by a slower outlet (render 888)
 DWI_MURDER_HOURS = 24 * 4         # a drunk driver charged with murder over a crash death, told again days later (render 930)
+DATED_TWIN_HOURS = 24 * 7         # a story under our post's headline whose lead dates its news on or before our post (render 1364)
 TEXT_CARD_CATEGORIES = ("crime", "breaking", "traffic", "weather", "sports")   # hard news and results may go out as a text card when no licensed picture exists
 # Dec 19, render 1041: WFAA's YouTube "Firefighters from multiple agencies responding to fire near southwest Fort Worth"
 # ("Firefighters from Fort Worth, Everman, Edgecliff Village and other cities are responding to the incident."), out half an
@@ -551,6 +552,26 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                             same_introduction(story.title, story.summary or "", posted_title):
                         twin = posted_title
                         break
+                # Dec 27, render 1364: NBC 5's Sunday copy of the AP's "Cowboys star CeeDee Lamb lets his frustration known over
+                # what he calls constant NFL fines" ("Lamb said ... Thursday") came 72 hours and 16 minutes after CBS's Thursday post
+                # of the same remarks ("... frustrated over what he calls constant NFL fines"), past the three-day window above: a
+                # story under our post's headline whose lead dates its news on or before our post's day is the news we posted,
+                # for a week
+                told = min(d for d in (inc_day, said_day) if d) if (inc_day or said_day) else None
+                if not twin and told:
+                    from .filters import same_story as _same_headline
+                    for info in (state.data.get("posted", {}) or {}).values():
+                        if not isinstance(info, dict):
+                            continue
+                        try:
+                            at = datetime.fromisoformat(info.get("at", ""))
+                        except Exception:
+                            continue
+                        age = (now - at).total_seconds() if at.tzinfo else -1
+                        if 0 <= age <= DATED_TWIN_HOURS * 3600 and told <= at.astimezone(settings.tz).date() and \
+                                _same_headline(story.title, info.get("title", "")):
+                            twin = info.get("title", "")
+                            break
             if not twin:
                 # Dec 3, render 478: WFAA's article on the youth mentorship program drafted while WFAA's video of the same
                 # interview waited for its 10:06 slot: one outlet's article and video of a story are one post

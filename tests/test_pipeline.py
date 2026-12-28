@@ -615,6 +615,40 @@ def test_the_same_peoples_words_and_one_outlets_article_of_its_video_are_the_sam
     assert why["wfaa"].startswith("same news already posted: Arlington mother said")
 
 
+def test_render_1364_a_story_under_our_headline_its_lead_dates_before_our_post_is_the_news_we_posted(settings, now):
+    """Dec 27, render 1364: NBC 5's Sunday copy of the AP's "Cowboys star CeeDee Lamb lets his frustration known over what he
+    calls constant NFL fines" ("Lamb said ... Thursday") came 72 hours and 16 minutes after CBS's Thursday post of the same
+    remarks, past the three-day window. `now` is a Thursday: the post went out on the Monday."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["cbs"] = {"at": (now - timedelta(hours=72, minutes=16)).isoformat(), "category": "sports", "scope": "local",
+                                   "kind": "rss", "source": "CBS News Texas",
+                                   "title": "Cowboys star CeeDee Lamb frustrated over what he calls constant NFL fines"}
+    state.save()
+    settings.max_posts = 3
+    lead = ("A day after his post on X, CeeDee Lamb says he has been fined after all 14 games for issues from blocks to cleats, "
+            "socks and celebrations. CeeDee Lamb is at wit's end over fines from the NFL, and the Dallas Cowboys receiver is "
+            "frustrated enough to believe the league is picking on one of its biggest stars. \u201cSure,\u201d Lamb said when "
+            "asked that very question {day}.")
+
+    def story(sid, day):
+        return Story(id=sid, source="NBC 5 DFW", source_kind="rss",
+                     title="Cowboys star CeeDee Lamb lets his frustration known over what he calls constant NFL fines",
+                     summary=lead.format(day=day), url=f"https://www.nbcdfw.com/news/sports/blue-star/cowboys-ceedee-lamb-fines/{sid}/",
+                     published=now - timedelta(hours=1), category_hint="sports", always_relevant=True)
+
+    report = run(settings, now=now, stories=[story("old", "Monday")], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts and why.get("old", "").startswith("same news already posted: Cowboys star CeeDee Lamb frustrated"), \
+        (why, report.dropped)
+    # what he says after our post went out is news of its own
+    report = run(settings, now=now, stories=[story("new", "Wednesday")], publisher_name="dryrun")
+    assert not any(r.startswith("same news already posted") for s, r in report.skipped if s.id == "new"), report.skipped
+
+
 def test_a_texas_wide_story_its_lead_makes_a_crime_meets_the_other_metro_rule(settings, now, monkeypatch):
     """Dec 3, render 479: KHOU's Supreme Court story passed the filter as "other" on its feed teaser and became crime on its
     lead: a Texas-wide story the lead makes a crime, a crash or a fire meets the same rule as one whose teaser did."""
