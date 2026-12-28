@@ -1841,6 +1841,26 @@ _PAST_YEAR_RE = re.compile(r"\b(?:throughout|during|over)\s+(?:the\s+(?:past\s+)
                            re.I)   # the year's whole span: "a closer look at the jobs report ... this year" is the report
 _TAKES_EFFECT_RE = re.compile(r"\b(?:tak(?:e|es|ing)|go(?:es|ing)?\s+into|went\s+into)\s+effect\b|\bkick(?:s|ing)?\s+in\b|"
                               r"\bnew\s+laws?\b|\bresolutions?\b", re.I)
+# Dec 28, render 1376: The Texas Tribune's "A look at some of The Texas Tribune’s best reads of 2026" ("It was another
+# history-making year in Texas. Here’s some of the best stories we reported along the way.") passed this rule, which wanted a
+# rank word to open the headline and stories, photos or moments after it, and was drafted for 9:00 with the Tribune's Austin
+# skyline and a caption in the Tribune's own voice ("the best stories we reported"). A headline that offers a look at the
+# year's best, top or most-read reads, stories, articles or pieces ("A look at some of the Tribune's best reads of 2026", "A
+# look back at our top stories of the year") is the same look back, and so is a lead in a year's setting in which an outlet
+# offers the best stories it reported. A look at the best places to see the fireworks, the top stories to watch in 2027 and
+# a novel named among the best reads of 2026 are not
+_YEAR_BEST_LOOK_RE = re.compile(
+    r"^\W*(?:a\s+|our\s+)?(?:(?:closer|quick|brief|final)\s+)?(?:look|glance)\s+(?:back\s+)?(?:at|on)\s+"
+    r"(?:(?:some|a\s+few|many|\d{1,2}|five|ten)\s+of\s+)?(?:the\s+|our\s+|[^,:;!?]{1,40}?['’]s?\s+)?(?:\d{1,2}\s+)?"
+    r"(?:best|top|favorite|favourite|biggest|most[- ](?:read|popular|viewed|shared))\s+(?:[\w'’&.-]+\s+){0,2}?"
+    r"(?:reads|stories|articles|pieces|reporting|journalism|photos|moments|headlines)\s+(?:of|in|from)\s+(?:the\s+year\b|20\d\d\b)",
+    re.I)
+_OWN_BEST_STORIES_RE = re.compile(
+    r"\b(?:best|top|favorite|favourite|most[- ](?:read|popular|important))\s+(?:[\w'’-]+\s+){0,2}?"
+    r"(?:stories|reads|articles|pieces|reporting|journalism)\s+(?:that\s+)?"
+    r"(?:we(?:['’]ve)?|our\s+(?:staff|reporters|newsroom|journalists))\s+(?:have\s+)?"
+    r"(?:reported|published|wrote|written|told|produced|ran|run|did|done|covered|brought\s+you)\b", re.I)
+_YEAR_WORD_RE = re.compile(r"\b(?:year|20\d\d)\b", re.I)
 
 
 def year_close_look(title: str, summary: str = "") -> bool:
@@ -1866,7 +1886,9 @@ def year_lookback(title: str, summary: str = "") -> bool:
     to know about the bond' do not. 'The 10 top Fort Worth arts stories that took center stage in 2026', a lead that says "as we
     look back at the most-read arts stories of 2026", and the writer's year-end roundups ('Five Stories That Defined Arlington in
     2026') count too, and are dropped before they take a writer's slot (render 1193), as does a headline that names the
-    year's stories ('Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories', render 1231)."""
+    year's stories ('Taylor Sheridan & Ella Langley lead Fort Worth's 2026 entertainment stories', render 1231), and an
+    outlet's look at its best reads of the year ('A look at some of The Texas Tribune's best reads of 2026', or a lead that
+    offers 'the best stories we reported', render 1376)."""
     t = title or ""
     if _YEAR_LOOKBACK_TITLE_RE.search(t):
         return True
@@ -1878,6 +1900,11 @@ def year_lookback(title: str, summary: str = "") -> bool:
         return True
     if year_close_look(t, summary):
         return True                         # "As 2026 comes to a close, here's a look at ..." (render 1335)
+    if _YEAR_BEST_LOOK_RE.search(t):
+        return True                         # "A look at some of The Texas Tribune's best reads of 2026" (render 1376)
+    lead = (summary or "")[:300]
+    if _OWN_BEST_STORIES_RE.search(lead) and _YEAR_WORD_RE.search(f"{t} {lead}"):
+        return True                         # "Here's some of the best stories we reported along the way" (render 1376)
     from .writer import year_roundup
     if year_roundup(t):
         return True

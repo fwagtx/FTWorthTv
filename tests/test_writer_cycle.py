@@ -17966,3 +17966,34 @@ def test_render_1374_rules(settings, tmp_path):
                  title="Fort Worth restaurant opens second location on Magnolia Avenue",
                  summary="The family-owned Venezuelan restaurant opens its second location Saturday.", extra={"scope": "local"})
     assert infer_category(menu) == "food"
+
+
+def test_render_1376_an_outlets_look_at_its_best_reads_of_the_year_is_a_look_back(settings, now):
+    """Dec 28, render 1376: The Texas Tribune's "A look at some of The Texas Tribune’s best reads of 2026" ("It was another
+    history-making year in Texas. Here’s some of the best stories we reported along the way.") passed the year-end rules, which
+    wanted a rank word to open the headline and stories, photos or moments after it, and was drafted for 9:00 with the
+    Tribune's Austin skyline and a caption in the Tribune's own voice ("the best stories we reported")."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    title = "A look at some of The Texas Tribune’s best reads of 2026"
+    lead = ("It was another history-making year in Texas. Here’s some of the best stories we reported along the way. 2026 was a "
+            "big year for Texas. In November, the state changed its political stripes for the first time in decades.")
+    assert year_lookback(title) and year_lookback(title, lead)
+    assert year_lookback("The Texas Tribune's year in reporting", lead)                 # the lead alone says so
+    for t in ("A look back at our top stories of the year", "A look at 10 of the Fort Worth Report's most-read stories of 2026",
+              "A quick look at the best reads from 2026", "A look at the Star-Telegram's biggest stories of 2026"):
+        assert year_lookback(t), t
+    # what is to come, a book on a list, one day's photos, the morning's news, a reporter's own work and an award stay
+    for t in ("A look at the best places to watch New Year's Eve fireworks in 2026", "A look at the top stories to watch in 2027",
+              "Fort Worth author's novel named among the best reads of 2026",
+              "A look at the best moments from Saturday's Parade of Lights", "A look at the top stories in Fort Worth this morning",
+              "A look at the best reads coming to Fort Worth shelves in 2027", "A look at Fort Worth's new laws taking effect in 2027"):
+        assert not year_lookback(t), t
+    assert not year_lookback("Longtime Star-Telegram reporter dies at 81",
+                             "Some of the best stories she reported this year won statewide awards, colleagues said.")
+    assert not year_lookback("Fort Worth Report wins national award", "The best stories we reported won three honors.")  # no year
+    story = Story(id="tt1376", source="The Texas Tribune", source_kind="rss", title=title, summary=lead,
+                  url="https://feeds.texastribune.org/link/16799/17577868/texas-tribune-best-reads-2026",
+                  published=now - timedelta(hours=1), extra={"scope": "texas"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
