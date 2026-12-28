@@ -820,6 +820,11 @@
     }
   },
   "deferred": {
+    "0936609ca9a124d5": {
+      "at": "2026-12-28T04:14:39.320258+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Plano police arrest suspect in armed robbery of business involving cash, gold and jewelry"
+    },
     "128343390e09aae8": {
       "at": "2026-12-28T00:49:44.962115+00:00",
       "reason": "daily cap for weather reached",
@@ -854,6 +859,11 @@
       "at": "2026-12-28T02:13:52.001729+00:00",
       "reason": "daily cap for crime reached",
       "title": "21-year-old charged in possible road rage shooting in Kaufman County, officials say"
+    },
+    "c528e09b401ba4c5": {
+      "at": "2026-12-28T04:14:39.320249+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Family releases Ring camera video of fatal Irving police shooting on Christmas Eve"
     },
     "d06bd7a6840b7edd": {
       "at": "2026-12-27T21:46:22.202794+00:00",
@@ -10007,6 +10017,11 @@
       "at": "2026-11-22T19:19:33.795690+00:00",
       "reason": "KVUE's 1963 JFK archive replay to watch on its site, not today's news (archive rule added)"
     },
+    "1143e0526e9a55eb": {
+      "at": "2026-12-28T04:14:39.319463+00:00",
+      "reason": "repeat of the Dec 22 Sham 1,000-game post; 'will call ... Sunday' preview as the game ends; photo is Wisconsin's 2017 Cotton Bowl",
+      "title": "Brad Sham in elite company, calls 1,000th Dallas Cowboys game"
+    },
     "1207396212280a8b": {
       "at": "2026-12-06T20:13:48.459291+00:00",
       "reason": "problem: photo does not show the subject: a downtown skyline on a clear day for gusty winds and a cold front",
@@ -12693,6 +12708,11 @@
       "at": "2026-12-27T20:42:33.847309+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office"
+    },
+    "ebb36405e7064a48": {
+      "at": "2026-12-28T04:12:38.405282+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "‘Texas has lost a giant': Former U.S. Rep. Martin Frost dies at 84"
     },
     "fc0441dc64d1a6ad": {
       "at": "2026-12-27T18:12:25.039936+00:00",
