@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 12
+    "2026-12-28": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -428,7 +428,7 @@
       "crime": 2,
       "events": 1,
       "food": 1,
-      "politics": 1,
+      "politics": 2,
       "sports": 3,
       "traffic": 3,
       "weather": 1
@@ -629,7 +629,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 12
+      "rss": 13
     }
   },
   "daily_by_scope": {
@@ -833,7 +833,7 @@
     },
     "2026-12-28": {
       "dfw": 6,
-      "local": 5,
+      "local": 6,
       "texas": 1
     }
   },
@@ -868,6 +868,11 @@
       "reason": "daily cap for crime reached",
       "title": "Woman shot after threatening police during Decatur traffic stop, police say"
     },
+    "31a61740b9f802b5": {
+      "at": "2026-12-28T22:45:19.144385+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "North Texas man arrested for fatal northwest Dallas shooting"
+    },
     "39ff041a2d34fdf9": {
       "at": "2026-12-28T13:16:46.608666+00:00",
       "reason": "daily cap for crime reached",
@@ -892,6 +897,11 @@
       "at": "2026-12-28T15:47:31.935115+00:00",
       "reason": "daily cap for crime reached",
       "title": "Irving DUI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, officials say"
+    },
+    "794a7b35c19f06eb": {
+      "at": "2026-12-28T22:45:19.144407+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "18 people charged in Dallas-based bank takeover scheme"
     },
     "9193d3cc9505779a": {
       "at": "2026-12-28T19:23:28.022824+00:00",
@@ -945,7 +955,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T15:26:00-06:00",
+  "last_post_at": "2026-12-28T16:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4650,6 +4660,19 @@
       "source": "NBC 5 DFW",
       "title": "Jake Oettinger has NHL-best 6th shutout in Stars' win over Maple Leafs",
       "url": "https://www.nbcdfw.com/news/sports/stars-central/jake-oettinger-has-nhl-best-6th-shutout-in-stars-win-over-maple-leafs/4116828/"
+    },
+    "725c09910267f949": {
+      "at": "2026-12-28T16:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "491003624",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-5454275801463239754",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Fort Worth arts advocates push for more funding as 2027 Texas legislative session nears",
+      "url": "https://fortworthreport.org/2026/12/28/fort-worth-arts-advocates-push-for-more-funding-as-2027-texas-legislative-session-nears/"
     },
     "727a28e05fabf606": {
       "at": "2026-11-19T19:15:00+00:00",
@@ -12923,7 +12946,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 696,
+  "total_posts": 697,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
