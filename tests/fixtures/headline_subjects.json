@@ -1811,5 +1811,23 @@
    "gina-hinojosa"
   ],
   "lesson": "Dec 28 (render 1378): a person's library topic is hers only by her whole name; a school named Hinojosa never draws the governor-elect's portrait"
+ },
+ {
+  "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027",
+  "body": "A new rule mandates age verification when someone buys a lottery ticket.",
+  "category": "other",
+  "mode": "entity",
+  "first_topic": "lottery",
+  "search": [
+   "Texas Lottery"
+  ],
+  "library_topics": [
+   "lottery"
+  ],
+  "month": 12,
+  "not_photos": [
+   "assets/photos/lottery/filling-lottery-ticket-20180215-jpg.jpg"
+  ],
+  "lesson": "Dec 28 (render 1379): KVUE's Texas Lottery age-check story was drafted with the library's Finnish Lotto play slip (its Finnish print readable): whatever the game, Finland's slip is never the Texas Lottery; it goes only with a story about Finland's lottery (only_when in library.json)"
  }
 ]

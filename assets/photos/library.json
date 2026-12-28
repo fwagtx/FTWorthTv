@@ -1356,7 +1356,13 @@
   "licence_name": "CC BY-SA 4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Filling_lottery_ticket_20180215.jpg",
   "width": 1280,
-  "height": 961
+  "height": 961,
+  "only_when": [
+   "finland",
+   "finnish",
+   "veikkaus"
+  ],
+  "note": "A hand marking a Finnish Lotto play slip (its Finnish and Swedish print, \"Rastita 7 numeroa\", \"Kryssa i 7 nummer\", readable on the card): a picture of Finland's lottery, never of the Texas Lottery or a game sold in Texas (renders 1101, 1178, 1379)"
  },
  {
   "id": "lib-fort-worth-cultural-district-june-2016-21-modern-art-museum-",

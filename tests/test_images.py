@@ -1349,7 +1349,8 @@ def test_render_1178_a_scratch_off_takes_no_draw_games_play_slip():
     """Dec 23, render 1178: WFAA's "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize" was drafted
     with the library's only lottery picture, a hand marking a Finnish Lotto play slip: a scratch-off is an instant ticket
     scratched at the counter, and a draw game's slip (another country's, its Finnish print readable on the card) is no
-    picture of it. The story searches for the Texas Lottery instead; a draw game's jackpot or winner keeps the slip."""
+    picture of it. The story searches for the Texas Lottery instead; a draw game's jackpot or winner keeps the lottery topic
+    (render 1379: never the Finnish slip, which now goes only with Finland's lottery)."""
     from ftworthtv.images.library import topic_excluded, topics_for
     from ftworthtv.images.subject import plan_subject
     title = "North Texas resident claims $2.5 million Texas Lottery scratch ticket prize"
@@ -1366,6 +1367,28 @@ def test_render_1178_a_scratch_off_takes_no_draw_games_play_slip():
                  "Lotto Texas jackpot hits $50 million", "Fort Worth woman wins $1 million Lotto Texas jackpot"):
         assert "lottery" in topics_for(game, "other", "texas", title=game), game
 
+
+def test_render_1379_a_finnish_lotto_slip_is_never_the_texas_lottery():
+    """Dec 28, render 1379: KVUE's "Big Texas Lottery change goes into effect on Jan. 1, 2027" (age checks on every ticket sold
+    from Jan. 1) was drafted with the library's only lottery picture, "Filling lottery ticket 20180215.jpg": a hand marking a
+    Finnish Lotto play slip, its Finnish and Swedish print readable on the card. Render 1178 kept the slip for a draw game's
+    jackpot, but it is Finland's lottery whatever the game: it now goes only with a story about Finland's, and a Texas
+    Lottery story searches for its own picture or goes without."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import pick, topics_for
+    root = Path(__file__).resolve().parents[1]
+    title = "Big Texas Lottery change goes into effect on Jan. 1, 2027"
+    text = f"{title} A new rule mandates age verification when someone buys a lottery ticket."
+    assert "lottery" in topics_for(text, "other", "texas", title=title)        # still the lottery's story ...
+    for story in (text, "Powerball jackpot climbs to $1.2 billion", "Mega Millions winning ticket sold in Arlington",
+                  "Fort Worth woman wins $1 million Lotto Texas jackpot"):
+        for seed in range(10):
+            got = pick(root, ["lottery"], text=story, month=12, rng=random.Random(seed))
+            assert got is None or "filling-lottery-ticket" not in str(got.path), (story, got.path)   # ... never Finland's slip
+    got = pick(root, ["lottery"], text="Finland's Veikkaus Lotto jackpot rolls over to 10 million euros", month=12,
+               rng=random.Random(0))
+    assert got is not None and "filling-lottery-ticket" in str(got.path)
 
 def test_render_1102_a_bakery_takes_no_barbecue_plate(settings, tmp_path, monkeypatch):
     """Dec 21, render 1102: the Fort Worth Report's "Made in Tarrant: Colleyville bakery rises to the occasion making bread,

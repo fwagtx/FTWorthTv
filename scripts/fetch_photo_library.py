@@ -153,7 +153,7 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     "concert": (["Concert audiences", "Concert crowds"], ["concert crowd stage lights"]),
     "movies": (["Movie theaters in Texas", "Cinema auditoriums"], ["movie theater auditorium seats"]),
     "streaming": (["Television remote controls"], ["television remote couch"]),
-    "lottery": (["Powerball", "Lottery tickets"], ["lottery ticket"]),
+    "lottery": (["Texas Lottery", "Powerball", "Lottery tickets"], ["Texas Lottery", "Texas Lottery ticket", "lottery ticket"]),
     "thanksgiving": (["Thanksgiving dinners"], ["Thanksgiving turkey dinner"]),
     "christmas": (["Christmas lights in Texas", "Christmas lights"], ["Christmas lights house night"]),
     "fireworks": (["Fireworks in Texas"], ["fireworks display night"]),

@@ -712,6 +712,9 @@ _SCAM_RE = re.compile(r"\b(?:scams?|scammers?|scammed|fraud\w*|swindl\w*|con art
 # same picture, the library's only lottery one: a scratch-off is an instant ticket scratched at the counter, and a draw game's
 # play slip being marked (another country's, its Finnish print readable on the card) is no picture of it
 _SCRATCH_RE = re.compile(r"\bscratch(?:-?offs?|ers?|\s+(?:tickets?|games?|cards?|offs?))\b|\binstant[- ](?:tickets?|games?)\b")
+# Dec 28, render 1379: KVUE's "Big Texas Lottery change goes into effect on Jan. 1, 2027" (age checks on every ticket sold) was
+# drafted with the same slip: whatever the game, a Finnish Lotto slip is Finland's lottery, never the Texas Lottery, so the
+# file now carries only_when phrases for Finland's (library.json), and a Texas Lottery story searches for its own picture
 
 
 def sundance_festival(text: str) -> bool:
