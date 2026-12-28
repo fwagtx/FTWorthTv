@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-072622/01-manning-shakes-off-the-scrutiny-and-has-texas-in/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-072622/01-manning-shakes-off-the-scrutiny-and-has-texas-in/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs. Deacs",
+    "caption": "Wake Forest is preparing for the Rose Bowl without their head coach, Jake Dickert, who left for Michigan. Arch Manning has brilliantly led comebacks, mindlessly thrown interceptions, and sometimes held the ball longer than advisable.\n\nAmong the things that can’t be questioned are his toughness and resolve.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaaf/arch-manning-shakes-off-the-scrutiny-and-speculation-and-has-texas-in-the-cfp-quarterfinals-vs-deacs/4122307/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3522420023847d42",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs. Deacs",
+    "summary": "Wake Forest is preparing for the Rose Bowl without their head coach, Jake Dickert, who left for Michigan. Arch Manning has brilliantly led comebacks, mindlessly thrown interceptions, and sometimes held the ball longer than advisable, producing a body of work that has led to endless debates and opinions about his value as a quarterback at both the college and professional levels. Among the things that can’t be questioned are his toughness and resolve. Manning, after landing on his head and neck while scoring on a 20-yard touchdown run during a loss to Georgia in the SEC championship game, bounced back up and led No. 5 Texas (11-3, No. 5 CFP) to a win two weeks later over Boise State for a place in the College Football Playoff quarterfinals. The Longhorns will face No. 4 Wake Forest (12-1, No. 4 CFP) on Jan. 1 at the Rose Bowl. In between those two games, Manning was spotted outside an…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaaf/arch-manning-shakes-off-the-scrutiny-and-speculation-and-has-texas-in-the-cfp-quarterfinals-vs-deacs/4122307/",
+    "published": "2026-12-28T12:52:41+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/09/AP26256017322367.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "texas",
+      "page_published": "2026-12-28T06:52:41-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.492
+  }
+}
