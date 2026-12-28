@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-081215/01-jerry-jones-says-bill-parcells-like-hire-may-be/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-081215/01-jerry-jones-says-bill-parcells-like-hire-may-be/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches Cowboys should consider",
+    "caption": "Current Cowboys coach Brian Schottenheimer's .391 winning percentage is the second-worst in franchise history, behind only Dave Campo's .313.",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/jerry-jones-dallas-cowboys-coaching-change-7-candidates/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "576de6045a402bd4",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches Cowboys should consider",
+    "summary": "Current Cowboys coach Brian Schottenheimer's .391 winning percentage is the second-worst in franchise history, behind only Dave Campo's .313. After Campo, Jones hired Parcells",
+    "url": "https://www.cbssports.com/nfl/news/jerry-jones-dallas-cowboys-coaching-change-7-candidates/",
+    "published": "2026-12-28T13:52:18+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/01/14/608b681e-2904-42ae-8238-898e0dcdc72b/getty-mike-tomlin-steelers.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-12-28T13:52:18+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6315
+  }
+}
