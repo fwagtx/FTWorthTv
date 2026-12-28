@@ -7058,7 +7058,15 @@ def _same_arrest(title: str, posted_title: str) -> bool:
 _RARE_FATAL_KINDS = (("street racing", re.compile(r"\b(?:street|drag)[- ]?rac(?:e|es|ing|ers?)\b", re.I)),
                      ("wrong-way", re.compile(r"\bwrong[- ]way\b", re.I)),
                      ("murder-suicide", re.compile(r"\bmurder[- ]suicide\b", re.I)),
-                     ("plane crash", re.compile(r"\b(?:plane|aircraft|helicopter|jet)\s+(?:crash(?:es|ed)?|went down)\b", re.I)))
+                     ("plane crash", re.compile(r"\b(?:plane|aircraft|helicopter|jet)\s+(?:crash(?:es|ed)?|went down)\b", re.I)),
+                     # Dec 28, render 1388: FOX 4's "Man dies after barricading himself inside burning Dallas motel room,
+                     # officials say" came 13 hours after WFAA's "1 man killed in Dallas motel fire, officials say" went out
+                     # (9:04 pm): one Sunday fire, and the fire match wants three of the posted headline's own words, which so
+                     # short a headline does not have. A deadly fire at a motel or a hotel is rare enough that two in one city
+                     # inside the 48-hour window are one
+                     ("lodging fire", re.compile(r"\b(?:motels?|hotels?)(?:\s+rooms?)?\s+fires?\b|"
+                                                 r"\bfires?\s+(?:at|in|inside)\s+(?:an?\s+|the\s+)?(?:[\w'&.-]+\s+){0,3}?(?:motels?|hotels?)\b|"
+                                                 r"(?<![\w-])burning\s+(?:[\w'&.-]+\s+){0,3}?(?:motels?|hotels?)\b", re.I)))
 
 
 def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
@@ -8408,7 +8416,15 @@ _FIRE_TITLE_RE = re.compile(
     # was filed as "other": a fire at a named place is a fire
     r"|(?<!\bon )\bfires?\s+at\s+(?:a\s+|an\s+|the\s+)?(?:[\w'&.-]+\s+){0,3}?(?:facility|plant|home|house|apartment|apartments|"
     r"complex|building|business|warehouse|school|church|restaurant|store|shop|hotel|motel|factory|refinery|site|center|"
-    r"yard|mill|barn|garage|depot|hangar|airport|mall|campus|stadium|arena|park)\b", re.I)
+    r"yard|mill|barn|garage|depot|hangar|airport|mall|campus|stadium|arena|park)\b"
+    # Dec 28, render 1388: FOX 4's "Man dies after barricading himself inside burning Dallas motel room, officials say" never
+    # said "fire", so it was filed as "other" and dropped as another city's community feature: a burning home, motel, car or
+    # building is a fire that happened. A place's name may stand between ("burning Dallas motel room", "burning North Richland
+    # Hills home"); "fat-burning", "burning questions" and "Burning Man" are no fire
+    r"|(?<![\w-])burning\s+(?:(?!(?:questions?|issues?|desires?|man|love)\b)(?-i:[A-Z])[\w'.-]*\s+){0,3}?"
+    r"(?:houses?|homes?|mobile homes?|apartments?|duplex(?:es)?|condos?|townhomes?|townhouses?|motels?|hotels?|rooms?|"
+    r"bedrooms?|buildings?|structures?|business(?:es)?|warehouses?|garages?|barns?|sheds?|trailers?|RVs?|campers?|cars?|"
+    r"vehicles?|trucks?|SUVs?|vans?|bus(?:es)?|planes?|church(?:es)?|schools?|restaurants?)\b", re.I)
 _FIRE_NOT_INCIDENT_RE = re.compile(r"\b(?:training|drills?|exercises?|prevention|safety tips?|awareness|grants?|academy|recruits?)\b", re.I)
 
 

@@ -18250,3 +18250,51 @@ def test_render_1384_an_identification_the_dek_withholds_is_read_from_the_page(s
     copy = template_copy(story, settings, now)
     assert "Jordan Avery" in copy.caption, copy.caption
     assert copy.caption.count("Police have identified the Colorado man") == 1, copy.caption
+
+
+def test_render_1388_a_burning_motel_room_is_a_fire_and_the_posted_motel_fire_told_again(settings):
+    """Dec 28, render 1388: FOX 4's "Man dies after barricading himself inside burning Dallas motel room, officials say" never
+    said "fire", so it was filed as "other" and dropped as another city's community feature. It was also the Sunday fire whose
+    WFAA telling ("1 man killed in Dallas motel fire, officials say") went out at 9:04 pm: the fire match wants three of the
+    posted headline's own words, and so short a headline has two. A burning home, motel or car is a fire that happened, and a
+    deadly fire at a motel or a hotel is rare enough that two in one city inside 48 hours are one."""
+    from ftworthtv.filters import filter_stories, fire_incident, same_rare_fatal_incident
+    from ftworthtv.pipeline import run
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    fox = "Man dies after barricading himself inside burning Dallas motel room, officials say"
+    dek = ("A man died after barricading himself inside a burning Dallas motel room on Sunday afternoon, according to Dallas "
+           "Fire-Rescue.")
+    wfaa = "1 man killed in Dallas motel fire, officials say"
+    for title in (fox, "Firefighters pull man from burning home in east Fort Worth", "Driver escapes burning car on I-35W",
+                  "Neighbors pull children from burning North Richland Hills home"):
+        assert fire_incident(title), title
+    for title in ("5 Burning Questions For The Cowboys' Home Stretch", "Fat-burning home workouts you can do in 20 minutes",
+                  "Burning Man tickets go on sale", "Burning questions about the Rangers' home opener",
+                  "Burning Love: Elvis tribute show comes to Bass Hall"):
+        assert not fire_incident(title), title
+    assert same_rare_fatal_incident(fox, dek, wfaa)
+    assert not same_rare_fatal_incident("Fire damages Dallas motel, guests evacuated", "", wfaa)       # nobody died: another fire
+    assert not same_rare_fatal_incident("1 killed in Fort Worth hotel fire", "", wfaa)                # another city
+    assert not same_rare_fatal_incident("Man arrested after deadly Dallas motel fire", "", wfaa)      # an arrest is news
+    url = "https://www.fox4news.com/news/man-dies-after-barricading-himself-inside-burning-dallas-motel-room-officials-say"
+    cfg = next(c for c in settings.sources["rss"] if "fox4news.com/rss/category/local-news" in c.get("url", ""))
+    now = datetime(2026, 12, 28, 17, 12, tzinfo=timezone.utc)
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>FOX 4</title>
+<item><title>{fox}</title><link>{url}</link><pubDate>Mon, 28 Dec 2026 16:31:08 GMT</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+    [story] = parse_feed(cfg, feed, now)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert kept and not dropped, dropped
+    assert kept[0].category == "breaking"
+    state = State(settings.state_path)
+    state.data["posted"]["da99d4512d6f0ae8"] = {"at": "2026-12-27T21:04:00-06:00", "category": "breaking", "scope": "dfw",
+                                                "source": "WFAA", "title": wfaa,
+                                                "lead": "One man was killed in a Dallas motel fire."}
+    state.save()
+    [story] = parse_feed(cfg, feed, now)
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(why.startswith("same news already posted: 1 man killed in Dallas motel fire") for _, why in report.skipped), \
+        report.skipped
