@@ -39,7 +39,8 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 13
+    "2026-12-27": 13,
+    "2026-12-28": 1
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -422,6 +423,9 @@
       "sports": 2,
       "traffic": 1,
       "weather": 3
+    },
+    "2026-12-28": {
+      "sports": 1
     }
   },
   "daily_by_kind": {
@@ -617,6 +621,9 @@
       "nws_forecast": 1,
       "rss": 10,
       "video": 2
+    },
+    "2026-12-28": {
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -817,6 +824,9 @@
     "2026-12-27": {
       "dfw": 7,
       "local": 6
+    },
+    "2026-12-28": {
+      "dfw": 1
     }
   },
   "deferred": {
@@ -887,7 +897,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T21:56:00-06:00",
+  "last_post_at": "2026-12-28T06:55:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7722,6 +7732,20 @@
       "title": "Made in Tarrant: Melanie Summers uses tie-dye and ice-dye to make wearable art with “love and profanity”",
       "url": "https://fortworthreport.org/2026/12/13/made-in-tarrant-melanie-summers-uses-tie-dye-and-ice-dye-to-make-wearable-art-with-love-and-profanity/"
     },
+    "cb744cbf0c756bf3": {
+      "at": "2026-12-28T06:55:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Zachary Bolduc ends it in overtime as Montreal beats Dallas 3-2.",
+      "mode": "photo",
+      "post_id": "489313308",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2754482155097669268",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Montreal beats Dallas in the Canadiens' 5th straight game decided in OT",
+      "url": "https://www.nbcdfw.com/news/sports/stars-central/montreal-beats-dallas-in-the-canadiens-5th-straight-game-decided-in-ot/4122177/"
+    },
     "cc542b057bf9298e": {
       "at": "2026-12-02T10:54:00-06:00",
       "category": "sports",
@@ -12662,17 +12686,12 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 684,
+  "total_posts": 685,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Dallas Comedy Club workers picket, demand reinstatement of fired employees and union recognition"
-    },
-    "05b212339f1a01cd": {
-      "at": "2026-12-27T04:44:06.863929+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Al Biernat’s releases early renderings of downtown Fort Worth location"
     },
     "1b9c2bc9e72a999e": {
       "at": "2026-12-27T20:42:33.847309+00:00",
@@ -12690,17 +12709,17 @@
       "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
     "7d16f3d840b4f004": {
-      "at": "2026-12-28T02:42:41.927862+00:00",
+      "at": "2026-12-28T04:43:32.928981+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Goodwill chapter now offering AI skills training"
     },
     "a9fa2c08ace525fe": {
-      "at": "2026-12-28T02:42:41.927862+00:00",
+      "at": "2026-12-28T04:43:32.928981+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Former Texas congressman Martin Frost dies at 84, reports say"
+      "title": "Former Texas congressman Martin Frost dies at 84"
     },
     "b26a65f8eb5758f5": {
-      "at": "2026-12-28T02:42:41.927862+00:00",
+      "at": "2026-12-28T04:43:32.928981+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Keller Police mourn officer who died following battle with cancer"
     },
