@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 11
+    "2026-12-27": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -413,6 +413,7 @@
       "weather": 2
     },
     "2026-12-27": {
+      "breaking": 1,
       "business": 1,
       "community": 1,
       "crime": 2,
@@ -613,7 +614,7 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 10,
       "video": 1
     }
   },
@@ -813,7 +814,7 @@
       "local": 7
     },
     "2026-12-27": {
-      "dfw": 6,
+      "dfw": 7,
       "local": 5
     }
   },
@@ -875,7 +876,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T18:51:00-06:00",
+  "last_post_at": "2026-12-27T21:04:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8112,6 +8113,20 @@
       "title": "Cowboys' Jones laments 'bum rap' about spending on coaches, wants incentive plan",
       "url": "https://www.espn.com/nfl/story/_/id/50874641/cowboys-jerry-jones-laments-bum-rap-coach-spending"
     },
+    "da99d4512d6f0ae8": {
+      "at": "2026-12-27T21:04:00-06:00",
+      "category": "breaking",
+      "kind": "rss",
+      "lead": "One man was killed in a Dallas motel fire.",
+      "mode": "photo",
+      "post_id": "489212942",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3953817386658647514",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "1 man killed in Dallas motel fire, officials say",
+      "url": "https://www.wfaa.com/article/news/local/1-man-killed-in-dallas-motel-fire-officials-say/287-12c15bbe-b824-43a1-9193-99a8fd5e3c42"
+    },
     "daac81ea454fb0a3": {
       "at": "2026-12-02T07:59:00-06:00",
       "category": "community",
@@ -12612,7 +12627,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 682,
+  "total_posts": 683,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
