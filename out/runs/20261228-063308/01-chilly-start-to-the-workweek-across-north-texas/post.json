@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-063308/01-chilly-start-to-the-workweek-across-north-texas/post.jpg",
+    "credit": "Photo: Joe Mabel via Wikimedia Commons (CC BY-SA 3.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amon_Carter_Museum_view.jpg",
+    "photo_id": "lib-amon-carter-museum-view-jpg",
+    "subject": "beat:sunshine"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-063308/01-chilly-start-to-the-workweek-across-north-texas/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Chilly start to the workweek across North Texas; plan for temperatures in the 50s and 60s",
+    "caption": "North Texas is off to a chilly start Monday morning, with temperatures in the 20s and 30s. A light breeze between 10-15 mph Monday afternoon will keep feels-like temperatures in the 50s.\n\nHighs warm into the lower 60s later today, with temperatures falling a few degrees into the upper 50s on Tuesday as a weak front moves through. This weak front will keep temperatures cold once again overnight into the 20s and 30s.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/dallas-fort-worth-weather-temperatures-new-years-week-dec-28-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "9fbafda0abb633ad",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Chilly start to the workweek across North Texas; plan for temperatures in the 50s and 60s",
+    "summary": "North Texas is off to a chilly start Monday morning, with temperatures in the 20s and 30s. You'll need a jacket to start the day, with a sweatshirt and sunglasses for the afternoon. A light breeze between 10-15 mph Monday afternoon will keep feels-like temperatures in the 50s. Highs warm into the lower 60s later today, with temperatures falling a few degrees into the upper 50s on Tuesday as a weak front moves through. This weak front will keep temperatures cold once again overnight into the 20s and 30s. The rest of the workweek will be dry, with warmer temperatures by New Year's Eve in the lower 70s. North Texas will see the 70s continue into the start of 2027, with a chance of showers and storms returning late Saturday. This will likely be the next storm system that moves in late Saturday into Sunday. While the timing may still change, plan for rain to move in by late Saturday and for…",
+    "url": "https://www.cbsnews.com/texas/news/dallas-fort-worth-weather-temperatures-new-years-week-dec-28-2026/",
+    "published": "2026-12-28T12:25:35+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/28/f139b976-e4e9-4ee3-9c8c-35237fb381ec/thumbnail/1024x576/65fef90db0e8e3d92a7bf060616f87ad/weather-1.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Weather"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-28T06:07:00-06:00"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8796
+  }
+}
