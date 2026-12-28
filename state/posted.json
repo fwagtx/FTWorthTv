@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 6
+    "2026-12-28": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -426,6 +426,7 @@
     },
     "2026-12-28": {
       "crime": 2,
+      "politics": 1,
       "sports": 2,
       "traffic": 1,
       "weather": 1
@@ -626,7 +627,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 6
+      "rss": 7
     }
   },
   "daily_by_scope": {
@@ -830,7 +831,8 @@
     },
     "2026-12-28": {
       "dfw": 5,
-      "local": 1
+      "local": 1,
+      "texas": 1
     }
   },
   "deferred": {
@@ -873,6 +875,11 @@
       "at": "2026-12-28T00:45:18.936748+00:00",
       "reason": "daily cap for weather reached",
       "title": "Sunny and cool Sunday in store for North Texas"
+    },
+    "6ddb32ac8788a439": {
+      "at": "2026-12-28T15:47:31.935115+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Irving DUI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, officials say"
     },
     "a09ec52ee18df2aa": {
       "at": "2026-12-26T21:43:19.219195+00:00",
@@ -921,7 +928,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T09:25:00-06:00",
+  "last_post_at": "2026-12-28T10:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2921,6 +2928,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Rare California storm system to bring much-needed rain to North Texas Thursday",
       "url": "https://www.fox4news.com/news/rare-california-storm-system-bring-much-needed-rain-north-texas-thursday"
+    },
+    "40dddf2998388455": {
+      "at": "2026-12-28T10:21:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina Hinojosa.",
+      "mode": "photo",
+      "post_id": "490246217",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2218451100635713174",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "The Texas Tribune",
+      "title": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+      "url": "https://feeds.texastribune.org/link/16799/17577866/nim-kidd-gina-hinojosa-texas-disaster-climate-change"
     },
     "40ffa78104c5b2b2": {
       "at": "2026-11-20T13:34:00-06:00",
@@ -12797,7 +12818,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 690,
+  "total_posts": 691,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
@@ -12805,7 +12826,7 @@
       "title": "Dallas Comedy Club workers picket, demand reinstatement of fired employees and union recognition"
     },
     "1b1fdd2f9b103b8d": {
-      "at": "2026-12-28T13:26:22.706162+00:00",
+      "at": "2026-12-28T15:42:31.918436+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Equifax's $100m settlement deadline: Texans have until Monday to file"
     },
@@ -12815,7 +12836,7 @@
       "title": "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office"
     },
     "1cd0ed34af2474cb": {
-      "at": "2026-12-28T13:26:22.706162+00:00",
+      "at": "2026-12-28T15:42:31.918436+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kristen Morris Smith disappeared in 1991. A new search with Texas EquuSearch brings renewed attention to her case"
     },
@@ -12835,7 +12856,7 @@
       "title": "After a historic year for Texas and the Tribune, we’re grateful for your support"
     },
     "3fcfbbdfd1d64e7f": {
-      "at": "2026-12-28T13:26:22.706162+00:00",
+      "at": "2026-12-28T15:42:31.918436+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Is it AI? Texas megachurch catches mixed reviews after 'using animators' to tell story of Jesus' birth"
     },
@@ -12850,12 +12871,12 @@
       "title": "A comprehensive map of how Texans voted in the 2026 gubernatorial election"
     },
     "4a0f82c74018b65e": {
-      "at": "2026-12-28T13:48:57.770503+00:00",
-      "reason": "retry: the only lottery photo is a Finnish Lotto play slip (its Finnish print readable), not the Texas Lottery the headline names",
+      "at": "2026-12-28T15:42:31.918436+00:00",
+      "reason": "no picture of the subject that we may use",
       "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027"
     },
     "73376f5ae2a8a21e": {
-      "at": "2026-12-28T13:48:57.770503+00:00",
+      "at": "2026-12-28T15:42:31.918436+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
@@ -12863,6 +12884,11 @@
       "at": "2026-12-28T14:12:15.915966+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Goodwill chapter now offering AI skills training"
+    },
+    "7d182261cf06c878": {
+      "at": "2026-12-28T15:42:31.918436+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Texas bill would require signs in cities, counties with ICE agreements"
     },
     "a9fa2c08ace525fe": {
       "at": "2026-12-28T14:12:15.915966+00:00",
