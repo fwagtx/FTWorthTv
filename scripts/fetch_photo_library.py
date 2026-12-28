@@ -44,6 +44,9 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # searched for him and none of the day's Commons or Openverse results passed, while Dec 21's search had found his NASA
     # portrait among Commons' newest uploads. The governor is in the news every week; his portrait is filed once, by eye
     "greg-abbott": (["File:Greg Abbott at NASA 2024 (3x4 cropped).jpg", "Greg Abbott"], ["Greg Abbott", "Governor Greg Abbott"]),
+    # Dec 27, render 1361: the obituary of former congressman Martin Frost (D-Fort Worth/Arlington) searched his name and drew a
+    # stranger's portrait (a young man of the same name): his own portrait comes from his Commons category, checked by eye
+    "martin-frost": (["Martin Frost"], ["Martin Frost congressman", "Martin Frost Texas"]),
     "skyline-night": ([], ["Fort Worth skyline night"]),
     "downtown": (["Downtown Fort Worth, Texas"], ["Downtown Fort Worth street"]),
     "sundance-square": (["Sundance Square (Fort Worth, Texas)"], ["Sundance Square Fort Worth"]),
