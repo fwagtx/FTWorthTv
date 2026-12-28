@@ -882,6 +882,11 @@
       "reason": "daily cap for crime reached",
       "title": "Irving DUI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, officials say"
     },
+    "98fc599579984bca": {
+      "at": "2026-12-28T18:26:03.769281+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Driver charged in crash that killed Uber passenger while fleeing earlier wreck, Plano police say"
+    },
     "a09ec52ee18df2aa": {
       "at": "2026-12-26T21:43:19.219195+00:00",
       "reason": "daily cap for crime reached",
@@ -12872,17 +12877,12 @@
   "total_posts": 694,
   "tried": {
     "023dbda93926fc45": {
-      "at": "2026-12-28T16:09:06.951617+00:00",
+      "at": "2026-12-28T18:16:48.905223+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas veterans can bid on six land tracts through Jan. 14"
     },
-    "0490734f876f3315": {
-      "at": "2026-12-27T18:12:25.039936+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Dallas Comedy Club workers picket, demand reinstatement of fired employees and union recognition"
-    },
     "1b1fdd2f9b103b8d": {
-      "at": "2026-12-28T15:42:31.918436+00:00",
+      "at": "2026-12-28T18:16:48.905223+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Equifax's $100m settlement deadline: Texans have until Monday to file"
     },
@@ -12892,7 +12892,7 @@
       "title": "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office"
     },
     "1cd0ed34af2474cb": {
-      "at": "2026-12-28T15:42:31.918436+00:00",
+      "at": "2026-12-28T18:16:48.905223+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kristen Morris Smith disappeared in 1991. A new search with Texas EquuSearch brings renewed attention to her case"
     },
@@ -12927,7 +12927,7 @@
       "title": "A comprehensive map of how Texans voted in the 2026 gubernatorial election"
     },
     "4a0f82c74018b65e": {
-      "at": "2026-12-28T15:42:31.918436+00:00",
+      "at": "2026-12-28T18:16:48.905223+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027"
     },
@@ -12956,6 +12956,11 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Keller Police mourn officer who died following battle with cancer"
     },
+    "c1033f3c49c616f1": {
+      "at": "2026-12-28T18:16:48.905223+00:00",
+      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
+      "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
+    },
     "e6c3b1c746884102": {
       "at": "2026-12-27T20:42:33.847309+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12965,11 +12970,6 @@
       "at": "2026-12-28T16:09:06.951617+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Texas has lost a giant': Former U.S. Rep. Martin Frost dies at 84"
-    },
-    "fc0441dc64d1a6ad": {
-      "at": "2026-12-27T18:12:25.039936+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Family seeks woman who held Haltom City boy after New Mexico skiing accident"
     }
   },
   "used_photos": [
