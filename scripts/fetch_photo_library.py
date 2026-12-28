@@ -46,8 +46,11 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     "greg-abbott": (["File:Greg Abbott at NASA 2024 (3x4 cropped).jpg", "Greg Abbott"], ["Greg Abbott", "Governor Greg Abbott"]),
     # Dec 27, render 1361: the obituary of former congressman Martin Frost (D-Fort Worth/Arlington) searched his name and drew a
     # stranger's portrait (a young man of the same name); Commons' "Category:Martin Frost" is a German WWI illustrator's 55 battle
-    # paintings, so his own portrait is looked for by name and office only, and checked by eye
-    "martin-frost": ([], ["Martin Frost congressman", "Martin Frost official portrait", "Martin Frost Texas", "Martin Frost"]),
+    # paintings, so his own portrait is looked for by name and office only, and checked by eye.
+    # Dec 28: both fetches (photolib/26 and /29) were told "Search is currently too busy" for every query naming his office, and
+    # the one search that ran found only the illustrator: his own Wikipedia article's lead image is asked for first, with no search
+    "martin-frost": (["wikipedia:Martin Frost", "wikipedia:Martin Frost (politician)"],
+                     ["Martin Frost congressman", "Martin Frost official portrait", "Martin Frost Texas", "Martin Frost"]),
     # Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas’ longtime disaster chief ..." searched the
     # governor-elect and found only a 2024 convention photo of four lawmakers, three of whom the story never names; refused
     # (companion rule), the story waits with no picture. She takes office in January and will lead statewide news every
@@ -217,12 +220,21 @@ def main() -> None:
                 "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1400}
         merged: dict = {}
         cont: dict = {}
-        for _ in range(20):
+        busy = 0
+        for _ in range(24):
             r = get(API, params={**base, **params, **cont})
             r.raise_for_status()
             j = r.json()
             if j.get("error"):
-                print("api error", (j["error"] or {}).get("info"))
+                info = str((j["error"] or {}).get("info") or "")
+                # Dec 28: "Search is currently too busy" answered every query of the Dec 27 and Dec 28 Martin Frost fetches,
+                # and the topic came back empty or with the namesake's paintings: wait and ask again, as for a 429
+                if "too busy" in info.lower() and busy < 4:
+                    busy += 1
+                    print(f"Commons search too busy, waiting {20 * busy}s")
+                    time.sleep(20 * busy)
+                    continue
+                print("api error", info)
                 break
             for p in (j.get("query", {}) or {}).get("pages", []) or []:
                 key = p.get("pageid") or p.get("title")
@@ -236,6 +248,16 @@ def main() -> None:
             if not cont or (not described and len(merged) >= want):
                 break
         return list(merged.values())
+
+    def wikipedia_image(article: str) -> str:
+        """The lead image of an English Wikipedia article as a Commons "File:" title, or '' when it has none."""
+        r = get("https://en.wikipedia.org/w/api.php", params={"action": "query", "format": "json", "formatversion": 2,
+                                                              "prop": "pageimages", "piprop": "name", "titles": article,
+                                                              "redirects": 1})
+        r.raise_for_status()
+        pages = (r.json().get("query") or {}).get("pages") or []
+        name = (pages[0] if pages else {}).get("pageimage") or ""
+        return f"File:{name}" if name else ""
 
     def category_pages(cat: str, depth: int) -> list[dict]:
         """A category's files and, `depth` levels down, its subcategories' files: Dec 16, "Skylines of Fort Worth, Texas"
@@ -310,8 +332,17 @@ def main() -> None:
             if kept >= per_topic:
                 break
             try:
-                # "File:<title>" names one file the session has already looked at: no search, no category walk
-                pages = pages_for({"titles": cat}) if cat.startswith("File:") else category_pages(cat, depth=1 if months else 0)
+                if cat.startswith("wikipedia:"):
+                    # "wikipedia:<article>": the lead image of the person's own article, with no search and no namesake
+                    # (Dec 28: every Commons search for former congressman Martin Frost was "too busy")
+                    file_title = wikipedia_image(cat.split(":", 1)[1])
+                    print(f"  {cat}: {file_title or 'no lead image'}")
+                    pages = pages_for({"titles": file_title}) if file_title else []
+                elif cat.startswith("File:"):
+                    # "File:<title>" names one file the session has already looked at: no search, no category walk
+                    pages = pages_for({"titles": cat})
+                else:
+                    pages = category_pages(cat, depth=1 if months else 0)
             except Exception as exc:
                 print("category failed", cat, exc)
                 continue
@@ -321,6 +352,9 @@ def main() -> None:
                     break
                 if keep(topic, page, f"category:{cat}"):
                     kept += 1
+                elif cat.startswith(("wikipedia:", "File:")):
+                    info = (page.get("imageinfo") or [{}])[0]
+                    print(f"  not kept: {page.get('title')} ({info.get('width')}x{info.get('height')}, {info.get('mime')})")
         for q in queries:
             if kept >= per_topic:
                 break
