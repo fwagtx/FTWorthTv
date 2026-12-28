@@ -1,0 +1,130 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-28T13:07:37.758877+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-064237/02-a-look-at-some-of-the-texas-tribune-s-best-reads/post.jpg",
+    "credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17577868/texas-tribune-best-reads-2026",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-064237/02-a-look-at-some-of-the-texas-tribune-s-best-reads/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "A look at some of The Texas Tribune’s best reads of 2026",
+    "caption": "It was another history-making year in Texas. Here’s some of the best stories we reported along the way.\n\n2026 was a big year for Texas. In November, the state changed its political stripes for the first time in decades, handing the reins of power over to Democrats at every level of government.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17577868/texas-tribune-best-reads-2026\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bfbf3e33b311fe3f",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "A look at some of The Texas Tribune’s best reads of 2026",
+    "summary": "It was another history-making year in Texas. Here’s some of the best stories we reported along the way. 2026 was a big year for Texas. In November, the state changed its political stripes for the first time in decades, handing the reins of power over to Democrats at every level of government. Some of the best reporting from The Texas Tribune this year highlights and interrogates many of the issues, trends and policy concerns that came before that historic vote. This year Texans signaled their frustration over federal immigration officer shootings, data centers, flock cameras, school takeovers and more. Here’s a slice of just a few of the best reads from the past year. Eight data centers threaten to transform this small Texas county. Local officials say they have no power to stop them. By Alejandra Martinez, data analysis and graphics by Alex Ford and Apurva Mahajan. This year, data…",
+    "url": "https://feeds.texastribune.org/link/16799/17577868/texas-tribune-best-reads-2026",
+    "published": "2026-12-28T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Greenlee-Mystic-Senate-Portraits-55-copy-1.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Congress",
+        "Courts",
+        "Criminal Justice",
+        "Economy",
+        "Energy",
+        "Environment",
+        "Health care",
+        "Higher Education",
+        "Immigration",
+        "Politics",
+        "Public Education",
+        "State Government",
+        "Transportation",
+        "Uncategorized",
+        "Democrats",
+        "Donald Trump",
+        "Frisco",
+        "Greg Abbott",
+        "Hood County",
+        "Houston ISD"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_published": "2026-12-28T11:00:00+00:00",
+      "page_caption": "The American and Texas flag fly over the Capitol in Austin on Dec. 1, 2026. Kaylee Greenlee for The Texas Tribune",
+      "page_credit": "Kaylee Greenlee for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/TT_HoodCounty_HiRes.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Brian and Laura Crawford, who live near the Hood County line, join residents of Granbury and Hood County opposed to the development of data centers who have rallied against the projects and packed local government meetings. Illustration by Mariana Ocejo for The Texas Tribune. Source images: Shelby Tauber and Leila Saidane for The Texas Tribune; Concept plans submitted to Hood County"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260415-Joshua-Orta-Family-Cemetery-BB-09-.jpg?fit=2274%2C1707&ssl=1",
+          "caption": "Josh Orta’s maternal aunt Rosemary Ortega, his cousin Mary Mora, his mother Virginia Mandujano, his girlfriend Michaela Benavides and his cousin Alexis Barrera pray next to his grave in San Antonio on April 16, 2026. Brenda Bazán for The Texas Trib"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260501-MS-Frisco-Indians-35-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "The Frisco City Council meeting begins with a prayer at City Hall on April 21, 2026. Manoo Sirivelu/The Texas Tribune"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/paxton_final_portrait_kimmel_yellow_maxHeight_3000_maxWidth_3000-scaled.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Illustration by Joel Kimmel for The Texas Tribune and ProPublica. Reference image ZUMA Press Wire/Reuters Connect."
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/TT_FLOCK-MONEY-TEXAS_03-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "A Flock camera records drivers on Allen Parkway near downtown Houston on Monday, Aug. 24, 2026. Jon Shapley for The Texas Tribun"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260826-AM-Fonville-Mike-Miles-15-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "State-appointed HISD Superintendent Mike Miles huddles with Fonville Middle School administrators after observing seventh grade teacher Ashlie Flores teach on Aug. 26, 2026. Texas’ top officials want to use Miles’ school reform effort as a blueprint for Texas public schools. Annie Mulligan for The Texas Tri"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260929-SB4-Bosque-Co-JH-62-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "A parked Clifton police car on North Avenue D, three blocks from where Ramon Rivera was stopped by police on North Avenue D, in Clifton, Texas on Sept. 30, 2026. Justin Hamel / The Waco Bridge /"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261015-Gina-Hinojosa-Debate-Ambush-JL-32-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Democratic nominee for governor Gina Hinojosa speaks to supporters during a “proposed debate” outside of the Governor’s Mansion in Austin on Oct. 15, 2026. Jacob Lujan/The Texas Tribune"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260504-MS-Paige-and-Michael-014-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Michael Ludwig and Paige Stumbough ride the CapMetro Red Line from Howard Station to work on May 4, 2026. Manoo Sirivelu/The Texas Tribune"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260202-Texas-Floods-BB-PPTT.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Crosses mark the spot where Beth and Hutch Bryan and Martha Crawford were staying during the floods on July 4, 2025, in Kerr County. Brenda Bazán for The Texas Tribune and ProPublica"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Ivan-Melendez-COVID-5-MG-03-.jpg?fit=2559%2C1707&ssl=1",
+          "caption": "Hidalgo County Healthy Authority Dr. Ivan Melendez at the Hidalgo County Health and Human Services office in Edinburg on April 14, 2025. Melendez oversaw the local response when COVID-19 first spread through the region in 2020. Michael Gonzalez for The Texas T"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/D.VILLASANA_CHILD_SEPARATION_02-full-1.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Obed Alfaro, right, and his aunt, María de la Paz Alfaro Gomez, left, fold laundry at their home in Mission Bend, a Houston suburb, on Oct. 28, 2026. Danielle Villasana for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.7135
+  }
+}
