@@ -1,0 +1,74 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-181237/01-made-in-tarrant-clothing-store-seeks-to-elevate/post.jpg",
+    "credit": "Photo: Eric E. Garcia | Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/27/made-in-tarrant-clothing-store-seeks-to-elevate-fort-worth-menswear/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-181237/01-made-in-tarrant-clothing-store-seeks-to-elevate/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "business",
+    "headline": "Made in Tarrant: Clothing store seeks to elevate Fort Worth menswear",
+    "caption": "Army veteran Joe Macias knows good things come in crates. That’s the military inspiration for his new men’s contemporary clothing store — The Crate — located in the Connex Fort Worth container building in the Historic Southside.\n\nMacias, who grew up in south Fort Worth, joins the entrepreneurs who have recently opened shops in the distinctive space. “There are people who appreciate the finer-made stuff,” the 35-year-old haberdasher said.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/27/made-in-tarrant-clothing-store-seeks-to-elevate-fort-worth-menswear/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline day",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "138dc9cd8967b011",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Made in Tarrant: Clothing store seeks to elevate Fort Worth menswear",
+    "summary": "Joe Macias, a 35-year-old Army veteran opened his contemporary clothing store in the Historic Southside. Army veteran Joe Macias knows good things come in crates. That’s the military inspiration for his new men’s contemporary clothing store — The Crate — located in the Connex Fort Worth container building in the Historic Southside. Macias, who grew up in south Fort Worth, joins the entrepreneurs who have recently opened shops in the distinctive space. “There are people who appreciate the finer-made stuff,” the 35-year-old haberdasher said. Macias’ shop reflects his taste with better quality clothing from smaller manufacturers, many from Europe. Edmmond Studios flannel shirts from Spain sell for over $200 each while Italian-made clothing sells for around $285 to $300. He also has pieces from Copenhagen and Japan. He sells lower-priced, locally made items, too, including candles and room…",
+    "url": "https://fortworthreport.org/2026/12/27/made-in-tarrant-clothing-store-seeks-to-elevate-fort-worth-menswear/",
+    "published": "2026-12-28T00:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/55978-300x225.jpeg",
+    "image_credit": "Photo: Eric E. Garcia | Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business",
+        "Fort Worth",
+        "Made in Tarrant",
+        "The Crate"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-28T00:00:00+00:00",
+      "page_caption": "Army veteran Joe Macias, who was born and raised in south Fort Worth, has opened The Crate, an upscale men’s clothing store in the Historic Southside neighborhood. (Eric E. Garcia | Fort Worth Report)",
+      "page_credit": "Eric E. Garcia | Fort Worth Report",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/55978.jpeg?fit=1008%2C756&ssl=1",
+          "caption": "Army veteran Joe Macias, who was born and raised in south Fort Worth, has opened The Crate, an upscale men’s clothing store in the Historic Southside neighborhood. (Eric E. Garcia | Fort Worth Report)"
+        },
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/952288650_18129524749959308_1388161151842522294_n-scaled.jpg?fit=1920%2C2560&ssl=1",
+          "caption": "Joe Macias sells locally made T-shirts at his shop, the Crate. (Courtesy | The Crate)"
+        }
+      ]
+    },
+    "category": "business",
+    "relevance": 4,
+    "score": 1.2649
+  }
+}
