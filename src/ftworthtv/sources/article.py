@@ -368,14 +368,44 @@ def dek_misses_headline(title: str, summary: str) -> bool:
     return len(t & _words(summary)) < max(2, len(t) // 3)
 
 
+# Dec 28, render 1384: FOX 4's "Victim identified in deadly Plano crash involving suspected drunk driver" came with its dek,
+# "Police have identified the Colorado man killed early Sunday when a pickup truck driver leaving an earlier crash ran a red light
+# and hit a passenger van in Plano." (161 characters): long enough to pass as a summary, so the page was never read, and the
+# caption said police had identified the man without saying who he was, the one thing the post had to tell (the crash itself
+# went out the day before). The page's second sentence named him. A headline that says someone was identified, over a summary
+# that never says who, is a teaser: the page is read
+_IDENTIFIED_TITLE_RE = re.compile(r"\b(?:identif(?:y|ies|ied|ying)|ID['’]d)\b|\bIDs\b|"
+                                  r"\bnames? (?:the )?(?:victims?|man|woman|driver|teen|boy|girl|child|suspects?|shooter|gunman)\b")
+_IDENTIFIED_WHO_RE = re.compile(r"\b(?:victims?|man|woman|men|women|drivers?|teens?|teenagers?|boy|girl|child|toddler|infant|baby|"
+                                r"pedestrians?|motorcyclists?|cyclists?|bicyclists?|passengers?|residents?|suspects?|gunman|shooter|"
+                                r"body|remains|officers?|deputy|deputies|trooper|firefighters?|workers?|students?|person|people|"
+                                r"couple|father|mother|dad|mom|son|daughter|grandmother|grandfather|wife|husband|"
+                                r"killed|dead|died|deadly|fatal)\b", re.I)
+_NAME_GIVEN_RE = re.compile(r"\b(?:identified|named|identifies|names)\b[^.;]{0,90}?\bas\s+(?:\d{1,3}-year-old\s+)?[A-Z][\w'’-]+|"
+                            r"\b[A-Z][a-z'’-]+(?:\s+[A-Z]\.)?\s+[A-Z][a-z'’-]+(?:\s+(?:Jr|Sr|II|III)\.?)?,\s+(?:age\s+)?\d{1,3},|"
+                            r"\b(?:victim|man|woman|driver|passenger|pedestrian|suspect|teen|boy|girl),\s+[A-Z][a-z'’-]+\s+[A-Z][a-z'’-]+")
+
+
+def identification_withheld(title: str, summary: str) -> bool:
+    """'Victim identified in deadly Plano crash ...' over 'Police have identified the Colorado man killed early Sunday ...'
+    (no name) -> True; over '... identified the victim as 52-year-old Jordan Avery of Boulder' -> False (render 1384)."""
+    if not (summary or "").strip():
+        return False
+    t = title or ""
+    if not (_IDENTIFIED_TITLE_RE.search(t) and _IDENTIFIED_WHO_RE.search(t)):
+        return False
+    return not _NAME_GIVEN_RE.search(summary)
+
+
 def enrich_summary(story: Story, min_len: int = 160) -> Story:
     """For any outlet: when the feed gave only a teaser, read the article's description and lead paragraphs so the caption
     can be a real two-paragraph summary. Text only: a non-official outlet's photo is never taken."""
     from ..writer import cut_off
     undated = bool(story.extra.get("feed_date_unreliable"))
     stale = dek_misses_headline(story.title, story.summary or "")     # an older version's dek (render 1183)
-    if ((len(story.summary or "") >= min_len and not cut_off(story.summary or "")) and not undated and not stale) \
-            or not story.url:
+    withheld = identification_withheld(story.title, story.summary or "")   # "Police have identified the man ..." (render 1384)
+    if ((len(story.summary or "") >= min_len and not cut_off(story.summary or "")) and not undated and not stale
+            and not withheld) or not story.url:
         return story                                # a 165-character teaser ending in "..." is still a teaser
     try:
         info = fetch_article(story.url)

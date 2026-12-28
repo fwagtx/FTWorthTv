@@ -18207,3 +18207,46 @@ def test_render_1383_rules(settings, now, monkeypatch):
     assert not issuer_voice("Our Lady of Guadalupe Cathedral will hold three Masses on Dec. 12.")
     assert not issuer_voice("The US Department of Transportation awarded the grant on Tuesday.")
     assert not issuer_voice("Residents may call the non-emergency line at 817-274-4444 at any time.")
+
+
+CRASH_ID_DEK = ("Police have identified the Colorado man killed early Sunday when a pickup truck driver leaving an earlier crash ran a "
+                "red light and hit a passenger van in Plano.")
+CRASH_ID_PAGE = f"""<html><head>
+<meta property="og:title" content="Victim identified in deadly Plano crash involving suspected drunk driver">
+<meta property="og:description" content="{CRASH_ID_DEK}">
+</head><body><article>
+<h1>Victim identified in deadly Plano crash involving suspected drunk driver</h1>
+<p>PLANO, Texas - {CRASH_ID_DEK}</p>
+<p>On Monday, authorities identified the victim as 52-year-old Jordan Avery of Boulder, Colorado.</p>
+<p>Avery was a passenger in the van. Medics took him to a hospital with serious injuries, where he died.</p>
+<p>The van's driver also suffered serious injuries and remains in critical condition at a hospital.</p>
+<p>Plano police and Plano Fire-Rescue responded to the intersection of West Parker Road and Alma Drive around 12:30 a.m. Sunday.</p>
+</article></body></html>"""
+
+
+def test_render_1384_an_identification_the_dek_withholds_is_read_from_the_page(settings, now, monkeypatch):
+    """Dec 28, render 1384: FOX 4's "Victim identified in deadly Plano crash involving suspected drunk driver" came with a
+    161-character dek that said police had identified "the Colorado man" and never who he was. It passed as a full summary, the
+    page was never read, and the caption withheld the one thing the follow-up had to tell. A headline that says someone was
+    identified, over a summary that never says who, is a teaser: the page is read and its lead gives the name."""
+    from ftworthtv.sources import article
+    from ftworthtv.sources.article import identification_withheld
+    title = "Victim identified in deadly Plano crash involving suspected drunk driver"
+    assert len(CRASH_ID_DEK) >= 160
+    assert identification_withheld(title, CRASH_ID_DEK)
+    assert identification_withheld("Police identify man killed in east Fort Worth shooting", "Police said the man died at the scene.")
+    assert identification_withheld("Medical examiner IDs woman found dead in Trinity River", "The woman's body was found Sunday.")
+    assert not identification_withheld(title, "On Monday, authorities identified the victim as 52-year-old Jordan Avery of Boulder.")
+    assert not identification_withheld(title, "Jordan Avery, 52, of Boulder, Colorado, died at a hospital, police said.")
+    assert not identification_withheld(title, "The victim, Jordan Avery, was a passenger in the van, police said.")
+    assert not identification_withheld("Deadly Plano crash involving suspected drunk driver", CRASH_ID_DEK)   # no identification
+    assert not identification_withheld("Arlington ISD names new superintendent", "Trustees picked the district's next leader.")
+    monkeypatch.setattr(article, "fetch_article", lambda u: article.parse_article(CRASH_ID_PAGE, u))
+    story = Story(id="plano-id", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=CRASH_ID_DEK,
+                  url="https://www.fox4news.com/news/victim-identified-deadly-plano-crash-involving-suspected-drunk-driver",
+                  published=now - timedelta(minutes=40), category_hint="traffic", extra={"scope": "dfw"})
+    article.enrich_summary(story)
+    assert "as 52-year-old Jordan Avery of Boulder" in story.summary, story.summary
+    copy = template_copy(story, settings, now)
+    assert "Jordan Avery" in copy.caption, copy.caption
+    assert copy.caption.count("Police have identified the Colorado man") == 1, copy.caption

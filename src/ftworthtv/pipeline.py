@@ -338,9 +338,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             continue
         from .writer import cut_off
         undated = bool(story.extra.get("feed_date_unreliable"))
-        from .sources.article import dek_misses_headline
+        from .sources.article import dek_misses_headline, identification_withheld
         if not settings.offline and story.source_kind == "rss" and not story.official and (len(story.summary or "") < 160 or cut_off(story.summary or "") or undated
-                                                                                           or dek_misses_headline(story.title, story.summary or "")):
+                                                                                           or dek_misses_headline(story.title, story.summary or "")
+                                                                                           or identification_withheld(story.title, story.summary or "")):
             # Dec 23, render 1183: a feed summary that says under a third of the headline's words is an older version's dek
             from .sources.article import enrich_summary
             enrich_summary(story)      # the feed gave a teaser (short, or cut off with "..."): read the article lead
