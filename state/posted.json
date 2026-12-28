@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 11
+    "2026-12-28": 12
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -430,7 +430,7 @@
       "food": 1,
       "politics": 1,
       "sports": 3,
-      "traffic": 2,
+      "traffic": 3,
       "weather": 1
     }
   },
@@ -629,7 +629,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 11
+      "rss": 12
     }
   },
   "daily_by_scope": {
@@ -833,7 +833,7 @@
     },
     "2026-12-28": {
       "dfw": 6,
-      "local": 4,
+      "local": 5,
       "texas": 1
     }
   },
@@ -945,7 +945,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T14:26:00-06:00",
+  "last_post_at": "2026-12-28T15:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2869,6 +2869,20 @@
       "source": "ESPN NFL",
       "title": "Dak Prescott's red-hot November goes to waste for Cowboys",
       "url": "https://www.espn.com/nfl/story/_/id/50634829/dallas-cowboys-dak-prescott-thanksgiving-eagles"
+    },
+    "3ded4402b7b4bb0a": {
+      "at": "2026-12-28T15:26:00-06:00",
+      "category": "traffic",
+      "fill": "pace",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "490860635",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=157771180970364754",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "18-wheeler driver airlifted after crash with train in Cleburne",
+      "url": "https://www.nbcdfw.com/news/local/cleburne-train-crash-18-wheeler-driver-airlifted/4122396/"
     },
     "3df38796db30fa1f": {
       "at": "2026-12-08T09:47:00-06:00",
@@ -12904,7 +12918,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 695,
+  "total_posts": 696,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T20:12:37.005946+00:00",
