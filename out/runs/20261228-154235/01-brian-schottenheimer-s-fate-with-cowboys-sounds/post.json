@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-154235/01-brian-schottenheimer-s-fate-with-cowboys-sounds/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-154235/01-brian-schottenheimer-s-fate-with-cowboys-sounds/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific",
+    "caption": "Jerry Jones won’t get specific about Brian Schottenheimer after another Cowboys loss, but his comments only add to the speculation. Before the also-ran Dallas Cowboys played in primetime yet again, pregame commentary was rooted in the assumption that Brian Schottenheimer won't return as coach.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/brian-schottenheimers-cowboys-jerry-jones/4122429/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "107076c8644a154b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific",
+    "summary": "Jerry Jones won’t get specific about Brian Schottenheimer after another Cowboys loss, but his comments only add to the speculation. Before the also-ran Dallas Cowboys played in primetime yet again, pregame commentary was rooted in the assumption that Brian Schottenheimer won't return as coach. Jerry Jones wouldn't get specific after Jacksonville handed the Cowboys their fourth consecutive loss, but the owner and general manager only fueled such talk in a 20-minute session with reporters after saying he was “gonna be short here tonight.” “I don’t want to attach change to any place because there’s people, there’s sensitivities, and we’re not going to be doing that except for players that aren’t able to play in these last two games,” Jones said after the 30-24 loss Sunday night, with the Cowboys' home finale against the New York Giants next. “But fundamentally, I can’t remember a time…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/brian-schottenheimers-cowboys-jerry-jones/4122429/",
+    "published": "2026-12-28T20:53:13+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/AP26362137993831.jpg?quality=85&strip=all&fit=3981,2654",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-28T14:53:13-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9548
+  }
+}
