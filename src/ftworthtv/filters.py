@@ -3131,6 +3131,27 @@ def newsroom_voice(summary: str) -> bool:
     return bool(_NEWSROOM_VOICE_RE.search(lead) or _PANEL_VOICE_RE.search(lead))
 
 
+# Dec 28, render 1378: NBC 5's copy of the AP's "Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs.
+# Deacs" was drafted as a Texas sports text card captioned "Arch Manning has brilliantly led comebacks, mindlessly thrown
+# interceptions, and sometimes held the ball longer than advisable. Among the things that can’t be questioned are his toughness
+# and resolve.": a writer's verdict on a player in the writer's own voice, which on our page would be ours, and the matchup it
+# previews (Texas and Wake Forest at the Rose Bowl on Jan. 1) had been set since Dec 19. A lead that grades someone in the
+# writer's voice is a column's rhetoric; a coach's quoted verdict, or a quarterback who "led" a comeback, is news
+_VERDICT_VOICE_RE = re.compile(
+    r"\b(?:brilliantly|mindlessly|masterfully|bafflingly|maddeningly)\s+(?:led|thrown|threw|throws|played|plays|handled|managed|"
+    r"coached|called|executed|squandered|blown|blew)\b|"
+    r"\b(?:can[’']?t|cannot|can not) be questioned\b|\bthere(?:['’]s| is) no (?:denying|doubting)\b|\bmake no mistake\b|"
+    r"\blove (?:him|her|them) or hate (?:him|her|them)\b", re.I)
+
+
+def verdict_voice(summary: str) -> bool:
+    """'Arch Manning has brilliantly led comebacks, mindlessly thrown interceptions ...', 'Among the things that can’t be
+    questioned are his toughness and resolve.': the lead's first three sentences, outside quotation marks, grade someone in the
+    writer's own voice (Dec 28, render 1378)."""
+    lead = _QUOTED_SPAN_RE.sub(" ", " ".join(re.split(r"(?<=[.!?])\s+", (summary or "").strip())[:3]))
+    return bool(_VERDICT_VOICE_RE.search(lead))
+
+
 OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", "ksat", "woai", "kiii", "kris", "kcen", "kwtx", "kxxv",
                         "kbtx", "kfdx", "kltv", "ktxs", "kgns", "kfox", "ktsm", "kvia", "kcbd", "klbk", "kamr", "kfda", "kavu", "kwes")
 
@@ -9732,6 +9753,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind == "rss" and not story.official and newsroom_voice(story.summary or ""):
             dropped.append((story, "a column: the writer speaks of the writer's own newsroom (\"full disclosure\", \"we had a story "
                                    "prepared\", \"our experts will pick\"), which would read as the page's own"))   # renders 1056, 1124
+            continue
+        if story.source_kind == "rss" and not story.official and verdict_voice(story.summary or ""):
+            dropped.append((story, "a column's rhetoric: the lead grades someone in the writer's own voice (\"mindlessly thrown "
+                                   "interceptions\", \"can't be questioned\"), which would read as the page's own"))   # render 1378
             continue
         if not story.official and speculation_headline(story.title):
             dropped.append((story, "speculation, not news: the headline is about what people will guess"))   # render 1128

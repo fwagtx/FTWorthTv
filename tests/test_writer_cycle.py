@@ -18043,3 +18043,35 @@ def test_render_1377_rules(settings):
               "File:Gov. Rick Perry (left) and Nim Kidd at the State Operations Center.jpg",
               "File:N6GU Citation Sovereign, Gina Hinojosa, Sedona 02-12-26.jpg"):     # a comma alone makes no list of people
         assert not companion_photo(t, "Gina Hinojosa", body), t
+
+
+def test_render_1378_a_lead_that_grades_a_player_in_the_writers_voice_is_a_column(settings, now):
+    """Dec 28, render 1378: NBC 5's copy of the AP's "Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs.
+    Deacs" was drafted as a Texas sports text card captioned "Arch Manning has brilliantly led comebacks, mindlessly thrown
+    interceptions, and sometimes held the ball longer than advisable. Among the things that can’t be questioned are his
+    toughness and resolve.": the writer's verdict, which on our page would be ours."""
+    from ftworthtv.filters import filter_stories, verdict_voice
+    from ftworthtv.state import State
+    lead = ("Wake Forest is preparing for the Rose Bowl without their head coach, Jake Dickert, who left for Michigan. Arch Manning "
+            "has brilliantly led comebacks, mindlessly thrown interceptions, and sometimes held the ball longer than advisable, "
+            "producing a body of work that has led to endless debates and opinions about his value as a quarterback at both the "
+            "college and professional levels. Among the things that can’t be questioned are his toughness and resolve. The "
+            "Longhorns will face No. 4 Wake Forest (12-1, No. 4 CFP) on Jan. 1 at the Rose Bowl.")
+    assert verdict_voice(lead)
+    for t in ("Among the things that can’t be questioned are his toughness and resolve.",
+              "There’s no denying the Mavericks have struggled since the trade.",
+              "Make no mistake: this is the most important game of TCU's season.",
+              "Love him or hate him, Jerry Jones has made the Cowboys the most valuable team in sports."):
+        assert verdict_voice(t), t
+    for t in ("“There’s no denying what he did for this program,” coach Sonny Dykes said Sunday.",   # a quoted verdict is news
+              "Arch Manning led a fourth-quarter comeback as Texas beat Boise State 31-24 on Saturday.",
+              "The city’s permit application cannot be denied under state law, the council was told.",
+              "Fort Worth police said the driver ran a red light and struck a pickup at Hulen Street.",
+              "Players and coaches are questioned by reporters after every game, the league said."):
+        assert not verdict_voice(t), t
+    story = Story(id="3522420023847d42", source="NBC 5 DFW", source_kind="rss", category="sports", summary=lead,
+                  title="Manning shakes off the scrutiny and has Texas in the CFP quarterfinals vs. Deacs",
+                  url="https://www.nbcdfw.com/news/sports/ncaaf/arch-manning-shakes-off-the-scrutiny-and-speculation-and-has-texas-in-the-cfp-quarterfinals-vs-deacs/4122307/",
+                  published=now - timedelta(hours=1), extra={"scope": "texas", "feed_tags": ["post"]})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("a column's rhetoric: the lead grades someone"), dropped
