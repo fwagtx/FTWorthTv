@@ -809,7 +809,10 @@ def magazine_section(url: str) -> bool:
     return bool(_MAGAZINE_SECTION_RE.search(url or ""))
 
 
-_TEASER_RE = re.compile(r"\b(?:teasers?|trailers?|first look|sneak peek|sneak preview|promo|clip shows|footage shows)\b", re.I)
+# Dec 28, render 1399: Deadline's "Daniel Lillford Dies: Character Actor Played Private/Colonel Leslie Dancer On 'Trailer Park
+# Boys'" was dropped as "a studio's teaser or trailer" on the show's name: a trailer park is a place, not a studio's trailer
+_TEASER_RE = re.compile(r"\b(?:teasers?|trailers?(?!\s+(?:parks?|homes?|courts?)\b)|first look|sneak peek|sneak preview|promo|"
+                        r"clip shows|footage shows)\b", re.I)
 
 
 # Dec 4, render 510: Billboard's "Taylor Swift Hit the Road and Took in a Chiefs Away Game With MGK and Dakota Johnson" (the

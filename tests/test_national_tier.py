@@ -143,6 +143,22 @@ def test_one_outlets_trailer_is_not_a_moment(settings, now):
     assert {s.id for s in kept} == {"n2", "n3"}
 
 
+def test_render_1399_a_trailer_park_in_a_shows_name_is_not_a_studios_trailer(settings, now):
+    """Dec 28, render 1399: Deadline's obituary of a "Trailer Park Boys" actor was dropped as "a studio's teaser or trailer" on
+    the show's name. It is still dropped, as one outlet's national story, but not as a trailer; a real trailer still is."""
+    state = State(settings.state_path)
+    stories = [
+        _s(1, "Deadline", "Daniel Lillford Dies: Character Actor Played Private/Colonel Leslie Dancer On ‘Trailer Park Boys’", now=now),
+        _s(2, "Deadline", "‘Lil Kev’ Ends Up Behind Bars In Season 2 Trailer For Kevin Hart Animated Series", now=now),
+        _s(3, "Variety", "Netflix Drops First Trailers for Its Spring Slate", now=now),
+    ]
+    kept, dropped = filter_stories(stories, settings, state, now)
+    reasons = dict((s.id, r) for s, r in dropped)
+    assert not kept
+    assert "teaser or trailer" not in reasons["n1"]
+    assert "teaser or trailer" in reasons["n2"] and "teaser or trailer" in reasons["n3"]
+
+
 def test_one_outlets_watchlist_story_is_not_a_moment(settings, now):
     """Nov 23, render 174: IGN's "GTA 6 Players Are Upset Its New Train Can Actually Be Stopped" drafted as the national post
     on the "GTA 6" watchlist subject. An outlet's own beat writes about its subject all day; the moment is the story several
