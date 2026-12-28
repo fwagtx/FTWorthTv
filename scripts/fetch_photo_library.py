@@ -48,7 +48,9 @@ TOPICS: dict[str, tuple[list[str], list[str]]] = {
     # stranger's portrait (a young man of the same name); Commons' "Category:Martin Frost" is a German WWI illustrator's 55 battle
     # paintings, so his own portrait is looked for by name and office only, and checked by eye.
     # Dec 28: both fetches (photolib/26 and /29) were told "Search is currently too busy" for every query naming his office, and
-    # the one search that ran found only the illustrator: his own Wikipedia article's lead image is asked for first, with no search
+    # the one search that ran found only the illustrator: his own Wikipedia article's lead image is asked for first, with no search.
+    # photolib/30 found it, "File:Martin Frost-Congressional Portrait.jpg", at 271x349: Commons holds no copy of him large enough
+    # for a card (the searches, once answered, gave the illustrator's six paintings again), so his stories go without a picture
     "martin-frost": (["wikipedia:Martin Frost", "wikipedia:Martin Frost (politician)"],
                      ["Martin Frost congressman", "Martin Frost official portrait", "Martin Frost Texas", "Martin Frost"]),
     # Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas’ longtime disaster chief ..." searched the
