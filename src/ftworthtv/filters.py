@@ -1437,6 +1437,14 @@ _GUIDE_TITLE_RE = re.compile(r"\bthings to do\b", re.I)
 # experience, discover or explore something is the channel's advertisement, as "Ride TEXRail to ..." is. A news video says
 # what happened ("See the damage ..." shows it, and stays)
 _INVITATION_TITLE_RE = re.compile(r"^\W*(?:enjoy|experience|discover|explore)\b", re.I)
+# Dec 28, render 1399: Trinity Metro's YouTube "Know Your Route: Route 2" (no description) was held only by the day's traffic cap,
+# which would have carried it into tomorrow's render: an episode of the agency's route-explainer series teaches a rider the route,
+# as "Ride TEXRail to ..." sells the ride (render 1115), and reports nothing. A change to a route ("Route 2 detour", "New Route 2
+# schedule starts Jan. 5") is news, and the news words above keep it
+_RIDER_GUIDE_TITLE_RE = re.compile(r"^\W*(?:know your (?:route|ride|stop|bus|line|train|station|fares?|transit)|"
+                                   r"how to (?:ride|use|pay for|board|catch|plan) (?:the\s+)?(?:TEXRail|TRE|Trinity Railway Express|"
+                                   r"Trinity Metro|DART|ZIPZONE|bus|train|a bus|transit|your (?:trip|ride))|"
+                                   r"rider(?:s|['’]s)? (?:tips?|guide)|riding tips)\b", re.I)
 # Dec 23, render 1207: WFAA's YouTube "A look inside the new expansion at the National Cowgirl Museum and Hall of Fame in Fort
 # Worth" ("The National Cowgirl Museum and Hall of Fame had a $19 million expansion bringing new exhibits and experiences for
 # everyone") was drafted as a link post six weeks after the expansion opened (the museum's own news is dated Nov. 11): the
@@ -1463,6 +1471,8 @@ def promo_video(title: str, summary: str = "") -> bool:
         return True                         # "January in Fort Worth Things to Do" (render 1200)
     if _INVITATION_TITLE_RE.search(title or ""):
         return True                         # "Enjoy the Holiday Lights with Trinity Metro" (render 1205)
+    if _RIDER_GUIDE_TITLE_RE.search(title or ""):
+        return True                         # "Know Your Route: Route 2" (render 1399)
     if _TOUR_TITLE_RE.search(title or ""):
         first = re.split(r"(?<=[.!?])\s+", (summary or "").strip(), maxsplit=1)[0][:300]
         if not (_PROMO_NEWS_RE.search(first) or _TOUR_NEWS_RE.search(f"{title} {first}")):

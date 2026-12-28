@@ -14650,6 +14650,31 @@ def test_render_1115_a_transit_agencys_ride_it_video_is_a_promotion(settings):
     assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("69f0d30ac4e58ec2", ""), dropped
 
 
+def test_render_1399_a_transit_agencys_route_explainer_video_is_a_promotion(settings):
+    """Dec 28, render 1399: Trinity Metro's YouTube "Know Your Route: Route 2" (no description) was held only by the day's traffic
+    cap, which would have carried it into tomorrow's render: an episode of the agency's route-explainer series teaches a rider
+    the route, as "Ride TEXRail to ..." sells the ride (render 1115), and reports nothing. A change to a route is news."""
+    from ftworthtv.filters import filter_stories, promo_video
+    from ftworthtv.state import State
+    for t in ("Know Your Route: Route 2", "Know Your Route: TEXRail", "Know your ride: ZIPZONE", "How to ride the bus in Fort Worth",
+              "How to ride TEXRail to DFW Airport", "How to use Trinity Metro's GoPass app", "Rider Tips: Holiday travel on TEXRail"):
+        assert promo_video(t, ""), t
+    for t in ("Route 2 detour begins Monday for Hemphill Street work", "New Route 2 schedule starts Jan. 5",
+              "Know Your Route: Route 2 detour starts Monday",            # a detour is a service change, and news
+              "Trinity Metro adds weekend service on Route 2", "How to stay safe during a freeze",
+              "How to protect your pipes before temperatures drop", "Know your rights: what the new Texas law means for renters"):
+        assert not promo_video(t, ""), t
+    now = datetime(2026, 12, 28, 22, 13, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="5e3ac08aa13be4a3", source="Trinity Metro", source_kind="video", official=True,
+                  title="Know Your Route: Route 2", summary="", url="https://www.youtube.com/watch?v=bY1_Atm23M8",
+                  published=datetime(2026, 12, 28, 22, 0, 49, tzinfo=timezone.utc), category_hint="traffic",
+                  extra={"scope": "local", "always_relevant": True, "channel": "Trinity Metro"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "promotion video" in dict((s.id, r) for s, r in dropped).get("5e3ac08aa13be4a3", ""), dropped
+
+
 def test_render_1116_a_stations_upload_days_after_its_skipped_article_is_that_story_again(settings):
     """Dec 21, render 1116: NBC 5's YouTube "DPS trooper who survived crash inspires future healthcare workers in Grand
     Prairie" went up three days after the session skipped NBC 5's article "State trooper who survived horrific crash inspires
