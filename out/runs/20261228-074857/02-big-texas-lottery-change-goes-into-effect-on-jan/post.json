@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-28T14:13:57.770503+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-074857/02-big-texas-lottery-change-goes-into-effect-on-jan/post.jpg",
+    "credit": "Photo: Santeri Viinamäki via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Filling_lottery_ticket_20180215.jpg",
+    "photo_id": "lib-filling-lottery-ticket-20180215-jpg",
+    "subject": "topic:lottery"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-074857/02-big-texas-lottery-change-goes-into-effect-on-jan/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Big Texas Lottery change goes into effect on Jan. 1, 2027",
+    "caption": "A new rule mandates age verification when someone buys a lottery ticket.",
+    "first_comment": "Source: KVUE Austin https://www.kvue.com/article/news/local/texas/texas-lottery-january-1-change/500-3fd885a4-ecbe-49a9-ab38-9ee652ebcd23\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4a0f82c74018b65e",
+    "source": "KVUE Austin",
+    "source_kind": "rss",
+    "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027",
+    "summary": "A new rule mandates age verification when someone buys a lottery ticket.",
+    "url": "https://www.kvue.com/article/news/local/texas/texas-lottery-january-1-change/500-3fd885a4-ecbe-49a9-ab38-9ee652ebcd23",
+    "published": "2026-12-28T13:20:55+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/KCEN/images/b62d8571-3c5d-447c-8923-e0d17576f2ad/20261227T205429/b62d8571-3c5d-447c-8923-e0d17576f2ad_750x422.jpg",
+    "image_credit": "Photo: KVUE Austin",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.42,
+    "extra": {
+      "feed_title": "KVUE RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "texas",
+        "news",
+        "lottery",
+        "local"
+      ],
+      "scope": "texas"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.3731
+  }
+}
