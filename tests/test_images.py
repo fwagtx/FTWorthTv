@@ -1010,6 +1010,47 @@ def test_render_1027_a_film_sets_street_is_not_the_character(settings, monkeypat
     assert providers.find_photo("Spider-Man", settings, story_text=story, fallback=False) is None
 
 
+def test_render_1370_a_protest_photo_is_not_the_film_and_a_box_office_story_searches_its_own_film(settings, monkeypatch):
+    """Dec 27, render 1370: IGN's "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind
+    Spider-Man in Weekend 2 at the Box Office" found no picture of Doomsday, went on to search "Spider-Man" (the film it
+    trails) and drew a Commons file of a man in a Spider-Man suit grabbing a sign amid a scuffle at Minneapolis City Hall."""
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import plan_subject
+    title = ("Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man in Weekend 2 "
+             "at the Box Office")
+    lead = ("Avengers: Doomsday kept its top spot in theaters after reaching an estimated $1.5 billion worldwide in its second "
+            "weekend, but has fallen behind the pace set by Spider-Man: Brand New Day earlier this year.")
+    story = f"{title} {lead}"
+    scuffle = "file:spider-man grabs sign amid scuffle, minneapolis city hall.jpg Spider-Man Grabs Sign Amid Scuffle, Minneapolis City Hall"
+    assert providers.protest_photo(scuffle, story)
+    for f in ("Protesters outside the Tarrant County Courthouse, 2020.jpg", "Counter-protesters at the Texas Capitol.jpg",
+              "Anti-war rally in Dallas.jpg", "Riot police in Minneapolis.jpg", "Demonstrators march downtown.jpg"):
+        assert providers.protest_photo(f, story), f
+    # a story about a protest takes a protest's picture; other files are not protests
+    rally = "Protesters rally outside Tarrant County Courthouse over jail deaths. Dozens gathered Saturday."
+    assert not providers.protest_photo("Protesters outside the Tarrant County Courthouse, 2020.jpg", rally)
+    for f in ("Fort Worth Stockyards in March 2024.jpg", "Rally car at Texas Motor Speedway.jpg",
+              "White picket fence in Fort Worth.jpg", "Spider-Man balloon, Macy's Thanksgiving Day Parade 2025.jpg",
+              "Rangers rally in the ninth at Globe Life Field.jpg"):
+        assert not providers.protest_photo(f, story), f
+    assert not providers.protest_photo("Riot Games headquarters.jpg", "Riot Games opens a Dallas office")
+
+    found = providers.PhotoCandidate(
+        id="commons-198069504", url="https://upload.wikimedia.org/a.jpg",
+        credit="Photo: a Commons uploader via Wikimedia Commons (CC BY-SA 4.0)", license="wikimedia-cc", provider="wikimedia",
+        source_url="https://commons.wikimedia.org/wiki/File:Spider-Man_Grabs_Sign_Amid_Scuffle,_Minneapolis_City_Hall.jpg",
+        title="Spider-Man Grabs Sign Amid Scuffle, Minneapolis City Hall", width=3000, height=2000)
+    monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[found]]))
+    assert providers.find_photo("Spider-Man", settings, story_text=story, fallback=False) is None
+
+    # the box-office story searches the film it names first, never the film it trails
+    plan = plan_subject(title, lead, "culture")
+    assert plan.primary == "Doomsday" and "Spider-Man" not in plan.entities, plan
+    # (only a box-office headline: the same names without the takings are both searched, as before)
+    assert "Spider-Man" in plan_subject("Avengers: Doomsday Keeps Top Spot in Theaters but Falls Behind Spider-Man in Weekend 2",
+                                        lead, "culture").entities
+
+
 def test_render_1029_an_airport_search_does_not_take_the_commuter_train(settings, monkeypatch):
     """Dec 19, render 1029: CBS's holiday-getaways story searched "DFW Airport terminal" and drew "TEXRail DFW Airport Terminal
     B Nov 2019 2.jpg", a commuter train at the airport's rail station: the transit beat's picture, not air travel."""

@@ -291,6 +291,8 @@ ROLE_NOUNS = {"advocate", "advocates", "honoree", "honorees", "nominee", "nomine
 # of fame is, and its pictures are other holders' certificates; the holder or the record's attempt is the picture
 HONORS = ("hall of fame", "ring of fame", "walk of fame", "hall of honor", "ring of honor", "honor roll", "guinness world")
 _DEATH_RE = re.compile(r"\b(dies|died|dead at|passes away|passed away|obituary|remembered|mourns?|funeral|memorial service)\b", re.I)
+# a box-office story is a film's takings (render 1370): the film it names first is its subject, never a rival it beats or trails
+_BOX_OFFICE_RE = re.compile(r"\bbox[- ]office\b", re.I)
 
 
 def death_story(title: str) -> bool:
@@ -1183,6 +1185,13 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
         # planned a search for Riley Green, found no picture of him, and the search went on to the next name: "NHL Stadium
         # Series" drew the 2019 Flyers-Penguins game in Philadelphia. The event and the venue are not searched either: the
         # performer's picture or none
+        names = [n for n in names if n == subjects[0] or _is_place(n)]
+    if subjects and _BOX_OFFICE_RE.search(title or ""):
+        # Dec 27, render 1370: IGN's "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind
+        # Spider-Man in Weekend 2 at the Box Office" found no picture of Doomsday and went on to "Spider-Man", the film it
+        # trails, which drew a man in a Spider-Man suit at a protest scuffle outside Minneapolis City Hall. A box-office
+        # story is the takings of the film it names first: a film it beats or trails is another film, never searched
+        subjects = subjects[:1]
         names = [n for n in names if n == subjects[0] or _is_place(n)]
     topics = entity_topics_for(subjects, category, title, body)
     if light_show(title):

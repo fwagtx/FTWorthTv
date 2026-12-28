@@ -1755,5 +1755,18 @@
    "Martin Frost"
   ],
   "lesson": "Dec 27 (renders 1358-1359): WFAA's obituary of the former congressman was filed as weather for his surname and drafted as a weather text card; refiled as politics, it was read as a happening for 'dies' and never searched for him. A named person's death of age or illness is an obituary: its picture is the person, found by searching his name, never the Capitol or a picture of the death"
+ },
+ {
+  "title": "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man in Weekend 2 at the Box Office",
+  "body": "Avengers: Doomsday kept its top spot in theaters after reaching an estimated $1.5 billion worldwide in its second weekend.",
+  "category": "culture",
+  "mode": "search",
+  "search": [
+   "Doomsday"
+  ],
+  "not_search": [
+   "Spider-Man"
+  ],
+  "lesson": "Dec 27 (render 1370): IGN's box-office story found no picture of Avengers: Doomsday and searched Spider-Man, the film it trails, drawing a man in a Spider-Man suit at a protest scuffle outside Minneapolis City Hall: a box-office story's subject is the film it names first, and a protest's picture is that protest's"
  }
 ]

@@ -545,6 +545,27 @@ def film_set_photo(file_title: str, story_text: str) -> bool:
     return bool(_FILM_SET_RE.search(file_title or "") and not _FILMING_STORY_RE.search(story_text or ""))
 
 
+# Dec 27, render 1370: IGN's "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man
+# in Weekend 2 at the Box Office" searched "Spider-Man" and drew a Commons file titled as Spider-Man grabbing a sign amid a
+# scuffle at Minneapolis City Hall: a man in a Spider-Man suit at a political protest. A file titled as a protest, a scuffle,
+# a riot or a demonstration is a picture of that day's happening, whoever is in it: it is a story's picture only when the
+# story is about a protest. (A plain "march" is the month and a plain "rally" a comeback, so neither is read alone.)
+_PROTEST_FILE_RE = re.compile(r"\b(?:protests?|protesters?|protestors?|protesting|protested|counter-?protest\w*|demonstrators?|"
+                              r"scuffles?|scuffled|riots?|rioters?|rioting|brawls?|melees?|clash(?:es)? (?:with|between|outside)|"
+                              r"picketers|picketing|picket lines?|sit-ins?|marchers|"
+                              r"(?:political|campaign|protest|pro-[a-z]+|anti-[a-z]+) rall(?:y|ies)|"
+                              r"rall(?:y|ies) (?:against|in support of))\b", re.I)
+_PROTEST_STORY_RE = re.compile(r"\b(?:protest\w*|counter-?protest\w*|demonstrat(?:ion|ions|ors?)|scuffle\w*|riot\w*|brawl\w*|"
+                               r"melees?|clash\w*|picket\w*|sit-ins?|marche[ds]|marchers|rall(?:y|ies|ied|ying))\b", re.I)
+
+
+def protest_photo(file_title: str, story_text: str) -> bool:
+    """A file titled as a protest or a scuffle ("Spider-Man Grabs Sign Amid ... Scuffle, Minneapolis City Hall") for a story
+    that is about no protest: that day's happening, not the story's subject."""
+    return bool(_PROTEST_FILE_RE.search(unquote(file_title or "").replace("_", " "))
+                and not _PROTEST_STORY_RE.search(story_text or ""))
+
+
 # Dec 19, render 1029: CBS's holiday-getaways story (DFW Airport's 4.8 million holiday travelers) searched "DFW Airport terminal"
 # and drew "TEXRail DFW Airport Terminal B Nov 2019 2.jpg": a commuter train at the airport's rail station. The file names the
 # terminal, but the picture is the transit beat's, not air travel. For an airport search, a file that names a train, a rail
@@ -1394,6 +1415,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
                 continue                  # a company's hangar is not its satellite approval
             if film_set_photo(name + " " + (cand.title or ""), story_text):
                 continue                  # a film set's street and crowd are not the character (render 1027)
+            if protest_photo(name + " " + (cand.title or ""), story_text):
+                continue                  # a man in a Spider-Man suit at a protest scuffle is not the film (render 1370)
             if rail_for_air_travel(cand.source_url.rsplit("/", 1)[-1].replace("_", " ") + " " + (cand.title or ""), q, story_text):
                 continue                  # a TEXRail train at the airport's station is not holiday air travel (render 1029)
             if shop_for_institution(name + " " + (cand.title or ""), q, story_text):
