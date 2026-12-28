@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=7s5nxSODgBA",
+  "scheduled_at": "2026-12-28T23:07:46.097291+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "Dry cold front moving through North Texas",
+    "caption": "WATCH: Dry cold front moving through North Texas\n\nOvernight cirrus clouds will increase, keeping temperatures from cooling off as quickly as they did Sunday night.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=7s5nxSODgBA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "22db8446f3983a7d",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Dry cold front moving through North Texas",
+    "summary": "Overnight cirrus clouds will increase, keeping temperatures from cooling off as quickly as they did Sunday night.",
+    "url": "https://www.youtube.com/watch?v=7s5nxSODgBA",
+    "published": "2026-12-28T22:33:49+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/7s5nxSODgBA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "7s5nxSODgBA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 10,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8334
+  }
+}
