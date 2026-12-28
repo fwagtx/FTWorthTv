@@ -8335,10 +8335,30 @@ def blocklist_hit(term: str, text: str) -> bool:
 _PODCAST_ROLE_RE = re.compile(r"\bpodcasts?\s+(?:co-?)?(?:hosts?|creators?|personalit(?:y|ies)|producers?)\b", re.I)
 
 
+# Dec 28, render 1402: the Dallas Cowboys' YouTube "Brian Schottenheimer: 'A Bunch of Self-Inflicted Wounds' | Press Conference"
+# ("pointing to costly penalties, offensive execution and continued struggles against the run") was dropped as "blocklist:
+# execution": the term is there for the death penalty, and a team's execution is how it ran its plays. A qualifier of play
+# (offensive, defensive, red-zone, sloppy ...) reads the word away, and on a sports feed the word counts only beside the death
+# penalty's own words (death row, an inmate, a lethal injection, a stay or date of execution)
+_PLAY_EXECUTION_RE = re.compile(r"\b(?:offensive|defensive|special[- ]teams|poor|sloppy|better|flawless|crisp|precise|lack of|"
+                                r"red[- ]zone|situational|third[- ]down|fourth[- ]down|late[- ]game|in[- ]game|on[- ]field|"
+                                r"game[- ]plan|play)\s+executions?\b|"
+                                r"\bexecutions?\s+(?:on (?:offense|defense)|in the red zone|on (?:third|fourth) down|"
+                                r"of the game plan|of (?:the |their |our )?plays)\b", re.I)
+_DEATH_PENALTY_RE = re.compile(r"\b(?:death row|death penalty|death sentences?|sentenced to death|lethal injections?|inmates?|"
+                               r"prisoners?|condemned|executed|put to death|clemency|stay of execution|execution dates?|"
+                               r"scheduled execution)\b", re.I)
+
+
 def blocked(story: Story, blocklist: list[str]) -> str | None:
     text = story.text()
     for term in blocklist or []:
-        seen = _PODCAST_ROLE_RE.sub(" ", text) if (term or "").strip().lower() == "podcast" else text
+        low = (term or "").strip().lower()
+        seen = _PODCAST_ROLE_RE.sub(" ", text) if low == "podcast" else text
+        if low == "execution":
+            if story.category_hint == "sports" and not _DEATH_PENALTY_RE.search(text):
+                continue                # a team's execution on a sports feed is how it played (render 1402)
+            seen = _PLAY_EXECUTION_RE.sub(" ", text)
         if blocklist_hit(term, seen):
             return term
     if life_dates_title(story.title) and len(story.title) < 90:

@@ -18524,3 +18524,30 @@ def test_render_1401_the_metros_census_name_is_not_the_city_of_arlington():
     heights = Story(id="y", source="Fort Worth Report", source_kind="rss", title="Arlington Heights bakery celebrates 50 years",
                     summary="The bakery on Camp Bowie Boulevard opened in 1976.", url="u")
     assert guess_location(heights, settings) == "Fort Worth, TX"
+
+
+def test_render_1402_a_teams_execution_is_not_the_death_penalty():
+    """Dec 28, render 1402: the Dallas Cowboys' YouTube press conference ("pointing to costly penalties, offensive execution and
+    continued struggles against the run") was dropped as "blocklist: execution": the term is there for the death penalty."""
+    from ftworthtv.filters import blocked
+    terms = ["rape", "obituary", "execution", "trump"]
+    presser = Story(id="cowboys-presser", source="Dallas Cowboys", source_kind="video", category_hint="sports",
+                    title="Brian Schottenheimer: \u201cA Bunch of Self-Inflicted Wounds\u201d | Press Conference",
+                    summary="Head coach Brian Schottenheimer reflects on the Cowboys' Week 16 loss to the Jacksonville Jaguars, "
+                            "pointing to costly penalties, offensive execution and continued struggles against the run.",
+                    url="https://www.youtube.com/watch?v=x")
+    assert blocked(presser, terms) is None
+    struggled = Story(id="tcu", source="TCU Athletics", source_kind="rss", category_hint="sports",
+                      title="Frogs fall at Baylor", summary="TCU struggled with execution in the second half.", url="u")
+    assert blocked(struggled, terms) is None                       # a sports feed's execution is how a team played
+    sloppy = Story(id="mavs", source="NBC 5 DFW", source_kind="rss", title="Mavericks fall to Lakers",
+                   summary="Coach Jason Kidd blamed sloppy execution in the fourth quarter.", url="u")
+    assert blocked(sloppy, terms) is None                          # a qualifier of play, on any feed
+    # the death penalty is still the blocklist's
+    for title, summary, hint in (
+            ("Texas carries out first execution of 2027", "The state put a man to death Tuesday evening.", None),
+            ("Court grants stay of execution for Texas death row inmate", "", None),
+            ("Execution date set for man convicted in Fort Worth killing", "", None),
+            ("Former Texas A&M player's execution set for March", "He was sentenced to death in 2004.", "sports")):
+        story = Story(id="x", source="KXAN Austin", source_kind="rss", title=title, summary=summary, url="u", category_hint=hint)
+        assert blocked(story, terms) == "execution", title
