@@ -511,7 +511,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
             if not twin:
                 # an incident its lead dates before our post on it (a weekday) is the one we posted, even days later
                 from .filters import incident_date, lead_day, same_dated_incident, same_fatal_incident as _sfi, same_people
-                from .filters import same_outlet_subject
+                from .filters import same_outlet, same_outlet_subject
                 published_local = (story.published or now).astimezone(settings.tz)
                 inc_day = incident_date(story.summary or "", published_local)
                 said_day = lead_day(story.summary or "", published_local)
@@ -542,7 +542,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                     # ("The company announced Tuesday ...") fifteen hours after NBC 5's "Future of Flock cameras in North Texas
                     # could become clearer in 2027" went out, whose lead was that extension: an outlet's story of the company its
                     # posted story named, dated on or before our post, is the news we posted
-                    if said_day and said_day <= posted_day and age <= 48 * 3600 and info.get("source") == story.source and \
+                    if said_day and said_day <= posted_day and age <= 48 * 3600 and same_outlet(info.get("source") or "", story.source) and \
                             same_outlet_subject(story.title, story.summary or "", posted_title):
                         twin = posted_title
                         break
@@ -578,9 +578,10 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 # interview waited for its 10:06 slot: one outlet's article and video of a story are one post
                 # (Dec 23, render 1211: or that name the same person and a topic besides, read in the post's kept summary
                 # line, for two days: WFAA's article on its police chief interview, held by the crime cap for the next morning)
-                from .filters import same_outlet_report, same_outlet_story
+                from .filters import same_outlet, same_outlet_report, same_outlet_story
                 for info in (state.data.get("posted", {}) or {}).values():
-                    if not isinstance(info, dict) or info.get("source") != story.source or info.get("kind") in (None, story.source_kind):
+                    if not isinstance(info, dict) or not same_outlet(info.get("source") or "", story.source) or \
+                            info.get("kind") in (None, story.source_kind):
                         continue
                     try:
                         at = datetime.fromisoformat(info.get("at", ""))
@@ -594,7 +595,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                                                     info.get("summary") or info.get("lead") or "")):
                         twin = info.get("title", "")
                         break
-                twin = twin or next((d.story.title for d in drafts if d.story.source == story.source
+                twin = twin or next((d.story.title for d in drafts if same_outlet(d.story.source, story.source)
                                      and d.story.source_kind != story.source_kind
                                      and (same_outlet_story(story.title, story.summary or "", d.story.title)
                                           or same_outlet_report(story.title, story.summary or "", d.story.title,
@@ -1253,10 +1254,11 @@ def _same_outlet_forecast(state, story, now) -> bool:
     """Nov 23: WFAA's 'Possible Frost and Freeze for North Texas This Week' went out at 6:47 and WFAA's 'Chilly temperatures
     to start the week, here's your Thanksgiving forecast' was drafted for 7:12: one outlet's forecast is one post a morning."""
     from datetime import datetime as _dt, timezone as _tz
+    from .filters import same_outlet
     if weather_response(story.title):
         return False                         # the outlet's shelter or closure story is no second forecast (render 869)
     for info in (state.data.get("posted", {}) or {}).values():
-        if info.get("category") != "weather" or info.get("source") != story.source:
+        if info.get("category") != "weather" or not same_outlet(info.get("source") or "", story.source):
             continue
         try:
             at = _dt.fromisoformat(str(info.get("at", "")))

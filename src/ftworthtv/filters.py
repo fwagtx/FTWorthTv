@@ -6244,11 +6244,31 @@ def full_names(text: str) -> set[str]:
     return out
 
 
+# Dec 28, render 1400: CBS Texas's YouTube "Dry cold front moving through North Texas" was drafted nine hours after CBS News
+# Texas's "Chilly start to the workweek across North Texas" forecast went out: the station's website feed and its YouTube
+# channel go by different names, and the twelve-hour hold on an outlet's second forecast compared them letter for letter. A
+# station is one outlet under each of its names ("CBS News Texas" and "CBS Texas", "KERA News" and "KERA", "WFAA Sports" and
+# "WFAA"); a network's national desk keeps its own ("CBS Sports" is not CBS News Texas, "NBC News" is not NBC 5 DFW)
+_CALL_SIGN_DESK_RE = re.compile(r"^([kw][a-z]{2,3}(?: \d{1,2})?) (?:sports|weather)$")
+
+
+def outlet_key(name: str) -> str:
+    """'CBS News Texas' and 'CBS Texas' -> 'cbs texas'; 'KERA News' -> 'kera'; 'WFAA Sports' -> 'wfaa' (render 1400)."""
+    n = " ".join(re.sub(r"\bnews\b", " ", (name or "").replace("-", " ").lower()).split())
+    m = _CALL_SIGN_DESK_RE.match(n)
+    return m.group(1) if m else n
+
+
+def same_outlet(a: str, b: str) -> bool:
+    """One outlet under its website feed's and its YouTube channel's names (render 1400)."""
+    return bool(a and b) and outlet_key(a) == outlet_key(b)
+
+
 def own_video_of_post(story, info: dict) -> bool:
     """`story` is an outlet's video naming in full a person whom the posted entry `info` (that outlet's own article: its title
     and kept lead) named: the outlet's video of the story we posted (render 1175). Or it names the same official, in full and
     by the same office, on the same subject as the outlet's post, read with the post's kept summary line (render 1213)."""
-    if story.source_kind != "video" or not info.get("source") or info.get("source") != story.source:
+    if story.source_kind != "video" or not same_outlet(info.get("source") or "", story.source):
         return False
     text = f"{story.title}. {(story.summary or '')[:300]}"
     posted = full_names(f"{info.get('title') or ''}. {info.get('lead') or ''}")

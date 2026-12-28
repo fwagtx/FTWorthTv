@@ -18459,3 +18459,30 @@ def test_render_1393_a_then_and_now_video_a_bracket_page_and_a_crash_dated_by_a_
                   extra={"scope": "local"}, published=datetime(2026, 12, 28, 18, 47, tzinfo=timezone.utc))
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and [r for _, r in dropped] == ["a traffic story from the day after Christmas, days ago"], dropped
+
+
+def test_render_1400_a_stations_youtube_forecast_shares_its_website_forecasts_hold():
+    """Dec 28, render 1400: CBS Texas's YouTube "Dry cold front moving through North Texas" was drafted nine hours after CBS
+    News Texas's "Chilly start to the workweek across North Texas" forecast went out: the station's feed and its channel go by
+    different names, and one station under either name is one outlet, whose second forecast within twelve hours waits."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import outlet_key, same_outlet
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import _same_outlet_forecast
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 28, 22, 42, tzinfo=timezone.utc)
+    state = State.__new__(State)
+    state.data = {"posted": {"a": {"at": "2026-12-28T07:45:00-06:00", "category": "weather", "source": "CBS News Texas",
+                                   "kind": "rss", "title": "Chilly start to the workweek across North Texas"}}}
+    cbs = Story(id="b", title="Dry cold front moving through North Texas", url="u", source="CBS Texas", source_kind="video",
+                summary="Overnight cirrus clouds will increase ahead of a dry cold front.")
+    fox = Story(id="c", title="Dry cold front moving through North Texas tonight", url="u", source="FOX 4 Dallas-Fort Worth",
+                source_kind="video", summary="")
+    assert _same_outlet_forecast(state, cbs, now)
+    assert not _same_outlet_forecast(state, fox, now)                          # another station's forecast is its own
+    assert not _same_outlet_forecast(state, cbs, now + timedelta(hours=4))     # 8:42 pm: past 7:45 pm, twelve hours on
+    # a station's feeds and channel are one outlet; a network's national desk is not the local station
+    assert same_outlet("KERA News", "KERA") and same_outlet("WFAA Sports", "WFAA") and same_outlet("NBC 5 DFW", "NBC 5 DFW")
+    assert outlet_key("FOX 4 Dallas-Fort Worth") == outlet_key("FOX 4 Dallas-Fort Worth")
+    assert not same_outlet("CBS Sports", "CBS News Texas") and not same_outlet("NBC News", "NBC 5 DFW")
+    assert not same_outlet("Fort Worth Report", "Fort Worth Weekly") and not same_outlet("", "")
