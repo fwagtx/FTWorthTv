@@ -1146,7 +1146,16 @@ def _story_start(text: str, limit: int = 220) -> str:
 
 # a long sentence's trailing participle phrase is detail: ", kicking off Thanksgiving week and celebrating the annual ..."
 _TRAILING_PHRASE_RE = re.compile(r",\s+(?!according\b)(?:[a-z]{3,}ing|which|while|as well as|along with|tucked|located|nestled|"
-                                  r"housed|situated|perched|known for|famous for)\b")
+                                  r"housed|situated|perched|known for|famous for|who)\b")
+# Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas' longtime disaster chief as she confronts risks from
+# climate change" led with "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under
+# Gov.-elect Gina Hinojosa, who has made disaster preparedness a priority as she prepares to assume office and confront the
+# risks of climate change." (240 characters). No trailing phrase was known to cut, so the lede went whole and the caption
+# opened on "Kidd's tenure in the position began under Gov. Rick Perry in 2010.", never saying who Kidd is or what the news was.
+# A ", who" clause after a named person describes them and trails the clause; after "a man" or "the driver" it can be the news
+# ("a man, who is accused of ...") and stays, as it does after a place ("a 25-year-old man from Arlington, who is accused of ...")
+_NAMED_END_RE = re.compile(r"\b[A-Z][\w’'.-]*[a-z][\w’'-]*$")
+_PLACE_NAME_END_RE = re.compile(r"\b(?:from|in|near|outside|of|at|across)\s+(?:the\s+)?(?:[A-Z][\w’'.-]*\s+){0,3}[A-Z][\w’'.-]*$")
 # Nov 25, Texas Tribune: "... stayed at an ABBA-themed luxury boutique hotel in Stockholm, tucked inside the same building as a
 # museum dedicated to the Swedish pop band." ran five characters over the limit and the lede was dropped
 _REPORTING_END_RE = re.compile(r"\b(?:said|says|told|announced|reported|added|explained|wrote)(?:\s+\w+){0,2}$", re.I)
@@ -1302,6 +1311,8 @@ def trim_trailing_phrase(sentence: str, limit: int) -> str:
         head = sentence[:m.start()].rstrip(" ,;:")
         if len(head) > limit:
             break
+        if m.group(0).rstrip().endswith("who") and (not _NAMED_END_RE.search(head) or _PLACE_NAME_END_RE.search(head)):
+            continue                                # "a man, who is accused of ...": who he is is the news (render 1377)
         rest = re.split(r"[;:]", sentence[m.end():], maxsplit=1)[0]
         close = _INTERRUPTER_CLOSE_RE.search(rest)
         if close:

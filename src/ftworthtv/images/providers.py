@@ -857,11 +857,30 @@ _GROUP_WORDS = {"players", "player", "fans", "cheerleaders", "visit", "visits", 
                 "workers", "supporters", "lawyer", "advocate", "people", "residents", "leaders", "first", "prime", "minister"}
 
 
+# Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas' longtime disaster chief ..." drew "Rep. Gonzalez, Rep.
+# Ana Maria Rodriguez Ramos (far left), Rep. Gina Hinojosa (left), and Rep. Christina Morales (right) while in Chicago for the 2024
+# Democratic National Convention": four lawmakers at the convention, three of whom the story never names, with nothing on the
+# card to say which one is the governor-elect. The rule read two names side by side only; offices before the names ("Rep.",
+# "Gov.", "Mayor") and the frame's notes after them ("(far left)") hid the list. Without them, a list of names that ends in
+# "and" ("A, B and C") and puts someone the story never names beside its subject is the same picture of someone else; a comma
+# alone does not make a list of people ("N6GU Citation Sovereign, Harrison Ford, Sedona" is an aircraft, an owner and a place)
+_FRAME_NOTE_RE = re.compile(r"\s*\((?:(?:far|second|third|fourth|from|at|on the|in the|seated|standing)\s+)*(?:left|right|center|"
+                            r"centre|middle|front|back|rear|top|bottom|l|r|c|l-r|r-l|l to r|left to right|right to left)"
+                            r"(?:\s+(?:to|of)\s+[a-z ]{1,20})?\)", re.I)
+_OFFICE_BEFORE_NAME_RE = re.compile(r"\b(?:(?:U\.S\.|US|State|Texas|Former|former|then-)\s+)?(?:Reps?|Sens?|Gov|Lt\. Gov|Dr|Mr|Mrs|"
+                                    r"Ms|Rev|Hon|Gen|Col|Capt|Sgt|Lt|Del)\.\s+(?=[A-Z])|\b(?:Mayor|Councilman|Councilwoman|"
+                                    r"Councilmember|Commissioner|Judge|Justice|Sheriff|Speaker|Representative|Senator|Governor|"
+                                    r"Congressman|Congresswoman)\s+(?=[A-Z][a-z]+ [A-Z])")
+_NAME_SERIES_RE = re.compile(rf"\b{_COMPANION_NAME}(?:, {_COMPANION_NAME})+,? (?:and|&) {_COMPANION_NAME}\b")
+
+
 def companion_photo(title: str, query: str, story_text: str) -> bool:
-    """The file names a person the story names beside one it never names ("Warren Buffett and Sandro Salsano")."""
+    """The file names a person the story names beside one it never names ("Warren Buffett and Sandro Salsano", "Rep. Gina
+    Hinojosa (left), and Rep. Christina Morales (right)")."""
     from .subject import looks_like_person
     if not story_text:
         return False
+    title = _OFFICE_BEFORE_NAME_RE.sub("", _FRAME_NOTE_RE.sub("", unquote(title or "")))
     low = f"{story_text} {query or ''}".lower()
 
     def person(name: str) -> bool:               # "Sundance Square", "Texas Rangers", "Cheerleaders Visit": no one's name
@@ -872,11 +891,11 @@ def companion_photo(title: str, query: str, story_text: str) -> bool:
     def named(name: str) -> bool:
         return bool(re.search(r"\b" + re.escape(name.split()[-1].lower()) + r"\b", low))
 
-    for m in _COMPANION_RE.finditer(title or ""):
-        a, b = m.group(1), m.group(2)
-        if person(a) and person(b) and named(a) != named(b):
-            return True
-    return False
+    pairs = [(m.group(1), m.group(2)) for m in _COMPANION_RE.finditer(title)]
+    for m in _NAME_SERIES_RE.finditer(title):
+        names = re.findall(_COMPANION_NAME, m.group(0))
+        pairs += [(a, b) for i, a in enumerate(names) for b in names[i + 1:]]
+    return any(person(a) and person(b) and named(a) != named(b) for a, b in pairs)
 
 
 # an opening is one place: Nov 24, "Toys R Us department in Macy's Center City Philadelphia" went out for the Toys "R" Us pop-up

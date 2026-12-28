@@ -17997,3 +17997,49 @@ def test_render_1376_an_outlets_look_at_its_best_reads_of_the_year_is_a_look_bac
                   published=now - timedelta(hours=1), extra={"scope": "texas"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1377_rules(settings):
+    """Dec 28, render 1377: The Texas Tribune's "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from
+    climate change" was drafted with Commons' "Rep. Gonzalez, Rep. Ana Maria Rodriguez Ramos (far left), Rep. Gina Hinojosa
+    (left), and Rep. Christina Morales (right) while in Chicago for the 2024 Democratic National Convention" (four lawmakers,
+    three of whom the story never names) and a caption that opened "Kidd’s tenure in the position began under Gov. Rick Perry
+    in 2010.": the 240-character lede had no trailing phrase the trimmer knew and went whole."""
+    from datetime import datetime, timezone
+    from ftworthtv.images.providers import companion_photo
+    from ftworthtv.writer import trim_trailing_phrase, write_copy
+    title = "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change"
+    lead = ("Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina Hinojosa , "
+            "who has made disaster preparedness a priority as she prepares to assume office and confront the risks of climate "
+            "change. Kidd’s tenure in the position began under Gov. Rick Perry in 2010. Before that, he served as emergency manager "
+            "for the city of San Antonio. He has overseen the state’s response to numerous disasters and informed legislative "
+            "decision-making in the aftermath .")
+    story = Story(id="40dddf2998388455", source="The Texas Tribune", source_kind="rss", category="politics", title=title,
+                  summary=lead, url="https://feeds.texastribune.org/link/16799/17577866/nim-kidd-gina-hinojosa-texas-disaster-climate-change",
+                  published=datetime(2026, 12, 28, 11, 0, tzinfo=timezone.utc), extra={"scope": "texas"})
+    out, _ = write_copy(story, settings, datetime(2026, 12, 28, 13, 13, tzinfo=timezone.utc), force_template=True)
+    assert out.caption.startswith("Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under "
+                                  "Gov.-elect Gina Hinojosa. Kidd’s tenure"), out.caption
+    # after "a man" a ", who" clause is the news and the sentence is not cut there; an aside before the verb is lifted out
+    assert trim_trailing_phrase("Police in Fort Worth said Sunday they arrested a 25-year-old man from Arlington, who is accused of "
+                                "shooting his neighbor twice during an argument over a parking space outside their apartment "
+                                "complex late Saturday night.", 150) == ""
+    assert trim_trailing_phrase("Texas Gov. Greg Abbott announced a Feb. 2 special election to fill the vacancy in Texas House "
+                                "District 93 after Democrat Dana Reyes, who won the seat in November's election, was declared "
+                                "ineligible to serve due to a past felony conviction.", 200) == (
+        "Texas Gov. Greg Abbott announced a Feb. 2 special election to fill the vacancy in Texas House District 93 after Democrat "
+        "Dana Reyes was declared ineligible to serve due to a past felony conviction.")
+
+    # a list of lawmakers, offices before the names and the frame's notes after them, is the companion rule too
+    body = f"{title} {lead}"
+    for t in ("File:Rep. Gonzalez, Rep. Ana Maria Rodriguez Ramos (far left), Rep. Gina Hinojosa (left), and Rep. Christina Morales "
+              "(right) while in Chicago for the 2024 Democratic National Convention.jpg",
+              "Rep. Gina Hinojosa, Rep. Christina Morales and Rep. Ana Maria Rodriguez Ramos",
+              "State Rep. Gina Hinojosa (second from left) with Sen. Pat Lee"):
+        assert companion_photo(t, "Gina Hinojosa", body), t
+    for t in ("File:Gina Hinojosa (center) speaks at the Texas Capitol in 2023.jpg", "File:Rep. Gina Hinojosa (D-Austin) in 2023.jpg",
+              "File:Gina Hinojosa, Texas House of Representatives.jpg",
+              "File:Gina Hinojosa and Nim Kidd at the State Operations Center.jpg",            # both in the story
+              "File:Gov. Rick Perry (left) and Nim Kidd at the State Operations Center.jpg",
+              "File:N6GU Citation Sovereign, Gina Hinojosa, Sedona 02-12-26.jpg"):     # a comma alone makes no list of people
+        assert not companion_photo(t, "Gina Hinojosa", body), t
