@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 2
+    "2026-12-28": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -425,7 +425,9 @@
       "weather": 3
     },
     "2026-12-28": {
-      "sports": 2
+      "crime": 1,
+      "sports": 2,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -623,7 +625,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 2
+      "rss": 4
     }
   },
   "daily_by_scope": {
@@ -826,7 +828,7 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 1,
+      "dfw": 3,
       "local": 1
     }
   },
@@ -903,7 +905,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T07:20:00-06:00",
+  "last_post_at": "2026-12-28T08:10:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3497,6 +3499,19 @@
       "title": "Three churches, one roof: congregations share home in east Fort Worth",
       "url": "https://fortworthreport.org/2026/12/05/three-churches-one-roof-congregations-share-home-in-east-fort-worth/"
     },
+    "5644eb7a81580ae7": {
+      "at": "2026-12-28T08:10:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "489899801",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5679375409712284457",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "SWAT standoff underway in West Oak Cliff",
+      "url": "https://www.fox4news.com/news/swat-standoff-underway-west-oak-cliff"
+    },
     "5657960c99fed2ec": {
       "at": "2026-12-06T11:16:00-06:00",
       "category": "community",
@@ -6080,6 +6095,20 @@
       "source": "NBC 5 DFW",
       "title": "Nearly 2,000 bills already filed in Texas as new leaders prepare to take power in Austin",
       "url": "https://www.nbcdfw.com/news/politics/lone-star-politics/nearly-2000-bills-already-filed-in-texas-as-new-leaders-prepare-to-take-power-in-austin/4115377/"
+    },
+    "9fbafda0abb633ad": {
+      "at": "2026-12-28T07:45:00-06:00",
+      "category": "weather",
+      "kind": "rss",
+      "lead": "North Texas is off to a chilly start Monday morning, with temperatures in the 20s and 30s.",
+      "mode": "photo",
+      "post_id": "489899742",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2293199395457091676",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Chilly start to the workweek across North Texas; plan for temperatures in the 50s and 60s",
+      "url": "https://www.cbsnews.com/texas/news/dallas-fort-worth-weather-temperatures-new-years-week-dec-28-2026/"
     },
     "a0f2fffafb298082": {
       "at": "2026-11-22T13:35:00-06:00",
@@ -12705,7 +12734,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 686,
+  "total_posts": 688,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
@@ -12754,7 +12783,6 @@
     }
   },
   "used_photos": [
-    "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-back-to-school-start-of-school-year-brings-new-goals-new-fri",
     "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
@@ -12833,7 +12861,8 @@
     "commons-48208138",
     "lib-texrail-dfw-airport-terminal-b-nov-2019-2-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
-    "lib-2026-05-26-texas-state-capitol-11-jpg"
+    "lib-2026-05-26-texas-state-capitol-11-jpg",
+    "lib-amon-carter-museum-view-jpg"
   ],
   "version": 1
 }
