@@ -898,11 +898,6 @@
       "reason": "daily cap for crime reached",
       "title": "Driver charged in crash that killed Uber passenger while fleeing earlier wreck, Plano police say"
     },
-    "a09ec52ee18df2aa": {
-      "at": "2026-12-26T21:43:19.219195+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Decatur police shoot, wound woman who reportedly wielded knife, department says"
-    },
     "bb50c195f59bdc04": {
       "at": "2026-12-28T04:56:28.425731+00:00",
       "reason": "daily cap for crime reached",
@@ -10243,6 +10238,11 @@
       "at": "2026-11-22T19:19:33.795690+00:00",
       "reason": "KVUE's 1963 JFK archive replay to watch on its site, not today's news (archive rule added)"
     },
+    "107076c8644a154b": {
+      "at": "2026-12-28T21:45:56.116195+00:00",
+      "reason": "speculation piece: headline reads Schottenheimer's fate ('sounds sealed'); caption carries the writer's rhetoric ('also-ran Dallas Cowboys')",
+      "title": "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific"
+    },
     "1143e0526e9a55eb": {
       "at": "2026-12-28T04:14:39.319463+00:00",
       "reason": "repeat of the Dec 22 Sham 1,000-game post; 'will call ... Sunday' preview as the game ends; photo is Wisconsin's 2017 Cotton Bowl",
@@ -12956,7 +12956,7 @@
       "title": "After a historic year for Texas and the Tribune, we’re grateful for your support"
     },
     "3fcfbbdfd1d64e7f": {
-      "at": "2026-12-28T19:42:35.973033+00:00",
+      "at": "2026-12-28T21:42:35.967889+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Is it AI? Texas megachurch catches mixed reviews after 'using animators' to tell story of Jesus' birth"
     },
@@ -12991,7 +12991,7 @@
       "title": "North Texas Goodwill chapter now offering AI skills training"
     },
     "7d182261cf06c878": {
-      "at": "2026-12-28T19:42:35.973033+00:00",
+      "at": "2026-12-28T21:42:35.967889+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas bill would require signs in cities, counties with ICE agreements"
     },
