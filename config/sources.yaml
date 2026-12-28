@@ -620,11 +620,16 @@ relevance:
   # "not local enough" while WFAA's telling of the same shooting, "Fort Worth woman shot by Decatur police officer", was local:
   # Wise County and its seat, Decatur, are in Fort Worth's own metro division; Decatur, a Georgia, Illinois and Alabama town and a
   # street, counts only as a place: "Decatur police", "in Decatur", "Decatur ISD")
+  # (Dec 28, render 1394: CBS News Texas' "Semi-truck driver transported to hospital after vehicle struck by train car in Cleburne,
+  # fire department says" scored "not local enough" while NBC 5's telling of the same crash, "18-wheeler driver airlifted after
+  # crash with train in Cleburne", was local only because its lead sent the driver to a Fort Worth hospital: Johnson County and its
+  # seat, Cleburne, are in Fort Worth's own metro division, as Wise County and Decatur are; the Cleburne Counties of Alabama and
+  # Arkansas, the general the town is named for and the other states' Johnson Counties are read away (_PLACE_NAMESAKES))
   dfw_keywords: [dallas, dfw, "north texas", "north texans", plano, frisco, denton, irving, grapevine, southlake, keller, mansfield, "grand prairie", burleson, weatherford,
                  coppell, carrollton, lewisville, "flower mound", rowlett, rockwall, "little elm", sachse, "farmers branch", "balch springs",
                  duncanville, waxahachie, garland, mesquite, mckinney, richardson,
                  forney, "kaufman county", "collin county", "ellis county", lancaster, desoto, "cedar hill", "glenn heights", seagoville,
-                 midlothian, wylie, "royse city", allen, addison, celina, decatur, "wise county",
+                 midlothian, wylie, "royse city", allen, addison, celina, decatur, "wise county", cleburne, "johnson county",
                  cowboys, "dak prescott", "jerry jones", rangers, "texas rangers", mavericks, mavs, "dallas stars", "fc dallas", "dallas wings", smu, mustangs, "unt", "mean green",
                  "at&t stadium", "globe life", "american airlines center", "dfw airport", "texas motor speedway"]
   # statewide: teams, the capitol, the brands and places every Texan follows (two keyword hits keep a story at a lower weight)

@@ -28,7 +28,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                 "lanes closed", "road closure",
                 # Nov 27, render 295: "Northbound I-35 closed in Denton due to 'hazard' damaging tires, police say" was crime
                 "i-35", "i-35e", "i-45", "i-820", "northbound", "southbound", "eastbound", "westbound", "tollway", "frontage road",
-                "traffic", "pileup", "18-wheeler", "trinity metro", "texrail", "dfw airport delays"],
+                "traffic", "pileup", "18-wheeler", "trinity metro", "texrail", "dfw airport delays",
+                # Dec 28, render 1394: CBS News Texas' "Semi-truck driver transported to hospital after vehicle struck by train car
+                # in Cleburne, fire department says" was filed as "other" (no "crash" in it) while NBC 5's "18-wheeler driver
+                # airlifted after crash with train in Cleburne" was traffic: a semi and a vehicle struck by a train are a crash
+                "semi-truck", "semi truck", "tractor-trailer", "struck by train", "struck by a train", "hit by train",
+                "hit by a train"],
     "crime": ["police", "shooting", "shot", "arrested", "arrest", "stabbing", "robbery", "homicide", "murder", "suspect", "steal", "stole",
               # Dec 9, render 680: CBS Texas's "Deadly fight with "cutting instrument" reported at Fort Worth bar" was filed as
               # food for "bar": a deadly fight and the weapon police name are the story, the bar is where
@@ -1316,8 +1321,9 @@ _NON_TARRANT_PLACES = ("dallas", "fair park", "plano", "frisco", "garland", "irv
                        "coppell", "flower mound", "rockwall", "little elm", "sachse", "farmers branch", "balch springs", "waxahachie",
                        # and since render 1242, the suburbs south and east of Dallas and in Collin County
                        "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina",
-                       # and since render 1315, Decatur, the Wise County seat in Fort Worth's metro division
-                       "decatur")
+                       # and since render 1315, Decatur, the Wise County seat in Fort Worth's metro division, and since render
+                       # 1394 Cleburne, the Johnson County seat
+                       "decatur", "cleburne")
 # Dec 20, render 1077: NBC 5's "West Oak Cliff community left shaken after young parents killed days apart" (two parents, both
 # 21, shot dead days apart at a west Oak Cliff apartment complex; "Dallas police haven't announced any arrests") was dropped as
 # "not local enough (relevance 0 < 2)": the DFW tier read "Dallas" in a headline but not the city's neighborhoods, so the Dallas
@@ -8121,6 +8127,19 @@ _PLACE_NAMESAKES = {
                           r"georgia\b|ill\.|il\b|illinois\b|ala\.|alabama\b|ind\.|indiana\b|tenn\.|tn\b|tennessee\b|iowa\b|"
                           r"kan\.|kansas\b|neb\.|nebraska\b|miss\.|mississippi\b|mich\.|michigan\b|ark\.|arkansas\b))", re.I),
     "wise county": re.compile(r"\bwise county,?\s+(?:va\b\.?|virginia\b)", re.I),
+    # (render 1394) the Cleburne Counties of Alabama and Arkansas (Texas has none), Gen. Patrick Cleburne, the town's namesake,
+    # and the roads named for the town (Old Cleburne Crowley Road is in Fort Worth and Crowley);
+    # the Johnson Counties of Kansas, Iowa, Indiana, Missouri and the other states (Texas has its own, Cleburne's): one with its
+    # state after it, or a sentence that names one of those states with it ("Johnson County judge blocks Kansas abortion law")
+    "cleburne": re.compile(r"\bcleburne\s+county\b|\b(?:patrick|pat)\s+(?:r\.\s+)?cleburne\b|"
+                           r"\bcleburne,?\s+(?:ala\.|al\b|alabama\b|ark\.|ar\b|arkansas\b)|"
+                           r"\bcleburne[-\s]+crowley\b|\bcleburne\s+(?:road|rd|street|st)\b\.?", re.I),
+    "johnson county": re.compile(r"\bjohnson county(?:\s+community college\b|,?\s+(?:kan\.|ks\b|ia\b|ind\.|mo\.|wyo\.|tenn\.|ky\.|"
+                                 r"ga\.|ark\.|ill\.|neb\.|n\.\s?c\.))|"
+                                 r"\bjohnson county\b[^.;!?]*?\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|"
+                                 r"arkansas|illinois|nebraska|north carolina)\b|"
+                                 r"\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|arkansas|illinois|nebraska|"
+                                 r"north carolina)\b[^.;!?]*?\bjohnson county\b", re.I),
 }
 
 # A Dallas neighborhood is Dallas, for the DFW tier's keywords and for "another city's" community news (render 1077, at

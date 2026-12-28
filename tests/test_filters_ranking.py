@@ -2779,6 +2779,56 @@ def test_render_1315_decatur_the_wise_county_seat_is_dfw(settings, tmp_path):
     assert len(kept) == 1 and kept[0].extra.get("scope") == "dfw" and kept[0].category == "crime", dropped
 
 
+def test_render_1394_cleburne_the_johnson_county_seat_is_dfw_and_a_semi_struck_by_a_train_is_traffic(settings, tmp_path):
+    """Dec 28, render 1394: CBS News Texas' "Semi-truck driver transported to hospital after vehicle struck by train car in
+    Cleburne, fire department says" was dropped as "not local enough (relevance 0 < 2)" while NBC 5's telling of the same crash
+    ("18-wheeler driver airlifted after crash with train in Cleburne") was local only because its lead sent the driver to a Fort
+    Worth hospital. Johnson County and its seat, Cleburne, are in Fort Worth's own metro division, as Wise County and Decatur
+    are (render 1315). The CBS headline has no "crash" in it and was filed as "other", which would have made it another city's
+    community feature: a semi and a vehicle struck by a train are traffic. Cleburne County (Alabama, Arkansas), Gen. Patrick
+    Cleburne, Old Cleburne Crowley Road and the other states' Johnson Counties are no Cleburne."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_dfw_citys_government
+
+    dfw = settings.relevance["dfw_keywords"]
+    cbs_title = "Semi-truck driver transported to hospital after vehicle struck by train car in Cleburne, fire department says"
+    for title in (cbs_title, "18-wheeler driver airlifted after crash with train in Cleburne",
+                  "Johnson County deputies investigate deadly crash near Joshua", "Cleburne police arrest man after standoff",
+                  "Cleburne ISD names new superintendent", "Fire destroys home in Cleburne, Texas"):
+        assert relevance_score(_story(title), dfw) >= 2, title
+    for title in ("Cleburne County, Alabama man charged in shooting", "Cleburne County deputies search for missing hunter",
+                  "Statue of Patrick Cleburne moved from Arkansas park", "Heber Springs, Cleburne, Ark. storm damage",
+                  "Crash closes lanes on Old Cleburne Crowley Road", "Johnson County, Kansas commissioners approve budget",
+                  "Johnson County Community College adds nursing program", "Johnson County, Mo. deputies search for missing hunter",
+                  "Johnson County judge blocks Kansas abortion law",
+                  "Kansas prosecutors charge Johnson County man in Overland Park shooting"):
+        assert relevance_score(_story(title), dfw) < 2, title
+    # the Fort Worth keywords are untouched: Cleburne is not local news
+    assert relevance_score(_story(cbs_title), settings.relevance["keywords"]) == 0
+    # and Cleburne's council is another city's government, as Decatur's is
+    assert another_dfw_citys_government("Cleburne City Council approves new water rates")
+
+    now = datetime(2026, 12, 28, 19, 43, tzinfo=timezone.utc)
+    s = Story(id="5be1c0d2a7f94e18", source="CBS News Texas", source_kind="rss", title=cbs_title,
+              summary="Cleburne Fire told CBS News Texas that the driver of the semi was trapped inside the cab and was extricated "
+                      "after about 45 minutes.",
+              url="https://www.cbsnews.com/texas/news/train-semi-crash-cleburne-texas-johnson-county-12-28-26/",
+              published=datetime(2026, 12, 28, 19, 37, tzinfo=timezone.utc))
+    assert infer_category(s) == "traffic"
+    kept, dropped = filter_stories([s], settings, State(tmp_path / "state.json"), now)
+    # a crash on Cleburne's roads that killed no one is Cleburne's traffic, as a Decatur or a Denton one is; never a feature
+    assert not kept and [r for _, r in dropped] == ["another city's traffic"], dropped
+    nbc = Story(id="3ded4402b7b4bb0a", source="NBC 5 DFW", source_kind="rss",
+                title="18-wheeler driver airlifted after crash with train in Cleburne",
+                summary="The driver of an 18-wheeler was airlifted to a Fort Worth hospital Monday morning following a crash "
+                        "involving a train in Cleburne, according to the Cleburne Fire Department. The crash happened around 10 "
+                        "a.m. near Highway 171 and Chisholm Trail Parkway.",
+                url="https://www.nbcdfw.com/news/local/cleburne-train-crash-18-wheeler-driver-airlifted/4122396/",
+                published=datetime(2026, 12, 28, 18, 18, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([s, nbc], settings, State(tmp_path / "state2.json"), now)
+    assert [(k.source, k.category) for k in kept] == [("NBC 5 DFW", "traffic")], dropped
+
+
 def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tmp_path):
     """Dec 26, render 1318: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
     them" was dropped as "not local enough (relevance 0 < 2)": Garland is also Merrick Garland and a Christmas garland, so it
