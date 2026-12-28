@@ -18298,3 +18298,55 @@ def test_render_1388_a_burning_motel_room_is_a_fire_and_the_posted_motel_fire_to
     assert not report.drafts
     assert any(why.startswith("same news already posted: 1 man killed in Dallas motel fire") for _, why in report.skipped), \
         report.skipped
+
+
+def test_render_1389_a_team_that_sends_another_to_its_nth_straight_loss_won_and_a_city_names_its_team(settings):
+    """Dec 28, render 1389: ESPN's "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed" was
+    drafted with AT&T Stadium, a stand-in for the game, five hours after NBC 5's "Cowboys show heart, but late rally fails in
+    loss to Jacksonville" went out at 7:20 am. "Send ... to fourth straight loss" read as no result, so the game had no picture
+    rule and no twin; and "Jacksonville" was no team the Jaguars headline names, so the two shared only the Cowboys."""
+    from ftworthtv.filters import _RESULT_RE, filter_stories, handed_loss, same_game
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    espn = "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed"
+    nbc = "Cowboys show heart, but late rally fails in loss to Jacksonville"
+    assert handed_loss(espn) and happened(espn)            # a game's result: a picture of the game or none, never the stadium
+    assert same_game(espn, nbc) and same_game(nbc, espn)
+    for won in ("Stars hand Jets 4-1 defeat", "Mavericks send Lakers to third straight loss", "Jaguars Send Cowboys To Fourth Straight Loss",
+                "TCU sends No. 9 Baylor to its first home loss", "Rangers hand the Astros their fifth consecutive loss"):
+        assert handed_loss(won) and happened(won), won
+    for other in ("Tech selloff sends Nasdaq to third straight loss", "Tariff fears send the Dow to worst loss since April",
+                  "Court hands Texas third straight loss in border buoy case", "Rate fears send stocks to third straight weekly loss",
+                  "Retailer posts third straight quarterly loss", "Abbott sends National Guard to border"):
+        assert not handed_loss(other) and not happened(other), other
+    assert not _RESULT_RE.search("Court hands Texas third straight loss in border buoy case")   # no team: no result anywhere
+    # a city in one headline is its team in the other, league by league
+    assert same_game("Montreal beats Dallas in overtime", "Canadiens edge Stars 3-2 in OT")
+    assert same_game("Cowboys fall to Philadelphia", "Eagles beat Cowboys")
+    assert same_game("Jaguars beat Dallas Cowboys 30-24", "Cowboys fall to Jacksonville")
+    assert not same_game("Mavericks fall to Los Angeles", "Kings beat Mavericks")        # Sacramento's Kings
+    assert not same_game("Mavericks fall to Los Angeles", "Lakers beat Mavericks")       # the Lakers or the Clippers: one arena
+    assert not same_game("Rangers fall to New York", "Mets top Rangers")                 # the Yankees or the Mets: one road trip
+    assert not same_game("Texas beats Houston", "Rangers top Astros")                    # the Longhorns and the Cougars
+    assert not same_game("Jacksonville beats Tennessee", "Cowboys fall to Eagles")
+    assert not same_game("Stars fall to Calgary", "Hopes go up in flames as Stars fall to Oilers")
+    # and ESPN's story, waiting in the feed, is the 7:20 am post's game
+    now = datetime(2026, 12, 28, 18, 12, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    posted = Story(id="deff30a96f58b97b", source="NBC 5 DFW", source_kind="rss", title=nbc,
+                   summary="The Cowboys' late rally fell short against Jacksonville on Sunday night.",
+                   url="https://www.nbcdfw.com/news/sports/blue-star/cowboys-recap/4122182/",
+                   published=datetime(2026, 12, 28, 5, 10, tzinfo=timezone.utc), category_hint="sports")
+    state.record(PostDraft(story=posted, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="489319484"),
+                 datetime(2026, 12, 28, 13, 20, tzinfo=timezone.utc), "2026-12-28")
+    again = Story(id="567e625e1fb72789", source="ESPN NFL", source_kind="rss", title=espn,
+                  summary=("The Jaguars started and ended fast, overcoming the Cowboys to stay in the hunt for the No. 2 seed in the "
+                           "playoffs. ARLINGTON, Texas -- The Jacksonville Jaguars may be hurting, but somehow, they're surviving."),
+                  url="https://www.espn.com/nfl/story/_/id/50860999/jaguars-beat-cowboys-sunday-night-trevor-lawrence-george-pickens",
+                  published=datetime(2026, 12, 28, 5, 41, tzinfo=timezone.utc), category_hint="sports")
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted"), dropped

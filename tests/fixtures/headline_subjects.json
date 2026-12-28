@@ -1829,5 +1829,13 @@
    "assets/photos/lottery/filling-lottery-ticket-20180215-jpg.jpg"
   ],
   "lesson": "Dec 28 (render 1379): KVUE's Texas Lottery age-check story was drafted with the library's Finnish Lotto play slip (its Finnish print readable): whatever the game, Finland's slip is never the Texas Lottery; it goes only with a story about Finland's lottery (only_when in library.json)"
+ },
+ {
+  "title": "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed",
+  "body": "The Jaguars started and ended fast, overcoming the Cowboys to stay in the hunt for the No. 2 seed in the playoffs. ARLINGTON, Texas -- The Jacksonville Jaguars may be hurting, but somehow, they're surviving.",
+  "category": "sports",
+  "mode": "search",
+  "happened": true,
+  "lesson": "Dec 28 (render 1389): ESPN's game story was drafted with AT&T Stadium, a stand-in for the game, because \"send ... to fourth straight loss\" read as no result; a team that sends, hands or deals a named side a loss in a run or by a score won a game, and a game's result takes a picture of the game or none"
  }
 ]

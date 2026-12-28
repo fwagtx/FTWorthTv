@@ -528,3 +528,38 @@ def test_render_1222_a_trade_booming_across_the_region_is_a_trend_feature():
               "Stars' power play booms in win over Blues", "North Texas weather: storms possible thursday"):
         assert not regional_trend_feature(t, ""), t
     assert wanted_title(nbc, "North Texas weather: storms possible thursday", {}, "")
+
+
+def test_render_1389_a_meet_the_maker_video_is_a_profile_not_news():
+    """Dec 28, render 1389: the City of Arlington's "Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture | Justin
+    Ginsberg" was drafted as a link post; the sculpture's dedication went out Dec 18. A video about the maker behind a thing is
+    a profile, a feature, and a video only goes out as news."""
+    from pathlib import Path
+
+    import yaml
+    from ftworthtv.sources.youtube import maker_profile, wanted_title
+    cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    found = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("name") == "City of Arlington" and x.get("id"):
+                found.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(cfg)
+    arlington = found[0]
+    assert not wanted_title(arlington, "Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture | Justin Ginsberg")
+    for profile in ("The artists behind Arlington's newest mural", "New mural downtown | The artist behind it",
+                    "Meet the family who has run this Arlington bakery for 40 years", "Meet the team behind the Arlington Christmas parade"):
+        assert maker_profile(profile) and not wanted_title(arlington, profile), profile
+    # news stays news
+    for news in ("Arlington dedicates new 'Touched by Time' sculpture downtown", "Meet the zoo's newest elephant calf",
+                 "Meet the new owners of the Fort Worth Stockyards", "Woman behind the wheel in fatal Fort Worth crash charged",
+                 "Police: man behind string of Arlington break-ins arrested"):
+        assert not maker_profile(news), news
+    assert wanted_title(arlington, "Arlington dedicates new 'Touched by Time' sculpture downtown")
+    assert wanted_title({"title_must_name_place": True}, "Woman behind the wheel in fatal Fort Worth crash charged")

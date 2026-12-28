@@ -4313,6 +4313,18 @@ _TEAM_STOP = {"no", "the", "a", "on", "in", "at", "senior", "day", "night", "wee
               "fort", "worth", "tarrant", "county", "city", "police", "north", "south", "east", "west", "downtown", "man", "woman",
               "minors", "teen", "officials", "firefighters", "residents", "family"}
 _SCORE_RE = re.compile(r"\b\d{1,3}-\d{1,3}\b")
+# Dec 28, render 1389: ESPN's "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed" read as no
+# result ("loss to" was one, "send ... to fourth straight loss" was not), so it was not the game NBC 5's "Cowboys show heart, but
+# late rally fails in loss to Jacksonville" (out at 7:20 am) told, and its picture was AT&T Stadium, a stand-in for the game. A
+# team that sends, hands or deals a named side its Nth straight loss, or a loss by a score, won. A market's run is no game ("Tech
+# selloff sends Nasdaq to third straight loss"), and "worst loss since April" is no run. Not in _RESULT_RE: "Court hands Texas
+# third straight loss" names no team, so the form counts only through handed_loss, which wants one
+_HANDED_LOSS = (r"(?:sends?|sent|sending|hands?|handed|handing|deals?|dealt|dealing|saddles?|saddled) (?:the )?"
+                r"(?!(?:Dow|Nasdaq|S&P|Wall Street|stocks?|markets?|shares|bitcoin|crypto|oil|treasur\w*|bonds?|the)\b)"
+                r"(?-i:(?:No\. \d+ |#\d+ )?[A-Z][\w'’.&-]*(?: [A-Z][\w'’.&-]*){0,3}) (?:to |with )?(?:a |an |its |their |the )?"
+                r"(?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|\d{1,2}(?:st|nd|rd|th))"
+                r"(?:[ -](?:straight|consecutive|successive|road|home|overtime|OT|conference|division(?:al)?|league))*"
+                r"|\d{1,3}-\d{1,3}(?: (?:road|home|overtime|OT))?) (?:loss(?:es)?|defeats?|setbacks?)")
 _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edged|routs?|routed|blows? out|blew out|wins? over|"
                         r"loss to|loses to|lost to|comes? up short|came up short|seals?|sealed|holds? on|held on|knocks? off|"
                         r"outduels?|takes? down|dominates?|dominated|crush(?:es|ed)?|cruises? past|rolls? past|rall(?:y|ies|ied) past|"
@@ -4342,6 +4354,14 @@ _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edge
                         # victory over El Salvador" was not read as the same game: qualifying with a win is a result
                         r"qualif(?:y|ies|ied) for|clinch(?:es|ed)?|(?:with|in) (?:a |an |the )?(?:\d{1,3}-\d{1,3} )?(?:win|victory)|"
                         r"qualifying victory|victory over|win over)\b", re.I)
+_HANDED_LOSS_RE = re.compile(r"\b" + _HANDED_LOSS + r"\b", re.I)
+
+
+def handed_loss(title: str) -> bool:
+    """'Jaguars send Cowboys to fourth straight loss', 'Stars hand Jets 4-1 defeat': a team that sends, hands or deals a named
+    side a loss in a run, or by a score, won a game (render 1389). Only when the headline names a team: 'Court hands Texas third
+    straight loss' and 'Tech selloff sends Nasdaq to third straight loss' tell no game."""
+    return bool(_HANDED_LOSS_RE.search(title or "")) and bool(_named_teams(title))
 
 
 def _sports_result(title: str) -> bool:
@@ -4351,7 +4371,8 @@ def _sports_result(title: str) -> bool:
     sporty = re.sub(r"\b(?:ends? in|ended in|final score)\b", " ", title or "", flags=re.I)   # a standoff "ends in" an arrest too
     return bool(_SCORE_RE.search(title or "") or _RESULT_RE.search(sporty)) or \
         any(f" {w} " in low or f" {w}'" in low or f" {w}," in low for w in TEAM_WORDS) or \
-        any(re.search(r"(?<![\w])" + re.escape(a) + r"(?![\w])", low) for a in TEAM_ALIASES if a not in _PLAIN_ALIASES)
+        any(re.search(r"(?<![\w])" + re.escape(a) + r"(?![\w])", low) for a in TEAM_ALIASES if a not in _PLAIN_ALIASES) or \
+        handed_loss(title)
 
 
 _PLAIN_ALIASES = {"north texas", "bears", "cougars", "wildcats", "horns", "hogs", "mustangs"}   # place names and plain words first
@@ -4395,6 +4416,106 @@ TEAM_NICKNAMES = {
     "hawkeyes", "badgers", "cornhuskers", "boilermakers", "hoosiers", "illini", "gophers", "terrapins", "scarlet knights",
     "beavers", "huskies", "trojans", "bruins", "golden bears", "demon deacons", "tar heels", "blue devils", "wolfpack", "hokies",
     "roadrunners", "miners", "owls", "green wave", "golden hurricane", "aztecs", "lobos", "rainbow warriors", "broncos"}
+
+# Dec 28, render 1389: NBC 5's "Cowboys show heart, but late rally fails in loss to Jacksonville" names the opponent by its city
+# and ESPN's "Jaguars send Cowboys to fourth straight loss ..." by its nickname: one game, read as one team in common. The pro
+# teams of each city, league by league, "|" between one team's names
+_LEAGUE_CITIES = {
+    "nfl": {"Arizona": ("Cardinals",), "Atlanta": ("Falcons",), "Baltimore": ("Ravens",), "Buffalo": ("Bills",),
+            "Carolina": ("Panthers",), "Chicago": ("Bears",), "Cincinnati": ("Bengals",), "Cleveland": ("Browns",),
+            "Dallas": ("Cowboys",), "Denver": ("Broncos",), "Detroit": ("Lions",), "Green Bay": ("Packers",),
+            "Houston": ("Texans",), "Indianapolis": ("Colts",), "Jacksonville": ("Jaguars",), "Kansas City": ("Chiefs",),
+            "Las Vegas": ("Raiders",), "Los Angeles": ("Rams", "Chargers"), "Miami": ("Dolphins",), "Minnesota": ("Vikings",),
+            "New England": ("Patriots",), "New Orleans": ("Saints",), "New York": ("Giants", "Jets"),
+            "Philadelphia": ("Eagles",), "Pittsburgh": ("Steelers",), "San Francisco": ("49ers|Niners",),
+            "Seattle": ("Seahawks",), "Tampa Bay": ("Buccaneers|Bucs",), "Tennessee": ("Titans",), "Washington": ("Commanders",)},
+    "nba": {"Atlanta": ("Hawks",), "Boston": ("Celtics",), "Brooklyn": ("Nets",), "Charlotte": ("Hornets",), "Chicago": ("Bulls",),
+            "Cleveland": ("Cavaliers|Cavs",), "Dallas": ("Mavericks|Mavs",), "Denver": ("Nuggets",), "Detroit": ("Pistons",),
+            "Golden State": ("Warriors",), "Houston": ("Rockets",), "Indiana": ("Pacers",), "Los Angeles": ("Lakers", "Clippers"),
+            "Memphis": ("Grizzlies",), "Miami": ("Heat",), "Milwaukee": ("Bucks",), "Minnesota": ("Timberwolves|Wolves",),
+            "New Orleans": ("Pelicans",), "New York": ("Knicks",), "Oklahoma City": ("Thunder",), "Orlando": ("Magic",),
+            "Philadelphia": ("76ers|Sixers",), "Phoenix": ("Suns",), "Portland": ("Trail Blazers|Blazers",),
+            "Sacramento": ("Kings",), "San Antonio": ("Spurs",), "Toronto": ("Raptors",), "Utah": ("Jazz",),
+            "Washington": ("Wizards",)},
+    "nhl": {"Anaheim": ("Ducks",), "Boston": ("Bruins",), "Buffalo": ("Sabres",), "Calgary": ("Flames",),
+            "Carolina": ("Hurricanes",), "Chicago": ("Blackhawks",), "Colorado": ("Avalanche",), "Columbus": ("Blue Jackets",),
+            "Dallas": ("Stars",), "Detroit": ("Red Wings",), "Edmonton": ("Oilers",), "Florida": ("Panthers",),
+            "Los Angeles": ("Kings",), "Minnesota": ("Wild",), "Montreal": ("Canadiens|Habs",), "Montréal": ("Canadiens|Habs",),
+            "Nashville": ("Predators|Preds",), "New Jersey": ("Devils",), "New York": ("Islanders", "Rangers"), "Ottawa": ("Senators",),
+            "Philadelphia": ("Flyers",), "Pittsburgh": ("Penguins",), "San Jose": ("Sharks",), "Seattle": ("Kraken",),
+            "St. Louis": ("Blues",), "Tampa Bay": ("Lightning",), "Toronto": ("Maple Leafs",), "Utah": ("Mammoth",),
+            "Vancouver": ("Canucks",), "Vegas": ("Golden Knights",), "Washington": ("Capitals",), "Winnipeg": ("Jets",)},
+    "mlb": {"Arizona": ("Diamondbacks|D-backs",), "Atlanta": ("Braves",), "Baltimore": ("Orioles",), "Boston": ("Red Sox",),
+            "Chicago": ("Cubs", "White Sox"), "Cincinnati": ("Reds",), "Cleveland": ("Guardians",), "Colorado": ("Rockies",),
+            "Detroit": ("Tigers",), "Houston": ("Astros",), "Kansas City": ("Royals",), "Los Angeles": ("Dodgers", "Angels"),
+            "Miami": ("Marlins",), "Milwaukee": ("Brewers",), "Minnesota": ("Twins",), "New York": ("Mets", "Yankees"),
+            "Philadelphia": ("Phillies",), "Pittsburgh": ("Pirates",), "San Diego": ("Padres",), "San Francisco": ("Giants",),
+            "Seattle": ("Mariners",), "St. Louis": ("Cardinals",), "Tampa Bay": ("Rays",), "Texas": ("Rangers",),
+            "Toronto": ("Blue Jays",), "Washington": ("Nationals",)},
+    "wnba": {"Atlanta": ("Dream",), "Chicago": ("Sky",), "Connecticut": ("Sun",), "Dallas": ("Wings",), "Golden State": ("Valkyries",),
+             "Indiana": ("Fever",), "Las Vegas": ("Aces",), "Los Angeles": ("Sparks",), "Minnesota": ("Lynx",),
+             "New York": ("Liberty",), "Phoenix": ("Mercury",), "Seattle": ("Storm",), "Washington": ("Mystics",)},
+}
+_CITY_RE = re.compile(r"(?<![\w.])(" + "|".join(sorted({re.escape(c) for cities in _LEAGUE_CITIES.values() for c in cities},
+                                                       key=len, reverse=True)) + r")(?![\w])")
+
+
+# A place that is also a state's or a college's team ("Texas beats Houston" is the Longhorns and the Cougars): it names its pro
+# team beside a team of that league both headlines name, never as one of two pairs
+_SHARED_PLACES = {"Arizona", "Boston", "Buffalo", "Carolina", "Charlotte", "Cincinnati", "Colorado", "Connecticut", "Florida",
+                  "Houston", "Indiana", "Memphis", "Miami", "Minnesota", "Pittsburgh", "San Diego", "Tennessee", "Texas", "Utah",
+                  "Washington"}
+
+
+def _team_leagues() -> dict[str, set[str]]:
+    """Each nickname's leagues: the Giants, the Jets, the Kings and the Cardinals are two leagues' teams."""
+    out: dict[str, set[str]] = {}
+    for league, cities in _LEAGUE_CITIES.items():
+        for team in (t for teams in cities.values() for t in teams):
+            for name in team.lower().split("|"):
+                out.setdefault(name, set()).add(league)
+    return out
+
+
+_TEAM_LEAGUES = _team_leagues()
+
+
+@functools.lru_cache(maxsize=None)
+def _word_re(name: str, any_case: bool) -> re.Pattern:
+    return re.compile(r"(?<![\w])" + re.escape(name) + r"(?![\w])", re.I if any_case else 0)
+
+
+def _says(text: str, name: str, any_case: bool = False) -> bool:
+    return bool(_word_re(name, any_case).search(text or ""))
+
+
+def city_teams(a: str, b: str, ta: set[str], tb: set[str]) -> set[str]:
+    """The teams one headline names by their city and the other by nickname ('loss to Jacksonville' and 'Jaguars send Cowboys
+    ...'): the city's team of that league whose nickname the other headline gives (render 1389). A pair counts beside a team
+    of the same league both headlines name, or beside another such pair ('Montreal beats Dallas' and 'Canadiens edge Stars');
+    never across leagues ('Mavericks fall to Los Angeles' is not 'Kings beat Mavericks'), and never for a city two teams of a
+    daily league share: a road trip plays the Yankees and the Mets in two days, an NFL team one game a week."""
+    found: dict[str, set[tuple[str, str]]] = {}
+    for x, y in ((a or "", b or ""), (b or "", a or "")):
+        for city in {m.group(1) for m in _CITY_RE.finditer(x)}:
+            if _says(y, city):
+                continue
+            for league, cities in _LEAGUE_CITIES.items():
+                teams = cities.get(city, ())
+                if len(teams) > 1 and league != "nfl":
+                    continue
+                hits = [t for t in teams if any(_says(y, n) for n in t.split("|"))
+                        and not any(_says(x, n, any_case=True) for n in t.split("|"))]
+                if len(hits) == 1:
+                    found.setdefault(league, set()).add((hits[0].split("|")[0].lower(), city))
+    both = set().union(*(_TEAM_LEAGUES.get(t, set()) for t in ta & tb))
+    out: set[str] = set()
+    for league, pairs in found.items():
+        if league in both:
+            out |= {n for n, _ in pairs}
+        elif len(clear := {n for n, c in pairs if c not in _SHARED_PLACES}) >= 2:
+            out |= clear
+    return out
 
 
 def _blank(text: str, phrase: str) -> str:
@@ -4622,7 +4743,8 @@ def same_game(a: str, b: str) -> bool:
     ta, tb = _named_teams(a), _named_teams(b)
     if len(ta) >= 2 and len(tb) >= 2 and len(ta & tb) < 2:
         return False                                      # Mavericks-Clippers is not Mavericks-Suns
-    shared = _game_keys(a) & _game_keys(b)
+    # Dec 28, render 1389: "loss to Jacksonville" and "Jaguars send Cowboys ..." name one opponent, by its city and its nickname
+    shared = (_game_keys(a) & _game_keys(b)) | city_teams(a, b, ta, tb)
     if sa & sb and shared:
         return True                                       # "Creighton beats TCU 95-87" and "Horned Frogs Fall to Blue Jays, 95-87"
     # Dec 3, render 488: "Texas" and "Tech" are one team, Texas Tech; two shared words of one team's name are one team
@@ -4860,7 +4982,7 @@ def previewed_local_game(state: State, story: Story, now: datetime, hours: float
     "USWNT plays El Salvador in Texas Health Mansfield Stadium" went out). Returns the preview's title."""
     from .images.subject import happened
     title = story.title or ""
-    if story.source_kind != "rss" or not (_SCORE_RE.search(title) or _RESULT_RE.search(title)):
+    if story.source_kind != "rss" or not (_SCORE_RE.search(title) or _RESULT_RE.search(title) or handed_loss(title)):
         return None
     if (story.category_hint or "") != "sports" and infer_category(story) != "sports":
         # Nov 30, render 409: KHOU's "Pregnant inmate with Houston-area ties back in custody after New Mexico escape" ("escape"
@@ -5149,7 +5271,7 @@ def preview_and_result(a: str, b: str) -> bool:
 
     def result(t: str) -> bool:          # a final score or a result verb, in a game headline that is no betting column
         return (not preview(t) and _sports_result(t) and not betting_promo(t)
-                and bool(_final_scores(t) or _RESULT_RE.search(t or "")))
+                and bool(_final_scores(t) or _RESULT_RE.search(t or "") or handed_loss(t)))
     return preview(b) and result(a)
 
 
@@ -10277,7 +10399,7 @@ _FUTURE_DAY_RE = re.compile(r"\b(?:will|next|play|plays|face|faces|host|hosts|vi
 def old_game_recap(title: str, summary: str, published_local, now_local, days: int = 3) -> bool:
     """A game result told three or more days after the game the lead dates ("on Thursday"); a weekday the lead looks ahead to
     ("will face the Lions on Thursday") dates nothing."""
-    if not (_RESULT_RE.search(title or "") or _SCORE_RE.search(title or "")) or published_local is None:
+    if not (_RESULT_RE.search(title or "") or _SCORE_RE.search(title or "") or handed_loss(title)) or published_local is None:
         return False
     text = summary or ""
     for m in _WEEKDAY_RE.finditer(text[:600]):

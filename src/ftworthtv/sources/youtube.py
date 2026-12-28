@@ -269,6 +269,21 @@ _BUSINESS_PROFILE_RE = re.compile(r"\b(?:loyal (?:customers|following|fans|patro
                                   r"must[- ]try|serving up|mouth-?watering|foodies?|best (?:burgers?|tacos|bbq|barbecue|pizza|"
                                   r"brunch|donuts?|coffee)|where to (?:eat|get|find))\b", re.I)
 
+# Dec 28, render 1389: the City of Arlington's "Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture | Justin
+# Ginsberg" was drafted as a link post (the sculpture's dedication went out Dec 18): a video about the maker behind a thing, or
+# the people behind it, is a profile, a feature, and a video only goes out as news. "Meet the new owners of ..." is not one
+_MAKERS = (r"artists?|designers?|creators?|makers?|founders?|co-?founders?|chefs?|bakers?|brewers?|builders?|painters?|"
+           r"sculptors?|muralists?|musicians?|photographers?|minds?|faces?")
+_MAKER_PROFILE_RE = re.compile(
+    r"\bmeet (?:the |a |an |this |these |our )?(?:[\w'’.-]+ ){0,3}?(?:" + _MAKERS +
+    r"|people|team|crew|family|volunteers?|woman|women|man|men|couple|duo) (?:behind|who|that|making|bringing)\b|"
+    r"(?:^|[|:–—-] ?)(?:the )?(?:" + _MAKERS + r") behind\b", re.I)
+
+
+def maker_profile(title: str) -> bool:
+    """'Meet the artist behind ...', 'The makers behind ...', 'Meet the family who ...': a profile of the people behind a thing."""
+    return bool(_MAKER_PROFILE_RE.search(title or ""))
+
 
 # Dec 2, render 467: FOX 4's "Mansfield ISD presents check donations to Toys for Tots" (no description) was drafted as a link
 # post: a check presentation is a ceremony staged for the cameras, and a video goes out only when it is clearly news
@@ -482,6 +497,8 @@ def wanted_title(cfg: dict, title: str, global_cfg: dict | None = None, desc: st
         return False                    # "LIVE DFW FORECAST: ..." is the station's live stream, not a story (render 934)
     if _BUSINESS_PROFILE_RE.search(low):
         return False                    # a business profile is a feature, and a video only goes out as news
+    if maker_profile(title):
+        return False                    # the artist behind a sculpture is a profile, a feature (render 1389)
     if _CEREMONY_RE.search(low):
         return False                    # a check presentation is a ceremony for the cameras, not news
     if meeting_recording(title):
