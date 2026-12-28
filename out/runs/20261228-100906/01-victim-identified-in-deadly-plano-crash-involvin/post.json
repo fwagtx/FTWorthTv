@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-100906/01-victim-identified-in-deadly-plano-crash-involvin/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-100906/01-victim-identified-in-deadly-plano-crash-involvin/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Victim identified in deadly Plano crash involving suspected drunk driver",
+    "caption": "Police have identified the Colorado man killed early Sunday when a pickup truck driver leaving an earlier crash ran a red light and hit a passenger van in Plano. On Monday, authorities identified the victim as 52-year-old Connor Graham of Boulder, Colorado.\n\nGraham was a passenger in the van. Medics took him to a hospital with serious injuries, where he died.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/victim-identified-deadly-plano-crash-involving-suspected-drunk-driver\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a6638dbd3ffd9991",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Victim identified in deadly Plano crash involving suspected drunk driver",
+    "summary": "Police have identified the Colorado man killed early Sunday when a pickup truck driver leaving an earlier crash ran a red light and hit a passenger van in Plano. PLANO, Texas - Police have identified the Colorado man killed early Sunday when a pickup truck driver leaving an earlier crash ran a red light and hit a passenger van in Plano. On Monday, authorities identified the victim as 52-year-old Connor Graham of Boulder, Colorado. Graham was a passenger in the van. Medics took him to a hospital with serious injuries, where he died. The van's driver also suffered serious injuries and remains in critical condition at a hospital. Plano police and Plano Fire-Rescue responded to the intersection of West Parker Road and Alma Drive around 12:30 a.m. Sunday. According to a preliminary investigation, a pickup truck heading east on West Parker Road ran a red light and hit the driver's side of…",
+    "url": "https://www.fox4news.com/news/victim-identified-deadly-plano-crash-involving-suspected-drunk-driver",
+    "published": "2026-12-28T15:33:07+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/william-watson-plano-fatal-ax-arrest.png",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw",
+      "page_published": "2026-12-28T00:00:00+00:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.912
+  }
+}
