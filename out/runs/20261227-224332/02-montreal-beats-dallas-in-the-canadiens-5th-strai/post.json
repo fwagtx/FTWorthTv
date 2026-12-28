@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-28T05:08:32.928981+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-224332/02-montreal-beats-dallas-in-the-canadiens-5th-strai/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-224332/02-montreal-beats-dallas-in-the-canadiens-5th-strai/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Montreal beats Dallas in the Canadiens' 5th straight game decided in OT",
+    "caption": "Zachary Bolduc ends it in overtime as Montreal beats Dallas 3-2. Jacob Fowler makes 17 saves and the Canadiens extend their points streak.\n\nBolduc also scored in overtime Saturday in a 3-2 home win over Toronto. Wyatt Johnston scored twice for the Stars (22-12-3).",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/stars-central/montreal-beats-dallas-in-the-canadiens-5th-straight-game-decided-in-ot/4122177/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "hockey arena ice",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cb744cbf0c756bf3",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Montreal beats Dallas in the Canadiens' 5th straight game decided in OT",
+    "summary": "Zachary Bolduc ends it in overtime as Montreal beats Dallas 3-2. Jacob Fowler makes 17 saves and the Canadiens extend their points streak. Zachary Bolduc scored at 4:51 of overtime to give Montreal a 3-2 victory over the Dallas Stars on Sunday night, the Canadiens' fifth straight game decided in an extra period. Bolduc also scored in overtime Saturday in a 3-2 home win over Toronto. Mike Matheson and Josh Anderson scored in regulation and Jacob Fowler made 17 saves for the Canadiens (20-12-8), helping them extend their points streak to eight games (5-0-3). Wyatt Johnston scored twice for the Stars (22-12-3). They had won two in a row. Jake Oettinger stopped 28 shots for Dallas. The American has lost his last four starts against Montreal. Anderson pulled the Canadiens even at 2 just over six minutes into the third period, potting home a rebound in front of the net. The Canadiens were…",
+    "url": "https://www.nbcdfw.com/news/sports/stars-central/montreal-beats-dallas-in-the-canadiens-5th-straight-game-decided-in-ot/4122177/",
+    "published": "2026-12-28T04:15:13+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/GettyImages-2310960346.jpg?quality=85&strip=all&fit=4645,2613",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7200000000000001,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-27T22:15:13-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1633
+  }
+}

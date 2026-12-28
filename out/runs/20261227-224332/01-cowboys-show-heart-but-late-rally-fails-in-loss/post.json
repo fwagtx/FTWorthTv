@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-224332/01-cowboys-show-heart-but-late-rally-fails-in-loss/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261227-224332/01-cowboys-show-heart-but-late-rally-fails-in-loss/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Cowboys show heart, but late rally fails in loss to Jacksonville",
+    "caption": "The Cowboys erased a 14-0 deficit, but the Jaguars held on 30-24 after a late field goal and a fourth-down stop ended the final drive. The Dallas Cowboys were in the fight but fell to the Jacksonville Jaguars despite an aggressive defensive front that put heavy pressure on Trevor Lawrence on Sunday Night Football on NBC 5.\n\nThe Cowboys fell behind 14-0 early in the first half but rallied to tie it 17-17 before a last-second field goal gave the Jaguars a 20-17 edge. The second half saw more scoring, with Dak Prescott finding tight end Brevyn Spann-Ford on a five-yard toss for the go-ahead score.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/cowboys-recap/4122182/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "deff30a96f58b97b",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Cowboys show heart, but late rally fails in loss to Jacksonville",
+    "summary": "The Cowboys erased a 14-0 deficit, but the Jaguars held on 30-24 after a late field goal and a fourth-down stop ended the final drive. The Dallas Cowboys were in the fight but fell to the Jacksonville Jaguars despite an aggressive defensive front that put heavy pressure on Trevor Lawrence on Sunday Night Football on NBC 5. The Cowboys fell behind 14-0 early in the first half but rallied to tie it 17-17 before a last-second field goal gave the Jaguars a 20-17 edge. The second half saw more scoring, with Dak Prescott finding tight end Brevyn Spann-Ford on a five-yard toss for the go-ahead score. Up 24-20, Lawrence connected with running back Ameer Abdullah on a 7-yard touchdown pass to regain the lead. The Cowboys were driving again in the fourth when Prescott threw his second interception. The Cowboys' defense held the Jags offense to a field goal off the foot of kicker Cam Little. With…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-recap/4122182/",
+    "published": "2026-12-28T04:29:43+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/GettyImages-2311950729.jpg?quality=85&strip=all&fit=6178,3475",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-27T22:29:43-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.1758
+  }
+}
