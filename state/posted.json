@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 7
+    "2026-12-28": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -426,6 +426,7 @@
     },
     "2026-12-28": {
       "crime": 2,
+      "events": 1,
       "politics": 1,
       "sports": 2,
       "traffic": 1,
@@ -627,7 +628,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 7
+      "rss": 8
     }
   },
   "daily_by_scope": {
@@ -831,7 +832,7 @@
     },
     "2026-12-28": {
       "dfw": 5,
-      "local": 1,
+      "local": 2,
       "texas": 1
     }
   },
@@ -928,7 +929,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T10:21:00-06:00",
+  "last_post_at": "2026-12-28T11:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9248,6 +9249,20 @@
       "title": "‘This will affect me greatly’: Transit users question rideshare cuts across Fort Worth",
       "url": "https://fortworthreport.org/2026/11/18/this-will-affect-me-greatly-transit-users-question-rideshare-cuts-across-fort-worth/"
     },
+    "f63b208b3495f769": {
+      "at": "2026-12-28T11:11:00-06:00",
+      "category": "events",
+      "kind": "rss",
+      "lead": "Every year, people across the country experience unnecessary death, injury and/or property damage because of fireworks.",
+      "mode": "photo",
+      "post_id": "490276351",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3319037896699036368",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Report Illegal Fireworks Activity in Arlington Through City Webpage",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Report-Illegal-Fireworks-Activity-in-Arlington-Through-City-Webpage"
+    },
     "f70e5630a5aa4612": {
       "at": "2026-12-10T11:27:00-06:00",
       "category": "sports",
@@ -12818,7 +12833,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 691,
+  "total_posts": 692,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
