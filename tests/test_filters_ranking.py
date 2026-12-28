@@ -946,6 +946,77 @@ def test_a_numbered_list_of_coaches_a_team_should_consider_is_a_hot_board():
     assert not digest_title("2 players could miss Sunday's game with injuries")
 
 
+def test_render_1380_satire_an_advice_column_a_readers_letter_a_results_map_and_a_company_profile_never_draft(settings, now):
+    """Dec 28, render 1380: five items waited for the writer that are not news. Texas Monthly's annual satire ("... Are Our Bum
+    Steers of the Year!", where the governor's library portrait would have gone over its jokes) and its advice column ("The
+    Texanist: ..."); the Texas Tribune's end-of-year letter to its readers; KXAN's precinct results maps of the Nov. 3 election,
+    re-dated eight weeks later; and the Fort Worth Business Press's profile of a construction firm, its name and a slogan filed
+    under its own name. Each is dropped ahead of the writer, and the news about the same people and places stays."""
+    from datetime import timedelta
+    from ftworthtv.filters import column_label, company_profile, filter_stories, reader_appeal, results_map
+    from ftworthtv.state import State
+    assert column_label("Greg Abbott, Dan Patrick, and Ken Paxton Are Our Bum Steers of the Year!")
+    assert column_label("The Texanist: Is Texas Still Texas if Liberals Are in Charge?")
+    assert column_label("Texanist: Why do Texans say 'fixin' to'?")
+    assert not column_label("Steers sell for record price at Fort Worth Stock Show")
+    assert not column_label("Abbott, Patrick and Paxton back new property tax plan")
+    assert reader_appeal("After a historic year for Texas and the Tribune, we’re grateful for your support")
+    assert reader_appeal("Thank you to our readers: a note from our editor", "")
+    assert reader_appeal("A year of Texas news", "Support from readers helped us keep that work free and independent.",
+                         "https://www.texastribune.org/2026/12/28/texas-tribune-end-of-year-letter/")
+    assert not reader_appeal("'We're grateful for your support,' family of fallen officer says")
+    assert not reader_appeal("“We’re grateful for your support,” family says after house fire")
+    assert not reader_appeal("Family says they're grateful for community support after fire")
+    assert not reader_appeal("Weekly paper closes after 40 years", "The paper relied on support from readers.",
+                             "https://example.org/weekly-paper-closes/")      # one signal in the lead is not the outlet's letter
+    assert results_map("A comprehensive map of how Texans voted in the 2026 Senate election")
+    assert results_map("A comprehensive map of how Texans voted in the 2026 gubernatorial election")
+    assert results_map("Interactive map: Tarrant County election results by precinct")
+    assert results_map("Results", "https://www.kxan.com/news/your-local-election-hq/2026-governor-precinct-results-map/")
+    assert not results_map("Interactive map shows Fort Worth flood zones")
+    assert not results_map("Map: Where Fort Worth's new bike lanes will go")
+    assert not results_map("Tarrant County voters approve $1.2 billion bond")
+    tags = ["Construction", "Featured", "Evans Construction & Consulting"]
+    assert company_profile("Evans Consulting & Construction: Building Trust, Moving Forward", tags)
+    assert not company_profile("Evans Consulting & Construction: Building Trust, Moving Forward", ["Construction", "Featured"])
+    assert not company_profile("Evans Construction wins Fort Worth city contract", tags)
+    assert not company_profile("Bell Textron: Company lands $1B Army contract", ["Bell Textron"])
+    assert not company_profile("Fort Worth: Growing Fast, Building Big", ["Fort Worth"])     # a place, not a firm
+
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    when = now - timedelta(hours=1)
+
+    def story(i, source, title, summary="", url="", tags=None, hint="politics"):
+        return Story(id=f"r1380-{i}", source=source, source_kind="rss", title=title, summary=summary,
+                     url=url or f"https://example.org/r1380-{i}", published=when, category_hint=hint,
+                     extra={"feed_tags": tags or []})
+    stories = [
+        story(1, "Texas Monthly", "Greg Abbott, Dan Patrick, and Ken Paxton Are Our Bum Steers of the Year!"),
+        story(2, "Texas Monthly", "The Texanist: Is Texas Still Texas if Liberals Are in Charge?"),
+        story(3, "Texas Tribune", "After a historic year for Texas and the Tribune, we’re grateful for your support",
+              "We covered elections, a transition of power and the impact of policy decisions across the state. Support from "
+              "readers helped us keep that work free and independent.",
+              "https://www.texastribune.org/2026/12/28/texas-tribune-end-of-year-letter/", hint="culture"),
+        story(4, "KXAN", "A comprehensive map of how Texans voted in the 2026 Senate election",
+              "KXAN has mapped precinct-level results in counties across the state to get a better picture of how Texans voted "
+              "in the 2026 U.S. Senate election.",
+              "https://www.kxan.com/news/your-local-election-hq/2026-senate-precinct-results-map/"),
+        story(5, "Fort Worth Business Press", "Evans Consulting & Construction: Building Trust, Moving Forward",
+              "For Evans Consulting & Construction, moving forward has meant more than starting a company. It has meant turning "
+              "decades of construction experience into a family business built around relationships, personal service and "
+              "deliberate growth.",
+              "https://fortworthbusiness.com/construction/evans-consulting-construction-building-trust-moving-forward/",
+              tags=tags, hint="business"),
+    ]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept
+    assert reasons["r1380-1"] == reasons["r1380-2"] == "a column"
+    assert reasons["r1380-3"].startswith("an outlet's letter to its readers")
+    assert reasons["r1380-4"].startswith("an outlet's results map")
+    assert reasons["r1380-5"].startswith("a company's profile")
+
+
 def test_a_ranked_list_of_the_weeks_events_is_a_digest():
     """Nov 30, render 410: CultureMap's "Festive classes top 7 best food and drink events in Fort Worth this week"."""
     from ftworthtv.filters import digest_title

@@ -1155,8 +1155,15 @@ def game_notes(title: str) -> bool:
     return bool(_GRADES_RE.search(t)) and (_sports_result(t) or bool(sports))
 
 
+# Dec 28, render 1380: Texas Monthly's "The Texanist: Is Texas Still Texas if Liberals Are in Charge?" (the magazine's advice
+# column, a reader's question and the columnist's answer) waited as Texas politics news: the column's name opens the headline
 _COLUMN_RE = re.compile(r"^(?:[A-Z][a-z]+ on [A-Z][a-z]+|Opinion|Column|Commentary|Editorial|Letters?(?: to the [Ee]ditor)?|Analysis|Perspective|"
-                        r"Guest column|Op-Ed|Essay|Review|Where I Live|My Fort Worth|Diary|Notebook|Letter from [A-Z][a-z]+|First Person|Voices)\s*[:|—–-]\s")
+                        r"Guest column|Op-Ed|Essay|Review|Where I Live|My Fort Worth|Diary|Notebook|Letter from [A-Z][a-z]+|First Person|Voices|"
+                        r"(?:The |Ask the )?Texanist)\s*[:|—–-]\s")
+# Dec 28, render 1380: Texas Monthly's "Greg Abbott, Dan Patrick, and Ken Paxton Are Our Bum Steers of the Year!" (the magazine's
+# annual satirical awards) waited as Texas politics news, where the governor's library portrait would have gone over its jokes:
+# the Bum Steer Awards are the magazine's satire, whoever they name
+_SATIRE_AWARDS_RE = re.compile(r"\bbum steers?\b", re.I)
 # Dec 8, render 659: CBS Sports' "Trotter's Trends: Unpacking the eight remaining undefeated teams from Texas and LSU to Houston and
 # High Point" was drafted as a Texas sports text card, its caption in the writer's voice ("Travis Steele's boys", "crystal ball").
 # A writer's named feature ("Trotter's Trends", "Snyder's Soapbox", "Karabell's notebook", "Kiper's Big Board", "An Agent's Take",
@@ -2525,6 +2532,49 @@ def own_product_story(title: str) -> bool:
     return False
 
 
+# Dec 28, render 1380: the Texas Tribune's "After a historic year for Texas and the Tribune, we're grateful for your support"
+# ("Support from readers helped us keep that work free and independent", its link ".../texas-tribune-end-of-year-letter") waited
+# on a picture retry as Texas culture news: an outlet's letter to its readers thanks them and asks for more, which is its appeal,
+# not news. A family's quoted thanks ("'We're grateful for your support,' family says") is somebody speaking and stays
+_READER_APPEAL_TITLE_RE = re.compile(r"\b(?:we['’]re|we are|we['’]ve been|we remain)\s+(?:\w+\s+){0,2}?(?:grateful|thankful)\s+"
+                                     r"(?:for|to)\s+(?:your|you|our readers|our members|our donors)\b|"
+                                     r"\bthank(?:s| you),?\s+(?:to )?our (?:readers|members|donors|supporters)\b", re.I)
+_READER_APPEAL_TEXT_RE = re.compile(r"\bsupport from (?:our )?readers\b|\breaders like you\b|\breader[- ](?:supported|funded)\b", re.I)
+_READER_APPEAL_SLUG_RE = re.compile(r"(?:^|-)(?:end-of-year|year-end)-(?:letter|appeal)(?:-|$)|"
+                                    r"(?:^|-)(?:letter|note)-to-(?:our-)?readers(?:-|$)", re.I)
+
+
+def reader_appeal(title: str, summary: str = "", url: str = "") -> bool:
+    """'After a historic year for Texas and the Tribune, we're grateful for your support': an outlet's letter to its readers
+    (render 1380), by its headline, or by its link and its lead together (a story about a paper that "relied on support from
+    readers" is news). A quoted thanks in somebody's words stays."""
+    t = title or ""
+    quoted_open = t.lstrip()[:1] in ("'", "‘", '"', "“")
+    for m in _READER_APPEAL_TITLE_RE.finditer(t):
+        before = t[:m.start()]
+        if not quoted_open and before.count('"') % 2 == 0 and before.count("“") <= before.count("”"):
+            return True
+    slug = urlsplit(url or "").path.rstrip("/").rsplit("/", 1)[-1]
+    return bool(_READER_APPEAL_SLUG_RE.search(slug) and _READER_APPEAL_TEXT_RE.search((summary or "")[:400]))
+
+
+# Dec 28, render 1380: KXAN's "A comprehensive map of how Texans voted in the 2026 Senate election" and its gubernatorial twin
+# ("KXAN has mapped precinct-level results in counties across the state", re-dated eight weeks after the Nov. 3 election) waited
+# as Texas politics news: a results map is a page to explore, not a story we can caption, whenever it is dated
+_RESULTS_MAP_TITLE_RE = re.compile(
+    r"^\W*(?:(?:an?|the|our)\s+)?(?:(?:comprehensive|interactive|full|complete|detailed|searchable|precinct[- ]level|county[- ]level|"
+    r"precinct[- ]by[- ]precinct|county[- ]by[- ]county|live)\s+)+(?:results?\s+)?maps?(?:\s*:|\s+(?:of|showing|shows)\b)"
+    r"(?=.*\b(?:voted|votes|results|elections?|precincts?|primary|runoff|ballots?)\b)|"
+    r"\bmaps?\s+(?:of|showing|shows)\s+how\s+(?:[\w'’.-]+\s+){1,4}?voted\b", re.I)
+_RESULTS_MAP_SLUG_RE = re.compile(r"(?:^|-)(?:precinct-)?results-maps?(?:-|$)", re.I)
+
+
+def results_map(title: str, url: str = "") -> bool:
+    """'A comprehensive map of how Texans voted in the 2026 Senate election': an outlet's results map (render 1380)."""
+    slug = urlsplit(url or "").path.rstrip("/").rsplit("/", 1)[-1]
+    return bool(_RESULTS_MAP_TITLE_RE.search(title or "") or _RESULTS_MAP_SLUG_RE.search(slug))
+
+
 def all_time_list(title: str, summary: str = "") -> bool:
     """'The best native Texans to play for the Rangers', 'The 5 best trades in Astros history', 'Rangers' Top 5 second
     basemen': a ranked list of a team's past is a history feature. A record set today ('TCU's best start in program history')
@@ -3081,7 +3131,7 @@ def column_label(title: str, url: str = "") -> bool:
     a roundup of what the critics are saying, and a writer's named feature ("Trotter's Trends: ...", "Snyder's Soapbox: ...")."""
     t = (title or "").strip()
     return bool(_COLUMN_RE.match(t) or _NAMED_COLUMN_RE.match(t) or _WORK_REVIEW_RE.match(t) or critics_roundup(t)
-                or _REVIEW_URL_RE.search(url or ""))
+                or _SATIRE_AWARDS_RE.search(t) or _REVIEW_URL_RE.search(url or ""))
 
 
 # Dec 16, render 938: the Fort Worth Report's "Antique accordion brings Fort Worth musician closer to his roots" carried no
@@ -3565,6 +3615,33 @@ def advice_column(title: str, summary: str = "") -> bool:
         return True
     text = _QUOTED_RE.sub(" ", (summary or "")[:900])
     return bool(_ADVICE_VOICE_RE.search(text)) and len(re.findall(r"\byou(?:r|rs|rself)?\b", text, re.I)) >= 2
+
+
+# Dec 28, render 1380: the Fort Worth Business Press's "Evans Consulting & Construction: Building Trust, Moving Forward" ("For
+# Evans Consulting & Construction, moving forward has meant more than starting a company ... Founded in 2020 by ...", filed under
+# the company's own name) waited as local business news: a headline that is a company's name and a slogan, filed under that
+# name, is the company's profile, which reads as its ad. News about a company says what happened ("Evans Construction wins city
+# contract") and stays
+_PROFILE_TITLE_RE = re.compile(r"^\s*([^:]{3,70}?)\s*:\s+([^:]{3,80})$")
+_SLOGAN_RE = re.compile(r"^(?:[A-Za-z'’-]+ing(?:\s+[A-Za-z'’&-]+){0,2}\s*(?:,|and|&)?\s*){1,3}[.!]?$")
+_NAME_WORD_RE = re.compile(r"[a-z0-9]+")
+_NAME_STOP_WORDS = {"and", "the", "of", "a", "an", "co", "inc", "llc"}
+_COMPANY_WORD_RE = re.compile(r"&|\b(?:consulting|construction|contractors?|builders?|group|company|co|corp(?:oration)?|inc|llc|lp|"
+                              r"partners|services|solutions|enterprises|industries|holdings|homes|realty|properties|associates|"
+                              r"agency|firm|studios?|design|capital|ventures|technologies|systems|logistics|roofing|plumbing|"
+                              r"electric|landscaping|insurance|law)\b", re.I)
+
+
+def company_profile(title: str, tags=()) -> bool:
+    """'Evans Consulting & Construction: Building Trust, Moving Forward', filed under 'Evans Construction & Consulting': a
+    company's name and a slogan under its own tag is its profile (render 1380)."""
+    m = _PROFILE_TITLE_RE.match(title or "")
+    if not m or not _SLOGAN_RE.match(m.group(2).strip()):
+        return False
+    name = set(_NAME_WORD_RE.findall(m.group(1).lower())) - _NAME_STOP_WORDS
+    if len(name) < 2 or not _COMPANY_WORD_RE.search(m.group(1)):       # "Fort Worth: Growing Fast, ..." is a place, not a firm
+        return False
+    return any(set(_NAME_WORD_RE.findall(str(t or "").lower())) - _NAME_STOP_WORDS == name for t in (tags or ()))
 
 
 # Dec 1, render 445: the City of Arlington's "Apply Now for Spring 2027 Arlington Water Utilities University" (a resident class that
@@ -9345,6 +9422,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if advice_column(story.title, story.summary or ""):
             dropped.append((story, "a professional's advice column to the reader: an ad, not news"))   # render 719
             continue
+        if story.source_kind == "rss" and company_profile(story.title, story.extra.get("feed_tags")):
+            dropped.append((story, "a company's profile (its name and a slogan, filed under its own name): its ad, not news"))
+            continue                                                                                       # render 1380
         if story.source_kind == "rss" and not story.official and own_event_promotion(story.summary or "", story.url or ""):
             dropped.append((story, "an outlet selling tickets to its own event: its promotion, not news"))   # render 679
             continue
@@ -9600,6 +9680,12 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if story.source_kind in ("rss", "video") and own_product_story(story.title):
             dropped.append((story, "an outlet's note about its own data tool, newsletter or app (it sells the product, and "
                                    "'our' on our page would claim it as ours), not news"))   # render 1178
+            continue
+        if story.source_kind in ("rss", "video") and reader_appeal(story.title, story.summary or "", story.url or ""):
+            dropped.append((story, "an outlet's letter to its readers (it thanks them and asks for their support), not news"))
+            continue                                                                                       # render 1380
+        if story.source_kind == "rss" and results_map(story.title, story.url or ""):
+            dropped.append((story, "an outlet's results map (a page to explore), not a story"))   # render 1380
             continue
         if story.source_kind in ("rss", "video") and all_time_list(story.title, story.summary or ""):
             dropped.append((story, "a team's all-time list (the best to play for it), a history feature, not news"))   # render 587
