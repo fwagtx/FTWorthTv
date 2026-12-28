@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 1
+    "2026-12-28": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -425,7 +425,7 @@
       "weather": 3
     },
     "2026-12-28": {
-      "sports": 1
+      "sports": 2
     }
   },
   "daily_by_kind": {
@@ -623,7 +623,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 1
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -826,7 +826,8 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 1
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -865,6 +866,11 @@
       "reason": "daily cap for crime reached",
       "title": "Decatur police shoot, wound woman who reportedly wielded knife, department says"
     },
+    "bb50c195f59bdc04": {
+      "at": "2026-12-28T04:56:28.425731+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspect turns himself in after possible road rage incident in Kaufman County, authorities say"
+    },
     "c021b7c98aaf4dbf": {
       "at": "2026-12-28T02:13:52.001729+00:00",
       "reason": "daily cap for crime reached",
@@ -897,7 +903,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T06:55:00-06:00",
+  "last_post_at": "2026-12-28T07:20:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8280,6 +8286,19 @@
       "title": "Fort Worth Mayor Mattie Parker won’t seek reelection in 2027",
       "url": "https://fortworthreport.org/2026/12/03/fort-worth-mayor-mattie-parker-wont-seek-reelection-in-2027/"
     },
+    "deff30a96f58b97b": {
+      "at": "2026-12-28T07:20:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "489319484",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6258739171059450907",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Cowboys show heart, but late rally fails in loss to Jacksonville",
+      "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-recap/4122182/"
+    },
     "df090b20a74446ba": {
       "at": "2026-12-01T09:50:00-06:00",
       "category": "crime",
@@ -12686,7 +12705,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 685,
+  "total_posts": 686,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
