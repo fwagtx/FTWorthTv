@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 8
+    "2026-12-28": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -429,7 +429,7 @@
       "events": 1,
       "politics": 1,
       "sports": 2,
-      "traffic": 1,
+      "traffic": 2,
       "weather": 1
     }
   },
@@ -628,7 +628,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 8
+      "rss": 9
     }
   },
   "daily_by_scope": {
@@ -831,7 +831,7 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 2,
       "texas": 1
     }
@@ -929,7 +929,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T11:11:00-06:00",
+  "last_post_at": "2026-12-28T11:36:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6473,6 +6473,19 @@
       "source": "WFAA Sports",
       "title": "SMU to face UCLA in Sun Bowl, extending record postseason streak",
       "url": "https://www.wfaa.com/article/sports/ncaa/smu/smu-face-ucla-sun-bowl-extending-record-postseason-streak/287-bc135f58-727a-42ae-872c-7589b4234d66"
+    },
+    "a6638dbd3ffd9991": {
+      "at": "2026-12-28T11:36:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "490291778",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-715142825855595673",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Victim identified in deadly Plano crash involving suspected drunk driver",
+      "url": "https://www.fox4news.com/news/victim-identified-deadly-plano-crash-involving-suspected-drunk-driver"
     },
     "a68606db65e5abf5": {
       "at": "2026-12-16T08:59:00-06:00",
@@ -12833,8 +12846,13 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 692,
+  "total_posts": 693,
   "tried": {
+    "023dbda93926fc45": {
+      "at": "2026-12-28T16:09:06.951617+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas veterans can bid on six land tracts through Jan. 14"
+    },
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
       "reason": "no picture of the subject that we may use",
@@ -12921,7 +12939,7 @@
       "title": "Disney Becomes First Studio to Cross $6B at 2026 Global Box Office"
     },
     "ebb36405e7064a48": {
-      "at": "2026-12-28T14:12:15.915966+00:00",
+      "at": "2026-12-28T16:09:06.951617+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Texas has lost a giant': Former U.S. Rep. Martin Frost dies at 84"
     },
