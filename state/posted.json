@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 9
+    "2026-12-27": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -413,6 +413,7 @@
       "weather": 2
     },
     "2026-12-27": {
+      "business": 1,
       "community": 1,
       "crime": 2,
       "politics": 1,
@@ -612,7 +613,7 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 8
+      "rss": 9
     }
   },
   "daily_by_scope": {
@@ -812,7 +813,7 @@
     },
     "2026-12-27": {
       "dfw": 5,
-      "local": 4
+      "local": 5
     }
   },
   "deferred": {
@@ -853,7 +854,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T14:26:00-06:00",
+  "last_post_at": "2026-12-27T18:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1459,6 +1460,20 @@
       "source": "CBS News Texas",
       "title": "Tarrant County property taxes: what homeowners can expect in 2027",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-growth-not-producing-higher-property-tax-revenue/"
+    },
+    "138dc9cd8967b011": {
+      "at": "2026-12-27T18:26:00-06:00",
+      "category": "business",
+      "kind": "rss",
+      "lead": "Army veteran Joe Macias knows good things come in crates.",
+      "mode": "photo",
+      "post_id": "489049784",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2755919336171127613",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Made in Tarrant: Clothing store seeks to elevate Fort Worth menswear",
+      "url": "https://fortworthreport.org/2026/12/27/made-in-tarrant-clothing-store-seeks-to-elevate-fort-worth-menswear/"
     },
     "140522a6ed742cf0": {
       "at": "2026-12-16T13:21:00-06:00",
@@ -12557,7 +12572,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 680,
+  "total_posts": 681,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
