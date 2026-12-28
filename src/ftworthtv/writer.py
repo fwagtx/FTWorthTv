@@ -2803,6 +2803,64 @@ def casualty_sentence(title: str) -> str:
     return f"{out} {m.group('prep').lower()} {what}."
 
 
+# Dec 28, render 1374: WFAA's "Second person arrested in connection to fatal Dallas shooting, police say" came with one sentence,
+# "Officers found one man dead after a shooting near the intersection of Masters Drive and Bruton Road on June 9.", which tells
+# the shooting and never the arrest the headline is about, and the page is closed to us. A headline that says who was arrested
+# for what is the news in a sentence of its own ("A second person has been arrested in connection to a fatal Dallas shooting,
+# police say."), and it opens a caption whose sentences never name an arrest, like an investigation's (render 1261) or a
+# casualty count's (render 1272)
+_ARREST_ORDINALS = {"second": "second", "2nd": "second", "third": "third", "3rd": "third", "fourth": "fourth", "4th": "fourth",
+                    "another": "another", "fifth": "fifth", "5th": "fifth"}
+_ARREST_NOUNS = {"person": "people", "man": "men", "woman": "women", "teen": "teens", "teenager": "teenagers", "suspect": "suspects",
+                 "boy": "boys", "girl": "girls", "juvenile": "juveniles", "driver": "drivers", "student": "students"}
+_ARREST_NOUN = r"(?:" + "|".join(sorted(set(_ARREST_NOUNS) | set(_ARREST_NOUNS.values()), key=len, reverse=True)) + r")"
+_ARREST_RE = re.compile(
+    r"^(?P<ord>(?:a\s+)?(?:" + "|".join(_ARREST_ORDINALS) + r")\s+)?(?P<count>" + _COUNT + r"\s+)?"
+    r"(?P<who>" + _ARREST_NOUN + r")\s+(?:(?:has|have)\s+been\s+|(?:is|are|was|were)\s+)?(?P<verb>arrested|in custody|detained)\s+"
+    r"(?P<prep>in connection (?:to|with)|after|in|for|over)\s+(?P<what>[^,]{4,80}?)"
+    r"(?P<says>,\s*(?:police|officials|authorities|deputies|troopers|investigators)\s+says?)?\s*$", re.I)
+_ARREST_TOLD_RE = re.compile(r"\b(?:arrest(?:s|ed|ing)?|in custody|custody|booked|jailed|detained|charged|charges|"
+                             r"turned (?:himself|herself|themselves) in|surrendered|apprehended|taken into)\b", re.I)
+
+
+def arrest_sentence(title: str) -> str:
+    """'Second person arrested in connection to fatal Dallas shooting, police say' -> 'A second person has been arrested in
+    connection to a fatal Dallas shooting, police say.'; '' for a headline of any other shape."""
+    m = _ARREST_RE.match(collapse_ws(title or ""))
+    if not m or not (_CASUALTY_INCIDENT_RE.search(m.group("what"))
+                     or re.search(r"\b(?:killings?|deaths?|murders?|homicides?|robber(?:y|ies)|assaults?|attacks?|"
+                                  r"thefts?|burglar(?:y|ies)|carjackings?|case)\b", m.group("what"), re.I)):
+        return ""
+    who = m.group("who").lower()
+    ordinal = _ARREST_ORDINALS.get((m.group("ord") or "").lower().replace("a ", "").strip(), "")
+    many = who in _ARREST_NOUNS.values()
+    if m.group("count"):
+        n, word = _count(m.group("count").strip())
+        if n == 0:
+            return ""
+        many = n > 1
+        singular = {v: k for k, v in _ARREST_NOUNS.items()}
+        who = (_ARREST_NOUNS.get(who, who) if many else singular.get(who, who))
+        lead = f"{word.capitalize()} {who}" if not ordinal else f"A {ordinal} {who}"
+    elif ordinal == "another":
+        lead = f"Another {who}"
+    elif ordinal:
+        lead = f"A {ordinal} {who}"
+    elif many:
+        lead = who.capitalize()
+    else:
+        lead = f"{'An' if who[0] in 'aeiou' else 'A'} {who}"
+    verb = m.group("verb").lower()
+    out = f"{lead} {'have' if many else 'has'} been {verb}" if verb != "in custody" else f"{lead} {'are' if many else 'is'} in custody"
+    what = m.group("what").strip()
+    head = re.split(r"\s(?:in|on|at|near|along|outside|off|of|involving)\s", f" {what} ", maxsplit=1)[0].split()  # "killings of"
+    if not (re.match(r"(?:a|an|the|his|her|their)\s", what, re.I) or "'s" in what or "’s" in what
+            or (head and head[-1].lower().endswith("s") and not head[-1].lower().endswith("ss"))):
+        what = ("an " if what[0].lower() in "aeiou" else "a ") + what
+    says = collapse_ws(m.group("says") or "")
+    return f"{out} {m.group('prep').lower()} {what}{says}."
+
+
 # a sentence that says someone died: a casualty headline's count opens a caption without one (render 1367)
 _DEATH_RE = re.compile(r"\b(?:killed|kill(?:s|ing)?|dead|died|dies|dying|deaths?|deadly|fatal(?:ly)?|fatalit(?:y|ies)|"
                        r"bod(?:y|ies)|remains|homicides?|murder(?:ed|s)?|lost (?:his|her|their) li(?:fe|ves))\b", re.I)
@@ -2904,6 +2962,9 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
         if off_subject(" ".join(sents), story.title or "") or (casualty and not _DEATH_RE.search(" ".join(sents))):
             # Dec 27, render 1367: or the lead tells the fire and never the death the headline counts
             sents = [opener] + sents[:3]
+    arrest = arrest_sentence(story.title or "") if told and not opener else ""
+    if arrest and not _ARREST_TOLD_RE.search(" ".join(sents)):
+        sents = [arrest] + sents[:3]      # the lead tells the shooting and never the arrest the headline is about (render 1374)
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card
     else:

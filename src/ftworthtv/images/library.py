@@ -1166,7 +1166,7 @@ def weather_mismatch(title: str, text: str) -> bool:
 
 def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recently_used=None, rng: random.Random | None = None,
          text: str | None = None, month: int | None = None, title_words: str | None = None,
-         last_seen=None) -> LibraryPhoto | None:
+         last_seen=None, sky: str | None = None) -> LibraryPhoto | None:
     """The first topic with a photo not used in this run or recently; a random one among its files for variety. When
     every right photo ran lately, `last_seen` (where a photo last ran, larger is more recent) sends the one seen longest
     ago: Dec 16, two school-bus pictures had both run in the last 80 posts, and the random draw gave Dell City ISD's bus
@@ -1174,7 +1174,9 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
     A photo that shows one agency or one owner (a "DFW Airport Police" SUV) carries `only_when` phrases and is used only
     when the story names one of them: a reader takes the badge on the door for the subject of the post.
     `title_words` ("christmas|wreaths|...") keeps only files whose title names one of them: a culture moment's picture
-    shows the moment (Dec 1, render 429: the Stockyards arch under June trees for "Christmas in the Stockyards")."""
+    shows the moment (Dec 1, render 429: the Stockyards arch under June trees for "Christmas in the Stockyards").
+    `sky` ("blue" or "gray", images.subject.weather_sky) is the sky a forecast's weather calls for: a file whose own `sky`
+    differs waits for another day (Dec 28, render 1374: the overcast 2015 skyline for a sunny, dry afternoon)."""
     lib = load_library(root)
     if not lib:
         return None
@@ -1193,6 +1195,7 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
                 and not (topic not in WEATHER_LIBRARY_TOPICS and weather_mismatch(e.get("title", ""), low))
                 and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
+                and not (sky and e.get("sky") and e["sky"] != sky)                                   # render 1374
                 and (not title_words or names_any(f"{e.get('title', '')} {e.get('file', '')}", title_words))]
         fresh = [e for e in have if not (recently_used and recently_used(e.get("id")))]
         pool = fresh or have      # a correct photo seen a few days ago beats a wrong one

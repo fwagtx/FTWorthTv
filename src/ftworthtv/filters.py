@@ -33,6 +33,10 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
               # Dec 9, render 680: CBS Texas's "Deadly fight with "cutting instrument" reported at Fort Worth bar" was filed as
               # food for "bar": a deadly fight and the weapon police name are the story, the bar is where
               "stabbed", "cutting instrument", "sharp weapon", "deadly fight", "fatal fight",
+              # Dec 28, render 1374: WFAA's "Food order dispute turned violent says owner Fort Worth restaurant, Sabor Venezolano"
+              # ("allegedly turned into a violent attack at a family-owned Venezuelan restaurant") was filed as food for
+              # "restaurant": an attack is the story, the restaurant is where
+              "turned violent", "turns violent", "violent attack", "violently attacked",
               "stolen", "theft", "thieves", "bandit", "burglar", "carjack", "wanted", "sentenced", "indicted",
               # Dec 13, render 846: a place burglarized is crime like a burglary ("break-in" is decided on the headline by
               # break_in(), since a series called 'The Break-In' is television)

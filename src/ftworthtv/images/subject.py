@@ -1322,6 +1322,29 @@ WEATHER_TOPICS = (
 )
 
 
+def names_conditions(text: str) -> bool:
+    """Does the text name any weather WEATHER_TOPICS knows (sun, clouds, rain, a freeze, storms, wind, heat, a drought)?"""
+    low = (text or "").lower()
+    return any(w in low for words, _ in WEATHER_TOPICS for w in words)
+
+
+# Dec 28, render 1374: CBS News Texas's "Chilly start to the workweek across North Texas; plan for temperatures in the 50s and
+# 60s" (a sunny, dry afternoon in its lead: "sunglasses for the afternoon", "Highs warm into the lower 60s") named no conditions
+# in its headline, so the picture planner fell back to the skyline topic and drew "Downtown_Fort_Worth_in_2015.jpg", a skyline
+# under a flat overcast sky (the comments here and in docs/IMAGE_RULES.md had called it "a spring skyline under a blue sky").
+# A forecast's picture shows the sky its weather calls for: the library's skyline, sunshine and clouds files carry the sky they
+# show ("sky": "blue" or "gray", measured and checked by eye), sun and heat take a blue sky, clouds and rain a gray one, and a
+# forecast that names no conditions at all keeps the fair-weather skyline it has always had (a gray sky would say "gray day");
+# a headline that names none is read with its lead (images.plan_image), as subject_fits reads it
+_SKY_OF_TOPIC = {"sunshine": "blue", "heat": "blue", "skyline": "blue", "clouds": "gray", "rain": "gray"}
+
+
+def weather_sky(topics: list[str]) -> str | None:
+    """The sky a forecast's library topics call for ("blue", "gray"), or None when its photos show their own weather (ice,
+    storms, frost) or it has none."""
+    return _SKY_OF_TOPIC.get(topics[0]) if topics else None
+
+
 RADAR_EVENTS = ("tornado", "thunderstorm", "flood", "winter storm", "winter weather", "ice storm", "snow", "sleet", "freezing rain",
                 "blizzard", "hail", "rain", "storm", "tropical", "hurricane", "squall")
 
@@ -1339,8 +1362,8 @@ def radar_fits(event: str) -> bool:
 # a delayed start, a cancellation, a postponement or an outage is what the weather made people do, not a forecast of it, so the
 # checks that keep one forecast from going out twice let it by. The six hours between weather posts still hold it (Nov 26:
 # NBC 5's overflow-shelter story, four hours after FOX 4's forecast). An animal shelter is no response to the weather.
-# Dec 14, render 870: the same city notice, let through, drew "Downtown_Fort_Worth_in_2015.jpg" (a spring skyline under a
-# blue sky) because its headline names no conditions and weather_topics falls back to the skyline. A shelter opening, a
+# Dec 14, render 870: the same city notice, let through, drew "Downtown_Fort_Worth_in_2015.jpg" (a skyline under an overcast
+# sky, render 1374) because its headline names no conditions and weather_topics falls back to the skyline. A shelter opening, a
 # closure or a cancellation is about the people the weather moved, and a picture of the city or the sky stands in for
 # neither the shelter nor them (Nov 26 flagged NBC 5's overflow shelter for the same skyline): the picture planner gives a
 # weather response no weather topics and subject_fits holds a sky or city picture on one, so it goes out as a text card.

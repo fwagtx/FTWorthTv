@@ -124,7 +124,7 @@ def test_headline_lessons_fixture():
             from ftworthtv.images.library import pick
             root = Path(__file__).resolve().parents[1]
             for seed in range(30):
-                got = pick(root, row["library_topics"], month=row["month"], rng=random.Random(seed))
+                got = pick(root, row["library_topics"], month=row["month"], rng=random.Random(seed), sky=row.get("sky"))
                 assert got is None or str(got.path.relative_to(root)) not in row["not_photos"], (row["title"], got.path, row["lesson"])
 
 

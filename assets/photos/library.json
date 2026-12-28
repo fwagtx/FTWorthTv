@@ -465,7 +465,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Courthouse.jpg",
   "width": 1400,
   "height": 630,
-  "season": "summer"
+  "season": "summer",
+  "sky": "gray"
  },
  {
   "id": "clouds-lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
@@ -478,7 +479,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth,_TX,_skyline_from_I-35_W_IMG_7078.JPG",
   "width": 1280,
   "height": 960,
-  "season": "summer"
+  "season": "summer",
+  "sky": "gray"
  },
  {
   "id": "lib-2014227165004-2014-08-15-rock-n-heim-sven-1d-x-118-dv3p8741-",
@@ -1792,7 +1794,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
   "width": 1400,
   "height": 630,
-  "season": "winter"
+  "season": "winter",
+  "sky": "blue"
  },
  {
   "id": "lib-downtown-fort-worth-skyline-jpg",
@@ -1805,7 +1808,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_Skyline.jpg",
   "width": 1400,
   "height": 593,
-  "season": "summer"
+  "season": "summer",
+  "sky": "blue"
  },
  {
   "id": "lib-fort-worth-courthouse-jpg",
@@ -1818,7 +1822,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Courthouse.jpg",
   "width": 1400,
   "height": 630,
-  "season": "summer"
+  "season": "summer",
+  "sky": "gray"
  },
  {
   "id": "lib-fort-worth-tx-skyline-from-i-35-w-img-7078-jpg",
@@ -1831,7 +1836,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth,_TX,_skyline_from_I-35_W_IMG_7078.JPG",
   "width": 1280,
   "height": 960,
-  "season": "summer"
+  "season": "summer",
+  "sky": "gray"
  },
  {
   "id": "lib-downtown-fort-worth-night-jpg",
@@ -2241,7 +2247,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth.jpg",
   "width": 1400,
   "height": 630,
-  "season": "winter"
+  "season": "winter",
+  "sky": "blue"
  },
  {
   "id": "sunshine-lib-downtown-fort-worth-skyline-jpg",
@@ -2254,7 +2261,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_Skyline.jpg",
   "width": 1400,
   "height": 593,
-  "season": "summer"
+  "season": "summer",
+  "sky": "blue"
  },
  {
   "id": "lib-texas-christian-university-june-2017-01-winthrop-rockefeller",
@@ -2902,7 +2910,8 @@
   "licence_name": "CC BY-SA 4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_68_(skyline).jpg",
   "width": 1400,
-  "height": 933
+  "height": 933,
+  "sky": "blue"
  },
  {
   "id": "sunshine-lib-fort-worth-june-2016-68-skyline-jpg",
@@ -2914,7 +2923,8 @@
   "licence_name": "CC BY-SA 4.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_June_2016_68_(skyline).jpg",
   "width": 1400,
-  "height": 933
+  "height": 933,
+  "sky": "blue"
  },
  {
   "id": "lib-amon-carter-museum-view-jpg",
@@ -2927,7 +2937,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Amon_Carter_Museum_view.jpg",
   "width": 1280,
   "height": 658,
-  "season": "winter"
+  "season": "winter",
+  "sky": "blue"
  },
  {
   "id": "lib-fort-worth-skyline-2025-cropped-jpg",
@@ -2940,7 +2951,8 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Skyline_2025_(cropped).jpg",
   "width": 1280,
   "height": 486,
-  "season": "winter"
+  "season": "winter",
+  "sky": "blue"
  },
  {
   "id": "lib-downtown-fort-worth-in-2015-jpg",
@@ -2952,7 +2964,8 @@
   "licence_name": "CC BY 2.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Worth_in_2015.jpg",
   "width": 1400,
-  "height": 933
+  "height": 933,
+  "sky": "gray"
  },
  {
   "id": "lib-mayor-mattie-parker-wiki-1-of-1-jpg",

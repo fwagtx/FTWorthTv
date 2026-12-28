@@ -597,10 +597,14 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             # list: an alert's weather is its event, never its counties
             weather_text = " ".join(str(x) for x in (story.extra.get("event") or story.title.split(":", 1)[0],
                                                      story.extra.get("short"))).lower()
+        lib_sky = None
         if story.source_kind in ("nws_forecast", "nws_alert") or copy.category == "weather" and sp.mode == "beat":
-            from .subject import period_weather, weather_response, weather_topics
+            from .subject import names_conditions, period_weather, weather_response, weather_sky, weather_topics
+            if story.source_kind not in ("nws_forecast", "nws_alert") and not names_conditions(weather_text):
+                weather_text = f"{weather_text} {(story.summary or '').lower()}"   # a headline with no conditions: its lead's (render 1374)
             # Dec 13, render 817: "Partly Sunny then Rain Showers" (87%) is a day of rain, never a cloudless blue sky
             lib_topics = weather_topics(period_weather(weather_text) if story.source_kind == "nws_forecast" else weather_text)
+            lib_sky = weather_sky(lib_topics)       # a sunny afternoon is never the overcast 2015 skyline (render 1374)
             if weather_response(story.title):
                 lib_topics = []           # Dec 14, render 870: an overflow shelter is not the 2015 skyline: a text card
             sp.mode = "beat"
@@ -683,7 +687,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             return pick_library(settings.root, lib_topics, used=exclude_photos,
                                 recently_used=state.photo_recently_used if state is not None else None,
                                 last_seen=state.photo_last_seen if state is not None else None,
-                                text=f"{story.title} {story.summary or ''}", title_words=moment_words or None)
+                                text=f"{story.title} {story.summary or ''}", title_words=moment_words or None, sky=lib_sky)
 
         def label_for_library(photo):
             return f"topic:{photo.topic}" if sp.mode in ("entity", "institution") else f"beat:{photo.topic}"

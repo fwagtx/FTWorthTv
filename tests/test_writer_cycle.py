@@ -17865,3 +17865,104 @@ def test_render_1372_a_stations_own_channel_leaves_the_caption(settings):
                  "“I saw it on NBC 5,” she said.", "The Cowboys play on Sunday Night Football.",
                  "Video: NBC 5 DFW on YouTube", ""):
         assert drop_station_plug(keep) == keep, keep
+
+
+def test_render_1374_rules(settings, tmp_path):
+    """Dec 28, render 1374: CBS News Texas's "Chilly start to the workweek across North Texas; plan for temperatures in the 50s
+    and 60s" (a sunny, dry afternoon in its lead) was drafted with "Downtown_Fort_Worth_in_2015.jpg", a skyline under a flat
+    overcast sky: its headline named no conditions and the library did not know which skylines are gray. WFAA's "Second person
+    arrested in connection to fatal Dallas shooting, police say" came with one sentence about the June shooting that never says
+    anyone was arrested. WFAA's "Food order dispute turned violent says owner Fort Worth restaurant, Sabor Venezolano" ("allegedly
+    turned into a violent attack") was filed as food for "restaurant"."""
+    import random
+    from datetime import datetime, timezone
+    from pathlib import Path
+    from ftworthtv import images
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.library import load_library, pick
+    from ftworthtv.images.subject import names_conditions, subject_fits, weather_sky, weather_topics
+    from ftworthtv.models import PostCopy, PostDraft, Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import arrest_sentence, write_copy
+
+    # the forecast's picture shows the sky its weather calls for
+    title = "Chilly start to the workweek across North Texas; plan for temperatures in the 50s and 60s"
+    body = ("North Texas is off to a chilly start Monday morning, with temperatures in the 20s and 30s. You'll need a jacket to "
+            "start the day, with a sweatshirt and sunglasses for the afternoon. A light breeze between 10-15 mph Monday afternoon "
+            "will keep feels-like temperatures in the 50s. Highs warm into the lower 60s later today, with temperatures falling a "
+            "few degrees into the upper 50s on Tuesday as a weak front moves through.")
+    assert not names_conditions(title) and names_conditions("Rain moves in Tuesday")
+    assert weather_topics(title.lower()) == ["skyline", "downtown"]              # the headline alone: the fair-weather skyline
+    assert weather_topics(f"{title} {body}".lower())[0] == "sunshine"             # with its lead: a sunny afternoon
+    assert weather_sky(["sunshine", "skyline"]) == "blue" and weather_sky(["skyline", "downtown"]) == "blue"
+    assert weather_sky(["rain", "clouds", "skyline"]) == "gray" and weather_sky(["clouds"]) == "gray"
+    assert weather_sky(["storm"]) is None and weather_sky(["ice", "skyline"]) is None and weather_sky([]) is None
+    root = Path(__file__).resolve().parents[1]
+    lib = {e["id"]: e for e in load_library(root)}
+    assert lib["lib-downtown-fort-worth-in-2015-jpg"]["sky"] == "gray"
+    assert lib["lib-fort-worth-courthouse-jpg"]["sky"] == "gray" and lib["clouds-lib-fort-worth-courthouse-jpg"]["sky"] == "gray"
+    assert lib["sunshine-lib-downtown-fort-worth-jpg"]["sky"] == "blue" and lib["lib-amon-carter-museum-view-jpg"]["sky"] == "blue"
+    for seed in range(30):
+        got = pick(root, ["skyline", "downtown"], month=12, rng=random.Random(seed), sky="blue")
+        assert got is None or got.id != "lib-downtown-fort-worth-in-2015-jpg"
+        rainy = pick(root, ["skyline"], month=12, rng=random.Random(seed), sky="gray")
+        assert rainy is None or lib[rainy.id].get("sky") != "blue"             # a rainy day never takes a blue sky
+    seen = {pick(root, ["skyline", "downtown"], month=12, rng=random.Random(seed)).id for seed in range(30)}
+    assert "lib-downtown-fort-worth-in-2015-jpg" in seen                          # what it drew without a sky
+    spent = {"sunshine-lib-downtown-fort-worth-jpg", "lib-amon-carter-museum-view-jpg", "lib-fort-worth-skyline-2025-cropped-jpg"}
+    assert pick(root, ["sunshine", "skyline", "sundance-square", "downtown"], month=12, used=spent, sky="blue") is None
+    assert subject_fits(title, body, "weather", "beat:sunshine")[0]
+    story = Story(id="9fbafda0abb633ad", source="CBS News Texas", source_kind="rss", title=title, summary=body,
+                  url="https://www.cbsnews.com/texas/news/dallas-fort-worth-weather-temperatures-new-years-week-dec-28-2026/",
+                  category="weather", published=datetime(2026, 12, 28, 12, 7, tzinfo=timezone.utc), extra={"scope": "dfw"})
+    copy = PostCopy(category="weather", headline=title, caption="North Texas is off to a chilly start Monday morning.",
+                    image_query="Fort Worth skyline")
+    for k in range(4):
+        image = images.plan_image(PostDraft(story=story, copy=copy, writer="template"), settings, State(tmp_path / f"s{k}.json"),
+                                  tmp_path / f"w{k}")
+        assert image is None or "2015" not in str(getattr(image, "photo_id", "") or "") and "in-2015" not in str(image.source_url or "")
+        if image is not None and image.provider == "library":
+            assert image.subject.startswith("beat:sunshine"), image.subject
+
+    # the headline's arrest opens a caption whose lead never names one
+    assert arrest_sentence("Second person arrested in connection to fatal Dallas shooting, police say") == \
+        "A second person has been arrested in connection to a fatal Dallas shooting, police say."
+    assert arrest_sentence("2 men arrested after deadly Arlington stabbing") == \
+        "Two men have been arrested after a deadly Arlington stabbing."
+    assert arrest_sentence("Man arrested in connection with Fort Worth shooting") == \
+        "A man has been arrested in connection with a Fort Worth shooting."
+    assert arrest_sentence("Woman in custody after Fort Worth crash") == "A woman is in custody after a Fort Worth crash."
+    assert arrest_sentence("Another suspect arrested in killings of two women") == \
+        "Another suspect has been arrested in killings of two women."
+    for other in ("Man arrested for DWI", "Cowboys fans arrested after game", "Suspect arrested",
+                  "Police: man arrested in shooting", "Fort Worth police investigating fatal shooting"):
+        assert arrest_sentence(other) == "", other
+    lead = "Officers found one man dead after a shooting near the intersection of Masters Drive and Bruton Road on June 9."
+    arrest = Story(id="5c79dc9025dd4df5", source="WFAA", source_kind="rss", category="crime",
+                   url="https://www.wfaa.com/article/news/crime/dallas-texas-pleasant-grove-shooting-one-person-dead/287-b3",
+                   published=datetime(2026, 12, 28, 11, 21, tzinfo=timezone.utc),
+                   title="Second person arrested in connection to fatal Dallas shooting, police say", summary=lead,
+                   extra={"scope": "dfw", "feed_tags": ["crime", "news", "local"]})
+    out, _ = write_copy(arrest, settings, datetime(2026, 12, 28, 12, 13, tzinfo=timezone.utc), force_template=True)
+    assert out.caption.startswith("A second person has been arrested in connection to a fatal Dallas shooting, police say. "), out.caption
+    assert "Masters Drive and Bruton Road on June 9." in out.caption
+    told = Story(id="t1", source="WFAA", source_kind="rss", category="crime", url="https://www.wfaa.com/x",
+                 published=datetime(2026, 12, 28, 11, 21, tzinfo=timezone.utc),
+                 title="Man arrested in connection with Fort Worth shooting",
+                 summary="Fort Worth police arrested a 24-year-old man Sunday in the shooting of a woman on the East Side.",
+                 extra={"scope": "local"})
+    out, _ = write_copy(told, settings, datetime(2026, 12, 28, 12, 13, tzinfo=timezone.utc), force_template=True)
+    assert not out.caption.startswith("A man has been arrested"), out.caption    # a lead that tells the arrest keeps its place
+
+    # an attack at a restaurant is the crime desk's
+    video = Story(id="7269144fbf6fa97b", source="WFAA", source_kind="video", url="https://www.youtube.com/watch?v=5hyb5VbqHNM",
+                  published=datetime(2026, 12, 28, 6, 34, tzinfo=timezone.utc),
+                  title="Food order dispute turned violent says owner Fort Worth restaurant, Sabor Venezolano",
+                  summary="A dispute over a food order allegedly turned into a violent attack at a family-owned Venezuelan "
+                          "restaurant in Fort Worth on Saturday.", extra={"scope": "local", "channel": "WFAA"})
+    assert infer_category(video) == "crime"
+    menu = Story(id="m1", source="NBC 5 Dallas-Fort Worth", source_kind="rss", url="https://www.nbcdfw.com/x",
+                 published=datetime(2026, 12, 28, 6, 34, tzinfo=timezone.utc),
+                 title="Fort Worth restaurant opens second location on Magnolia Avenue",
+                 summary="The family-owned Venezuelan restaurant opens its second location Saturday.", extra={"scope": "local"})
+    assert infer_category(menu) == "food"
