@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=aZb-xQajSjM",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Over 500 delays, 21 cancellations hit DFW Airport",
+    "caption": "WATCH: Over 500 delays, 21 cancellations hit DFW Airport\n\nHundreds of flights were delayed Sunday at Dallas Fort Worth International Airport as travelers made their way home following Christmas.\n\nVideo: FOX 4 Dallas-Fort Worth on YouTube",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth on YouTube https://www.youtube.com/watch?v=aZb-xQajSjM\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "c758f5d644b09b76",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "video",
+    "title": "Over 500 delays, 21 cancellations hit DFW Airport",
+    "summary": "Hundreds of flights were delayed Sunday at Dallas Fort Worth International Airport as travelers made their way home following Christmas.",
+    "url": "https://www.youtube.com/watch?v=aZb-xQajSjM",
+    "published": "2026-12-28T03:11:05+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/aZb-xQajSjM/hqdefault.jpg",
+    "image_credit": "Video: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "aZb-xQajSjM",
+      "channel": "FOX 4 Dallas-Fort Worth",
+      "handle": "@fox4news",
+      "views": 285,
+      "feed_title": "FOX 4 Dallas-Fort Worth",
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 3,
+    "score": 0.645
+  }
+}
