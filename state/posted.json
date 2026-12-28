@@ -818,6 +818,11 @@
     }
   },
   "deferred": {
+    "128343390e09aae8": {
+      "at": "2026-12-28T00:49:44.962115+00:00",
+      "reason": "daily cap for weather reached",
+      "title": "DFW Weather: Possible freeze for parts of North Texas Monday, Tuesday in 7 day forecast"
+    },
     "1e9febe1d996c0dc": {
       "at": "2026-12-27T04:52:36.445430+00:00",
       "reason": "daily cap for crime reached",
@@ -12638,6 +12643,11 @@
       "at": "2026-12-28T00:37:04.500749+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas Goodwill chapter now offering AI skills training"
+    },
+    "a9fa2c08ace525fe": {
+      "at": "2026-12-28T00:46:16.346026+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Former Texas congressman Martin Frost dies at 84, reports say"
     },
     "b26a65f8eb5758f5": {
       "at": "2026-12-28T00:37:04.500749+00:00",
