@@ -1742,6 +1742,33 @@ def happened(title: str, kind: str = "rss") -> bool:
     return True
 
 
+
+# Dec 27, render 1359: WFAA's "Former Texas congressman Martin Frost dies at 84, reports say" was read as a happening for "dies"
+# (a death in a crash, a shooting or a fire is one) and so took only a picture taken that day, of which there is none: the search
+# for him never ran and the story waited with "no picture of the subject that we may use". The death of age or of an illness of a
+# person the headline names in full is an obituary, and its picture is that person (death_story), a portrait found by the search
+# for the name. A headline that tells another happening ("dies in crash", "killed", "shot") stays one, as does an unnamed death
+_DEATH_HAPPENED_WORDS = (" dies ", " died ", " dead ")
+_OBITUARY_RE = re.compile(
+    r"\b(?:dies|died|dead|has died|passes away|passed away)\s+at\s+(?:age\s+)?\d{1,3}\b|"
+    r",\s*\d{1,3},\s*(?:dies|died|has died|passes away|passed away)\b|"
+    r"\b(?:dies|died|passes away|passed away)\s+(?:after|following)\s+(?:a\s+)?(?:long\s+|brief\s+|lengthy\s+|years-long\s+)?"
+    r"(?:battle|fight|illness|bout)\b", re.I)
+
+
+def obituary_of(title: str, name: str) -> bool:
+    """'Former Texas congressman Martin Frost dies at 84': the death, of age or of an illness, of the person the headline names
+    in full (`name`, the plan's search), with no other happening in the headline. Its picture is that person, never a picture
+    of the death itself, which there is none of (render 1359)."""
+    name = (name or "").strip()
+    if len(name.split()) < 2 or name.lower() not in (title or "").lower():
+        return False
+    low = f" {(title or '').lower()} "
+    hits = [w for w in HAPPENED_WORDS if w in low]
+    if any(w not in _DEATH_HAPPENED_WORDS for w in hits):
+        return False
+    return bool(_OBITUARY_RE.search(title or ""))
+
 # Dec 7, render 637: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" drew NASA's 2025 photo of
 # the telescope standing in Goddard's clean room (entity:nasa). On the card, "Here are the first photos" sits over the picture
 # and says the picture is one of them. A headline that presents pictures takes one of those pictures, taken in the days around

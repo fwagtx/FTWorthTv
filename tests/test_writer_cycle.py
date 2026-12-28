@@ -16558,6 +16558,29 @@ def test_render_1358_a_weather_word_that_names_a_person_is_the_person(settings):
         assert infer_category(story(f"w{i}", t, s)) == "weather", t
 
 
+def test_render_1359_a_named_persons_death_of_age_is_an_obituary_pictured_by_the_person():
+    """Dec 27, render 1359: refiled as politics, WFAA's "Former Texas congressman Martin Frost dies at 84, reports say" was read
+    as a happening for "dies" and searched only for a picture taken that day: the search for him never ran ("no picture of the
+    event itself"). The death of age or illness of a person the headline names in full is an obituary, and its picture is the
+    person; a death in a crash, a shooting or a fire, or of someone unnamed, stays a happening."""
+    from ftworthtv.images.subject import happened, obituary_of, plan_subject
+    title = "Former Texas congressman Martin Frost dies at 84, reports say"
+    plan = plan_subject(title, "Current congressman Marc Veasey, who once worked under Frost, announced his passing.", "politics")
+    assert plan.mode == "search" and plan.primary == "Martin Frost"
+    assert happened(title) and obituary_of(title, plan.primary)
+    for t, name in (("Dana Reyes, former TCU coach, dies after long battle with cancer", "Dana Reyes"),
+                    ("Longtime Fort Worth civic leader Pat Lee has died at age 92", "Pat Lee"),
+                    ("Pat Lee, 92, has died, family says", "Pat Lee")):
+        assert obituary_of(t, name), t
+    for t, name in (("Fort Worth man Pat Lee dies in crash on I-35W", "Pat Lee"),          # a crash is a happening
+                    ("Dana Reyes shot dead at 34 in east Fort Worth", "Dana Reyes"),
+                    ("Arlington teacher Dana Reyes dies after being struck by car", "Dana Reyes"),
+                    ("Keller Police mourn officer who died following battle with cancer", ""),   # no name to search
+                    ("Former Texas congressman Martin Frost dies at 84, reports say", "Marc Veasey"),
+                    ("Former Texas congressman Martin Frost dies at 84, reports say", "Frost")):
+        assert not obituary_of(t, name), t
+
+
 def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
     """Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
     (a San Antonio suburb) scored local on "texas rangers" and became a Fort Worth crime text card: render 1227 took the lawmen

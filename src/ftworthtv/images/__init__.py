@@ -652,6 +652,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # "Here are the first photos from NASA's new Roman Space Telescope": one of those photos or none, never the telescope
         # in its clean room a year before (render 637)
         visual_event = visual_event or presents_pictures(story.title, story.source_kind)
+        from .subject import obituary_of
+        if visual_event and sp.mode == "search" and obituary_of(story.title, sp.primary):
+            visual_event = False      # Dec 27, render 1359: a named person's death of age or illness is the person's portrait
         library_first = (sp.mode in ("entity", "institution") or (copy.category not in PROVIDER_FIRST and story.source_kind not in ("event", "event_roundup"))) and not visual_event
 
         # a culture moment is what its picture shows: Dec 1, render 429, the calendar's "The Stockyards in December is a
