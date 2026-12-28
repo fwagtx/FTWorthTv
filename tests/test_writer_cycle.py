@@ -16581,6 +16581,49 @@ def test_render_1359_a_named_persons_death_of_age_is_an_obituary_pictured_by_the
         assert not obituary_of(t, name), t
 
 
+def test_render_1360_an_obituarys_portrait_is_the_person_at_any_age(settings, now, tmp_path, monkeypatch):
+    """Dec 27, render 1360: with the obituary searched for his name, Openverse and Commons gave 16 results for "Martin Frost"
+    and none was kept: every query carried the person's three-year age bar ("a person changes"), and he left Congress in 2005.
+    An obituary's portrait is the person at any age; a story about the living person keeps the bar."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images.providers import PhotoCandidate
+    from ftworthtv.images.subject import photo_age_bar
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    monkeypatch.setenv("FTWTV_PHOTO_REVIEW", "session")
+    still = tmp_path / "portrait.jpg"
+    Image.new("RGB", (1200, 1500), (120, 120, 130)).save(still)
+    portrait = PhotoCandidate(id="commons:frost", url="https://upload.wikimedia.org/frost.jpg",
+                              credit="Photo: U.S. House of Representatives via Wikimedia Commons (Public domain)",
+                              license="wikimedia-pd", provider="wikimedia", title="File:Martin Frost official portrait.jpg",
+                              source_url="https://commons.wikimedia.org/wiki/File:Martin_Frost_official_portrait.jpg",
+                              width=1200, height=1500, taken="2003-01-15")
+    calls = []
+    monkeypatch.setattr(images, "find_photo", lambda queries, *a, **k: calls.append((queries, k.get("taken_after"))) or portrait)
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
+    settings.offline = False
+
+    def plan(title, body):
+        calls.clear()
+        story = Story(id="frost", source="WFAA", source_kind="rss", title=title, summary=body,
+                      url="https://www.wfaa.com/article/news/local/former-texas-congressman-dies/287-1", published=now - timedelta(minutes=30),
+                      category_hint="politics", extra={"scope": "texas"})
+        story.category = "politics"
+        copy, writer = write_copy(story, settings, now)
+        return images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+
+    asset = plan("Former Texas congressman Martin Frost dies at 84, reports say",
+                 "Current congressman Marc Veasey, who once worked under Frost, announced his passing on social media Sunday.")
+    assert asset.photo_id == "commons:frost", asset
+    assert calls and not any(after for _, after in calls), calls      # no age bar on the portrait
+    asset = plan("Former Texas congressman Martin Frost endorses Dallas school bond",
+                 "Martin Frost, who served 26 years in Congress, said Monday he backs the bond.")
+    assert calls and all(after for _, after in calls), calls          # the living person's picture is a recent one
+    assert photo_age_bar("entity:martin frost", now)
+
+
 def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
     """Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
     (a San Antonio suburb) scored local on "texas rangers" and became a Fort Worth crime text card: render 1227 took the lawmen

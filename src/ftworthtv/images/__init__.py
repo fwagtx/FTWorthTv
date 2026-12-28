@@ -653,7 +653,8 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # in its clean room a year before (render 637)
         visual_event = visual_event or presents_pictures(story.title, story.source_kind)
         from .subject import obituary_of
-        if visual_event and sp.mode == "search" and obituary_of(story.title, sp.primary):
+        obituary = sp.mode == "search" and obituary_of(story.title, sp.primary)
+        if visual_event and obituary:
             visual_event = False      # Dec 27, render 1359: a named person's death of age or illness is the person's portrait
         library_first = (sp.mode in ("entity", "institution") or (copy.category not in PROVIDER_FIRST and story.source_kind not in ("event", "event_roundup"))) and not visual_event
 
@@ -839,7 +840,9 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
             for query, lab, recent in zip(queries, labels, recent_flags):
                 if visual_event and not recent:
                     continue                                  # only a picture taken at the event will do
-                bar = max(recent_after if recent else "", photo_age_bar(lab, stamp_all))   # a 2012 team photo is not the 2026 team
+                # a 2012 team photo is not the 2026 team; but an obituary's portrait is the person at any age (Dec 27, render 1360:
+                # Martin Frost left Congress in 2005, and the three-year bar on a person refused every picture of him)
+                bar = max(recent_after if recent else "", "" if obituary else photo_age_bar(lab, stamp_all))
                 if (copy.category or story.category) == "sports":
                     bar = max(bar, sports_photo_bar(lab, "sports", stamp_all))   # a school in a sports story is its team
                 place_check = place_words(lab, stamp_all, avoid)
