@@ -3679,6 +3679,54 @@ def drop_stray_on(caption: str) -> str:
     return _STRAY_ON_RE.sub(" ", caption or "")
 
 
+# Dec 27, render 1372: NBC 5's recap "Cowboys show heart, but late rally fails in loss to Jacksonville" went into the caption
+# with "... an aggressive defensive front that put heavy pressure on Trevor Lawrence on Sunday Night Football on NBC 5.": the
+# station telling its own viewers where the game aired. On our page a station's channel ("on NBC 5", "on FOX 4 and Tubi") is
+# that station's plug for its broadcast, and reads as an ad for another outlet; the broadcast's own name ("on Sunday Night
+# Football", "on NBC") is part of the story and stays. A sentence that only sends the reader to the station ("Watch the game
+# live on FOX 4.") or says nothing once the channel goes ("The interview aired on WFAA.") goes whole. Inside a quote, nothing
+# is cut: a speaker's words stay theirs
+_STATION_CHANNEL = (r"(?:NBC ?5(?: DFW)?|NBC DFW|FOX ?4(?: News)?|WFAA(?: Channel 8)?|CBS News Texas|CBS Texas|CBS ?11|KXAS|"
+                    r"KDFW|KTVT|TXA ?21|(?:the )?CW ?33|Telemundo ?39|KXAN|KHOU(?: ?11)?|KVUE|KENS ?5)")
+_ALSO_STREAMING = (r"(?:\s*(?:,|and|&|or)\s+(?:on\s+)?(?:Peacock|Telemundo ?39|Paramount\+|Fox One|Tubi|YouTube TV|NBC ?5\+|"
+                   r"the (?:NBC 5|FOX 4|WFAA|CBS News Texas) app))*")
+_STATION_PLUG_RE = re.compile(r"\s+(?:(?:live|tonight)\s+)?on\s+" + _STATION_CHANNEL + _ALSO_STREAMING +
+                              r"(?=\s*(?:[.,;:!?)\"”]|$))")
+_TUNE_IN_RE = re.compile(r"^\s*(?:watch|tune in|catch|stream|join us)\b", re.I)
+_AIRED_ONLY_RE = re.compile(r"\b(?:airs?|aired|airing|broadcasts?|streamed|streams?|streaming|premiered|premieres|televised)"
+                            r"\s*[.!?]?[\"”]?\s*$", re.I)
+
+
+def _inside_quote(sentence: str, pos: int) -> bool:
+    before = sentence[:pos]
+    return before.count("“") > before.count("”") or before.count('"') % 2 == 1
+
+
+def drop_station_plug(caption: str) -> str:
+    """"... pressure on Trevor Lawrence on Sunday Night Football on NBC 5." -> "... on Sunday Night Football.": a station's
+    channel is the station's own plug (render 1372); a sentence that only tells the reader where to watch goes whole."""
+    if not caption or not _STATION_PLUG_RE.search(caption):
+        return caption or ""
+    paras = []
+    for para in caption.split("\n\n"):
+        if not _STATION_PLUG_RE.search(para):
+            paras.append(para)
+            continue
+        kept = []
+        for s in _split_sentences(para):
+            if not any(not _inside_quote(s, m.start()) for m in _STATION_PLUG_RE.finditer(s)):
+                kept.append(s)
+            elif _TUNE_IN_RE.match(s):
+                continue                                              # "Watch the game live on FOX 4."
+            else:
+                cut = _STATION_PLUG_RE.sub(lambda m: m.group(0) if _inside_quote(s, m.start()) else "", s)
+                if not _AIRED_ONLY_RE.search(cut):                    # "The interview aired on WFAA." says nothing without it
+                    kept.append(cut)
+        if kept:
+            paras.append(" ".join(kept))
+    return "\n\n".join(paras) or caption
+
+
 # the person a speaker talked to, by surname alone: Dec 6, render 590, CBS News Texas's Mattie Parker interview was captioned
 # "And she further explained to Fink that her father was diagnosed with dementia over a year ago." after the sentence naming
 # "CBS News Texas political reporter Jack Fink" was left out
@@ -4355,6 +4403,7 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
     out.caption = headline_spelling(out.caption, story.title or "")
     out.caption = restate_relative_day(out.caption, story.summary or "", now, settings.tz)
     out.caption = drop_stray_on(out.caption)
+    out.caption = drop_station_plug(out.caption)                          # render 1372
     out.caption = introduce_speakers(out.caption, story.summary or "")
     out.caption = second_reference(out.caption, story.summary or "")     # render 1138
     out.caption = introduce_listeners(out.caption, story.summary or "")

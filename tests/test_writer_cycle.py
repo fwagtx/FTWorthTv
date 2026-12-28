@@ -17825,3 +17825,43 @@ def test_render_1347_a_repeated_credit_field_after_the_captions_credit():
     other = "Dana Reyes speaks at City Hall. (Courtesy | Fort Worth ISD) Credit: Pat Lee"
     assert drop_repeated_credit(other) == other           # a different credit is kept, and the photo is not the outlet's
     assert drop_repeated_credit("No credit here.") == "No credit here."
+
+
+def test_render_1372_a_stations_own_channel_leaves_the_caption(settings):
+    """Dec 27, render 1372: NBC 5's Cowboys recap "Cowboys show heart, but late rally fails in loss to Jacksonville" went into
+    the caption with "... put heavy pressure on Trevor Lawrence on Sunday Night Football on NBC 5.": the station's plug for its
+    own broadcast, which on our page reads as an ad for another outlet. The channel goes, the broadcast's name stays, a
+    sentence that only says where to watch goes whole, and a speaker's quoted words are never cut."""
+    from ftworthtv.writer import drop_station_plug, write_copy
+    summary = ("The Cowboys erased a 14-0 deficit, but the Jaguars held on 30-24 after a late field goal and a fourth-down stop "
+               "ended the final drive. The Dallas Cowboys were in the fight but fell to the Jacksonville Jaguars despite an "
+               "aggressive defensive front that put heavy pressure on Trevor Lawrence on Sunday Night Football on NBC 5. The "
+               "Cowboys fell behind 14-0 early in the first half but rallied to tie it 17-17 before a last-second field goal gave "
+               "the Jaguars a 20-17 edge. The second half saw more scoring, with Dak Prescott finding tight end Brevyn "
+               "Spann-Ford on a five-yard toss for the go-ahead score. Up 24-20, Lawrence connected with running back Ameer "
+               "Abdullah on a 7-yard touchdown pass to regain the lead. The Cowboys were driving again in the fourth when "
+               "Prescott threw his second interception. The Cowboys' defense held the Jags offense to a field goal off the foot "
+               "of kicker Cam Little. With…")
+    story = Story(id="deff30a96f58b97b", source="NBC 5 DFW", source_kind="rss",
+                  title="Cowboys show heart, but late rally fails in loss to Jacksonville", summary=summary,
+                  url="https://www.nbcdfw.com/news/sports/blue-star/cowboys-recap/4122182/",
+                  published=datetime(2026, 12, 28, 4, 29, 43, tzinfo=timezone.utc), category="sports",
+                  extra={"scope": "local", "feed_tags": ["post"]})
+    copy, _ = write_copy(story, settings, datetime(2026, 12, 28, 4, 43, tzinfo=timezone.utc), force_template=True)
+    assert not copy.skip, copy.skip_reason
+    assert "NBC 5" not in copy.caption, copy.caption
+    assert "heavy pressure on Trevor Lawrence on Sunday Night Football." in copy.caption, copy.caption
+    assert copy.caption.startswith("The Cowboys erased a 14-0 deficit, but the Jaguars held on 30-24"), copy.caption
+
+    assert drop_station_plug("The Cowboys host the Eagles on Sunday. Watch the game live on FOX 4 and Tubi.") == (
+        "The Cowboys host the Eagles on Sunday.")
+    assert drop_station_plug("The mayor spoke Monday. The interview aired on WFAA.") == "The mayor spoke Monday."
+    assert drop_station_plug("In an interview on FOX 4, the chief said the case is still open.") == (
+        "In an interview, the chief said the case is still open.")
+    two = "First paragraph stays.\n\nThe game was on Sunday Night Football on NBC 5. Lamb caught nine passes."
+    assert drop_station_plug(two) == "First paragraph stays.\n\nThe game was on Sunday Night Football. Lamb caught nine passes."
+    for keep in ("She told NBC 5 the family is grateful.", "In an interview on FOX 4's Good Day, the mayor said the plan works.",
+                 "The game aired on NBC.", "The crash on Interstate 30 closed two lanes.", "Parking is on 5th Street.",
+                 "“I saw it on NBC 5,” she said.", "The Cowboys play on Sunday Night Football.",
+                 "Video: NBC 5 DFW on YouTube", ""):
+        assert drop_station_plug(keep) == keep, keep
