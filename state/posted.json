@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 5
+    "2026-12-28": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -427,6 +427,7 @@
     "2026-12-28": {
       "crime": 2,
       "sports": 2,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -625,7 +626,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -828,7 +829,7 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 1
     }
   },
@@ -857,6 +858,11 @@
       "at": "2026-12-26T23:44:05.411122+00:00",
       "reason": "daily cap for crime reached",
       "title": "Woman shot after threatening police during Decatur traffic stop, police say"
+    },
+    "39ff041a2d34fdf9": {
+      "at": "2026-12-28T13:16:46.608666+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Man shot several times at Dallas gas station; police search for shooter"
     },
     "46e57a255cde89ef": {
       "at": "2026-12-28T00:45:18.936748+00:00",
@@ -905,7 +911,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T08:35:00-06:00",
+  "last_post_at": "2026-12-28T09:00:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2672,6 +2678,19 @@
       "source": "Texas Rangers (MLB.com)",
       "title": "RHP Jiménez continues comeback story, agrees to Minors deal with Rangers (source)",
       "url": "https://www.mlb.com/rangers/news/joe-jimenez-minor-league-contract-with-rangers"
+    },
+    "3b0cb4473a522409": {
+      "at": "2026-12-28T09:00:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "489970757",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2851315292033929019",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Woman dies in rollover crash along Dallas North Tollway frontage road in Far North Dallas",
+      "url": "https://www.fox4news.com/news/woman-dies-rollover-crash-along-dallas-north-tollway-frontage-road-far-north-dallas"
     },
     "3b0f1374a667b201": {
       "at": "2026-11-19T13:45:00+00:00",
@@ -12753,7 +12772,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 689,
+  "total_posts": 690,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
