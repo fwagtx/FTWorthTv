@@ -18378,3 +18378,59 @@ def test_render_1390_an_owner_saying_changes_are_coming_is_news_and_spanish_name
                "Reporta el Uso Ilegal de Fuegos Artificiales en la Web de Arlington", "Fort Worth celebra Día de Reyes con roscas",
                "Arlington abre inscripciones para clases de inglés", "Mañanitas a la Virgen se celebrarán en la catedral"):
         assert spanish_title(es), es
+
+
+def test_render_1393_a_then_and_now_video_a_bracket_page_and_a_crash_dated_by_a_holiday(settings):
+    """Dec 28, render 1393: Visit Fort Worth's "Christmas in Fort Worth: Then and Now | Vintage Holiday Footage" was drafted as a
+    culture video share three days after Christmas; CBS Sports' College Football Playoff schedule and bracket pages waited to
+    retry as sports news; and FOX 4's two-day-old "Car crashes through Fort Worth home the day after Christmas" waited behind
+    the traffic cap, for a cap fill or tomorrow's render."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import filter_stories, game_notes, look_back_feature, reference_listing, stale_happening
+    from ftworthtv.state import State
+    central = ZoneInfo("America/Chicago")
+    # a then-and-now piece or a reel of old footage is a look back, wherever the headline says so
+    reel = "Christmas in Fort Worth: Then and Now | Vintage Holiday Footage"
+    for old in (reel, "Fort Worth then and now: see how downtown has changed", "Vintage footage shows the Stockyards in the 1950s",
+                "Archival footage of JFK's last morning in Fort Worth"):
+        assert look_back_feature(old), old
+    for news in ("Stockyards hotel opens: then and now", "Vintage car show draws crowds to Fort Worth",
+                 "Looking back at Saturday's storms: EF-1 tornado confirmed in Keller"):
+        assert not look_back_feature(news), news
+    now = datetime(2026, 12, 28, 19, 12, tzinfo=timezone.utc)
+    video = Story(id="00b0513fadaa4fc1", source="Visit Fort Worth", source_kind="video", title=reel,
+                  summary="Every generation has its own Fort Worth Christmas.",
+                  url="https://www.youtube.com/watch?v=miaFmTAO-Z0", extra={"scope": "local"}, published=now - timedelta(hours=3))
+    kept, dropped = filter_stories([video], settings, State(settings.state_path), now)
+    assert not kept and [r for _, r in dropped] == ["a look back (a history feature), not news"], dropped
+    # a page that lists what it holds to look up is a reference page
+    for page in ("College Football Playoff schedule: 12-team bracket, scores, games, kickoff times, locations for 2026-27 CFP",
+                 "2026 College Football Playoff bracket: Full schedule, scores for 12-team field with dates, times, locations"):
+        assert reference_listing(page) and game_notes(page), page
+    for news in ("CFP bracket revealed: dates, times, locations, TV channels for every game",
+                 "Cowboys 2027 schedule released: dates, times, opponents, TV channels",
+                 "TCU bowl game set: Frogs face Kansas State on Dec. 30"):
+        assert not game_notes(news), news
+    # a city's holiday notice is not a team's listing
+    assert reference_listing("Fort Worth trash pickup schedule: dates, times, locations for holiday week")
+    assert not game_notes("Fort Worth trash pickup schedule: dates, times, locations for holiday week")
+    # "crashes" and "crashing" are happenings, and a holiday dates one as a weekday does
+    monday = datetime(2026, 12, 28, 13, 12, tzinfo=central)
+    crash = "Car crashes through Fort Worth home the day after Christmas; driver injured"
+    lead = ("A driver was hospitalized after crashing into a southwest Fort Worth home on Ramble Wood Trail Saturday, damaging a "
+            "family's Christmas tree and gifts. It marked the city's 145th such call in 2026.")
+    assert stale_happening(crash, lead, monday) == "the day after Christmas"
+    assert stale_happening("Car crashes into Fort Worth home", lead, monday) == "Saturday"
+    assert not stale_happening(crash, lead, datetime(2026, 12, 26, 18, 0, tzinfo=central))       # the same day
+    assert not stale_happening(crash, "", datetime(2026, 12, 27, 9, 0, tzinfo=central))           # the next day
+    assert not stale_happening("Two children die after Christmas Eve house fire in Forney",
+                               "Two children died after a fire on Christmas Eve.", datetime(2026, 12, 25, 9, 0, tzinfo=central))
+    assert stale_happening("Man shot on New Year's Eve in east Fort Worth", "",
+                           datetime(2027, 1, 3, 9, 0, tzinfo=central)) == "on New Year's Eve"       # last year's eve
+    assert not stale_happening("Police warn of celebratory gunfire on New Year's Eve", "", monday)   # not yet
+    assert not stale_happening("Driver charged in crash the day after Christmas", "", monday)        # a follow-up
+    story = Story(id="9193d3cc9505779a", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=crash, summary=lead,
+                  url="https://www.fox4news.com/news/car-crashes-through-fort-worth-home-day-after-christmas-driver-injured",
+                  extra={"scope": "local"}, published=datetime(2026, 12, 28, 18, 47, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and [r for _, r in dropped] == ["a traffic story from the day after Christmas, days ago"], dropped

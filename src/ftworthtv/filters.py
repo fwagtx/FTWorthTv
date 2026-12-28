@@ -1161,6 +1161,25 @@ def old_address(url: str, dated: datetime | None) -> str:
     return f"{_ADDRESS_MONTHS[month - 1].capitalize()} {year}"
 
 
+# Dec 28, render 1393: CBS Sports' "College Football Playoff schedule: 12-team bracket, scores, games, kickoff times, locations
+# for 2026-27 CFP" and "2026 College Football Playoff bracket: Full schedule, scores for 12-team field with dates, times,
+# locations" waited for a picture and a summary to retry as sports news: a headline that lists what a page holds to look up
+# (a bracket or a schedule with its scores, dates, times, places and channels) is a reference page, kept up to date all
+# season, not a story. A bracket or a schedule that is released, revealed or announced is news and stays
+_LISTING_WORD_RE = re.compile(r"\b(?:brackets?|schedules?|scores|results|kickoff times|(?:start|game|tip-?off) times|times|dates|"
+                              r"locations|venues|sites|tv channels?|channels|how to watch|matchups|seeds|seedings)\b", re.I)
+_LISTING_NEWS_RE = re.compile(r"\b(?:released?|revealed?|reveals|announced?|announces|unveil(?:s|ed)?|set for|finalized|"
+                              r"changes?|changed|moved?|postponed|delayed|canceled|cancelled)\b", re.I)
+
+
+def reference_listing(title: str) -> bool:
+    """'College Football Playoff schedule: 12-team bracket, scores, games, kickoff times, locations for 2026-27 CFP': four or
+    more kinds of things to look up, a bracket or a schedule among them, and no news of the schedule itself (render 1393)."""
+    t = title or ""
+    kinds = {re.sub(r"s$", "", m.group(0).lower()) for m in _LISTING_WORD_RE.finditer(t)}
+    return len(kinds) >= 4 and bool(kinds & {"bracket", "schedule"}) and not _LISTING_NEWS_RE.search(t)
+
+
 def game_notes(title: str) -> bool:
     """'Postgame Notes - vs. Utah', 'Notes & Quotes', 'Box Score', 'Weekly Release': a team's stat sheet for a game the page
     has already posted (Nov 22: TCU's postgame notes came an hour after the recap and opened "TEAM NOTES TCU has now scored
@@ -1170,6 +1189,8 @@ def game_notes(title: str) -> bool:
         return True
     sports = re.search(r"\bvs\.?\s|\b(?:college football|football|basketball|baseball|hockey|soccer|nfl|nba|mlb|nhl|mls|ncaa|"
                        r"week \d+|win|loss|game|season)\b", t, re.I)
+    if reference_listing(t) and (sports or re.search(r"\b(?:cfp|playoffs?|bowls?|tournament|march madness)\b", t, re.I)):
+        return True                       # a city's holiday trash-pickup schedule is a notice, not a team's listing
     return bool(_GRADES_RE.search(t)) and (_sports_result(t) or bool(sports))
 
 
@@ -1946,11 +1967,22 @@ _RECENT_DAY_RE = re.compile(r"\b(?:today|tonight|yesterday|this (?:week|weekend|
                             r"(?:mon|tues|wednes|thurs|fri|satur|sun)day(?:['’]s)?|storms?|forecast)\b", re.I)
 
 
+# Dec 28, render 1393: Visit Fort Worth's YouTube "Christmas in Fort Worth: Then and Now | Vintage Holiday Footage" ("Every
+# generation has its own Fort Worth Christmas.") was drafted as a culture video share three days after Christmas: a then-and-now
+# piece or a reel of vintage or archival footage is a look back wherever it says so, not only when the headline opens on it.
+# A place that opens, closes or returns, a death or a first keeps its news
+_NOSTALGIA_RE = re.compile(r"\bthen\s*(?:and|&)\s*now\b|\b(?:vintage|archival|archive|old|historic)\s+(?:[\w-]+\s+){0,2}?"
+                           r"(?:footage|film reels?|newsreels?|home movies)\b", re.I)
+
+
 def look_back_feature(title: str) -> bool:
     """'A look back at the 1994 MLB work stoppage ...', 'Looking back on the Astrodome': a headline that opens on a look back
-    is a history feature, not news. 'Looking back at Saturday's storms' recaps the week's news and stays (render 629)."""
+    is a history feature, not news. 'Looking back at Saturday's storms' recaps the week's news and stays (render 629).
+    'Christmas in Fort Worth: Then and Now | Vintage Holiday Footage' is one too (render 1393)."""
     t = title or ""
-    return bool(_LOOK_BACK_RE.search(t)) and not _RECENT_DAY_RE.search(t)
+    if _RECENT_DAY_RE.search(t):
+        return False
+    return bool(_LOOK_BACK_RE.search(t)) or bool(_NOSTALGIA_RE.search(t)) and not _PROMO_NEWS_RE.search(t)
 
 
 # Dec 16, render 922: CBS Sports's "Texas Tech's wild QB saga: A timeline of how multiple eligibility battles led to chaos ahead
@@ -3862,8 +3894,15 @@ def another_citys_old_crime(title: str, now_local, summary: str = "") -> str:
 # Nov 27, render 311: NBC 5's "'Everything is under control' after fire at Aerospace facility: Weatherford fire chief" came
 # through the feed on Friday; its lead said the city "lifted a shelter-in-place order on Wednesday morning after a two alarm
 # fire". A fire, a crash or a shooting two days gone is not breaking news; a follow-up (a name, a charge, a cause) is new news.
-_HAPPEN_WORD = (r"(?:fires?|blaze|alarm|explosion|crash(?:ed)?|wreck|collision|shooting|shot|stabbing|stabbed|killed|died|dead|"
-                r"arrested|escaped|evacuat\w*|shelter-in-place|lifted|broke out|burned|collapsed|flooded|rescued)")
+# Dec 28, render 1393: FOX 4's "Car crashes through Fort Worth home the day after Christmas; driver injured" (lead: "A driver
+# was hospitalized after crashing into a southwest Fort Worth home on Ramble Wood Trail Saturday ...") came through the feed on
+# Monday and waited behind the traffic cap, to be taken by a cap fill or tomorrow's render: "crashes" and "crashing" were not
+# read as a happening, and a holiday dates a happening as a weekday does ("the day after Christmas" is Dec 26)
+_HAPPEN_WORD = (r"(?:fires?|blaze|alarm|explosion|crash(?:es|ed|ing)?|wreck(?:ed|s)?|collision|shooting|shot|stabbing|stabbed|"
+                r"killed|died|dead|arrested|escaped|evacuat\w*|shelter-in-place|lifted|broke out|burned|collapsed|flooded|rescued)")
+_HAPPEN_WORD_RE = re.compile(rf"\b{_HAPPEN_WORD}\b", re.I)
+_HAPPEN_HOLIDAY_RE = re.compile(rf"\b(?:(the day after|on|over|during)\s+)({_HOLIDAYS})(\s+eve)?\b|"
+                                rf"\b({_HOLIDAYS})(\s+eve)?\s+(?:day|morning|afternoon|evening|night)\b", re.I)
 _HAPPEN_DAY_RE = re.compile(rf"\b{_HAPPEN_WORD}\b[^.!?]{{0,80}}?\b(?:on |last |early |late )?({'|'.join(_WEEKDAYS)})\b|"
                             rf"\b({'|'.join(_WEEKDAYS)})(?: morning| night| afternoon| evening)?(?:'s|’s)?\s+[^.!?]{{0,40}}?\b{_HAPPEN_WORD}\b",
                             re.I)
@@ -3885,7 +3924,34 @@ def stale_happening(title: str, summary: str, now_local) -> str:
             day = (m.group(1) or m.group(2)).lower()
             if (now_local.weekday() - _WEEKDAYS.index(day)) % 7 >= 2:
                 return day.capitalize()
+        if _HAPPEN_WORD_RE.search(sentence):
+            for m in _HAPPEN_HOLIDAY_RE.finditer(sentence):
+                held = _happening_holiday(m, now_local)
+                if held:
+                    return held
     return ""
+
+
+def _happening_holiday(m: re.Match, now_local) -> str:
+    """'the day after Christmas' -> 'the day after Christmas' when that day (Dec 26) is two or more days back; '' otherwise.
+    A holiday that has not come yet this year is last year's."""
+    from datetime import timedelta
+    name = m.group(2) or m.group(4)
+    eve = bool(m.group(3) or m.group(5))
+    shift = (1 if (m.group(1) or "").lower() == "the day after" else 0) - (1 if eve else 0)
+    today = now_local.replace(tzinfo=None)
+    for year in (today.year, today.year - 1):
+        day = _holiday_date(name, year)
+        if day is None:
+            return ""
+        day += timedelta(days=shift)
+        if day.date() <= today.date():
+            break
+    else:
+        return ""
+    if (today.date() - day.date()).days < 2:
+        return ""
+    return m.group(0).strip()
 
 
 # Nov 27, render 311: CBS Texas's "Pregnant prisoner escapes in corrections vehicle after officers stop at Whataburger in New
