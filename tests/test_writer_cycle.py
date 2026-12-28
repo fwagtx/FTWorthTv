@@ -18075,3 +18075,47 @@ def test_render_1378_a_lead_that_grades_a_player_in_the_writers_voice_is_a_colum
                   published=now - timedelta(hours=1), extra={"scope": "texas", "feed_tags": ["post"]})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a column's rhetoric: the lead grades someone"), dropped
+
+
+def test_render_1375_a_scene_reported_under_way_goes_out_soon_or_waits_for_a_retry(settings, tmp_path):
+    """Dec 28, render 1375: FOX 4's "SWAT standoff underway in West Oak Cliff" (out at 6:20 am) was queued for 8:10, behind the
+    posts already scheduled; FOX 4 rewrote it as "West Oak Cliff SWAT standoff ends with suspect taken to hospital" before
+    then, and the morning check-in pulled the post back to a draft at 7:38."""
+    from ftworthtv.queue import load_draft
+    from ftworthtv.session import ACTIVE_SCENE_POST_MINUTES, build_manifest, late_scene
+    from ftworthtv.state import State
+
+    tz = settings.tz
+    state = State(settings.state_path)
+    for i, (h, m) in enumerate(((6, 55), (7, 20), (7, 45))):
+        state.data.setdefault("posted", {})[f"p{i}"] = {"at": datetime(2026, 12, 28, h, m, tzinfo=tz).isoformat(), "title": f"Post {i}"}
+    state.save()
+    run_dir = tmp_path / "out" / "runs" / "20261228-063308"
+    title = "SWAT standoff underway in West Oak Cliff"
+    lead = ("A SWAT standoff is underway in the West Oak Cliff area of Dallas after police surrounded a vehicle with a person "
+            "inside. The standoff is happening on Cavender Street, north of Jefferson Boulevard.")
+    folder = "02-swat-standoff-underway-in-west-oak-cliff"
+    _session_draft(run_dir, folder, {"id": "5644eb7a81580ae7", "source": "FOX 4 Dallas-Fort Worth", "title": title,
+                   "summary": lead, "category": "crime", "published": "2026-12-28T12:20:08+00:00", "extra": {"scope": "dfw"},
+                   "url": "https://www.fox4news.com/news/swat-standoff-underway-west-oak-cliff"},
+                   {"category": "crime", "headline": title, "caption": lead})
+    start = datetime(2026, 12, 28, 12, 36, tzinfo=timezone.utc)
+    row = {r["story_id"]: r for r in build_manifest(run_dir, settings, branch="renders/t", repo="me/repo", start=start)}["5644eb7a81580ae7"]
+    assert row["at"] == "2026-12-28T08:10:00-06:00"
+    assert any("under way at 06:20" in p and "08:10" in p for p in row["problems"]), row["problems"]
+
+    # soon after the report it goes out as reported; the outlet's rewrite once the scene ended, and a crime story that reports
+    # no scene going on, are never held
+    draft = load_draft(run_dir / folder)
+    told = draft.story.published
+    assert late_scene(draft, told + timedelta(minutes=ACTIVE_SCENE_POST_MINUTES)) is None
+    assert late_scene(draft, told + timedelta(minutes=ACTIVE_SCENE_POST_MINUTES + 5))
+
+    def titled(t: str):
+        from dataclasses import replace
+        return replace(draft, story=replace(draft.story, title=t), copy=draft.copy.model_copy(update={"headline": t}))
+
+    assert late_scene(titled("West Oak Cliff SWAT standoff ends with suspect taken to hospital"), told + timedelta(hours=3)) is None
+    assert late_scene(titled("Man arrested after SWAT standoff in Fort Worth"), told + timedelta(hours=3)) is None
+    assert late_scene(titled("Police investigate shooting in West Oak Cliff"), told + timedelta(hours=3)) is None
+    assert late_scene(titled("Barricaded suspect in Arlington home, police say"), told + timedelta(hours=2))

@@ -44,6 +44,29 @@ def alert_over(story, at: datetime) -> str | None:
     return f"the alert ends at {ends_local:%H:%M}, too close to or before its {at:%H:%M} slot: it would be over when it goes out"
 
 
+# Dec 28, render 1375: FOX 4's "SWAT standoff underway in West Oak Cliff" (out at 6:20 am, its lead "The situation has been
+# going on for at least two hours") was queued for 8:10, behind the posts already scheduled (a Dallas story takes no first free
+# slot); FOX 4 rewrote it as "West Oak Cliff SWAT standoff ends with suspect taken to hospital" well before then, and the morning
+# check-in pulled the post back to a draft at 7:38. A police scene the headline reports as under way is true while it lasts: the
+# post goes out within ACTIVE_SCENE_POST_MINUTES of the report or is held for a retry, which reads the outlet's headline again
+ACTIVE_SCENE_POST_MINUTES = 90
+
+
+def late_scene(draft: PostDraft, at: datetime) -> str | None:
+    """The problem line for a post whose headline reports a police scene as still under way (filters.active_scene) and that
+    goes out more than ACTIVE_SCENE_POST_MINUTES after the story's own time."""
+    from .filters import active_scene
+    story = draft.story
+    if story.published is None or not (active_scene(story.title) or active_scene(draft.copy.headline or "")):
+        return None
+    minutes = (at - story.published).total_seconds() / 60
+    if minutes <= ACTIVE_SCENE_POST_MINUTES:
+        return None
+    told = story.published.astimezone(at.tzinfo) if at.tzinfo else story.published
+    return (f"its headline reports a police scene as under way at {told:%H:%M} and it goes out at {at:%H:%M}, "
+            f"{minutes:.0f} minutes later: by then the scene has likely ended (hold it for a retry)")
+
+
 def raw_url(repo: str, branch: str, run_dir: Path, path: Path | None, root: Path) -> str | None:
     """Public URL of a file in the run folder as committed on the renders branch (the branch holds out/runs/<run>/...)."""
     if not path or not Path(path).exists():
@@ -261,6 +284,9 @@ def build_manifest(run_dir: Path, settings: Settings, *, branch: str, repo: str,
         over = alert_over(draft.story, at)
         if over:
             problems.append(over)
+        scene = late_scene(draft, at)                    # Dec 28, render 1375: a standoff "underway" queued 110 minutes on
+        if scene:
+            problems.append(scene)
         if (draft.copy.category or "") == "sports" and published_local is not None:
             # Dec 20, render 1096: Saturday night's Miami-Texas Tech result, held all Sunday by the DFW/Texas share, queued for
             # 6:30 Monday morning (filters.late_result)
