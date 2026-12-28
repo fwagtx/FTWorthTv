@@ -171,7 +171,12 @@ FORT_WORTH_ONLY = {"skyline", "skyline-night", "downtown", "sundance-square", "c
 # library for Arlington's picture and the writer searched "Arlington Texas downtown": Arlington Heights is a Fort Worth
 # neighborhood (and its high school), and Arlington National Cemetery or Arlington, Virginia is no part of the city of Arlington
 # either. Read on lowercased text, before any place name is looked for
-NOT_ARLINGTON_TX_RE = re.compile(r"\barlington,? (?:heights|national cemetery|county|va|virginia|mass(?:achusetts)?)\b", re.I)
+# Dec 28, render 1401: CultureMap's "DFW boasts one of the 10 best job markets in Texas right now" ("A new SmartAsset study has
+# declared Dallas-Fort Worth-Arlington the No. 7 best job market in Texas") searched "Arlington Texas downtown" and was placed in
+# Arlington: the census name of the metro ("Dallas-Fort Worth-Arlington", the "Fort Worth-Arlington-Grapevine" division) names
+# the whole Metroplex, not the city of Arlington
+NOT_ARLINGTON_TX_RE = re.compile(r"\barlington,? (?:heights|national cemetery|county|va|virginia|mass(?:achusetts)?)\b|"
+                                 r"(?<=worth[-\u2013/])arlington\b", re.I)
 OTHER_CITIES = ("dallas", "houston", "austin", "san antonio", "arlington", "denton", "plano", "frisco", "carrollton", "irving",
                 "garland", "mckinney", "el paso", "lubbock", "waco", "galveston", "corpus christi", "college station", "amarillo",
                 # Nov 26, render 283: "Rabid dog found in San Marcos ..." searched "San Marcos" as its subject and found the

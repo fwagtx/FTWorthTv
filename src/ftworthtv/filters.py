@@ -114,7 +114,12 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
                  # characters and was filed as culture for the "Cultural District" its offices will be in: a company's chief
                  # executive and a bank are the business desk's words (a food bank's, a blood bank's and a riverbank are not:
                  # _NOT_BANK_RE reads them away for this desk alone)
-                 "ceo", "ceos", "chief executive", "bank", "banks", "banking", "banker", "bankers"],
+                 "ceo", "ceos", "chief executive", "bank", "banks", "banking", "banker", "bankers",
+                 # Dec 28, render 1401: CultureMap's "DFW boasts one of the 10 best job markets in Texas right now" (a SmartAsset
+                 # ranking of the state's metros) named no business word ("jobs" is not "job market") and kept the feed's culture
+                 # tag: a city's job market, its jobs numbers and its unemployment rate are the business desk's
+                 "job market", "job markets", "labor market", "labor markets", "job growth", "unemployment rate",
+                 "jobless rate", "jobs report"],
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
                  "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",

@@ -18486,3 +18486,41 @@ def test_render_1400_a_stations_youtube_forecast_shares_its_website_forecasts_ho
     assert outlet_key("FOX 4 Dallas-Fort Worth") == outlet_key("FOX 4 Dallas-Fort Worth")
     assert not same_outlet("CBS Sports", "CBS News Texas") and not same_outlet("NBC News", "NBC 5 DFW")
     assert not same_outlet("Fort Worth Report", "Fort Worth Weekly") and not same_outlet("", "")
+
+
+def test_render_1401_the_metros_census_name_is_not_the_city_of_arlington():
+    """Dec 28, render 1401: CultureMap's "DFW boasts one of the 10 best job markets in Texas right now" (a SmartAsset ranking
+    that "declared Dallas-Fort Worth-Arlington the No. 7 best job market in Texas") searched "Arlington Texas downtown", was
+    placed in Arlington and kept the feed's culture tag: the census name of the metro names the whole Metroplex, not the city
+    of Arlington, and a job market is the business desk's."""
+    from types import SimpleNamespace
+    from ftworthtv.filters import infer_category
+    from ftworthtv.images.library import NOT_ARLINGTON_TX_RE, headline_elsewhere, story_elsewhere
+    from ftworthtv.writer import DEFAULT_IMAGE_QUERIES, guess_location, topic_image_query
+    settings = SimpleNamespace(brand={"city": "Fort Worth", "state": "TX"})
+    story = Story(id="b22aace751c7b88f", source="CultureMap Fort Worth", source_kind="rss",
+                  title="DFW boasts one of the 10 best job markets in Texas right now",
+                  summary="North Texas job seekers are in the right place to make their next career move, a new report has "
+                          "revealed. A new SmartAsset study has declared Dallas-Fort Worth-Arlington the No. 7 best job market "
+                          "in Texas.",
+                  url="https://fortworth.culturemap.com/news/city-life/dfw-best-job-markets-texas/",
+                  published=datetime(2026, 12, 28, 23, 2, tzinfo=timezone.utc), category_hint="culture")
+    assert infer_category(story) == "business"
+    story.category = "business"
+    assert topic_image_query(story, DEFAULT_IMAGE_QUERIES["business"]) == "Fort Worth skyline day"
+    assert guess_location(story, settings) == "Fort Worth, TX"
+    # the metro's name still names Fort Worth: the story is ours, and set nowhere else
+    assert not headline_elsewhere(story.title) and not story_elsewhere(story.title, story.summary, "local")
+    for metro in ("Dallas-Fort Worth-Arlington", "Dallas\u2013Fort Worth\u2013Arlington", "Fort Worth-Arlington-Grapevine",
+                  "Dallas/Fort Worth/Arlington"):
+        low = NOT_ARLINGTON_TX_RE.sub(" ", metro.lower())
+        assert "arlington" not in low and "fort worth" in low, metro
+    # the city of Arlington is still Arlington, and Arlington Heights still Fort Worth's
+    for city in ("Arlington police", "Fort Worth and Arlington", "Arlington, Texas", "Arlington ISD"):
+        assert "arlington" in NOT_ARLINGTON_TX_RE.sub(" ", city.lower()), city
+    downtown = Story(id="x", source="NBC 5 DFW", source_kind="rss", title="Three restaurants open in downtown Arlington",
+                     summary="The new places opened this month on Abram Street in Arlington.", url="u")
+    assert guess_location(downtown, settings) == "Arlington, TX"
+    heights = Story(id="y", source="Fort Worth Report", source_kind="rss", title="Arlington Heights bakery celebrates 50 years",
+                    summary="The bakery on Camp Bowie Boulevard opened in 1976.", url="u")
+    assert guess_location(heights, settings) == "Fort Worth, TX"

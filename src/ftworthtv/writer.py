@@ -309,7 +309,9 @@ def hook_for(story: Story, category: str) -> str:
 
 
 def guess_location(story: Story, settings: Settings) -> str:
-    text = story.text()
+    from .images.library import NOT_ARLINGTON_TX_RE
+    # Arlington Heights is Fort Worth's (render 1034), and "Dallas-Fort Worth-Arlington" is the whole metro (render 1401)
+    text = NOT_ARLINGTON_TX_RE.sub(" ", story.text())
     for place in PLACES:
         if place.lower() in text:
             return f"{place}, TX"
