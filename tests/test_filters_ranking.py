@@ -931,6 +931,21 @@ def test_only_a_games_result_follows_its_preview_and_a_hot_board_is_no_story(tmp
     assert not digest_title("TCU narrows coaching search to two candidates as Horned Frogs inch closer to tapping Sonny Dykes' successor")
 
 
+def test_a_numbered_list_of_coaches_a_team_should_consider_is_a_hot_board():
+    """Dec 28, render 1380: CBS Sports' "Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches Cowboys should
+    consider" was drafted as a text card whose caption was the column's own stat line, not anything Jones said."""
+    from ftworthtv.filters import digest_title
+    assert digest_title("Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches Cowboys should consider")
+    assert digest_title("5 quarterbacks the Cowboys could target this offseason")
+    assert digest_title("3 trade targets the Stars should pursue before the deadline")
+    assert digest_title("10 candidates TCU could hire to replace Sonny Dykes")
+    assert not digest_title("Jerry Jones says Bill Parcells-like hire may be 'great idea'")      # what he said is news
+    assert not digest_title("Cowboys interview 3 candidates for head coach")
+    assert not digest_title("7 coaches fired on NFL's Black Monday")
+    assert not digest_title("3 candidates file for Fort Worth City Council seat")
+    assert not digest_title("2 players could miss Sunday's game with injuries")
+
+
 def test_a_ranked_list_of_the_weeks_events_is_a_digest():
     """Nov 30, render 410: CultureMap's "Festive classes top 7 best food and drink events in Fort Worth this week"."""
     from ftworthtv.filters import digest_title

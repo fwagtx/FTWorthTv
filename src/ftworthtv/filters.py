@@ -3458,6 +3458,13 @@ _DIGEST_RE = re.compile(r"(?:\band more top stories\b|\btop stories\b|\bhottest 
                         # who might be hired is a board, not news
                         r"\bhot ?board\b|\bnames to (?:watch|know)\b|\bcandidates to watch\b|\b(?:potential|possible) (?:candidates|replacements)\b|"
                         r"\bwho could (?:replace|be next|succeed)\b|"
+                        # Dec 28, render 1380: CBS Sports' "Jerry Jones says Bill Parcells-like hire may be 'great idea:' 7 coaches
+                        # Cowboys should consider" was drafted as a text card captioned with the column's own stat line: a numbered
+                        # list of the coaches, players or targets a team "should consider", "could target" or "might hire" is the
+                        # same board under another name ("Cowboys interview 3 candidates", "3 candidates file for council" are news)
+                        r"\b\d+\s+(?:[\w'’.-]+\s+){0,2}?(?:coaches|candidates|replacements|options|targets|names|hires|fits|quarterbacks|"
+                        r"players|free agents)\s+(?:(?:the|that|who)\s+)?(?:[\w'’.&-]+\s+){0,3}?(?:should|could|might|must|need to|"
+                        r"ought to)\s+(?:consider|target|pursue|hire|call|interview|look at|eye|chase|sign|trade for|draft)\b|"
                         # Dec 1, render 440: MLB.com's "Latest Rangers injuries & transactions", a page "updated throughout the
                         # offseason" whose newest entry was Sept. 27: a tracker is not a story
                         r"\blatest [\w&'’ ]{0,30}?injur(?:y|ies)\b|\binjur(?:y|ies) (?:&|and) (?:transactions|roster moves)\b|"
