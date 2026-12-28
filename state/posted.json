@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 5
+    "2026-12-28": 6
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -425,7 +425,7 @@
       "weather": 3
     },
     "2026-12-28": {
-      "crime": 1,
+      "crime": 2,
       "sports": 2,
       "traffic": 1,
       "weather": 1
@@ -626,7 +626,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 5
+      "rss": 6
     }
   },
   "daily_by_scope": {
@@ -829,7 +829,7 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 4,
+      "dfw": 5,
       "local": 1
     }
   },
@@ -916,7 +916,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T09:00:00-06:00",
+  "last_post_at": "2026-12-28T09:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2670,6 +2670,19 @@
       "source": "City of Fort Worth",
       "title": "Fort Worth Convention Center seeks artists for Public Art Program",
       "url": "https://www.fortworthtexas.gov/news/2026/12/Fort-Worth-Convention-Center-seeks-artists-for-Public-Art-Program"
+    },
+    "39ff041a2d34fdf9": {
+      "at": "2026-12-28T09:25:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "490032327",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5942708095004657286",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Man shot several times at Dallas gas station; police search for shooter",
+      "url": "https://www.fox4news.com/news/man-shot-several-times-dallas-gas-station-police-search-shooter"
     },
     "3a6af786d82c0422": {
       "at": "2026-11-27T11:52:00-06:00",
@@ -12774,7 +12787,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 689,
+  "total_posts": 690,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
@@ -12826,8 +12839,13 @@
       "reason": "no picture of the subject that we may use",
       "title": "A comprehensive map of how Texans voted in the 2026 gubernatorial election"
     },
+    "4a0f82c74018b65e": {
+      "at": "2026-12-28T13:48:57.770503+00:00",
+      "reason": "retry: the only lottery photo is a Finnish Lotto play slip (its Finnish print readable), not the Texas Lottery the headline names",
+      "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027"
+    },
     "73376f5ae2a8a21e": {
-      "at": "2026-12-28T03:42:57.041667+00:00",
+      "at": "2026-12-28T13:48:57.770503+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
