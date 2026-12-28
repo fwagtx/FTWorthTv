@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-114327/01-jaguars-send-cowboys-to-fourth-straight-loss-rem/post.jpg",
+    "credit": "Photo: EvanTech10 via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:AT%26T_Stadium_Inside_(Dec_2025).jpg",
+    "photo_id": "lib-at-t-stadium-inside-dec-2025-jpg",
+    "subject": "topic:att-stadium"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-114327/01-jaguars-send-cowboys-to-fourth-straight-loss-rem/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed",
+    "caption": "The Jaguars started and ended fast, overcoming the Cowboys to stay in the hunt for the No. 2 seed in the playoffs. The Jacksonville Jaguars may be hurting, but somehow, they're surviving.",
+    "first_comment": "Source: ESPN NFL https://www.espn.com/nfl/story/_/id/50860999/jaguars-beat-cowboys-sunday-night-trevor-lawrence-george-pickens\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "567e625e1fb72789",
+    "source": "ESPN NFL",
+    "source_kind": "rss",
+    "title": "Jaguars send Cowboys to fourth straight loss, remain in play for AFC's No. 2 seed",
+    "summary": "The Jaguars started and ended fast, overcoming the Cowboys to stay in the hunt for the No. 2 seed in the playoffs. ARLINGTON, Texas -- The Jacksonville Jaguars may be hurting, but somehow, they're surviving. And winning. The Jaguars ran for 177 yards, cornerback Montaric Brown intercepted two passes and kicker Cam Little made three field goals from 50 yards or longer to lead the Jaguars to a 30-24 victory over the Dallas Cowboys at AT&T Stadium. That helped the Jaguars overcome injuries Sunday to receivers Josh Cameron (stinger) and Brian Thomas Jr . (hamstring), safety Jessie Bates III (concussion) and left tackle Wyatt Milum (ankle) -- the fourth player to start at that spot. That's in addition to cornerback/receiver Travis Hunter (right thumb) and right tackle Daniel Faalele (ankle) missing the game. \"We've been responding like that all year, so I would hate to say it's nothing…",
+    "url": "https://www.espn.com/nfl/story/_/id/50860999/jaguars-beat-cowboys-sunday-night-trevor-lawrence-george-pickens",
+    "published": "2026-12-28T05:41:00+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN NFL",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.7,
+    "extra": {
+      "feed_title": "www.espn.com - NFL",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "feed_redated": "2026-12-28T16:47:00+00:00",
+      "page_published": "2026-12-28T05:41:00+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9477
+  }
+}

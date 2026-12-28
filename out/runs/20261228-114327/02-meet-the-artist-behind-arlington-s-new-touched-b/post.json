@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=5axHzD0-NAg",
+  "scheduled_at": "2026-12-28T18:08:27.836093+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture",
+    "caption": "WATCH: Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture\n\n“Touched by Time,” a new public art installation that caps the City of Arlington’s 150th anniversary celebration, is an accurate solar sun dial.\n\nVideo: City of Arlington on YouTube",
+    "first_comment": "Source: City of Arlington on YouTube https://www.youtube.com/watch?v=5axHzD0-NAg\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "816a99bdaabaf011",
+    "source": "City of Arlington",
+    "source_kind": "video",
+    "title": "Meet the Artist Behind Arlington’s New ‘Touched by Time’ Sculpture | Justin Ginsberg",
+    "summary": "“Touched by Time,” a new public art installation that caps the City of Arlington’s 150th anniversary celebration, is an accurate solar sun dial. City and community gathered Friday morning to celebrate the dedication of the glass and metal sculpture located in Founders Plaza near City Hall and Levitt Pavilion.",
+    "url": "https://www.youtube.com/watch?v=5axHzD0-NAg",
+    "published": "2026-12-28T17:23:20+00:00",
+    "category_hint": "community",
+    "image_url": "https://i2.ytimg.com/vi/5axHzD0-NAg/hqdefault.jpg",
+    "image_credit": "Video: City of Arlington",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.7,
+    "extra": {
+      "video_id": "5axHzD0-NAg",
+      "channel": "City of Arlington",
+      "handle": "@CityofArlington",
+      "views": 7,
+      "feed_title": "City of Arlington",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.9196
+  }
+}
