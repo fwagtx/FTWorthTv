@@ -16624,6 +16624,49 @@ def test_render_1360_an_obituarys_portrait_is_the_person_at_any_age(settings, no
     assert photo_age_bar("entity:martin frost", now)
 
 
+def test_render_1361_an_obituarys_portrait_names_who_the_person_was(settings, now, tmp_path, monkeypatch):
+    """Dec 27, render 1361: with the age bar lifted, the search for "Martin Frost" took a CC BY-SA portrait of a young man of the
+    same name for the former congressman's obituary. A file of any age is the person only when it also names who the headline
+    says the person was (his office); the name alone is a stranger. An obituary that says no role keeps the age bar."""
+    import ftworthtv.images as images
+    from PIL import Image
+    from ftworthtv.images import providers
+    from ftworthtv.images.subject import obituary_role
+    from ftworthtv.models import PostDraft
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    title = "Former Texas congressman Martin Frost dies at 84, reports say"
+    assert "congressman" in obituary_role(title, "Martin Frost").split("|")
+    assert "coach" in obituary_role("Dana Reyes, former TCU coach, dies after long battle with cancer", "Dana Reyes").split("|")
+    assert obituary_role("Pat Lee, 92, dies; longtime Fort Worth civic leader", "Pat Lee") == ""
+    monkeypatch.setenv("FTWTV_PHOTO_REVIEW", "session")
+    still = tmp_path / "portrait.jpg"
+    Image.new("RGB", (1600, 2000), (120, 120, 130)).save(still)
+    stranger = providers.PhotoCandidate(id="openverse-stranger", url="https://x/stranger.jpg", credit="Photo: Creaspace (CC BY-SA 4.0) via Wikimedia",
+                                        license="openverse-cc", provider="openverse", title="Martin Frost",
+                                        source_url="https://commons.wikimedia.org/wiki/Special:Redirect/page/116429011", width=4000, height=2600)
+    official = providers.PhotoCandidate(id="commons-official", url="https://x/official.jpg",
+                                        credit="Photo: U.S. House of Representatives via Wikimedia Commons (Public domain)",
+                                        license="wikimedia-pd", provider="wikimedia", title="Congressman Martin Frost official portrait",
+                                        source_url="https://commons.wikimedia.org/wiki/File:Congressman_Martin_Frost_official_portrait.jpg",
+                                        width=1600, height=2000, taken="2003-01-15")
+    monkeypatch.setattr(images, "_download", lambda url, dest, headers=None: still)
+    settings.offline = False
+
+    def plan(found):
+        monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([list(found)]))
+        story = Story(id="frost", source="WFAA", source_kind="rss", title=title,
+                      summary="Current congressman Marc Veasey, who once worked under Frost, announced his passing on social media Sunday.",
+                      url="https://www.wfaa.com/article/news/local/former-texas-congressman-dies/287-1", published=now - timedelta(minutes=30),
+                      category_hint="politics", extra={"scope": "texas"})
+        story.category = "politics"
+        copy, writer = write_copy(story, settings, now)
+        return images.plan_image(PostDraft(story=story, copy=copy, writer=writer), settings, State(tmp_path / "s.json"), tmp_path / "w")
+
+    assert plan([stranger]).photo_id != "openverse-stranger"            # the name alone is a stranger
+    assert plan([stranger, official]).photo_id == "commons-official"   # a 2003 portrait that names his office is him
+
+
 def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
     """Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
     (a San Antonio suburb) scored local on "texas rangers" and became a Fort Worth crime text card: render 1227 took the lawmen

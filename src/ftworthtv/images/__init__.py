@@ -652,10 +652,13 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
         # "Here are the first photos from NASA's new Roman Space Telescope": one of those photos or none, never the telescope
         # in its clean room a year before (render 637)
         visual_event = visual_event or presents_pictures(story.title, story.source_kind)
-        from .subject import obituary_of
+        from .subject import obituary_of, obituary_role
         obituary = sp.mode == "search" and obituary_of(story.title, sp.primary)
         if visual_event and obituary:
             visual_event = False      # Dec 27, render 1359: a named person's death of age or illness is the person's portrait
+        # Dec 27, render 1361: the portrait of any age is a file that names who the headline says the person was, never the name
+        # alone (a young man of the same name for the former congressman); an obituary that says no role keeps the age bar
+        portrait_role = obituary_role(story.title, sp.primary) if obituary else ""
         library_first = (sp.mode in ("entity", "institution") or (copy.category not in PROVIDER_FIRST and story.source_kind not in ("event", "event_roundup"))) and not visual_event
 
         # a culture moment is what its picture shows: Dec 1, render 429, the calendar's "The Stockyards in December is a
@@ -841,8 +844,12 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 if visual_event and not recent:
                     continue                                  # only a picture taken at the event will do
                 # a 2012 team photo is not the 2026 team; but an obituary's portrait is the person at any age (Dec 27, render 1360:
-                # Martin Frost left Congress in 2005, and the three-year bar on a person refused every picture of him)
-                bar = max(recent_after if recent else "", "" if obituary else photo_age_bar(lab, stamp_all))
+                # Martin Frost left Congress in 2005, and the three-year bar on a person refused every picture of him), from a file
+                # that names who the person was (render 1361)
+                any_age = bool(portrait_role)
+                if any_age:
+                    query = requiring(query, portrait_role)
+                bar = max(recent_after if recent else "", "" if any_age else photo_age_bar(lab, stamp_all))
                 if (copy.category or story.category) == "sports":
                     bar = max(bar, sports_photo_bar(lab, "sports", stamp_all))   # a school in a sports story is its team
                 place_check = place_words(lab, stamp_all, avoid)
@@ -857,7 +864,7 @@ def plan_image(draft: PostDraft, settings: Settings, state: State, workdir: Path
                 cand = find_photo([query], settings, state, exclude=exclude_photos, avoid_words=place_check, fallback=skyline_ok,
                                   story_text=f"{story.title} {story.summary or ''} {story_sport(story.source, story.url)}",
                                   taken_after=bar, headline=story.title or "", stand_in=stand_in, home=home, at_home=at_home,
-                                  home_story=home_story)
+                                  home_story=home_story, any_age=any_age)
                 if not cand:
                     continue
                 background = _download(cand.url, workdir / "photo")

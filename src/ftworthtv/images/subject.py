@@ -1769,6 +1769,34 @@ def obituary_of(title: str, name: str) -> bool:
         return False
     return bool(_OBITUARY_RE.search(title or ""))
 
+
+# Dec 27, render 1361: with the age bar lifted for the obituary, the search for "Martin Frost" took a CC BY-SA portrait of a young
+# man of the same name: a stranger's portrait, the worst mistake a page can make. A name alone does not say who a file shows. An
+# obituary's portrait of any age is a file that also names who the headline says the person was (the office, the bench, the
+# sideline); an obituary that says nothing of who the person was keeps the age bar
+_OFFICIAL = "official portrait|official photo"
+_OBITUARY_ROLES = (
+    (re.compile(r"\b(?:congress(?:wo)?man|congressmember|congressional|u\.?\s?s\.?\s+rep(?:resentative)?\b|rep\.|representative)", re.I),
+     f"congress|congressman|congresswoman|congressional|representative|house of representatives|{_OFFICIAL}"),
+    (re.compile(r"\b(?:senator|sen\.)", re.I), f"senator|senate|{_OFFICIAL}"),
+    (re.compile(r"\b(?:governor|gov\.)", re.I), f"governor|{_OFFICIAL}"),
+    (re.compile(r"\bmayor\b", re.I), f"mayor|{_OFFICIAL}"),
+    (re.compile(r"\b(?:council(?:wo)?man|councilmember|council member)\b", re.I),
+     f"council|councilman|councilwoman|councilmember|council member|{_OFFICIAL}"),
+    (re.compile(r"\b(?:lawmaker|legislator)\b", re.I), f"representative|senator|legislator|{_OFFICIAL}"),
+    (re.compile(r"\b(?:judge|justice)\b", re.I), "judge|justice|court"),
+    (re.compile(r"\bsheriff\b", re.I), "sheriff"),
+    (re.compile(r"\bcoach\b", re.I), "coach"),
+)
+
+
+def obituary_role(title: str, name: str) -> str:
+    """The words one of which a file must carry to be the person an obituary names: the headline's own word for who they were
+    ('Former Texas congressman Martin Frost dies at 84' gives the House's words), or '' when it says none (render 1361)."""
+    text = re.sub(re.escape(name), " ", title or "", flags=re.I) if name else (title or "")
+    alts = [a for rx, words in _OBITUARY_ROLES if rx.search(text) for a in words.split("|")]
+    return "|".join(dict.fromkeys(alts))
+
 # Dec 7, render 637: The Verge's "Here are the first photos from NASA's new Roman Space Telescope" drew NASA's 2025 photo of
 # the telescope standing in Goddard's clean room (entity:nasa). On the card, "Here are the first photos" sits over the picture
 # and says the picture is one of them. A headline that presents pictures takes one of those pictures, taken in the days around

@@ -1331,7 +1331,8 @@ def abroad_matters(label: str, scope: str) -> bool:
 def find_photo(query: "str | list[str]", settings, state: State | None = None, exclude: set[str] | None = None,
                avoid_words: tuple[str, ...] = (), fallback: bool = True, taken_after: str = "",
                story_text: str = "", headline: str = "", stand_in: bool = False,
-               home: tuple[float, float] | None = None, at_home: bool = False, home_story: bool = False) -> PhotoCandidate | None:
+               home: tuple[float, float] | None = None, at_home: bool = False, home_story: bool = False,
+               any_age: bool = False) -> PhotoCandidate | None:
     """Pexels first (best quality, simplest license), Wikimedia Commons as the fallback.
 
     Tries the given query/queries in order, then generic city queries, and skips photos used earlier in this run or recently
@@ -1340,7 +1341,7 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
     somewhere the story is not, and for a local story (`home` given) must have been taken near home when it says where.
     `at_home` marks a named subject other than a person in a story set here: its file must not be a scene abroad.
     `home_story` marks any story set here (local, DFW or Texas): a company's building the file sets in another state is not its
-    picture.
+    picture. `any_age` takes a file of any age (an obituary's portrait, render 1360): no ten-year bar.
     """
     city = settings.brand.get("city", "Fort Worth")
     base = [query] if isinstance(query, str) else list(query or [])
@@ -1360,7 +1361,8 @@ def find_photo(query: "str | list[str]", settings, state: State | None = None, e
             continue
         tried.add(q.lower())
         for cand in (c for found in _search_each(q, settings) for c in found):
-            if unsafe_photo(cand) or not_a_photo(cand) or archive_photo(cand) or stale_photo(cand) or other_production(cand):
+            if unsafe_photo(cand) or not_a_photo(cand) or archive_photo(cand) or (stale_photo(cand) and not any_age) or \
+                    other_production(cand):
                 continue
             if exclude and (cand.id in exclude or cand.family in exclude):
                 continue
