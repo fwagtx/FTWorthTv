@@ -883,6 +883,11 @@
       "reason": "daily cap for weather reached",
       "title": "Sunny and cool Sunday in store for North Texas"
     },
+    "5e3ac08aa13be4a3": {
+      "at": "2026-12-28T22:20:04.444477+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "Know Your Route: Route 2"
+    },
     "6ddb32ac8788a439": {
       "at": "2026-12-28T15:47:31.935115+00:00",
       "reason": "daily cap for crime reached",
@@ -12921,17 +12926,17 @@
   "total_posts": 696,
   "tried": {
     "023dbda93926fc45": {
-      "at": "2026-12-28T20:12:37.005946+00:00",
+      "at": "2026-12-28T22:12:50.148272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas veterans can bid on six land tracts through Jan. 14"
     },
     "1b1fdd2f9b103b8d": {
-      "at": "2026-12-28T20:12:37.005946+00:00",
+      "at": "2026-12-28T22:12:50.148272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Equifax's $100m settlement deadline: Texans have until Monday to file"
     },
     "1cd0ed34af2474cb": {
-      "at": "2026-12-28T20:12:37.005946+00:00",
+      "at": "2026-12-28T22:12:50.148272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kristen Morris Smith disappeared in 1991. A new search with Texas EquuSearch brings renewed attention to her case"
     },
@@ -12971,7 +12976,7 @@
       "title": "A comprehensive map of how Texans voted in the 2026 gubernatorial election"
     },
     "4a0f82c74018b65e": {
-      "at": "2026-12-28T20:12:37.005946+00:00",
+      "at": "2026-12-28T22:12:50.148272+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027"
     },
