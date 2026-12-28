@@ -632,6 +632,22 @@ _BRAND_DEAL_RE = re.compile(r"\b(?:multi[- ]?year|long-term|strategic|licensing|
 # version of the tree-recycling notice) was drafted with a Spanish caption: the page posts in English, and the city's
 # English notice is the post. A headline with three or more Spanish function words and no English ones is Spanish;
 # "Día de los Muertos celebration returns to Fort Worth" is English.
+# Dec 28, render 1390: KENS 5's "A sweet tradition returns: La Panadería opens Rosca de Reyes preorders Dec. 30" was dropped as a
+# Spanish-language notice: its only Spanish words are the bakery's name and the bread's, and it has no English word of the list
+# below. A headline in sentence case (two or more of its own words in lower case) whose Spanish words are all capitalized names,
+# or a "de" between two of them ("Rosca de Reyes"), is English; a Spanish one has its "de", "la" or "para" in the sentence itself
+_NAME_TOKEN_RE = re.compile(r"[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+")
+
+
+def english_with_spanish_names(title: str) -> bool:
+    toks = _NAME_TOKEN_RE.findall(unquote_titles(title or ""))
+    lower = [i for i, t in enumerate(toks) if t[0].islower()]
+    content = [i for i in lower if toks[i].lower() not in _ES_WORDS and len(toks[i]) >= 3]
+    free = [i for i in lower if toks[i].lower() in _ES_WORDS
+            and not (0 < i < len(toks) - 1 and toks[i - 1][0].isupper() and toks[i + 1][0].isupper())]
+    return len(content) >= 2 and not free
+
+
 _ES_WORDS = {"de", "del", "la", "las", "el", "los", "en", "para", "con", "por", "una", "un", "y", "que", "se", "al", "su", "sus",
              "es", "son", "como", "más", "sobre", "hasta", "desde"}
 _EN_WORDS = {"the", "and", "of", "to", "in", "for", "with", "at", "on", "from", "is", "are", "a", "an", "after", "as", "by",
@@ -641,6 +657,8 @@ _EN_WORDS = {"the", "and", "of", "to", "in", "for", "with", "at", "on", "from", 
 def spanish_title(title: str) -> bool:
     words = re.findall(r"[a-záéíóúñü]+", (title or "").lower())
     if any(w in _EN_WORDS and w != "a" for w in words):      # "a" is a Spanish word too ("Mañanitas a la Virgen")
+        return False
+    if english_with_spanish_names(title):
         return False
     if sum(w in _ES_WORDS for w in words) >= 3:
         return True
@@ -4776,7 +4794,16 @@ _OFF_FIELD_RE = re.compile(r"\b(?:fires?|fired|firing|hires?|hired|names?|named|
                            # reasons" (its lead: "... the first series of Sunday's 30-23 loss to the Los Angeles Rams") was
                            # dropped as the loss already posted: a player benched or disciplined is news of its own, as a
                            # suspension or an ejection is
-                           r"benched|benching|disciplin(?:e|ed|es|ary|ing))\b", re.I)
+                           r"benched|benching|disciplin(?:e|ed|es|ary|ing)|"
+                           # Dec 28, render 1390: ESPN's "Jerry says changes coming for Cowboys in 2027, declines to reveal
+                           # specifics" (its lead: "... after his team's 30-24 loss to the Jaguars on Sunday night") was held as
+                           # the loss already posted. An owner or a coach saying changes are coming, a shake-up or an overhaul,
+                           # a job on the line: the club's news of its own, as a firing or a vote of support is
+                           r"changes? (?:is |are |will be )?(?:coming|ahead|in store)|"
+                           r"(?:promis|vow|expect|hint|plan|want|teas|warn|pledg)\w* (?:at |of )?"
+                           r"(?:big |major |sweeping |wholesale |significant |roster |staff |coaching )?changes|"
+                           r"shake-?ups?|overhaul(?:s|ed|ing)?|hot seat|job security|"
+                           r"(?:declines?|declined|refuses?|refused) to reveal|(?:won['’]t|would not|will not) reveal)\b", re.I)
 # Dec 25, render 1296: ESPN's "New Mexico DC Nowinsky to follow ex-Lobos coach Eck to TCU" was held as a game result two days
 # old: the fourth sentence of its lead gives the Frisco Bowl score ("Nowinsky was the interim coach who led the Lobos to a
 # 34-20 victory over Liberty in the Frisco Bowl on Wednesday"). A coach or coordinator following his head coach to a new school,

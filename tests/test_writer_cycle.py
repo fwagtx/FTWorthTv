@@ -18350,3 +18350,31 @@ def test_render_1389_a_team_that_sends_another_to_its_nth_straight_loss_won_and_
                   published=datetime(2026, 12, 28, 5, 41, tzinfo=timezone.utc), category_hint="sports")
     kept, dropped = filter_stories([again], settings, state, now)
     assert not kept and dropped[0][1].startswith("same story already posted"), dropped
+
+
+def test_render_1390_an_owner_saying_changes_are_coming_is_news_and_spanish_names_in_an_english_headline():
+    """Dec 28, render 1390: ESPN's "Jerry says changes coming for Cowboys in 2027, declines to reveal specifics" was held as the
+    Jaguars loss already posted (its lead gives the 30-24 score), and KENS 5's "A sweet tradition returns: La Panadería opens
+    Rosca de Reyes preorders Dec. 30" was dropped as a Spanish-language notice."""
+    from ftworthtv.filters import _OFF_FIELD_RE, game_result, same_game_told, spanish_title
+    posted = "Cowboys show heart, but late rally fails in loss to Jacksonville"
+    jerry = "Jerry says changes coming for Cowboys in 2027, declines to reveal specifics"
+    lead = ("Cowboys owner and general manager Jerry Jones acknowledged there will be changes in 2027 but would not get into the "
+            "who, how and when after his team's 30-24 loss to the Jaguars on Sunday night.")
+    assert not same_game_told(jerry, lead, posted) and not game_result(jerry, lead)
+    # the game told again is still the game
+    assert same_game_told("Cowboys' playoff hopes fade in Jacksonville",
+                          "The Dallas Cowboys lost 30-24 to the Jacksonville Jaguars on Sunday night.", posted)
+    for news in ("Jones promises changes after Cowboys miss playoffs", "Jerry hints at coaching changes", "Cowboys shake-up looms",
+                 "Schottenheimer on the hot seat after fourth straight loss", "Mavericks plan roster overhaul",
+                 "Change is coming, Jerry says", "Schottenheimer won't reveal Week 17 starter"):
+        assert _OFF_FIELD_RE.search(news), news
+    for game in ("Cowboys make halftime adjustments in loss", "Rangers win 5-3", "Stars beat Blues 4-1 as Robertson scores twice"):
+        assert not _OFF_FIELD_RE.search(game), game
+    for en in ("A sweet tradition returns: La Panadería opens Rosca de Reyes preorders Dec. 30",
+               "Panadería La Mexicana opens second location"):
+        assert not spanish_title(en), en
+    for es in ("Luces Navideñas de Interlochen 2026", "Reciclaje de Árboles de Navidad en Arlington del 26 Dic al 14 Ene",
+               "Reporta el Uso Ilegal de Fuegos Artificiales en la Web de Arlington", "Fort Worth celebra Día de Reyes con roscas",
+               "Arlington abre inscripciones para clases de inglés", "Mañanitas a la Virgen se celebrarán en la catedral"):
+        assert spanish_title(es), es
