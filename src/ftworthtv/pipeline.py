@@ -901,6 +901,12 @@ def _rel(path: Path | None, root: Path) -> str | None:
         return str(path)
 
 
+# Every story the filters dropped goes in report.json (up to a bound), with the total. Dec 28, render 1382: at 600 the list was full
+# before it reached the last sources, so the Fort Worth police releases never showed in a Dec 27 report, and a month-old release
+# looked new the morning the list happened to reach it. The reviewing session compares drops run to run; it needs them all.
+REPORT_DROPS = 2000
+
+
 def write_report(report: RunReport, settings: Settings) -> None:
     rows = []
     for draft, result in zip(report.drafts, report.results):
@@ -916,7 +922,8 @@ def write_report(report: RunReport, settings: Settings) -> None:
         "skipped_by_writer": [{"title": s.title, "reason": r, "id": s.id, "source": s.source, "url": s.url,
                                "published": s.published.isoformat() if s.published else None}
                               for s, r in report.skipped],          # source + url: the reviewing session can look the story up
-        "dropped": [{"title": s.title, "source": s.source, "reason": r} for s, r in report.dropped[:600]],
+        "dropped": [{"title": s.title, "source": s.source, "reason": r} for s, r in report.dropped[:REPORT_DROPS]],
+        "dropped_total": len(report.dropped),
         # every story that passed the filters, best first: a TCU result that waits behind three drafts is visible to the review
         "waiting": [{"title": s.title, "source": s.source, "id": s.id, "category": s.category, "score": round(float(getattr(s, "score", 0) or 0), 4),
                      "scope": s.extra.get("scope", "local"), "published": s.published.isoformat() if s.published else None}

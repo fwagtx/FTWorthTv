@@ -1711,3 +1711,28 @@ def test_render_1333_a_teaser_that_passed_and_a_lead_that_names_sexual_assault_i
     assert why.get("cbs1") == "blocklist: sexual assault (in the article's lead)", why
     assert not any(s.id == "cbs1" for s in (d.story for d in report.drafts))
     assert not why.get("fwr1", "").startswith("blocklist"), why
+
+
+def test_render_1382_report_lists_every_dropped_story_with_the_total(settings, now):
+    """Dec 28, render 1382: report.json kept only the first 600 drops, so the sources filtered last (the Fort Worth police
+    listing) never showed in a Dec 27 report, and month-old releases looked new the morning the list reached them."""
+    from datetime import timedelta
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import REPORT_DROPS, RunReport, write_report
+    run_dir = settings.out_dir / "runs" / "drops"
+    run_dir.mkdir(parents=True)
+    report = RunReport(started=now, run_dir=run_dir, candidates=700)
+    for i in range(699):
+        story = Story(id=f"d{i}", source="TCU Athletics (men's basketball)", source_kind="rss", title=f"Game notes {i}",
+                      summary="", url=f"https://gofrogs.com/news/{i}", published=now - timedelta(days=3))
+        report.dropped.append((story, "older than 14h"))
+    police = Story(id="fwpd", source="Fort Worth Police Department", source_kind="rss", title="Homicide Investigation - 600 Height Dr.",
+                   summary="", url="https://police.fortworthtexas.gov/news-articles/2026/Homicide_Investigation_600_Height_Dr_",
+                   published=now - timedelta(days=36))
+    report.dropped.append((police, "older than 14h"))
+    write_report(report, settings)
+    data = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    assert data["dropped_total"] == 700 and len(data["dropped"]) == 700
+    assert data["dropped"][-1] == {"title": "Homicide Investigation - 600 Height Dr.", "source": "Fort Worth Police Department",
+                                   "reason": "older than 14h"}
+    assert REPORT_DROPS >= 2000
