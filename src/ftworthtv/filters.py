@@ -3129,6 +3129,25 @@ def hint_reading(title: str) -> bool:
     return bool(_HINT_READING_RE.search(title or ""))
 
 
+# Dec 28, render 1398: NBC 5's copy of the AP's "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't
+# being specific" was drafted as a sports text card captioned "Jerry Jones won't get specific about Brian Schottenheimer after
+# another Cowboys loss, but his comments only add to the speculation. Before the also-ran Dallas Cowboys played in primetime yet
+# again, pregame commentary was rooted in the assumption that Brian Schottenheimer won't return as coach.": nobody had decided
+# anything, the headline says the owner said nothing specific, and the card would have told the page's readers the coach's fate
+# "sounds sealed". A sports headline that hedges somebody's fate or future as sealed or decided ("sounds", "seems", "appears",
+# "looks") is the writer's reading of the signs, as a dropped hint is (render 1146); a firing, a decision or an owner's own words
+# ("..., Jones says") are news, and so is a building's fate after a council vote, which is no sports story
+_FATE_READING_RE = re.compile(r"\b(?:fate|future)\b[^.;:!?]{0,40}?\b(?:sounds?|seems?|appears?|looks?)\s+(?:to\s+be\s+)?"
+                              r"(?:all\s+but\s+)?(?:sealed|settled|decided|doomed|determined)\b", re.I)
+
+
+def fate_reading(title: str) -> bool:
+    """'Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific': the writer hedges
+    somebody's fate as decided; a headline attributed to somebody (", Jones says") is that person's words (render 1398)."""
+    t = title or ""
+    return bool(_FATE_READING_RE.search(t)) and not _QUOTE_ATTRIBUTED_RE.search(t)
+
+
 def first_person_headline(title: str) -> bool:
     """'I requested Flock photos of my car ...', 'My favorite albums of 2026': the writer's own first person, which the page's
     card would make the page's. An attributed quote ('I was terrified,' mother says) is somebody's words, not the writer's."""
@@ -10107,6 +10126,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if not story.official and hint_reading(story.title):
             dropped.append((story, "a writer's reading of somebody's words (\"drops telling hint\"), not news: what was said is the "
                                    "story"))   # render 1146
+            continue
+        if not story.official and fate_reading(story.title) and infer_category(story) == "sports":
+            dropped.append((story, "speculation, not news: the headline hedges somebody's fate as decided (\"fate ... sounds "
+                                   "sealed\") when nobody has decided it"))   # render 1398
             continue
         if not story.official and first_person_headline(story.title):
             dropped.append((story, "a first-person piece: the writer's \"I\" would read as the page's own, not news"))   # render 917

@@ -2237,6 +2237,52 @@ def test_render_1146_a_headline_that_reads_a_hint_into_somebodys_words_is_not_ne
     assert not kept and dropped[0][1].startswith("a writer's reading of somebody's words"), dropped
 
 
+def test_render_1398_a_sports_headline_that_hedges_somebodys_fate_as_sealed_is_speculation(settings):
+    """Dec 28, render 1398: NBC 5's copy of the AP's "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones
+    isn't being specific" was drafted as a sports text card whose caption carried the writer's reading ("his comments only add
+    to the speculation", "the also-ran Dallas Cowboys"): nobody had decided anything, and the headline says the owner said
+    nothing specific. A sports headline that hedges somebody's fate or future as sealed or decided ("sounds", "seems",
+    "appears", "looks") is the writer's reading of the signs, as a dropped hint is (render 1146). A firing, a decision still to
+    come, an owner's own words (", Jones says") and a building's fate after a council vote, which is no sports story, stay."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import fate_reading
+    nbc_title = "Brian Schottenheimer's fate with Cowboys sounds sealed, but Jerry Jones isn't being specific"
+    for title in (nbc_title,
+                  "Jason Kidd's future with the Mavericks seems sealed after another loss",
+                  "Bruce Bochy's fate appears all but sealed as the Rangers miss the playoffs",
+                  "Schottenheimer's future in Dallas looks to be decided",
+                  "Fort Worth theater's fate appears sealed after council vote"):
+        assert fate_reading(title), title
+    for title in ("Cowboys fire Brian Schottenheimer; his fate was sealed by a 7-10 season",
+                  "Jerry Jones says Schottenheimer's future will be decided after the season",
+                  "Schottenheimer's fate seems sealed, Jerry Jones says",
+                  "Cowboys' future looks bright after rookie's breakout game",
+                  "Rangers' fate in the division race is sealed with loss to Astros",
+                  "Person found dead inside Fate home after hours-long welfare check"):
+        assert not fate_reading(title), title
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    now = datetime(2026, 12, 28, 21, 43, tzinfo=timezone.utc)
+    st = _render_1128_story(
+        "107076c8644a154b", "NBC 5 DFW", nbc_title,
+        "Jerry Jones won't get specific about Brian Schottenheimer after another Cowboys loss, but his comments only add to the "
+        "speculation. Before the also-ran Dallas Cowboys played in primetime yet again, pregame commentary was rooted in the "
+        "assumption that Brian Schottenheimer won't return as coach.",
+        "https://www.nbcdfw.com/news/sports/blue-star/brian-schottenheimers-cowboys-jerry-jones/4122429/", "local", [],
+        "NBC 5 Dallas-Fort Worth", "2026-12-28T20:53:00+00:00")
+    assert infer_category(st) == "sports"
+    kept, dropped = filter_stories([st], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("speculation, not news: the headline hedges somebody's fate"), dropped
+    # a building's fate after a council vote is no sports story: the fate rule leaves it to the other rules
+    theater = _render_1128_story(
+        "x1398", "Fort Worth Report", "Fort Worth theater's fate appears sealed after council vote",
+        "Fort Worth City Council members voted Tuesday to approve the demolition of the shuttered theater on Main Street.",
+        "https://fortworthreport.org/2026/12/28/fort-worth-theater-fate-council-vote/", "local", [],
+        "Fort Worth Report", "2026-12-28T20:00:00+00:00")
+    assert infer_category(theater) != "sports"
+    kept, dropped = filter_stories([theater], settings, State(settings.state_path), now)
+    assert not any(why.startswith("speculation, not news: the headline hedges") for _, why in dropped), dropped
+
+
 def test_render_1170_smuggling_people_or_drugs_is_crime_not_a_community_feature():
     """Dec 22, render 1170: FOX 4's "Dallas man charged in human smuggling ring that transported migrants in car trunks" was
     filed as other ("charged in" counted only before a named crime, and smuggling was no crime word) and dropped as "another
