@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 12
+    "2026-12-27": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -417,6 +417,7 @@
       "business": 1,
       "community": 1,
       "crime": 2,
+      "other": 1,
       "politics": 1,
       "sports": 2,
       "traffic": 1,
@@ -615,7 +616,7 @@
     "2026-12-27": {
       "nws_forecast": 1,
       "rss": 10,
-      "video": 1
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -815,7 +816,7 @@
     },
     "2026-12-27": {
       "dfw": 7,
-      "local": 5
+      "local": 6
     }
   },
   "deferred": {
@@ -876,7 +877,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T21:04:00-06:00",
+  "last_post_at": "2026-12-27T21:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7515,6 +7516,20 @@
       "title": "Keller ISD eyes May bond election after voters reject $828M proposal",
       "url": "https://fortworthreport.org/2026/11/23/keller-isd-eyes-may-bond-election-after-voters-reject-828m-proposal/"
     },
+    "c758f5d644b09b76": {
+      "at": "2026-12-27T21:56:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "489261067",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5474461312660096542",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "summary": "Hundreds of flights were delayed Sunday at Dallas Fort Worth International Airport as travelers made their way home following Christmas.",
+      "title": "Over 500 delays, 21 cancellations hit DFW Airport",
+      "url": "https://www.youtube.com/watch?v=aZb-xQajSjM"
+    },
     "c77dacd0bdf94eb9": {
       "at": "2026-12-15T11:03:00-06:00",
       "category": "crime",
@@ -10001,6 +10016,11 @@
       "at": "2026-12-09T16:46:43.616662+00:00",
       "reason": "not Fort Worth or regional news: The Hollywood Reporter's business-desk trade story (Disney+ streaming a Portuguese telenovela early in Port",
       "title": "Disney+ to Stream Telenovela ‘Family Secrets’ Episodes Early in Portugal Under Deal With TVI"
+    },
+    "12864742a9a32192": {
+      "at": "2026-12-28T03:48:33.106587+00:00",
+      "reason": "photo is a man in a Spider-Man suit at a Minneapolis City Hall protest scuffle, not Avengers: Doomsday (a rival film)",
+      "title": "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man in Weekend 2 at the Box Office"
     },
     "13857bb398f2f2e3": {
       "at": "2026-12-14T20:16:14.248594+00:00",
@@ -12627,7 +12647,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 683,
+  "total_posts": 684,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
@@ -12649,10 +12669,10 @@
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Five years later, Garland triple homicide suspect still at large"
     },
-    "336f135aa6ddac67": {
-      "at": "2026-12-27T03:44:19.841650+00:00",
+    "73376f5ae2a8a21e": {
+      "at": "2026-12-28T03:42:57.041667+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "State of Texas: 'Dysfunctional' Congress leaves defense bill stalled"
+      "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
     "7d16f3d840b4f004": {
       "at": "2026-12-28T02:42:41.927862+00:00",
