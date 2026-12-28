@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=WjtZya73XME",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "DFW's next chance for rain is 2027",
+    "caption": "WATCH: DFW's next chance for rain is 2027\n\nOvernight radiational cooling will occur due to light winds and clear skies, so temperatures will fall near freezing in the metroplex and below freezing in counties outside the metroplex.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=WjtZya73XME\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "2d6038cf351bab52",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "DFW's next chance for rain is 2027",
+    "summary": "Overnight radiational cooling will occur due to light winds and clear skies, so temperatures will fall near freezing in the metroplex and below freezing in counties outside the metroplex.",
+    "url": "https://www.youtube.com/watch?v=WjtZya73XME",
+    "published": "2026-12-27T23:58:23+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/WjtZya73XME/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "WjtZya73XME",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 48,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 0.8114
+  }
+}
