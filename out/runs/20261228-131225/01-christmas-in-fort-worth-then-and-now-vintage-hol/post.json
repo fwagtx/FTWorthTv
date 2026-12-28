@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=miaFmTAO-Z0",
+  "scheduled_at": null,
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Christmas in Fort Worth: Then and Now",
+    "caption": "WATCH: Christmas in Fort Worth: Then and Now\n\nVideo: Visit Fort Worth on YouTube",
+    "first_comment": "Source: Visit Fort Worth on YouTube https://www.youtube.com/watch?v=miaFmTAO-Z0\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "00b0513fadaa4fc1",
+    "source": "Visit Fort Worth",
+    "source_kind": "video",
+    "title": "Christmas in Fort Worth: Then and Now | Vintage Holiday Footage",
+    "summary": "Every generation has its own Fort Worth Christmas.",
+    "url": "https://www.youtube.com/watch?v=miaFmTAO-Z0",
+    "published": "2026-12-28T18:10:00+00:00",
+    "category_hint": "culture",
+    "image_url": "https://i2.ytimg.com/vi/miaFmTAO-Z0/hqdefault.jpg",
+    "image_credit": "Video: Visit Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.5,
+    "extra": {
+      "video_id": "miaFmTAO-Z0",
+      "channel": "Visit Fort Worth",
+      "handle": "@VisitFortWorth",
+      "views": 15,
+      "feed_title": "Visit Fort Worth",
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.5265
+  }
+}
