@@ -1,0 +1,67 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-141237/01-presbyterian-night-shelter-s-coffee-shop-thrift/post.jpg",
+    "credit": "Photo: Ismael Belkoura / Fort Worth Report (CC BY-ND)",
+    "license": "cc-by-nd",
+    "provider": "source",
+    "source_url": "https://fortworthreport.org/2026/12/28/presbyterian-night-shelters-coffee-shop-thrift-store-are-ahead-of-revenue-expectations/",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-141237/01-presbyterian-night-shelter-s-coffee-shop-thrift/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Presbyterian Night Shelter’s coffee shop, thrift store are ahead of revenue expectations",
+    "caption": "The Greater Good Collective is planning to add a snow cone stand business at its west Fort Worth storefront. The Presbyterian Night Shelter’s most recent social enterprise — a business meant to create income for an organization while advancing its mission — is reaching success faster than anticipated.\n\nThe Greater Good Collective opened in August as the nonprofit’s latest venture into employing people who are experiencing housing insecurity. The business, located at 2603 S. Cherry Lane, is a coffee shop, thrift store and home goods store all in one, with a donation center in the back of the building.",
+    "first_comment": "Source: Fort Worth Report @FortWorthReport https://fortworthreport.org/2026/12/28/presbyterian-night-shelters-coffee-shop-thrift-store-are-ahead-of-revenue-expectations/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "639f15820bd69fdf",
+    "source": "Fort Worth Report",
+    "source_kind": "rss",
+    "title": "Presbyterian Night Shelter’s coffee shop, thrift store are ahead of revenue expectations",
+    "summary": "The Greater Good Collective is planning to add a snow cone stand business at its west Fort Worth storefront. Editor’s note: During the holiday season, the Fort Worth Report is following up on the stories you told us you appreciated the most in 2026. The Presbyterian Night Shelter’s most recent social enterprise — a business meant to create income for an organization while advancing its mission — is reaching success faster than anticipated. The Greater Good Collective opened in August as the nonprofit’s latest venture into employing people who are experiencing housing insecurity. The business, located at 2603 S. Cherry Lane, is a coffee shop, thrift store and home goods store all in one, with a donation center in the back of the building. In its first five months, the storefront has exceeded revenue expectations, said Barbara Clark-Galupi, Presbyterian Night Shelter’s chief growth and…",
+    "url": "https://fortworthreport.org/2026/12/28/presbyterian-night-shelters-coffee-shop-thrift-store-are-ahead-of-revenue-expectations/",
+    "published": "2026-12-28T20:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://fortworthreport.org/wp-content/uploads/2026/12/IMG_8729-300x200.jpg",
+    "image_credit": "Photo: Ismael Belkoura / Fort Worth Report",
+    "image_license": "cc-by-nd",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": true,
+    "weight": 1.0,
+    "extra": {
+      "feed_title": "Fort Worth Report",
+      "national": false,
+      "feed_tags": [
+        "Business"
+      ],
+      "social_tag": "@FortWorthReport",
+      "article_fetched": true,
+      "scope": "local",
+      "page_published": "2026-12-28T20:00:00+00:00",
+      "page_caption": "The Greater Good Collective opened in August 2026. (Ismael M. Belkoura | Fort Worth Report Credit: Ismael Belkoura",
+      "page_credit": "Ismael Belkoura",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/fortworthreport.org/wp-content/uploads/2026/12/IMG_8729.jpg?fit=2048%2C1365&ssl=1",
+          "caption": "The Greater Good Collective opened in August 2026. (Ismael M. Belkoura | Fort Worth Report Credit: Ismael Belkoura"
+        }
+      ]
+    },
+    "category": "food",
+    "relevance": 1,
+    "score": 1.2451
+  }
+}
