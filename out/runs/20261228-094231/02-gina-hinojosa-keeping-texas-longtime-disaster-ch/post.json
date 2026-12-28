@@ -1,0 +1,82 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-28T16:07:31.918436+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-094231/02-gina-hinojosa-keeping-texas-longtime-disaster-ch/post.jpg",
+    "credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17577866/nim-kidd-gina-hinojosa-texas-disaster-climate-change",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-094231/02-gina-hinojosa-keeping-texas-longtime-disaster-ch/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+    "caption": "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina Hinojosa. Kidd’s tenure in the position began under Gov. Rick Perry in 2010.\n\nBefore that, he served as emergency manager for the city of San Antonio. He has overseen the state’s response to numerous disasters and informed legislative decision-making in the aftermath.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17577866/nim-kidd-gina-hinojosa-texas-disaster-climate-change\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "40dddf2998388455",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+    "summary": "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina Hinojosa , who has made disaster preparedness a priority as she prepares to assume office and confront the risks of climate change. Kidd’s tenure in the position began under Gov. Rick Perry in 2010. Before that, he served as emergency manager for the city of San Antonio. He has overseen the state’s response to numerous disasters and informed legislative decision-making in the aftermath .",
+    "url": "https://feeds.texastribune.org/link/16799/17577866/nim-kidd-gina-hinojosa-texas-disaster-climate-change",
+    "published": "2026-12-28T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Gina-Hinojosa-presser-2-.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Brenda Bazán for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Environment",
+        "Politics",
+        "State Government",
+        "climate",
+        "disaster relief",
+        "elections",
+        "environment",
+        "Gina Hinojosa",
+        "Nim Kidd",
+        "Texas Division of Emergency Management",
+        "texas flooding",
+        "Well A Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_published": "2026-12-28T11:00:00+00:00",
+      "page_caption": "Gov.-elect Gina Hinojosa speaks at a news conference with local elected officials as San Antonio Mayor Gina Ortiz looks on at the Emergency Operations Center in San Antonio on Dec. 8, 2026. Brenda Bazán for The Texas Tribune",
+      "page_credit": "Brenda Bazán for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Gina-Hinojosa-presser-2-.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Gov.-elect Gina Hinojosa speaks at a news conference with local elected officials as San Antonio Mayor Gina Ortiz looks on at the Emergency Operations Center in San Antonio on Dec. 8, 2026. Brenda Bazán for The Texas Tribune"
+        },
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Uvalde-flood-33.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "Nim Kidd, chief of the Texas Division of Emergency Management, at a press conference following the July 16 Hill Country floods, in Uvalde on July 17, 2026. Brenda Bazán for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.4827
+  }
+}
