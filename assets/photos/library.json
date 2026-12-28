@@ -2993,6 +2993,19 @@
   "note": "Dec 25, render 1291: Gov. Greg Abbott's portrait at NASA's Johnson Space Center, March 26, 2024 (NASA, public domain), fetched by the fetch-library workflow (photolib/24) and checked by eye; it ran on Dec 21 with NBC 5's Abbott legacy story. For headlines that name him in full or by a surname the story gives in full (a person's topic is his only by his whole name)"
  },
  {
+  "id": "lib-lbj-foundation-dig14017-031-32144843083-jpg",
+  "file": "assets/photos/gina-hinojosa/lbj-foundation-dig14017-031-32144843083-jpg.jpg",
+  "topic": "gina-hinojosa",
+  "title": "File:LBJ Foundation DIG14017 031 (32144843083).jpg",
+  "credit": "Photo: LBJ Library from Austin via Wikimedia Commons (Public domain)",
+  "license": "wikimedia-cc",
+  "licence_name": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:LBJ_Foundation_DIG14017_031_(32144843083).jpg",
+  "width": 2000,
+  "height": 1333,
+  "note": "Dec 28, render 1378: Gov.-elect Gina Hinojosa, then a state representative, at the LBJ Presidential Library's Future of Texas forum, Feb. 16, 2017 (LBJ Library, public domain), fetched by the fetch-library workflow (photolib/27) and checked by eye: she is the one face in focus, the panelists beside her out of focus. The search for her found only a group photo with three other lawmakers (render 1377). For headlines that name her in full (a person's topic is hers only by her whole name)"
+ },
+ {
   "id": "lib-flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg",
   "file": "assets/photos/plate-camera/flock-safety-license-plate-reader-in-edina-minnesota-55558698287-jpg.jpg",
   "topic": "plate-camera",

@@ -18119,3 +18119,34 @@ def test_render_1375_a_scene_reported_under_way_goes_out_soon_or_waits_for_a_ret
     assert late_scene(titled("Man arrested after SWAT standoff in Fort Worth"), told + timedelta(hours=3)) is None
     assert late_scene(titled("Police investigate shooting in West Oak Cliff"), told + timedelta(hours=3)) is None
     assert late_scene(titled("Barricaded suspect in Arlington home, police say"), told + timedelta(hours=2))
+
+
+def test_render_1378_the_governor_elect_is_shown_by_her_own_portrait(settings, now):
+    """Dec 28, renders 1377-1378: the Texas Tribune's "Gina Hinojosa keeping Texas' longtime disaster chief as she confronts
+    risks from climate change" drew a group photo of her with three other lawmakers, then (with group photos refused) no
+    picture at all. Her portrait from the LBJ Library's 2017 forum (public domain), looked at and filed in the library under her
+    whole name as the governor's is, is now her picture; a surname alone is anyone's."""
+    from datetime import timedelta
+    from ftworthtv.images.subject import plan_subject, subject_fits
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    title = "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change"
+    body = ("Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina "
+            "Hinojosa.")
+    plan = plan_subject(title, body, "politics")
+    assert plan.mode == "entity" and plan.entity_topics[0] == "gina-hinojosa"
+    assert subject_fits(title, body, "politics", "topic:gina-hinojosa")[0]
+    assert plan_subject("Hinojosa names transition team", "Gov.-elect Gina Hinojosa on Monday named her transition team.",
+                        "politics").entity_topics[:1] == ["gina-hinojosa"]
+    for t, b, c in (("Hinojosa Elementary holds coat drive", "Students at Hinojosa Elementary collected coats on Friday.", "community"),
+                    ("Pitcher Hinojosa signs with Rangers", "Right-hander Luis Hinojosa signed a minor league deal Monday.", "sports"),
+                    ("Texas House passes school funding bill", "Gov.-elect Gina Hinojosa is expected to weigh in.", "politics")):
+        assert "gina-hinojosa" not in plan_subject(t, b, c).entity_topics, t
+    story = Story(id="gh1", source="Texas Tribune", source_kind="rss", title=title, summary=body,
+                  url="https://www.texastribune.org/2026/12/28/gina-hinojosa-nim-kidd-texas-division-emergency-management/",
+                  published=now - timedelta(hours=1), category_hint="politics", extra={"scope": "texas"})
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == ["gh1"], report.skipped
+    assert report.drafts[0].image.photo_id == "lib-lbj-foundation-dig14017-031-32144843083-jpg"
+    assert "LBJ Library" in report.drafts[0].image.credit and "Public domain" in report.drafts[0].image.credit

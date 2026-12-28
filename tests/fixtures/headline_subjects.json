@@ -1793,5 +1793,23 @@
   "month": 12,
   "not_photos": ["assets/photos/skyline/downtown-fort-worth-in-2015-jpg.jpg"],
   "lesson": "Dec 28 (render 1374): CBS News Texas's forecast of a sunny, dry afternoon was drafted with the 2015 downtown skyline under a flat overcast sky: a forecast's picture shows the sky its weather calls for"
+ },
+ {
+  "title": "Gina Hinojosa keeping Texas’ longtime disaster chief as she confronts risks from climate change",
+  "body": "Texas Division of Emergency Management Chief Nim Kidd has agreed to remain in his role under Gov.-elect Gina Hinojosa.",
+  "category": "politics",
+  "mode": "entity",
+  "first_topic": "gina-hinojosa",
+  "lesson": "Dec 28 (renders 1377-1378): the search for the governor-elect found only a group photo with three other lawmakers, then nothing; her portrait, looked at and filed under her whole name, is now her picture"
+ },
+ {
+  "title": "Hinojosa Elementary holds coat drive",
+  "body": "Students at Hinojosa Elementary collected coats on Friday.",
+  "category": "community",
+  "mode": "search",
+  "not_topics": [
+   "gina-hinojosa"
+  ],
+  "lesson": "Dec 28 (render 1378): a person's library topic is hers only by her whole name; a school named Hinojosa never draws the governor-elect's portrait"
  }
 ]

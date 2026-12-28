@@ -25,6 +25,10 @@ TOPIC_RULES: list[tuple[tuple[str, ...], str]] = [
     # for him found no file that passed that night, while on Dec 21 it had found his NASA portrait. The governor is in the
     # news every week; his portrait, looked at and filed under his name, is his picture (by his whole name, as the mayor's)
     (("greg abbott",), "greg-abbott"),
+    # Dec 28, renders 1377-1378: the Tribune's "Gina Hinojosa keeping Texas' longtime disaster chief ..." found only a group
+    # photo of her with three other lawmakers, then no picture at all; the governor-elect's portrait, looked at and filed
+    # under her whole name, is her picture
+    (("gina hinojosa",), "gina-hinojosa"),
     (("dickies arena",), "dickies-arena"),
     (("will rogers", "stock show"), "will-rogers"),
     (("at&t stadium", "cowboys"), "att-stadium"),
