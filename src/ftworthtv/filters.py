@@ -109,6 +109,9 @@ CATEGORY_KEYWORDS: dict[str, list[str]] = {
     "politics": ["city council", "council vote", "mayor", "election", "ballot", "campaign", "legislature", "governor", "senate",
                  "governor-elect", "gov.-elect", "gov-elect", "lieutenant governor", "lt. gov.",
                  "congress", "republican", "democrat", "isd board", "school board", "trustees", "bond election", "ordinance",
+                 # Dec 27, render 1358: WFAA's "Former Texas congressman Martin Frost dies at 84" named no politics word but
+                 # "congressman", which "congress" does not match as a word: a member of Congress is the politics desk's
+                 "congressman", "congresswoman", "congressmember", "congressmen", "congresswomen",
                  # Dec 3, render 479: KHOU's "Supreme Court weighs AR-15 bans. Here's how a Texas group is responding" was filed as
                  # crime for "gun violence" in its lead: a case before the justices is the law being made, not a crime
                  "supreme court", "justices", "second amendment", "constitutionality", "oral arguments", "heard arguments",
@@ -8863,6 +8866,29 @@ def past_crashes_away(text: str, year: int) -> str:
 _WEATHER_SECTIONS = frozenset({"weather", "local-weather", "forecast"})
 
 
+# Dec 27, render 1358: WFAA's "Former Texas congressman Martin Frost dies at 84, reports say" ("Current congressman Marc Veasey,
+# who once worked under Frost, announced his passing on social media Sunday") was filed as weather for "Frost", its only weather
+# word, and drafted as a weather text card. A weather word that names a person is the person: it follows an office or a title
+# with the person's given name ("congressman Martin Frost", "Rep. Frost"), or a given name with a person's verb or age after it
+# ("Martin Frost dies", "Jon Snow says", "Martin Frost, 84,"). A headline in title case ("First Frost Expected Tuesday") names
+# no one: its verb is capitalized and no office comes before it
+_WEATHER_NAME_WORDS = ("Frost", "Snow", "Storm", "Rain", "Hail", "Showers", "Winters", "Gale", "Breeze", "Sleet", "Thunder", "Freeze")
+_NAME_OFFICE = (r"(?:[Cc]ongress(?:wo)?man|[Cc]ongressmember|[Rr]ep\.|[Rr]epresentative|[Ss]en\.|[Ss]enator|[Mm]ayor|[Jj]udge|"
+                r"[Gg]ov\.|[Gg]overnor|[Cc]ommissioner|[Cc]ouncil(?:wo)?man|[Cc]ouncilmember|[Cc]oach|[Pp]astor|[Ss]heriff|"
+                r"[Pp]resident|[Ss]uperintendent|[Tt]rustee|[Pp]rofessor|[Ll]awmaker|[Ll]egislator|[Aa]uthor|[Aa]ctor|[Aa]ctress|"
+                r"[Ss]inger|[Pp]oet|Dr\.|Mr\.|Mrs\.|Ms\.)")
+_NAME_VERB = r"(?:dies|died|dead at|has died|passes away|passed away|says|said|announces|announced|is remembered|remembered)"
+_WEATHER_NAME_ALT = "|".join(_WEATHER_NAME_WORDS)
+_WEATHER_NAME_RE = re.compile(
+    rf"\b{_NAME_OFFICE}\s+(?:[A-Z][a-z]+\s+)?(?:[A-Z]\.\s+)?({_WEATHER_NAME_ALT})\b|"
+    rf"\b[A-Z][a-z]+\s+(?:[A-Z]\.\s+)?({_WEATHER_NAME_ALT})(?:['’]s)?(?:\s+{_NAME_VERB}\b|,\s+\d{{1,3}},)")
+
+
+def weather_word_names(text: str) -> set[str]:
+    """The weather words a text uses as a person's name ('congressman Martin Frost dies' gives {'frost'})."""
+    return {(m.group(1) or m.group(2)).lower() for m in _WEATHER_NAME_RE.finditer(text or "")}
+
+
 def infer_category(story: Story) -> str:
     if survivor_story(story.title) and story.category_hint != "sports":
         return "community"                  # a trooper "who survived" a crash, meeting students, is his story, not traffic, and
@@ -8931,6 +8957,9 @@ def infer_category(story: Story) -> str:
     # are always written with a capital: a text that never capitalizes the word means celebrities or the sky
     if not re.search(r"\bStars\b", f"{story.title or ''} {story.summary or ''}"):
         text, title = re.sub(r"\bstars\b", " ", text, flags=re.I), re.sub(r"\bstars\b", " ", title, flags=re.I)
+    for word in weather_word_names(f"{story.title or ''}. {story.summary or ''}"):
+        # "congressman Martin Frost dies at 84" (render 1358): the person, not the sky
+        text, title = re.sub(rf"\b{word}\b", " ", text, flags=re.I), re.sub(rf"\b{word}\b", " ", title, flags=re.I)
     # another region's story is breaking news only when its headline says so: Nov 23, KVUE's "Mexico demands SpaceX clean up
     # suspected rocket debris washing ashore near Texas" was filed as breaking for "explosion" in its lead, a background fact
     title_only_breaking = (story.extra or {}).get("scope") in ("texas", "national") or bool((story.extra or {}).get("national"))

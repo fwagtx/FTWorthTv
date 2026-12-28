@@ -16522,6 +16522,42 @@ def test_render_1227_the_texas_rangers_who_review_a_jail_death_are_lawmen_not_th
     assert [s.id for s in kept] == ["t3"] and kept[0].extra.get("scope") == "local", dropped
 
 
+def test_render_1358_a_weather_word_that_names_a_person_is_the_person(settings):
+    """Dec 27, render 1358: WFAA's "Former Texas congressman Martin Frost dies at 84, reports say" was filed as weather for "Frost"
+    and drafted as a weather text card. A weather word after an office and a given name, or a given name with a person's verb or
+    age after it, is a surname; a former congressman's death is the politics desk's, pictured as the man or not at all."""
+    from ftworthtv.filters import filter_stories, infer_category, weather_word_names
+    from ftworthtv.images.subject import plan_subject
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 28, 0, 13, tzinfo=timezone.utc)
+
+    def story(i, title, summary, source="WFAA", url="https://www.wfaa.com/article/news/local/x/287-1"):
+        return Story(id=i, source=source, source_kind="rss", title=title, summary=summary, url=url,
+                     published=now - timedelta(minutes=9))
+    title = "Former Texas congressman Martin Frost dies at 84, reports say"
+    lead = "Current congressman Marc Veasey, who once worked under Frost, announced his passing on social media Sunday."
+    frost = story("a9fa2c08ace525fe", title, lead,
+                  url="https://www.wfaa.com/article/news/local/former-texas-congressman-martin-frost-dies/"
+                      "287-39b5c57d-871c-447c-a0f5-7b90dbc61971")
+    assert weather_word_names(f"{title}. {lead}") == {"frost"}
+    assert infer_category(frost) == "politics"
+    kept, dropped = filter_stories([frost], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["a9fa2c08ace525fe"] and kept[0].category == "politics", dropped
+    plan = plan_subject(title, lead, "politics")
+    assert plan.mode == "search" and plan.primary == "Martin Frost", plan
+    for text in ("Martin Frost, 84, served 26 years in Congress", "Rep. Frost said the bill would pass",
+                 "Jon Snow says winter is coming", "Mayor Gale Storm announced the budget"):
+        assert weather_word_names(text), text
+    # the weather itself, in sentence or title case, names no one and stays weather
+    for i, (t, s) in enumerate((
+            ("First Frost Expected Tuesday Morning Across North Texas", "Temperatures will drop below freezing overnight."),
+            ("Frost possible in rural areas Monday morning", "Lows in the low 30s west of Fort Worth."),
+            ("Light Snow Possible Sunday Night", "A dusting is possible north of the Metroplex."),
+            ("Early Frost Dies Down By Noon As Highs Reach 60s", "A cold start gives way to a mild afternoon."))):
+        assert not weather_word_names(f"{t}. {s}"), t
+        assert infer_category(story(f"w{i}", t, s)) == "weather", t
+
+
 def test_render_1355_the_texas_rangers_investigating_a_shooting_elsewhere_are_not_local_news(settings):
     """Dec 27, render 1355: KENS 5's "Texas Rangers investigating a shooting between police, man with pickaxe in Fair Oaks Ranch"
     (a San Antonio suburb) scored local on "texas rangers" and became a Fort Worth crime text card: render 1227 took the lawmen
