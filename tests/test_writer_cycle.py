@@ -17294,6 +17294,51 @@ def test_render_1272_a_deadly_crash_in_another_dfw_county_is_regional_news(setti
     assert not caption_problems(copy, kept[0], writer=writer), copy.caption
 
 
+def test_render_1367_a_casualty_headline_opens_a_caption_that_tells_the_fire_but_not_the_death(settings):
+    """Dec 27, render 1367: WFAA's "1 man killed in Dallas motel fire, officials say" came with "According to Dallas Fire-Rescue,
+    firefighters were able to contain the fire damage to the room of origin. There were no other injuries.", and the page is
+    closed to us. The caption told the fire (on its subject) and never that anyone died; the count read only "1 dead" or "1
+    killed", not "1 man killed". The headline's count now opens a caption whose sentences never say anyone died. A motel was no
+    building the fire rule knew, so a lead that said "A man died ..." filed the story as "other" and dropped it as another city's
+    community feature; a motel, a hotel or a trailer that burns is a fire that happened."""
+    from ftworthtv.checks import caption_problems
+    from ftworthtv.filters import filter_stories, fire_incident
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    from ftworthtv.writer import casualty_sentence, write_copy
+    title = "1 man killed in Dallas motel fire, officials say"
+    assert casualty_sentence(title) == "One man was killed in a Dallas motel fire."
+    assert casualty_sentence("2 men killed in shooting at Fort Worth apartment complex") == (
+        "Two men were killed in a shooting at Fort Worth apartment complex.")
+    assert casualty_sentence("1 woman dead after house fire in Arlington") == "One woman is dead after a house fire in Arlington."
+    assert casualty_sentence("2 teens killed in Fort Worth crash") == "Two teens were killed in a Fort Worth crash."
+    assert casualty_sentence("1 man arrested in Dallas motel fire") == ""          # no one died: nothing to restate
+    assert fire_incident(title) and fire_incident("Trailer fire in Azle leaves family homeless")
+    assert not fire_incident("Hotel opens new fire pit lounge") and not fire_incident("Rangers fire hitting coach")
+    url = "https://www.wfaa.com/article/news/local/1-man-killed-in-dallas-motel-fire-officials-say/287-1"
+    cfg = next(c for c in settings.sources["rss"] if "wfaa.com/feeds/syndication/rss/news/local" in c.get("url", ""))
+    now = datetime(2026, 12, 28, 2, 42, tzinfo=timezone.utc)
+
+    def caption(dek: str) -> str:
+        feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>WFAA</title>
+<item><title>{title}</title><link>{url}</link><pubDate>Mon, 28 Dec 2026 02:18:06 GMT</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+        [story] = parse_feed(cfg, feed, now)
+        kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+        assert kept and not dropped, dropped
+        copy, writer = write_copy(kept[0], settings, now, force_template=True)
+        assert not caption_problems(copy, kept[0], writer=writer), copy.caption
+        return copy.caption
+
+    told = caption("According to Dallas Fire-Rescue, firefighters were able to contain the fire damage to the room of origin. "
+                   "There were no other injuries.")
+    assert told.startswith("One man was killed in a Dallas motel fire. According to Dallas Fire-Rescue, firefighters were able "
+                           "to contain the fire damage"), told
+    # a lead that says who died keeps its own words
+    own = caption("A man died after a fire broke out in a room at a Dallas motel Sunday evening, Dallas Fire-Rescue said.")
+    assert own.startswith("A man died after a fire broke out"), own
+
+
 def test_render_1277_a_channels_tag_is_no_word_of_the_story(settings):
     """Dec 25, render 1277: NBC 5's article "From downsizing to deal hunting: North Texas estate sales attract shoppers and
     resellers" reached the writer (held only for want of a picture, and retried every two hours) a day after the session

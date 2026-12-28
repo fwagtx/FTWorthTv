@@ -2749,8 +2749,16 @@ def investigation_sentence(title: str) -> str:
 # headline (render 1261)
 _COUNT_WORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 _COUNT = r"(?:\d{1,2}|" + "|".join(_COUNT_WORDS) + r")"
+# Dec 27, render 1367: WFAA's "1 man killed in Dallas motel fire, officials say" names who died, which the count alone did not
+# read; its one sentence ("According to Dallas Fire-Rescue, firefighters were able to contain the fire damage to the room of
+# origin.") tells the fire, so it is on its subject, but never says that anyone died
+_CASUALTY_NOUNS = {"man": "men", "woman": "women", "child": "children", "teen": "teens", "teenager": "teenagers", "boy": "boys",
+                   "girl": "girls", "adult": "adults", "resident": "residents", "driver": "drivers", "passenger": "passengers",
+                   "pedestrian": "pedestrians", "motorcyclist": "motorcyclists", "worker": "workers", "firefighter": "firefighters"}
+_CASUALTY_NOUN = r"(?:people|persons?|" + "|".join(sorted(set(_CASUALTY_NOUNS) | set(_CASUALTY_NOUNS.values()),
+                                                          key=len, reverse=True)) + r")"
 _CASUALTY_RE = re.compile(
-    r"^(?P<dead>" + _COUNT + r")\s+(?:people\s+)?(?P<died>dead|killed)"
+    r"^(?P<dead>" + _COUNT + r")\s+(?:(?P<noun>" + _CASUALTY_NOUN + r")\s+)?(?P<died>dead|killed)"
     r"(?:,?\s+(?:and\s+)?(?P<hurt>" + _COUNT + r")\s+(?:others?\s+|people\s+)?"
     r"(?P<how>(?:seriously\s+|critically\s+|badly\s+)?(?:injured|hurt|hospitalized)))?"
     r"\s+(?P<prep>after|in)\s+(?P<what>[^,]{4,80}?)"
@@ -2774,10 +2782,16 @@ def casualty_sentence(title: str) -> str:
     n, dead = _count(m.group("dead"))
     if n == 0:
         return ""
-    if m.group("died").lower() == "killed":
-        out = f"{dead.capitalize()} {'person was' if n == 1 else 'people were'} killed"
+    noun = (m.group("noun") or "").lower()
+    if noun and noun not in ("people", "person", "persons"):
+        plural = {v: k for k, v in _CASUALTY_NOUNS.items()}
+        who = (plural.get(noun, noun) if n == 1 else _CASUALTY_NOUNS.get(noun, noun))   # "1 man", "2 men"
     else:
-        out = f"{dead.capitalize()} {'person is' if n == 1 else 'people are'} dead"
+        who = "person" if n == 1 else "people"
+    if m.group("died").lower() == "killed":
+        out = f"{dead.capitalize()} {who} {'was' if n == 1 else 'were'} killed"
+    else:
+        out = f"{dead.capitalize()} {who} {'is' if n == 1 else 'are'} dead"
     if m.group("hurt"):
         h, hurt = _count(m.group("hurt"))
         out += f" and {'one other person was' if h == 1 else hurt + ' others were'} {collapse_ws(m.group('how').lower())}"
@@ -2787,6 +2801,11 @@ def casualty_sentence(title: str) -> str:
             or (head and head[-1].lower().endswith("s") and not head[-1].lower().endswith("ss"))):
         what = ("an " if what[0].lower() in "aeiou" else "a ") + what
     return f"{out} {m.group('prep').lower()} {what}."
+
+
+# a sentence that says someone died: a casualty headline's count opens a caption without one (render 1367)
+_DEATH_RE = re.compile(r"\b(?:killed|kill(?:s|ing)?|dead|died|dies|dying|deaths?|deadly|fatal(?:ly)?|fatalit(?:y|ies)|"
+                       r"bod(?:y|ies)|remains|homicides?|murder(?:ed|s)?|lost (?:his|her|their) li(?:fe|ves))\b", re.I)
 
 
 def dallas_caption(story: Story, settings: Settings, now: datetime, category: str) -> list[str]:
@@ -2875,12 +2894,15 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
     if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
         sents = sents[:3] + [dated]
-    opener = (investigation_sentence(story.title or "") or casualty_sentence(story.title or "")) \
-        if sents and story.source_kind in ("rss", "video") else ""
+    told = sents and story.source_kind in ("rss", "video")
+    investigated = investigation_sentence(story.title or "") if told else ""
+    casualty = casualty_sentence(story.title or "") if told and not investigated else ""
+    opener = investigated or casualty
     if opener:                            # the lead never says what is investigated (render 1261) or who died (render 1272):
                                           # the headline's statement opens
         from .checks import off_subject
-        if off_subject(" ".join(sents), story.title or ""):
+        if off_subject(" ".join(sents), story.title or "") or (casualty and not _DEATH_RE.search(" ".join(sents))):
+            # Dec 27, render 1367: or the lead tells the fire and never the death the headline counts
             sents = [opener] + sents[:3]
     if sents:
         pool = sents                      # the article lead tells the story; the headline is already on the card

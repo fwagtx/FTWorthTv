@@ -8218,9 +8218,13 @@ def faith_gathering(title: str | None) -> bool:
 
 
 # a headline about a fire that happened is a fire story, whatever day it fell on: Nov 26, render 260, WFAA's "Home workshop
-# sparks early morning fire on Thanksgiving in Fort Worth" was filed as community (its "Thanksgiving" outscored the fire)
+# sparks early morning fire on Thanksgiving in Fort Worth" was filed as community (its "Thanksgiving" outscored the fire).
+# Dec 27, render 1367: WFAA's "1 man killed in Dallas motel fire, officials say" was breaking news only on a lead that said
+# "firefighters"; a lead that said "A man died ..." filed it as "other" and dropped it as another city's community feature: a
+# motel, a hotel, a trailer or a barn that burns is a fire that happened
 _FIRE_TITLE_RE = re.compile(
     r"(?<!\bon )\b(?:house|home|apartment|duplex|condo|workshop|garage|warehouse|business|building|plant|vehicle|car|truck|grass|brush|"
+    r"motel|hotel|inn|trailer|RV|camper|barn|shed|townhome|townhouse|dorm|"
     r"structure|commercial|church|school|restaurant|early[- ]morning|overnight|deadly|fatal|massive|major|large|\d-alarm|two-alarm|"
     r"three-alarm|four-alarm|thanksgiving|christmas|holiday|devastating|destructive|raging|intense|huge|"
     # Nov 27, render 301: "Dallas family escapes devastating Thanksgiving Day fire" was filed as community with a courthouse
