@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 10
+    "2026-12-28": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -427,6 +427,7 @@
     "2026-12-28": {
       "crime": 2,
       "events": 1,
+      "food": 1,
       "politics": 1,
       "sports": 3,
       "traffic": 2,
@@ -628,7 +629,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 10
+      "rss": 11
     }
   },
   "daily_by_scope": {
@@ -832,7 +833,7 @@
     },
     "2026-12-28": {
       "dfw": 6,
-      "local": 3,
+      "local": 4,
       "texas": 1
     }
   },
@@ -944,7 +945,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T12:51:00-06:00",
+  "last_post_at": "2026-12-28T14:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4097,6 +4098,20 @@
       "source": "CBS News Texas",
       "title": "No. 5 Texas hands No. 15 TCU first loss in 72-57 win at Ariat Arena in Fort Worth",
       "url": "https://www.cbsnews.com/texas/news/texas-tcu-game-score-madison-booker-ariat-arena-fort-worth-dec-6/"
+    },
+    "639f15820bd69fdf": {
+      "at": "2026-12-28T14:26:00-06:00",
+      "category": "food",
+      "kind": "rss",
+      "lead": "The Greater Good Collective is planning to add a snow cone stand business at its west Fort Worth storefront.",
+      "mode": "photo",
+      "post_id": "490750104",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-7916375235940758411",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Report",
+      "title": "Presbyterian Night Shelter’s coffee shop, thrift store are ahead of revenue expectations",
+      "url": "https://fortworthreport.org/2026/12/28/presbyterian-night-shelters-coffee-shop-thrift-store-are-ahead-of-revenue-expectations/"
     },
     "63cd7227c8336ff5": {
       "at": "2026-11-23T08:27:00-06:00",
@@ -12889,15 +12904,15 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 694,
+  "total_posts": 695,
   "tried": {
     "023dbda93926fc45": {
-      "at": "2026-12-28T18:16:48.905223+00:00",
+      "at": "2026-12-28T20:12:37.005946+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Texas veterans can bid on six land tracts through Jan. 14"
     },
     "1b1fdd2f9b103b8d": {
-      "at": "2026-12-28T18:16:48.905223+00:00",
+      "at": "2026-12-28T20:12:37.005946+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Equifax's $100m settlement deadline: Texans have until Monday to file"
     },
@@ -12907,7 +12922,7 @@
       "title": "Disney Becomes First Studio In 2026 To Cross $6 Billion At Global Box Office"
     },
     "1cd0ed34af2474cb": {
-      "at": "2026-12-28T18:16:48.905223+00:00",
+      "at": "2026-12-28T20:12:37.005946+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Kristen Morris Smith disappeared in 1991. A new search with Texas EquuSearch brings renewed attention to her case"
     },
@@ -12947,7 +12962,7 @@
       "title": "A comprehensive map of how Texans voted in the 2026 gubernatorial election"
     },
     "4a0f82c74018b65e": {
-      "at": "2026-12-28T18:16:48.905223+00:00",
+      "at": "2026-12-28T20:12:37.005946+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Big Texas Lottery change goes into effect on Jan. 1, 2027"
     },
