@@ -39,7 +39,7 @@
     "2026-12-24": 16,
     "2026-12-25": 13,
     "2026-12-26": 11,
-    "2026-12-27": 10
+    "2026-12-27": 11
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -419,7 +419,7 @@
       "politics": 1,
       "sports": 2,
       "traffic": 1,
-      "weather": 2
+      "weather": 3
     }
   },
   "daily_by_kind": {
@@ -613,7 +613,8 @@
     },
     "2026-12-27": {
       "nws_forecast": 1,
-      "rss": 9
+      "rss": 9,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -812,7 +813,7 @@
       "local": 7
     },
     "2026-12-27": {
-      "dfw": 5,
+      "dfw": 6,
       "local": 5
     }
   },
@@ -854,7 +855,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-27T18:26:00-06:00",
+  "last_post_at": "2026-12-27T18:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2086,6 +2087,20 @@
       "source": "CBS Sports",
       "title": "Texas Tech's Cody Campbell backs playing Thomas Castellanos as CFP mulls possible forfeiture",
       "url": "https://www.cbssports.com/college-football/news/texas-tech-thomas-castellanos-cfp-forfeit-cody-campbell/"
+    },
+    "2d6038cf351bab52": {
+      "at": "2026-12-27T18:51:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "489057891",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3870340210604880542",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS Texas",
+      "summary": "Overnight radiational cooling will occur due to light winds and clear skies, so temperatures will fall near freezing in the metroplex and below freezing in counties outside the metroplex.",
+      "title": "DFW's next chance for rain is 2027",
+      "url": "https://www.youtube.com/watch?v=WjtZya73XME"
     },
     "2d7276defae7dd19": {
       "at": "2026-12-17T12:18:00-06:00",
@@ -12572,7 +12587,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 681,
+  "total_posts": 682,
   "tried": {
     "0490734f876f3315": {
       "at": "2026-12-27T18:12:25.039936+00:00",
@@ -12608,6 +12623,11 @@
       "at": "2026-12-27T03:13:29.261452+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Texas would love to get its ground game going as CFP quarterfinal looms against Wake Forest"
+    },
+    "a9fa2c08ace525fe": {
+      "at": "2026-12-28T00:21:11.386359+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Former Texas congressman Martin Frost dies at 84, reports say"
     },
     "b26a65f8eb5758f5": {
       "at": "2026-12-27T22:42:35.888270+00:00",
