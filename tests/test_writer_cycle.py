@@ -19284,3 +19284,28 @@ def test_render_1437_the_weeklys_eats_reviews_are_skipped(settings):
             + "</channel></rss>")
     got = parse_feed(weekly, feed, datetime(2026, 12, 29, 21, 45, tzinfo=ZoneInfo("UTC")))
     assert [s.title for s in got] == ["Ring in the New Year in Sundance Square"]
+
+
+def test_render_1439_lawmakers_who_file_bills_are_the_legislatures_news(now):
+    """Dec 29, render 1439: the Fort Worth Report's "Lawmakers file slew of data center bills. Two could drive fines, increase
+    water usage transparency" matched no category's words and was filed as other, held by the day's spent other cap while
+    politics had two of its three posts left. Lawmakers or legislators who file, introduce or propose bills are the
+    Legislature's news, whether or not the headline says "Texas" before them."""
+    from ftworthtv.filters import infer_category, state_legislation
+    title = "Lawmakers file slew of data center bills. Two could drive fines, increase water usage transparency"
+    bills = Story(id="e72051afb3528da0", source="Fort Worth Report", source_kind="rss", title=title,
+                  summary=("A wave of data center bills is waiting for the 2027 session, among them two that would set fines and "
+                           "make operators report how much water they use."),
+                  url=("https://fortworthreport.org/2026/12/29/"
+                       "lawmakers-file-slew-of-data-center-bills-two-could-drive-fines-increase-water-usage-transparency/"),
+                  published=now - timedelta(minutes=15))
+    assert state_legislation(title)
+    assert infer_category(bills) == "politics"           # was other, for no category's words
+    for t in ("Legislators introduce bills to cap property appraisals", "Lawmaker files bill to ban new toll roads",
+              "Lawmakers propose new laws on school cellphone use", "Legislators unveil legislation on THC sales"):
+        assert state_legislation(t), t
+    # lawmakers doing anything else, or a bill nobody files, are not the Legislature's news by these words
+    for t in ("Lawmakers tour new data center site in Fort Worth", "Lawmakers react to data center boom in North Texas",
+              "Lawmakers file lawsuit against the city", "Fort Worth water bills could rise next year",
+              "Buffalo Bills beat the Cowboys in overtime"):
+        assert not state_legislation(t), t
