@@ -436,7 +436,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_reelection_news(x, story.summary or "", y)
                         or same_store_news(x, story.summary or "", y)
                         or same_district_plan(x, story.summary or "", y)
-                        or same_rare_fatal_incident(x, story.summary or "", y)    # one street-racing death told three times (render 636)
+                        or same_rare_fatal_incident(x, story.summary or "", y, story.url or "")   # one street-racing death told three times (render 636)
                         or same_rare_incident(x, story.summary or "", y)          # one Saginaw derailment, two videos (render 647)
                         or same_small_city_incident(x, story.summary or "", y)    # one White Settlement shooting, two outlets (render 793)
                         or same_injury(x, story.summary or "", y)                 # one Irving thumb fracture, two outlets (render 796)
@@ -486,8 +486,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 age_h = min(max(0.0, (now - story.published).total_seconds() / 3600) if story.published else 0.0,
                             DEFERRED_MAX_AGE_HOURS)
                 twin = state.recent_title_like(story.title, now, hours=FATAL_TWIN_HOURS + age_h,
-                                               match=lambda x, y: same_fatal_incident(x, story.summary or "", y))
-                twin = twin or next((d.story.title for d in drafts if same_fatal_incident(story.title, "", d.story.title)), None)
+                                               match=lambda x, y: same_fatal_incident(x, story.summary or "", y, story.url or ""))
+                twin = twin or next((d.story.title for d in drafts if same_fatal_incident(story.title, "", d.story.title, story.url or "")), None)
             if not twin:
                 from .filters import ONGOING_RE, same_fatal_incident as _sfi_ongoing
                 if ONGOING_RE.search(f"{story.title} {story.summary or ''}"):

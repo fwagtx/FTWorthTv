@@ -18987,3 +18987,63 @@ def test_render_1423_what_topped_the_years_news_is_a_look_back(settings, now):
                   published=now - timedelta(hours=1), category_hint="culture", extra={"scope": "local"})
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped
+
+
+def test_render_1427_a_death_pushing_a_disabled_car_told_again_under_a_region_headline_is_the_posted_crash(settings):
+    """Dec 29, render 1427: WFAA's "1 killed, 4 injured in crash on North Texas highway, officials say" came with one sentence,
+    "A man was attempting to push his disabled car to the shoulder when he was hit by another vehicle.", four hours after FOX
+    4's "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen" went out (1:56 pm). It waited only
+    on the day's DFW share: the headline names the region, its sentence no city, and the posted headline says no "crash", so no
+    repeat check joined them. A headline that names only the region takes the city its link's slug names
+    (".../allen-121-crash-texas/..."), and its kind of incident from its opening; a death at a disabled car, or while pushing
+    one, is rare enough that two in one city inside 48 hours are one."""
+    from ftworthtv.filters import _link_slug_words, same_fatal_incident, same_rare_fatal_incident
+    from ftworthtv.pipeline import run
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    fox = "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen"
+    wfaa = "1 killed, 4 injured in crash on North Texas highway, officials say"
+    dek = "A man was attempting to push his disabled car to the shoulder when he was hit by another vehicle."
+    url = "https://www.wfaa.com/article/traffic/allen-121-crash-texas/287-323c33e6-6cfa-4778-bace-d3e6766c428e"
+    assert _link_slug_words(url) == "allen 121 crash texas"
+    assert _link_slug_words("https://www.wfaa.com/article/news/local/dallas-county/garland-man-killed-crash/287-5f1e") == \
+        "garland man killed crash"                       # the article's slug, never a section above it
+    assert same_rare_fatal_incident(wfaa, dek, fox, url)
+    assert not same_rare_fatal_incident(wfaa, dek, fox)                    # no link, no city: nothing joins them
+    # the link names another city, nobody died, an arrest, another kind of incident: another story or news
+    assert not same_rare_fatal_incident(wfaa, dek, fox, url.replace("allen-121", "garland-635"))
+    assert not same_rare_fatal_incident("4 injured in crash on North Texas highway, officials say", dek, fox, url)
+    assert not same_rare_fatal_incident("Driver arrested after man killed pushing disabled car on North Texas highway", dek, fox,
+                                        url)
+    assert not same_rare_fatal_incident(wfaa, "A wrong-way driver hit two cars head-on early Tuesday.", fox, url)
+    # a headline that names its city keeps it, whatever the link says; and the opening is read only under a region headline
+    assert not same_rare_fatal_incident("1 killed in Plano crash", dek, fox, url)
+    assert same_rare_fatal_incident("Man killed pushing his disabled car on SH 121 in Allen, police say", "", fox)
+    assert same_rare_fatal_incident("Allen man dies after being hit while pushing stalled vehicle", "", fox)
+    # the deadly-incident match takes the same city from the link (its kinds still have to agree), and a death at a broken-down
+    # car is a crash: the render read WFAA's headline with no sentence under it and still finds the posted crash
+    assert same_fatal_incident(wfaa, "", fox, url)
+    assert not same_fatal_incident(wfaa, "", fox)
+    assert not same_fatal_incident(wfaa, "", "Driver killed while trying to push broken-down car off I-35W in Burleson", url)
+    assert not same_fatal_incident("4 hurt in crash on North Texas highway", "", fox, url)
+    assert same_fatal_incident("1 dead in crash on North Texas highway", "", "1 killed in Allen crash on Sam Rayburn Tollway",
+                               url)
+    assert not same_fatal_incident("1 dead in crash on North Texas highway", "", "1 killed in Allen crash on Sam Rayburn Tollway")
+    cfg = next(c for c in settings.sources["rss"] if "wfaa.com/feeds/syndication/rss/news/local" in c.get("url", ""))
+    now = datetime(2026, 12, 29, 17, 43, tzinfo=timezone.utc)
+    feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>WFAA</title>
+<item><title>{wfaa}</title><link>{url}</link><pubDate>Tue, 29 Dec 2026 17:40:24 GMT</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"]["60096ee3e9275fda"] = {
+        "at": "2026-12-29T13:56:00-06:00", "category": "traffic", "kind": "rss", "scope": "dfw",
+        "source": "FOX 4 Dallas-Fort Worth", "title": fox,
+        "url": "https://www.fox4news.com/news/driver-killed-while-trying-push-broken-down-car-off-sam-rayburn-tollway-allen"}
+    state.save()
+    # the feed's sentence says "hit by another vehicle" for the headline's crash: it is the story's sentence, kept
+    [story] = parse_feed(cfg, feed, now)
+    assert story.summary == dek
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts
+    assert any(fox[:40] in why for _, why in report.skipped), report.skipped

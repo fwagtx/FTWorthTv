@@ -7325,6 +7325,11 @@ VEHICLE_HIT_RE = re.compile(
     r"\b" + _VEHICLE_WORDS + r"\s+(?:\w+ly\s+)?(?:hits?|struck|strikes?|kill(?:s|ed)?|runs? over|ran over|mow(?:s|ed)? down)\s+"
     r"(?:an?\s+|the\s+)?(?:[\w-]+\s+)?(?:m[ae]n|wom[ae]n|pedestrians?|person|people|child(?:ren)?|boys?|girls?|teens?|"
     r"teenagers?|cyclists?|bicyclists?|joggers?|walkers?|toddlers?)\b", re.I)
+# a disabled, broken-down or stalled car, or one being pushed: a death there is a road death (render 1427)
+DISABLED_VEHICLE_RE = re.compile(r"\b(?:disabled|broken[- ]down|stalled|stranded)\s+(?:car|vehicle|truck|pickup|suv|van|semi|"
+                                 r"18-wheeler)s?\b|"
+                                 r"\bpush(?:es|ed|ing)?\s+(?:(?:his|her|their|a|an|the)\s+)?(?:own\s+)?"
+                                 r"(?:car|vehicle|truck|pickup|suv|van)s?\b", re.I)
 
 
 def vehicle_hit(title: str) -> bool:
@@ -7352,8 +7357,10 @@ _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(
                    # drafted for 8:56 am, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out
                    # (6:51; "an adult man was hit and killed on southbound U.S. 287"): neither headline says "crash", and the
                    # deadly-incident match found no kind of incident in either. A pedestrian hit or killed by a vehicle is a crash
-                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b|" + VEHICLE_HIT_RE.pattern,
-                                        re.I)),
+                   # Dec 29, render 1427: FOX 4's "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in
+                   # Allen" says no "crash" either; a death at a broken-down car, or while pushing one, is a crash
+                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b|" + VEHICLE_HIT_RE.pattern +
+                                        "|" + DISABLED_VEHICLE_RE.pattern, re.I)),
                    ("fire", re.compile(r"\b(?<!open )(?<!opens )(?<!opened )(?<!opening )(?<!return )(?<!returns )(?<!returned )"
                                        r"(?<!returning )(?:fire|blaze)\b", re.I)))
 
@@ -7556,16 +7563,41 @@ def _visitor(title: str) -> tuple[str, str] | None:
 _INCIDENT_REGION_RE = re.compile(r"\b(?:north texas|north central texas|dfw|d-fw|metroplex|tarrant county)\b", re.I)
 
 
-def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
+def _region_headline(title: str) -> bool:
+    """A headline that names no city but the region ("on North Texas highway")."""
+    return not _incident_city(title) and bool(_INCIDENT_REGION_RE.search(title or ""))
+
+
+def _link_slug_words(url: str) -> str:
+    """The words of a link's article slug: the path segment with the most words of letters ("/article/traffic/allen-121-crash-
+    texas/287-323c33e6-..." gives "allen 121 crash texas"), never the host or a section above it ("/dallas-county/")."""
+    path = urlsplit(url or "").path
+    segments = [s for s in path.split("/") if s]
+    if not segments:
+        return ""
+    best = max(segments, key=lambda s: sum(1 for w in re.split(r"[-_.]+", s) if w.isalpha()))
+    return " ".join(w for w in re.split(r"[-_.]+", best) if w)
+
+
+def _story_city(title: str, summary: str = "", url: str = "") -> str | None:
+    """The city a story's headline names. A headline that names no city but the region takes the city its story's opening
+    names, or else the city its link's slug names."""
+    city = _incident_city(title)
+    if city or not _region_headline(title):
+        return city
+    # Dec 29, render 1417: CBS News Texas's "3 cars fatally hit man on North Texas highway, police say" named the region only,
+    # and its lead the city ("The Mansfield Police Department is investigating ...")
+    # Dec 29, render 1427: WFAA's "1 killed, 4 injured in crash on North Texas highway, officials say" came with one sentence,
+    # "A man was attempting to push his disabled car to the shoulder when he was hit by another vehicle.", and the link
+    # ".../article/traffic/allen-121-crash-texas/...": the station's slug names the city its headline leaves out
+    return _incident_city((summary or "")[:400]) or _incident_city(_link_slug_words(url))
+
+
+def same_fatal_incident(title: str, summary: str, posted_title: str, url: str = "") -> bool:
     """One deadly incident told twice: the same city and the same kind of incident, a death in both headlines, and nothing
     newer in the second (an arrest, a charge, a name, a second incident). The pipeline checks it over 18 hours only, since
     a city can have two such incidents in two days."""
-    city = _incident_city(title)
-    if not city and _INCIDENT_REGION_RE.search(title or ""):
-        # Dec 29, render 1417: CBS News Texas's "3 cars fatally hit man on North Texas highway, police say" named the region
-        # only, and its lead the city ("The Mansfield Police Department is investigating ..."): a headline that names no city
-        # but the region takes the city its story's opening names
-        city = _incident_city((summary or "")[:400])
+    city = _story_city(title, summary, url)
     if not city or city != _incident_city(posted_title):
         return False
     kinds = [k for k, rx in _INCIDENT_KINDS if rx.search(title or "")]
@@ -7636,16 +7668,26 @@ _RARE_FATAL_KINDS = (("street racing", re.compile(r"\b(?:street|drag)[- ]?rac(?:
                      # inside the 48-hour window are one
                      ("lodging fire", re.compile(r"\b(?:motels?|hotels?)(?:\s+rooms?)?\s+fires?\b|"
                                                  r"\bfires?\s+(?:at|in|inside)\s+(?:an?\s+|the\s+)?(?:[\w'&.-]+\s+){0,3}?(?:motels?|hotels?)\b|"
-                                                 r"(?<![\w-])burning\s+(?:[\w'&.-]+\s+){0,3}?(?:motels?|hotels?)\b", re.I)))
+                                                 r"(?<![\w-])burning\s+(?:[\w'&.-]+\s+){0,3}?(?:motels?|hotels?)\b", re.I)),
+                     # Dec 29, render 1427: WFAA's "1 killed, 4 injured in crash on North Texas highway, officials say" ("A man
+                     # was attempting to push his disabled car to the shoulder when he was hit by another vehicle.") waited only
+                     # on the day's DFW share, four hours after FOX 4's "Driver killed while trying to push broken-down car off
+                     # Sam Rayburn Tollway in Allen" went out (1:56 pm): one SH 121 crash, and no repeat check joined them (the
+                     # headline names the region, its sentence no city, and the posted headline says no "crash"). A death at a
+                     # disabled, broken-down or stalled car, or while pushing one, is rare enough that two in one city inside the
+                     # 48-hour window are one
+                     ("disabled vehicle", DISABLED_VEHICLE_RE))
 
 
-def same_rare_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
-    """One rare deadly incident (a street race, a wrong-way crash, a murder-suicide, a plane crash) in one city, told again with
-    nothing newer in the headline."""
-    city = _incident_city(title)
+def same_rare_fatal_incident(title: str, summary: str, posted_title: str, url: str = "") -> bool:
+    """One rare deadly incident (a street race, a wrong-way crash, a murder-suicide, a plane crash, a death at a disabled car) in
+    one city, told again with nothing newer in the headline. A headline that names only the region takes its city from the
+    story's opening or its link, and its kind of incident from its opening too: such a headline leaves both to the story."""
+    city = _story_city(title, summary, url)
     if not city or city != _incident_city(posted_title):
         return False
-    if not any(rx.search(title or "") and rx.search(posted_title or "") for _, rx in _RARE_FATAL_KINDS):
+    told = f"{title or ''} {(summary or '')[:400]}" if _region_headline(title) else (title or "")
+    if not any(rx.search(told) and rx.search(posted_title or "") for _, rx in _RARE_FATAL_KINDS):
         return False
     if not (_DEATH_RE.search(title or "") and _DEATH_RE.search(posted_title or "")):
         return False

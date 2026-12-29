@@ -120,7 +120,11 @@ _TITLE_ALIASES = {"uswnt": "united states women's national soccer team", "usmnt"
 _SAME_SENSE = {"dead": "death", "deadly": "death", "die": "death", "dies": "death", "died": "death", "killed": "death",
                "kills": "death", "fatal": "death", "fatally": "death", "deaths": "death", "fatalities": "death",
                "wreck": "crash", "wrecks": "crash", "wrecked": "crash", "collision": "crash", "collisions": "crash",
-               "crashed": "crash", "crashes": "crash"}
+               "crashed": "crash", "crashes": "crash",
+               # Dec 29, render 1427: WFAA's "1 killed, 4 injured in crash on North Texas highway, officials say" lost its
+               # only sentence, "A man was attempting to push his disabled car to the shoulder when he was hit by another
+               # vehicle.", for sharing no word with it: a vehicle that hit or struck someone is the headline's crash
+               "hit": "crash", "struck": "crash"}
 
 
 def _sense(word: str) -> str:
