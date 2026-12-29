@@ -7239,14 +7239,70 @@ _HONOR_STOP = {"national", "baseball", "football", "basketball", "college", "pro
                "managed", "manager", "coach", "player", "star"}
 
 
-def same_honor(title: str, summary: str, posted_title: str) -> bool:
-    """One person voted into a hall of fame, reported twice: both headlines name a hall of fame and its vote or induction,
-    and share the person's name."""
-    if not all(_HALL_RE.search(t or "") and _HONOR_VOTE_RE.search(t or "") for t in (title, posted_title)):
+# Dec 29, render 1438: WFAA Sports' "Cowboys legends Jason Witten, Darren Woodson named 2027 Pro Football Hall of Fame finalists"
+# waited on the day's spent sports cap, to be carried to the next morning, ninety minutes after CBS News Texas's "Cowboys legends
+# Witten, Woodson advance in voting process for NFL Hall of Fame's 2027 class" went out (2:46 pm): one step of the voting, told by
+# two outlets. The check read only a vote or an induction. A step on the way to the vote (semifinalists, finalists, "advance in
+# voting", nominees) is news once too, and the same news only as that step: a finalist's story is not the vote that follows it.
+# Two headlines that put the person in two different halls (the Pro Football and the Texas Sports Hall of Fame) are two honors
+_HONOR_STEP_RE = re.compile(r"\b(?:(semi-?finalists?)|(finalists?)|(nominees?|nominated|nominations?)|advanc(?:e|es|ed|ing)|"
+                            r"moves? on|moved on|in contention)\b", re.I)
+# a person voted in, whatever else the headline says ("elected ... in his third year as a finalist" is the vote)
+_HONOR_VOTED_RE = re.compile(r"\b(?:elect(?:s|ed)|voted (?:in|into|to)|induct(?:s|ed)|enshrine(?:s|d)|named to)\b", re.I)
+_HALL_KINDS = (("college football", re.compile(r"\bcollege football\b", re.I)),
+               ("pro football", re.compile(r"\b(?:pro football|nfl)\b", re.I)),
+               ("high school", re.compile(r"\bhigh school\b", re.I)),
+               ("texas sports", re.compile(r"\btexas sports\b", re.I)),
+               ("baseball", re.compile(r"\b(?:baseball|mlb|cooperstown)\b", re.I)),
+               ("basketball", re.compile(r"\b(?:basketball|naismith|nba|wnba)\b", re.I)),
+               ("hockey", re.compile(r"\b(?:hockey|nhl)\b", re.I)))
+
+
+def _honor_stage(text: str) -> str | None:
+    """"vote" for a headline that names a hall of fame and its vote or induction; for one that names a step on the way to
+    it, which step ("semifinal", "final", "nominee", or "step" for advancing in the voting, which may be any of them); None
+    for any other headline."""
+    if not _HALL_RE.search(text or ""):
+        return None
+    if _HONOR_VOTED_RE.search(text or ""):
+        return "vote"
+    m = _HONOR_STEP_RE.search(text or "")
+    if m:
+        return "semifinal" if m.group(1) else "final" if m.group(2) else "nominee" if m.group(3) else "step"
+    return "vote" if _HONOR_VOTE_RE.search(text or "") else None
+
+
+def _same_honor_stage(a: str | None, b: str | None) -> bool:
+    if not a or not b:
         return False
+    if a == b:
+        return True
+    return "vote" not in (a, b) and "step" in (a, b)     # "advance in voting" is whichever step the other one names
+
+
+def _hall_kinds(text: str) -> set[str]:
+    """Which halls a headline names, read from the few words before each "Hall of Fame" ("NFL" and "Pro Football" are one)."""
+    kinds = set()
+    for m in _HALL_RE.finditer(text or ""):
+        before = " ".join(re.findall(r"[A-Za-z0-9&.'-]+", (text or "")[:m.start()])[-4:])
+        kind = next((k for k, pat in _HALL_KINDS if pat.search(before)), None)
+        if kind:
+            kinds.add(kind)
+    return kinds
+
+
+def same_honor(title: str, summary: str, posted_title: str) -> bool:
+    """One person's hall of fame news, reported twice: both headlines name a hall of fame and the same moment of its voting
+    (its vote or induction, or a step on the way to it: finalists, semifinalists), the same hall where both say which, and
+    share the person's name."""
+    if not _same_honor_stage(_honor_stage(title), _honor_stage(posted_title)):
+        return False
+    kinds, posted_kinds = _hall_kinds(title), _hall_kinds(posted_title)
+    if kinds and posted_kinds and not kinds & posted_kinds:
+        return False                                  # the Texas Sports Hall of Fame is not the Pro Football one
 
     def names(text: str) -> set[str]:
-        t = _HONOR_VOTE_RE.sub(" ", _HALL_RE.sub(" ", (text or "").replace("’", "'")))
+        t = _HONOR_STEP_RE.sub(" ", _HONOR_VOTE_RE.sub(" ", _HALL_RE.sub(" ", (text or "").replace("’", "'"))))
         for team in _ALL_TEAM_NAMES:
             t = _blank(t, team)
         words = {re.sub(r"'s$", "", w.lower()) for w in re.findall(r"\b[A-Z][a-z][\w'-]*", t)}

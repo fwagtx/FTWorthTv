@@ -2084,3 +2084,54 @@ def test_render_1423_a_stabbing_about_the_same_business_is_the_posted_stabbing(s
     why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
     assert not report.drafts, why
     assert why.get("a4e3183544bc8fb8", "").startswith("same news already posted: Woman stabbed in forehead"), why
+
+
+def test_render_1438_two_outlets_hall_of_fame_finalists_story_is_one_story(settings, monkeypatch):
+    """Dec 29, render 1438: WFAA Sports' "Cowboys legends Jason Witten, Darren Woodson named 2027 Pro Football Hall of Fame
+    finalists" waited on the day's spent sports cap, carried to the next morning, ninety minutes after CBS News Texas's "Cowboys
+    legends Witten, Woodson advance in voting process for NFL Hall of Fame's 2027 class" went out (2:46 pm). The repeat check of
+    a hall of fame read only its vote or induction: a step on the way to the vote, told by two outlets, is news once too."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import same_honor
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    posted = "Cowboys legends Witten, Woodson advance in voting process for NFL Hall of Fame's 2027 class"
+    title = "Cowboys legends Jason Witten, Darren Woodson named 2027 Pro Football Hall of Fame finalists"
+    assert same_honor(title, "", posted) and same_honor(posted, "", title)
+    assert same_honor("Witten, Woodson Named Pro Football Hall Of Fame Finalists", "", posted)
+    # another finalist, the vote that follows, a vote that names the person's finalist years, another hall, an earlier step,
+    # or the same man in other news: not the news we posted
+    for a, b in (("Andre Johnson named 2027 Pro Football Hall of Fame finalist", posted),
+                 ("Jason Witten elected to Pro Football Hall of Fame", posted),
+                 ("Jason Witten elected to Pro Football Hall of Fame in his third year as a finalist", title),
+                 ("Witten, Woodson named finalists for election to Pro Football Hall of Fame",
+                  "Jason Witten elected to Pro Football Hall of Fame"),
+                 ("Jason Witten named Texas Sports Hall of Fame finalist", posted),
+                 ("Witten, Woodson named Pro Football Hall of Fame semifinalists", title),
+                 ("Witten reflects on his long wait for the Hall of Fame", posted)):
+        assert not same_honor(a, "", b), (a, b)
+    state = State(settings.state_path)
+    cbs = Story(id="c616908b04e3ef28", source="CBS News Texas", source_kind="rss", title=posted,
+                published=datetime(2026, 12, 29, 19, 40, tzinfo=timezone.utc),
+                url="https://www.cbsnews.com/texas/news/cowboys-witten-woodson-pro-football-hall-of-fame-finalists/",
+                summary="Two Dallas Cowboys greats moved a step closer to Canton.")
+    at = datetime(2026, 12, 29, 20, 46, tzinfo=timezone.utc)          # Monday Dec 29, 2:46 pm
+    state.record(PostDraft(story=cbs, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    held = datetime(2026, 12, 29, 22, 13, tzinfo=timezone.utc)
+    state.defer("c603799876ab7644", title, "daily cap for sports reached", held)
+    state.save()
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    wfaa = Story(id="c603799876ab7644", source="WFAA Sports", source_kind="rss", title=title,
+                 summary="Witten and Woodson are among 15 candidates still in contention for the Hall of Fame's Class of 2027, "
+                         "which will be announced Feb. 13.",
+                 url="https://www.wfaa.com/article/sports/nfl/cowboys/cowboys-legends-jason-witten-darren-woodson-named-pro-football-"
+                     "hall-of-fame-finalists/287-0d5c3a51",
+                 published=datetime(2026, 12, 29, 21, 5, 15, tzinfo=timezone.utc), category_hint="sports", always_relevant=True)
+    # the next morning's first render, the sports cap spent no more
+    report = run(settings, now=datetime(2026, 12, 30, 12, 12, tzinfo=timezone.utc), stories=[wfaa], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why.get("c603799876ab7644", "").startswith("same news already posted: Cowboys legends Witten, Woodson"), why
