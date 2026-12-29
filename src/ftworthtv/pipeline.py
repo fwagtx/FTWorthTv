@@ -1092,6 +1092,28 @@ _WEATHER_HAZARD_RE = re.compile(r"\b(?:warnings?|advisor(?:y|ies)|severe|storms?
                                 r"flood\w*|freez\w*|frost|ice|icy|sleet|snow\w*|wintry|winter weather|heat|record|fire weather|"
                                 r"red flag|blizzard|damaging|weather (?:alert |impact |aware )?days?|(?:tornado|flood|winter storm|"
                                 r"fire weather|freeze|frost) watch(?:es)?)\b", re.I)
+# Dec 29, render 1416: CBS Texas's YouTube "North Texas sees freezing mornings as afternoons warm into 60s ahead of New Year's
+# Eve" ("Temperatures will continue to warm and will reach the 70s by New Year's Eve"), made at 6:56 am, was drafted for 9:21
+# beside the 8:06 NWS forecast ("Mostly cloudy and a high of 58 in Fort Worth today"): "freezing" read as a freeze, which is news
+# of its own. Cold mornings in a forecast whose headline warms the afternoons are the season's everyday weather; a freeze
+# tonight, a hard freeze, freezing rain or a freeze warning are still news
+_COLD_MORNINGS_RE = re.compile(r"\b(?:freezing|frost|sub-?freezing|below[- ]freezing)\s+(?:mornings?|starts?|lows?|nights?)\b", re.I)
+_WARMING_RE = re.compile(r"\bwarm(?:s|ing)?\s+(?:up|into|to|back)\b|\bwarm-?ups?\b|"
+                         r"\bwarming\b(?!\s+(?:centers?|centres?|stations?|shelters?|sites?|locations?|spaces?))|\bwarmer\b|\bmilder\b",
+                         re.I)
+
+
+def weather_hazard(text: str) -> bool:
+    """Does a station's weather story name a hazard (storms, a watch or a warning, a freeze, record heat)? The cold mornings of a
+    warming forecast ("freezing mornings as afternoons warm into 60s") are no freeze (render 1416)."""
+    hits = list(_WEATHER_HAZARD_RE.finditer(text or ""))
+    if not hits:
+        return False
+    if not _WARMING_RE.search(text or ""):
+        return True
+    mornings = [m.span() for m in _COLD_MORNINGS_RE.finditer(text or "")]
+    return any(not any(a <= h.start() < b for a, b in mornings) for h in hits)
+
 
 # Dec 13, render 842: FOX 4's "Rain, thunderstorms Sunday ahead of freezing temperatures in North Texas" went out at 12:55
 # ("... before even colder temperatures settle into the region"), and by evening WFAA's "Light sleet, snow possible for parts of
@@ -1130,7 +1152,7 @@ def _nws_forecast_near(state, story, now, hours: float = 6) -> str:
     (render 306), what counts is when the forecast was made, not only when the feed brought it: a station forecast published
     within `hours` of the NWS post is the same forecast however late a render reaches it."""
     from datetime import datetime as _dt, timezone as _tz
-    if _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}") or weather_response(story.title):
+    if weather_hazard(f"{story.title or ''} {story.summary or ''}") or weather_response(story.title):
         return ""                            # a shelter or a closure is no forecast (render 869)
     pub = story.published
     if pub is not None and pub.tzinfo is None:
@@ -1223,7 +1245,7 @@ def _same_day_forecast(state, story, tz) -> str:
     in its title or lead) for that day alone, naming no rain or fire danger the posted headline did not (render 931). Returns
     the posted forecast's title, or ''. A forecast that looks ahead (tonight, tomorrow, the weekend) is the next forecast."""
     from datetime import datetime as _dt, timezone as _tz
-    if not story.published or _WEATHER_HAZARD_RE.search(f"{story.title or ''} {story.summary or ''}"):
+    if not story.published or weather_hazard(f"{story.title or ''} {story.summary or ''}"):
         return ""                            # an everyday forecast only: a storm day's updates meet the six-hour holds
     pub = story.published if story.published.tzinfo else story.published.replace(tzinfo=_tz.utc)
     day = pub.astimezone(tz)

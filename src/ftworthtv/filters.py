@@ -3325,7 +3325,12 @@ _VERDICT_VOICE_RE = re.compile(
     r"\b(?:brilliantly|mindlessly|masterfully|bafflingly|maddeningly)\s+(?:led|thrown|threw|throws|played|plays|handled|managed|"
     r"coached|called|executed|squandered|blown|blew)\b|"
     r"\b(?:can[’']?t|cannot|can not) be questioned\b|\bthere(?:['’]s| is) no (?:denying|doubting)\b|\bmake no mistake\b|"
-    r"\blove (?:him|her|them) or hate (?:him|her|them)\b", re.I)
+    r"\blove (?:him|her|them) or hate (?:him|her|them)\b|"
+    # Dec 29, render 1416: Texas Monthly's "Texas Republicans Are Spending Their Last Weeks in Office Doling Out Favors to Big
+    # Corporations" was drafted as a Texas politics card under the governor's portrait, captioned "Corruption was a major issue
+    # in the midterm elections. Greg Abbott and others are doing their best to prove their anti-corruption critics right.": a
+    # writer saying someone proves the critics right is the writer's verdict, and on our page it would be ours
+    r"\bprov(?:e|es|ed|ing) (?:their|his|her|its|the) (?:[\w-]+ ){0,2}critics right\b", re.I)
 
 
 def verdict_voice(summary: str) -> bool:
@@ -7175,7 +7180,14 @@ _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(
                    # went out at 6:27: police words for a blade are a stabbing too
                    ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stab wounds?|cutting instrument|sharp(?:-edged)? weapon|"
                                            r"knife attack)\b", re.I)),
-                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b", re.I)),
+                   # Dec 29, render 1416: FOX 4's "Mansfield pedestrian killed after being hit by multiple cars on US 287" was
+                   # drafted for 8:56 am, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out
+                   # (6:51; "an adult man was hit and killed on southbound U.S. 287"): neither headline says "crash", and the
+                   # deadly-incident match found no kind of incident in either. A pedestrian hit or killed by a vehicle is a crash
+                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b|"
+                                        r"\bpedestrians?\s+(?:(?:was|were|is|are)\s+)?(?:killed|dies|died|dead|struck|hit|run over)\b|"
+                                        r"\b(?:hit|struck|run over|mowed down)\s+by\s+(?:(?:an?|the|multiple|several|two|three|\d+)\s+)?"
+                                        r"(?:[\w-]+\s+)?(?:cars?|vehicles?|trucks?|drivers?|motorists?|SUVs?|pickups?|trains?)\b", re.I)),
                    ("fire", re.compile(r"\b(?<!open )(?<!opens )(?<!opened )(?<!opening )(?<!return )(?<!returns )(?<!returned )"
                                        r"(?<!returning )(?:fire|blaze)\b", re.I)))
 

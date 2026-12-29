@@ -4483,6 +4483,13 @@ def write_copy(story: Story, settings: Settings, now: datetime, *, force_templat
         # the caption kept the columnist's voice once that line was cut as boilerplate
         return PostCopy(skip=True, skip_reason="a column: the page introduces itself as one", category=story.category or "other",
                         headline=truncate(story.title, 110, ""), caption="", first_comment="", hashtags=[], image_query="", location=""), "template"
+    from .filters import verdict_voice
+    if story.source_kind == "rss" and not story.official and verdict_voice(story.summary or ""):
+        # Dec 29, render 1416: a dek that passes judgment ("... doing their best to prove their anti-corruption critics right")
+        # may come with the page, after the filter read the feed's teaser
+        return PostCopy(skip=True, skip_reason="a column's rhetoric: the lead grades someone in the writer's own voice",
+                        category=story.category or "other", headline=truncate(story.title, 110, ""), caption="",
+                        first_comment="", hashtags=[], image_query="", location=""), "template"
     if story.source_kind == "rss" and not story.official and roundup_without_picks(story.title, story.summary or ""):
         # Dec 3, render 477: CultureMap's "These are the 19 best things to do in Fort Worth this weekend" came with its intro
         # only ("... Below are the best ways to spend your free time this weekend. ... City of Grapevine…"): the caption would

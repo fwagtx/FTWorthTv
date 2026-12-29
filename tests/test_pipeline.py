@@ -1787,3 +1787,85 @@ def test_render_1410_one_indictment_told_by_two_outlets_is_one_post(settings, no
                                  nbc_title)
     assert not same_charges_case("Fort Worth approves $300 million bond for road repairs", "The council voted 9-0.", fox_title)
     assert not same_charges_case("Man sentenced to 18 years in bank fraud scheme", "A judge sentenced the man Tuesday.", nbc_title)
+
+
+def test_render_1416_a_pedestrian_crash_a_warming_forecast_and_a_verdict_dek(settings):
+    """Dec 29, render 1416 (the re-render of 1415). FOX 4's "Mansfield pedestrian killed after being hit by multiple cars on US
+    287" was drafted for 8:56 am, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out (6:51):
+    neither headline says "crash", so the deadly-incident match found no kind of incident. CBS Texas's YouTube "North Texas sees
+    freezing mornings as afternoons warm into 60s ahead of New Year's Eve" was drafted for 9:21 beside the 8:06 NWS forecast:
+    "freezing" read as a freeze. Texas Monthly's "Texas Republicans Are Spending Their Last Weeks in Office Doling Out Favors to
+    Big Corporations" was drafted under the governor's portrait with a dek that passes judgment in the writer's voice."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv import pipeline
+    from ftworthtv.filters import filter_stories, same_fatal_incident, verdict_voice
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    from ftworthtv.writer import write_copy
+    now = datetime(2026, 12, 29, 13, 32, tzinfo=timezone.utc)
+
+    # 1. one pedestrian's death on US 287, told by two outlets
+    posted = "Pedestrian killed on Mansfield Highway Monday night"
+    fox = "Mansfield pedestrian killed after being hit by multiple cars on US 287"
+    fox_lead = ("A man died late Monday night after multiple cars hit him on a Mansfield highway, shutting down southbound lanes "
+                "into the Tuesday morning commute. Mansfield police responded to a major crash on southbound U.S. 287 around 10:55 "
+                "p.m. on Monday.")
+    assert same_fatal_incident(fox, fox_lead, posted)
+    assert same_fatal_incident("Pedestrian dies after being hit by multiple cars on Mansfield Highway", "", posted)
+    assert same_fatal_incident("Pedestrian struck and killed by pickup in Mansfield", "", posted)
+    # an arrest is news, and so is another city's death; a pedestrian hurt is not the death we posted
+    assert not same_fatal_incident("Driver arrested after Mansfield pedestrian killed on US 287", "", posted)
+    assert not same_fatal_incident("Arlington pedestrian killed after being struck by a car", "", posted)
+    assert not same_fatal_incident("Mansfield pedestrian hurt after being hit by a car", "", posted)
+    assert not same_fatal_incident("Mansfield man killed after being hit by stray gunfire", "", posted)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"4500a42da55bf159": {"at": "2026-12-29T06:51:00-06:00", "category": "traffic", "kind": "rss",
+                                                 "scope": "local", "source": "NBC 5 DFW", "title": posted,
+                                                 "lead": "Police say an adult man was hit and killed on southbound U.S. 287."}}
+    state.save()
+    story = Story(id="9bc64f9c20506f76", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=fox_lead,
+                  url="https://www.fox4news.com/news/mansfield-pedestrian-killed-after-being-hit-multiple-cars-us-287",
+                  published=datetime(2026, 12, 29, 12, 54, 36, tzinfo=timezone.utc), category_hint="traffic",
+                  always_relevant=True)
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(why.startswith(f"same news already posted: {posted[:20]}") for _, why in report.skipped), report.skipped
+
+    # 2. the cold mornings of a warming forecast are the everyday forecast the NWS post already tells
+    title = "North Texas sees freezing mornings as afternoons warm into 60s ahead of New Year’s Eve"
+    teaser = "Temperatures will continue to warm and will reach the 70s by New Year's Eve across North Texas."
+    assert not pipeline.weather_hazard(f"{title} {teaser}")
+    for hazard in ("Hard freeze tonight before temperatures warm up this weekend", "Freezing rain early, warmer by afternoon",
+                   "Freeze warning: freezing nights before a warm-up", "Freezing temperatures arrive tonight in North Texas",
+                   "Freezing nights ahead as warming centers open across Fort Worth"):
+        assert pipeline.weather_hazard(hazard), hazard
+    state.data["posted"] = {"forecast-2026-12-29": {"at": "2026-12-29T08:06:00-06:00", "category": "weather",
+                                                    "kind": "nws_forecast", "title": "Fort Worth forecast for Tuesday, December 29"}}
+    cbs = Story(id="53209b484ad8a222", source="CBS Texas", source_kind="video", title=title, summary=teaser,
+                url="https://www.youtube.com/watch?v=QkJZIq4OmMM",
+                published=datetime(2026, 12, 29, 12, 56, 12, tzinfo=timezone.utc), category_hint="weather")
+    assert pipeline._nws_forecast_near(state, cbs, now) == "08:06"
+    hard = Story(id="hard", source="CBS Texas", source_kind="video", title="Hard freeze tonight before temperatures warm up",
+                 summary="", url="https://www.youtube.com/watch?v=x", published=cbs.published, category_hint="weather")
+    assert pipeline._nws_forecast_near(state, hard, now) == ""          # a hard freeze is news of its own
+
+    # 3. a dek that passes judgment in the writer's voice is a column's rhetoric, from the feed or from the page
+    dek = ("Corruption was a major issue in the midterm elections. Greg Abbott and others are doing their best to prove their "
+           "anti-corruption critics right.")
+    assert verdict_voice(dek)
+    assert verdict_voice("The Mavericks proved the critics right again on Tuesday night.")
+    assert not verdict_voice("“We proved our critics wrong,” coach Sonny Dykes said Sunday.")
+    assert not verdict_voice("Critics say the governor's appointments reward donors; his office says they were made on merit.")
+    tm = Story(id="65659d03a93a19a7", source="Texas Monthly", source_kind="rss",
+               title="Texas Republicans Are Spending Their Last Weeks in Office Doling Out Favors to Big Corporations",
+               summary=dek, url="https://www.texasmonthly.com/news-politics/abbott-huffines-patrick-last-acts/",
+               published=datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc),
+               extra={"feed_tags": ["Politics & Policy", "Texas GOP", "Republican", "Elections 2026", "Corruption"]})
+    kept, dropped = filter_stories([tm], settings, State(settings.state_path.parent / "fresh.json"), now)
+    assert not kept and dropped[0][1].startswith("a column's rhetoric"), dropped
+    tm.summary = ("Lame ducks can still squawk. " + dek + " On November 3, Texas voters brought a dramatic and sudden end to "
+                  "thirty years of Republican control of the state.")
+    copy, _ = write_copy(tm, settings, now, force_template=True)
+    assert copy.skip and copy.skip_reason.startswith("a column's rhetoric"), copy.skip_reason
