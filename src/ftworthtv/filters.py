@@ -3360,6 +3360,47 @@ def other_metro_forecast(source: str, title: str, url: str) -> bool:
     return t.startswith("forecast") or "/forecast" in u or "-forecast" in u or "/weather/" in u
 
 
+# Dec 29, render 1413: WFAA Sports' "What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?"
+# (wfaa.com/article/sports/ncaa/weather-forecast-texas-longhorns-2027-rose-bowl/: "Rain is possible on New Year's Eve in
+# Pasadena, but it's expected to clear up for the big game") was filed as a Texas sports story under the render 1404 rule and
+# drafted as a text card: a headline that is the weather for a game played far from here is that city's forecast, whichever
+# team is playing. A coach or a betting line talking about the weather ("Sarkisian emphasizes ball security with heavy rain in
+# Rose Bowl forecast") is still the game's story, and a forecast for a game at home is our weather
+_GAME_WORDS = r"(?:bowl|games?|kickoff|kick-off|tailgat\w*|playoffs?|quarterfinals?|semifinals?|title game|championship game)"
+_GAME_FORECAST_RES = (
+    re.compile(r"^(?:what|which)(?:'s| is)? (?:the )?(?:kind of |type of |sort of )?weather\b.*\b" + _GAME_WORDS + r"\b", re.I),
+    re.compile(r"^(?:an? |the )?(?:early |updated |latest |first |final |extended |game[- ]?day )?(?:weather )?(?:forecast|outlook)s? "
+               r"(?:for|at|in|ahead of)\b.*\b" + _GAME_WORDS + r"\b", re.I),
+    re.compile(r"^(?:\S+\s+){0,4}?" + _GAME_WORDS + r"\s+(?:weather\s+)?(?:forecast|weather|outlook)\b", re.I),
+    re.compile(r"^(?:will it|will the weather|how (?:cold|hot|wet|warm|rainy) will it)\b.*\b" + _GAME_WORDS + r"\b", re.I),
+)
+# where the game is: a bowl played away from the Metroplex (not the Cotton, First Responder, Armed Forces or Frisco Bowl), fans
+# travelling to it, or "in <a place>"
+_AWAY_GAME_RE = re.compile(r"\b(?:travel(?:l)?ing|travels? to|road (?:game|trip)|away game)\b", re.I)
+_BOWL_RE = re.compile(r"\b([a-z][\w'’.&-]*)\s+bowl\b", re.I)
+_HOME_BOWLS = ("cotton", "responder", "forces", "frisco")
+_IN_PLACE_RE = re.compile(r"\b(?:in|at) (?!(?:January|February|March|April|May|June|July|August|September|October|November|"
+                          r"December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|New Year|Christmas)\b)[A-Z][a-z]+")
+_HOME_GAME_PLACES = ("dallas", "frisco", "irving", "plano", "denton", "mckinney", "garland", "grand prairie", "at&t stadium",
+                     "globe life", "cotton bowl", "amon carter", "dickies arena", "fair park", "texas motor speedway",
+                     "toyota stadium", "american airlines center")
+
+
+def away_game_forecast(title: str, summary: str = "") -> bool:
+    """'What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?', 'Early forecast for the 2026
+    Rose Bowl game': the headline is the weather for a game, the game is played somewhere else, and neither the headline nor
+    its teaser names a place of ours (render 1413)."""
+    t = (title or "").strip()
+    if not any(rx.search(t) for rx in _GAME_FORECAST_RES):
+        return False
+    text = f"{t} {summary or ''}"
+    low = text.lower()
+    if any(re.search(r"\b" + re.escape(p) + r"\b", low) for p in _OUR_TITLE_PLACES + TARRANT_SIDE_WORDS + _HOME_GAME_PLACES):
+        return False
+    return bool(_AWAY_GAME_RE.search(text) or _IN_PLACE_RE.search(text)
+                or any(m.group(1).lower() not in _HOME_BOWLS for m in _BOWL_RE.finditer(text)))
+
+
 # Nov 26, render 264: FOX 4's "Top Dallas Police spokesperson reinstated after public integrity investigation" (a crime text
 # card): another DFW city's officials, hires, leaves and votes are that city's news. A crime there is still a crime story.
 # Dec 6, render 576: CBS News Texas's "Former Dallas mayors Laura Miller, Tom Leppert weigh in on the Mavericks arena development
@@ -10371,6 +10412,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and other_metro_forecast(story.source, story.title, story.url):
             dropped.append((story, "another metro's forecast"))
+            continue
+        if story.source_kind == "rss" and away_game_forecast(story.title, story.summary or ""):
+            dropped.append((story, "another region's weather: the forecast for a game played elsewhere"))   # render 1413
             continue
         story.relevance = local_relevance(story, keywords)
         story.extra.setdefault("scope", "local")

@@ -18737,3 +18737,42 @@ def test_render_1409_a_dated_dateline_a_partnership_release_and_a_your_business_
     assert reasons["r1409-1"].startswith("two companies' release on their partnership"), reasons
     assert reasons["r1409-3"].startswith("a press release (its dateline carries the sender's full date"), reasons
     assert reasons["r1409-2"].startswith("a column's advice to the reader"), reasons
+
+
+def test_render_1413_the_forecast_for_a_game_played_elsewhere_is_that_citys_weather(settings, tmp_path):
+    """Dec 29, render 1413: WFAA Sports' "What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?"
+    ("Rain is possible on New Year's Eve in Pasadena, but it's expected to clear up for the big game") went to the sports desk
+    under the render 1404 rule and was drafted as a Texas sports text card. The forecast for a game played far from here is that
+    city's weather, whichever team is playing; a coach or a betting line on the weather, and a forecast for a game at home, are not."""
+    from ftworthtv.filters import away_game_forecast, filter_stories
+    from ftworthtv.state import State
+    wfaa = "What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?"
+    lead = "Rain is possible on New Year's Eve in Pasadena, but it's expected to clear up for the big game."
+    assert away_game_forecast(wfaa, lead)
+    assert away_game_forecast(wfaa)                     # render 1402 saw the headline alone
+    assert away_game_forecast("Early forecast for the 2026 Rose Bowl game")
+    assert away_game_forecast("2027 Rose Bowl weather forecast: Rare meteorological event threatening to dump rain on CFP "
+                              "quarterfinal")
+    assert away_game_forecast("What kind of weather should Cowboys fans expect for Sunday's game in Green Bay?")
+    # a coach, or a betting line, on the weather is the game's story (render 1404)
+    assert not away_game_forecast("Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast",
+                                  "With heavy rain in the forecast for Friday's Rose Bowl, Texas head coach Steve Sarkisian "
+                                  "stressed the importance of ball security.")
+    assert not away_game_forecast("Worsening weather forecast for Rose Bowl impacts betting line")
+    # our own weather, and a game at home
+    assert not away_game_forecast("North Texas weekend weather forecast for early 2027",
+                                  "North Texas experiences cooler temperatures after Christmas, with a chance of rain early 2027.")
+    assert not away_game_forecast("What kind of weather should fans expect for TCU's home game Saturday?")
+    assert not away_game_forecast("Forecast for the Cotton Bowl: rain for fans tailgating at AT&T Stadium")
+    assert not away_game_forecast("What kind of weather should Longhorns fans expect at Friday's game?",
+                                  "Rain is possible in Arlington before kickoff.")
+
+    now = datetime(2026, 12, 29, 12, 12, tzinfo=timezone.utc)
+    story = Story(id="r1413-wfaa", source="WFAA Sports", source_kind="rss", title=wfaa, summary=lead,
+                  url="https://www.wfaa.com/article/sports/ncaa/weather-forecast-texas-longhorns-2027-rose-bowl/"
+                      "287-abc0d2f5-774c-4b14-8ee3-575b3beab1db",
+                  published=datetime(2026, 12, 29, 12, 2, 21, tzinfo=timezone.utc),
+                  extra={"feed_tags": ["ncaa", "sports", "forecast", "weather"]})
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
+    assert not kept, kept
+    assert dropped[0][1] == "another region's weather: the forecast for a game played elsewhere", dropped
