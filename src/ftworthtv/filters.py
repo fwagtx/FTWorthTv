@@ -816,7 +816,10 @@ def magazine_section(url: str) -> bool:
 
 # Dec 28, render 1399: Deadline's "Daniel Lillford Dies: Character Actor Played Private/Colonel Leslie Dancer On 'Trailer Park
 # Boys'" was dropped as "a studio's teaser or trailer" on the show's name: a trailer park is a place, not a studio's trailer
-_TEASER_RE = re.compile(r"\b(?:teasers?|trailers?(?!\s+(?:parks?|homes?|courts?)\b)|first look|sneak peek|sneak preview|promo|"
+# (Dec 28, render 1403: CBS Sports' "Use DraftKings promo code to get $150 in bonus bets for Giants vs. Lions" was labelled a
+# studio's teaser: a promo code is a sportsbook's or a store's pitch, and the betting rule names it)
+_TEASER_RE = re.compile(r"\b(?:teasers?|trailers?(?!\s+(?:parks?|homes?|courts?)\b)|first look|sneak peek|sneak preview|"
+                        r"promo(?!\s+codes?\b)|"
                         r"clip shows|footage shows)\b", re.I)
 
 
@@ -8837,7 +8840,13 @@ _NOT_EVENTS_RE = re.compile(r"\bfair(?=\s+(?:maps?|districts?|redistricting|line
                             r"play|game|deal|treatment|use|market|value|lending|competition|labor|trade|warning|process|"
                             r"questions?|enough|weather|skies|oaks|and (?:square|balanced|impartial|equitable|transparent|"
                             r"just|honest|accurate|reasonable))\b)|\bfair(?=\s*\?)|"
-                            r"\b(?:free and|not|isn't|wasn't|be|unfair and|it's|that's|is it|was it|it is|that is|is that) fair\b",
+                            r"\b(?:free and|not|isn't|wasn't|be|unfair and|it's|that's|is it|was it|it is|that is|is that) fair\b|"
+                            # Dec 28, render 1403: NBC 5's "Starting Friday, a major change will impact Texas Lottery sales" (a state
+                            # law: retailers must scan an ID for every lottery ticket from Jan. 1) was filed as events for "tickets" and
+                            # dropped as another metro's event: a lottery ticket, a scratch-off and a parking or traffic ticket are no
+                            # show's tickets
+                            r"\b(?:lottery|lotto|scratch[- ]?off|scratchers?|powerball|mega millions|parking|speeding|traffic|"
+                            r"red[- ]light|toll|citation)\s+tickets?\b",
                             re.I)
 # Dec 24, render 1231: CultureMap's lead "Ella Langley's Fort Worth-shot music video made headlines" scored a crime word: a
 # place or a word joined to "shot" by a hyphen ("Fort Worth-shot", "locally-shot", "a flu-shot clinic", "a long-shot bid")
@@ -8908,7 +8917,17 @@ _SCENE_OVER_RE = re.compile(r"\b(?:ends?|ended|over|arrested|in custody|surrende
                             # was dropped as a scene still under way: an arrest the headline puts after the scene ended it
                             # ("resists arrest", "an arrest warrant" and "after an arrest attempt" do not)
                             r"\b(?:before|after|following|leads?\s+to|led\s+to)\s+(?:an?\s+|his\s+|her\s+|their\s+|the\s+)?"
-                            r"arrests?\b(?!\s+(?:warrants?|attempts?))|\barrests?\s+made\b", re.I)
+                            r"arrests?\b(?!\s+(?:warrants?|attempts?))|\barrests?\s+made\b|"
+                            # Dec 28, render 1403: CBS News Texas's "Irving DWI suspect shot, killed by officers after police chase,
+                            # standoff and exchange of gunfire in Dallas, officials say" was dropped as a police scene under way since
+                            # the story's own time: a standoff the headline puts after "after" is over, and so is one whose suspect
+                            # officers shot or killed ("after the standoff began" and "SWAT standoff after a shooting" are not)
+                            r"\b(?:after|following)\b[^.;:!?]{0,40}?\b(?:standoffs?|manhunts?|lockdowns?|hostage situations?)\b"
+                            r"(?!\s+(?:began|begins|started|starts|continues|continued|drags|enters|entered|stretches|grows))|"
+                            r"\b(?:shot|killed)(?:,?\s+(?:and\s+)?killed)?\s+by\s+(?:police|officers?|deputies|deputy|troopers?|swat|"
+                            r"authorities|law enforcement)\b|"
+                            r"\bsuspect\s+(?:is\s+)?(?:dead|dies|died|killed)\b|\b(?:dies|dead)\s+after\s+(?:an?\s+|the\s+)?"
+                            r"(?:\S+\s+){0,2}?standoff\b", re.I)
 
 
 def active_scene(title: str) -> bool:

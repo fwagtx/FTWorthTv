@@ -18551,3 +18551,45 @@ def test_render_1402_a_teams_execution_is_not_the_death_penalty():
             ("Former Texas A&M player's execution set for March", "He was sentenced to death in 2004.", "sports")):
         story = Story(id="x", source="KXAN Austin", source_kind="rss", title=title, summary=summary, url="u", category_hint=hint)
         assert blocked(story, terms) == "execution", title
+
+
+def test_render_1403_a_scene_that_ended_lottery_tickets_and_promo_codes():
+    """Dec 28, render 1403: CBS News Texas's account of a standoff that ended with the suspect killed was dropped as a scene still
+    under way; NBC 5's statewide lottery law was filed as events for "tickets" and dropped as another metro's event; a sportsbook's
+    promo code was labelled a studio's teaser."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import active_scene, stale_scene, infer_category, _TEASER_RE, betting_promo
+    tz = ZoneInfo("America/Chicago")
+    ended = Story(id="cbs-irving", source="CBS News Texas", source_kind="rss",
+                  title="Irving DWI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, "
+                        "officials say",
+                  summary="Police said the suspect reached a dead end in the 400 block of North Cavender Street and then began "
+                          "ramming several police vehicles in an effort to escape.",
+                  url="https://www.cbsnews.com/texas/news/irving-suspect-standoff-12-28-26/",
+                  published=datetime(2026, 12, 28, 18, 5, tzinfo=timezone.utc))
+    assert stale_scene(ended, datetime(2026, 12, 29, 0, 12, tzinfo=timezone.utc), tz) == ""
+    for title in ("Fort Worth police: man dead after hours-long standoff",
+                  "Suspect killed by police after SWAT standoff in Haltom City",
+                  "Suspect dies after standoff with Fort Worth police",
+                  "Classes resume after lockdown at Arlington high school"):
+        assert not active_scene(title), title
+    for title in ("SWAT standoff under way after man fires at officers in Arlington",
+                  "Hours after the standoff began, SWAT remains outside Fort Worth home",
+                  "Man barricaded inside Arlington home after shooting wife, police say",
+                  "Manhunt continues after deputy shot in Johnson County",
+                  "SWAT standoff: man who shot, killed neighbor barricaded in Fort Worth home"):
+        assert active_scene(title), title                      # still going on
+    lottery = Story(id="nbc-lottery", source="NBC 5 DFW", source_kind="rss",
+                    title="Starting Friday, a major change will impact Texas Lottery sales",
+                    summary="Starting Jan. 1, retailers selling Texas Lottery tickets will be required by state law to electronically "
+                            "verify the age of every customer purchasing a ticket.",
+                    url="https://www.nbcdfw.com/news/local/texas-lottery-sales/1/",
+                    published=datetime(2026, 12, 28, 23, 58, tzinfo=timezone.utc))
+    assert infer_category(lottery) != "events"
+    concert = Story(id="tix", source="CultureMap Fort Worth", source_kind="rss",
+                    title="Tickets on sale Friday for Dickies Arena concert", summary="", url="u")
+    assert infer_category(concert) == "events"                 # a show's tickets are still the events desk's
+    assert not _TEASER_RE.search("Use DraftKings promo code to get $150 in bonus bets for Giants vs. Lions")
+    assert _TEASER_RE.search("New Avengers promo shows Doctor Doom")
+    assert betting_promo("Use DraftKings promo code to get $150 in bonus bets for Giants vs. Lions, Monday Night Football, NFL "
+                         "betting", "", "https://www.cbssports.com/betting/news/x")
