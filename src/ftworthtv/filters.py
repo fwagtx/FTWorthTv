@@ -3997,7 +3997,10 @@ def digest_title(title: str) -> bool:
 
 
 _BLOTTER_RE = re.compile(r"\b(?:stable condition|no injuries|minor injuries|non-life-threatening|non life-threatening|expected to survive|no arrests?|"
-                         r"one person (?:shot|injured|hurt)|1 (?:shot|injured|hurt)|burglar|car break-ins?|shoplift|"
+                         # Dec 29, render 1417: WFAA's "'A sad icky feeling' | Another Dallas business burglary caught on
+                         # camera" (a Bishop Arts break-in, no one hurt) was drafted for 9:21 am: "burglar" never read "burglary"
+                         r"one person (?:shot|injured|hurt)|1 (?:shot|injured|hurt)|burglar(?:s|y|ies|ized|izes|ize)?|"
+                         r"car break-ins?|shoplift|"
                          # Nov 27, render 297: WFAA's "Man attempts to set fire to Dallas Family Dollar, DFR says" (put out quickly,
                          # no one hurt) was drafted a day later: an attempted arson at another city's store is that city's blotter
                          r"attempts? to set (?:a )?fire|set(?:s|ting)? (?:a )?fires? (?:to|at|in|inside)|arson\w*|vandal\w*|graffiti|"
@@ -7167,6 +7170,27 @@ _INCIDENT_CITIES = ("fort worth", "arlington", "grand prairie", "mansfield", "bu
                     "little elm", "the colony", "sachse", "farmers branch", "balch springs", "duncanville", "desoto", "cedar hill",
                     "midlothian", "waxahachie", "red oak", "glenn heights", "roanoke", "trophy club", "haslet", "aledo",
                     "willow park", "granbury", "springtown", "decatur", "celina", "forney", "university park", "highland park")
+# Dec 29, renders 1416-1417: a person on foot hit or killed by a vehicle is a crash, however the headline puts it: FOX 4's
+# "Mansfield pedestrian killed after being hit by multiple cars on US 287", and CBS News Texas's "3 cars fatally hit man on North
+# Texas highway, police say", drafted for 8:56 am under the library's Dallas skyline two hours after the 6:51 post of the same
+# death. Never a bullet, a storm or lightning: a vehicle does the hitting
+_VEHICLE_WORDS = (r"(?:cars?|vehicles?|trucks?|pickups?|pickup trucks?|SUVs?|vans?|bus(?:es)?|trains?|18-wheelers?|semis?|"
+                  r"semi-trucks?|tractor-trailers?|drivers?|motorists?)")
+VEHICLE_HIT_RE = re.compile(
+    r"\bpedestrians?\s+(?:(?:was|were|is|are)\s+)?(?:killed|dies|died|dead|struck|hit|run over)\b|"
+    r"\b(?:hit|struck|run over|mowed down)\s+(?:and killed\s+)?by\s+(?:(?:an?|the|multiple|several|two|three|\d+)\s+)?"
+    r"(?:[\w-]+\s+)?" + _VEHICLE_WORDS + r"\b|"
+    r"\b" + _VEHICLE_WORDS + r"\s+(?:\w+ly\s+)?(?:hits?|struck|strikes?|kill(?:s|ed)?|runs? over|ran over|mow(?:s|ed)? down)\s+"
+    r"(?:an?\s+|the\s+)?(?:[\w-]+\s+)?(?:m[ae]n|wom[ae]n|pedestrians?|person|people|child(?:ren)?|boys?|girls?|teens?|"
+    r"teenagers?|cyclists?|bicyclists?|joggers?|walkers?|toddlers?)\b", re.I)
+
+
+def vehicle_hit(title: str) -> bool:
+    """'3 cars fatally hit man on North Texas highway': a person on foot or on a bike hit or killed by a vehicle, which is a
+    crash (and a happening, whose picture is of it or none) however the headline puts it (renders 1416-1417)."""
+    return bool(VEHICLE_HIT_RE.search(title or ""))
+
+
 # Dec 13, render 815: FOX 4's "Teen charged with murder of 17-year-old girl after opening fire on vehicle in Fort Worth" was a
 # fire to the incident kinds and no shooting: opening or returning fire is a shooting, and a fire only when nobody did
 # Dec 20, render 1087: NBC 5's "Argument between two men ends in fatal Fort Worth shooting" was drafted 40 minutes after FOX 4's
@@ -7184,10 +7208,8 @@ _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(
                    # drafted for 8:56 am, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out
                    # (6:51; "an adult man was hit and killed on southbound U.S. 287"): neither headline says "crash", and the
                    # deadly-incident match found no kind of incident in either. A pedestrian hit or killed by a vehicle is a crash
-                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b|"
-                                        r"\bpedestrians?\s+(?:(?:was|were|is|are)\s+)?(?:killed|dies|died|dead|struck|hit|run over)\b|"
-                                        r"\b(?:hit|struck|run over|mowed down)\s+by\s+(?:(?:an?|the|multiple|several|two|three|\d+)\s+)?"
-                                        r"(?:[\w-]+\s+)?(?:cars?|vehicles?|trucks?|drivers?|motorists?|SUVs?|pickups?|trains?)\b", re.I)),
+                   ("crash", re.compile(r"\b(?:crash(?:es|ed)?|wrecks?|wrecked|collisions?|hit-and-run)\b|" + VEHICLE_HIT_RE.pattern,
+                                        re.I)),
                    ("fire", re.compile(r"\b(?<!open )(?<!opens )(?<!opened )(?<!opening )(?<!return )(?<!returns )(?<!returned )"
                                        r"(?<!returning )(?:fire|blaze)\b", re.I)))
 
@@ -7387,11 +7409,19 @@ def _visitor(title: str) -> tuple[str, str] | None:
     return (home, other) if other else None
 
 
+_INCIDENT_REGION_RE = re.compile(r"\b(?:north texas|north central texas|dfw|d-fw|metroplex|tarrant county)\b", re.I)
+
+
 def same_fatal_incident(title: str, summary: str, posted_title: str) -> bool:
     """One deadly incident told twice: the same city and the same kind of incident, a death in both headlines, and nothing
     newer in the second (an arrest, a charge, a name, a second incident). The pipeline checks it over 18 hours only, since
     a city can have two such incidents in two days."""
     city = _incident_city(title)
+    if not city and _INCIDENT_REGION_RE.search(title or ""):
+        # Dec 29, render 1417: CBS News Texas's "3 cars fatally hit man on North Texas highway, police say" named the region
+        # only, and its lead the city ("The Mansfield Police Department is investigating ..."): a headline that names no city
+        # but the region takes the city its story's opening names
+        city = _incident_city((summary or "")[:400])
     if not city or city != _incident_city(posted_title):
         return False
     kinds = [k for k, rx in _INCIDENT_KINDS if rx.search(title or "")]

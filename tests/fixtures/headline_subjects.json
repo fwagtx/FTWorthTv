@@ -1788,10 +1788,15 @@
   "body": "North Texas is off to a chilly start Monday morning, with temperatures in the 20s and 30s. You'll need a jacket to start the day, with a sweatshirt and sunglasses for the afternoon. Highs warm into the lower 60s later today.",
   "category": "weather",
   "mode": "beat",
-  "library_topics": ["skyline", "downtown"],
+  "library_topics": [
+   "skyline",
+   "downtown"
+  ],
   "sky": "blue",
   "month": 12,
-  "not_photos": ["assets/photos/skyline/downtown-fort-worth-in-2015-jpg.jpg"],
+  "not_photos": [
+   "assets/photos/skyline/downtown-fort-worth-in-2015-jpg.jpg"
+  ],
   "lesson": "Dec 28 (render 1374): CBS News Texas's forecast of a sunny, dry afternoon was drafted with the 2015 downtown skyline under a flat overcast sky: a forecast's picture shows the sky its weather calls for"
  },
  {
@@ -1857,5 +1862,13 @@
    "downtown"
   ],
   "lesson": "Dec 28 (render 1412): WFAA's historian was drafted with the library's Trimble Hall for \"UT Arlington\"; \"Historian from UT Arlington\" says who he is, as \"Fort Worth ISD teen\" does, and Cuba is where he had been: his own picture or none, never the campus, its city or the country, nor a search for the school once Cuba is set aside"
+ },
+ {
+  "title": "3 cars fatally hit man on North Texas highway, police say",
+  "body": "The Mansfield Police Department is investigating after they say witnesses reported that three cars hit a man late Monday night, leading to his death.",
+  "category": "traffic",
+  "mode": "beat",
+  "happened": true,
+  "lesson": "Dec 29 (render 1417): CBS News Texas's account of the US 287 pedestrian death in Mansfield was drafted with the library's Dallas skyline because \"cars fatally hit man\" held no happening word; a person on foot or on a bike hit or killed by a vehicle is a crash in any voice, a picture of it or none"
  }
 ]

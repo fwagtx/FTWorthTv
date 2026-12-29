@@ -1764,7 +1764,10 @@ def happened(title: str, kind: str = "rss") -> bool:
     events, the calendar, viewer clips) bring their own pictures and are not affected."""
     if kind not in ("rss", "video"):
         return False
-    from ..filters import break_in, charged, fire_incident, handed_loss, space_launch_title, wedding
+    from ..filters import break_in, charged, fire_incident, handed_loss, space_launch_title, vehicle_hit, wedding
+    if vehicle_hit(title):
+        return True                       # Dec 29, render 1417: "3 cars fatally hit man on North Texas highway" drew the
+                                          # library's Dallas skyline: a person hit by a vehicle is a crash, a picture of it or none
     if handed_loss(title):
         return True                       # Dec 28, render 1389: "Jaguars send Cowboys to fourth straight loss" drew AT&T
                                           # Stadium: a team sent to a loss is a game's result, a picture of the game or none

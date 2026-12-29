@@ -1869,3 +1869,67 @@ def test_render_1416_a_pedestrian_crash_a_warming_forecast_and_a_verdict_dek(set
                   "thirty years of Republican control of the state.")
     copy, _ = write_copy(tm, settings, now, force_template=True)
     assert copy.skip and copy.skip_reason.startswith("a column's rhetoric"), copy.skip_reason
+
+
+def test_render_1417_a_crash_named_by_its_region_and_another_citys_burglary(settings):
+    """Dec 29, render 1417. CBS News Texas's "3 cars fatally hit man on North Texas highway, police say" was drafted for 8:56 am
+    under the library's Dallas skyline, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out
+    (6:51): the headline names the region and no city (its lead names Mansfield), and "cars fatally hit man" was no kind of
+    incident, so the deadly-incident match never joined them, and the picture planner read no crash. WFAA's "'A sad icky feeling'
+    | Another Dallas business burglary caught on camera" (a Bishop Arts break-in, no one hurt) was drafted as a text card for 9:21:
+    "burglar" never read "burglary", so Dallas's blotter was kept."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import another_citys_blotter, filter_stories, same_fatal_incident, vehicle_hit
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 29, 13, 46, tzinfo=timezone.utc)
+
+    # 1. the region's headline takes the city its lead names
+    posted = "Pedestrian killed on Mansfield Highway Monday night"
+    cbs = "3 cars fatally hit man on North Texas highway, police say"
+    lead = ("The Mansfield Police Department is investigating after they say witnesses reported that three cars hit a man late "
+            "Monday night, leading to his death. The department said it happened around 11 p.m. along the southbound lanes of "
+            "US-287.")
+    assert same_fatal_incident(cbs, lead, posted)
+    # another city's death in the lead, or a lead that names none, is not the death we posted
+    assert not same_fatal_incident(cbs, lead.replace("Mansfield", "Arlington"), posted)
+    assert not same_fatal_incident(cbs, "Police say three cars hit a man late Monday night.", posted)
+    # a headline that names its own city keeps it, whatever the lead says
+    assert not same_fatal_incident("3 cars fatally hit man on Arlington highway", lead, posted)
+    # a person on foot hit by a vehicle is a crash, however the headline puts it; a bullet, a storm or lightning is not
+    for t in (cbs, "Woman struck and killed by train in Fort Worth", "Teen killed after being hit by 18-wheeler in Arlington",
+              "Driver hits pedestrian on I-30", "Pickup fatally strikes cyclist in Benbrook"):
+        assert vehicle_hit(t) and happened(t), t
+    for t in ("Man hit by stray bullet in Dallas", "Cowboys hit by injuries", "Fort Worth hit by storms",
+              "Man struck by lightning at Lake Worth", "Train hits truck in Cleburne"):
+        assert not vehicle_hit(t), t
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"4500a42da55bf159": {"at": "2026-12-29T06:51:00-06:00", "category": "traffic", "kind": "rss",
+                                                 "scope": "local", "source": "NBC 5 DFW", "title": posted,
+                                                 "lead": "Police say an adult man was hit and killed on southbound U.S. 287."}}
+    state.save()
+    story = Story(id="7a988f0d7bc3e455", source="CBS News Texas", source_kind="rss", title=cbs, summary=lead,
+                  url="https://www.cbsnews.com/texas/news/deadly-mansfield-pedestrian-crashes-12-29-2026/",
+                  published=datetime(2026, 12, 29, 13, 35, 34, tzinfo=timezone.utc), category_hint="traffic",
+                  always_relevant=True)
+    settings.max_posts = 1
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    assert not report.drafts, [d.story.title for d in report.drafts]
+    assert any(why.startswith(f"same news already posted: {posted[:20]}") for _, why in report.skipped), report.skipped
+
+    # 2. another city's business burglary, no one hurt, is that city's blotter
+    wfaa = "'A sad icky feeling' | Another Dallas business burglary caught on camera"
+    assert another_citys_blotter(wfaa)
+    assert another_citys_blotter("Burglars hit three Plano businesses overnight")
+    assert another_citys_blotter("Garland home burglarized while family was away")
+    assert not another_citys_blotter("Fort Worth business burglary caught on camera")
+    assert not another_citys_blotter("Dallas homeowner killed during burglary")
+    burglary = Story(id="a5aafd02437839e4", source="WFAA", source_kind="rss", title=wfaa,
+                     summary=("It's at least the second overnight break-in to a business in the neighborhood in as many weeks. "
+                              "Dallas Police crime data shows burglaries down citywide this year."),
+                     url="https://www.wfaa.com/article/news/local/dallas-county/another-bishop-arts-business-burglary-caught-camera/",
+                     published=datetime(2026, 12, 29, 5, 31, 50, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([burglary], settings, State(settings.state_path.parent / "fresh.json"), now)
+    assert not kept and dropped[0][1] == "another city's police blotter", dropped
