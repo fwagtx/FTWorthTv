@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 5
+    "2026-12-29": 7
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -436,8 +436,9 @@
       "weather": 2
     },
     "2026-12-29": {
-      "crime": 1,
+      "crime": 2,
       "other": 1,
+      "politics": 1,
       "traffic": 1,
       "weather": 2
     }
@@ -643,7 +644,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 2,
+      "rss": 4,
       "video": 1
     }
   },
@@ -852,8 +853,9 @@
       "texas": 1
     },
     "2026-12-29": {
-      "dfw": 2,
-      "local": 3
+      "dfw": 3,
+      "local": 3,
+      "texas": 1
     }
   },
   "deferred": {
@@ -959,7 +961,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T08:31:00-06:00",
+  "last_post_at": "2026-12-29T09:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5749,6 +5751,20 @@
       "title": "Court ruling could sideline Texas Tech QB Thomas Castellanos for CFP game at Miami",
       "url": "https://www.wfaa.com/article/sports/ncaa/ncaaf/court-ruling-could-sideline-texas-tech-quarterback-thomas-castellanos-for-college-football-playoff-game-at-miami/616-e6ee03ca-d671-4666-a16b-6656e20ff868"
     },
+    "8ef1a628834cb108": {
+      "at": "2026-12-29T09:21:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "lead": "Federal authorities in North Texas announced two sweeping indictments on Monday.",
+      "mode": "photo",
+      "post_id": "492143846",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=388291180604247241",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case",
+      "url": "https://www.fox4news.com/news/feds-indict-21-300m-north-texas-bank-fraud-spectra-bank-bribery-ases"
+    },
     "8f29a75602d654b4": {
       "at": "2026-11-27T19:49:00-06:00",
       "category": "breaking",
@@ -9345,6 +9361,20 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "American Airlines flight lands safely at DFW Airport after midair issue",
       "url": "https://www.fox4news.com/news/developing-emergency-vehicles-surround-american-airlines-flight-dfw-airport"
+    },
+    "efc0d491cecba86e": {
+      "at": "2026-12-29T08:56:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "lead": "House Bill 890 would prohibit intentionally releasing lighter-than-air balloons outdoors, with fines and community service for violations.",
+      "mode": "photo",
+      "post_id": "492143772",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6379545894966308871",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "KENS 5 San Antonio",
+      "title": "Balloon releases could bring fines up to $15,000 under proposed Texas bill",
+      "url": "https://www.kens5.com/article/news/local/balloon-releases-could-bring-fines-15000-under-proposed-texas-bill-hb890-terry-canales-littering-environment-community-service/273-42e6c70a-7775-4eb8-9a6a-d5c7cbaa89df"
     },
     "f0dc3ec2d36c6490": {
       "at": "2026-12-08T07:42:00-06:00",
@@ -13097,7 +13127,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 705,
+  "total_posts": 707,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13218,10 +13248,14 @@
       "at": "2026-12-29T03:44:19.773007+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Hope and uncertainty for North Texas Cuban Americans after military strike"
+    },
+    "f611191b6c7d306c": {
+      "at": "2026-12-29T14:02:12.308098+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
     }
   },
   "used_photos": [
-    "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-umbrella-california-st-rain-unsplash-jpg",
     "lib-supercell-with-bell-bottom-updraft-jpg",
     "lib-dell-city-isd-school-bus-jpg",
@@ -13300,7 +13334,8 @@
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-amon-carter-museum-view-jpg",
     "openverse-985311ae-7afa-4167-960e-a7434c22f6be",
-    "lib-downtown-fort-worth-jpg"
+    "lib-downtown-fort-worth-jpg",
+    "lib-2026-05-26-texas-state-capitol-06-jpg"
   ],
   "version": 1
 }
