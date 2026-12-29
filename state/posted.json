@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 11
+    "2026-12-29": 13
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -437,9 +437,9 @@
     },
     "2026-12-29": {
       "crime": 3,
-      "other": 2,
+      "other": 3,
       "politics": 1,
-      "sports": 2,
+      "sports": 3,
       "traffic": 1,
       "weather": 2
     }
@@ -645,8 +645,8 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 8,
-      "video": 1
+      "rss": 9,
+      "video": 2
     }
   },
   "daily_by_scope": {
@@ -854,8 +854,8 @@
       "texas": 1
     },
     "2026-12-29": {
-      "dfw": 3,
-      "local": 5,
+      "dfw": 4,
+      "local": 6,
       "national": 1,
       "texas": 2
     }
@@ -968,7 +968,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T11:51:00-06:00",
+  "last_post_at": "2026-12-29T13:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3811,6 +3811,19 @@
       "source": "Fort Worth Report",
       "title": "Texas Christian University ends women and gender studies major. Faculty question process",
       "url": "https://fortworthreport.org/2026/12/08/texas-christian-university-ends-women-and-gender-studies-major-faculty-question-process/"
+    },
+    "596d313c9b44537d": {
+      "at": "2026-12-29T13:06:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "492512197",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3535631652561700832",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "A Burleson woman is stranded in Havana after a U.S. strike.",
+      "url": "https://www.youtube.com/watch?v=fKb2mGMEL9M"
     },
     "59f2ab8099878dd8": {
       "at": "2026-11-19T20:51:00-06:00",
@@ -7077,6 +7090,20 @@
       "source": "NBC 5 DFW",
       "title": "Franz Wagner scores 26 points for Magic in comeback win against Mavericks",
       "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/franz-wagner-scores-26-points-for-magic-in-comeback-win-against-mavericks/4113680/"
+    },
+    "b4d1a8bbfb94167c": {
+      "at": "2026-12-29T12:41:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Cooper Flagg picked up a new position post-Christmas this year: Santa Claus.",
+      "mode": "photo",
+      "post_id": "492511810",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=482496697096424297",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Flagg plays Santa; surprises Dallas Mavericks teammates with late Christmas gift",
+      "url": "https://www.nbcdfw.com/news/sports/dallas-mavericks/cooper-flagg-plays-santa-claus-surprises-dallas-mavericks-teammates-with-late-christmas-gift/4122693/"
     },
     "b4fbefb42e1e5f27": {
       "at": "2026-12-01T15:19:00-06:00",
@@ -13207,7 +13234,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 711,
+  "total_posts": 713,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
