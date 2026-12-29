@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 7
+    "2026-12-29": 8
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -437,7 +437,7 @@
     },
     "2026-12-29": {
       "crime": 2,
-      "other": 1,
+      "other": 2,
       "politics": 1,
       "traffic": 1,
       "weather": 2
@@ -644,7 +644,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 4,
+      "rss": 5,
       "video": 1
     }
   },
@@ -855,6 +855,7 @@
     "2026-12-29": {
       "dfw": 3,
       "local": 3,
+      "national": 1,
       "texas": 1
     }
   },
@@ -961,7 +962,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T09:21:00-06:00",
+  "last_post_at": "2026-12-29T09:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6455,6 +6456,19 @@
       "source": "WFAA",
       "title": "Police charge North Texas man with intoxicated manslaughter after fatal crash on South Freeway",
       "url": "https://www.wfaa.com/article/news/crime/police-charge-north-texas-man-with-intoxicated-manslaughter-after-fatal-crash-south-freeway/287-509d79c3-9d58-433f-9ced-bb6e814ee5e1"
+    },
+    "a2e639f582edffc6": {
+      "at": "2026-12-29T09:46:00-06:00",
+      "category": "other",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492164846",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8941476732137484528",
+      "publisher": "metricool-session",
+      "scope": "national",
+      "source": "The Verge",
+      "title": "PlayStation has been training AI on your personal data for months",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
     },
     "a3054d052e9f58e2": {
       "at": "2026-12-02T12:09:00-06:00",
@@ -12916,6 +12930,11 @@
       "at": "2026-11-21T16:16:17.467584+00:00",
       "reason": "CultureMap's weekly digest (and more top stories) with an Editor's note caption and a Commons photo of a Peruvian school farm named for a Co"
     },
+    "e87220d48937688d": {
+      "at": "2026-12-29T14:16:25.245755+00:00",
+      "reason": "same forecast already posted: CBS Texas's 10:25 pm 'Very cold morning ahead for North Texas' video is this morning's forecast, which the 6:2",
+      "title": "Very cold morning ahead for North Texas"
+    },
     "e929fe8d51c76440": {
       "at": "2026-12-23T20:15:26.281156+00:00",
       "reason": "Visit Fort Worth's monthly guide video \"January in Fort Worth Things to Do\" (no description): a tourism promotion, a calendar of picks that ",
@@ -13127,7 +13146,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 707,
+  "total_posts": 708,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13195,14 +13214,9 @@
       "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
     "74e5e9e8aeaeb707": {
-      "at": "2026-12-29T04:44:16.849898+00:00",
+      "at": "2026-12-29T14:12:40.448334+00:00",
       "reason": "no picture of the subject that we may use",
-      "title": "Cuban Americans in North Texas celebrate after U.S. air strike"
-    },
-    "7d16f3d840b4f004": {
-      "at": "2026-12-28T14:12:15.915966+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "North Texas Goodwill chapter now offering AI skills training"
+      "title": "Cuban Americans in North Texas celebrate after US air strike"
     },
     "7d182261cf06c878": {
       "at": "2026-12-28T21:42:35.967889+00:00",
@@ -13210,14 +13224,9 @@
       "title": "Texas bill would require signs in cities, counties with ICE agreements"
     },
     "a10848f22eb66b86": {
-      "at": "2026-12-29T03:44:19.773007+00:00",
+      "at": "2026-12-29T14:12:40.448334+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "North Texas woman stuck in Cuba after FAA halts flights following U.S. strike"
-    },
-    "a9fa2c08ace525fe": {
-      "at": "2026-12-28T14:12:15.915966+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "Former Texas congressman Martin Frost dies at 84"
     },
     "b3ee19441ec34432": {
       "at": "2026-12-29T13:45:55.344789+00:00",
@@ -13234,8 +13243,13 @@
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
+    "df583f7db8383ccd": {
+      "at": "2026-12-29T14:12:40.448334+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
+    },
     "e2a508c6fba94fa4": {
-      "at": "2026-12-29T03:44:19.773007+00:00",
+      "at": "2026-12-29T14:12:40.448334+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
     },
@@ -13256,7 +13270,6 @@
     }
   },
   "used_photos": [
-    "lib-umbrella-california-st-rain-unsplash-jpg",
     "lib-supercell-with-bell-bottom-updraft-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -13335,7 +13348,8 @@
     "lib-amon-carter-museum-view-jpg",
     "openverse-985311ae-7afa-4167-960e-a7434c22f6be",
     "lib-downtown-fort-worth-jpg",
-    "lib-2026-05-26-texas-state-capitol-06-jpg"
+    "lib-2026-05-26-texas-state-capitol-06-jpg",
+    "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg"
   ],
   "version": 1
 }
