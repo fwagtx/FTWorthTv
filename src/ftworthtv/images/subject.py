@@ -1603,6 +1603,7 @@ HAPPENED_WORDS = ("carted off", "carted", "injured", "injury", "hurt in", "score
                   " lost ", "defeats", "defeated", "rallies", "rallied", "clinches", "clinched", "stuns", "stunned", "upsets", "suffers", "tears ",
                   " tore ", "ruled out", "ejected", "hospitalized", "sets record", "snaps ", " rout", "blowout", "comeback", "walk-off",
                   "overtime", "final:", "recap", "takeaways", "highlights", "crash", "collision", "wreck", " shot ", "shooting", "stabbed",
+                  "stabbing",            # Dec 29, render 1423 (and "stabs", _STABS_RE)
                   "collapsed", "caught fire", "burned", "burns ", "house fire", "apartment fire", "structure fire", "home fire",
                   "grass fire", "brush fire", "wildfire", "blaze", "flames", "fire breaks out", "fire destroys", "fire damages",
                   "battle fire", "battle large", "battling", "explosion", "flooded", "flooding", "tornado", "hail ", "evacuated",
@@ -1757,6 +1758,9 @@ _LAUNCH_EVENT_RE = re.compile(r"\b(?:countdowns?|scrub(?:s|bed|bing)?|lift(?:s|e
                               r"docks?|docked|reaches orbit|reached orbit)\b", re.I)
 
 
+_STABS_RE = re.compile(r"\bstabs\b(?!\s+at\b)", re.I)     # "stabs Fort Worth employee", never "takes stabs at the budget"
+
+
 def happened(title: str, kind: str = "rss") -> bool:
     """A story about something that already happened and was seen (a play, a crash, a fire, a ceremony, an arrest):
     its picture must be of that happening, or the outlet's own photo in a link preview; a file photo of the stadium or
@@ -1765,6 +1769,11 @@ def happened(title: str, kind: str = "rss") -> bool:
     if kind not in ("rss", "video"):
         return False
     from ..filters import break_in, charged, fire_incident, handed_loss, space_launch_title, vehicle_hit, wedding
+    if _STABS_RE.search(title or ""):
+        return True                       # Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth
+                                          # employee in the forehead, police say" drew "Jail cells at the former police
+                                          # headquarters in San Diego" from its lead's arrest: a stabbing is a happening in any
+                                          # voice, a picture of it or none, never the cells its suspect went to
     if vehicle_hit(title):
         return True                       # Dec 29, render 1417: "3 cars fatally hit man on North Texas highway" drew the
                                           # library's Dallas skyline: a person hit by a vehicle is a crash, a picture of it or none

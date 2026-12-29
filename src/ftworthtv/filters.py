@@ -1934,6 +1934,20 @@ _OWN_BEST_STORIES_RE = re.compile(
     r"(?:we(?:['’]ve)?|our\s+(?:staff|reporters|newsroom|journalists))\s+(?:have\s+)?"
     r"(?:reported|published|wrote|written|told|produced|ran|run|did|done|covered|brought\s+you)\b", re.I)
 _YEAR_WORD_RE = re.compile(r"\b(?:year|20\d\d)\b", re.I)
+# Dec 29, render 1423: CultureMap's "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news" ("Editor's note:
+# Billionaires, buzzy developments, and cost of living all made headlines in Fort Worth in 2026. Readers followed news about
+# everything from the long-awaited H Mart in Haltom City to the demolition of the Fort Worth Convention Center arena ...") passed
+# this rule, whose headline nouns were the year's stories and headlines, and was drafted for 10:36 with the convention center
+# arena. What tops, leads or dominates the year's news ("top 2026 Fort Worth city news", "lead the year's sports stories") is
+# the same look back, and so is a lead that tells what readers followed "everything from" in a year's setting. A team that
+# tops the 2026 standings, a district that shares 2026 bond news and a list of what is to come are not
+_YEAR_NEWS_TOPPED_RE = re.compile(
+    r"\b(?:top(?:s|ped)?|lead(?:s)?|led|dominate[sd]?|headline[sd]?)\s+"
+    r"(?:(?:the|this)\s+year['’]s\s+|(?:[\w'’.-]+['’]s\s+)?20\d\d(?:['’]s)?\s+)"
+    r"(?:[\w&'’.-]+\s+){0,3}?(?:news|stories|headlines)\s*$", re.I)
+_READERS_EVERYTHING_RE = re.compile(
+    r"\breaders\s+(?:[\w'’-]+\s+){0,2}?(?:followed|tuned\s+in(?:\s+to)?|read|clicked(?:\s+on)?|flocked\s+to|devoured|"
+    r"couldn['’]t\s+get\s+enough\s+of|kept\s+up\s+with)\b[^.!?]{0,40}?\beverything\s+from\b", re.I)
 
 
 def year_close_look(title: str, summary: str = "") -> bool:
@@ -1978,6 +1992,10 @@ def year_lookback(title: str, summary: str = "") -> bool:
     lead = (summary or "")[:300]
     if _OWN_BEST_STORIES_RE.search(lead) and _YEAR_WORD_RE.search(f"{t} {lead}"):
         return True                         # "Here's some of the best stories we reported along the way" (render 1376)
+    if _YEAR_NEWS_TOPPED_RE.search(t) and not _COMING_UP_RE.search(t) and not _FORWARD_LIST_RE.search(t):
+        return True                         # "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news" (1423)
+    if _READERS_EVERYTHING_RE.search(lead) and _YEAR_WORD_RE.search(f"{t} {lead}"):
+        return True                         # "Readers followed news about everything from the long-awaited H Mart ..." (1423)
     from .writer import year_roundup
     if year_roundup(t):
         return True
@@ -7253,8 +7271,10 @@ _INCIDENT_KINDS = (("shooting", re.compile(r"\b(?:shooting|shot|gunfire|gunman|(
                    # Dec 9, render 680: CBS Texas's YouTube "Deadly fight with "cutting instrument" reported at Fort Worth bar"
                    # was drafted for 7:17 am after FOX 4's "1 dead, 2 injured after stabbing inside Fort Worth bar restroom"
                    # went out at 6:27: police words for a blade are a stabbing too
-                   ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stab wounds?|cutting instrument|sharp(?:-edged)? weapon|"
-                                           r"knife attack)\b", re.I)),
+                   # Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth employee in the
+                   # forehead, police say" was no stabbing ("stabs"): the verb is the kind too, but "takes a stab at" is not
+                   ("stabbing", re.compile(r"\b(?:stabbings?|stabbed|stabs(?!\s+at\b)|stab wounds?|cutting instrument|"
+                                           r"sharp(?:-edged)? weapon|knife attack)\b", re.I)),
                    # Dec 29, render 1416: FOX 4's "Mansfield pedestrian killed after being hit by multiple cars on US 287" was
                    # drafted for 8:56 am, two hours after NBC 5's "Pedestrian killed on Mansfield Highway Monday night" went out
                    # (6:51; "an adult man was hit and killed on southbound U.S. 287"): neither headline says "crash", and the
@@ -7755,6 +7775,35 @@ def same_dated_incident(title: str, summary: str, posted_title: str) -> bool:
         if _DEATH_RE.search(x) and _INJURED_RE.search(y) and not _DEATH_RE.search(y):
             return False
     return any(rx.search(a) and rx.search(b) for _, rx in _WHO_GROUPS)
+
+
+# Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police say"
+# (lead: it "happened Saturday" on Camp Bowie West Boulevard) was drafted for 11:01 am, 61 hours after WFAA's "Woman stabbed in
+# forehead by another woman over DoorDash order, police say" went out (Dec 26, 9:04 pm): past the 48-hour repeat window, and the
+# dated-incident match wanted a city in both headlines (WFAA's names none) and a teen, a child, a student or an officer in both.
+# An incident the new lead dates on or before our post's day (the pipeline checks the day), of the same kind, at or about the
+# same named business or brand (DoorDash, a store, a restaurant chain), in no other city, is the incident we posted. A city, an
+# agency or a police department named in both is where or who investigated, never the incident's own name
+_NAMED_INCIDENT_NOT_NAMES = frozenset({"fbi", "ice", "dps", "atf", "dea", "cbp", "txdot", "dart", "nws", "faa", "ntsb", "osha",
+                                       "cdc", "fema", "swat", "police", "sheriff", "sheriff's", "county", "texas", "north",
+                                       "dfw", "isd"})
+
+
+def same_named_incident(title: str, summary: str, posted_title: str) -> bool:
+    """'Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead' and 'Woman stabbed in forehead by
+    another woman over DoorDash order': a stabbing about DoorDash, one with a city and one without, is one incident (render
+    1423). 'Man shot at Arlington Walmart' and 'Teen shot outside Dallas Walmart' are two: their cities differ."""
+    a, b = title or "", posted_title or ""
+    if not any(rx.search(a) and rx.search(b) for _, rx in _DATED_KINDS):
+        return False
+    ca, cb = _incident_city(a), _incident_city(b)
+    if ca and cb and ca != cb:
+        return False
+    for x, y in ((a, b), (b, a)):
+        if _DEATH_RE.search(x) and _INJURED_RE.search(y) and not _DEATH_RE.search(y):
+            return False
+    places = set(f"{ca or ''} {cb or ''}".split())
+    return bool((_company_names(a) & _company_names(b)) - places - _NAMED_INCIDENT_NOT_NAMES)
 
 
 # Dec 11, render 754: NBC 5's "Police responding to officer-involved shooting in Fort Worth" and CBS News Texas's "Law enforcement

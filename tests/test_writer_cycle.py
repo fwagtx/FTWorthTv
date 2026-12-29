@@ -18950,3 +18950,40 @@ def test_render_1420_a_star_remembering_is_no_product_recall(settings, now):
     assert not kept, [(s.title, s.extra) for s in kept]
     reasons = {s.id: why for s, why in dropped}
     assert reasons["valli"] == "national outlet, no watchlist or shared big-moment term", reasons
+
+
+def test_render_1423_what_topped_the_years_news_is_a_look_back(settings, now):
+    """Dec 29, render 1423: CultureMap's "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news" ("Editor's
+    note: Billionaires, buzzy developments, and cost of living all made headlines in Fort Worth in 2026. Readers followed news
+    about everything from the long-awaited H Mart in Haltom City to the demolition of the Fort Worth Convention Center arena
+    ...") passed the year-end rules, whose headline nouns were the year's stories and headlines, and was drafted for 10:36 with
+    the convention center arena. What tops, leads or dominates the year's news is the same look back, and so is a lead that tells
+    what readers followed "everything from" in a year's setting."""
+    from ftworthtv.filters import filter_stories, year_lookback
+    from ftworthtv.state import State
+    title = "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news"
+    lead = ("Editor's note: Billionaires, buzzy developments, and cost of living all made headlines in Fort Worth in 2026. Readers "
+            "followed news about everything from the long-awaited H Mart in Haltom City to the demolition of the Fort Worth "
+            "Convention Center arena, while local schools, wealthy suburbs, and a change to Uber services drove plenty of interest "
+            "in city life.")
+    assert year_lookback(title) and year_lookback(title, lead)
+    assert year_lookback("Fort Worth city life in review", lead)                       # the lead alone says so
+    for t in ("Taylor Sheridan and the Stock Show lead the year's Fort Worth entertainment stories",
+              "Cowboys' collapse, TCU's bowl run dominate 2026 sports headlines", "Who topped 2026's Tarrant County news"):
+        assert year_lookback(t), t
+    # a team atop the standings, a district's bond news, a tour that headlines a stadium, what is coming, and render 1231's
+    # negatives stay news
+    for t in ("Mavericks top 2026 NBA Cup standings", "Fort Worth ISD shares 2026 bond news",
+              "Taylor Swift's 2026 tour headlines AT&T Stadium", "Who will top 2027 Fort Worth news?",
+              "Fort Worth's 2027 stories to watch", "The 2027 stories coming to Fort Worth stages",
+              "Cook Children's 2026 Stories of Hope luncheon raises $1 million",
+              "Fort Worth Report wins 2026 awards for stories on housing", "Survivors share their stories at 2026 vigil",
+              "Developer plans 2026 start on five-story tower", "Readers weigh in on the 2026 bond vote"):
+        assert not year_lookback(t), t
+    assert not year_lookback("Fort Worth council approves budget", "Readers followed the trial closely in 2026.")
+    assert not year_lookback("Bookstore opens on Magnolia", "Readers will find everything from comics to cookbooks.")   # no year
+    story = Story(id="d15a79df0b4fb60c", source="CultureMap Fort Worth", source_kind="rss", title=title, summary=lead,
+                  url="https://fortworth.culturemap.com/news/city-life/top-news-2026-walton-hmart/",
+                  published=now - timedelta(hours=1), category_hint="culture", extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1] == "an outlet's look back at the year, not news", dropped

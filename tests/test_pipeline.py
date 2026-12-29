@@ -2030,3 +2030,57 @@ def test_render_1419_a_forecast_whose_headline_names_only_the_cold_is_weather(se
     assert not report.drafts, why
     assert story.category == "weather"
     assert why.get("e87220d48937688d", "").startswith("the NWS forecast for Fort Worth went out at 08:06"), why
+
+
+def test_render_1423_a_stabbing_about_the_same_business_is_the_posted_stabbing(settings, monkeypatch):
+    """Dec 29, render 1423: FOX 4's "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police
+    say" (its lead: police "responded to a stabbing call around 4:15 p.m. on Saturday at a business on Camp Bowie West
+    Boulevard") was drafted for 11:01 am, 61 hours after WFAA's "Woman stabbed in forehead by another woman over DoorDash order,
+    police say" went out (Dec 26, 9:04 pm). The 48-hour repeat window had passed; the dated-incident match wanted a city in both
+    headlines and a teen, a child, a student or an officer in both; and "stabs" was no stabbing. An incident dated on or before
+    our post's day, of the same kind, about the same named business, in no other city, is the incident we posted. The card's
+    picture was the jail its suspect was booked into: a stabbing is a happening in any voice, a picture of it or none."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import same_named_incident
+    from ftworthtv.images.subject import happened
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    title = "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police say"
+    posted = "Woman stabbed in forehead by another woman over DoorDash order, police say"
+    assert same_named_incident(title, "", posted) and same_named_incident(posted, "", title)
+    assert happened(title) and not happened("Mayor takes stabs at the budget plan")
+    # another city, another kind, a killing against an injury, a Title Case headline, a city or an agency alone: two incidents
+    for a, b in (("Man shot at Arlington Walmart, police say", "Teen shot outside Dallas Walmart on Saturday, police say"),
+                 ("Man shot at Walmart, police say", "Woman stabbed at Walmart, police say"),
+                 ("Man killed in shooting at QuikTrip, police say", "Two injured in shooting at QuikTrip parking lot"),
+                 ("Man Shot At Walmart Police Say", "Man Shot At Walmart Store Police Say"),
+                 ("Man shot in Fort Worth, police say", "Woman shot in Fort Worth, police say"),
+                 ("FBI investigates shooting in Arlington", "FBI says shooting suspect arrested in Arlington"),
+                 ("Mayor takes stabs at Walmart in budget speech", "Man stabbed at Walmart, police say")):
+        assert not same_named_incident(a, "", b), (a, b)
+    lead = ("Fort Worth police arrested a woman who posed as a DoorDash driver and stabbed an employee in the forehead after staff "
+            "refused to hand over an order. Fort Worth police responded to a stabbing call around 4:15 p.m. on Saturday at a "
+            "business on Camp Bowie West Boulevard. Police say the woman walked into the business and claimed she was picking up "
+            "a DoorDash order. When employees asked her for proof of the pickup, an argument broke out and staff took the order "
+            "back. She then stabbed a female employee in the forehead and drove away. Officers later caught her and booked her "
+            "into the Tarrant County Corrections Center on Dec. 27.")
+    state = State(settings.state_path)
+    wfaa = Story(id="6b21c16160a7fb22", source="WFAA", source_kind="rss", title=posted,
+                 published=datetime(2026, 12, 27, 1, 54, tzinfo=timezone.utc),
+                 url="https://www.wfaa.com/article/news/local/tarrant-county/woman-stabbed-in-forehead-over-doordash-order-police/",
+                 summary="Police say the the victim asked the suspect for proof to pick up a DoorDash order, after which the "
+                         "suspect reportedly stabbed her with a sharp object from her car.")
+    at = datetime(2026, 12, 27, 3, 4, tzinfo=timezone.utc)            # Saturday Dec 26, 9:04 pm
+    state.record(PostDraft(story=wfaa, copy=PostCopy(category="crime", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    fox = Story(id="a4e3183544bc8fb8", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=lead,
+                url="https://www.fox4news.com/news/woman-pretending-be-doordash-driver-stabs-fort-worth-employee-forehead-police-say",
+                published=datetime(2026, 12, 29, 15, 26, 19, tzinfo=timezone.utc), extra={"scope": "local"})
+    report = run(settings, now=datetime(2026, 12, 29, 16, 12, tzinfo=timezone.utc), stories=[fox], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not report.drafts, why
+    assert why.get("a4e3183544bc8fb8", "").startswith("same news already posted: Woman stabbed in forehead"), why
