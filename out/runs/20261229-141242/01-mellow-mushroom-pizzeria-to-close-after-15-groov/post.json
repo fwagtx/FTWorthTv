@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-141242/01-mellow-mushroom-pizzeria-to-close-after-15-groov/post.jpg",
+    "credit": "Photo: Warren LeMay via Wikimedia Commons (CC BY-SA 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mellow_Mushroom_Sign,_Broadway,_Nashville,_TN_(54384661175).jpg",
+    "photo_id": "commons-162540593",
+    "subject": "entity:mellow mushroom"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-141242/01-mellow-mushroom-pizzeria-to-close-after-15-groov/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "food",
+    "headline": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington",
+    "caption": "A popular '70s-inspired restaurant serving stone-baked pizzas is slicing its final pies for Arlington after 15 years: Mellow Mushroom will close its location at 200 N. Center St., Arlington, at the end of service Thursday, December 31.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/restaurants-bars/mellow-mushroom-arlington-pizzeria-closing/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "376de8d62d1badf2",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington",
+    "summary": "A popular '70s-inspired restaurant serving stone-baked pizzas is slicing its final pies for Arlington after 15 years: Mellow Mushroom will close its location at 200 N. Center St., Arlington, at the end of service Thursday, December 31.",
+    "url": "https://fortworth.culturemap.com/news/restaurants-bars/mellow-mushroom-arlington-pizzeria-closing/",
+    "published": "2026-12-29T20:06:07+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Restaurants + Bars"
+      ],
+      "scope": "local"
+    },
+    "category": "food",
+    "relevance": 2,
+    "score": 1.1664
+  }
+}
