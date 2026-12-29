@@ -855,16 +855,6 @@
       "reason": "daily cap for crime reached",
       "title": "Family remembers Irving man fatally shot by police during mental health call"
     },
-    "1e9febe1d996c0dc": {
-      "at": "2026-12-27T04:52:36.445430+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Five years after deadly Garland shooting, a mother still waits for justice"
-    },
-    "1f483c54bb0f888e": {
-      "at": "2026-12-27T04:21:49.259472+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Five years later, Garland triple homicide suspect still at large"
-    },
     "31a61740b9f802b5": {
       "at": "2026-12-28T22:45:19.144385+00:00",
       "reason": "daily cap for crime reached",
@@ -13060,6 +13050,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "Former North Texas congressman Martin Frost, 84, dies"
     },
+    "74e5e9e8aeaeb707": {
+      "at": "2026-12-29T04:44:16.849898+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Cuban Americans in North Texas celebrate after U.S. air strike"
+    },
     "7d16f3d840b4f004": {
       "at": "2026-12-28T14:12:15.915966+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13080,10 +13075,10 @@
       "reason": "no picture of the subject that we may use",
       "title": "Former Texas congressman Martin Frost dies at 84"
     },
-    "b26a65f8eb5758f5": {
-      "at": "2026-12-28T04:43:32.928981+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
-      "title": "Keller Police mourn officer who died following battle with cancer"
+    "b3ee19441ec34432": {
+      "at": "2026-12-29T04:44:16.849898+00:00",
+      "reason": "retry: the picture is a UT Arlington campus building (Trimble Hall), not the historian the story is about",
+      "title": "Historian from UT Arlington returned from Cuba days before strike"
     },
     "b468f557a616490c": {
       "at": "2026-12-29T03:44:19.773007+00:00",
