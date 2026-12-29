@@ -1,0 +1,62 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-111235/01-fort-worth-cheers-as-a-top-10-texas-destination/post.jpg",
+    "credit": "Photo: Texas A&amp;M University-Commerce Marketing Communications Photography via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:14497-Homecoming_Football_vs_McMurray-0189_(15541823907).jpg",
+    "photo_id": "lib-14497-homecoming-football-vs-mcmurray-0189-15541823907-jpg",
+    "subject": "beat:fireworks"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-111235/01-fort-worth-cheers-as-a-top-10-texas-destination/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "Fort Worth cheers as a top-10 Texas destination for New Year's Eve",
+    "caption": "Fort Worth is rocking as Texas' No. 4 city to ring in the new year. The city has also jumped up in a national ranking of the best destinations for New Year's Eve celebrations.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/city-life/best-cities-new-years-eve/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth Stockyards",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "886d440dc6a6da21",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Fort Worth cheers as a top-10 Texas destination for New Year's Eve",
+    "summary": "Fort Worth is rocking as Texas' No. 4 city to ring in the new year. The city has also jumped up in a national ranking of the best destinations for New Year's Eve celebrations.",
+    "url": "https://fortworth.culturemap.com/news/city-life/best-cities-new-years-eve/",
+    "published": "2026-12-29T17:02:04+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "City Life",
+        "series",
+        "Fort Worth Holiday Happenings 2026"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 1.2678
+  }
+}
