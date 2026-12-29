@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-101239/01-alice-walton-h-mart-and-convention-center-top-20/post.jpg",
+    "credit": "Photo: Nicolas Henderson from Coppell, Texas via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Fort_Worth_Convention_Center_(24823160844).jpg",
+    "photo_id": "lib-fort-worth-convention-center-24823160844-jpg",
+    "subject": "topic:convention-center"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-101239/01-alice-walton-h-mart-and-convention-center-top-20/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news",
+    "caption": "Readers followed news about everything from the long-awaited H Mart in Haltom City to the demolition of the Fort Worth Convention Center arena.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/city-life/top-news-2026-walton-hmart/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Haltom City, TX"
+  },
+  "story": {
+    "id": "d15a79df0b4fb60c",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news",
+    "summary": "Editor's note: Billionaires, buzzy developments, and cost of living all made headlines in Fort Worth in 2026. Readers followed news about everything from the long-awaited H Mart in Haltom City to the demolition of the Fort Worth Convention Center arena, while local schools, wealthy suburbs, and a change to Uber services drove plenty of interest in city life.",
+    "url": "https://fortworth.culturemap.com/news/city-life/top-news-2026-walton-hmart/",
+    "published": "2026-12-29T15:51:47+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "City Life"
+      ],
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 3,
+    "score": 1.2304
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T17:02:39.438396+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-101239/03-giants-j-j-mccarthy-suffers-thumb-injury-vs-lion/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-101239/03-giants-j-j-mccarthy-suffers-thumb-injury-vs-lion/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17 showdown with Cowboys",
+    "caption": "After leaving Monday night's 17-10 loss to the Lions late with an injury to his right (throwing) thumb, Giants quarterback J.J. McCarthy said the team will know more about his Week 17 status Tuesday. McCarthy had X-rays after suffering the injury, but said, \"we'll keep it in house, and we'll know more tomorrow\" when asked about the results.\n\nWhen asked specifically about if the thumb is broken, he said, \"It's one of those things where we'll know more tomorrow.\"",
+    "first_comment": "Source: CBS Sports https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "3a1db27bef1b4ecb",
+    "source": "CBS Sports",
+    "source_kind": "rss",
+    "title": "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17 showdown with Cowboys",
+    "summary": "J.J. McCarthy suffered a right thumb injury in the Giants' loss to the Lions and is awaiting further clarity on his availability for Week 17. After leaving Monday night's 17-10 loss to the Lions late with an injury to his right (throwing) thumb, Giants quarterback J.J. McCarthy said the team will know more about his Week 17 status Tuesday. McCarthy had X-rays after suffering the injury, but said, \"we'll keep it in house, and we'll know more tomorrow\" when asked about the results. When asked specifically about if the thumb is broken, he said, \"It's one of those things where we'll know more tomorrow.\" The injury occurred when McCarthy's hand hit the helmet of Detroit edge rusher D.J. Wonnum on the follow-through of a deep pass. McCarthy was in clear pain, shaking out and tending to his right hand in between plays. He threw one more pass -- a fluttering incompletion on a short throw to…",
+    "url": "https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/",
+    "published": "2026-12-29T14:45:07+00:00",
+    "category_hint": "sports",
+    "image_url": "https://sportshub.cbsistatic.com/i/2026/12/29/6bb049ed-c861-46f1-9f0d-4a5dcb456c44/jj-mccarthy-giants-3.jpg",
+    "image_credit": "Photo: CBS Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5,
+    "extra": {
+      "feed_title": "CBS Sports Headlines",
+      "national": true,
+      "feed_tags": [],
+      "scope": "local",
+      "page_published": "2026-12-29T14:45:07+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.6376
+  }
+}
