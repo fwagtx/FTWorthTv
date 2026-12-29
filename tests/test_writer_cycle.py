@@ -19309,3 +19309,79 @@ def test_render_1439_lawmakers_who_file_bills_are_the_legislatures_news(now):
               "Lawmakers file lawsuit against the city", "Fort Worth water bills could rise next year",
               "Buffalo Bills beat the Cowboys in overtime"):
         assert not state_legislation(t), t
+
+
+def test_render_1441_one_citys_police_warning_told_twice_is_one_story(settings):
+    """Dec 29, render 1441: WFAA's article "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety
+    warnings" and WFAA's video of the same warning, "Fort Worth police asking people to enjoy New Year's without gunfire", were both
+    held for the next day by the crime cap, and no repeat check knew them for one story: the page would have posted the warning
+    twice, once as a text card and once as the video's link."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import appeal_dangers, filter_stories, same_safety_appeal
+    from ftworthtv.models import Story
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    art_t = "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings"
+    vid_t = "Fort Worth police asking people to enjoy New Year's without gunfire"
+    assert appeal_dangers(art_t) == {"gunfire"} == appeal_dangers(vid_t)
+    assert same_safety_appeal(vid_t, art_t) and same_safety_appeal(art_t, vid_t)
+    assert same_safety_appeal("Fort Worth police warn against celebratory gunfire", art_t)             # names no holiday
+    assert same_safety_appeal("Fort Worth police urge New Year's revelers to find a sober ride",
+                              "Fort Worth police remind drivers of no-refusal weekend for DWI over New Year's")
+    assert same_safety_appeal("Fort Worth fire marshal warns New Year's fireworks are banned inside city limits",
+                              "Fort Worth police remind residents fireworks are illegal in the city")
+    # another city, another danger, another holiday, a call for tips or a report of what happened is another story
+    assert not same_safety_appeal("Arlington police urge New Year's revelers to avoid celebratory gunfire", art_t)
+    assert not same_safety_appeal("Fort Worth police urge New Year's revelers not to drink and drive", art_t)
+    assert not same_safety_appeal("Fort Worth police urge residents to avoid celebratory gunfire on the Fourth of July", art_t)
+    assert not same_safety_appeal("Fort Worth police ask for help after celebratory gunfire hits home on New Year's", art_t)
+    assert not same_safety_appeal("Fort Worth police ask public to help identify man who fired gun into the air", art_t)
+    assert not same_safety_appeal("Man killed by gunfire on New Year's Eve in Fort Worth, police say", art_t)
+    assert not same_safety_appeal("Fort Worth police urge drivers to slow down in school zones",
+                                  "Fort Worth police warn drivers about icy bridges")
+    article = Story(id="890d9a51cac699b0", source="WFAA", source_kind="rss", title=art_t,
+                    summary="Fort Worth police are warning residents that celebratory gunfire is illegal and dangerous. Bullets "
+                            "fired into the sky to ring in the new year come back down with enough force to kill.",
+                    url="https://www.wfaa.com/article/news/local/fort-worth-police-urge-new-years-revelers-avoid-celebratory-"
+                        "gunfire-amid-safety-warnings/287-00426b18-739e-47ea-a521-d431aee66e22",
+                    published=datetime(2026, 12, 29, 23, 30, 57, tzinfo=timezone.utc), extra={"scope": "local"})
+    video = Story(id="e319d19dc2b06fe5", source="WFAA", source_kind="video", title=vid_t,
+                  summary="Fort Worth police say bullets fired into the air on New Year's Eve can hurt or kill someone when they "
+                          "come down.",
+                  url="https://www.youtube.com/watch?v=TCla1mC8xDk",
+                  published=datetime(2026, 12, 29, 23, 25, 55, tzinfo=timezone.utc), extra={"scope": "local", "channel": "WFAA"})
+    # the video went out first: the article, held by the same cap, is its repeat (a video after its article was already caught
+    # by the video's own check, same_subjects)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"][video.id] = {"at": "2026-12-30T06:26:00-06:00", "category": "crime", "scope": "local", "kind": "video",
+                                      "source": "WFAA", "title": vid_t}
+    state.defer(article.id, art_t, "daily cap for crime reached", datetime(2026, 12, 29, 23, 44, tzinfo=timezone.utc))
+    state.save()
+    when = datetime(2026, 12, 30, 12, 45, tzinfo=timezone.utc)
+    kept, dropped = filter_stories([article], settings, State(settings.state_path), when)
+    assert not kept and any(x is article and r.startswith("same story already posted (another outlet or format): Fort Worth "
+                                                          "police asking") for x, r in dropped), dropped
+    state = State(settings.state_path)
+    state.data["posted"] = {article.id: {"at": "2026-12-30T06:26:00-06:00", "category": "crime", "scope": "local", "kind": "rss",
+                                         "source": "WFAA", "title": art_t}}
+    kept, dropped = filter_stories([video], settings, state, when)
+    assert not kept and any(x is video and r.startswith("a video of a story already posted: Fort Worth police urge")
+                            for x, r in dropped), dropped
+    # a warning the session skipped takes the other telling with it
+    state = State(settings.state_path)
+    state.data["posted"] = {}
+    state.mark_skipped(video.id, "a clip whose channel the page does not share", datetime(2026, 12, 30, 12, 20, tzinfo=timezone.utc),
+                       title=vid_t)
+    kept, dropped = filter_stories([article], settings, state, when)
+    assert not kept and any(x is article and r.startswith("another outlet's version of a story the session skipped: Fort Worth "
+                                                          "police asking") for x, r in dropped), dropped
+    # ... and both tellings in one run are one draft
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"], state.data["skipped"] = {}, {}, {}
+    state.save()
+    settings.max_posts = 3
+    report = run(settings, now=datetime(2026, 12, 30, 12, 15, tzinfo=timezone.utc), stories=[article, video],
+                 publisher_name="dryrun")
+    assert len(report.drafts) == 1, ([d.story.title for d in report.drafts], report.skipped)
+    assert any(r == "same story as one already chosen this run" for _, r in report.skipped), report.skipped

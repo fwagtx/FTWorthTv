@@ -10245,6 +10245,51 @@ def same_hours_guide(title: str, other_title: str) -> bool:
     return not mine or not theirs or bool(mine & theirs)
 
 
+# Dec 29, render 1441: WFAA's article "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety
+# warnings" and WFAA's video of the same warning, "Fort Worth police asking people to enjoy New Year's without gunfire", were both
+# held for the next day by the crime cap, and no repeat check knew them for one story: they share "police" and "gunfire" and
+# nothing else, so the page would have posted the warning twice. One city's police, firefighters or sheriff asking the public to
+# keep clear of the same danger (celebratory gunfire, fireworks, drunk driving) over the same holiday is one story, however the
+# outlets word it. Another city's, another danger or another holiday is another story. So is a call for tips about something
+# that happened
+_APPEAL_RE = re.compile(r"\b(?:urg(?:e|es|ed|ing)|ask(?:s|ed|ing)?|warn(?:s|ed|ing)?|remind(?:s|ed|ing)?|plead(?:s|ed|ing)?|"
+                        r"pled|beg(?:s|ged|ging)?|encourag(?:e|es|ed|ing)|implor(?:e|es|ed|ing)|caution(?:s|ed|ing)?|"
+                        r"call(?:s|ed|ing)? on)\b", re.I)
+_APPEAL_AGENCY_RE = re.compile(r"\bpolice\b|\bPD\b|\bofficers\b|\bfire (?:department|officials|marshals?|chief)\b|"
+                               r"\bfirefighters\b|\bsheriff", re.I)
+_APPEAL_DANGERS = (("gunfire", re.compile(r"\bgunfire\b|\bgunshots\b|\bfir(?:e|es|ed|ing) (?:guns?|firearms?|weapons?)\b|"
+                                          r"\bshoot(?:s|ing)? (?:guns? |firearms? )?(?:in|into) the (?:air|sky)\b|"
+                                          r"\bguns? (?:in|into) the (?:air|sky)\b|\bstray bullets?\b", re.I)),
+                   ("fireworks", re.compile(r"\bfireworks?\b", re.I)),
+                   ("drunk driving", re.compile(r"\bdrunk\b|\bdrink(?:ing)? and driv(?:e|ing)\b|\bDWI\b|\bDUI\b|\bimpaired\b|"
+                                                r"\bsober (?:ride|driver)s?\b|\bdesignated drivers?\b", re.I)))
+# "police ask for help after gunfire hits home": a call for tips about what happened, not a warning
+_TIP_CALL_RE = re.compile(r"\bfor (?:the public['’]s )?(?:help|tips|information)\b|\bhelp (?:find|locate|identify)\w*|"
+                          r"\b(?:identify|locate|find)\w* (?:a |an |the )?(?:suspects?|shooters?|gunm[ae]n|person|people|man|"
+                          r"woman|teens?|those|whoever)\b|"
+                          r"\bhits?\b|\bstruck\b|\bkill(?:s|ed)?\b|\binjur(?:es|ed)\b|\bwounded\b|\bdie[sd]\b|\bdead\b", re.I)
+
+
+def appeal_dangers(title: str) -> set[str]:
+    """The dangers a safety appeal warns of: {"gunfire"} for "urge revelers to avoid celebratory gunfire"."""
+    return {key for key, rx in _APPEAL_DANGERS if rx.search(title or "")}
+
+
+def same_safety_appeal(title: str, other_title: str) -> bool:
+    """One city's police (firefighters, sheriff) asking the public to keep clear of the same danger over the same holiday, told
+    twice: "Fort Worth police urge New Year's revelers to avoid celebratory gunfire amid safety warnings" and "Fort Worth police
+    asking people to enjoy New Year's without gunfire" (render 1441)."""
+    for t in (title or "", other_title or ""):
+        if not (_APPEAL_RE.search(t) and _APPEAL_AGENCY_RE.search(t)) or _TIP_CALL_RE.search(t):
+            return False
+    if not (appeal_dangers(title) & appeal_dangers(other_title)):
+        return False
+    if not (_headline_cities(title) & _headline_cities(other_title)):
+        return False
+    mine, theirs = holidays_named(title), holidays_named(other_title)
+    return not mine or not theirs or bool(mine & theirs)
+
+
 def is_fresh(story: Story, now: datetime, max_age_hours: float) -> bool:
     if story.source_kind in ("nws_alert", "nws_forecast", "event", "event_roundup", "wanted", "arrest_log", "culture", "submission"):
         return True
@@ -10677,7 +10722,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_store_news(x, story.summary or "", y)
                                        or same_stranded_traveler(x, story.summary or "", y)   # render 1425
                                        or same_ruling(x, y)                  # one court ruling, two outlets (render 1020)
-                                       or same_hours_guide(x, y))            # two outlets' Christmas Eve guides (render 1204)
+                                       or same_hours_guide(x, y)             # two outlets' Christmas Eve guides (render 1204)
+                                       or same_safety_appeal(x, y))          # one police warning, article and video (render 1441)
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))   # WFAA's article after WFAA's video of the same reopening
             continue
@@ -10740,7 +10786,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         # Nov 24: WFAA's "Texas A&M names Dr. John Thornton as Interim Athletic Director", a day after the session skipped ESPN's
         stwin = next((t for t in skipped_titles if (same_story(story.title, t) or same_event(story.title, story.summary or "", t)
-                                                    or same_hours_guide(story.title, t)) and not death_since(story.title, t)), None)
+                                                    or same_hours_guide(story.title, t) or same_safety_appeal(story.title, t))
+                                                   and not death_since(story.title, t)), None)
         if stwin:
             dropped.append((story, f"another outlet's version of a story the session skipped: {stwin[:60]}"))
             continue
