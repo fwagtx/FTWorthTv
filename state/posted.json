@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 16
+    "2026-12-29": 17
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -440,7 +440,7 @@
       "culture": 1,
       "other": 3,
       "politics": 1,
-      "sports": 4,
+      "sports": 5,
       "traffic": 2,
       "weather": 2
     }
@@ -646,7 +646,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 12,
+      "rss": 13,
       "video": 2
     }
   },
@@ -856,7 +856,7 @@
     },
     "2026-12-29": {
       "dfw": 5,
-      "local": 8,
+      "local": 9,
       "national": 1,
       "texas": 2
     }
@@ -1004,7 +1004,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T14:21:00-06:00",
+  "last_post_at": "2026-12-29T14:46:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -7901,6 +7901,20 @@
       "title": "The gift of giving: Nonprofit provides Christmas cheer for children of incarcerated parents",
       "url": "https://fortworthreport.org/2026/12/09/the-gift-of-giving-nonprofit-provides-christmas-cheer-for-children-of-incarcerated-parents/"
     },
+    "c616908b04e3ef28": {
+      "at": "2026-12-29T14:46:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "The Hall of Fame's selection process bylaws will produce a class anywhere from three to seven.",
+      "mode": "photo",
+      "post_id": "492794120",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8499854592694699499",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS News Texas",
+      "title": "Cowboys legends Witten, Woodson advance in voting process for NFL Hall of Fame's 2027 class",
+      "url": "https://www.cbsnews.com/texas/news/jason-witten-darren-woodson-nfl-hall-of-fame-voting-12-29-2026/"
+    },
     "c70049108efab38a": {
       "at": "2026-12-11T08:34:00-06:00",
       "category": "crime",
@@ -13311,7 +13325,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 716,
+  "total_posts": 717,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
