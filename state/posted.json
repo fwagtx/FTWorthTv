@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 17
+    "2026-12-29": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -440,7 +440,7 @@
       "culture": 1,
       "other": 3,
       "politics": 1,
-      "sports": 5,
+      "sports": 6,
       "traffic": 2,
       "weather": 2
     }
@@ -646,7 +646,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -856,7 +856,7 @@
     },
     "2026-12-29": {
       "dfw": 5,
-      "local": 9,
+      "local": 10,
       "national": 1,
       "texas": 2
     }
@@ -1004,7 +1004,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T14:46:00-06:00",
+  "last_post_at": "2026-12-29T15:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8347,6 +8347,19 @@
       "title": "16K pounds of Cowboys' famous mac 'n' cheese? Thanksgiving game by the numbers",
       "url": "https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-thanksgiving-food-menu/287-d4fe63d4-ba8a-4a6e-b350-4f4561498661"
     },
+    "d184ed530bb5ce24": {
+      "at": "2026-12-29T15:11:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492881050",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=2972051506746507336",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "TCU Athletics",
+      "title": "Davidson Named General Manager; Support Staff Added",
+      "url": "https://gofrogs.com/news/2026/12/29/football-davidson-named-general-manager-support-staff-added"
+    },
     "d19e6bea6dbf9024": {
       "at": "2026-11-24T09:17:00-06:00",
       "category": "community",
@@ -10503,6 +10516,11 @@
       "at": "2026-12-16T15:49:03.709138+00:00",
       "reason": "trade scheduling news, not a moment: Variety's 'Lincoln Lawyer' final-season premiere date; the stock TV remote shows nothing of the show",
       "title": "‘Lincoln Lawyer’ Sets Fifth and Final Season Release Date at Netflix"
+    },
+    "09e8b8fd1da50c4c": {
+      "at": "2026-12-29T20:47:40.304441+00:00",
+      "reason": "not news: an installment of the City of Arlington's \"Bring Back the Pollinators\" gardening-advice series (how to keep a native-plant garden ",
+      "title": "Bring Back the Pollinators Series. Help Pollinators Survive the Winter"
     },
     "0a290c54fead088b": {
       "at": "2026-12-17T22:16:31.852588+00:00",
@@ -13325,7 +13343,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 717,
+  "total_posts": 718,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
