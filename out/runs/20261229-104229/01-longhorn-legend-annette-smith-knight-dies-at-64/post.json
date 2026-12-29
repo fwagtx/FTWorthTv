@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-104229/01-longhorn-legend-annette-smith-knight-dies-at-64/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-104229/01-longhorn-legend-annette-smith-knight-dies-at-64/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "'Longhorn Legend' Annette Smith-Knight dies at 64",
+    "caption": "Smith-Knight finished her career at the University of Texas as the all-time leading scorer in Longhorn basketball (men's and women's).",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/annette-smith-knight-dies-texas-longhorns/269-a33cc970-9e6c-4496-ab1b-a38cc4dd9d76\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "4feb12729c624646",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "'Longhorn Legend' Annette Smith-Knight dies at 64",
+    "summary": "Smith-Knight finished her career at the University of Texas as the all-time leading scorer in Longhorn basketball (men's and women's).",
+    "url": "https://www.wfaa.com/article/sports/ncaa/annette-smith-knight-dies-texas-longhorns/269-a33cc970-9e6c-4496-ab1b-a38cc4dd9d76",
+    "published": "2026-12-29T16:32:24+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/KVUE/images/9fa48687-1ed4-4114-9342-efaed6bf011e/20261229T130136/9fa48687-1ed4-4114-9342-efaed6bf011e_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "ncaa",
+        "sports",
+        "news",
+        "education"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.9268
+  }
+}
