@@ -203,8 +203,10 @@ rss:
     always_relevant: true
     # reviews, listings, columns and advertorial sections (Nov 25: a film review, a listings page, a salsa brand's recipes and a
     # sweepstakes-casino pitch were all drafted from these)
+    # Dec 29, render 1437: "The Public Market Cafe & Goods" ("On a recent visit, I was delighted with ... a Chai latte"), a cafe
+    # review filed under "Eats" (the Weekly's restaurant feature, /category/fort-worth-eats/eats-feature/), reached the writer
     skip_sections: ["Film Reviews", "Film Shorts", "Night & Day", "Ate Day8 a Week", "Living Local", "Big Ticket", "Noteworthy",
-                    "Feature", "Static", "Stage", "Art", "Eats & Drinks", "Letters"]
+                    "Feature", "Static", "Stage", "Art", "Eats & Drinks", "Eats", "Letters"]
     category_hint: culture
     image_policy: none
     verify: true

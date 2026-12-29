@@ -19252,3 +19252,35 @@ def test_render_1435_a_venue_takes_the_spelling_of_the_street_named_for_it(setti
                  "at Lake Arlington Park, 4000 Lake Arlington Park Drive.", "at the Civic Center, 100 Center St.",
                  "at Craven Park, 400 Craven Park Drive.", "at Hunter Park, 400 Cravens Park Drive.", ""):
         assert address_spelling(same) == same, same
+
+
+def test_render_1437_the_weeklys_eats_reviews_are_skipped(settings):
+    """Dec 29, render 1437: Fort Worth Weekly's "The Public Market Cafe & Goods" ("On a recent visit, I was delighted with the
+    rich and warm texture of a Chai latte"), a cafe review the Weekly files under "Eats", its restaurant feature, reached the
+    writer as local food news. The feed's sections skip it as they skip "Eats & Drinks"; the same day's cover story, filed under
+    "Around Fort Worth" and "Cover", is not a review section and still reaches the filters."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    import yaml
+    from ftworthtv.sources.rss import parse_feed, skipped_section
+    weekly = next(c for c in yaml.safe_load((settings.root / "config" / "sources.yaml").read_text(encoding="utf-8"))["rss"]
+                  if c["name"] == "Fort Worth Weekly")
+    skip = weekly["skip_sections"]
+    tags = lambda *names: [{"term": n} for n in names]
+    assert skipped_section(tags("Eats", "2361", "city", "features", "food", "fort worth", "life", "local", "tarrant county",
+                                "the public market", "the public market cafe & goods"), skip)
+    assert skipped_section(tags("Blotch", "Eats", "food"), skip)                  # wherever WordPress lists the section
+    assert skipped_section(tags("Eats & Drinks", "food"), skip)                   # as before
+    assert not skipped_section(tags("News", "eats", "fort worth"), skip)          # a lowercase tag later on is not the section
+    assert not skipped_section(tags("Around Fort Worth", "Cover", "city", "events", "new years eve", "sundance square"), skip)
+
+    def item(title, *cats):
+        c = "".join(f"<category><![CDATA[{x}]]></category>" for x in cats)
+        return (f"<item><title>{title}</title><link>https://www.fwweekly.com/2026/12/29/{abs(hash(title))}/</link>{c}"
+                f"<description>{title}: the story, in Fort Worth.</description></item>")
+    feed = ("<rss><channel><title>Fort Worth Weekly</title>"
+            + item("The Public Market Cafe & Goods", "Eats", "2361", "city", "features", "food", "fort worth", "life", "local")
+            + item("Ring in the New Year in Sundance Square", "Around Fort Worth", "Cover", "2361", "city", "events", "nye")
+            + "</channel></rss>")
+    got = parse_feed(weekly, feed, datetime(2026, 12, 29, 21, 45, tzinfo=ZoneInfo("UTC")))
+    assert [s.title for s in got] == ["Ring in the New Year in Sundance Square"]
