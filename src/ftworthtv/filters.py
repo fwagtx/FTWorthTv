@@ -3302,6 +3302,12 @@ OTHER_METRO_STATIONS = ("kvue", "kxan", "keye", "khou", "ktrk", "kprc", "kens", 
                         "kbtx", "kfdx", "kltv", "ktxs", "kgns", "kfox", "ktsm", "kvia", "kcbd", "klbk", "kamr", "kfda", "kavu", "kwes")
 
 
+# Dec 28, render 1404: KXAN's "Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast" (kxan.com/sports-general/
+# horns-report/...-in-rose-bowl-forecast/: the Longhorns' coach before Friday's game) was dropped as another metro's forecast for
+# the slug's last word: a page in the station's sports section is a game story, whatever weather it mentions
+_SPORTS_PAGE_RE = re.compile(r"/(?:sports?|sports-[a-z-]+|horns-report|high-school-sports)(?=/)", re.I)
+
+
 def other_metro_forecast(source: str, title: str, url: str) -> bool:
     """A station's rolling forecast page ("Forecast: What to expect across Texas as Thanksgiving travel gets underway" on
     kvue.com/.../austin-weather-central-texas-forecast) is that metro's weather however the headline is worded; ours comes
@@ -3311,6 +3317,8 @@ def other_metro_forecast(source: str, title: str, url: str) -> bool:
         return False
     t = (title or "").lower().strip()
     u = (url or "").lower()
+    if _SPORTS_PAGE_RE.search(urlsplit(u).path) and "/weather/" not in u:
+        return False                    # the sports desk's game story (render 1404)
     return t.startswith("forecast") or "/forecast" in u or "-forecast" in u or "/weather/" in u
 
 
@@ -8337,6 +8345,24 @@ def blocklist_hit(term: str, text: str) -> bool:
 # in the dek, "on this week's episode of")
 _PODCAST_ROLE_RE = re.compile(r"\bpodcasts?\s+(?:co-?)?(?:hosts?|creators?|personalit(?:y|ies)|producers?)\b", re.I)
 
+# Dec 28, render 1404: NBC 5's "Ohio mom whose 16 kids were removed from squalid home gives birth to 17th child" (a national
+# story, filed under national-international) was dropped as a podcast: its teaser, long as the article, says her lawyer "first
+# revealed the news on last week's episode of Oxygen's ... podcast", then "said on the podcast" and "On the podcast, Stolly
+# floated". A podcast named as the place someone said something is a source, as a newspaper is; 11 of the 15 podcast drops on
+# disk fired on such a teaser (an actor's remarks, a lawyer's). The term asks the headline and the teaser's opening sentence,
+# less "said on the ... podcast"; the episodes themselves are the episode rule's, which reads the whole teaser
+_PODCAST_SAID_RE = re.compile(r"\b(?:said|says|say|told|tells|revealed|reveals|announced|announces|confirmed|confirms|admitted|"
+                              r"admits|explained|explains|shared|shares|recalled|recalls|joked|jokes|claimed|claims|discussed|"
+                              r"discusses|spoke|speaks|speaking|appeared|appears|appearing|appearance|interview(?:ed|s)?)\b"
+                              r"[^.;!?]{0,40}?\b(?:on|to|in|during)\b[^.;!?]{0,90}?\bpodcasts?\b", re.I)
+
+
+def _podcast_text(story: Story) -> str:
+    """What the "podcast" term is asked of: the headline and the teaser's opening sentence, less a podcast named as where
+    someone said something (render 1404) and a podcast host's line of work (render 1233)."""
+    lead = re.split(r"(?<=[.!?])\s+", (story.summary or "").strip())[0]
+    return _PODCAST_SAID_RE.sub(" ", _PODCAST_ROLE_RE.sub(" ", f"{story.title} {lead}"))
+
 
 # Dec 28, render 1402: the Dallas Cowboys' YouTube "Brian Schottenheimer: 'A Bunch of Self-Inflicted Wounds' | Press Conference"
 # ("pointing to costly penalties, offensive execution and continued struggles against the run") was dropped as "blocklist:
@@ -8357,7 +8383,7 @@ def blocked(story: Story, blocklist: list[str]) -> str | None:
     text = story.text()
     for term in blocklist or []:
         low = (term or "").strip().lower()
-        seen = _PODCAST_ROLE_RE.sub(" ", text) if low == "podcast" else text
+        seen = _podcast_text(story) if low == "podcast" else text
         if low == "execution":
             if story.category_hint == "sports" and not _DEATH_PENALTY_RE.search(text):
                 continue                # a team's execution on a sports feed is how it played (render 1402)
@@ -9139,6 +9165,14 @@ def outlet_sections(story: Story) -> set[str]:
     return found
 
 
+def sports_desk(story: Story) -> bool:
+    """The outlet filed the story under sports: a feed tag or a folder of its link ("Sports", /sports-general/horns-report/).
+    Dec 28, render 1404: KXAN's "Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast" scored weather for
+    "forecast" and "rain" over sports' "head coach": the coach's words before Friday's game are the sports desk's."""
+    return any(re.fullmatch(r"sports?(?:-[a-z-]+)?", s) or s in ("horns-report", "high-school-sports")
+               for s in outlet_sections(story))
+
+
 def _team_named_on_desk(story: Story, text: str, desks: set[str]) -> bool:
     """A story the outlet filed under one of these desks and never under sports, whose only sports words are names."""
     sections = outlet_sections(story)
@@ -9512,6 +9546,8 @@ def infer_category(story: Story) -> str:
         best = "other"                      # a launch the weather may hold up is the rocket's story (render 1112)
     if best == "weather" and travel_title(story.title):
         best = "community"                  # the airport's crowds, whatever may slow them (render 1187)
+    if best == "weather" and scores.get("sports") and sports_desk(story):
+        best = "sports"                     # a coach's game-week story the rain only frames (render 1404)
     if best == "sports" and team_named_in_business(story, text):
         best = "business"                   # a team that is only a party to a deal or a lawsuit the outlet filed under business (render 837)
     elif best == "sports" and team_named_in_transit(story, text):

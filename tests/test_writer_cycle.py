@@ -18593,3 +18593,68 @@ def test_render_1403_a_scene_that_ended_lottery_tickets_and_promo_codes():
     assert _TEASER_RE.search("New Avengers promo shows Doctor Doom")
     assert betting_promo("Use DraftKings promo code to get $150 in bonus bets for Giants vs. Lions, Monday Night Football, NFL "
                          "betting", "", "https://www.cbssports.com/betting/news/x")
+
+
+def test_render_1404_a_sports_page_is_no_forecast_page():
+    """Dec 28, render 1404: KXAN's "Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast" was dropped as
+    another metro's forecast for its slug's last word; the page is in the station's sports section."""
+    from ftworthtv.filters import other_metro_forecast
+    assert not other_metro_forecast(
+        "KXAN Austin", "Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast",
+        "https://www.kxan.com/sports-general/horns-report/sarkisian-emphasizes-ball-security-with-heavy-rain-in-rose-bowl-forecast/")
+    assert not other_metro_forecast("KVUE Austin", "Longhorns' draft forecast: who goes in the first round",
+                                    "https://www.kvue.com/article/sports/college/longhorns-draft-forecast/269-abc")
+    # the stations' own forecast pages are still another metro's weather
+    assert other_metro_forecast("KVUE Austin", "Forecast: What to expect across Texas as Thanksgiving travel gets underway",
+                                "https://www.kvue.com/article/weather/austin-weather-central-texas-forecast/269-abc")
+    assert other_metro_forecast("KXAN Austin", "Rain for Austin's New Year's Eve",
+                                "https://www.kxan.com/weather/forecast/todays-forecast/rain-for-new-years-eve/")
+    # and the story is the sports desk's, not the weather's
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category
+    from ftworthtv.models import Story
+    s = Story(id="kxan-1404", source="KXAN Austin", source_kind="rss",
+              title="Sarkisian emphasizes ball security with heavy rain in Rose Bowl forecast",
+              summary="With heavy rain in the forecast for Friday's Rose Bowl, Texas head coach Steve Sarkisian stressed the "
+                      "importance of ball security and discipline against Wake Forest.",
+              url="https://www.kxan.com/sports-general/horns-report/sarkisian-emphasizes-ball-security-with-heavy-rain-in-rose-bowl-forecast/",
+              published=datetime(2026, 12, 29, 0, 19, tzinfo=timezone.utc))
+    s.extra["feed_tags"] = ["Horns Report", "Austin", "Local", "Sports", "Top Stories"]
+    assert infer_category(s) == "sports"
+    w = Story(id="kxan-wx", source="KXAN Austin", source_kind="rss", title="Heavy rain and storms in the forecast for Austin Friday",
+              summary="Rain chances climb Friday as a storm system moves into Central Texas.",
+              url="https://www.kxan.com/weather/forecast/todays-forecast/heavy-rain-friday/",
+              published=datetime(2026, 12, 29, 0, 19, tzinfo=timezone.utc))
+    w.extra["feed_tags"] = ["Weather", "Austin", "Local"]
+    assert infer_category(w) == "weather"
+
+
+def test_render_1404_a_podcast_named_as_a_source_is_no_podcast():
+    """Dec 28, render 1404: NBC 5's "Ohio mom whose 16 kids were removed from squalid home gives birth to 17th child" was dropped as
+    "blocklist: podcast": its long teaser says her lawyer revealed the news on a true-crime podcast and spoke "on the podcast"."""
+    from ftworthtv.filters import blocked, podcast_episode
+    from ftworthtv.models import Story
+    terms = ["podcast", "trump"]
+
+    def story(title, summary=""):
+        return Story(id="x", source="NBC 5 DFW", source_kind="rss", title=title, summary=summary, url="https://example.com/x")
+    ohio = ("An Ohio mother whose 16 children were removed over the summer from a squalid home has given birth to a 17th child, "
+            "her lawyer says. She is awaiting trial in a regional jail. He first revealed the news on last week's episode of a "
+            "network's true-crime podcast, and confirmed it Monday. \u201cShe cannot have the child in jail,\u201d he said on the "
+            "podcast. On the podcast, he floated the idea of a plea.")
+    title = "Ohio mom whose 16 kids were removed from squalid home gives birth to 17th child"
+    assert blocked(story(title, ohio), terms) is None
+    assert not podcast_episode(title, ohio)
+    # a remark made on a podcast, in the opening sentence, is a source too
+    assert blocked(story("Actor says lawyers told him to take the AI out of his movie",
+                         "The actor said on a popular interview podcast that his lawyers had asked for changes."), terms) is None
+    # the podcasts themselves still block: a headline, an opening sentence that is the show's, the industry's own news
+    assert blocked(story("Apple Reveals Top Podcasts of 2026"), terms) == "podcast"
+    assert blocked(story("Breaking down the Cowboys' loss", "In this week's podcast, our writers break down the loss."), terms) == "podcast"
+    assert blocked(story("Comedy duo laughs all the way to the bank", "The duo's podcast has become a $50 million business."),
+                   terms) == "podcast"
+    # and a podcast host is still a line of work (render 1233)
+    assert blocked(story("Attendees hope charges are dismissed", "Podcast host and activist Pat Doe was charged in March."),
+                   terms) is None
+    # the other terms still read the whole teaser
+    assert blocked(story(title, ohio + " The case drew comment from Trump."), terms) == "trump"
