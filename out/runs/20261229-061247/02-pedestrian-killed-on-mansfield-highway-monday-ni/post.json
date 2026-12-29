@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T12:37:47.952261+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-061247/02-pedestrian-killed-on-mansfield-highway-monday-ni/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-061247/02-pedestrian-killed-on-mansfield-highway-monday-ni/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Pedestrian killed on Mansfield Highway Monday night",
+    "caption": "Police say an adult man was hit and killed on southbound U.S. 287. The highway was shut down for hours as investigators responded.\n\nMansfield Police said initial reports indicated the accident involved a vehicle and a pedestrian. When they got to the scene, they said an adult male was dead on the highway.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/local/pedestrian-killed-on-mansfield-highway-monday-night/4122567/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "4500a42da55bf159",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Pedestrian killed on Mansfield Highway Monday night",
+    "summary": "Police say an adult man was hit and killed on southbound U.S. 287. The highway was shut down for hours as investigators responded. A person is dead after Mansfield Police said they were hit and killed in the 100 block of Southbound U.S. 287. This happened just before 11:00p.m. on Monday night. Police said initial reports indicated the accident involved a vehicle and a pedestrian. When they got to the scene, they said an adult male was dead on the highway. The highway was shut down for several hours while the Mansfield Police Department’s Accident Investigation Unit responded to conduct further investigation. Witnesses told police the pedestrian was hit by three separate vehicles. At this time, no criminal charges have been filed. The pedestrian has been identified, and the Tarrant County Medical Examiner’s Office will release his identity following notification of their family.",
+    "url": "https://www.nbcdfw.com/news/local/pedestrian-killed-on-mansfield-highway-monday-night/4122567/",
+    "published": "2026-12-29T11:10:11+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/mansfield-crash.png?fit=1230,692&quality=85&strip=all",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-29T05:10:11-06:00"
+    },
+    "category": "traffic",
+    "relevance": 3,
+    "score": 1.1213
+  }
+}
