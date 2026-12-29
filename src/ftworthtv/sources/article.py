@@ -42,6 +42,13 @@ _SITE_NOTICE_RE = re.compile(r"\b(?:get articles like this|subscribe to city new
                              r"mailing/physical address|stay informed with (?:this|our)\b[^.]{0,60}?\bnewsletter|"
                              r"(?:e-?)?newsletter sent (?:right |straight |directly )?to your inbox)|\{[^{}]*:[^{}]*;", re.I)
 _CAPTION_BLOCK_RE = re.compile(r"<(div|span|p)\b[^>]*class=\"[^\"]*(?:caption|credit|photo-info|image-info)[^\"]*\"[^>]*>.*?</\1>", re.I | re.S)
+# Dec 29, render 1415: FOX 4's "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case" set a 2019 file
+# photo halfway down the story as '<div class="full-width-image"><img ...> <div class="info"><p><span>The Justice Department
+# building on a foggy morning on December 9, 2019 in Washington, DC.</span></p></div></div>', and the post's second sentence
+# was that photo's caption: no rule read a block named "info". An "info" block that comes straight after a picture is the
+# picture's caption
+_IMAGE_INFO_RE = re.compile(r"(<img\b[^>]*>)\s*(?:<!--.*?-->\s*)*<div\b[^>]*\bclass=\"(?:[^\"]*\s)?info(?:\s[^\"]*)?\"[^>]*>.*?</div>",
+                            re.I | re.S)
 _BYLINE_TAIL_RE = re.compile(r"([A-Z][\w.'’-]+(?: [A-Z][\w.'’-]+){1,3}) (?:for|/|\|) ((?:The )?[A-Z][\w&.'’ -]{3,40}?)\s*\.?\)?$")   # "Michael Cavazos for The Texas Tribune", "(Cristian ArguetaSoto | Fort Worth Report)"
 # Dec 18, render 985: the Texas Tribune's "Drawn out of his seat, Fort Worth's Marc Veasey leaves Congress calling for fair maps
 # in all 50 states" closed its caption "... midterm convention in Dallas. Camilo Diaz Jr. for The Texas Tribune": the two-word
@@ -217,7 +224,7 @@ def parse_article(html: str, base_url: str) -> dict:
             break
     if image:
         image = urljoin(base_url, image)
-    paragraphs = [story_paragraph(p) for p in _P_RE.findall(_CAPTION_BLOCK_RE.sub(" ", _NOT_STORY_RE.sub(" ", body)))]
+    paragraphs = [story_paragraph(p) for p in _P_RE.findall(_CAPTION_BLOCK_RE.sub(" ", _NOT_STORY_RE.sub(" ", _IMAGE_INFO_RE.sub(r"\1", body))))]
     paragraphs = [p for p in paragraphs if len(p) > 40 and not _SITE_NOTICE_RE.search(p)]
     paragraphs = list(dict.fromkeys(paragraphs))   # a dek set twice (one for phones, one for desktops) is said once
     published = None

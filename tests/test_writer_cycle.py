@@ -18845,3 +18845,57 @@ def test_render_1414_a_wire_story_the_feed_re_dated_is_as_old_as_the_photo_it_ca
     state.defer(pickens.id, pickens.title, "daily cap for sports reached", now - timedelta(hours=8))
     kept, dropped = filter_stories([pickens], settings, state, now)
     assert not any("re-dated a wire story" in r for _, r in dropped), dropped
+
+
+FEDS_DEK = ("Federal authorities in North Texas announced two sweeping indictments on Monday, charging 21 people in connection with "
+            "two alleged criminal schemes, one targeting banks from the outside and the other exploiting them from within.")
+FEDS_PAGE = ('<html><head><meta property="og:title" content="Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery '
+             f'case"><meta property="og:description" content="{FEDS_DEK}"></head><body><article>'
+             f'<p data-v-03235c3c>DALLAS - {FEDS_DEK}</p> <!---->'
+             '<h2 data-v-03235c3c>Bank fraud ring targeted over $373 Million</h2> <!---->'
+             '<div original-article-post="" origination_station="KDFW" class="full-width-image" data-v-1fc0918c data-v-03235c3c>'
+             '<img src="https://images.foxtv.com/static.fox4news.com/www.fox4news.com/content/uploads/2021/09/932/524/doj.jpg?ve=1&amp;'
+             'tl=1" alt="" loading="lazy" fetchpriority="auto" width="932" height="524" data-v-1fc0918c> <div class="info" '
+             'data-v-1fc0918c><p data-v-1fc0918c><span data-v-1fc0918c>The Justice Department building on a foggy morning on December '
+             '9, 2019 in Washington, DC.</span> <!----></p> <!----></div></div> <!---->'
+             '<p data-v-ec26887a data-v-03235c3c>What we know:</p> <!---->'
+             '<p data-v-03235c3c>The first case involves a 33-count superseding indictment charging 18 people across seven states. '
+             'They’re accused of targeting victims from all over the country, mainly small businesses, and taking control of their '
+             'bank accounts.</p>'
+             '<p data-v-03235c3c>Prosecutors say the group recruited and bribed employees at banks and telecommunications companies '
+             'to gain access to customers’ accounts and bypass security measures.</p></article></body></html>')
+
+
+def test_render_1415_a_photo_caption_set_inside_the_story_is_not_the_story(settings, monkeypatch):
+    """Dec 29, render 1415: FOX 4's "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case" set a 2019 file
+    photo of the Justice Department halfway down the story, its caption in a block named "info" right under the picture. The page
+    was read for what the dek left out, the caption became the story's second paragraph, and the post read "Federal authorities in
+    North Texas announced two sweeping indictments on Monday. The Justice Department building on a foggy morning on December 9,
+    2019 in Washington, DC." An "info" block that comes straight after a picture is the picture's caption."""
+    from ftworthtv.sources import article
+    url = "https://www.fox4news.com/news/feds-indict-21-300m-north-texas-bank-fraud-spectra-bank-bribery-ases"
+    info = article.parse_article(FEDS_PAGE, url)
+    assert "foggy morning" not in info["text"], info["text"]
+    assert "The first case involves a 33-count superseding indictment" in info["summary"], info["summary"]
+    assert "recruited and bribed employees" in info["text"]
+    # a comment between the picture and its caption block, and a second class on the block, change nothing; the story after it stays
+    page = ('<html><body><article><p>The council voted 7-2 on Tuesday to approve the new library branch on Summit Avenue.</p>'
+            '<img src="https://example.test/a.jpg"><!----> <div class="info wide"><p><span>A file photo of the old branch, taken in '
+            'March 2019 by a staff photographer.</span></p></div><p>Construction is expected to start in the spring, the city said in '
+            'a release.</p></article></body></html>')
+    text = article.parse_article(page, "https://example.test/x")["text"]
+    assert "file photo" not in text and "voted 7-2" in text and "Construction is expected" in text, text
+    # an "info" block with no picture before it is the page's own text
+    page = ('<html><body><article><div class="info"><p>The council voted 7-2 on Tuesday to approve the new library branch on '
+            'Summit Avenue.</p></div></article></body></html>')
+    assert "voted 7-2" in article.parse_article(page, "https://example.test/x")["summary"]
+    monkeypatch.setattr(article, "fetch_article", lambda u: article.parse_article(FEDS_PAGE, u))
+    now = datetime(2026, 12, 29, 13, 13, tzinfo=timezone.utc)
+    story = Story(id="8ef1a628834cb108", source="FOX 4 Dallas-Fort Worth", source_kind="rss",
+                  title="Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case", summary=FEDS_DEK, url=url,
+                  published=datetime(2026, 12, 29, 0, 7, 16, tzinfo=timezone.utc), category_hint="crime", extra={"scope": "dfw"})
+    article.enrich_summary(story)
+    assert "foggy morning" not in story.summary, story.summary
+    copy = template_copy(story, settings, now)
+    assert copy.caption == ("Federal authorities in North Texas announced two sweeping indictments on Monday. The first case "
+                            "involves a 33-count superseding indictment charging 18 people across seven states."), copy.caption
