@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 19
+    "2026-12-29": 20
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -437,7 +437,7 @@
     },
     "2026-12-29": {
       "community": 1,
-      "crime": 3,
+      "crime": 4,
       "culture": 1,
       "other": 3,
       "politics": 1,
@@ -647,7 +647,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -857,7 +857,7 @@
     },
     "2026-12-29": {
       "dfw": 5,
-      "local": 11,
+      "local": 12,
       "national": 1,
       "texas": 2
     }
@@ -897,6 +897,16 @@
       "at": "2026-12-28T00:45:18.936748+00:00",
       "reason": "daily cap for weather reached",
       "title": "Sunny and cool Sunday in store for North Texas"
+    },
+    "47c531f2d5027591": {
+      "at": "2026-12-29T23:15:18.518529+00:00",
+      "reason": "daily cap for traffic reached",
+      "title": "1 killed, 4 injured in crash on North Texas highway, officials say"
+    },
+    "48d0dbc6d9b92830": {
+      "at": "2026-12-29T23:15:18.518534+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Fantasy football Week 17 wide receiver preview: Malik Nabers could break the slate vs. Dallas with Jameis"
     },
     "4cdc4d4dde2f65a5": {
       "at": "2026-12-29T17:40:48.148089+00:00",
@@ -952,6 +962,16 @@
       "at": "2026-12-29T17:40:48.148095+00:00",
       "reason": "daily cap for other reached",
       "title": "Historian from UT-Arlington returned from Cuba days before strike"
+    },
+    "b503bcde362ed5b9": {
+      "at": "2026-12-29T23:15:18.518538+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Suspects arrested after Dallas officer shot in ‘ambush'"
+    },
+    "b5b556beacb69dff": {
+      "at": "2026-12-29T23:15:18.518525+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "2 shot in Northeast Dallas, police say"
     },
     "bb50c195f59bdc04": {
       "at": "2026-12-28T04:56:28.425731+00:00",
@@ -1010,7 +1030,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T15:36:00-06:00",
+  "last_post_at": "2026-12-29T17:25:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4479,6 +4499,19 @@
       "source": "WFAA",
       "title": "Travel rush impacts DFW Airport Whataburger, causing brief bun shortage",
       "url": "https://www.wfaa.com/article/life/food/whataburger-dfw-airport-bun-shortage-no-buns-travel-shortage-rush/287-f85b455d-b968-4ab9-b070-14ed2fe3c3e8"
+    },
+    "69c480800a560c88": {
+      "at": "2026-12-29T17:25:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "493116926",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3858332898723674679",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Bronze vases stolen from gravesites at east Fort Worth cemetery",
+      "url": "https://www.fox4news.com/news/bronze-vases-stolen-from-gravesites-east-fort-worth-cemetery"
     },
     "69cb0fe5861dd498": {
       "at": "2026-12-20T18:25:00-06:00",
@@ -13362,7 +13395,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 719,
+  "total_posts": 720,
   "tried": {
     "12f145536cbb55eb": {
       "at": "2026-12-29T03:12:34.377799+00:00",
