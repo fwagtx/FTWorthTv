@@ -2875,6 +2875,36 @@ def test_render_1394_cleburne_the_johnson_county_seat_is_dfw_and_a_semi_struck_b
     assert [(k.source, k.category) for k in kept] == [("NBC 5 DFW", "traffic")], dropped
 
 
+def test_render_1421_another_six_flags_park_is_not_six_flags_over_texas(settings, tmp_path):
+    """Dec 29, render 1421: The Hollywood Reporter's "Six Flags Magic Mountain to Demolish X2 Coaster After Brain Injury Claims
+    Forced Its Closure" (a park in Valencia, California) scored local on the "six flags" keyword, which is there for Six Flags
+    Over Texas in Arlington, and waited for a picture as Fort Worth community news. A headline naming another Six Flags park is
+    that park's news; Arlington's parks, and the company named alone, stay local."""
+    from datetime import datetime, timezone
+
+    kws = settings.relevance["keywords"]
+    for title in ("Six Flags Over Texas announces new coaster for 2027", "Six Flags Hurricane Harbor Arlington adds new slide",
+                  "'Holiday in the Park' kicks off at Six Flags Over Texas with new lights",
+                  "Six Flags Over Texas and Six Flags Magic Mountain get new coasters",
+                  "Six Flags to close park early for the season"):
+        assert relevance_score(_story(title), kws) >= 2, title
+    thr_title = "Six Flags Magic Mountain to Demolish X2 Coaster After Brain Injury Claims Forced Its Closure"
+    for title in (thr_title, "Six Flags Great Adventure's Kingda Ka is demolished", "Six Flags Fiesta Texas unveils new coaster",
+                  "Six Flags Hurricane Harbor Splashtown closes for season", "Six Flags Over Georgia guest hurt on ride",
+                  "Six Flags St. Louis opens new water ride", "Six Flags America to close after 2025 season",
+                  "Six Flags Great America worker injured"):
+        assert relevance_score(_story(title), kws) == 0, title
+
+    now = datetime(2026, 12, 29, 15, 12, tzinfo=timezone.utc)
+    thr = Story(id="914b3f91e5e84723", source="The Hollywood Reporter", source_kind="rss", title=thr_title,
+                summary='The theme park giant said that it would "permanently retire" X2 in September.',
+                url="https://www.hollywoodreporter.com/business/business-news/six-flags-magic-mountain-demolish-x2-coaster-brain-"
+                    "injury-1236786670/",
+                published=datetime(2026, 12, 29, 15, 5, tzinfo=timezone.utc), extra={"national": True})
+    kept, dropped = filter_stories([thr], settings, State(tmp_path / "state.json"), now)
+    assert not kept and [r for _, r in dropped] == ["national outlet, no watchlist or shared big-moment term"], dropped
+
+
 def test_render_1318_a_coach_named_by_his_dfw_suburb_is_that_suburb(settings, tmp_path):
     """Dec 26, render 1318: FOX 4's "Affidavit details claims that Garland boxing coach exploited teens' trust to sexually abuse
     them" was dropped as "not local enough (relevance 0 < 2)": Garland is also Merrick Garland and a Christmas garland, so it

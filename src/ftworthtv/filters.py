@@ -8412,6 +8412,15 @@ _PLACE_NAMESAKES = {
     "cleburne": re.compile(r"\bcleburne\s+county\b|\b(?:patrick|pat)\s+(?:r\.\s+)?cleburne\b|"
                            r"\bcleburne,?\s+(?:ala\.|al\b|alabama\b|ark\.|ar\b|arkansas\b)|"
                            r"\bcleburne[-\s]+crowley\b|\bcleburne\s+(?:road|rd|street|st)\b\.?", re.I),
+    # (render 1421) the Six Flags parks that are not Arlington's: The Hollywood Reporter's "Six Flags Magic Mountain to Demolish
+    # X2 Coaster After Brain Injury Claims Forced Its Closure" (a park in Valencia, California) scored local on "six flags" and
+    # waited for a picture as Fort Worth community news. The keyword is for Six Flags Over Texas and Hurricane Harbor Arlington;
+    # a headline naming another park is that park's town's news, and one naming no park (the company's) stays as it was
+    "six flags": re.compile(r"\bsix flags['’]?\s+(?:magic mountain|great adventure|great america|great escape|over georgia|"
+                            r"fiesta texas|st\.?\s+louis|new england|darien lake|discovery kingdom|frontier city|la ronde|"
+                            r"m[eé]xico|america|white water|qiddiya|wild safari|kentucky kingdom|dubai|"
+                            r"hurricane harbor\s+(?:splashtown|los angeles|concord|phoenix|oklahoma city|chicago|rockford|"
+                            r"jackson|new jersey|oaxtepec|san antonio))\b", re.I),
     "johnson county": re.compile(r"\bjohnson county(?:\s+community college\b|,?\s+(?:kan\.|ks\b|ia\b|ind\.|mo\.|wyo\.|tenn\.|ky\.|"
                                  r"ga\.|ark\.|ill\.|neb\.|n\.\s?c\.))|"
                                  r"\bjohnson county\b[^.;!?]*?\b(?:kansas|iowa|indiana|missouri|wyoming|tennessee|kentucky|georgia|"
