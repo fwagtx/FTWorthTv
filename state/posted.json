@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 2
+    "2026-12-29": 3
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -436,6 +436,7 @@
       "weather": 2
     },
     "2026-12-29": {
+      "crime": 1,
       "traffic": 1,
       "weather": 1
     }
@@ -640,7 +641,7 @@
     },
     "2026-12-29": {
       "culture": 1,
-      "rss": 1
+      "rss": 2
     }
   },
   "daily_by_scope": {
@@ -848,6 +849,7 @@
       "texas": 1
     },
     "2026-12-29": {
+      "dfw": 1,
       "local": 2
     }
   },
@@ -954,7 +956,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T06:51:00-06:00",
+  "last_post_at": "2026-12-29T07:41:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1255,6 +1257,19 @@
       "source": "WFAA Sports",
       "title": "Dallas Pulse sweep Puerto Rico's Santurce to win inaugural Champions Series",
       "url": "https://www.wfaa.com/article/sports/volleyball/dallas-pulse/dallas-pulse-sweep-puerto-ricos-santurce-to-win-inaugural-champions-series/287-83d065f3-ba35-4685-9ace-31c648536005"
+    },
+    "0a64b38aef201c5b": {
+      "at": "2026-12-29T07:41:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492021762",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-8039484043714672353",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Dallas police officer ambushed, shot 3 times while responding to gunfire call near White Rock Lake",
+      "url": "https://www.fox4news.com/news/dallas-police-officer-ambushed-shot-3-times-while-responding-gunfire-call-near-white-rock-lake"
     },
     "0aa5ac34940109c1": {
       "at": "2026-12-16T19:26:00-06:00",
@@ -11353,6 +11368,11 @@
       "at": "2026-11-23T19:21:26.509535+00:00",
       "reason": "FOX 4's Dallas North Tollway overnight closure at Northwest Highway: Dallas's own road, not Fort Worth traffic; rule added"
     },
+    "6b762710c6291491": {
+      "at": "2026-12-29T12:53:11.573728+00:00",
+      "reason": "an AP story from Dec 20 that WFAA's feed re-dated: NBC 5 carried it on Dec 21 ('Rose Bowl matchup with Wake Forest: return to site of histor",
+      "title": "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns"
+    },
     "6baf3ecb8c9c2443": {
       "at": "2026-12-20T12:47:08.130710+00:00",
       "reason": "not Fort Worth news: stores pulling AI toys is a national story whose only North Texas tie is the maker of one toy, and a video can only be ",
@@ -12317,6 +12337,11 @@
       "reason": "ESPN's best-uniforms-of-the-week listicle (Houston's all-black look), not news, with the Houston skyline standing in",
       "title": "Houston's all-black threads top best uniforms of college football Week 13"
     },
+    "bd6dfb68a74b70d3": {
+      "at": "2026-12-29T12:53:11.573748+00:00",
+      "reason": "a game two days old: Pickens' touchdowns and 1,000-yard season came in Sunday night's 30-24 loss at Jacksonville, posted Monday 7:20 am ('Co",
+      "title": "Pickens has another multi-TD game and 1,000-yard season, along with an uncertain future with Cowboys"
+    },
     "be114e50e9d73fbd": {
       "at": "2026-12-02T15:45:33.285285+00:00",
       "reason": "the photo's licence cannot be trusted: 'File:Bad bunny red.jpg' is a studio press portrait marked CC0 by 'Unknown author'; the caption also ",
@@ -13017,7 +13042,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 702,
+  "total_posts": 703,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
