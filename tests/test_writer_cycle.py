@@ -19101,3 +19101,49 @@ def test_render_1428_a_cowboys_story_whose_headline_names_only_nicknames_is_loca
     assert slug_local_relevance(elsewhere, keywords) < int(rel.get("min_relevance", 2))
     kept, _ = filter_stories([elsewhere], settings, State(settings.state_path), now)
     assert all(s.extra.get("scope") != "local" for s in kept)
+
+
+def test_render_1431_a_caption_names_the_people_its_headline_names(settings):
+    """Dec 29, render 1431: CBS News Texas's "Cowboys legends Witten, Woodson advance in voting process for NFL Hall of Fame's
+    2027 class" was captioned with the four sentences its lead holds (Roethlisberger, Anderson, Manning, Gronkowski, Peterson,
+    Sherman) and never the two Cowboys: the sentence that names them came fifth, past the lead and over the sentence limit.
+    The first sentence that names a person the headline names follows the caption's first two."""
+    from datetime import datetime, timezone
+    from ftworthtv.writer import headline_person_sentence, write_copy
+    title = "Cowboys legends Witten, Woodson advance in voting process for NFL Hall of Fame's 2027 class"
+    summary = ("The Hall of Fame's selection process bylaws will produce a class anywhere from three to seven. Ben Roethlisberger "
+               "and Ken Anderson are among the 13 players who advanced in the voting process for the Pro Football Hall of Fame "
+               "Class of 2027. Eli Manning didn't make the cut after advancing to the finalist round in each of his first two years "
+               "of eligibility. Rob Gronkowski, Adrian Peterson and Richard Sherman were among the four, first-year eligible "
+               "players along with Roethlisberger who reached the next stage. Offensive linemen Willie Anderson, Jahri Evans, "
+               "Marshal Yanda, wide receiver Torry Holt, tight end Jason Witten, defensive back Darren Woodson, defensive lineman "
+               "Kevin Williams and linebacker Terrell Suggs were also selected by the 25-member Hall of Fame selection committee. "
+               "The 13 players will be presented at the selection committee's annual meeting in February along with Bill…")
+    story = Story(id="c616908b04e3ef28", source="CBS News Texas", source_kind="rss", category="sports", title=title,
+                  summary=summary, url="https://www.cbsnews.com/texas/news/jason-witten-darren-woodson-nfl-hall-of-fame-voting-12-29-2026/",
+                  published=datetime(2026, 12, 29, 19, 15, tzinfo=timezone.utc), extra={"scope": "local"})
+    out, _ = write_copy(story, settings, datetime(2026, 12, 29, 19, 43, tzinfo=timezone.utc), force_template=True)
+    assert not out.skip, out.skip_reason
+    assert "tight end Jason Witten, defensive back Darren Woodson" in out.caption, out.caption
+    assert "Ben Roethlisberger and Ken Anderson are among the 13 players" in out.caption, out.caption
+    assert "Eli Manning" not in out.caption and "Gronkowski" not in out.caption, out.caption
+    assert out.caption.index("Ben Roethlisberger") < out.caption.index("Jason Witten"), out.caption
+
+    # a caption that already names a person the headline names is left alone; a headline whose capitals name no person the
+    # text names in full ("Hall", "Fame", "Cowboys"), or only a place ("Fort Worth"), brings nothing in; a sentence cut short
+    # never comes in
+    kept = ["Jason Witten advanced in the voting process for the Pro Football Hall of Fame Class of 2027."]
+    assert headline_person_sentence(kept, kept[0] + " Defensive back Darren Woodson also advanced.", title) == ""
+    assert headline_person_sentence(["The Hall of Fame will add three to seven players."],
+                                    "The Hall of Fame will add three to seven players. The Dallas Cowboys have 22 members.",
+                                    "Cowboys legends advance in voting for NFL Hall of Fame's 2027 class") == ""
+    assert headline_person_sentence(["The council approved a $2 billion budget on Tuesday."],
+                                    "The council approved a $2 billion budget on Tuesday. Fort Worth Mayor Mattie Parker praised "
+                                    "the vote.", "Fort Worth council approves $2 billion budget") == ""
+    assert headline_person_sentence(["Ben Roethlisberger advanced to the next round of voting."],
+                                    "Ben Roethlisberger advanced to the next round of voting. Tight end Jason Witten and defensive "
+                                    "back Darren Woodson…", title) == ""
+    assert headline_person_sentence(["Ben Roethlisberger advanced to the next round of voting."],
+                                    "Ben Roethlisberger advanced to the next round of voting. Tight end Jason Witten and defensive "
+                                    "back Darren Woodson also advanced.", title) == (
+        "Tight end Jason Witten and defensive back Darren Woodson also advanced.")

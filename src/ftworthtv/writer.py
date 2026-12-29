@@ -2697,6 +2697,47 @@ def promised_list(title: str, summary: str, max_items: int = 8) -> tuple[list[st
     return lines, cut
 
 
+# the longest sentence a caption takes in to name the headline's people: the AP's list of the 13 who advanced, Witten and
+# Woodson among them, ran 275 characters (render 1431)
+PERSON_SENTENCE_MAX = 320
+
+
+def headline_person_sentence(kept: list[str], text: str, title: str) -> str:
+    """The first sentence of `text` that names in full a person the headline names, when no sentence in `kept` names any of
+    them; "" otherwise. "... tight end Jason Witten, defensive back Darren Woodson ... were also selected ..." under "Cowboys
+    legends Witten, Woodson advance ..." (render 1431). A person is one the text names in full and the headline by surname at
+    least (`images.subject` reads the names; a place, a team or an agency is no one), and the sentence comes in whole, as
+    the caption's own sentences are kept (`_sentences`), or not at all."""
+    if not kept or not title or not text:
+        return ""
+    words = set(re.findall(r"[A-Z][a-z]+(?:-[A-Z][a-z]+)*", title))
+    if not words or not any(re.search(rf"\b[A-Z][a-z]+ {re.escape(w)}\b", text) for w in words):
+        return ""                                     # no full name in the text that ends in a word of the headline
+    from .images.subject import _is_place, entities, full_name, looks_like_person
+    people = []
+    for name in entities(title, text):
+        name = full_name(name, text)                  # "Witten" in the headline is the text's "Jason Witten"
+        parts = name.split()
+        if (len(parts) < 2 or not looks_like_person(name) or _is_place(name) or parts[-1] not in words
+                or any(p.lower() in _NOT_A_GIVEN_NAME for p in parts) or not _NAME_WORD_RE.fullmatch(parts[0])):
+            continue
+        people.append(name)
+    if not people:
+        return ""
+    surnames = {name.split()[-1] for name in people}
+    if any(re.search(rf"\b{re.escape(w)}\b", s) for s in kept for w in surnames):
+        return ""                                     # the caption already names one of them
+    for raw in _split_sentences(collapse_ws(text)):
+        if not any(name in raw for name in people):
+            continue
+        got = _sentences(raw, max_n=1, limit=PERSON_SENTENCE_MAX)
+        s = got[0] if got else ""
+        if s and any(name in s for name in people) and s.endswith(".") and s not in kept and not tip_line(s):
+            return s
+        return ""                                     # the first sentence that names them is no sentence we can post
+    return ""
+
+
 # Dec 22, render 1135: WFAA's "Plano man faces attempted capital murder charge after allegedly beating, choking, and tackling
 # a neighbor" (published that morning) said in its third sentence that "Tony Imedi Dila, 52, was arrested Sept. 29, 2026"; the
 # 350-character lede ahead of it filled the lead window, and the caption, the dek alone, told a twelve-week-old arrest as if it
@@ -3001,6 +3042,15 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
     if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
         sents = sents[:3] + [dated]
+    elif sents and story.source_kind in ("rss", "video"):
+        # Dec 29, render 1431: CBS News Texas's "Cowboys legends Witten, Woodson advance in voting process for NFL Hall of
+        # Fame's 2027 class" (the AP's story under a local headline) was captioned with the four sentences its lead holds,
+        # which name Roethlisberger, Anderson, Manning, Gronkowski, Peterson and Sherman and never the two Cowboys: the
+        # sentence that names them came fifth, past the lead and longer than a lead sentence may be. When no sentence we keep
+        # names a person the headline names, the first sentence of the text that names them follows the caption's first two
+        named = headline_person_sentence(sents, story.summary or "", story.title or "")
+        if named:
+            sents = sents[:2] + [named]
     told = sents and story.source_kind in ("rss", "video")
     investigated = investigation_sentence(story.title or "") if told else ""
     casualty = casualty_sentence(story.title or "") if told and not investigated else ""
