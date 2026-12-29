@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-194331/01-north-texas-rb-white-to-enter-portal-weighing-dr/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-194331/01-north-texas-rb-white-to-enter-portal-weighing-dr/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "North Texas RB White to enter portal, weighing draft",
+    "caption": "North Texas star running back Jahiem White plans to enter the transfer portal, his agency, Ethos Sports Group, told ESPN on Monday. White is still considering entering the NFL draft but will explore a transfer after ranking No. 2 in the FBS this season with 1,960 yards from scrimmage and 19 touchdowns.",
+    "first_comment": "Source: ESPN College Football https://www.espn.com/college-football/story/_/id/50903607/north-texas-jahiem-white-transfer-portal-nfl-draft\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b0c00bb72600bc01",
+    "source": "ESPN College Football",
+    "source_kind": "rss",
+    "title": "North Texas RB White to enter portal, weighing draft",
+    "summary": "North Texas star running back Jahiem White plans to enter the transfer portal, his agency, Ethos Sports Group, told ESPN on Monday. White is still considering entering the NFL draft but will explore a transfer after ranking No. 2 in the FBS this season with 1,960 yards from scrimmage and 19 touchdowns. The senior running back shared the national Comeback Player of the Year Award after recovering from a season-ending knee injury suffered at West Virginia in 2025 and reemerging as one of the most productive playmakers in the sport. White transferred from West Virginia to North Texas in the offseason to reunite with his former coach, Neal Brown, and is currently the fifth-leading rusher in the FBS with 1,605 yards. White also has 355 receiving yards. The first-team all-conference selection surpassed 100 rushing yards in nine games and 200 yards from scrimmage in wins over Tulsa, Navy and…",
+    "url": "https://www.espn.com/college-football/story/_/id/50903607/north-texas-jahiem-white-transfer-portal-nfl-draft",
+    "published": "2026-12-28T21:41:55+00:00",
+    "category_hint": "sports",
+    "image_url": null,
+    "image_credit": "Photo: ESPN College Football",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.63,
+    "extra": {
+      "feed_title": "www.espn.com - NCF",
+      "national": true,
+      "feed_tags": [],
+      "scope": "dfw",
+      "page_published": "2026-12-28T21:38:16+00:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.5972
+  }
+}
