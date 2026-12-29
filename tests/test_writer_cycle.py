@@ -19047,3 +19047,57 @@ def test_render_1427_a_death_pushing_a_disabled_car_told_again_under_a_region_he
     report = run(settings, now=now, stories=[story], publisher_name="dryrun")
     assert not report.drafts
     assert any(fox[:40] in why for _, why in report.skipped), report.skipped
+
+
+def test_render_1428_a_cowboys_story_whose_headline_names_only_nicknames_is_local_by_its_link(settings):
+    """Dec 29, render 1428: NBC 5's "Jerry: 'There will be some changes', but Schotty's 'passing those tests' despite lost
+    season" (the owner on his radio show the morning after the season's 30-24 loss) waited on the day's spent DFW share as
+    Dallas news: the headline calls the owner and the coach by their nicknames and names no team, and only its lead names the
+    Cowboys, one point under the local bar. Its link names them (".../cowboys-owner-gm-jerry-there-will-be-some-changes-...").
+    A station's slug is its own second headline: when the headline names no place or team of any tier, the slug is read with
+    it."""
+    from datetime import timedelta
+    from ftworthtv.filters import _link_slug_words, filter_stories, headline_names_no_place, slug_local_relevance
+    from ftworthtv.pipeline import run
+    from ftworthtv.sources.rss import parse_feed
+    from ftworthtv.state import State
+    title = "Jerry: \u2018There will be some changes', but Schotty's \u2018passing those tests' despite lost season"
+    url = ("https://www.nbcdfw.com/news/sports/blue-star/cowboys-owner-gm-jerry-there-will-be-some-changes-but-schottys-"
+           "passing-those-tests-amid-disappointing-season/4122682/")
+    dek = ("Dallas Cowboys Owner and General Manager Jerry Jones joined 105.3 The Fan (KRLD-FM) Tuesday morning to discuss his "
+           "thoughts on the 30-24 loss to the Jacksonville Jaguars and how he plans to move forward next season.")
+    assert _link_slug_words(url).startswith("cowboys owner gm jerry")
+    cfg = next(c for c in settings.sources["rss"] if "nbcdfw.com/?rss=y" in c.get("url", ""))
+    now = datetime(2026, 12, 29, 18, 12, tzinfo=timezone.utc)
+
+    def item(headline: str, link: str):
+        feed = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>NBC 5 Dallas-Fort Worth</title>
+<item><title>{headline}</title><link>{link}</link><pubDate>Tue, 29 Dec 2026 16:32:29 GMT</pubDate>
+<description>{dek}</description></item></channel></rss>"""
+        [story] = parse_feed(cfg, feed, now)
+        return story
+
+    rel = settings.relevance
+    keywords = rel.get("keywords", [])
+    story = item(title, url)
+    assert headline_names_no_place(story, rel)
+    assert slug_local_relevance(story, keywords) >= int(rel.get("min_relevance", 2))
+    # a headline that names a place or a team is read on its own, whatever its link says
+    assert not headline_names_no_place(item("Jerry Jones says changes are coming for the Cowboys", url), rel)
+    assert not headline_names_no_place(item("Jerry: 'There will be some changes' in Dallas", url), rel)
+    # the day's DFW share is spent: the story is the Cowboys' own (local), drafted ahead of the share
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    day = now.astimezone(settings.tz).date().isoformat()
+    state.data["daily_by_scope"] = {day: {"dfw": 8}}
+    state.data["last_post_at"] = (now - timedelta(hours=2)).isoformat()
+    state.save()
+    kept, _ = filter_stories([item(title, url)], settings, State(settings.state_path), now)
+    assert [s.extra.get("scope") for s in kept] == ["local"]
+    report = run(settings, now=now, stories=[item(title, url)], publisher_name="dryrun")
+    assert [d.story.id for d in report.drafts] == [story.id], report.skipped
+    # a link that names no team or town of ours keeps the old reading: not local, so the spent share holds it
+    elsewhere = item(title, url.replace("cowboys-owner-gm-jerry", "dallas-owner-gm-jerry"))
+    assert slug_local_relevance(elsewhere, keywords) < int(rel.get("min_relevance", 2))
+    kept, _ = filter_stories([elsewhere], settings, State(settings.state_path), now)
+    assert all(s.extra.get("scope") != "local" for s in kept)

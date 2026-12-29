@@ -8683,6 +8683,29 @@ def names_no_place(story: Story, rel: dict) -> bool:
     return not any(w in text for w in PLACE_WORDS)
 
 
+# Dec 29, render 1428: NBC 5's "Jerry: 'There will be some changes', but Schotty's 'passing those tests' despite lost season"
+# (its lead: "Dallas Cowboys Owner and General Manager Jerry Jones joined 105.3 The Fan ...") scored 1 locally, for the
+# Cowboys in its lead, and waited on the day's spent DFW share as Dallas news: the headline calls the owner and the coach by
+# their nicknames and names no team. Its link does: ".../cowboys-owner-gm-jerry-there-will-be-some-changes-...". A station's
+# slug is its own second headline; when the headline names no place or team of any tier, the slug is read with it.
+def headline_names_no_place(story: Story, rel: dict) -> bool:
+    """Does the headline alone name no place or team of any tier (local, DFW, Texas), with no county filing or dateline?"""
+    import dataclasses as _dc
+    keys = [*(rel.get("keywords") or []), *(rel.get("dfw_keywords") or []), *(rel.get("texas_keywords") or [])]
+    if relevance_score(_dc.replace(story, summary=""), keys):
+        return False
+    return not any(w in _plain(story.title) for w in PLACE_WORDS)
+
+
+def slug_local_relevance(story: Story, keywords: list[str]) -> int:
+    """The local score with the link's article slug read as a second headline (render 1428)."""
+    slug = _link_slug_words(story.url or "")
+    if not slug:
+        return 0
+    import dataclasses as _dc
+    return local_relevance(_dc.replace(story, title=f"{story.title} {slug}"), keywords)
+
+
 # Dec 14, render 867: Deadline's "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster
 # Producing" reached the session as local sports news: the "cowboys" that scored it local was the book's title in quotes, so
 # the national gate never saw a Hulu development deal. A national outlet's headline is local for what it says, not for the
@@ -10746,6 +10769,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         story.relevance = local_relevance(story, keywords)
         story.extra.setdefault("scope", "local")
+        if not story.always_relevant and story.relevance < min_rel and story.source_kind == "rss" and \
+                not story.extra.get("national") and headline_names_no_place(story, rel):
+            # a station's headline that names no place or team is read with its link's slug, its second headline: NBC 5's
+            # "Jerry: 'There will be some changes' ..." is filed under ".../cowboys-owner-gm-jerry-..." (render 1428)
+            story.relevance = max(story.relevance, slug_local_relevance(story, keywords))
         if not story.always_relevant and story.relevance < min_rel:
             preview = previewed_local_game(state, story, now)
             if preview:
