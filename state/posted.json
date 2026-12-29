@@ -40,7 +40,8 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 16
+    "2026-12-28": 16,
+    "2026-12-29": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -433,6 +434,10 @@
       "sports": 4,
       "traffic": 3,
       "weather": 2
+    },
+    "2026-12-29": {
+      "traffic": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -632,6 +637,10 @@
     "2026-12-28": {
       "rss": 15,
       "video": 1
+    },
+    "2026-12-29": {
+      "culture": 1,
+      "rss": 1
     }
   },
   "daily_by_scope": {
@@ -837,6 +846,9 @@
       "dfw": 8,
       "local": 7,
       "texas": 1
+    },
+    "2026-12-29": {
+      "local": 2
     }
   },
   "deferred": {
@@ -942,7 +954,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T19:57:00-06:00",
+  "last_post_at": "2026-12-29T06:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3114,6 +3126,20 @@
       "source": "KXAN Austin",
       "title": "Texas bill could rollback campus speech rules challenged by students",
       "url": "https://www.kxan.com/news/texas-politics/texas-bill-could-rollback-campus-speech-rules-challenged-by-students/"
+    },
+    "4500a42da55bf159": {
+      "at": "2026-12-29T06:51:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "lead": "Police say an adult man was hit and killed on southbound U.S. 287.",
+      "mode": "photo",
+      "post_id": "491969952",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5309934367713741969",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Pedestrian killed on Mansfield Highway Monday night",
+      "url": "https://www.nbcdfw.com/news/local/pedestrian-killed-on-mansfield-highway-monday-night/4122567/"
     },
     "451fb12605b87c87": {
       "at": "2026-12-23T08:06:00-06:00",
@@ -8044,6 +8070,19 @@
       "title": "Fort Worth when it drops below 40 🥶",
       "url": ""
     },
+    "culture-freeze-2026-1": {
+      "at": "2026-12-29T06:26:00-06:00",
+      "category": "weather",
+      "kind": "culture",
+      "mode": "photo",
+      "post_id": "491969462",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4590521138506646196",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "Fort Worth Texas TV",
+      "title": "Fort Worth when it drops below 40 🥶",
+      "url": ""
+    },
     "culture-parade-of-lights-2026-0": {
       "at": "2026-11-20T07:44:00-06:00",
       "category": "events",
@@ -12397,6 +12436,11 @@
       "reason": "a repeat: the AP's story (via NBC 5) of Jason Eck's introduction at TCU, the same introduction ESPN's 'Eck embraces high expectations at TCU",
       "title": "Eck starts at TCU from much different point after major turnarounds at lower levels"
     },
+    "c6c3098e8db19744": {
+      "at": "2026-12-29T12:18:47.460928+00:00",
+      "reason": "another region's weather: WFAA Sports' forecast for the Rose Bowl in Pasadena (rain possible there on New Year's Eve), not Fort Worth news",
+      "title": "What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?"
+    },
     "c708ff501d104fa7": {
       "at": "2026-12-03T14:46:33.534873+00:00",
       "reason": "Netflix House Las Vegas again (Las Vegas is in the summary and the URL): not Fort Worth news, and the photo is a stock TV remote",
@@ -12973,7 +13017,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 700,
+  "total_posts": 702,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13107,7 +13151,6 @@
     }
   },
   "used_photos": [
-    "lib-supercell-thunderstorm-over-needmore-texas-may-4-2019-jpg",
     "lib-2026-05-26-texas-state-capitol-09-jpg",
     "lib-umbrella-california-st-rain-unsplash-jpg",
     "lib-supercell-with-bell-bottom-updraft-jpg",
@@ -13186,7 +13229,8 @@
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-2026-05-26-texas-state-capitol-11-jpg",
     "lib-amon-carter-museum-view-jpg",
-    "openverse-985311ae-7afa-4167-960e-a7434c22f6be"
+    "openverse-985311ae-7afa-4167-960e-a7434c22f6be",
+    "lib-downtown-fort-worth-jpg"
   ],
   "version": 1
 }
