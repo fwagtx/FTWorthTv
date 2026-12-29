@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-144254/01-davidson-named-general-manager-support-staff-add/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-144254/01-davidson-named-general-manager-support-staff-add/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU: Davidson Named General Manager; Support Staff Added",
+    "caption": "Beau Davidson, who previously spent two seasons with head coach Jason Eck at New Mexico and a Katy, Texas native, has been named TCU Football's General Manager, the program announced on Tuesday.",
+    "first_comment": "Source: TCU Athletics https://gofrogs.com/news/2026/12/29/football-davidson-named-general-manager-support-staff-added\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "d184ed530bb5ce24",
+    "source": "TCU Athletics",
+    "source_kind": "rss",
+    "title": "Davidson Named General Manager; Support Staff Added",
+    "summary": "FORT WORTH – Beau Davidson, who previously spent two seasons with head coach Jason Eck at New Mexico and a Katy, Texas native, has been named TCU Football's General Manager, the program announced on Tuesday.",
+    "url": "https://gofrogs.com/news/2026/12/29/football-davidson-named-general-manager-support-staff-added",
+    "published": "2026-12-29T20:26:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2025/9/21/250920_SMU_AT-129.jpg",
+    "image_credit": "Photo: TCU Athletics",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Football"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8766
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T21:07:54.212748+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-144254/02-bring-back-the-pollinators-series-help-pollinato/post.jpg",
+    "credit": "Photo: City of Arlington",
+    "license": "official",
+    "provider": "source",
+    "source_url": "https://www.arlingtontx.gov/News-Articles/2026/December/Bring-Back-the-Pollinators-Series-–-Help-Pollinators-Survive-the-Winter",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-144254/02-bring-back-the-pollinators-series-help-pollinato/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "community",
+    "headline": "Bring Back the Pollinators Series. Help Pollinators Survive the Winter",
+    "caption": "A well-kept native plant garden offers nesting sites, pollen, and nectar for pollinators all year. Adding early and late-blooming native flowers ensures that nectar and pollen are available when other sources are low.\n\nLeaving parts of your garden “messy” in winter provides shelter, food, and nesting spots for wildlife. This is vital for local pollinator populations.",
+    "first_comment": "Source: City of Arlington https://www.arlingtontx.gov/News-Articles/2026/December/Bring-Back-the-Pollinators-Series-–-Help-Pollinators-Survive-the-Winter\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth downtown street",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "09e8b8fd1da50c4c",
+    "source": "City of Arlington",
+    "source_kind": "rss",
+    "title": "Bring Back the Pollinators Series. Help Pollinators Survive the Winter",
+    "summary": "A well-kept native plant garden offers nesting sites, pollen, and nectar for pollinators all year. Adding early and late-blooming native flowers ensures that nectar and pollen are available when other sources are low. Leaving parts of your garden “messy” in winter provides shelter, food, and nesting spots for wildlife. This is vital for local pollinator populations. Plan your garden to include host plants and overwintering habitats for butterflies, moths, and other insects, along with plenty of food for songbirds. Keep it natural. Retain and add habitat features like tree and shrub branches, wildflowers, leaf litter, and undisturbed ground. Include bare ground, dead wood, brush piles, and rock piles to attract a variety of wildlife and beneficial insects.",
+    "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Bring-Back-the-Pollinators-Series-–-Help-Pollinators-Survive-the-Winter",
+    "published": "2026-12-29T12:00:00-06:00",
+    "category_hint": "community",
+    "image_url": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-winter-garden-image-2.jpeg",
+    "image_credit": "Photo: City of Arlington",
+    "image_license": "official",
+    "image_policy": "source_image",
+    "official": true,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "listing_image": "https://www.arlingtontx.gov/files/assets/city/v/1/news/2026/december/articles-winter-garden-image-2.jpeg",
+      "generic_image": false,
+      "article_fetched": true,
+      "scope": "local"
+    },
+    "category": "community",
+    "relevance": 0,
+    "score": 0.4901
+  }
+}
