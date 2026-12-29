@@ -1736,3 +1736,54 @@ def test_render_1382_report_lists_every_dropped_story_with_the_total(settings, n
     assert data["dropped"][-1] == {"title": "Homicide Investigation - 600 Height Dr.", "source": "Fort Worth Police Department",
                                    "reason": "older than 14h"}
     assert REPORT_DROPS >= 2000
+
+
+def test_render_1410_one_indictment_told_by_two_outlets_is_one_post(settings, now):
+    """Dec 28, render 1410: FOX 4's "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case" (its first case
+    "a 33-count superseding indictment charging 18 people") and NBC 5's "18 people charged in Dallas-based bank takeover scheme"
+    ("losses ... well over 300 million") were both held by the crime cap for the next morning: one prosecutor's announcement.
+    Whichever goes out first, the other is the news we posted."""
+    from datetime import timedelta
+    from ftworthtv.filters import same_charges_case
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    fox_title = "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case"
+    fox_lead = ("Federal authorities in North Texas announced two sweeping indictments on Monday, charging 21 people in connection "
+                "with two alleged criminal schemes, one targeting banks from the outside and the other exploiting them from within. "
+                "The first case involves a 33-count superseding indictment charging 18 people across seven states.")
+    nbc_title = "18 people charged in Dallas-based bank takeover scheme"
+    nbc_lead = ("Federal prosecutors announced expanded charges in a nationwide scheme to steal money from victims' bank accounts "
+                "using stolen identities. In total, 18 people have been indicted in connection with the alleged scheme, three of "
+                "whom have pleaded guilty. \"The potential losses identified in this spreadsheet are well over 300 million,\" the "
+                "U.S. attorney said.")
+    for posted_title, story in (
+            (fox_title, Story(id="nbc", source="NBC 5 DFW", source_kind="rss", title=nbc_title, summary=nbc_lead,
+                              url="https://www.nbcdfw.com/news/local/18-people-charged-in-dallas-based-bank-takeover-scheme/4122446/",
+                              published=now - timedelta(hours=3), category_hint="crime", always_relevant=True)),
+            (nbc_title, Story(id="fox", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox_title, summary=fox_lead,
+                              url="https://www.fox4news.com/news/feds-indict-21-300m-north-texas-bank-fraud-spectra-bank-bribery-ases",
+                              published=now - timedelta(hours=3), category_hint="crime", always_relevant=True))):
+        settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+        state = State(settings.state_path)
+        state.data["posted"] = {"first": {"at": (now - timedelta(hours=10)).isoformat(), "category": "crime", "scope": "dfw",
+                                          "title": posted_title}}
+        state.save()
+        settings.max_posts = 1
+        report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+        assert not report.drafts, posted_title
+        assert any(why.startswith(f"same news already posted: {posted_title[:20]}") for _, why in report.skipped), report.skipped
+    # the same number charged (five or more) or the same sum, in a story of the same kind of crime
+    assert same_charges_case("Uncle Nearest whiskey founders arrested in DFW and Georgia in alleged $250 million fraud scheme", "",
+                             "Uncle Nearest co-founder arrested at DFW Airport in $250M whiskey fraud case")
+    assert same_charges_case("Fraudulent loans: 7 people indicted", "", "Feds charge 7 in fraudulent loan scheme")
+    # a small count is not a case of its own, another crime is another case, an age is not a count, a small sum is any case's,
+    # and a sum outside a charges story is not one
+    assert not same_charges_case("Teen charged in bank fraud", "Police charged 18-year-old", "Feds charge 18 in bank fraud scheme")
+    assert not same_charges_case("Woman indicted in $1 million bank fraud", "", "Man charged in $1 million bank fraud scheme")
+    assert not same_charges_case("Man charged in something odd", "He was charged with 18 counts.", "Feds charge 18 in meth ring")
+    assert not same_charges_case("2 men charged in Fort Worth bank robbery", "Police said the men robbed a bank on Monday.",
+                                 "2 people charged in Arlington bank robbery")
+    assert not same_charges_case("Feds charge 18 in Fort Worth drug trafficking ring", "Prosecutors said 18 people were charged.",
+                                 nbc_title)
+    assert not same_charges_case("Fort Worth approves $300 million bond for road repairs", "The council voted 9-0.", fox_title)
+    assert not same_charges_case("Man sentenced to 18 years in bank fraud scheme", "A judge sentenced the man Tuesday.", nbc_title)

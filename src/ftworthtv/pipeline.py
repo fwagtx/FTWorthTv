@@ -420,7 +420,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                                   same_signing, same_charged_person, same_school_move, same_theft, same_release,
                                   same_reaction, same_reelection_news, same_store_news, same_district_plan,
                                   same_rare_fatal_incident, same_rare_incident, same_honor, same_small_city_incident,
-                                  same_injury, same_new_facility)
+                                  same_injury, same_new_facility, same_charges_case)
 
             def _same_news(x: str, y: str) -> bool:
                 return (same_personnel_news(x, story.summary or "", y) or same_seat_news(x, story.summary or "", y)
@@ -441,6 +441,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                         or same_small_city_incident(x, story.summary or "", y)    # one White Settlement shooting, two outlets (render 793)
                         or same_injury(x, story.summary or "", y)                 # one Irving thumb fracture, two outlets (render 796)
                         or same_new_facility(x, y)                                # one burn unit opening, told again (Dec 16 check-in)
+                        or same_charges_case(x, story.summary or "", y)           # one indictment, two outlets (render 1410)
                         or same_honor(x, story.summary or "", y))                 # one Hall of Fame vote, told again (render 672)
             twin = state.recent_title_like(story.title, now, hours=48, match=_same_news)
             twin = twin or next((d.story.title for d in drafts if _same_news(story.title, d.story.title)), None)

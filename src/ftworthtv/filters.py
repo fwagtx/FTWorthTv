@@ -7805,6 +7805,42 @@ def same_count_incident(title: str, summary: str, posted_title: str) -> bool:
     return bool(ca & cb and ka & kb and pa & pb)
 
 
+# Dec 28, render 1410: FOX 4's "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery case" (its first case "a
+# 33-count superseding indictment charging 18 people across seven states") and NBC 5's "18 people charged in Dallas-based bank
+# takeover scheme" ("The potential losses identified in this spreadsheet are well over 300 million") were both held by the crime
+# cap for the next morning, and nothing read them as one prosecutor's announcement: the counts in the two headlines differ (21
+# in two cases, 18 in one). A charges story whose text gives the posted charges headline's number of people charged (five or
+# more) or its sum ($10 million or more), with the same kind of crime, is that case told again
+_CHARGE_WORD_RE = re.compile(r"\b(?:indict(?:s|ed|ment|ments)?|charg(?:e|es|ed|ing)|accused|arrest(?:s|ed)?)\b", re.I)
+_CHARGED_COUNT_RES = (
+    re.compile(r"\b(?:indict(?:s|ed)?|charg(?:e|es|ed|ing)|arrest(?:s|ed)?)\s+(\d{1,3})\b(?!\s*(?:-|\s)?(?:counts?|years?|months?|%))",
+               re.I),                                                    # "Feds indict 21", "charging 18 people"
+    re.compile(r"\b(\d{1,3})\s+(?:people|men|women|defendants|suspects|members|individuals|others|employees|officers|persons)\s+"
+               r"(?:have\s+been\s+|had\s+been\s+|were\s+|are\s+|now\s+|being\s+)?(?:charged|indicted|accused|arrested)\b", re.I),
+)
+_CHARGED_SUM_RE = re.compile(r"(?<![\d.,])\$?(\d{1,4}(?:\.\d+)?)\s?(m|million|b|billion)\b", re.I)    # "$300M+", "300 million"
+_CHARGE_CRIME_RE = re.compile(r"\b(bank|fraud|brib|kickback|embezzl|launder|identity theft|ponzi|medicare|medicaid|health care|"
+                              r"mortgage|loan|tax|insurance|cartel|traffick|smuggl|fentanyl|cocaine|meth|gang|firearm|gun)"
+                              r"(?:s|es|ed|ing|ery|ers?|e?ment|amphetamine|ulent)?\b", re.I)    # whole words: not "something"
+
+
+def same_charges_case(title: str, summary: str, posted_title: str) -> bool:
+    """'18 people charged in Dallas-based bank takeover scheme' under 'Feds indict 21 in $300M+ North Texas bank fraud, Spectra
+    Bank bribery case' (its text charging the same 18, or naming the same $300 million): one case (render 1410)."""
+    post, text = posted_title or "", f"{title or ''} {summary or ''}"
+    if not (_CHARGE_WORD_RE.search(post) and _CHARGE_WORD_RE.search(text)):
+        return False
+    if not ({m.lower() for m in _CHARGE_CRIME_RE.findall(post)} & {m.lower() for m in _CHARGE_CRIME_RE.findall(text)}):
+        return False
+    counts_p = {int(n) for rx in _CHARGED_COUNT_RES for n in rx.findall(post) if int(n) >= 5}
+    if counts_p & {int(n) for rx in _CHARGED_COUNT_RES for n in rx.findall(text)}:
+        return True
+
+    def sums(t: str) -> set[float]:
+        return {float(v) * (1000 if u.lower().startswith("b") else 1) for v, u in _CHARGED_SUM_RE.findall(t)}
+    return bool({x for x in sums(post) if x >= 10} & sums(text))                    # a sum as big as $10 million, not "$1 million"
+
+
 # Nov 26, render 282: WFAA's 5 p.m. "Neighbors kick in door to rescue elderly couple as Thanksgiving fire burns North Texas homes"
 # ("A fire that started at a home business in the back of a house spread to a neighboring home early Thanksgiving morning in
 # Fort Worth") was the 7:33 a.m. post's "Home workshop sparks early morning fire on Thanksgiving in Fort Worth" told again
