@@ -1,0 +1,55 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T18:00:18.295459+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-113518/02-driver-killed-while-trying-to-push-broken-down-c/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-113518/02-driver-killed-while-trying-to-push-broken-down-c/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen",
+    "caption": "A man died Monday night after another car hit him while he was trying to push his broken-down car off the Sam Rayburn Tollway in Allen. Allen police responded to a two-car crash around 7:30 p.m. on Monday, on the northbound lanes of the Sam Rayburn Tollway between Alma Drive and Stacy Road.\n\nInvestigators say a car had stopped in a main lane of traffic because of a mechanical issue. The male driver got out to push the car off the road while four passengers stayed inside.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/driver-killed-while-trying-push-broken-down-car-off-sam-rayburn-tollway-allen\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "60096ee3e9275fda",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen",
+    "summary": "A man died Monday night after another car hit him while he was trying to push his broken-down car off the Sam Rayburn Tollway in Allen. ALLEN, Texas - A man died Monday night after another car hit him while he was trying to push his broken-down car off the Sam Rayburn Tollway in Allen. Allen police responded to a two-car crash around 7:30 p.m. on Monday, on the northbound lanes of the Sam Rayburn Tollway between Alma Drive and Stacy Road. Investigators say a car had stopped in a main lane of traffic because of a mechanical issue. The male driver got out to push the car off the road while four passengers stayed inside. As the man tried to move the broken-down car, a second car hit it, police say. The male driver died at the scene. All four passengers suffered injuries. The driver of the second car, who was the only person inside, was not hurt. Police have not released the name of the…",
+    "url": "https://www.fox4news.com/news/driver-killed-while-trying-push-broken-down-car-off-sam-rayburn-tollway-allen",
+    "published": "2026-12-29T17:17:00+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2024/09/Deadly-crash.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw",
+      "page_published": "2026-12-29T00:00:00+00:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.9436
+  }
+}
