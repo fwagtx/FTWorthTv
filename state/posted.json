@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 3
+    "2026-12-29": 5
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -437,8 +437,9 @@
     },
     "2026-12-29": {
       "crime": 1,
+      "other": 1,
       "traffic": 1,
-      "weather": 1
+      "weather": 2
     }
   },
   "daily_by_kind": {
@@ -641,7 +642,9 @@
     },
     "2026-12-29": {
       "culture": 1,
-      "rss": 2
+      "nws_forecast": 1,
+      "rss": 2,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -849,8 +852,8 @@
       "texas": 1
     },
     "2026-12-29": {
-      "dfw": 1,
-      "local": 2
+      "dfw": 2,
+      "local": 3
     }
   },
   "deferred": {
@@ -956,7 +959,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T07:41:00-06:00",
+  "last_post_at": "2026-12-29T08:31:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4910,6 +4913,19 @@
       "source": "NBC 5 DFW",
       "title": "Man dead, another injured after altercation leads to shooting in Fort Worth",
       "url": "https://www.nbcdfw.com/news/local/man-dead-another-injured-after-altercation-leads-to-shooting-in-fort-worth/4109502/"
+    },
+    "785c1ba0bb069ef6": {
+      "at": "2026-12-29T08:31:00-06:00",
+      "category": "other",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "492066066",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8877935987334070676",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "The busy travel season continues, with hundreds of thousands traveling through DFW",
+      "url": "https://www.youtube.com/watch?v=PBzG-7aAX7E"
     },
     "78870e5403238b61": {
       "at": "2026-12-26T14:50:00-06:00",
@@ -10116,6 +10132,20 @@
       "title": "Fort Worth forecast for Sunday, December 27",
       "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
     },
+    "forecast-2026-12-29": {
+      "at": "2026-12-29T08:06:00-06:00",
+      "category": "weather",
+      "kind": "nws_forecast",
+      "lead": "Mostly cloudy and a high of 58 in Fort Worth today.",
+      "mode": "photo",
+      "post_id": "492066021",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-1661734958327118053",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "National Weather Service Fort Worth",
+      "title": "Fort Worth forecast for Tuesday, December 29",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=32.7555&lon=-97.3308"
+    },
     "manual-anthropic-ipo-2026-11-19": {
       "at": "2026-11-19T20:00:00+00:00",
       "category": "business",
@@ -13042,7 +13072,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 703,
+  "total_posts": 705,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13109,10 +13139,25 @@
       "reason": "no picture of the subject that we may use",
       "title": "College Football Playoff schedule: 12-team bracket, scores, games, kickoff times, locations for 2026-27 CFP"
     },
+    "586144f8e730e131": {
+      "at": "2026-12-29T13:12:57.408893+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "SB 840 created a ‘new floor' for development in DFW, but law isn't set in stone"
+    },
     "5a49b8043bb08f49": {
       "at": "2026-12-29T01:43:31.573579+00:00",
       "reason": "no summary to post: the feed gave only a headline",
       "title": "Schottenheimer knows talk of change is 'real' as Cowboys stumble to finish line"
+    },
+    "628b961d13d70f02": {
+      "at": "2026-12-29T13:12:57.408893+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "No. 16 Texas Tech matches school record with 54th consecutive nonconference home win"
+    },
+    "6e97130aae4be5a6": {
+      "at": "2026-12-29T13:12:57.408893+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Texas comptroller asks Israel to buy back $215 million in state-owned bonds"
     },
     "73376f5ae2a8a21e": {
       "at": "2026-12-28T15:42:31.918436+00:00",
