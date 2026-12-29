@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 8
+    "2026-12-29": 9
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -436,7 +436,7 @@
       "weather": 2
     },
     "2026-12-29": {
-      "crime": 2,
+      "crime": 3,
       "other": 2,
       "politics": 1,
       "traffic": 1,
@@ -644,7 +644,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 5,
+      "rss": 6,
       "video": 1
     }
   },
@@ -854,7 +854,7 @@
     },
     "2026-12-29": {
       "dfw": 3,
-      "local": 3,
+      "local": 4,
       "national": 1,
       "texas": 1
     }
@@ -962,7 +962,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T09:46:00-06:00",
+  "last_post_at": "2026-12-29T10:11:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -9088,6 +9088,19 @@
       "title": "Masked robbers stab Fort Worth woman, hurt her child during home invasion, police say",
       "url": "https://www.cbsnews.com/texas/news/fort-worth-intruders-stabbing-12-16-2026/"
     },
+    "e9363a22711c71e4": {
+      "at": "2026-12-29T10:11:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492228081",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5742792116137577913",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Fort Worth Christmas Eve shooting victim identified as 19-year-old; no arrests made",
+      "url": "https://www.fox4news.com/news/fort-worth-christmas-eve-shooting-victim-identified-19-year-old-no-arrests-made"
+    },
     "e954eac6ffd95ebf": {
       "at": "2026-12-14T13:56:00-06:00",
       "category": "sports",
@@ -11443,6 +11456,11 @@
       "reason": "Trinity Metro's how-to/promotion video 'Ride TEXRail to and from DFW Airport' (skip the traffic, step-by-step guide, plan your trip, let's r",
       "title": "Ride TEXRail to and from DFW Airport"
     },
+    "6ac9272c0d692f85": {
+      "at": "2026-12-29T14:53:54.051823+00:00",
+      "reason": "Billboard's podcast interview with Frankie Valli's brother nine days after the singer's death is no national moment: it took the national sl",
+      "title": "Frankie Valli’s Brother Bobby Recalls Final Moments With Four Seasons Singer: ‘He Was Really Suffering’"
+    },
     "6b1a048744be7d60": {
       "at": "2026-12-03T18:19:34.302573+00:00",
       "reason": "CultureMap's 'Fort Worth Mayor Mattie Parker will not run for another term in office': the same news as 'Fort Worth Mayor Mattie Parker won'",
@@ -13146,7 +13164,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 708,
+  "total_posts": 709,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
