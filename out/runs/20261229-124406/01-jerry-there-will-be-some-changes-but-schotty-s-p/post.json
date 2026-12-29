@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-124406/01-jerry-there-will-be-some-changes-but-schotty-s-p/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-124406/01-jerry-there-will-be-some-changes-but-schotty-s-p/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Jerry: ‘There will be some changes’, but Schotty's ‘passing those tests’ despite lost season",
+    "caption": "Defensive staff and roster turnover, George Pickens’ future, and fan frustration were top of mind for Jerry this week. Dallas Cowboys Owner and General Manager Jerry Jones joined 105.3 The Fan (KRLD-FM) Tuesday morning to discuss his thoughts on the 30-24 loss to the Jacksonville Jaguars and how he plans to move forward next season.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/blue-star/cowboys-owner-gm-jerry-there-will-be-some-changes-but-schottys-passing-those-tests-amid-disappointing-season/4122682/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "cda7c75f7a88386a",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Jerry: ‘There will be some changes', but Schotty's ‘passing those tests' despite lost season",
+    "summary": "Defensive staff and roster turnover, George Pickens’ future, and fan frustration were top of mind for Jerry this week. Dallas Cowboys Owner and General Manager Jerry Jones joined 105.3 The Fan (KRLD-FM) Tuesday morning to discuss his thoughts on the 30-24 loss to the Jacksonville Jaguars and how he plans to move forward next season. Below are some highlights of the conversation, edited for clarity. Does this season sting even more because of the way the East has played out with a lot of starting quarterbacks out, except for yours? Jerry Jones: Well, I wouldn't say it's things anymore because the fact that you just aren't in there is enough. But we play both the contending teams and, frankly, have an opportunity to decide the race, in a manner of speaking, with some well-played games with both of them. And so, that's what I'm looking at, how we line up out here and how we play against…",
+    "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-owner-gm-jerry-there-will-be-some-changes-but-schottys-passing-those-tests-amid-disappointing-season/4122682/",
+    "published": "2026-12-29T16:32:29+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2020/09/Jerry-Jones.jpg?quality=85&strip=all&fit=1920,1080",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-29T10:32:29-06:00"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.8149
+  }
+}
