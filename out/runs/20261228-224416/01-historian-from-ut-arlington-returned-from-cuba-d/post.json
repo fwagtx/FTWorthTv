@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-224416/01-historian-from-ut-arlington-returned-from-cuba-d/post.jpg",
+    "credit": "Photo: Michael Barera via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Arlington_March_2021_068_(Trimble_Hall).jpg",
+    "photo_id": "lib-university-of-texas-at-arlington-march-2021-068-trimble-hall",
+    "subject": "topic:uta"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261228-224416/01-historian-from-ut-arlington-returned-from-cuba-d/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Historian from UT Arlington returned from Cuba days before strike",
+    "caption": "David LaFevor has spent 25 years studying and photographing the people of Cuba. He says uncertainty and hope are a part of everyday life.",
+    "first_comment": "Source: WFAA https://www.wfaa.com/article/news/politics/national-politics/historian-ut-arlington-returned-from-cuba-before-strike/287-5adc554c-9712-4388-b916-7aaea46b77b6\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "b3ee19441ec34432",
+    "source": "WFAA",
+    "source_kind": "rss",
+    "title": "Historian from UT Arlington returned from Cuba days before strike",
+    "summary": "David LaFevor has spent 25 years studying and photographing the people of Cuba. He says uncertainty and hope are a part of everyday life.",
+    "url": "https://www.wfaa.com/article/news/politics/national-politics/historian-ut-arlington-returned-from-cuba-before-strike/287-5adc554c-9712-4388-b916-7aaea46b77b6",
+    "published": "2026-12-29T04:21:09+00:00",
+    "category_hint": null,
+    "image_url": "https://media.tegna-media.com/assets/WFAA/images/e4b2bea3-874c-43cc-b1d4-03825217fa52/20261229T042038/e4b2bea3-874c-43cc-b1d4-03825217fa52_750x422.jpg",
+    "image_credit": "Photo: WFAA",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: local",
+      "national": false,
+      "feed_tags": [
+        "national-politics",
+        "news",
+        "politics",
+        "nation-world",
+        "local"
+      ],
+      "scope": "local"
+    },
+    "category": "other",
+    "relevance": 4,
+    "score": 0.8608
+  }
+}
