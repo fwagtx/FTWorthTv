@@ -536,3 +536,45 @@ def same_subject(story_title: str, page_title: str, description: str, body: str)
         return True
     lead = _words(description) | _words(body[:600])
     return len(t & lead) >= max(2, len(t) // 3)
+
+
+# Dec 29, render 1424: FOX 4's "Man walks into police station to confess after shooting family member on Christmas morning"
+# ("Officers arrested a 39-year-old man after he walked into a public safety center and confessed to shooting a family member
+# on Christmas morning.") was dropped as "not local enough (relevance 0 < 2)": neither the headline nor the feed's one sentence
+# names a place, and FOX 4's feed files no county (WFAA's tag placed render 1325's story). The page opens "ARLINGTON, Texas -
+# Officers arrested ...": the dateline is where the newsroom says the story happened, as surely as its county tag. A feed that
+# sets `read_datelines` has the pages of its fresh items that name no place read for their datelines when they are collected
+# (3 of the 25 items in FOX 4's local feed that morning), and the filter counts the dateline's place as the headline's. Placed,
+# that story was judged on its own merit: a shooting and confession on Christmas morning, posted four days later, goes as a
+# days-old crime story
+_PAGE_DATELINE_RE = re.compile(r"^\s*([A-Z][A-Z.'’ -]{1,40}?[A-Z.])(?:,\s*(?:Texas|TEXAS|TX|Tex\.))?\s*"
+                               r"(?:\((?:AP|FOX 4|KDFW|Nexstar)\)\s*)?(?:--|[-–—])\s+\S")
+_NOT_DATELINES = frozenset({"update", "updated", "breaking", "breaking news", "developing", "watch", "live", "video", "photos",
+                            "editor's note", "editor’s note", "correction", "note", "warning", "alert"})
+
+
+def dateline_place(text: str) -> str:
+    """'ARLINGTON, Texas - Officers arrested ...' -> 'arlington'; 'NORTH RICHLAND HILLS, Texas - ...' -> 'north richland
+    hills'; 'DALLAS - ...' -> 'dallas'. A lead with no dateline, another state's ('ARLINGTON, Va. - ...') or a newsroom's
+    'UPDATE - ' -> ''."""
+    m = _PAGE_DATELINE_RE.match(text or "")
+    if not m:
+        return ""
+    place = re.sub(r"\s+", " ", m.group(1)).strip(" .-").lower()
+    return "" if place in _NOT_DATELINES else place
+
+
+def read_dateline(story: Story) -> str:
+    """Read the story's page for its dateline: the place goes in story.extra["dateline"] (render 1424); '' when the page
+    cannot be read, is another story's or opens with no dateline."""
+    try:
+        info = fetch_article(story.url)
+    except Exception as exc:
+        log.info("article fetch failed for %s: %s", story.url, exc)
+        return ""
+    if not same_subject(story.title, info.get("title", ""), info.get("description", ""), info.get("summary", "")):
+        return ""
+    place = dateline_place(info.get("summary") or info.get("text") or "")
+    if place:
+        story.extra["dateline"] = place
+    return place

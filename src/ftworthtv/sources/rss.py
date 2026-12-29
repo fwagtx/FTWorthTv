@@ -329,10 +329,33 @@ def fetch(settings: Settings, now: datetime) -> list[Story]:
                 fresh = [s for s in found if (not s.image_url or cfg.get("image_policy") == "source_image") and (s.published is None or s.age_hours(now) <= max_age)]
                 for story in fresh[: int(cfg.get("max_article_fetches", 6))]:
                     enrich(story)
+            if cfg.get("read_datelines"):
+                read_datelines(found, settings, now, max_age, int(cfg.get("max_dateline_reads", 4)))
             stories.extend(found)
         except Exception as exc:
             log.warning("rss %s failed (%s): %s", cfg["name"], cfg.get("url"), exc)
     return stories
+
+
+def read_datelines(stories: list[Story], settings: Settings, now: datetime, max_age: float, limit: int = 4) -> int:
+    """Dec 29, render 1424: a station's item whose headline and teaser name no place at all (FOX 4's "Man walks into police
+    station to confess after shooting family member on Christmas morning", an Arlington story) has its page read for the
+    dateline (sources.article.read_dateline), which the filter counts as the headline's place. Fresh items only, a few a feed
+    a run. Returns how many pages were read."""
+    from ..filters import names_no_place
+    from .article import read_dateline
+    n = 0
+    for story in stories:
+        if n >= limit:
+            break
+        if story.published is not None and story.age_hours(now) > max_age:
+            continue
+        if not story.url or not names_no_place(story, settings.relevance):
+            continue
+        n += 1
+        place = read_dateline(story)
+        log.info("dateline %-20s %s", place or "(none)", story.title[:70])
+    return n
 
 
 def check(settings: Settings) -> list[dict]:

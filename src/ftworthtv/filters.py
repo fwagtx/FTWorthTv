@@ -8544,15 +8544,28 @@ def relevance_score(story: Story, keywords: list[str]) -> int:
     title = story.title.lower()
     summary = story.summary.lower()
     tagged = tagged_counties(story)                          # the outlet's own county filing counts as its headline's (render 1325)
+    # and so does its page's dateline (render 1424): a place by construction, so "garland" needs no "Garland police" around it
+    dateline = str((getattr(story, "extra", None) or {}).get("dateline") or "").lower()
     score = 0
     for kw in keywords:
         kw = kw.lower()
         names = (kw,) + PLACE_ALIASES.get(kw, ())          # a Dallas neighborhood counts as "dallas" (render 1077)
-        if any(_place_hit(n, title) for n in names) or (tagged and any(_place_hit(n, tagged) for n in names)):
+        if any(_place_hit(n, title) for n in names) or (tagged and any(_place_hit(n, tagged) for n in names)) \
+                or (dateline and dateline in names):
             score += 2
         elif any(_place_hit(n, summary) for n in names):
             score += 1
     return score
+
+
+def names_no_place(story: Story, rel: dict) -> bool:
+    """Do neither the headline nor the teaser name a place or a team of any tier (local, DFW, Texas), and the outlet file the
+    item under no county? Such an item's page is read for its dateline (render 1424: FOX 4's Arlington confession story)."""
+    keys = [*(rel.get("keywords") or []), *(rel.get("dfw_keywords") or []), *(rel.get("texas_keywords") or [])]
+    if relevance_score(story, keys):
+        return False
+    text = _plain(f"{story.title} {story.summary or ''}")
+    return not any(w in text for w in PLACE_WORDS)
 
 
 # Dec 14, render 867: Deadline's "Meg Cabot’s ‘Kissing Cowboys’ Series Adaptation In Works At Hulu With Erin & Sara Foster

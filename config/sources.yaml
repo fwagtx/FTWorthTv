@@ -227,6 +227,7 @@ rss:
     url: https://www.fox4news.com/rss/category/local-news
     weight: 0.8
     image_policy: none
+    read_datelines: true       # an item that names no place is placed by its page's dateline ("ARLINGTON, Texas - ", render 1424)
   - name: NBC 5 DFW
     url: https://www.nbcdfw.com/?rss=y
     weight: 0.8

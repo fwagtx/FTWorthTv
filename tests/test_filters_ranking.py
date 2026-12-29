@@ -3011,6 +3011,81 @@ def test_render_1325_an_outlets_county_tag_places_the_story(settings, tmp_path):
     assert not kept and "not local enough" in dropped[0][1], dropped
 
 
+def test_render_1424_a_stations_page_dateline_places_the_story(settings, tmp_path, monkeypatch):
+    """Dec 29, render 1424: FOX 4's "Man walks into police station to confess after shooting family member on Christmas
+    morning" was dropped as "not local enough (relevance 0 < 2)": neither the headline nor the feed's one sentence names a
+    place, and FOX 4's feed files no county (WFAA's tag placed render 1325's story). The page opens "ARLINGTON, Texas -
+    Officers arrested ...". A feed that sets read_datelines has the pages of its fresh items that name no place read for the
+    dateline, and the filter counts the dateline's place as the headline's: Arlington is local, Garland the DFW tier's,
+    Lubbock another metro's crime. Placed, the confession story goes as what it is, a crime from Christmas morning four days
+    before; a same-day one is kept. An item that names its place is not read, nor an old one."""
+    from datetime import timedelta
+    from ftworthtv.filters import names_no_place
+    from ftworthtv.sources import article, rss
+    from ftworthtv.sources.article import dateline_place
+
+    assert dateline_place("ARLINGTON, Texas - Officers arrested a 39-year-old man after he walked into ...") == "arlington"
+    assert dateline_place("NORTH RICHLAND HILLS, Texas - A man was hurt ...") == "north richland hills"
+    assert dateline_place("DALLAS - North Texas drivers ...") == "dallas"
+    assert dateline_place("FORT WORTH, Texas \u2014 Police said ...") == "fort worth"
+    assert dateline_place("FRISCO, Texas -- Dak Prescott said ...") == "frisco"
+    assert dateline_place("ARLINGTON, Va. - A man was arrested ...") == ""          # another state's Arlington
+    assert dateline_place("UPDATE - The road has reopened ...") == ""             # a newsroom's note, not a place
+    assert dateline_place("Officers arrested a 39-year-old man ...") == ""
+    assert dateline_place("A 39-year-old man - who police say ...") == ""
+
+    now = datetime(2026, 12, 29, 16, 42, tzinfo=timezone.utc)
+    lead = ("Officers arrested a 39-year-old man after he walked into a public safety center and confessed to shooting a "
+            "family member on Christmas morning.")
+
+    def story(sid="5e1c0a77d2b94f10", title="Man walks into police station to confess after shooting family member on "
+              "Christmas morning", summary=lead, hours_old=0.8):
+        return Story(id=sid, source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=title, summary=summary,
+                     url=f"https://www.fox4news.com/news/{sid}", published=now - timedelta(hours=hours_old))
+
+    confess = story()
+    assert names_no_place(confess, settings.relevance)
+    assert not names_no_place(story(title="Arlington man walks into police station to confess after shooting family member"),
+                              settings.relevance)
+    kept, dropped = filter_stories([story()], settings, State(tmp_path / "a.json"), now)
+    assert not kept and "not local enough" in dropped[0][1], dropped          # no dateline read: dropped as before
+
+    reads = []
+
+    def fake_fetch(url):
+        reads.append(url)
+        return {"title": confess.title, "description": lead,
+                "summary": "ARLINGTON, Texas - " + lead + " Police responded to a reported shooting at an apartment complex "
+                           "just before 8:30 a.m. on Friday, Dec. 25."}
+
+    monkeypatch.setattr(article, "fetch_article", fake_fetch)
+    named = story(sid="0b7d33e1a4c2f9e8", title="Fort Worth police search for driver in deadly hit-and-run")
+    old = story(sid="9f3e2d1c0b4a5968", hours_old=40)
+    assert rss.read_datelines([confess, named, old], settings, now, max_age=14) == 1
+    assert reads == [confess.url] and confess.extra.get("dateline") == "arlington"
+    assert "dateline" not in named.extra and "dateline" not in old.extra
+    assert relevance_score(confess, settings.relevance.get("keywords") or []) == 2
+    kept, dropped = filter_stories([confess], settings, State(tmp_path / "b.json"), now)
+    # placed, the story is judged on its own merit: the shooting and the confession were on Christmas morning, four days
+    # before FOX 4 posted it, so it goes as a days-old crime story, not as one from nowhere
+    assert not kept and "days ago" in dropped[0][1] and "not local" not in dropped[0][1], dropped
+    today = story(sid="3c4d5e6f7a8b9c0d", title="Man walks into police station to confess after shooting family member",
+                  summary="Officers arrested a 39-year-old man after he walked into a public safety "
+                  "center and confessed to shooting a family member, police said.")
+    today.extra["dateline"] = "arlington"
+    kept, dropped = filter_stories([today], settings, State(tmp_path / "d.json"), now)
+    assert len(kept) == 1 and kept[0].extra.get("scope") == "local" and kept[0].category == "crime", dropped
+
+    lubbock = story(sid="7a6b5c4d3e2f1a0b", title=today.title, summary=today.summary)
+    lubbock.extra["dateline"] = "lubbock"
+    kept, dropped = filter_stories([lubbock], settings, State(tmp_path / "c.json"), now)
+    assert not kept and "other-metro crime" in dropped[0][1], dropped
+    garland = story(sid="1a2b3c4d5e6f7a8b", title=today.title, summary=today.summary)
+    garland.extra["dateline"] = "garland"
+    assert relevance_score(garland, settings.relevance.get("keywords") or []) == 0
+    assert relevance_score(garland, settings.relevance.get("dfw_keywords") or []) >= 2
+
+
 def test_render_1328_a_projected_draft_pick_is_a_player_not_a_projection(settings, tmp_path):
     """Dec 26, render 1328: ESPN's "Iowa OL Pieper, a projected 1st-round pick, DB Lutmer to return next season" was dropped as
     "a what-if sports piece (scenarios, projections)": the bare word "projected" made it one. A projected first-round pick is a
