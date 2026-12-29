@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 9
+    "2026-12-29": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -439,6 +439,7 @@
       "crime": 3,
       "other": 2,
       "politics": 1,
+      "sports": 1,
       "traffic": 1,
       "weather": 2
     }
@@ -644,7 +645,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 6,
+      "rss": 7,
       "video": 1
     }
   },
@@ -854,7 +855,7 @@
     },
     "2026-12-29": {
       "dfw": 3,
-      "local": 4,
+      "local": 5,
       "national": 1,
       "texas": 1
     }
@@ -962,7 +963,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T10:11:00-06:00",
+  "last_post_at": "2026-12-29T11:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2755,6 +2756,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Man shot several times at Dallas gas station; police search for shooter",
       "url": "https://www.fox4news.com/news/man-shot-several-times-dallas-gas-station-police-search-shooter"
+    },
+    "3a1db27bef1b4ecb": {
+      "at": "2026-12-29T11:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492392449",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=6578625154834055220",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CBS Sports",
+      "title": "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17 showdown with Cowboys",
+      "url": "https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/"
     },
     "3a6af786d82c0422": {
       "at": "2026-11-27T11:52:00-06:00",
@@ -12185,6 +12199,11 @@
       "reason": "a studio segment ahead of a holiday show (dancers performing in FOX 4's studio before Saturday's Celtic Christmas): the show's promotion, no",
       "title": "'Celtic Christmas' brings holiday spirit to North Texas"
     },
+    "a4e3183544bc8fb8": {
+      "at": "2026-12-29T16:16:58.836945+00:00",
+      "reason": "same news already posted: Woman stabbed in forehead by another woman over DoorDash order (WFAA, Dec 26 9:04 pm); the jail-cells photo does n",
+      "title": "Woman pretending to be DoorDash driver stabs Fort Worth employee in the forehead, police say"
+    },
     "a5aafd02437839e4": {
       "at": "2026-12-29T13:57:00.788159+00:00",
       "reason": "another city's police blotter: a break-in at a Dallas Bishop Arts business, no one hurt, and the caption never says where or what happened",
@@ -12704,6 +12723,11 @@
       "reason": "ESPN's Mike Macdonald feature ('inside ... love for game film'): a Seahawks coach's profile, not a national moment, with a CBP street view o",
       "title": "From a camcorder to a Super Bowl mantra, inside Mike Macdonald's love for game film"
     },
+    "d15a79df0b4fb60c": {
+      "at": "2026-12-29T16:16:58.836920+00:00",
+      "reason": "a year-end list of the year's most-read stories, not news (CultureMap's top 2026 city news)",
+      "title": "Alice Walton, H Mart, and Convention Center top 2026 Fort Worth city news"
+    },
     "d1636ada6d893b4c": {
       "at": "2026-12-03T20:16:41.257693+00:00",
       "reason": "photo is a dance recital at the Mermaid Film Academy in Kolkata, not the Film Academy behind the Oscars; the caption is a mid-article line t",
@@ -13164,7 +13188,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 709,
+  "total_posts": 710,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13261,6 +13285,11 @@
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
+    "c295ece3a0019d4f": {
+      "at": "2026-12-29T16:12:39.438396+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets"
+    },
     "df583f7db8383ccd": {
       "at": "2026-12-29T14:12:40.448334+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13270,11 +13299,6 @@
       "at": "2026-12-29T14:12:40.448334+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
-    },
-    "ebb36405e7064a48": {
-      "at": "2026-12-28T16:09:06.951617+00:00",
-      "reason": "no picture of the subject that we may use",
-      "title": "‘Texas has lost a giant': Former U.S. Rep. Martin Frost dies at 84"
     },
     "f4331df2c48f8436": {
       "at": "2026-12-29T03:44:19.773007+00:00",
