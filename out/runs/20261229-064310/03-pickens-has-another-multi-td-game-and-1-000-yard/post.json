@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T13:33:10.659608+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/03-pickens-has-another-multi-td-game-and-1-000-yard/post.jpg",
+    "credit": "Photo: All-Pro Reels via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:George_Pickens_Cowboys.jpg",
+    "photo_id": "commons-177190690",
+    "subject": "entity:george pickens"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/03-pickens-has-another-multi-td-game-and-1-000-yard/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Pickens has another multi-TD game and 1,000-yard season, along with an uncertain future with Cowboys",
+    "caption": "George Pickens has another 1,000-yard season for the Dallas Cowboys and another multi-touchdown game.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/nfl/cowboys/pickens-has-another-multi-td-game-and-1000-yard-season-along-with-an-uncertain-future-with-cowboys/616-02516bec-c58b-4100-92e1-fe64425d6338\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:AT&T Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "bd6dfb68a74b70d3",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Pickens has another multi-TD game and 1,000-yard season, along with an uncertain future with Cowboys",
+    "summary": "George Pickens has another 1,000-yard season for the Dallas Cowboys and another multi-touchdown game. But there are still plenty of questions about the receiver’s...",
+    "url": "https://www.wfaa.com/article/sports/nfl/cowboys/pickens-has-another-multi-td-game-and-1000-yard-season-along-with-an-uncertain-future-with-cowboys/616-02516bec-c58b-4100-92e1-fe64425d6338",
+    "published": "2026-12-29T12:35:38+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/a64254ec-6171-4137-8ba1-fcceabd1d545/20261228T050033/a64254ec-6171-4137-8ba1-fcceabd1d545_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "cowboys",
+        "syndication",
+        "associatedpress",
+        "sports",
+        "nfl"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.0349
+  }
+}

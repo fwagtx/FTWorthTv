@@ -1,0 +1,59 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/01-rose-bowl-matchup-with-wake-forest-a-return-to-s/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/01-rose-bowl-matchup-with-wake-forest-a-return-to-s/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns",
+    "caption": "Texas is heading back to the Rose Bowl for the College Football Playoff quarterfinals, a venue where they won their last national title two decades ago.",
+    "first_comment": "Source: WFAA Sports https://www.wfaa.com/article/sports/ncaa/rose-bowl-matchup-with-wake-forest-a-return-to-site-of-historic-win-for-the-texas-longhorns/616-c1ca263f-d635-48be-8e09-bb3f09d26f8b\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "football stadium Texas",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "6b762710c6291491",
+    "source": "WFAA Sports",
+    "source_kind": "rss",
+    "title": "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns",
+    "summary": "Texas is heading back to the Rose Bowl for the College Football Playoff quarterfinals, a venue where they won their last national title two decades ago. The No....",
+    "url": "https://www.wfaa.com/article/sports/ncaa/rose-bowl-matchup-with-wake-forest-a-return-to-site-of-historic-win-for-the-texas-longhorns/616-c1ca263f-d635-48be-8e09-bb3f09d26f8b",
+    "published": "2026-12-29T12:36:48+00:00",
+    "category_hint": "sports",
+    "image_url": "https://media.tegna-media.com/assets/AssociatedPress/images/bf6b1578-491c-4e53-acfa-3fa8b5f5066a/20261220T180510/bf6b1578-491c-4e53-acfa-3fa8b5f5066a_750x422.jpg",
+    "image_credit": "Photo: WFAA Sports",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.72,
+    "extra": {
+      "feed_title": "WFAA RSS Feed: sports",
+      "national": false,
+      "feed_tags": [
+        "ncaa",
+        "syndication",
+        "associatedpress",
+        "sports"
+      ],
+      "scope": "texas"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 1.2135
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-29T13:08:10.659608+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/02-dallas-police-officer-ambushed-shot-3-times-whil/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-064310/02-dallas-police-officer-ambushed-shot-3-times-whil/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Dallas police officer ambushed, shot 3 times while responding to gunfire call near White Rock Lake",
+    "caption": "Dallas police are searching for two suspects after an officer was ambushed and shot three times east of White Rock Lake, prompting surgery and shutting down Garland Road.",
+    "first_comment": "Source: FOX 4 Dallas-Fort Worth https://www.fox4news.com/news/dallas-police-officer-ambushed-shot-3-times-while-responding-gunfire-call-near-white-rock-lake\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "0a64b38aef201c5b",
+    "source": "FOX 4 Dallas-Fort Worth",
+    "source_kind": "rss",
+    "title": "Dallas police officer ambushed, shot 3 times while responding to gunfire call near White Rock Lake",
+    "summary": "Dallas police are searching for two suspects after an officer was ambushed and shot three times east of White Rock Lake, prompting surgery and shutting down Garland Road.",
+    "url": "https://www.fox4news.com/news/dallas-police-officer-ambushed-shot-3-times-while-responding-gunfire-call-near-white-rock-lake",
+    "published": "2026-12-29T11:47:41+00:00",
+    "category_hint": null,
+    "image_url": "https://static.fox4news.com/www.fox4news.com/content/uploads/2026/12/photo-dec-29-2026-3-47-15-am-scaled.jpg",
+    "image_credit": "Photo: FOX 4 Dallas-Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.68,
+    "extra": {
+      "feed_title": "Latest News | FOX 4 News",
+      "national": false,
+      "feed_tags": [],
+      "scope": "dfw"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7639
+  }
+}
