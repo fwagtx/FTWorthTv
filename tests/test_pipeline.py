@@ -1637,6 +1637,52 @@ def test_render_1309_an_outlets_story_of_the_company_it_posted_is_that_news_agai
     assert not why.get("df9f6f15c69c1d67", "").startswith("same news already posted"), why
 
 
+def test_render_1422_another_players_injury_is_not_the_outlets_posted_injury(settings, monkeypatch):
+    """Dec 29, render 1422: CBS Sports' "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17
+    showdown with Cowboys" (its lead: "After leaving Monday night's 17-10 loss ...") was held as "same news already posted" by
+    the outlet's Monday "CeeDee Lamb in concussion protocol: What Cowboys injury means for Week 17, NFC East race". The two
+    headlines shared "Week", read as a company both named, and "injury" and "Cowboys": another team's player, another injury.
+    A schedule's week, a league and the word that opens a sentence after a colon or a dash are no company's name; a company
+    named after a colon in one headline and mid-sentence in the other still is."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import _company_names, same_outlet_subject
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    title = "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17 showdown with Cowboys"
+    posted = "CeeDee Lamb in concussion protocol: What Cowboys injury means for Week 17, NFC East race"
+    lead = ("After leaving Monday night's 17-10 loss to the Lions late with an injury to his right (throwing) thumb, Giants "
+            "quarterback J.J. McCarthy said the team will know more about his Week 17 status Tuesday. McCarthy had X-rays after "
+            "suffering the injury, but said, \"we'll keep it in house, and we'll know more tomorrow\" when asked about the "
+            "results. The injury occurred when McCarthy's hand hit the helmet of Detroit edge rusher D.J. Wonnum on the "
+            "follow-through of a deep pass.")
+    assert not same_outlet_subject(title, lead, posted)
+    assert not {"week", "what", "nfc"} & (_company_names(title) | _company_names(posted))
+    flock = "Future of Flock cameras in North Texas could become clearer in 2027"
+    assert same_outlet_subject("Report: Flock to keep Dallas police cams running into '27", "", flock)
+    assert "flock" in _company_names("Cowboys–Flock deal puts cameras around the stadium lots")      # no space: not a break
+    assert "whataburger" not in _company_names("Cowboys fans line up early - Whataburger opens at the stadium today")
+    state = State(settings.state_path)
+    lamb = Story(id="0011f254c4dd880a", source="CBS Sports", source_kind="rss", title=posted,
+                 published=datetime(2026, 12, 28, 16, 20, tzinfo=timezone.utc),
+                 url="https://www.cbssports.com/nfl/news/ceedee-lamb-concussion-protocol-cowboys-week-17/",
+                 summary="The Cowboys' top receiver entered the concussion protocol after Sunday's game.")
+    at = datetime(2026, 12, 28, 18, 51, tzinfo=timezone.utc)          # Monday 12:51 pm; the Giants' injury came that night
+    state.record(PostDraft(story=lamb, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="metricool-session", post_id="1"), at, at.astimezone(settings.tz).date().isoformat())
+    state.save()
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)
+    mccarthy = Story(id="3a1db27bef1b4ecb", source="CBS Sports", source_kind="rss", title=title, summary=lead,
+                     url="https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/",
+                     published=datetime(2026, 12, 29, 14, 45, 7, tzinfo=timezone.utc), category_hint="sports",
+                     extra={"national": True})
+    report = run(settings, now=datetime(2026, 12, 29, 15, 43, tzinfo=timezone.utc), stories=[mccarthy], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped} | {s.id: r for s, r in report.dropped}
+    assert not why.get("3a1db27bef1b4ecb", "").startswith("same news already posted"), why
+    assert [d.story.id for d in report.drafts] == ["3a1db27bef1b4ecb"], why
+
+
 def test_render_1311_a_caption_whose_condition_another_account_has_since_changed_waits(settings, now, monkeypatch):
     """Dec 26, render 1311: WFAA's "Fort Worth woman shot by Decatur police officer during traffic stop, department says" was
     drafted with its feed's only sentence, "... is in critical condition after being shot by a Decatur police officer on Highway

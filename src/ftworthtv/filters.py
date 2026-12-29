@@ -6633,20 +6633,34 @@ def same_outlet_story(title: str, summary: str, posted_title: str) -> bool:
 _NAME_NOT_SUBJECT = frozenset("""texas tx north south east west central dfw metroplex county city state isd police sheriff fire
     council board school schools university college airport district department court house senate legislature governor gov
     mayor chief president january february march april may june july august september october november december monday tuesday
-    wednesday thursday friday saturday sunday christmas thanksgiving easter halloween new year eve day""".split())
+    wednesday thursday friday saturday sunday christmas thanksgiving easter halloween new year eve day week weekend
+    nfl nfc afc nba mlb nhl mls wnba nwsl ncaa cfp""".split())
 _SHORT_NEWS_WORDS = {"cams": "camera", "cam": "camera", "cops": "police", "feds": "federal"}
+
+
+# Dec 29, render 1422: CBS Sports' "Giants' J.J. McCarthy suffers thumb injury vs. Lions, status uncertain for Week 17 showdown
+# with Cowboys" (its lead dating the injury Monday night) was held as the outlet's Monday "CeeDee Lamb in concussion protocol: What
+# Cowboys injury means for Week 17, NFC East race" told again: the two shared "Week", read as a company both named, and "injury" and
+# "Cowboys". A schedule's week, a league and the word that opens a sentence after a colon or a dash are no company's name
+_SENTENCE_BREAK_RE = re.compile(r"(?:[:|?!]|\s[-–—]+)$")
 
 
 def _company_names(title: str) -> set[str]:
     """The words a sentence-case headline capitalizes after its first ("Future of Flock cameras in North Texas ..." gives
-    flock), less places, teams, offices, dates and holidays. A headline in Title Case names nothing this way."""
-    words = re.findall(r"[A-Za-z][A-Za-z'&-]*", (title or "").replace("’", "'"))
+    flock), less places, teams, leagues, offices, dates, holidays and a schedule's weeks, and less the first word after a
+    colon or a spaced dash, which opens a sentence of its own (render 1422). A headline in Title Case names nothing this way."""
+    text = (title or "").replace("’", "'")
+    found = [(m.group(0), _SENTENCE_BREAK_RE.search(text[:m.start()].rstrip(" '\"“‘(")) is not None)
+             for m in re.finditer(r"[A-Za-z][A-Za-z'&-]*", text)]
+    words = [w for w, _ in found]
     if sum(1 for w in words[1:] if w[0].islower() and len(w) > 3) < 2:
         return set()
     places = set(_TARRANT_PLACES + _NON_TARRANT_PLACES)
     from .images.subject import TEAM_WORDS
     out = set()
-    for w in words[1:]:
+    for w, opens_sentence in found[1:]:
+        if opens_sentence:
+            continue
         low = w.lower().removesuffix("'s")
         if w[0].isupper() and len(low) > 2 and low not in _NAME_NOT_SUBJECT and low not in places \
                 and low not in TEAM_NICKNAMES and low not in TEAM_WORDS:
