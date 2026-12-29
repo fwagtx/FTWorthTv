@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-074555/01-3-cars-fatally-hit-man-on-north-texas-highway-po/post.jpg",
+    "credit": "Photo: IcedCowboyCoffee via Wikimedia Commons (CC0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Dallas_skyline_seen_from_Fair_Park_during_the_State_Fair_of_Texas_2026.png",
+    "photo_id": "lib-the-dallas-skyline-seen-from-fair-park-during-the-state-fair",
+    "subject": "beat:dallas-skyline"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-074555/01-3-cars-fatally-hit-man-on-north-texas-highway-po/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "traffic",
+    "headline": "3 cars fatally hit man on North Texas highway, police say",
+    "caption": "The Mansfield Police Department is investigating after they say witnesses reported that three cars hit a man late Monday night, leading to his death. The department said it happened around 11 p.m. along the southbound lanes of US-287.\n\nInitial reports indicated a vehicle had hit a pedestrian. Officers said they found the man dead in the roadway when they arrived and immediately shut the highway down.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/deadly-mansfield-pedestrian-crashes-12-29-2026/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Mansfield, TX"
+  },
+  "story": {
+    "id": "7a988f0d7bc3e455",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "3 cars fatally hit man on North Texas highway, police say",
+    "summary": "The investigation remains ongoing. The Mansfield Police Department is investigating after they say witnesses reported that three cars hit a man late Monday night, leading to his death. The department said it happened around 11 p.m. along the southbound lanes of US-287. Initial reports indicated a vehicle had hit a pedestrian. Officers said they found the man dead in the roadway when they arrived and immediately shut the highway down. Police said witnesses told them the man, who remains unidentified as of publication, was in the roadway and was first hit by one car. However, the witnesses indicated two more cars hit him before medical aid could be rendered. As of publication, criminal charges have not been filed. The highway was reopened early Tuesday morning. © 2026 CBS Broadcasting Inc. All Rights Reserved.",
+    "url": "https://www.cbsnews.com/texas/news/deadly-mansfield-pedestrian-crashes-12-29-2026/",
+    "published": "2026-12-29T13:35:34+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/27/7e6398d2-f0fd-4f1a-aa56-28a4802b35ed/thumbnail/1024x576/8c0ff7d62cb88b31788e359bbeadeb73/gettyimages-2241042127.jpg",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-29T07:35:34-06:00"
+    },
+    "category": "traffic",
+    "relevance": 2,
+    "score": 0.8384
+  }
+}
