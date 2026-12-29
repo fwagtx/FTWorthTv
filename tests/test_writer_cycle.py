@@ -19181,3 +19181,38 @@ def test_render_1433_a_closing_is_one_place_and_another_citys_branch_is_refused(
                   "Rangers close out homestand with win", "Shooting outside bar closes Hemphill Street",
                   "Crash near store closes I-30 lanes", "New restaurant opens in the Near Southside"):
         assert not _CLOSING_STORY_RE.search(other), other
+
+
+def test_render_1434_an_advice_series_installment_is_no_news(settings):
+    """Dec 29, render 1434: the City of Arlington's "Bring Back the Pollinators Series. Help Pollinators Survive the Winter" (a
+    native-garden how-to: "Plan your garden to include host plants ... Keep it natural.") was drafted as community news for
+    3:36 pm with the city's photo of a frosted garden; skipped at review. An installment of an advice series tells the reader
+    what to do and reports nothing that happened or is scheduled."""
+    from ftworthtv.filters import advice_series, filter_stories
+    from ftworthtv.state import State
+    title = "Bring Back the Pollinators Series. Help Pollinators Survive the Winter"
+    summary = ("A well-kept native plant garden offers nesting sites, pollen, and nectar for pollinators all year. Adding early "
+               "and late-blooming native flowers ensures that nectar and pollen are available when other sources are low. "
+               "Leaving parts of your garden “messy” in winter provides shelter, food, and nesting spots for wildlife. This is "
+               "vital for local pollinator populations. Plan your garden to include host plants and overwintering habitats for "
+               "butterflies, moths, and other insects, along with plenty of food for songbirds. Keep it natural.")
+    assert advice_series(title, summary)
+    for t in ("Bring Back the Pollinators Series: Plant Native Wildflowers This Fall", "Water Wise Series: Tips for Winter Watering",
+              "Fire Safety Series – Keep Space Heaters Three Feet Away", "Healthy Holidays Series: 5 ways to eat well"):
+        assert advice_series(t, ""), t
+    # an installment that names a day, a date or a sign-up is an event; a game series never opens with advice; no series tag
+    for t, s in (("Lecture Series: Learn about the Chisholm Trail at the library Saturday", ""),
+                 ("Bring Back the Pollinators Series: Plant a pollinator garden", "Join us for a free workshop Jan. 10 at 10 a.m."),
+                 ("World Series: Rangers beat the Diamondbacks in Game 5", ""), ("Rangers open the series against the Astros", ""),
+                 ("Summer Concert Series returns to Sundance Square", ""), ("Help Fort Worth police find a missing teen", ""),
+                 ("Keep Fort Worth Beautiful names new director", "")):
+        assert not advice_series(t, s), t
+    now = datetime(2026, 12, 29, 20, 43, tzinfo=timezone.utc)
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    story = Story(id="09e8b8fd1da50c4c", source="City of Arlington", source_kind="rss", title=title, summary=summary,
+                  url="https://www.arlingtontx.gov/News-Articles/2026/December/Bring-Back-the-Pollinators-Series-–-Help-Pollinators-"
+                      "Survive-the-Winter", published=datetime(2026, 12, 29, 18, 0, tzinfo=timezone.utc), category_hint="community",
+                  extra={"scope": "local"})
+    kept, dropped = filter_stories([story], settings, state, now)
+    assert not kept and "advice series" in dict((s.id, r) for s, r in dropped).get("09e8b8fd1da50c4c", ""), dropped

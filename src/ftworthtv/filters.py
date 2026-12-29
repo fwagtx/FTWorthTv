@@ -2526,6 +2526,33 @@ def evergreen_explainer(title: str) -> bool:
     return bool(_EVERGREEN_RE.search(t))
 
 
+# Dec 29, render 1434: the City of Arlington's "Bring Back the Pollinators Series. Help Pollinators Survive the Winter" ("A
+# well-kept native plant garden offers nesting sites, pollen, and nectar for pollinators all year ... Plan your garden to
+# include host plants ... Keep it natural.") was drafted as community news for 3:36 pm with the city's photo of a frosted
+# garden. An installment of an advice series is a how-to column: it tells the reader what to do, and nothing in it happened
+# or is going to. A series installment whose title opens with advice ("Help ...", "Keep ...", "Plant ...", "Tips for ...") is
+# dropped; one that names a day, a date or a sign-up (a lecture series' talk on Saturday, a workshop) is an event and stays,
+# and a game series ("World Series: Rangers ...", "series opener") never opens with advice
+_SERIES_INSTALLMENT_RE = re.compile(r"^\W*(?P<name>\S.{2,80}?)\s+series\s*[.:|–—-]+\s*(?P<rest>\S.*)$", re.I)
+_ADVICE_OPEN_RE = re.compile(
+    r"^\W*(?:help|keep|protect|prepare|plan|plant|prune|water|grow|create|build|make|attract|feed|welcome|support|choose|"
+    r"learn|leave|give|bring|save|start|try|use|reduce|recycle|compost|conserve|avoid|add|turn|check|clean|store|stay|get|"
+    r"eat|cook|tips?|how to|ways to|\d+ (?:ways|tips|things|steps))\b", re.I)
+_SERIES_EVENT_RE = re.compile(r"\b(?:workshops?|class(?:es)?|register|registration|sign up|join us|seminars?|webinars?|"
+                              r"tickets?|admission|a\.m\.|p\.m\.|tonight|tomorrow|this (?:week|weekend))\b", re.I)
+
+
+def advice_series(title: str, summary: str = "") -> bool:
+    """An installment of an advice series ("Bring Back the Pollinators Series. Help Pollinators Survive the Winter", "Water
+    Wise Series: Tips for Winter Watering"): it tells the reader what to do and reports nothing that happened or is
+    scheduled. An installment that names a day, a date or a sign-up is an event and stays."""
+    m = _SERIES_INSTALLMENT_RE.search(title or "")
+    if not m or not _ADVICE_OPEN_RE.search(m.group("rest")):
+        return False
+    text = f"{title} {(summary or '')[:300]}"
+    return not (_MONTH_DAY_RE.search(text) or _WEEKDAY_NIGHT_RE.search(text) or _SERIES_EVENT_RE.search(text))
+
+
 # Dec 9, render 683: WFAA's "How old is Jerry Jones now? Cowboys fans comment on age, health amid viral post-game video" went to a
 # sports text card captioned with its lead: "'Jerry Jones age' became a top Google Trend in the hours after the Cowboys loss ...".
 # A piece written for what people are searching (a person's age or fortune, fans' comments on their health or looks) reports no
@@ -10526,6 +10553,10 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind in ("rss", "video") and evergreen_explainer(story.title):
             dropped.append((story, "an evergreen explainer (the history of a tradition), not news"))
+            continue
+        if story.source_kind in ("rss", "video") and advice_series(story.title, story.summary or ""):
+            dropped.append((story, "an installment of an advice series (a how-to column: what to do, nothing that happened), "
+                                   "not news"))   # render 1434
             continue
         if story.source_kind in ("rss", "video") and search_trend_piece(story.title, story.summary or ""):
             dropped.append((story, "a search-trend piece (a person's age or fortune, fans' comments on their health), not news"))
