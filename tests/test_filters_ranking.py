@@ -3086,6 +3086,45 @@ def test_render_1424_a_stations_page_dateline_places_the_story(settings, tmp_pat
     assert relevance_score(garland, settings.relevance.get("dfw_keywords") or []) >= 2
 
 
+
+def test_render_1425_a_traveler_stranded_abroad_told_again_is_the_posted_story(settings, tmp_path):
+    """Dec 29, render 1425: FOX 4's YouTube "A Burleson woman is stranded in Havana after a U.S. strike." was scheduled for
+    1:06 pm; FOX 4's own article on her, "North Texas woman stuck in Cuba after FAA halts flights following U.S. strike",
+    waited for a picture retry, and no matcher saw one story in the two headlines."""
+    from datetime import datetime, timedelta, timezone
+    from ftworthtv.filters import filter_stories, same_stranded_traveler
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult, Story
+    from ftworthtv.state import State
+    video_title = "A Burleson woman is stranded in Havana after a U.S. strike."
+    article_title = "North Texas woman stuck in Cuba after FAA halts flights following U.S. strike"
+    lead = ("American Airlines is among the airlines that canceled flights to and from Cuba due to Federal Aviation "
+            "Administration (FAA) restrictions. The airline does not plan to resume flights until at least the new year.")
+    assert same_stranded_traveler(article_title, lead, video_title)
+    assert same_stranded_traveler(video_title, "", article_title)
+    for other in ("Historian from UT-Arlington returned from Cuba days before strike",
+                  "Cuban Americans in North Texas celebrate after US air strike",
+                  "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba",
+                  "Arlington woman stuck in Cuba after flights are canceled",           # another city's woman
+                  "North Texas couple stranded in Cancun after flights are canceled",   # another country, another kind
+                  "North Texas man stuck in Cuba after FAA halts flights"):             # another kind of traveler
+        assert not same_stranded_traveler(other, "", video_title), other
+    posted_at = datetime(2026, 12, 29, 19, 6, tzinfo=timezone.utc)
+    video = Story(id="v1425", source="FOX 4 Dallas-Fort Worth", source_kind="video", title=video_title, summary="",
+                  url="https://www.youtube.com/watch?v=example1425", published=posted_at - timedelta(hours=2),
+                  extra={"channel": "FOX 4 Dallas-Fort Worth", "scope": "local"})
+    article = Story(id="a1425", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=article_title, summary=lead,
+                    url="https://www.fox4news.com/news/north-texas-woman-stuck-cuba-after-faa-halts-flights-following-u-s-strike",
+                    published=posted_at - timedelta(hours=16), extra={"scope": "dfw"})
+    now = posted_at + timedelta(minutes=40)
+    kept, dropped = filter_stories([article], settings, State(tmp_path / "alone.json"), now)
+    assert [s.id for s in kept] == ["a1425"], dropped
+    state = State(tmp_path / "state.json")
+    state.record(PostDraft(story=video, copy=PostCopy(category="other", headline=video_title, caption="WATCH: " + video_title,
+                                                      first_comment=""), writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="1"), posted_at, "2026-12-29")
+    kept, dropped = filter_stories([article], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted"), dropped
+
 def test_render_1328_a_projected_draft_pick_is_a_player_not_a_projection(settings, tmp_path):
     """Dec 26, render 1328: ESPN's "Iowa OL Pieper, a projected 1st-round pick, DB Lutmer to return next season" was dropped as
     "a what-if sports piece (scenarios, projections)": the bare word "projected" made it one. A projected first-round pick is a

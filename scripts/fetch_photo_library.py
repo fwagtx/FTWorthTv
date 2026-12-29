@@ -15,6 +15,7 @@ words and found summer bridges, a shopping mall and churches: a title rarely nam
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -317,9 +318,10 @@ def main() -> None:
             return False
         name = f"{topic}--" + re.sub(r"[^a-zA-Z0-9]+", "_", title.replace("File:", "")).strip("_")[:70] + (".png" if mime == "image/png" else ".jpg")
         (out / name).write_bytes(r.content)
-        artist = re.sub(r"<[^>]+>", "", (meta.get("Artist", {}) or {}).get("value", "")).strip()
+        # Commons' fields are HTML: entities become their characters ("Texas A&amp;M" was printed as is, render 1425)
+        artist = html.unescape(re.sub(r"<[^>]+>", "", (meta.get("Artist", {}) or {}).get("value", ""))).strip()
         artist = re.sub(r"\s{2,}", " ", artist)[:80] or "Wikimedia Commons contributor"
-        desc = re.sub(r"<[^>]+>", "", (meta.get("ImageDescription", {}) or {}).get("value", "")).strip()[:240]
+        desc = html.unescape(re.sub(r"<[^>]+>", "", (meta.get("ImageDescription", {}) or {}).get("value", ""))).strip()[:240]
         cands.append({"file": name, "topic": topic, "title": title, "how": how, "license": lic, "artist": artist,
                       "credit": f"Photo: {artist} via Wikimedia Commons ({lic})", "description": desc,
                       "source_url": info.get("descriptionurl"), "width": w, "height": h, "taken_month": taken_month(meta)})

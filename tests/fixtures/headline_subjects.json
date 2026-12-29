@@ -1878,5 +1878,20 @@
   "mode": "beat",
   "happened": true,
   "lesson": "Dec 29 (render 1423): FOX 4's account of the DoorDash stabbing on Camp Bowie West was drafted with the library's \"Jail cells at the former police headquarters in San Diego\" because \"stabs\" was no happening word and the lead's booking gave the jail beat; a stabbing is a happening in any voice, a picture of it or none, never the cells its suspect went to"
+ },
+ {
+  "title": "Fort Worth cheers as a top-10 Texas destination for New Year's Eve",
+  "body": "Fort Worth is rocking as Texas' No. 4 city to ring in the new year. The city has also jumped up in a national ranking of the best destinations for New Year's Eve celebrations.",
+  "category": "culture",
+  "mode": "beat",
+  "month": 12,
+  "library_topics": [
+   "fireworks"
+  ],
+  "not_photos": [
+   "assets/photos/fireworks/14497-homecoming-football-vs-mcmurray-0189-15541823907-jpg.jpg",
+   "assets/photos/fireworks/fireworks-over-houston-texas-loc-jpg.jpg"
+  ],
+  "lesson": "Dec 29 (render 1425): CultureMap's Fort Worth New Year's Eve ranking was drafted with the fireworks topic's homecoming football game in Commerce (its credit printed as \"Texas A&amp;M\"), and the topic's other December file was Houston's skyline under fireworks: a generic topic's file taken at a game, or with another city for its scene, stands in only for a story that names that sport or that city"
  }
 ]

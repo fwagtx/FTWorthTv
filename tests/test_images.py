@@ -1032,6 +1032,40 @@ def test_render_1371_a_stadium_file_taken_at_another_event_stands_in_only_for_th
         assert got is not None and "cotton-bowl" not in str(got.path), got
 
 
+
+def test_render_1425_a_generic_topics_game_or_city_file_stands_in_only_for_that_game_or_city():
+    """Dec 29, render 1425: CultureMap's "Fort Worth cheers as a top-10 Texas destination for New Year's Eve" drew the fireworks
+    topic's "14497-Homecoming Football vs McMurray-0189" (a homecoming football game in Commerce, fireworks in one corner), its
+    credit printed as "Texas A&amp;M"; the topic's other December file was "Fireworks over Houston, Texas (LOC)", Houston's
+    skyline. Outside a stadium's, a school's or a team's topic a game's file takes only a story that names the sport, and a
+    file whose scene is another city only a story that names the city."""
+    import random
+    from pathlib import Path
+    from ftworthtv.images.library import clean_credit, game_file_mismatch, pick, scene_city_mismatch
+    root = Path(__file__).resolve().parents[1]
+    nye = ("Fort Worth cheers as a top-10 Texas destination for New Year's Eve. Fort Worth is rocking as Texas' No. 4 city to "
+           "ring in the new year.")
+    commerce = "File:14497-Homecoming Football vs McMurray-0189 (15541823907).jpg"
+    houston = "File:Fireworks over Houston, Texas (LOC).jpg"
+    assert game_file_mismatch(commerce, nye)
+    assert not game_file_mismatch(commerce, "Fireworks cap the homecoming football game")
+    assert not game_file_mismatch("File:TCTX Fireworks Condensed.png", nye)
+    assert game_file_mismatch("File:Knicks vs. Spurs watch party.jpg", "A downtown watch party for New Year's Eve")
+    assert not game_file_mismatch("File:Knicks vs. Spurs watch party.jpg", "Fans pack a watch party for Game 1")
+    assert scene_city_mismatch(houston, nye)
+    assert not scene_city_mismatch(houston, "Houston rings in 2027 with fireworks downtown")
+    assert scene_city_mismatch("File:Fireworks above downtown Austin.jpg", nye)
+    assert scene_city_mismatch("File:The Dallas skyline at night.jpg", nye)
+    for f in ("File:Downtown Fort Worth Skyline.jpg", "File:Fireworks over Dallas-Fort Worth.jpg",
+              "File:July 4, 2026 fireworks in Flower Mound.jpg", "File:Fuel pumps at a gas station in Cleveland, Tennessee.jpg"):
+        assert not scene_city_mismatch(f, nye), f
+    for seed in range(40):                                  # December leaves the fireworks collage, a place no reader knows
+        got = pick(root, ["fireworks"], text=nye, month=12, rng=random.Random(seed))
+        assert got is not None and "tctx" in got.path.name, got
+    assert clean_credit("Photo: Texas A&amp;M University-Commerce Marketing Communications Photography via Wikimedia Commons "
+                        "(CC BY 2.0)") == ("Photo: Texas A&M University-Commerce Marketing Communications Photography via "
+                                           "Wikimedia Commons (CC BY 2.0)")
+
 def test_render_1370_a_protest_photo_is_not_the_film_and_a_box_office_story_searches_its_own_film(settings, monkeypatch):
     """Dec 27, render 1370: IGN's "Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind
     Spider-Man in Weekend 2 at the Box Office" found no picture of Doomsday, went on to search "Spider-Man" (the film it

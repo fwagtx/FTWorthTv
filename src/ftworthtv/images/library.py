@@ -7,6 +7,7 @@ library first for the subjects it knows; search providers remain the fallback fo
 """
 from __future__ import annotations
 
+import html
 import json
 import logging
 import random
@@ -233,8 +234,11 @@ HOME_CITIES = {"att-stadium": ("arlington",), "globe-life-field": ("arlington",)
 
 
 def clean_credit(credit: str) -> str:
-    """A stored credit line with Commons boilerplate ("Billy Hathorn assumed (based on copyright c via Wikimedia Commons") loses it."""
-    c = re.sub(r"\s*assumed\s*\(based on copyright(?: claims\)\.?| ?\w*)", "", credit or "", flags=re.I)   # whole, or cut short
+    """A stored credit line with Commons boilerplate ("Billy Hathorn assumed (based on copyright c via Wikimedia Commons") loses it.
+    Dec 29, render 1425: "Photo: Texas A&amp;M University-Commerce Marketing Communications Photography": Commons' Artist field
+    is HTML, and its entities are read as the characters they stand for (Texas A&M), never printed under a picture."""
+    c = html.unescape(credit or "")
+    c = re.sub(r"\s*assumed\s*\(based on copyright(?: claims\)\.?| ?\w*)", "", c, flags=re.I)   # whole, or cut short
     c = re.sub(r"\s*No machine-readable author provided\.?", "", c, flags=re.I)
     return re.sub(r"\s{2,}", " ", c).strip()
 
@@ -1236,6 +1240,10 @@ def pick(root: Path, topics: list[str], *, used: set[str] | None = None, recentl
                 and (not e.get("only_when") or any(p in low for p in e["only_when"])) and in_season(e, month)
                 and not brand_mismatch(f"{e.get('title', '')} {e.get('file', '')}", low)
                 and not (topic in STADIUM_TOPICS and event_file_mismatch(e.get("title", ""), low))   # render 1371
+                and not (topic not in STADIUM_TOPICS | CAMPUS_TOPICS | TEAM_TOPICS
+                         and game_file_mismatch(e.get("title", ""), low))                            # render 1425
+                and not (topic not in OTHER_CITY_SKYLINES | STADIUM_TOPICS | CAMPUS_TOPICS
+                         and scene_city_mismatch(e.get("title", ""), low))                           # render 1425
                 and not (closing_file(e.get("title", "")) and not _CLOSING_TEXT_RE.search(low))
                 and not (topic not in WEATHER_LIBRARY_TOPICS and weather_mismatch(e.get("title", ""), low))
                 and not (topic in CAMPUS_TOPICS and shop_file(e.get("title", "")) and not shop_story(low))
@@ -1323,6 +1331,58 @@ def event_file_mismatch(title: str, text: str) -> bool:
         return True                                    # the 2017 Cotton Bowl for a Cowboys home game
     years = set(_YEAR_RE.findall(t))
     return bool(years) and not years & set(_YEAR_RE.findall(low))
+
+
+# Dec 29, render 1425: CultureMap's "Fort Worth cheers as a top-10 Texas destination for New Year's Eve" drew the fireworks
+# topic's "14497-Homecoming Football vs McMurray-0189": a homecoming football game in Commerce, players on the field under a
+# "HOME OF THE LIONS" press box, the fireworks in one corner. Outside a stadium's, a school's or a team's own topic, a file
+# taken at a game shows that game: it stands in only for a story that names the sport (or, with no sport in the title, a game)
+TEAM_TOPICS = {"dallas-stars", "nfl"}
+_FILE_SPORT_RE = re.compile(r"\b(football|baseball|softball|basketball|soccer|hockey|volleyball|lacrosse|rugby)\b")
+_FILE_MATCHUP_RE = re.compile(r"\b(?:homecoming|vs\.?|versus)(?=\s|$)")
+_STORY_GAME_RE = re.compile(r"\b(?:games?|vs\.?|versus|match(?:up)?|homecoming|playoffs?|tournament|kickoff|tip-?off)(?=\W|$)")
+
+
+def game_file_mismatch(title: str, text: str) -> bool:
+    """A file taken at a game (its title names a sport, a homecoming or a "vs" matchup) for a story that names no such game
+    (render 1425)."""
+    t = re.sub(r"[_\s]+", " ", (title or "").lower())
+    sports = set(_FILE_SPORT_RE.findall(t))
+    if not sports and not _FILE_MATCHUP_RE.search(t):
+        return False
+    low = (text or "").lower()
+    if sports:
+        return not any(re.search(rf"\b{s}\b", low) for s in sports)
+    return not _STORY_GAME_RE.search(low)
+
+
+# Dec 29, render 1425: the same story's other December fireworks were "Fireworks over Houston, Texas (LOC)", Houston's
+# skyline lit up. A file whose title makes another city its scene ("over Houston", "the Houston skyline", "downtown Houston")
+# shows that city, which a reader here knows in a second: it stands in only for a story that names that city. A city's own
+# skyline topic, a stadium's and a school's are chosen for their city already; the scene of a generic topic's file is not
+def _scene_city_re() -> re.Pattern:
+    cities = sorted({c for c in OTHER_PLACES + OTHER_CITIES if "," not in c and "fort worth" not in c}, key=len, reverse=True)
+    alt = "|".join(re.escape(c) for c in cities)
+    city = rf"({alt})(?![-\u2013/ ]+fort worth)\b"            # "over Dallas-Fort Worth" is the whole Metroplex
+    return re.compile(rf"\b(?:over|above|across)\s+(?:downtown\s+|the\s+)?{city}|\b(?:downtown\s+)?{city}(?:'s)?\s+(?:downtown\s+)?"
+                      rf"skyline\b|\bskyline\s+(?:of|over)\s+(?:downtown\s+)?{city}|\bdowntown\s+{city}")
+
+
+_SCENE_CITY_RE: re.Pattern | None = None
+
+
+def scene_city_mismatch(title: str, text: str) -> bool:
+    """A file whose title makes another city its scene, for a story that never names that city (render 1425)."""
+    global _SCENE_CITY_RE
+    if _SCENE_CITY_RE is None:
+        _SCENE_CITY_RE = _scene_city_re()
+    t = re.sub(r"[_\s]+", " ", (title or "").lower())
+    low = (text or "").lower()
+    for m in _SCENE_CITY_RE.finditer(t):
+        city = next(g for g in m.groups() if g)
+        if not phrase_in(city, low):
+            return True
+    return False
 
 
 def brand_mismatch(title: str, text: str) -> bool:

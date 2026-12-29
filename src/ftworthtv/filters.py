@@ -6252,6 +6252,79 @@ def same_store_news(title: str, summary: str, posted_title: str) -> bool:
             and bool(_title_places(title) & _title_places(posted_title)))
 
 
+# Dec 29, render 1425: FOX 4's YouTube "A Burleson woman is stranded in Havana after a U.S. strike." was scheduled for 1:06
+# pm, and FOX 4's own article on her, "North Texas woman stuck in Cuba after FAA halts flights following U.S. strike", waited
+# for a picture retry with nothing to hold it back: the two headlines share only "woman", "U.S." and "strike". A traveler
+# stranded in the same foreign country (a city there is its country: Havana is Cuba), the same kind of person (a woman, a
+# couple, a family, students), from home places that agree (Burleson is in North Texas; two different cities are two
+# people), is one story told again. Home from Cuba, or North Texans reacting to the strike, is no one stranded
+_STRANDED_RE = re.compile(r"\b(?:stranded|stuck|trapped|marooned|unable to (?:leave|get home|return home|fly home|get out)|"
+                          r"can'?t (?:leave|get home|fly home|get out)|cannot (?:leave|get home|fly home)|"
+                          r"(?:waiting|scrambling|struggling|trying) to (?:get|fly|come) (?:back )?home)\b", re.I)
+_STRANDED_KINDS = {
+    "woman": r"woman|women|mother|mom|grandmother|grandma|wife|daughter|girl|sister|aunt",
+    "man": r"man|men|father|dad|grandfather|grandpa|husband|son|boy|brother|uncle",
+    "couple": r"couple|newlyweds|honeymooners",
+    "family": r"family|families",
+    "group": r"students|group|church group|team|choir|band|travelers|travellers|tourists|passengers|missionaries|vacationers",
+}
+_STRANDED_KIND_RES = {k: re.compile(rf"\b(?:{v})\b", re.I) for k, v in _STRANDED_KINDS.items()}
+# a city abroad is its country, for the places travelers are stranded
+_STRANDED_CITY_COUNTRY = {
+    "havana": "cuba", "varadero": "cuba", "cancun": "mexico", "cancún": "mexico", "mexico city": "mexico", "tijuana": "mexico",
+    "cabo san lucas": "mexico", "cabo": "mexico", "puerto vallarta": "mexico", "guadalajara": "mexico", "monterrey": "mexico",
+    "caracas": "venezuela", "port-au-prince": "haiti", "montego bay": "jamaica", "punta cana": "dominican republic",
+    "santo domingo": "dominican republic", "tel aviv": "israel", "jerusalem": "israel", "beirut": "lebanon", "cairo": "egypt",
+    "dubai": "united arab emirates", "abu dhabi": "united arab emirates", "doha": "qatar", "london": "united kingdom",
+    "paris": "france", "rome": "italy", "madrid": "spain", "lisbon": "portugal", "tokyo": "japan", "seoul": "south korea",
+    "bangkok": "thailand", "bali": "indonesia", "manila": "philippines", "lima": "peru", "cusco": "peru", "bogota": "colombia",
+    "medellin": "colombia", "cartagena": "colombia", "kyiv": "ukraine", "moscow": "russia", "istanbul": "turkey",
+}
+# the image-search country list leaves some out on purpose (China, Mexico, Cuba); a first name is no country
+_STRANDED_EXTRA_COUNTRIES = ("cuba", "mexico", "china", "japan", "haiti", "jamaica", "dominican republic", "venezuela", "israel",
+                             "lebanon", "puerto rico", "bahamas", "aruba", "united kingdom", "england", "scotland", "ireland",
+                             "peru", "colombia", "ecuador", "brazil", "argentina", "ukraine", "russia", "egypt", "morocco",
+                             "thailand", "vietnam", "philippines", "indonesia", "india", "nepal", "united arab emirates", "qatar",
+                             "turkey", "greece", "italy", "spain", "portugal", "france", "germany", "canada", "costa rica",
+                             "honduras", "guatemala", "el salvador", "nicaragua", "panama", "belize", "iceland", "new zealand",
+                             "australia")
+_NOT_A_STRANDED_COUNTRY = frozenset({"chad", "jordan", "georgia"})
+_STRANDED_ABROAD_RE: re.Pattern | None = None
+
+
+def _stranded_abroad(text: str) -> set[str]:
+    """The foreign countries a headline names, a city abroad folded into its country ("Havana" -> "cuba")."""
+    global _STRANDED_ABROAD_RE
+    if _STRANDED_ABROAD_RE is None:
+        from .images.providers import _COUNTRIES
+        names = (set(_COUNTRIES) | set(_STRANDED_EXTRA_COUNTRIES) | set(_STRANDED_CITY_COUNTRY)) - _NOT_A_STRANDED_COUNTRY
+        _STRANDED_ABROAD_RE = re.compile(r"(?<![a-z])(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+                                         + r")(?![a-z])")
+    return {_STRANDED_CITY_COUNTRY.get(m, m) for m in _STRANDED_ABROAD_RE.findall((text or "").lower())}
+
+
+def _stranded_homes(title: str) -> set[str]:
+    """The DFW cities a headline names as home; a region or a county ("North Texas", "Tarrant County") holds them all."""
+    low = re.sub(r"\b(?:north|northeast|northwest|east|west|south|central) texas\b|\bdallas[-\u2013/ ]fort worth\b|\bdfw\b|"
+                 r"\bmetroplex\b|\b[a-z]+ county\b", " ", (title or "").lower())
+    return {p for p in _TARRANT_PLACES + _NON_TARRANT_PLACES if re.search(rf"(?<![a-z]){re.escape(p)}(?![a-z])", low)}
+
+
+def same_stranded_traveler(title: str, summary: str, posted_title: str) -> bool:
+    """Two headlines about a traveler stranded abroad: the same country, the same kind of person, home places that agree."""
+    if not (_STRANDED_RE.search(title or "") and _STRANDED_RE.search(posted_title or "")):
+        return False
+    full = f"{title} {summary or ''}"
+    kinds = {k for k, rx in _STRANDED_KIND_RES.items() if rx.search(title or "")} or \
+        {k for k, rx in _STRANDED_KIND_RES.items() if rx.search(full)}
+    if not kinds & {k for k, rx in _STRANDED_KIND_RES.items() if rx.search(posted_title or "")}:
+        return False
+    if not (_stranded_abroad(title) or _stranded_abroad(full)) & _stranded_abroad(posted_title):
+        return False
+    homes, posted_homes = _stranded_homes(title), _stranded_homes(posted_title)
+    return not (homes and posted_homes and not homes & posted_homes)
+
+
 # Dec 16, morning check-in: CBS Texas's YouTube "First burn unit opens in Tarrant County" (Texas Health Harris Methodist
 # Hospital, in its description) was scheduled for 8:34 am, fourteen hours after the Fort Worth Report's "Texas Health expands
 # capacity for burn care with opening of dedicated unit" went out, and was pulled back to a draft: the two share "burn",
@@ -10445,6 +10518,7 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                                        or same_personnel_news(x, story.summary or "", y)
                                        or same_reelection_news(x, story.summary or "", y)
                                        or same_store_news(x, story.summary or "", y)
+                                       or same_stranded_traveler(x, story.summary or "", y)   # render 1425
                                        or same_ruling(x, y)                  # one court ruling, two outlets (render 1020)
                                        or same_hours_guide(x, y))            # two outlets' Christmas Eve guides (render 1204)
         if twin:
