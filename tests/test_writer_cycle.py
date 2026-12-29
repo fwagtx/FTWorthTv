@@ -19147,3 +19147,37 @@ def test_render_1431_a_caption_names_the_people_its_headline_names(settings):
                                     "Ben Roethlisberger advanced to the next round of voting. Tight end Jason Witten and defensive "
                                     "back Darren Woodson also advanced.", title) == (
         "Tight end Jason Witten and defensive back Darren Woodson also advanced.")
+
+
+def test_render_1433_a_closing_is_one_place_and_another_citys_branch_is_refused():
+    """Dec 29, render 1433: CultureMap's "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington" (the restaurant
+    at 200 N. Center St.) was drafted for 3:11 pm with Commons' "Mellow Mushroom Sign, Broadway, Nashville, TN", the chain's
+    neon sign among Nashville's honky-tonks, as the Arlington restaurant; caught at review and held for retry. The rule that
+    refuses another location's file only ever read openings (render 216's Toys "R" Us in Philadelphia); a closing is one
+    place too."""
+    from ftworthtv.images.providers import _CLOSING_STORY_RE, _OPENING_STORY_RE, other_event_photo
+    title = "Mellow Mushroom pizzeria to close after 15 groovy years in Arlington"
+    body = ("A popular '70s-inspired restaurant serving stone-baked pizzas is slicing its final pies for Arlington after 15 "
+            "years: Mellow Mushroom will close its location at 200 N. Center St., Arlington, at the end of service Thursday, "
+            "December 31.")
+    text = f"{title} {body}"                       # as the render passes a story to the photo search
+    assert not _OPENING_STORY_RE.search(text[:300]) and _CLOSING_STORY_RE.search(text[:300])
+    nashville = ("file:mellow mushroom sign, broadway, nashville, tn (54384661175).jpg "
+                 "Mellow Mushroom Sign, Broadway, Nashville, TN (54384661175).jpg")
+    assert other_event_photo(nashville, "Mellow Mushroom", text)
+    # a plain storefront names no other place, and the story's own city is its own location
+    assert not other_event_photo("mellow mushroom storefront.jpg Mellow Mushroom storefront", "Mellow Mushroom", text)
+    assert not other_event_photo("mellow mushroom arlington texas.jpg Mellow Mushroom, Arlington, Texas", "Mellow Mushroom", text)
+    for closing in ("Beloved Fort Worth bakery closes after 30 years", "Popular Arlington taqueria shutters after a decade",
+                    "Hulen Mall store to close in January", "Grocery chain set to close its Fort Worth location",
+                    "Mellow Mushroom closes its doors in Arlington", "Burleson diner closing at the end of the month",
+                    "Fort Worth restaurant will permanently close Sunday", "Boutique going out of business after 12 years",
+                    "Bar on Magnolia shutting down Friday", "Fort Worth bar to close Magnolia Avenue location"):
+        assert _CLOSING_STORY_RE.search(closing), closing
+    # a trial's closing arguments, a road closure, a market's close, "close to" a title, a closed-door meeting, a ceremony
+    for other in ("Closing arguments begin in trial over Fort Worth bar shooting", "Police close part of I-30 after crash near downtown",
+                  "Stock market closes higher on Friday", "Utah visits TCU, close to Big 12 title game",
+                  "Council met behind closed doors to discuss the budget", "Closing ceremony set for Fort Worth Stock Show",
+                  "Rangers close out homestand with win", "Shooting outside bar closes Hemphill Street",
+                  "Crash near store closes I-30 lanes", "New restaurant opens in the Near Southside"):
+        assert not _CLOSING_STORY_RE.search(other), other

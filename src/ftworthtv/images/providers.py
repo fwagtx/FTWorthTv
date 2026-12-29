@@ -913,6 +913,27 @@ _OPENING_STORY_RE = re.compile(r"\b(?:opens?|opened|opening|debuts?|debuted|reop
                                r"\bmov(?:es?|ed|ing) (?:in)?to (?:a |its |their )?new\b", re.I)
 
 
+# a closing is one place too: Dec 29, render 1433, CultureMap's "Mellow Mushroom pizzeria to close after 15 groovy years in
+# Arlington" (the restaurant at 200 N. Center St.) drew Commons' "Mellow Mushroom Sign, Broadway, Nashville, TN", the chain's
+# neon sign among the honky-tonks of Nashville's Broadway, as the Arlington restaurant: the rule above only ever read openings.
+# For a story about a store, restaurant or branch closing, a file titled with somewhere the story never names is another
+# location of the brand, one that is still open. The place word can come before the verb ("pizzeria to close", "bakery
+# closes") or after it ("will close its location"); a trial's closing arguments, a closing bell or ceremony, a game "close to"
+# a title and "behind closed doors" are no closing
+_CLOSING_PLACE = (r"(?:stores?|shops?|locations?|restaurants?|branch(?:es)?|outlets?|bars?|caf[eé]s?|eatery|eateries|taprooms?|"
+                  r"brewery|breweries|gyms?|clinics?|dealerships?|showrooms?|grocery|groceries|supermarkets?|boutiques?|bakery|"
+                  r"bakeries|diners?|salons?|pizzerias?|taquerias?|steakhouses?|bistros?|pubs?|taverns?)")
+_CLOSING_VERB = (r"(?:(?:to|will|would|set to|plans? to|expected to|about to|going to)\s+(?:permanently\s+)?close|clos(?:es|ed)|"
+                 r"closing(?!\s+(?:arguments?|statements?|remarks|bell|ceremon(?:y|ies)|dates?|costs?|time|credits?))|"
+                 r"shutter(?:s|ed|ing)?|shut(?:s|ting)?\s+down)")
+_CLOSING_ROAD = (r"(?![^.]{0,40}\b(?:street|st|road|rd|avenue|ave|boulevard|blvd|lanes?|highway|hwy|freeway|tollway|"
+                 r"interstate|bridge|ramp|exit|i-\d+)\b)")             # "a shooting outside a bar closes Hemphill Street"
+_CLOSING_STORY_RE = re.compile(rf"\b{_CLOSING_PLACE}\b[^.]{{0,40}}?\b{_CLOSING_VERB}\b{_CLOSING_ROAD}|"
+                               rf"\b{_CLOSING_VERB}\b[^.]{{0,60}}?\b{_CLOSING_PLACE}\b|"
+                               r"\bclos(?:e|es|ed|ing) (?:its|their) doors\b|\bout of business\b|"
+                               r"\b(?:last|final) day of (?:business|service)\b", re.I)
+
+
 # a planned facility is one place too: Dec 9, render 707, NBC 5's "Walmart distribution center proposal raises concerns among
 # Fort Worth neighbors" (a 164-acre rezoning in southwest Fort Worth) drew "Walmart distribution center in Tomah", Walmart's
 # center in Wisconsin, which the card would have shown as the site. A story whose lead proposes, plans or rezones for a
@@ -974,14 +995,14 @@ _MATCH_TITLE_RE = re.compile(r"\b([A-Za-z][\w.'’-]+) (?:v|vs)\.? ([A-Z][\w.'�
 
 def other_event_photo(titled: str, query: str, story_text: str) -> bool:
     """The file shows a named event ("grand opening") somewhere the story never mentions, or, for a story about something
-    opening, another location of the same brand, or a match between two teams the story never names."""
+    opening or closing, another location of the same brand, or a match between two teams the story never names."""
     m = _MATCH_TITLE_RE.search(titled or "")
     if m and story_text:
         low = story_text.lower()
         if not any(team.lower().strip(".") in low for team in (m.group(1), m.group(2))):
             return True
     if not story_text or not (_EVENT_PHOTO_RE.search(titled) or _OPENING_STORY_RE.search(story_text[:300])
-                              or planned_facility(story_text)):
+                              or _CLOSING_STORY_RE.search(story_text[:300]) or planned_facility(story_text)):
         return False
     subject = set(re.findall(r"[a-z0-9]+", (query or "").lower()))
     words = {w for w in re.findall(r"[a-z]{3,}", titled.lower()) if w not in _PLACE_STOP and w not in subject}
