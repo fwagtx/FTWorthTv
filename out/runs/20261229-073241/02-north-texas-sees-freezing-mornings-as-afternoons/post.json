@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=QkJZIq4OmMM",
+  "scheduled_at": "2026-12-29T13:57:41.430886+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "weather",
+    "headline": "North Texas sees freezing mornings as afternoons warm into 60s ahead of New Year’s Eve",
+    "caption": "WATCH: North Texas sees freezing mornings as afternoons warm into 60s ahead of New Year’s Eve\n\nTemperatures will continue to warm and will reach the 70s by New Year's Eve across North Texas.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=QkJZIq4OmMM\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline storm clouds",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "53209b484ad8a222",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "North Texas sees freezing mornings as afternoons warm into 60s ahead of New Year’s Eve",
+    "summary": "Temperatures will continue to warm and will reach the 70s by New Year's Eve across North Texas.",
+    "url": "https://www.youtube.com/watch?v=QkJZIq4OmMM",
+    "published": "2026-12-29T12:56:12+00:00",
+    "category_hint": null,
+    "image_url": "https://i2.ytimg.com/vi/QkJZIq4OmMM/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "QkJZIq4OmMM",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 22,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "weather",
+    "relevance": 2,
+    "score": 1.0275
+  }
+}
