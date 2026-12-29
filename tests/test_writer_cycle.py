@@ -19216,3 +19216,39 @@ def test_render_1434_an_advice_series_installment_is_no_news(settings):
                   extra={"scope": "local"})
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and "advice series" in dict((s.id, r) for s, r in dropped).get("09e8b8fd1da50c4c", ""), dropped
+
+
+def test_render_1435_a_venue_takes_the_spelling_of_the_street_named_for_it(settings):
+    """Dec 29, render 1435: the City of Arlington's "Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 2027" set the
+    cleanup "at Craven Parks, 400 Cravens Park Drive", and the caption kept the release's misspelling of Cravens Park (the
+    city's park page and the street agree). A venue named right before a street address named for it takes the street's
+    spelling when the two differ only by a trailing "s" or an apostrophe."""
+    from ftworthtv.writer import address_spelling, write_copy
+    title = "Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 2027"
+    summary = ("The Fish Creek Cleanup Challenge is seeking volunteers to collect discarded cans, glass and plastic bottles, paper "
+               "and other debris littering the banks of the southeast Arlington creek. The cleanup challenge is set for 8 a.m. on "
+               "Saturday, Jan. 23, 2027 at Craven Parks, 400 Cravens Park Drive. Sign up your team, register as a volunteer, or "
+               "learn about sponsorship opportunities by contacting City Councilmember Nikkie Hunter at 817-456-4200. The cleanup "
+               "is a family friendly event and there is no minimum age to participate. Much of the trash is lightweight, such as "
+               "plastic bags, Styrofoam cups and paper.")
+    story = Story(id="08641bb5d0a17ae6", source="City of Arlington", source_kind="rss", category="community", title=title,
+                  summary=summary, url="https://www.arlingtontx.gov/News-Articles/2026/December/Volunteers-Needed-for-Annual-Fish-"
+                                       "Creek-Cleanup-Jan.-23-2027",
+                  published=datetime(2026, 12, 29, 18, 0, tzinfo=timezone.utc), extra={"scope": "local"})
+    out, _ = write_copy(story, settings, datetime(2026, 12, 29, 21, 13, tzinfo=timezone.utc), force_template=True)
+    assert not out.skip, out.skip_reason
+    assert "at Cravens Park, 400 Cravens Park Drive" in out.caption and "Craven Parks" not in out.caption, out.caption
+
+    for seen, want in (("at Craven Parks, 400 Cravens Park Drive.", "at Cravens Park, 400 Cravens Park Drive."),
+                       ("Meet at Craven's Park, 400 Cravens Park Dr. at 9 a.m.", "Meet at Cravens Park, 400 Cravens Park Dr. at 9 a.m."),
+                       ("Join Us At Lake Shore Parks, 2900 Lakeshore Park Drive", "Join Us At Lake Shore Parks, 2900 Lakeshore Park Drive"),
+                       ("held at Brook Hollow Center, 120 W. Brooks Hollow Center Blvd.",
+                        "held at Brooks Hollow Center, 120 W. Brooks Hollow Center Blvd."),
+                       ("Join Us At Craven Parks, 400 Cravens Park Drive", "Join Us At Cravens Park, 400 Cravens Park Drive")):
+        assert address_spelling(seen) == want, seen
+    # a venue already spelled like its street, a venue on a street with another name, and a plural venue name are left alone
+    for same in ("at Cravens Park, 400 Cravens Park Drive.", "at Trinity Park, 2401 University Drive.",
+                 "at River Legacy Parks, 701 NW Green Oaks Blvd.", "at Gateway Park, 750 N. Beach St.",
+                 "at Lake Arlington Park, 4000 Lake Arlington Park Drive.", "at the Civic Center, 100 Center St.",
+                 "at Craven Park, 400 Craven Park Drive.", "at Hunter Park, 400 Cravens Park Drive.", ""):
+        assert address_spelling(same) == same, same

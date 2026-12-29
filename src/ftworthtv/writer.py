@@ -3597,6 +3597,7 @@ def _near_spelling(a: str, b: str) -> bool:
 def headline_spelling(text: str, title: str) -> str:
     """'Mavrick Bourque scored his first goal' under 'Mavrik Bourque returns to Dallas ...' -> 'Mavrik Bourque scored ...':
     a first name spelled a near way next to the headline's surname takes the headline's spelling."""
+    text = address_spelling(text)
     if not text or not title:
         return text
     for first, last in _NAME_PAIR_RE.findall(title):
@@ -3622,6 +3623,39 @@ def joined_place(text: str, title: str) -> str:
             if split.search(text or "") and not split.search(title):
                 text = split.sub(word, text)
     return text
+
+
+# Dec 29, render 1435: the City of Arlington's "Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 2027" set the cleanup
+# "at Craven Parks, 400 Cravens Park Drive", and the caption kept the release's misspelling of Cravens Park (the city's own
+# park page and the street sign agree). A park, center, field or plaza the text names right before a street address named for
+# it takes the street's spelling when the two differ only by a trailing "s" or an apostrophe; a venue whose street has another
+# name ("River Legacy Parks, 701 NW Green Oaks Blvd.") keeps its own
+_VENUE_WORD = r"Park|Center|Centre|Field|Plaza|Stadium|Arena|Pavilion|Library|Square"
+_STREET_WORD = (r"Drive|Dr\.|Road|Rd\.|Street|St\.|Avenue|Ave\.|Boulevard|Blvd\.|Lane|Ln\.|Way|Parkway|Pkwy\.|Circle|Court|Ct\.|"
+                r"Trail|Place|Pl\.")
+_VENUE_ADDRESS_RE = re.compile(
+    r"\b(?P<venue>(?P<name>(?:[A-Z][\w'’]*\s+){0,2}[A-Z][\w'’]*)\s+(?P<word>" + _VENUE_WORD + r")(?:s|'s|’s)?)"
+    r"(?P<mid>,\s+\d{1,6}\s+(?:[NSEW]\.?\s+|(?:North|South|East|West)\s+)?)"
+    r"(?P<street>(?:[A-Z][\w'’]*\s+){0,2}[A-Z][\w'’]*)\s+(?P=word)\s+(?:" + _STREET_WORD + r")(?![\w])")
+
+
+def _base_spelling(name: str) -> str:
+    return " ".join(re.sub(r"(?:'s|’s|s|'|’)$", "", w.lower()) for w in name.split())
+
+
+def address_spelling(text: str) -> str:
+    """'at Craven Parks, 400 Cravens Park Drive' -> 'at Cravens Park, 400 Cravens Park Drive': a venue named right before a
+    street address named for it takes the street's spelling."""
+    def fix(m: re.Match) -> str:
+        words, street = m.group("name").split(), m.group("street")
+        n = len(street.split())
+        if len(words) < n or _base_spelling(" ".join(words[-n:])) != _base_spelling(street):
+            return m.group(0)
+        fixed = " ".join(words[:-n] + [street, m.group("word")])
+        if fixed == m.group("venue"):
+            return m.group(0)
+        return fixed + m.group(0)[m.end("venue") - m.start():]
+    return _VENUE_ADDRESS_RE.sub(fix, text) if text else text
 
 
 # "Dak Prescott, who threw for 300 yards" is a subject without its verb; a recap's first clause always has a game verb
