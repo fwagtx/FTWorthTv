@@ -3163,3 +3163,50 @@ def test_render_1371_a_persons_milestone_told_again_days_later_is_a_repeat(setti
                  posted_at.astimezone(settings.tz).date().isoformat())
     kept, dropped = filter_stories([story], settings, state, now)
     assert not kept and dropped[0][1].startswith("a person's milestone already posted: The voice behind it"), dropped
+
+
+def test_render_1411_a_theft_the_holiday_dates_and_another_metros_protest_in_a_national_section(settings, tmp_path):
+    """Dec 28, render 1411: KHOU's "Houston Heights families warn of keyless car thefts after SUVs stolen days before Christmas"
+    was dropped as "dated for a day that has passed" (its "warn" read as a warning set ahead of the holiday; the holiday dates
+    the thefts), and KVUE's "Austin protesters react to US airstrikes in Cuba as others celebrate military action", filed under
+    nation-world, as "a station's national-news story with no Texas place in its headline" (Austin is one). Both stay
+    dropped, as other metros' news."""
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import holiday_dates_a_deed, stale_dated_title
+    tz = ZoneInfo("America/Chicago")
+    after = datetime(2026, 12, 28, 22, 15, tzinfo=tz)
+    heights = "Houston Heights families warn of keyless car thefts after SUVs stolen days before Christmas"
+    assert holiday_dates_a_deed(heights) and not stale_dated_title(heights, after)
+    assert not stale_dated_title("Fort Worth police warn drivers after trucks stolen two days before Christmas", after)
+    assert not stale_dated_title("Neighbors warn others after packages swiped just before Christmas", after)
+    # a warning set ahead of the holiday still goes stale with it
+    assert stale_dated_title("Police warn of package thefts ahead of Christmas", after)
+    assert stale_dated_title("Police warn shoppers to guard their packages before Christmas", after)
+
+    now = datetime(2026, 12, 29, 4, 15, tzinfo=timezone.utc)
+    khou = Story(id="khou", source="KHOU 11 Houston", source_kind="rss", title=heights,
+                 summary="Two SUVs were stolen within 24 hours in Houston Heights, prompting their owners to warn drivers about "
+                         "potential vulnerabilities in keyless entry systems.",
+                 url="https://www.khou.com/article/news/local/suv-keyless-car-thefts-houston-heights/"
+                     "285-95cd9da1-dc40-4f98-b9a7-2397feb78a01",
+                 published=datetime(2026, 12, 29, 3, 57, tzinfo=timezone.utc), weight=0.6,
+                 extra={"feed_tags": ["local", "news", "home"]})
+    kvue = Story(id="kvue", source="KVUE Austin", source_kind="rss",
+                 title="Austin protesters react to US airstrikes in Cuba as others celebrate military action",
+                 summary="A group of Austinites gathered at the Texas Capitol on Monday evening to protest the strikes on Cuba.",
+                 url="https://www.kvue.com/article/news/nation-world/austin-protest-cuban-airstrikes/"
+                     "269-ad751fea-5c42-42c6-a58b-c6504612172d",
+                 published=datetime(2026, 12, 29, 4, 3, tzinfo=timezone.utc), weight=0.6,
+                 extra={"feed_tags": ["nation-world", "news", "protests", "local", "politics", "home"]})
+    nowhere = Story(id="kvue2", source="KVUE Austin", source_kind="rss",
+                    title="Cuban Americans mark US strikes on Cuba with a mix of celebration and concern",
+                    summary="Across the country, Cuban Americans gathered after the strikes.",
+                    url="https://www.kvue.com/article/news/nation-world/cuban-americans-mark-us-strikes/"
+                        "269-0b6f0e5e-2c1d-4a8e-9f3b-5d1e2a7c9b10",
+                    published=datetime(2026, 12, 29, 3, 40, tzinfo=timezone.utc), weight=0.6,
+                    extra={"feed_tags": ["nation-world", "news"]})
+    kept, dropped = filter_stories([khou, kvue, nowhere], settings, State(tmp_path / "s.json"), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, kept
+    assert reasons == {"khou": "other-metro crime, not statewide", "kvue": "another metro's local story",
+                       "kvue2": "a station's national-news story with no Texas place in its headline"}, reasons

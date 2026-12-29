@@ -10472,8 +10472,14 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 if hit:
                     tier = ("national", 0.6)
                     story.extra["national_term"] = hit
-            if tier is None and wire_national:
+            if tier is None and wire_national and not place_in_title:
                 dropped.append((story, "a station's national-news story with no Texas place in its headline"))   # render 619
+                continue
+            if tier is None and wire_national and other_metro_title(story.title):
+                # Dec 28, render 1411: KVUE's "Austin protesters react to US airstrikes in Cuba as others celebrate military
+                # action" (Austinites at the Capitol, filed under nation-world) was dropped as having no Texas place in its
+                # headline: Austin is one. A station's national-section story set in another metro is that metro's news
+                dropped.append((story, "another metro's local story"))
                 continue
             if tier is None:
                 why = "national outlet, no watchlist or shared big-moment term" if story.extra.get("national") else f"not local enough (relevance {story.relevance} < {min_rel})"
@@ -10814,10 +10820,23 @@ _HOLIDAY_WARNING_RE = re.compile(r"\b(?:warn(?:s|ed|ing|ings)?|tips?|how to|safe
                                  r"prepar(?:e|es|ing)|watch out|beware|remind(?:s|er|ers)?)\b", re.I)
 
 
+# Dec 28, render 1411: KHOU's "Houston Heights families warn of keyless car thefts after SUVs stolen days before Christmas" (two
+# SUVs stolen within a day, the owners warning other drivers after) was dropped as "dated for a day that has passed": its
+# "warn" read as a warning set ahead of the holiday. The holiday there follows the deed ("stolen days before Christmas") and
+# dates it; the warning came after. A deed told just before the holiday phrase is dated by it, whatever else the headline says
+_DEED_BEFORE_HOLIDAY_RE = re.compile(r"\b(?:stolen|slashed|vandali[sz]ed|killed|shot|stabbed|robbed|burglari[sz]ed|broken into|"
+                                     r"struck|crashed|died|burned|torched|destroyed|injured|arrested|attacked|swiped|snatched|"
+                                     r"looted|damaged|wrecked)\s+(?:[\w-]+\s+){0,2}$", re.I)       # "stolen two days before"
+
+
 def holiday_dates_a_deed(title: str) -> bool:
     """'... after tires slashed days before Christmas': the holiday says when a crime, a death, a crash, a fire or an injury
-    happened, and the story stays news once the holiday has come (render 1257); a warning about one does not."""
+    happened, and the story stays news once the holiday has come (render 1257); a warning about one does not, unless the
+    holiday follows the deed itself ("warn of car thefts after SUVs stolen days before Christmas", render 1411)."""
     t = title or ""
+    h = _AHEAD_OF_HOLIDAY_RE.search(t)
+    if h and _DEED_BEFORE_HOLIDAY_RE.search(t[:h.start()]):
+        return True
     return bool(_INCIDENT_WORDS_RE.search(t) or _HOLIDAY_DEED_RE.search(t) or fire_incident(t)) and \
         not _HOLIDAY_WARNING_RE.search(t)
 
