@@ -18899,3 +18899,54 @@ def test_render_1415_a_photo_caption_set_inside_the_story_is_not_the_story(setti
     copy = template_copy(story, settings, now)
     assert copy.caption == ("Federal authorities in North Texas announced two sweeping indictments on Monday. The first case "
                             "involves a 33-count superseding indictment charging 18 people across seven states."), copy.caption
+
+
+def test_render_1420_a_star_remembering_is_no_product_recall(settings, now):
+    """Dec 29, render 1420: Billboard's "Frankie Valli's Brother ... Recalls Final Moments With Four Seasons Singer: 'He
+    Was Really Suffering'" (a podcast interview nine days after the singer's death) took the national slot on "recall", the
+    consumer-alert term, with THR's "Oscars' YouTube Future Recalls Wild West Past" as its second outlet: each headline's
+    "Recalls", its ending off, was the term itself, and the one word the two shared."""
+    from datetime import timedelta
+    from ftworthtv.filters import filter_stories, product_recall, shared_subject, term_is_subject
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    valli = "Frankie Valli’s Brother Recalls Final Moments With Four Seasons Singer: ‘He Was Really Suffering’"
+    oscars = "Oscars’ YouTube Future Recalls Wild West Past"
+
+    # 1. the term, plural or past, is no subject the two headlines share
+    assert not shared_subject(valli, oscars, "recall")
+    assert not shared_subject("Verizon outages frustrate users", "AWS outages take down websites", "outage")
+    assert shared_subject("Ford recalls 1.2 million vehicles over rearview camera", "Ford recall covers 1.2 million vehicles",
+                          "recall")
+
+    # 2. the consumer-alert term is a product recall, not someone remembering
+    for title in (valli, oscars, "Josh Brolin Recalls Childhood Memories With Clint Eastwood",
+                  "King Charles III Recalls Meeting The Spice Girls In New Netflix Film",
+                  "Joe Burrow recalls seeing stars and stripes before facing Colts", "Quarterback recalls 2021 playoff run",
+                  "Survivor recalls 9/11 morning", "Woman recalls how she became an organ donor for a child",
+                  "Political outsider to recall leader: The man trying to upend McKinney City Hall"):
+        assert not product_recall(title), title
+        assert not term_is_subject("recall", title), title
+    for title in ("Ford recalls 1.2 million vehicles over rearview camera", "FDA announces recall of frozen berries",
+                  "Frozen fast food biscuits made in Dallas facility recalled for listeria concerns",
+                  "Texas pharmacy recalls medications nationwide. Here's how to check yours",
+                  "Tesla recalls nearly 2 million vehicles", "Toyota recalls 500,000 SUVs over airbag problems",
+                  "How Texas drivers can recognize signs of carbon monoxide poisoning following Ford recall"):
+        assert product_recall(title), title
+        assert term_is_subject("recall", title), title
+
+    # 3. end to end: neither headline is a national moment
+    stories = [Story(id="valli", source="Billboard", source_kind="rss", title=valli,
+                     summary=("Frankie Valli's younger brother recalled his final moments with the Four Seasons singer, revealing "
+                              "his sibling's poor health before his death, in an interview on a nostalgia podcast on Monday."),
+                     url="https://www.billboard.com/music/pop/frankie-valli-brother-final-moments-4-seasons-singer/",
+                     published=now - timedelta(minutes=30), extra={"national": True}),
+               Story(id="oscars", source="The Hollywood Reporter", source_kind="rss", title=oscars,
+                     summary="The Academy's move of the Oscars telecast to YouTube recalls the early days of network television.",
+                     url="https://www.hollywoodreporter.com/movies/movie-news/oscars-youtube-future-wild-west-past/",
+                     published=now - timedelta(minutes=40), extra={"national": True})]
+    kept, dropped = filter_stories(stories, settings, State(settings.state_path), now)
+    assert not kept, [(s.title, s.extra) for s in kept]
+    reasons = {s.id: why for s, why in dropped}
+    assert reasons["valli"] == "national outlet, no watchlist or shared big-moment term", reasons

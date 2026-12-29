@@ -4903,17 +4903,23 @@ _MOMENT_GENERIC = {"season", "series", "official", "final", "first", "trailer", 
                    "song", "songs"}
 
 
+# Dec 29, render 1420: Billboard's "Frankie Valli's Brother ... Recalls Final Moments With Four Seasons Singer" and THR's
+# "Oscars' YouTube Future Recalls Wild West Past" were one "recall" moment: with its ending off, each headline's "Recalls" was
+# the term itself, and the only word the two shared. The term is never the subject besides the term, in any of its forms
 def _moment_words(title: str, term: str) -> set[str]:
-    out = set()
-    for w in re.findall(r"[a-z0-9+]+", _plain(title).replace("'s", "")):
-        if len(w) < 4 or w in term.split() or w in _MOMENT_GENERIC:
-            continue
+    def bare(w: str) -> str:
         for end in ("ing", "ed", "s"):
             if len(w) > len(end) + 3 and w.endswith(end):
-                w = w[:-len(end)]
-                break
-        if w in _MOMENT_GENERIC:
-            continue                       # "Dates" is "date" once its plural is off
+                return w[:-len(end)]
+        return w
+    own = set(term.split()) | {bare(w) for w in term.split()}
+    out = set()
+    for w in re.findall(r"[a-z0-9+]+", _plain(title).replace("'s", "")):
+        if len(w) < 4 or w in own or w in _MOMENT_GENERIC:
+            continue
+        w = bare(w)
+        if w in _MOMENT_GENERIC or w in own:
+            continue                       # "Dates" is "date", and "Recalls" the term "recall", once the ending is off
         out.add(w)
     return out
 
@@ -4943,11 +4949,42 @@ def event_epithet(title: str, term: str) -> bool:
     return bool(re.search(_EPITHET_BEFORE + name, t) or re.search(name + _EPITHET_AFTER, t))
 
 
+# Dec 29, render 1420: "recall" is the consumer-alert term (a product off the shelves or the road), and Billboard's "Frankie
+# Valli's Brother ... Recalls Final Moments With Four Seasons Singer: 'He Was Really Suffering'" (a podcast interview nine
+# days after the singer's death) took the national slot on it. In the national outlets' headlines the verb is nearly always
+# someone remembering (Joe Burrow, Josh Brolin, Kat Dennings, King Charles, Tom Holland, Rihanna since November); a product
+# recall says so with the recall as a noun, a count, a hazard or where it reaches: "FDA announces recall of frozen berries",
+# "Ford recalls 1.2 million vehicles", "Biscuits recalled for listeria concerns", "Pharmacy recalls medications nationwide"
+_RECALL_NOUN_RE = re.compile(
+    r"\brecall\s+(?:of|on|notices?|alerts?|affects?|affecting|expan(?:ds?|ded|sion)|issued|includes?|list)\b|"
+    r"\b(?:issues?|issued|announces?|announced|expands?|expanded|voluntary|nationwide|massive|major|safety|vehicle|car|auto|"
+    r"food|product|toy|drug|medication|meat|beef|pork|chicken|egg|cheese|fda|usda|cpsc|nhtsa)\s+recalls?\b|"
+    r"\brecall(?:s|ed|ing)?\s+(?:more than |nearly |about |over |almost |some |roughly |another )?"
+    r"(?:(?!(?:19|20)\d\d\b)\d+(?:[.,]\d+)*(?![/\w])|thousands|millions|hundreds|dozens)|"
+    r"\brecalled\s+(?:for|over|due|because|after|from|nationwide)\b|\brecall(?:s|ed)\b[^.:;!?]{0,40}\bnationwide\b", re.I)
+_RECALL_HAZARD_RE = re.compile(
+    r"\b(?:listeria|salmonella|e\.?\s?coli|botulism|hepatitis|contaminat\w*|undeclared|allergens?|may contain|"
+    r"(?:fire|burn|choking|crash|injury|fall|shock|laceration|strangulation|suffocation|tip-over) (?:risks?|hazards?)|"
+    r"overheat\w*|carbon monoxide|airbags?|(?:brake|steering|engine|fuel|battery|seat ?belt)s? (?:problems?|issues?|defects?|"
+    r"failures?|fires?|leaks?|malfunctions?)|defect(?:s|ive)?|rollaway|metal (?:fragments|pieces|shavings)|"
+    r"foreign (?:material|objects?)|plastic (?:pieces|fragments)|glass (?:pieces|fragments))\b", re.I)
+
+
+def product_recall(title: str) -> bool:
+    """'Ford recalls 1.2 million vehicles', 'FDA announces recall of frozen berries', 'Biscuits recalled for listeria
+    concerns': a product recall. 'Frankie Valli's Brother ... Recalls Final Moments ...' is someone remembering, and
+    'Oscars' YouTube Future Recalls Wild West Past' one thing calling another to mind (render 1420)."""
+    t = title or ""
+    return bool(re.search(r"\brecall", t, re.I) and (_RECALL_NOUN_RE.search(t) or _RECALL_HAZARD_RE.search(t)))
+
+
 def term_is_subject(term: str, title: str) -> bool:
     """A big-moment term counts for a headline unless it is a platform the headline only mentions in passing, or an event the
-    headline names only as someone's title ("Heisman Trophy winner Weinke")."""
+    headline names only as someone's title ("Heisman Trophy winner Weinke"), or "recall" for someone remembering."""
     if event_epithet(title, term):
         return False
+    if term == "recall" and not product_recall(title):
+        return False                       # "Brother ... Recalls Final Moments ...": a memory, not a product (render 1420)
     if term not in PLATFORM_TERMS:
         return True
     lead = re.sub(r"^[\s'\"‘’“”]+", "", _plain(title))
