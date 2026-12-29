@@ -1933,3 +1933,54 @@ def test_render_1417_a_crash_named_by_its_region_and_another_citys_burglary(sett
                      published=datetime(2026, 12, 29, 5, 31, 50, tzinfo=timezone.utc))
     kept, dropped = filter_stories([burglary], settings, State(settings.state_path.parent / "fresh.json"), now)
     assert not kept and dropped[0][1] == "another city's police blotter", dropped
+
+
+def test_render_1419_a_forecast_whose_headline_names_only_the_cold_is_weather(settings, monkeypatch):
+    """Dec 29, render 1419: CBS Texas's YouTube "Very cold morning ahead for North Texas" ("Tuesday will be partly cloudy and the
+    coldest day for the rest of the year, with highs topping out in the upper 50s"), made at 10:25 pm, was filed as "other" and
+    drafted as a link post for 10:11 am, after the 6:26 freeze card and the 8:06 NWS forecast: "cold" is no category word, and
+    neither are "partly cloudy" or "highs topping out", so neither the weather cap nor the hold on a station's everyday forecast
+    saw it. A headline whose words name no desk and that tells how the air or the sky will be for a part of the day or the
+    week, as what is coming or with a lead that gives the sky or the day's highs, is the forecast; a cold case, a hot start, a
+    warm welcome or a cool weekend's events are not."""
+    from datetime import datetime, timezone
+    from ftworthtv.filters import infer_category, sky_forecast
+    from ftworthtv.models import Story
+    from ftworthtv.state import State
+    import ftworthtv.pipeline as pipeline
+    import ftworthtv.sources.article as article
+    now = datetime(2026, 12, 29, 14, 12, 40, tzinfo=timezone.utc)
+    title = "Very cold morning ahead for North Texas"
+    lead = ("Tuesday will be partly cloudy and the coldest day for the rest of the year, with highs topping out in the upper "
+            "50s.")
+
+    def video(headline, summary=""):
+        return Story(id="e87220d48937688d", source="CBS Texas", source_kind="video", title=headline, summary=summary,
+                     url="https://www.youtube.com/watch?v=gql1aX_KdmA", published=datetime(2026, 12, 29, 4, 25, 46, tzinfo=timezone.utc),
+                     extra={"video_id": "gql1aX_KdmA", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw"})
+    assert infer_category(video(title, lead)) == "weather"
+    assert infer_category(video(title)) == "weather"                    # "ahead" says it is coming, lead or none
+    for forecast in ("Warmer weekend ahead for North Texas", "Sunny and cool Sunday in store for North Texas",
+                     "Cool Sunday start for North Texas", "Cloudy Monday, but a strong front arriving Tuesday"):
+        assert infer_category(video(forecast)) == "weather", forecast
+    assert sky_forecast("Cold start, warmer afternoon", "Highs near 60 under mostly sunny skies.")    # the lead's sky
+    assert not sky_forecast("Cold start, warmer afternoon")                                         # nothing says when
+    for other in ("Cold case solved in Fort Worth", "Warm welcome for troops returning to Fort Worth",
+                  "Cool weekend events in Fort Worth", "Cold Stone Creamery opens in Keller"):
+        assert infer_category(video(other)) != "weather", other
+    assert infer_category(video("Mavericks off to hot start Tuesday")) == "sports"                    # a desk's word decides
+    # end to end: the NWS forecast went out at 8:06, so the station's everyday forecast is held as the same forecast
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    state.data["posted"] = {"forecast-2026-12-29": {"at": "2026-12-29T08:06:00-06:00", "category": "weather",
+                                                    "kind": "nws_forecast", "title": "Fort Worth forecast for Tuesday, December 29"}}
+    state.save()
+    story = video(title, lead)
+    monkeypatch.setattr(article, "enrich_summary", lambda s, min_len=160: s)
+    monkeypatch.setattr(pipeline, "plan_image", lambda *a, **k: None)     # no photo search: the hold comes first
+    settings.offline = False
+    report = run(settings, now=now, stories=[story], publisher_name="dryrun")
+    why = {s.id: r for s, r in report.skipped}
+    assert not report.drafts, why
+    assert story.category == "weather"
+    assert why.get("e87220d48937688d", "").startswith("the NWS forecast for Fort Worth went out at 08:06"), why

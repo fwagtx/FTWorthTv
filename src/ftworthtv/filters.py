@@ -9589,6 +9589,42 @@ def past_crashes_away(text: str, year: int) -> str:
 # the weather desk, before a holiday it names
 _WEATHER_SECTIONS = frozenset({"weather", "local-weather", "forecast"})
 
+# Dec 29, render 1419: CBS Texas's YouTube "Very cold morning ahead for North Texas" ("Tuesday will be partly cloudy and the
+# coldest day for the rest of the year, with highs topping out in the upper 50s"), made at 10:25 pm, was filed as "other" and
+# drafted as a link post for 10:11 the next morning, after the 6:26 freeze card and the 8:06 NWS forecast: "cold" is no category
+# word (a cold case is not the sky), and neither are "partly cloudy" or "highs topping out", so neither the weather cap nor the
+# hold on a station's everyday forecast saw it. A headline whose words name no desk and that tells how the air or the sky will
+# be for a part of the day or the week ("Very cold morning ahead", "Warmer weekend for North Texas", "Sunny and mild Tuesday"),
+# as what is coming or with a lead that gives the sky or the day's highs, is the forecast
+_SKY_STATE = (r"(?:(?:very|bitterly|much|even|unseasonably|seasonably|slightly|mostly|partly)\s+)?"
+              r"(?:cold|colder|coldest|cool|cooler|coolest|warm|warmer|warmest|mild|milder|hot|hotter|hottest|wet|wetter|dry|"
+              r"drier|sunny|sunnier|cloudy|cloudier|clear|damp|muggy|humid|frigid|crisp|foggy|hazy|soggy|frosty|overcast|nippy|"
+              r"balmy|brisk)")
+_SKY_SPAN = (r"(?:mornings?|nights?|evenings?|afternoons?|days?|starts?|weekends?|week|workweek|stretch|overnights?|air|skies|"
+             r"(?:mon|tues|wednes|thurs|fri|satur|sun)days?|new year['’]?s(?:\s+(?:eve|day))?|christmas(?:\s+(?:eve|day))?|"
+             r"thanksgiving)")
+# what the day is good for is a feature ("Cool weekend events in Fort Worth", "Hot Sunday deals"), not the sky
+_SKY_NOT_FORECAST = (r"(?!\s+(?:events?|plans?|things|activities|ideas|trips?|getaways?|deals?|sales?|specials?|gifts?|"
+                     r"movies?|shows?|lights|markets?|menus?|drinks?|recipes?|part(?:y|ies)|festivals?|concerts?|games?|"
+                     r"guides?|picks|out|outings?|dates?|spots?)\b)")
+_SKY_FORECAST_TITLE_RE = re.compile(rf"\b{_SKY_STATE}(?:\s*(?:,|and|then|but|&|to)\s*{_SKY_STATE})*\s+{_SKY_SPAN}\b"
+                                    rf"{_SKY_NOT_FORECAST}", re.I)
+_FORECAST_CUE_RE = re.compile(r"\b(?:ahead|on the way|in store|expected|coming|returns?|arriv(?:e|es|ing)|settl(?:e|es|ing) in|"
+                              r"today|tonight|tomorrow|this (?:week|weekend|morning|afternoon|evening)|"
+                              r"(?:mon|tues|wednes|thurs|fri|satur|sun)days?|north texas|dfw|dallas-fort worth|the metroplex|"
+                              r"fort worth|tarrant county)\b", re.I)
+_SKY_LEAD_RE = re.compile(r"\b(?:partly|mostly) (?:cloudy|sunny|clear)\b|\b(?:highs?|lows?)\b(?:\s+[\w-]+){0,3}?\s+"
+                          r"(?:in|into|near|around|at)\s+(?:the\s+)?(?:(?:upper|lower|low|mid|middle|high)[- ]?)?\d0s\b", re.I)
+
+
+def sky_forecast(title: str, lead: str = "") -> bool:
+    """Does a headline tell how the air or the sky will be for a part of the day or the week, as what is coming ("Very cold
+    morning ahead for North Texas") or with a lead that gives the sky or the day's highs ("partly cloudy ... with highs topping
+    out in the upper 50s")? A cold case, a hot start or a warm welcome is no forecast (render 1419)."""
+    if not _SKY_FORECAST_TITLE_RE.search(title or ""):
+        return False
+    return bool(_FORECAST_CUE_RE.search(title or "") or _SKY_LEAD_RE.search(lead or ""))
+
 
 # Dec 27, render 1358: WFAA's "Former Texas congressman Martin Frost dies at 84, reports say" ("Current congressman Marc Veasey,
 # who once worked under Frost, announced his passing on social media Sunday") was filed as weather for "Frost", its only weather
@@ -9765,6 +9801,8 @@ def infer_category(story: Story) -> str:
         return story.category_hint if story.category_hint in CATEGORIES else (best or "other")
     if not best and outlet_sections(story) & _WEATHER_SECTIONS:
         return "weather"                    # a forecast whose headline names only the sky, on the outlet's weather desk (render 1304)
+    if not best and sky_forecast(story.title, story.summary or ""):
+        return "weather"                    # "Very cold morning ahead for North Texas": the forecast, before a holiday it names (render 1419)
     if not best and any(_has_word(w, title) for w in OCCASION_WORDS):
         return "community"                  # "Happy Thanksgiving, Fort Worth": the holiday itself
     return best or story.category_hint or "other"
