@@ -219,6 +219,18 @@ def _lemma(w: str) -> str:
 # A person the headline names in three letters, named in the caption too, is the headline's subject
 _PERSON_WORDS_3 = frozenset({"nun", "man", "men", "boy", "mom", "dad", "kid", "son", "cop", "vet"})
 
+# Dec 29, render 1440: the Fort Worth Report's "Will amendments to a 2025 law close concerning loopholes to gas well closures?",
+# captioned with its own dek and lead ("The costs of plugging inactive wells increases every year. A 2025 law looked to ease the
+# process. ..."), was held as off its subject: "law" and "gas" have three letters, "well" is the adverb to the check, and a year
+# is no word. A thing the headline names by its year ("a 2025 law", "the 2026-27 season"), named so in the caption too, is the
+# headline's subject
+_YEAR_THING_RE = re.compile(r"\b((?:19|20)\d\d(?:-\d{2,4})?) ([a-z][a-z'-]{2,})")
+
+
+def _year_things(text: str) -> set[tuple[str, str]]:
+    """('2025', 'law') for "a 2025 law": a year and the word it names."""
+    return {(y, _lemma(w)) for y, w in _YEAR_THING_RE.findall(_norm(text)) if w.strip("'-") not in _STOP}
+
 
 def off_subject(caption: str, headline: str) -> str:
     """Dec 2, render 465: the caption of WFAA's "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken"
@@ -232,6 +244,8 @@ def off_subject(caption: str, headline: str) -> str:
             return ""
         if _acronyms(headline) & _acronyms(caption):
             return ""
+        if _year_things(headline) & _year_things(caption):
+            return ""                                   # "a 2025 law" in both (render 1440)
         raw = re.findall(r"[a-z]+", _norm(caption))
         if _PERSON_WORDS_3 & set(re.findall(r"[a-z]+", _norm(headline))) & set(raw):
             return ""                                   # "This Buddhist nun ..." / "Nun Ñāņikā Mi helped ..." (render 1310)

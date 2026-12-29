@@ -177,3 +177,30 @@ def test_render_1310_a_caption_naming_the_headlines_three_letter_person_is_on_su
                       "every-step-of-the-way/")
     copy = PostCopy(category="other", headline=title, caption=dek, first_comment="")
     assert caption_problems(copy, story, writer="template") == []
+
+
+def test_render_1440_a_thing_the_headline_names_by_its_year_is_its_subject():
+    """Dec 29, render 1440: the Fort Worth Report's "Will amendments to a 2025 law close concerning loopholes to gas well
+    closures?", captioned with its own dek and lead, was held as a caption that never names what the headline is about: "law"
+    and "gas" have three letters, "well" is a stopword, and a year is no word to the check. "A 2025 law" in both is the
+    subject named; another year's law, or the year alone, is not."""
+    from ftworthtv.checks import caption_problems, off_subject
+    from ftworthtv.models import PostCopy, Story
+    title = "Will amendments to a 2025 law close concerning loopholes to gas well closures?"
+    caption = ("The costs of plugging inactive wells increases every year. A 2025 law looked to ease the process.\n\n"
+               "As the new legislative session approaches, the Railroad Commission of Texas has yet to publicly announce a final "
+               "decision on policy changes to a 2025 law that goes into effect Sept. 1, 2027. Senate Bill 1150 aims to limit the "
+               "ability of operators to extend plugging deadlines for inactive wells, referring to assets that had ceased all kinds "
+               "of production for a certain amount of time.")
+    assert off_subject(caption, title) == ""
+    assert off_subject("A 2023 law looked to ease the process.", title)                # another year's law
+    assert off_subject("In 2025 voters approved the bond.", title)                      # the year alone
+    assert off_subject("Homeowners will see a 2026-27 tax bill about $90 lower.",
+                       "Arlington approves 2026-27 tax plan") == ""                  # a season's years, hyphenated
+    assert off_subject("Brandon Montour and Jordan Eberle scored for Seattle (12-11-2).",
+                       "Wyatt Johnston has a hat trick to lead the Stars to a 4-2 win over the Kraken")   # render 465 still held
+    story = Story(id="4848ff237dee948d", source="Fort Worth Report", source_kind="rss", title=title, summary=caption,
+                  url="https://fortworthreport.org/2026/12/29/will-amendments-to-a-2025-law-close-concerning-loopholes-to-gas-"
+                      "well-closures/")
+    copy = PostCopy(category="politics", headline=title, caption=caption, first_comment="")
+    assert caption_problems(copy, story, writer="template") == []
