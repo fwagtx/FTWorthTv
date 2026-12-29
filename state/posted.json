@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 18
+    "2026-12-29": 19
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -436,6 +436,7 @@
       "weather": 2
     },
     "2026-12-29": {
+      "community": 1,
       "crime": 3,
       "culture": 1,
       "other": 3,
@@ -646,7 +647,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 14,
+      "rss": 15,
       "video": 2
     }
   },
@@ -856,7 +857,7 @@
     },
     "2026-12-29": {
       "dfw": 5,
-      "local": 10,
+      "local": 11,
       "national": 1,
       "texas": 2
     }
@@ -1009,7 +1010,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T15:11:00-06:00",
+  "last_post_at": "2026-12-29T15:36:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1258,6 +1259,19 @@
       "source": "Fort Worth Report",
       "title": "Mexican-Korean fusion bakery opens in Near Southside",
       "url": "https://fortworthreport.org/2026/11/29/mexican-korean-fusion-bakery-opens-in-near-southside/"
+    },
+    "08641bb5d0a17ae6": {
+      "at": "2026-12-29T15:36:00-06:00",
+      "category": "community",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492942458",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-2277831094053810270",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "City of Arlington",
+      "title": "Volunteers Needed for Annual Fish Creek Cleanup Jan. 23, 2027",
+      "url": "https://www.arlingtontx.gov/News-Articles/2026/December/Volunteers-Needed-for-Annual-Fish-Creek-Cleanup-Jan.-23-2027"
     },
     "08fb9345c8d4c01a": {
       "at": "2026-11-28T19:18:00-06:00",
@@ -13348,7 +13362,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 718,
+  "total_posts": 719,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
