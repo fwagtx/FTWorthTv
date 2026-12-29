@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 15
+    "2026-12-29": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -440,7 +440,7 @@
       "culture": 1,
       "other": 3,
       "politics": 1,
-      "sports": 3,
+      "sports": 4,
       "traffic": 2,
       "weather": 2
     }
@@ -646,7 +646,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 11,
+      "rss": 12,
       "video": 2
     }
   },
@@ -856,7 +856,7 @@
     },
     "2026-12-29": {
       "dfw": 5,
-      "local": 7,
+      "local": 8,
       "national": 1,
       "texas": 2
     }
@@ -1004,7 +1004,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T13:56:00-06:00",
+  "last_post_at": "2026-12-29T14:21:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8215,6 +8215,20 @@
       "title": "UNT football to honor late assistant athletics director at Frisco Football Classic",
       "url": "https://www.nbcdfw.com/news/local/unt-football-honor-late-assistant-athletics-director-frisco-football-classic/4116185/"
     },
+    "cda7c75f7a88386a": {
+      "at": "2026-12-29T14:21:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "lead": "Defensive staff and roster turnover, George Pickens’ future, and fan frustration were top of mind for Jerry this week.",
+      "mode": "photo",
+      "post_id": "492668284",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4360785737820452356",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Jerry: ‘There will be some changes', but Schotty's ‘passing those tests' despite lost season",
+      "url": "https://www.nbcdfw.com/news/sports/blue-star/cowboys-owner-gm-jerry-there-will-be-some-changes-but-schottys-passing-those-tests-amid-disappointing-season/4122682/"
+    },
     "ceaeb8fe29582112": {
       "at": "2026-11-28T08:35:00-06:00",
       "category": "sports",
@@ -13297,7 +13311,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 715,
+  "total_posts": 716,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
