@@ -991,3 +991,54 @@ def test_render_1285_an_office_before_a_full_name_is_the_job_never_the_name():
     # the mayor's own library portrait still leads, and City Hall no longer follows her name (it never stands in for her)
     mayor = plan_subject("Fort Worth Mayor Mattie Parker will deliver her last state of the city speech", "", "politics")
     assert mayor.mode == "entity" and mayor.entity_topics == ["mattie-parker"] and mayor.search_names == ["Mattie Parker"]
+
+
+def test_render_1412_a_person_named_by_their_school_is_the_person_never_the_campus():
+    """Dec 28, render 1412: WFAA's "Historian from UT Arlington returned from Cuba days before strike" was drafted with the
+    library's Trimble Hall: the school says who the historian is, and Cuba is where he had been. His picture or none."""
+    from ftworthtv.images.library import city_view_misfit, person_by_school, topics_for
+    from ftworthtv.images.subject import describes_person, named_country
+    title = "Historian from UT Arlington returned from Cuba days before strike"
+    body = "The historian has spent 25 years studying and photographing the people of Cuba."
+    assert describes_person("UT Arlington", title)
+    plan = plan_subject(title, body, "other")
+    # no campus, no search for Cuba, and no search for the school once Cuba is set aside: no picture at all
+    assert plan.primary is None and plan.entity_topics == [] and plan.fallback_topics == [], plan
+    assert plan.mode == "institution" and plan.search_names == [], plan
+    assert person_by_school(title, "other") and city_view_misfit(title, "other")   # no "Arlington Texas downtown" either
+    assert not {"uta", "arlington", "skyline", "downtown"} & set(topics_for(f"{title} {body}", "other", "local", title=title))
+    # the other order ("teen from Fort Worth ISD"), and a scholar by the school's name either way
+    assert describes_person("Fort Worth ISD", "Teen from Fort Worth ISD starts nonprofit")
+    assert describes_person("UTA", "UTA professor weighs in on the strikes")
+    assert describes_person("TCU", "Professor at TCU explains what the strikes mean")
+    assert not topics_for("Teen from Fort Worth ISD starts nonprofit", "community", "local",
+                          title="Teen from Fort Worth ISD starts nonprofit")          # no school bus for her
+    # HEB ISD's students are the district's, never the H-E-B grocery's
+    heb = "Turkey? No thanks. HEB ISD students dish out Thanksgiving favorites, family traditions"
+    assert "heb" not in topics_for(heb, "community", "local", title=heb)
+    # a student held at school is the student; the police the headline names stay (and a bus that crashes: render 645)
+    arrest = "Chisholm Trail High School student arrested, weapon found after initial search comes up empty, police say"
+    got = topics_for(arrest, "crime", "local", title=arrest)
+    assert "police" in got and not {"school-bus", "schools"} & set(got), got
+    # a scholar's grant, study or award at the school stays the school's news: render 1191 went out with the campus
+    grant = "UT Arlington researcher awarded $1.05M to study childhood brain cancer"
+    assert not describes_person("UT Arlington", grant) and not person_by_school(grant, "other")
+    assert plan_subject(grant, "", "other").entity_topics == ["uta"]
+    assert "uta" in topics_for(grant, "other", "local", title=grant)
+    assert plan_subject("UTA opens new science building", "", "community").entity_topics == ["uta"]
+    # "at" names a scholar's school, never a volunteer's food bank; and a team's player is the team's news
+    assert not describes_person("Tarrant Area Food Bank", "Volunteers at Tarrant Area Food Bank pack holiday meals")
+    assert not person_by_school("UTA professor weighs in on the strikes", "sports")
+    # a country in a headline is where it happens, never searched for its picture, and never leaves a place as the subject
+    cup = plan_subject("USA to co-host 2031 FIFA Women's World Cup with Mexico, Costa Rica and Jamaica", "", "sports")
+    assert cup.primary is None and cup.search_names == [] and cup.mode == "institution", cup
+    bank = plan_subject("North Texas family says Israeli soldiers occupied their West Bank home", "", "community")
+    assert bank.primary is None and bank.search_names == [], bank
+    assert named_country("Gaza") and named_country("Hong Kong") and named_country("the Netherlands")
+    assert not any(named_country(n) for n in ("Wales", "Chile", "Britain", "UK", "US", "Jordan", "Turkey"))
+    # render 989's setting still ends with no picture, not a beat (render 988's market: test_render_988_rules)
+    held = plan_subject("$67,000 hospital bill keeps man in China after emergency surgery", "", "community")
+    assert held.mode == "institution" and not held.search_names, held
+    # a set-aside name is not searched after the subject either: "WWII veterans" are veterans, and the war is then (render 536)
+    vets = plan_subject("WWII veterans travel to Hawaii to commemorate 85th anniversary of Pearl Harbor attack", "", "community")
+    assert "WWII" not in vets.search_names and vets.mode == "beat", vets

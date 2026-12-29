@@ -11177,7 +11177,7 @@ def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(se
     was skipped by hand. In an awards race a country is its film (Ben'Imana), and a memorial titled in French is a memorial."""
     from ftworthtv.images import providers
     from ftworthtv.images.providers import PhotoCandidate, find_photo
-    from ftworthtv.images.subject import awards_entry, plan_subject, provider_queries
+    from ftworthtv.images.subject import SubjectPlan, awards_entry, plan_subject, provider_queries
 
     title = "Oscars 2027: Rwanda, Philippines Earn First-Ever International Feature Shortlist Spots"
     body = ("The pool of contenders has been narrowed from 104 to 15, including some countries' debuts on the shortlist. The list "
@@ -11193,12 +11193,15 @@ def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(se
     assert awards_entry("Sweden", "Eurovision 2027: Sweden wins again")
     assert awards_entry("the Philippines", "Miss Universe 2026: the Philippines finishes runner-up")
     assert awards_entry("Rwanda", title) and awards_entry("Philippines", title)
-    # whoever else the race names is still searched, and outside a race a country is still a country
+    # whoever else the race names is still searched, and outside a race a country is no awards entry
     assert not awards_entry("Fátima Bosch", "Miss Universe 2026: Philippines finishes runner-up as Fátima Bosch wins")
     assert not awards_entry("Golden Globes", "Golden Globes: Nominations List (Updating Live)")
     visit = "Rwanda's president to visit Texas next month"
     assert not awards_entry("Rwanda", visit)
-    assert plan_subject(visit, "", "politics").search_names == ["Rwanda"]
+    # Dec 28, render 1412: nor, outside a race, the picture: the hills of Rwanda would stand in for its president, as a street in
+    # Havana would have for a historian home from Cuba. A country by its name alone is never searched
+    assert plan_subject(visit, "", "politics").search_names == []
+    searched = SubjectPlan(primary="Rwanda", entities=["Rwanda", "Texas"], mode="search")   # how such a search was planned
 
     # the stele itself, for a search that is about Rwanda but not about a memorial
     def cand(n, name, alt=""):
@@ -11209,7 +11212,7 @@ def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(se
     stele = cand(204660356, "Stèle_à_la_mémoire_des_victimes_du_génocide_des_Tutsi_au_Rwanda.jpg",
                  alt="La stèle à la mémoire des victimes du génocide des Tutsi au Rwanda, Paris, France")
     hills = cand(2, "Rwanda_hills_near_Musanze.jpg", alt="Terraced hills in Rwanda")
-    pairs = provider_queries(plan_subject(visit, "", "politics"), visit, "politics")
+    pairs = provider_queries(searched, visit, "politics")
     queries = [q for q, _ in pairs]
     assert all({"stèle", "stele", "mémorial"} <= set(q[1]) for q in queries)
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[stele, hills]]))
@@ -11222,8 +11225,9 @@ def test_render_899_a_country_in_an_awards_race_is_its_film_not_its_memorials(se
         low = name.lower().replace("_", " ")
         assert any(w in low for w in queries[0][1]), name
     stele_story = "Rwanda unveils memorial stele for genocide victims"
-    sp = plan_subject(stele_story, "", "community")
-    for q, _ in provider_queries(sp, stele_story, "community"):
+    pairs = provider_queries(SubjectPlan(primary="Rwanda", entities=["Rwanda"], mode="search"), stele_story, "community")
+    assert pairs
+    for q, _ in pairs:
         assert not {"stèle", "stele", "memorial", "mémorial"} & set(q[1]), q
 
 

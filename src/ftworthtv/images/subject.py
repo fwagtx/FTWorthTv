@@ -1026,18 +1026,40 @@ def full_name(name: str, body: str) -> str:
 # Dec 1, render 431: the Fort Worth Report's "Fort Worth ISD teen starts nonprofit collecting used shoes for people in need"
 # drew a school bus at an Army post's school from the district's institution fallback: "Fort Worth ISD teen" is the teen,
 # and the district is only where she studies
-_DESCRIBES_PERSON = (r"(?:'s|’s)?\s+(?:teens?|teenagers?|students?|seniors?|juniors?|sophomores?|freshm[ae]n|grads?|graduates?|"
-                     r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?|"
-                     r"veterans?|"       # "Army veteran receives keys ...": the veteran, never the Army (render 565)
-                     # Dec 27, render 1347: the Fort Worth Report's "Fort Worth ISD mom advocates for students, public education
-                     # amid state takeover" (a 52 Faces of Community profile of a parent) took the district for its subject and
-                     # drew the library's Dell City ISD school bus: a district's mom, dad or parent is a person, never the district
-                     r"moms?|mothers?|dads?|fathers?|parents?|grandparents?|grandmothers?|grandfathers?)\b")
+_PERSON_ROLES = (r"teens?|teenagers?|students?|seniors?|juniors?|sophomores?|freshm[ae]n|grads?|graduates?|"
+                 r"alum(?:na|nae|nus|ni)?|valedictorian|teachers?|principals?|employees?|staffers?|volunteers?|nurses?|"
+                 r"veterans?|"       # "Army veteran receives keys ...": the veteran, never the Army (render 565)
+                 # Dec 27, render 1347: the Fort Worth Report's "Fort Worth ISD mom advocates for students, public education
+                 # amid state takeover" (a 52 Faces of Community profile of a parent) took the district for its subject and
+                 # drew the library's Dell City ISD school bus: a district's mom, dad or parent is a person, never the district
+                 r"moms?|mothers?|dads?|fathers?|parents?|grandparents?|grandmothers?|grandfathers?")
+_DESCRIBES_PERSON = r"(?:'s|’s)?\s+(?:" + _PERSON_ROLES + r")\b"
+# Dec 28, render 1412: WFAA's "Historian from UT Arlington returned from Cuba days before strike" (a historian who has studied
+# Cuba for 25 years, home from the island days before the U.S. airstrikes) took UT Arlington for its subject and drew the
+# library's Trimble Hall: a historian, a professor or an expert named by the school they work at is the person, and the school
+# only says who they are, as a district says who its teen is; "Historian from UT Arlington" and "teen from Fort Worth ISD" name
+# their person the other way round. A scholar's own work there (a grant, a study, an award) is still the school's news: render
+# 1191's "UT Arlington researcher awarded $1.05M to study childhood brain cancer" kept the campus
+_SCHOLAR_ROLES = (r"historians?|professors?|scholars?|experts?|economists?|(?:political |social )?scientists?|researchers?|"
+                  r"lecturers?|instructors?|faculty members?|anthropologists?|sociologists?|archaeologists?|psychologists?|"
+                  r"linguists?")
+_SCHOOL_WORK_RE = re.compile(r"\b(?:award(?:s|ed)?|grants?|funding|funded|fellowships?|stud(?:y|ies|ying)|research(?:es|ed|ing)?|"
+                             r"labs?|laborator(?:y|ies)|develop(?:s|ed|ing)?|discover(?:s|ed|y|ies)?|invent(?:s|ed)?|patents?|"
+                             r"publish(?:es|ed)?|wins?|won|honou?red|named|receiv(?:es|ed)|earn(?:s|ed)|recogni[sz]ed)\b", re.I)
 
 
 def describes_person(name: str, title: str) -> bool:
-    """'Fort Worth ISD teen', 'TCU student', 'JPS nurse': the organization names who a person is, not the subject."""
-    return bool(name) and bool(re.search(re.escape(name) + _DESCRIBES_PERSON, title or "", re.I))
+    """'Fort Worth ISD teen', 'TCU student', 'JPS nurse', 'Historian from UT Arlington': the organization names who a person
+    is, not the subject. A scholar's grant, study or award at the school stays the school's news (render 1412)."""
+    if not name:
+        return False
+    t, n = title or "", re.escape(name)
+    if re.search(n + _DESCRIBES_PERSON, t, re.I) or re.search(r"\b(?:" + _PERSON_ROLES + r")\s+from\s+(?:the\s+)?" + n + r"\b", t, re.I):
+        return True
+    if _SCHOOL_WORK_RE.search(t):
+        return False
+    return bool(re.search(n + r"(?:'s|’s)?\s+(?:" + _SCHOLAR_ROLES + r")\b", t, re.I)
+                or re.search(r"\b(?:" + _SCHOLAR_ROLES + r")\s+(?:from|at|with)\s+(?:the\s+)?" + n + r"\b", t, re.I))
 
 
 _COUNTY_GOVERNMENT_RE = re.compile(r"\b(?:budget|deficits?|shortfall|tax rates?|property tax(?:es)?|commissioners?(?: court)?|"
@@ -1167,6 +1189,9 @@ def _plan_subject(title: str, body: str, category: str) -> SubjectPlan:
     subjects = [n for n in names if not _is_place(n)]
     if category != "sports":
         subjects = [n for n in subjects if not describes_person(n, title)]
+        # Dec 28, render 1412: nor searched once the headline names something else: "Historian from UT Arlington returned from
+        # Cuba" would have searched the campus after Cuba. A place stays, as places do (never searched: search_names)
+        names = [n for n in names if _is_place(n) or not describes_person(n, title)]
     from .library import district_name, district_stands_in
     if district_stands_in(title):
         # Dec 22, render 1151: "Fort Worth Stockyards hotel adds new bar and patios in $10M renovation" took the district for
@@ -2272,6 +2297,23 @@ def is_country(entity: str) -> bool:
     return name in _COUNTRIES or name in _MARKET_PLACES
 
 
+# Dec 28, render 1412: with UT Arlington read as who its historian is, WFAA's "Historian from UT Arlington returned from Cuba
+# days before strike" took "Cuba" for its subject and planned a search for a picture of Cuba: a stranger's street in Havana for
+# a historian. A country is where a story happens or what a person studies, never what its picture shows, whatever word comes
+# before it (the market, setting and awards rules are its first cases). The countries is_country knows and the few it does not,
+# without the names a headline also gives a person, a team or a food: Wales, Chile, "21-year-old Britain, once accepted to
+# Texas A&M", "UK" (Kentucky's Wildcats) and "US"
+_PLANNER_COUNTRIES = frozenset({"congo", "south sudan", "gaza", "west bank", "northern ireland", "uae", "puerto rico",
+                                "middle east"})
+_NOT_PLANNER_COUNTRIES = frozenset({"wales", "chile", "britain", "uk", "us"})
+
+
+def named_country(entity: str) -> bool:
+    """A country (or a continent or union of them) by its name alone, never what a story's picture shows (render 1412)."""
+    name = re.sub(r"^the\s+", "", (entity or "").strip().lower())
+    return name not in _NOT_PLANNER_COUNTRIES and (name in _PLANNER_COUNTRIES or is_country(name))
+
+
 def market_country(entity: str, title: str) -> bool:
     """A country named in a headline about a market's numbers stands for that market, not for a place to photograph."""
     return bool(_MARKET_HEADLINE_RE.search(title or "")) and is_country(entity)
@@ -2399,6 +2441,15 @@ def plan_subject(title: str, body: str = "", category: str = "") -> "SubjectPlan
         plan.entities = [e for e in plan.entities if e not in settings_]
         if plan.primary in settings_:
             plan.primary = plan.entities[0] if plan.entities else None
+        if plan.mode == "search" and not plan.search_names:
+            plan.mode = "institution"
+    countries = [e for e in plan.entities if named_country(e)]
+    if countries:
+        # Dec 28, render 1412: "Historian from UT Arlington returned from Cuba days before strike" planned a search for Cuba:
+        # the historian is the story and Cuba is where he had been. A country is never what the picture shows
+        plan.entities = [e for e in plan.entities if e not in countries]
+        if plan.primary in countries:
+            plan.primary = next((e for e in plan.entities if not _is_place(e)), None)    # never "Mexico" or "North Texas"
         if plan.mode == "search" and not plan.search_names:
             plan.mode = "institution"
     if category in ("crime", "breaking"):

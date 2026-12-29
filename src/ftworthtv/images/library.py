@@ -521,6 +521,26 @@ _PATRONS_RE = re.compile(r"\b(?:frequented|visited|loved|beloved|adored|favou?re
 # ("UNT opens new dining hall"): the campus is where the customers study, not where the restaurant is
 CUSTOMER_CAMPUS_TOPICS = {"tcu", "tcu-football", "uta", "uta-sports", "unt", "unt-football", "smu", "smu-football", "baylor", "texas-tech",
                           "ut-austin", "ut-football", "texas-am", "schools", "school-bus", "keller-isd", "northwest-isd"}
+# a school, a college or a district by its name: "UT Arlington", "Fort Worth ISD", "South Hi Mount Elementary" (person_by_school)
+_SCHOOL_NAME_RE = re.compile(r"\b(?:ISD|CISD|independent school district|school district|universit(?:y|ies)|college|academy|"
+                             r"elementary|middle school|high school|seminary|institute)\b|"
+                             r"\b(?:UTA|UT Arlington|UT Austin|UT Dallas|UT Southwestern|UNT|TCU|SMU|TCC|TWU|Texas Tech|"
+                             r"Texas A&M|Texas Wesleyan|Tarleton)\b", re.I)
+
+
+def person_by_school(title: str | None, category: str = "") -> list[str]:
+    """Dec 28, render 1412: WFAA's "Historian from UT Arlington returned from Cuba days before strike" drew the library's
+    Trimble Hall for "UT Arlington": a person the headline names by their school or district ("Historian from UT Arlington",
+    "UTA professor", "Fort Worth ISD teen", "teen from Fort Worth ISD") takes their own picture or none, and the campus, like
+    a city view, stands in for them (subject.describes_person; a scholar's grant or study there stays the school's news).
+    The school names that say who the person is; [] when none. Sports aside: a team's player is the team's news."""
+    if not title or category == "sports":
+        return []
+    from .subject import describes_person, entities
+    head = " " + title.lower() + " "
+    names = [p.strip() for ps, tp in TOPIC_RULES if tp in CUSTOMER_CAMPUS_TOPICS for p in ps if p.strip() and phrase_in(p, head)]
+    names += [n for n in entities(title, "") if _SCHOOL_NAME_RE.search(n) and n not in names]
+    return [n for n in dict.fromkeys(names) if describes_person(n, title)]
 # Dec 5, render 545: a thing the headline is about (robots, drones, sidewalks, crosswalks, scooters, accessibility) takes a
 # picture of that thing or none; a city view is a stand-in for it
 # Dec 12, render 799: the Fort Worth Report's "North Texas leads state in awarded funds, sites for electric vehicle charging"
@@ -607,7 +627,7 @@ def city_view_misfit(title: str, category: str, view_words: tuple[str, ...] = ()
     t = title or ""
     cat = category or "other"
     if _PERSON_PROFILE_RE.search(t) or _PERSON_ROLE_RE.search(t) or _PEOPLE_SUBJECT_RE.search(t) or _HARM_RE.search(t) or \
-            _FACILITY_SUBJECT_RE.search(t) or _SERVICE_SUBJECT_RE.search(t):
+            _FACILITY_SUBJECT_RE.search(t) or _SERVICE_SUBJECT_RE.search(t) or bool(person_by_school(t, cat)):   # render 1412
         return True
     if cat in ("crime", "breaking", "traffic"):
         return True
@@ -954,6 +974,18 @@ def topics_for(text: str, category: str, scope: str, title: str | None = None) -
     if title and (_PERSON_PROFILE_RE.search(title) or _PERSON_ROLE_RE.search(title)):
         # a profile of a person (a student, a volunteer; a founder or a business owner: render 975) takes the person or no picture
         out = [t for t in out if t not in GENERIC_CITY_TOPICS]
+    schools = person_by_school(title, category)
+    if schools:
+        # Dec 28, render 1412: nor the campus of the school that names who they are, nor its city (Trimble Hall and "Arlington"
+        # for a UT Arlington historian home from Cuba days before the U.S. strikes). A topic the rest of the headline names
+        # stays: "School bus carrying Keller ISD students crashes on I-35W" is still a district's bus (render 645)
+        rest = f" {title.lower()} "
+        for n in sorted(schools, key=len, reverse=True):
+            rest = re.sub(r"(?<![\w'’])" + re.escape(n.lower()) + r"(?![\w'’])", " ", rest)
+        named = {tp for ps, tp in TOPIC_RULES
+                 if any(p.strip() and any(phrase_in(p, f" {n.lower()} ") for n in schools) for p in ps)
+                 and not any(p.strip() and phrase_in(p, rest) for p in ps)}
+        out = [t for t in out if t not in GENERIC_CITY_TOPICS and t not in named]
     if title and _PEOPLE_SUBJECT_RE.search(title):
         # Dec 1, render 450: the Fort Worth Report's "Nonprofit gives Fort Worth college students resources, support needed
         # for studies abroad" drew the downtown skyline: a nonprofit, its students or its volunteers are the subject, and
