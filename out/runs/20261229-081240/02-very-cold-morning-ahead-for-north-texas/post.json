@@ -1,0 +1,48 @@
+{
+  "mode": "link",
+  "writer": "template",
+  "link": "https://www.youtube.com/watch?v=gql1aX_KdmA",
+  "scheduled_at": "2026-12-29T14:37:40.448334+00:00",
+  "image": null,
+  "video": null,
+  "story_image": null,
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "Very cold morning ahead for North Texas",
+    "caption": "WATCH: Very cold morning ahead for North Texas\n\nTuesday will be partly cloudy and the coldest day for the rest of the year, with highs topping out in the upper 50s.\n\nVideo: CBS Texas on YouTube",
+    "first_comment": "Source: CBS Texas on YouTube https://www.youtube.com/watch?v=gql1aX_KdmA\n{photo_credit}",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "e87220d48937688d",
+    "source": "CBS Texas",
+    "source_kind": "video",
+    "title": "Very cold morning ahead for North Texas",
+    "summary": "Tuesday will be partly cloudy and the coldest day for the rest of the year, with highs topping out in the upper 50s.",
+    "url": "https://www.youtube.com/watch?v=gql1aX_KdmA",
+    "published": "2026-12-29T04:25:46+00:00",
+    "category_hint": null,
+    "image_url": "https://i4.ytimg.com/vi/gql1aX_KdmA/hqdefault.jpg",
+    "image_credit": "Video: CBS Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "video_id": "gql1aX_KdmA",
+      "channel": "CBS Texas",
+      "handle": "@CBSTexas",
+      "views": 1222,
+      "feed_title": "CBS Texas",
+      "scope": "dfw"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.1712
+  }
+}

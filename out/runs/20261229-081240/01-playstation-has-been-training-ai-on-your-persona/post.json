@@ -1,0 +1,63 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-081240/01-playstation-has-been-training-ai-on-your-persona/post.jpg",
+    "credit": "Photo: InclusiveGameLab via Wikimedia Commons (CC BY-SA 4.0)",
+    "license": "wikimedia-cc",
+    "provider": "library",
+    "source_url": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_PS5-Controller_CC-BY-SA_02.jpg",
+    "photo_id": "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg",
+    "subject": "topic:gaming"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261229-081240/01-playstation-has-been-training-ai-on-your-persona/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "other",
+    "headline": "PlayStation has been training AI on your personal data for months",
+    "caption": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months, despite only informing users of the change last week. The policy update took effect in September and doesn’t give gamers a clear way to opt out.",
+    "first_comment": "Source: The Verge https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "a2e639f582edffc6",
+    "source": "The Verge",
+    "source_kind": "rss",
+    "title": "PlayStation has been training AI on your personal data for months",
+    "summary": "The policy update took effect in September and doesn’t give gamers a clear way to opt out. The policy update took effect in September and doesn’t give gamers a clear way to opt out. Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months, despite only informing users of the change last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony’s updated privacy policy allows it to use personal information to develop and train “artificial intelligence and machine learning models,” with the changes effective from September 29th, 2026. Here’s the full notification that was emailed out to PlayStation users: We want to let you know that we are updating our user Privacy Policy, effective from 29 September 2026. These updates are intended to make…",
+    "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+    "published": "2026-12-29T13:57:14+00:00",
+    "category_hint": null,
+    "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "image_credit": "Photo: The Verge",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.3,
+    "extra": {
+      "feed_title": "The Verge",
+      "national": true,
+      "feed_tags": [
+        "AI",
+        "Gaming",
+        "News",
+        "PlayStation",
+        "Sony",
+        "Tech"
+      ],
+      "scope": "national",
+      "national_term": "playstation",
+      "page_published": "2026-12-29T13:57:14+00:00"
+    },
+    "category": "other",
+    "relevance": 2,
+    "score": 0.273
+  }
+}
