@@ -2717,11 +2717,49 @@ def event_countdown(title: str) -> bool:
     return bool(_COUNTDOWN_RE.search(title or ""))
 
 
+# Dec 28, render 1409: the Business Press's "Fort Worth’s First Fully Sober Private Club Opens 2027 With Broadway Singer Heather
+# Petersen’s Debut" was the club's own release ("The 3 Point reopens January 5 with two nights of live music ... all open to the
+# public FORT WORTH, Texas, December 28, 2026. The 3 Point Club, Fort Worth’s first fully sober private members club, reopens
+# ..."): a dateline that carries the full date is the sender's, since a newsroom's names only the place. The writer knew the form
+# when it opened the text and a dash followed the date; after the sender's own dek, or closed by a period, it went to the writer
+# as news, as Hillwood's "... totaling 8.9 million square feet FORT WORTH, Texas (November 19, 2026) — Responding ..." did. A
+# newsroom's dated note ("UPDATE, Dec. 28, 2026: ...") is not a dateline
+_DATED_DATELINE_RE = re.compile(r"(?:^|[\s.!?])(?!(?:UPDATE|UPDATED|EDITOR|CORRECTION|CLARIFICATION|POSTED|PUBLISHED|NOTE)\b)"
+                                r"[A-Z][A-Z.'’-]+(?:\s+[A-Z][A-Z.'’-]+){0,3},\s+(?:[A-Z][A-Za-z.]+(?:\s+[A-Z][A-Za-z.]+)?,?\s+"
+                                r"(?:[—–-]\s*)?)?\(?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2},\s+"
+                                r"\d{4}\s*\)?\s*(?:[—–:-]|\.\s+[A-Z“\"])")
+# Dec 28, render 1409: the Business Press's "Midtex Services and Aguilar Concrete Services announce Dallas–Fort Worth partnership"
+# ("The family-owned contractors bring more than 70 years of combined experience to concrete, excavation and demolition projects
+# across DFW. DALLAS, Texas — Midtex Services and Aguilar Concrete Services, LLC have formed a partnership to help homeowners and
+# businesses ... get quality concrete work done on schedule. Both companies are family-owned and operated.") went to the writer as
+# local business news and waited only for a picture: two companies announcing their partnership in their own praise of
+# themselves (their combined years of experience, family-owned and operated) is their release, and it reads like an ad. A
+# newsroom's story of a partnership ("Alcon and Texas Health announce partnership to expand eye care") says what the partners
+# will do, and stays
+_PARTNERSHIP_TITLE_RE = re.compile(r"^[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,5}\s+(?:and|&)\s+[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,5}"
+                                   r"\s+(?i:announces?|forms?|launch(?:es)?|unveils?|enters?|joins?|teams?)\b"
+                                   r"(?i:.{0,60}?\b(?:partnership|alliance|collaboration|joint venture|forces)\b)")
+_SELF_PRAISE_RE = re.compile(r"\b(?:\d+\+?|decades|a century)\s+(?:years\s+)?of\s+combined\s+experience\b|"
+                             r"\bfamily[- ]owned and[- ]operated\b", re.I)
+
+
 def press_release(title: str, summary: str = "") -> bool:
     """'The Tarrant County Young Lawyers Association (TCYLA) is pleased to announce that it has been awarded a grant ...':
     an organization's own announcement, reprinted by a business paper, speaks in its voice ('our community') and reads
     like an ad on the page (Nov 22, Fort Worth Business Press)."""
     return bool(_PRESS_RELEASE_RE.search(f"{title or ''} {(summary or '')[:600]}"))
+
+
+def dated_release(summary: str) -> bool:
+    """'... all open to the public FORT WORTH, Texas, December 28, 2026. The 3 Point Club ...': a lead whose dateline carries the
+    full date is the sender's release (render 1409)."""
+    return bool(_DATED_DATELINE_RE.search((summary or "")[:600]))
+
+
+def partnership_release(title: str, summary: str = "") -> bool:
+    """'Midtex Services and Aguilar Concrete Services announce Dallas–Fort Worth partnership', whose text praises the partners
+    ('70 years of combined experience', 'family-owned and operated'): the companies' own release (render 1409)."""
+    return bool(_PARTNERSHIP_TITLE_RE.match((title or "").strip()) and _SELF_PRAISE_RE.search((summary or "")[:900]))
 
 
 # Dec 8, render 652: the Fort Worth Business Press's "Vision Commercial Completes Significant Office Sale in Flower Mound" was the
@@ -3719,6 +3757,22 @@ def advice_column(title: str, summary: str = "") -> bool:
         return True
     text = _QUOTED_RE.sub(" ", (summary or "")[:900])
     return bool(_ADVICE_VOICE_RE.search(text)) and len(re.findall(r"\byou(?:r|rs|rself)?\b", text, re.I)) >= 2
+
+
+# Dec 28, render 1409: the Business Press's "Banana-Ize Your Business in 2027" (a column's lessons from a ball club: "When the
+# Savannah Bananas began operations in 2016, the team sold four season tickets at its inaugural event. Yes, FOUR.") went to the
+# writer as local business news, and only its caption check held it: a headline that tells the reader what to do with "your
+# business" ("Grow Your Business in 2027", "5 ways to protect your business") is a column's advice, not news. A headline that
+# asks ("Is your business ready ...?") or tells critics to mind theirs is not this one
+_YOUR_BUSINESS_RE = re.compile(r"^\W*(?:(?:how|ways|\d+ (?:ways|tips|steps|lessons|things|rules|habits|secrets))\s+to\s+)?"
+                               r"(?!(?:is|are|was|were|do|does|did|can|could|will|would|should|has|have|why|what|when|where|who|"
+                               r"which|how|mind)\b)[a-z][\w’'-]*(?:\s+(?:up|out|back|down|off))?\s+your\s+(?:small\s+)?(?:business|"
+                               r"company|brand|startup|bottom line|sales|marketing|workforce|workplace|nonprofit)\b", re.I)
+
+
+def business_advice(title: str) -> bool:
+    """'Banana-Ize Your Business in 2027': a headline that tells the reader what to do with 'your business' (render 1409)."""
+    return bool(_YOUR_BUSINESS_RE.search(title or ""))
 
 
 # Dec 28, render 1380: the Fort Worth Business Press's "Evans Consulting & Construction: Building Trust, Moving Forward" ("For
@@ -9804,6 +9858,9 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if advice_column(story.title, story.summary or ""):
             dropped.append((story, "a professional's advice column to the reader: an ad, not news"))   # render 719
             continue
+        if not story.official and business_advice(story.title):
+            dropped.append((story, "a column's advice to the reader (the headline tells \"your business\" what to do), not news"))
+            continue                                                                                       # render 1409
         if story.source_kind == "rss" and company_profile(story.title, story.extra.get("feed_tags")):
             dropped.append((story, "a company's profile (its name and a slogan, filed under its own name): its ad, not news"))
             continue                                                                                       # render 1380
@@ -10258,6 +10315,14 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         if story.source_kind == "rss" and not story.official and release_section(story.extra.get("feed_tags")):
             dropped.append((story, "a press release (the feed files it under Press Release), not news"))
+            continue
+        if story.source_kind == "rss" and not story.official and dated_release(story.summary or ""):
+            dropped.append((story, "a press release (its dateline carries the sender's full date, as a newsroom's does not), "
+                                   "not news"))                                                            # render 1409
+            continue
+        if story.source_kind == "rss" and not story.official and partnership_release(story.title, story.summary or ""):
+            dropped.append((story, "two companies' release on their partnership, in their own praise of themselves (reads "
+                                   "like an ad), not news"))                                               # render 1409
             continue
         if expert_commentary(story.title):
             dropped.append((story, "an expert's commentary, not news"))

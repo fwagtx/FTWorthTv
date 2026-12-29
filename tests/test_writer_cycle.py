@@ -18658,3 +18658,78 @@ def test_render_1404_a_podcast_named_as_a_source_is_no_podcast():
                    terms) is None
     # the other terms still read the whole teaser
     assert blocked(story(title, ohio + " The case drew comment from Trump."), terms) == "trump"
+
+
+def test_render_1409_a_dated_dateline_a_partnership_release_and_a_your_business_column_never_draft(settings, tmp_path):
+    """Dec 28, render 1409: two Fort Worth Business Press items went to the writer as local business news. Midtex Services' and
+    Aguilar Concrete Services' release announcing their partnership, in their own praise of themselves, waited only for a
+    picture; "Banana-Ize Your Business in 2027", a column's advice to the reader, was held only by its caption check. The 3 Point
+    Club's release followed minutes later, its dateline carrying the full date after its dek. Each is dropped ahead of the
+    writer; newsroom stories of a partnership, a family business or a dated update are not releases."""
+    from ftworthtv.filters import business_advice, dated_release, filter_stories, partnership_release
+    from ftworthtv.state import State
+    midtex = "Midtex Services and Aguilar Concrete Services announce Dallas–Fort Worth partnership"
+    midtex_lead = ("The family-owned contractors bring more than 70 years of combined experience to concrete, excavation and "
+                   "demolition projects across DFW. DALLAS, Texas — Midtex Services and Aguilar Concrete Services, LLC have formed "
+                   "a partnership to help homeowners and businesses across Dallas–Fort Worth get quality concrete work done on "
+                   "schedule. Both companies are family-owned and operated. As […]")
+    club = "Fort Worth’s First Fully Sober Private Club Opens 2027 With Broadway Singer Heather Petersen’s Debut"
+    club_lead = ("The 3 Point reopens January 5 with two nights of live music and a Dry January finish party, all open to the public "
+                 "FORT WORTH, Texas, December 28, 2026. The 3 Point Club, Fort Worth’s first fully sober private members club, "
+                 "reopens Tuesday, January 5, and begins the new year with the club debut of […]")
+    bananas = "Banana-Ize Your Business in 2027"
+    bananas_lead = ("When the Savannah Bananas began operations in 2016, the team sold four season tickets at its inaugural event. "
+                    "Yes, FOUR. That’s a long way from 2026 – ten years later, when the team had gross sales exceeding $200 MILLION "
+                    "and played in front of more than four million fans, and an additional two million fans […]")
+    assert partnership_release(midtex, midtex_lead) and not dated_release(midtex_lead)   # its dateline is a newsroom's form
+    assert dated_release(club_lead)
+    # the dated datelines the writer knew are the filter's too, after a dek, in parentheses or between dashes
+    assert dated_release("Strong demand drives continued development FORT WORTH, Texas (November 19, 2026) — Responding to "
+                         "sustained demand, Hillwood today announced plans to develop two buildings.")
+    assert dated_release("CLEBURNE, Texas — December 15, 2026 — New Era Companies has signed a lease with Academy Sports + Outdoors.")
+    assert dated_release("Seven companies commit. MINERAL WELLS, Texas Nov. 23, 2026 — XMX "
+                         "Defense, an American defense firm, said it will open a plant.")
+    # a newsroom's dateline names only the place, and its dated update note is its own
+    assert not dated_release("ARLINGTON, Texas — A man was charged Monday in a crash that killed two.")
+    assert not dated_release("UPDATE, Dec. 28, 2026: Police have identified the man killed Sunday night.")
+    assert not dated_release("The council voted 9-0 on Dec. 9, 2026. The budget takes effect Jan. 1.")
+    # a newsroom's story of a partnership or of a family business is not the companies' release
+    assert not partnership_release("Alcon and Texas Health announce partnership to expand eye care",
+                             "Alcon and Texas Health Resources said Monday they will open three eye clinics in Tarrant County.")
+    assert not partnership_release("Fort Worth and Habitat for Humanity announce partnership to help homeowners",
+                             "The city will put $2 million toward repairs for homeowners in Stop Six, officials said Tuesday.")
+    assert not partnership_release("Family-owned bakery closes after 50 years",
+                             "The family-owned and operated bakery on Magnolia Avenue served its last loaves Sunday.")
+    assert business_advice(bananas)
+    assert business_advice("How to grow your business in 2027")
+    assert business_advice("5 ways to protect your small business from fraud")
+    assert business_advice("Future-Proof Your Company Before the New Tax Year")
+    assert not business_advice("Is your business ready for the new year? City offers free workshops")
+    assert not business_advice("Mind your business: Parsons fires back at critics")
+    assert not business_advice("Savannah Bananas to play at Globe Life Field in 2027")
+    assert not business_advice("Your business could owe more under new county tax")
+
+    now = datetime(2026, 12, 29, 3, 12, tzinfo=timezone.utc)
+
+    def story(i, title, summary, url, published, tags):
+        return Story(id=f"r1409-{i}", source="Fort Worth Business Press", source_kind="rss", title=title, summary=summary,
+                     url=url, published=published, category_hint="business", always_relevant=True, weight=0.5,
+                     extra={"feed_tags": tags})
+    stories = [
+        story(1, midtex, midtex_lead,
+              "https://fortworthbusiness.com/construction/midtex-services-and-aguilar-concrete-services-announce-dallas-fort-worth-partnership/",
+              datetime(2026, 12, 29, 2, 47, 39, tzinfo=timezone.utc),
+              ["Construction", "Featured", "Aguilar Concrete Services", "Midtex Services"]),
+        story(2, bananas, bananas_lead, "https://fortworthbusiness.com/business/banana-ize-your-business-in-2027/",
+              datetime(2026, 12, 29, 3, 4, 34, tzinfo=timezone.utc), ["Business", "Featured", "Savannah Bananas"]),
+        story(3, club, club_lead,
+              "https://fortworthbusiness.com/featured/fort-worths-first-fully-sober-private-club-opens-2027-with-broadway-singer-"
+              "heather-petersens-debut/",
+              datetime(2026, 12, 29, 3, 12, 19, tzinfo=timezone.utc) - timedelta(minutes=1), ["Featured", "The 3 Point Club"]),
+    ]
+    kept, dropped = filter_stories(stories, settings, State(tmp_path / "state.json"), now)
+    reasons = {s.id: r for s, r in dropped}
+    assert not kept, kept
+    assert reasons["r1409-1"].startswith("two companies' release on their partnership"), reasons
+    assert reasons["r1409-3"].startswith("a press release (its dateline carries the sender's full date"), reasons
+    assert reasons["r1409-2"].startswith("a column's advice to the reader"), reasons
