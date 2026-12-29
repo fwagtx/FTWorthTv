@@ -11605,6 +11605,11 @@
       "reason": "the betting desk's game preview (address: how-to-watch-odds-preview-prediction; 'Who will come out on top'), drafted for 9:20 pm, two hours ",
       "title": "Seahawks vs. Cowboys on 'MNF': Who will come out on top as Seattle, Dallas aim to bounce back"
     },
+    "7a988f0d7bc3e455": {
+      "at": "2026-12-29T13:57:00.788130+00:00",
+      "reason": "same news already posted: NBC 5's 6:51 am 'Pedestrian killed on Mansfield Highway Monday night' (CBS's account of the same US 287 death in M",
+      "title": "3 cars fatally hit man on North Texas highway, police say"
+    },
     "7ae8753df24b55e5": {
       "at": "2026-12-04T16:23:31.222257+00:00",
       "reason": "CultureMap's Za Zoom drive-thru pizza story drafted with a turtle at the Fort Worth Zoo: the beat table found \"zoo\" in \"zooms\" and \"Za Zoom\"",
@@ -12117,6 +12122,11 @@
       "at": "2026-12-11T16:46:53.223500+00:00",
       "reason": "a studio segment ahead of a holiday show (dancers performing in FOX 4's studio before Saturday's Celtic Christmas): the show's promotion, no",
       "title": "'Celtic Christmas' brings holiday spirit to North Texas"
+    },
+    "a5aafd02437839e4": {
+      "at": "2026-12-29T13:57:00.788159+00:00",
+      "reason": "another city's police blotter: a break-in at a Dallas Bishop Arts business, no one hurt, and the caption never says where or what happened",
+      "title": "'A sad icky feeling' | Another Dallas business burglary caught on camera"
     },
     "a64924de314c3378": {
       "at": "2026-12-14T19:17:43.616689+00:00",
@@ -13135,8 +13145,8 @@
       "title": "SB 840 created a ‘new floor' for development in DFW, but law isn't set in stone"
     },
     "5a49b8043bb08f49": {
-      "at": "2026-12-29T01:43:31.573579+00:00",
-      "reason": "no summary to post: the feed gave only a headline",
+      "at": "2026-12-29T13:45:55.344789+00:00",
+      "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Schottenheimer knows talk of change is 'real' as Cowboys stumble to finish line"
     },
     "628b961d13d70f02": {
@@ -13180,9 +13190,9 @@
       "title": "Former Texas congressman Martin Frost dies at 84"
     },
     "b3ee19441ec34432": {
-      "at": "2026-12-29T04:44:16.849898+00:00",
-      "reason": "retry: the picture is a UT Arlington campus building (Trimble Hall), not the historian the story is about",
-      "title": "Historian from UT Arlington returned from Cuba days before strike"
+      "at": "2026-12-29T13:45:55.344789+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Historian from UT-Arlington returned from Cuba days before strike"
     },
     "b468f557a616490c": {
       "at": "2026-12-29T03:44:19.773007+00:00",
@@ -13190,7 +13200,7 @@
       "title": "Cuban Americans in North Texas react with hope, concern after U.S. military strike"
     },
     "c1033f3c49c616f1": {
-      "at": "2026-12-28T18:16:48.905223+00:00",
+      "at": "2026-12-29T13:45:55.344789+00:00",
       "reason": "older than the window by the article page's own date (the feed dated a wire story by its last edit, render 1139)",
       "title": "Texas A&M hiring UConn athletic director Benedict as new AD"
     },
