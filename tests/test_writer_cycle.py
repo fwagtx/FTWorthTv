@@ -18776,3 +18776,72 @@ def test_render_1413_the_forecast_for_a_game_played_elsewhere_is_that_citys_weat
     kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
     assert not kept, kept
     assert dropped[0][1] == "another region's weather: the forecast for a game played elsewhere", dropped
+
+
+def test_render_1414_a_wire_story_the_feed_re_dated_is_as_old_as_the_photo_it_came_with(settings, tmp_path):
+    """Dec 29, render 1414: WFAA's article pages answer the render with 403, so the page's own date (render 1139) never came,
+    and two AP stories the feed re-dated at 6:35 am Tuesday were drafted as fresh: "Pickens has another multi-TD game and
+    1,000-yard season, along with an uncertain future with Cowboys" (the AP's story of Sunday night's game) and "Rose Bowl
+    matchup with Wake Forest a return to site of historic win for the Texas Longhorns" (NBC 5 carried it on Dec 21). The AP's
+    photo came in with each story, and its address keeps the time: 11 pm Sunday, and noon on Dec 20. A wire story is as old
+    as that photo when its feed dates it hours later; last night's game re-sent in the morning is still in the window, a story
+    a daily cap held gets its second day, and a station's own story on an AP file photo keeps its own date."""
+    from ftworthtv.filters import filter_stories
+    from ftworthtv.sources.article import wire_photo_time, wire_redated
+    from ftworthtv.state import State
+    settings.since_hours = 14
+    photo = "https://media.tegna-media.com/assets/AssociatedPress/images/{0}/{1}/{0}_750x422.jpg"
+    wire = ("syndication", "associatedpress", "sports")
+
+    def story(sid, title, summary, published, asset, stamp, tags):
+        return Story(id=sid, source="WFAA Sports", source_kind="rss", title=title, summary=summary,
+                     url=f"https://www.wfaa.com/article/sports/{sid}/616-{asset}", published=published,
+                     image_url=photo.format(asset, stamp), extra={"feed_tags": list(tags)})
+
+    pickens = story("r1414-pickens", "Pickens has another multi-TD game and 1,000-yard season, along with an uncertain future "
+                    "with Cowboys", "George Pickens has another 1,000-yard season for the Dallas Cowboys and another "
+                    "multi-touchdown game. But there are still plenty of questions about the receiver’s...",
+                    datetime(2026, 12, 29, 12, 35, 38, tzinfo=timezone.utc), "a64254ec-6171-4137-8ba1-fcceabd1d545",
+                    "20261228T050033", ("cowboys", "nfl") + wire)
+    rose = story("r1414-rose", "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns",
+                 "Texas is heading back to the Rose Bowl for the College Football Playoff quarterfinals, a venue where they won "
+                 "their last national title two decades ago. The No....",
+                 datetime(2026, 12, 29, 12, 36, 48, tzinfo=timezone.utc), "bf6b1578-491c-4e53-acfa-3fa8b5f5066a",
+                 "20261220T180510", ("ncaa",) + wire)
+    tech = story("r1414-tech", "No. 16 Texas Tech matches school record with 54th consecutive nonconference home win",
+                 "Freshman guard Dakari Spear scored a career-high 22 points and Donovan Atwell added a season-high 19 as No. 16 "
+                 "Texas Tech matched a school record with its 54th...",
+                 datetime(2026, 12, 29, 12, 34, 37, tzinfo=timezone.utc), "3e8bba4d-e6ce-4cdf-9f2d-dc52b60ef3cf",
+                 "20261229T031514", ("ncaa",) + wire)
+    lopez = story("r1414-lopez", "QB Gio Lopez has gone from struggles at North Carolina to starring for Rose Bowl-bound Wake "
+                  "Forest", "Gio Lopez has transformed from a struggling player at North Carolina to a star at Wake Forest.",
+                  datetime(2026, 12, 29, 12, 33, tzinfo=timezone.utc), "a868f633-5abf-4f58-b0fc-bcd1ae8e8d3d",
+                  "20261229T111510", ("ncaa",) + wire)
+    assert wire_photo_time(pickens) == datetime(2026, 12, 28, 5, 0, 33, tzinfo=timezone.utc)
+    assert wire_redated(pickens) == wire_photo_time(pickens)
+    assert wire_redated(rose) == datetime(2026, 12, 20, 18, 5, 10, tzinfo=timezone.utc)
+    assert wire_redated(tech) == datetime(2026, 12, 29, 3, 15, 14, tzinfo=timezone.utc)    # re-sent, but last night's game
+    assert wire_redated(lopez) is None                   # its photo came in an hour before the feed's date: a new story
+    # a station's own story may use an AP file photo: only the wire's own story takes the photo's time
+    own = story("r1414-own", pickens.title, pickens.summary, pickens.published, "a64254ec-6171-4137-8ba1-fcceabd1d545",
+                "20261228T050033", ("cowboys", "sports", "nfl"))
+    assert wire_photo_time(own) is None and wire_redated(own) is None
+    # the station's own photos are filed under the station, not the AP
+    local = story("r1414-local", pickens.title, pickens.summary, pickens.published, "a64254ec-6171-4137-8ba1-fcceabd1d545",
+                  "20261228T050033", ("cowboys", "nfl") + wire)
+    local.image_url = local.image_url.replace("/AssociatedPress/", "/WFAA/")
+    assert wire_photo_time(local) is None
+
+    now = datetime(2026, 12, 29, 12, 43, 10, tzinfo=timezone.utc)
+    state = State(tmp_path / "state.json")
+    kept, dropped = filter_stories([pickens, rose, tech], settings, state, now)
+    reasons = {s.id: r for s, r in dropped}
+    assert reasons.get("r1414-pickens") == ("older than 14h: the feed re-dated a wire story (the AP's photo for it came in at "
+                                            "11:00 p.m. Sunday, Dec 27)"), dropped
+    assert reasons.get("r1414-rose") == ("older than 14h: the feed re-dated a wire story (the AP's photo for it came in at "
+                                         "12:05 p.m. Sunday, Dec 20)"), dropped
+    assert "re-dated a wire story" not in reasons.get("r1414-tech", ""), dropped
+    # a story a daily cap held back gets its second day, as by the feed's date
+    state.defer(pickens.id, pickens.title, "daily cap for sports reached", now - timedelta(hours=8))
+    kept, dropped = filter_stories([pickens], settings, state, now)
+    assert not any("re-dated a wire story" in r for _, r in dropped), dropped

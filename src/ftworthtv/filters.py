@@ -9861,6 +9861,7 @@ def first_copy_of(story: Story, first: dict[str, Story]) -> Story:
 
 def filter_stories(stories: list[Story], settings: Settings, state: State, now: datetime) -> tuple[list[Story], list[tuple[Story, str]]]:
     """Returns (kept, [(story, reason)]) and annotates kept stories with category + relevance."""
+    from .sources.article import wire_redated
     rel = settings.relevance
     keywords = rel.get("keywords", ["fort worth"])
     blocklist = rel.get("blocklist", [])
@@ -10333,6 +10334,15 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
         if filed:
             dropped.append((story, f"an old page the feed re-dated: its address files it under {filed}"))
             continue
+        came_in = wire_redated(story)                      # render 1414: the AP's photo keeps the time the story came in
+        if came_in is not None:
+            hours = (now - came_in).total_seconds() / 3600
+            if hours > max_age and not (state.deferred(story.id) and hours <= DEFERRED_MAX_AGE_HOURS):
+                local = came_in.astimezone(settings.tz)
+                clock = local.strftime("%I:%M").lstrip("0") + (" a.m." if local.hour < 12 else " p.m.")
+                dropped.append((story, f"older than {max_age:.0f}h: the feed re-dated a wire story (the AP's photo for it came "
+                                       f"in at {clock} {local.strftime('%A, %b')} {local.day})"))
+                continue
         term = blocked(story, blocklist)
         if term:
             dropped.append((story, f"blocklist: {term}"))

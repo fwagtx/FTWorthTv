@@ -342,6 +342,38 @@ def wire_story(story: Story, page_text: str = "") -> bool:
     return bool(_WIRE_DATELINE_RE.search(f"{story.summary or ''} {page_text or ''}"))
 
 
+# Dec 29, render 1414: WFAA's article pages answer the render with 403, so the page's date that caught the re-dated Rantanen story
+# (render 1139) is out of reach, and two AP stories the feed re-dated at 6:35 am Tuesday were drafted as fresh: "Pickens has
+# another multi-TD game and 1,000-yard season, along with an uncertain future with Cowboys" (the AP's story of Sunday night's
+# game) and "Rose Bowl matchup with Wake Forest a return to site of historic win for the Texas Longhorns" (NBC 5 carried it on
+# Dec 21). The feed's photo for an AP story is the station's copy of the AP's, filed under the time it came in with the story:
+# .../assets/AssociatedPress/images/<id>/20261228T050033/... is 11 pm Sunday, and Rantanen's photo came in at 02:15 UTC, the
+# minute his page gives (02:14). A wire story whose feed date is hours after its photo came in is an older story re-sent
+_WIRE_PHOTO_RE = re.compile(r"\bmedia\.tegna-media\.com/assets/AssociatedPress/images/[0-9a-f-]{36}/(\d{8}T\d{6})/", re.I)
+
+
+def wire_photo_time(story: Story) -> datetime | None:
+    """When the AP's photo for a wire story came in (UTC), read from the photo's address in the feed; None for a story that
+    is not the AP's (a station's own story may use an AP file photo) or a photo with no time in its address."""
+    m = _WIRE_PHOTO_RE.search(story.image_url or "")
+    if not m or not wire_story(story):
+        return None
+    try:
+        return datetime.strptime(m.group(1), "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def wire_redated(story: Story) -> datetime | None:
+    """The time a wire story came in, when its feed dates it more than REDATED_AFTER_HOURS later (the feed re-sent it);
+    None otherwise."""
+    photo = wire_photo_time(story)
+    if photo is None or story.published is None:
+        return None
+    pub = story.published if story.published.tzinfo else story.published.replace(tzinfo=timezone.utc)
+    return photo if (pub - photo).total_seconds() > REDATED_AFTER_HOURS * 3600 else None
+
+
 def unedited_resend(info: dict, feed_date: datetime | None) -> bool:
     """The page's own record says it was last edited more than REDATED_AFTER_HOURS before the date the feed gives it: the feed
     re-sent the story, it did not carry an update. Dec 22, render 1143: ESPN's feed carried the AP's "Texas State drops 65
