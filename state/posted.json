@@ -40,7 +40,7 @@
     "2026-12-25": 13,
     "2026-12-26": 11,
     "2026-12-27": 13,
-    "2026-12-28": 15
+    "2026-12-28": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -430,7 +430,7 @@
       "events": 1,
       "food": 1,
       "politics": 2,
-      "sports": 3,
+      "sports": 4,
       "traffic": 3,
       "weather": 2
     }
@@ -630,7 +630,7 @@
       "video": 2
     },
     "2026-12-28": {
-      "rss": 14,
+      "rss": 15,
       "video": 1
     }
   },
@@ -834,7 +834,7 @@
       "local": 6
     },
     "2026-12-28": {
-      "dfw": 7,
+      "dfw": 8,
       "local": 7,
       "texas": 1
     }
@@ -900,6 +900,11 @@
       "reason": "daily cap for crime reached",
       "title": "18 people charged in Dallas-based bank takeover scheme"
     },
+    "8ef1a628834cb108": {
+      "at": "2026-12-29T01:45:42.247702+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Feds indict 21 in $300M+ North Texas bank fraud, Spectra Bank bribery ases"
+    },
     "9193d3cc9505779a": {
       "at": "2026-12-28T19:23:28.022824+00:00",
       "reason": "daily cap for traffic reached",
@@ -947,7 +952,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-28T17:51:00-06:00",
+  "last_post_at": "2026-12-28T19:57:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -6832,6 +6837,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Dallas police sergeant arrested in Arlington on family violence charge",
       "url": "https://www.fox4news.com/news/dallas-police-sergeant-arrested-arlington-family-violence-charge"
+    },
+    "b0c00bb72600bc01": {
+      "at": "2026-12-28T19:57:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "491240584",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=7358861186344045352",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "ESPN College Football",
+      "title": "North Texas RB White to enter portal, weighing draft",
+      "url": "https://www.espn.com/college-football/story/_/id/50903607/north-texas-jahiem-white-transfer-portal-nfl-draft"
     },
     "b22aace751c7b88f": {
       "at": "2026-12-28T17:26:00-06:00",
@@ -12965,7 +12983,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 699,
+  "total_posts": 700,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13027,6 +13045,11 @@
       "reason": "no picture of the subject that we may use",
       "title": "College Football Playoff schedule: 12-team bracket, scores, games, kickoff times, locations for 2026-27 CFP"
     },
+    "5a49b8043bb08f49": {
+      "at": "2026-12-29T01:43:31.573579+00:00",
+      "reason": "no summary to post: the feed gave only a headline",
+      "title": "Schottenheimer knows talk of change is 'real' as Cowboys stumble to finish line"
+    },
     "73376f5ae2a8a21e": {
       "at": "2026-12-28T15:42:31.918436+00:00",
       "reason": "no picture of the subject that we may use",
@@ -13061,6 +13084,11 @@
       "at": "2026-12-28T16:09:06.951617+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "‘Texas has lost a giant': Former U.S. Rep. Martin Frost dies at 84"
+    },
+    "f4331df2c48f8436": {
+      "at": "2026-12-29T01:43:31.573579+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Hope and uncertainty for North Texas Cuban Americans after military strike"
     }
   },
   "used_photos": [
