@@ -41,7 +41,7 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 13
+    "2026-12-29": 15
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -437,10 +437,11 @@
     },
     "2026-12-29": {
       "crime": 3,
+      "culture": 1,
       "other": 3,
       "politics": 1,
       "sports": 3,
-      "traffic": 1,
+      "traffic": 2,
       "weather": 2
     }
   },
@@ -645,7 +646,7 @@
     "2026-12-29": {
       "culture": 1,
       "nws_forecast": 1,
-      "rss": 9,
+      "rss": 11,
       "video": 2
     }
   },
@@ -854,8 +855,8 @@
       "texas": 1
     },
     "2026-12-29": {
-      "dfw": 4,
-      "local": 6,
+      "dfw": 5,
+      "local": 7,
       "national": 1,
       "texas": 2
     }
@@ -896,6 +897,11 @@
       "reason": "daily cap for weather reached",
       "title": "Sunny and cool Sunday in store for North Texas"
     },
+    "4cdc4d4dde2f65a5": {
+      "at": "2026-12-29T17:40:48.148089+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter"
+    },
     "5e3ac08aa13be4a3": {
       "at": "2026-12-28T22:20:04.444477+00:00",
       "reason": "daily cap for traffic reached",
@@ -906,10 +912,20 @@
       "reason": "daily cap for crime reached",
       "title": "Irving DUI suspect shot, killed by officers after police chase, standoff and exchange of gunfire in Dallas, officials say"
     },
+    "74e5e9e8aeaeb707": {
+      "at": "2026-12-29T17:40:48.148097+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Cuban Americans in North Texas celebrate after US air strike"
+    },
     "794a7b35c19f06eb": {
       "at": "2026-12-28T22:45:19.144407+00:00",
       "reason": "daily cap for crime reached",
       "title": "18 people charged in Dallas-based bank takeover scheme"
+    },
+    "89a092ff2b4a2ac9": {
+      "at": "2026-12-29T17:40:48.148087+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Texas bass catching program kicks off 41st season Jan. 1"
     },
     "8ef1a628834cb108": {
       "at": "2026-12-29T01:45:42.247702+00:00",
@@ -931,6 +947,11 @@
       "reason": "daily cap for crime reached",
       "title": "Man shot during Dallas robbery, police still searching for suspect"
     },
+    "b3ee19441ec34432": {
+      "at": "2026-12-29T17:40:48.148095+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Historian from UT-Arlington returned from Cuba days before strike"
+    },
     "bb50c195f59bdc04": {
       "at": "2026-12-28T04:56:28.425731+00:00",
       "reason": "daily cap for crime reached",
@@ -940,6 +961,11 @@
       "at": "2026-12-28T02:13:52.001729+00:00",
       "reason": "daily cap for crime reached",
       "title": "21-year-old charged in possible road rage shooting in Kaufman County, officials say"
+    },
+    "c4fa7667dda8efb7": {
+      "at": "2026-12-29T17:40:48.148082+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Are liquor stores open in Texas on New Year's Eve, New Year's Day?"
     },
     "c528e09b401ba4c5": {
       "at": "2026-12-28T04:14:39.320249+00:00",
@@ -951,10 +977,25 @@
       "reason": "daily cap for crime reached",
       "title": "Carrollton man arrested, accused of wearing fake nose during armed robbery at Plano gold exchange"
     },
+    "df583f7db8383ccd": {
+      "at": "2026-12-29T17:40:48.148093+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Lina Sardar Khil vanished from a Texas playground in 2021. Reward for her safe return rises to $290,000"
+    },
     "dffc4dc94c91722e": {
       "at": "2026-12-28T15:18:45.729800+00:00",
       "reason": "daily cap for crime reached",
       "title": "Suspect killed in officer-involved shooting in Dallas after police chase from Irving"
+    },
+    "e2a508c6fba94fa4": {
+      "at": "2026-12-29T17:40:48.148098+00:00",
+      "reason": "daily cap for other reached",
+      "title": "Cuban Americans in North Texas share mixed reactions to U.S. military strike on Cuba"
+    },
+    "f611191b6c7d306c": {
+      "at": "2026-12-29T17:40:48.148091+00:00",
+      "reason": "daily cap for other reached",
+      "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
     },
     "f82674df75047120": {
       "at": "2026-12-27T18:14:08.437788+00:00",
@@ -968,7 +1009,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T13:06:00-06:00",
+  "last_post_at": "2026-12-29T13:56:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -4062,6 +4103,19 @@
       "title": "Fort Worth motorcyclist recovering after hit-and-run",
       "url": "https://www.fox4news.com/news/fort-worth-motorcyclist-recovering-after-hit-and-run"
     },
+    "60096ee3e9275fda": {
+      "at": "2026-12-29T13:56:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "492549445",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=1114036244321292012",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "FOX 4 Dallas-Fort Worth",
+      "title": "Driver killed while trying to push broken-down car off Sam Rayburn Tollway in Allen",
+      "url": "https://www.fox4news.com/news/driver-killed-while-trying-push-broken-down-car-off-sam-rayburn-tollway-allen"
+    },
     "601495a18c4f4f6c": {
       "at": "2026-11-19T21:41:00-06:00",
       "category": "business",
@@ -5514,6 +5568,20 @@
       "source": "WFAA Sports",
       "title": "LIST: North Texas high schools win UIL football state championships",
       "url": "https://www.wfaa.com/article/sports/high-school/hs-football/texas-high-school-football-uil-state-scores/287-4e8873ae-0bef-43df-afa8-a36c3d0c4c65"
+    },
+    "886d440dc6a6da21": {
+      "at": "2026-12-29T13:31:00-06:00",
+      "category": "culture",
+      "kind": "rss",
+      "lead": "Fort Worth is rocking as Texas' No. 4 city to ring in the new year.",
+      "mode": "photo",
+      "post_id": "492549364",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=5438482893799247023",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "CultureMap Fort Worth",
+      "title": "Fort Worth cheers as a top-10 Texas destination for New Year's Eve",
+      "url": "https://fortworth.culturemap.com/news/city-life/best-cities-new-years-eve/"
     },
     "88a172ec53913e50": {
       "at": "2026-12-03T16:48:35-06:00",
@@ -13234,7 +13302,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 713,
+  "total_posts": 715,
   "tried": {
     "023dbda93926fc45": {
       "at": "2026-12-28T22:12:50.148272+00:00",
@@ -13358,7 +13426,6 @@
     }
   },
   "used_photos": [
-    "lib-supercell-with-bell-bottom-updraft-jpg",
     "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-163262459",
@@ -13437,7 +13504,8 @@
     "openverse-985311ae-7afa-4167-960e-a7434c22f6be",
     "lib-downtown-fort-worth-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
-    "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg"
+    "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg",
+    "lib-tctx-fireworks-condensed-png"
   ],
   "version": 1
 }
