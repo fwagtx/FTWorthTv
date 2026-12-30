@@ -3672,3 +3672,35 @@ def test_render_1452_a_washington_story_about_another_regions_congressman_is_nat
                    extra={"feed_tags": ["Congress", "Politics", "Marc Veasey"]})
     kept, dropped = filter_stories([veasey], settings, State(tmp_path / "veasey.json"), now)
     assert [(k.extra.get("scope"), k.category) for k in kept] == [("local", "politics")], dropped
+
+
+def test_render_1453_a_person_a_car_hit_is_a_traffic_story_not_a_crime():
+    """Dec 30, render 1453: WFAA's "Man killed Tuesday evening after being hit by moving car, Fort Worth police said" (filed
+    under local news, never under crime) was drafted as a crime text card for the "police" of its headline. A person a car, a
+    truck or a bus hit is a crash's victim: traffic. A crime the headline or lead names (a hit-and-run, a driver who fled or
+    was arrested, drunk driving, a chase, street racing, a shooting) or a crime desk keeps it crime."""
+    from ftworthtv.filters import struck_by_vehicle
+
+    wfaa = _story("Man killed Tuesday evening after being hit by moving car, Fort Worth police said",
+                  "According to Fort Worth police, the man was taken to a local hospital, where he died from his injury.")
+    wfaa.url = ("https://www.wfaa.com/article/news/local/tarrant-county/man-killed-after-being-hit-by-moving-car-fort-worth-police/"
+                "287-38639ff8-334c-4456-843c-02e39acf9eaa")
+    assert struck_by_vehicle(wfaa) and infer_category(wfaa) == "traffic"
+    for title, lead in (
+            ("Pedestrian killed after being struck by vehicle in Fort Worth", "Police said the driver stayed at the scene."),
+            ("Man hit and killed by car in Fort Worth", "Police said the man died at the scene."),
+            ("Woman struck by SUV in Arlington parking lot, police say", "She was taken to a hospital."),
+            ("Juvenile taken to hospital after being hit by car, Dallas police say", "Police said the child was crossing.")):
+        assert infer_category(_story(title, lead)) == "traffic", title
+    for title, lead in (
+            ("Fort Worth man dead after early morning hit-and-run", "Police are looking for the driver."),
+            ("Man hit by car during police chase, suspect arrested", "Police said the suspect fled."),
+            ("Pedestrian killed in street racing incident, Fort Worth police say", "Police said two cars were racing."),
+            ("Woman struck by stray bullet in Fort Worth, police say", "Police are investigating."),
+            ("Man hit by car after being shot, police say", "Police said the man was shot first."),
+            ("Man killed after being hit by a car, Fort Worth police said",
+             "The driver was arrested on suspicion of intoxication manslaughter.")):
+        assert infer_category(_story(title, lead)) == "crime", title
+    desk = _story("Pedestrian struck and killed by driver in Fort Worth, police say",
+                  "Police said the driver remained at the scene.", extra={"feed_tags": ["Crime"]})
+    assert not struck_by_vehicle(desk) and infer_category(desk) == "crime"

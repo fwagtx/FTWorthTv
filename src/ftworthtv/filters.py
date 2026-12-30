@@ -10008,6 +10008,34 @@ def police_named_in_traffic(story: Story, text: str) -> bool:
     return _police_named_on_desk(story, text, _TRAFFIC_SECTIONS)
 
 
+# Dec 30, render 1453: WFAA's "Man killed Tuesday evening after being hit by moving car, Fort Worth police said" (filed under
+# local news, never under crime) was drafted as a crime text card for the "police" of its headline: no traffic word names a car
+# that hits someone, so every pedestrian's death was the crime desk's and spent a crime slot of the day ("Pedestrian killed after
+# being struck by vehicle", "Man hit and killed by car"), while "Pedestrian killed on Mansfield Highway" was traffic for its
+# highway. A person a car, a truck or a bus hit is a crash's victim: traffic. A crime the headline or lead names (a hit-and-run,
+# a driver who fled or was arrested, drunk driving, a chase, street racing, a shooting, a car aimed at someone) or a crime desk
+# keeps it crime
+_STRIKING_VEHICLE = (r"(?:cars?|vehicles?|trucks?|pickups?(?:\s+trucks?)?|suvs?|vans?|buses|bus|semi-trucks?|semis?|18-wheelers?|"
+                     r"tractor-trailers?|motorcycles?|drivers?|motorists?)")
+_STRUCK_BY_VEHICLE_RE = re.compile(
+    r"\b(?:hit|struck|run over|ran over|mowed down|pinned)\s+(?:and\s+killed\s+)?by\s+(?:a\s+|an\s+|the\s+)?"
+    r"(?:(?:moving|passing|speeding|oncoming|rolling|runaway|reversing|backing|turning)\s+)?" + _STRIKING_VEHICLE + r"\b|"
+    r"\bpedestrians?\s+(?:(?:is|was|were|are|has been|have been)\s+)?(?:hit|struck|killed|dies|died|dead|injured|hurt)\b", re.I)
+_VEHICLE_CRIME_RE = re.compile(r"\b(?:hit[- ]and[- ]run|fled|flee(?:s|ing)?|left the scene|leaving the scene|arrest(?:s|ed)?|"
+                               r"charged|charges?|suspects?|intoxicat\w*|dwi|dui|drunk(?:en)?|impaired|manslaughter|murder\w*|"
+                               r"homicides?|stolen|steal\w*|chases?|pursuits?|shot|shooting|gunfire|road rage|intentional(?:ly)?|"
+                               r"deliberate(?:ly)?|on purpose|street rac\w*|racing|carjack\w*|wanted|warrants?|assault\w*|"
+                               r"attack\w*|weapon)\b", re.I)
+
+
+def struck_by_vehicle(story: Story) -> bool:
+    """A headline about someone a vehicle hit, which names no crime in it or in its lead, from an outlet that did not file it
+    under crime (render 1453)."""
+    if outlet_sections(story) & _CRIME_SECTIONS or not _STRUCK_BY_VEHICLE_RE.search(story.title or ""):
+        return False
+    return not _VEHICLE_CRIME_RE.search(f"{story.title or ''} {story.summary or ''}")
+
+
 # Dec 17, render 951: WFAA's "'I don't know how to talk to horses.' Bodycam video shows Plano police safely corralling horse at
 # busy intersection" ("Plano police officers helped corral a loose horse at an intersection to prevent it from being injured";
 # filed under life/animals) was filed as crime for "police" alone and drafted as a crime text card for 6:28 am. Officers
@@ -10374,6 +10402,8 @@ def infer_category(story: Story) -> str:
         best, best_hits = max(rest, key=lambda ch: ch[1]) if rest else (None, 0)
     elif best == "crime" and police_named_in_traffic(story, text):
         best = "traffic"                    # the police investigating a crash the outlet filed under traffic (render 847)
+    elif best == "crime" and struck_by_vehicle(story):
+        best = "traffic"                    # someone a car hit, with no crime named: a crash's victim (render 1453)
     elif best == "crime" and police_named_with_animals(story, text):
         best = "community"                  # officers corralling a loose horse, filed under the animals desk (render 951)
     elif best == "breaking" and responders_named_on_feature_desk(story, text):
