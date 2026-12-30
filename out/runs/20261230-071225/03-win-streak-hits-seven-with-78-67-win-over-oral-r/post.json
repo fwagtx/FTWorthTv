@@ -1,0 +1,56 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-30T14:02:25.868617+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-071225/03-win-streak-hits-seven-with-78-67-win-over-oral-r/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-071225/03-win-streak-hits-seven-with-78-67-win-over-oral-r/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "TCU men's basketball: Win Streak hits Seven with 78-67 win over Oral Roberts",
+    "caption": "A late scoring run allowed TCU to pull away in a 78-67 win over Oral Roberts on Tuesday in Schollmaier Arena.",
+    "first_comment": "Source: TCU Athletics (men's basketball) https://gofrogs.com/news/2026/12/29/mens-basketball-win-streak-hits-seven-with-78-67-win-over-oral-roberts\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b885ea868cfa1f06",
+    "source": "TCU Athletics (men's basketball)",
+    "source_kind": "rss",
+    "title": "Win Streak hits Seven with 78-67 win over Oral Roberts",
+    "summary": "FORT WORTH – A late scoring run allowed TCU to pull away in a 78-67 win over Oral Roberts on Tuesday in Schollmaier Arena.",
+    "url": "https://gofrogs.com/news/2026/12/29/mens-basketball-win-streak-hits-seven-with-78-67-win-over-oral-roberts",
+    "published": "2026-12-30T05:06:00+00:00",
+    "category_hint": "sports",
+    "image_url": "https://gofrogs.com/common/controls/image_handler.aspx?thumb_prefix=rp_primary&image_path=/images/2026/12/29/261229_vsOralRoberts_ingame-92.jpg",
+    "image_credit": "Photo: TCU Athletics (men's basketball)",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": true,
+    "weight": 0.6,
+    "extra": {
+      "feed_title": "",
+      "national": false,
+      "feed_tags": [
+        "Men's Basketball"
+      ],
+      "scope": "local"
+    },
+    "category": "sports",
+    "relevance": 2,
+    "score": 0.355
+  }
+}
