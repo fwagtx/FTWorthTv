@@ -1,0 +1,58 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-30T15:14:28.925061+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-084928/02-family-files-wrongful-death-lawsuit-against-city/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-084928/02-family-files-wrongful-death-lawsuit-against-city/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "crime",
+    "headline": "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning",
+    "caption": "The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit against the city of Rowlett, Dallas, DART, the detectives involved in the case and the teens accused of evidence tampering. The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m.\n\nDaniel Erving's mother, Tameca Erving, has been critical of how the case has been handled.",
+    "first_comment": "Source: CBS News Texas https://www.cbsnews.com/texas/news/daniel-erving-drowning-death-rowlett-lake-ray-hubbard-lawsuit-12-30-26/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "police car lights",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "b73eb3f093cfe006",
+    "source": "CBS News Texas",
+    "source_kind": "rss",
+    "title": "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of Daniel Erving",
+    "summary": "The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit against the city of Rowlett , Dallas , DART, the detectives involved in the case and the teens accused of evidence tampering . The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m. Daniel Erving's mother, Tameca Erving, has been critical of how the case has been handled. \"I didn't get any information about where my son was. I canvassed the neighborhood. I knocked on doors. I asked neighbors for video footage. I had to do the footwork, the research, the investigating. I had to do it,\" said Tameca Erving during an interview this past summer. Police say on April 13, Daniel Erving and two other teens jumped into Lake Ray Hubbard off the railroad bridge. Daniel Erving did not resurface. His body was found four days later. The autopsy…",
+    "url": "https://www.cbsnews.com/texas/news/daniel-erving-drowning-death-rowlett-lake-ray-hubbard-lawsuit-12-30-26/",
+    "published": "2026-12-30T14:22:01+00:00",
+    "category_hint": null,
+    "image_url": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/30/8f8ccaf1-9541-4aca-8ced-9dd1e875f7e6/thumbnail/1024x576/9b82cf61dd85c6097e3b95dd39fd05ae/landscape-2026-12-30t075508-973.png",
+    "image_credit": "Photo: CBS News Texas",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.595,
+    "extra": {
+      "feed_title": "Home - CBS Texas",
+      "national": false,
+      "feed_tags": [
+        "Local News",
+        "Syndicated Local"
+      ],
+      "scope": "dfw",
+      "page_published": "2026-12-30T08:22:01-06:00"
+    },
+    "category": "crime",
+    "relevance": 2,
+    "score": 0.7054
+  }
+}
