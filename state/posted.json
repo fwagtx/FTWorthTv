@@ -41,7 +41,8 @@
     "2026-12-26": 11,
     "2026-12-27": 13,
     "2026-12-28": 16,
-    "2026-12-29": 20
+    "2026-12-29": 20,
+    "2026-12-30": 2
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -444,6 +445,10 @@
       "sports": 6,
       "traffic": 2,
       "weather": 2
+    },
+    "2026-12-30": {
+      "sports": 1,
+      "weather": 1
     }
   },
   "daily_by_kind": {
@@ -649,6 +654,10 @@
       "nws_forecast": 1,
       "rss": 16,
       "video": 2
+    },
+    "2026-12-30": {
+      "rss": 1,
+      "video": 1
     }
   },
   "daily_by_scope": {
@@ -860,6 +869,10 @@
       "local": 12,
       "national": 1,
       "texas": 2
+    },
+    "2026-12-30": {
+      "dfw": 1,
+      "local": 1
     }
   },
   "deferred": {
@@ -978,11 +991,6 @@
       "reason": "daily cap for crime reached",
       "title": "2 shot in Northeast Dallas, police say"
     },
-    "bb50c195f59bdc04": {
-      "at": "2026-12-28T04:56:28.425731+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Suspect turns himself in after possible road rage incident in Kaufman County, authorities say"
-    },
     "bf12c68ba3685ce6": {
       "at": "2026-12-30T02:53:04.413644+00:00",
       "reason": "daily cap for crime reached",
@@ -1050,7 +1058,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-29T17:25:00-06:00",
+  "last_post_at": "2026-12-30T06:51:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -5610,6 +5618,19 @@
       "title": "5 North Texas police officers among 30 nationwide honored by Justice Department",
       "url": "https://www.wfaa.com/article/news/national/military-news/5-north-texas-police-officers-among-30-nationwide-honored-by-justice-department/287-acbc6501-0934-4ac0-a159-75e0164e81a7"
     },
+    "87f224b24f412467": {
+      "at": "2026-12-30T06:51:00-06:00",
+      "category": "weather",
+      "kind": "video",
+      "mode": "link",
+      "post_id": "494003758",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3007020093873893698",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "WFAA",
+      "title": "DFW Weather: Temperatures warm to the low 60s ahead of New Year's Eve",
+      "url": "https://www.youtube.com/watch?v=bAAOvEyUbJM"
+    },
     "87f29e2e13d624f3": {
       "at": "2026-12-01T12:49:00-06:00",
       "category": "community",
@@ -8823,6 +8844,19 @@
       "title": "Eck Tabs Grubb, Nowinsky to Lead Offense and Defense",
       "url": "https://gofrogs.com/news/2026/12/24/football-eck-tabs-grubb-nowinsky-to-lead-offense-and-defense"
     },
+    "de6a75451b809229": {
+      "at": "2026-12-30T06:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494003707",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-4979243921975196156",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "NBC 5 DFW",
+      "title": "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts",
+      "url": "https://www.nbcdfw.com/news/sports/ncaab/toolsons-14-points-hardings-double-double-push-tcu-past-oral-roberts-ahead-of-big-12-play/4122941/"
+    },
     "deced30e7f1a95c9": {
       "at": "2026-12-03T08:26:00-06:00",
       "category": "politics",
@@ -10494,6 +10528,11 @@
       "at": "2026-12-28T19:23:28.021894+00:00",
       "reason": "Visit Fort Worth's vintage holiday footage reel (then and now): a nostalgia video, not news, three days after Christmas",
       "title": "Christmas in Fort Worth: Then and Now | Vintage Holiday Footage"
+    },
+    "00f465e27df60920": {
+      "at": "2026-12-30T12:18:21.759759+00:00",
+      "reason": "not Fort Worth or regional news: a Washington exit profile of an Austin congressman's record in Congress (national politics)",
+      "title": "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business interests"
     },
     "03198897056c75f3": {
       "at": "2026-12-18T17:17:59.645122+00:00",
@@ -13415,7 +13454,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 720,
+  "total_posts": 722,
   "tried": {
     "376de8d62d1badf2": {
       "at": "2026-12-29T22:13:01.342723+00:00",
