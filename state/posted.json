@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 17
+    "2026-12-30": 18
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -453,7 +453,7 @@
       "culture": 2,
       "events": 1,
       "politics": 3,
-      "sports": 3,
+      "sports": 4,
       "traffic": 2,
       "weather": 1
     }
@@ -663,7 +663,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 15,
+      "rss": 16,
       "video": 2
     }
   },
@@ -879,7 +879,7 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 9,
+      "local": 10,
       "texas": 1
     }
   },
@@ -1046,7 +1046,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T13:31:00-06:00",
+  "last_post_at": "2026-12-30T14:26:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -3040,6 +3040,19 @@
       "source": "Fort Worth Report",
       "title": "Popular downtown Fort Worth panther artwork hits compliance snafu",
       "url": "https://fortworthreport.org/2026/12/12/popular-downtown-fort-worth-panther-artwork-hits-compliance-snafu/"
+    },
+    "3bb0b55bee59de93": {
+      "at": "2026-12-30T14:26:00-06:00",
+      "category": "sports",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494875094",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-6553723126935502626",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA Sports",
+      "title": "Brian Schottenheimer identifies biggest problem behind Cowboys' disappointing season",
+      "url": "https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-brian-schottenheimer-press-conference/287-32bb3732-0401-43e5-a00e-667cbc14c936"
     },
     "3bb3a503549cd7e4": {
       "at": "2026-11-21T12:31:00-06:00",
@@ -13661,7 +13674,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 737,
+  "total_posts": 738,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13709,7 +13722,7 @@
       "title": "How a Texas private school network created its own accrediting agency"
     },
     "a879f931057e89b0": {
-      "at": "2026-12-30T18:12:42.406833+00:00",
+      "at": "2026-12-30T20:12:33.425118+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "GATEWAY FIRST BANK TAPS WELLS FARGO VETERAN BRICE KING TO HELP LEAD GROWTH IN OKLAHOMA AND TEXAS"
     },
