@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 3
+    "2026-12-30": 4
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -448,6 +448,7 @@
     },
     "2026-12-30": {
       "sports": 2,
+      "traffic": 1,
       "weather": 1
     }
   },
@@ -656,7 +657,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 2,
+      "rss": 3,
       "video": 1
     }
   },
@@ -872,7 +873,7 @@
     },
     "2026-12-30": {
       "dfw": 2,
-      "local": 1
+      "local": 2
     }
   },
   "deferred": {
@@ -890,11 +891,6 @@
       "at": "2026-12-28T22:45:19.144385+00:00",
       "reason": "daily cap for crime reached",
       "title": "North Texas man arrested for fatal northwest Dallas shooting"
-    },
-    "39ff041a2d34fdf9": {
-      "at": "2026-12-28T13:16:46.608666+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Man shot several times at Dallas gas station; police search for shooter"
     },
     "3ded4402b7b4bb0a": {
       "at": "2026-12-28T18:30:04.221042+00:00",
@@ -1058,7 +1054,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T07:16:00-06:00",
+  "last_post_at": "2026-12-30T08:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -8454,6 +8450,20 @@
       "title": "16K pounds of Cowboys' famous mac 'n' cheese? Thanksgiving game by the numbers",
       "url": "https://www.wfaa.com/article/sports/nfl/cowboys/dallas-cowboys-thanksgiving-food-menu/287-d4fe63d4-ba8a-4a6e-b350-4f4561498661"
     },
+    "d0b5ea8e2e6b7dae": {
+      "at": "2026-12-30T08:06:00-06:00",
+      "category": "traffic",
+      "kind": "rss",
+      "lead": "According to Fort Worth police, the man was taken to a local hospital, where he died from his injury.",
+      "mode": "photo",
+      "post_id": "494106033",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=-3976804947658128048",
+      "publisher": "metricool-session",
+      "scope": "local",
+      "source": "WFAA",
+      "title": "Man killed Tuesday evening after being hit by moving car, Fort Worth police said",
+      "url": "https://www.wfaa.com/article/news/local/tarrant-county/man-killed-after-being-hit-by-moving-car-fort-worth-police/287-38639ff8-334c-4456-843c-02e39acf9eaa"
+    },
     "d184ed530bb5ce24": {
       "at": "2026-12-29T15:11:00-06:00",
       "category": "sports",
@@ -12698,6 +12708,11 @@
       "reason": "a press-tour tease for a film (publicity, not Fort Worth news); a movie story is culture, and the day's culture cap of two was reached (file",
       "title": "Chris Hemsworth Teases “Pivotal” Speech In ‘Avengers: Doomsday’ Was “Written The Day Before” It Was Filmed"
     },
+    "b885ea868cfa1f06": {
+      "at": "2026-12-30T13:18:06.112453+00:00",
+      "reason": "same game already posted at 6:26 am: TCU's 78-67 win over Oral Roberts (NBC 5's \"Toolson's 14 points, Harding's double-double push TCU past ",
+      "title": "Win Streak hits Seven with 78-67 win over Oral Roberts"
+    },
     "b8fca3baa325e527": {
       "at": "2026-12-06T12:19:20.393237+00:00",
       "reason": "another city's government: former Dallas mayors' views on the City of Dallas's $3.2 billion Mavericks arena and City Hall deal, from a polit",
@@ -13468,7 +13483,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 723,
+  "total_posts": 724,
   "tried": {
     "1f6fc0568f6c21c6": {
       "at": "2026-12-30T12:42:31.128449+00:00",
@@ -13534,6 +13549,11 @@
       "at": "2026-12-30T12:42:31.128449+00:00",
       "reason": "no picture of the subject that we may use",
       "title": "New Texas laws, rules taking effect in January 2027: License renewal, lottery tickets"
+    },
+    "cafc14c57bd00d9b": {
+      "at": "2026-12-30T13:12:25.868617+00:00",
+      "reason": "no picture of the subject that we may use",
+      "title": "Man reports machete injury, is taken into custody after vehicle hits fire hydrant"
     },
     "df583f7db8383ccd": {
       "at": "2026-12-29T16:42:29.223870+00:00",
