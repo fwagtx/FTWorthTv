@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 8
+    "2026-12-30": 10
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -447,7 +447,8 @@
       "weather": 2
     },
     "2026-12-30": {
-      "crime": 1,
+      "crime": 2,
+      "events": 1,
       "politics": 1,
       "sports": 3,
       "traffic": 2,
@@ -659,7 +660,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 6,
+      "rss": 8,
       "video": 2
     }
   },
@@ -874,7 +875,7 @@
       "texas": 2
     },
     "2026-12-30": {
-      "dfw": 5,
+      "dfw": 7,
       "local": 3
     }
   },
@@ -1061,7 +1062,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T10:11:00-06:00",
+  "last_post_at": "2026-12-30T10:36:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -2805,6 +2806,20 @@
       "source": "WFAA Sports",
       "title": "Pinto and Giroux lead the Senators past the Stars, 5-2",
       "url": "https://www.wfaa.com/article/sports/nhl/stars/pinto-and-giroux-lead-the-senators-past-the-stars-5-2/616-50e90bdf-e482-463c-903c-45f33f98a155"
+    },
+    "368cafe330dd7ed4": {
+      "at": "2026-12-30T10:36:00-06:00",
+      "category": "events",
+      "kind": "rss",
+      "lead": "Fireworks are prohibited in most North Texas cities, but some residents can legally set them off in unincorporated areas.",
+      "mode": "photo",
+      "post_id": "494294274",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=3491221171426249747",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "NBC 5 DFW",
+      "title": "Can you legally shoot off fireworks in DFW? What to know ahead of New Year's Eve",
+      "url": "https://www.nbcdfw.com/holidays/where-can-you-legally-shoot-off-fireworks-in-d-fw-what-to-know-ahead-of-new-years-eve/4123002/"
     },
     "36f4a4afc71c20b9": {
       "at": "2026-12-26T06:26:00-06:00",
@@ -7410,6 +7425,19 @@
       "source": "NBC 5 DFW",
       "title": "Investigation underway after 3 injured in Fort Worth shooting",
       "url": "https://www.nbcdfw.com/news/local/investigation-underway-after-three-injured-in-fort-worth-shooting/4110873/"
+    },
+    "b73eb3f093cfe006": {
+      "at": "2026-12-30T09:46:00-06:00",
+      "category": "crime",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494290852",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=8981010203996143845",
+      "publisher": "metricool-session",
+      "scope": "dfw",
+      "source": "CBS News Texas",
+      "title": "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of Daniel Erving",
+      "url": "https://www.cbsnews.com/texas/news/daniel-erving-drowning-death-rowlett-lake-ray-hubbard-lawsuit-12-30-26/"
     },
     "b7640eb53f816378": {
       "at": "2026-12-20T12:25:00-06:00",
@@ -13549,7 +13577,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 728,
+  "total_posts": 730,
   "tried": {
     "1f6fc0568f6c21c6": {
       "at": "2026-12-30T12:42:31.128449+00:00",
@@ -13658,7 +13686,6 @@
     }
   },
   "used_photos": [
-    "lib-dell-city-isd-school-bus-jpg",
     "sunshine-lib-downtown-fort-worth-jpg",
     "commons-163262459",
     "sunshine-lib-downtown-fort-worth-jpg",
@@ -13737,6 +13764,7 @@
     "lib-downtown-fort-worth-jpg",
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg",
+    "lib-tctx-fireworks-condensed-png",
     "lib-tctx-fireworks-condensed-png"
   ],
   "version": 1
