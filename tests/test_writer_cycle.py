@@ -20150,3 +20150,120 @@ def test_render_1465_a_familys_lawsuit_over_a_death_told_again_is_one_story(sett
         state = State(settings.state_path)
         state.data["posted"], state.data["deferred"] = {}, {}
         state.save()
+
+
+def test_render_1466_a_day_still_to_come_is_no_photos_date(settings):
+    """Dec 30, render 1466: CultureMap's "William Shatner boldly goes to Arlington on heavy metal tour" was drafted with its
+    first sentence alone: the second, which names the hall and the night ("... on March 11, 2027."), ends on a date as a
+    figure caption does and was dropped as one. A photo shows a day that has been; a sentence that dates a day still to come
+    after the story's publication is the news of that day. A past date keeps the old reading."""
+    from datetime import date
+    from ftworthtv.writer import _sentences, looks_like_photo_caption
+    lead = ("It may sound like a holodeck fantasy, but 95-year-old veteran actor William Shatner is kicking off a metal tour.")
+    hall = ("And it’s boldly going to Arlington Music Hall — an historic Art Deco auditorium at 224 N. Center St. in downtown "
+            "Arlington — on March 11, 2027.")
+    published = datetime(2026, 12, 30, 15, 41, 16, tzinfo=timezone.utc)
+    assert not looks_like_photo_caption(hall, after=published)
+    assert not looks_like_photo_caption(hall, after=date(2026, 12, 30))
+    assert not looks_like_photo_caption("The band plays the Will Rogers Coliseum on Saturday, March 13, 2027.",
+                                        after=date(2026, 12, 30))
+    assert not looks_like_photo_caption("The tour reaches Fort Worth on March 11, 2099.")      # no date given: today's
+    # the same sentence in a story published after that night is a figure caption's date, as are past dates
+    assert looks_like_photo_caption(hall, after=date(2027, 3, 20))
+    assert looks_like_photo_caption("Fans tailgate outside AT&T Stadium before the game on November 16, 2026.",
+                                    after=date(2026, 12, 30))
+    assert looks_like_photo_caption("Dallas Cowboys quarterback Dak Prescott throws a pass during the first half of an NFL "
+                                    "football game against the Tennessee Titans, Thursday, Dec. 29, 2022, in Nashville, Tenn.",
+                                    after=published)
+    assert looks_like_photo_caption("Fans cheer at the stadium on December 31, 2026.", after=date(2026, 12, 30))   # a day on
+    assert _sentences(f"{lead} {hall}", published=published) == [lead, hall]
+    story = Story(id="a41d32f912c9ac48", source="CultureMap Fort Worth", source_kind="rss",
+                  title="William Shatner boldly goes to Arlington on heavy metal tour", summary=f"{lead} {hall}",
+                  url="https://fortworth.culturemap.com/news/entertainment/william-shatner-arlington-metal-tour/",
+                  published=published, category_hint="culture",
+                  extra={"feed_tags": ["Fort Worth", "Texas", "Local", "News", "Entertainment"], "scope": "local"})
+    copy = template_copy(story, settings, datetime(2026, 12, 30, 17, 42, tzinfo=timezone.utc))
+    assert not copy.skip and lead in copy.caption and hall in copy.caption, copy.caption
+
+
+def test_render_1466_one_wreck_told_twice_is_one_story(settings):
+    """Dec 30, render 1466: KENS 5's "Semi-truck hauling Pepsi overturns on I-30 near downtown Dallas" waited behind the day's
+    DFW/Texas share, one quiet evening (a gap fill, then the traffic cap's deferral) from going out the next morning, three
+    hours after FOX 4's "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing
+    traffic" went out. Two crash headlines on the same highway, in no two cities, with the same load or the same company's
+    truck are one wreck; a death, a charge, a name, a cause or the road's reopening is news of its own."""
+    from ftworthtv.filters import filter_stories, road_names, same_story, same_wreck
+    from ftworthtv.pipeline import run
+    from ftworthtv.state import State
+    kens = "Semi-truck hauling Pepsi overturns on I-30 near downtown Dallas"
+    kens_lead = ("An 18-wheeler was hauling Pepsi when it overturned in the westbound lanes of Interstate 30 near I-35E in "
+                 "downtown Dallas, officials said.")
+    fox = "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic"
+    fox_lead = ("An 18-wheeler struck a bridge on westbound I-30 near Lamar Street in downtown Dallas early Wednesday, "
+                "seriously injuring the driver and slowing morning traffic toward I-35E.")
+    assert not same_story(kens, fox)
+    assert road_names("Crash on IH 35W, Interstate 30, US 287 and Loop 820") == {"i-35w", "i-30", "hwy-287", "loop-820"}
+    assert road_names("Wreck on Highway 287 near the LBJ Freeway") == {"hwy-287", "i-635"}
+    for new, lead, posted, posted_lead in (
+            (kens, kens_lead, fox, ""), (fox, fox_lead, kens, ""), (kens, kens_lead, fox, fox_lead),
+            ("Pepsi truck crash snarls traffic in downtown Dallas", "An 18-wheeler hauling Pepsi overturned on westbound "
+             "I-30 near I-35E.", fox, ""),
+            ("Cattle truck rolls over on I-20 in Weatherford", "", "18-wheeler hauling cattle overturns on Interstate 20 "
+             "near Weatherford", ""),
+            ("Amazon truck overturns on Loop 820 in North Richland Hills", "", "Amazon delivery truck crashes on Loop 820, "
+             "lanes blocked", ""),
+            ("18-wheeler hauling beer crashes on IH-35W in Fort Worth", "", "Beer truck jackknifes on I-35W in north Fort "
+             "Worth", "")):
+        assert same_wreck(new, lead, posted, posted_lead), (new, posted)
+    for new, posted in (("Driver dies after semi-truck hauling Pepsi overturns on I-30 in Dallas", fox),        # a death
+                        ("I-30 lanes reopen after 18-wheeler hauling Pepsi strikes bridge in Dallas", fox),
+                        ("Police arrest driver in I-30 crash involving Pepsi truck in Dallas", fox),
+                        ("Semi-truck hauling Pepsi overturns on I-20 in Grand Prairie", fox),                  # another road
+                        ("Semi-truck hauling Pepsi overturns on I-30 in Arlington", fox),                      # another city
+                        ("18-wheeler crashes on I-30 in downtown Dallas", fox),                 # nothing says the same truck
+                        ("18-wheeler hauling chickens overturns on I-30 in Dallas", fox),                      # another load
+                        ("Pepsi announces new bottling plant in Dallas", fox),                                 # no crash
+                        ("Semi-truck hauling Pepsi overturns on I-35W in Fort Worth",
+                         "Semi-truck hauling Pepsi overturns on I-35E in Dallas"),
+                        ("Northbound I-35W crash in north Fort Worth", "Northbound I-35W crash in north Fort Worth slows "
+                         "traffic near Basswood")):                                             # a compass word tells nothing
+        assert not same_wreck(new, "", posted), (new, posted)
+
+    stories = {
+        "kens": Story(id="ab821301000615d0", source="KENS 5", source_kind="rss", title=kens, summary=kens_lead,
+                      url="https://www.kens5.com/article/traffic/semi-truck-pepsi-overturns-i-30-downtown-dallas/",
+                      published=datetime(2026, 12, 30, 17, 11, 51, tzinfo=timezone.utc)),
+        "fox": Story(id="cdf822143541d91c", source="FOX 4 Dallas-Fort Worth", source_kind="rss", title=fox, summary=fox_lead,
+                     url="https://www.fox4news.com/news/18-wheeler-hauling-pepsi-strikes-bridge-i-30-downtown-dallas",
+                     published=datetime(2026, 12, 30, 13, 9, 19, tzinfo=timezone.utc)),
+    }
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    held = datetime(2026, 12, 31, 2, 15, tzinfo=timezone.utc)
+    next_morning = datetime(2026, 12, 31, 12, 45, tzinfo=timezone.utc)
+    # alone, KENS 5's account is news, held for the next morning
+    state = State(settings.state_path)
+    state.defer("ab821301000615d0", kens, "daily cap for traffic reached", held)
+    state.save()
+    kept, dropped = filter_stories([stories["kens"]], settings, State(settings.state_path), next_morning)
+    assert len(kept) == 1, dropped
+    # ... but FOX 4's account of the same wreck went out at 8:31 that morning
+    state = State(settings.state_path)
+    state.data["posted"]["cdf822143541d91c"] = {"at": "2026-12-30T08:31:00-06:00", "category": "traffic", "scope": "dfw",
+                                                "kind": "rss", "source": "FOX 4 Dallas-Fort Worth", "title": fox}
+    state.save()
+    kept, dropped = filter_stories([stories["kens"]], settings, State(settings.state_path), next_morning)
+    assert not kept and dropped[0][1].startswith("same story already posted (another outlet or format): 18-wheeler "
+                                                 "hauling Pepsi"), dropped
+    # ... and the two accounts in one run are one draft, whichever comes first
+    state = State(settings.state_path)
+    state.data["posted"], state.data["deferred"] = {}, {}
+    state.save()
+    settings.max_posts = 3
+    for order in (("fox", "kens"), ("kens", "fox")):
+        report = run(settings, now=datetime(2026, 12, 30, 17, 30, tzinfo=timezone.utc), stories=[stories[k] for k in order],
+                     publisher_name="dryrun")
+        assert len(report.drafts) == 1, (order, [d.story.title for d in report.drafts], report.skipped)
+        assert any(r == "same story as one already chosen this run" for _, r in report.skipped), (order, report.skipped)
+        state = State(settings.state_path)
+        state.data["posted"], state.data["deferred"] = {}, {}
+        state.save()

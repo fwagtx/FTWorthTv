@@ -283,7 +283,7 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                 report.skipped.append((story, "a station's forecast already went out this morning"))
                 continue
         from .filters import (same_anniversary, same_block_incident, same_city_killing, same_hours_guide, same_killing,
-                              same_lawsuit_news, same_officer_arrests, same_safety_appeal, same_story)
+                              same_lawsuit_news, same_officer_arrests, same_safety_appeal, same_story, same_wreck)
         if any(same_story(story.title, d.story.title) or same_killing(story.title, story.summary or "", d.story.title)
                or same_city_killing(story.title, story.summary or "", d.story.title)                          # render 1264
                or same_anniversary(story.title, story.summary or "", d.story.title)                           # render 1331
@@ -293,6 +293,8 @@ def run(settings: Settings, *, now: datetime | None = None, stories: list[Story]
                or same_officer_arrests(story.title, story.summary or "", d.story.title)                       # render 1451
                or same_lawsuit_news(story.title, story.summary or "", d.story.title, d.story.summary or "")   # render 1465
                or same_lawsuit_news(d.story.title, d.story.summary or "", story.title, story.summary or "")
+               or same_wreck(story.title, story.summary or "", d.story.title, d.story.summary or "")          # render 1466
+               or same_wreck(d.story.title, d.story.summary or "", story.title, story.summary or "")
                for d in drafts):
             report.skipped.append((story, "same story as one already chosen this run"))
             continue

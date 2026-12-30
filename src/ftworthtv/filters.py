@@ -6389,6 +6389,90 @@ def same_lawsuit_news(title: str, summary: str, posted_title: str, posted_lead: 
     return bool(ct & cp and kt & kp)
 
 
+# Dec 30, render 1466: KENS 5's "Semi-truck hauling Pepsi overturns on I-30 near downtown Dallas" (11:11 am) waited behind the
+# day's DFW/Texas share, one quiet evening (a gap fill, then the traffic cap's deferral) from going out the next morning, three
+# hours after FOX 4's "18-wheeler hauling Pepsi strikes bridge on I-30 in downtown Dallas, injuring driver and slowing traffic"
+# went out at 8:31: one wreck, but the headlines share no multi-word name (same_incident), no death (same_fatal_incident) and
+# too few words for same_story ("semi-truck ... overturns" against "18-wheeler ... strikes bridge"). Two crash headlines that
+# name the same highway, no two cities, and the same load or the same company's truck are one wreck within two days. A
+# death, an arrest or a charge, a name, a cause or the road's reopening on the newer side only is news of its own
+SAME_WRECK_HOURS = 48
+_WRECK_RE = re.compile(r"\b(?:crash(?:es|ed)?|wreck(?:s|ed)?|collision|collides?|head-on|roll(?:s|ed)? over|rollover|"
+                       r"overturn(?:s|ed)?|flip(?:s|ped)?|jackknif(?:es|ed)|pile-?up)\b", re.I)
+_INTERSTATE_RE = re.compile(r"\b(?:I-\s?|IH[- ]?|Interstate\s+)(\d{1,3})([EW])?\b")
+_HIGHWAY_RE = re.compile(r"\b(?:(?:U\.?S\.?|State|Texas)\s+)?(?:Highway|Hwy\.?)\s*(\d{1,3})\b|\b(?:US|U\.S\.|SH|TX)[- ]?(\d{1,3})\b")
+_LOOP_RE = re.compile(r"\b(Loop|Spur|FM)[- ]?(\d{2,4})\b")
+_ROAD_NAMES = {"lbj freeway": "i-635", "stemmons freeway": "i-35e", "tom landry freeway": "i-30", "central expressway": "hwy-75",
+               "dallas north tollway": "dnt", "george bush turnpike": "pgbt", "bush turnpike": "pgbt",
+               "chisholm trail parkway": "ctp", "airport freeway": "hwy-183"}
+_LOAD_RE = re.compile(r"\b(?:hauling|carrying|loaded with|full of|filled with|transporting|packed with)\s+(?:an?\s+|the\s+|some\s+)?"
+                      r"(?:[\d,]+\s+(?:pounds|lbs\.?|tons|gallons)\s+of\s+)?([A-Za-z][\w'’&-]+)", re.I)
+_WRECK_VEHICLE_WORDS = frozenset({"semi", "semis", "semi-truck", "semi-trucks", "semi-trailer", "18-wheeler", "18-wheelers",
+                                  "tractor-trailer", "tractor-trailers", "big-rig", "rig", "truck", "trucks", "tanker", "pickup",
+                                  "suv", "car", "cars", "vehicle", "vehicles", "driver", "drivers", "crash", "wreck"})
+_WRECK_FACTS = (("death", re.compile(r"\b(?:killed|kills|dead|dies|died|death|deadly|fatal(?:ly)?)\b", re.I)),
+                ("charge", re.compile(r"\b(?:arrest(?:s|ed)?|charged|charges|DWI|DUI|intoxicat\w*|indicted)\b", re.I)),
+                ("name", re.compile(r"\b(?:identif(?:y|ies|ied)|named)\b", re.I)),
+                ("cause", re.compile(r"\b(?:cause[sd]?|blamed?)\b", re.I)),
+                ("reopen", re.compile(r"\b(?:reopen(?:s|ed|ing)?|lanes? (?:back )?open|cleared)\b", re.I)))
+
+
+def road_names(text: str) -> set[str]:
+    """The highways a headline names, one key a road however it is written: "I-30", "IH 30" and "Interstate 30" are "i-30";
+    "US 287", "Highway 287" and "Hwy. 287" are "hwy-287"; "Loop 820" is "loop-820" (render 1466)."""
+    text = text or ""
+    out = {f"i-{m.group(1)}{(m.group(2) or '').lower()}" for m in _INTERSTATE_RE.finditer(text)}
+    out |= {f"hwy-{m.group(1) or m.group(2)}" for m in _HIGHWAY_RE.finditer(text)}
+    out |= {f"{m.group(1).lower()}-{m.group(2)}" for m in _LOOP_RE.finditer(text)}
+    low = text.lower()
+    return out | {key for name, key in _ROAD_NAMES.items() if name in low}
+
+
+def _same_road(a: set[str], b: set[str]) -> bool:
+    """One highway in both: "i-35" is either of "i-35e" and "i-35w", which are two roads."""
+    if a & b:
+        return True
+    return any(x != y and x.startswith("i-") and y.startswith("i-") and x.rstrip("ew") == y.rstrip("ew")
+               and (x[-1].isdigit() or y[-1].isdigit()) for x in a for y in b)
+
+
+def _wreck_marks(text: str) -> set[str]:
+    """What tells one wreck from another on the same road: the load ("hauling Pepsi") and the names that are no place, no
+    road and no kind of vehicle ("Amazon", "Pepsi")."""
+    loads = {m.group(1).lower() for m in _LOAD_RE.finditer(text or "")}
+    names = {t for t in _brand_tokens(text) if not re.search(r"\d", t) and t not in _WRECK_VEHICLE_WORDS
+             and t not in ("interstate", "highway", "hwy", "loop", "spur", "freeway", "tollway", "expressway", "turnpike",
+                           "parkway", "txdot", "police", "officials", "downtown", "north", "south", "east", "west",
+                           "northbound", "southbound", "eastbound", "westbound")}
+    return {w for w in loads | names if w not in _WRECK_VEHICLE_WORDS and len(w) > 2}
+
+
+def same_wreck(title: str, summary: str, posted_title: str, posted_lead: str = "") -> bool:
+    """One wreck told twice (render 1466): a crash in both headlines, the same highway (the first sentence may name it), no
+    two cities, and the same load or company's name in both; a death, a charge, a name, a cause or the reopening on the newer
+    side only is news of its own."""
+    t, p = title or "", posted_title or ""
+    if not ((_WRECK_RE.search(t) or vehicle_strike(t)) and (_WRECK_RE.search(p) or vehicle_strike(p))):
+        return False
+    first = re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (summary or "").strip(), maxsplit=1)[0]
+    posted_first = re.split(r"(?<=[.!?])\s+(?=[\"“A-Z])", (posted_lead or "").strip(), maxsplit=1)[0]
+    if not _same_road(road_names(t) or road_names(first), road_names(p) or road_names(posted_first)):
+        return False
+    ct, cp = _headline_cities(t), _headline_cities(p)
+    if ct and cp and not ct & cp:
+        return False
+    if any(rx.search(t) and not rx.search(p) for _, rx in _WRECK_FACTS):
+        return False
+    mt, mp = _wreck_marks(t) | _wreck_marks(first), _wreck_marks(p) | _wreck_marks(posted_first)
+    if mt & mp:
+        return True
+    # a load one side names that the other's headline carries ("Cattle truck rolls over on I-20" / "hauling cattle")
+    loads_t = {m.group(1).lower() for m in _LOAD_RE.finditer(f"{t} {first}")}
+    loads_p = {m.group(1).lower() for m in _LOAD_RE.finditer(f"{p} {posted_first}")}
+    return (any(re.search(rf"\b{re.escape(w)}\b", p, re.I) for w in loads_t - _WRECK_VEHICLE_WORDS)
+            or any(re.search(rf"\b{re.escape(w)}\b", t, re.I) for w in loads_p - _WRECK_VEHICLE_WORDS))
+
+
 _PERSONNEL_RE = re.compile(r"\b(?:fires|fired|firing|relieved of|dismiss(?:es|ed|al)?|part(?:s|ed)? ways|parting ways|"
                            r"change in leadership|leadership change|coaching change|out as|ousts?|ousted|let go|"
                            r"resign(?:s|ed|ation)?|steps? down|stepping down)\b", re.I)
@@ -11213,6 +11297,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             continue
         twin = state.recent_post(now, hours=SAME_LAWSUIT_HOURS, match=lambda info: same_lawsuit_news(
             story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", "")))  # 1465
+        if twin:
+            dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
+            continue
+        twin = state.recent_post(now, hours=SAME_WRECK_HOURS, match=lambda info: same_wreck(
+            story.title, story.summary or "", info.get("title", ""), info.get("lead", "") or info.get("summary", "")))  # 1466
         if twin:
             dropped.append((story, f"same story already posted (another outlet or format): {twin[:60]}"))
             continue

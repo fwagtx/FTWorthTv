@@ -5,7 +5,7 @@ import difflib
 import json
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 from dateutil import parser as dtparse
 
@@ -1004,13 +1004,39 @@ _DAY_LIST_RE = re.compile(r"\b" + _CAPTION_WEEKDAY + r",? " + _CAPTION_MONTH + r
                           r"(?:" + _CAPTION_WEEKDAY + r"|" + _CAPTION_MONTH + r")\b")
 
 
-def looks_like_photo_caption(sentence: str) -> bool:
+# Dec 30, render 1466: CultureMap's "William Shatner boldly goes to Arlington on heavy metal tour" went to the writer with two
+# sentences, and the caption kept the first alone ("... William Shatner is kicking off a metal tour."): the second, "And it's
+# boldly going to Arlington Music Hall — an historic Art Deco auditorium at 224 N. Center St. in downtown Arlington — on March
+# 11, 2027.", ends on a date as a figure caption does, and "it's going to" is no notice word. A photo shows a day that has been;
+# a sentence that dates a day still to come (more than a day after the story was published) is the news of that day
+_FULL_DATE_RE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), ((?:19|20)\d{2})\b")
+_CAPTION_MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"),
+                                              start=1)}
+
+
+def _caption_dates(sentence: str) -> list[date]:
+    """The calendar dates a sentence names ("March 11, 2027", "Thursday, Dec. 29, 2022")."""
+    out = []
+    for m in _FULL_DATE_RE.finditer(sentence or ""):
+        try:
+            out.append(date(int(m.group(3)), _CAPTION_MONTHS[m.group(1).lower()], int(m.group(2))))
+        except ValueError:
+            continue
+    return out
+
+
+def looks_like_photo_caption(sentence: str, after: date | datetime | None = None) -> bool:
     """A page's figure caption scraped as the lead ("... at Nissan Stadium Thursday, Dec. 29, 2022, in Nashville, Tenn.") is not
-    news; a notice that dates the days to come so ("... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026") is."""
+    news; a notice that dates the days to come so ("... will be closed on Thursday, Dec. 24 and Friday, Dec. 25, 2026") is, and
+    so is any sentence that dates a day still to come after `after` (the story's publication; today when unknown: render
+    1466)."""
     if _PHOTO_CAPTION_RE.search(sentence):
         return True
     if _CAPTION_RE.search(sentence) or _WEEKDAY_DATE_RE.search(sentence):
-        return not (_NOTICE_RE.search(sentence) or _DAY_LIST_RE.search(sentence))
+        if _NOTICE_RE.search(sentence) or _DAY_LIST_RE.search(sentence):
+            return False
+        ref = after.date() if isinstance(after, datetime) else (after or datetime.now().date())
+        return not any(d > ref + timedelta(days=1) for d in _caption_dates(sentence))
     return False
 
 
@@ -2011,9 +2037,11 @@ def cut_spliced_stat_line(sentence: str) -> str:
     return m.group("head").rstrip(" ,") + "." if m else sentence
 
 
-def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "") -> list[str]:
+def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, title: str = "",
+               published: datetime | None = None) -> list[str]:
     """Complete, boilerplate-free sentences from the lead of an article summary, in order (later paragraphs of a scraped
-    page can belong to another item, so only the first `lead` characters are considered)."""
+    page can belong to another item, so only the first `lead` characters are considered). `published` dates the story, so
+    that a sentence dating a day still to come is never read as a photo's caption (render 1466)."""
     out: list[str] = []
     text = PLAYER_PLACEHOLDER_RE.sub(" ", collapse_ws(text or ""))     # a video player's placeholder is not the article
     if title:
@@ -2193,7 +2221,7 @@ def _sentences(text: str, max_n: int = 4, limit: int = 220, lead: int = 650, tit
             continue                                          # "“We just have to see ...”" with its speaker gone (render 1181)
         if _PROMO_SENTENCE_RE.search(part):
             continue                                          # "The ultimate feel-good show ... presented by PNC Bank" (Nov 24)
-        if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part):
+        if is_boilerplate(part) or part.endswith(("…", "...")) or looks_like_photo_caption(part, after=published):
             continue                                          # photo captions end with a date: "...at the Capitol, on November 16, 2026."
         money = {m.lower().replace(" ", "") for m in _MONEY_RE.findall(part)}
         terms = sentence_terms(part) | race_result_terms(part)
@@ -3114,14 +3142,14 @@ def dallas_caption(story: Story, settings: Settings, now: datetime, category: st
     # "Rep. Eddie Morales Jr. of Eagle Pass filed House Bill 410. It would make it illegal for ICE agents in Texas to cover
     #  their faces." / "Supporters say agents should be identifiable. ICE says masks protect agents from being targeted."
     first = _tidy(story.title, story.summary or "")
-    sents = _sentences(story.summary, title=story.title) if story.summary else []
+    sents = _sentences(story.summary, title=story.title, published=story.published) if story.summary else []
     if sents and category == "weather":   # Dec 10, render 741: an evening post of a forecast whose day is spent
         local = now.astimezone(settings.tz) if now.tzinfo else now
         if len(drop_spent_day(sents, local)) < len(sents):
             # out of the text before the sentences are picked: Friday's "temperatures climb into the upper 60s to 70" is no
             # repeat of a Thursday "temperatures climb into the mid-60s" that is no longer there
             rest = " ".join(drop_spent_day(_split_sentences(collapse_ws(story.summary or "")), local))
-            sents = _sentences(rest, title=story.title) if rest.strip() else []
+            sents = _sentences(rest, title=story.title, published=story.published) if rest.strip() else []
     dated = arrest_date_sentence(story.summary or "", story.published, sents) if sents else ""
     if dated:                             # a months-old arrest is dated, never told as the night's (render 1135)
         sents = sents[:3] + [dated]
