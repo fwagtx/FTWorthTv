@@ -3483,12 +3483,22 @@ def other_metro_forecast(source: str, title: str, url: str) -> bool:
 # team is playing. A coach or a betting line talking about the weather ("Sarkisian emphasizes ball security with heavy rain in
 # Rose Bowl forecast") is still the game's story, and a forecast for a game at home is our weather
 _GAME_WORDS = r"(?:bowl|games?|kickoff|kick-off|tailgat\w*|playoffs?|quarterfinals?|semifinals?|title game|championship game)"
+# Dec 30, render 1462: KXAN's "Rain or shine: Texas Longhorn fans prepare for rainy Rose Bowl 2027" ("Longhorns headed to
+# Southern California will need to pack more than just their burnt orange for the Rose Bowl") neither asked about the weather
+# nor named a forecast, so it passed as a Texas sports story and was drafted as a text card: fans getting ready, packing or
+# bracing for the weather at a game played far from here is that city's weather too. The team getting ready for it ("Texas
+# prepares for rainy Rose Bowl") is still the game's story, as a coach on the weather is
+_GAME_WEATHER_WORDS = (r"(?:rain(?:y|-soaked|-drenched)?|soggy|wet|stormy|storms?|snowy?|icy|windy|wintry|frigid|freezing|"
+                       r"chilly|cold|drizzl(?:e|y))")
 _GAME_FORECAST_RES = (
     re.compile(r"^(?:what|which)(?:'s| is)? (?:the )?(?:kind of |type of |sort of )?weather\b.*\b" + _GAME_WORDS + r"\b", re.I),
     re.compile(r"^(?:an? |the )?(?:early |updated |latest |first |final |extended |game[- ]?day )?(?:weather )?(?:forecast|outlook)s? "
                r"(?:for|at|in|ahead of)\b.*\b" + _GAME_WORDS + r"\b", re.I),
     re.compile(r"^(?:\S+\s+){0,4}?" + _GAME_WORDS + r"\s+(?:weather\s+)?(?:forecast|weather|outlook)\b", re.I),
     re.compile(r"^(?:will it|will the weather|how (?:cold|hot|wet|warm|rainy) will it)\b.*\b" + _GAME_WORDS + r"\b", re.I),
+    re.compile(r"\bfans?\b(?:\s+\S+){0,3}?\s+(?:prepar\w*|brac\w*|pack\w*|gear(?:s|ing)?\s+up|get(?:s|ting)?\s+ready)"
+               r"(?:\s+\S+){0,3}?\s+for\s+(?:an?\s+|the\s+)?(?:possibly\s+|potentially\s+|likely\s+|very\s+)?"
+               + _GAME_WEATHER_WORDS + r"\b[^.?!:;]{0,40}?\b" + _GAME_WORDS + r"\b", re.I),             # render 1462
 )
 # where the game is: a bowl played away from the Metroplex (not the Cotton, First Responder, Armed Forces or Frisco Bowl), fans
 # travelling to it, or "in <a place>"
@@ -3504,8 +3514,8 @@ _HOME_GAME_PLACES = ("dallas", "frisco", "irving", "plano", "denton", "mckinney"
 
 def away_game_forecast(title: str, summary: str = "") -> bool:
     """'What kind of weather should the traveling Longhorns fans expect at the 2027 Rose Bowl?', 'Early forecast for the 2026
-    Rose Bowl game': the headline is the weather for a game, the game is played somewhere else, and neither the headline nor
-    its teaser names a place of ours (render 1413)."""
+    Rose Bowl game', 'Texas Longhorn fans prepare for rainy Rose Bowl 2027': the headline is the weather for a game, the game
+    is played somewhere else, and neither the headline nor its teaser names a place of ours (renders 1413, 1462)."""
     t = (title or "").strip()
     if not any(rx.search(t) for rx in _GAME_FORECAST_RES):
         return False

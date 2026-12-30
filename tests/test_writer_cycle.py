@@ -19986,3 +19986,34 @@ def test_render_1459_a_caption_that_looks_ahead_to_a_time_today_goes_out_before_
                                                      start=datetime(2026, 12, 30, 15, 50, tzinfo=timezone.utc))}
     late = rows["b73eb3f093cfe006"]
     assert late["at"] == "2026-12-30T11:01:00-06:00" and late["caption"].startswith(f"{lead}\n\n{tail}") and not late["problems"]
+
+
+def test_render_1462_fans_getting_ready_for_the_weather_at_a_game_elsewhere_is_that_citys_weather(settings, tmp_path):
+    """Dec 30, render 1462: KXAN's "Rain or shine: Texas Longhorn fans prepare for rainy Rose Bowl 2027" ("Longhorns headed to
+    Southern California will need to pack more than just their burnt orange for the Rose Bowl") neither asked about the
+    weather nor named a forecast, so the render 1413 rule let it through as a Texas sports story and it was drafted as a text
+    card. Fans getting ready, packing or bracing for the weather at a game played far from here is that city's weather; the
+    team getting ready for it is the game's story, and fans getting ready for a game at home, or for the trip, are not weather."""
+    from ftworthtv.filters import away_game_forecast, filter_stories
+    from ftworthtv.state import State
+    kxan = "Rain or shine: Texas Longhorn fans prepare for rainy Rose Bowl 2027"
+    lead = "Longhorns headed to Southern California will need to pack more than just their burnt orange for the Rose Bowl."
+    assert away_game_forecast(kxan, lead)
+    assert away_game_forecast(kxan)
+    assert away_game_forecast("Longhorns fans pack ponchos for a soggy Rose Bowl")
+    assert away_game_forecast("Cowboys fans brace for frigid playoff game in Green Bay")
+    # the team on the weather is the game's story; a game at home is our weather; the trip alone is not weather
+    assert not away_game_forecast("Texas prepares for rainy Rose Bowl",
+                                  "Steve Sarkisian had the Longhorns practice with wet footballs.")
+    assert not away_game_forecast("Fans prepare for a cold Cotton Bowl at AT&T Stadium")
+    assert not away_game_forecast("TCU fans gear up for frigid home game Saturday")
+    assert not away_game_forecast("Longhorns fans prepare for the Rose Bowl trip")
+
+    now = datetime(2026, 12, 30, 15, 42, tzinfo=timezone.utc)
+    story = Story(id="r1462-kxan", source="KXAN Austin", source_kind="rss", title=kxan, summary=lead,
+                  url="https://www.kxan.com/sports-general/rain-or-shine-texas-longhorn-fans-prepare-for-rainy-rose-bowl-2027/",
+                  published=datetime(2026, 12, 30, 15, 25, 2, tzinfo=timezone.utc),
+                  extra={"feed_tags": ["Sports", "Austin", "Local", "News", "Texas", "Top Stories"]})
+    kept, dropped = filter_stories([story], settings, State(tmp_path / "state.json"), now)
+    assert not kept, kept
+    assert dropped[0][1] == "another region's weather: the forecast for a game played elsewhere", dropped
