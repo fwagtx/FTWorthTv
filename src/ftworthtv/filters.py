@@ -386,7 +386,24 @@ def shopping_guide(title: str, url: str = "") -> bool:
         return True                     # ... or "X is half off for the next several hours": a deal post (render 761)
     if _PRICE_LED_RE.search(t) and not _HOUSING_PRICE_RE.search(t):
         return True                     # "... Bundle for as Little as $400": a deal post (render 860)
-    return any(seg in (url or "").lower() for seg in _AFFILIATE_PATHS)
+    if not any(seg in (url or "").lower() for seg in _AFFILIATE_PATHS):
+        return False
+    return not store_news_headline(t)   # a station's shopping section files its store news too (render 1470)
+
+
+# Dec 30, render 1470: WFAA's "Viral video shows bird inside seafood case in North Texas H-E-B store" (the Frisco H-E-B, its
+# feed says) was dropped as a shopping guide for its link alone: TEGNA's stations file their store news under
+# /article/life/shopping/, beside their deal posts. A link's shopping section marks a guide only when the headline could be
+# one: a headline that puts what happened in a place of ours (North Texas, a city, H-E-B) and names no gift, deal, sale or buy
+# is the store's news, and is judged as news
+_GUIDE_WORDS_RE = re.compile(r"\b(?:gifts?|deals?|sales?|discounts?|coupons?|promo|shop|shopping|shoppers|buy|buying|best|"
+                             r"top \d+|where to|how to|here['’]s|picks|must[- ]haves?|essentials|wishlist|under \$\d+|"
+                             r"\d+% off)\b", re.I)
+
+
+def store_news_headline(title: str) -> bool:
+    """'Viral video shows bird inside seafood case in North Texas H-E-B store': a place of ours and no shopping word."""
+    return any(w in _plain(title or "") for w in PLACE_WORDS) and not _GUIDE_WORDS_RE.search(title or "")
 
 
 _BETTING_RE = re.compile(r"\b(best bets?|best picks|odds,? (?:and )?(?:picks?|predictions?|lines?|spreads?)|(?:picks?|predictions?),? (?:picks?,? )?(?:and )?odds|"
@@ -9275,6 +9292,19 @@ def slug_local_relevance(story: Story, keywords: list[str]) -> int:
     return local_relevance(_dc.replace(story, title=f"{story.title} {slug}"), keywords)
 
 
+# Dec 30, render 1470: the Dallas Cowboys' own "Brian Schottenheimer: 'Not a Lot of Love Lost Between the Teams' | Press
+# Conference" scored 1 (the team named in its description only) and was dropped as not local enough, as render 1402's press
+# conference would have been once the blocklist let it by. A team's channel names its team in none of its titles: the
+# channel's own filter keeps only its press conferences, highlights and moves, and its name is the headline's team
+def channel_local_relevance(story: Story, keywords: list[str]) -> int:
+    """The local score with a team channel's name read before its title: "Dallas Cowboys: Brian Schottenheimer: ..."."""
+    import dataclasses as _dc
+    channel = str((story.extra or {}).get("channel") or story.source or "").strip()
+    if not channel:
+        return 0
+    return local_relevance(_dc.replace(story, title=f"{channel}: {story.title}"), keywords)
+
+
 # Dec 29, render 1446: WFAA's "North Texas man arrested in connection with arson investigation following police chase, officials
 # say" (its one sentence: "According to the Haltom City Police Department, officers recognized the suspect as a resident of the
 # home on fire in a car, and tried to pull them over.") scored 1 locally, for Haltom City in its lead, and was dropped as another
@@ -9903,6 +9933,14 @@ _NOT_EVENTS_RE = re.compile(r"\bfair(?=\s+(?:maps?|districts?|redistricting|line
                             r"\b(?:lottery|lotto|scratch[- ]?off|scratchers?|powerball|mega millions|parking|speeding|traffic|"
                             r"red[- ]light|toll|citation)\s+tickets?\b",
                             re.I)
+# Dec 30, render 1470: KXAN's "Lottery buyers in Texas will need IDs starting Jan. 1" (its feed: "... and will be limited to
+# 100 tickets per transaction") was filed as events for "tickets" and dropped as another metro's event: render 1403 read away
+# the tickets a story calls lottery tickets, and this one says only "tickets". In a story about the state's lottery games every
+# ticket is a lottery ticket; a concert's ticket lottery ("a lottery for World Cup tickets") is not one of those games
+_LOTTERY_GAME_RE = re.compile(r"\b(?:texas lottery|lottery (?:players?|buyers?|retailers?|sales|winners?|jackpots?|prizes?|"
+                              r"commission|games?|drawings?|terminals?|purchases?|ids?)|lotto|powerball|mega millions|"
+                              r"scratch[- ]?offs?|scratchers?)\b", re.I)
+_TICKETS_RE = re.compile(r"\btickets?\b", re.I)
 # Dec 24, render 1231: CultureMap's lead "Ella Langley's Fort Worth-shot music video made headlines" scored a crime word: a
 # place or a word joined to "shot" by a hyphen ("Fort Worth-shot", "locally-shot", "a flu-shot clinic", "a long-shot bid")
 # says where something was filmed or what kind of shot it was, and nobody was shot: read away for the crime desk alone
@@ -10649,6 +10687,8 @@ def infer_category(story: Story) -> str:
             continue
         # fair maps are no fair (render 985): the adjective is read away for the events desk alone
         t, tt = (_NOT_EVENTS_RE.sub(" ", text), _NOT_EVENTS_RE.sub(" ", title)) if cat == "events" else (text, title)
+        if cat == "events" and _LOTTERY_GAME_RE.search(text):     # a lottery story's tickets are lottery tickets (render 1470)
+            t, tt = _TICKETS_RE.sub(" ", t), _TICKETS_RE.sub(" ", tt)
         if cat == "business":                  # a food bank is no bank (render 1089)
             t, tt = _NOT_BANK_RE.sub(" ", t), _NOT_BANK_RE.sub(" ", tt)
         if cat == "crime":                     # a Fort Worth-shot music video was filmed here (render 1231)
@@ -11507,6 +11547,11 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
             # a station's headline that names no place or team is read with its link's slug, its second headline: NBC 5's
             # "Jerry: 'There will be some changes' ..." is filed under ".../cowboys-owner-gm-jerry-..." (render 1428)
             story.relevance = max(story.relevance, slug_local_relevance(story, keywords))
+        if not story.always_relevant and story.relevance < min_rel and story.source_kind == "video" and \
+                story.category_hint == "sports" and headline_names_no_place(story, rel):
+            # a team's own channel names the team in none of its titles: the Cowboys' "Brian Schottenheimer: ... | Press
+            # Conference" is the Cowboys' news, and the channel's name is its headline's team (render 1470)
+            story.relevance = max(story.relevance, channel_local_relevance(story, keywords))
         if not story.always_relevant and story.relevance < min_rel and story.source_kind == "rss" and \
                 not story.extra.get("national"):
             # a headline that names the region where its city would go takes the Tarrant city its story opens with: WFAA's

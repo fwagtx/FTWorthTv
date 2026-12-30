@@ -20324,3 +20324,75 @@ def test_render_1469_a_ban_on_prediction_markets_is_news_about_betting_not_a_pic
               "Where Cowboys playoff chances stand entering NFL Week 13, according to Kalshi"):
         assert betting_promo(t), t
     assert betting_promo("Texas lawmakers ban prediction markets", "Use promo code FW250 to get $250 in bonus bets.")
+
+
+def test_render_1470_a_lottery_storys_tickets_are_lottery_tickets():
+    """Dec 30, render 1470: KXAN's "Lottery buyers in Texas will need IDs starting Jan. 1" ("... and will be limited to 100
+    tickets per transaction") was filed as events for "tickets" and dropped as another metro's event."""
+    from ftworthtv.filters import infer_category
+    ids = Story(id="kxan-lottery", source="KXAN Austin", source_kind="rss",
+                title="Lottery buyers in Texas will need IDs starting Jan. 1",
+                summary="Starting January 1, 2027, Texas lottery players will be required to provide identification for all "
+                        "purchases and will be limited to 100 tickets per transaction.",
+                url="https://www.kxan.com/news/texas/lottery-buyers-in-texas-will-need-ids-starting-jan-1/",
+                published=datetime(2026, 12, 30, 17, 30, tzinfo=timezone.utc))
+    assert infer_category(ids) != "events"
+    jackpot = Story(id="pb", source="NBC 5 DFW", source_kind="rss", title="Powerball jackpot climbs to $900 million",
+                    summary="Tickets for Saturday's drawing are on sale at stores across Fort Worth.", url="u")
+    assert infer_category(jackpot) != "events"
+    # a show's ticket lottery is still the events desk's: the draw is for concert tickets, not one of the state's games
+    draw = Story(id="tix", source="CultureMap Fort Worth", source_kind="rss",
+                 title="Fans can enter a lottery for tickets to the Dickies Arena concert", summary="", url="u")
+    assert infer_category(draw) == "events"
+    concert = Story(id="tix2", source="CultureMap Fort Worth", source_kind="rss",
+                    title="Tickets on sale Friday for Dickies Arena concert", summary="", url="u")
+    assert infer_category(concert) == "events"
+
+
+def test_render_1470_a_stations_shopping_section_files_its_store_news(settings):
+    """Dec 30, render 1470: WFAA's "Viral video shows bird inside seafood case in North Texas H-E-B store" was dropped as a
+    shopping guide for its link alone (TEGNA files store news under /article/life/shopping/)."""
+    from ftworthtv.filters import filter_stories, shopping_guide, store_news_headline
+    from ftworthtv.state import State
+    title = "Viral video shows bird inside seafood case in North Texas H-E-B store"
+    url = "https://www.wfaa.com/article/life/shopping/heb-bird-video-frisco-texas-seafood/287-e7577bf1"
+    assert store_news_headline(title)
+    assert not shopping_guide(title, url)
+    # a guide in the same section, and a guide whose headline names no place, are still guides
+    for t, u in (("H-E-B holiday deals: what to buy this week", "https://www.wfaa.com/article/life/shopping/heb-deals/287-x"),
+                 ("Best gifts for Texans this Christmas", "https://www.wfaa.com/article/life/shopping/best-gifts/287-y"),
+                 ("The Best Home Saunas To Turn Your Home Into a Relaxing Spa",
+                  "https://www.billboard.com/culture/product-recommendations/best-home-saunas-1235/"),
+                 ("These Limited-Edition Candles Are Selling Out", "https://www.billboard.com/shopping/candles-1236/")):
+        assert shopping_guide(t, u), t
+    now = datetime(2026, 12, 30, 19, 12, tzinfo=timezone.utc)
+    story = Story(id="wfaa-heb", source="WFAA", source_kind="rss", title=title,
+                  summary="According to the woman who shared the video with WFAA, this happened at the Frisco H-E-B off U.S. "
+                          "Highway 380 and University Drive.",
+                  url=url, published=datetime(2026, 12, 30, 17, 40, tzinfo=timezone.utc))
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["wfaa-heb"], dropped
+    assert kept[0].extra.get("scope") == "dfw"                  # Frisco's store: the DFW share's, judged as news
+
+
+def test_render_1470_a_team_channels_press_conference_is_the_teams_news(settings):
+    """Dec 30, render 1470: the Dallas Cowboys' own "Brian Schottenheimer: 'Not a Lot of Love Lost Between the Teams' | Press
+    Conference" was dropped as not local enough (relevance 1): its title names the coach, its channel the team."""
+    from ftworthtv.filters import filter_stories
+    from ftworthtv.state import State
+    now = datetime(2026, 12, 30, 19, 12, tzinfo=timezone.utc)
+    title = "Brian Schottenheimer: \u201cNot a Lot of Love Lost Between the Teams\u201d | Press Conference"
+    summary = "Head coach Brian Schottenheimer previews the Cowboys' season finale against the New York Giants."
+
+    def video(channel, sid):
+        return Story(id=sid, source=channel, source_kind="video", category_hint="sports", title=title, summary=summary,
+                     url=f"https://www.youtube.com/watch?v={sid}", published=datetime(2026, 12, 30, 18, 0, tzinfo=timezone.utc),
+                     extra={"video_id": sid, "channel": channel})
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    kept, dropped = filter_stories([video("Dallas Cowboys", "dc1")], settings, State(settings.state_path), now)
+    assert [s.id for s in kept] == ["dc1"], dropped
+    assert kept[0].relevance >= 2 and kept[0].extra.get("scope") == "local"
+    # a channel that is not the team's gets no such reading: the league's upload of the same press conference is not local
+    kept, dropped = filter_stories([video("NFL", "nfl1")], settings, State(settings.state_path), now)
+    assert not kept and dropped[0][1].startswith("not local enough"), dropped
