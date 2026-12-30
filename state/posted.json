@@ -868,6 +868,11 @@
       "reason": "daily cap for crime reached",
       "title": "Family remembers Irving man fatally shot by police during mental health call"
     },
+    "23e5116906facd82": {
+      "at": "2026-12-30T04:54:22.372496+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Wyatt Johnston scores twice as Dallas Stars fall to Ottawa Senators"
+    },
     "31a61740b9f802b5": {
       "at": "2026-12-28T22:45:19.144385+00:00",
       "reason": "daily cap for crime reached",
@@ -998,6 +1003,11 @@
       "reason": "daily cap for crime reached",
       "title": "Murder suspect called family, hid phone after shooting 16-year-old Dallas teen, docs show"
     },
+    "d5c142451929af66": {
+      "at": "2026-12-30T04:54:22.372470+00:00",
+      "reason": "daily cap for sports reached",
+      "title": "Cooper Flagg drops 39-point triple-double as Mavs beat Heat 115-99"
+    },
     "df583f7db8383ccd": {
       "at": "2026-12-29T17:40:48.148093+00:00",
       "reason": "daily cap for other reached",
@@ -1032,6 +1042,11 @@
       "at": "2026-12-29T17:40:48.148091+00:00",
       "reason": "daily cap for other reached",
       "title": "16 states are raising their minimum wage in 2027, while Texas remains at $7.25 ... again"
+    },
+    "ff474f162226cb0f": {
+      "at": "2026-12-30T04:54:22.372500+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "\"I'm hit multiple times\": 2 teens face charges for ambush shooting of Dallas officer"
     }
   },
   "flags": {},
