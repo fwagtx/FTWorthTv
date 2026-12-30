@@ -4713,6 +4713,14 @@ _HANDED_LOSS = (r"(?:sends?|sent|sending|hands?|handed|handing|deals?|dealt|deal
 _RESULT_RE = re.compile(r"\b(?:falls? to|fell to|tops?|topped|beats?|edges?|edged|routs?|routed|blows? out|blew out|wins? over|"
                         r"loss to|loses to|lost to|comes? up short|came up short|seals?|sealed|holds? on|held on|knocks? off|"
                         r"outduels?|takes? down|dominates?|dominated|crush(?:es|ed)?|cruises? past|rolls? past|rall(?:y|ies|ied) past|"
+                        # Dec 30, render 1454: NBC 5 DFW's "Toolson's 14 points, Harding's double-double push TCU past Oral
+                        # Roberts" (out at 6:26) read as no result, so TCU Athletics' "Win Streak hits Seven with 78-67 win over
+                        # Oral Roberts" was drafted as news of its own two hours later. Players, a run or a shot that push, lift,
+                        # carry, power, propel, lead or send a named team past or over a named opponent tell its win; a bill that
+                        # pushes the state "over the limit" names no opponent
+                        r"(?:push(?:es|ed)?|lift(?:s|ed)?|propel(?:s|led)?|carr(?:y|ies|ied)|power(?:s|ed)?|leads?|led|"
+                        r"sends?|sent)\s+(?:the\s+)?(?-i:(?:No\. \d+ |#\d+ )?[A-Z])[\w'’.&-]*(?:\s+(?-i:[A-Z])[\w'’.&-]*){0,3}"
+                        r"\s+(?:past|over)\s+(?-i:(?:No\. \d+ |#\d+ )?[A-Z])\w*|"
                         # Dec 19, render 1052: ESPN's "Texas rolls over Boise State, setting up quarterfinal date vs. Wake in Rose
                         # Bowl" went out at 7:51 as no result ("rolls past" was one, "rolls over" was not), so NBC 5 DFW's "Manning
                         # and Wingo power No. 5 Texas over No. 12 Boise State 44-18 in CFP first round" was another game and waited

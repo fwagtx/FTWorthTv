@@ -3371,8 +3371,12 @@ def strip_emoji(text: str) -> str:
 def name_the_womens_team(caption: str, headline: str, source: str, url: str) -> str:
     """Nov 28, render 346: TCU women's basketball's "No. 15 TCU led by as many as 21 points ... 89-74 victory over Mississippi
     State" never said which TCU team played; the men's team was playing the same week. When a team's own feed is a women's
-    sport and neither the caption nor the headline says "women", the school's first mention names the team."""
+    sport and neither the caption nor the headline says "women", the school's first mention names the team. Only a team's own
+    feed ("TCU Athletics (women's basketball)") names a team: Dec 30, render 1454, CBS Texas's video of county officials'
+    swearing-in was credited "Video: CBS Texas women's basketball on YouTube"."""
     from .images.subject import story_sport
+    if not re.search(r"\bAthletics\b", source or ""):
+        return caption
     sport = story_sport(source, url)
     if not sport.startswith("women's") or re.search(r"\bwom[ae]n|\blady\b", f"{caption} {headline}", re.I):
         return caption

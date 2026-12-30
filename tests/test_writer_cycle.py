@@ -19562,3 +19562,74 @@ def test_render_1453_another_states_park_office_photographs_its_own_state(settin
     assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=True) is None
     monkeypatch.setattr(providers, "_search_each", lambda q, s: iter([[grayson]]))
     assert find_photo(query, settings, fallback=False, story_text=story, headline=title, home_story=False) is grayson
+
+
+def test_render_1454_players_who_push_a_team_past_an_opponent_tell_its_win(settings):
+    """Dec 30, render 1454: NBC 5 DFW's "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts" went out at
+    6:26 am and read as no game result, so TCU Athletics' own recap of the same game, "Win Streak hits Seven with 78-67 win
+    over Oral Roberts", was drafted two hours later as news of its own. Players, a run or a shot that push, lift, carry, power,
+    propel, lead or send a named team past or over a named opponent tell its win; a bill that pushes the state over a limit,
+    or a council that pushes a vote past January, names no opponent."""
+    from ftworthtv.filters import _RESULT_RE, filter_stories, same_game, same_game_told
+    from ftworthtv.models import PostCopy, PostDraft, PublishResult
+    from ftworthtv.state import State
+    posted = "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts"
+    recap = "Win Streak hits Seven with 78-67 win over Oral Roberts"
+    lead = ("FORT WORTH – A late scoring run allowed TCU to pull away in a 78-67 win over Oral Roberts on Tuesday in "
+            "Schollmaier Arena.")
+    assert same_game_told(recap, lead, posted) and same_game(recap, posted)
+    for won in (posted, "Cooper Flagg leads Mavericks past Bucks 119-104", "Oettinger's 30 saves lift Stars past Jets",
+                "Manning powers No. 5 Texas over Boise State", "Late 3 sends TCU past Baylor",
+                "Harding carries the Horned Frogs past Kansas State", "Sykes Three Lifts TCU over Notre Dame, 76-73"):
+        assert _RESULT_RE.search(won), won
+    for other in ("Bill pushes Texas over the limit", "Storm pushes temperatures past 100", "Council pushes vote past January",
+                  "Rain sends Fort Worth over its yearly total", "Abbott leads Texas over the hump",
+                  "Officers led the man past the barricade"):
+        assert not _RESULT_RE.search(other), other
+
+    now = datetime(2026, 12, 30, 13, 12, tzinfo=timezone.utc)          # the 7:11 render, 46 minutes after the post
+    settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+    state = State(settings.state_path)
+    first = Story(id="de6a75451b809229", source="NBC 5 DFW", source_kind="rss", title=posted, summary="",
+                  url="https://www.nbcdfw.com/news/sports/ncaab/toolsons-14-points-hardings-double-double-push-tcu-past-oral-"
+                      "roberts-ahead-of-big-12-play/4122941/", category_hint="sports",
+                  published=datetime(2026, 12, 30, 4, 40, tzinfo=timezone.utc), extra={"scope": "local"})
+    state.record(PostDraft(story=first, copy=PostCopy(category="sports", headline="h", caption="c", first_comment=""),
+                           writer="template"),
+                 PublishResult(ok=True, publisher="dryrun", post_id="494003707"), datetime(2026, 12, 30, 12, 26, tzinfo=timezone.utc),
+                 "2026-12-30")
+    again = Story(id="b885ea868cfa1f06", source="TCU Athletics (men's basketball)", source_kind="rss", title=recap, summary=lead,
+                  url="https://gofrogs.com/news/2026/12/29/mens-basketball-win-streak-hits-seven-with-78-67-win-over-oral-roberts",
+                  category_hint="sports", published=datetime(2026, 12, 30, 5, 6, tzinfo=timezone.utc), extra={"scope": "local"})
+    kept, dropped = filter_stories([again], settings, state, now)
+    assert not kept and dropped[0][1].startswith("same story already posted"), dropped
+
+
+def test_render_1454_a_video_id_names_no_sport_and_a_station_is_no_team(settings):
+    """Dec 30, render 1454: CBS Texas's YouTube video of newly elected county officials' swearing-in (W4DyUGwBb-k) went to the
+    writer credited "Video: CBS Texas women's basketball on YouTube": the sport check read "wBb" inside the video's id as the
+    women's basketball slug, and the women's-team rule named the station as the team. A slug is a whole word of a team feed's
+    title or its URL, a video's id is no slug, and only a team's own feed ("TCU Athletics (women's basketball)") names a team."""
+    from ftworthtv.images.subject import story_sport
+    from ftworthtv.writer import name_the_womens_team, write_copy
+    url = "https://www.youtube.com/watch?v=W4DyUGwBb-k"
+    assert story_sport("CBS Texas", url) == ""
+    assert story_sport("NBC 5 DFW", "https://youtu.be/ab-wbb-cdefg") == ""
+    assert story_sport("TCU Athletics (women's basketball)",
+                       "https://gofrogs.com/news/2026/12/20/womens-basketball-tcu-holds-off-cincinnati") == "women's basketball"
+    assert story_sport("WFAA", "https://www.wfaa.com/article/sports/ncaa/college-football/x/287-1") == "football"
+    assert story_sport("NBC 5 DFW", "https://www.nbcdfw.com/news/local/swbbq-pitmasters/4122950/") == ""
+    cap = "Video: CBS Texas on YouTube"
+    assert name_the_womens_team(cap, "Newly elected officials to be sworn in", "CBS Texas", url) == cap
+    assert name_the_womens_team("CBS Sports ranks TCU No. 12.", "x", "CBS Sports",
+                                "https://www.cbssports.com/womens-basketball/news/x/") == "CBS Sports ranks TCU No. 12."
+
+    now = datetime(2026, 12, 30, 13, 12, tzinfo=timezone.utc)
+    video = Story(id="15f61c8fa668eab5", source="CBS Texas", source_kind="video", url=url, category_hint="politics",
+                  title="Newly elected North Texas officials to be sworn in to kick off 2027",
+                  summary="County leaders and judges will hold a midnight swearing-in ceremony. The new Tarrant County judge is "
+                          "among those being sworn in.",
+                  published=datetime(2026, 12, 30, 12, 54, tzinfo=timezone.utc),
+                  extra={"video_id": "W4DyUGwBb-k", "channel": "CBS Texas", "handle": "@CBSTexas", "scope": "dfw"})
+    copy, _ = write_copy(video, settings, now, force_template=True)
+    assert "Video: CBS Texas on YouTube" in copy.caption and "basketball" not in copy.caption, copy.caption

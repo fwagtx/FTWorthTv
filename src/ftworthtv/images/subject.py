@@ -1561,11 +1561,19 @@ _SPORT_SLUGS = (("women's basketball", ("womens-basketball", "women's basketball
                 ("golf", ("golf",)), ("tennis", ("tennis",)), ("track and field", ("track-and-field", "track and field")))
 
 
+_SPORT_SLUG_RES = tuple((name, re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(s) for s in slugs) + r")(?![a-z0-9])"))
+                        for name, slugs in _SPORT_SLUGS)
+# a YouTube video's id is eleven random letters, digits, dashes and underscores: no slug of a sport
+_VIDEO_ID_RE = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/)[\w-]+", re.I)
+
+
 def story_sport(source: str, url: str) -> str:
     """The sport a team's own feed names in its title or its URL ("TCU Athletics (women's basketball)",
-    gofrogs.com/news/.../womens-basketball-...): the story's text may never say it."""
-    blob = f"{source or ''} {url or ''}".lower()
-    return next((name for name, slugs in _SPORT_SLUGS if any(sl in blob for sl in slugs)), "")
+    gofrogs.com/news/.../womens-basketball-...): the story's text may never say it. Dec 30, render 1454: CBS Texas's YouTube
+    video W4DyUGwBb-k read as women's basketball ("wBb" inside the video's id) and its caption credited "CBS Texas women's
+    basketball on YouTube": a slug is a whole word of the feed's title or its URL, and a video's id is no slug."""
+    blob = f"{source or ''} {_VIDEO_ID_RE.sub(' ', url or '')}".lower()
+    return next((name for name, rx in _SPORT_SLUG_RES if rx.search(blob)), "")
 
 
 def with_recent_years(pairs: list[tuple[tuple, str]], stamp) -> list[tuple[tuple, str]]:
