@@ -1,0 +1,79 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": "2026-12-30T13:02:57.216136+00:00",
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-061257/03-exiting-chip-roy-wants-gop-to-be-the-party-of-mo/post.jpg",
+    "credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "license": "republish-ok",
+    "provider": "source",
+    "source_url": "https://feeds.texastribune.org/link/16799/17578691/texas-chip-roy-congress-exit-legacy",
+    "photo_id": null,
+    "subject": "own"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-061257/03-exiting-chip-roy-wants-gop-to-be-the-party-of-mo/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "politics",
+    "headline": "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business interests",
+    "caption": "In December of 2025, Rep. Chip Roy, R-Austin, offered an amendment to a bill knowing it would become an issue in his Texas attorney general primary. Rep. Marjorie Taylor Greene, R-Georgia, had offered a bill to make providing gender-affirming care to minors a federal crime that was coming up to a vote.\n\nRoy, though a supporter of limiting youth transitions, was concerned about the constitutionality of the bill. A broad opponent of creating new federal laws and in expanding the use of the Commerce Clause, he offered an amendment that would narrow the bill’s scope to only target clinics that take federal funding.",
+    "first_comment": "Source: The Texas Tribune @TexasTribune https://feeds.texastribune.org/link/16799/17578691/texas-chip-roy-congress-exit-legacy\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Fort Worth skyline",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "00f465e27df60920",
+    "source": "The Texas Tribune",
+    "source_kind": "rss",
+    "title": "Exiting Chip Roy wants GOP to be the party of more than just tax cuts and business interests",
+    "summary": "WASHINGTON — In December of 2025, Rep. Chip Roy , R-Austin, offered an amendment to a bill knowing it would become an issue in his Texas attorney general primary. Rep. Marjorie Taylor Greene, R-Georgia, had offered a bill to make providing gender-affirming care to minors a federal crime that was coming up to a vote. Roy, though a supporter of limiting youth transitions, was concerned about the constitutionality of the bill. A broad opponent of creating new federal laws and in expanding the use of the Commerce Clause, he offered an amendment that would narrow the bill’s scope to only target clinics that take federal funding. Ultimately, Roy withdrew his amendment in service of Republican unity on the issue, and voted for the bill, which passed the House but never became law. But he was attacked relentlessly over the issue in his primary, which he ultimately lost to state Sen. Mayes…",
+    "url": "https://feeds.texastribune.org/link/16799/17578691/texas-chip-roy-congress-exit-legacy",
+    "published": "2026-12-30T11:00:00+00:00",
+    "category_hint": null,
+    "image_url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260518-Chip-Roy-Rally-KG-06.jpg?fit=1024%2C683&ssl=1",
+    "image_credit": "Photo: Kaylee Greenlee for The Texas Tribune",
+    "image_license": "republish-ok",
+    "image_policy": "source_image",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.5599999999999999,
+    "extra": {
+      "feed_title": "The Texas Tribune",
+      "national": false,
+      "feed_tags": [
+        "Congress",
+        "Politics",
+        "Uncategorized",
+        "Chip Roy",
+        "Democrats",
+        "Donald Trump",
+        "John Cornyn",
+        "Ken Paxton",
+        "Mayes Middleton",
+        "Republicans",
+        "Rick Perry",
+        "Ted Cruz",
+        "Well B Homepage"
+      ],
+      "social_tag": "@TexasTribune",
+      "article_fetched": true,
+      "scope": "texas",
+      "page_published": "2026-12-30T11:00:00+00:00",
+      "page_caption": "U.S. Rep. Chip Roy, R-Austin, stands for a portrait in Dripping Springs on May 17, 2026. Kaylee Greenlee for The Texas Tribune",
+      "page_credit": "Kaylee Greenlee for The Texas Tribune",
+      "page_figures": [
+        {
+          "image": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260518-Chip-Roy-Rally-KG-06.jpg?fit=2560%2C1707&ssl=1",
+          "caption": "U.S. Rep. Chip Roy, R-Austin, stands for a portrait in Dripping Springs on May 17, 2026. Kaylee Greenlee for The Texas Tribune"
+        }
+      ]
+    },
+    "category": "politics",
+    "relevance": 2,
+    "score": 0.7226
+  }
+}

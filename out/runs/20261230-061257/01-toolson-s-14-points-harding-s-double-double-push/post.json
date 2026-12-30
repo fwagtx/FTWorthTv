@@ -1,0 +1,57 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-061257/01-toolson-s-14-points-harding-s-double-double-push/post.jpg",
+    "credit": "Card: FWD",
+    "license": "card",
+    "provider": "card",
+    "source_url": null,
+    "photo_id": null,
+    "subject": null
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-061257/01-toolson-s-14-points-harding-s-double-double-push/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "sports",
+    "headline": "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts",
+    "caption": "Tanner Toolson scored 14 points, Brock Harding contributed a 13-point, 11-assist double-double, and TCU beat Oral Roberts 78-67 on Tuesday night. All five of TCU’s starters scored in double figures.\n\nMicah Robinson, Robbie Avila, and Xavier Edmonds all had 12 points for the Horned Frogs (12-2). TCU kicks off Big 12 Conference play this weekend against Houston.",
+    "first_comment": "Source: NBC 5 DFW https://www.nbcdfw.com/news/sports/ncaab/toolsons-14-points-hardings-double-double-push-tcu-past-oral-roberts-ahead-of-big-12-play/4122941/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "category:Amon G. Carter Stadium",
+    "location": "Fort Worth, TX"
+  },
+  "story": {
+    "id": "de6a75451b809229",
+    "source": "NBC 5 DFW",
+    "source_kind": "rss",
+    "title": "Toolson's 14 points, Harding's double-double push TCU past Oral Roberts",
+    "summary": "TCU kicks off Big 12 Conference play this weekend against Houston. Tanner Toolson scored 14 points, Brock Harding contributed a 13-point, 11-assist double-double, and TCU beat Oral Roberts 78-67 on Tuesday night. All five of TCU’s starters scored in double figures. Micah Robinson, Robbie Avila, and Xavier Edmonds all had 12 points for the Horned Frogs (12-2). Connor Dow led the Eagles (7-7) with 17 points. Boden Williams recorded 14 points. At around the eight-minute mark of the first half, TCU held a narrow 26-24 lead. The Horned Frogs proceeded to go on an 11-0 run to increase their advantage to 13 points. The first period ended with TCU leading 40-31. The Golden Eagles answered with an 11-0 run of their own early in the second half. They trailed by just one point with over 14 minutes remaining. The Horned Frogs bounced back with a momentum-shifting 14-0 run in the middle of the…",
+    "url": "https://www.nbcdfw.com/news/sports/ncaab/toolsons-14-points-hardings-double-double-push-tcu-past-oral-roberts-ahead-of-big-12-play/4122941/",
+    "published": "2026-12-30T11:37:02+00:00",
+    "category_hint": null,
+    "image_url": "https://media.nbcdfw.com/2026/12/2026-12-05T201112Z_1939131405_MT1USATODAY30517967_RTRMADP_3_NCAA-BASKETBALL-TEXAS-CHRISTIAN-AT-NOTRE-DAME.jpg?quality=85&strip=all&fit=5574,3718",
+    "image_credit": "Photo: NBC 5 DFW",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.8,
+    "extra": {
+      "feed_title": "NBC 5 Dallas-Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "post"
+      ],
+      "scope": "local",
+      "page_published": "2026-12-30T05:37:02-06:00"
+    },
+    "category": "sports",
+    "relevance": 3,
+    "score": 1.0778
+  }
+}
