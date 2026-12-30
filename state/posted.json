@@ -863,11 +863,6 @@
     }
   },
   "deferred": {
-    "0936609ca9a124d5": {
-      "at": "2026-12-28T04:14:39.320258+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Plano police arrest suspect in armed robbery of business involving cash, gold and jewelry"
-    },
     "1d3337fbef04a735": {
       "at": "2026-12-28T13:33:47.322894+00:00",
       "reason": "daily cap for crime reached",
@@ -992,11 +987,6 @@
       "at": "2026-12-29T17:40:48.148082+00:00",
       "reason": "daily cap for other reached",
       "title": "Are liquor stores open in Texas on New Year's Eve, New Year's Day?"
-    },
-    "c528e09b401ba4c5": {
-      "at": "2026-12-28T04:14:39.320249+00:00",
-      "reason": "daily cap for crime reached",
-      "title": "Family releases Ring camera video of fatal Irving police shooting on Christmas Eve"
     },
     "c603799876ab7644": {
       "at": "2026-12-29T21:17:05.730217+00:00",
