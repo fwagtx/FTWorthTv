@@ -738,6 +738,12 @@ _ACT_FORMS = {
     "investigation": r"investigat(?:ion|ions|e|es|ed|ing)", "offer": r"offer(?:s|ed|ing)?", "award": r"award(?:s|ed|ing)?",
 }
 _ACT_OPENER_RE = re.compile(r"^The ([a-z]+)\b")
+# Dec 30, render 1458: CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, ..." lost its lede ("The
+# family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit against ...",
+# 237 characters) for its length and opened on "The announcement is being made at a planned news conference on Wednesday
+# ...": what was announced went with the sentence before it, whose verb was "is filing", never "announce". An announcement
+# is whatever the sentence right before it said: at the head of a caption, it points back at that sentence whatever its verb
+_WHOLE_SENTENCE_ACTS = {"announcement"}
 
 
 def _act_forms(part: str) -> re.Pattern | None:
@@ -756,6 +762,9 @@ def _names_dropped_act(part: str, dropped: list[str], kept: list[str], title: st
     forms = _act_forms(part)
     if not forms or not dropped or forms.search(" ".join(kept)) or forms.search(title or ""):
         return False
+    noun = _ACT_OPENER_RE.match(part).group(1)
+    if not kept and (noun in _WHOLE_SENTENCE_ACTS or noun[:-1] in _WHOLE_SENTENCE_ACTS):
+        return True                           # "The announcement is being made ..." with the filing it announces gone (render 1458)
     return bool(forms.search(" ".join(dropped)))
 
 

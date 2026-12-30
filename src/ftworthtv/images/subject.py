@@ -51,6 +51,13 @@ PLACES = ("fort worth", "fw", "ftw", "tarrant county", "tarrant", "texas", "nort
           # Dec 14, render 849 ("Cleburne" searched as a land sale's subject): Tarrant County's other towns are places too
           "haltom city", "richland hills", "kennedale", "everman", "pantego", "dalworthington gardens", "blue mound", "sansom park",
           "westworth village", "edgecliff village",
+          # Dec 30, render 1458: CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas, police
+          # detectives and DART ..." searched "Rowlett" as the lawsuit's subject and took a Commons portrait of a man of that
+          # surname: the Dallas-side suburbs the filters already know (filters._NON_TARRANT_PLACES) are places too
+          "rowlett", "allen", "mesquite", "richardson", "carrollton", "lewisville", "rockwall", "desoto", "duncanville",
+          "cedar hill", "lancaster", "addison", "coppell", "flower mound", "little elm", "sachse", "farmers branch",
+          "balch springs", "waxahachie", "forney", "glenn heights", "seagoville", "midlothian", "wylie", "royse city", "celina",
+          "prosper", "murphy", "university park", "highland park", "decatur", "cleburne",
           # Dec 17, render 971: FOX 4's "Dallas could sell undeveloped Red Bird property meant for homeless housing" searched "Red
           # Bird" (the area of southern Dallas around the old Red Bird Mall) as its subject and found red birds-of-paradise: a
           # neighborhood is where a story happens, like a town, never what its photo shows
@@ -2009,7 +2016,11 @@ ART_WORDS = ("sculpture", "statue", "relief", "plaque", "memorial", "monument", 
 
 _GENERIC_CONTEXT = {"winners", "winner", "after", "before", "about", "their", "there", "these", "those", "where", "which", "while",
                     "years", "first", "since", "under", "other", "today", "night", "season", "video", "photos", "watch", "update",
-                    "report", "could", "would", "should", "still", "again", "every", "never", "always", "people"}
+                    "report", "could", "would", "should", "still", "again", "every", "never", "always", "people",
+                    # Dec 30, render 1458: "Family files wrongful death lawsuit against city of Rowlett, ..., DART ..." asked a
+                    # DART file for "file" or "against", and every Commons file's address ends in "File:...": a lawsuit's verb
+                    # and its preposition say nothing about what a photo shows
+                    "files", "filed", "filing", "against"}
 
 
 _SHORT_CONTEXT = {"tour", "band", "show", "song", "film"}

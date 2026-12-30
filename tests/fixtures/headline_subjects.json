@@ -1944,5 +1944,19 @@
   ],
   "happened": true,
   "lesson": "Dec 30 (render 1455): WFAA Sports' recap of the Stars' 5-2 loss in Ottawa was drafted with Commons' \"Dallas Stars warmups\", the team at American Airlines Center on another night, because \"lead the Senators past the Stars\" put \"the\" before the opponent and read no result, and a headline with two teams and a score was not read as a game; players who lead a team past another, or two named teams and a score, are a game's result: a picture of that game or none"
+ },
+ {
+  "title": "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of teen",
+  "body": "The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit against the city of Rowlett, Dallas, DART, the detectives involved in the case and the teens accused of evidence tampering.",
+  "category": "crime",
+  "scope": "dfw",
+  "mode": "search",
+  "not_search": [
+   "Rowlett"
+  ],
+  "rejected_photos": [
+   "Jordan Rowlett portrait 2025"
+  ],
+  "lesson": "a Dallas-side suburb in the headline is where the story happens; a portrait of someone with the city's surname is no one in it (render 1458)"
  }
 ]

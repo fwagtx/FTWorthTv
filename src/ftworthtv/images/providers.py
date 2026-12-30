@@ -800,6 +800,16 @@ def likeness_photo(cand: "PhotoCandidate", query: str, story_text: str) -> bool:
     return bool(_LIKENESS_RE.search(blob.replace("_", " ")))
 
 
+def _place_surname(first: str, last: str, text: str) -> bool:
+    """The file's surname is a place the text names, and the text never names this person in full: Dec 30, render 1458, CBS
+    News Texas's lawsuit "against the city of Rowlett" searched "Rowlett" and took a Commons portrait of a man of that
+    surname. "Rowlett" was the city in the story, never a name, as "Houston" is in a Houston story and "Allen" in an Allen one."""
+    from .subject import _is_place
+    if not _is_place(last):
+        return False
+    return not re.search(rf"\b{re.escape(first.lower())}\s+(?:[a-z]\.\s+)?{re.escape(last.lower())}\b", text.lower())
+
+
 def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     """The file is a portrait of a person whom neither the story nor the search names."""
     m = _PERSON_START_RE.match(unquote(title or "").strip())
@@ -809,7 +819,7 @@ def unnamed_person_photo(title: str, query: str, story_text: str) -> bool:
     if first.lower() in _NOT_A_FIRST_NAME or last.lower() in _NOT_A_SURNAME:
         return False
     low = f"{story_text} {query or ''}".lower()
-    return last.lower() not in low
+    return last.lower() not in low or _place_surname(first, last, low)
 
 
 # Nov 30, render 410: NBC 5's "Texas Rangers finalize $3.75M, one-year deal with veteran CF Cedric Mullins" drew "Evan Carter, Texas
@@ -834,7 +844,16 @@ def other_person_photo(title: str, headline: str) -> bool:
     named = [(a, b) for a, b in _HEADLINE_NAME_RE.findall(headline)
              if a.lower() not in _NOT_A_FIRST_NAME and a.lower() not in _NOT_A_PERSON_WORD
              and b.lower() not in _NOT_A_SURNAME and b.lower() not in _NOT_A_PERSON_WORD]
-    return bool(named) and last.lower() not in headline.lower()
+    if not named:
+        return False
+    if last.lower() not in headline.lower():
+        return True
+    # Dec 30, render 1458: a headline that names "<First> Erving" names no one else of that surname, and "city of Rowlett"
+    # names a city: a file of another first name with the same surname is someone else, and a surname that is the
+    # headline's place is no one in it
+    if any(b.lower() == last.lower() and a.lower() != first.lower() for a, b in named):
+        return True
+    return _place_surname(first, last, headline)
 
 
 # Dec 5, render 571: the Fort Worth Report's "Buffett leaves long, billion-dollar legacy of investment in Fort Worth" drew

@@ -19851,3 +19851,71 @@ def test_render_1457_a_lead_that_asks_if_you_know_a_place_is_there_is_a_feature(
     settings.state_path.parent.mkdir(parents=True, exist_ok=True)
     kept, dropped = filter_stories([story], settings, State(settings.state_path), now)
     assert not kept and dropped[0][1].startswith("a feature that introduces its reader to a place"), dropped
+
+
+def test_render_1458_a_surname_that_is_the_storys_city_names_no_one():
+    """Dec 30, render 1458: CBS News Texas's "Family files wrongful death lawsuit against city of Rowlett, Dallas, police
+    detectives and DART in drowning of [a teen]" planned its photo around "Rowlett" (a Dallas County suburb the planner did not
+    know as a place) and took a Commons portrait of a man surnamed Rowlett: the story named Rowlett, so the file's surname read
+    as named. A Dallas-side suburb is a place, never a subject; a file whose surname is a place the story names counts as
+    named only when the story names that person in full; a headline that names someone by another first name with the same
+    surname names someone else; and "files" and "against" anchor no photo (every Commons address ends in "File:...")."""
+    from ftworthtv.images.providers import other_person_photo, unnamed_person_photo
+    from ftworthtv.images.subject import _context_words, _is_place, plan_subject, provider_queries
+    title = "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of teen"
+    body = ("The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit "
+            "against the city of Rowlett, Dallas, DART, the detectives involved in the case and the teens accused of evidence "
+            "tampering.")
+    plan = plan_subject(title, body, "crime")
+    assert "Rowlett" not in plan.search_names and plan.search_names == ["DART"], plan
+    for town in ("Rowlett", "Allen", "Mesquite", "Richardson", "Rockwall", "DeSoto", "Cedar Hill", "Farmers Branch", "Wylie"):
+        assert _is_place(town), town
+    words = _context_words(title, "DART")
+    assert not {"files", "file", "against", "againsts"} & set(words) and "lawsuit" in words, words
+    for (_, _, required), label in provider_queries(plan, title, "crime", people_allowed=True, city="Fort Worth"):
+        assert all("file" not in w.split("|") for w in required), (label, required)
+    story = f"{title} {body}"
+    portrait = "Jordan Rowlett portrait 2025"
+    assert unnamed_person_photo(portrait, "Rowlett", story) and unnamed_person_photo(portrait, "DART", story)
+    assert other_person_photo(portrait, title.replace("teen", "Sam Avery"))
+    # the same rule for a big city, and a suburb that shares a famous surname
+    assert unnamed_person_photo("Whitney Houston 1991", "Houston", "Houston council approves budget for the city of Houston.")
+    assert unnamed_person_photo("Josh Allen 2024", "Allen", "Allen police investigate a crash on US 75 in Allen.")
+    # a headline's own person of that surname, named in full, still has a picture; so does a surname that is no place
+    assert not unnamed_person_photo("Whitney Houston 1991", "Whitney Houston", "Whitney Houston's childhood home opens as a museum.")
+    assert not unnamed_person_photo("Jason Witten 2019", "Witten", "Witten, Woodson among Hall of Fame finalists. Jason Witten played 17 seasons.")
+    assert not other_person_photo("Sam Johnson 2024", "Family of Sam Johnson files lawsuit")
+    # another first name with the headline's surname is someone else
+    assert other_person_photo("Magic Johnson 1987", "Family of Sam Johnson files lawsuit")
+
+
+def test_render_1458_an_announcement_at_the_head_of_a_caption_takes_the_sentence_it_announces(settings):
+    """Dec 30, render 1458: the same story lost its lede ("The family of an 18-year-old who drowned in Lake Ray Hubbard
+    earlier this year is filing a wrongful death lawsuit against ...", 237 characters) for its length, and the caption opened
+    "The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m.": what was announced went
+    with the sentence before it, whose verb ("is filing") never says "announce". At the head of a caption, "The announcement"
+    points back at the sentence right before it whatever its verb: that sentence may run 40 characters long to stay."""
+    from ftworthtv.writer import _names_dropped_act
+    now = datetime(2026, 12, 30, 14, 35, tzinfo=timezone.utc)
+    title = "Family files wrongful death lawsuit against city of Rowlett, Dallas, police detectives and DART in drowning of teen"
+    lead = ("The family of an 18-year-old who drowned in Lake Ray Hubbard earlier this year is filing a wrongful death lawsuit "
+            "against the city of Rowlett , Dallas , DART, the detectives involved in the case and the teens accused of evidence "
+            "tampering .")
+    said = "The announcement is being made at a planned news conference on Wednesday, Dec. 30 at 10 a.m."
+    after = "The teen's mother has been critical of how the case has been handled."
+    summary = f"{lead} {said} {after}"
+    got = _sentences(summary, max_n=3, title=title)
+    assert got[0].startswith("The family of an 18-year-old") and got[1] == said, got
+    assert "Rowlett, Dallas, DART" in got[0] and got[0].endswith("tampering."), got[0]   # the feed's stray spaces close up
+    story = Story(id="cbs1458", source="CBS News Texas", source_kind="rss", title=title, summary=summary,
+                  url="https://www.cbsnews.com/texas/news/rowlett-dart-wrongful-death-lawsuit-lake-ray-hubbard-drowning/",
+                  published=now - timedelta(hours=2), category_hint="crime", extra={"scope": "dfw"})
+    copy = template_copy(story, settings, now)
+    assert copy.caption.startswith("The family of an 18-year-old"), copy.caption
+    assert said in copy.caption, copy.caption
+    # the headline that says what was announced, or a kept sentence before it, lets the announcement stand
+    gone = ["The city will close two branch libraries next year."]
+    assert _names_dropped_act("The announcement came Tuesday at a work session.", gone, [], "")
+    assert not _names_dropped_act("The announcement came Tuesday at a work session.", gone, [], "City announces library closures")
+    assert not _names_dropped_act("The announcement came Tuesday at a work session.", gone, ["The city has 17 libraries."], "")
+    assert not _names_dropped_act("The announcement came Tuesday at a work session.", [], [], "")
