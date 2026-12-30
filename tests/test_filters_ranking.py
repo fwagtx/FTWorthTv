@@ -3431,3 +3431,61 @@ def test_render_1442_the_states_us_senators_are_texas_news_by_name(settings, tmp
     assert infer_category(_story("Stars host Senators in Ottawa on Tuesday night",
                                  "Dallas looks to extend its win streak against Ottawa.")) == "sports"
     assert infer_category(_story("Senators rally late to beat Stars 4-3 in overtime")) == "sports"
+
+
+def test_render_1443_a_stations_video_of_an_old_crash_and_this_weeks_holiday(settings, tmp_path):
+    """Dec 29, render 1443: NBC 5's article "Car crashes into Fort Worth home a day after family gathered for Christmas" was
+    dropped as a traffic story from the day after Christmas, days ago, but the station's YouTube "Car crashes into Fort Worth
+    home day after Christmas" waited behind the traffic cap for the next day: a video was never read for its date, and "day
+    after Christmas" with no "the" was no date. And a holiday not yet come this year was read as last year's even a few days
+    ahead of it: on Dec 29, a warning against shooting guns "on New Year's Eve" read as a shooting on Dec 31 a year ago."""
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+    from ftworthtv.filters import stale_happening
+    central = ZoneInfo("America/Chicago")
+    tuesday = datetime(2026, 12, 29, 18, 42, tzinfo=central)
+    title = "Car crashes into Fort Worth home day after Christmas | NBC DFW"
+    lead = ("Imagine celebrating Christmas with your family, only for a car to crash into that same room the very next day. "
+            "That's what happened to one Fort Worth couple.")
+    assert stale_happening(title, lead, tuesday) == "the day after Christmas"
+    assert stale_happening("Car crashes into Fort Worth home a day after Christmas", "", tuesday) == "the day after Christmas"
+    assert stale_happening("Car crashes into Fort Worth home the day after Christmas", "", tuesday) == "the day after Christmas"
+    assert not stale_happening(title, lead, datetime(2026, 12, 27, 9, 0, tzinfo=central))         # the next day
+    assert not stale_happening("Crashes rise every day after Christmas, insurers say", "", tuesday)  # no date
+    # this week's holiday, still ahead, is this year's: a warning, not a happening
+    for warning in ("Fort Worth police warn against shooting guns on New Year's Eve",
+                    "Fireworks spark fires on New Year's Eve every year, Fort Worth firefighters say",
+                    "DWI crashes spike over New Year's, police say"):
+        assert not stale_happening(warning, "", tuesday), warning
+    assert not stale_happening("Police warn of crashes on Christmas Day", "", datetime(2026, 12, 20, 9, 0, tzinfo=central))
+    # a holiday gone is still gone, and a holiday months ahead is still last year's
+    assert stale_happening("Man killed in crash on Christmas Day in Fort Worth", "", tuesday) == "on Christmas"
+    assert stale_happening("Man shot on New Year's Eve in east Fort Worth", "",
+                           datetime(2027, 1, 3, 9, 0, tzinfo=central)) == "on New Year's Eve"
+    assert not stale_happening("Man shot on New Year's Eve in east Fort Worth", "", datetime(2027, 1, 1, 9, 0, tzinfo=central))
+    assert stale_happening("Fire on Halloween night destroys Fort Worth home", "",
+                           datetime(2027, 7, 1, 9, 0, tzinfo=central)) == "on Halloween"
+    # the filter reads a station's video as it reads its article
+    now = datetime(2026, 12, 30, 0, 43, tzinfo=timezone.utc)
+    video = Story(id="aa084cc522d14b12", source="NBC 5 DFW", source_kind="video", title=title, summary=lead,
+                  url="https://www.youtube.com/watch?v=IO40rofHCzo", extra={"scope": "local"},
+                  published=datetime(2026, 12, 30, 0, 22, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([video], settings, State(tmp_path / "video.json"), now)
+    assert not kept and [r for _, r in dropped] == ["a traffic story from the day after Christmas, days ago"], dropped
+    # the same report's tally of the year names no day gone, and stays
+    tally = Story(id="707dee41954dd7e0", source="NBC 5 DFW", source_kind="video",
+                  title="Fort Worth firefighters respond to about 145 crashes into structures this year | NBC DFW",
+                  summary="The Fort Worth Fire Department reported about 145 calls involving vehicles crashing into structures "
+                          "across its service area this year.",
+                  url="https://www.youtube.com/watch?v=T8qkbvEYbxk", extra={"scope": "local"},
+                  published=datetime(2026, 12, 30, 0, 24, tzinfo=timezone.utc))
+    kept, dropped = filter_stories([tally], settings, State(tmp_path / "tally.json"), now)
+    assert [k.id for k in kept] == ["707dee41954dd7e0"], dropped
+    # a warning ahead of this week's holiday is news today
+    warning = Story(id="w1", source="WFAA", source_kind="rss",
+                    title="Fort Worth police warn against shooting guns on New Year's Eve",
+                    summary="Police say anyone caught firing a gun into the air on New Year's Eve could face charges.",
+                    url="https://www.wfaa.com/article/news/local/fort-worth-police-warn-celebratory-gunfire/287-1",
+                    extra={"scope": "local"}, published=now - timedelta(hours=1))
+    kept, dropped = filter_stories([warning], settings, State(tmp_path / "warning.json"), now)
+    assert not any("days ago" in r for _, r in dropped), dropped

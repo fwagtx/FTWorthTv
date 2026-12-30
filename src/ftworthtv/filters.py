@@ -4107,7 +4107,10 @@ def another_citys_old_crime(title: str, now_local, summary: str = "") -> str:
 _HAPPEN_WORD = (r"(?:fires?|blaze|alarm|explosion|crash(?:es|ed|ing)?|wreck(?:ed|s)?|collision|shooting|shot|stabbing|stabbed|"
                 r"killed|died|dead|arrested|escaped|evacuat\w*|shelter-in-place|lifted|broke out|burned|collapsed|flooded|rescued)")
 _HAPPEN_WORD_RE = re.compile(rf"\b{_HAPPEN_WORD}\b", re.I)
-_HAPPEN_HOLIDAY_RE = re.compile(rf"\b(?:(the day after|on|over|during)\s+)({_HOLIDAYS})(\s+eve)?\b|"
+# Dec 29, render 1443: NBC 5's YouTube "Car crashes into Fort Worth home day after Christmas" waited behind the traffic cap for
+# the next day: the headline says "day after Christmas" with no "the", and a station's video of an old crash was never read
+# for its date at all. "The day after", "a day after" and a bare "day after" are one date; "every day after" is no date
+_HAPPEN_HOLIDAY_RE = re.compile(rf"\b(?:((?<!every )(?<!each )(?:the |a )?day after|on|over|during)\s+)({_HOLIDAYS})(\s+eve)?\b|"
                                 rf"\b({_HOLIDAYS})(\s+eve)?\s+(?:day|morning|afternoon|evening|night)\b", re.I)
 _HAPPEN_DAY_RE = re.compile(rf"\b{_HAPPEN_WORD}\b[^.!?]{{0,80}}?\b(?:on |last |early |late )?({'|'.join(_WEEKDAYS)})\b|"
                             rf"\b({'|'.join(_WEEKDAYS)})(?: morning| night| afternoon| evening)?(?:'s|’s)?\s+[^.!?]{{0,40}}?\b{_HAPPEN_WORD}\b",
@@ -4138,13 +4141,20 @@ def stale_happening(title: str, summary: str, now_local) -> str:
     return ""
 
 
+# a holiday this many days ahead or fewer is this year's, still to come: on Dec 29, "Fort Worth police warn against shooting
+# guns on New Year's Eve" was read as last year's eve and its warning as a shooting a year gone (render 1443)
+UPCOMING_HOLIDAY_DAYS = 7
+
+
 def _happening_holiday(m: re.Match, now_local) -> str:
     """'the day after Christmas' -> 'the day after Christmas' when that day (Dec 26) is two or more days back; '' otherwise.
-    A holiday that has not come yet this year is last year's."""
+    A holiday that has not come yet this year is last year's, unless it is a week away or less: a warning, a plan, a forecast
+    for this week's holiday is no happening. "A day after Christmas" and "day after Christmas" read as "the day after"."""
     from datetime import timedelta
     name = m.group(2) or m.group(4)
     eve = bool(m.group(3) or m.group(5))
-    shift = (1 if (m.group(1) or "").lower() == "the day after" else 0) - (1 if eve else 0)
+    after = (m.group(1) or "").lower().endswith("day after")
+    shift = (1 if after else 0) - (1 if eve else 0)
     today = now_local.replace(tzinfo=None)
     for year in (today.year, today.year - 1):
         day = _holiday_date(name, year)
@@ -4153,11 +4163,14 @@ def _happening_holiday(m: re.Match, now_local) -> str:
         day += timedelta(days=shift)
         if day.date() <= today.date():
             break
+        if (day.date() - today.date()).days <= UPCOMING_HOLIDAY_DAYS:
+            return ""                       # this week's holiday, still ahead
     else:
         return ""
     if (today.date() - day.date()).days < 2:
         return ""
-    return m.group(0).strip()
+    phrase = m.group(0).strip()
+    return re.sub(r"^(?:the |a )?day after\b", "the day after", phrase, flags=re.I) if after else phrase
 
 
 # Nov 27, render 311: CBS Texas's "Pregnant prisoner escapes in corrections vehicle after officers stop at Whataburger in New
@@ -11148,7 +11161,8 @@ def filter_stories(stories: list[Story], settings: Settings, state: State, now: 
                 dropped.append((story, f"a preview of {begun}'s game, which has begun or been played by the time it would go "
                                        f"out: the result is the story"))   # render 1081
                 continue
-        if story.category in ("breaking", "crime", "traffic") and story.source_kind == "rss":
+        if story.category in ("breaking", "crime", "traffic") and story.source_kind in ("rss", "video"):
+            # a station's video of an old crash is as old as its article (render 1443)
             gone = stale_happening(story.title, story.summary or "", now.astimezone(settings.tz))
             if gone:
                 dropped.append((story, f"a {story.category} story from {gone}, days ago"))   # a Wednesday fire read on Friday
