@@ -1,0 +1,60 @@
+{
+  "mode": "photo",
+  "writer": "template",
+  "link": null,
+  "scheduled_at": null,
+  "image": {
+    "path": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-114230/01-william-shatner-boldly-goes-to-arlington-on-heav/post.jpg",
+    "credit": "Photo: Super Festivals via Wikimedia Commons (CC BY 2.0)",
+    "license": "wikimedia-cc",
+    "provider": "wikimedia",
+    "source_url": "https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2025.jpg",
+    "photo_id": "commons-163158486",
+    "subject": "entity:william shatner"
+  },
+  "video": null,
+  "story_image": "/home/runner/work/FTWorthTv/FTWorthTv/out/runs/20261230-114230/01-william-shatner-boldly-goes-to-arlington-on-heav/story.jpg",
+  "copy": {
+    "skip": false,
+    "skip_reason": "",
+    "category": "culture",
+    "headline": "William Shatner boldly goes to Arlington on heavy metal tour",
+    "caption": "It may sound like a holodeck fantasy, but 95-year-old veteran actor William Shatner is kicking off a metal tour.",
+    "first_comment": "Source: CultureMap Fort Worth https://fortworth.culturemap.com/news/entertainment/william-shatner-arlington-metal-tour/\n{photo_credit}\nDM us your videos & photos 📲",
+    "hashtags": [],
+    "image_query": "Arlington Texas downtown",
+    "location": "Arlington, TX"
+  },
+  "story": {
+    "id": "a41d32f912c9ac48",
+    "source": "CultureMap Fort Worth",
+    "source_kind": "rss",
+    "title": "William Shatner boldly goes to Arlington on heavy metal tour",
+    "summary": "It may sound like a holodeck fantasy, but 95-year-old veteran actor William Shatner is kicking off a metal tour. And it’s boldly going to Arlington Music Hall — an historic Art Deco auditorium at 224 N. Center St. in downtown Arlington — on March 11, 2027.",
+    "url": "https://fortworth.culturemap.com/news/entertainment/william-shatner-arlington-metal-tour/",
+    "published": "2026-12-30T15:41:16+00:00",
+    "category_hint": "culture",
+    "image_url": null,
+    "image_credit": "Photo: CultureMap Fort Worth",
+    "image_license": "source-owned",
+    "image_policy": "none",
+    "official": false,
+    "always_relevant": false,
+    "weight": 0.9,
+    "extra": {
+      "feed_title": "CultureMap Fort Worth",
+      "national": false,
+      "feed_tags": [
+        "Fort Worth",
+        "Texas",
+        "Local",
+        "News",
+        "Entertainment"
+      ],
+      "scope": "local"
+    },
+    "category": "culture",
+    "relevance": 2,
+    "score": 0.8908
+  }
+}
