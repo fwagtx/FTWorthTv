@@ -42,7 +42,7 @@
     "2026-12-27": 13,
     "2026-12-28": 16,
     "2026-12-29": 20,
-    "2026-12-30": 15
+    "2026-12-30": 16
   },
   "daily_by_category": {
     "2026-11-18": {
@@ -452,7 +452,7 @@
       "crime": 3,
       "culture": 1,
       "events": 1,
-      "politics": 2,
+      "politics": 3,
       "sports": 3,
       "traffic": 2,
       "weather": 1
@@ -663,7 +663,7 @@
       "video": 2
     },
     "2026-12-30": {
-      "rss": 13,
+      "rss": 14,
       "video": 2
     }
   },
@@ -879,7 +879,8 @@
     },
     "2026-12-30": {
       "dfw": 7,
-      "local": 8
+      "local": 8,
+      "texas": 1
     }
   },
   "deferred": {
@@ -912,6 +913,11 @@
       "at": "2026-12-29T17:40:48.148089+00:00",
       "reason": "daily cap for other reached",
       "title": "Sid Miller reflects on nearly 12 years as Texas agriculture commissioner in farewell letter"
+    },
+    "56dcc23b1e57a4ea": {
+      "at": "2026-12-30T17:15:08.003139+00:00",
+      "reason": "daily cap for crime reached",
+      "title": "Mother of drowned Rowlett teen says justice system 'failed' her family, renews calls for homicide charges"
     },
     "5e3ac08aa13be4a3": {
       "at": "2026-12-28T22:20:04.444477+00:00",
@@ -1055,7 +1061,7 @@
     }
   },
   "flags": {},
-  "last_post_at": "2026-12-30T12:41:00-06:00",
+  "last_post_at": "2026-12-30T13:06:00-06:00",
   "posted": {
     "00095771505dadca": {
       "at": "2026-12-16T14:11:00-06:00",
@@ -1134,6 +1140,19 @@
       "source": "FOX 4 Dallas-Fort Worth",
       "title": "Arlington police officer shoots dog while responding to commercial alarm",
       "url": "https://www.fox4news.com/news/arlington-police-officer-shoots-dog-while-responding-commercial-alarm"
+    },
+    "01cbe2d9d9b903a4": {
+      "at": "2026-12-30T13:06:00-06:00",
+      "category": "politics",
+      "kind": "rss",
+      "mode": "photo",
+      "post_id": "494548042",
+      "post_url": "https://app.metricool.com/planner/calendar?blogId=8208939&openWithPostUuid=4617287259676034662",
+      "publisher": "metricool-session",
+      "scope": "texas",
+      "source": "WFAA",
+      "title": "Texas bill proposal would make employers keeping workers' tips a felony",
+      "url": "https://www.wfaa.com/article/money/texas-bill-tips-felony-hb-1625/287-77aa52a4-186a-43a6-99bf-bbecae3fac47"
     },
     "02141d0260ba46f2": {
       "at": "2026-12-01T14:34:00-06:00",
@@ -13643,7 +13662,7 @@
       "title": "Fort Worth forecast for Thursday, November 26"
     }
   },
-  "total_posts": 735,
+  "total_posts": 736,
   "tried": {
     "095b6191e500baa9": {
       "at": "2026-12-30T15:07:17.954960+00:00",
@@ -13737,7 +13756,6 @@
     }
   },
   "used_photos": [
-    "sunshine-lib-downtown-fort-worth-jpg",
     "commons-163262459",
     "sunshine-lib-downtown-fort-worth-jpg",
     "lib-dell-city-isd-school-bus-jpg",
@@ -13816,7 +13834,8 @@
     "lib-2026-05-26-texas-state-capitol-06-jpg",
     "lib-inclusivegamelab-ps5-controller-cc-by-sa-02-jpg",
     "lib-tctx-fireworks-condensed-png",
-    "lib-tctx-fireworks-condensed-png"
+    "lib-tctx-fireworks-condensed-png",
+    "lib-2026-05-26-texas-state-capitol-09-jpg"
   ],
   "version": 1
 }
